@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>"Big Tent" Audience &amp; Funnel Calibrator | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/main.js"></script>
+</head>
+<body>
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="../../index.html" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">100% Client-Side &bull; Modular ES Components</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <h1>"Big Tent" Audience &amp; Funnel Calibrator</h1>
+            <p class="tool-subtitle">
+                Interactive multi-audience brand stewardship matrix demonstrating how a single core mission adapts across distinct personas, channels, and supporter funnel stages without fracturing brand voice.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Mission-driven organizations rarely speak to one uniform audience—yet teams often blast identical copy across channels, alienating key segments or diluting their core brand identity.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Filter by sector or search by keyword, pick a civic theme, toggle between four tailored personas, and switch channels (Web, Email, Social) to inspect live copy, tone, and funnel shifts.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>This models the editorial governance playbook I use to align web, email, social, and fundraising teams around shared values while tailoring execution to each audience's real-world motivations.</p>
+            </div>
+        </section>
+
+        <section class="panel control-deck" aria-label="Strategy matrix controls">
+            <!-- Category Filter & Live Search Component -->
+            <div id="filterBar" class="filter-bar"></div>
+
+            <div class="control-group">
+                <span id="themeGroupLabel" class="control-label">1. Select Core Organizational Theme</span>
+                <div id="themeSelector" class="selector-row" role="group" aria-labelledby="themeGroupLabel"></div>
+            </div>
+
+            <div class="control-split">
+                <div class="control-group">
+                    <span id="personaGroupLabel" class="control-label">2. Select Target Persona</span>
+                    <div id="personaSelector" class="selector-grid" role="group" aria-labelledby="personaGroupLabel"></div>
+                </div>
+
+                <div class="control-group">
+                    <span id="channelGroupLabel" class="control-label">3. Select Distribution Channel</span>
+                    <div id="channelSelector" class="channel-tabs" role="group" aria-labelledby="channelGroupLabel"></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="workspace" aria-live="polite">
+            <!-- Left Column: Live Message Preview -->
+            <section class="panel" aria-labelledby="previewHeading">
+                <div class="panel-title-row">
+                    <h2 id="previewHeading" class="panel-title">Calibrated Channel Execution</h2>
+                    <button type="button" id="copyBriefBtn" class="btn-ghost">Copy Creative Brief</button>
+                </div>
+
+                <div class="funnel-stepper" id="funnelStepper" aria-label="Supporter funnel stage"></div>
+
+                <article class="preview-card" id="messagePreview"></article>
+            </section>
+
+            <!-- Right Column: Editorial & Brand Rationale -->
+            <section class="panel" aria-labelledby="rationaleHeading">
+                <div class="panel-title-row">
+                    <h2 id="rationaleHeading" class="panel-title">Editorial &amp; Brand Rationale</h2>
+                </div>
+
+                <div id="rationaleContainer"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>
