@@ -94,6 +94,7 @@ body.embed-mode .back-link,
 body.embed-mode .eyebrow,
 body.embed-mode .lead,
 body.embed-mode .framing-triad,
+body.embed-mode .guide-panel,
 body.embed-mode .walkthrough-box,
 body.embed-mode .tool-footer {
     display: none;
@@ -570,6 +571,307 @@ body.embed-mode .tool-header h1 {
 .tool-footer a {
     color: var(--forest);
     font-weight: 600;
+}
+
+/* =========================================================
+   Strategist Mode: Full-Funnel Overlay & Blueprint Layer
+   ========================================================= */
+:root {
+    --strat-ink: #1e1b4b;
+    --strat-accent: #4338ca;
+    --strat-accent-dark: #312e81;
+    --strat-surface: #eef2ff;
+    --strat-border: #c7d2fe;
+}
+
+.toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.strategist-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--surface);
+    border: 1.5px solid var(--strat-accent);
+    color: var(--strat-accent-dark);
+}
+
+.strategist-toggle:hover {
+    background: var(--strat-surface);
+}
+
+.strategist-toggle .toggle-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #94a3b8;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.strategist-toggle[aria-pressed="true"] {
+    background: var(--strat-ink);
+    border-color: var(--strat-ink);
+    color: #ffffff;
+}
+
+.strategist-toggle[aria-pressed="true"] .toggle-dot {
+    background: #34d399;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28);
+}
+
+/* Macro 4-Stage Funnel Banner */
+.strategist-bar {
+    background: linear-gradient(135deg, #1e1b4b, #2e2a6e);
+    color: #ffffff;
+    border-radius: var(--radius);
+    padding: 1.35rem 1.45rem;
+    margin-bottom: 1.4rem;
+    box-shadow: 0 8px 24px rgba(30, 27, 75, 0.16);
+    border: 1px solid #3730a3;
+}
+
+.strategist-bar[hidden] {
+    display: none;
+}
+
+.strat-bar-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem 1.25rem;
+    margin-bottom: 1.1rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid rgba(199, 210, 254, 0.22);
+}
+
+.strat-eyebrow {
+    margin: 0 0 0.2rem;
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #a5b4fc;
+}
+
+.strat-bar-header h3 {
+    margin: 0;
+    font-size: 1.12rem;
+    line-height: 1.3;
+}
+
+.strat-context-pill {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(199, 210, 254, 0.3);
+    color: #e0e7ff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+}
+
+.funnel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.85rem;
+}
+
+.funnel-stage-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(199, 210, 254, 0.22);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.funnel-step-tag {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #6ee7b7;
+}
+
+.funnel-stage-card h4 {
+    margin: 0;
+    font-size: 0.96rem;
+    color: #ffffff;
+}
+
+.funnel-stage-card p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: #e0e7ff;
+    line-height: 1.45;
+}
+
+.funnel-kpi {
+    margin-top: auto;
+    padding-top: 0.45rem;
+    border-top: 1px dashed rgba(199, 210, 254, 0.25);
+    font-size: 0.77rem;
+    color: #c7d2fe;
+}
+
+.funnel-kpi strong {
+    color: #ffffff;
+}
+
+/* Inline Card Blueprint Annotations (Hidden unless body.strategist-mode is active) */
+.strategist-only {
+    display: none;
+}
+
+body.strategist-mode .strategist-only {
+    display: block;
+}
+
+body.strategist-mode .species-card {
+    border-color: var(--strat-border);
+    box-shadow: 0 4px 16px rgba(67, 56, 202, 0.09);
+}
+
+.kit-block-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.35rem;
+}
+
+.kit-block-header .kit-label {
+    margin-bottom: 0;
+}
+
+.strat-tag {
+    display: none;
+    background: var(--strat-surface);
+    color: var(--strat-accent-dark);
+    border: 1px solid var(--strat-border);
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.14rem 0.48rem;
+    border-radius: 999px;
+}
+
+body.strategist-mode .strat-tag {
+    display: inline-block;
+}
+
+.strategist-card-panel {
+    background: var(--strat-surface);
+    border: 1.5px dashed var(--strat-accent);
+    border-radius: 8px;
+    padding: 0.85rem 0.95rem;
+    color: var(--strat-ink);
+}
+
+.strategist-panel-title {
+    margin: 0 0 0.5rem;
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--strat-accent-dark);
+}
+
+.strategist-meta-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.83rem;
+    line-height: 1.45;
+}
+
+.strategist-meta-list code {
+    background: rgba(67, 56, 202, 0.1);
+    color: var(--strat-accent-dark);
+    padding: 0.08rem 0.35rem;
+    border-radius: 4px;
+    font-size: 0.78rem;
+}
+
+/* =========================================================
+   Plain-English Guide & Walkthrough Panel (Lab Standard)
+   ========================================================= */
+.panel.guide-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.35rem 1.5rem;
+    box-shadow: var(--shadow);
+    margin: 0 0 1.35rem;
+}
+
+.guide-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.guide-why .panel-title {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.guide-why p {
+    font-size: 0.91rem;
+    line-height: 1.6;
+    color: var(--ink-muted);
+    margin: 0.65rem 0 0;
+}
+
+.guide-walkthrough {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--forest);
+    border-radius: 8px;
+    padding: 1rem 1.15rem;
+}
+
+.guide-subhead {
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--forest);
+    margin: 0 0 0.6rem;
+}
+
+.walkthrough-steps {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: var(--ink);
+}
+
+.walkthrough-steps li strong {
+    color: var(--ink);
+}
+
+@media (max-width: 860px) {
+    .guide-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 780px) {

@@ -10,8 +10,8 @@ function getFallbackSvg(iconicTaxon) {
     return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`;
 }
 
-export function formatSpeciesExportText(species, kit, location) {
-    return [
+export function formatSpeciesExportText(species, kit, location, includeStrategy = false) {
+    const lines = [
         `SPECIES: ${species.commonName} (${species.scientificName})`,
         `Location: ${location.city}, ${location.state} | Recent Sightings: ${species.observationsCount}`,
         ``,
@@ -25,9 +25,22 @@ export function formatSpeciesExportText(species, kit, location) {
         kit.stewardshipTip,
         ``,
         `SUGGESTED WCAG ALT-TEXT:`,
-        kit.suggestedAltText,
-        `iNaturalist Taxon: https://www.inaturalist.org/taxa/${species.taxonId}`
-    ].join('\n');
+        kit.suggestedAltText
+    ];
+
+    if (includeStrategy && kit.strategy) {
+        lines.push(
+            ``,
+            `STRATEGIST MODE — FUNNEL & ATTRIBUTION NOTES:`,
+            `- Target SEO / AEO Query: ${kit.strategy.seoQuery}`,
+            `- GA4 Tracking Event: ${kit.strategy.gaEvent}`,
+            `- CRM Segment Tag: ${kit.strategy.crmSegment}`,
+            `- Supporter Conversion Bridge: ${kit.strategy.nextStepCta}`
+        );
+    }
+
+    lines.push(`iNaturalist Taxon: https://www.inaturalist.org/taxa/${species.taxonId}`);
+    return lines.join('\n');
 }
 
 export function renderStoryCard(species, kit, index) {
@@ -36,6 +49,7 @@ export function renderStoryCard(species, kit, index) {
     const safeAlt = escapeHtml(kit.suggestedAltText);
     const safeCredit = escapeHtml(species.photoAttribution || 'iNaturalist citizen science');
     const inatUrl = `https://www.inaturalist.org/taxa/${encodeURIComponent(species.taxonId)}`;
+    const strat = kit.strategy;
 
     const mediaMarkup = species.photoUrl
         ? `<img
@@ -66,18 +80,37 @@ export function renderStoryCard(species, kit, index) {
                 </div>
 
                 <div class="kit-block">
-                    <span class="kit-label">Plain-Language Micro-Story</span>
+                    <div class="kit-block-header">
+                        <span class="kit-label">Plain-Language Micro-Story</span>
+                        <span class="strat-tag">${escapeHtml(strat.stageTags.story)}</span>
+                    </div>
                     <p>${escapeHtml(kit.microStory)}</p>
                 </div>
 
                 <div class="kit-block social-block">
-                    <span class="kit-label">${escapeHtml(kit.seasonLabel)} Social Media Caption</span>
+                    <div class="kit-block-header">
+                        <span class="kit-label">${escapeHtml(kit.seasonLabel)} Social Media Caption</span>
+                        <span class="strat-tag">${escapeHtml(strat.stageTags.social)}</span>
+                    </div>
                     <p>${escapeHtml(kit.socialCaption)}</p>
                 </div>
 
                 <div class="kit-block stewardship-block">
-                    <span class="kit-label">Local Stewardship Tip</span>
+                    <div class="kit-block-header">
+                        <span class="kit-label">Local Stewardship Tip</span>
+                        <span class="strat-tag">${escapeHtml(strat.stageTags.stewardship)}</span>
+                    </div>
                     <p>${escapeHtml(kit.stewardshipTip)}</p>
+                </div>
+
+                <div class="strategist-card-panel strategist-only" aria-label="Funnel and measurement notes for ${safeName}">
+                    <h4 class="strategist-panel-title">Funnel &amp; Measurement Blueprint</h4>
+                    <ul class="strategist-meta-list">
+                        <li><strong>SEO / AEO Target:</strong> ${escapeHtml(strat.seoQuery)}</li>
+                        <li><strong>GA4 Event:</strong> <code>${escapeHtml(strat.gaEvent)}</code></li>
+                        <li><strong>CRM Tag:</strong> <code>${escapeHtml(strat.crmSegment)}</code></li>
+                        <li><strong>Conversion Bridge:</strong> ${escapeHtml(strat.nextStepCta)}</li>
+                    </ul>
                 </div>
 
                 <details class="alt-details">

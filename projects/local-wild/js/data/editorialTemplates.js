@@ -76,17 +76,96 @@ export const TAXON_META = {
 export const LENS_META = {
     neighbors: {
         label: 'Everyday Neighbors',
-        hookPrefix: 'Spotted right around'
+        hookPrefix: 'Spotted right around',
+        emailLeadMagnet: 'Seasonal Local Wildlife Alerts & Family Nature Guide',
+        conversionPath: 'Low-friction community pledge → Entry-level digital or print-magazine membership welcome offer',
+        crmSegmentPrefix: 'community_explorer'
     },
     gardeners: {
         label: 'Backyard Habitat',
-        hookPrefix: 'Wild neighbor near'
+        hookPrefix: 'Wild neighbor near',
+        emailLeadMagnet: 'ZIP-Matched Native Plant Checklist & Seasonal Yard Calendar',
+        conversionPath: '3-part habitat welcome series → Backyard Wildlife Habitat certification or native plant kit conversion',
+        crmSegmentPrefix: 'habitat_gardener'
     },
     stewards: {
         label: 'Outdoor Stewards',
-        hookPrefix: 'Field report from'
+        hookPrefix: 'Field report from',
+        emailLeadMagnet: 'Regional Conservation Field Brief & State Affiliate Dispatch',
+        conversionPath: 'State-level public-lands action alert → Recurring conservation supporter & affiliate membership',
+        crmSegmentPrefix: 'outdoor_steward'
     }
 };
+
+export function buildStrategistBlueprint(species, location, lens = 'neighbors') {
+    const season = getCurrentSeason();
+    const meta = TAXON_META[species.iconicTaxon] || TAXON_META.default;
+    const lensInfo = LENS_META[lens] || LENS_META.neighbors;
+    const stateSlug = String(location.state || 'US').toLowerCase();
+    const taxonSlug = String(species.iconicTaxon || 'wildlife').toLowerCase();
+
+    const seoQuery = `"${species.commonName} in ${location.city} ${location.state}" / "${season.label.toLowerCase()} ${meta.badge.toLowerCase()} sightings ${location.zip}"`;
+    const gaEvent = `local_wild_kit_engage { zip: "${location.zip}", taxon: "${taxonSlug}", voice: "${lens}" }`;
+    const crmSegment = `${lensInfo.crmSegmentPrefix}_${stateSlug}_${taxonSlug}`;
+
+    let nextStepCta = '';
+    if (lens === 'gardeners') {
+        nextStepCta = `Offer a ${location.state}-specific native plant list supporting ${species.commonName} habitat in exchange for email opt-in.`;
+    } else if (lens === 'stewards') {
+        nextStepCta = `Route into ${location.state} affiliate corridor & habitat advocacy alerts tagged for ${meta.badge.toLowerCase()} conservation.`;
+    } else {
+        nextStepCta = `Trigger a ${season.label.toLowerCase()} "${location.city} Wild Neighbors" email opt-in leading into a 3-step member welcome series.`;
+    }
+
+    return {
+        seoQuery,
+        gaEvent,
+        crmSegment,
+        nextStepCta,
+        stageTags: {
+            story: 'Stage 1 • SEO / AEO Discovery',
+            social: 'Stage 2 • Social Share & Reach',
+            stewardship: 'Stage 3–4 • Opt-In & Action Bridge'
+        }
+    };
+}
+
+export function buildMacroFunnelData(location, lens = 'neighbors', taxon = 'all') {
+    const season = getCurrentSeason();
+    const lensInfo = LENS_META[lens] || LENS_META.neighbors;
+    const placeLabel = `${location.city}, ${location.state}`;
+    const taxonLabel = taxon === 'all' ? 'Multi-Species Wildlife Mix' : (TAXON_META[taxon]?.badge || taxon);
+
+    return {
+        contextSummary: `${placeLabel} (${location.zip}) • ${lensInfo.label} • ${taxonLabel}`,
+        stages: [
+            {
+                step: 'Stage 1 • Acquisition',
+                title: 'Organic SEO & AEO Discovery',
+                detail: `Captures high-intent local search and AI-overview queries (e.g., "what wildlife is active in ${placeLabel} this ${season.label.toLowerCase()}") using structured common + scientific entity pairs.`,
+                kpi: 'Organic entrance rate & AI search citation share'
+            },
+            {
+                step: 'Stage 2 • Engagement',
+                title: 'Zero-Friction Interactive Tool',
+                detail: `Turns passive readers into active participants through instant ZIP personalization and voice switching—generating first-party behavioral signals without gated paywalls.`,
+                kpi: 'GA4 custom events: zip_lookup, voice_toggle & kit_copy'
+            },
+            {
+                step: 'Stage 3 • Capture',
+                title: 'Contextual Email Welcome Series',
+                detail: `Pairs the local stewardship tip with a high-relevance opt-in ("${lensInfo.emailLeadMagnet}"), automatically tagging CRM records by ZIP (${location.zip}), state (${location.state}), and persona.`,
+                kpi: 'Tool-to-email conversion rate & 30-day welcome open rate'
+            },
+            {
+                step: 'Stage 4 • Conversion',
+                title: 'Advocacy & Membership ROI',
+                detail: `Routes tagged ${location.state} subscribers into the highest-fit conversion path: ${lensInfo.conversionPath}. Bridges organic web traffic to both digital fundraising and offline mail-in membership.`,
+                kpi: 'Advocacy action rate, donor conversion & affiliate growth'
+            }
+        ]
+    };
+}
 
 export function buildEditorialKit(species, location, lens = 'neighbors') {
     const season = getCurrentSeason();
@@ -121,12 +200,15 @@ export function buildEditorialKit(species, location, lens = 'neighbors') {
 
     const suggestedAltText = `Close-up wildlife photograph of a ${species.commonName} (${species.scientificName}), a ${meta.badge.toLowerCase()} recently observed near ${placeLabel}.`;
 
+    const strategy = buildStrategistBlueprint(species, location, lens);
+
     return {
         badge: meta.badge,
         seasonLabel: season.label,
         microStory,
         socialCaption,
         stewardshipTip,
-        suggestedAltText
+        suggestedAltText,
+        strategy
     };
 }

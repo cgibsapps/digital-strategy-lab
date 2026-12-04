@@ -1,9 +1,10 @@
 import { fetchLocalWildlife } from './services/wildlifeApi.js';
-import { buildEditorialKit, LENS_META } from './data/editorialTemplates.js';
+import { buildEditorialKit, buildMacroFunnelData, LENS_META } from './data/editorialTemplates.js';
 import { renderStoryCard, formatSpeciesExportText, attachImageFallbacks } from './components/storyCard.js';
+import { renderStrategistBar } from './components/strategistOverlay.js';
 import { copyToClipboard, escapeHtml } from './utils/helpers.js';
 
-// Enable clean iframe embedding via ?embed=true
+// Support clean iframe embedding (?embed=true) and optional deep-link (?strategist=true)
 const params = new URLSearchParams(window.location.search);
 if (params.get('embed') === 'true') {
     document.body.classList.add('embed-mode');
@@ -13,6 +14,7 @@ const state = {
     zip: '20001',
     lens: 'neighbors',
     taxon: 'all',
+    strategistMode: params.get('strategist') === 'true',
     currentResult: null,
     currentKits: []
 };
@@ -27,6 +29,8 @@ const locationTitle = document.getElementById('locationTitle');
 const statusMeta = document.getElementById('statusMeta');
 const cardsContainer = document.getElementById('cardsContainer');
 const copyAllBtn = document.getElementById('copyAllBtn');
+const strategistToggleBtn = document.getElementById('strategistToggleBtn');
+const strategistBar = document.getElementById('strategistBar');
 
 function updatePressedStates() {
     presetButtons.querySelectorAll('[data-zip]').forEach(btn => {
@@ -38,6 +42,24 @@ function updatePressedStates() {
     taxonControl.querySelectorAll('[data-taxon]').forEach(btn => {
         btn.setAttribute('aria-pressed', btn.dataset.taxon === state.taxon ? 'true' : 'false');
     });
+}
+
+function syncStrategistModeUI() {
+    document.body.classList.toggle('strategist-mode', state.strategistMode);
+    strategistToggleBtn.setAttribute('aria-pressed', state.strategistMode ? 'true' : 'false');
+
+    const labelEl = strategistToggleBtn.querySelector('.toggle-label');
+    if (labelEl) {
+        labelEl.textContent = state.strategistMode ? 'Strategist Mode: ON' : 'Strategist Mode: OFF';
+    }
+
+    if (state.strategistMode && state.currentResult) {
+        const funnelData = buildMacroFunnelData(state.currentResult.location, state.lens, state.taxon);
+        renderStrategistBar(strategistBar, funnelData);
+        strategistBar.hidden = false;
+    } else {
+        strategistBar.hidden = true;
+    }
 }
 
 function renderKits() {
@@ -68,6 +90,7 @@ function renderKits() {
 
     attachImageFallbacks(cardsContainer);
     copyAllBtn.disabled = state.currentKits.length === 0;
+    syncStrategistModeUI();
 }
 
 async function loadLocation(zip) {
@@ -77,6 +100,7 @@ async function loadLocation(zip) {
 
     searchBtn.disabled = true;
     copyAllBtn.disabled = true;
+    strategistBar.hidden = true;
     locationTitle.textContent = `Searching sightings near ${state.zip}…`;
     statusMeta.innerHTML = '';
     cardsContainer.innerHTML = `<div class="loading-state">Pulling recent research-grade wildlife observations and building editorial kits&hellip;</div>`;
@@ -125,7 +149,7 @@ lensControl.addEventListener('click', e => {
     if (!btn) return;
     state.lens = btn.dataset.lens;
     updatePressedStates();
-    // Instant client-side voice swap—no extra API round-trip needed
+    // Instant client-side voice & funnel strategy swap
     renderKits();
 });
 
@@ -137,6 +161,11 @@ taxonControl.addEventListener('click', e => {
     loadLocation(state.zip);
 });
 
+strategistToggleBtn.addEventListener('click', () => {
+    state.strategistMode = !state.strategistMode;
+    syncStrategistModeUI();
+});
+
 cardsContainer.addEventListener('click', async e => {
     const btn = e.target.closest('[data-copy-index]');
     if (!btn || !state.currentResult) return;
@@ -144,7 +173,12 @@ cardsContainer.addEventListener('click', async e => {
     const entry = state.currentKits[idx];
     if (!entry) return;
 
-    const text = formatSpeciesExportText(entry.species, entry.kit, state.currentResult.location);
+    const text = formatSpeciesExportText(
+        entry.species,
+        entry.kit,
+        state.currentResult.location,
+        state.strategistMode
+    );
     const ok = await copyToClipboard(text);
     const original = btn.textContent;
     btn.textContent = ok ? 'Copied Kit ✓' : 'Copy Unavailable';
@@ -156,15 +190,31 @@ copyAllBtn.addEventListener('click', async () => {
     const { location } = state.currentResult;
     const lensLabel = LENS_META[state.lens]?.label || 'Everyday Neighbors';
 
-    const fullReport = [
+    const headerLines = [
         `LOCAL WILD EDITORIAL CONTENT KIT`,
         `Location: ${location.city}, ${location.state} (${location.zip})`,
         `Audience Voice: ${lensLabel}`,
+        `Strategist Funnel Notes: ${state.strategistMode ? 'Included' : 'Off'}`,
         `========================================`,
-        '',
+        ''
+    ];
+
+    if (state.strategistMode) {
+        const funnel = buildMacroFunnelData(location, state.lens, state.taxon);
+        headerLines.push(
+            `FULL-FUNNEL ARCHITECTURE (${funnel.contextSummary}):`,
+            ...funnel.stages.map(s => `- ${s.step} (${s.title}): ${s.detail} [KPI: ${s.kpi}]`),
+            '',
+            `========================================`,
+            ''
+        );
+    }
+
+    const fullReport = [
+        ...headerLines,
         ...state.currentKits.map((entry, i) => [
             `--- STORY #${i + 1} ---`,
-            formatSpeciesExportText(entry.species, entry.kit, location),
+            formatSpeciesExportText(entry.species, entry.kit, location, state.strategistMode),
             ''
         ].join('\n'))
     ].join('\n');
@@ -175,5 +225,6 @@ copyAllBtn.addEventListener('click', async () => {
     setTimeout(() => { copyAllBtn.textContent = original; }, 2000);
 });
 
-// Initial load on Washington, DC preset
+// Sync initial toggle appearance & load default location
+syncStrategistModeUI();
 loadLocation(state.zip);

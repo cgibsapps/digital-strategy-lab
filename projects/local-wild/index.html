@@ -36,6 +36,39 @@
             </div>
         </section>
 
+        <!-- Plain-English Guide & Sample Walkthrough -->
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        Citizen-science platforms hold millions of real-time local wildlife sightings, but raw species tables rarely make someone stop scrolling or care about the habitat outside their door. Turning scientific logs into warm, local storytelling usually takes hours of manual research and rewriting per region.
+                    </p>
+                    <p>
+                        This tool bridges that gap—pairing open biodiversity data with repeatable editorial templates, built-in WCAG alt-text hygiene, and a behind-the-scenes funnel view so lean teams can localize content across dozens of communities at once.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Explore live local sightings:</strong> The page opens on <strong>Washington, DC (20001)</strong> using recent research-grade iNaturalist observations. Click <strong>Bozeman, MT</strong> or <strong>Outer Banks, NC</strong>—or enter any 5-digit U.S. ZIP code—to generate a fresh 3-species kit.
+                        </li>
+                        <li>
+                            <strong>Shift voice &amp; species focus:</strong> Toggle <strong>Audience Voice</strong> between <em>Everyday Neighbors</em>, <em>Backyard Habitat</em>, and <em>Outdoor Stewards</em> to watch the copy adapt instantaneously, or filter by <strong>Birds</strong>, <strong>Mammals</strong>, <strong>Pollinators &amp; Insects</strong>, or <strong>Flora</strong>.
+                        </li>
+                        <li>
+                            <strong>Look behind the curtain:</strong> Click <strong>Strategist Mode: OFF</strong> in the toolbar to flip it <strong>ON</strong>, revealing the 4-stage supporter funnel banner along with per-species SEO/AEO targets, GA4 events, and CRM routing tags.
+                        </li>
+                        <li>
+                            <strong>Export the deliverable:</strong> Click <strong>Copy Species Kit</strong> on any card—or <strong>Copy Full 3-Species Kit</strong> at the top—to grab publication-ready copy, starter WCAG alt-text, and (when enabled) the full strategy blueprint.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
         <!-- Control Bar -->
         <section class="controls-panel" aria-label="Location and editorial controls">
             <div class="controls-top">
@@ -98,9 +131,22 @@
                 <div class="status-meta" id="statusMeta"></div>
             </div>
             <div class="toolbar-actions">
+                <button
+                    type="button"
+                    id="strategistToggleBtn"
+                    class="btn strategist-toggle"
+                    aria-pressed="false"
+                    aria-controls="strategistBar"
+                >
+                    <span class="toggle-dot" aria-hidden="true"></span>
+                    <span class="toggle-label">Strategist Mode: OFF</span>
+                </button>
                 <button type="button" id="copyAllBtn" class="btn secondary" disabled>Copy Full 3-Species Kit</button>
             </div>
         </section>
+
+        <!-- Strategist Mode Full-Funnel Bar (Hidden by default) -->
+        <section id="strategistBar" class="strategist-bar" aria-label="Strategist Mode full-funnel breakdown" hidden></section>
 
         <!-- Cards Container -->
         <section id="cardsContainer" class="cards-grid" aria-label="Generated editorial content kits">
