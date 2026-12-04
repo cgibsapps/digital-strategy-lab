@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF-to-Story Interactive Briefing Toggle | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/pdf-to-story/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script type="module" src="/projects/pdf-to-story/js/main.js"></script>
+</head>
+<body>
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">100% Client-Side &bull; Chart.js + Modular ES</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <h1>The &ldquo;PDF-to-Story&rdquo; Interactive Briefing Toggle</h1>
+            <p class="tool-subtitle">
+                A side-by-side transformation of a static civic research report into an accessible, audience-first web briefing using Washington, DC urban tree canopy and summer heat equity data.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Think tanks, conservation nonprofits, and policy groups invest months into vital research—only to trap it inside 20-page static PDFs that fail mobile readers, screen readers, and search engines.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Switch between the cramped traditional PDF view, a split-screen comparison, and an interactive digital briefing featuring chapter cards, filterable Chart.js data, WCAG table parity, and tailored CTAs.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>This models how I partner with researchers, editors, and front-end developers to turn dense white papers into scannable digital narratives that actually move residents, journalists, and lawmakers to act.</p>
+            </div>
+        </section>
+
+        <!-- Plain-English Guide & Sample Walkthrough -->
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        Most people will never download a 20-page policy PDF on their phone—and even fewer will hunt down Appendix B to find out how a trend affects their neighborhood. When critical data stays locked inside print layouts, great research loses its public impact before anyone reads page two.
+                    </p>
+                    <p>
+                        This tool puts the exact same Washington, DC urban canopy dataset into two formats side by side so stakeholders can feel the difference between publishing a file and designing a digital story.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Compare formats side by side:</strong> The workspace opens in <strong>Side-by-Side Compare</strong> mode. Scroll or flip pages in the left-hand PDF viewer to see how key ward numbers get buried in dense prose and footnotes.
+                        </li>
+                        <li>
+                            <strong>Step through the narrative chapters:</strong> On the right, click through the four <strong>Story Chapters</strong> (from <em>The 40% Goal</em> to <em>Heat &amp; Health Cost</em>) and watch the Chart.js visual highlight the exact wards and metrics each insight references.
+                        </li>
+                        <li>
+                            <strong>Test accessibility &amp; filters:</strong> Switch chart metrics (Canopy %, Heat Differential, Impervious Surface), filter to <strong>Priority Heat Wards</strong>, and click <strong>Show Accessible Data Table</strong> to see WCAG-compliant data parity.
+                        </li>
+                        <li>
+                            <strong>Tailor the action &amp; export:</strong> Toggle the bottom CTA between <strong>DC Resident</strong>, <strong>Local Policymaker</strong>, and <strong>Community Partner</strong>, then hit <strong>Copy Briefing Summary</strong> to grab a ready-to-share plain-language memo.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- Top Mode Toggle Deck -->
+        <section class="panel mode-deck" aria-label="Experience view switcher">
+            <div class="mode-deck-top">
+                <div>
+                    <span id="modeLabel" class="control-label">Choose Presentation Format</span>
+                    <div class="mode-tabs" role="group" aria-labelledby="modeLabel">
+                        <button type="button" class="mode-btn" data-mode="pdf" aria-pressed="false">
+                            Traditional 20-Page PDF
+                        </button>
+                        <button type="button" class="mode-btn" data-mode="split" aria-pressed="true">
+                            Side-by-Side Compare
+                        </button>
+                        <button type="button" class="mode-btn" data-mode="story" aria-pressed="false">
+                            Audience-First Briefing
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mode-actions">
+                    <button type="button" id="copyBriefingBtn" class="btn-ghost">Copy Briefing Summary</button>
+                </div>
+            </div>
+
+            <div class="comparison-strip" aria-label="Format usability comparison">
+                <div class="comp-pill comp-old">
+                    <span class="comp-tag">Static PDF Baseline</span>
+                    <span>Grade 16.4 prose &bull; Fixed 2-column print &bull; Buried Ward tables &bull; No direct CTA</span>
+                </div>
+                <div class="comp-pill comp-new">
+                    <span class="comp-tag">Interactive Briefing</span>
+                    <span>Grade 8.2 plain language &bull; Mobile-first &amp; WCAG AA &bull; Interactive Chart.js &bull; Role-based CTA</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Workspace -->
+        <div id="briefingWorkspace" class="briefing-workspace mode-split">
+            <!-- Left / Traditional PDF View -->
+            <section id="pdfColumn" class="panel pdf-shell" aria-labelledby="pdfHeading">
+                <div class="panel-title-row">
+                    <div>
+                        <h2 id="pdfHeading" class="panel-title">Traditional 20-Page Research PDF</h2>
+                        <p class="panel-subtext">Simulated static white paper layout (common print-first workflow)</p>
+                    </div>
+                    <span class="format-badge badge-old">Print-First &bull; Static</span>
+                </div>
+                <div id="pdfViewerRoot"></div>
+            </section>
+
+            <!-- Right / Interactive Digital Briefing View -->
+            <section id="storyColumn" class="panel story-shell" aria-labelledby="storyHeading">
+                <div class="panel-title-row">
+                    <div>
+                        <h2 id="storyHeading" class="panel-title">Audience-First Interactive Briefing</h2>
+                        <p class="panel-subtext">Scrollytelling chapters, filterable civic data, and plain-language action paths</p>
+                    </div>
+                    <span class="format-badge badge-new">Web-Native &bull; WCAG AA</span>
+                </div>
+                <div id="storyBriefingRoot"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab &bull; Civic briefing model inspired by Open Data DC &amp; Urban Forestry benchmarks</p>
+        </div>
+    </footer>
+</body>
+</html>
