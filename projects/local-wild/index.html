@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Wild: Citizen-Science Story Starter | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/projects/local-wild/styles.css">
+</head>
+<body>
+    <header class="tool-header">
+        <div class="container header-inner">
+            <div class="header-nav">
+                <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+                <a href="/projects/local-wild/" target="_blank" rel="noopener" class="fullscreen-link">Open Full Screen &#8599;</a>
+            </div>
+            <p class="eyebrow">Civic Biodiversity &amp; Content Automation Prototype</p>
+            <h1>&ldquo;Local Wild&rdquo; Citizen-Science Story Starter</h1>
+            <p class="lead">Turn live local wildlife observations from open biodiversity data into plain-language stories, seasonal social copy, and neighborhood stewardship tips.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Director Framing Triad -->
+        <section class="framing-triad" aria-label="Project overview">
+            <div class="triad-card">
+                <h2>The Problem</h2>
+                <p>Citizen-science platforms hold millions of real-time local wildlife sightings, but raw taxonomic tables rarely connect with everyday readers or inspire conservation action.</p>
+            </div>
+            <div class="triad-card">
+                <h2>How It Works</h2>
+                <p>Enter any 5-digit U.S. ZIP code (or click a regional preset) to pull recent research-grade sightings from iNaturalist and auto-assemble a 3-species editorial kit tailored by audience lens.</p>
+            </div>
+            <div class="triad-card">
+                <h2>Leadership Takeaway</h2>
+                <p>Shows how lean digital teams can pair open ecological APIs with clear editorial templates and built-in alt-text hygiene to localize storytelling across dozens of regions at scale.</p>
+            </div>
+        </section>
+
+        <!-- Control Bar -->
+        <section class="controls-panel" aria-label="Location and editorial controls">
+            <div class="controls-top">
+                <form id="zipForm" class="zip-form" novalidate>
+                    <label for="zipInput" class="control-label">Enter any U.S. ZIP Code</label>
+                    <div class="zip-input-row">
+                        <input
+                            type="text"
+                            id="zipInput"
+                            name="zip"
+                            inputmode="numeric"
+                            pattern="[0-9]{5}"
+                            maxlength="5"
+                            placeholder="e.g. 20001"
+                            aria-describedby="zipHint"
+                            required
+                        >
+                        <button type="submit" id="searchBtn" class="btn primary">Generate Story Kit</button>
+                    </div>
+                    <span id="zipHint" class="field-hint">Pulls recent research-grade sightings within 25 km via the public iNaturalist API.</span>
+                </form>
+
+                <div class="presets-group">
+                    <span class="control-label">Or Try a Regional Preset</span>
+                    <div class="preset-buttons" id="presetButtons" role="group" aria-label="Featured regional presets">
+                        <button type="button" class="chip-btn" data-zip="20001" aria-pressed="true">Washington, DC</button>
+                        <button type="button" class="chip-btn" data-zip="59715" aria-pressed="false">Bozeman, MT</button>
+                        <button type="button" class="chip-btn" data-zip="27954" aria-pressed="false">Outer Banks, NC</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls-bottom">
+                <div class="filter-group">
+                    <span class="control-label">Audience Voice</span>
+                    <div class="segmented-control" id="lensControl" role="group" aria-label="Audience voice lens">
+                        <button type="button" class="seg-btn" data-lens="neighbors" aria-pressed="true">Everyday Neighbors</button>
+                        <button type="button" class="seg-btn" data-lens="gardeners" aria-pressed="false">Backyard Habitat</button>
+                        <button type="button" class="seg-btn" data-lens="stewards" aria-pressed="false">Outdoor Stewards</button>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <span class="control-label">Species Focus</span>
+                    <div class="segmented-control" id="taxonControl" role="group" aria-label="Species group filter">
+                        <button type="button" class="seg-btn" data-taxon="all" aria-pressed="true">Wildlife Mix</button>
+                        <button type="button" class="seg-btn" data-taxon="Aves" aria-pressed="false">Birds</button>
+                        <button type="button" class="seg-btn" data-taxon="Mammalia" aria-pressed="false">Mammals</button>
+                        <button type="button" class="seg-btn" data-taxon="Insecta" aria-pressed="false">Pollinators &amp; Insects</button>
+                        <button type="button" class="seg-btn" data-taxon="Plantae" aria-pressed="false">Flora</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Status & Export Bar -->
+        <section class="results-toolbar" aria-live="polite">
+            <div class="location-summary" id="locationSummary">
+                <h2 id="locationTitle">Loading Washington, DC&hellip;</h2>
+                <div class="status-meta" id="statusMeta"></div>
+            </div>
+            <div class="toolbar-actions">
+                <button type="button" id="copyAllBtn" class="btn secondary" disabled>Copy Full 3-Species Kit</button>
+            </div>
+        </section>
+
+        <!-- Cards Container -->
+        <section id="cardsContainer" class="cards-grid" aria-label="Generated editorial content kits">
+            <div class="loading-state">Fetching recent local wildlife sightings&hellip;</div>
+        </section>
+
+        <!-- Plain-English Walkthrough -->
+        <section class="walkthrough-box" aria-label="How this tool works under the hood">
+            <h2>Under the Hood: Editorial &amp; Technical Architecture</h2>
+            <ul>
+                <li><strong>Zero-Key Open Data Pipeline:</strong> Translates any U.S. ZIP code via Zippopotam.us into coordinates, then fetches recent research-grade observations from the public iNaturalist <code>species_counts</code> endpoint—automatically widening the radius if local winter sightings are sparse.</li>
+                <li><strong>Taxonomic Variety Logic:</strong> When set to <em>Wildlife Mix</em>, the selector avoids repetitive lists by prioritizing distinct ecological groups (e.g., one bird, one mammal, one insect or reptile) before filling remaining slots by observation volume.</li>
+                <li><strong>Resilient Caching &amp; Accessibility:</strong> Featured presets include an instant offline fallback cache so hiring managers never see a broken demo, and every card generates a starter WCAG alt-text draft plus CamelCase hashtags for screen readers.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="tool-footer">
+        <div class="container">
+            <p>Wildlife observation data &amp; community photography courtesy of <a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist</a> citizen scientists. Built with vanilla HTML, CSS, and ES modules for the Digital Strategy Lab.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="/projects/local-wild/js/main.js"></script>
+</body>
+</html>
