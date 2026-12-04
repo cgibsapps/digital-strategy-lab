@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indie Signal &amp; Scout | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/indie-signal/styles.css">
+    <script type="module" src="/projects/indie-signal/js/main.js"></script>
+</head>
+<body>
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <div class="nav-right">
+                <span class="nav-badge">MusicBrainz &bull; ListenBrainz &bull; iTunes Open APIs</span>
+                <a href="/projects/indie-signal/" target="_blank" rel="noopener" class="fullscreen-link">Open Full Screen &#8599;</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <h1>Indie Signal &amp; Scout</h1>
+            <p class="tool-subtitle">
+                A dual-lens music discovery and market-intelligence prototype pairing multi-seed recommendations with 4-tier major-label backing detection, logarithmic nicheness scoring, and top-track previews.
+            </p>
+        </header>
+
+        <!-- Framing Triad -->
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Streaming algorithms obscure corporate label backing behind opaque playlists—making it hard for listeners to support independent artists and for A&amp;R scouts to spot under-marketed organic momentum.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Input up to 10 seed artists or verified songs, run overlap-weighted discovery via ListenBrainz and MusicBrainz, audit recent releases across 135+ major imprints and distributors, and switch between Listener and A&amp;R Scout lenses.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Demonstrates multi-persona product architecture, transparent scoring methodologies, and rate-limited serverless orchestration built entirely on $0 open-data APIs.</p>
+            </div>
+        </section>
+
+        <!-- Plain-English Guide & Sample Walkthrough -->
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        Music recommendation feeds rarely tell you whether an emerging artist is truly independent or backed by one of the Big Three label groups (Universal, Sony, or Warner). Listeners wanting to support independent musicians and A&amp;R teams scouting organic traction both need clear, verifiable market signals.
+                    </p>
+                    <p>
+                        This tool stitches together live open data from MusicBrainz, ListenBrainz, and iTunes through a Cloudflare Pages edge proxy—delivering overlap-weighted discovery, auditable label receipts, and a calibrated 0–100 Nicheness Score with zero paid API keys.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Load a taste profile or add seeds:</strong> Click one of the 3 sample profiles (<em>Indie Folk &amp; Roots</em>, <em>Left-Field Electronic</em>, or <em>Alt-R&amp;B &amp; Neo-Soul</em>), or toggle <strong>Artist | Song</strong> to search and verify up to 10 seeds.
+                        </li>
+                        <li>
+                            <strong>Run overlap-weighted discovery:</strong> Click <strong>Discover Artists</strong> to match 3–5 artists ranked by how many of your seeds point to them, complete with playable 30-second previews.
+                        </li>
+                        <li>
+                            <strong>Verify backing receipts &amp; filter:</strong> Expand <strong>Inspect Label Receipt</strong> on any card to see the 3–5 most recent official releases audited, or click <strong>Indie &amp; Unsigned Only</strong> above the results.
+                        </li>
+                        <li>
+                            <strong>Flip the strategic lens &amp; export:</strong> Switch between <strong>Indie Listener Lens</strong> and <strong>A&amp;R / Growth Scout Lens</strong>, then export a copyable discovery list or structured scouting brief in one click.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seed Controls Component -->
+        <section id="seedControls" class="panel control-deck" aria-label="Seed artist and song input"></section>
+
+        <!-- Live Pipeline Status -->
+        <div id="statusBanner" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+        <!-- Results Workspace -->
+        <section id="resultsSection" class="results-section hidden" aria-live="polite">
+            <div id="resultsToolbar" class="panel results-toolbar"></div>
+            <div id="recommendationsGrid" class="recommendations-grid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab &bull; Open Data via MusicBrainz, ListenBrainz &amp; iTunes</p>
+        </div>
+    </footer>
+</body>
+</html>
