@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AEO/GEO &amp; Plain-Language Content Grader | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="../../index.html" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">100% Client-Side &bull; Zero API Keys</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <h1>AEO/GEO &amp; Plain-Language Content Grader</h1>
+            <p class="tool-subtitle">
+                Instant editorial pre-flight check grading drafts for AI Answer Engine readiness, plain-language clarity, and WCAG copy hygiene.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Organic discovery is shifting toward AI-generated answers, yet mission-driven teams still publish dense, jargon-heavy copy that fails both human readers and search crawlers.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Paste any draft (plain text or Markdown) or load one of the three realistic samples below to run instant heuristic checks across structure, readability, and accessibility.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>This mirrors the pre-publication QA rubric I integrate into CMS workflows and editorial style guides so cross-functional teams ship accessible, discoverable copy consistently.</p>
+            </div>
+        </section>
+
+        <div class="workspace">
+            <!-- Left Panel: Input -->
+            <section class="panel" aria-labelledby="editorHeading">
+                <div class="panel-title-row">
+                    <h2 id="editorHeading" class="panel-title">1. Draft Input</h2>
+                    <button type="button" id="clearBtn" class="btn-ghost">Clear</button>
+                </div>
+
+                <div class="sample-bar" role="group" aria-label="Load sample content">
+                    <span class="sample-label">Load sample:</span>
+                    <button type="button" class="chip-btn" data-sample="policy" aria-pressed="false">Policy Brief (Dense)</button>
+                    <button type="button" class="chip-btn" data-sample="fundraising" aria-pressed="false">Fundraising Appeal</button>
+                    <button type="button" class="chip-btn" data-sample="guide" aria-pressed="false">Public Guide (Strong)</button>
+                </div>
+
+                <label for="contentInput" class="editor-label">
+                    Content to audit <span class="editor-hint">(supports plain text or Markdown headings, bullets, and links)</span>
+                </label>
+                <textarea
+                    id="contentInput"
+                    spellcheck="true"
+                    placeholder="Paste a web page draft, blog intro, policy summary, or fundraising email here..."
+                ></textarea>
+
+                <div class="stats-bar" aria-live="polite">
+                    <span>Words: <strong id="statWords">0</strong></span>
+                    <span>Sentences: <strong id="statSentences">0</strong></span>
+                    <span>Paragraphs: <strong id="statParagraphs">0</strong></span>
+                    <span>Est. Read: <strong id="statReadTime">0 min</strong></span>
+                </div>
+
+                <div class="editor-actions">
+                    <button type="button" id="analyzeBtn" class="btn-primary">Run Editorial Audit</button>
+                    <button type="button" id="copyReportBtn" class="btn-ghost">Copy QA Summary</button>
+                </div>
+            </section>
+
+            <!-- Right Panel: Scorecard -->
+            <section class="panel" aria-labelledby="scorecardHeading" aria-live="polite">
+                <div class="panel-title-row">
+                    <h2 id="scorecardHeading" class="panel-title">2. Readiness Scorecard</h2>
+                </div>
+
+                <div id="resultsContainer">
+                    <div class="empty-state">
+                        Select a sample draft or paste your own copy to generate a live AEO/GEO, readability, and accessibility audit.
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,275 @@
+/* ==========================================================================
+   AEO/GEO Content Grader — Tool-Specific Styles
+   Inherits tokens and shared layout from ../../styles.css
+   ========================================================================== */
+
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+@media (max-width: 860px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+}
+
+.sample-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+}
+
+.sample-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    align-self: center;
+    margin-right: 0.2rem;
+}
+
+.editor-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: var(--text-primary);
+}
+
+.editor-hint {
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+#contentInput {
+    width: 100%;
+    min-height: 320px;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--text-primary);
+    background-color: var(--card-bg);
+    resize: vertical;
+}
+
+.stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    background: var(--bg-color);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.stats-bar strong {
+    color: var(--text-primary);
+}
+
+.editor-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Scorecard */
+.overall-card {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.15rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-color);
+    margin-bottom: 1.25rem;
+}
+
+.score-circle {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-weight: 800;
+    border: 4px solid var(--border);
+    background: var(--card-bg);
+}
+
+.score-circle .score-num {
+    font-size: 1.65rem;
+    line-height: 1;
+}
+
+.score-circle .score-max {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.score-circle.status-pass { border-color: var(--pass-bar); color: var(--pass-text); }
+.score-circle.status-warn { border-color: var(--warn-bar); color: var(--warn-text); }
+.score-circle.status-fail { border-color: var(--fail-bar); color: var(--fail-text); }
+
+.verdict-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+    margin-bottom: 0.35rem;
+}
+
+.badge-pass { background: var(--pass-bg); color: var(--pass-text); }
+.badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+.badge-fail { background: var(--fail-bg); color: var(--fail-text); }
+
+.overall-summary {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.pillar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-bottom: 1.4rem;
+}
+
+.pillar-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+    background: var(--card-bg);
+}
+
+.pillar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.4rem;
+}
+
+.pillar-name {
+    font-weight: 700;
+    font-size: 0.92rem;
+}
+
+.pillar-score {
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.bar-track {
+    width: 100%;
+    height: 8px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 0.55rem;
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+}
+
+.bar-pass { background-color: var(--pass-bar); }
+.bar-warn { background-color: var(--warn-bar); }
+.bar-fail { background-color: var(--fail-bar); }
+
+.pillar-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.85rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.checklist-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.65rem;
+}
+
+.checklist-header h3 {
+    font-size: 0.98rem;
+    margin: 0;
+}
+
+.checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.check-item {
+    padding: 0.7rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+}
+
+.check-item.sev-fail {
+    border-left: 4px solid var(--fail-bar);
+    background: #fff5f5;
+}
+
+.check-item.sev-warn {
+    border-left: 4px solid var(--warn-bar);
+    background: #fffbeb;
+}
+
+.check-item.sev-pass {
+    border-left: 4px solid var(--pass-bar);
+    background: #f0fdf4;
+}
+
+.check-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-right: 0.4rem;
+}
+
+.sev-fail .check-tag { color: var(--fail-text); }
+.sev-warn .check-tag { color: var(--warn-text); }
+.sev-pass .check-tag { color: var(--pass-text); }
+
+.check-detail {
+    display: block;
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+    font-size: 0.82rem;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
