@@ -70,7 +70,7 @@ a:focus-visible {
    ========================================================================== */
 
 .container {
-    max-width: 900px;
+    max-width: 1120px;
     margin: 0 auto;
     padding: 0 1.5rem;
 }
@@ -357,6 +357,7 @@ footer {
 .embed-mode .lab-nav,
 .embed-mode .tool-header,
 .embed-mode .framing-grid,
+.embed-mode .guide-panel,
 .embed-mode footer {
     display: none;
 }
@@ -423,4 +424,107 @@ footer {
 
 .walkthrough-steps li strong {
     color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Homepage Executive Hero & Grouped Track Sections
+   ========================================================================== */
+
+.hero-eyebrow {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #93c5fd;
+    margin-bottom: 0.75rem;
+}
+
+.hero .subtitle {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+}
+
+.hero-link {
+    display: inline-block;
+    padding: 0.52rem 1.05rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 6px;
+    color: #e2e8f0;
+    background: #1e293b;
+    border: 1px solid #334155;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.hero-link:hover {
+    background: #334155;
+    color: #ffffff;
+}
+
+.hero-link.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+}
+
+.hero-link.primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+}
+
+.track-section {
+    margin-bottom: 3.25rem;
+}
+
+.track-header {
+    margin-bottom: 1.35rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.track-eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 0.25rem;
+}
+
+.track-header h2 {
+    font-size: 1.45rem;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.track-desc {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+}
+
+.card-tag {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    padding: 0.18rem 0.6rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+}
+
+.projects-grid.single-feature {
+    grid-template-columns: minmax(0, 740px);
 }

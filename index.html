@@ -3,114 +3,211 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digital Strategy Lab | Christian Gibson</title>
+    <title>Christian Gibson | Digital Strategy Lab</title>
+    <meta name="description" content="Interactive digital content operations, AEO/GEO readiness, civic storytelling, and open-data prototypes built by Christian Gibson, Digital Content Director in Washington, DC.">
+    <link rel="canonical" href="https://cgibsonlab.com/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230f172a'/><text x='50' y='67' font-family='system-ui,sans-serif' font-size='52' font-weight='700' fill='%23ffffff' text-anchor='middle'>CG</text></svg>">
+
+    <!-- Open Graph / Social Link Previews -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://cgibsonlab.com/">
+    <meta property="og:title" content="Christian Gibson | Digital Strategy Lab">
+    <meta property="og:description" content="Seven interactive web prototypes exploring content operations, AI search readiness (AEO/GEO), conservation storytelling, and open-data product strategy.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Christian Gibson | Digital Strategy Lab">
+    <meta name="twitter:description" content="Interactive content strategy, governance, and open-data prototypes by Christian Gibson (Washington, DC).">
+
+    <!-- Person Schema for Search Name Disambiguation -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Christian Gibson",
+        "jobTitle": "Digital Content Director & Content Operations Leader",
+        "url": "https://cgibsonlab.com/",
+        "email": "mailto:christian.d.gibs@gmail.com",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Washington",
+            "addressRegion": "DC",
+            "addressCountry": "US"
+        },
+        "sameAs": [
+            "https://www.linkedin.com/in/christiangibson1/",
+            "https://github.com/cgibsapps"
+        ],
+        "knowsAbout": [
+            "Digital Content Strategy",
+            "Content Operations",
+            "SEO, AEO, and GEO",
+            "WCAG Web Accessibility",
+            "WordPress and Drupal Governance",
+            "Front-End Web Development"
+        ]
+    }
+    </script>
+
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <header class="hero">
         <div class="container">
+            <p class="hero-eyebrow">Christian Gibson &bull; Digital Content Director &amp; Operations Leader &bull; Washington, DC</p>
             <h1>Digital Strategy Lab</h1>
-            <p class="subtitle">Interactive civic tools, content systems, and digital experiments by Christian Gibson.</p>
+            <p class="subtitle">
+                Interactive tools and open-data prototypes turning editorial governance, AI search readiness, and mission-driven storytelling into working systems.
+            </p>
+            <div class="hero-actions" aria-label="Profile and contact links">
+                <a href="https://www.linkedin.com/in/christiangibson1/" class="hero-link primary" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+                <a href="https://github.com/cgibsapps/digital-strategy-lab" class="hero-link" target="_blank" rel="noopener">GitHub Repo &#8599;</a>
+                <a href="mailto:christian.d.gibs@gmail.com" class="hero-link">Email Me</a>
+            </div>
         </div>
     </header>
 
     <main class="container">
         <section class="intro">
             <h2>About the Lab</h2>
-            <p>Welcome to my interactive sandbox. These lightweight, client-side tools explore practical solutions for digital content operations, AI search readiness (AEO/GEO), and civic engagement.</p>
+            <p>
+                With 15 years spanning digital operations, content strategy, and hands-on web development, I build practical systems that help mission-driven teams move faster without sacrificing quality or accessibility. Every prototype below runs live on zero-cost static or edge infrastructure—no logins required.
+            </p>
         </section>
 
-        <section class="projects-grid">
-            <!-- Project Card 1 -->
-            <article class="project-card">
-                <h3>AEO/GEO Content Grader</h3>
-                <p><strong>The Problem:</strong> Traditional SEO is shifting rapidly toward AI-driven search engines that require structured, scannable entities.</p>
-                <p><strong>The Solution:</strong> An instant text analyzer grading readability, AI readiness, and accessibility hygiene.</p>
-                <div class="card-actions">
-                    <a href="projects/aeo-grader/index.html" class="btn primary">Launch Tool ↗</a>
-                    <a href="https://github.com/cgibsapps/digital-strategy-lab" target="_blank" class="btn secondary">View Code</a>
-                </div>
-            </article>
+        <!-- Track 1: Editorial Strategy & Content Operations -->
+        <section class="track-section" aria-labelledby="trackOpsHeading">
+            <div class="track-header">
+                <span class="track-eyebrow">Track 01</span>
+                <h2 id="trackOpsHeading">Editorial Strategy &amp; Content Operations</h2>
+                <p class="track-desc">Tools modeling pre-publication QA, multi-audience brand governance, and sustainable team capacity math.</p>
+            </div>
 
-            <!-- Project Card 2 -->
-            <article class="project-card">
-                <h3>&ldquo;Local Wild&rdquo; Citizen-Science Story Starter</h3>
-                <p><strong>The Problem:</strong> Open biodiversity platforms hold millions of local wildlife sightings, but raw taxonomic tables rarely engage everyday readers or spark conservation action.</p>
-                <p><strong>How It Works:</strong> Enter any U.S. ZIP code (or pick a regional preset) to pull recent iNaturalist sightings into a 3-species editorial kit with plain-language stories, social captions, stewardship tips, and WCAG alt-text drafts.</p>
-                <p><strong>Leadership Takeaway:</strong> Demonstrates how lean digital teams can turn open ecological data into scalable, locally resonant storytelling across dozens of communities.</p>
-                <div class="card-actions">
-                    <a href="/projects/local-wild/" class="btn primary">Launch Tool</a>
-                    <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/local-wild" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                </div>
-            </article>
+            <div class="projects-grid">
+                <article class="project-card">
+                    <div>
+                        <span class="card-tag">SEO/AEO &bull; Accessibility</span>
+                        <h3>AEO/GEO &amp; Plain-Language Content Grader</h3>
+                        <p><strong>The Problem:</strong> Organic discovery is shifting toward AI answer engines, yet mission-driven teams still publish dense, jargon-heavy copy that fails both readers and crawlers.</p>
+                        <p><strong>How It Works:</strong> Paste any draft—or test three built-in samples—for instant client-side scoring across AI search structure, Flesch-Kincaid readability, and WCAG copy hygiene, with a copyable QA summary.</p>
+                        <p><strong>Leadership Takeaway:</strong> Codifies editorial standards into a fast pre-flight rubric that helps writers ship accessible, discoverable copy consistently.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/aeo-grader/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/aeo-grader" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                    </div>
+                </article>
 
-            <!-- Project Card 3 -->
-            <article class="project-card">
-                <h3>"Big Tent" Audience &amp; Funnel Calibrator</h3>
-                <p><strong>The Problem:</strong> Mission-driven organizations serve wildly different audiences—yet generic messaging alienates key segments.</p>
-                <p><strong>How It Works:</strong> Toggle between civic themes, four distinct audience personas, and distribution channels (Web, Email, Social) to inspect live copy, tone, and funnel shifts.</p>
-                <p><strong>Leadership Takeaway:</strong> Turns multi-audience brand governance into a repeatable creative brief matrix.</p>
-                <div class="card-actions">
-                    <a href="projects/big-tent-calibrator/index.html" class="btn primary">Launch Tool</a>
-                    <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/big-tent-calibrator" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                </div>
-            </article>
+                <article class="project-card">
+                    <div>
+                        <span class="card-tag">Brand Governance &bull; Funnel Strategy</span>
+                        <h3>&ldquo;Big Tent&rdquo; Audience &amp; Funnel Calibrator</h3>
+                        <p><strong>The Problem:</strong> Mission-driven organizations speak to wildly different audiences—yet generic messaging alienates key segments or fractures brand voice across channels.</p>
+                        <p><strong>How It Works:</strong> Filter across 10 civic themes and 40 tailored personas, then toggle Web, Email, and Social executions to inspect framing, emotional hooks, funnel alignment, and copyable creative briefs.</p>
+                        <p><strong>Leadership Takeaway:</strong> Turns abstract audience strategy into a repeatable governance matrix aligning editorial, social, and fundraising teams.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/big-tent-calibrator/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/big-tent-calibrator" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                    </div>
+                </article>
 
-            <!-- Project Card 4 -->
-             <article class="project-card">
-                <h3>Content Ops Capacity &amp; Triage Simulator</h3>
-                <p><strong>The Problem:</strong> Cross-division teams treat every request as urgent, overloading staff and bypassing Legal/QA checks.</p>
-                <p><strong>How It Works:</strong> Adjust internal and freelancer bandwidth, toggle Legal/WCAG review buffers, and route multi-division requests to generate a live prioritization brief.</p>
-                <p><strong>Leadership Takeaway:</strong> Turns intake governance, capacity math, and burnout prevention into transparent executive trade-offs.</p>
-                <div class="card-actions">
-                    <a href="/projects/ops-triage/" class="btn primary">Launch Tool</a>
-                    <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/ops-triage" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                </div>
-            </article>
+                <article class="project-card">
+                    <div>
+                        <span class="card-tag">Capacity Planning &bull; Workflow Math</span>
+                        <h3>Content Ops Capacity &amp; Triage Simulator</h3>
+                        <p><strong>The Problem:</strong> Cross-division teams treat every request as urgent, pushing staff past capacity and tempting leadership to skip Legal or WCAG review buffers.</p>
+                        <p><strong>How It Works:</strong> Adjust internal and freelance hours, toggle Legal/QA buffers, and route multi-division intake requests (In-House, Freelance, Defer) to generate a live executive prioritization brief.</p>
+                        <p><strong>Leadership Takeaway:</strong> Replaces gut-feel workload debates with transparent capacity math that protects both creative teams and publishing quality.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/ops-triage/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/ops-triage" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                    </div>
+                </article>
+            </div>
+        </section>
 
-            <!-- Project Card 5 -->
-            <article class="project-card">
-                <h3>&ldquo;PDF-to-Story&rdquo; Interactive Briefing Toggle</h3>
-                <p><strong>The Problem:</strong> Mission-driven research gets trapped inside 20-page static PDFs that fail mobile readers, screen readers, and search engines.</p>
-                <p><strong>How It Works:</strong> Toggle between a simulated 20-page print report, a split-screen comparison, and an interactive DC tree-canopy briefing with Chart.js visuals, WCAG table parity, and tailored CTAs.</p>
-                <p><strong>Leadership Takeaway:</strong> Bridges research teams, editorial strategy, and front-end UX to turn white papers into public action.</p>
-                <div class="card-actions">
-                    <a href="/projects/pdf-to-story/" class="btn primary">Launch Tool</a>
-                    <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/pdf-to-story" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                </div>
-            </article>
+        <!-- Track 2: Civic & Conservation Storytelling -->
+        <section class="track-section" aria-labelledby="trackCivicHeading">
+            <div class="track-header">
+                <span class="track-eyebrow">Track 02</span>
+                <h2 id="trackCivicHeading">Civic &amp; Conservation Storytelling</h2>
+                <p class="track-desc">Public-data narratives and ZIP-personalized tools bridging ecological research, accessible UX, and supporter conversion.</p>
+            </div>
 
-            <!-- Project Card 6 -->
-            <article class="project-card">
-                <h3>Native vs. Invasive Field Guide &amp; Swap Planner</h3>
-                <p><strong>The Problem:</strong> Everyday gardeners want to support local wildlife, but invasive ornamentals closely mimic native plants and generic lists ignore whether someone has a balcony, yard, or park.</p>
-                <p><strong>How It Works:</strong> Enter any 5-digit U.S. ZIP code to compare regional invasive lookalikes side-by-side, build a custom 3-plant native swap checklist by growing space, and flip on <em>Strategist Mode</em> to inspect the full supporter funnel.</p>
-                <p><strong>Leadership Takeaway:</strong> Connects hands-on conservation education with ZIP-personalized full-funnel digital strategy across SEO/AEO, email welcome series, and membership conversion.</p>
-                <div class="card-actions">
-                    <a href="/projects/native-field-guide/" class="btn primary">Launch Tool</a>
-                    <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/native-field-guide" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                </div>
-            </article>
+            <div class="projects-grid">
+                <article class="project-card">
+                    <div>
+                        <span class="card-tag">Data Storytelling &bull; Chart.js &bull; WCAG</span>
+                        <h3>&ldquo;PDF-to-Story&rdquo; Interactive Briefing Toggle</h3>
+                        <p><strong>The Problem:</strong> High-impact research gets trapped inside 20-page static PDFs that fail mobile readers, screen readers, and search discovery.</p>
+                        <p><strong>How It Works:</strong> Toggle between a simulated 20-page print report, a split-screen comparison, and an interactive Washington, DC tree-canopy briefing with Chart.js visuals, WCAG table parity, and role-based CTAs.</p>
+                        <p><strong>Leadership Takeaway:</strong> Bridges researchers, editors, and front-end UX to transform dense white papers into accessible public action.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/pdf-to-story/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/pdf-to-story" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                    </div>
+                </article>
 
-            <!-- Project Card 7 -->
-            <article class="project-card">
-                <h3>Indie Signal &amp; Scout</h3>
-                <p><strong>The Problem:</strong> Streaming algorithms obscure corporate label backing behind opaque playlists, making it hard for listeners to support independent artists and for scouts to spot under-marketed organic momentum.</p>
-                <p><strong>How It Works:</strong> Input up to 10 seed artists or verified songs to run overlap-weighted discovery via ListenBrainz and MusicBrainz, audit label ownership across 120+ imprints, play 30-second previews, and toggle between <em>Indie Listener</em> and <em>A&amp;R Scout</em> lenses.</p>
-                <p><strong>Leadership Takeaway:</strong> Demonstrates multi-persona product architecture, transparent logarithmic scoring methodologies, and serverless edge orchestration built on $0 open-data infrastructure.</p>
-                <div class="card-actions">
-                    <a href="/projects/indie-signal/" class="btn primary">Launch Tool</a>
-                    <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/indie-signal" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                </div>
-            </article>
+                <article class="project-card">
+                    <div>
+                        <span class="card-tag">Live iNaturalist API &bull; Strategist Mode</span>
+                        <h3>&ldquo;Local Wild&rdquo; Citizen-Science Story Starter</h3>
+                        <p><strong>The Problem:</strong> Open biodiversity platforms hold millions of local wildlife sightings, but raw taxonomic tables rarely engage everyday readers or spark conservation action.</p>
+                        <p><strong>How It Works:</strong> Enter any U.S. ZIP code to pull recent iNaturalist sightings into a 3-species editorial kit with plain-language stories, social captions, WCAG alt-text drafts, and a <em>Strategist Mode</em> funnel overlay.</p>
+                        <p><strong>Leadership Takeaway:</strong> Shows how lean digital teams can localize ecological storytelling across dozens of communities while mapping every asset to supporter growth.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/local-wild/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/local-wild" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                    </div>
+                </article>
 
+                <article class="project-card">
+                    <div>
+                        <span class="card-tag">ZIP Ecoregion Routing &bull; Full-Funnel UX</span>
+                        <h3>Native vs. Invasive Field Guide &amp; Swap Planner</h3>
+                        <p><strong>The Problem:</strong> Everyday gardeners want to support local wildlife, but invasive ornamentals mimic native species and generic lists ignore whether someone has a balcony, yard, or park.</p>
+                        <p><strong>How It Works:</strong> Enter any U.S. ZIP code to compare regional invasive lookalikes side-by-side, build a custom 3-plant habitat swap plan by space type, and toggle <em>Strategist Mode</em> to inspect the SEO-to-membership funnel.</p>
+                        <p><strong>Leadership Takeaway:</strong> Connects hands-on habitat education with ZIP-personalized full-funnel digital strategy across organic search, email, and membership.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/native-field-guide/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/native-field-guide" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                    </div>
+                </article>
+            </div>
+        </section>
 
+        <!-- Track 3: Open-Data Product R&D -->
+        <section class="track-section" aria-labelledby="trackRdHeading">
+            <div class="track-header">
+                <span class="track-eyebrow">Track 03</span>
+                <h2 id="trackRdHeading">Open-Data Product R&amp;D</h2>
+                <p class="track-desc">Full-stack serverless prototypes exploring transparent scoring algorithms and multi-persona market intelligence.</p>
+            </div>
+
+            <div class="projects-grid single-feature">
+                <article class="project-card">
+                    <div>
+                        <span class="card-tag">Cloudflare Edge Functions &bull; Multi-API</span>
+                        <h3>Indie Signal &amp; Scout</h3>
+                        <p><strong>The Problem:</strong> Streaming algorithms obscure corporate label backing behind opaque playlists, making it hard for listeners to support independent artists and for scouts to spot organic momentum.</p>
+                        <p><strong>How It Works:</strong> Input up to 10 seed artists or verified songs, set a Minimum Nicheness Score floor, run overlap-weighted discovery via ListenBrainz, MusicBrainz, and Deezer, inspect verifiable label receipts across 135+ imprints, and toggle between <em>Indie Listener</em> and <em>A&amp;R Scout</em> lenses.</p>
+                        <p><strong>Leadership Takeaway:</strong> Demonstrates multi-persona product architecture, transparent logarithmic scoring, and rate-limited serverless orchestration built on $0 open-data APIs.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/indie-signal/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/indie-signal" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                    </div>
+                </article>
+            </div>
         </section>
     </main>
 
     <footer>
         <div class="container">
-            <p>&copy; 2026 Christian Gibson. Built with HTML5, CSS3, and deployed on Cloudflare.</p>
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab &bull; Built with Vanilla HTML, CSS, Modular ES &amp; Cloudflare Pages</p>
         </div>
     </footer>
 </body>
