@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content Ops Capacity &amp; Triage Simulator | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/ops-triage/styles.css">
+    <script type="module" src="/projects/ops-triage/js/main.js"></script>
+</head>
+<body>
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">100% Client-Side &bull; Modular ES Components</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <h1>Content Ops Capacity &amp; Triage Simulator</h1>
+            <p class="tool-subtitle">
+                Interactive operational governance sandbox demonstrating intake prioritization, team vs. freelancer capacity math, Legal/QA review buffers, and burnout prevention across multi-division institutions.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>When Advancement, Admissions, Academic Affairs, Legal, and Executive Comms all treat their requests as urgent, unstructured intake leads to missed deadlines, skipped QA checks, and team burnout.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Pick an institutional crunch scenario, adjust internal team and freelancer hours, toggle Legal and WCAG/Editorial QA buffers, and route each request (In-House, Freelance, or Defer) to balance the sprint.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>This models how I turn chaotic stakeholder requests into transparent capacity trade-offs—protecting rapid-response agility and review quality while giving leadership a clear prioritization brief.</p>
+            </div>
+        </section>
+
+        <!-- Top Control Deck: Scenario, Capacity Sliders & Governance Buffers -->
+        <section id="resourceControls" class="panel control-deck" aria-label="Sprint capacity and governance controls"></section>
+
+        <!-- Two-Column Workspace -->
+        <div class="workspace" aria-live="polite">
+            <!-- Left Column: Incoming Cross-Division Intake Queue -->
+            <section class="panel" aria-labelledby="queueHeading">
+                <div class="panel-title-row">
+                    <div>
+                        <h2 id="queueHeading" class="panel-title">Cross-Division Intake Queue</h2>
+                        <p class="panel-subtext" id="queueSummaryText">Assign each request to In-House, Freelancer, or Defer to Next Sprint.</p>
+                    </div>
+                </div>
+
+                <div id="intakeQueue" class="intake-list"></div>
+            </section>
+
+            <!-- Right Column: Live Capacity, Risk & Executive Trade-Off Brief -->
+            <section class="panel" aria-labelledby="dashboardHeading">
+                <div class="panel-title-row">
+                    <h2 id="dashboardHeading" class="panel-title">Sprint Health &amp; Governance Readout</h2>
+                    <button type="button" id="copyBriefBtn" class="btn-ghost">Copy Triage Brief</button>
+                </div>
+
+                <div id="warRoomDashboard"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>
