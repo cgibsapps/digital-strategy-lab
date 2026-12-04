@@ -3,7 +3,7 @@ import { escapeHtml } from '../utils/helpers.js';
 export function renderResultsToolbar(container, { lens, backingFilter, visibleCount, totalCount, searchMeta }) {
     const lensCopy = lens === 'scout'
         ? 'A&R / Growth Scout Lens: Surfacing unsigned and indie-backed artists with strong organic listener momentum.'
-        : 'Indie Listener Lens: Showing transparent label backing alongside Bandcamp direct-support and streaming links.';
+        : 'Indie Listener Lens: Showing transparent label backing alongside playable previews and direct Spotify & YouTube links.';
 
     const exportLabel = lens === 'scout' ? 'Copy Scouting Brief' : 'Copy Discovery List';
 

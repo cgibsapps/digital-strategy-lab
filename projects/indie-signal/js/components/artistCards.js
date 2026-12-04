@@ -47,10 +47,8 @@ export function renderArtistCards(container, { artists, lens, totalSeeds }) {
                     <span class="track-name" title="${escapeHtml(t.title)}">${escapeHtml(t.title)}</span>
                     <div class="track-actions">
                         ${t.previewUrl ? `<button type="button" class="audio-preview-btn" data-preview-url="${escapeHtml(t.previewUrl)}" aria-label="Play 30-second preview of ${escapeHtml(t.title)}" title="Play 30s preview">&#9658;</button>` : ''}
-                        <a href="${escapeHtml(t.bandcampUrl)}" target="_blank" rel="noopener" class="listen-link bandcamp">Bandcamp</a>
                         <a href="${escapeHtml(t.spotifyUrl)}" target="_blank" rel="noopener" class="listen-link">Spotify</a>
                         <a href="${escapeHtml(t.youtubeUrl)}" target="_blank" rel="noopener" class="listen-link">YT</a>
-                        <a href="${escapeHtml(t.appleUrl)}" target="_blank" rel="noopener" class="listen-link">Apple</a>
                     </div>
                 </li>
             `).join('')
