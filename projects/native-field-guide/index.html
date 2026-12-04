@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Native vs. Invasive Field Guide &amp; Swap Planner | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/native-field-guide/styles.css">
+    <script type="module" src="/projects/native-field-guide/js/main.js"></script>
+</head>
+<body>
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <div class="nav-right">
+                <span class="nav-badge">ZIP-Powered &bull; 6 U.S. Ecoregions &bull; Modular ES</span>
+                <a href="/projects/native-field-guide/" target="_blank" rel="noopener" class="fullscreen-link">Open Full Screen &#8599;</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Residential Habitat Stewardship &amp; Full-Funnel Prototype</p>
+            <h1>Native vs. Invasive Field Guide &amp; Swap Planner</h1>
+            <p class="tool-subtitle">
+                Enter any U.S. ZIP code to spot common invasive lookalikes in your ecoregion, then build a custom 3-plant native replacement plan for a balcony, yard, or community park.
+            </p>
+        </header>
+
+        <!-- Director Framing Triad -->
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Everyday nature lovers want to plant for wildlife, but invasive ornamentals look nearly identical to native species—and generic plant lists ignore whether someone has a sunny yard or a shaded apartment balcony.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Enter any 5-digit U.S. ZIP code to load regional invasive lookalikes with side-by-side ID cues, pick 3 space-matched native swaps, and toggle <strong>Strategist Mode</strong> to inspect the full supporter funnel.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Demonstrates how to turn hands-on conservation education into a scalable, ZIP-personalized digital product that bridges organic search discovery, email welcome series, and membership conversion.</p>
+            </div>
+        </section>
+
+        <!-- Plain-English Guide & Sample Walkthrough -->
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        Pulling invasive vines out of a coastal preserve makes one truth obvious: people rarely plant invasives on purpose—they buy them at garden centers because they look just like native favorites. Without a simple, local side-by-side guide, well-meaning gardeners accidentally crowd out the pollinators and birds they hoped to help.
+                    </p>
+                    <p>
+                        This field guide pairs nationwide ZIP-code ecoregion matching with a practical 3-plant swap planner—and adds a behind-the-scenes <strong>Strategist Mode</strong> showing how interactive stewardship tools turn casual web visitors into long-term supporters.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Start local or jump regions:</strong> The guide opens on <strong>Washington, DC (20001)</strong>. Click <strong>Outer Banks, NC</strong>, <strong>Bozeman, MT</strong>, or <strong>Seattle, WA</strong>—or type any 5-digit U.S. ZIP code—to load that ecoregion&rsquo;s invasive lookalikes and native flora.
+                        </li>
+                        <li>
+                            <strong>Spot the lookalike:</strong> Step through the side-by-side <strong>Invasive vs. Native</strong> cards using the Next/Previous buttons (or swipe on mobile) to compare leaf cues, berries, and ecological impact.
+                        </li>
+                        <li>
+                            <strong>Pick 3 native swaps for your space:</strong> Choose <strong>Balcony / Container</strong>, <strong>Home Yard</strong>, or <strong>Community Park</strong> and select 3 plants to fill your live <strong>Local Habitat Plan</strong> tray.
+                        </li>
+                        <li>
+                            <strong>Flip on Strategist Mode &amp; export:</strong> Toggle <strong>Strategist Mode: OFF &rarr; ON</strong> in the toolbar to reveal the 4-stage supporter funnel, GA4 events, and CRM tags—then click <strong>Copy My 3-Plant Plan</strong> to export your checklist.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location & Strategist Control Deck -->
+        <section class="panel control-deck" aria-label="Location and mode controls">
+            <div class="controls-top">
+                <form id="zipForm" class="zip-form" novalidate>
+                    <label for="zipInput" class="control-label">Enter Any U.S. ZIP Code</label>
+                    <div class="zip-input-row">
+                        <input
+                            type="text"
+                            id="zipInput"
+                            name="zip"
+                            inputmode="numeric"
+                            pattern="[0-9]{5}"
+                            maxlength="5"
+                            placeholder="e.g. 20001"
+                            aria-describedby="zipHint"
+                            required
+                        >
+                        <button type="submit" id="lookupBtn" class="btn-primary">Load Local Guide</button>
+                    </div>
+                    <span id="zipHint" class="field-hint">Maps any U.S. ZIP code to its ecoregion and enriches plant cards with Creative Commons photos via iNaturalist.</span>
+                </form>
+
+                <div class="presets-group">
+                    <span class="control-label">Or Jump to a Featured Ecoregion</span>
+                    <div class="preset-buttons" id="presetButtons" role="group" aria-label="Featured regional presets">
+                        <button type="button" class="chip-btn" data-zip="20001" aria-pressed="true">Washington, DC</button>
+                        <button type="button" class="chip-btn" data-zip="27954" aria-pressed="false">Outer Banks, NC</button>
+                        <button type="button" class="chip-btn" data-zip="59715" aria-pressed="false">Bozeman, MT</button>
+                        <button type="button" class="chip-btn" data-zip="98101" aria-pressed="false">Seattle, WA</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="status-toolbar" aria-live="polite">
+                <div class="location-status">
+                    <h2 id="regionHeading">Loading Washington, DC&hellip;</h2>
+                    <div id="regionMeta" class="region-meta"></div>
+                </div>
+                <div class="toolbar-actions">
+                    <button
+                        type="button"
+                        id="strategistToggleBtn"
+                        class="btn-strategist"
+                        aria-pressed="false"
+                        aria-controls="strategistBar"
+                    >
+                        <span class="toggle-dot" aria-hidden="true"></span>
+                        <span class="toggle-label">Strategist Mode: OFF</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Error Banner (Hidden unless invalid ZIP) -->
+        <div id="errorBanner" class="error-banner" role="alert" hidden></div>
+
+        <!-- Strategist Mode Full-Funnel Banner (Hidden by default) -->
+        <section id="strategistBar" class="strategist-bar" aria-label="Strategist Mode full-funnel breakdown" hidden></section>
+
+        <!-- Step 1: Invasive Lookalike Comparison Deck -->
+        <section class="panel section-block" aria-labelledby="lookalikeHeading">
+            <div class="section-header-row">
+                <div>
+                    <span class="step-pill">Step 1 &bull; Spot the Difference</span>
+                    <h2 id="lookalikeHeading" class="section-title">Regional Invasive Lookalikes</h2>
+                    <p class="section-subtext">Compare common invasive plants against the native species they mimic before pulling or planting.</p>
+                </div>
+                <span class="strat-tag">Stage 1 &bull; SEO / AEO Discovery</span>
+            </div>
+
+            <div id="lookalikeDeckRoot"></div>
+        </section>
+
+        <!-- Step 2: Pick 3 Native Replacements by Space -->
+        <section class="panel section-block" aria-labelledby="swapHeading">
+            <div class="section-header-row">
+                <div>
+                    <span class="step-pill">Step 2 &bull; Build Your Habitat</span>
+                    <h2 id="swapHeading" class="section-title">Pick 3 Native Replacements for Your Space</h2>
+                    <p class="section-subtext">Filter regionally native plants by where you actually grow, then choose 3 to assemble your local planting checklist.</p>
+                </div>
+                <span class="strat-tag">Stages 2–4 &bull; Engagement &rarr; Conversion</span>
+            </div>
+
+            <div id="swapBuilderRoot"></div>
+        </section>
+    </main>
+
+    <footer class="tool-footer">
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab &bull; Regional botany curated for educational demos; plant photos enriched via <a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist</a> Creative Commons taxa.</p>
+        </div>
+    </footer>
+</body>
+</html>
