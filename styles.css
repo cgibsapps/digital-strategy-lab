@@ -364,3 +364,63 @@ footer {
 .embed-mode .tool-container {
     padding: 1rem;
 }
+
+/* ==========================================================================
+   Shared Tool Onboarding Panel ("Why This Exists" + "30-Second Walkthrough")
+   ========================================================================== */
+
+.guide-panel {
+    margin-bottom: 1.5rem;
+}
+
+.guide-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+@media (max-width: 860px) {
+    .guide-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.guide-why p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+    margin: 0.65rem 0 0;
+}
+
+.guide-walkthrough {
+    background: var(--bg-color);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 1rem 1.15rem;
+}
+
+.guide-subhead {
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    margin: 0 0 0.6rem;
+}
+
+.walkthrough-steps {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--text-primary);
+}
+
+.walkthrough-steps li strong {
+    color: var(--text-primary);
+}
