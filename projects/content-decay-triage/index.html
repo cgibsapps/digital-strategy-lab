@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content Decay &amp; Refresh Triage Tool | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/content-decay-triage/styles.css">
+    <script type="module" src="/projects/content-decay-triage/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>Content Decay &amp; Refresh Triage Tool</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/content-decay-triage/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">Modular ES Components &bull; CSV Paste &bull; Zero API Keys</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 05 &bull; Day-to-Day Agency &amp; SEO Ops Utilities</p>
+            <h1>Content Decay &amp; Refresh Triage Tool</h1>
+            <p class="tool-subtitle">
+                Turn messy blog audit exports into a prioritized sprint plan: automatically bucket aging B2B pages into Quick-Win Refreshes, Conversion/AI Rewrites, Merge &amp; 301 Redirects, or Leave Alone.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>B2B SaaS blogs pile up hundreds of older articles quietly losing Page 1 spots and AI citations while clients keep asking for net-new posts&mdash;and sorting audit exports manually eats hours in spreadsheets.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Inspect a built-in 10-URL B2B SaaS audit (or paste your own CSV export from GA4/Search Console) to automatically classify every page into four clear editorial buckets ranked by fastest pipeline impact.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Demonstrates how I spot fast-return historical optimizations (lifting #7 pages into the top 3) to hit quarterly North Star goals faster than writing from scratch.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        One of the fastest ways to boost a client&rsquo;s leads isn&rsquo;t publishing another brand-new blog post&mdash;it&rsquo;s rescuing an existing high-intent page that slipped from position #3 to position #9 over the last six months.
+                    </p>
+                    <p>
+                        This triage tool removes spreadsheet guesswork. Paste your URL metrics (Google rank, 6-month traffic trend, demos, and age), and it immediately tells your writers what to refresh first, what to rewrite for conversions, and what dead weight to consolidate with a 301 redirect.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Review the 4 triage buckets:</strong> The tool opens on a 10-URL B2B SaaS audit showing exact counts for <strong>Quick-Win Refresh</strong>, <strong>Rewrite for Conversions / AI</strong>, <strong>Merge &amp; 301 Redirect</strong>, and <strong>Leave Alone</strong>.
+                        </li>
+                        <li>
+                            <strong>Filter by sprint priority:</strong> Click <strong>Quick-Win Refresh</strong> in the bucket filter bar to isolate striking-distance pages (Ranks #4&ndash;#15) losing traffic that can rebound in 2&ndash;4 weeks.
+                        </li>
+                        <li>
+                            <strong>Inspect the rationale:</strong> Read the plain-English <em>Recommended Action</em> column for each URL to see why it landed in that bucket (for example, strong clicks with zero demos vs. outdated thin posts).
+                        </li>
+                        <li>
+                            <strong>Test custom data &amp; export:</strong> Click <strong>Paste Custom CSV</strong> to run your own audit rows, or hit <strong>Copy Refresh Sprint Plan</strong> to paste a prioritized roadmap straight into Asana or a client deck.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (Content Decay, Striking Distance, 301 Consolidation)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>Content Decay</strong>
+                    When an older page gradually loses Google rankings and organic clicks because competitors published fresher, more complete answers.
+                </div>
+                <div class="glossary-item">
+                    <strong>Striking Distance (Ranks #4&ndash;#15)</strong>
+                    Pages sitting just outside the top 3 results&mdash;usually the highest-ROI refresh targets because Google already trusts the URL.
+                </div>
+                <div class="glossary-item">
+                    <strong>Merge &amp; 301 Redirect</strong>
+                    Combining thin or overlapping old posts into one stronger guide and permanently redirecting the old URLs so you keep their link authority.
+                </div>
+            </div>
+        </details>
+
+        <section id="triageSummaryRoot" class="panel summary-panel" aria-labelledby="triageSumHeading" aria-live="polite"></section>
+        <section id="triageTableRoot" class="panel" aria-labelledby="triageTableHeading" aria-live="polite"></section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>

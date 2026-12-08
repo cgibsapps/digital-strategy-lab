@@ -35,6 +35,17 @@ An interactive sandbox of client-side and serverless prototypes built by **Chris
 | **Enterprise Account Health & Expansion Radar** | [Launch](/projects/account-health-radar/) · [Live](https://cgibsonlab.com/projects/account-health-radar/) | 6-account agency pod simulator tracking MRR retention (96% goal), CSAT, NSM pacing, Escalation Briefs & Expansion Playbooks |
 | **B2B "Vanity Metrics to QBR Narrative" Translator** | [Launch](/projects/qbr-translator/) · [Live](https://cgibsonlab.com/projects/qbr-translator/) | Side-by-side raw GA4/SEMrush dump vs. Executive QBR narrative with Chart.js visuals & Bi-Weekly Slack Update generator |
 
+### Track 5: Day-to-Day Agency & SEO Ops Utilities
+| Tool | Live Demo | Focus & Tech |
+| :--- | :--- | :--- |
+| **Bi-Weekly Call Prep, Recap & Asana Formatter** | [Launch](/projects/call-recap-formatter/) · [Live](https://cgibsonlab.com/projects/call-recap-formatter/) | Turns rough call notes into Slack recaps, client emails, and Asana CSV task cards |
+| **15-Minute SME Interview & Review Nudge Kit** | [Launch](/projects/sme-interview-kit/) · [Live](https://cgibsonlab.com/projects/sme-interview-kit/) | Role-tailored 5-question SME guides + Day 3 / Day 7 / Day 10+ stalled-draft nudge scripts |
+| **Zero-Drop Account Handoff Builder** | [Launch](/projects/account-handoff-builder/) · [Live](https://cgibsonlab.com/projects/account-handoff-builder/) | Readiness gate, 1-Page Internal Handoff Brief & warm Client Intro Email generator |
+| **Diplomatic Scope & Trade-Off Script Generator** | [Launch](/projects/scope-tradeoff-scripts/) · [Live](https://cgibsonlab.com/projects/scope-tradeoff-scripts/) | Three consultant-grade Slack replies (Sprint Swap, Next-Month Queue, Soft Upsell) |
+| **"Low-Volume Gold" Keyword Justifier** | [Launch](/projects/low-volume-keyword-justifier/) · [Live](https://cgibsonlab.com/projects/low-volume-keyword-justifier/) | Live BOFU vs. TOFU revenue calculator proving why niche buyer keywords beat vanity volume |
+| **Content Decay & Refresh Triage Tool** | [Launch](/projects/content-decay-triage/) · [Live](https://cgibsonlab.com/projects/content-decay-triage/) | Built-in & custom CSV URL triager bucketing pages into Refresh, Rewrite, 301 Merge, or Keep |
+| **Pre-Publish SEO & Redirect Preflight** | [Launch](/projects/seo-redirect-preflight/) · [Live](https://cgibsonlab.com/projects/seo-redirect-preflight/) | Live Desktop/Mobile SERP preview, 10-point QA gate, and automated 301 chain/loop validator |
+
 ---
 
 ## Architecture Standards

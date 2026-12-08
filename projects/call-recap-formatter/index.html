@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bi-Weekly Call Prep, Recap &amp; Asana Formatter | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/call-recap-formatter/styles.css">
+    <script type="module" src="/projects/call-recap-formatter/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>Bi-Weekly Call Prep, Recap &amp; Asana Formatter</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/call-recap-formatter/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">Modular ES Components &bull; Zero API Keys</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 05 &bull; Day-to-Day Agency &amp; SEO Ops Utilities</p>
+            <h1>Bi-Weekly Call Prep, Recap &amp; Asana Formatter</h1>
+            <p class="tool-subtitle">
+                Turn messy call notes into three clean, ready-to-send outputs in one click: a friendly shared-channel Slack recap, an executive client email, and copy-paste Asana task cards with owners and due dates.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Account strategists managing 6&ndash;10 clients lose hours every week manually rewriting the same rough call notes into Slack updates, follow-up emails, and Asana tasks&mdash;and action items slip when owners aren&rsquo;t spelled out.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Load one of three realistic agency meeting presets (or type your own messy notes), assign owners and due dates to action items, and instantly generate Slack, Email, and Asana outputs with one-click copy.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Standardizes post-call accountability across a pod so clients always know what shipped, what is blocked, and who owns the next step&mdash;without draining hours in admin formatting.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        When you run back-to-back client calls all day, the real bottleneck isn&rsquo;t the meeting&mdash;it&rsquo;s the 30 minutes of cleanup afterward. If you skip the recap, clients forget what they promised to review. If you skip updating Asana, writers and designers don&rsquo;t know priorities changed.
+                    </p>
+                    <p>
+                        This simple formatter does the repetitive formatting for you. Write your notes once in plain English, and grab the exact version you need for Slack, Gmail, and Asana in seconds.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Load a real call scenario:</strong> The tool opens on <strong>Bi-Weekly NSM Check-In</strong> for <em>MetricStack Cloud</em>. Click <strong>Kickoff &amp; Goal Alignment</strong> or <strong>Mid-Sprint Blocker Call</strong> to see how tone and structure automatically adjust.
+                        </li>
+                        <li>
+                            <strong>Edit live or add a task:</strong> Change any line in <em>Wins &amp; Deliverables Shipped</em> or click <strong>+ Add Action Item</strong> to add a new task with an owner (Agency vs. Client) and due date.
+                        </li>
+                        <li>
+                            <strong>Switch output channels:</strong> Click between <strong>Slack Recap</strong>, <strong>Client Email</strong>, and <strong>Asana Tasks + CSV</strong> on the right to inspect all three formatted versions built from the same notes.
+                        </li>
+                        <li>
+                            <strong>Ship in one click:</strong> Hit <strong>Copy Active Output</strong> (or <strong>Copy All 3 Formats</strong>) to paste straight into your client channel and project tracker.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (Bi-Weekly Cadence, NSM Pacing, Asana Task Ownership)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>Bi-Weekly Client Call</strong>
+                    The recurring every-two-weeks sync where a strategist reviews goal progress, removes blockers, and aligns on upcoming deliverables.
+                </div>
+                <div class="glossary-item">
+                    <strong>NSM Pacing</strong>
+                    Whether the client is ahead of, on track for, or behind their #1 quarterly North Star Metric (like qualified demos or pipeline).
+                </div>
+                <div class="glossary-item">
+                    <strong>Asana Task Card</strong>
+                    A single actionable to-do item with one clear owner (never two!) and a firm due date so work does not stall between agency and client teams.
+                </div>
+            </div>
+        </details>
+
+        <div class="formatter-layout">
+            <section id="notesEditorRoot" class="panel" aria-labelledby="notesHeading"></section>
+            <section id="formattedOutputRoot" class="panel" aria-labelledby="outputHeading" aria-live="polite"></section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>
