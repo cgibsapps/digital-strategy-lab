@@ -27,6 +27,14 @@ An interactive sandbox of client-side and serverless prototypes built by **Chris
 | :--- | :--- | :--- |
 | **Indie Signal & Scout** | [Launch](/projects/indie-signal/) · [Live](https://cgibsonlab.com/projects/indie-signal/) | Cloudflare Pages Function (`/functions/api/music.js`) orchestrating MusicBrainz, ListenBrainz, Deezer & iTunes with 135+ label-imprint audits and logarithmic Nicheness scoring |
 
+### Track 4: B2B Growth & Performance Strategy
+| Tool | Live Demo | Focus & Tech |
+| :--- | :--- | :--- |
+| **B2B Content-to-Pipeline & LTV:CAC Modeler** | [Launch](/projects/ltv-cac-modeler/) · [Live](https://cgibsonlab.com/projects/ltv-cac-modeler/) | SaaS unit economics calculator (LTV:CAC, CAC payback, TOFU vs. BOFU mix) with Chart.js & WCAG table parity |
+| **Share of SERP & AI Answer Surface Auditor** | [Launch](/projects/share-of-serp/) · [Live](https://cgibsonlab.com/projects/share-of-serp/) | Multi-surface Page 1 visibility audit (AI Overviews, Comparison, Directories, Reddit), CSV/JSON paste & Creative Brief generator |
+| **Enterprise Account Health & Expansion Radar** | [Launch](/projects/account-health-radar/) · [Live](https://cgibsonlab.com/projects/account-health-radar/) | 6-account agency pod simulator tracking MRR retention (96% goal), CSAT, NSM pacing, Escalation Briefs & Expansion Playbooks |
+| **B2B "Vanity Metrics to QBR Narrative" Translator** | [Launch](/projects/qbr-translator/) · [Live](https://cgibsonlab.com/projects/qbr-translator/) | Side-by-side raw GA4/SEMrush dump vs. Executive QBR narrative with Chart.js visuals & Bi-Weekly Slack Update generator |
+
 ---
 
 ## Architecture Standards

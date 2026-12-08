@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Account Health &amp; Expansion Radar | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/account-health-radar/styles.css">
+    <script type="module" src="/projects/account-health-radar/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>Enterprise Account Health &amp; Expansion Radar</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/account-health-radar/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">Modular ES Components &bull; Live Pod Simulator &bull; Zero API Keys</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 04 &bull; B2B Growth &amp; Performance Strategy</p>
+            <h1>Enterprise Account Health &amp; Expansion Radar</h1>
+            <p class="tool-subtitle">
+                Interactive agency pod dashboard simulating 6 concurrent B2B SaaS accounts to catch early churn signals, protect 96% monthly retainer retention, and trigger expansion or referral playbooks at the right moment.
+            </p>
+        </header>
+
+        <!-- Director Framing Triad -->
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Agencies lose recurring retainer revenue when strategists focus only on weekly tasks and miss early warning signs&mdash;like a client champion leaving, slipping goal pacing, or slow Slack communication&mdash;or miss prime windows to pitch cross-sells.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Select any of the 6 simulated B2B client accounts and adjust live health variables (goal attainment, CSAT score, contact turnover, and service coverage) to watch pod retention math, escalation briefs, and expansion playbooks update instantly.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Shows how I operate as a commercial partner&mdash;balancing client relationships, proactive leadership escalations, and account growth across an enterprise portfolio.</p>
+            </div>
+        </section>
+
+        <!-- Plain-English Guide & Sample Walkthrough -->
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        In an agency, keeping clients happy and renewing their contracts is just as important as writing great content. Clients rarely cancel out of nowhere&mdash;usually, there are warning signs weeks in advance, like their main marketing contact quitting, replies going quiet in Slack, or results falling behind the quarterly goal.
+                    </p>
+                    <p>
+                        On the flip side, when a client is thrilled (giving a 5 out of 5 satisfaction score) or their champion moves to a new company, those are the exact moments to ask for a referral or add another service. This dashboard turns those instincts into a simple green/yellow/red radar with ready-to-send action plans.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Review the agency pod health:</strong> Look at the top KPI bar across all 6 simulated clients ($68,500 total monthly retainers). Notice how one at-risk account pulls projected retention below the <strong>96% target</strong>.
+                        </li>
+                        <li>
+                            <strong>Inspect an at-risk client:</strong> The tool opens on <strong>NexaCloud Security</strong> (flagged <strong>At Risk</strong> because its main contact just left and goal attainment dropped to 72%). Read the auto-generated <strong>Internal Escalation Brief</strong> written for your Associate Director.
+                        </li>
+                        <li>
+                            <strong>Simulate a turnaround or win:</strong> Drag the <em>NSM Goal Attainment</em> slider up to <strong>105%</strong>, set <em>CSAT Score</em> to <strong>5.0</strong>, and switch <em>Primary Contact Status</em> to <strong>New Job (Alumni Referral!)</strong>. Watch the status flip to <strong>Expansion Ready</strong> and rewrite the playbook into a referral and cross-sell pitch.
+                        </li>
+                        <li>
+                            <strong>Export the playbook:</strong> Click through the other accounts in the roster (like <strong>StrataOps</strong> or <strong>BrightLedger</strong>) and click <strong>Copy Action Brief</strong> to grab a ready-to-share internal escalation or account growth memo.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plain-English Jargon Glossary -->
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (MRR, NSM, CSAT, Churn Risk, Cross-Sell)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>MRR (Monthly Recurring Revenue)</strong>
+                    The monthly retainer fee a client pays the agency. Keeping clients from canceling is <em>MRR Retainment</em> (target: <strong>96%+</strong>).
+                </div>
+                <div class="glossary-item">
+                    <strong>NSM (North Star Metric)</strong>
+                    The single most important goal you and the client agreed to hit together (like qualified leads or organic pipeline). Target: <strong>100% attainment</strong>.
+                </div>
+                <div class="glossary-item">
+                    <strong>CSAT (Customer Satisfaction Score)</strong>
+                    A 1-to-5 rating clients give after surveys or quarterly reviews. Target: <strong>above 4.2</strong>; a <strong>5.0</strong> is a prime referral window.
+                </div>
+                <div class="glossary-item">
+                    <strong>Upsell / Cross-Sell</strong>
+                    Growing a happy account either by increasing budget in your current service (<em>upsell</em>) or adding a new team like Paid Media (<em>cross-sell</em>).
+                </div>
+            </div>
+        </details>
+
+        <!-- Pod Summary KPI Strip -->
+        <section id="podSummaryRoot" class="panel pod-summary-panel" aria-labelledby="podHeading" aria-live="polite"></section>
+
+        <!-- Roster + Live Account Inspector -->
+        <div class="radar-grid">
+            <section id="accountRosterRoot" class="panel" aria-labelledby="rosterHeading"></section>
+            <section id="accountInspectorRoot" class="panel" aria-labelledby="inspectorHeading" aria-live="polite"></section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>

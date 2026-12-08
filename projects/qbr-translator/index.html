@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2B &ldquo;Vanity Metrics to QBR Narrative&rdquo; Translator | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/qbr-translator/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+    <script type="module" src="/projects/qbr-translator/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>B2B Vanity Metrics to QBR Narrative Translator</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/qbr-translator/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">Modular ES Components &bull; Chart.js &bull; Zero API Keys</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 04 &bull; B2B Growth &amp; Performance Strategy</p>
+            <h1>B2B &ldquo;Vanity Metrics to QBR Narrative&rdquo; Translator</h1>
+            <p class="tool-subtitle">
+                Side-by-side reporting studio comparing cluttered GA4/SEMrush data dumps against executive Quarterly Business Review (QBR) narratives and proactive bi-weekly Slack updates.
+            </p>
+        </header>
+
+        <!-- Director Framing Triad -->
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Clients lose confidence when bi-weekly calls and quarterly reviews read like raw Google Analytics exports&mdash;especially when surface-level traffic dips obscure strong pipeline growth.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Toggle between a cluttered Raw Tool Export, a Side-by-Side Compare view, and a board-ready Executive QBR Narrative across three realistic B2B quarters, complete with Chart.js visuals and a one-click Slack update generator.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Proves I can translate messy analytics into calm, revenue-anchored executive stories that protect client trust even during challenging quarters.</p>
+            </div>
+        </section>
+
+        <!-- Plain-English Guide & Sample Walkthrough -->
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        Most clients do not have time to decode a 12-column spreadsheet of bounce rates, average keyword positions, and session graphs every two weeks. Worse, raw numbers without context can cause unnecessary panic&mdash;for example, if blog clicks drop because Google started answering basic questions with AI summaries, even while actual sales demos went up 34%.
+                    </p>
+                    <p>
+                        This before-and-after translator shows how a great Account Strategist turns raw analytics into three clear answers every executive wants: <em>What worked? What stalled (and why)? What are we changing next?</em>
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Compare the before &amp; after:</strong> The workspace opens in <strong>Side-by-Side Compare</strong> on <em>Traffic Dip, Pipeline Surge</em>. On the left, raw GA4 numbers look scary (<strong>&minus;14% sessions</strong>); on the right, the Executive QBR explains how buyer-intent pages pushed qualified pipeline up <strong>+34%</strong> to hit <strong>112% of the quarterly goal</strong>.
+                        </li>
+                        <li>
+                            <strong>Test a tough turnaround quarter:</strong> Switch the scenario to <strong>Behind Pace (Turnaround)</strong> to see how to communicate honestly when results miss target&mdash;pairing clear root-cause diagnosis with a concrete 60-day recovery plan.
+                        </li>
+                        <li>
+                            <strong>Flip into presentation mode:</strong> Click <strong>Executive QBR View</strong> at the top to hide the raw data dump and inspect the full-width chart (plus <strong>Show Accessible Data Table</strong> for screen-reader parity).
+                        </li>
+                        <li>
+                            <strong>Grab the client updates:</strong> Scroll to the bottom communication bar and click <strong>Copy Bi-Weekly Slack Update</strong> or <strong>Copy Executive QBR Summary</strong> to export publication-ready client messages.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plain-English Jargon Glossary -->
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (Vanity Metrics, QBR, NSM, SQL Pipeline, Bi-Weekly Cadence)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>Vanity Metrics</strong>
+                    Numbers that look impressive on paper (like total website visits or social impressions) but do not prove the business is winning paying customers.
+                </div>
+                <div class="glossary-item">
+                    <strong>QBR (Quarterly Business Review)</strong>
+                    The executive presentation given every three months to review revenue impact, explain what worked or stalled, and agree on next quarter&rsquo;s priorities.
+                </div>
+                <div class="glossary-item">
+                    <strong>SQL Pipeline</strong>
+                    The dollar value of leads that the client&rsquo;s sales team has officially verified as real buying opportunities.
+                </div>
+                <div class="glossary-item">
+                    <strong>Proactive Slack Cadence</strong>
+                    Sending short, plain-English progress notes and deliverables between scheduled bi-weekly calls so clients never wonder what your team is doing.
+                </div>
+            </div>
+        </details>
+
+        <!-- Top Scenario & View Mode Bar -->
+        <section id="qbrControlsRoot" class="panel controls-panel" aria-labelledby="qbrControlsHeading"></section>
+
+        <!-- Split / Toggle Workspace -->
+        <div id="qbrWorkspace" class="qbr-workspace mode-split">
+            <section id="rawExportRoot" class="panel raw-panel" aria-labelledby="rawHeading"></section>
+            <section id="executiveQbrRoot" class="panel qbr-panel" aria-labelledby="qbrHeading" aria-live="polite"></section>
+        </div>
+
+        <!-- Proactive Slack & QBR Export Generator -->
+        <section id="commsGeneratorRoot" class="panel comms-panel" aria-labelledby="commsHeading"></section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>
