@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative-to-Dev Handoff &amp; Responsive Spec Validator | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/creative-dev-handoff/styles.css">
+    <script type="module" src="/projects/creative-dev-handoff/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>Creative-to-Dev Handoff &amp; Responsive Spec Validator</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/creative-dev-handoff/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">Modular ES Components &bull; Creative + Dev Bridge</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 08 &bull; Agency Web Engineering, WordPress Ops &amp; Creative-Dev Systems</p>
+            <h1>Creative-to-Dev Handoff &amp; Responsive Spec Validator</h1>
+            <p class="tool-subtitle">
+                Protect design fidelity before a single line of WordPress code is written: inspect the 7 classic mockup-to-build friction points with live &ldquo;Breaks in Build vs. Dev-Ready&rdquo; visual previews and export a clean Creative-to-Dev Handoff Spec Sheet.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Gorgeous desktop mockups often break in real WordPress builds when mobile stacking, hover/focus states, dynamic text overflow, font weights, or WCAG contrast aren&rsquo;t locked before handoff.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Inspect 7 real Creative-to-Dev checks, toggle each check between Breaks in Build and Dev-Ready to see an instant visual comparison, and export a complete Handoff Spec Sheet for Creative and Engineering pods.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Bridges Art Directors and Front-End Developers&mdash;protecting creative intent while cutting last-minute layout rework and WCAG accessibility fixes by 90%+.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        Inside a creative agency, friction between designers and developers rarely happens because anyone did bad work&mdash;it happens because static design files hide real-world web behavior. A 3-word headline looks great in Adobe XD or Figma, until the client logs into WordPress and types a 14-word title that breaks the card grid on iPhone.
+                    </p>
+                    <p>
+                        This validator turns those seven predictable traps into a friendly 2-minute pre-build review that both designers and developers actually enjoy using.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Inspect the 7 handoff traps:</strong> Start on <strong>1. Mobile Stacking &amp; Breakpoints</strong>. Look at the live visual simulator on the right showing why desktop columns crush text on a 390px phone screen.
+                        </li>
+                        <li>
+                            <strong>Toggle Breaks vs. Dev-Ready:</strong> Click <strong>Mark Dev-Ready</strong> on the active spec card (or click between <em>Low WCAG Color Contrast</em> and <em>Dynamic CMS Text Overflow</em>) to watch the live visual preview snap cleanly into a production-ready component.
+                        </li>
+                        <li>
+                            <strong>Check the overall readiness meter:</strong> Click <strong>Approve All 7 Specs</strong> to watch the Handoff Readiness Score climb to <strong>100% Cleared for Dev</strong>.
+                        </li>
+                        <li>
+                            <strong>Export for Asana / Monday.com:</strong> Click <strong>Copy Handoff Spec Sheet</strong> to drop a clear, jargon-free sign-off note into the creative handoff ticket.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (Responsive Breakpoints, Focus States, Dynamic CMS Overflow)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>Responsive Breakpoints</strong>
+                    Planned screen widths (like 390px mobile, 768px tablet, 1280px desktop) defining how side-by-side columns stack cleanly without squeezing text.
+                </div>
+                <div class="glossary-item">
+                    <strong>Hover &amp; Keyboard Focus States</strong>
+                    Visual feedback showing mouse and keyboard-only users which button or link is currently highlighted (required for WCAG accessibility).
+                </div>
+                <div class="glossary-item">
+                    <strong>Dynamic CMS Overflow</strong>
+                    Testing cards with both short and long client-entered headlines so real WordPress posts never misalign buttons or clip text.
+                </div>
+            </div>
+        </details>
+
+        <section id="handoffHeaderRoot" class="panel header-panel" aria-labelledby="hoScoreHeading" aria-live="polite"></section>
+        <div class="validator-grid">
+            <section id="specListRoot" class="panel" aria-labelledby="specListHeading"></section>
+            <section id="visualDemoRoot" class="panel" aria-labelledby="visualDemoHeading" aria-live="polite"></section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>

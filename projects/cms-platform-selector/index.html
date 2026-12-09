@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agency CMS &amp; Build-Path Selector | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/cms-platform-selector/styles.css">
+    <script type="module" src="/projects/cms-platform-selector/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>Agency CMS &amp; Build-Path Selector</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/cms-platform-selector/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">Modular ES Components &bull; Platform-Agnostic Scoping</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 08 &bull; Agency Web Engineering, WordPress Ops &amp; Creative-Dev Systems</p>
+            <h1>Agency CMS &amp; Build-Path Selector</h1>
+            <p class="tool-subtitle">
+                Help Account Executives and clients choose the right website build path before contracts are signed&mdash;weighing budget, staff tech comfort, CRM/donor integrations, and timeline across WordPress Custom Child Theme, WordPress + Divi, Squarespace, and Wix.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Agencies lose margin&mdash;and clients get frustrated&mdash;when proposals sell a complex custom WordPress site to a tiny nonprofit with no maintenance budget, or try to force enterprise CRM integrations onto Wix.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Pick a realistic agency client profile (or toggle 6 plain-English discovery factors) to get a clear platform recommendation, hidden scope-trap warnings, hosting fit, and a copyable Client Recommendation Brief.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Demonstrates platform-agnostic technical consultation that empowers Account Executives during discovery while preventing expensive mid-build platform pivots.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        A great agency developer doesn&rsquo;t force every client onto the exact same tech stack. A growing nonprofit with custom Bloomerang/Salesforce donor feeds and 60 SEO pages genuinely needs WordPress on Flywheel&mdash;while a lean 2-person local charity launching in 3 weeks is often much happier on Squarespace with zero plugin updates to worry about.
+                    </p>
+                    <p>
+                        This scoping tool gives Account Executives a simple 30-second check during discovery so every proposal matches the client&rsquo;s real budget, team, and long-term maintenance capacity.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Inspect a classic nonprofit build:</strong> The selector opens on <strong>Growing Nonprofit (Donor CRM + Blog)</strong>, recommending <strong>WordPress + Divi (Managed Care Plan)</strong> with exact hosting and maintenance rationale.
+                        </li>
+                        <li>
+                            <strong>Compare four real agency scenarios:</strong> Click <strong>2-Person Charity (No IT Staff)</strong>, <strong>Flagship Custom Brand / Complex UX</strong>, or <strong>Fast Event Microsite (2 Weeks)</strong> to watch the winning platform and warning cards shift dynamically.
+                        </li>
+                        <li>
+                            <strong>Trigger a scope-trap alert:</strong> Toggle <em>Custom CRM / Donation Integrations</em> to <strong>Complex API / Custom Flows</strong> while keeping <em>Budget</em> on <strong>Lean (&lt;$5K)</strong> to see the tool flag the mismatch upfront before sales promises it.
+                        </li>
+                        <li>
+                            <strong>Export for the proposal:</strong> Click <strong>Copy Client Recommendation Brief</strong> to drop plain-English platform reasoning straight into a proposal or discovery recap email.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (WordPress Child Theme, Divi / WPBakery, Flywheel Managed Hosting)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>WordPress Child Theme</strong>
+                    A custom layer built safely on top of a parent theme so your custom code and brand designs never get wiped out when WordPress or Divi updates.
+                </div>
+                <div class="glossary-item">
+                    <strong>Page Builder (Divi / WPBakery)</strong>
+                    Visual drag-and-drop editing tools inside WordPress that let non-technical marketing staff swap text and photos cleanly without touching PHP or CSS.
+                </div>
+                <div class="glossary-item">
+                    <strong>Platform Agnosticism</strong>
+                    Recommending the tool that actually serves the client best (WordPress, Squarespace, or Wix) instead of locking every budget into one hammer.
+                </div>
+            </div>
+        </details>
+
+        <div class="selector-layout">
+            <section id="scopingControlsRoot" class="panel" aria-labelledby="scopingCtrlHeading"></section>
+            <section id="recommendationRoot" class="panel" aria-labelledby="recHeading" aria-live="polite"></section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>

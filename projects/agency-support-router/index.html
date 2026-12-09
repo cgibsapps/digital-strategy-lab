@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agency Support Ticket Translator &amp; Unified Intake Router | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/agency-support-router/styles.css">
+    <script type="module" src="/projects/agency-support-router/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>Agency Support Ticket Translator &amp; Unified Intake Router</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/agency-support-router/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">Modular ES Components &bull; AE + Dev Support Ops</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 08 &bull; Agency Web Engineering, WordPress Ops &amp; Creative-Dev Systems</p>
+            <h1>Agency Support Ticket Translator &amp; Unified Intake Router</h1>
+            <p class="tool-subtitle">
+                Turn vague client emails (&ldquo;our site looks weird on my phone!&rdquo;) into instant technical triage: identify the true WordPress/hosting/DNS layer, generate a structured Monday.com Dev Ticket, and write a friendly 3-Question AE Reply in 10 seconds.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Account Executives lose hours forwarding vague client support emails back and forth in Slack because developers lack reproduction details while AEs aren&rsquo;t sure if a request is a bug fix or out-of-scope feature.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Select one of 5 realistic vague client support emails (or edit the message), inspect the diagnosed technical layer and scope ruling, and export both a structured Monday.com Dev Ticket and a 3-Question Plain-English AE Reply.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Models unified Monday.com/Asana intake governance that saves Account Executives hours of weekly admin while protecting developer focus across 30+ active client accounts.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        Clients almost never write bug reports like engineers. They write: <em>&ldquo;Someone said our contact form isn&rsquo;t working&rdquo;</em> or <em>&ldquo;Our homepage looks broken on my phone.&rdquo;</em> When an Account Executive forwards that one sentence straight to a developer, everyone loses 45 minutes playing 20 questions.
+                    </p>
+                    <p>
+                        This translator acts as an instant bridge between AEs and developers. It tells the AE whether the request falls under a Care Plan bug fix or a billable scope add-on, preps a clean Monday.com ticket with effort range, and writes the exact 3 friendly questions to get missing details from the client on the first reply.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Inspect a classic vague email:</strong> The tool opens on <strong>&ldquo;Contact Form Stopped Sending Leads!&rdquo;</strong>. Notice how it immediately isolates <strong>SMTP / DNS Email Routing</strong>, marks it <strong>P1 Urgent (Covered in Care Plan)</strong>, and estimates <strong>30&ndash;60 mins</strong>.
+                        </li>
+                        <li>
+                            <strong>Test scope-creep detection:</strong> Click <strong>&ldquo;Swap Header &amp; Add Donation Popup Today?&rdquo;</strong> to see how the router flags an <strong>Out-of-Scope Feature Request</strong> and shifts the AE reply to protect billable retainer hours politely.
+                        </li>
+                        <li>
+                            <strong>Explore all 5 real agency tickets:</strong> Click through <strong>&ldquo;Homepage Looks Weird on My Phone!&rdquo;</strong>, <strong>&ldquo;White Screen After Plugin Click&rdquo;</strong>, and <strong>&ldquo;Browser Says Not Secure!&rdquo;</strong>.
+                        </li>
+                        <li>
+                            <strong>Copy both synchronized messages:</strong> Hit <strong>Copy Monday.com Dev Ticket</strong> for your project board and <strong>Copy 3-Question AE Reply</strong> to respond to the client immediately.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (SMTP Email Delivery, Scope Ruling, Care Plan vs. Billable)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>SMTP / Form Delivery</strong>
+                    How WordPress sends contact-form notifications to a client&rsquo;s inbox. Usually the form saved the lead in the database, but an email authentication rule blocked the alert.
+                </div>
+                <div class="glossary-item">
+                    <strong>Care Plan Bug vs. Billable Feature</strong>
+                    Fixing something that broke (SSL, plugin conflict, SMTP) belongs in the monthly hosting/care retainer; building new popups or custom layouts is a scoped project add-on.
+                </div>
+                <div class="glossary-item">
+                    <strong>Unified Intake Board (Monday.com / Asana)</strong>
+                    Routing every support request through one standardized ticket format so nothing gets buried in email threads or direct Slack messages.
+                </div>
+            </div>
+        </details>
+
+        <section id="ticketPickerRoot" class="panel picker-panel" aria-labelledby="pickerHeading"></section>
+        <div class="router-outputs">
+            <section id="devTicketRoot" class="panel" aria-labelledby="devTickHead" aria-live="polite"></section>
+            <section id="aeReplyRoot" class="panel" aria-labelledby="aeReplyHead" aria-live="polite"></section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>

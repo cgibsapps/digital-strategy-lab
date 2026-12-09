@@ -65,6 +65,16 @@ An interactive sandbox of client-side and serverless prototypes built by **Chris
 | **Central Comms (OUC) & Web Vendor Escalation Packager** | [Launch](/projects/vendor-escalation-packager/) · [Live](https://cgibsonlab.com/projects/vendor-escalation-packager/) | Ownership lane router generating synchronized Vendor Technical Tickets and plain-English VP Status Updates |
 | **Event Media-to-Web Prep & Accessibility Studio** | [Launch](/projects/event-media-studio/) · [Live](https://cgibsonlab.com/projects/event-media-studio/) | Client-side HTML5 Canvas tool cropping & compressing real uploaded photos (<200KB), live WCAG contrast checker & JPG downloads |
 
+### Track 8: Agency Web Engineering, WordPress Ops & Creative-Dev Systems
+| Tool | Live Demo | Focus & Tech |
+| :--- | :--- | :--- |
+| **Agency CMS & Build-Path Selector** | [Launch](/projects/cms-platform-selector/) · [Live](https://cgibsonlab.com/projects/cms-platform-selector/) | Platform-agnostic scoping engine scoring WordPress Custom, WordPress + Divi, Squarespace & Wix with scope-trap alerts |
+| **Creative-to-Dev Handoff & Responsive Spec Validator** | [Launch](/projects/creative-dev-handoff/) · [Live](https://cgibsonlab.com/projects/creative-dev-handoff/) | Interactive 7-point mockup-to-WordPress validator with live Breaks vs. Dev-Ready previews & Handoff Spec Sheet export |
+| **Zero-Downtime DNS & WordPress Launch Preflight** | [Launch](/projects/dns-launch-preflight/) · [Live](https://cgibsonlab.com/projects/dns-launch-preflight/) | Email-safe GoDaddy/Namecheap DNS guardrail protecting Microsoft 365 / Google Workspace MX records, cutover checklist & AE notice |
+| **30-Site WordPress Hosting, Security & Care Plan Monitor** | [Launch](/projects/wp-care-plan-monitor/) · [Live](https://cgibsonlab.com/projects/wp-care-plan-monitor/) | Flywheel & DigitalOcean fleet simulator with Backup -> Staging QA -> Production pipeline & Monthly Care Plan Report export |
+| **Agency Support Ticket Translator & Unified Intake Router** | [Launch](/projects/agency-support-router/) · [Live](https://cgibsonlab.com/projects/agency-support-router/) | Translates vague client emails into diagnosed tech layers, structured Monday.com Dev Tickets & 3-Question AE Replies |
+| **Agency SOP & Client WordPress Offboarding Playbook Builder** | [Launch](/projects/agency-sop-builder/) · [Live](https://cgibsonlab.com/projects/agency-sop-builder/) | Customizable Git Child Theme, Security Hardening, Client Divi Editing & Monthly Update SOPs with Markdown/Notion export |
+
 ---
 
 ## Architecture Standards

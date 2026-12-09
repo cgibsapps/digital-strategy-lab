@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero-Downtime DNS &amp; WordPress Launch Preflight | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/dns-launch-preflight/styles.css">
+    <script type="module" src="/projects/dns-launch-preflight/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>Zero-Downtime DNS &amp; WordPress Launch Preflight</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/dns-launch-preflight/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">Modular ES Components &bull; Email-Safe DNS Cutover</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 08 &bull; Agency Web Engineering, WordPress Ops &amp; Creative-Dev Systems</p>
+            <h1>Zero-Downtime DNS &amp; WordPress Launch Preflight</h1>
+            <p class="tool-subtitle">
+                Take the stress out of launch day: visually separate web DNS records (A / CNAME) from protected Microsoft 365 &amp; Google Workspace email records (MX / TXT), track your Flywheel/DigitalOcean staging-to-live checklist, and copy a calm Client Launch Notice.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>An agency&rsquo;s biggest launch-day nightmare is updating GoDaddy or Namecheap DNS records for a new WordPress site and accidentally breaking the client&rsquo;s Microsoft 365 email or forgetting to uncheck &ldquo;Discourage search engines.&rdquo;</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Select the client&rsquo;s registrar, host, and email suite to generate an interactive Email-Safe DNS Guardrail table, step through an 8-point Staging-to-Live checklist, and export a jargon-free Client Launch Notice.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Transforms risky, tribal-knowledge site launches into a calm, repeatable agency protocol that protects client email uptime, SEO indexing, and Account Executive peace of mind.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        Even experienced marketers get nervous on website launch day&mdash;because one wrong click inside GoDaddy or Namecheap can knock out a nonprofit&rsquo;s entire inbox for hours. Worse, launching a WordPress site without checking SSL, contact forms, or search-engine visibility can quietly stall leads for weeks.
+                    </p>
+                    <p>
+                        This preflight gives both developers and Account Executives complete clarity: green means &ldquo;update this record,&rdquo; red means &ldquo;do not touch&mdash;this powers client email,&rdquo; and one click writes the exact launch-day note to send the client.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Configure the launch stack:</strong> The tool opens on <strong>GoDaddy</strong> + <strong>Flywheel Managed WP</strong> + <strong>Microsoft 365 Email</strong>. Click <strong>Namecheap</strong>, <strong>DigitalOcean Droplet</strong>, or <strong>Google Workspace</strong> to see exact DNS records adapt live.
+                        </li>
+                        <li>
+                            <strong>Inspect the Email-Safe DNS Guardrail:</strong> Notice how the <strong>A</strong> and <strong>CNAME (www)</strong> rows are marked <strong>Update at Launch</strong>, while <strong>MX</strong>, <strong>SPF (TXT)</strong>, and <strong>Autodiscover</strong> are locked <strong>DO NOT TOUCH (Email)</strong>.
+                        </li>
+                        <li>
+                            <strong>Run the 8-point Cutover Sequence:</strong> Check off steps like <em>Lower TTL to 300s (48 hrs early)</em> and <em>Uncheck &ldquo;Discourage search engines&rdquo;</em> to watch the Launch Safety Gate turn green.
+                        </li>
+                        <li>
+                            <strong>Notify the client cleanly:</strong> Click <strong>Copy Client Launch Notice</strong> (for the AE) or <strong>Copy Dev Cutover Runbook</strong> (for the deployment ticket).
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (A Record, MX Record, TTL, DNS Propagation)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>A Record &amp; CNAME (Web Only)</strong>
+                    The address records inside GoDaddy or Namecheap that point your domain (<code>example.org</code> and <code>www</code>) to your Flywheel or DigitalOcean web server.
+                </div>
+                <div class="glossary-item">
+                    <strong>MX &amp; SPF/DKIM Records (Email Only)</strong>
+                    Records that route Microsoft 365 or Google Workspace email. Changing nameservers blindly instead of editing only A/CNAME records is what accidentally breaks email!
+                </div>
+                <div class="glossary-item">
+                    <strong>TTL (Time To Live)</strong>
+                    How long the internet caches your old server address. Lowering TTL to 300 seconds (5 minutes) two days early makes launch-day cutover happen fast with zero downtime.
+                </div>
+            </div>
+        </details>
+
+        <section id="dnsConfigRoot" class="panel config-panel" aria-labelledby="dnsCfgHeading"></section>
+        <section id="dnsTableRoot" class="panel table-panel" aria-labelledby="dnsTableHeading" aria-live="polite"></section>
+        <div class="cutover-grid">
+            <section id="cutoverChecklistRoot" class="panel" aria-labelledby="cutoverHead" aria-live="polite"></section>
+            <section id="launchNoticeRoot" class="panel" aria-labelledby="noticeHead" aria-live="polite"></section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>
