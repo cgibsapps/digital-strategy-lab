@@ -1,91 +1,106 @@
-# Digital Strategy Lab — Christian Gibson
+# Digital Strategy Lab — cgibsonlab.com
 
-**Live Portfolio:** [https://cgibsonlab.com](https://cgibsonlab.com)
+Interactive web prototypes built by **Christian Gibson** (Washington, DC) spanning editorial strategy, AI search readiness (AEO/GEO), B2B growth strategy, agency client operations, higher-ed advancement web ops, WordPress engineering, and open-data product R&D.
 
-An interactive sandbox of client-side and serverless prototypes built by **Christian Gibson** (Digital Content Director & Content Operations Leader, Washington, DC). Each tool models a real digital leadership challenge—spanning AI search readiness (AEO/GEO), multi-audience brand governance, content ops capacity math, WCAG-compliant civic storytelling, and open-data market intelligence.
-
----
-
-## Live Interactive Tools
-
-### Track 1: Editorial Strategy & Content Operations
-| Tool | Live Demo | Focus & Tech |
-| :--- | :--- | :--- |
-| **AEO/GEO & Plain-Language Content Grader** | [Launch](/projects/aeo-grader/) · [Live](https://cgibsonlab.com/projects/aeo-grader/) | Client-side heuristics for AI search readiness, Flesch-Kincaid readability, and WCAG copy hygiene |
-| **"Big Tent" Audience & Funnel Calibrator** | [Launch](/projects/big-tent-calibrator/) · [Live](https://cgibsonlab.com/projects/big-tent-calibrator/) | Modular ES matrix across 10 civic themes, 40 personas, and Web/Email/Social channels |
-| **Content Ops Capacity & Triage Simulator** | [Launch](/projects/ops-triage/) · [Live](https://cgibsonlab.com/projects/ops-triage/) | Multi-division bandwidth math, Legal/WCAG review buffers, and executive triage briefs |
-
-### Track 2: Civic & Conservation Storytelling
-| Tool | Live Demo | Focus & Tech |
-| :--- | :--- | :--- |
-| **"PDF-to-Story" Interactive Briefing Toggle** | [Launch](/projects/pdf-to-story/) · [Live](https://cgibsonlab.com/projects/pdf-to-story/) | Static print PDF vs. interactive DC urban tree-canopy briefing with Chart.js & WCAG table parity |
-| **"Local Wild" Citizen-Science Story Starter** | [Launch](/projects/local-wild/) · [Live](https://cgibsonlab.com/projects/local-wild/) | Live Zippopotam.us + iNaturalist API editorial kit generator with *Strategist Mode* funnel overlay |
-| **Native vs. Invasive Field Guide & Swap Planner** | [Launch](/projects/native-field-guide/) · [Live](https://cgibsonlab.com/projects/native-field-guide/) | Nationwide U.S. ZIP ecoregion router, lookalike deck, 3-plant habitat builder & *Strategist Mode* |
-
-### Track 3: Open-Data Product R&D
-| Tool | Live Demo | Focus & Tech |
-| :--- | :--- | :--- |
-| **Indie Signal & Scout** | [Launch](/projects/indie-signal/) · [Live](https://cgibsonlab.com/projects/indie-signal/) | Cloudflare Pages Function (`/functions/api/music.js`) orchestrating MusicBrainz, ListenBrainz, Deezer & iTunes with 135+ label-imprint audits and logarithmic Nicheness scoring |
-
-### Track 4: B2B Growth & Performance Strategy
-| Tool | Live Demo | Focus & Tech |
-| :--- | :--- | :--- |
-| **B2B Content-to-Pipeline & LTV:CAC Modeler** | [Launch](/projects/ltv-cac-modeler/) · [Live](https://cgibsonlab.com/projects/ltv-cac-modeler/) | SaaS unit economics calculator (LTV:CAC, CAC payback, TOFU vs. BOFU mix) with Chart.js & WCAG table parity |
-| **Share of SERP & AI Answer Surface Auditor** | [Launch](/projects/share-of-serp/) · [Live](https://cgibsonlab.com/projects/share-of-serp/) | Multi-surface Page 1 visibility audit (AI Overviews, Comparison, Directories, Reddit), CSV/JSON paste & Creative Brief generator |
-| **Enterprise Account Health & Expansion Radar** | [Launch](/projects/account-health-radar/) · [Live](https://cgibsonlab.com/projects/account-health-radar/) | 6-account agency pod simulator tracking MRR retention (96% goal), CSAT, NSM pacing, Escalation Briefs & Expansion Playbooks |
-| **B2B "Vanity Metrics to QBR Narrative" Translator** | [Launch](/projects/qbr-translator/) · [Live](https://cgibsonlab.com/projects/qbr-translator/) | Side-by-side raw GA4/SEMrush dump vs. Executive QBR narrative with Chart.js visuals & Bi-Weekly Slack Update generator |
-
-### Track 5: Day-to-Day Agency & SEO Ops Utilities
-| Tool | Live Demo | Focus & Tech |
-| :--- | :--- | :--- |
-| **Bi-Weekly Call Prep, Recap & Asana Formatter** | [Launch](/projects/call-recap-formatter/) · [Live](https://cgibsonlab.com/projects/call-recap-formatter/) | Turns rough call notes into Slack recaps, client emails, and Asana CSV task cards |
-| **15-Minute SME Interview & Review Nudge Kit** | [Launch](/projects/sme-interview-kit/) · [Live](https://cgibsonlab.com/projects/sme-interview-kit/) | Role-tailored 5-question SME guides + Day 3 / Day 7 / Day 10+ stalled-draft nudge scripts |
-| **Zero-Drop Account Handoff Builder** | [Launch](/projects/account-handoff-builder/) · [Live](https://cgibsonlab.com/projects/account-handoff-builder/) | Readiness gate, 1-Page Internal Handoff Brief & warm Client Intro Email generator |
-| **Diplomatic Scope & Trade-Off Script Generator** | [Launch](/projects/scope-tradeoff-scripts/) · [Live](https://cgibsonlab.com/projects/scope-tradeoff-scripts/) | Three consultant-grade Slack replies (Sprint Swap, Next-Month Queue, Soft Upsell) |
-| **"Low-Volume Gold" Keyword Justifier** | [Launch](/projects/low-volume-keyword-justifier/) · [Live](https://cgibsonlab.com/projects/low-volume-keyword-justifier/) | Live BOFU vs. TOFU revenue calculator proving why niche buyer keywords beat vanity volume |
-| **Content Decay & Refresh Triage Tool** | [Launch](/projects/content-decay-triage/) · [Live](https://cgibsonlab.com/projects/content-decay-triage/) | Built-in & custom CSV URL triager bucketing pages into Refresh, Rewrite, 301 Merge, or Keep |
-| **Pre-Publish SEO & Redirect Preflight** | [Launch](/projects/seo-redirect-preflight/) · [Live](https://cgibsonlab.com/projects/seo-redirect-preflight/) | Live Desktop/Mobile SERP preview, 10-point QA gate, and automated 301 chain/loop validator |
-
-### Track 6: Custom Strategy & Lifecycle Optimization
-| Tool | Live Demo | Focus & Tech |
-| :--- | :--- | :--- |
-| **90-Day "Project Phase" Strategy Blueprint Builder** | [Launch](/projects/project-phase-blueprint/) · [Live](https://cgibsonlab.com/projects/project-phase-blueprint/) | Custom onboarding roadmaps, constraint-injected Month 1–3 fixes & Associate Director (AsD) Goal-Approval Gate |
-| **Living Strategy Optimizer & Mid-Year Pivot Simulator** | [Launch](/projects/strategy-pivot-simulator/) · [Live](https://cgibsonlab.com/projects/strategy-pivot-simulator/) | Mid-contract curveball simulator with Keep / Pause / Accelerate matrix, hours reallocation & Revision Proposal export |
-| **Customer Generation Campaign Architect** | [Launch](/projects/customer-gen-architect/) · [Live](https://cgibsonlab.com/projects/customer-gen-architect/) | Old MQL Trap vs. Customer Generation comparator turning buyer pain + competitor flaws into a 3-asset campaign pack |
-| **NSM Roadblock Diagnostic & AsD Decision Brief Builder** | [Launch](/projects/nsm-roadblock-diagnostic/) · [Live](https://cgibsonlab.com/projects/nsm-roadblock-diagnostic/) | 4-layer funnel root-cause engine generating a structured 1-Page AsD Strategy Huddle Brief (2 options + recommendation) |
-| **Holistic Cross-Channel Campaign Multiplier** | [Launch](/projects/cross-channel-multiplier/) · [Live](https://cgibsonlab.com/projects/cross-channel-multiplier/) | Hub-and-spoke mapper wiring 1 anchor SEO asset across Paid Search, Paid Social, PR, Lifecycle Email & Sales Enablement |
-
-### Track 7: Advancement, Fundraising & Higher-Ed Web Ops
-| Tool | Live Demo | Focus & Tech |
-| :--- | :--- | :--- |
-| **Flagship Fundraising Campaign & Donor UX Blueprint** | [Launch](/projects/giving-campaign-blueprint/) · [Live](https://cgibsonlab.com/projects/giving-campaign-blueprint/) | Standard Flyer vs. Donor Storytelling Hub toggle across 4 Advancement campaigns, UX rationales & campus asset checklists |
-| **CMS Editor Training & Brand Guardrail Sandbox** | [Launch](/projects/cms-editor-sandbox/) · [Live](https://cgibsonlab.com/projects/cms-editor-sandbox/) | Interactive 6-mistake Drupal/WCAG "Spot & Fix" simulator + 3-question Central Comms (OUC) Approval Router |
-| **Advancement Web Request Intake & Deadline Triage Builder** | [Launch](/projects/advancement-intake-triage/) · [Live](https://cgibsonlab.com/projects/advancement-intake-triage/) | SLA turnaround math, asset readiness gate, copyable PM Ticket & diplomatic Stakeholder Reply generator |
-| **Advancement Content Freshness & Donor-Funnel Auditor** | [Launch](/projects/advancement-freshness-auditor/) · [Live](https://cgibsonlab.com/projects/advancement-freshness-auditor/) | 3-subdomain audit (Giving, Alumni, Events), 12-month higher-ed maintenance calendar & owner check-in email generator |
-| **Central Comms (OUC) & Web Vendor Escalation Packager** | [Launch](/projects/vendor-escalation-packager/) · [Live](https://cgibsonlab.com/projects/vendor-escalation-packager/) | Ownership lane router generating synchronized Vendor Technical Tickets and plain-English VP Status Updates |
-| **Event Media-to-Web Prep & Accessibility Studio** | [Launch](/projects/event-media-studio/) · [Live](https://cgibsonlab.com/projects/event-media-studio/) | Client-side HTML5 Canvas tool cropping & compressing real uploaded photos (<200KB), live WCAG contrast checker & JPG downloads |
-
-### Track 8: Agency Web Engineering, WordPress Ops & Creative-Dev Systems
-| Tool | Live Demo | Focus & Tech |
-| :--- | :--- | :--- |
-| **Agency CMS & Build-Path Selector** | [Launch](/projects/cms-platform-selector/) · [Live](https://cgibsonlab.com/projects/cms-platform-selector/) | Platform-agnostic scoping engine scoring WordPress Custom, WordPress + Divi, Squarespace & Wix with scope-trap alerts |
-| **Creative-to-Dev Handoff & Responsive Spec Validator** | [Launch](/projects/creative-dev-handoff/) · [Live](https://cgibsonlab.com/projects/creative-dev-handoff/) | Interactive 7-point mockup-to-WordPress validator with live Breaks vs. Dev-Ready previews & Handoff Spec Sheet export |
-| **Zero-Downtime DNS & WordPress Launch Preflight** | [Launch](/projects/dns-launch-preflight/) · [Live](https://cgibsonlab.com/projects/dns-launch-preflight/) | Email-safe GoDaddy/Namecheap DNS guardrail protecting Microsoft 365 / Google Workspace MX records, cutover checklist & AE notice |
-| **30-Site WordPress Hosting, Security & Care Plan Monitor** | [Launch](/projects/wp-care-plan-monitor/) · [Live](https://cgibsonlab.com/projects/wp-care-plan-monitor/) | Flywheel & DigitalOcean fleet simulator with Backup -> Staging QA -> Production pipeline & Monthly Care Plan Report export |
-| **Agency Support Ticket Translator & Unified Intake Router** | [Launch](/projects/agency-support-router/) · [Live](https://cgibsonlab.com/projects/agency-support-router/) | Translates vague client emails into diagnosed tech layers, structured Monday.com Dev Tickets & 3-Question AE Replies |
-| **Agency SOP & Client WordPress Offboarding Playbook Builder** | [Launch](/projects/agency-sop-builder/) · [Live](https://cgibsonlab.com/projects/agency-sop-builder/) | Customizable Git Child Theme, Security Hardening, Client Divi Editing & Monthly Update SOPs with Markdown/Notion export |
+Every prototype runs live on zero-cost static hosting or Cloudflare Pages Edge Functions—no logins, no paid API keys, and no heavy build steps required.
 
 ---
 
-## Architecture Standards
-* **Zero build steps / zero paid API keys:** Pure HTML5, CSS3, native ES Modules (`js/main.js`, `data/`, `services/`, `components/`, `utils/`), and Cloudflare Pages Functions.
-* **Embed-ready:** Every tool supports `?embed=true` for compact `<iframe>` embedding, plus deep-link parameters (`?strategist=true`, `?lens=scout&minNiche=25`).
-* **Consistent executive framing:** Every project includes a Problem / How It Works / Leadership Takeaway triad, a 30-second plain-English walkthrough, and one-click clipboard export.
+## Tailored Shareable Views (`?focus=` Deep-Links)
+* **Full 35-Tool Catalog:** [https://cgibsonlab.com/](https://cgibsonlab.com/)
+* **B2B & Agency Strategy View:** [https://cgibsonlab.com/?focus=agency](https://cgibsonlab.com/?focus=agency)
+* **Editorial, SEO & Governance View:** [https://cgibsonlab.com/?focus=editorial](https://cgibsonlab.com/?focus=editorial)
+* **Higher Ed, Fundraising & Civic View:** [https://cgibsonlab.com/?focus=mission](https://cgibsonlab.com/?focus=mission)
+* **Web Engineering & Open-Data R&D View:** [https://cgibsonlab.com/?focus=engineering](https://cgibsonlab.com/?focus=engineering)
 
 ---
 
-## Running Locally
+## Complete 6-Track Catalog (35 Live Prototypes)
 
-Static tools only:
+### Track 01: Editorial Strategy, Search & Content Governance (6 Tools)
+Everyday editorial systems that help writers and strategists publish clearer copy, show up in Google and AI search results, keep old articles fresh, and protect team bandwidth.
+
+| Tool | Links | What It Does |
+| :--- | :--- | :--- |
+| **AEO/GEO & Plain-Language Content Grader** | [Live](https://cgibsonlab.com/projects/aeo-grader/) · [Source](/projects/aeo-grader/) | Paste any draft—or test three built-in examples—to get an instant score for clear structure, reading level, and accessibility habits, plus a copyable fix list for writers. |
+| **Share of SERP & AI Answer Surface Auditor** | [Live](https://cgibsonlab.com/projects/share-of-serp/) · [Source](/projects/share-of-serp/) | Explore three sample software categories (or paste your own spreadsheet data), filter by how close a buyer is to purchasing, and click any missing spot to build a ready-to-assign creative brief. |
+| **“Big Tent” Audience & Funnel Calibrator** | [Live](https://cgibsonlab.com/projects/big-tent-calibrator/) · [Source](/projects/big-tent-calibrator/) | Filter across 10 real-world themes and 40 audience profiles, then switch between Web, Email, and Social versions to see the right tone, hook, call to action, and copyable brief for each group. |
+| **Content Decay & Refresh Triage Tool** | [Live](https://cgibsonlab.com/projects/content-decay-triage/) · [Source](/projects/content-decay-triage/) | Review a 10-page sample audit (or paste your own CSV data) to automatically sort pages into four clear action buckets: Quick-Win Refresh, Rewrite for Leads, Combine & Redirect, or Leave Alone. |
+| **Pre-Publish SEO & Redirect Preflight** | [Live](https://cgibsonlab.com/projects/seo-redirect-preflight/) · [Source](/projects/seo-redirect-preflight/) | Preview how a page title and description look on desktop and mobile Google results, run a 10-point launch checklist, and paste redirect lists to automatically catch loops, chains, and duplicates. |
+| **Content Ops Capacity & Triage Simulator** | [Live](https://cgibsonlab.com/projects/ops-triage/) · [Source](/projects/ops-triage/) | Adjust staff and freelancer hours, test what happens when review safeguards are turned on or off, and assign requests to In-House, Freelance, or Next Sprint to create a shareable priority plan. |
+
+### Track 02: B2B Revenue Strategy & Campaign Architecture (7 Tools)
+Strategy tools built for B2B growth and marketing agencies—connecting content budgets directly to sales pipeline, planning smart 90-day launches, adjusting course mid-year, and proving business value in executive reviews.
+
+| Tool | Links | What It Does |
+| :--- | :--- | :--- |
+| **B2B Content-to-Pipeline & LTV:CAC Modeler** | [Live](https://cgibsonlab.com/projects/ltv-cac-modeler/) · [Source](/projects/ltv-cac-modeler/) | Pick from three software company profiles, adjust deal size and monthly budget sliders, and compare broad blog traffic against buyer-focused pages on a live 12-month revenue chart. |
+| **90-Day “Project Phase” Strategy Blueprint Builder** | [Live](https://cgibsonlab.com/projects/project-phase-blueprint/) · [Source](/projects/project-phase-blueprint/) | Choose a client starting situation, toggle real-world roadblocks on or off, check off the manager goal-approval list, and copy a customized Month 1-to-3 launch roadmap. |
+| **Living Strategy Optimizer & Mid-Year Pivot Simulator** | [Live](https://cgibsonlab.com/projects/strategy-pivot-simulator/) · [Source](/projects/strategy-pivot-simulator/) | Pick from four realistic mid-year curveballs, review what to Pause, Keep, and Accelerate, adjust how many monthly hours shift into the new plan, and copy a clear revision proposal. |
+| **Customer Generation Campaign Architect** | [Live](https://cgibsonlab.com/projects/customer-gen-architect/) · [Source](/projects/customer-gen-architect/) | Start with a real customer frustration and a competitor weakness, compare the old gated-PDF approach against an open buyer-first campaign, and generate a 3-piece campaign brief. |
+| **Holistic Cross-Channel Campaign Multiplier** | [Live](https://cgibsonlab.com/projects/cross-channel-multiplier/) · [Source](/projects/cross-channel-multiplier/) | Pick one flagship content piece and toggle which other marketing teams are involved to map tailored spin-off assets, spot cross-sell opportunities, and lay out a 4-week production plan. |
+| **“Low-Volume Gold” Keyword Justifier** | [Live](https://cgibsonlab.com/projects/low-volume-keyword-justifier/) · [Source](/projects/low-volume-keyword-justifier/) | Compare a small buyer-ready keyword against a 5,000-search educational topic using live deal-size sliders, then copy a clear 3-sentence explanation for your next client call or Slack message. |
+| **B2B “Vanity Metrics to QBR Narrative” Translator** | [Live](https://cgibsonlab.com/projects/qbr-translator/) · [Source](/projects/qbr-translator/) | Switch between a cluttered raw data export, a side-by-side comparison, and a plain-English Quarterly Business Review across three realistic quarters, plus copy a ready-to-send Slack update. |
+
+### Track 03: Agency Client Ops, Retention & Pod Systems (6 Tools)
+Practical client-management utilities that prevent churn, keep multi-account teams organized, unstick slow reviews, and handle tricky conversations with calm professionalism.
+
+| Tool | Links | What It Does |
+| :--- | :--- | :--- |
+| **Enterprise Account Health & Expansion Radar** | [Live](https://cgibsonlab.com/projects/account-health-radar/) · [Source](/projects/account-health-radar/) | Adjust goal progress, satisfaction ratings, contact changes, and Slack responsiveness across six sample accounts to trigger early leadership warnings or referral and upsell playbooks. |
+| **NSM Roadblock Diagnostic & AsD Decision Brief Builder** | [Live](https://cgibsonlab.com/projects/nsm-roadblock-diagnostic/) · [Source](/projects/nsm-roadblock-diagnostic/) | Toggle four simple funnel gauges (Visibility, Clicks, Page Conversion, and Lead Quality) to pinpoint the exact broken step and write a 1-page manager huddle brief with two options and a recommendation. |
+| **Bi-Weekly Call Prep, Recap & Asana Formatter** | [Live](https://cgibsonlab.com/projects/call-recap-formatter/) · [Source](/projects/call-recap-formatter/) | Enter quick bullet notes and action items once (or load a sample call) to instantly create a friendly Slack recap, an executive email, and copy-paste Asana task cards with clear owners and dates. |
+| **15-Minute SME Interview & Review Nudge Kit** | [Live](https://cgibsonlab.com/projects/sme-interview-kit/) · [Source](/projects/sme-interview-kit/) | Pick the expert's role and article topic to generate five sharp questions built for a 15-minute call or voice memo, plus polite Day 3, Day 7, and Day 10+ follow-up scripts. |
+| **Zero-Drop Account Handoff Builder** | [Live](https://cgibsonlab.com/projects/account-handoff-builder/) · [Source](/projects/account-handoff-builder/) | Fill out a quick 2-minute intake and readiness checklist to generate both a 1-page internal briefing for the new lead and a warm, reassuring intro email for the client. |
+| **Diplomatic Scope & Trade-Off Script Generator** | [Live](https://cgibsonlab.com/projects/scope-tradeoff-scripts/) · [Source](/projects/scope-tradeoff-scripts/) | Pick the surprise request, remaining monthly hours, and client mood to generate three polite, ready-to-send replies: swap a planned task, schedule it next month, or offer a small add-on sprint. |
+
+### Track 04: Advancement, Fundraising & Higher-Ed Web Ops (6 Tools)
+Web strategy, governance, and media systems designed for university Advancement, Alumni Relations, and fundraising teams—turning quiet CMS weeks into lasting organizational tools.
+
+| Tool | Links | What It Does |
+| :--- | :--- | :--- |
+| **Flagship Fundraising Campaign & Donor UX Blueprint** | [Live](https://cgibsonlab.com/projects/giving-campaign-blueprint/) · [Source](/projects/giving-campaign-blueprint/) | Compare a basic event notice against an upgraded storytelling hub across four signature campaigns, click any section to read why it helps convert donors, and copy a campus asset checklist. |
+| **CMS Editor Training & Brand Guardrail Sandbox** | [Live](https://cgibsonlab.com/projects/cms-editor-sandbox/) · [Source](/projects/cms-editor-sandbox/) | Click through six common website editing mistakes to see the clean, accessible fix in action, then answer three quick questions to learn when edits can publish right away versus when central communications must review. |
+| **Advancement Web Request Intake & Deadline Triage Builder** | [Live](https://cgibsonlab.com/projects/advancement-intake-triage/) · [Source](/projects/advancement-intake-triage/) | Choose the size of the web request, target launch date, and which materials are actually ready to flag missing blockers upfront and generate a clean project ticket plus a polite reply. |
+| **Advancement Content Freshness & Donor-Funnel Auditor** | [Live](https://cgibsonlab.com/projects/advancement-freshness-auditor/) · [Source](/projects/advancement-freshness-auditor/) | Filter a health audit across Giving, Alumni, and Event sites, review a 12-month higher-ed maintenance calendar, and click any flagged page to draft a friendly check-in email to its campus owner. |
+| **Central Comms (OUC) & Web Vendor Escalation Packager** | [Live](https://cgibsonlab.com/projects/vendor-escalation-packager/) · [Source](/projects/vendor-escalation-packager/) | Pick from five common website issues to confirm who owns the fix, then generate a detailed technical ticket for engineers alongside a calm, plain-English update for non-technical executives. |
+| **Event Media-to-Web Prep & Accessibility Studio** | [Live](https://cgibsonlab.com/projects/event-media-studio/) · [Source](/projects/event-media-studio/) | Upload any real photo from your device (or test three built-in scenes) to crop four web sizes, compress under 200KB, check text contrast, download ready-to-upload JPGs, and copy Drupal alt-text notes. |
+
+### Track 05: Agency Web Engineering & WordPress Ops (6 Tools)
+Hands-on agency engineering tools covering platform selection, designer-to-developer handoffs, email-safe launches, multi-site WordPress security care, support routing, and team documentation.
+
+| Tool | Links | What It Does |
+| :--- | :--- | :--- |
+| **Agency CMS & Build-Path Selector** | [Live](https://cgibsonlab.com/projects/cms-platform-selector/) · [Source](/projects/cms-platform-selector/) | Toggle six everyday client factors—budget, integrations, design needs, SEO scale, staff comfort, and timeline—to score four platforms, catch scope traps early, and copy a clear recommendation. |
+| **Creative-to-Dev Handoff & Responsive Spec Validator** | [Live](https://cgibsonlab.com/projects/creative-dev-handoff/) · [Source](/projects/creative-dev-handoff/) | Click through seven common design-to-build traps, switch live previews from broken to build-ready, and copy a clear handoff checklist that aligns designers and developers. |
+| **Zero-Downtime DNS & WordPress Launch Preflight** | [Live](https://cgibsonlab.com/projects/dns-launch-preflight/) · [Source](/projects/dns-launch-preflight/) | Choose the domain registrar, host, and email system to view a color-coded table showing which web records to update and which email records never to touch, plus a cutover checklist and client notice. |
+| **30-Site WordPress Hosting, Security & Care Plan Monitor** | [Live](https://cgibsonlab.com/projects/wp-care-plan-monitor/) · [Source](/projects/wp-care-plan-monitor/) | Filter a multi-client WordPress fleet across Flywheel and DigitalOcean, step flagged sites safely through Backup, Staging Test, and Live Push, and copy a plain-English monthly care report. |
+| **Agency Support Ticket Translator & Unified Intake Router** | [Live](https://cgibsonlab.com/projects/agency-support-router/) · [Source](/projects/agency-support-router/) | Pick from five realistic vague client emails to identify the real technical issue, generate a clear developer ticket for Monday.com, and copy a friendly 3-question reply for the account lead. |
+| **Agency SOP & Client WordPress Offboarding Playbook Builder** | [Live](https://cgibsonlab.com/projects/agency-sop-builder/) · [Source](/projects/agency-sop-builder/) | Choose from four essential WordPress playbooks (Git setup, launch security, client editing guide, and monthly updates), plug in agency and client names, and copy clean Markdown docs. |
+
+### Track 06: Civic Storytelling & Open-Data Product R&D (4 Tools)
+Live-API prototypes and public-data stories exploring transparent algorithms, ZIP-code personalization, and turning dense research reports into accessible community action.
+
+| Tool | Links | What It Does |
+| :--- | :--- | :--- |
+| **Indie Signal & Scout** | [Live](https://cgibsonlab.com/projects/indie-signal/) · [Source](/projects/indie-signal/) | Enter up to 10 favorite artists or songs, set a nicheness floor, pull live recommendations from open music databases, check verifiable record-label receipts, and switch between Listener and Scout views. |
+| **“PDF-to-Story” Interactive Briefing Toggle** | [Live](https://cgibsonlab.com/projects/pdf-to-story/) · [Source](/projects/pdf-to-story/) | Switch between a flat print-style PDF mockup, a side-by-side comparison, and an interactive Washington, DC tree-canopy web story with live charts, accessible data tables, and tailored calls to action. |
+| **“Local Wild” Citizen-Science Story Starter** | [Live](https://cgibsonlab.com/projects/local-wild/) · [Source](/projects/local-wild/) | Type any U.S. ZIP code to pull recent nearby sightings into a 3-species content kit with plain-language blurbs, social posts, accessibility alt text, and a strategist funnel view. |
+| **Native vs. Invasive Field Guide & Swap Planner** | [Live](https://cgibsonlab.com/projects/native-field-guide/) · [Source](/projects/native-field-guide/) | Enter any U.S. ZIP code to spot local invasive lookalikes side-by-side, build a custom 3-plant swap plan for your space, and toggle Strategist Mode to see how the page converts searchers into members. |
+
+
+---
+
+## Architecture & Standards
+* **Modular Vanilla ES Modules:** Clean separation of semantic HTML, scoped CSS, static data modules, UI components, and utility logic across `/projects/<slug>/`.
+* **Cloudflare Pages–Safe Routing:** Root-relative asset paths (`/styles.css`, `/projects/<slug>/styles.css`, `/projects/<slug>/js/main.js`) prevent trailing-slash 404s.
+* **Accessibility & Plain-English Onboarding:** Every tool includes a Director Framing Triad (*The Problem / How It Works / Leadership Takeaway*), a plain-English 30-second walkthrough, keyboard-accessible controls, and `?embed=true` clean iframe mode.
+
+## Local Preview
+Run from the root of `digital-strategy-lab/`:
+
 ```bash
 python3 -m http.server 8000
+```
+
+Then open [http://localhost:8000/](http://localhost:8000/) in Chrome or Safari. *(To test Cloudflare Edge Functions for `indie-signal`, run `npx wrangler pages dev .`)*

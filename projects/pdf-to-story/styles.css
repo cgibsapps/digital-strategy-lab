@@ -153,51 +153,7 @@ a:focus-visible {
     margin: 0.15rem 0 0;
 }
 
-/* Guide Panel */
-.guide-panel {
-    margin-bottom: 1.5rem;
-    background: #fcfdff;
-}
-
-.guide-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-    gap: 1.5rem;
-}
-
-@media (max-width: 860px) {
-    .guide-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-.guide-why p {
-    color: var(--text-muted);
-    font-size: 0.92rem;
-    margin: 0.6rem 0 0;
-}
-
-.guide-subhead {
-    font-size: 0.92rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--accent);
-    margin: 0 0 0.65rem;
-}
-
-.walkthrough-steps {
-    margin: 0;
-    padding-left: 1.2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-    font-size: 0.88rem;
-    color: var(--text-muted);
-}
-
-.walkthrough-steps strong {
-    color: var(--text-primary);
-}
+/* Guide Panel layout inherited from root /styles.css */
 
 /* Mode Deck */
 .mode-deck {

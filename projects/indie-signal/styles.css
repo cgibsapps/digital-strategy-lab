@@ -26,38 +26,7 @@
     display: none !important;
 }
 
-/* Guide panel layout (safe fallback alongside root styles.css) */
-.guide-panel {
-    margin-bottom: 1.75rem;
-}
-
-.guide-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
-}
-
-.guide-why p {
-    font-size: 0.92rem;
-    color: var(--text-muted);
-    margin-top: 0.65rem;
-}
-
-.guide-subhead {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: 0.65rem;
-}
-
-.walkthrough-steps {
-    padding-left: 1.2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-    font-size: 0.88rem;
-    color: var(--text-muted);
-}
+/* Guide panel layout inherited from root /styles.css */
 
 /* Seed Controls Deck */
 .control-deck {

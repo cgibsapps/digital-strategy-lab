@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Christian Gibson | Digital Strategy Lab</title>
-    <meta name="description" content="Interactive digital content operations, AEO/GEO readiness, civic storytelling, and open-data prototypes built by Christian Gibson, Digital Content Director in Washington, DC.">
+    <meta name="description" content="35 interactive web prototypes spanning editorial strategy, AI search readiness, B2B revenue modeling, agency client ops, higher-ed web governance, WordPress engineering, and open-data R&amp;D by Christian Gibson in Washington, DC.">
     <link rel="canonical" href="https://cgibsonlab.com/">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230f172a'/><text x='50' y='67' font-family='system-ui,sans-serif' font-size='52' font-weight='700' fill='%23ffffff' text-anchor='middle'>CG</text></svg>">
 
@@ -12,10 +12,10 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://cgibsonlab.com/">
     <meta property="og:title" content="Christian Gibson | Digital Strategy Lab">
-    <meta property="og:description" content="Seven interactive web prototypes exploring content operations, AI search readiness (AEO/GEO), conservation storytelling, and open-data product strategy.">
+    <meta property="og:description" content="35 live, zero-login web prototypes spanning content strategy, AI search (AEO/GEO), B2B growth, higher-ed advancement ops, WordPress engineering, and civic open-data R&amp;D.">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Christian Gibson | Digital Strategy Lab">
-    <meta name="twitter:description" content="Interactive content strategy, governance, and open-data prototypes by Christian Gibson (Washington, DC).">
+    <meta name="twitter:description" content="Interactive digital strategy, content operations, and web engineering prototypes by Christian Gibson (Washington, DC).">
 
     <!-- Person Schema for Search Name Disambiguation -->
     <script type="application/ld+json">
@@ -39,6 +39,7 @@
         "knowsAbout": [
             "Digital Content Strategy",
             "Content Operations",
+            "B2B Growth and SEO Strategy",
             "SEO, AEO, and GEO",
             "WCAG Web Accessibility",
             "WordPress and Drupal Governance",
@@ -48,14 +49,15 @@
     </script>
 
     <link rel="stylesheet" href="styles.css">
+    <script src="/hub.js" defer></script>
 </head>
 <body>
     <header class="hero">
         <div class="container">
-            <p class="hero-eyebrow">Christian Gibson &bull; Digital Content Director &amp; Operations Leader &bull; Washington, DC</p>
+            <p class="hero-eyebrow">Christian Gibson &bull; Digital Strategy, Content Ops &amp; Web Engineering &bull; Washington, DC</p>
             <h1>Digital Strategy Lab</h1>
             <p class="subtitle">
-                Interactive tools and open-data prototypes turning editorial governance, AI search readiness, and mission-driven storytelling into working systems.
+                35 interactive tools and open-data prototypes turning content strategy, AI search readiness, B2B growth, and hands-on web operations into working systems.
             </p>
             <div class="hero-actions" aria-label="Profile and contact links">
                 <a href="https://www.linkedin.com/in/christiangibson1/" class="hero-link primary" target="_blank" rel="noopener">LinkedIn &#8599;</a>
@@ -69,54 +71,148 @@
         <section class="intro">
             <h2>About the Lab</h2>
             <p>
-                With 15 years spanning digital operations, content strategy, and hands-on web development, I build practical systems that help mission-driven teams move faster without sacrificing quality or accessibility. Every prototype below runs live on zero-cost static or edge infrastructure—no logins required.
+                With 15 years spanning digital operations, content strategy, and hands-on web development, I build practical systems that help B2B, agency, and mission-driven teams connect strategy to measurable outcomes without sacrificing quality or accessibility. Every prototype below runs live on zero-cost static or edge infrastructure&mdash;no logins required.
             </p>
         </section>
 
-        <!-- Track 1: Editorial Strategy & Content Operations -->
-        <section class="track-section" aria-labelledby="trackOpsHeading">
+        <!-- Start Here: 4 Flagship Prototypes -->
+        <section class="featured-section" aria-labelledby="featuredHeading">
+            <div class="featured-header">
+                <span class="track-eyebrow">Start Here</span>
+                <h2 id="featuredHeading">4 Flagship Prototypes Across the Lab</h2>
+                <p class="track-desc">Short on time? Launch these four tools first to see the full span of editorial QA, revenue strategy, hands-on browser coding, and live API engineering.</p>
+            </div>
+            <div class="featured-grid">
+                <a href="/projects/aeo-grader/" class="featured-card">
+                    <span class="featured-kicker">Editorial &amp; AI Search</span>
+                    <h3>AEO/GEO &amp; Plain-Language Content Grader</h3>
+                    <p>Grade any draft for AI search clarity, reading level, and accessibility in seconds.</p>
+                    <span class="featured-cta">Launch Prototype &rarr;</span>
+                </a>
+                <a href="/projects/ltv-cac-modeler/" class="featured-card">
+                    <span class="featured-kicker">B2B Revenue Strategy</span>
+                    <h3>B2B Content-to-Pipeline &amp; LTV:CAC Modeler</h3>
+                    <p>Translate monthly content budgets into qualified sales pipeline and payback timelines.</p>
+                    <span class="featured-cta">Launch Prototype &rarr;</span>
+                </a>
+                <a href="/projects/event-media-studio/" class="featured-card">
+                    <span class="featured-kicker">Hands-On Web &amp; Canvas</span>
+                    <h3>Event Media-to-Web Prep &amp; Accessibility Studio</h3>
+                    <p>Crop and compress real event photos under 200KB and check WCAG text contrast in your browser.</p>
+                    <span class="featured-cta">Launch Prototype &rarr;</span>
+                </a>
+                <a href="/projects/indie-signal/" class="featured-card">
+                    <span class="featured-kicker">Edge Functions &amp; Open Data</span>
+                    <h3>Indie Signal &amp; Scout</h3>
+                    <p>Discover independent artists with transparent label verification across 135+ imprints.</p>
+                    <span class="featured-cta">Launch Prototype &rarr;</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Role-Based Focus Filter Bar (?focus=...) -->
+        <section class="focus-bar" aria-label="Filter lab by role or industry focus">
+            <div class="focus-bar-top">
+                <div>
+                    <span class="focus-label">Explore by Focus</span>
+                    <p id="focusStatusText" class="focus-note" aria-live="polite">Showing all 6 tracks (35 live prototypes).</p>
+                </div>
+                <button type="button" id="copyFocusUrlBtn" class="btn-ghost focus-copy-btn">Copy Share Link for This View</button>
+            </div>
+            <div class="focus-pills" role="group" aria-label="Portfolio focus views">
+                <button type="button" class="focus-btn" data-focus="all" aria-pressed="true">All 35 Tools (6 Tracks)</button>
+                <button type="button" class="focus-btn" data-focus="agency" aria-pressed="false">B2B &amp; Agency Strategy</button>
+                <button type="button" class="focus-btn" data-focus="editorial" aria-pressed="false">Editorial, SEO &amp; Governance</button>
+                <button type="button" class="focus-btn" data-focus="mission" aria-pressed="false">Higher Ed, Fundraising &amp; Civic</button>
+                <button type="button" class="focus-btn" data-focus="engineering" aria-pressed="false">Web Engineering &amp; Open-Data R&amp;D</button>
+            </div>
+        </section>
+
+        <div id="tracksContainer">
+        <!-- Track 01: Editorial Strategy, Search & Content Governance -->
+        <section class="track-section" id="track-01" data-track-key="editorial" data-focus-groups="all,agency,editorial,mission" data-tool-count="6" aria-labelledby="track-01Heading">
             <div class="track-header">
-                <span class="track-eyebrow">Track 01</span>
-                <h2 id="trackOpsHeading">Editorial Strategy &amp; Content Operations</h2>
-                <p class="track-desc">Tools modeling pre-publication QA, multi-audience brand governance, and sustainable team capacity math.</p>
+                <div class="track-header-top">
+                    <span class="track-eyebrow">Track 01</span>
+                    <span class="track-count">6 Tools</span>
+                </div>
+                <h2 id="track-01Heading">Editorial Strategy, Search &amp; Content Governance</h2>
+                <p class="track-desc">Everyday editorial systems that help writers and strategists publish clearer copy, show up in Google and AI search results, keep old articles fresh, and protect team bandwidth.</p>
             </div>
 
             <div class="projects-grid">
                 <article class="project-card">
                     <div>
-                        <span class="card-tag">SEO/AEO &bull; Accessibility</span>
+                        <span class="card-tag">AI Search • Readability • Accessibility</span>
                         <h3>AEO/GEO &amp; Plain-Language Content Grader</h3>
-                        <p><strong>The Problem:</strong> Organic discovery is shifting toward AI answer engines, yet mission-driven teams still publish dense, jargon-heavy copy that fails both readers and crawlers.</p>
-                        <p><strong>How It Works:</strong> Paste any draft—or test three built-in samples—for instant client-side scoring across AI search structure, Flesch-Kincaid readability, and WCAG copy hygiene, with a copyable QA summary.</p>
-                        <p><strong>Leadership Takeaway:</strong> Codifies editorial standards into a fast pre-flight rubric that helps writers ship accessible, discoverable copy consistently.</p>
+                        <p><strong>The Problem:</strong> More people get answers directly from AI summaries and Google, but teams still publish long, confusing drafts packed with jargon that both readers and search engines skip.</p>
+                        <p><strong>How It Works:</strong> Paste any draft—or test three built-in examples—to get an instant score for clear structure, reading level, and accessibility habits, plus a copyable fix list for writers.</p>
+                        <p><strong>Leadership Takeaway:</strong> Turns editorial quality standards into a quick pre-publish check so teams consistently ship clear, easy-to-find content.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/aeo-grader/" class="btn primary">Launch Tool</a>
                         <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/aeo-grader" class="btn secondary" target="_blank" rel="noopener">View Source</a>
                     </div>
                 </article>
-
                 <article class="project-card">
                     <div>
-                        <span class="card-tag">Brand Governance &bull; Funnel Strategy</span>
-                        <h3>&ldquo;Big Tent&rdquo; Audience &amp; Funnel Calibrator</h3>
-                        <p><strong>The Problem:</strong> Mission-driven organizations speak to wildly different audiences—yet generic messaging alienates key segments or fractures brand voice across channels.</p>
-                        <p><strong>How It Works:</strong> Filter across 10 civic themes and 40 tailored personas, then toggle Web, Email, and Social executions to inspect framing, emotional hooks, funnel alignment, and copyable creative briefs.</p>
-                        <p><strong>Leadership Takeaway:</strong> Turns abstract audience strategy into a repeatable governance matrix aligning editorial, social, and fundraising teams.</p>
+                        <span class="card-tag">Competitor Search • AI Answers • Briefs</span>
+                        <h3>Share of SERP &amp; AI Answer Surface Auditor</h3>
+                        <p><strong>The Problem:</strong> Ranking on Google is no longer just about regular links—buyers also check AI summaries, comparison pages, review sites, and community threads where competitors may be winning.</p>
+                        <p><strong>How It Works:</strong> Explore three sample software categories (or paste your own spreadsheet data), filter by how close a buyer is to purchasing, and click any missing spot to build a ready-to-assign creative brief.</p>
+                        <p><strong>Leadership Takeaway:</strong> Shows how I turn competitor search gaps directly into clear, prioritized writing assignments for a content team.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/share-of-serp/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/share-of-serp" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div>
+                        <span class="card-tag">Audience Strategy • Brand Voice</span>
+                        <h3>“Big Tent” Audience &amp; Funnel Calibrator</h3>
+                        <p><strong>The Problem:</strong> Large organizations have to talk to very different groups of people at the same time—and one-size-fits-all messaging either turns key audiences off or makes the brand sound inconsistent.</p>
+                        <p><strong>How It Works:</strong> Filter across 10 real-world themes and 40 audience profiles, then switch between Web, Email, and Social versions to see the right tone, hook, call to action, and copyable brief for each group.</p>
+                        <p><strong>Leadership Takeaway:</strong> Turns audience strategy into a shared playbook that keeps web, email, social, and fundraising teams speaking in one voice.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/big-tent-calibrator/" class="btn primary">Launch Tool</a>
                         <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/big-tent-calibrator" class="btn secondary" target="_blank" rel="noopener">View Source</a>
                     </div>
                 </article>
-
                 <article class="project-card">
                     <div>
-                        <span class="card-tag">Capacity Planning &bull; Workflow Math</span>
+                        <span class="card-tag">Content Audits • Refresh Planning</span>
+                        <h3>Content Decay &amp; Refresh Triage Tool</h3>
+                        <p><strong>The Problem:</strong> Older blog posts quietly lose Google traffic and leads over time, yet teams waste hours sorting spreadsheets instead of knowing which existing pages to update first.</p>
+                        <p><strong>How It Works:</strong> Review a 10-page sample audit (or paste your own CSV data) to automatically sort pages into four clear action buckets: Quick-Win Refresh, Rewrite for Leads, Combine &amp; Redirect, or Leave Alone.</p>
+                        <p><strong>Leadership Takeaway:</strong> Focuses writer time on fast, high-return updates to pages Google already trusts instead of starting every campaign from scratch.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/content-decay-triage/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/content-decay-triage" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div>
+                        <span class="card-tag">Pre-Publish QA • Redirect Checker</span>
+                        <h3>Pre-Publish SEO &amp; Redirect Preflight</h3>
+                        <p><strong>The Problem:</strong> Cut-off Google titles, sloppy URLs, and broken redirect chains quietly hurt search rankings after routine website publishes or redesigns.</p>
+                        <p><strong>How It Works:</strong> Preview how a page title and description look on desktop and mobile Google results, run a 10-point launch checklist, and paste redirect lists to automatically catch loops, chains, and duplicates.</p>
+                        <p><strong>Leadership Takeaway:</strong> Builds simple quality checks into writer and developer handoffs so avoidable publishing mistakes never go live.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/seo-redirect-preflight/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/seo-redirect-preflight" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div>
+                        <span class="card-tag">Team Bandwidth • Workflow Planning</span>
                         <h3>Content Ops Capacity &amp; Triage Simulator</h3>
-                        <p><strong>The Problem:</strong> Cross-division teams treat every request as urgent, pushing staff past capacity and tempting leadership to skip Legal or WCAG review buffers.</p>
-                        <p><strong>How It Works:</strong> Adjust internal and freelance hours, toggle Legal/QA buffers, and route multi-division intake requests (In-House, Freelance, Defer) to generate a live executive prioritization brief.</p>
-                        <p><strong>Leadership Takeaway:</strong> Replaces gut-feel workload debates with transparent capacity math that protects both creative teams and publishing quality.</p>
+                        <p><strong>The Problem:</strong> When every department marks its request as urgent, content teams get overloaded and leaders feel pressured to skip legal or accessibility reviews just to hit deadlines.</p>
+                        <p><strong>How It Works:</strong> Adjust staff and freelancer hours, test what happens when review safeguards are turned on or off, and assign requests to In-House, Freelance, or Next Sprint to create a shareable priority plan.</p>
+                        <p><strong>Leadership Takeaway:</strong> Replaces gut-feel workload arguments with clear math that protects both team health and publishing quality.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/ops-triage/" class="btn primary">Launch Tool</a>
@@ -125,142 +221,104 @@
                 </article>
             </div>
         </section>
-
-        <!-- Track 2: Civic & Conservation Storytelling -->
-        <section class="track-section" aria-labelledby="trackCivicHeading">
+        <!-- Track 02: B2B Revenue Strategy & Campaign Architecture -->
+        <section class="track-section" id="track-02" data-track-key="b2b-strategy" data-focus-groups="all,agency" data-tool-count="7" aria-labelledby="track-02Heading">
             <div class="track-header">
-                <span class="track-eyebrow">Track 02</span>
-                <h2 id="trackCivicHeading">Civic &amp; Conservation Storytelling</h2>
-                <p class="track-desc">Public-data narratives and ZIP-personalized tools bridging ecological research, accessible UX, and supporter conversion.</p>
+                <div class="track-header-top">
+                    <span class="track-eyebrow">Track 02</span>
+                    <span class="track-count">7 Tools</span>
+                </div>
+                <h2 id="track-02Heading">B2B Revenue Strategy &amp; Campaign Architecture</h2>
+                <p class="track-desc">Strategy tools built for B2B growth and marketing agencies—connecting content budgets directly to sales pipeline, planning smart 90-day launches, adjusting course mid-year, and proving business value in executive reviews.</p>
             </div>
 
             <div class="projects-grid">
                 <article class="project-card">
                     <div>
-                        <span class="card-tag">Data Storytelling &bull; Chart.js &bull; WCAG</span>
-                        <h3>&ldquo;PDF-to-Story&rdquo; Interactive Briefing Toggle</h3>
-                        <p><strong>The Problem:</strong> High-impact research gets trapped inside 20-page static PDFs that fail mobile readers, screen readers, and search discovery.</p>
-                        <p><strong>How It Works:</strong> Toggle between a simulated 20-page print report, a split-screen comparison, and an interactive Washington, DC tree-canopy briefing with Chart.js visuals, WCAG table parity, and role-based CTAs.</p>
-                        <p><strong>Leadership Takeaway:</strong> Bridges researchers, editors, and front-end UX to transform dense white papers into accessible public action.</p>
+                        <span class="card-tag">Revenue Math • Charts • ROI</span>
+                        <h3>B2B Content-to-Pipeline &amp; LTV:CAC Modeler</h3>
+                        <p><strong>The Problem:</strong> Many content reports focus on clicks and pageviews, while business leaders decide budgets based on how many paying customers a campaign brings in and how fast it pays for itself.</p>
+                        <p><strong>How It Works:</strong> Pick from three software company profiles, adjust deal size and monthly budget sliders, and compare broad blog traffic against buyer-focused pages on a live 12-month revenue chart.</p>
+                        <p><strong>Leadership Takeaway:</strong> Connects SEO and content planning directly to the revenue and payback numbers executives care about.</p>
                     </div>
-                    <div class="card-actions">
-                        <a href="/projects/pdf-to-story/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/pdf-to-story" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div>
-                        <span class="card-tag">Live iNaturalist API &bull; Strategist Mode</span>
-                        <h3>&ldquo;Local Wild&rdquo; Citizen-Science Story Starter</h3>
-                        <p><strong>The Problem:</strong> Open biodiversity platforms hold millions of local wildlife sightings, but raw taxonomic tables rarely engage everyday readers or spark conservation action.</p>
-                        <p><strong>How It Works:</strong> Enter any U.S. ZIP code to pull recent iNaturalist sightings into a 3-species editorial kit with plain-language stories, social captions, WCAG alt-text drafts, and a <em>Strategist Mode</em> funnel overlay.</p>
-                        <p><strong>Leadership Takeaway:</strong> Shows how lean digital teams can localize ecological storytelling across dozens of communities while mapping every asset to supporter growth.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/local-wild/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/local-wild" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div>
-                        <span class="card-tag">ZIP Ecoregion Routing &bull; Full-Funnel UX</span>
-                        <h3>Native vs. Invasive Field Guide &amp; Swap Planner</h3>
-                        <p><strong>The Problem:</strong> Everyday gardeners want to support local wildlife, but invasive ornamentals mimic native species and generic lists ignore whether someone has a balcony, yard, or park.</p>
-                        <p><strong>How It Works:</strong> Enter any U.S. ZIP code to compare regional invasive lookalikes side-by-side, build a custom 3-plant habitat swap plan by space type, and toggle <em>Strategist Mode</em> to inspect the SEO-to-membership funnel.</p>
-                        <p><strong>Leadership Takeaway:</strong> Connects hands-on habitat education with ZIP-personalized full-funnel digital strategy across organic search, email, and membership.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/native-field-guide/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/native-field-guide" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- Track 3: Open-Data Product R&D -->
-        <section class="track-section" aria-labelledby="trackRdHeading">
-            <div class="track-header">
-                <span class="track-eyebrow">Track 03</span>
-                <h2 id="trackRdHeading">Open-Data Product R&amp;D</h2>
-                <p class="track-desc">Full-stack serverless prototypes exploring transparent scoring algorithms and multi-persona market intelligence.</p>
-            </div>
-
-            <div class="projects-grid single-feature">
-                <article class="project-card">
-                    <div>
-                        <span class="card-tag">Cloudflare Edge Functions &bull; Multi-API</span>
-                        <h3>Indie Signal &amp; Scout</h3>
-                        <p><strong>The Problem:</strong> Streaming algorithms obscure corporate label backing behind opaque playlists, making it hard for listeners to support independent artists and for scouts to spot organic momentum.</p>
-                        <p><strong>How It Works:</strong> Input up to 10 seed artists or verified songs, set a Minimum Nicheness Score floor, run overlap-weighted discovery via ListenBrainz, MusicBrainz, and Deezer, inspect verifiable label receipts across 135+ imprints, and toggle between <em>Indie Listener</em> and <em>A&amp;R Scout</em> lenses.</p>
-                        <p><strong>Leadership Takeaway:</strong> Demonstrates multi-persona product architecture, transparent logarithmic scoring, and rate-limited serverless orchestration built on $0 open-data APIs.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/indie-signal/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/indie-signal" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- =========================================================================
-            TRACK 04: B2B Growth & Performance Strategy
-            ========================================================================= -->
-        <section class="track-section" aria-labelledby="track04Heading">
-            <div class="track-header">
-                <span class="track-eyebrow">TRACK 04</span>
-                <h2 id="track04Heading">B2B Growth &amp; Performance Strategy</h2>
-                <p class="track-desc">Revenue-anchored tools modeling SaaS unit economics, multi-surface AI/SERP visibility, agency account retention, and executive QBR storytelling.</p>
-            </div>
-
-            <div class="projects-grid">
-                <!-- Project 8: LTV:CAC Modeler -->
-                <article class="project-card">
-                    <span class="card-tags">Revenue Attribution &bull; Chart.js &bull; LTV:CAC</span>
-                    <h3>B2B Content-to-Pipeline &amp; LTV:CAC Modeler</h3>
-                    <p><strong>The Problem:</strong> Most content strategies report on pageviews and clicks, while B2B executives fund programs based on qualified pipeline, acquisition cost, and payback speed.</p>
-                    <p><strong>How It Works:</strong> Pick from 3 B2B SaaS presets, adjust ACV and monthly retainer sliders, and toggle between Traffic-First (TOFU) and Buyer-Intent (BOFU) mixes to inspect 12-month revenue break-even curves and copy a CFO-ready forecast brief.</p>
-                    <p><strong>Leadership Takeaway:</strong> Aligns SEO and content goal-setting directly with finance and sales targets during client kickoffs and QBRs.</p>
                     <div class="card-actions">
                         <a href="/projects/ltv-cac-modeler/" class="btn primary">Launch Tool</a>
                         <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/ltv-cac-modeler" class="btn secondary" target="_blank" rel="noopener">View Source</a>
                     </div>
                 </article>
-
-                <!-- Project 9: Share of SERP Auditor -->
                 <article class="project-card">
-                    <span class="card-tags">Share of SERP &bull; AI Overviews &bull; Creative Briefs</span>
-                    <h3>Share of SERP &amp; AI Answer Surface Auditor</h3>
-                    <p><strong>The Problem:</strong> Traditional rank trackers only monitor 10 blue links, missing how competitors dominate AI Overviews, comparison pages, review sites, and community threads.</p>
-                    <p><strong>How It Works:</strong> Audit 3 B2B SaaS categories (or paste custom CSV/JSON), filter by TOFU/MOFU/BOFU intent, and click any visibility gap to auto-generate a writer-ready Creative Brief.</p>
-                    <p><strong>Leadership Takeaway:</strong> Turns multi-surface competitive search intelligence directly into clear, prioritized editorial briefs.</p>
+                    <div>
+                        <span class="card-tag">Client Onboarding • 90-Day Planning</span>
+                        <h3>90-Day “Project Phase” Strategy Blueprint Builder</h3>
+                        <p><strong>The Problem:</strong> Dropping every new client into the same generic blog calendar on Day 1 ignores real starting roadblocks like missing sales tracking, technical site issues, or long buying cycles.</p>
+                        <p><strong>How It Works:</strong> Choose a client starting situation, toggle real-world roadblocks on or off, check off the manager goal-approval list, and copy a customized Month 1-to-3 launch roadmap.</p>
+                        <p><strong>Leadership Takeaway:</strong> Treats onboarding as a custom setup phase so goals are grounded in real data and aligned with leadership before publishing begins.</p>
+                    </div>
                     <div class="card-actions">
-                        <a href="/projects/share-of-serp/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/share-of-serp" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="/projects/project-phase-blueprint/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/project-phase-blueprint" class="btn secondary" target="_blank" rel="noopener">View Source</a>
                     </div>
                 </article>
-
-                <!-- Project 10: Enterprise Account Health Radar -->
                 <article class="project-card">
-                    <span class="card-tags">MRR Retention &bull; CSAT &bull; Account Expansion</span>
-                    <h3>Enterprise Account Health &amp; Expansion Radar</h3>
-                    <p><strong>The Problem:</strong> Agencies lose recurring retainer revenue when teams miss early churn signals&mdash;like champion turnover or slipping goal pace&mdash;or overlook prime moments to ask for referrals and cross-sells.</p>
-                    <p><strong>How It Works:</strong> Simulate live goal attainment, CSAT scores, contact changes, and Slack engagement across 6 concurrent B2B accounts to generate Internal Escalation Briefs or Expansion Playbooks.</p>
-                    <p><strong>Leadership Takeaway:</strong> Demonstrates proactive client retention, leadership escalation habits, and net revenue expansion thinking.</p>
+                    <div>
+                        <span class="card-tag">Strategy Updates • Hours Reallocation</span>
+                        <h3>Living Strategy Optimizer &amp; Mid-Year Pivot Simulator</h3>
+                        <p><strong>The Problem:</strong> Clients lose trust when teams keep following an outdated January plan after business priorities, target buyers, or Google search results shift halfway through the year.</p>
+                        <p><strong>How It Works:</strong> Pick from four realistic mid-year curveballs, review what to Pause, Keep, and Accelerate, adjust how many monthly hours shift into the new plan, and copy a clear revision proposal.</p>
+                        <p><strong>Leadership Takeaway:</strong> Shows how I treat strategy as a living plan—cutting tactics that stall and moving effort into what drives results right now.</p>
+                    </div>
                     <div class="card-actions">
-                        <a href="/projects/account-health-radar/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/account-health-radar" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="/projects/strategy-pivot-simulator/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/strategy-pivot-simulator" class="btn secondary" target="_blank" rel="noopener">View Source</a>
                     </div>
                 </article>
-
-                <!-- Project 11: Vanity Metrics to QBR Narrative Translator -->
                 <article class="project-card">
-                    <span class="card-tags">Executive QBR &bull; Chart.js &bull; Client Comms</span>
-                    <h3>B2B &ldquo;Vanity Metrics to QBR Narrative&rdquo; Translator</h3>
-                    <p><strong>The Problem:</strong> Clients lose trust when reports read like raw GA4/SEMrush data dumps&mdash;especially when surface-level traffic dips obscure strong pipeline growth.</p>
-                    <p><strong>How It Works:</strong> Toggle between Raw Tool Export, Side-by-Side Compare, and Executive QBR View across 3 realistic quarters, complete with Chart.js visuals, WCAG tables, and a one-click Bi-Weekly Slack Update generator.</p>
-                    <p><strong>Leadership Takeaway:</strong> Translates complex analytics into clear executive narratives that protect trust and guide next-quarter capital allocation.</p>
+                    <div>
+                        <span class="card-tag">Buyer-Led Campaigns • Creative Briefs</span>
+                        <h3>Customer Generation Campaign Architect</h3>
+                        <p><strong>The Problem:</strong> Locking boring PDF guides behind email forms inflates lead counts on paper, but most of those contacts have no interest in buying and get ignored by sales teams.</p>
+                        <p><strong>How It Works:</strong> Start with a real customer frustration and a competitor weakness, compare the old gated-PDF approach against an open buyer-first campaign, and generate a 3-piece campaign brief.</p>
+                        <p><strong>Leadership Takeaway:</strong> Builds honest, high-trust campaigns around real buyer objections so writers and designers create work that actually closes deals.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/customer-gen-architect/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/customer-gen-architect" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div>
+                        <span class="card-tag">Multi-Channel • Campaign Planning</span>
+                        <h3>Holistic Cross-Channel Campaign Multiplier</h3>
+                        <p><strong>The Problem:</strong> SEO and content teams often work in a bubble—publishing an article on their own while paid ads, social media, PR, and email teams start from scratch separately.</p>
+                        <p><strong>How It Works:</strong> Pick one flagship content piece and toggle which other marketing teams are involved to map tailored spin-off assets, spot cross-sell opportunities, and lay out a 4-week production plan.</p>
+                        <p><strong>Leadership Takeaway:</strong> Multiplies the return on every research project by wiring content directly into paid search, social, PR, email, and sales.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/cross-channel-multiplier/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/cross-channel-multiplier" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div>
+                        <span class="card-tag">Keyword Strategy • Client Buy-In</span>
+                        <h3>“Low-Volume Gold” Keyword Justifier</h3>
+                        <p><strong>The Problem:</strong> Clients often turn down the highest-converting search terms because SEO tools only show 30 to 60 searches a month, pushing teams toward broad topics that rarely close sales.</p>
+                        <p><strong>How It Works:</strong> Compare a small buyer-ready keyword against a 5,000-search educational topic using live deal-size sliders, then copy a clear 3-sentence explanation for your next client call or Slack message.</p>
+                        <p><strong>Leadership Takeaway:</strong> Settles the traffic-versus-revenue keyword debate in 15 seconds using simple, transparent math.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/low-volume-keyword-justifier/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/low-volume-keyword-justifier" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div>
+                        <span class="card-tag">Executive Reporting • Charts • Slack</span>
+                        <h3>B2B “Vanity Metrics to QBR Narrative” Translator</h3>
+                        <p><strong>The Problem:</strong> Clients tune out or panic when reports look like confusing Google Analytics spreadsheets—especially if broad blog traffic dips even while real sales leads are climbing.</p>
+                        <p><strong>How It Works:</strong> Switch between a cluttered raw data export, a side-by-side comparison, and a plain-English Quarterly Business Review across three realistic quarters, plus copy a ready-to-send Slack update.</p>
+                        <p><strong>Leadership Takeaway:</strong> Translates messy analytics into calm executive stories that explain what worked, what stalled, and what changes next.</p>
+                    </div>
                     <div class="card-actions">
                         <a href="/projects/qbr-translator/" class="btn primary">Launch Tool</a>
                         <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/qbr-translator" class="btn secondary" target="_blank" rel="noopener">View Source</a>
@@ -268,275 +326,182 @@
                 </article>
             </div>
         </section>
-
-        <!-- =========================================================================
-     TRACK 05: Day-to-Day Agency & SEO Ops Utilities
-     ========================================================================= -->
-        <section class="track-section" aria-labelledby="track05Heading">
+        <!-- Track 03: Agency Client Ops, Retention & Pod Systems -->
+        <section class="track-section" id="track-03" data-track-key="client-ops" data-focus-groups="all,agency" data-tool-count="6" aria-labelledby="track-03Heading">
             <div class="track-header">
-                <span class="track-eyebrow">TRACK 05</span>
-                <h2 id="track05Heading">Day-to-Day Agency &amp; SEO Ops Utilities</h2>
-                <p class="track-desc">Lightweight everyday utilities eliminating real agency bottlenecks: call recaps, SME review loops, account handoffs, scope trade-offs, keyword ROI, content decay, and technical pre-publish QA.</p>
-            </div>
-
-            <div class="projects-grid">
-                <article class="project-card">
-                    <span class="card-tags">Client Comms &bull; Asana Ops &bull; Time Saver</span>
-                    <h3>Bi-Weekly Call Prep, Recap &amp; Asana Formatter</h3>
-                    <p><strong>The Problem:</strong> Managing 6&ndash;10 accounts eats hours rewriting rough meeting notes into Slack updates, emails, and Asana tasks.</p>
-                    <p><strong>How It Works:</strong> Enter rough call notes and action items once to instantly output a shared-channel Slack recap, executive email, and Asana CSV task cards.</p>
-                    <p><strong>Leadership Takeaway:</strong> Standardizes post-call accountability across pods so nothing stalls between agency and client teams.</p>
-                    <div class="card-actions">
-                        <a href="/projects/call-recap-formatter/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/call-recap-formatter" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <span class="card-tags">Content Velocity &bull; SME Interviews &bull; B2B SaaS</span>
-                    <h3>15-Minute SME Interview &amp; Review Nudge Kit</h3>
-                    <p><strong>The Problem:</strong> Technical B2B articles stall for weeks waiting on busy engineers, PMs, or sales leaders to edit long Google Docs.</p>
-                    <p><strong>How It Works:</strong> Pick the expert role and topic to generate 5 voice-memo-ready interview questions plus Day 3, Day 7, and Day 10+ polite follow-up scripts.</p>
-                    <p><strong>Leadership Takeaway:</strong> Keeps content calendars on deadline without sacrificing authentic subject-matter authority.</p>
-                    <div class="card-actions">
-                        <a href="/projects/sme-interview-kit/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/sme-interview-kit" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <span class="card-tags">Retention &bull; Pod Transitions &bull; Client Trust</span>
-                    <h3>Zero-Drop Account Handoff Builder</h3>
-                    <p><strong>The Problem:</strong> Internal promotions and pod transitions trigger client churn when stakeholder quirks and active landmines get lost in Slack.</p>
-                    <p><strong>How It Works:</strong> Complete a guided 2-minute intake and readiness checklist to generate a 1-Page Internal Brief and warm Client Intro Email.</p>
-                    <p><strong>Leadership Takeaway:</strong> Protects MRR and executive confidence during high-growth internal team shifts.</p>
-                    <div class="card-actions">
-                        <a href="/projects/account-handoff-builder/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/account-handoff-builder" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <span class="card-tags">Scope Governance &bull; CSAT &bull; Soft Upsell</span>
-                    <h3>Diplomatic Scope &amp; Trade-Off Script Generator</h3>
-                    <p><strong>The Problem:</strong> Casual out-of-scope Slack favors either burn out creative pods or strain client CSAT when pushed back clumsily.</p>
-                    <p><strong>How It Works:</strong> Choose the surprise request, remaining retainer bandwidth, and client sentiment to generate three consultant-grade options: Sprint Swap, Next-Month Queue, and Soft Upsell.</p>
-                    <p><strong>Leadership Takeaway:</strong> Protects team sanity and retainer margins while turning extra asks into natural expansion moments.</p>
-                    <div class="card-actions">
-                        <a href="/projects/scope-tradeoff-scripts/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/scope-tradeoff-scripts" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <span class="card-tags">B2B SEO &bull; Revenue Math &bull; Client Buy-In</span>
-                    <h3>&ldquo;Low-Volume Gold&rdquo; Keyword Justifier</h3>
-                    <p><strong>The Problem:</strong> Clients reject the highest-converting B2B keywords because SEO tools show only 30&ndash;60 monthly searches.</p>
-                    <p><strong>How It Works:</strong> Compare a low-volume buyer keyword against a high-volume glossary post using live ACV and conversion sliders, plus a copyable 3-sentence Slack pitch.</p>
-                    <p><strong>Leadership Takeaway:</strong> Wins executive buy-in for revenue-first keyword roadmaps in 15 seconds live on a call.</p>
-                    <div class="card-actions">
-                        <a href="/projects/low-volume-keyword-justifier/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/low-volume-keyword-justifier" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <span class="card-tags">Content Audits &bull; CSV Paste &bull; Sprint Triage</span>
-                    <h3>Content Decay &amp; Refresh Triage Tool</h3>
-                    <p><strong>The Problem:</strong> Aging B2B blogs lose Page 1 rankings and AI citations while teams waste hours manually sorting audit spreadsheets.</p>
-                    <p><strong>How It Works:</strong> Inspect a 10-URL B2B audit (or paste custom CSV rows) to bucket pages into Quick-Win Refresh, Conversion/AI Rewrite, Merge &amp; 301, or Leave Alone.</p>
-                    <p><strong>Leadership Takeaway:</strong> Prioritizes high-return historical refreshes to hit quarterly NSM goals faster.</p>
-                    <div class="card-actions">
-                        <a href="/projects/content-decay-triage/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/content-decay-triage" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <span class="card-tags">Technical SEO &bull; SERP Preview &bull; 301 Validator</span>
-                    <h3>Pre-Publish SEO &amp; Redirect Preflight</h3>
-                    <p><strong>The Problem:</strong> Truncated title tags and broken 301 redirect chains silently drain organic rankings after routine publishes and CMS relaunches.</p>
-                    <p><strong>How It Works:</strong> Preview live desktop/mobile Google truncation with a 10-point QA sign-off, and validate 301 redirect maps for chains, loops, duplicates, and self-redirects.</p>
-                    <p><strong>Leadership Takeaway:</strong> Embeds fast technical QA gates into writer and engineering handoffs before mistakes hit production.</p>
-                    <div class="card-actions">
-                        <a href="/projects/seo-redirect-preflight/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/seo-redirect-preflight" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- =========================================================================
-     TRACK 06: Custom Strategy & Lifecycle Optimization
-     ========================================================================= -->
-        <section class="track-section" aria-labelledby="track06Heading">
-            <div class="track-header">
-                <span class="track-eyebrow">TRACK 06</span>
-                <h2 id="track06Heading">Custom Strategy &amp; Lifecycle Optimization</h2>
-                <p class="track-desc">Tools demonstrating end-to-end strategic excellence: 90-day Project Phase onboarding, living mid-year strategy pivots, Customer Generation campaign ideation, AsD roadblock diagnostics, and wired cross-channel multipliers.</p>
+                <div class="track-header-top">
+                    <span class="track-eyebrow">Track 03</span>
+                    <span class="track-count">6 Tools</span>
+                </div>
+                <h2 id="track-03Heading">Agency Client Ops, Retention &amp; Pod Systems</h2>
+                <p class="track-desc">Practical client-management utilities that prevent churn, keep multi-account teams organized, unstick slow reviews, and handle tricky conversations with calm professionalism.</p>
             </div>
 
             <div class="projects-grid">
                 <article class="project-card">
                     <div>
-                        <span class="card-tag">Project Phase &bull; NSM Alignment &bull; AsD Gate</span>
-                        <h3>90-Day &ldquo;Project Phase&rdquo; Strategy Blueprint Builder</h3>
-                        <p><strong>The Problem:</strong> Dropping every new client into a generic blog schedule misses broken attribution, technical debt, or long sales cycles.</p>
-                        <p><strong>How It Works:</strong> Pick a client archetype, toggle real-world starting constraints, verify the Associate Director goal-approval gate, and export a custom Month 1&ndash;3 roadmap.</p>
-                        <p><strong>Leadership Takeaway:</strong> Treats onboarding as a custom diagnostic foundation tied to data-backed NSM approval.</p>
+                        <span class="card-tag">Client Retention • Account Growth</span>
+                        <h3>Enterprise Account Health &amp; Expansion Radar</h3>
+                        <p><strong>The Problem:</strong> Agencies lose monthly retainers when teams only track weekly tasks and miss early warning signs—like a main client contact leaving or satisfaction slipping—or miss great moments to grow happy accounts.</p>
+                        <p><strong>How It Works:</strong> Adjust goal progress, satisfaction ratings, contact changes, and Slack responsiveness across six sample accounts to trigger early leadership warnings or referral and upsell playbooks.</p>
+                        <p><strong>Leadership Takeaway:</strong> Demonstrates commercial ownership—protecting recurring client revenue while spotting natural moments to expand relationships.</p>
                     </div>
                     <div class="card-actions">
-                        <a href="/projects/project-phase-blueprint/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/project-phase-blueprint" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="/projects/account-health-radar/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/account-health-radar" class="btn secondary" target="_blank" rel="noopener">View Source</a>
                     </div>
                 </article>
-
                 <article class="project-card">
                     <div>
-                        <span class="card-tag">Lifecycle Pivots &bull; Reallocation &bull; NSM Recovery</span>
-                        <h3>Living Strategy Optimizer &amp; Mid-Year Pivot Simulator</h3>
-                        <p><strong>The Problem:</strong> Accounts churn when agencies keep publishing kickoff calendars after business goals, ICP tiers, or Google AI Overviews shift mid-year.</p>
-                        <p><strong>How It Works:</strong> Simulate 4 mid-contract curveballs, compare Keep / Pause / Accelerate tracks, adjust hours reallocation, and copy a Strategy Revision Proposal.</p>
-                        <p><strong>Leadership Takeaway:</strong> Proves I continuously optimize strategies against historical performance over the lifetime of a client.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/strategy-pivot-simulator/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/strategy-pivot-simulator" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div>
-                        <span class="card-tag">Customer Generation &bull; Ideation &bull; Creative Briefs</span>
-                        <h3>Customer Generation Campaign Architect</h3>
-                        <p><strong>The Problem:</strong> Gating generic PDF eBooks inflates vanity MQL counts that sales teams ignore.</p>
-                        <p><strong>How It Works:</strong> Anchor ideation on real buyer pain and competitor weaknesses, contrast the Old MQL Trap vs. Customer Generation, and generate a 3-asset campaign pack.</p>
-                        <p><strong>Leadership Takeaway:</strong> Turns audience and competitor insights into ungated, high-intent campaigns writers and designers can execute immediately.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/customer-gen-architect/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/customer-gen-architect" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div>
-                        <span class="card-tag">Funnel Diagnostics &bull; AsD Partnership &bull; CRO</span>
+                        <span class="card-tag">Funnel Troubleshooting • Leadership Briefs</span>
                         <h3>NSM Roadblock Diagnostic &amp; AsD Decision Brief Builder</h3>
-                        <p><strong>The Problem:</strong> Reactive teams publish more blog posts when numbers dip&mdash;even when the real bottleneck is CRO, SERP CTR, or lead quality.</p>
-                        <p><strong>How It Works:</strong> Toggle 4 funnel health gauges (Visibility, CTR, Conversion, Lead Quality) to isolate root cause and build a 1-Page AsD Decision Brief with 2 options and a recommendation.</p>
-                        <p><strong>Leadership Takeaway:</strong> Models proactive executive partnership with an Associate Director whenever roadblocks threaten goal attainment.</p>
+                        <p><strong>The Problem:</strong> When a client falls behind their main goal, teams often guess and publish more blog posts—even when the real breakdown is page design, search titles, or unqualified leads.</p>
+                        <p><strong>How It Works:</strong> Toggle four simple funnel gauges (Visibility, Clicks, Page Conversion, and Lead Quality) to pinpoint the exact broken step and write a 1-page manager huddle brief with two options and a recommendation.</p>
+                        <p><strong>Leadership Takeaway:</strong> Models proactive leadership partnership—bringing managers a clear diagnosis and smart solutions instead of just raw problems.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/nsm-roadblock-diagnostic/" class="btn primary">Launch Tool</a>
                         <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/nsm-roadblock-diagnostic" class="btn secondary" target="_blank" rel="noopener">View Source</a>
                     </div>
                 </article>
-
                 <article class="project-card">
                     <div>
-                        <span class="card-tag">DiscoverabilityOS&trade; &bull; Cross-Division &bull; Production</span>
-                        <h3>Holistic Cross-Channel Campaign Multiplier</h3>
-                        <p><strong>The Problem:</strong> Siloed SEO teams publish articles in isolation while Paid Media, Paid Social, PR, and Email reinvent messaging separately.</p>
-                        <p><strong>How It Works:</strong> Pick an anchor SEO hub and toggle active divisions to generate a Hub-and-Spoke Channel Map, cross-sell pitches, and a 4-week synchronized Asana sequence.</p>
-                        <p><strong>Leadership Takeaway:</strong> Connects Content &amp; SEO directly to Paid, Communications, Lifecycle, and Sales for holistic revenue growth.</p>
+                        <span class="card-tag">Client Recaps • Asana Tasks • Time Saver</span>
+                        <h3>Bi-Weekly Call Prep, Recap &amp; Asana Formatter</h3>
+                        <p><strong>The Problem:</strong> Managing 6 to 10 client accounts eats hours every week rewriting rough meeting notes into Slack updates, follow-up emails, and project tasks.</p>
+                        <p><strong>How It Works:</strong> Enter quick bullet notes and action items once (or load a sample call) to instantly create a friendly Slack recap, an executive email, and copy-paste Asana task cards with clear owners and dates.</p>
+                        <p><strong>Leadership Takeaway:</strong> Keeps agency and client teams aligned after every call while cutting repetitive admin cleanup time.</p>
                     </div>
                     <div class="card-actions">
-                        <a href="/projects/cross-channel-multiplier/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/cross-channel-multiplier" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="/projects/call-recap-formatter/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/call-recap-formatter" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div>
+                        <span class="card-tag">Expert Interviews • Review Follow-Ups</span>
+                        <h3>15-Minute SME Interview &amp; Review Nudge Kit</h3>
+                        <p><strong>The Problem:</strong> Expert articles stall for weeks when busy engineers, product managers, or sales leaders ignore long Google Docs asking for open-ended feedback.</p>
+                        <p><strong>How It Works:</strong> Pick the expert&#x27;s role and article topic to generate five sharp questions built for a 15-minute call or voice memo, plus polite Day 3, Day 7, and Day 10+ follow-up scripts.</p>
+                        <p><strong>Leadership Takeaway:</strong> Keeps publishing calendars moving on time while capturing genuine expert insights writers cannot fake.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/sme-interview-kit/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/sme-interview-kit" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div>
+                        <span class="card-tag">Team Transitions • Client Trust</span>
+                        <h3>Zero-Drop Account Handoff Builder</h3>
+                        <p><strong>The Problem:</strong> Clients get nervous during internal promotions or team changes when important context—like executive preferences or past frustrations—gets buried in old chats.</p>
+                        <p><strong>How It Works:</strong> Fill out a quick 2-minute intake and readiness checklist to generate both a 1-page internal briefing for the new lead and a warm, reassuring intro email for the client.</p>
+                        <p><strong>Leadership Takeaway:</strong> Turns risky internal account transitions into smooth handoffs that protect client trust and retention.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/account-handoff-builder/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/account-handoff-builder" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div>
+                        <span class="card-tag">Scope Boundaries • Client Comms</span>
+                        <h3>Diplomatic Scope &amp; Trade-Off Script Generator</h3>
+                        <p><strong>The Problem:</strong> Saying yes to every casual last-minute Slack favor burns out the creative team, while pushing back bluntly hurts client satisfaction.</p>
+                        <p><strong>How It Works:</strong> Pick the surprise request, remaining monthly hours, and client mood to generate three polite, ready-to-send replies: swap a planned task, schedule it next month, or offer a small add-on sprint.</p>
+                        <p><strong>Leadership Takeaway:</strong> Protects team capacity and project margins while keeping client relationships warm and collaborative.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/scope-tradeoff-scripts/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/scope-tradeoff-scripts" class="btn secondary" target="_blank" rel="noopener">View Source</a>
                     </div>
                 </article>
             </div>
         </section>
-
-        <!-- =========================================================================
-     TRACK 07: Advancement, Fundraising & Higher-Ed Web Ops
-     ========================================================================= -->
-        <section class="track-section" aria-labelledby="track07Heading">
+        <!-- Track 04: Advancement, Fundraising & Higher-Ed Web Ops -->
+        <section class="track-section" id="track-04" data-track-key="advancement" data-focus-groups="all,mission,editorial" data-tool-count="6" aria-labelledby="track-04Heading">
             <div class="track-header">
-                <span class="track-eyebrow">TRACK 07</span>
-                <h2 id="track07Heading">Advancement, Fundraising &amp; Higher-Ed Web Ops</h2>
-                <p class="track-desc">Proactive stewardship systems built for Development &amp; Alumni Relations (DAR): donor storytelling hubs, Drupal editor training sandboxes, intake SLAs, multi-subdomain governance, OUC/vendor escalation packets, and HTML5 Canvas event media prep.</p>
+                <div class="track-header-top">
+                    <span class="track-eyebrow">Track 04</span>
+                    <span class="track-count">6 Tools</span>
+                </div>
+                <h2 id="track-04Heading">Advancement, Fundraising &amp; Higher-Ed Web Ops</h2>
+                <p class="track-desc">Web strategy, governance, and media systems designed for university Advancement, Alumni Relations, and fundraising teams—turning quiet CMS weeks into lasting organizational tools.</p>
             </div>
 
             <div class="projects-grid">
                 <article class="project-card">
                     <div>
-                        <span class="card-tag">Donor UX &bull; Fundraising &bull; Asset Ops</span>
+                        <span class="card-tag">Donor Experience • Fundraising • Assets</span>
                         <h3>Flagship Fundraising Campaign &amp; Donor UX Blueprint</h3>
-                        <p><strong>The Problem:</strong> Institutional fundraising pages often mirror flat print flyers, missing student impact, mobile giving paths, and heritage storytelling.</p>
-                        <p><strong>How It Works:</strong> Toggle Standard Event Page vs. Donor Storytelling Hub across 4 Advancement campaigns, click any block to read its UX rationale, and export a cross-campus asset checklist.</p>
-                        <p><strong>Leadership Takeaway:</strong> Turns routine event publishing into repeatable, donor-converting web storytelling systems.</p>
+                        <p><strong>The Problem:</strong> Many university fundraising pages look like flat event flyers—listing dates and ticket prices without student stories, mobile giving buttons, or emotional connection.</p>
+                        <p><strong>How It Works:</strong> Compare a basic event notice against an upgraded storytelling hub across four signature campaigns, click any section to read why it helps convert donors, and copy a campus asset checklist.</p>
+                        <p><strong>Leadership Takeaway:</strong> Turns one-off event pages into repeatable donor storytelling hubs backed by clear UX reasoning.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/giving-campaign-blueprint/" class="btn primary">Launch Tool</a>
                         <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/giving-campaign-blueprint" class="btn secondary" target="_blank" rel="noopener">View Source</a>
                     </div>
                 </article>
-
                 <article class="project-card">
                     <div>
-                        <span class="card-tag">Drupal Training &bull; OUC Brand &bull; WCAG</span>
+                        <span class="card-tag">Drupal Training • Brand Rules • WCAG</span>
                         <h3>CMS Editor Training &amp; Brand Guardrail Sandbox</h3>
-                        <p><strong>The Problem:</strong> One-on-one CMS coaching eats hours every semester while messy Word pastes, 9MB photos, and vague links still sneak into production.</p>
-                        <p><strong>How It Works:</strong> Practice spotting and fixing 6 real Drupal mistakes live, then answer 3 questions in the Central Comms (OUC) Approval Router to get the exact publishing lane.</p>
-                        <p><strong>Leadership Takeaway:</strong> Scales distributed editor governance into a self-service training tool protecting brand and accessibility.</p>
+                        <p><strong>The Problem:</strong> Training staff, faculty, and students one-on-one takes hours every semester, yet messy Word formatting, huge raw photos, and vague links still sneak onto live pages.</p>
+                        <p><strong>How It Works:</strong> Click through six common website editing mistakes to see the clean, accessible fix in action, then answer three quick questions to learn when edits can publish right away versus when central communications must review.</p>
+                        <p><strong>Leadership Takeaway:</strong> Scales website training into a self-service tool that protects brand standards and accessibility across campus.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/cms-editor-sandbox/" class="btn primary">Launch Tool</a>
                         <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/cms-editor-sandbox" class="btn secondary" target="_blank" rel="noopener">View Source</a>
                     </div>
                 </article>
-
                 <article class="project-card">
                     <div>
-                        <span class="card-tag">Intake Governance &bull; SLA Math &bull; PM Ops</span>
+                        <span class="card-tag">Web Intake • Realistic Deadlines</span>
                         <h3>Advancement Web Request Intake &amp; Deadline Triage Builder</h3>
-                        <p><strong>The Problem:</strong> Last-minute emails with missing copy, photos, or giving links derail planned fundraising launches and create avoidable rework.</p>
-                        <p><strong>How It Works:</strong> Check asset readiness and timeline against standard SLAs to flag blockers upfront and generate both a clean PM Ticket and a diplomatic Stakeholder Reply.</p>
-                        <p><strong>Leadership Takeaway:</strong> Cuts turnaround chaos and sets calm, transparent expectations across gift officers and event planners.</p>
+                        <p><strong>The Problem:</strong> Last-minute emails missing approved copy, photos, or tested donation links derail planned launches and create frantic rework.</p>
+                        <p><strong>How It Works:</strong> Choose the size of the web request, target launch date, and which materials are actually ready to flag missing blockers upfront and generate a clean project ticket plus a polite reply.</p>
+                        <p><strong>Leadership Takeaway:</strong> Sets calm, transparent expectations across campus partners so web projects launch smoothly and on time.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/advancement-intake-triage/" class="btn primary">Launch Tool</a>
                         <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/advancement-intake-triage" class="btn secondary" target="_blank" rel="noopener">View Source</a>
                     </div>
                 </article>
-
                 <article class="project-card">
                     <div>
-                        <span class="card-tag">Site Governance &bull; GA4 &bull; SEO Audits</span>
+                        <span class="card-tag">Site Maintenance • Analytics • SEO</span>
                         <h3>Advancement Content Freshness &amp; Donor-Funnel Auditor</h3>
-                        <p><strong>The Problem:</strong> Expired gala dates, stale scholarship cycles, and 70%-bounce giving pages quietly cost donations between major campaigns.</p>
-                        <p><strong>How It Works:</strong> Filter a 3-subdomain audit (Giving, Alumni, Events), inspect a 12-month higher-ed maintenance calendar, and click any flagged URL to draft an owner check-in email.</p>
-                        <p><strong>Leadership Takeaway:</strong> Turns quiet CMS weeks into proactive quality, analytics, and conversion stewardship.</p>
+                        <p><strong>The Problem:</strong> Between major events, websites quietly collect expired gala dates, outdated scholarship numbers, departed board members, and confusing giving pages that cost real donations.</p>
+                        <p><strong>How It Works:</strong> Filter a health audit across Giving, Alumni, and Event sites, review a 12-month higher-ed maintenance calendar, and click any flagged page to draft a friendly check-in email to its campus owner.</p>
+                        <p><strong>Leadership Takeaway:</strong> Uses downtime proactively to keep multi-site content accurate, easy to find on Google, and ready for donors.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/advancement-freshness-auditor/" class="btn primary">Launch Tool</a>
                         <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/advancement-freshness-auditor" class="btn secondary" target="_blank" rel="noopener">View Source</a>
                     </div>
                 </article>
-
                 <article class="project-card">
                     <div>
-                        <span class="card-tag">OUC &amp; Vendor Ops &bull; Executive Comms</span>
+                        <span class="card-tag">Central Comms • Web Vendor Support</span>
                         <h3>Central Comms (OUC) &amp; Web Vendor Escalation Packager</h3>
-                        <p><strong>The Problem:</strong> Vague bug reports turn 20-minute vendor fixes into two-week email chains while Advancement leaders worry about donor impact.</p>
-                        <p><strong>How It Works:</strong> Route 5 common institutional web issues to the right lane (DAR, OUC, or Vendor) and generate a Developer Technical Ticket plus a calm VP Status Update simultaneously.</p>
-                        <p><strong>Leadership Takeaway:</strong> Bridges technical vendors and non-technical fundraising executives while keeping donations uninterrupted.</p>
+                        <p><strong>The Problem:</strong> Vague bug reports turn quick fixes into two-week email chains between Advancement, central communications, and outside web vendors while leaders worry if donors can still give.</p>
+                        <p><strong>How It Works:</strong> Pick from five common website issues to confirm who owns the fix, then generate a detailed technical ticket for engineers alongside a calm, plain-English update for non-technical executives.</p>
+                        <p><strong>Leadership Takeaway:</strong> Bridges technical vendors and fundraising leaders—cutting fix time while keeping donations protected with fast workarounds.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/vendor-escalation-packager/" class="btn primary">Launch Tool</a>
                         <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/vendor-escalation-packager" class="btn secondary" target="_blank" rel="noopener">View Source</a>
                     </div>
                 </article>
-
                 <article class="project-card">
                     <div>
-                        <span class="card-tag">HTML5 Canvas &bull; Event Media &bull; WCAG AA</span>
+                        <span class="card-tag">HTML5 Canvas • Event Photos • WCAG AA</span>
                         <h3>Event Media-to-Web Prep &amp; Accessibility Studio</h3>
-                        <p><strong>The Problem:</strong> Uncompressed 8MB event photos, illegible hero overlays, and missing alt text slow mobile pages and fail WCAG standards.</p>
-                        <p><strong>How It Works:</strong> Upload any real photo (or test 3 built-in campus scenes) to crop, compress under 200KB, verify WCAG AA overlay contrast, download JPGs, and copy Drupal media metadata.</p>
-                        <p><strong>Leadership Takeaway:</strong> Delivers a real, zero-backend browser utility uniting event photography, HTML5 Canvas engineering, and accessibility.</p>
+                        <p><strong>The Problem:</strong> Uploading giant 8MB camera photos right after an alumni reception slows down mobile pages, hides white headline text, and leaves out required accessibility descriptions.</p>
+                        <p><strong>How It Works:</strong> Upload any real photo from your device (or test three built-in scenes) to crop four web sizes, compress under 200KB, check text contrast, download ready-to-upload JPGs, and copy Drupal alt-text notes.</p>
+                        <p><strong>Leadership Takeaway:</strong> Unites event photography, hands-on browser coding, web speed, and accessibility in a real tool anyone on staff can use.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/event-media-studio/" class="btn primary">Launch Tool</a>
@@ -545,95 +510,90 @@
                 </article>
             </div>
         </section>
-
-        <!-- =========================================================================
-     TRACK 08: Agency Web Engineering, WordPress Ops & Creative-Dev Systems
-     ========================================================================= -->
-        <section class="track-section" aria-labelledby="track08Heading">
+        <!-- Track 05: Agency Web Engineering & WordPress Ops -->
+        <section class="track-section" id="track-05" data-track-key="wp-engineering" data-focus-groups="all,agency,engineering" data-tool-count="6" aria-labelledby="track-05Heading">
             <div class="track-header">
-                <span class="track-eyebrow">TRACK 08</span>
-                <h2 id="track08Heading">Agency Web Engineering, WordPress Ops &amp; Creative-Dev Systems</h2>
-                <p class="track-desc">Systems built from real agency WordPress engineering&mdash;empowering Account Executives, protecting Creative Team designs, safeguarding email-safe DNS launches, and scaling security care across 30+ client sites.</p>
+                <div class="track-header-top">
+                    <span class="track-eyebrow">Track 05</span>
+                    <span class="track-count">6 Tools</span>
+                </div>
+                <h2 id="track-05Heading">Agency Web Engineering &amp; WordPress Ops</h2>
+                <p class="track-desc">Hands-on agency engineering tools covering platform selection, designer-to-developer handoffs, email-safe launches, multi-site WordPress security care, support routing, and team documentation.</p>
             </div>
 
             <div class="projects-grid">
                 <article class="project-card">
                     <div>
-                        <span class="card-tag">Platform Agnostic &bull; Scoping &bull; AE Enablement</span>
+                        <span class="card-tag">WordPress • Squarespace • Wix Scoping</span>
                         <h3>Agency CMS &amp; Build-Path Selector</h3>
-                        <p><strong>The Problem:</strong> Mis-scoped proposals sell custom WordPress builds to lean nonprofits or force complex CRM integrations onto Wix.</p>
-                        <p><strong>How It Works:</strong> Toggle 6 discovery factors to score WordPress Custom Child Theme, WordPress + Divi, Squarespace, and Wix, catch scope traps early, and export a Client Recommendation Brief.</p>
-                        <p><strong>Leadership Takeaway:</strong> Equips Account Executives with platform-agnostic technical consultation before contracts are signed.</p>
+                        <p><strong>The Problem:</strong> Agencies run into trouble when proposals sell complex custom WordPress sites to tiny nonprofits with no upkeep budget, or try to force heavy integrations onto simple builders.</p>
+                        <p><strong>How It Works:</strong> Toggle six everyday client factors—budget, integrations, design needs, SEO scale, staff comfort, and timeline—to score four platforms, catch scope traps early, and copy a clear recommendation.</p>
+                        <p><strong>Leadership Takeaway:</strong> Helps account teams pitch the right website platform during sales discovery without pulling a developer into every early call.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/cms-platform-selector/" class="btn primary">Launch Tool</a>
                         <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/cms-platform-selector" class="btn secondary" target="_blank" rel="noopener">View Source</a>
                     </div>
                 </article>
-
                 <article class="project-card">
                     <div>
-                        <span class="card-tag">Creative + Dev Bridge &bull; Divi &bull; WCAG AA</span>
+                        <span class="card-tag">Design-to-Dev • Mobile UX • WCAG</span>
                         <h3>Creative-to-Dev Handoff &amp; Responsive Spec Validator</h3>
-                        <p><strong>The Problem:</strong> Desktop mockups frequently break in WordPress builds when mobile stacking, hover/focus states, contrast, or dynamic text overflow go undefined.</p>
-                        <p><strong>How It Works:</strong> Toggle 7 real mockup-to-build traps between Breaks in Build and Dev-Ready visual previews and copy a Creative-to-Dev Handoff Spec Sheet.</p>
-                        <p><strong>Leadership Takeaway:</strong> Protects Art Director vision while eliminating last-minute layout rework and WCAG fixes.</p>
+                        <p><strong>The Problem:</strong> Static desktop designs often break during real WordPress builds when mobile stacking, button states, text length, or color contrast are left undefined.</p>
+                        <p><strong>How It Works:</strong> Click through seven common design-to-build traps, switch live previews from broken to build-ready, and copy a clear handoff checklist that aligns designers and developers.</p>
+                        <p><strong>Leadership Takeaway:</strong> Protects the creative team&#x27;s visual design while cutting last-minute layout fixes and accessibility errors.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/creative-dev-handoff/" class="btn primary">Launch Tool</a>
                         <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/creative-dev-handoff" class="btn secondary" target="_blank" rel="noopener">View Source</a>
                     </div>
                 </article>
-
                 <article class="project-card">
                     <div>
-                        <span class="card-tag">DNS Cutover &bull; Flywheel &bull; M365 Safety</span>
+                        <span class="card-tag">DNS Safety • Website Launch • Email</span>
                         <h3>Zero-Downtime DNS &amp; WordPress Launch Preflight</h3>
-                        <p><strong>The Problem:</strong> Pointing GoDaddy or Namecheap DNS to a new server can accidentally knock out Microsoft 365 email or leave WordPress hidden from Google.</p>
-                        <p><strong>How It Works:</strong> Inspect an Email-Safe DNS Guardrail table separating web (A/CNAME) from protected email (MX/TXT), run an 8-point cutover checklist, and copy a Client Launch Notice.</p>
-                        <p><strong>Leadership Takeaway:</strong> Turns stressful website launches into calm, repeatable zero-downtime routines.</p>
+                        <p><strong>The Problem:</strong> Pointing a client&#x27;s domain to a new web server on launch day can accidentally knock out their company email or leave the new site hidden from Google.</p>
+                        <p><strong>How It Works:</strong> Choose the domain registrar, host, and email system to view a color-coded table showing which web records to update and which email records never to touch, plus a cutover checklist and client notice.</p>
+                        <p><strong>Leadership Takeaway:</strong> Turns high-stress website launches into calm, repeatable steps that protect client email and search rankings.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/dns-launch-preflight/" class="btn primary">Launch Tool</a>
                         <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/dns-launch-preflight" class="btn secondary" target="_blank" rel="noopener">View Source</a>
                     </div>
                 </article>
-
                 <article class="project-card">
                     <div>
-                        <span class="card-tag">WordPress Fleet &bull; Security &bull; Care Plans</span>
+                        <span class="card-tag">Multi-Site WordPress • Security • Backups</span>
                         <h3>30-Site WordPress Hosting, Security &amp; Care Plan Monitor</h3>
-                        <p><strong>The Problem:</strong> Managing dozens of WordPress sites risks untested plugin downtime&mdash;and clients cancel hosting retainers when invisible backend upkeep goes unreported.</p>
-                        <p><strong>How It Works:</strong> Filter an agency fleet across Flywheel and DigitalOcean, step sites through Backup &rarr; Staging QA &rarr; Production Push, and generate a plain-English Monthly Care Plan Report.</p>
-                        <p><strong>Leadership Takeaway:</strong> Turns proactive WordPress hosting and security into visible monthly retention value for Account Executives.</p>
+                        <p><strong>The Problem:</strong> Maintaining dozens of client websites risks broken plugin updates—and clients often cancel monthly care plans when they cannot see the behind-the-scenes security work protecting their site.</p>
+                        <p><strong>How It Works:</strong> Filter a multi-client WordPress fleet across Flywheel and DigitalOcean, step flagged sites safely through Backup, Staging Test, and Live Push, and copy a plain-English monthly care report.</p>
+                        <p><strong>Leadership Takeaway:</strong> Turns quiet server upkeep and security patching into clear monthly value that retains recurring agency revenue.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/wp-care-plan-monitor/" class="btn primary">Launch Tool</a>
                         <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/wp-care-plan-monitor" class="btn secondary" target="_blank" rel="noopener">View Source</a>
                     </div>
                 </article>
-
                 <article class="project-card">
                     <div>
-                        <span class="card-tag">Support Triage &bull; Monday.com &bull; AE Ops</span>
+                        <span class="card-tag">Support Triage • Account &amp; Dev Alignment</span>
                         <h3>Agency Support Ticket Translator &amp; Unified Intake Router</h3>
-                        <p><strong>The Problem:</strong> Forwarding vague client emails (&ldquo;homepage looks weird!&rdquo;) burns hours in Slack back-and-forth and blurs Care Plan fixes with out-of-scope requests.</p>
-                        <p><strong>How It Works:</strong> Translate 5 vague client emails into diagnosed tech layers, a structured Monday.com Dev Ticket, and a friendly 3-Question AE Reply.</p>
-                        <p><strong>Leadership Takeaway:</strong> Cuts AE admin overhead and protects developer focus across dozens of concurrent client accounts.</p>
+                        <p><strong>The Problem:</strong> Forwarding vague client emails like “our site looks weird on my phone” creates long Slack back-and-forth and blurs routine bug fixes with billable feature requests.</p>
+                        <p><strong>How It Works:</strong> Pick from five realistic vague client emails to identify the real technical issue, generate a clear developer ticket for Monday.com, and copy a friendly 3-question reply for the account lead.</p>
+                        <p><strong>Leadership Takeaway:</strong> Saves account managers hours of weekly back-and-forth while giving developers the exact details needed to fix issues fast.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/agency-support-router/" class="btn primary">Launch Tool</a>
                         <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/agency-support-router" class="btn secondary" target="_blank" rel="noopener">View Source</a>
                     </div>
                 </article>
-
                 <article class="project-card">
                     <div>
-                        <span class="card-tag">SOP Documentation &bull; Git &bull; Client Offboarding</span>
+                        <span class="card-tag">Documentation • Git • Client Guides</span>
                         <h3>Agency SOP &amp; Client WordPress Offboarding Playbook Builder</h3>
-                        <p><strong>The Problem:</strong> Tribal engineering knowledge slows down new hires while under-documented client launches trigger endless basic editing emails.</p>
-                        <p><strong>How It Works:</strong> Customize 4 core agency playbooks (Git Child Themes, Launch Security, Client Divi Editing, Monthly Plugin Updates) and export clean Notion/Markdown SOPs.</p>
-                        <p><strong>Leadership Takeaway:</strong> Codifies engineering standards and client offboarding into scalable, agency-wide documentation.</p>
+                        <p><strong>The Problem:</strong> When workflows only live in one developer&#x27;s head, new hires struggle to ramp up and clients keep emailing support for basic photo or text edits after launch.</p>
+                        <p><strong>How It Works:</strong> Choose from four essential WordPress playbooks (Git setup, launch security, client editing guide, and monthly updates), plug in agency and client names, and copy clean Markdown docs.</p>
+                        <p><strong>Leadership Takeaway:</strong> Turns individual good habits into repeatable team playbooks and friendly client guides that reduce support volume.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/agency-sop-builder/" class="btn primary">Launch Tool</a>
@@ -642,10 +602,73 @@
                 </article>
             </div>
         </section>
+        <!-- Track 06: Civic Storytelling & Open-Data Product R&D -->
+        <section class="track-section" id="track-06" data-track-key="civic-rd" data-focus-groups="all,mission,engineering" data-tool-count="4" aria-labelledby="track-06Heading">
+            <div class="track-header">
+                <div class="track-header-top">
+                    <span class="track-eyebrow">Track 06</span>
+                    <span class="track-count">4 Tools</span>
+                </div>
+                <h2 id="track-06Heading">Civic Storytelling &amp; Open-Data Product R&amp;D</h2>
+                <p class="track-desc">Live-API prototypes and public-data stories exploring transparent algorithms, ZIP-code personalization, and turning dense research reports into accessible community action.</p>
+            </div>
 
-
-
-
+            <div class="projects-grid">
+                <article class="project-card">
+                    <div>
+                        <span class="card-tag">Serverless Edge • Live Open APIs</span>
+                        <h3>Indie Signal &amp; Scout</h3>
+                        <p><strong>The Problem:</strong> Streaming apps rarely show which artists are backed by major corporate labels, making it tough for fans to support independent musicians and for scouts to spot genuine underground buzz.</p>
+                        <p><strong>How It Works:</strong> Enter up to 10 favorite artists or songs, set a nicheness floor, pull live recommendations from open music databases, check verifiable record-label receipts, and switch between Listener and Scout views.</p>
+                        <p><strong>Leadership Takeaway:</strong> Demonstrates full-stack product thinking, transparent scoring math, and serverless API integration built on free open data.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/indie-signal/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/indie-signal" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div>
+                        <span class="card-tag">Interactive Data • Charts • WCAG</span>
+                        <h3>“PDF-to-Story” Interactive Briefing Toggle</h3>
+                        <p><strong>The Problem:</strong> Important research often gets buried inside 20-page PDF downloads that are frustrating to read on phones, hard for screen readers to navigate, and invisible in search.</p>
+                        <p><strong>How It Works:</strong> Switch between a flat print-style PDF mockup, a side-by-side comparison, and an interactive Washington, DC tree-canopy web story with live charts, accessible data tables, and tailored calls to action.</p>
+                        <p><strong>Leadership Takeaway:</strong> Bridges researchers, editors, and web design to turn heavy reports into engaging public stories that drive action.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/pdf-to-story/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/pdf-to-story" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div>
+                        <span class="card-tag">Live Wildlife API • Localized Content</span>
+                        <h3>“Local Wild” Citizen-Science Story Starter</h3>
+                        <p><strong>The Problem:</strong> Public wildlife databases hold millions of local nature sightings, but raw scientific tables rarely inspire everyday readers to care or get involved locally.</p>
+                        <p><strong>How It Works:</strong> Type any U.S. ZIP code to pull recent nearby sightings into a 3-species content kit with plain-language blurbs, social posts, accessibility alt text, and a strategist funnel view.</p>
+                        <p><strong>Leadership Takeaway:</strong> Shows how a lean digital team can automatically localize storytelling across dozens of communities and connect it to supporter growth.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/local-wild/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/local-wild" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div>
+                        <span class="card-tag">ZIP Personalization • Supporter Funnel</span>
+                        <h3>Native vs. Invasive Field Guide &amp; Swap Planner</h3>
+                        <p><strong>The Problem:</strong> People want to plant wildlife-friendly gardens, but invasive store plants look like native ones and generic checklists ignore whether someone has a small balcony, yard, or park.</p>
+                        <p><strong>How It Works:</strong> Enter any U.S. ZIP code to spot local invasive lookalikes side-by-side, build a custom 3-plant swap plan for your space, and toggle Strategist Mode to see how the page converts searchers into members.</p>
+                        <p><strong>Leadership Takeaway:</strong> Pairs helpful, personalized public education with a clear search-to-email-to-membership conversion journey.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/native-field-guide/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/native-field-guide" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+        </div>
     </main>
 
     <footer>
