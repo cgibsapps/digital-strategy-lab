@@ -55,6 +55,16 @@ An interactive sandbox of client-side and serverless prototypes built by **Chris
 | **NSM Roadblock Diagnostic & AsD Decision Brief Builder** | [Launch](/projects/nsm-roadblock-diagnostic/) · [Live](https://cgibsonlab.com/projects/nsm-roadblock-diagnostic/) | 4-layer funnel root-cause engine generating a structured 1-Page AsD Strategy Huddle Brief (2 options + recommendation) |
 | **Holistic Cross-Channel Campaign Multiplier** | [Launch](/projects/cross-channel-multiplier/) · [Live](https://cgibsonlab.com/projects/cross-channel-multiplier/) | Hub-and-spoke mapper wiring 1 anchor SEO asset across Paid Search, Paid Social, PR, Lifecycle Email & Sales Enablement |
 
+### Track 7: Advancement, Fundraising & Higher-Ed Web Ops
+| Tool | Live Demo | Focus & Tech |
+| :--- | :--- | :--- |
+| **Flagship Fundraising Campaign & Donor UX Blueprint** | [Launch](/projects/giving-campaign-blueprint/) · [Live](https://cgibsonlab.com/projects/giving-campaign-blueprint/) | Standard Flyer vs. Donor Storytelling Hub toggle across 4 Advancement campaigns, UX rationales & campus asset checklists |
+| **CMS Editor Training & Brand Guardrail Sandbox** | [Launch](/projects/cms-editor-sandbox/) · [Live](https://cgibsonlab.com/projects/cms-editor-sandbox/) | Interactive 6-mistake Drupal/WCAG "Spot & Fix" simulator + 3-question Central Comms (OUC) Approval Router |
+| **Advancement Web Request Intake & Deadline Triage Builder** | [Launch](/projects/advancement-intake-triage/) · [Live](https://cgibsonlab.com/projects/advancement-intake-triage/) | SLA turnaround math, asset readiness gate, copyable PM Ticket & diplomatic Stakeholder Reply generator |
+| **Advancement Content Freshness & Donor-Funnel Auditor** | [Launch](/projects/advancement-freshness-auditor/) · [Live](https://cgibsonlab.com/projects/advancement-freshness-auditor/) | 3-subdomain audit (Giving, Alumni, Events), 12-month higher-ed maintenance calendar & owner check-in email generator |
+| **Central Comms (OUC) & Web Vendor Escalation Packager** | [Launch](/projects/vendor-escalation-packager/) · [Live](https://cgibsonlab.com/projects/vendor-escalation-packager/) | Ownership lane router generating synchronized Vendor Technical Tickets and plain-English VP Status Updates |
+| **Event Media-to-Web Prep & Accessibility Studio** | [Launch](/projects/event-media-studio/) · [Live](https://cgibsonlab.com/projects/event-media-studio/) | Client-side HTML5 Canvas tool cropping & compressing real uploaded photos (<200KB), live WCAG contrast checker & JPG downloads |
+
 ---
 
 ## Architecture Standards

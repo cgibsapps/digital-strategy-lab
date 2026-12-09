@@ -1,0 +1,72 @@
+export const INCIDENT_SCENARIOS = {
+    givingFormEmbed: {
+        id: 'givingFormEmbed',
+        label: 'Broken Giving-Form Embed',
+        severity: 'p1',
+        severityLabel: 'P1 Critical • Donor Revenue Impact',
+        ownerLane: 'External Web Vendor + Central Comms (OUC)',
+        ownerSummary: 'Embedded payment script is blocked by Content Security Policy (CSP) headers after a core Drupal security patch — requires vendor server config.',
+        url: 'https://giving.university.edu/giving-day',
+        browserEnv: 'iOS Safari 18 & Chrome Mobile (390px) + Desktop Chrome',
+        symptom: 'Embedded Blackbaud/CRM donation iframe stays blank white after tapping "$100" preset button; browser console throws CSP frame-src refusal.',
+        workaround: 'Swapped the primary hero "Give Now" button to open the verified hosted payment portal directly in a clean tab so zero gifts are lost while the vendor patches CSP.',
+        reproSteps: '1. Open URL on iOS Safari or Chrome.\n2. Scroll to Giving Form block.\n3. Observe blank container + CSP refusal error in DevTools Console.',
+        eta: '2–4 hours (expedited P1 vendor SLA)'
+    },
+    templateBug: {
+        id: 'templateBug',
+        label: 'Drupal Template / Mobile Bug',
+        severity: 'p2',
+        severityLabel: 'P2 High • Brand & Mobile UX',
+        ownerLane: 'Central Comms (OUC) -> Web Vendor CSS Queue',
+        ownerSummary: 'Shared Drupal Hero Paragraph component overlaps the sticky navigation bar on mobile screens — outside DAR editor permissions and requires shared theme CSS update.',
+        url: 'https://events.university.edu/founders-gala',
+        browserEnv: 'iPhone Safari & Android Chrome (< 480px viewport)',
+        symptom: 'Hero headline and "Reserve Seats" CTA slide underneath the fixed top header, making the top half of the button unclickable on small screens.',
+        workaround: 'Added a clean text-and-button summary strip immediately below the hero banner inside Drupal so mobile visitors have a crisp, clickable registration button.',
+        reproSteps: '1. Load URL at 390px viewport width.\n2. Notice hero padding collapses behind fixed header.\n3. Confirmed issue affects shared Hero component across 2 subdomains.',
+        eta: '1–2 business days (OUC review + vendor theme deploy)'
+    },
+    permissionsLock: {
+        id: 'permissionsLock',
+        label: 'Editor Role Permissions Lockout',
+        severity: 'p2',
+        severityLabel: 'P2 Moderate • Workflow Blocker',
+        ownerLane: 'Central Comms (OUC) CMS Admin',
+        ownerSummary: 'Newly onboarded DAR staff editor can draft pages in Drupal but lacks "Publish to Staging" role permission on the Alumni subdomain.',
+        url: 'https://alumni.university.edu/admin/content',
+        browserEnv: 'Desktop Chrome (SSO Authenticated)',
+        symptom: 'Editor receives "Access Denied (403)" when attempting to save a draft update to the Regional Chapters directory.',
+        workaround: 'DAR Web Lead is publishing approved drafts directly on the editor\'s behalf today so chapter updates stay on schedule while OUC enables the role.',
+        reproSteps: '1. Log in as trained DAR editor via University SSO.\n2. Open /regional-chapters -> Edit.\n3. Attempt to transition Moderation State to "Draft / Ready for Review".',
+        eta: '24 hours (OUC Drupal admin role update)'
+    },
+    staleCache: {
+        id: 'staleCache',
+        label: 'Stale Cache After Urgent Edit',
+        severity: 'p2',
+        severityLabel: 'P2 High • Timely Event Accuracy',
+        ownerLane: 'External Web Vendor / Hosting Ops (CDN Purge)',
+        ownerSummary: 'Updated inclement-weather room change saved cleanly in Drupal backend, but anonymous alumni visitors still see yesterday\'s cached schedule via CDN.',
+        url: 'https://events.university.edu/homecoming-schedule',
+        browserEnv: 'All anonymous/logged-out desktop & mobile browsers',
+        symptom: 'Logged-in Drupal editors see the updated Ballroom B location, while logged-out alumni continue seeing the old outdoor courtyard text after 45 minutes.',
+        workaround: 'Posted the updated room alert in our Alumni email reminder and pinned it on social while requesting an edge CDN cache purge from vendor hosting.',
+        reproSteps: '1. Open URL in an Incognito/Private browser window.\n2. Compare timestamp against logged-in Drupal revision.\n3. Response header shows stale CDN HIT.',
+        eta: '30–60 minutes (edge cache invalidation)'
+    },
+    inhouseCopy: {
+        id: 'inhouseCopy',
+        label: 'Simple Copy / Image Fix',
+        severity: 'inhouse',
+        severityLabel: 'Resolved In-House • No Escalation Needed',
+        ownerLane: 'DAR Digital & Web Strategy (Self-Service Fix)',
+        ownerSummary: 'Routine broken anchor link, typo, or oversized photo inside an existing Drupal content block — DAR solves directly in 10 minutes without consuming OUC or vendor tickets.',
+        url: 'https://giving.university.edu/first-gen-scholarships',
+        browserEnv: 'All browsers',
+        symptom: 'Scholarship impact banner photo is 4.2MB and takes 5 seconds to load on mobile; footer FAQ link points to last year\'s PDF.',
+        workaround: 'Compressed banner to 140KB WebP/JPG, added WCAG alt text, updated FAQ anchor link, and verified live on mobile in 10 minutes.',
+        reproSteps: 'No vendor escalation required — verified fixed directly in Drupal and confirmed in Incognito window.',
+        eta: 'Completed immediately in-house'
+    }
+};

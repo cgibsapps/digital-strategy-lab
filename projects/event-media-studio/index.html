@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Media-to-Web Prep &amp; Accessibility Studio | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/event-media-studio/styles.css">
+    <script type="module" src="/projects/event-media-studio/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>Event Media-to-Web Prep &amp; Accessibility Studio</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/event-media-studio/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">HTML5 Canvas &bull; 100% Client-Side Crop &amp; WCAG QA</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 07 &bull; Advancement, Fundraising &amp; Higher-Ed Web Ops</p>
+            <h1>Event Media-to-Web Prep &amp; Accessibility Studio</h1>
+            <p class="tool-subtitle">
+                Working browser utility for post-event photography: drop in any campus or gala photo (or test built-in samples) to generate 4 web-ready crops with real &lt;200KB compression, WCAG text-overlay contrast checks, instant JPG downloads, and a structured Drupal Media Upload Block.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Right after an alumni reception or gala, staff often upload raw 8MB camera files straight to Drupal without resizing, contrast checks, descriptive alt text, or photo-release verification.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Upload any real photo from your device (processed 100% privately in your browser via HTML5 Canvas) or test 3 built-in event scenes to preview, compress, and download Hero 16:9, Story 4:3, Email 600px, and Social 1:1 crops alongside WCAG metadata.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Proves hands-on fluency in event photography prep, HTML5 Canvas/JavaScript engineering, web performance (&lt;200KB), and accessibility-by-design that any team member can use immediately.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        Photographing campus events is only half the job&mdash;getting those photos onto the website, into Mailchimp emails, and onto LinkedIn quickly without slowing down the site or breaking accessibility is where bottlenecks happen.
+                    </p>
+                    <p>
+                        Instead of opening heavy desktop software just to crop four standard sizes, this pure browser tool crops and compresses any photo into all four institutional slots at once, checks whether white hero text passes WCAG AA contrast, and builds the exact alt text and credit block Drupal needs.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Load a sample or upload your own photo:</strong> The studio opens on a synthetic <strong>Founders Gala Stage</strong> scene. Switch to <strong>Alumni Courtyard Reception</strong> or <strong>Student Scholars Panel</strong>&mdash;or click <strong>Upload Your Own Photo</strong> to process a real image privately in your browser.
+                        </li>
+                        <li>
+                            <strong>Dial in web file weight (&lt;200KB):</strong> Drag the <em>JPEG Compression Quality</em> slider and watch the exact kilobyte (KB) file size update live on all 4 crops (<strong>Drupal Hero 16:9</strong>, <strong>Story Card 4:3</strong>, <strong>Email Header 600px</strong>, and <strong>Social Square 1:1</strong>).
+                        </li>
+                        <li>
+                            <strong>Check hero text legibility:</strong> Adjust the <em>Hero Scrim Darkness</em> slider to ensure white text over the photo passes <strong>WCAG AA (&ge; 4.5:1)</strong>, then click <strong>Download JPG</strong> on any crop to save a real web-optimized file.
+                        </li>
+                        <li>
+                            <strong>Export Drupal media metadata:</strong> Complete the SEO filename, WCAG alt text, credit, and media-release checkbox at the bottom, then hit <strong>Copy Drupal Media Block</strong>.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (200KB Web Budget, Hero Scrim Contrast, Media Release Consent)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>&lt;200KB Web File Budget</strong>
+                    Compressing photos below 200 kilobytes keeps pages snappy on mobile cellular networks and improves Google search performance without visible blur.
+                </div>
+                <div class="glossary-item">
+                    <strong>Hero Dark Scrim (WCAG AA)</strong>
+                    A subtle translucent dark overlay placed behind white headline text on a photo so the text hits at least a 4.5:1 contrast ratio for low-vision readers.
+                </div>
+                <div class="glossary-item">
+                    <strong>Event Media Release Check</strong>
+                    Verifying photo permissions (especially for featured student scholars or small-group portraits) before publishing across public fundraising sites and emails.
+                </div>
+            </div>
+        </details>
+
+        <section id="mediaControlsRoot" class="panel controls-panel" aria-labelledby="mediaCtrlHeading"></section>
+        <section id="cropsPreviewRoot" class="panel crops-panel" aria-labelledby="cropsHeading" aria-live="polite"></section>
+        <section id="drupalMetaRoot" class="panel" aria-labelledby="drupalMetaHeading" aria-live="polite"></section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>

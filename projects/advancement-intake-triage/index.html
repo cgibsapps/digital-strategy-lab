@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advancement Web Request Intake &amp; Deadline Triage Builder | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/advancement-intake-triage/styles.css">
+    <script type="module" src="/projects/advancement-intake-triage/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>Advancement Web Request Intake &amp; Deadline Triage Builder</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/advancement-intake-triage/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">Modular ES Components &bull; Intake &amp; SLA Triage</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 07 &bull; Advancement, Fundraising &amp; Higher-Ed Web Ops</p>
+            <h1>Advancement Web Request Intake &amp; Deadline Triage Builder</h1>
+            <p class="tool-subtitle">
+                Replace vague last-minute &ldquo;can you put this up by 3 PM?&rdquo; emails with a structured intake calculator that checks asset readiness upfront, enforces realistic turnaround timelines, and outputs a ready-to-paste Project Ticket and polite Client Reply.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Gift officers, alumni chapters, and event teams often send half-finished web requests days before launch&mdash;with missing giving links, unapproved copy, or no photos&mdash;forcing endless back-and-forth that stalls planned campaigns.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Select a deliverable type, requested days until launch, and which required assets are actually ready; the engine flags blockers, calculates a realistic delivery window, and generates both a clean PM Ticket and a diplomatic Expectation-Setting Reply.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Shows how structured intake governance eliminates scramble work and cuts content turnaround times without saying a blunt &ldquo;no&rdquo; to internal partners.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        Most web delays inside Advancement and Alumni Relations don&rsquo;t happen during the build&mdash;they happen because a ticket gets submitted before the copy is approved or the online giving link is tested. That puts the web developer in an impossible spot when a deadline arrives.
+                    </p>
+                    <p>
+                        This intake builder shifts that conversation to Day 1. It makes required assets and standard turnaround times transparent, turns every valid request into a clean Asana/Monday ticket, and writes a helpful, diplomatic reply whenever a deadline is too tight or key assets are missing.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Inspect a classic rush request:</strong> The tool opens on <strong>Last-Minute Gala Flyer Panic</strong> (a <em>New Campaign Landing Page</em> requested in <strong>2 business days</strong> with only 1 of 4 assets ready). Notice the red <strong>Hold / Missing Blockers</strong> verdict and realistic SLA window.
+                        </li>
+                        <li>
+                            <strong>Resolve the blockers live:</strong> Check off <em>Approved Copy</em>, <em>High-Res Photos</em>, <em>Verified Giving-Form URL</em>, and <em>Leadership Sign-Off</em>, then slide <em>Business Days Until Launch</em> up to <strong>7 days</strong>. Watch the status flip to <strong>Cleared for Production</strong>.
+                        </li>
+                        <li>
+                            <strong>Compare other Advancement requests:</strong> Click <strong>Alumni Chapter Quick Update</strong> or <strong>Giving Day Microsite Launch</strong> to see turnaround math scale automatically by project complexity.
+                        </li>
+                        <li>
+                            <strong>Export both outputs:</strong> Switch between <strong>Project Management Ticket</strong> and <strong>Polite Stakeholder Reply</strong> on the right, then click <strong>Copy Active Output</strong>.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (SLA Turnaround Window, Asset Readiness Gate, Priority Tier)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>SLA (Service-Level Agreement)</strong>
+                    Published, predictable turnaround times by deliverable size (for example, 2 days for a copy edit vs. 7 days for a new campaign landing page) so partners plan ahead.
+                </div>
+                <div class="glossary-item">
+                    <strong>Asset Readiness Gate</strong>
+                    Confirming final copy, approved photos, and tested donation URLs are actually attached before the production clock starts.
+                </div>
+                <div class="glossary-item">
+                    <strong>Priority Tier (P1 / P2 / P3)</strong>
+                    A transparent ranking system ensuring active revenue-generating fundraising pages take precedence over routine bio tweaks.
+                </div>
+            </div>
+        </details>
+
+        <div class="intake-layout">
+            <section id="intakeFormRoot" class="panel" aria-labelledby="intakeFormHeading"></section>
+            <section id="intakeResultRoot" class="panel" aria-labelledby="intakeResultHeading" aria-live="polite"></section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>
