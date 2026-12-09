@@ -46,6 +46,15 @@ An interactive sandbox of client-side and serverless prototypes built by **Chris
 | **Content Decay & Refresh Triage Tool** | [Launch](/projects/content-decay-triage/) · [Live](https://cgibsonlab.com/projects/content-decay-triage/) | Built-in & custom CSV URL triager bucketing pages into Refresh, Rewrite, 301 Merge, or Keep |
 | **Pre-Publish SEO & Redirect Preflight** | [Launch](/projects/seo-redirect-preflight/) · [Live](https://cgibsonlab.com/projects/seo-redirect-preflight/) | Live Desktop/Mobile SERP preview, 10-point QA gate, and automated 301 chain/loop validator |
 
+### Track 6: Custom Strategy & Lifecycle Optimization
+| Tool | Live Demo | Focus & Tech |
+| :--- | :--- | :--- |
+| **90-Day "Project Phase" Strategy Blueprint Builder** | [Launch](/projects/project-phase-blueprint/) · [Live](https://cgibsonlab.com/projects/project-phase-blueprint/) | Custom onboarding roadmaps, constraint-injected Month 1–3 fixes & Associate Director (AsD) Goal-Approval Gate |
+| **Living Strategy Optimizer & Mid-Year Pivot Simulator** | [Launch](/projects/strategy-pivot-simulator/) · [Live](https://cgibsonlab.com/projects/strategy-pivot-simulator/) | Mid-contract curveball simulator with Keep / Pause / Accelerate matrix, hours reallocation & Revision Proposal export |
+| **Customer Generation Campaign Architect** | [Launch](/projects/customer-gen-architect/) · [Live](https://cgibsonlab.com/projects/customer-gen-architect/) | Old MQL Trap vs. Customer Generation comparator turning buyer pain + competitor flaws into a 3-asset campaign pack |
+| **NSM Roadblock Diagnostic & AsD Decision Brief Builder** | [Launch](/projects/nsm-roadblock-diagnostic/) · [Live](https://cgibsonlab.com/projects/nsm-roadblock-diagnostic/) | 4-layer funnel root-cause engine generating a structured 1-Page AsD Strategy Huddle Brief (2 options + recommendation) |
+| **Holistic Cross-Channel Campaign Multiplier** | [Launch](/projects/cross-channel-multiplier/) · [Live](https://cgibsonlab.com/projects/cross-channel-multiplier/) | Hub-and-spoke mapper wiring 1 anchor SEO asset across Paid Search, Paid Social, PR, Lifecycle Email & Sales Enablement |
+
 ---
 
 ## Architecture Standards
