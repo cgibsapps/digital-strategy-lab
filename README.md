@@ -7,15 +7,16 @@ Every prototype runs live on zero-cost static hosting or Cloudflare Pages Edge F
 ---
 
 ## Tailored Shareable Views (`?focus=` Deep-Links)
-* **Full 35-Tool Catalog:** [https://cgibsonlab.com/](https://cgibsonlab.com/)
+* **Full 40-Tool Catalog:** [https://cgibsonlab.com/](https://cgibsonlab.com/)
 * **B2B & Agency Strategy View:** [https://cgibsonlab.com/?focus=agency](https://cgibsonlab.com/?focus=agency)
 * **Editorial, SEO & Governance View:** [https://cgibsonlab.com/?focus=editorial](https://cgibsonlab.com/?focus=editorial)
 * **Higher Ed, Fundraising & Civic View:** [https://cgibsonlab.com/?focus=mission](https://cgibsonlab.com/?focus=mission)
 * **Web Engineering & Open-Data R&D View:** [https://cgibsonlab.com/?focus=engineering](https://cgibsonlab.com/?focus=engineering)
+* **After Hours & Side Quests View:** [https://cgibsonlab.com/?focus=fun](https://cgibsonlab.com/?focus=fun)
 
 ---
 
-## Complete 6-Track Catalog (35 Live Prototypes)
+## Complete 7-Track Catalog (40 Live Prototypes)
 
 ### Track 01: Editorial Strategy, Search & Content Governance (6 Tools)
 Everyday editorial systems that help writers and strategists publish clearer copy, show up in Google and AI search results, keep old articles fresh, and protect team bandwidth.
@@ -78,16 +79,26 @@ Hands-on agency engineering tools covering platform selection, designer-to-devel
 | **Agency Support Ticket Translator & Unified Intake Router** | [Live](https://cgibsonlab.com/projects/agency-support-router/) · [Source](/projects/agency-support-router/) | Pick from five realistic vague client emails to identify the real technical issue, generate a clear developer ticket for Monday.com, and copy a friendly 3-question reply for the account lead. |
 | **Agency SOP & Client WordPress Offboarding Playbook Builder** | [Live](https://cgibsonlab.com/projects/agency-sop-builder/) · [Source](/projects/agency-sop-builder/) | Choose from four essential WordPress playbooks (Git setup, launch security, client editing guide, and monthly updates), plug in agency and client names, and copy clean Markdown docs. |
 
-### Track 06: Civic Storytelling & Open-Data Product R&D (4 Tools)
-Live-API prototypes and public-data stories exploring transparent algorithms, ZIP-code personalization, and turning dense research reports into accessible community action.
+### Track 06: Civic & Conservation Storytelling (3 Tools)
+Public-data stories and ZIP-personalized tools turning dense ecological research and wildlife databases into accessible community action.
 
 | Tool | Links | What It Does |
 | :--- | :--- | :--- |
-| **Indie Signal & Scout** | [Live](https://cgibsonlab.com/projects/indie-signal/) · [Source](/projects/indie-signal/) | Enter up to 10 favorite artists or songs, set a nicheness floor, pull live recommendations from open music databases, check verifiable record-label receipts, and switch between Listener and Scout views. |
 | **“PDF-to-Story” Interactive Briefing Toggle** | [Live](https://cgibsonlab.com/projects/pdf-to-story/) · [Source](/projects/pdf-to-story/) | Switch between a flat print-style PDF mockup, a side-by-side comparison, and an interactive Washington, DC tree-canopy web story with live charts, accessible data tables, and tailored calls to action. |
 | **“Local Wild” Citizen-Science Story Starter** | [Live](https://cgibsonlab.com/projects/local-wild/) · [Source](/projects/local-wild/) | Type any U.S. ZIP code to pull recent nearby sightings into a 3-species content kit with plain-language blurbs, social posts, accessibility alt text, and a strategist funnel view. |
 | **Native vs. Invasive Field Guide & Swap Planner** | [Live](https://cgibsonlab.com/projects/native-field-guide/) · [Source](/projects/native-field-guide/) | Enter any U.S. ZIP code to spot local invasive lookalikes side-by-side, build a custom 3-plant swap plan for your space, and toggle Strategist Mode to see how the page converts searchers into members. |
 
+### Track 07: After Hours & Side Quests (6 Tools)
+Playful experiments built off the clock—blending indie music discovery, creative writing, DC neighborhood exploring, anti-burnout habits, and a healthy laugh at corporate jargon.
+
+| Tool | Links | What It Does |
+| :--- | :--- | :--- |
+| **Indie Signal & Scout** | [Live](https://cgibsonlab.com/projects/indie-signal/) · [Source](/projects/indie-signal/) | Enter up to 10 favorite artists or songs, set a nicheness floor, pull live recommendations from open music databases, check verifiable record-label receipts, and switch between Listener and Scout views. |
+| **“Survive Launch Friday” — A 2-Minute Text Adventure** | [Live](https://cgibsonlab.com/projects/survive-launch-friday/) · [Source](/projects/survive-launch-friday/) | Make 5 quick calls at 4:15 PM on Launch Friday while balancing Team Sanity, Site Uptime, and Stakeholder Calm to unlock 4 funny endings and copy a Post-Mortem Badge. |
+| **Corporate Jargon-to-Human Translator** | [Live](https://cgibsonlab.com/projects/jargon-translator/) · [Source](/projects/jargon-translator/) | Paste any buzzword-heavy email (or generate peak corporate speak), turn the 3-level Honesty Dial from Polite to Blunt Coworker in Slack, inspect the Jargon Density Score, and copy the rewrite. |
+| **“Skip the National Mall” — DC Weekend Roulette** | [Live](https://cgibsonlab.com/projects/dc-weekend-roulette/) · [Source](/projects/dc-weekend-roulette/) | Pick a mood and DC quadrant to spin a curated 3-stop neighborhood loop with honest local notes, hit Reroll for a fresh combo, and copy a ready-to-text plan for friends. |
+| **The Indie Liner-Notes Listening Room** | [Live](https://cgibsonlab.com/projects/indie-listening-room/) · [Source](/projects/indie-listening-room/) | Pick what you are doing right now and your energy level (or hit Give Me Something Weird) to read handwritten-style liner notes, play a live 30-second audio preview, and jump straight to Bandcamp. |
+| **“Touch Grass” — 20-Minute Offline Side-Quest Generator** | [Live](https://cgibsonlab.com/projects/touch-grass/) · [Source](/projects/touch-grass/) | Pick your free window (10, 20, or 45 minutes), weather outside, and energy level to get one concrete screen-free micro-adventure, a piece of nature or city trivia, and an optional break timer. |
 
 ---
 

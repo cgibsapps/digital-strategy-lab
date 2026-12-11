@@ -163,6 +163,93 @@ main.container {
     font-size: 0.98rem;
 }
 
+/* About the Lab — Corporate Buzzword Easter Egg & Off-the-Clock Strip */
+.intro-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.75rem;
+}
+
+.intro-header-row h2 {
+    margin-bottom: 0;
+}
+
+.buzzword-btn {
+    background: var(--surface-subtle);
+    color: var(--text-muted);
+    border: 1px dashed var(--border-strong);
+    border-radius: 999px;
+    padding: 0.28rem 0.78rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.buzzword-btn:hover {
+    background: #eff6ff;
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.buzzword-btn[aria-pressed="true"] {
+    background: #7c3aed;
+    border-style: solid;
+    border-color: #7c3aed;
+    color: #ffffff;
+}
+
+.intro-bio.is-buzzword {
+    color: #5b21b6;
+    font-style: italic;
+}
+
+.buzzword-note {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #6d28d9;
+    margin: 0.45rem auto 0;
+}
+
+.off-clock-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin: 1.15rem auto 0;
+    max-width: 880px;
+}
+
+.off-clock-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-right: 0.2rem;
+}
+
+.off-clock-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.3rem 0.78rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.off-clock-pill strong {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
 /* Start Here: 4 Flagship Prototypes */
 .featured-section {
     background: var(--card-bg);

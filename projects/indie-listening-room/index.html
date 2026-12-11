@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Indie Liner-Notes Listening Room | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/indie-listening-room/styles.css">
+    <script type="module" src="/projects/indie-listening-room/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>The Indie Liner-Notes Listening Room</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/indie-listening-room/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">Curated Liner Notes &bull; Live 30s Audio Previews</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 07 &bull; After Hours &amp; Side Quests</p>
+            <h1>The Indie Liner-Notes Listening Room</h1>
+            <p class="tool-subtitle">
+                Cozy record-shop staff picks powered by the lab&rsquo;s open music API: pick what you are doing right now and your energy level to pull an independent album pick with human liner notes, playable 30-second previews, and direct Bandcamp links.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Algorithmic mood playlists flatten great independent records into anonymous background wallpaper&mdash;stripping away the stories, scenes, and human curation that make music stick.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Choose your current moment and energy level (or hit Give Me Something Weird), read 3 sentences of honest liner notes, sample a live 30-second audio preview via our Cloudflare music proxy, and copy a music-rec text.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Reuses existing serverless infrastructure (/api/music) for a second playful product while demonstrating editorial taste, cultural curiosity, and graceful API fallbacks.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        One of the best parts of walking into a good independent record shop is reading the tiny handwritten staff-pick index card taped under an album you would never have discovered on Spotify&rsquo;s autoplay.
+                    </p>
+                    <p>
+                        This listening room recreates that feeling online&mdash;pairing human-written liner notes with live 30-second audio previews pulled through the same free <code>/api/music</code> edge function built for <em>Indie Signal &amp; Scout</em>.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Match your current moment:</strong> Start on <strong>Deep-Focus Coding</strong>, or click <strong>Sunday Morning Coffee</strong>, <strong>Cooking Dinner</strong>, or <strong>Long Metro Ride</strong>.
+                        </li>
+                        <li>
+                            <strong>Dial the energy level:</strong> Switch between <strong>Low &amp; Warm</strong>, <strong>Mid-Tempo Groove</strong>, and <strong>High Energy</strong>&mdash;or click <strong>Give Me Something Weird</strong> to jump straight to left-field gems.
+                        </li>
+                        <li>
+                            <strong>Sample a 30-second preview:</strong> Click <strong>Play 30s Preview</strong> on the live track card to hear the pick right inside your browser (with direct Bandcamp, Spotify, YouTube, and Apple Music links right underneath).
+                        </li>
+                        <li>
+                            <strong>Pass the record along:</strong> Hit <strong>Copy Staff-Pick Card</strong> to share the album and liner notes with a friend.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (Liner Notes, Edge API Reuse, Graceful Fallback)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>Liner Notes</strong>
+                    The short essays and personal context printed inside vinyl sleeves and CD booklets explaining why a record sounds the way it does.
+                </div>
+                <div class="glossary-item">
+                    <strong>Edge API Reuse (/api/music)</strong>
+                    Instead of building a separate backend, this tool reuses the exact free Cloudflare Pages Function already serving live previews for <em>Indie Signal &amp; Scout</em>.
+                </div>
+                <div class="glossary-item">
+                    <strong>Graceful Fallback</strong>
+                    If you preview the site statically without Cloudflare Functions running, the browser automatically falls back to public iTunes JSONP previews so playback still works.
+                </div>
+            </div>
+        </details>
+
+        <section id="roomControlsRoot" class="panel controls-panel" aria-labelledby="roomCtrlHead"></section>
+        <section id="turntableRoot" class="panel" aria-labelledby="turntableHead" aria-live="polite"></section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>

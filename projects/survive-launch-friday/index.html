@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>&ldquo;Survive Launch Friday&rdquo; Text Adventure | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/survive-launch-friday/styles.css">
+    <script type="module" src="/projects/survive-launch-friday/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>&ldquo;Survive Launch Friday&rdquo; Text Adventure</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/survive-launch-friday/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">Interactive Fiction &bull; Vanilla ES Modules</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 07 &bull; After Hours &amp; Side Quests</p>
+            <h1>&ldquo;Survive Launch Friday&rdquo; &mdash; A 2-Minute Text Adventure</h1>
+            <p class="tool-subtitle">
+                <em>Oregon Trail</em> meets real-life web and marketing chaos. It is 4:15 PM on Friday before a flagship launch&mdash;make 5 quick calls while protecting Team Sanity, Site Uptime, and Stakeholder Calm.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Anyone who has shipped websites or campaigns knows that real-world judgment happens under weird Friday-afternoon pressure&mdash;yet resumes flatten all of that lived experience into dry bullet points.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Play through 5 branching launch-day curveballs (from 40MB raw VP photos to risky DNS clicks), watch three live meters respond to every choice, unlock one of 4 endings, and copy your Post-Mortem Badge.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Blends creative writing, playful UX state design, and hard-won digital operations instincts&mdash;showing calm crisis judgment without taking ourselves too seriously.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        Every strategy tool in this lab solves a serious business headache&mdash;so this one lets off a little steam. If you have ever watched a perfectly planned website launch get ambushed at 4:15 PM on a Friday by a surprise 40-megabyte photo, a nervous executive, or someone hovering over the DNS &ldquo;Reset Nameservers&rdquo; button, you will feel right at home.
+                    </p>
+                    <p>
+                        Under the hood, it is a clean state-driven interactive fiction engine built with zero dependencies&mdash;and every funny trap hides a real web-ops lesson.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Watch your 3 survival meters:</strong> You start at <strong>4:15 PM</strong> with <strong>Team Sanity (85)</strong>, <strong>Site Uptime (100)</strong>, and <strong>Stakeholder Calm (80)</strong>. If any meter hits zero, your Friday goes off the rails early.
+                        </li>
+                        <li>
+                            <strong>Make 5 quick launch-day calls:</strong> Click one of the three choices on each card&mdash;like compressing the VP&rsquo;s massive photo vs. uploading it raw&mdash;and read the instant aftermath log on the right.
+                        </li>
+                        <li>
+                            <strong>Hunt for different endings:</strong> Play once with calm best practices to earn <strong>Survived With Coffee Intact</strong> or <strong>Accidental Promotion</strong>, then hit <strong>Play Again</strong> and pick chaotic choices to trigger <strong>DNS Email Apocalypse</strong>.
+                        </li>
+                        <li>
+                            <strong>Share your score:</strong> At the end of your run, click <strong>Copy Launch Post-Mortem Card</strong> to copy your playful survival badge.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (Launch Friday Rule, MX Records, Scope Creep)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>The &ldquo;No Friday Deploys&rdquo; Rule</strong>
+                    A beloved engineering tradition warning against pushing risky site launches right before the weekend when nobody wants to debug servers at midnight.
+                </div>
+                <div class="glossary-item">
+                    <strong>MX Records (Email Routing)</strong>
+                    The hidden domain settings that keep company email flowing&mdash;accidentally wiping them during a website launch causes instant inbox chaos.
+                </div>
+                <div class="glossary-item">
+                    <strong>40MB Raw Hero Photo</strong>
+                    An uncompressed camera file straight off an SD card that makes a brand-new homepage take 14 seconds to load on a phone.
+                </div>
+            </div>
+        </details>
+
+        <section id="metersRoot" class="panel meters-panel" aria-labelledby="metersHeading" aria-live="polite"></section>
+        <div class="game-layout">
+            <section id="sceneRoot" class="panel" aria-labelledby="sceneHeading" aria-live="polite"></section>
+            <section id="logRoot" class="panel" aria-labelledby="logHeading" aria-live="polite"></section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>

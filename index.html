@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Christian Gibson | Digital Strategy Lab</title>
-    <meta name="description" content="35 interactive web prototypes spanning editorial strategy, AI search readiness, B2B revenue modeling, agency client ops, higher-ed web governance, WordPress engineering, and open-data R&amp;D by Christian Gibson in Washington, DC.">
+    <meta name="description" content="40 interactive web prototypes spanning editorial strategy, AI search readiness, B2B revenue modeling, agency client ops, higher-ed web governance, WordPress engineering, and open-data R&amp;D by Christian Gibson in Washington, DC.">
     <link rel="canonical" href="https://cgibsonlab.com/">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230f172a'/><text x='50' y='67' font-family='system-ui,sans-serif' font-size='52' font-weight='700' fill='%23ffffff' text-anchor='middle'>CG</text></svg>">
 
@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://cgibsonlab.com/">
     <meta property="og:title" content="Christian Gibson | Digital Strategy Lab">
-    <meta property="og:description" content="35 live, zero-login web prototypes spanning content strategy, AI search (AEO/GEO), B2B growth, higher-ed advancement ops, WordPress engineering, and civic open-data R&amp;D.">
+    <meta property="og:description" content="40 live, zero-login web prototypes spanning content strategy, AI search (AEO/GEO), B2B growth, higher-ed advancement ops, WordPress engineering, and civic open-data R&amp;D.">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Christian Gibson | Digital Strategy Lab">
     <meta name="twitter:description" content="Interactive digital strategy, content operations, and web engineering prototypes by Christian Gibson (Washington, DC).">
@@ -57,7 +57,7 @@
             <p class="hero-eyebrow">Christian Gibson &bull; Digital Strategy, Content Ops &amp; Web Engineering &bull; Washington, DC</p>
             <h1>Digital Strategy Lab</h1>
             <p class="subtitle">
-                35 interactive tools and open-data prototypes turning content strategy, AI search readiness, B2B growth, and hands-on web operations into working systems.
+                40 interactive tools and open-data prototypes turning content strategy, AI search readiness, B2B growth, and hands-on web operations into working systems.
             </p>
             <div class="hero-actions" aria-label="Profile and contact links">
                 <a href="https://www.linkedin.com/in/christiangibson1/" class="hero-link primary" target="_blank" rel="noopener">LinkedIn &#8599;</a>
@@ -68,11 +68,24 @@
     </header>
 
     <main class="container">
-        <section class="intro">
-            <h2>About the Lab</h2>
-            <p>
+        <section class="intro" aria-labelledby="aboutLabHeading">
+            <div class="intro-header-row">
+                <h2 id="aboutLabHeading">About the Lab</h2>
+                <button type="button" id="buzzwordToggleBtn" class="buzzword-btn" aria-pressed="false">Translate to Corporate Buzzwords</button>
+            </div>
+            <p id="aboutLabBio" class="intro-bio" data-human-bio="With 15 years spanning digital operations, content strategy, and hands-on web development, I build practical systems that help B2B, agency, and mission-driven teams connect strategy to measurable outcomes without sacrificing quality or accessibility. Every prototype below runs live on zero-cost static or edge infrastructure—no logins required.">
                 With 15 years spanning digital operations, content strategy, and hands-on web development, I build practical systems that help B2B, agency, and mission-driven teams connect strategy to measurable outcomes without sacrificing quality or accessibility. Every prototype below runs live on zero-cost static or edge infrastructure&mdash;no logins required.
             </p>
+            <p id="buzzwordNote" class="buzzword-note" aria-live="polite" hidden>Buzzword Mode Active &mdash; Warning: synergy levels dangerously high.</p>
+
+            <!-- Off the Clock personality strip (edit any pill text anytime!) -->
+            <div class="off-clock-strip" aria-label="Off the clock interests">
+                <span class="off-clock-label">Off the Clock</span>
+                <span class="off-clock-pill"><strong>Currently spinning:</strong> Swangin' On Westheimer Radio</span>
+                <span class="off-clock-pill"><strong>Exploring:</strong> DC Neighborhoods &amp; Trails</span>
+                <span class="off-clock-pill"><strong>Volunteering:</strong> Coastal Conservation</span>
+                <span class="off-clock-pill"><strong>Built with:</strong> Vanilla JS &amp; Perfectly Temped Herbal Teas</span>
+            </div>
         </section>
 
         <!-- Start Here: 4 Flagship Prototypes -->
@@ -115,16 +128,17 @@
             <div class="focus-bar-top">
                 <div>
                     <span class="focus-label">Explore by Focus</span>
-                    <p id="focusStatusText" class="focus-note" aria-live="polite">Showing all 6 tracks (35 live prototypes).</p>
+                    <p id="focusStatusText" class="focus-note" aria-live="polite">Showing all 7 tracks (40 live prototypes).</p>
                 </div>
                 <button type="button" id="copyFocusUrlBtn" class="btn-ghost focus-copy-btn">Copy Share Link for This View</button>
             </div>
             <div class="focus-pills" role="group" aria-label="Portfolio focus views">
-                <button type="button" class="focus-btn" data-focus="all" aria-pressed="true">All 35 Tools (6 Tracks)</button>
+                <button type="button" class="focus-btn" data-focus="all" aria-pressed="true">All 40 Tools (7 Tracks)</button>
                 <button type="button" class="focus-btn" data-focus="agency" aria-pressed="false">B2B &amp; Agency Strategy</button>
                 <button type="button" class="focus-btn" data-focus="editorial" aria-pressed="false">Editorial, SEO &amp; Governance</button>
                 <button type="button" class="focus-btn" data-focus="mission" aria-pressed="false">Higher Ed, Fundraising &amp; Civic</button>
                 <button type="button" class="focus-btn" data-focus="engineering" aria-pressed="false">Web Engineering &amp; Open-Data R&amp;D</button>
+                <button type="button" class="focus-btn" data-focus="fun" aria-pressed="false">After Hours &amp; Side Quests</button>
             </div>
         </section>
 
@@ -602,21 +616,75 @@
                 </article>
             </div>
         </section>
-        <!-- Track 06: Civic Storytelling & Open-Data Product R&D -->
-        <section class="track-section" id="track-06" data-track-key="civic-rd" data-focus-groups="all,mission,engineering" data-tool-count="4" aria-labelledby="track-06Heading">
+        <!-- Track 06: Civic & Conservation Storytelling -->
+        <section class="track-section" id="track-06" data-track-key="civic-rd" data-focus-groups="all,mission" data-tool-count="3" aria-labelledby="track-06Heading">
             <div class="track-header">
                 <div class="track-header-top">
                     <span class="track-eyebrow">Track 06</span>
-                    <span class="track-count">4 Tools</span>
+                    <span class="track-count">3 Tools</span>
                 </div>
-                <h2 id="track-06Heading">Civic Storytelling &amp; Open-Data Product R&amp;D</h2>
-                <p class="track-desc">Live-API prototypes and public-data stories exploring transparent algorithms, ZIP-code personalization, and turning dense research reports into accessible community action.</p>
+                <h2 id="track-06Heading">Civic &amp; Conservation Storytelling</h2>
+                <p class="track-desc">Public-data stories and ZIP-personalized tools turning dense ecological research and wildlife databases into accessible community action.</p>
             </div>
 
             <div class="projects-grid">
                 <article class="project-card">
                     <div>
-                        <span class="card-tag">Serverless Edge • Live Open APIs</span>
+                        <span class="card-tag">Interactive Data &bull; Charts &bull; WCAG</span>
+                        <h3>&ldquo;PDF-to-Story&rdquo; Interactive Briefing Toggle</h3>
+                        <p><strong>The Problem:</strong> Important research often gets buried inside 20-page PDF downloads that are frustrating to read on phones, hard for screen readers to navigate, and invisible in search.</p>
+                        <p><strong>How It Works:</strong> Switch between a flat print-style PDF mockup, a side-by-side comparison, and an interactive Washington, DC tree-canopy web story with live charts, accessible data tables, and tailored calls to action.</p>
+                        <p><strong>Leadership Takeaway:</strong> Bridges researchers, editors, and web design to turn heavy reports into engaging public stories that drive action.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/pdf-to-story/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/pdf-to-story" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div>
+                        <span class="card-tag">Live Wildlife API &bull; Localized Content</span>
+                        <h3>&ldquo;Local Wild&rdquo; Citizen-Science Story Starter</h3>
+                        <p><strong>The Problem:</strong> Public wildlife databases hold millions of local nature sightings, but raw scientific tables rarely inspire everyday readers to care or get involved locally.</p>
+                        <p><strong>How It Works:</strong> Type any U.S. ZIP code to pull recent nearby sightings into a 3-species content kit with plain-language blurbs, social posts, accessibility alt text, and a strategist funnel view.</p>
+                        <p><strong>Leadership Takeaway:</strong> Shows how a lean digital team can automatically localize storytelling across dozens of communities and connect it to supporter growth.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/local-wild/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/local-wild" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div>
+                        <span class="card-tag">ZIP Personalization &bull; Supporter Funnel</span>
+                        <h3>Native vs. Invasive Field Guide &amp; Swap Planner</h3>
+                        <p><strong>The Problem:</strong> People want to plant wildlife-friendly gardens, but invasive store plants look like native ones and generic checklists ignore whether someone has a small balcony, yard, or park.</p>
+                        <p><strong>How It Works:</strong> Enter any U.S. ZIP code to spot local invasive lookalikes side-by-side, build a custom 3-plant swap plan for your space, and toggle Strategist Mode to see how the page converts searchers into members.</p>
+                        <p><strong>Leadership Takeaway:</strong> Pairs helpful, personalized public education with a clear search-to-email-to-membership conversion journey.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/native-field-guide/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/native-field-guide" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Track 07: After Hours & Side Quests -->
+        <section class="track-section" id="track-07" data-track-key="after-hours" data-focus-groups="all,fun,engineering" data-tool-count="6" aria-labelledby="track-07Heading">
+            <div class="track-header">
+                <div class="track-header-top">
+                    <span class="track-eyebrow">Track 07</span>
+                    <span class="track-count">6 Tools</span>
+                </div>
+                <h2 id="track-07Heading">After Hours &amp; Side Quests</h2>
+                <p class="track-desc">Playful experiments built off the clock&mdash;blending indie music discovery, creative writing, DC neighborhood exploring, anti-burnout habits, and a healthy laugh at corporate jargon.</p>
+            </div>
+
+            <div class="projects-grid">
+                <article class="project-card">
+                    <div>
+                        <span class="card-tag">Serverless Edge &bull; Live Open APIs</span>
                         <h3>Indie Signal &amp; Scout</h3>
                         <p><strong>The Problem:</strong> Streaming apps rarely show which artists are backed by major corporate labels, making it tough for fans to support independent musicians and for scouts to spot genuine underground buzz.</p>
                         <p><strong>How It Works:</strong> Enter up to 10 favorite artists or songs, set a nicheness floor, pull live recommendations from open music databases, check verifiable record-label receipts, and switch between Listener and Scout views.</p>
@@ -629,41 +697,67 @@
                 </article>
                 <article class="project-card">
                     <div>
-                        <span class="card-tag">Interactive Data • Charts • WCAG</span>
-                        <h3>“PDF-to-Story” Interactive Briefing Toggle</h3>
-                        <p><strong>The Problem:</strong> Important research often gets buried inside 20-page PDF downloads that are frustrating to read on phones, hard for screen readers to navigate, and invisible in search.</p>
-                        <p><strong>How It Works:</strong> Switch between a flat print-style PDF mockup, a side-by-side comparison, and an interactive Washington, DC tree-canopy web story with live charts, accessible data tables, and tailored calls to action.</p>
-                        <p><strong>Leadership Takeaway:</strong> Bridges researchers, editors, and web design to turn heavy reports into engaging public stories that drive action.</p>
+                        <span class="card-tag">Interactive Fiction &bull; Launch Humor</span>
+                        <h3>&ldquo;Survive Launch Friday&rdquo; &mdash; A 2-Minute Text Adventure</h3>
+                        <p><strong>The Problem:</strong> Anyone who has shipped websites knows real judgment happens under weird Friday-afternoon pressure, yet resumes flatten all that lived experience into dry bullet points.</p>
+                        <p><strong>How It Works:</strong> Make 5 quick calls at 4:15 PM on Launch Friday while balancing Team Sanity, Site Uptime, and Stakeholder Calm to unlock 4 funny endings and copy a Post-Mortem Badge.</p>
+                        <p><strong>Leadership Takeaway:</strong> Blends creative writing, playful state design, and hard-won web-ops instincts&mdash;showing calm judgment without taking ourselves too seriously.</p>
                     </div>
                     <div class="card-actions">
-                        <a href="/projects/pdf-to-story/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/pdf-to-story" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="/projects/survive-launch-friday/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/survive-launch-friday" class="btn secondary" target="_blank" rel="noopener">View Source</a>
                     </div>
                 </article>
                 <article class="project-card">
                     <div>
-                        <span class="card-tag">Live Wildlife API • Localized Content</span>
-                        <h3>“Local Wild” Citizen-Science Story Starter</h3>
-                        <p><strong>The Problem:</strong> Public wildlife databases hold millions of local nature sightings, but raw scientific tables rarely inspire everyday readers to care or get involved locally.</p>
-                        <p><strong>How It Works:</strong> Type any U.S. ZIP code to pull recent nearby sightings into a 3-species content kit with plain-language blurbs, social posts, accessibility alt text, and a strategist funnel view.</p>
-                        <p><strong>Leadership Takeaway:</strong> Shows how a lean digital team can automatically localize storytelling across dozens of communities and connect it to supporter growth.</p>
+                        <span class="card-tag">Plain Language &bull; Honesty Dial</span>
+                        <h3>Corporate Jargon-to-Human Translator</h3>
+                        <p><strong>The Problem:</strong> Corporate buzzwords hide simple decisions behind vague phrases like &ldquo;align on cross-functional synergies,&rdquo; wasting everyone&rsquo;s time trying to guess what is actually being asked.</p>
+                        <p><strong>How It Works:</strong> Paste any buzzword-heavy email (or generate peak corporate speak), turn the 3-level Honesty Dial from Polite to Blunt Coworker in Slack, inspect the Jargon Density Score, and copy the rewrite.</p>
+                        <p><strong>Leadership Takeaway:</strong> Shows a clear editorial voice and dry sense of humor&mdash;proving respectful plain English always beats buzzword theater.</p>
                     </div>
                     <div class="card-actions">
-                        <a href="/projects/local-wild/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/local-wild" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="/projects/jargon-translator/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/jargon-translator" class="btn secondary" target="_blank" rel="noopener">View Source</a>
                     </div>
                 </article>
                 <article class="project-card">
                     <div>
-                        <span class="card-tag">ZIP Personalization • Supporter Funnel</span>
-                        <h3>Native vs. Invasive Field Guide &amp; Swap Planner</h3>
-                        <p><strong>The Problem:</strong> People want to plant wildlife-friendly gardens, but invasive store plants look like native ones and generic checklists ignore whether someone has a small balcony, yard, or park.</p>
-                        <p><strong>How It Works:</strong> Enter any U.S. ZIP code to spot local invasive lookalikes side-by-side, build a custom 3-plant swap plan for your space, and toggle Strategist Mode to see how the page converts searchers into members.</p>
-                        <p><strong>Leadership Takeaway:</strong> Pairs helpful, personalized public education with a clear search-to-email-to-membership conversion journey.</p>
+                        <span class="card-tag">Washington, DC &bull; Local Curation</span>
+                        <h3>&ldquo;Skip the National Mall&rdquo; &mdash; DC Weekend Roulette</h3>
+                        <p><strong>The Problem:</strong> Generic DC guides send everyone to the same five monuments, while picking an actual Saturday afternoon loop with friends often turns into 20 minutes of scrolling maps.</p>
+                        <p><strong>How It Works:</strong> Pick a mood and DC quadrant to spin a curated 3-stop neighborhood loop with honest local notes, hit Reroll for a fresh combo, and copy a ready-to-text plan for friends.</p>
+                        <p><strong>Leadership Takeaway:</strong> Showcases local curiosity, opinionated editorial curation, and clean filter-plus-randomizer UX.</p>
                     </div>
                     <div class="card-actions">
-                        <a href="/projects/native-field-guide/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/native-field-guide" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="/projects/dc-weekend-roulette/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/dc-weekend-roulette" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div>
+                        <span class="card-tag">Record Shop Energy &bull; Live 30s Previews</span>
+                        <h3>The Indie Liner-Notes Listening Room</h3>
+                        <p><strong>The Problem:</strong> Algorithmic mood playlists turn great independent records into anonymous background noise, stripping out the human stories and scenes that make albums stick.</p>
+                        <p><strong>How It Works:</strong> Pick what you are doing right now and your energy level (or hit Give Me Something Weird) to read handwritten-style liner notes, play a live 30-second audio preview, and jump straight to Bandcamp.</p>
+                        <p><strong>Leadership Takeaway:</strong> Reuses the lab&rsquo;s existing /api/music edge function for a second playful product while showing cultural taste and graceful API fallbacks.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/indie-listening-room/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/indie-listening-room" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div>
+                        <span class="card-tag">Anti-Burnout &bull; Screen-Free Timer</span>
+                        <h3>&ldquo;Touch Grass&rdquo; &mdash; 20-Minute Offline Side-Quest Generator</h3>
+                        <p><strong>The Problem:</strong> When a 20-minute gap finally opens between meetings, decision fatigue makes it too easy to keep scrolling at your desk instead of actually resetting your brain.</p>
+                        <p><strong>How It Works:</strong> Pick your free window (10, 20, or 45 minutes), weather outside, and energy level to get one concrete screen-free micro-adventure, a piece of nature or city trivia, and an optional break timer.</p>
+                        <p><strong>Leadership Takeaway:</strong> Reflects grounded outdoor curiosity and sustainable team habits&mdash;remembering that the best ideas show up after stepping away from the laptop.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/touch-grass/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/touch-grass" class="btn secondary" target="_blank" rel="noopener">View Source</a>
                     </div>
                 </article>
             </div>
