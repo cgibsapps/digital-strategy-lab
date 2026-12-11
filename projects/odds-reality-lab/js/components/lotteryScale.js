@@ -21,7 +21,7 @@ export function renderLotteryScale(container, { activeProb, activeLabel, closest
     container.innerHTML = `
         <div class="panel-title-row">
             <div>
-                <h2 id="lotteryHead" class="panel-title">4. Everyday &amp; U.S. Lottery Reality Scale</h2>
+                <h2 id="lotteryHead" class="panel-title">5. Everyday &amp; U.S. Lottery Reality Scale</h2>
                 <p style="font-size:0.8rem;color:var(--text-muted);margin:0.15rem 0 0;">
                     Comparing <strong>${escapeHtml(activeLabel)}</strong> (${formatProbabilityPct(activeProb)} &bull; ${formatOneIn(activeProb)}) against real lottery odds.
                 </p>

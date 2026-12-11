@@ -6,6 +6,7 @@
     <title>Sports Odds-to-Reality &amp; Lottery Comparator | Digital Strategy Lab</title>
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/projects/odds-reality-lab/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <script type="module" src="/projects/odds-reality-lab/js/main.js"></script>
 </head>
 <body>
@@ -17,7 +18,7 @@
     <nav class="lab-nav" aria-label="Portfolio navigation">
         <div class="lab-nav-inner">
             <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
-            <span class="nav-badge">FanDuel Live Feed Hook &bull; Up to 25-Leg Parlay Math</span>
+            <span class="nav-badge">FanDuel Live Feed &bull; 25-Leg Parlay Lab &bull; Monte Carlo Sim</span>
         </div>
     </nav>
 
@@ -26,22 +27,22 @@
             <p class="tool-eyebrow">Track 08 &bull; Sports Analytics, Culture &amp; Fan UX</p>
             <h1>Sports Odds-to-Reality &amp; Lottery Comparator</h1>
             <p class="tool-subtitle">
-                Demystify confusing American betting odds (-2000 to +2000): convert any line or live FanDuel matchup into plain-English win percentages, compare your chances against real U.S. lotteries, and test how stacking up to 25 parlay legs crushes true win probability.
+                Demystify American betting odds (-2000 to +2000): see your exact break-even win rate, strip the house cut off live FanDuel matchups, test up to 25 parlay legs against straight bets and a 100-ticket simulator, and compare your real odds against U.S. lotteries.
             </p>
         </header>
 
         <section class="framing-grid" aria-label="Strategic context">
             <div class="framing-card">
                 <h2>The Problem</h2>
-                <p>Sportsbooks show cryptic numbers like -240 or +650 that obscure how likely an outcome actually is&mdash;and flashy multi-leg parlays make tiny probabilities look deceptively winnable.</p>
+                <p>Sportsbooks display cryptic numbers like -240 or +650 that obscure true win probabilities and hidden house cuts&mdash;while flashy multi-leg parlays disguise how fast your real chance of cashing collapses.</p>
             </div>
             <div class="framing-card">
                 <h2>How It Works</h2>
-                <p>Convert any American odds from -2000 to +2000 into a real win percentage, click live FanDuel pre-match lines into a 2-to-25 leg Parlay Lab, and compare your true odds side-by-side against Powerball, Mega Millions, and scratch-offs.</p>
+                <p>Decode any odds from -2000 to +2000 with instant break-even math, inspect exact two-way no-vig fair lines on live FanDuel games, build a color-coded 2-to-25 leg parlay, and stress-test it with Straight-Bet comparisons, a 100-Ticket Simulator, a Chart.js Decay Curve, and Lottery benchmarks.</p>
             </div>
             <div class="framing-card">
                 <h2>The Leadership Takeaway</h2>
-                <p>Turns opaque probability math into crystal-clear consumer literacy while pairing a secure Cloudflare Pages secret proxy (ODDS_API_KEY) with zero-dependency client-side math.</p>
+                <p>Organizes five layered probability tools into a calm, progressive tabbed interface&mdash;pairing a secure Cloudflare secret proxy (ODDS_API_KEY) with transparent, consumer-friendly financial literacy.</p>
             </div>
         </section>
 
@@ -50,10 +51,10 @@
                 <div class="guide-why">
                     <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
                     <p>
-                        You don&rsquo;t have to be a gambler to notice sports odds plastered across every broadcast today. Most everyday fans have no intuitive feel for what <code>-450</code> or <code>+380</code> actually means in real percentages&mdash;yet almost everyone understands how hard it is to win Powerball or a $2 scratch-off.
+                        You don&rsquo;t have to bet on sports to see American odds on every broadcast today. Most fans have no intuitive feel for what <code>-110</code> or <code>+650</code> means in real percentages&mdash;or that winning half of your <code>-110</code> picks still loses money over time.
                     </p>
                     <p>
-                        This educational literacy lab translates confusing American odds into honest percentages and lets you stack up to <strong>25 parlay legs</strong> to watch how quickly negative favorites and positive underdogs collapse your true chance of winning while compounding the sportsbook&rsquo;s built-in house cut (&ldquo;vig&rdquo;).
+                        This literacy lab turns opaque sportsbook math into plain English: inspect real two-way house cuts on live games, stack up to <strong>25 color-coded parlay legs</strong>, and explore three focused Reality Check tabs (Straight Bets vs. Parlay, 100-Ticket Simulator, and Leg Decay Chart) without visual clutter.
                     </p>
                 </div>
 
@@ -61,16 +62,16 @@
                     <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
                     <ol class="walkthrough-steps">
                         <li>
-                            <strong>Decode a single line (-2000 to +2000):</strong> Type any exact American odds (like <code>-115</code> or <code>+275</code>) into the <em>Type Exact Odds</em> box&mdash;or drag the smooth slider&mdash;to see Implied Win %, Payout on $20, and click <strong>+ Add to Parlay</strong>.
+                            <strong>Decode odds &amp; break-even rate (-2000 to +2000):</strong> Type any exact line (like <code>-110</code> or <code>+450</code>) into <em>Type Exact Odds</em>&mdash;or drag the smooth slider&mdash;to see Implied Win %, your <strong>Break-Even Win Rate</strong>, and click <strong>+ Add to Parlay</strong>.
                         </li>
                         <li>
-                            <strong>Pull real pre-match lines:</strong> Click any live <strong>FanDuel / Matchup</strong> button (NFL, NBA, or NHL) to inspect its odds OR click <strong>+ Parlay</strong> to add that pick straight into your parlay slip.
+                            <strong>Strip the vig off live games:</strong> In Section 2, click <strong>Fair Line</strong> on any live FanDuel / ESPN matchup to see the sportsbook&rsquo;s exact real hold (%) and both teams&rsquo; true no-vig odds, or click a team button to add it to your slip.
                         </li>
                         <li>
-                            <strong>Test the 25-Leg Parlay Trap:</strong> Type any custom odds right inside the <em>Parlay Trap Lab</em> and click <strong>+ Add Custom Leg</strong> (or test <strong>5-Leg Favorites</strong>, <strong>10-Leg Mixed</strong>, and <strong>25-Leg Lottery Ticket</strong>) to stack up to 25 legs and watch true win probability plunge toward real lottery territory—and notice each leg&rsquo;s <strong>color-spectrum edge border</strong> (green = lowest vig, red = heavy longshot/extreme-line house edge).
+                            <strong>Build a color-coded parlay (up to 25 legs):</strong> Type custom odds in Section 3 (or click <strong>5-Leg Favorites</strong>, <strong>10-Leg Mixed</strong>, or <strong>25-Leg Lottery Ticket</strong>) and watch each leg&rsquo;s <strong>House-Edge Spectrum</strong> border shift from green (low vig) to red (heavy longshot trap).
                         </li>
                         <li>
-                            <strong>Share the reality check:</strong> Click <strong>Copy Odds &amp; Parlay Reality Report</strong> to copy the exact math breakdown.
+                            <strong>Stress-test in the 3-Tab Reality Check:</strong> Flip across <strong>Parlay vs. Straight Bets</strong> (see why missing 1 leg pays $0), <strong>100-Ticket Simulator</strong> (click <strong>Simulate 100 Tickets</strong> to watch 100 runs play out), and <strong>Leg Decay Chart</strong>&mdash;then click <strong>Copy Odds &amp; Parlay Reality Report</strong>.
                         </li>
                     </ol>
                 </div>
@@ -78,19 +79,23 @@
         </section>
 
         <details class="panel glossary-panel">
-            <summary>Plain-English Glossary (Negative vs. Positive Odds, Vig / House Cut, Parlay Compounding)</summary>
+            <summary>Plain-English Glossary (Break-Even Rate, No-Vig Fair Line, House Edge, Monte Carlo Sim)</summary>
             <div class="glossary-grid">
                 <div class="glossary-item">
-                    <strong>Negative Odds (e.g., -250)</strong>
-                    Marks the favorite. The number shows how much you would have to risk to win $100 profit (risk $250 to profit $100 = 71.4% implied probability).
+                    <strong>Break-Even Win Rate</strong>
+                    How often you must win at a given price just to not lose money. At standard <code>-110</code> odds, you must win <strong>52.4%</strong> of the time&mdash;going 50/50 loses money.
                 </div>
                 <div class="glossary-item">
-                    <strong>Positive Odds (e.g., +300)</strong>
-                    Marks the underdog. The number shows how much profit a $100 bet would pay (risk $100 to profit $300 = 25.0% implied probability).
+                    <strong>Two-Way No-Vig Fair Line</strong>
+                    Adding both sides&rsquo; implied probabilities on a real game always totals over 100% (e.g., 104.5%). Removing that extra 4.5% (&ldquo;hold&rdquo; or &ldquo;vig&rdquo;) reveals the market&rsquo;s true fair odds.
                 </div>
                 <div class="glossary-item">
-                    <strong>Vig (House Cut) &amp; Parlays</strong>
-                    Sportsbooks bake ~4.5% margin into each single pick. When you combine 10 or 25 picks into a parlay, every single leg must hit AND that house cut multiplies exponentially against you.
+                    <strong>Parlay vs. Straight Bets</strong>
+                    A parlay requires <em>every</em> leg to win for a single big payout (missing 1 leg pays $0). Splitting the same stake into separate straight bets lets you still profit when 4 out of 5 picks hit.
+                </div>
+                <div class="glossary-item">
+                    <strong>100-Ticket Monte Carlo Simulator</strong>
+                    Runs 100 randomized trials using your parlay&rsquo;s true win probability so you can see real-world cold streaks and net profit/loss instead of abstract percentages.
                 </div>
             </div>
         </details>
@@ -101,6 +106,7 @@
         </div>
 
         <section id="parlayLabRoot" class="panel parlay-panel" aria-labelledby="parlayHead" aria-live="polite"></section>
+        <section id="deepDiveRoot" class="panel deep-dive-panel" aria-labelledby="deepDiveHead" aria-live="polite"></section>
         <section id="lotteryScaleRoot" class="panel" aria-labelledby="lotteryHead" aria-live="polite"></section>
     </main>
 

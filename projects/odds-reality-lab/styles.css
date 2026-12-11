@@ -899,3 +899,216 @@ body.embed-mode .tool-container {
     border-radius: 999px;
     letter-spacing: 0.01em;
 }
+
+/* ==========================================================================
+   V2 Clean Additions: Break-Even Strip, No-Vig Inspector & 3-Tab Reality Check
+   ========================================================================== */
+.breakeven-strip {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.8rem;
+    line-height: 1.48;
+    color: var(--text-primary);
+    margin: -0.25rem 0 0.9rem;
+}
+
+.novig-box {
+    background: #0f172a;
+    color: #f8fafc;
+    border-radius: 9px;
+    padding: 0.85rem 1rem;
+    margin-bottom: 0.9rem;
+}
+
+.novig-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.55rem;
+}
+
+.novig-title {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #93c5fd;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.novig-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+}
+
+.novig-side {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 7px;
+    padding: 0.55rem 0.7rem;
+    font-size: 0.76rem;
+}
+
+.novig-team {
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 0.15rem;
+}
+
+.novig-line {
+    color: #cbd5e1;
+    font-variant-numeric: tabular-nums;
+}
+
+.novig-fair {
+    color: #86efac;
+    font-weight: 700;
+    margin-top: 0.15rem;
+}
+
+.inspect-vig-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.12rem 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--accent);
+    cursor: pointer;
+}
+
+.inspect-vig-btn:hover,
+.inspect-vig-btn[aria-pressed="true"] {
+    background: #eff6ff;
+    border-color: var(--accent);
+}
+
+.deep-dive-panel {
+    margin-bottom: 1.35rem;
+}
+
+.insight-tabs {
+    display: flex;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.compare-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin-top: 0.75rem;
+}
+
+.compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+}
+
+.compare-table th,
+.compare-table td {
+    padding: 0.65rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+.compare-table thead th {
+    background: #f1f5f9;
+    font-size: 0.73rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+}
+
+.compare-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.compare-highlight-row {
+    background: #fffbeb;
+}
+
+.sim-controls-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.9rem;
+}
+
+.sim-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin-bottom: 0.95rem;
+}
+
+.ticket-grid-100 {
+    display: grid;
+    grid-template-columns: repeat(20, minmax(0, 1fr));
+    gap: 4px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 0.7rem;
+}
+
+.ticket-dot {
+    aspect-ratio: 1 / 1;
+    border-radius: 4px;
+    background: #e2e8f0;
+    border: 1px solid #cbd5e1;
+}
+
+.ticket-dot.is-win {
+    background: #16a34a;
+    border-color: #15803d;
+}
+
+.decay-chart-box {
+    position: relative;
+    height: 290px;
+    margin-bottom: 0.85rem;
+}
+
+.wcag-table-details {
+    margin-top: 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.55rem 0.85rem;
+    background: #f8fafc;
+    font-size: 0.8rem;
+}
+
+.wcag-table-details summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+@media (max-width: 860px) {
+    .novig-grid,
+    .sim-kpi-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .ticket-grid-100 {
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .novig-grid,
+    .sim-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+}

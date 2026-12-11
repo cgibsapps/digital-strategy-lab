@@ -10,9 +10,6 @@ import {
 
 const PRESETS = [-2000, -1000, -400, -110, 100, 400, 1000, 2000];
 
-// Continuous slider mapping (-1900..+1900) eliminates the invalid -99..+99 dead zone:
-// slider < 0  -> odds = slider - 100  (-1900..-5 -> -2000..-105)
-// slider >= 0 -> odds = slider + 100  (0..+1900  -> +100..+2000)
 export function oddsToSliderVal(odds) {
     if (odds <= -100) return Math.max(-1900, Math.min(-5, odds + 100));
     return Math.max(0, Math.min(1900, odds - 100));
@@ -94,6 +91,8 @@ export function renderSingleOddsCard(container, state) {
             </div>
         </div>
 
+        <div id="breakEvenStrip" class="breakeven-strip"></div>
+
         <div style="display:flex;gap:0.55rem;flex-wrap:wrap;align-items:center;">
             <label for="stakeInput" style="font-size:0.8rem;font-weight:700;">Sample Stake ($):</label>
             <input id="stakeInput" type="number" min="1" max="10000" value="${state.stake}" class="field-input" style="width:95px;">
@@ -162,6 +161,7 @@ export function updateSingleOddsCard(container, state, { syncInput = true, syncS
     const elStakeLbl = container.querySelector('#ohStakeLbl');
     const elPayoutVal = container.querySelector('#ohPayoutVal');
     const elProfitSub = container.querySelector('#ohProfitSub');
+    const elBreakEven = container.querySelector('#breakEvenStrip');
 
     if (elImpliedPct) elImpliedPct.textContent = formatProbabilityPct(implied);
     if (elImpliedOneIn) elImpliedOneIn.textContent = formatOneIn(implied);
@@ -170,4 +170,14 @@ export function updateSingleOddsCard(container, state, { syncInput = true, syncS
     if (elStakeLbl) elStakeLbl.textContent = `$${state.stake} Bet Returns`;
     if (elPayoutVal) elPayoutVal.textContent = `$${payout.toFixed(2)}`;
     if (elProfitSub) elProfitSub.textContent = `+$${profit.toFixed(2)} profit`;
+
+    if (elBreakEven) {
+        const bePct = (implied * 100).toFixed(1);
+        const contextNote = odds <= -100 && odds >= -125
+            ? 'Winning half (50%) of your picks at this price still loses money over time.'
+            : odds < -125
+                ? `You have to win more than ${Math.ceil(implied * 10)} out of every 10 picks just to stay even.`
+                : `You only need to hit ${bePct}% of picks like this to break even — because the underdog payout covers losses.`;
+        elBreakEven.innerHTML = `<strong>Break-Even Win Rate: ${bePct}%</strong> &mdash; At <strong>${formatAmerican(odds)}</strong>, ${contextNote}`;
+    }
 }

@@ -2,6 +2,7 @@ import {
     normalizeAmericanOdds,
     americanToImpliedProb,
     calculateParlay,
+    runMonteCarlo100,
     buildRealityReport,
     copyToClipboard
 } from './utils/oddsMath.js';
@@ -13,6 +14,7 @@ import {
 } from './components/singleOddsCard.js';
 import { renderLiveLinesCard } from './components/liveLinesCard.js';
 import { renderParlayLab } from './components/parlayLab.js';
+import { renderParlayInsights } from './components/parlayInsights.js';
 import { renderLotteryScale } from './components/lotteryScale.js';
 
 const params = new URLSearchParams(window.location.search);
@@ -24,6 +26,8 @@ const state = {
     singleOdds: normalizeAmericanOdds(params.get('odds') || -150),
     stake: 20,
     slateLeague: 'nfl',
+    inspectedGameIdx: 0,
+    insightTab: 'compare',
     legs: [
         { label: 'Eagles ML', odds: -190 },
         { label: 'Lions ML', odds: -135 },
@@ -37,15 +41,16 @@ let slateSourceMode = 'loading';
 let slateToken = 0;
 let customLegError = '';
 let singleMounted = false;
+let currentSimResult = null;
 
 const dom = {
     singleRoot: document.getElementById('singleOddsRoot'),
     liveRoot: document.getElementById('liveLinesRoot'),
     parlayRoot: document.getElementById('parlayLabRoot'),
+    deepDiveRoot: document.getElementById('deepDiveRoot'),
     lotteryRoot: document.getElementById('lotteryScaleRoot')
 };
 
-// Strict parser for typed American odds (-1000..-100 or +100..+1000)
 function parseTypedAmericanOdds(rawStr) {
     const cleaned = String(rawStr || '').trim().replace(/\s+/g, '');
     if (!cleaned || !/^[+-]?\d+$/.test(cleaned)) {
@@ -76,8 +81,20 @@ function renderLotteryOnly(parlay) {
     });
 }
 
-function renderAll({ syncSingleInput = true, syncSingleSlider = true, singleError = '' } = {}) {
+function ensureSimResult(parlay, forceNew = false) {
+    if (!state.legs.length) {
+        currentSimResult = null;
+        return null;
+    }
+    if (forceNew || !currentSimResult) {
+        currentSimResult = runMonteCarlo100(parlay, state.stake, 100);
+    }
+    return currentSimResult;
+}
+
+function renderAll({ syncSingleInput = true, syncSingleSlider = true, singleError = '', refreshSim = false } = {}) {
     const parlay = calculateParlay(state.legs, state.stake);
+    const simResult = ensureSimResult(parlay, refreshSim);
 
     if (!singleMounted) {
         renderSingleOddsCard(dom.singleRoot, state);
@@ -95,14 +112,22 @@ function renderAll({ syncSingleInput = true, syncSingleSlider = true, singleErro
         games: slateGames,
         sourceLabel: slateSourceLabel,
         sourceMode: slateSourceMode,
-        legCount: state.legs.length
+        legCount: state.legs.length,
+        inspectedGameIdx: state.inspectedGameIdx
     });
     renderParlayLab(dom.parlayRoot, { state, parlay, customLegError });
+    renderParlayInsights(dom.deepDiveRoot, {
+        state,
+        parlay,
+        activeTab: state.insightTab,
+        simResult
+    });
     renderLotteryOnly(parlay);
 }
 
 async function loadSlate(leagueId, { forceRefresh = false } = {}) {
     state.slateLeague = leagueId;
+    state.inspectedGameIdx = 0;
     slateSourceLabel = 'Checking FanDuel / ESPN feed...';
     slateSourceMode = 'loading';
     if (!forceRefresh) {
@@ -124,10 +149,9 @@ function addLeg(label, odds) {
     if (state.legs.length >= 25) return;
     customLegError = '';
     state.legs.push({ label, odds: normalizeAmericanOdds(odds) });
-    renderAll();
+    renderAll({ refreshSim: true });
 }
 
-// Smooth in-place updates for slider, typed odds, and stake — never destroys active input focus
 dom.singleRoot.addEventListener('input', (e) => {
     if (e.target.id === 'singleOddsRange') {
         state.singleOdds = sliderValToOdds(e.target.value);
@@ -154,7 +178,9 @@ dom.singleRoot.addEventListener('input', (e) => {
             state.stake = Math.min(10000, nextStake);
             updateSingleOddsCard(dom.singleRoot, state, { syncInput: false, syncSlider: false });
             const parlay = calculateParlay(state.legs, state.stake);
+            const simResult = ensureSimResult(parlay, true);
             renderParlayLab(dom.parlayRoot, { state, parlay, customLegError });
+            renderParlayInsights(dom.deepDiveRoot, { state, parlay, activeTab: state.insightTab, simResult });
         }
     }
 });
@@ -201,15 +227,32 @@ dom.liveRoot.addEventListener('click', (e) => {
         return;
     }
 
+    const inspBtn = e.target.closest('[data-inspect-game]');
+    if (inspBtn) {
+        state.inspectedGameIdx = Number(inspBtn.dataset.inspectGame) || 0;
+        renderLiveLinesCard(dom.liveRoot, {
+            slateLeague: state.slateLeague,
+            games: slateGames,
+            sourceLabel: slateSourceLabel,
+            sourceMode: slateSourceMode,
+            legCount: state.legs.length,
+            inspectedGameIdx: state.inspectedGameIdx
+        });
+        return;
+    }
+
     const sBtn = e.target.closest('[data-slate]');
     if (sBtn) {
         loadSlate(sBtn.dataset.slate);
         return;
     }
+
     const gBtn = e.target.closest('[data-add-game]');
     if (gBtn) {
-        const game = slateGames[Number(gBtn.dataset.addGame)];
+        const idx = Number(gBtn.dataset.addGame);
+        const game = slateGames[idx];
         if (!game) return;
+        state.inspectedGameIdx = idx;
         const side = gBtn.dataset.side;
         const teamName = side === 'home' ? game.homeTeam : game.awayTeam;
         const odds = side === 'home' ? game.homeOdds : game.awayOdds;
@@ -251,7 +294,7 @@ dom.parlayRoot.addEventListener('click', (e) => {
     if (remBtn) {
         customLegError = '';
         state.legs.splice(Number(remBtn.dataset.removeLeg), 1);
-        renderAll();
+        renderAll({ refreshSim: true });
         return;
     }
 
@@ -281,7 +324,7 @@ dom.parlayRoot.addEventListener('click', (e) => {
                 odds: pattern[i % pattern.length]
             }));
         }
-        renderAll();
+        renderAll({ refreshSim: true });
         return;
     }
 
@@ -293,6 +336,31 @@ dom.parlayRoot.addEventListener('click', (e) => {
             copyBtn,
             'Copy Odds & Parlay Reality Report'
         );
+    }
+});
+
+dom.deepDiveRoot.addEventListener('click', (e) => {
+    const tabBtn = e.target.closest('[data-insight-tab]');
+    if (tabBtn) {
+        state.insightTab = tabBtn.dataset.insightTab;
+        const parlay = calculateParlay(state.legs, state.stake);
+        renderParlayInsights(dom.deepDiveRoot, {
+            state,
+            parlay,
+            activeTab: state.insightTab,
+            simResult: ensureSimResult(parlay, false)
+        });
+        return;
+    }
+
+    if (e.target.closest('[data-action="run-sim-100"]')) {
+        const parlay = calculateParlay(state.legs, state.stake);
+        renderParlayInsights(dom.deepDiveRoot, {
+            state,
+            parlay,
+            activeTab: 'sim100',
+            simResult: ensureSimResult(parlay, true)
+        });
     }
 });
 
