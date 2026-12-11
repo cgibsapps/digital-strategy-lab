@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>&ldquo;Can This Band Afford to Tour?&rdquo; Indie Tour Economics Simulator | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/indie-tour-economics/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script type="module" src="/projects/indie-tour-economics/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>&ldquo;Can This Band Afford to Tour?&rdquo; Simulator</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/indie-tour-economics/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">12-City Tour P&amp;L &bull; Merch Cuts, Van Costs &amp; Per-Member Pay</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 02 &bull; Honest Money, Odds &amp; Deal Calculators</p>
+            <h1>&ldquo;Can This Band Afford to Tour?&rdquo; &mdash; Indie Tour Economics Simulator</h1>
+            <p class="tool-subtitle">
+                See why packed 300-capacity club shows can still lose money: adjust band size, van vs. flights, hotels, food per diems, club guarantees, booking-agent cuts, and notorious 20% venue merch cuts across a 12-city tour to see what each musician actually takes home.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Fans see a sold-out club and assume the band is rolling in cash&mdash;missing the brutal math of van rentals, gas, hotels, booking commissions, and venue merch cuts that regularly push mid-sized bands into debt.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Dial in band size (1&ndash;5 members), transport mode, nightly club guarantee, merch sales per show, and venue merch cut (0% vs. 20%) across 12 cities to see total Tour P&amp;L, net pay per member per day, and a Chart.js cost breakdown.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Combines empathetic cultural storytelling with clean P&amp;L financial modeling so everyday concertgoers understand the real economics of live music.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        Over the last few years, dozens of beloved indie artists have canceled tours even after selling thousands of tickets. Hotel rates, van leases, and gas jumped 35%+ while club guarantees barely budged&mdash;making the merch table the thin line between breaking even and going broke.
+                    </p>
+                    <p>
+                        This interactive P&amp;L simulator lets you step into a tour manager&rsquo;s shoes and watch how one change&mdash;like a 20% venue merch cut or hiring a sound engineer&mdash;flips a whole tour from profit to red ink.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Load a real-world band tier:</strong> Click <strong>DIY 4-Piece in a Van</strong>, <strong>Rising Club Headliner</strong>, or <strong>Fly-Date Showcase</strong> to see realistic 12-city numbers.
+                        </li>
+                        <li>
+                            <strong>Test the notorious Venue Merch Cut:</strong> Switch <em>Venue Merch Cut</em> from <strong>0% (Indie Venue)</strong> to <strong>20% (Corporate Venue Cut)</strong> and watch thousands of dollars vanish straight out of the band&rsquo;s take-home pay.
+                        </li>
+                        <li>
+                            <strong>Check Net Pay Per Musician Per Day:</strong> Look past gross revenue to the <strong>Take-Home Per Band Member</strong> card&mdash;many bands earn less than minimum wage even when every show looks full.
+                        </li>
+                        <li>
+                            <strong>Export the Tour P&amp;L:</strong> Click <strong>Copy 12-City Tour P&amp;L</strong> to share the breakdown.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (Club Guarantee, Venue Merch Cut, Booking Agent Commission, Per Diem)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>Club Guarantee</strong>
+                    The flat minimum fee a promoter promises the band per night before any ticket bonus kicks in.
+                </div>
+                <div class="glossary-item">
+                    <strong>Venue Merch Cut (0%&ndash;25%)</strong>
+                    A controversial fee many larger venues take off the band&rsquo;s own t-shirt and vinyl sales just for setting up a table in the lobby.
+                </div>
+                <div class="glossary-item">
+                    <strong>Booking Agent &amp; Manager Cuts</strong>
+                    Standard industry commissions (typically 10% booking agent + 15% manager) taken off gross guarantees before expenses are paid.
+                </div>
+            </div>
+        </details>
+
+        <section id="tourCtrlRoot" class="panel ctrl-panel" aria-labelledby="tCtrlHead"></section>
+        <section id="tourOutRoot" class="panel" aria-labelledby="tOutHead" aria-live="polite"></section>
+
+        <aside class="original-code-note" aria-label="Original work disclaimer">
+            <strong>Independent Original Code &amp; Educational Model:</strong> Written 100% from scratch for Digital Strategy Lab using realistic touring benchmarks shared publicly by independent musicians. No code was copied from any third-party calculator.
+        </aside>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>

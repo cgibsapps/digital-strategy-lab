@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>&ldquo;The 30-Second Rule&rdquo; How Streaming Changed Songwriting | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/thirty-second-rule/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script type="module" src="/projects/thirty-second-rule/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>&ldquo;The 30-Second Rule&rdquo; Songwriting Visualizer</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/thirty-second-rule/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">1970s&ndash;2020s Songwriting Data &bull; Chart.js Guess &amp; Reveal</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 01 &bull; Clear Stories &amp; Everyday Explainers</p>
+            <h1>&ldquo;The 30-Second Rule&rdquo; &mdash; How Streaming Changed Songwriting</h1>
+            <p class="tool-subtitle">
+                Ever wonder why modern pop and hip-hop songs start with the chorus at second 5, wrap up in under 3 minutes, and drop on 22-track albums? Guess how songwriting changed from the 1970s to the 2020s, then reveal the real trend lines driven by streaming&rsquo;s 30-second payout threshold.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Most listeners feel like songs got shorter and faster recently without knowing the exact economic rule behind it: streaming platforms only count a paid stream once you listen past 30 seconds.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Log your gut guess for 2020s intro length, average song length, and typical album track count, then click Reveal the Data to inspect 6 decades of Chart.js songwriting trends and accessible tables.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Uses &ldquo;guess first, reveal second&rdquo; interactive data journalism to explain how platform payout algorithms quietly reshape creative culture.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        In the 1980s, a hit song could take 25 seconds of slow synthesizer or guitar build-up before a singer opened their mouth. Today, if a listener skips at second 24, the artist earns <strong>$0.00</strong>.
+                    </p>
+                    <p>
+                        That single 30-second payout rule quietly shortened intros by ~75%, shaved nearly a full minute off hit singles, and encouraged labels to release bloated 22-track albums so one full listen counts as twice as many paid streams.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Log your gut guesses:</strong> Drag the 3 sliders to estimate 2020s Billboard Hot 100 averages for <strong>Intro Length (seconds)</strong>, <strong>Total Song Length (seconds)</strong>, and <strong>Major-Album Track Count</strong>.
+                        </li>
+                        <li>
+                            <strong>Reveal 6 decades of songwriting shifts:</strong> Click <strong>Reveal 1970s&ndash;2020s Data</strong> to plot the full Chart.js decade curve alongside your guess markers.
+                        </li>
+                        <li>
+                            <strong>Switch metrics on the chart:</strong> Click <strong>Intro Length</strong>, <strong>Avg Song Length</strong>, or <strong>Tracks Per Album</strong> to see how vinyl, CDs, radio, and streaming each reshaped song structure.
+                        </li>
+                        <li>
+                            <strong>Share the story:</strong> Click <strong>Copy Songwriting Trend Summary</strong> to share the 30-second rule receipts with friends.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (30-Second Stream Threshold, Chorus-First Hook, Album Track Inflation)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>The 30-Second Stream Threshold</strong>
+                    Major streaming platforms pay $0 if a listener hits skip before 0:30&mdash;creating massive pressure to hook listeners within the first 5 seconds.
+                </div>
+                <div class="glossary-item">
+                    <strong>Chorus-First Arrangement</strong>
+                    Opening a track immediately with the hook or main vocal instead of a 20-second instrumental intro to beat the skip button.
+                </div>
+                <div class="glossary-item">
+                    <strong>Album Track Inflation</strong>
+                    Because a 2-minute song pays the same per stream as a 6-minute epic, splitting 55 minutes of music into 22 short tracks generates far more paid streams than 10 longer songs.
+                </div>
+            </div>
+        </details>
+
+        <section id="tsGuessRoot" class="panel ctrl-panel" aria-labelledby="tsGuessHead"></section>
+        <section id="tsDataRoot" class="panel" aria-labelledby="tsDataHead" aria-live="polite"></section>
+
+        <aside class="original-code-note" aria-label="Original work disclaimer">
+            <strong>Independent Original Code &amp; Cultural Data Story:</strong> Written 100% from scratch for Digital Strategy Lab using widely documented historical Billboard chart trend averages (1970s&ndash;2020s). No code was copied from any third-party publication or interactive.
+        </aside>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>

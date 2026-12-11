@@ -3,19 +3,19 @@
 
     const FOCUS_CONFIG = {
         all: {
-            label: 'All 63 Tools',
+            label: 'All 69 Tools',
             order: ['clear-stories', 'money-odds', 'discovery-matchers', 'planners-utilities', 'teams-campaigns', 'web-email-checks'],
-            summary: 'Showing all 6 tracks (63 live prototypes).'
+            summary: 'Showing all 6 tracks (69 live prototypes).'
         },
         stories: {
             label: 'Clear Stories & Explainers',
             order: ['clear-stories'],
-            summary: 'Showing Track 01 — Clear Stories & Everyday Explainers (11 prototypes).'
+            summary: 'Showing Track 01 — Clear Stories & Everyday Explainers (13 prototypes).'
         },
         calculators: {
             label: 'Honest Money, Odds & Deals',
             order: ['money-odds'],
-            summary: 'Showing Track 02 — Honest Money, Odds & Deal Calculators (10 prototypes).'
+            summary: 'Showing Track 02 — Honest Money, Odds & Deal Calculators (13 prototypes).'
         },
         discovery: {
             label: 'Smart Matchers & Discovery',
@@ -25,7 +25,7 @@
         planners: {
             label: 'Personal Planners & Utilities',
             order: ['planners-utilities'],
-            summary: 'Showing Track 04 — Personal Planners & Everyday Utilities (8 prototypes).'
+            summary: 'Showing Track 04 — Personal Planners & Everyday Utilities (9 prototypes).'
         },
         teams: {
             label: 'Running Teams & Campaigns',

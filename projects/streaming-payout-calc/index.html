@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>&ldquo;Where Does Your $11.99 Go?&rdquo; Streaming Payout Calculator | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/streaming-payout-calc/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script type="module" src="/projects/streaming-payout-calc/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>&ldquo;Where Does Your $11.99 Go?&rdquo; Streaming Calculator</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/streaming-payout-calc/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">Pro-Rata vs. User-Centric Math &bull; Artist Support Equivalents</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 02 &bull; Honest Money, Odds &amp; Deal Calculators</p>
+            <h1>&ldquo;Where Does Your $11.99 Go?&rdquo; &mdash; Streaming Payout &amp; Artist Support Calculator</h1>
+            <p class="tool-subtitle">
+                See where your monthly music subscription actually flows: compare Spotify, Apple Music, Tidal, and YouTube Music, toggle Pro-Rata vs. User-Centric payout pools, and discover how many thousands of streams it takes to match one $10 Bandcamp album or $30 merch shirt.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Most listeners assume their $11.99 monthly subscription goes straight to the artists they listen to&mdash;when in reality, pro-rata pools send the bulk of that money to top-0.1% superstars while independent artists earn fractions of a cent.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Pick a streaming platform, dial your monthly listening hours and indie vs. superstar mix, toggle Pro-Rata vs. User-Centric payouts on Chart.js bars, and see exact Bandcamp album and merch-shirt stream equivalents.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Turns opaque music-industry royalty pooling into crisp consumer math&mdash;showing fans the most effective, transparent ways to actually support the artists they love.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        Streaming made nearly all recorded music available for $11.99 a month, but its payout math is surprisingly counterintuitive. Under the standard <strong>Pro-Rata</strong> model, your fee gets tossed into one giant pool and divided by total platform streams&mdash;so even if you only listen to underground jazz or indie rock, most of your subscription still flows to chart-topping pop acts.
+                    </p>
+                    <p>
+                        This calculator breaks down every dollar of your subscription and shows how buying even one digital album or t-shirt directly outweighs years of streaming.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Pick your platform &amp; listening hours:</strong> Switch between <strong>Spotify</strong>, <strong>Apple Music</strong>, <strong>Tidal</strong>, and <strong>YouTube Music</strong> and slide your <em>Monthly Listening Hours</em> (5 to 120 hrs/mo).
+                        </li>
+                        <li>
+                            <strong>Toggle Pro-Rata vs. User-Centric Payouts:</strong> Flip the <strong>Payout Pool Model</strong> button to see how much more money reaches your favorite indie artists if your $11.99 only paid the musicians <em>you</em> actually streamed.
+                        </li>
+                        <li>
+                            <strong>Check the Direct Support Equivalents:</strong> See the exact number of streams required on your chosen platform to equal one <strong>$10 Bandcamp Album</strong> (~$8.50 net) or one <strong>$30 Tour T-Shirt</strong> (~$20 net).
+                        </li>
+                        <li>
+                            <strong>Share the breakdown:</strong> Click <strong>Copy Streaming Math Summary</strong> to share the exact numbers with fellow music fans.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (Pro-Rata Pool, User-Centric Payouts, Master vs. Publishing Split)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>Pro-Rata Pool (Current Industry Standard)</strong>
+                    All subscriber fees are combined into one global bucket (~70% to rights holders, ~30% to the platform) and split by total platform stream share&mdash;heavily favoring high-volume superstars.
+                </div>
+                <div class="glossary-item">
+                    <strong>User-Centric Payouts</strong>
+                    An alternative model where your individual $11.99 (minus platform cut) is divided strictly among the artists <em>you</em> personally streamed that month.
+                </div>
+                <div class="glossary-item">
+                    <strong>Rights-Holder Split</strong>
+                    Per-stream payouts go first to labels, distributors, and publishers—independent self-released artists keep ~80–100%, while major-label artists may keep 15–25% after recoupment.
+                </div>
+            </div>
+        </details>
+
+        <section id="spCtrlRoot" class="panel ctrl-panel" aria-labelledby="spCtrlHead"></section>
+        <section id="spOutRoot" class="panel" aria-labelledby="spOutHead" aria-live="polite"></section>
+
+        <aside class="original-code-note" aria-label="Original work and data disclaimer">
+            <strong>Independent Original Code &amp; Educational Model:</strong> This calculator was written 100% from scratch for Digital Strategy Lab using publicly reported industry average per-stream estimates. No code or proprietary assets were taken from any third-party site, and this project has no affiliation with Spotify, Apple, Tidal, YouTube, or Bandcamp.
+        </aside>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>

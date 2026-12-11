@@ -1,5 +1,7 @@
 # Clean custom job & topic pack URLs on Cloudflare Pages
 # Add one pair of lines here whenever you add a new pack in /job-packs.js
+/music /?pack=music 302
+/music/ /?pack=music 302
 /politics /?pack=politics 302
 /politics/ /?pack=politics 302
 /crew /?pack=crew 302

@@ -4,11 +4,27 @@
  * HOW TO ADD A NEW PACK IN 15 SECONDS:
  * 1. Copy-paste a block below using any clean URL slug (e.g., 'spotify-ops').
  * 2. List the exact folder names (from /projects/<slug>/) you want to showcase in order.
- * 3. Add one line to /_redirects:
+ * 3. Add one pair of lines to /_redirects:
  *        /spotify-ops /?pack=spotify-ops 302
+ *        /spotify-ops/ /?pack=spotify-ops 302
  * 4. Share https://cgibsonlab.com/spotify-ops (or https://cgibsonlab.com/?pack=spotify-ops)!
  */
 window.LAB_JOB_PACKS = {
+    'music': {
+        eyebrow: 'Curated Music & Culture Pack • Economics, Songwriting, Live Shows & Indie Discovery',
+        title: 'Music Industry, Live-Show Math & Independent Culture Pack',
+        subtitle: 'Eight original interactive prototypes exploring how music actually works behind the scenes: streaming royalty pools, indie tour P&L, concert ticket & festival fee math, how the 30-second rule changed songwriting, sample clearance DNA, festival clash planning, and independent artist verification.',
+        projects: [
+            'streaming-payout-calc',
+            'indie-tour-economics',
+            'concert-fee-auditor',
+            'thirty-second-rule',
+            'sample-dna-explainer',
+            'festival-clash-planner',
+            'indie-signal',
+            'indie-listening-room'
+        ]
+    },
     'politics': {
         eyebrow: 'Curated Civic & Watchdog Pack • Transparency, Oversight & Digital Leadership',
         title: 'Politics, Government Ethics & Civic Accountability Pack',

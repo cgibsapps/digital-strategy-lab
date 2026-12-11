@@ -7,7 +7,7 @@ Every prototype runs live on zero-cost static hosting or Cloudflare Pages Edge F
 ---
 
 ## Tailored Shareable Views (`?focus=` Deep-Links)
-* **Full 63-Tool Catalog:** [https://cgibsonlab.com/](https://cgibsonlab.com/)
+* **Full 69-Tool Catalog:** [https://cgibsonlab.com/](https://cgibsonlab.com/)
 * **B2B & Agency Strategy View:** [https://cgibsonlab.com/?focus=agency](https://cgibsonlab.com/?focus=agency)
 * **Editorial, SEO & Governance View:** [https://cgibsonlab.com/?focus=editorial](https://cgibsonlab.com/?focus=editorial)
 * **Higher Ed, Fundraising & Civic View:** [https://cgibsonlab.com/?focus=mission](https://cgibsonlab.com/?focus=mission)
@@ -16,12 +16,13 @@ Every prototype runs live on zero-cost static hosting or Cloudflare Pages Edge F
 * **Sports Analytics & Fan Culture View:** [https://cgibsonlab.com/?focus=sports](https://cgibsonlab.com/?focus=sports)
 * **Travel Utility & Destination UX View:** [https://cgibsonlab.com/?focus=travel](https://cgibsonlab.com/?focus=travel)
 * **Email & Lifecycle Marketing Ops View:** [https://cgibsonlab.com/?focus=email](https://cgibsonlab.com/?focus=email)
+* **Music Industry, Live-Show Math & Culture Pack:** [https://cgibsonlab.com/music](https://cgibsonlab.com/music)
 * **Politics & Government Accountability Pack:** [https://cgibsonlab.com/politics](https://cgibsonlab.com/politics) *(also available at `/crew`)*
 * **Custom Job Pack Example (National Geographic):** [https://cgibsonlab.com/nat-geo](https://cgibsonlab.com/nat-geo) *(configured in `/job-packs.js` + `/_redirects`)*
 
 ---
 
-## Complete 6-Track Catalog (63 Live Prototypes)
+## Complete 6-Track Catalog (69 Live Prototypes)
 
 ### Track 01: Editorial Strategy, Search & Content Governance (6 Tools)
 Everyday editorial systems that help writers and strategists publish clearer copy, show up in Google and AI search results, keep old articles fresh, and protect team bandwidth.
@@ -151,6 +152,18 @@ Built for nonpartisan government oversight, rapid-response digital teams, and do
 | **Grassroots Fundraising vs. Donor-Fatigue Simulator** | [Live](https://cgibsonlab.com/projects/grassroots-fundraising-sim/) · [Source](/projects/grassroots-fundraising-sim/) | Models 90-day small-dollar revenue, list retention, and brand trust across send cadences and tones to set smart guardrails with outside digital fundraising firms. |
 | **4-Person Digital Pod & Weekly Messaging Planner** | [Live](https://cgibsonlab.com/projects/digital-pod-planner/) · [Source](/projects/digital-pod-planner/) | Tracks weekly bandwidth across Content/Design, Video, Social, and Fundraising—simulating breaking-news spikes, visible trade-offs, and 1-click Senior Staff Briefs. |
 | **Public “FOIA & Oversight” Accountability Tracker** | [Live](https://cgibsonlab.com/projects/foia-oversight-tracker/) · [Source](/projects/foia-oversight-tracker/) | Embeddable public docket filtering active watchdog cases by agency, topic, and 4-stage legal progress (Filed → Delayed → Lawsuit → Documents Won) with 1-click press summaries. |
+
+### New Music Economics, Songwriting & Live-Show Utility Prototypes (6 Tools — Tagged under `/music`)
+Original music-industry and concert-fan tools integrated directly into the 6 plain-English homepage tracks (and bundled with `indie-signal` and `indie-listening-room` at `/music`).
+
+| Tool | Links | What It Does |
+| :--- | :--- | :--- |
+| **“Where Does Your $11.99 Go?” — Streaming Payout Calculator** | [Live](https://cgibsonlab.com/projects/streaming-payout-calc/) · [Source](/projects/streaming-payout-calc/) | Compares Spotify, Apple Music, Tidal, and YouTube Music, toggles Pro-Rata vs. User-Centric payout pools on Chart.js bars, and calculates Bandcamp album and merch-shirt stream equivalents. |
+| **“Can This Band Afford to Tour?” — Indie Tour Economics Simulator** | [Live](https://cgibsonlab.com/projects/indie-tour-economics/) · [Source](/projects/indie-tour-economics/) | Models a 12-city indie tour P&L across band size, van vs. flights, hotels, agent cuts, and 0%–25% venue merch cuts to show actual net take-home pay per musician per day. |
+| **Concert Fee Stripper & “Is That Festival Pass Worth It?” Auditor** | [Live](https://cgibsonlab.com/projects/concert-fee-auditor/) · [Source](/projects/concert-fee-auditor/) | Dual-mode live-music check exposing hidden ticketing/resale markups and comparing all-in festival Cost Per Must-See Act against standalone local club shows. |
+| **“The 30-Second Rule” — How Streaming Changed Songwriting** | [Live](https://cgibsonlab.com/projects/thirty-second-rule/) · [Source](/projects/thirty-second-rule/) | Guess-then-reveal Chart.js story tracing 1970s–2020s intro length, average song duration, and album track counts driven by streaming's 30-second payout threshold. |
+| **Sample DNA & “Why Isn't That Classic Mixtape on Streaming?”** | [Live](https://cgibsonlab.com/projects/sample-dna-explainer/) · [Source](/projects/sample-dna-explainer/) | Traces 5 famous Sample DNA lineage chains and simulates Master Sample vs. Interpolation royalty splits to explain why classic mixtapes get blocked from streaming. |
+| **Festival Clash & Stamina Planner (.ics Calendar Export)** | [Live](https://cgibsonlab.com/projects/festival-clash-planner/) · [Source](/projects/festival-clash-planner/) | Interactive 4-stage festival day builder (with custom act entry) detecting overlapping set clashes, cross-stage walking sprints, and hydration gaps—plus real `.ics` calendar download. |
 
 ---
 
