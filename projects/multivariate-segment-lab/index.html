@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multivariate Test &amp; Segment Metrics Lab (Apple MPP Check) | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/multivariate-segment-lab/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script type="module" src="/projects/multivariate-segment-lab/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>Multivariate &amp; Segment Metrics Lab</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/multivariate-segment-lab/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">500k Media List &bull; Multivariate Significance &bull; Apple MPP Filter</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 02 &bull; Email, Lifecycle &amp; Subscription Marketing Ops</p>
+            <h1>Multivariate Test &amp; Segment Metrics Lab (With Apple MPP Reality Check)</h1>
+            <p class="tool-subtitle">
+                Analyze a 500,000-subscriber media list across 4 audience segments: run a 4-cell Multivariate Test (Subject Line &times; Hero Visual &times; CTA), verify 95% statistical significance, toggle Apple Mail Privacy Protection (MPP) filtering, and export a segment strategy memo.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Apple Mail Privacy Protection inflates raw open rates by 18&ndash;25 points, tricking teams into calling false A/B winners while hiding huge conversion gaps between active members, free readers, and lapsed subscribers.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Inspect segment-level performance across 4 media cohorts, toggle Apple MPP Filtering to compare raw vs. human opens alongside Click-Through Rate (CTR) and Paid Conversions, run a live statistical significance check on 4 multivariate cells, and export a Strategy Memo.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Demonstrates preferred-level email analytics maturity: segment-level diagnosis, statistically disciplined multivariate testing, and clear strategic recommendations for high-volume subscription media.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        Pulling an overall &ldquo;38% open rate&rdquo; on a 500,000-person send hides almost everything that matters. Half of those opens are Apple Mail proxy bots pre-loading pixels, and your four subscriber segments respond to totally different messaging.
+                    </p>
+                    <p>
+                        This analytics lab lets you strip away MPP bot inflation, isolate winning multivariate combinations by segment, verify 95% z-test confidence before rolling out to the remaining 80% holdout list, and generate a crisp executive recommendation.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Pick a subscriber segment:</strong> Switch between <strong>All 500k Subscribers</strong>, <strong>Active Print+Digital</strong>, <strong>Free Newsletter Only</strong>, <strong>Lapsed Subscribers</strong>, and <strong>Travel / Expeditions Browsers</strong>.
+                        </li>
+                        <li>
+                            <strong>Expose Apple MPP open-rate inflation:</strong> Toggle <strong>Filter Apple MPP Bot Opens</strong> ON and OFF to watch reported Open Rates drop ~20 points while real <strong>Click Rate (CTR)</strong> and <strong>Subscription Conversions</strong> stay rock-solid.
+                        </li>
+                        <li>
+                            <strong>Check Multivariate Test significance:</strong> Compare all 4 test variants (Subject &times; Visual &times; CTA) on the Chart.js bar chart and slide <em>Test Sample Size (%)</em> from 5% to 25% to see when the winning lift crosses <strong>95% Statistical Significance</strong>.
+                        </li>
+                        <li>
+                            <strong>Export your strategic recommendation:</strong> Click <strong>Copy Segment Strategy Memo</strong> to paste an executive-ready rollout recommendation.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (Apple MPP, CTR vs. CTOR, 95% Statistical Significance)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>Apple Mail Privacy Protection (MPP)</strong>
+                    Pre-loads email tracking pixels on Apple servers even if a human never opened the message&mdash;making Click Rate and Subscription Conversion far more reliable than Open Rate.
+                </div>
+                <div class="glossary-item">
+                    <strong>CTR vs. CTOR</strong>
+                    Click-Through Rate (CTR) = clicks &divide; delivered emails. Click-to-Open Rate (CTOR) = clicks &divide; opens, measuring how compelling your content and CTA are once opened.
+                </div>
+                <div class="glossary-item">
+                    <strong>95% Statistical Significance</strong>
+                    A two-proportion z-test confirming a winning test cell&rsquo;s lift is real (&lt;5% chance of random noise) before deploying it to the remaining 80% of the list.
+                </div>
+            </div>
+        </details>
+
+        <section id="segCtrlRoot" class="panel ctrl-panel" aria-labelledby="segCtrlHead"></section>
+        <section id="segOutRoot" class="panel" aria-labelledby="segOutHead" aria-live="polite"></section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>

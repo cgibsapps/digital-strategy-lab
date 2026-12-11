@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Braze-Style Triggered Journey &amp; Click-Data Personalization Studio | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/lifecycle-journey-studio/styles.css">
+    <script type="module" src="/projects/lifecycle-journey-studio/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>Triggered Journey &amp; Click-Data Studio</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/lifecycle-journey-studio/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">Braze / SFMC Logic &bull; Liquid Personalization &bull; Frequency Caps</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 02 &bull; Email, Lifecycle &amp; Subscription Marketing Ops</p>
+            <h1>Braze-Style Triggered Journey &amp; Click-Data Personalization Studio</h1>
+            <p class="tool-subtitle">
+                Simulate how website click behavior drives automated subscription emails: toggle real-time web events and subscriber states to watch triggered Canvas branches fire, Liquid dynamic blocks swap hero content, and frequency caps suppress fatigue.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Sending identical batch newsletters to every subscriber wastes valuable website click signals and leads to over-emailing&mdash;causing paid members to unsubscribe right before renewal.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Choose a subscriber tier, toggle simulated website click events (Wildlife Feature, Expeditions Pricing, Abandoned Checkout, 45-Day Dormancy), and inspect the triggered journey branch, live Liquid code preview, and frequency-cap suppression rules.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Demonstrates hands-on ESP fluency (Braze Canvas / Salesforce Journey Builder), Liquid templating logic, and click-attributed customer targeting for high-volume media subscriptions.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        Modern email marketing lives in the handoff between <strong>website click attribution</strong> and <strong>automated triggered sequences</strong>. When a free newsletter reader clicks two wildlife photography stories and pauses on the subscription paywall, your ESP should automatically deliver a relevant wildlife-themed offer&mdash;unless they already hit their weekly email cap.
+                    </p>
+                    <p>
+                        This interactive studio makes Braze/Salesforce Canvas logic visual so stakeholders and hiring managers can test every branch, Liquid conditional block, and suppression guardrail in real time.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Set a subscriber profile:</strong> Choose <strong>Free Newsletter Reader</strong>, <strong>Paid Digital+Print Member</strong>, or <strong>At-Risk Renewal (14 Days)</strong> and adjust <em>Emails Sent Last 7 Days</em>.
+                        </li>
+                        <li>
+                            <strong>Fire live website click signals:</strong> Toggle events like <strong>Clicked Wildlife Feature</strong>, <strong>Viewed Expeditions Pricing</strong>, <strong>Abandoned Checkout</strong>, or <strong>45 Days No Clicks</strong> to watch the active journey branch switch immediately.
+                        </li>
+                        <li>
+                            <strong>Test frequency-cap protection:</strong> Raise <em>Emails Sent Last 7 Days</em> to <strong>4+</strong> to see the automated <strong>Suppressed (Frequency Cap)</strong> guardrail stop fatigue while still allowing high-priority transactional/checkout triggers.
+                        </li>
+                        <li>
+                            <strong>Export the ESP spec:</strong> Click <strong>Copy Journey &amp; Liquid Spec</strong> to copy the exact trigger rules, suppression logic, and Liquid snippet.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (Batch vs. Triggered, Liquid Dynamic Blocks, Frequency Capping)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>Batch vs. Triggered Email</strong>
+                    Batch emails go to a whole list on a fixed schedule (like a Friday newsletter). Triggered emails fire automatically for one user based on a real-time website click or account event.
+                </div>
+                <div class="glossary-item">
+                    <strong>Liquid Dynamic Content</strong>
+                    Templating logic (<code>{% if interest == 'wildlife' %}</code>) used in Braze and modern ESPs to swap headlines, photos, and CTAs inside a single master template.
+                </div>
+                <div class="glossary-item">
+                    <strong>Frequency Cap / Suppression</strong>
+                    An automated safety limit (e.g., max 3 promo emails per 7 days) that holds back lower-priority sends so subscribers stay engaged instead of unsubscribing.
+                </div>
+            </div>
+        </details>
+
+        <section id="journeyCtrlRoot" class="panel ctrl-panel" aria-labelledby="jCtrlHead"></section>
+        <section id="journeyOutRoot" class="panel" aria-labelledby="jOutHead" aria-live="polite"></section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>

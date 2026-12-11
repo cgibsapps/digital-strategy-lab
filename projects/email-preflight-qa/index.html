@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Pre-Flight QA, Live HTML Fixer &amp; Dark-Mode Sandbox | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/email-preflight-qa/styles.css">
+    <script type="module" src="/projects/email-preflight-qa/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>Email Pre-Flight QA &amp; Live HTML Sandbox</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/email-preflight-qa/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">Live HTML QA &bull; Mobile &amp; Dark Mode &bull; UTM Attribution</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 02 &bull; Email, Lifecycle &amp; Subscription Marketing Ops</p>
+            <h1>Email Pre-Flight QA, Live HTML Fixer &amp; Dark-Mode Sandbox</h1>
+            <p class="tool-subtitle">
+                Inspect 3 realistic media &amp; subscription email templates containing real-world QA bugs, edit the live HTML directly, preview Desktop, Mobile, and Dark Mode rendering, validate UTM click attribution, and clear the campaign for deployment.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Once an email goes out to 500,000+ subscribers, you cannot recall a broken CTA link, missing UTM tracking tag, clipped Gmail layout, or unreadable dark-mode button.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Pick a template with intentional pre-send bugs, toggle Desktop, Mobile, and Dark Mode previews, edit the HTML snippet directly (or click Auto-Fix Clean Version to compare), audit every link&rsquo;s UTM parameters, and export a Peer QA Sign-Off.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Demonstrates hands-on minor HTML editing, rigorous own-and-peer QA discipline, device/dark-mode rendering checks, and clean website click attribution before every send.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        Great email specialists don&rsquo;t need to hand-code 900-line tables from scratch every day&mdash;they need hawk-eyed QA instincts to spot a broken <code>utm_campaign</code> parameter, missing <code>alt</code> text, raw merge tag, or contrast failure in Apple Mail Dark Mode before hitting send.
+                    </p>
+                    <p>
+                        This sandbox puts you in the peer-QA chair across three real-world media templates (<em>Weekly Science Dispatch</em>, <em>Expeditions Flash Offer</em>, and <em>Subscriber Renewal Trigger</em>) with instant automated checks and live HTML editing.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Load a buggy campaign template:</strong> Start on <strong>Weekly Science Dispatch</strong> (or switch to <strong>Expeditions Flash Offer</strong> / <strong>Subscriber Renewal Trigger</strong>) and note the failing red checks in the <strong>Automated Pre-Flight QA Checklist</strong>.
+                        </li>
+                        <li>
+                            <strong>Test device &amp; dark-mode rendering:</strong> Toggle <strong>Desktop (600px)</strong>, <strong>Mobile (375px)</strong>, and <strong>Dark Mode</strong> above the live preview frame to spot layout or contrast problems.
+                        </li>
+                        <li>
+                            <strong>Fix the HTML &amp; UTM links live:</strong> Edit the HTML in the code editor directly (e.g., add <code>alt="..."</code>, fix broken <code>href</code>/UTM tags, or trim bloat) or click <strong>Apply Clean Fix</strong> to watch the QA score jump to <strong>100% Cleared for Send</strong>.
+                        </li>
+                        <li>
+                            <strong>Export your QA sign-off:</strong> Click <strong>Copy Peer QA Sign-Off</strong> to paste a formatted Jira/Teams verification note.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (Gmail 102KB Clipping, UTM Attribution, Preheader Text, Dark Mode Inversion)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>Gmail 102KB Clipping</strong>
+                    Gmail truncates any HTML email larger than 102KB behind a &ldquo;[Message clipped]&rdquo; link&mdash;hiding your footer, unsubscribe link, and tracking pixel.
+                </div>
+                <div class="glossary-item">
+                    <strong>UTM Click Attribution</strong>
+                    Query parameters (<code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>, <code>utm_content</code>) appended to every link so analytics accurately credit email traffic and feed retargeting segments.
+                </div>
+                <div class="glossary-item">
+                    <strong>Preheader Text</strong>
+                    The gray preview snippet shown next to the subject line in mobile inboxes&mdash;leaving it blank pulls messy &ldquo;View in browser&rdquo; text instead.
+                </div>
+            </div>
+        </details>
+
+        <section id="qaToolbarRoot" class="panel ctrl-panel" aria-labelledby="qaCtrlHead"></section>
+        <div class="qa-workspace">
+            <section id="qaEditorRoot" class="panel" aria-labelledby="qaEditHead"></section>
+            <section id="qaPreviewRoot" class="panel" aria-labelledby="qaPrevHead" aria-live="polite"></section>
+        </div>
+        <section id="qaChecklistRoot" class="panel" aria-labelledby="qaCheckHead" aria-live="polite"></section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>

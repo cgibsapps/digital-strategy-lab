@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>&ldquo;Send or Suppress?&rdquo; High-Volume Deliverability Game | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/send-or-suppress/styles.css">
+    <script type="module" src="/projects/send-or-suppress/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>&ldquo;Send or Suppress?&rdquo; Deliverability Game</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/send-or-suppress/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">2M-Subscriber Media List &bull; 6 Deliverability Scenarios</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 02 &bull; Email, Lifecycle &amp; Subscription Marketing Ops</p>
+            <h1>&ldquo;Send or Suppress?&rdquo; &mdash; High-Volume Deliverability &amp; List Health Game</h1>
+            <p class="tool-subtitle">
+                Protect a 2-million-subscriber media email program during peak holiday subscription season: weigh 6 urgent stakeholder requests and balance Inbox Placement / Sender Reputation, Subscription Revenue, and Unsubscribe / Spam Risk.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>During big revenue pushes, stakeholders regularly ask email teams to resend to non-openers, blast dormant 3-year-old lists, or ship heavy image-only layouts&mdash;risking Gmail/Yahoo spam-folder penalties that hurt every future send.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Play through 6 fast, realistic enterprise email scenarios, choose whether to Send As Requested, Push Back With a Smart Compromise, or Suppress, watch 3 live program health meters react, and earn your Deliverability Scorecard.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Shows enterprise ESP judgment: protecting domain reputation and 2024+ Gmail/Yahoo bulk-sender rules while calmly giving stakeholders smarter, revenue-positive alternatives.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        When you send millions of emails a month, one reckless blast to 300,000 unengaged addresses can spike your spam complaint rate past Gmail&rsquo;s <strong>0.30% ceiling</strong>&mdash;landing even your flagship editorial newsletter in the spam folder for weeks.
+                    </p>
+                    <p>
+                        This 2-minute scenario game tests real-world email specialist judgment: knowing when to say yes, when to suppress, and how to offer a constructive data-backed compromise.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Track your 3 live health meters:</strong> Watch <strong>Inbox Placement / Reputation</strong>, <strong>Subscription Revenue</strong>, and <strong>Spam &amp; Unsubscribe Risk</strong> across all 6 rounds.
+                        </li>
+                        <li>
+                            <strong>Make 6 real stakeholder calls:</strong> Read each urgent Teams/Jira request (like <em>Resend to Non-Openers 4 Hours Later</em> or <em>Blast 300k Cold Contacts From 2023</em>) and pick one of three responses.
+                        </li>
+                        <li>
+                            <strong>Read the instant ESP debrief:</strong> After every call, see the exact deliverability mechanic behind why your choice helped or hurt.
+                        </li>
+                        <li>
+                            <strong>Finish &amp; share your scorecard:</strong> Complete all 6 rounds to unlock your final Deliverability Grade and click <strong>Copy Deliverability Scorecard</strong>.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (0.30% Spam Rate Threshold, DMARC/DKIM, List Sunset Policy)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>Gmail / Yahoo 0.30% Spam Threshold</strong>
+                    Bulk senders (5,000+ emails/day) must keep user-reported spam rates below 0.10% (and never exceed 0.30%) or face automatic inbox throttling.
+                </div>
+                <div class="glossary-item">
+                    <strong>DMARC, SPF &amp; DKIM</strong>
+                    Cryptographic DNS authentication records proving your ESP (like Braze or Salesforce) is legitimately authorized to send from your domain.
+                </div>
+                <div class="glossary-item">
+                    <strong>List Sunset Policy</strong>
+                    Automatically pausing sends to subscribers who haven&rsquo;t clicked in 90&ndash;180 days so dead addresses and recycled spam traps don&rsquo;t sink inbox placement.
+                </div>
+            </div>
+        </details>
+
+        <section id="metersRoot" class="panel meters-panel" aria-labelledby="metHead"></section>
+        <section id="scenarioRoot" class="panel" aria-labelledby="scenHead" aria-live="polite"></section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>&ldquo;10-Campaign Traffic Control&rdquo; Email Production &amp; Jira Board | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/campaign-traffic-control/styles.css">
+    <script type="module" src="/projects/campaign-traffic-control/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>10-Campaign Traffic Control Board</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/campaign-traffic-control/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">10 Simultaneous Campaigns &bull; Jira / Teams Standup Recap</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 02 &bull; Email, Lifecycle &amp; Subscription Marketing Ops</p>
+            <h1>&ldquo;10-Campaign Traffic Control&rdquo; &mdash; Email Production &amp; Jira Standup Board</h1>
+            <p class="tool-subtitle">
+                Manage 10 simultaneous batch and triggered email campaigns across Intake, HTML Build, Peer QA, Stakeholder Review, and Ready to Send&mdash;resolve realistic curveballs, catch audience-overlap collisions, and copy a formatted Microsoft Teams / Jira daily standup recap.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Juggling ~10 live email campaigns at once means last-minute editorial photo swaps, peer QA bugs, and overlapping send dates can easily collide in subscribers&rsquo; inboxes if tracking lives in scattered chats.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Click any of the 10 preloaded Jira-style email tickets to inspect its blocker or stakeholder feedback, click Resolve &amp; Advance Stage to move it across the board, watch collision alerts clear, and export a 1-click Teams/Jira Daily Standup Recap.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Showcases calm, autonomous project management at high volume: prioritizing blockers, protecting audience send cadence, and keeping managers aligned through crisp async standups.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        Enterprise media email teams rarely ship one campaign at a time. On any given Tuesday, you are building next week&rsquo;s editorial dispatch, peer-QAing a teammate&rsquo;s renewal trigger, waiting on Expeditions legal copy, and spotting that two promos accidentally target the same 400k segment on Thursday morning.
+                    </p>
+                    <p>
+                        This interactive production board simulates that exact 10-campaign workflow&mdash;turning chaotic stakeholder pings into clear stage ownership and a ready-to-paste Teams/Jira update.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Scan the 10 active campaigns &amp; alerts:</strong> Check the top <strong>Traffic Health Bar</strong> to see how many tickets are blocked, which sends have an <strong>Audience Overlap Collision</strong>, and how many are <strong>Ready to Send</strong>.
+                        </li>
+                        <li>
+                            <strong>Click a blocked ticket (red badge):</strong> Open tickets like <em>NG-402 (Peer QA Bug)</em> or <em>NG-405 (Editorial Photo Swap)</em> in the inspector drawer to see the stakeholder note and recommended fix.
+                        </li>
+                        <li>
+                            <strong>Resolve blockers &amp; advance stages:</strong> Click <strong>Resolve Blocker &amp; Advance Stage</strong> (or <strong>Reschedule Collision</strong>) to watch the ticket move toward <strong>Ready to Send</strong> and clear the collision alert.
+                        </li>
+                        <li>
+                            <strong>Brief your manager in 1 click:</strong> Click <strong>Copy Teams / Jira Daily Standup</strong> to generate a clean status update grouped by Ready, In Progress, and Blocked.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (Peer QA Gate, Audience Overlap Collision, Async Standup Recap)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>Peer QA Gate</strong>
+                    Mandatory second set of eyes verifying rendering, links, UTMs, and seed-list tests before any campaign moves to Ready to Send.
+                </div>
+                <div class="glossary-item">
+                    <strong>Audience Overlap Collision</strong>
+                    When two campaigns are scheduled for the same send window targeting the same subscriber segment&mdash;requiring a suppression rule or rescheduled slot.
+                </div>
+                <div class="glossary-item">
+                    <strong>Async Teams / Jira Standup</strong>
+                    A structured daily bullet update letting managers and stakeholders see launch readiness and blockers without calling a 30-minute meeting.
+                </div>
+            </div>
+        </details>
+
+        <section id="boardSummaryRoot" class="panel summary-panel" aria-labelledby="bSumHead"></section>
+        <section id="kanbanBoardRoot" class="panel board-panel" aria-labelledby="bKanHead"></section>
+        <section id="ticketInspectorRoot" class="panel" aria-labelledby="bInspHead" aria-live="polite"></section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# Clean custom job-application pack URLs on Cloudflare Pages
+# Add one line here whenever you add a new pack in /job-packs.js
+/nat-geo /?pack=nat-geo 302
+/nat-geo/ /?pack=nat-geo 302

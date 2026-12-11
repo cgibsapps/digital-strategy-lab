@@ -3,51 +3,136 @@
 
     const FOCUS_CONFIG = {
         all: {
-            label: 'All 53 Tools',
-            order: ['editorial', 'b2b-strategy', 'client-ops', 'advancement', 'wp-engineering', 'civic-rd', 'after-hours', 'sports-lab', 'travel-lab'],
-            summary: 'Showing all 9 tracks (53 live prototypes).'
+            label: 'All 58 Tools',
+            order: ['editorial', 'email-ops', 'b2b-strategy', 'client-ops', 'travel-lab', 'wp-engineering', 'advancement', 'civic-culture', 'sports-lab'],
+            summary: 'Showing all 9 tracks (58 live prototypes).'
         },
-        agency: {
-            label: 'B2B & Agency Strategy',
-            order: ['b2b-strategy', 'client-ops', 'editorial', 'wp-engineering'],
-            summary: 'Filtered for B2B & Agency roles: 4 tracks (25 prototypes) ordered by revenue strategy, client retention, editorial QA, and WordPress ops.'
+        email: {
+            label: 'Email & Lifecycle Ops',
+            order: ['email-ops', 'editorial', 'travel-lab'],
+            summary: 'Filtered for Email & Lifecycle Marketing roles: Email Ops, Editorial QA, and Destination UX (20 prototypes).'
         },
         editorial: {
             label: 'Editorial, SEO & Governance',
-            order: ['editorial', 'advancement'],
-            summary: 'Filtered for Editorial, SEO & Governance roles: 2 tracks (12 prototypes) covering AI search, audience voice, content audits, and campus publishing.'
+            order: ['editorial', 'email-ops', 'advancement'],
+            summary: 'Filtered for Editorial, SEO & Governance roles: 3 tracks (18 prototypes) covering AI search, plain language, email QA, and campus publishing.'
         },
-        mission: {
-            label: 'Higher Ed, Fundraising & Civic',
-            order: ['advancement', 'editorial', 'civic-rd'],
-            summary: 'Filtered for Higher Ed, Nonprofit & Civic roles: 3 tracks (15 prototypes) covering donor UX, CMS training, public data, and editorial governance.'
-        },
-        engineering: {
-            label: 'Web Engineering & Open-Data R&D',
-            order: ['wp-engineering', 'travel-lab', 'sports-lab', 'after-hours', 'civic-rd'],
-            summary: 'Filtered for Web Engineering & R&D roles: 5 tracks (28 prototypes) covering WordPress ops, live Open-Meteo/Frankfurter/ESPN APIs, .ics export, and Chart.js apps.'
-        },
-        fun: {
-            label: 'After Hours & Side Quests',
-            order: ['after-hours', 'sports-lab', 'travel-lab'],
-            summary: 'Showing After Hours, Sports & Travel Labs (19 personality-driven & consumer-utility tools).'
-        },
-        sports: {
-            label: 'Sports Analytics & Fan Culture',
-            order: ['sports-lab'],
-            summary: 'Showing Track 08 — Sports Analytics, Culture & Fan UX (6 live sports prototypes).'
+        agency: {
+            label: 'B2B & Agency Strategy',
+            order: ['b2b-strategy', 'client-ops', 'email-ops', 'editorial', 'wp-engineering'],
+            summary: 'Filtered for B2B & Agency roles: 5 tracks (32 prototypes) ordered by revenue strategy, client ops, email ops, editorial QA, and WordPress engineering.'
         },
         travel: {
-            label: 'Travel Utility & Destination UX',
-            order: ['travel-lab'],
-            summary: 'Showing Track 09 — Travel Utility & Destination UX (7 live travel prototypes).'
+            label: 'Travel & Destination UX',
+            order: ['travel-lab', 'civic-culture'],
+            summary: 'Filtered for Travel & Destination UX: 2 tracks (14 prototypes) covering live climate/FX tools, route calculators, local discovery, and conservation storytelling.'
+        },
+        mission: {
+            label: 'Civic, Higher Ed & Conservation',
+            order: ['advancement', 'civic-culture', 'editorial'],
+            summary: 'Filtered for Mission-Driven & Civic roles: 3 tracks (19 prototypes) covering fundraising UX, citizen science, accessible storytelling, and governance.'
+        },
+        engineering: {
+            label: 'Web Engineering & Open Data',
+            order: ['wp-engineering', 'travel-lab', 'civic-culture', 'sports-lab', 'email-ops'],
+            summary: 'Filtered for Web Engineering & Open-Data R&D: 5 tracks (31 prototypes) covering WordPress ops, Cloudflare Edge APIs, Open-Meteo/Frankfurter/ESPN feeds, and HTML QA.'
+        },
+        sports: {
+            label: 'Sports Analytics & Fan UX',
+            order: ['sports-lab'],
+            summary: 'Showing Track 09 — Sports Analytics, Probability Literacy & Fan UX (6 live prototypes).'
         }
     };
 
     const tracksContainer = document.getElementById('tracksContainer');
+    const featuredSection = document.getElementById('featuredSection');
+    const focusBarSection = document.getElementById('focusBarSection');
     const statusEl = document.getElementById('focusStatusText');
     const copyUrlBtn = document.getElementById('copyFocusUrlBtn');
     const focusBtns = Array.from(document.querySelectorAll('.focus-btn[data-focus]'));
+
+    const jobPackSection = document.getElementById('jobPackSection');
+    const jobPackEyebrow = document.getElementById('jobPackEyebrow');
+    const jobPackTitle = document.getElementById('jobPackTitle');
+    const jobPackSubtitle = document.getElementById('jobPackSubtitle');
+    const jobPackCount = document.getElementById('jobPackCount');
+    const jobPackGrid = document.getElementById('jobPackGrid');
+    const copyPackUrlBtn = document.getElementById('copyPackUrlBtn');
+    const exitPackBtn = document.getElementById('exitPackBtn');
+
+    const JOB_PACKS = window.LAB_JOB_PACKS || {};
+    let activePackSlug = '';
+
+    // Index all project cards by data-project-slug for instant pack assembly
+    const cardBySlug = new Map();
+    if (tracksContainer) {
+        tracksContainer.querySelectorAll('.project-card[data-project-slug]').forEach(card => {
+            cardBySlug.set(card.dataset.projectSlug, card);
+        });
+    }
+
+    function exitJobPack({ syncUrl = true } = {}) {
+        activePackSlug = '';
+        if (jobPackSection) jobPackSection.hidden = true;
+        if (featuredSection) featuredSection.hidden = false;
+        if (focusBarSection) focusBarSection.hidden = false;
+        if (tracksContainer) tracksContainer.hidden = false;
+
+        if (syncUrl && window.history && typeof window.history.replaceState === 'function') {
+            const url = new URL(window.location.href);
+            url.searchParams.delete('pack');
+            if (url.hash && JOB_PACKS[url.hash.slice(1)]) {
+                url.hash = '';
+            }
+            window.history.replaceState({}, '', url.toString());
+        }
+    }
+
+    function activateJobPack(packSlug) {
+        const pack = JOB_PACKS[packSlug];
+        if (!pack || !jobPackSection || !jobPackGrid) return false;
+
+        activePackSlug = packSlug;
+        jobPackGrid.innerHTML = '';
+
+        let matched = 0;
+        (pack.projects || []).forEach(slug => {
+            const original = cardBySlug.get(slug);
+            if (original) {
+                jobPackGrid.appendChild(original.cloneNode(true));
+                matched += 1;
+            }
+        });
+
+        if (jobPackEyebrow) jobPackEyebrow.textContent = pack.eyebrow || 'Curated Application Pack';
+        if (jobPackTitle) jobPackTitle.textContent = pack.title || 'Curated Portfolio Pack';
+        if (jobPackSubtitle) jobPackSubtitle.textContent = pack.subtitle || '';
+        if (jobPackCount) jobPackCount.textContent = `${matched} Curated Tools`;
+
+        jobPackSection.hidden = false;
+        if (featuredSection) featuredSection.hidden = true;
+        if (focusBarSection) focusBarSection.hidden = true;
+        if (tracksContainer) tracksContainer.hidden = true;
+        return true;
+    }
+
+    if (exitPackBtn) {
+        exitPackBtn.addEventListener('click', () => exitJobPack({ syncUrl: true }));
+    }
+
+    if (copyPackUrlBtn) {
+        copyPackUrlBtn.addEventListener('click', async () => {
+            const shareUrl = `https://cgibsonlab.com/${encodeURIComponent(activePackSlug || 'nat-geo')}`;
+            const orig = copyPackUrlBtn.textContent;
+            try {
+                await navigator.clipboard.writeText(shareUrl);
+                copyPackUrlBtn.textContent = 'Copied Direct Pack Link ✓';
+            } catch {
+                copyPackUrlBtn.textContent = shareUrl;
+            }
+            setTimeout(() => { copyPackUrlBtn.textContent = orig; }, 2200);
+        });
+    }
 
     if (tracksContainer && focusBtns.length) {
         const sectionByKey = new Map();
@@ -85,6 +170,7 @@
 
             if (syncUrl && window.history && typeof window.history.replaceState === 'function') {
                 const url = new URL(window.location.href);
+                url.searchParams.delete('pack');
                 if (focusKey === 'all') {
                     url.searchParams.delete('focus');
                 } else {
@@ -96,6 +182,7 @@
 
         focusBtns.forEach(btn => {
             btn.addEventListener('click', () => {
+                exitJobPack({ syncUrl: false });
                 applyFocus(btn.dataset.focus, { syncUrl: true });
             });
         });
@@ -119,10 +206,21 @@
         }
 
         const params = new URLSearchParams(window.location.search);
-        const initialFocus = params.get('focus') || 'all';
-        applyFocus(initialFocus, { syncUrl: false });
+        const packParam = (params.get('pack') || '').trim().toLowerCase();
+        const focusParam = (params.get('focus') || '').trim().toLowerCase();
+        const hashParam = (window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
+
+        // Support ?pack=nat-geo, ?focus=nat-geo, or #nat-geo (plus /nat-geo via _redirects)
+        const requestedPack = JOB_PACKS[packParam] ? packParam : JOB_PACKS[focusParam] ? focusParam : JOB_PACKS[hashParam] ? hashParam : '';
+
+        if (requestedPack) {
+            activateJobPack(requestedPack);
+        } else {
+            applyFocus(focusParam || 'all', { syncUrl: false });
+        }
     }
 
+    // "Translate to Corporate Buzzwords" Homepage Easter Egg
     const buzzBtn = document.getElementById('buzzwordToggleBtn');
     const bioEl = document.getElementById('aboutLabBio');
     const buzzNote = document.getElementById('buzzwordNote');

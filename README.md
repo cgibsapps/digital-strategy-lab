@@ -7,7 +7,7 @@ Every prototype runs live on zero-cost static hosting or Cloudflare Pages Edge F
 ---
 
 ## Tailored Shareable Views (`?focus=` Deep-Links)
-* **Full 53-Tool Catalog:** [https://cgibsonlab.com/](https://cgibsonlab.com/)
+* **Full 58-Tool Catalog:** [https://cgibsonlab.com/](https://cgibsonlab.com/)
 * **B2B & Agency Strategy View:** [https://cgibsonlab.com/?focus=agency](https://cgibsonlab.com/?focus=agency)
 * **Editorial, SEO & Governance View:** [https://cgibsonlab.com/?focus=editorial](https://cgibsonlab.com/?focus=editorial)
 * **Higher Ed, Fundraising & Civic View:** [https://cgibsonlab.com/?focus=mission](https://cgibsonlab.com/?focus=mission)
@@ -15,10 +15,12 @@ Every prototype runs live on zero-cost static hosting or Cloudflare Pages Edge F
 * **After Hours & Side Quests View:** [https://cgibsonlab.com/?focus=fun](https://cgibsonlab.com/?focus=fun)
 * **Sports Analytics & Fan Culture View:** [https://cgibsonlab.com/?focus=sports](https://cgibsonlab.com/?focus=sports)
 * **Travel Utility & Destination UX View:** [https://cgibsonlab.com/?focus=travel](https://cgibsonlab.com/?focus=travel)
+* **Email & Lifecycle Marketing Ops View:** [https://cgibsonlab.com/?focus=email](https://cgibsonlab.com/?focus=email)
+* **Custom Job Pack Example (National Geographic):** [https://cgibsonlab.com/nat-geo](https://cgibsonlab.com/nat-geo) *(configured in `/job-packs.js` + `/_redirects`)*
 
 ---
 
-## Complete 9-Track Catalog (53 Live Prototypes)
+## Complete 9-Track Catalog (58 Live Prototypes)
 
 ### Track 01: Editorial Strategy, Search & Content Governance (6 Tools)
 Everyday editorial systems that help writers and strategists publish clearer copy, show up in Google and AI search results, keep old articles fresh, and protect team bandwidth.
@@ -126,6 +128,17 @@ Practical consumer travel tools powered by live open APIs and transparent math�
 | **“Is That Travel Deal Actually a Deal?” Auditor** | [Live](https://cgibsonlab.com/projects/travel-deal-auditor/) · [Source](/projects/travel-deal-auditor/) | Grade airline/hotel points redemptions in Cents Per Point (CPP) and strip mandatory resort fees, parking, and carry-on charges off side-by-side travel listings. |
 | **“Should I Leave the Airport?” Layover Buffer Calculator** | [Live](https://cgibsonlab.com/projects/layover-buffer-calc/) · [Source](/projects/layover-buffer-calc/) | Pick from 26 major U.S. and global hub airports to calculate real usable downtown minutes after customs, rail transit, and re-screening, with a 1-stop micro-mission if safe. |
 | **“Skip the Overcrowded Classic” Destination Dupe Matcher** | [Live](https://cgibsonlab.com/projects/destination-dupe-matcher/) · [Source](/projects/destination-dupe-matcher/) | Match your trip vibe across 30 niche destinations spanning all 6 livable continents (5 per continent) that replace overcrowded classics at 25–50% lower cost, plus a Strategist Mode funnel view. |
+
+### Track 02: Email, Lifecycle & Subscription Marketing Ops (5 Tools)
+Hands-on email marketing and lifecycle systems built for high-volume media and subscription teams.
+
+| Tool | Links | What It Does |
+| :--- | :--- | :--- |
+| **Email Pre-Flight QA, Live HTML Fixer & Dark-Mode Sandbox** | [Live](https://cgibsonlab.com/projects/email-preflight-qa/) · [Source](/projects/email-preflight-qa/) | Inspect 3 realistic media templates with intentional QA bugs, preview Desktop/Mobile/Dark Mode, edit live HTML directly, validate UTM click attribution, and copy a Peer QA Sign-Off. |
+| **Braze-Style Triggered Journey & Click-Data Personalization Studio** | [Live](https://cgibsonlab.com/projects/lifecycle-journey-studio/) · [Source](/projects/lifecycle-journey-studio/) | Toggle simulated website click signals to watch triggered Canvas branches fire, Liquid dynamic blocks swap hero content, and frequency-cap guardrails suppress fatigue. |
+| **“10-Campaign Traffic Control” — Email Production Board** | [Live](https://cgibsonlab.com/projects/campaign-traffic-control/) · [Source](/projects/campaign-traffic-control/) | Manage 10 simultaneous email campaigns across 5 stages, resolve realistic blockers and audience-overlap send collisions, and copy a 1-click Teams/Jira Daily Standup Recap. |
+| **Multivariate Test & Segment Metrics Lab (Apple MPP Check)** | [Live](https://cgibsonlab.com/projects/multivariate-segment-lab/) · [Source](/projects/multivariate-segment-lab/) | Analyze a 500k media list across 5 segments, toggle Apple MPP bot-open filtering, verify 95% z-test statistical significance on Chart.js bars, and copy a Segment Strategy Memo. |
+| **“Send or Suppress?” — High-Volume Deliverability Game** | [Live](https://cgibsonlab.com/projects/send-or-suppress/) · [Source](/projects/send-or-suppress/) | Play 6 enterprise stakeholder scenarios balancing Inbox Placement, Subscription Revenue, and Spam/Unsub Risk on a 2M-subscriber list, then export your Deliverability Scorecard. |
 
 ---
 
