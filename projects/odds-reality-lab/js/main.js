@@ -6,7 +6,11 @@ import {
     copyToClipboard
 } from './utils/oddsMath.js';
 import { fetchLeagueOdds } from './services/oddsService.js';
-import { renderSingleOddsCard } from './components/singleOddsCard.js';
+import {
+    renderSingleOddsCard,
+    updateSingleOddsCard,
+    sliderValToOdds
+} from './components/singleOddsCard.js';
 import { renderLiveLinesCard } from './components/liveLinesCard.js';
 import { renderParlayLab } from './components/parlayLab.js';
 import { renderLotteryScale } from './components/lotteryScale.js';
@@ -31,6 +35,8 @@ let slateGames = [];
 let slateSourceLabel = 'Checking FanDuel / ESPN feed...';
 let slateSourceMode = 'loading';
 let slateToken = 0;
+let customLegError = '';
+let singleMounted = false;
 
 const dom = {
     singleRoot: document.getElementById('singleOddsRoot'),
@@ -39,21 +45,28 @@ const dom = {
     lotteryRoot: document.getElementById('lotteryScaleRoot')
 };
 
-function renderAll() {
-    const parlay = calculateParlay(state.legs, state.stake);
-    renderSingleOddsCard(dom.singleRoot, state);
-    renderLiveLinesCard(dom.liveRoot, {
-        slateLeague: state.slateLeague,
-        games: slateGames,
-        sourceLabel: slateSourceLabel,
-        sourceMode: slateSourceMode,
-        legCount: state.legs.length
-    });
-    renderParlayLab(dom.parlayRoot, { state, parlay });
+// Strict parser for typed American odds (-1000..-100 or +100..+1000)
+function parseTypedAmericanOdds(rawStr) {
+    const cleaned = String(rawStr || '').trim().replace(/\s+/g, '');
+    if (!cleaned || !/^[+-]?\d+$/.test(cleaned)) {
+        return { ok: false, error: 'Type a whole number like -115 or +240.' };
+    }
+    const num = Number(cleaned);
+    if (!Number.isFinite(num) || num < -1000 || num > 1000) {
+        return { ok: false, error: 'Enter odds between -1000 and +1000.' };
+    }
+    if (num > -100 && num < 100) {
+        return { ok: false, error: 'American odds cannot be between -99 and +99 (use -100 or +100 for even).' };
+    }
+    return { ok: true, value: Math.round(num) };
+}
 
+function renderLotteryOnly(parlay) {
     const useParlay = state.legs.length >= 2;
     const activeProb = useParlay ? parlay.trueFairProb : americanToImpliedProb(state.singleOdds);
-    const activeLabel = useParlay ? `Your ${state.legs.length}-Leg Parlay` : `Single Pick (${state.singleOdds > 0 ? '+' : ''}${state.singleOdds})`;
+    const activeLabel = useParlay
+        ? `Your ${state.legs.length}-Leg Parlay`
+        : `Single Pick (${state.singleOdds > 0 ? '+' : ''}${state.singleOdds})`;
     const singleComp = calculateParlay([{ label: 'Single', odds: state.singleOdds }], state.stake);
 
     renderLotteryScale(dom.lotteryRoot, {
@@ -61,6 +74,31 @@ function renderAll() {
         activeLabel,
         closestId: useParlay ? parlay.closestBenchmark.id : singleComp.closestBenchmark.id
     });
+}
+
+function renderAll({ syncSingleInput = true, syncSingleSlider = true, singleError = '' } = {}) {
+    const parlay = calculateParlay(state.legs, state.stake);
+
+    if (!singleMounted) {
+        renderSingleOddsCard(dom.singleRoot, state);
+        singleMounted = true;
+    } else {
+        updateSingleOddsCard(dom.singleRoot, state, {
+            syncInput: syncSingleInput,
+            syncSlider: syncSingleSlider,
+            errorMsg: singleError
+        });
+    }
+
+    renderLiveLinesCard(dom.liveRoot, {
+        slateLeague: state.slateLeague,
+        games: slateGames,
+        sourceLabel: slateSourceLabel,
+        sourceMode: slateSourceMode,
+        legCount: state.legs.length
+    });
+    renderParlayLab(dom.parlayRoot, { state, parlay, customLegError });
+    renderLotteryOnly(parlay);
 }
 
 async function loadSlate(leagueId, { forceRefresh = false } = {}) {
@@ -84,30 +122,75 @@ async function loadSlate(leagueId, { forceRefresh = false } = {}) {
 
 function addLeg(label, odds) {
     if (state.legs.length >= 25) return;
+    customLegError = '';
     state.legs.push({ label, odds: normalizeAmericanOdds(odds) });
     renderAll();
 }
 
+// Smooth in-place updates for slider, typed odds, and stake — never destroys active input focus
 dom.singleRoot.addEventListener('input', (e) => {
     if (e.target.id === 'singleOddsRange') {
-        state.singleOdds = normalizeAmericanOdds(e.target.value);
-        renderAll();
+        state.singleOdds = sliderValToOdds(e.target.value);
+        const inputEl = dom.singleRoot.querySelector('#singleOddsInput');
+        if (inputEl) inputEl.value = state.singleOdds > 0 ? `+${state.singleOdds}` : `${state.singleOdds}`;
+        updateSingleOddsCard(dom.singleRoot, state, { syncInput: false, syncSlider: false });
+        renderLotteryOnly(calculateParlay(state.legs, state.stake));
         return;
     }
-    if (e.target.id === 'stakeInput') {
-        state.stake = Math.max(1, Math.min(10000, Number(e.target.value) || 20));
-        renderAll();
+
+    if (e.target.id === 'singleOddsInput') {
+        const parsed = parseTypedAmericanOdds(e.target.value);
+        if (parsed.ok) {
+            state.singleOdds = parsed.value;
+            updateSingleOddsCard(dom.singleRoot, state, { syncInput: false, syncSlider: true });
+            renderLotteryOnly(calculateParlay(state.legs, state.stake));
+        }
+        return;
     }
+
+    if (e.target.id === 'stakeInput') {
+        const nextStake = Number(e.target.value);
+        if (Number.isFinite(nextStake) && nextStake >= 1) {
+            state.stake = Math.min(10000, nextStake);
+            updateSingleOddsCard(dom.singleRoot, state, { syncInput: false, syncSlider: false });
+            const parlay = calculateParlay(state.legs, state.stake);
+            renderParlayLab(dom.parlayRoot, { state, parlay, customLegError });
+        }
+    }
+});
+
+dom.singleRoot.addEventListener('submit', (e) => {
+    if (e.target.id !== 'singleOddsForm') return;
+    e.preventDefault();
+    const inputEl = dom.singleRoot.querySelector('#singleOddsInput');
+    const parsed = parseTypedAmericanOdds(inputEl?.value);
+    if (!parsed.ok) {
+        updateSingleOddsCard(dom.singleRoot, state, { syncInput: false, syncSlider: false, errorMsg: parsed.error });
+        return;
+    }
+    state.singleOdds = parsed.value;
+    if (inputEl) inputEl.value = parsed.value > 0 ? `+${parsed.value}` : `${parsed.value}`;
+    renderAll({ syncSingleInput: false, syncSingleSlider: true });
 });
 
 dom.singleRoot.addEventListener('click', (e) => {
     const qBtn = e.target.closest('[data-quick-odds]');
     if (qBtn) {
         state.singleOdds = normalizeAmericanOdds(qBtn.dataset.quickOdds);
-        renderAll();
+        const inputEl = dom.singleRoot.querySelector('#singleOddsInput');
+        if (inputEl) inputEl.value = state.singleOdds > 0 ? `+${state.singleOdds}` : `${state.singleOdds}`;
+        renderAll({ syncSingleInput: false, syncSingleSlider: true });
         return;
     }
+
     if (e.target.closest('[data-action="add-single-to-parlay"]')) {
+        const inputEl = dom.singleRoot.querySelector('#singleOddsInput');
+        const parsed = parseTypedAmericanOdds(inputEl?.value);
+        if (!parsed.ok) {
+            updateSingleOddsCard(dom.singleRoot, state, { syncInput: false, syncSlider: false, errorMsg: parsed.error });
+            return;
+        }
+        state.singleOdds = parsed.value;
         addLeg('Custom Pick', state.singleOdds);
     }
 });
@@ -135,9 +218,38 @@ dom.liveRoot.addEventListener('click', (e) => {
     }
 });
 
+dom.parlayRoot.addEventListener('submit', (e) => {
+    if (e.target.id !== 'customLegForm') return;
+    e.preventDefault();
+    if (state.legs.length >= 25) return;
+
+    const lblInput = dom.parlayRoot.querySelector('#customLegLabel');
+    const oddsInput = dom.parlayRoot.querySelector('#customLegOdds');
+    const parsed = parseTypedAmericanOdds(oddsInput?.value);
+
+    if (!parsed.ok) {
+        customLegError = parsed.error;
+        renderParlayLab(dom.parlayRoot, { state, parlay: calculateParlay(state.legs, state.stake), customLegError });
+        const nextOddsInput = dom.parlayRoot.querySelector('#customLegOdds');
+        if (nextOddsInput) {
+            nextOddsInput.value = oddsInput?.value || '';
+            nextOddsInput.focus();
+        }
+        return;
+    }
+
+    const label = (lblInput?.value || '').trim() || `Custom Pick #${state.legs.length + 1}`;
+    customLegError = '';
+    addLeg(label, parsed.value);
+
+    const freshOddsInput = dom.parlayRoot.querySelector('#customLegOdds');
+    if (freshOddsInput) freshOddsInput.focus();
+});
+
 dom.parlayRoot.addEventListener('click', (e) => {
     const remBtn = e.target.closest('[data-remove-leg]');
     if (remBtn) {
+        customLegError = '';
         state.legs.splice(Number(remBtn.dataset.removeLeg), 1);
         renderAll();
         return;
@@ -153,6 +265,7 @@ dom.parlayRoot.addEventListener('click', (e) => {
 
     const presetBtn = e.target.closest('[data-parlay-preset]');
     if (presetBtn) {
+        customLegError = '';
         const p = presetBtn.dataset.parlayPreset;
         if (p === 'clear') {
             state.legs = [];

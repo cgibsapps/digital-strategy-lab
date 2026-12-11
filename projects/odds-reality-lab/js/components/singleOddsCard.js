@@ -6,7 +6,102 @@ import {
     formatOneIn
 } from '../utils/oddsMath.js';
 
+const PRESETS = [-1000, -400, -200, -110, 100, 250, 500, 1000];
+
+// Continuous slider mapping (-900..+900) eliminates the awkward -99..+99 dead zone:
+// slider < 0  -> odds = slider - 100  (-900..-5 -> -1000..-105)
+// slider >= 0 -> odds = slider + 100  (0..+900  -> +100..+1000)
+export function oddsToSliderVal(odds) {
+    if (odds <= -100) return Math.max(-900, Math.min(-5, odds + 100));
+    return Math.max(0, Math.min(900, odds - 100));
+}
+
+export function sliderValToOdds(sliderVal) {
+    const v = Math.round(Number(sliderVal));
+    if (!Number.isFinite(v)) return -110;
+    if (v < 0) return Math.max(-1000, v - 100);
+    return Math.min(1000, v + 100);
+}
+
 export function renderSingleOddsCard(container, state) {
+    if (!container) return;
+
+    const odds = state.singleOdds;
+    const sliderVal = oddsToSliderVal(odds);
+
+    container.innerHTML = `
+        <div class="panel-title-row">
+            <h2 id="singleOddsHead" class="panel-title">1. Single-Odds Decoder (-1000 to +1000)</h2>
+            <span id="singleOddsBadge" class="badge ${odds < 0 ? 'badge-blue' : 'badge-amber'}">${odds < 0 ? 'Favorite' : 'Underdog'}</span>
+        </div>
+
+        <form id="singleOddsForm" class="odds-input-bar" novalidate>
+            <label for="singleOddsInput" class="field-label" style="margin:0;">Type Exact Odds:</label>
+            <input
+                id="singleOddsInput"
+                type="text"
+                inputmode="text"
+                class="field-input odds-type-input"
+                value="${formatAmerican(odds)}"
+                placeholder="-115 or +275"
+                aria-describedby="singleOddsHint"
+            >
+            <button type="submit" class="btn-secondary">Decode</button>
+            <button type="button" id="addSingleToParlayBtn" class="btn-primary" data-action="add-single-to-parlay" ${state.legs.length >= 25 ? 'disabled' : ''}>
+                + Add ${formatAmerican(odds)} to Parlay
+            </button>
+        </form>
+        <div id="singleOddsHint" class="odds-hint">
+            Enter any American odds from <strong>-1000 to -100</strong> (favorites) or <strong>+100 to +1000</strong> (underdogs), or use the slider below.
+        </div>
+
+        <div class="slider-row">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.35rem;">
+                <label for="singleOddsRange" style="font-size:0.82rem;font-weight:700;">American Odds Slider (-1000 to +1000)</label>
+                <strong id="singleOddsDisplay" style="font-size:1.05rem;color:var(--accent);">${formatAmerican(odds)}</strong>
+            </div>
+            <input type="range" id="singleOddsRange" min="-900" max="900" step="5" value="${sliderVal}">
+            <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--text-muted);margin-top:0.2rem;">
+                <span>-1000 (Huge Favorite)</span>
+                <span>-105 / +100 (Even)</span>
+                <span>+1000 (Big Longshot)</span>
+            </div>
+        </div>
+
+        <div class="quick-odds" role="group" aria-label="Quick odds presets">
+            ${PRESETS.map(val => `
+                <button type="button" class="chip-btn" data-quick-odds="${val}" aria-pressed="${odds === val ? 'true' : 'false'}">${formatAmerican(val)}</button>
+            `).join('')}
+        </div>
+
+        <div class="odds-hero">
+            <div>
+                <div class="oh-lbl">Implied Win %</div>
+                <div id="ohImpliedPct" class="oh-val"></div>
+                <div id="ohImpliedOneIn" class="oh-sub"></div>
+            </div>
+            <div>
+                <div class="oh-lbl">Est. True % (No Vig)</div>
+                <div id="ohFairPct" class="oh-val"></div>
+                <div class="oh-sub">House takes ~4.5% edge</div>
+            </div>
+            <div>
+                <div id="ohStakeLbl" class="oh-lbl"></div>
+                <div id="ohPayoutVal" class="oh-val"></div>
+                <div id="ohProfitSub" class="oh-sub"></div>
+            </div>
+        </div>
+
+        <div style="display:flex;gap:0.55rem;flex-wrap:wrap;align-items:center;">
+            <label for="stakeInput" style="font-size:0.8rem;font-weight:700;">Sample Stake ($):</label>
+            <input id="stakeInput" type="number" min="1" max="10000" value="${state.stake}" class="field-input" style="width:95px;">
+        </div>
+    `;
+
+    updateSingleOddsCard(container, state, { syncInput: true, syncSlider: true });
+}
+
+export function updateSingleOddsCard(container, state, { syncInput = true, syncSlider = true, errorMsg = '' } = {}) {
     if (!container) return;
 
     const odds = state.singleOdds;
@@ -15,55 +110,59 @@ export function renderSingleOddsCard(container, state) {
     const payout = state.stake * americanToDecimal(odds);
     const profit = payout - state.stake;
 
-    const presets = [-1000, -400, -200, -110, 100, 250, 500, 1000];
+    const badge = container.querySelector('#singleOddsBadge');
+    if (badge) {
+        badge.className = `badge ${odds < 0 ? 'badge-blue' : 'badge-amber'}`;
+        badge.textContent = odds < 0 ? 'Favorite' : 'Underdog';
+    }
 
-    container.innerHTML = `
-        <div class="panel-title-row">
-            <h2 id="singleOddsHead" class="panel-title">1. Single-Odds Decoder (-1000 to +1000)</h2>
-            <span class="badge ${odds < 0 ? 'badge-blue' : 'badge-amber'}">${odds < 0 ? 'Favorite' : 'Underdog'}</span>
-        </div>
+    const display = container.querySelector('#singleOddsDisplay');
+    if (display) display.textContent = formatAmerican(odds);
 
-        <div class="slider-row">
-            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.35rem;">
-                <label for="singleOddsRange" style="font-size:0.82rem;font-weight:700;">American Odds Slider (-1000 to +1000)</label>
-                <strong id="singleOddsDisplay" style="font-size:1.05rem;color:var(--accent);">${formatAmerican(odds)}</strong>
-            </div>
-            <input type="range" id="singleOddsRange" min="-1000" max="1000" step="10" value="${odds}">
-            <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--text-muted);margin-top:0.2rem;">
-                <span>-1000 (Huge Favorite)</span>
-                <span>-110 / +100 (Even)</span>
-                <span>+1000 (Big Longshot)</span>
-            </div>
-        </div>
+    const addBtn = container.querySelector('#addSingleToParlayBtn');
+    if (addBtn) {
+        addBtn.textContent = `+ Add ${formatAmerican(odds)} to Parlay`;
+        addBtn.disabled = state.legs.length >= 25;
+    }
 
-        <div class="quick-odds" role="group" aria-label="Quick odds presets">
-            ${presets.map(val => `
-                <button type="button" class="chip-btn" data-quick-odds="${val}" aria-pressed="${odds === val ? 'true' : 'false'}">${formatAmerican(val)}</button>
-            `).join('')}
-        </div>
+    if (syncSlider) {
+        const range = container.querySelector('#singleOddsRange');
+        if (range) range.value = String(oddsToSliderVal(odds));
+    }
 
-        <div class="odds-hero">
-            <div>
-                <div class="oh-lbl">Implied Win %</div>
-                <div class="oh-val">${formatProbabilityPct(implied)}</div>
-                <div class="oh-sub">${formatOneIn(implied)}</div>
-            </div>
-            <div>
-                <div class="oh-lbl">Est. True % (No Vig)</div>
-                <div class="oh-val">${formatProbabilityPct(fairProb)}</div>
-                <div class="oh-sub">House takes ~4.5% edge</div>
-            </div>
-            <div>
-                <div class="oh-lbl">$${state.stake} Bet Returns</div>
-                <div class="oh-val">$${payout.toFixed(2)}</div>
-                <div class="oh-sub">+$${profit.toFixed(2)} profit</div>
-            </div>
-        </div>
+    if (syncInput) {
+        const input = container.querySelector('#singleOddsInput');
+        if (input && document.activeElement !== input) {
+            input.value = formatAmerican(odds);
+        }
+    }
 
-        <div style="display:flex;gap:0.55rem;flex-wrap:wrap;align-items:center;">
-            <label for="stakeInput" style="font-size:0.8rem;font-weight:700;">Sample Stake ($):</label>
-            <input id="stakeInput" type="number" min="1" max="10000" value="${state.stake}" class="field-input" style="width:95px;">
-            <button type="button" class="btn-secondary" data-action="add-single-to-parlay" ${state.legs.length >= 25 ? 'disabled' : ''}>+ Add ${formatAmerican(odds)} to Parlay</button>
-        </div>
-    `;
+    const hint = container.querySelector('#singleOddsHint');
+    if (hint) {
+        if (errorMsg) {
+            hint.className = 'odds-hint is-error';
+            hint.textContent = errorMsg;
+        } else {
+            hint.className = 'odds-hint';
+            hint.innerHTML = 'Enter any American odds from <strong>-1000 to -100</strong> (favorites) or <strong>+100 to +1000</strong> (underdogs), or use the slider below.';
+        }
+    }
+
+    container.querySelectorAll('[data-quick-odds]').forEach(btn => {
+        btn.setAttribute('aria-pressed', Number(btn.dataset.quickOdds) === odds ? 'true' : 'false');
+    });
+
+    const elImpliedPct = container.querySelector('#ohImpliedPct');
+    const elImpliedOneIn = container.querySelector('#ohImpliedOneIn');
+    const elFairPct = container.querySelector('#ohFairPct');
+    const elStakeLbl = container.querySelector('#ohStakeLbl');
+    const elPayoutVal = container.querySelector('#ohPayoutVal');
+    const elProfitSub = container.querySelector('#ohProfitSub');
+
+    if (elImpliedPct) elImpliedPct.textContent = formatProbabilityPct(implied);
+    if (elImpliedOneIn) elImpliedOneIn.textContent = formatOneIn(implied);
+    if (elFairPct) elFairPct.textContent = formatProbabilityPct(fairProb);
+    if (elStakeLbl) elStakeLbl.textContent = `$${state.stake} Bet Returns`;
+    if (elPayoutVal) elPayoutVal.textContent = `$${payout.toFixed(2)}`;
+    if (elProfitSub) elProfitSub.textContent = `+$${profit.toFixed(2)} profit`;
 }

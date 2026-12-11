@@ -6,7 +6,7 @@ import {
     formatOneIn
 } from '../utils/oddsMath.js';
 
-export function renderParlayLab(container, { state, parlay }) {
+export function renderParlayLab(container, { state, parlay, customLegError = '' }) {
     if (!container) return;
 
     const probTone = parlay.trueFairProb < 0.05 ? 'danger' : parlay.trueFairProb < 0.2 ? 'warn' : 'highlight';
@@ -26,23 +26,49 @@ export function renderParlayLab(container, { state, parlay }) {
         </div>
     `).join('');
 
+    const atCap = state.legs.length >= 25;
+
     container.innerHTML = `
         <div class="panel-title-row">
             <div>
                 <h2 id="parlayHead" class="panel-title">3. Parlay Trap Lab (${state.legs.length} / 25 Legs)</h2>
-                <p style="font-size:0.79rem;color:var(--text-muted);margin:0.15rem 0 0;">Watch how stacking favorites (-400) vs. underdogs (+350) explodes perceived payouts while crushing real win odds.</p>
+                <p style="font-size:0.79rem;color:var(--text-muted);margin:0.15rem 0 0;">Type your own custom odds below, click live matchups above, or use Quick Combos to stack up to 25 legs.</p>
             </div>
             <button type="button" class="btn-primary" id="copyOddsReportBtn">Copy Odds &amp; Parlay Reality Report</button>
         </div>
+
+        <form id="customLegForm" class="custom-leg-form" novalidate>
+            <span style="font-size:0.76rem;font-weight:800;text-transform:uppercase;color:#1e40af;">Add Typed Leg:</span>
+            <label for="customLegLabel" class="sr-only">Pick label (optional)</label>
+            <input
+                id="customLegLabel"
+                type="text"
+                maxlength="40"
+                class="field-input custom-leg-label"
+                placeholder="Pick name (optional, e.g. Ravens ML)"
+                ${atCap ? 'disabled' : ''}
+            >
+            <label for="customLegOdds" class="sr-only">American odds (-1000 to +1000)</label>
+            <input
+                id="customLegOdds"
+                type="text"
+                inputmode="text"
+                class="field-input custom-leg-odds"
+                placeholder="Odds (-115, +240)"
+                ${atCap ? 'disabled' : ''}
+            >
+            <button type="submit" class="btn-primary" ${atCap ? 'disabled' : ''}>+ Add Custom Leg</button>
+            ${customLegError ? `<div class="custom-leg-error" role="alert">${escapeHtml(customLegError)}</div>` : ''}
+        </form>
 
         <div class="add-leg-bar">
             <span style="font-size:0.76rem;font-weight:800;text-transform:uppercase;color:var(--text-muted);">Quick Combos:</span>
             <button type="button" class="chip-btn" data-parlay-preset="fav5">5-Leg Favorites (-250)</button>
             <button type="button" class="chip-btn" data-parlay-preset="mixed10">10-Leg Mixed</button>
             <button type="button" class="chip-btn" data-parlay-preset="lotto25">25-Leg Lottery Ticket</button>
-            <button type="button" class="btn-secondary" data-add-quick="-400" ${state.legs.length >= 25 ? 'disabled' : ''}>+ Heavy Fav (-400)</button>
-            <button type="button" class="btn-secondary" data-add-quick="-110" ${state.legs.length >= 25 ? 'disabled' : ''}>+ Coin Flip (-110)</button>
-            <button type="button" class="btn-secondary" data-add-quick="350" ${state.legs.length >= 25 ? 'disabled' : ''}>+ Underdog (+350)</button>
+            <button type="button" class="btn-secondary" data-add-quick="-400" ${atCap ? 'disabled' : ''}>+ Heavy Fav (-400)</button>
+            <button type="button" class="btn-secondary" data-add-quick="-110" ${atCap ? 'disabled' : ''}>+ Coin Flip (-110)</button>
+            <button type="button" class="btn-secondary" data-add-quick="350" ${atCap ? 'disabled' : ''}>+ Underdog (+350)</button>
             <button type="button" class="btn-ghost" data-parlay-preset="clear">Clear All</button>
         </div>
 
@@ -70,7 +96,7 @@ export function renderParlayLab(container, { state, parlay }) {
         </div>
 
         <div class="legs-grid">
-            ${legsHtml || '<p style="font-size:0.84rem;color:var(--text-muted);margin:0;">Click any game above or use a Quick Combo button to build a parlay up to 25 legs.</p>'}
+            ${legsHtml || '<p style="font-size:0.84rem;color:var(--text-muted);margin:0;">Type custom odds above, click any live game, or use a Quick Combo button to build a parlay up to 25 legs.</p>'}
         </div>
     `;
 }
