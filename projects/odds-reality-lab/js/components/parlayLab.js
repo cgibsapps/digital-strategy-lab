@@ -3,16 +3,17 @@ import {
     formatAmerican,
     americanToImpliedProb,
     formatProbabilityPct,
-    formatOneIn
+    formatOneIn,
+    formatMoney,
+    evaluateParlayStoppingPoint,
+    buildSaferSlateParlay
 } from '../utils/oddsMath.js';
 
-export function renderParlayLab(container, { state, parlay, customLegError = '' }) {
+export function renderParlayLab(container, { state, parlay, slateGames = [], customLegError = '' }) {
     if (!container) return;
 
     const probTone = parlay.trueFairProb < 0.05 ? 'danger' : parlay.trueFairProb < 0.2 ? 'warn' : 'highlight';
-    const payoutStr = parlay.payout >= 1e6
-        ? `$${(parlay.payout / 1e6).toFixed(2)}M`
-        : `$${parlay.payout.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    const payoutStr = formatMoney(parlay.payout);
 
     const legsHtml = parlay.legBreakdowns.map((leg, idx) => {
         const sp = leg.spectrum;
@@ -36,6 +37,77 @@ export function renderParlayLab(container, { state, parlay, customLegError = '' 
             </div>
         `;
     }).join('');
+
+    const advisor = evaluateParlayStoppingPoint(parlay);
+    const saferAlt = buildSaferSlateParlay(slateGames, state.legs.length, state.stake, parlay);
+    const leagueUpper = (state.slateLeague || 'nfl').toUpperCase();
+
+    let advisorHtml = '';
+    if (advisor) {
+        let saferHtml = '';
+        if (saferAlt) {
+            const multLabel = saferAlt.multiplierBetter >= 100
+                ? `${Math.round(saferAlt.multiplierBetter).toLocaleString('en-US')}x more likely`
+                : `${saferAlt.multiplierBetter.toFixed(1)}x more likely`;
+
+            const pillsHtml = saferAlt.legs.map(l => `
+                <span class="safer-pick-pill">${escapeHtml(l.label)} <span style="color:var(--accent);">${formatAmerican(l.odds)}</span></span>
+            `).join('');
+
+            if (saferAlt.isShortenedBySlate) {
+                saferHtml = `
+                    <div class="safer-slate-box">
+                        <div class="safer-slate-head">
+                            <span class="safer-slate-title">Current ${leagueUpper} Slate Comparison (${saferAlt.usableCount} Games Available)</span>
+                            <button type="button" class="btn-secondary" data-action="apply-safer-slate" style="padding:0.35rem 0.75rem;font-size:0.78rem;">Try This Safer ${saferAlt.usableCount}-Leg Slate Parlay</button>
+                        </div>
+                        <p class="advisor-body" style="margin-bottom:0.5rem;">
+                            Even combining the highest-probability favorite from all <strong>${saferAlt.usableCount}</strong> games on the current ${leagueUpper} slate only reaches <strong>${formatProbabilityPct(saferAlt.parlay.trueFairProb)}</strong> (${formatOneIn(saferAlt.parlay.trueFairProb)}) for a ${formatMoney(saferAlt.parlay.payout)} payout&mdash;showing how quickly stacking ${saferAlt.targetCount} legs turns any slip into a steep longshot.
+                        </p>
+                        <div class="safer-picks-row">${pillsHtml}</div>
+                    </div>
+                `;
+            } else if (saferAlt.isSignificantlySafer) {
+                saferHtml = `
+                    <div class="safer-slate-box">
+                        <div class="safer-slate-head">
+                            <span class="safer-slate-title">Higher-Probability ${saferAlt.usableCount}-Leg Alternative (Current ${leagueUpper} Slate)</span>
+                            <button type="button" class="btn-secondary" data-action="apply-safer-slate" style="padding:0.35rem 0.75rem;font-size:0.78rem;">Try This Safer Slate Parlay</button>
+                        </div>
+                        <div class="safer-slate-compare">
+                            <span>Your ${saferAlt.targetCount}-Leg Slip: <strong>${formatProbabilityPct(parlay.trueFairProb)}</strong> (${formatMoney(parlay.payout)})</span>
+                            <span>&rarr;</span>
+                            <span>Safer ${saferAlt.usableCount}-Leg Slate Pick: <strong style="color:var(--success);">${formatProbabilityPct(saferAlt.parlay.trueFairProb)} (${multLabel})</strong> &bull; Payout ${formatMoney(saferAlt.parlay.payout)}</span>
+                        </div>
+                        <div class="safer-picks-row">${pillsHtml}</div>
+                    </div>
+                `;
+            } else {
+                saferHtml = `
+                    <div class="safer-slate-box">
+                        <div class="safer-slate-head" style="margin-bottom:0.2rem;">
+                            <span class="safer-slate-title">Current ${leagueUpper} Slate Check</span>
+                        </div>
+                        <p class="advisor-next-leg">
+                            Your ${saferAlt.targetCount}-leg slip is already as high-probability as the top ${saferAlt.usableCount} favorites on the current ${leagueUpper} slate (${formatProbabilityPct(saferAlt.parlay.trueFairProb)}). The clearest way to improve your real odds further is trimming a leg or splitting into straight bets below.
+                        </p>
+                    </div>
+                `;
+            }
+        }
+
+        advisorHtml = `
+            <div class="parlay-advisor-card ${advisor.zoneClass}" role="status">
+                <div class="advisor-top">
+                    <h3 class="advisor-title">${escapeHtml(advisor.title)}</h3>
+                    <span class="badge ${advisor.badgeClass}">${escapeHtml(advisor.badgeLabel)}</span>
+                </div>
+                <p class="advisor-body">${escapeHtml(advisor.message)}</p>
+                <p class="advisor-next-leg">${escapeHtml(advisor.nextLegNote)}</p>
+                ${saferHtml}
+            </div>
+        `;
+    }
 
     const atCap = state.legs.length >= 25;
 
@@ -105,6 +177,8 @@ export function renderParlayLab(container, { state, parlay, customLegError = '' 
                 <div class="p-sub">${state.legs.length ? formatOneIn(parlay.closestBenchmark.prob) : 'Compare below'}</div>
             </div>
         </div>
+
+        ${advisorHtml}
 
         <div class="spectrum-legend" aria-label="House-edge color spectrum legend">
             <strong style="color:var(--text-primary);">Leg House-Edge Spectrum:</strong>

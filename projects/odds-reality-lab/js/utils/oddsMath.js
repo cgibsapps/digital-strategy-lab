@@ -339,6 +339,104 @@ export function buildLegDecaySeries(legs) {
     return rows;
 }
 
+// Plain-English, respectful "When to Stop Adding Picks" advisor based on true odds & compounded vig
+export function evaluateParlayStoppingPoint(parlay) {
+    if (!parlay || parlay.count < 2) {
+        return null;
+    }
+
+    const p = parlay.trueFairProb;
+    const edge = parlay.vigLossPct;
+    const count = parlay.count;
+
+    // Preview impact of adding one more standard -110 leg
+    const nextLegProb = getLegTrueProb(-110);
+    const nextProb = p * nextLegProb;
+    const nextRetention = (1 - edge / 100) / (1 + getLegVigRate(-110));
+    const nextEdge = Math.min(99.9, (1 - nextRetention) * 100);
+    const nextLegNote = count >= 25
+        ? 'You are at the 25-leg maximum — every extra leg beyond a few picks compounds the house edge dramatically.'
+        : `Adding just one more standard -110 leg would lower your true win chance to ~${formatProbabilityPct(nextProb)} (${formatOneIn(nextProb)}) and lift the house edge to ~${nextEdge.toFixed(1)}%.`;
+
+    if (p >= 0.25 && edge < 15 && count <= 3) {
+        return {
+            zoneClass: 'zone-good',
+            badgeClass: 'badge-green',
+            badgeLabel: 'Reasonable Zone',
+            title: 'Still Within Reach — Keeping It Short Helps',
+            message: `At ${formatProbabilityPct(p)} (${formatOneIn(p)}) true win probability, this ${count}-leg ticket still behaves like a realistic sports wager rather than a longshot. Stopping at 2–3 legs is usually the sweet spot before the house edge starts snowballing.`,
+            nextLegNote
+        };
+    }
+
+    if (p >= 0.10 && edge < 25) {
+        return {
+            zoneClass: 'zone-pause',
+            badgeClass: 'badge-blue',
+            badgeLabel: 'Good Place to Stop',
+            title: 'Diminishing Returns — Worth Stopping Here',
+            message: `Your true win chance is now ${formatProbabilityPct(p)} (${formatOneIn(p)}) with a ${edge.toFixed(1)}% compounded house edge. Adding more legs from here makes the payout look flashier, but each extra pick quietly works against your odds of actually cashing.`,
+            nextLegNote
+        };
+    }
+
+    if (p >= 0.02) {
+        return {
+            zoneClass: 'zone-tough',
+            badgeClass: 'badge-amber',
+            badgeLabel: 'Tough Math',
+            title: 'Steep Odds — Consider Trimming a Leg Instead of Adding',
+            message: `At ${formatProbabilityPct(p)} (${formatOneIn(p)}), this ${count}-leg parlay will miss more than 9 out of 10 times even with strong picks, while the sportsbook's compounded cut sits at ${edge.toFixed(1)}%. Pausing here or splitting into straight bets is usually much friendlier to your bankroll.`,
+            nextLegNote
+        };
+    }
+
+    return {
+        zoneClass: 'zone-stop',
+        badgeClass: 'badge-red',
+        badgeLabel: 'Lottery Territory',
+        title: 'Better to Stop Adding Picks Here',
+        message: `At ${formatProbabilityPct(p)} (${formatOneIn(p)}) with a ${edge.toFixed(1)}% compounded house edge, this ${count}-leg slip now behaves like a lottery ticket. Even great sports insight rarely overcomes odds this steep—if you want a realistic shot at winning, trimming back to 2–3 favorites makes a huge difference.`,
+        nextLegNote
+    };
+}
+
+// Build a higher-probability same-size parlay from the currently loaded matchup slate
+export function buildSaferSlateParlay(slateGames = [], targetCount = 3, stake = 20, currentParlay = null) {
+    if (!Array.isArray(slateGames) || slateGames.length < 2 || targetCount < 2) {
+        return null;
+    }
+
+    // For each distinct matchup on the current slate, take the higher-probability side (favorite)
+    const safestPerGame = slateGames.map(g => {
+        const homeProb = getLegTrueProb(g.homeOdds);
+        const awayProb = getLegTrueProb(g.awayOdds);
+        if (homeProb >= awayProb) {
+            return { label: `${g.homeTeam} ML`, odds: g.homeOdds, trueProb: homeProb };
+        }
+        return { label: `${g.awayTeam} ML`, odds: g.awayOdds, trueProb: awayProb };
+    }).sort((a, b) => b.trueProb - a.trueProb);
+
+    const usableCount = Math.min(targetCount, safestPerGame.length);
+    const recommendedLegs = safestPerGame.slice(0, usableCount).map(x => ({ label: x.label, odds: x.odds }));
+    const altParlay = calculateParlay(recommendedLegs, stake);
+
+    const curProb = currentParlay?.trueFairProb || 0;
+    const isShortenedBySlate = targetCount > safestPerGame.length;
+    const isSignificantlySafer = curProb > 0 ? (altParlay.trueFairProb > curProb * 1.15) : true;
+    const multiplierBetter = curProb > 0 ? (altParlay.trueFairProb / curProb) : 1;
+
+    return {
+        targetCount,
+        usableCount,
+        isShortenedBySlate,
+        isSignificantlySafer,
+        multiplierBetter,
+        legs: recommendedLegs,
+        parlay: altParlay
+    };
+}
+
 export function buildRealityReport({ singleOdds, stake, legs, parlay }) {
     const singleProb = americanToImpliedProb(singleOdds);
     const singlePay = stake * americanToDecimal(singleOdds);
@@ -361,6 +459,7 @@ export function buildRealityReport({ singleOdds, stake, legs, parlay }) {
                 `  - Estimated True Win Chance (After Vig): ${formatProbabilityPct(parlay.trueFairProb)} (${formatOneIn(parlay.trueFairProb)})`,
                 `  - Compounded House Edge (Vig Erosion): ${parlay.vigLossPct.toFixed(1)}%`,
                 ...(missOne ? [`  - Miss-Just-1-Leg Reality: Parlay pays $0.00 | Splitting $${stake} across ${legs.length} straight bets averages ${formatMoney(missOne.straightReturn)} (${missOne.straightNet >= 0 ? '+' : ''}${formatMoney(missOne.straightNet)} net)`] : []),
+                `  - Reality Check Guidance: ${evaluateParlayStoppingPoint(parlay)?.title || 'Single pick'}`,
                 `  - Closest Everyday / Lottery Equivalent: ${parlay.closestBenchmark.name}`,
                 '',
                 'LEGS INCLUDED (WITH HOUSE-EDGE CONTRIBUTION):',

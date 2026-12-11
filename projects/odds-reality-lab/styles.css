@@ -1112,3 +1112,120 @@ body.embed-mode .tool-container {
         grid-template-columns: 1fr;
     }
 }
+
+/* ==========================================================================
+   V3 Clean Addition: Plain-English "When to Stop" & Safer Slate Advisor
+   ========================================================================== */
+.parlay-advisor-card {
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    padding: 0.95rem 1.1rem;
+    margin-bottom: 0.95rem;
+    background: #f8fafc;
+}
+
+.parlay-advisor-card.zone-good {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+    border-left: 4px solid var(--success);
+}
+
+.parlay-advisor-card.zone-pause {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    border-left: 4px solid var(--accent);
+}
+
+.parlay-advisor-card.zone-tough {
+    background: var(--warning-bg);
+    border-color: var(--warning-border);
+    border-left: 4px solid var(--warning);
+}
+
+.parlay-advisor-card.zone-stop {
+    background: var(--danger-bg);
+    border-color: var(--danger-border);
+    border-left: 4px solid var(--danger);
+}
+
+.advisor-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.35rem;
+}
+
+.advisor-title {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.advisor-body {
+    font-size: 0.82rem;
+    line-height: 1.52;
+    color: var(--text-primary);
+    margin: 0 0 0.45rem;
+}
+
+.advisor-next-leg {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.safer-slate-box {
+    margin-top: 0.8rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+.safer-slate-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.45rem;
+}
+
+.safer-slate-title {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.safer-slate-compare {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    font-size: 0.77rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.safer-slate-compare strong {
+    color: var(--text-primary);
+}
+
+.safer-picks-row {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.safer-pick-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}

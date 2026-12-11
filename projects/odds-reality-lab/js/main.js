@@ -3,6 +3,7 @@ import {
     americanToImpliedProb,
     calculateParlay,
     runMonteCarlo100,
+    buildSaferSlateParlay,
     buildRealityReport,
     copyToClipboard
 } from './utils/oddsMath.js';
@@ -115,7 +116,7 @@ function renderAll({ syncSingleInput = true, syncSingleSlider = true, singleErro
         legCount: state.legs.length,
         inspectedGameIdx: state.inspectedGameIdx
     });
-    renderParlayLab(dom.parlayRoot, { state, parlay, customLegError });
+    renderParlayLab(dom.parlayRoot, { state, parlay, slateGames, customLegError });
     renderParlayInsights(dom.deepDiveRoot, {
         state,
         parlay,
@@ -179,7 +180,7 @@ dom.singleRoot.addEventListener('input', (e) => {
             updateSingleOddsCard(dom.singleRoot, state, { syncInput: false, syncSlider: false });
             const parlay = calculateParlay(state.legs, state.stake);
             const simResult = ensureSimResult(parlay, true);
-            renderParlayLab(dom.parlayRoot, { state, parlay, customLegError });
+            renderParlayLab(dom.parlayRoot, { state, parlay, slateGames, customLegError });
             renderParlayInsights(dom.deepDiveRoot, { state, parlay, activeTab: state.insightTab, simResult });
         }
     }
@@ -272,7 +273,7 @@ dom.parlayRoot.addEventListener('submit', (e) => {
 
     if (!parsed.ok) {
         customLegError = parsed.error;
-        renderParlayLab(dom.parlayRoot, { state, parlay: calculateParlay(state.legs, state.stake), customLegError });
+        renderParlayLab(dom.parlayRoot, { state, parlay: calculateParlay(state.legs, state.stake), slateGames, customLegError });
         const nextOddsInput = dom.parlayRoot.querySelector('#customLegOdds');
         if (nextOddsInput) {
             nextOddsInput.value = oddsInput?.value || '';
@@ -290,6 +291,17 @@ dom.parlayRoot.addEventListener('submit', (e) => {
 });
 
 dom.parlayRoot.addEventListener('click', (e) => {
+    if (e.target.closest('[data-action="apply-safer-slate"]')) {
+        const curParlay = calculateParlay(state.legs, state.stake);
+        const alt = buildSaferSlateParlay(slateGames, state.legs.length, state.stake, curParlay);
+        if (alt && alt.legs.length) {
+            customLegError = '';
+            state.legs = alt.legs.map(l => ({ label: l.label, odds: normalizeAmericanOdds(l.odds) }));
+            renderAll({ refreshSim: true });
+        }
+        return;
+    }
+
     const remBtn = e.target.closest('[data-remove-leg]');
     if (remBtn) {
         customLegError = '';
