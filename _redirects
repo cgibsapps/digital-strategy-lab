@@ -1,4 +1,8 @@
-# Clean custom job-application pack URLs on Cloudflare Pages
-# Add one line here whenever you add a new pack in /job-packs.js
+# Clean custom job & topic pack URLs on Cloudflare Pages
+# Add one pair of lines here whenever you add a new pack in /job-packs.js
+/politics /?pack=politics 302
+/politics/ /?pack=politics 302
+/crew /?pack=crew 302
+/crew/ /?pack=crew 302
 /nat-geo /?pack=nat-geo 302
 /nat-geo/ /?pack=nat-geo 302

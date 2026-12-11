@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>&ldquo;Follow the Money&rdquo; Plain-English Explainer &amp; Filing Decoder | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/follow-the-money-decoder/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script type="module" src="/projects/follow-the-money-decoder/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>&ldquo;Follow the Money&rdquo; Filing Decoder</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/follow-the-money-decoder/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">Campaign Finance Literacy &bull; Chart.js &amp; WCAG Table</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 01 &bull; Clear Stories &amp; Everyday Explainers</p>
+            <h1>&ldquo;Follow the Money&rdquo; Plain-English Explainer &amp; Filing Decoder</h1>
+            <p class="tool-subtitle">
+                Demystify how political money actually moves: pick any real-world channel&mdash;Corporate PAC, Super PAC, Dark Money 501(c)(4), or Foreign Lobbying (FARA)&mdash;to see what is legally disclosed versus hidden, what red flags investigators look for, and how to explain it in 30 seconds.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Everyday voters tune out when handed raw FEC spreadsheets or tax-code jargon like &ldquo;501(c)(4)&rdquo; and &ldquo;independent expenditure,&rdquo; making it easy for major money-in-politics loopholes to stay invisible.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Select one of 4 political money pathways to inspect its plain-English flow, view a Chart.js transparency breakdown (Publicly Disclosed vs. Delayed vs. Hidden), compare legal limits side-by-side, and copy a shareable citizen explainer.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Turns dense campaign-finance and lobbying law into clear, visual public education that reporters, donors, and everyday citizens can grasp in under a minute.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        Fighting the influence of money in politics only works if regular people understand where the loopholes actually sit. Most people assume all political spending is public record&mdash;until they learn how shell LLCs and 501(c)(4) nonprofits shield original donors from view.
+                    </p>
+                    <p>
+                        This interactive decoder maps four real U.S. political money pathways side by side so anyone can see how each works, which filing form tracks it, and what investigators check first.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Pick a political money channel:</strong> Click <strong>Corporate PAC</strong>, <strong>Super PAC</strong>, <strong>Dark Money 501(c)(4)</strong>, or <strong>Foreign Lobbying (FARA)</strong> to switch scenarios.
+                        </li>
+                        <li>
+                            <strong>Inspect the Transparency Chart:</strong> Compare how much of each channel&rsquo;s funding is <em>Publicly Disclosed Quickly</em>, <em>Delayed / Partial</em>, or <em>Hidden From Voters</em> on the Chart.js bar chart.
+                        </li>
+                        <li>
+                            <strong>Scan &ldquo;What&rsquo;s Legal vs. What&rsquo;s Hidden&rdquo;:</strong> Read the plain-English investigator red flags and compare all four channels in the accessible comparison table below.
+                        </li>
+                        <li>
+                            <strong>Share the 30-second explainer:</strong> Click <strong>Copy Plain-English Explainer</strong> to paste a clean summary for social media or a newsletter.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (FEC Form 3X, 501(c)(4) Dark Money, FARA, Independent Expenditure)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>Super PAC (Independent Expenditure Committee)</strong>
+                    Can raise and spend unlimited money from individuals, corporations, or unions&mdash;and must disclose donors to the FEC&mdash;as long as it does not legally coordinate directly with a candidate.
+                </div>
+                <div class="glossary-item">
+                    <strong>501(c)(4) &ldquo;Dark Money&rdquo; Nonprofit</strong>
+                    Social-welfare nonprofits allowed to spend on political issue ads and donate to Super PACs without publicly revealing who originally gave them the money.
+                </div>
+                <div class="glossary-item">
+                    <strong>FARA (Foreign Agents Registration Act)</strong>
+                    Federal law requiring lobbyists and PR firms working for foreign governments or foreign political parties to disclose contracts, payments, and meetings to the Justice Department.
+                </div>
+            </div>
+        </details>
+
+        <section id="moneyTabsRoot" class="panel ctrl-panel" aria-labelledby="fmCtrlHead"></section>
+        <section id="moneyDetailRoot" class="panel" aria-labelledby="fmDetHead" aria-live="polite"></section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab &bull; Nonpartisan Civic Literacy Tool</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -7,7 +7,7 @@ Every prototype runs live on zero-cost static hosting or Cloudflare Pages Edge F
 ---
 
 ## Tailored Shareable Views (`?focus=` Deep-Links)
-* **Full 58-Tool Catalog:** [https://cgibsonlab.com/](https://cgibsonlab.com/)
+* **Full 63-Tool Catalog:** [https://cgibsonlab.com/](https://cgibsonlab.com/)
 * **B2B & Agency Strategy View:** [https://cgibsonlab.com/?focus=agency](https://cgibsonlab.com/?focus=agency)
 * **Editorial, SEO & Governance View:** [https://cgibsonlab.com/?focus=editorial](https://cgibsonlab.com/?focus=editorial)
 * **Higher Ed, Fundraising & Civic View:** [https://cgibsonlab.com/?focus=mission](https://cgibsonlab.com/?focus=mission)
@@ -16,11 +16,12 @@ Every prototype runs live on zero-cost static hosting or Cloudflare Pages Edge F
 * **Sports Analytics & Fan Culture View:** [https://cgibsonlab.com/?focus=sports](https://cgibsonlab.com/?focus=sports)
 * **Travel Utility & Destination UX View:** [https://cgibsonlab.com/?focus=travel](https://cgibsonlab.com/?focus=travel)
 * **Email & Lifecycle Marketing Ops View:** [https://cgibsonlab.com/?focus=email](https://cgibsonlab.com/?focus=email)
+* **Politics & Government Accountability Pack:** [https://cgibsonlab.com/politics](https://cgibsonlab.com/politics) *(also available at `/crew`)*
 * **Custom Job Pack Example (National Geographic):** [https://cgibsonlab.com/nat-geo](https://cgibsonlab.com/nat-geo) *(configured in `/job-packs.js` + `/_redirects`)*
 
 ---
 
-## Complete 9-Track Catalog (58 Live Prototypes)
+## Complete 6-Track Catalog (63 Live Prototypes)
 
 ### Track 01: Editorial Strategy, Search & Content Governance (6 Tools)
 Everyday editorial systems that help writers and strategists publish clearer copy, show up in Google and AI search results, keep old articles fresh, and protect team bandwidth.
@@ -139,6 +140,17 @@ Hands-on email marketing and lifecycle systems built for high-volume media and s
 | **“10-Campaign Traffic Control” — Email Production Board** | [Live](https://cgibsonlab.com/projects/campaign-traffic-control/) · [Source](/projects/campaign-traffic-control/) | Manage 10 simultaneous email campaigns across 5 stages, resolve realistic blockers and audience-overlap send collisions, and copy a 1-click Teams/Jira Daily Standup Recap. |
 | **Multivariate Test & Segment Metrics Lab (Apple MPP Check)** | [Live](https://cgibsonlab.com/projects/multivariate-segment-lab/) · [Source](/projects/multivariate-segment-lab/) | Analyze a 500k media list across 5 segments, toggle Apple MPP bot-open filtering, verify 95% z-test statistical significance on Chart.js bars, and copy a Segment Strategy Memo. |
 | **“Send or Suppress?” — High-Volume Deliverability Game** | [Live](https://cgibsonlab.com/projects/send-or-suppress/) · [Source](/projects/send-or-suppress/) | Play 6 enterprise stakeholder scenarios balancing Inbox Placement, Subscription Revenue, and Spam/Unsub Risk on a 2M-subscriber list, then export your Deliverability Scorecard. |
+
+### New Civic, Watchdog & Political Accountability Prototypes (5 Tools — Tagged under `/politics` & `/crew`)
+Built for nonpartisan government oversight, rapid-response digital teams, and donor-trust stewardship.
+
+| Tool | Links | What It Does |
+| :--- | :--- | :--- |
+| **Rapid-Response “Research-to-Channel” Launch Kit** | [Live](https://cgibsonlab.com/projects/rapid-response-kit/) · [Source](/projects/rapid-response-kit/) | Turns one verified FOIA finding or legal filing into synchronized Web, 60-Second Video, Social Thread, and Rapid-Response Email drafts with an automatic nonpartisan tone guardrail. |
+| **“Follow the Money” Plain-English Explainer & Filing Decoder** | [Live](https://cgibsonlab.com/projects/follow-the-money-decoder/) · [Source](/projects/follow-the-money-decoder/) | Demystifies Corporate PACs, Super PACs, Dark Money 501(c)(4)s, and Foreign Lobbying (FARA) with a Chart.js transparency breakdown and red-flag guide. |
+| **Grassroots Fundraising vs. Donor-Fatigue Simulator** | [Live](https://cgibsonlab.com/projects/grassroots-fundraising-sim/) · [Source](/projects/grassroots-fundraising-sim/) | Models 90-day small-dollar revenue, list retention, and brand trust across send cadences and tones to set smart guardrails with outside digital fundraising firms. |
+| **4-Person Digital Pod & Weekly Messaging Planner** | [Live](https://cgibsonlab.com/projects/digital-pod-planner/) · [Source](/projects/digital-pod-planner/) | Tracks weekly bandwidth across Content/Design, Video, Social, and Fundraising—simulating breaking-news spikes, visible trade-offs, and 1-click Senior Staff Briefs. |
+| **Public “FOIA & Oversight” Accountability Tracker** | [Live](https://cgibsonlab.com/projects/foia-oversight-tracker/) · [Source](/projects/foia-oversight-tracker/) | Embeddable public docket filtering active watchdog cases by agency, topic, and 4-stage legal progress (Filed → Delayed → Lawsuit → Documents Won) with 1-click press summaries. |
 
 ---
 

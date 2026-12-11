@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public &ldquo;FOIA &amp; Oversight&rdquo; Accountability Tracker | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/foia-oversight-tracker/styles.css">
+    <script type="module" src="/projects/foia-oversight-tracker/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>Public FOIA &amp; Oversight Accountability Tracker</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/foia-oversight-tracker/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">Public Case Tracker &bull; Plain-English Progress &amp; Press Cards</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 01 &bull; Clear Stories &amp; Everyday Explainers</p>
+            <h1>Public &ldquo;FOIA &amp; Oversight&rdquo; Accountability Tracker</h1>
+            <p class="tool-subtitle">
+                Keep supporters and journalists engaged across multi-month watchdog investigations: filter active ethics and public-records cases by topic, agency, or legal stage, read plain-English &ldquo;Why This Matters&rdquo; cards, and copy ready-to-share press summaries.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>FOIA requests and ethics lawsuits take months to play out, and everyday supporters lose track when updates are buried in chronological press releases instead of a clear visual progress tracker.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Filter 8 realistic watchdog cases across Money in Politics, Conflicts of Interest, FOIA Delays, and Agency Oversight, track each case from Request Filed through Documents Won, and copy a 1-click Reporter / Social Share Card.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Illustrates how smart website product architecture turns slow legal filings into sticky, embeddable public storytelling that keeps donors and reporters coming back.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        Social media moves in minutes, while federal FOIA lawsuits move in quarters. Without a structured public tracker on an organization&rsquo;s website, supporters rarely see the full arc from the day a records request is filed to the day documents finally win in court.
+                    </p>
+                    <p>
+                        This lightweight, embeddable tracker prototype shows how a Digital Director can partner with legal researchers and backend web developers to turn ongoing oversight work into a living public resource.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Filter by watchdog topic or stage:</strong> Click topic pills like <strong>Money in Politics</strong>, <strong>Conflicts of Interest</strong>, or <strong>FOIA Delays</strong>, or filter directly to <strong>Documents Won</strong>.
+                        </li>
+                        <li>
+                            <strong>Search by agency or keyword:</strong> Type an agency name (like <em>Treasury</em>, <em>FEC</em>, or <em>EPA</em>) into the live search bar to narrow the docket instantaneously.
+                        </li>
+                        <li>
+                            <strong>Follow the 4-stage legal progress bar:</strong> Notice how each card turns complex legal status into a clean visual timeline (<em>1. Filed &rarr; 2. Agency Delayed &rarr; 3. Lawsuit Filed &rarr; 4. Documents Won</em>) plus a plain-English <em>Why This Matters</em> summary.
+                        </li>
+                        <li>
+                            <strong>Share a case update:</strong> Click <strong>Copy Press &amp; Social Summary</strong> on any case card to grab a clean, nonpartisan update ready for reporters or social feeds.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (FOIA 20-Day Statutory Clock, Vaughn Index, Public-Interest Fee Waiver)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>FOIA (Freedom of Information Act)</strong>
+                    Federal law giving any member of the public the right to request federal agency records—agencies are supposed to respond within 20 business days, though delays often require litigation.
+                </div>
+                <div class="glossary-item">
+                    <strong>Agency Delayed / Exhaustion</strong>
+                    When an agency misses statutory deadlines or denies records, allowing a watchdog organization to file a federal lawsuit to compel release.
+                </div>
+                <div class="glossary-item">
+                    <strong>Documents Won</strong>
+                    Public records released via settlement or court order—often powering front-page investigative reporting and congressional oversight.
+                </div>
+            </div>
+        </details>
+
+        <section id="trackerCtrlRoot" class="panel ctrl-panel" aria-labelledby="trCtrlHead"></section>
+        <section id="trackerGridRoot" class="panel" aria-labelledby="trGridHead" aria-live="polite"></section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab &bull; Illustrative Public Accountability Prototype</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -3,44 +3,39 @@
 
     const FOCUS_CONFIG = {
         all: {
-            label: 'All 58 Tools',
-            order: ['editorial', 'email-ops', 'b2b-strategy', 'client-ops', 'travel-lab', 'wp-engineering', 'advancement', 'civic-culture', 'sports-lab'],
-            summary: 'Showing all 9 tracks (58 live prototypes).'
+            label: 'All 63 Tools',
+            order: ['clear-stories', 'money-odds', 'discovery-matchers', 'planners-utilities', 'teams-campaigns', 'web-email-checks'],
+            summary: 'Showing all 6 tracks (63 live prototypes).'
         },
-        email: {
-            label: 'Email & Lifecycle Ops',
-            order: ['email-ops', 'editorial', 'travel-lab'],
-            summary: 'Filtered for Email & Lifecycle Marketing roles: Email Ops, Editorial QA, and Destination UX (20 prototypes).'
+        stories: {
+            label: 'Clear Stories & Explainers',
+            order: ['clear-stories'],
+            summary: 'Showing Track 01 — Clear Stories & Everyday Explainers (11 prototypes).'
         },
-        editorial: {
-            label: 'Editorial, SEO & Governance',
-            order: ['editorial', 'email-ops', 'advancement'],
-            summary: 'Filtered for Editorial, SEO & Governance roles: 3 tracks (18 prototypes) covering AI search, plain language, email QA, and campus publishing.'
+        calculators: {
+            label: 'Honest Money, Odds & Deals',
+            order: ['money-odds'],
+            summary: 'Showing Track 02 — Honest Money, Odds & Deal Calculators (10 prototypes).'
         },
-        agency: {
-            label: 'B2B & Agency Strategy',
-            order: ['b2b-strategy', 'client-ops', 'email-ops', 'editorial', 'wp-engineering'],
-            summary: 'Filtered for B2B & Agency roles: 5 tracks (32 prototypes) ordered by revenue strategy, client ops, email ops, editorial QA, and WordPress engineering.'
+        discovery: {
+            label: 'Smart Matchers & Discovery',
+            order: ['discovery-matchers'],
+            summary: 'Showing Track 03 — Smart Matchers & Discovery Guides (9 prototypes).'
         },
-        travel: {
-            label: 'Travel & Destination UX',
-            order: ['travel-lab', 'civic-culture'],
-            summary: 'Filtered for Travel & Destination UX: 2 tracks (14 prototypes) covering live climate/FX tools, route calculators, local discovery, and conservation storytelling.'
+        planners: {
+            label: 'Personal Planners & Utilities',
+            order: ['planners-utilities'],
+            summary: 'Showing Track 04 — Personal Planners & Everyday Utilities (8 prototypes).'
         },
-        mission: {
-            label: 'Civic, Higher Ed & Conservation',
-            order: ['advancement', 'civic-culture', 'editorial'],
-            summary: 'Filtered for Mission-Driven & Civic roles: 3 tracks (19 prototypes) covering fundraising UX, citizen science, accessible storytelling, and governance.'
+        teams: {
+            label: 'Running Teams & Campaigns',
+            order: ['teams-campaigns'],
+            summary: 'Showing Track 05 — Running Teams, Deadlines & Big Campaigns (13 prototypes).'
         },
-        engineering: {
-            label: 'Web Engineering & Open Data',
-            order: ['wp-engineering', 'travel-lab', 'civic-culture', 'sports-lab', 'email-ops'],
-            summary: 'Filtered for Web Engineering & Open-Data R&D: 5 tracks (31 prototypes) covering WordPress ops, Cloudflare Edge APIs, Open-Meteo/Frankfurter/ESPN feeds, and HTML QA.'
-        },
-        sports: {
-            label: 'Sports Analytics & Fan UX',
-            order: ['sports-lab'],
-            summary: 'Showing Track 09 — Sports Analytics, Probability Literacy & Fan UX (6 live prototypes).'
+        checks: {
+            label: 'Website & Email Checkers',
+            order: ['web-email-checks'],
+            summary: 'Showing Track 06 — Building & Checking Better Websites and Emails (12 prototypes).'
         }
     };
 
@@ -63,7 +58,6 @@
     const JOB_PACKS = window.LAB_JOB_PACKS || {};
     let activePackSlug = '';
 
-    // Index all project cards by data-project-slug for instant pack assembly
     const cardBySlug = new Map();
     if (tracksContainer) {
         tracksContainer.querySelectorAll('.project-card[data-project-slug]').forEach(card => {
@@ -122,7 +116,7 @@
 
     if (copyPackUrlBtn) {
         copyPackUrlBtn.addEventListener('click', async () => {
-            const shareUrl = `https://cgibsonlab.com/${encodeURIComponent(activePackSlug || 'nat-geo')}`;
+            const shareUrl = `https://cgibsonlab.com/${encodeURIComponent(activePackSlug || 'politics')}`;
             const orig = copyPackUrlBtn.textContent;
             try {
                 await navigator.clipboard.writeText(shareUrl);
@@ -210,7 +204,6 @@
         const focusParam = (params.get('focus') || '').trim().toLowerCase();
         const hashParam = (window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
 
-        // Support ?pack=nat-geo, ?focus=nat-geo, or #nat-geo (plus /nat-geo via _redirects)
         const requestedPack = JOB_PACKS[packParam] ? packParam : JOB_PACKS[focusParam] ? focusParam : JOB_PACKS[hashParam] ? hashParam : '';
 
         if (requestedPack) {
@@ -220,7 +213,6 @@
         }
     }
 
-    // "Translate to Corporate Buzzwords" Homepage Easter Egg
     const buzzBtn = document.getElementById('buzzwordToggleBtn');
     const bioEl = document.getElementById('aboutLabBio');
     const buzzNote = document.getElementById('buzzwordNote');

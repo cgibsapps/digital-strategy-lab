@@ -1,0 +1,62 @@
+export const MONEY_CHANNELS = [
+    {
+        id: 'dark-money',
+        label: 'Dark Money 501(c)(4)',
+        filingForm: 'IRS Form 990 (Schedule B Donors Redacted)',
+        limitLabel: 'Unlimited Donations',
+        transparencyScore: 15,
+        disclosedPct: 15,
+        delayedPct: 20,
+        hiddenPct: 65,
+        summary: 'Allows wealthy donors or corporations to fund political ads or pass money into Super PACs without their names ever appearing on public FEC donor lists.',
+        whereFrom: 'Unlimited checks from individuals, corporations, or trade associations—shielded from public disclosure by IRS nonprofit privacy rules.',
+        whatsDisclosed: 'Total annual revenue and broad spending totals appear on IRS Form 990 up to a year later, with donor names blacked out.',
+        whatsHidden: 'Original donor identities, exact timing of pass-through grants to Super PACs, and pop-up shell LLC owners.',
+        redFlags: 'A brand-new nonprofit or LLC with no public staff suddenly donating $1M+ to a Super PAC right before a primary election.'
+    },
+    {
+        id: 'super-pac',
+        label: 'Super PAC',
+        filingForm: 'FEC Form 3X (Quarterly / Pre-Election)',
+        limitLabel: 'Unlimited (No Direct Coordination)',
+        transparencyScore: 55,
+        disclosedPct: 55,
+        delayedPct: 25,
+        hiddenPct: 20,
+        summary: 'Can raise and spend unlimited sums to support or oppose candidates—must report donors to the FEC, but loopholes let dark money or shell LLCs mask the true source.',
+        whereFrom: 'Billionaire donors, corporations, unions, and—crucially—501(c)(4) nonprofits and single-purpose LLCs.',
+        whatsDisclosed: 'Donor names, amounts, and media-buy expenditures appear on FEC Form 3X reports.',
+        whatsHidden: 'When a Super PAC files right after an election ("post-election reporting window") or lists a shell LLC instead of the real human funder.',
+        redFlags: 'Former campaign aides running the Super PAC ("red-boxing" messaging signals) or six-figure checks from LLCs formed days earlier.'
+    },
+    {
+        id: 'corp-pac',
+        label: 'Corporate PAC',
+        filingForm: 'FEC Form 3X (Monthly / Quarterly)',
+        limitLabel: '$5,000 per Candidate per Election',
+        transparencyScore: 85,
+        disclosedPct: 85,
+        delayedPct: 10,
+        hiddenPct: 5,
+        summary: 'Funded by voluntary contributions from company executives and employees—strictly capped per candidate and publicly disclosed, though often paired with heavy lobbying.',
+        whereFrom: 'Employee and executive payroll contributions (corporations cannot legally give treasury money directly to a federal candidate PAC).',
+        whatsDisclosed: 'Every candidate recipient, exact date, and contribution amount is published on FEC.gov.',
+        whatsHidden: 'The behind-the-scenes legislative asks made in the same week a corporate PAC hosts a fundraiser for a committee chair.',
+        redFlags: 'Sudden spikes in PAC checks to members of a congressional committee right before a key regulatory vote or tax markup.'
+    },
+    {
+        id: 'fara',
+        label: 'Foreign Lobbying (FARA)',
+        filingForm: 'DOJ FARA Registration & 6-Month Supplements',
+        limitLabel: 'Foreign Campaign Donations Banned',
+        transparencyScore: 45,
+        disclosedPct: 45,
+        delayedPct: 35,
+        hiddenPct: 20,
+        summary: 'Tracks U.S. lobbyists, lawyers, and PR firms paid by foreign governments or foreign political parties to influence U.S. policy or public opinion.',
+        whereFrom: 'Foreign ministries, sovereign wealth funds, state-owned enterprises, and overseas political entities.',
+        whatsDisclosed: 'Contracts, fee totals, media outreach, and lists of U.S. officials contacted—filed with the Justice Department every 6 months.',
+        whatsHidden: 'Lobbyists who register under the weaker domestic Lobbying Disclosure Act (LDA) instead of FARA, or unregistered back-channel advisors.',
+        redFlags: 'Former senior U.S. officials advising foreign state-backed entities without filing timely FARA disclosures.'
+    }
+];

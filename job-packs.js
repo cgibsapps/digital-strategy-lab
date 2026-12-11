@@ -1,14 +1,52 @@
 /**
- * Curated Job Application Packs for cgibsonlab.com
+ * Curated Job & Topic Application Packs for cgibsonlab.com
  *
- * HOW TO ADD A NEW JOB APPLICATION PACK IN 15 SECONDS:
+ * HOW TO ADD A NEW PACK IN 15 SECONDS:
  * 1. Copy-paste a block below using any clean URL slug (e.g., 'spotify-ops').
  * 2. List the exact folder names (from /projects/<slug>/) you want to showcase in order.
- * 3. (Optional) Add one line to /_redirects:
+ * 3. Add one line to /_redirects:
  *        /spotify-ops /?pack=spotify-ops 302
  * 4. Share https://cgibsonlab.com/spotify-ops (or https://cgibsonlab.com/?pack=spotify-ops)!
  */
 window.LAB_JOB_PACKS = {
+    'politics': {
+        eyebrow: 'Curated Civic & Watchdog Pack • Transparency, Oversight & Digital Leadership',
+        title: 'Politics, Government Ethics & Civic Accountability Pack',
+        subtitle: 'Twelve interactive prototypes built for public-interest watchdogs, democracy groups, and fast-moving digital teams: rapid-response multi-channel launches, plain-English money-in-politics decoders, FOIA case trackers, donor-fatigue agency oversight, 4-person team planning, and accessible publishing.',
+        projects: [
+            'rapid-response-kit',
+            'follow-the-money-decoder',
+            'foia-oversight-tracker',
+            'grassroots-fundraising-sim',
+            'digital-pod-planner',
+            'pdf-to-story',
+            'big-tent-calibrator',
+            'jargon-translator',
+            'giving-campaign-blueprint',
+            'email-preflight-qa',
+            'vendor-escalation-packager',
+            'ops-triage'
+        ]
+    },
+    'crew': {
+        eyebrow: 'Curated Application Pack • Citizens for Responsibility and Ethics in Washington (CREW)',
+        title: 'CREW Digital Director — Rapid-Response, Fundraising & Oversight Portfolio Pack',
+        subtitle: 'Twelve hand-picked tools mapped directly to CREW’s mission and Digital Director role: turning original legal and FOIA research into coordinated 4-channel launches, demystifying money in politics, overseeing digital fundraising agencies, managing a 4-person digital pod, and running clean web/email ops.',
+        projects: [
+            'rapid-response-kit',
+            'follow-the-money-decoder',
+            'grassroots-fundraising-sim',
+            'digital-pod-planner',
+            'foia-oversight-tracker',
+            'pdf-to-story',
+            'big-tent-calibrator',
+            'jargon-translator',
+            'giving-campaign-blueprint',
+            'email-preflight-qa',
+            'vendor-escalation-packager',
+            'ops-triage'
+        ]
+    },
     'nat-geo': {
         eyebrow: 'Curated Application Pack • National Geographic Partners (Job ID 10165116)',
         title: 'National Geographic — Email & Lifecycle Marketing Portfolio Pack',
