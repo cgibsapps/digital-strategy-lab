@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Odds-to-Reality &amp; Lottery Comparator | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/odds-reality-lab/styles.css">
+    <script type="module" src="/projects/odds-reality-lab/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>Sports Odds-to-Reality &amp; Lottery Comparator</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/odds-reality-lab/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">FanDuel Live Feed Hook &bull; Up to 25-Leg Parlay Math</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 08 &bull; Sports Analytics, Culture &amp; Fan UX</p>
+            <h1>Sports Odds-to-Reality &amp; Lottery Comparator</h1>
+            <p class="tool-subtitle">
+                Demystify confusing American betting odds (-1000 to +1000): convert any line or live FanDuel matchup into plain-English win percentages, compare your chances against real U.S. lotteries, and test how stacking up to 25 parlay legs crushes true win probability.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Sportsbooks show cryptic numbers like -240 or +650 that obscure how likely an outcome actually is&mdash;and flashy multi-leg parlays make tiny probabilities look deceptively winnable.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Convert any American odds from -1000 to +1000 into a real win percentage, click live FanDuel pre-match lines into a 2-to-25 leg Parlay Lab, and compare your true odds side-by-side against Powerball, Mega Millions, and scratch-offs.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Turns opaque probability math into crystal-clear consumer literacy while pairing a secure Cloudflare Pages secret proxy (ODDS_API_KEY) with zero-dependency client-side math.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        You don&rsquo;t have to be a gambler to notice sports odds plastered across every broadcast today. Most everyday fans have no intuitive feel for what <code>-450</code> or <code>+380</code> actually means in real percentages&mdash;yet almost everyone understands how hard it is to win Powerball or a $2 scratch-off.
+                    </p>
+                    <p>
+                        This educational literacy lab translates confusing American odds into honest percentages and lets you stack up to <strong>25 parlay legs</strong> to watch how quickly negative favorites and positive underdogs collapse your true chance of winning while compounding the sportsbook&rsquo;s built-in house cut (&ldquo;vig&rdquo;).
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Decode a single line (-1000 to +1000):</strong> Drag the <em>American Odds Slider</em> from <strong>-1000</strong> (heavy favorite) to <strong>+1000</strong> (longshot underdog) to see exact Implied Win %, Payout on $20, and where it sits on the <strong>Everyday &amp; Lottery Scale</strong>.
+                        </li>
+                        <li>
+                            <strong>Pull real pre-match lines:</strong> Click any live <strong>FanDuel / Matchup</strong> button (NFL, NBA, or NHL) to inspect its odds OR click <strong>+ Parlay</strong> to add that pick straight into your parlay slip.
+                        </li>
+                        <li>
+                            <strong>Test the 25-Leg Parlay Trap:</strong> Click <strong>5-Leg Favorites</strong>, <strong>10-Leg Mixed</strong>, or <strong>25-Leg Lottery Ticket</strong> (or add up to 25 custom legs between -1000 and +1000) to watch true win probability plunge toward real lottery territory while hidden vig compounds.
+                        </li>
+                        <li>
+                            <strong>Share the reality check:</strong> Click <strong>Copy Odds &amp; Parlay Reality Report</strong> to copy the exact math breakdown.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (Negative vs. Positive Odds, Vig / House Cut, Parlay Compounding)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>Negative Odds (e.g., -250)</strong>
+                    Marks the favorite. The number shows how much you would have to risk to win $100 profit (risk $250 to profit $100 = 71.4% implied probability).
+                </div>
+                <div class="glossary-item">
+                    <strong>Positive Odds (e.g., +300)</strong>
+                    Marks the underdog. The number shows how much profit a $100 bet would pay (risk $100 to profit $300 = 25.0% implied probability).
+                </div>
+                <div class="glossary-item">
+                    <strong>Vig (House Cut) &amp; Parlays</strong>
+                    Sportsbooks bake ~4.5% margin into each single pick. When you combine 10 or 25 picks into a parlay, every single leg must hit AND that house cut multiplies exponentially against you.
+                </div>
+            </div>
+        </details>
+
+        <div class="top-grid">
+            <section id="singleOddsRoot" class="panel" aria-labelledby="singleOddsHead" aria-live="polite"></section>
+            <section id="liveLinesRoot" class="panel" aria-labelledby="liveLinesHead" aria-live="polite"></section>
+        </div>
+
+        <section id="parlayLabRoot" class="panel parlay-panel" aria-labelledby="parlayHead" aria-live="polite"></section>
+        <section id="lotteryScaleRoot" class="panel" aria-labelledby="lotteryHead" aria-live="polite"></section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab &bull; Educational Probability Tool (Not Financial or Betting Advice)</p>
+        </div>
+    </footer>
+</body>
+</html>

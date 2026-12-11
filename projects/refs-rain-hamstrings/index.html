@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>&ldquo;Refs, Rain &amp; Hamstrings&rdquo; Perception vs. Reality Visualizer | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/refs-rain-hamstrings/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script type="module" src="/projects/refs-rain-hamstrings/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>&ldquo;Refs, Rain &amp; Hamstrings&rdquo; Visualizer</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/refs-rain-hamstrings/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">Chart.js &bull; Perception vs. Reality &bull; WCAG Table Parity</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 08 &bull; Sports Analytics, Culture &amp; Fan UX</p>
+            <h1>&ldquo;Refs, Rain &amp; Hamstrings&rdquo; &mdash; Perception vs. Reality Visualizer</h1>
+            <p class="tool-subtitle">
+                Every fan swears the referees, a bad hamstring, or pouring rain ruined their whole season. Guess how often those three factors actually flip games across the NFL, NBA, MLB, and NHL&mdash;then compare your gut against what league data actually shows.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Sports conversations run on loud emotions and memorable highlights, making fans wildly overestimate how often referee calls or cold rain decide games while underestimating subtle forces like high wind or superstar injuries.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Pick a league, drag three quick sliders to log your gut guess, then click Reveal Reality to compare Your Guess vs. Fan Perception vs. League Data across Chart.js visuals and accessible data tables.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Demonstrates interactive data journalism: using a &ldquo;guess first, reveal second&rdquo; UX pattern that makes complex statistical evidence genuinely stick with everyday readers.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        One of the sharpest tricks in digital storytelling (used by outlets like <em>The New York Times</em>) is letting readers draw their own guess before showing the real data. When you see how far your intuition sits from reality, you actually remember the insight.
+                    </p>
+                    <p>
+                        This visualizer puts three classic sports excuses&mdash;<strong>Officiating</strong>, <strong>Key Injuries</strong>, and <strong>Severe Weather</strong>&mdash;on trial across four leagues, complete with Chart.js charts and full WCAG table parity.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Lock in your gut guess:</strong> Start in the <strong>NFL</strong> and drag the three sliders to estimate what percentage of games are meaningfully swung by <strong>Referee Calls</strong>, <strong>Key Injuries</strong>, and <strong>Severe Weather</strong>.
+                        </li>
+                        <li>
+                            <strong>Reveal Perception vs. Reality:</strong> Click <strong>Reveal Data Reality</strong> to render the grouped Chart.js comparison showing <em>Your Guess</em>, <em>Average Fan Belief</em>, and <em>Empirical League Reality</em>.
+                        </li>
+                        <li>
+                            <strong>Compare across sports:</strong> Switch to <strong>NBA</strong>, <strong>MLB</strong>, or <strong>NHL</strong> to see why wind wrecks baseball/football passing far more than snow, why NBA officiating is ~90% accurate overall yet magnified in the final 2 minutes, and why indoor sports sit at 0% weather impact.
+                        </li>
+                        <li>
+                            <strong>Share the receipts:</strong> Click <strong>Copy Perception vs. Reality Summary</strong> to copy the league breakdown for your next sports debate.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (NBA L2M Report, Run Expectancy, Leverage Index)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>NBA Last Two Minute (L2M) Report</strong>
+                    Official public audit published by the NBA grading every officiating call in the final two minutes of close games (within 3 points).
+                </div>
+                <div class="glossary-item">
+                    <strong>MLB Umpire Run Impact</strong>
+                    Measuring how missed ball/strike calls change expected runs scored (tracked publicly by Umpire Scorecards across 2,430 regular-season games).
+                </div>
+                <div class="glossary-item">
+                    <strong>High-Leverage Bias</strong>
+                    Humans forget 40 correct calls in the 2nd quarter and remember 1 missed whistle with 18 seconds left&mdash;making officiating feel far more lopsided than overall accuracy rates show.
+                </div>
+            </div>
+        </details>
+
+        <section id="guessPanelRoot" class="panel guess-panel" aria-labelledby="guessHead"></section>
+        <section id="realityPanelRoot" class="panel" aria-labelledby="realityHead" aria-live="polite"></section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>

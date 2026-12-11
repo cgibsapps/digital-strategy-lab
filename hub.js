@@ -3,9 +3,9 @@
 
     const FOCUS_CONFIG = {
         all: {
-            label: 'All 40 Tools',
-            order: ['editorial', 'b2b-strategy', 'client-ops', 'advancement', 'wp-engineering', 'civic-rd', 'after-hours'],
-            summary: 'Showing all 7 tracks (40 live prototypes).'
+            label: 'All 46 Tools',
+            order: ['editorial', 'b2b-strategy', 'client-ops', 'advancement', 'wp-engineering', 'civic-rd', 'after-hours', 'sports-lab'],
+            summary: 'Showing all 8 tracks (46 live prototypes).'
         },
         agency: {
             label: 'B2B & Agency Strategy',
@@ -24,13 +24,18 @@
         },
         engineering: {
             label: 'Web Engineering & Open-Data R&D',
-            order: ['wp-engineering', 'after-hours', 'civic-rd'],
-            summary: 'Filtered for Web Engineering & R&D roles: 3 tracks (15 prototypes) covering WordPress ops, DNS safety, Cloudflare Edge APIs, and interactive prototypes.'
+            order: ['wp-engineering', 'sports-lab', 'after-hours', 'civic-rd'],
+            summary: 'Filtered for Web Engineering & R&D roles: 4 tracks (21 prototypes) covering WordPress ops, Cloudflare Edge APIs, Chart.js visualizers, and open-data apps.'
         },
         fun: {
             label: 'After Hours & Side Quests',
-            order: ['after-hours'],
-            summary: 'Showing Track 07 — After Hours & Side Quests (6 playful tools built off the clock).'
+            order: ['after-hours', 'sports-lab'],
+            summary: 'Showing After Hours & Sports Labs (12 playful, personality-driven tools built off the clock).'
+        },
+        sports: {
+            label: 'Sports Analytics & Fan Culture',
+            order: ['sports-lab'],
+            summary: 'Showing Track 08 — Sports Analytics, Culture & Fan UX (6 live sports prototypes).'
         }
     };
 

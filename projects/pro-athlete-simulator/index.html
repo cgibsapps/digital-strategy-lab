@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Pro Athlete Odds &amp; Sacrifice Simulator | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/pro-athlete-simulator/styles.css">
+    <script type="module" src="/projects/pro-athlete-simulator/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>The Pro Athlete Odds &amp; Sacrifice Simulator</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/pro-athlete-simulator/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">7 Sports &bull; Socioeconomic &amp; Sacrifice Model</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 08 &bull; Sports Analytics, Culture &amp; Fan UX</p>
+            <h1>The Pro Athlete Odds &amp; Sacrifice Simulator</h1>
+            <p class="tool-subtitle">
+                Explore what it actually takes to go pro across 7 sports: see how starting factors like family income, geography, support, and genetics shape the hidden playing field, then weigh 6 real-world sacrifice decisions that help or hurt your chances.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Highlighting pro stars on TV makes turning pro look like pure hustle&mdash;hiding the brutal ~0.03% high-school-to-pro funnel, $15K/year youth sports barriers in hockey or tennis, and the hidden cost of early injury and burnout.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Pick one of 7 sports, adjust 5 starting-context factors (income, geography, family support, genetics, year-round access), and toggle 6 major sacrifice decisions to track Pro Probability, Injury/Burnout Risk, Financial Strain, and Life-After-Sports Readiness.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Turns complex socioeconomic and NCAA-to-pro data into an empathetic, interactive systems model that shows both the grit and the structural realities behind elite athletics.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        Ask ten people how someone reaches the NBA, NFL, or NHL and most will talk only about talent and work ethic. Both matter enormously&mdash;yet the path looks dramatically different depending on whether your family can afford $12,000 a year for travel hockey ice time, whether you live near top scouts, and whether a risky sacrifice boosts your exposure or tears an ACL at 16.
+                    </p>
+                    <p>
+                        This simulator anchors every sport in real NCAA-to-pro funnel rates while letting you test how starting circumstances and personal sacrifices push and pull against each other.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Compare cost barriers across sports:</strong> Start on <strong>Basketball</strong>, then click <strong>Ice Hockey</strong>, <strong>Tennis</strong>, or <strong>Golf</strong> to see how drastically annual youth costs and income sensitivity jump.
+                        </li>
+                        <li>
+                            <strong>Shift the starting playing field:</strong> Change <em>Family Household Income</em>, <em>Where You Grow Up</em>, <em>Family &amp; Community Support</em>, and <em>Physical / Genetic Profile</em> to watch the baseline probability and financial strain respond immediately.
+                        </li>
+                        <li>
+                            <strong>Make 6 real sacrifice calls:</strong> Toggle decisions like <em>Single-Sport Specialization at Age 11</em> (hurts durability!) or <em>Play Through a Nagging Injury</em> vs. <em>D2 Full Scholarship + Playing Time</em> to see which sacrifices genuinely help and which quietly backfire.
+                        </li>
+                        <li>
+                            <strong>Export your journey:</strong> Click <strong>Copy Athlete Journey Report</strong> to copy the full starting profile, sacrifices made, and realistic outcome tier.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (HS-to-Pro Funnel, Pay-to-Play Youth Sports, Overuse Burnout)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>HS-to-Pro Funnel (~0.03% to 0.5%)</strong>
+                    According to NCAA research, only ~6%&ndash;8% of high school athletes play any college sport, and only ~1%&ndash;2% of NCAA athletes reach major pro leagues (baseball and hockey have wider minor-league ladders than basketball).
+                </div>
+                <div class="glossary-item">
+                    <strong>Pay-to-Play Barrier</strong>
+                    Elite youth travel teams, private coaches, showcase camps, and ice/court rentals can cost $5,000&ndash;$20,000+ per year&mdash;heavily filtering who gets scouted early.
+                </div>
+                <div class="glossary-item">
+                    <strong>Early Specialization Trap</strong>
+                    Sports medicine studies show specializing in one sport year-round before age 14 increases overuse/ACL injury rates and burnout compared to playing multiple sports.
+                </div>
+            </div>
+        </details>
+
+        <section id="athleteContextRoot" class="panel context-panel" aria-labelledby="ctxHead"></section>
+        <div class="sim-layout">
+            <section id="sacrificesRoot" class="panel" aria-labelledby="sacHead"></section>
+            <section id="outcomeRoot" class="panel" aria-labelledby="outHead" aria-live="polite"></section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>

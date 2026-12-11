@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playoff Path &amp; Tank-a-Thon Calculator | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/playoff-tank-calculator/styles.css">
+    <script type="module" src="/projects/playoff-tank-calculator/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>Playoff Path &amp; Tank-a-Thon Calculator</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/playoff-tank-calculator/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">7 Pro Leagues (incl. NWSL) &bull; Live ESPN API</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 08 &bull; Sports Analytics, Culture &amp; Fan UX</p>
+            <h1>Playoff Path &amp; Tank-a-Thon Calculator</h1>
+            <p class="tool-subtitle">
+                Pick any team across the NFL, NBA, NHL, MLB, WNBA, MLS, or NWSL to see in plain English what they must do in their remaining games to make the playoffs&mdash;or how hard they need to tank for the #1 draft pick (with live offseason detection).
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Sports standings tables throw raw win-loss numbers at fans without telling them the two things they actually want to know: how many games their team has to win to make the playoffs, or whether it is time to root for the #1 draft pick.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Choose one of 7 North American pro leagues and pick any team to check live season status, see exact Playoff vs. #1 Pick scenarios, toggle remaining games Win or Loss, and copy a plain-English stretch-run summary.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Shows live serverless API integration (/api/sports), real calendar-aware state handling for offseason leagues, and clear rule-based scenario modeling across seven distinct league formats.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        Late in a sports season, every fan splits into one of two camps: doing frantic playoff math on napkins or checking Tankathon to see how many losses lock up the #1 overall draft pick.
+                    </p>
+                    <p>
+                        This calculator pulls live ESPN standings through our free <code>/api/sports</code> edge function, automatically recognizes which leagues are currently in-season versus in their offseason (including MLS, WNBA, MLB, and NWSL), and translates complicated tiebreakers and cut-lines into a 10-second game plan.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Check a live in-season team:</strong> Start in the <strong>NFL</strong> and pick a bubble team or contender from the team selector to see their exact <strong>Playoff Path</strong> and <strong>#1 Draft Pick / Tank Path</strong> side by side.
+                        </li>
+                        <li>
+                            <strong>Simulate their remaining games:</strong> Toggle upcoming games between <strong>Win (W)</strong> and <strong>Loss (L)</strong> (or click <strong>Win Out</strong> / <strong>Full Tank</strong>) to watch their projected record, playoff cut-line, and draft position flip live.
+                        </li>
+                        <li>
+                            <strong>Test an offseason league:</strong> Click <strong>NWSL</strong>, <strong>WNBA</strong>, <strong>MLB</strong>, or <strong>MLS</strong> to see the live <strong>Offseason Notice</strong> (including NWSL&rsquo;s real post-2024 no-draft CBA note), then click <strong>Simulate Mid-Season Stretch</strong> to test the math anyway.
+                        </li>
+                        <li>
+                            <strong>Share the math:</strong> Click <strong>Copy Stretch-Run Report</strong> to paste your team&rsquo;s exact rooting guide into a group chat.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (Cut-Line, Magic Number, Tanking / Lottery, NWSL CBA)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>Playoff Cut-Line</strong>
+                    The record or points total held by the final team currently holding a playoff spot in your conference or table.
+                </div>
+                <div class="glossary-item">
+                    <strong>Tanking &amp; Draft Lottery</strong>
+                    In the NFL and MLS, the worst record gets the #1 overall pick directly. In the NBA, NHL, MLB, and WNBA, finishing near the bottom earns the highest weighted ping-pong ball lottery odds instead of a guarantee.
+                </div>
+                <div class="glossary-item">
+                    <strong>NWSL Free-Agency Era (No College Draft)</strong>
+                    Under its historic 2024 CBA, the NWSL abolished the college draft&mdash;so bottom teams rebuild through free agency, transfer windows, and waiver priority rather than tanking for a #1 pick.
+                </div>
+            </div>
+        </details>
+
+        <section id="leagueBarRoot" class="panel controls-panel" aria-labelledby="leagueCtrlHead"></section>
+        <section id="teamDashboardRoot" class="panel" aria-labelledby="teamDashHead" aria-live="polite"></section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>

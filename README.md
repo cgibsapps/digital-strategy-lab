@@ -7,16 +7,17 @@ Every prototype runs live on zero-cost static hosting or Cloudflare Pages Edge F
 ---
 
 ## Tailored Shareable Views (`?focus=` Deep-Links)
-* **Full 40-Tool Catalog:** [https://cgibsonlab.com/](https://cgibsonlab.com/)
+* **Full 46-Tool Catalog:** [https://cgibsonlab.com/](https://cgibsonlab.com/)
 * **B2B & Agency Strategy View:** [https://cgibsonlab.com/?focus=agency](https://cgibsonlab.com/?focus=agency)
 * **Editorial, SEO & Governance View:** [https://cgibsonlab.com/?focus=editorial](https://cgibsonlab.com/?focus=editorial)
 * **Higher Ed, Fundraising & Civic View:** [https://cgibsonlab.com/?focus=mission](https://cgibsonlab.com/?focus=mission)
 * **Web Engineering & Open-Data R&D View:** [https://cgibsonlab.com/?focus=engineering](https://cgibsonlab.com/?focus=engineering)
 * **After Hours & Side Quests View:** [https://cgibsonlab.com/?focus=fun](https://cgibsonlab.com/?focus=fun)
+* **Sports Analytics & Fan Culture View:** [https://cgibsonlab.com/?focus=sports](https://cgibsonlab.com/?focus=sports)
 
 ---
 
-## Complete 7-Track Catalog (40 Live Prototypes)
+## Complete 8-Track Catalog (46 Live Prototypes)
 
 ### Track 01: Editorial Strategy, Search & Content Governance (6 Tools)
 Everyday editorial systems that help writers and strategists publish clearer copy, show up in Google and AI search results, keep old articles fresh, and protect team bandwidth.
@@ -99,6 +100,18 @@ Playful experiments built off the clock—blending indie music discovery, creati
 | **“Skip the National Mall” — DC Weekend Roulette** | [Live](https://cgibsonlab.com/projects/dc-weekend-roulette/) · [Source](/projects/dc-weekend-roulette/) | Pick a mood and DC quadrant to spin a curated 3-stop neighborhood loop with honest local notes, hit Reroll for a fresh combo, and copy a ready-to-text plan for friends. |
 | **The Indie Liner-Notes Listening Room** | [Live](https://cgibsonlab.com/projects/indie-listening-room/) · [Source](/projects/indie-listening-room/) | Pick what you are doing right now and your energy level (or hit Give Me Something Weird) to read handwritten-style liner notes, play a live 30-second audio preview, and jump straight to Bandcamp. |
 | **“Touch Grass” — 20-Minute Offline Side-Quest Generator** | [Live](https://cgibsonlab.com/projects/touch-grass/) · [Source](/projects/touch-grass/) | Pick your free window (10, 20, or 45 minutes), weather outside, and energy level to get one concrete screen-free micro-adventure, a piece of nature or city trivia, and an optional break timer. |
+
+### Track 08: Sports Analytics, Culture & Fan UX (6 Tools)
+Live-data sports calculators, probability literacy tools, perception-vs.-reality charts, athlete path simulations, global sports history for non-fans, and playful NFL fandom math.
+
+| Tool | Links | What It Does |
+| :--- | :--- | :--- |
+| **Playoff Path & Tank-a-Thon Calculator** | [Live](https://cgibsonlab.com/projects/playoff-tank-calculator/) · [Source](/projects/playoff-tank-calculator/) | Pick any team across NFL, NBA, NHL, MLB, WNBA, MLS, or NWSL to check live season status (with offseason notices), toggle upcoming games Win/Loss, and copy a stretch-run rooting guide. |
+| **Sports Odds-to-Reality & Lottery Comparator** | [Live](https://cgibsonlab.com/projects/odds-reality-lab/) · [Source](/projects/odds-reality-lab/) | Convert American odds from -1000 to +1000 into true win percentages, pull live FanDuel lines via `ODDS_API_KEY` into a 25-leg parlay lab, and compare against Powerball and Mega Millions. |
+| **“Refs, Rain & Hamstrings” Game-Impact Visualizer** | [Live](https://cgibsonlab.com/projects/refs-rain-hamstrings/) · [Source](/projects/refs-rain-hamstrings/) | Guess how often refs, injuries, and weather flip games across NFL, NBA, MLB, and NHL, then reveal Chart.js visuals and WCAG tables comparing perception against league data. |
+| **The Pro Athlete Odds & Sacrifice Simulator** | [Live](https://cgibsonlab.com/projects/pro-athlete-simulator/) · [Source](/projects/pro-athlete-simulator/) | Pick from 7 sports, adjust family income, geography, support, and genetics, then weigh 6 sacrifice decisions tracking Pro Odds, Injury Risk, Financial Strain, and Life-After-Sports Readiness. |
+| **Global Sports History & Non-Sports Matcher** | [Live](https://cgibsonlab.com/projects/global-sports-matcher/) · [Source](/projects/global-sports-matcher/) | Match non-sports interests to 3 global sports, or explore the origins, societal benefits, and honest critiques of all Top 20 most-watched sports in the world. |
+| **“Anyone But the Cowboys” NFL Team Matcher** | [Live](https://cgibsonlab.com/projects/anyone-but-cowboys/) · [Source](/projects/anyone-but-cowboys/) | Read 5 factual reasons to skip Dallas, then enter your ZIP code and 9 quirky preferences to score all 31 other NFL franchises and copy an Official Fandom Transfer Certificate. |
 
 ---
 

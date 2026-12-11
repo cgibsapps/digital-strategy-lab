@@ -1,0 +1,76 @@
+import {
+    escapeHtml,
+    formatAmerican,
+    americanToImpliedProb,
+    formatProbabilityPct,
+    formatOneIn
+} from '../utils/oddsMath.js';
+
+export function renderParlayLab(container, { state, parlay }) {
+    if (!container) return;
+
+    const probTone = parlay.trueFairProb < 0.05 ? 'danger' : parlay.trueFairProb < 0.2 ? 'warn' : 'highlight';
+    const payoutStr = parlay.payout >= 1e6
+        ? `$${(parlay.payout / 1e6).toFixed(2)}M`
+        : `$${parlay.payout.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+    const legsHtml = state.legs.map((leg, idx) => `
+        <div class="leg-chip ${leg.odds > 0 ? 'is-dog' : ''}">
+            <div>
+                <div style="font-weight:700;color:var(--text-primary);">${idx + 1}. ${escapeHtml(leg.label)}</div>
+                <div style="font-size:0.73rem;color:var(--text-muted);">
+                    ${formatAmerican(leg.odds)} &bull; ${formatProbabilityPct(americanToImpliedProb(leg.odds))} chance
+                </div>
+            </div>
+            <button type="button" class="leg-remove" data-remove-leg="${idx}" aria-label="Remove leg ${idx + 1}">&times;</button>
+        </div>
+    `).join('');
+
+    container.innerHTML = `
+        <div class="panel-title-row">
+            <div>
+                <h2 id="parlayHead" class="panel-title">3. Parlay Trap Lab (${state.legs.length} / 25 Legs)</h2>
+                <p style="font-size:0.79rem;color:var(--text-muted);margin:0.15rem 0 0;">Watch how stacking favorites (-400) vs. underdogs (+350) explodes perceived payouts while crushing real win odds.</p>
+            </div>
+            <button type="button" class="btn-primary" id="copyOddsReportBtn">Copy Odds &amp; Parlay Reality Report</button>
+        </div>
+
+        <div class="add-leg-bar">
+            <span style="font-size:0.76rem;font-weight:800;text-transform:uppercase;color:var(--text-muted);">Quick Combos:</span>
+            <button type="button" class="chip-btn" data-parlay-preset="fav5">5-Leg Favorites (-250)</button>
+            <button type="button" class="chip-btn" data-parlay-preset="mixed10">10-Leg Mixed</button>
+            <button type="button" class="chip-btn" data-parlay-preset="lotto25">25-Leg Lottery Ticket</button>
+            <button type="button" class="btn-secondary" data-add-quick="-400" ${state.legs.length >= 25 ? 'disabled' : ''}>+ Heavy Fav (-400)</button>
+            <button type="button" class="btn-secondary" data-add-quick="-110" ${state.legs.length >= 25 ? 'disabled' : ''}>+ Coin Flip (-110)</button>
+            <button type="button" class="btn-secondary" data-add-quick="350" ${state.legs.length >= 25 ? 'disabled' : ''}>+ Underdog (+350)</button>
+            <button type="button" class="btn-ghost" data-parlay-preset="clear">Clear All</button>
+        </div>
+
+        <div class="parlay-summary-grid">
+            <div class="p-stat highlight">
+                <div class="p-lbl">Flashy Payout ($${state.stake})</div>
+                <div class="p-val">${state.legs.length ? payoutStr : '$0.00'}</div>
+                <div class="p-sub">${state.legs.length ? `Odds: ${formatAmerican(parlay.combinedAmerican)} (${parlay.combinedDecimal.toFixed(1)}x)` : 'Add 2–25 legs'}</div>
+            </div>
+            <div class="p-stat ${probTone}">
+                <div class="p-lbl">True Est. Win Chance</div>
+                <div class="p-val">${state.legs.length ? formatProbabilityPct(parlay.trueFairProb) : '--'}</div>
+                <div class="p-sub">${state.legs.length ? formatOneIn(parlay.trueFairProb) : 'All legs must hit'}</div>
+            </div>
+            <div class="p-stat ${parlay.vigLossPct > 25 ? 'danger' : 'warn'}">
+                <div class="p-lbl">Compounded House Edge</div>
+                <div class="p-val">${state.legs.length ? `${parlay.vigLossPct.toFixed(1)}%` : '--'}</div>
+                <div class="p-sub">Hidden vig lost to sportsbook</div>
+            </div>
+            <div class="p-stat">
+                <div class="p-lbl">Closest Lottery Match</div>
+                <div class="p-val" style="font-size:0.96rem;line-height:1.25;">${state.legs.length ? escapeHtml(parlay.closestBenchmark.name) : '--'}</div>
+                <div class="p-sub">${state.legs.length ? formatOneIn(parlay.closestBenchmark.prob) : 'Compare below'}</div>
+            </div>
+        </div>
+
+        <div class="legs-grid">
+            ${legsHtml || '<p style="font-size:0.84rem;color:var(--text-muted);margin:0;">Click any game above or use a Quick Combo button to build a parlay up to 25 legs.</p>'}
+        </div>
+    `;
+}
