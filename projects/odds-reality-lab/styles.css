@@ -1229,3 +1229,119 @@ body.embed-mode .tool-container {
     font-weight: 700;
     color: var(--text-primary);
 }
+
+/* ==========================================================================
+   V4 Clean Disclaimers: Top Notice Banner, Per-Section Notes & Help Panel
+   ========================================================================== */
+.edu-notice-banner {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #334155;
+    border-radius: 10px;
+    padding: 0.95rem 1.15rem;
+    margin-bottom: 1.35rem;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: var(--text-primary);
+}
+
+.edu-notice-head {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.4rem;
+    font-size: 0.86rem;
+}
+
+.edu-notice-banner p {
+    margin: 0 0 0.4rem;
+    color: var(--text-muted);
+}
+
+.edu-notice-banner p.edu-help-line {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 0.81rem;
+}
+
+.edu-notice-banner a {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.section-disclaimer {
+    margin-top: 1rem;
+    padding-top: 0.7rem;
+    border-top: 1px dashed var(--border);
+    font-size: 0.74rem;
+    line-height: 1.48;
+    color: var(--text-muted);
+}
+
+.section-disclaimer strong {
+    color: var(--text-primary);
+}
+
+.section-disclaimer a {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.section-disclaimer a:hover {
+    text-decoration: underline;
+}
+
+.help-resources-panel {
+    margin-top: 1.35rem;
+    border-top: 4px solid #0f172a;
+}
+
+.help-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.help-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 0.95rem 1.05rem;
+}
+
+.help-card-support {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+.help-card h3 {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 0 0 0.5rem;
+}
+
+.help-card ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--text-primary);
+}
+
+.help-card a {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+@media (max-width: 860px) {
+    .help-grid {
+        grid-template-columns: 1fr;
+    }
+}

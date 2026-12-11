@@ -467,7 +467,10 @@ export function buildRealityReport({ singleOdds, stake, legs, parlay }) {
             ]
             : ['  - No parlay legs added yet.']),
         '',
-        '(Educational probability tool — cgibsonlab.com/projects/odds-reality-lab/)'
+        'DISCLAIMER: Hypothetical educational probability tool only — NOT betting, financial, or gambling advice.',
+        'Sportsbook payouts are structured with a house edge and wins are less likely than they appear.',
+        'Gambling problem? Free, confidential 24/7 help: Call/text 1-800-GAMBLER (1-800-426-2537) or chat at 1800gamblerchat.org.',
+        '(cgibsonlab.com/projects/odds-reality-lab/)'
     ].join('\n');
 }
 

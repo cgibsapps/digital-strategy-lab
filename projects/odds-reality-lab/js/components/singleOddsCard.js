@@ -97,6 +97,10 @@ export function renderSingleOddsCard(container, state) {
             <label for="stakeInput" style="font-size:0.8rem;font-weight:700;">Sample Stake ($):</label>
             <input id="stakeInput" type="number" min="1" max="10000" value="${state.stake}" class="field-input" style="width:95px;">
         </div>
+
+        <p class="section-disclaimer">
+            <strong>Educational Math Only (Not Betting Advice):</strong> Implied probabilities and break-even rates are hypothetical illustrations showing why winning is harder than payout numbers suggest. Gambling problem? Call or text <a href="tel:18004262537">1-800-GAMBLER</a> or see <a href="#gamblingHelpSection">free 24/7 support</a>.
+        </p>
     `;
 
     updateSingleOddsCard(container, state, { syncInput: true, syncSlider: true });

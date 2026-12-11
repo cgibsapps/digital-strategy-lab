@@ -30,5 +30,9 @@ export function renderLotteryScale(container, { activeProb, activeLabel, closest
         <div class="lottery-grid">
             ${cardsHtml}
         </div>
+
+        <p class="section-disclaimer">
+            <strong>Probability Perspective Only (Not Financial or Gambling Advice):</strong> U.S. lottery odds are shown strictly to put longshot sports payouts in plain-English perspective&mdash;neither lotteries nor sports bets are reliable ways to make money. Confidential 24/7 gambling support: call or text <a href="tel:18004262537">1-800-GAMBLER</a> or visit <a href="#gamblingHelpSection">help resources below</a>.
+        </p>
     `;
 }

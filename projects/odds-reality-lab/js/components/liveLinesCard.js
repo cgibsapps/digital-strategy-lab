@@ -101,5 +101,9 @@ export function renderLiveLinesCard(container, { slateLeague, games, sourceLabel
 
         ${noVigHtml}
         ${bodyHtml}
+
+        <p class="section-disclaimer">
+            <strong>Hypothetical Reference Only &mdash; No Sportsbook Affiliation:</strong> Matchup lines are shown strictly to illustrate how sportsbooks build a house cut (&ldquo;vig&rdquo;) into real odds, not as picks or endorsements. Need help with gambling? Call or text <a href="tel:18004262537">1-800-GAMBLER</a>.
+        </p>
     `;
 }

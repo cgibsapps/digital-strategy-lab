@@ -16,6 +16,12 @@ function destroyDecayChart() {
     }
 }
 
+const SECTION_DISCLAIMER_HTML = `
+    <p class="section-disclaimer">
+        <strong>Hypothetical Educational Simulation Only:</strong> Straight-bet tables, 100-ticket Monte Carlo runs, and decay charts use modeled house cuts and independent-event math to show why big payouts are a mirage and wins are less likely than they appear&mdash;never betting or financial advice. Gambling problem? Call or text <a href="tel:18004262537">1-800-GAMBLER</a>.
+    </p>
+`;
+
 export function renderParlayInsights(container, { state, parlay, activeTab, simResult }) {
     if (!container) return;
 
@@ -46,6 +52,7 @@ export function renderParlayInsights(container, { state, parlay, activeTab, simR
             <p style="font-size:0.85rem;color:var(--text-muted);margin:0;">
                 Add at least <strong>2 legs</strong> in the Parlay Trap Lab above to compare straight bets, simulate 100 tickets, and view the leg-by-leg decay chart.
             </p>
+            ${SECTION_DISCLAIMER_HTML}
         `;
         return;
     }
@@ -88,6 +95,7 @@ export function renderParlayInsights(container, { state, parlay, activeTab, simR
                     <tbody>${rowsHtml}</tbody>
                 </table>
             </div>
+            ${SECTION_DISCLAIMER_HTML}
         `;
         return;
     }
@@ -138,6 +146,7 @@ export function renderParlayInsights(container, { state, parlay, activeTab, simR
             <div style="font-size:0.74rem;color:var(--text-muted);margin-top:0.45rem;">
                 Each square = 1 ticket (<strong style="color:var(--success);">Green = Cashed</strong>, Gray = Lost). Click <strong>Simulate 100 Tickets Again</strong> to test variance.
             </div>
+            ${SECTION_DISCLAIMER_HTML}
         `;
         return;
     }
@@ -179,6 +188,7 @@ export function renderParlayInsights(container, { state, parlay, activeTab, simR
                 </table>
             </div>
         </details>
+        ${SECTION_DISCLAIMER_HTML}
     `;
 
     drawDecayChart(series);

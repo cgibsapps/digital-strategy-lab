@@ -71,7 +71,7 @@ export function renderParlayLab(container, { state, parlay, slateGames = [], cus
                 saferHtml = `
                     <div class="safer-slate-box">
                         <div class="safer-slate-head">
-                            <span class="safer-slate-title">Higher-Probability ${saferAlt.usableCount}-Leg Alternative (Current ${leagueUpper} Slate)</span>
+                            <span class="safer-slate-title">Hypothetical Math Comparison: Higher-Probability ${saferAlt.usableCount}-Leg Slate Combo (${leagueUpper})</span>
                             <button type="button" class="btn-secondary" data-action="apply-safer-slate" style="padding:0.35rem 0.75rem;font-size:0.78rem;">Try This Safer Slate Parlay</button>
                         </div>
                         <div class="safer-slate-compare">
@@ -192,5 +192,9 @@ export function renderParlayLab(container, { state, parlay, slateGames = [], cus
         <div class="legs-grid">
             ${legsHtml || '<p style="font-size:0.84rem;color:var(--text-muted);margin:0;">Type custom odds above, click any live game, or use a Quick Combo button to build a parlay up to 25 legs.</p>'}
         </div>
+
+        <p class="section-disclaimer">
+            <strong>Not Gambling Advice (Parlay Mirage Warning):</strong> Multi-leg parlays and any &ldquo;Safer Slate&rdquo; math comparisons above are strictly hypothetical education&mdash;not pick recommendations. Flashy parlay payouts hide rapidly shrinking win odds and a compounding house edge. Free, confidential 24/7 support: <a href="tel:18004262537">1-800-GAMBLER</a> (<a href="#gamblingHelpSection">help resources</a>).
+        </p>
     `;
 }
