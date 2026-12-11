@@ -52,8 +52,8 @@ function parseTypedAmericanOdds(rawStr) {
         return { ok: false, error: 'Type a whole number like -115 or +240.' };
     }
     const num = Number(cleaned);
-    if (!Number.isFinite(num) || num < -1000 || num > 1000) {
-        return { ok: false, error: 'Enter odds between -1000 and +1000.' };
+    if (!Number.isFinite(num) || num < -2000 || num > 2000) {
+        return { ok: false, error: 'Enter odds between -2000 and +2000.' };
     }
     if (num > -100 && num < 100) {
         return { ok: false, error: 'American odds cannot be between -99 and +99 (use -100 or +100 for even).' };
@@ -258,7 +258,7 @@ dom.parlayRoot.addEventListener('click', (e) => {
     const addQuick = e.target.closest('[data-add-quick]');
     if (addQuick) {
         const val = Number(addQuick.dataset.addQuick);
-        const lbl = val <= -300 ? 'Heavy Favorite' : val < 0 ? 'Coin-Flip Line' : 'Underdog Shot';
+        const lbl = val <= -400 ? 'Heavy Favorite' : val < 0 ? 'Coin-Flip Line' : 'Longshot Underdog';
         addLeg(lbl, val);
         return;
     }

@@ -12,7 +12,7 @@ function clampOdds(val) {
     if (!Number.isFinite(val)) return -110;
     const rounded = Math.round(val);
     if (rounded > -100 && rounded < 100) return rounded >= 0 ? 100 : -110;
-    return Math.max(-1000, Math.min(1000, rounded));
+    return Math.max(-2000, Math.min(2000, rounded));
 }
 
 function parseDirectEspnOdds(raw) {

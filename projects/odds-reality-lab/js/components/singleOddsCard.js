@@ -2,25 +2,27 @@ import {
     formatAmerican,
     americanToImpliedProb,
     americanToDecimal,
+    getLegTrueProb,
+    getLegSpectrumMeta,
     formatProbabilityPct,
     formatOneIn
 } from '../utils/oddsMath.js';
 
-const PRESETS = [-1000, -400, -200, -110, 100, 250, 500, 1000];
+const PRESETS = [-2000, -1000, -400, -110, 100, 400, 1000, 2000];
 
-// Continuous slider mapping (-900..+900) eliminates the awkward -99..+99 dead zone:
-// slider < 0  -> odds = slider - 100  (-900..-5 -> -1000..-105)
-// slider >= 0 -> odds = slider + 100  (0..+900  -> +100..+1000)
+// Continuous slider mapping (-1900..+1900) eliminates the invalid -99..+99 dead zone:
+// slider < 0  -> odds = slider - 100  (-1900..-5 -> -2000..-105)
+// slider >= 0 -> odds = slider + 100  (0..+1900  -> +100..+2000)
 export function oddsToSliderVal(odds) {
-    if (odds <= -100) return Math.max(-900, Math.min(-5, odds + 100));
-    return Math.max(0, Math.min(900, odds - 100));
+    if (odds <= -100) return Math.max(-1900, Math.min(-5, odds + 100));
+    return Math.max(0, Math.min(1900, odds - 100));
 }
 
 export function sliderValToOdds(sliderVal) {
     const v = Math.round(Number(sliderVal));
     if (!Number.isFinite(v)) return -110;
-    if (v < 0) return Math.max(-1000, v - 100);
-    return Math.min(1000, v + 100);
+    if (v < 0) return Math.max(-2000, v - 100);
+    return Math.min(2000, v + 100);
 }
 
 export function renderSingleOddsCard(container, state) {
@@ -31,7 +33,7 @@ export function renderSingleOddsCard(container, state) {
 
     container.innerHTML = `
         <div class="panel-title-row">
-            <h2 id="singleOddsHead" class="panel-title">1. Single-Odds Decoder (-1000 to +1000)</h2>
+            <h2 id="singleOddsHead" class="panel-title">1. Single-Odds Decoder (-2000 to +2000)</h2>
             <span id="singleOddsBadge" class="badge ${odds < 0 ? 'badge-blue' : 'badge-amber'}">${odds < 0 ? 'Favorite' : 'Underdog'}</span>
         </div>
 
@@ -43,7 +45,7 @@ export function renderSingleOddsCard(container, state) {
                 inputmode="text"
                 class="field-input odds-type-input"
                 value="${formatAmerican(odds)}"
-                placeholder="-115 or +275"
+                placeholder="-115 or +1450"
                 aria-describedby="singleOddsHint"
             >
             <button type="submit" class="btn-secondary">Decode</button>
@@ -52,19 +54,19 @@ export function renderSingleOddsCard(container, state) {
             </button>
         </form>
         <div id="singleOddsHint" class="odds-hint">
-            Enter any American odds from <strong>-1000 to -100</strong> (favorites) or <strong>+100 to +1000</strong> (underdogs), or use the slider below.
+            Enter any American odds from <strong>-2000 to -100</strong> (favorites) or <strong>+100 to +2000</strong> (underdogs), or use the slider below.
         </div>
 
         <div class="slider-row">
             <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.35rem;">
-                <label for="singleOddsRange" style="font-size:0.82rem;font-weight:700;">American Odds Slider (-1000 to +1000)</label>
+                <label for="singleOddsRange" style="font-size:0.82rem;font-weight:700;">American Odds Slider (-2000 to +2000)</label>
                 <strong id="singleOddsDisplay" style="font-size:1.05rem;color:var(--accent);">${formatAmerican(odds)}</strong>
             </div>
-            <input type="range" id="singleOddsRange" min="-900" max="900" step="5" value="${sliderVal}">
+            <input type="range" id="singleOddsRange" min="-1900" max="1900" step="5" value="${sliderVal}">
             <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--text-muted);margin-top:0.2rem;">
-                <span>-1000 (Huge Favorite)</span>
+                <span>-2000 (Extreme Favorite)</span>
                 <span>-105 / +100 (Even)</span>
-                <span>+1000 (Big Longshot)</span>
+                <span>+2000 (Massive Longshot)</span>
             </div>
         </div>
 
@@ -83,7 +85,7 @@ export function renderSingleOddsCard(container, state) {
             <div>
                 <div class="oh-lbl">Est. True % (No Vig)</div>
                 <div id="ohFairPct" class="oh-val"></div>
-                <div class="oh-sub">House takes ~4.5% edge</div>
+                <div id="ohEdgeSub" class="oh-sub"></div>
             </div>
             <div>
                 <div id="ohStakeLbl" class="oh-lbl"></div>
@@ -106,14 +108,15 @@ export function updateSingleOddsCard(container, state, { syncInput = true, syncS
 
     const odds = state.singleOdds;
     const implied = americanToImpliedProb(odds);
-    const fairProb = Math.max(0.01, Math.min(0.98, implied / 1.045));
+    const fairProb = getLegTrueProb(odds);
+    const spectrum = getLegSpectrumMeta(odds);
     const payout = state.stake * americanToDecimal(odds);
     const profit = payout - state.stake;
 
     const badge = container.querySelector('#singleOddsBadge');
     if (badge) {
         badge.className = `badge ${odds < 0 ? 'badge-blue' : 'badge-amber'}`;
-        badge.textContent = odds < 0 ? 'Favorite' : 'Underdog';
+        badge.textContent = `${odds < 0 ? 'Favorite' : 'Underdog'} • ${spectrum.tier}`;
     }
 
     const display = container.querySelector('#singleOddsDisplay');
@@ -144,7 +147,7 @@ export function updateSingleOddsCard(container, state, { syncInput = true, syncS
             hint.textContent = errorMsg;
         } else {
             hint.className = 'odds-hint';
-            hint.innerHTML = 'Enter any American odds from <strong>-1000 to -100</strong> (favorites) or <strong>+100 to +1000</strong> (underdogs), or use the slider below.';
+            hint.innerHTML = 'Enter any American odds from <strong>-2000 to -100</strong> (favorites) or <strong>+100 to +2000</strong> (underdogs), or use the slider below.';
         }
     }
 
@@ -155,6 +158,7 @@ export function updateSingleOddsCard(container, state, { syncInput = true, syncS
     const elImpliedPct = container.querySelector('#ohImpliedPct');
     const elImpliedOneIn = container.querySelector('#ohImpliedOneIn');
     const elFairPct = container.querySelector('#ohFairPct');
+    const elEdgeSub = container.querySelector('#ohEdgeSub');
     const elStakeLbl = container.querySelector('#ohStakeLbl');
     const elPayoutVal = container.querySelector('#ohPayoutVal');
     const elProfitSub = container.querySelector('#ohProfitSub');
@@ -162,6 +166,7 @@ export function updateSingleOddsCard(container, state, { syncInput = true, syncS
     if (elImpliedPct) elImpliedPct.textContent = formatProbabilityPct(implied);
     if (elImpliedOneIn) elImpliedOneIn.textContent = formatOneIn(implied);
     if (elFairPct) elFairPct.textContent = formatProbabilityPct(fairProb);
+    if (elEdgeSub) elEdgeSub.textContent = `Est. ~${spectrum.standaloneEdgePct.toFixed(1)}% house edge`;
     if (elStakeLbl) elStakeLbl.textContent = `$${state.stake} Bet Returns`;
     if (elPayoutVal) elPayoutVal.textContent = `$${payout.toFixed(2)}`;
     if (elProfitSub) elProfitSub.textContent = `+$${profit.toFixed(2)} profit`;
