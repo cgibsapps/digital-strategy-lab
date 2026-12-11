@@ -1,4 +1,3 @@
-import { SAMPLE_SLATES } from './data/oddsData.js';
 import {
     normalizeAmericanOdds,
     americanToImpliedProb,
@@ -28,8 +27,10 @@ const state = {
     ]
 };
 
-let slateGames = SAMPLE_SLATES.nfl;
-let slateSourceLabel = 'Loading lines...';
+let slateGames = [];
+let slateSourceLabel = 'Checking FanDuel / ESPN feed...';
+let slateSourceMode = 'loading';
+let slateToken = 0;
 
 const dom = {
     singleRoot: document.getElementById('singleOddsRoot'),
@@ -45,6 +46,7 @@ function renderAll() {
         slateLeague: state.slateLeague,
         games: slateGames,
         sourceLabel: slateSourceLabel,
+        sourceMode: slateSourceMode,
         legCount: state.legs.length
     });
     renderParlayLab(dom.parlayRoot, { state, parlay });
@@ -61,15 +63,22 @@ function renderAll() {
     });
 }
 
-async function loadSlate(leagueId) {
+async function loadSlate(leagueId, { forceRefresh = false } = {}) {
     state.slateLeague = leagueId;
     slateSourceLabel = 'Checking FanDuel / ESPN feed...';
+    slateSourceMode = 'loading';
+    if (!forceRefresh) {
+        slateGames = [];
+    }
     renderAll();
 
-    const loaded = await fetchLeagueOdds(leagueId);
-    if (state.slateLeague !== leagueId) return;
+    const myToken = ++slateToken;
+    const loaded = await fetchLeagueOdds(leagueId, { forceRefresh });
+    if (myToken !== slateToken || state.slateLeague !== leagueId) return;
+
     slateGames = loaded.games;
     slateSourceLabel = loaded.sourceLabel;
+    slateSourceMode = loaded.sourceMode;
     renderAll();
 }
 
@@ -99,11 +108,16 @@ dom.singleRoot.addEventListener('click', (e) => {
         return;
     }
     if (e.target.closest('[data-action="add-single-to-parlay"]')) {
-        addLeg(`Custom Pick`, state.singleOdds);
+        addLeg('Custom Pick', state.singleOdds);
     }
 });
 
 dom.liveRoot.addEventListener('click', (e) => {
+    if (e.target.closest('[data-action="refresh-odds"]')) {
+        loadSlate(state.slateLeague, { forceRefresh: true });
+        return;
+    }
+
     const sBtn = e.target.closest('[data-slate]');
     if (sBtn) {
         loadSlate(sBtn.dataset.slate);

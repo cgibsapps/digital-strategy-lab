@@ -1,9 +1,23 @@
 import { LEAGUES } from '../data/leaguesData.js';
 import { escapeHtml, isLeagueInSeason, computeTeamScore, analyzeTeamPaths } from '../utils/playoffMath.js';
 
-export function renderTeamDashboard(container, { state, teams, sourceLabel }) {
+export function renderTeamDashboard(container, { state, teams, sourceLabel, sourceMode }) {
     if (!container) return;
     const cfg = LEAGUES[state.leagueId] || LEAGUES.nfl;
+
+    if (sourceMode === 'loading' || !teams.length) {
+        container.innerHTML = `
+            <div class="panel-title-row">
+                <h2 id="teamDashHead" class="panel-title">2. Live Playoff &amp; Draft Math</h2>
+                <span class="badge badge-blue">Fetching Live Standings...</span>
+            </div>
+            <div class="loading-state-box">
+                Loading real-time <strong>${escapeHtml(cfg.fullName)}</strong> standings from ESPN so your team&rsquo;s current record and cut-line are accurate...
+            </div>
+        `;
+        return;
+    }
+
     const team = teams.find(t => t.name === state.selectedTeamName) || teams[0];
     if (!team) return;
 
@@ -54,7 +68,10 @@ export function renderTeamDashboard(container, { state, teams, sourceLabel }) {
     container.innerHTML = `
         <div class="panel-title-row">
             <h2 id="teamDashHead" class="panel-title">2. Live Playoff &amp; Draft Math</h2>
-            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+                <span class="badge ${sourceMode === 'live' ? 'badge-green' : 'badge-amber'}">
+                    ${sourceMode === 'live' ? 'Live Standings' : 'Hardcoded Sample Records'}
+                </span>
                 ${!liveSeason ? '<button type="button" class="btn-ghost" data-action="toggle-offseason-sim">Return to Offseason Notice</button>' : ''}
                 <button type="button" class="btn-primary" id="copyStretchBtn">Copy Stretch-Run Report</button>
             </div>

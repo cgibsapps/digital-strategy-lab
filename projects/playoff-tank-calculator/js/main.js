@@ -18,9 +18,10 @@ const state = {
     simResults: []
 };
 
-let currentTeams = LEAGUES[initialLeague].sampleTeams.map(t => ({ ...t }));
+let currentTeams = [];
 let currentSourceLabel = 'Loading live ESPN standings...';
-let currentIsLive = null;
+let currentSourceMode = 'loading';
+let loadToken = 0;
 
 const dom = {
     leagueRoot: document.getElementById('leagueBarRoot'),
@@ -28,7 +29,7 @@ const dom = {
 };
 
 function renderAll() {
-    if (!currentTeams.some(t => t.name === state.selectedTeamName)) {
+    if (currentTeams.length && !currentTeams.some(t => t.name === state.selectedTeamName)) {
         const preferred = state.leagueId === 'nfl'
             ? currentTeams.find(t => t.abbr === 'WAS') || currentTeams[0]
             : currentTeams[0];
@@ -38,9 +39,14 @@ function renderAll() {
         state,
         teams: currentTeams,
         sourceLabel: currentSourceLabel,
-        isLive: currentIsLive
+        sourceMode: currentSourceMode
     });
-    renderTeamDashboard(dom.dashRoot, { state, teams: currentTeams, sourceLabel: currentSourceLabel });
+    renderTeamDashboard(dom.dashRoot, {
+        state,
+        teams: currentTeams,
+        sourceLabel: currentSourceLabel,
+        sourceMode: currentSourceMode
+    });
 }
 
 async function loadLeague(leagueId, { forceRefresh = false } = {}) {
@@ -48,17 +54,19 @@ async function loadLeague(leagueId, { forceRefresh = false } = {}) {
     if (!forceRefresh) {
         state.simulateOffseason = false;
         state.simResults = [];
-        currentTeams = LEAGUES[leagueId].sampleTeams.map(t => ({ ...t }));
+        currentTeams = [];
     }
     currentSourceLabel = 'Fetching live ESPN standings...';
-    currentIsLive = null;
+    currentSourceMode = 'loading';
     renderAll();
 
+    const myToken = ++loadToken;
     const loaded = await fetchLeagueStandings(leagueId, { forceRefresh });
-    if (state.leagueId !== leagueId) return;
+    if (myToken !== loadToken || state.leagueId !== leagueId) return;
+
     currentTeams = loaded.teams;
     currentSourceLabel = loaded.sourceLabel;
-    currentIsLive = loaded.isLive;
+    currentSourceMode = loaded.sourceMode;
     renderAll();
 }
 

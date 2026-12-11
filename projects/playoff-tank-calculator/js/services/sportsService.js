@@ -110,7 +110,8 @@ export async function fetchLeagueStandings(leagueId, { forceRefresh = false } = 
                 const payload = {
                     teams: data.teams,
                     sourceLabel: 'Live ESPN Standings (/api/sports)',
-                    isLive: true
+                    sourceMode: 'live',
+                    fetchedAt: data.fetchedAt || new Date().toISOString()
                 };
                 cache.set(leagueId, payload);
                 return payload;
@@ -136,8 +137,9 @@ export async function fetchLeagueStandings(leagueId, { forceRefresh = false } = 
                 if (parsed.length >= 8) {
                     const payload = {
                         teams: parsed,
-                        sourceLabel: 'Live ESPN Standings (Direct)',
-                        isLive: true
+                        sourceLabel: 'Live ESPN Standings (Direct Browser Feed)',
+                        sourceMode: 'live',
+                        fetchedAt: new Date().toISOString()
                     };
                     cache.set(leagueId, payload);
                     return payload;
@@ -148,11 +150,11 @@ export async function fetchLeagueStandings(leagueId, { forceRefresh = false } = 
         }
     }
 
-    // Tier 3: Clearly flagged offline reference standings
-    const fallback = {
+    // Tier 3: Clearly flagged hardcoded offline fallback
+    return {
         teams: cfg.sampleTeams.map(t => ({ ...t })),
-        sourceLabel: 'Offline Reference Standings (Live Feed Unavailable)',
-        isLive: false
+        sourceLabel: 'Hardcoded Reference Standings (Live API Unavailable)',
+        sourceMode: 'fallback',
+        fetchedAt: ''
     };
-    return fallback;
 }

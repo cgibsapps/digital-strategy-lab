@@ -42,20 +42,22 @@ function parseDirectEspnOdds(raw) {
     return games;
 }
 
-export async function fetchLeagueOdds(leagueId) {
-    if (cache.has(leagueId)) {
+export async function fetchLeagueOdds(leagueId, { forceRefresh = false } = {}) {
+    if (!forceRefresh && cache.has(leagueId)) {
         return cache.get(leagueId);
     }
 
     // Tier 1: Cloudflare Pages Function (/api/sports -> FanDuel via ODDS_API_KEY)
     try {
-        const res = await fetch(`/api/sports?action=odds&league=${encodeURIComponent(leagueId)}`);
+        const qs = forceRefresh ? '&refresh=1' : '';
+        const res = await fetch(`/api/sports?action=odds&league=${encodeURIComponent(leagueId)}${qs}`);
         if (res.ok) {
             const data = await res.json();
             if (Array.isArray(data.games) && data.games.length > 0) {
                 const payload = {
                     games: data.games,
-                    sourceLabel: data.bookmaker || 'Live Odds Feed'
+                    sourceLabel: data.bookmaker || 'Live Odds Feed',
+                    sourceMode: 'live'
                 };
                 cache.set(leagueId, payload);
                 return payload;
@@ -76,20 +78,21 @@ export async function fetchLeagueOdds(leagueId) {
                 if (games.length > 0) {
                     const payload = {
                         games,
-                        sourceLabel: 'Live ESPN Scoreboard Lines (Direct)'
+                        sourceLabel: 'Live ESPN Scoreboard Lines (Direct)',
+                        sourceMode: 'live'
                     };
                     cache.set(leagueId, payload);
                     return payload;
                 }
             }
         } catch {
-            // Fall through to sample slate
+            // Fall through to hardcoded sample slate
         }
     }
 
-    const fallback = {
+    return {
         games: SAMPLE_SLATES[leagueId] || SAMPLE_SLATES.nfl,
-        sourceLabel: 'FanDuel-Style Sample Slate (Redeploy After Setting ODDS_API_KEY)'
+        sourceLabel: 'Hardcoded FanDuel-Style Sample Slate (No Active Live Feed)',
+        sourceMode: 'fallback'
     };
-    return fallback;
 }
