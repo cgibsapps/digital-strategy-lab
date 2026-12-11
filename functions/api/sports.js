@@ -1,5 +1,3 @@
-const USER_AGENT = 'DigitalStrategyLabSports/1.0 (https://cgibsonlab.com)';
-
 const ESPN_LEAGUES = {
     nfl: { sport: 'football', league: 'nfl', totalGames: 17 },
     nba: { sport: 'basketball', league: 'nba', totalGames: 82 },
@@ -22,6 +20,7 @@ export async function onRequest(context) {
     const url = new URL(context.request.url);
     const action = (url.searchParams.get('action') || 'standings').toLowerCase();
     const league = (url.searchParams.get('league') || 'nfl').toLowerCase();
+    const bypassCache = url.searchParams.get('refresh') === '1';
 
     const baseHeaders = {
         'Content-Type': 'application/json',
@@ -36,43 +35,66 @@ export async function onRequest(context) {
                 return jsonResponse({ error: 'Unsupported league', teams: [] }, 400, baseHeaders);
             }
 
-            const espnUrl = `https://site.web.api.espn.com/apis/v2/sports/${meta.sport}/${meta.league}/standings`;
-            const res = await fetch(espnUrl, {
-                headers: { 'User-Agent': USER_AGENT, 'Accept': 'application/json' },
-                cf: { cacheTtl: 900, cacheEverything: true }
-            });
+            const candidateUrls = [
+                `https://site.api.espn.com/apis/v2/sports/${meta.sport}/${meta.league}/standings`,
+                `https://site.web.api.espn.com/apis/v2/sports/${meta.sport}/${meta.league}/standings?region=us&lang=en&contentorigin=espn`
+            ];
 
-            if (!res.ok) {
-                return jsonResponse({
-                    league,
-                    source: 'fallback',
-                    teams: [],
-                    _upstreamStatus: res.status
-                }, 200, { ...baseHeaders, 'Cache-Control': 'public, max-age=300' });
+            let teams = [];
+            let usedHost = '';
+            let lastStatus = null;
+
+            for (const targetUrl of candidateUrls) {
+                try {
+                    const fetchOpts = {
+                        headers: { 'Accept': 'application/json' }
+                    };
+                    if (!bypassCache) {
+                        fetchOpts.cf = { cacheTtl: 600, cacheEverything: true };
+                    }
+                    const res = await fetch(targetUrl, fetchOpts);
+                    lastStatus = res.status;
+                    if (!res.ok) continue;
+
+                    const raw = await res.json();
+                    const parsed = extractEspnStandings(raw, league, meta.totalGames);
+                    if (parsed.length >= 8) {
+                        teams = parsed;
+                        usedHost = new URL(targetUrl).hostname;
+                        break;
+                    }
+                } catch {
+                    // Try next candidate URL
+                }
             }
-
-            const raw = await res.json();
-            const teams = extractEspnStandings(raw, league, meta.totalGames);
 
             return jsonResponse({
                 league,
                 source: teams.length ? 'espn-live' : 'fallback',
+                upstreamHost: usedHost || null,
+                upstreamStatus: lastStatus,
                 fetchedAt: new Date().toISOString(),
                 teams
-            }, 200, { ...baseHeaders, 'Cache-Control': 'public, max-age=900' });
+            }, 200, {
+                ...baseHeaders,
+                'Cache-Control': bypassCache ? 'no-store' : (teams.length ? 'public, max-age=600' : 'no-store')
+            });
         }
 
         // 2. Real FanDuel Pre-Match Lines via The Odds API (ODDS_API_KEY Secret) + Keyless ESPN Fallback
         if (action === 'odds') {
-            const oddsKey = context.env?.ODDS_API_KEY || '';
+            const oddsKey = (context.env?.ODDS_API_KEY || '').trim();
             const sportKey = ODDS_API_SPORTS[league] || ODDS_API_SPORTS.nfl;
+            let oddsApiStatus = null;
 
             if (oddsKey) {
                 const oddsUrl = `https://api.the-odds-api.com/v4/sports/${encodeURIComponent(sportKey)}/odds/?apiKey=${encodeURIComponent(oddsKey)}&regions=us&markets=h2h,spreads&bookmakers=fanduel&oddsFormat=american`;
-                const res = await fetch(oddsUrl, {
-                    headers: { 'User-Agent': USER_AGENT, 'Accept': 'application/json' },
-                    cf: { cacheTtl: 5400, cacheEverything: true }
-                });
+                const fetchOpts = { headers: { 'Accept': 'application/json' } };
+                if (!bypassCache) {
+                    fetchOpts.cf = { cacheTtl: 3600, cacheEverything: true };
+                }
+                const res = await fetch(oddsUrl, fetchOpts);
+                oddsApiStatus = res.status;
 
                 if (res.ok) {
                     const events = await res.json();
@@ -82,11 +104,15 @@ export async function onRequest(context) {
                         return jsonResponse({
                             league,
                             source: 'fanduel-live',
-                            bookmaker: 'FanDuel (The Odds API)',
+                            keyConfigured: true,
+                            bookmaker: 'FanDuel Live (The Odds API)',
                             remainingCredits: remainingRequests,
                             fetchedAt: new Date().toISOString(),
                             games
-                        }, 200, { ...baseHeaders, 'Cache-Control': 'public, max-age=5400' });
+                        }, 200, {
+                            ...baseHeaders,
+                            'Cache-Control': bypassCache ? 'no-store' : 'public, max-age=3600'
+                        });
                     }
                 }
             }
@@ -95,8 +121,8 @@ export async function onRequest(context) {
             const meta = ESPN_LEAGUES[league] || ESPN_LEAGUES.nfl;
             const sbUrl = `https://site.api.espn.com/apis/site/v2/sports/${meta.sport}/${meta.league}/scoreboard`;
             const sbRes = await fetch(sbUrl, {
-                headers: { 'User-Agent': USER_AGENT, 'Accept': 'application/json' },
-                cf: { cacheTtl: 1800, cacheEverything: true }
+                headers: { 'Accept': 'application/json' },
+                cf: bypassCache ? undefined : { cacheTtl: 1800, cacheEverything: true }
             });
 
             if (sbRes.ok) {
@@ -106,45 +132,83 @@ export async function onRequest(context) {
                     return jsonResponse({
                         league,
                         source: 'espn-scoreboard',
-                        bookmaker: oddsKey ? 'ESPN Scoreboard (No Active FanDuel Slate)' : 'ESPN Keyless Scoreboard (Add ODDS_API_KEY for FanDuel)',
+                        keyConfigured: Boolean(oddsKey),
+                        oddsApiStatus,
+                        bookmaker: oddsKey
+                            ? 'ESPN Scoreboard (No Active FanDuel Lines Returned)'
+                            : 'ESPN Keyless Scoreboard (Add ODDS_API_KEY Secret for FanDuel)',
                         fetchedAt: new Date().toISOString(),
                         games: espnGames
-                    }, 200, { ...baseHeaders, 'Cache-Control': 'public, max-age=1800' });
+                    }, 200, {
+                        ...baseHeaders,
+                        'Cache-Control': bypassCache ? 'no-store' : 'public, max-age=1800'
+                    });
                 }
             }
 
             return jsonResponse({
                 league,
                 source: 'sample-fallback',
-                bookmaker: oddsKey ? 'Sample Slate (Offseason / No Active Games)' : 'FanDuel-Style Sample Slate (Set ODDS_API_KEY in Cloudflare)',
+                keyConfigured: Boolean(oddsKey),
+                oddsApiStatus,
+                bookmaker: oddsKey
+                    ? 'Sample Slate (Offseason / No Active Games)'
+                    : 'FanDuel-Style Sample Slate (Set ODDS_API_KEY in Cloudflare)',
                 fetchedAt: new Date().toISOString(),
                 games: []
-            }, 200, { ...baseHeaders, 'Cache-Control': 'public, max-age=600' });
+            }, 200, { ...baseHeaders, 'Cache-Control': 'no-store' });
         }
 
         return jsonResponse({ error: 'Invalid action. Use standings or odds.' }, 400, baseHeaders);
     } catch (err) {
-        return jsonResponse({ error: err.message, source: 'fallback' }, 200, baseHeaders);
+        return jsonResponse({ error: err.message, source: 'fallback', teams: [], games: [] }, 200, baseHeaders);
     }
 }
 
 function getStat(stats, names) {
-    for (const name of names) {
-        const hit = (stats || []).find(s => s.name === name || s.type === name || s.abbreviation === name);
-        if (hit && hit.value !== undefined && hit.value !== null) {
-            return Number(hit.value);
+    const wanted = names.map(n => n.toLowerCase());
+    for (const s of (stats || [])) {
+        const name = String(s.name || '').toLowerCase();
+        const type = String(s.type || '').toLowerCase();
+        const abbr = String(s.abbreviation || '').toLowerCase();
+        if (wanted.includes(name) || wanted.includes(type) || wanted.includes(abbr)) {
+            if (s.value !== undefined && s.value !== null && !Number.isNaN(Number(s.value))) {
+                return Number(s.value);
+            }
+            if (s.displayValue !== undefined && !Number.isNaN(Number(s.displayValue))) {
+                return Number(s.displayValue);
+            }
         }
     }
-    return 0;
+    return null;
+}
+
+function parseOverallSummary(stats) {
+    const overall = (stats || []).find(s => {
+        const n = String(s.name || '').toLowerCase();
+        const t = String(s.type || '').toLowerCase();
+        return n === 'overall' || t === 'total' || n === 'record';
+    });
+    const text = String(overall?.displayValue || overall?.summary || '').trim();
+    const parts = text.split('-').map(p => Number(p));
+    if (parts.length >= 2 && parts.every(n => Number.isFinite(n))) {
+        return {
+            wins: parts[0],
+            losses: parts[1],
+            ties: parts.length >= 3 ? parts[2] : 0
+        };
+    }
+    return null;
 }
 
 function extractEspnStandings(raw, league, totalGames) {
     const out = [];
     const seen = new Set();
 
-    function walkNode(node, confName) {
+    function walkNode(node, confName, depth = 0) {
         if (!node || typeof node !== 'object') return;
-        const currentConf = node.abbreviation || node.shortName || node.name || confName || 'League';
+        const nodeLabel = node.abbreviation || node.shortName || node.name || '';
+        const activeConf = depth === 1 ? (nodeLabel || confName) : (confName || nodeLabel || 'League');
 
         if (node.standings && Array.isArray(node.standings.entries)) {
             node.standings.entries.forEach(entry => {
@@ -154,11 +218,21 @@ function extractEspnStandings(raw, league, totalGames) {
                 seen.add(name);
 
                 const stats = entry.stats || [];
-                const wins = Math.round(getStat(stats, ['wins', 'W']));
-                const losses = Math.round(getStat(stats, ['losses', 'L']));
-                const tiesOrOt = Math.round(getStat(stats, ['ties', 'otLosses', 'draws', 'T', 'OTL', 'D']));
-                const points = Math.round(getStat(stats, ['points', 'PTS']));
-                const gamesPlayed = Math.round(getStat(stats, ['gamesPlayed', 'GP'])) || (wins + losses + tiesOrOt);
+                const parsedOverall = parseOverallSummary(stats);
+
+                const rawWins = getStat(stats, ['wins', 'w']);
+                const rawLosses = getStat(stats, ['losses', 'l']);
+                const rawTies = getStat(stats, ['ties', 'otlosses', 'draws', 't', 'otl', 'd']);
+                const rawPoints = getStat(stats, ['points', 'pts']);
+                const rawGp = getStat(stats, ['gamesplayed', 'gp']);
+
+                const wins = Math.round(rawWins ?? parsedOverall?.wins ?? 0);
+                const losses = Math.round(rawLosses ?? parsedOverall?.losses ?? 0);
+                const tiesOrOt = Math.round(rawTies ?? parsedOverall?.ties ?? 0);
+                const gamesPlayed = Math.round(rawGp ?? (wins + losses + tiesOrOt));
+                const points = Math.round(
+                    rawPoints ?? (league === 'nhl' ? wins * 2 + tiesOrOt : (league === 'mls' || league === 'nwsl' ? wins * 3 + tiesOrOt : 0))
+                );
                 const winPct = gamesPlayed > 0
                     ? Number(((wins + tiesOrOt * 0.5) / gamesPlayed).toFixed(3))
                     : 0;
@@ -167,11 +241,11 @@ function extractEspnStandings(raw, league, totalGames) {
                     id: t.id || name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
                     abbr: t.abbreviation || name.slice(0, 3).toUpperCase(),
                     name,
-                    conference: confName || currentConf,
+                    conference: activeConf,
                     wins,
                     losses,
                     ties: tiesOrOt,
-                    points: points || (league === 'nhl' ? wins * 2 + tiesOrOt : (league === 'mls' || league === 'nwsl' ? wins * 3 + tiesOrOt : 0)),
+                    points,
                     gamesPlayed,
                     gamesLeft: Math.max(0, totalGames - gamesPlayed),
                     winPct
@@ -180,11 +254,11 @@ function extractEspnStandings(raw, league, totalGames) {
         }
 
         if (Array.isArray(node.children)) {
-            node.children.forEach(child => walkNode(child, child.name || confName));
+            node.children.forEach(child => walkNode(child, activeConf, depth + 1));
         }
     }
 
-    walkNode(raw, '');
+    walkNode(raw, '', 0);
     return out;
 }
 
@@ -192,7 +266,7 @@ function formatOddsApiGames(events, league) {
     if (!Array.isArray(events)) return [];
     const games = [];
 
-    for (const ev of events.slice(0, 12)) {
+    for (const ev of events.slice(0, 14)) {
         const fd = (ev.bookmakers || []).find(b => b.key === 'fanduel') || (ev.bookmakers || [])[0];
         if (!fd) continue;
 
@@ -225,7 +299,7 @@ function extractEspnScoreboardOdds(raw, league) {
     const events = Array.isArray(raw?.events) ? raw.events : [];
     const games = [];
 
-    for (const ev of events.slice(0, 10)) {
+    for (const ev of events.slice(0, 12)) {
         const comp = ev.competitions?.[0];
         const oddsObj = comp?.odds?.[0];
         const home = comp?.competitors?.find(c => c.homeAway === 'home');

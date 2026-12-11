@@ -1,7 +1,7 @@
 import { LEAGUES } from '../data/leaguesData.js';
 import { escapeHtml, isLeagueInSeason } from '../utils/playoffMath.js';
 
-export function renderLeagueBar(container, { state, teams, sourceLabel }) {
+export function renderLeagueBar(container, { state, teams, sourceLabel, isLive }) {
     if (!container) return;
 
     const leagueBtns = Object.values(LEAGUES).map(lg => {
@@ -21,10 +21,15 @@ export function renderLeagueBar(container, { state, teams, sourceLabel }) {
         </option>
     `).join('');
 
+    const badgeCls = isLive === true ? 'badge-green' : isLive === false ? 'badge-amber' : 'badge-slate';
+
     container.innerHTML = `
         <div class="panel-title-row">
             <h2 id="leagueCtrlHead" class="panel-title">1. Pick a Pro League &amp; Team</h2>
-            <span class="badge badge-slate">${escapeHtml(sourceLabel)}</span>
+            <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;">
+                <span class="badge ${badgeCls}">${escapeHtml(sourceLabel)}</span>
+                <button type="button" class="btn-ghost" data-action="refresh-standings">Refresh Live</button>
+            </div>
         </div>
 
         <div class="league-pills" role="group" aria-label="North American professional sports leagues">

@@ -19,7 +19,8 @@ const state = {
 };
 
 let currentTeams = LEAGUES[initialLeague].sampleTeams.map(t => ({ ...t }));
-let currentSourceLabel = 'Loading standings...';
+let currentSourceLabel = 'Loading live ESPN standings...';
+let currentIsLive = null;
 
 const dom = {
     leagueRoot: document.getElementById('leagueBarRoot'),
@@ -33,22 +34,31 @@ function renderAll() {
             : currentTeams[0];
         state.selectedTeamName = preferred ? preferred.name : '';
     }
-    renderLeagueBar(dom.leagueRoot, { state, teams: currentTeams, sourceLabel: currentSourceLabel });
+    renderLeagueBar(dom.leagueRoot, {
+        state,
+        teams: currentTeams,
+        sourceLabel: currentSourceLabel,
+        isLive: currentIsLive
+    });
     renderTeamDashboard(dom.dashRoot, { state, teams: currentTeams, sourceLabel: currentSourceLabel });
 }
 
-async function loadLeague(leagueId) {
+async function loadLeague(leagueId, { forceRefresh = false } = {}) {
     state.leagueId = leagueId;
-    state.simulateOffseason = false;
-    state.simResults = [];
-    currentTeams = LEAGUES[leagueId].sampleTeams.map(t => ({ ...t }));
-    currentSourceLabel = 'Checking live ESPN feed...';
+    if (!forceRefresh) {
+        state.simulateOffseason = false;
+        state.simResults = [];
+        currentTeams = LEAGUES[leagueId].sampleTeams.map(t => ({ ...t }));
+    }
+    currentSourceLabel = 'Fetching live ESPN standings...';
+    currentIsLive = null;
     renderAll();
 
-    const loaded = await fetchLeagueStandings(leagueId);
+    const loaded = await fetchLeagueStandings(leagueId, { forceRefresh });
     if (state.leagueId !== leagueId) return;
     currentTeams = loaded.teams;
     currentSourceLabel = loaded.sourceLabel;
+    currentIsLive = loaded.isLive;
     renderAll();
 }
 
@@ -56,6 +66,11 @@ dom.leagueRoot.addEventListener('click', (e) => {
     const lBtn = e.target.closest('[data-league]');
     if (lBtn && LEAGUES[lBtn.dataset.league]) {
         loadLeague(lBtn.dataset.league);
+        return;
+    }
+
+    if (e.target.closest('[data-action="refresh-standings"]')) {
+        loadLeague(state.leagueId, { forceRefresh: true });
     }
 });
 
