@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jet Lag &amp; Circadian Shift Planner (.ics Export) | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/jet-lag-planner/styles.css">
+    <script type="module" src="/projects/jet-lag-planner/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>Jet Lag &amp; Circadian Shift Planner</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/jet-lag-planner/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">Circadian Phase-Shift Math &bull; Real .ics Calendar Export</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 09 &bull; Travel Utility &amp; Destination UX</p>
+            <h1>Jet Lag &amp; Circadian Shift Planner (With .ics Calendar Export)</h1>
+            <p class="tool-subtitle">
+                Enter your home time zone, destination time zone, departure date, and normal bedtime to generate a science-backed 3-day pre-flight and arrival schedule&mdash;complete with sunlight windows, darkness/sunglasses times, caffeine cutoffs, and a one-click <code>.ics</code> calendar download.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Most travelers land in Europe or Asia completely exhausted and lose the first two days of their trip because they guess at when to drink coffee, chase sunlight, or force sleep.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Select your home and destination UTC offsets, trip start date, and regular sleep window to calculate eastbound vs. westbound shift direction, render a 5-day light/caffeine/sleep roadmap, and download a standard <code>.ics</code> calendar file directly from your browser.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Demonstrates practical zero-backend utility engineering&mdash;turning circadian biology into clear daily habits and generating real RFC 5545 calendar files client-side.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        Eastbound flights (like Washington, DC to London or Rome) feel much harder than westbound flights because your body clock naturally prefers staying up later rather than falling asleep earlier.
+                    </p>
+                    <p>
+                        Timing bright outdoor sunlight and avoiding light at the wrong hours shifts your internal clock up to twice as fast. This planner builds your exact day-by-day windows and exports them straight into Apple, Google, or Outlook Calendar via a single <code>.ics</code> click.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Pick a classic long-haul jump:</strong> Start on <strong>US East (EST / UTC-5) &rarr; London / Lisbon (UTC+0)</strong> or try <strong>Tokyo (UTC+9)</strong> or <strong>Sydney (UTC+10)</strong> to see how eastbound vs. westbound shift direction changes your light timing.
+                        </li>
+                        <li>
+                            <strong>Match your real bedtime &amp; flight date:</strong> Adjust <em>Normal Bedtime</em> and <em>Departure Date</em> to tailor every wake, caffeine cutoff, and sunlight block to your actual routine.
+                        </li>
+                        <li>
+                            <strong>Review the 5-day roadmap:</strong> Scan <strong>3 Days Before Flight</strong> through <strong>Day 2 at Destination</strong> to see exact <em>Seek Bright Sunlight</em>, <em>Wear Sunglasses / Dim Lights</em>, and <em>Caffeine Cutoff</em> windows.
+                        </li>
+                        <li>
+                            <strong>Drop it into your calendar:</strong> Click <strong>Download .ics Calendar File</strong> to export real reminders directly to Apple or Google Calendar (or click <strong>Copy Text Schedule</strong>).
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (Eastbound Phase Advance, Westbound Phase Delay, .ics File)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>Eastbound Shift (Phase Advance)</strong>
+                    Moving your clock earlier (e.g., DC &rarr; Europe). Harder for humans (~1 hour/day naturally), helped most by morning sunlight and earlier bedtimes before flying.
+                </div>
+                <div class="glossary-item">
+                    <strong>Westbound Shift (Phase Delay)</strong>
+                    Moving your clock later (e.g., Europe &rarr; US or DC &rarr; Hawaii). Easier for humans (~1.5 hours/day), helped by late-afternoon sunlight and staying awake until local evening.
+                </div>
+                <div class="glossary-item">
+                    <strong>.ics Calendar Export (RFC 5545)</strong>
+                    The universal calendar standard supported by Apple Calendar, Google Calendar, and Outlook&mdash;generated 100% locally in your browser with zero login.
+                </div>
+            </div>
+        </details>
+
+        <section id="jetInputRoot" class="panel input-panel" aria-labelledby="jetInHead"></section>
+        <section id="jetPlanRoot" class="panel" aria-labelledby="jetPlanHead" aria-live="polite"></section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab &bull; General Wellness &amp; Travel Utility (Not Medical Advice)</p>
+        </div>
+    </footer>
+</body>
+</html>

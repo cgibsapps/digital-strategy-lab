@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>&ldquo;Should I Leave the Airport?&rdquo; Layover Buffer Calculator | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/layover-buffer-calc/styles.css">
+    <script type="module" src="/projects/layover-buffer-calc/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>&ldquo;Should I Leave the Airport?&rdquo; Calculator</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/layover-buffer-calc/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">26 Global Hub Airports &bull; Rail/Metro Buffer Math</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 09 &bull; Travel Utility &amp; Destination UX</p>
+            <h1>&ldquo;Should I Leave the Airport?&rdquo; &mdash; Layover Buffer &amp; Micro-Mission Calculator</h1>
+            <p class="tool-subtitle">
+                Pick from 26 major U.S. and global hub airports, enter your layover length and customs/PreCheck status, and see your real usable downtown minutes&mdash;with a clear Go Explore, Risky, or Stay Airside verdict plus a realistic 1-stop city outing.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>A 5-hour layover sounds huge until deplaning, passport control, round-trip airport rail, and re-clearing security eat 4 hours&mdash;leaving travelers guessing whether leaving the terminal is fun or a missed flight waiting to happen.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Choose from 26 hub airports (DCA, IAD, JFK, ORD, LHR, HND, SIN, AMS, and more), set layover hours, Domestic vs. International, and PreCheck/Global Entry to calculate exact usable downtown minutes and unlock a curated 1-stop micro-mission.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Combines transparent risk-buffer math with practical editorial curation&mdash;giving stressed travelers an honest, anxiety-reducing answer in 10 seconds.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        Leaving Amsterdam Schiphol or Washington Reagan (DCA) for two hours is effortless thanks to 15-minute direct trains right into the heart of the city. Trying the same thing at London Heathrow, JFK, or Dulles during international rush hour can cost you your connecting flight.
+                    </p>
+                    <p>
+                        This calculator subtracts every real bottleneck&mdash;deplaning, immigration, luggage storage, round-trip rail/taxi times, and re-screening&mdash;so you know to the minute whether to hop the train or stay put.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Pick your layover hub:</strong> Start on <strong>Amsterdam Schiphol (AMS)</strong> or <strong>Washington Reagan (DCA)</strong>, then compare with <strong>Dulles (IAD)</strong> or <strong>Tokyo Haneda (HND)</strong> to see how fast airport-to-downtown rail changes the math.
+                        </li>
+                        <li>
+                            <strong>Set layover length &amp; checkpoints:</strong> Slide <em>Total Layover Length</em> (2 to 12 hours) and toggle <strong>Domestic vs. International</strong>, <strong>PreCheck / Global Entry</strong>, and <strong>Carry-On Only vs. Need Bag Storage</strong>.
+                        </li>
+                        <li>
+                            <strong>Read your real usable minutes &amp; mission:</strong> See the exact minute-by-minute time budget bar and either a realistic <strong>1-Stop Micro-Mission</strong> (if safe) or an <strong>Airside Terminal Tip</strong> (if too tight).
+                        </li>
+                        <li>
+                            <strong>Save your game plan:</strong> Click <strong>Copy Layover Plan</strong> to paste your exact return-to-airport cutoff into your phone.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (Usable Downtown Minutes, Airside vs. Landside, Safety Cushion)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>Usable Downtown Minutes</strong>
+                    Total layover minus deplaning, passport/customs, round-trip airport transit, security re-entry, and a mandatory 45-minute boarding-gate cushion.
+                </div>
+                <div class="glossary-item">
+                    <strong>Airside vs. Landside</strong>
+                    &ldquo;Airside&rdquo; means staying past security inside the terminal gates; &ldquo;Landside&rdquo; means exiting security into the city (requiring full TSA/security re-screening on return).
+                </div>
+                <div class="glossary-item">
+                    <strong>Green / Amber / Red Thresholds</strong>
+                    <strong>90+ usable mins</strong> = Go Explore; <strong>45&ndash;89 mins</strong> = Tight &amp; Risky; <strong>&lt;45 mins</strong> = Stay Airside.
+                </div>
+            </div>
+        </details>
+
+        <section id="layoverCtrlRoot" class="panel ctrl-panel" aria-labelledby="layCtrlHead"></section>
+        <section id="layoverOutRoot" class="panel" aria-labelledby="layOutHead" aria-live="polite"></section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Door-to-Door &ldquo;Fly vs. Drive vs. Train&rdquo; Reality Calculator | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/door-to-door-calc/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script type="module" src="/projects/door-to-door-calc/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>Door-to-Door Fly vs. Drive vs. Train Calculator</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/door-to-door-calc/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">Up to 1,200 mi (1,931 km) &bull; EV/Gas/Diesel &amp; Climate Impact</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 09 &bull; Travel Utility &amp; Destination UX</p>
+            <h1>Door-to-Door &ldquo;Fly vs. Drive vs. Train&rdquo; Reality Calculator</h1>
+            <p class="tool-subtitle">
+                Compare the real door-to-door time, all-in cost, and total group climate footprint (CO&#8322;e) of flying, driving (Electric, Gas, or Diesel), or taking the train across corridors up to 1,200 miles (1,931 km)&mdash;with local metro/subway links, kilometer conversions, and 2 cool stops along the route whenever driving wins.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Airlines advertise a &ldquo;1-hour flight&rdquo; while hiding 3.5+ extra hours of airport transit and TSA lines, group bag fees, and how sharply per-person carbon emissions differ across flying, trains, and EV vs. gas/diesel road trips.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Pick a corridor up to 1,200 miles (1,931 km), choose 1&ndash;4 travelers, select Electric (EV), Gas, or Diesel driving plus Metro/Subway airport links, and compare time, cost, and CO&#8322;e factored directly into the Overall Value verdict.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Turns multi-variable travel logistics and EPA climate math into an intuitive decision model&mdash;balancing time, money, and carbon footprint transparently in plain English.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        When deciding whether to fly, drive, or take Amtrak, total group size and vehicle type flip the math dramatically. Flying scales both ticket prices and CO&#8322; emissions per person, whereas driving an Electric (EV), Gas, or Diesel car splits both cost and emissions across everyone in the cabin.
+                    </p>
+                    <p>
+                        This calculator measures <strong>true door-to-door time</strong> (miles &amp; km), real <strong>metro/subway links</strong>, and <strong>total group CO&#8322;e climate impact</strong>&mdash;factoring carbon directly into the Overall Value score and surfacing <strong>2 cool stops along the route</strong> whenever driving wins.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Pick a corridor (up to 1,200 mi / 1,931 km):</strong> Start on <strong>Washington, DC &rarr; Raleigh</strong> or switch to <strong>DC &rarr; NYC</strong>, <strong>DC &rarr; Atlanta</strong>, or <strong>Custom Corridor</strong> to compare miles and kilometers side-by-side.
+                        </li>
+                        <li>
+                            <strong>Test EV vs. Gas vs. Diesel &amp; group size:</strong> Change <strong>Vehicle Type</strong> between <strong>Electric (EV)</strong>, <strong>Gas Car</strong>, and <strong>Diesel Car</strong> and bump <strong>Travelers</strong> from 1 to 4 to watch total CO&#8322;e (kg &amp; lbs), charging/fuel costs, and the <strong>Best Overall Value</strong> badge update live.
+                        </li>
+                        <li>
+                            <strong>Inspect the 3-chart breakdown &amp; route stops:</strong> Compare <em>Door-to-Door Time</em>, <em>Total Cost</em>, and <em>Group Climate Impact (kg CO&#8322;e)</em>, and check the <strong>2 Cool Stops Along Your Drive</strong> whenever driving comes out ahead.
+                        </li>
+                        <li>
+                            <strong>Export your trip math:</strong> Click <strong>Copy Door-to-Door Comparison</strong> to paste the full time, cost, CO&#8322;e, metro, and route-stop breakdown into your group chat.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (Group CO&#8322;e, Climate-Weighted Value, EV vs. Gas/Diesel Emissions)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>Total Group CO&#8322;e (kg &amp; lbs)</strong>
+                    Estimated greenhouse-gas emissions for all travelers combined. Flights and trains scale per passenger, while a car&rsquo;s tailpipe/grid emissions are shared across every passenger inside the vehicle.
+                </div>
+                <div class="glossary-item">
+                    <strong>Climate-Weighted Overall Value</strong>
+                    Combines direct trip cost, value of door-to-door time ($38/hr), and the EPA social cost of carbon (~$0.19 per kg CO&#8322;e) so cleaner modes get fair credit in the overall winner.
+                </div>
+                <div class="glossary-item">
+                    <strong>Electric (EV) vs. Gas vs. Diesel</strong>
+                    EVs use U.S. average grid electricity (~0.12 kg CO&#8322;/mi, ~62% cleaner than gas) with lower maintenance; diesel gets higher highway mpg than gas (~38 vs. 29 mpg) with slightly higher CO&#8322; per gallon.
+                </div>
+            </div>
+        </details>
+
+        <section id="corridorCtrlRoot" class="panel ctrl-panel" aria-labelledby="corrCtrlHead"></section>
+        <section id="corridorOutRoot" class="panel" aria-labelledby="corrOutHead" aria-live="polite"></section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>

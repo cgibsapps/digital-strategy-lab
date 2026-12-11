@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>&ldquo;Is That Travel Deal Actually a Deal?&rdquo; Auditor | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/travel-deal-auditor/styles.css">
+    <script type="module" src="/projects/travel-deal-auditor/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>Points &amp; Hidden-Fee Travel Deal Auditor</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/travel-deal-auditor/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">Cents-Per-Point (CPP) Grader &bull; Hidden-Fee Stripper</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 09 &bull; Travel Utility &amp; Destination UX</p>
+            <h1>&ldquo;Is That Travel Deal Actually a Deal?&rdquo; &mdash; Points &amp; Hidden-Fee Auditor</h1>
+            <p class="tool-subtitle">
+                Two fast reality checks in one workspace: grade whether burning airline/hotel points is a steal or a bad trade (Cents Per Point), and strip mandatory resort fees, parking, carry-ons, and seat charges off side-by-side &ldquo;budget&rdquo; listings.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Loyalty programs make 85,000 points sound like a bargain when it is barely 0.7&cent; per point, while &ldquo;cheap&rdquo; $129 hotels and $89 flights quietly double once resort fees, parking, and carry-on bags hit checkout.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Switch between Mode 1 (Points vs. Cash Cents-Per-Point Grader with program benchmarks) and Mode 2 (Side-by-Side Hidden-Fee Stripper for hotels or flights) to uncover the real all-in winner in 15 seconds.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Demonstrates consumer-first pricing transparency and crisp dual-mode UX that turns messy checkout math into an instant go/no-go decision.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        Travel booking sites thrive on drip pricing&mdash;showing an eye-catching headline rate up front, then layering on $45/night &ldquo;destination fees,&rdquo; $55 overnight parking, or $70 carry-on fees on step four of checkout.
+                    </p>
+                    <p>
+                        Similarly, burning credit card points without checking <strong>Cents Per Point (CPP)</strong> can quietly throw away hundreds of dollars in value. This auditor cuts through both traps in two clicks.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Grade a Points Redemption:</strong> In <strong>Mode 1: Points vs. Cash Check</strong>, test a preset (like <em>Hyatt Sweet Spot</em> vs. <em>Poor Portal Trade</em>) or type your own cash price, points required, and taxes to see your exact <strong>Cents Per Point (CPP)</strong> grade.
+                        </li>
+                        <li>
+                            <strong>Strip hidden checkout fees:</strong> Click <strong>Mode 2: Hidden-Fee Stripper</strong> to compare a &ldquo;cheaper&rdquo; headline listing (Option A) against a transparent all-in listing (Option B) across nights, resort fees, parking, bags, and transfers.
+                        </li>
+                        <li>
+                            <strong>Spot the real winner:</strong> Watch the green <strong>True All-In Winner</strong> badge flip live when hidden fees push the &ldquo;budget&rdquo; listing past the honest option.
+                        </li>
+                        <li>
+                            <strong>Save your math:</strong> Click <strong>Copy Deal Audit Summary</strong> to share the true numbers with your travel partner.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (Cents Per Point / CPP, Drip Pricing, Resort / Destination Fee)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>Cents Per Point (CPP)</strong>
+                    Calculated as <code>(Cash Price &minus; Taxes &amp; Fees) &divide; Points &times; 100</code>. Under 1.0&cent; is usually a poor trade; 1.8&cent;+ is a strong redemption.
+                </div>
+                <div class="glossary-item">
+                    <strong>Drip Pricing</strong>
+                    Advertising a low base rate while revealing unavoidable fees (carry-ons, seat selection, resort fees) only at the final checkout step.
+                </div>
+                <div class="glossary-item">
+                    <strong>Mandatory Resort / Destination Fee</strong>
+                    A nightly $25&ndash;$65 charge added by urban and resort hotels at check-in even if you never touch the gym or pool.
+                </div>
+            </div>
+        </details>
+
+        <section id="auditorModeRoot" class="panel mode-panel" aria-labelledby="audModeHead"></section>
+        <section id="auditorBodyRoot" class="panel" aria-labelledby="audBodyHead" aria-live="polite"></section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>

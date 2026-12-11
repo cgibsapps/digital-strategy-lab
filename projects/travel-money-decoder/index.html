@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Money &amp; &ldquo;Pay in USD?&rdquo; Trap Decoder | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/travel-money-decoder/styles.css">
+    <script type="module" src="/projects/travel-money-decoder/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>Travel Money &amp; &ldquo;Pay in USD?&rdquo; Trap Decoder</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/travel-money-decoder/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">Live Frankfurter FX API &bull; DCC Fee Trap &amp; Tipping Etiquette</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 09 &bull; Travel Utility &amp; Destination UX</p>
+            <h1>Travel Money &amp; &ldquo;Pay in USD?&rdquo; Trap Decoder</h1>
+            <p class="tool-subtitle">
+                Enter any foreign restaurant bill, hotel charge, or ATM withdrawal across 25+ global currencies to see the live ECB exchange rate, how much you lose clicking &ldquo;Charge me in USD&rdquo; (Dynamic Currency Conversion), and exact local tipping and tax rules.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Foreign card terminals and ATMs often ask &ldquo;Pay in USD?&rdquo; as a friendly favor&mdash;quietly tacking on a 6&ndash;9% hidden markup while travelers also guess awkwardly at local tipping norms.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Pulls live daily exchange rates from the free Frankfurter (ECB) API, compares No-FX Local Currency vs. 3% FX Card vs. the &ldquo;Pay in USD&rdquo; DCC trap side-by-side, and pairs each country with plain-English tipping and VAT etiquette.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Translates hidden financial fees into instant consumer literacy with live keyless API fetching, clear Live vs. Fallback banners, and practical cultural UX.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        One of the sneakiest tourist markups happens right at the payment screen: a restaurant card reader or airport ATM asks whether you want to be billed in <strong>Local Currency</strong> or <strong>USD</strong>. Clicking USD triggers <em>Dynamic Currency Conversion (DCC)</em>, letting the terminal invent its own exchange rate at a 6&ndash;9% markup.
+                    </p>
+                    <p>
+                        This decoder pulls live European Central Bank daily rates via the free Frankfurter API, shows the exact dollar cost of each payment option, and prevents awkward tipping mistakes (like leaving a 20% tip in Japan where tipping is culturally refused).
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Pick a country &amp; enter a real bill:</strong> Choose from 25+ destinations (try <strong>Japan (JPY)</strong>, <strong>Portugal / Eurozone (EUR)</strong>, or <strong>Mexico (MXN)</strong>) and type a local restaurant or hotel total.
+                        </li>
+                        <li>
+                            <strong>Compare the 3 payment outcomes:</strong> Inspect the side-by-side cards showing <strong>Best Move: Pay in Local Currency (No-FX Card)</strong> vs. <strong>3% Foreign-Fee Card</strong> vs. <strong>The &ldquo;Pay in USD?&rdquo; DCC Trap</strong>.
+                        </li>
+                        <li>
+                            <strong>Check the Tipping &amp; Tax Etiquette card:</strong> Read the plain-English breakdown of whether tipping is expected, included in the bill, or considered rude&mdash;plus whether menu prices already include tax (VAT).
+                        </li>
+                        <li>
+                            <strong>Save for your trip:</strong> Click <strong>Copy Country Money Cheat Sheet</strong> to paste the rules into your phone notes before flying.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (Dynamic Currency Conversion / DCC, Foreign Transaction Fee, VAT)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>Dynamic Currency Conversion (DCC)</strong>
+                    When a foreign card machine or ATM offers to convert your bill into USD on the spot&mdash;usually adding a 6%&ndash;9% hidden markup over the real bank rate. Always decline and pay in local currency.
+                </div>
+                <div class="glossary-item">
+                    <strong>Foreign Transaction Fee (FX Fee)</strong>
+                    A 3% surcharge some basic credit/debit cards add to purchases outside the U.S. Many travel cards charge 0% FX fees.
+                </div>
+                <div class="glossary-item">
+                    <strong>VAT / Tax-Inclusive Pricing</strong>
+                    Outside the U.S. and Canada, sales tax (VAT/GST) is almost always baked directly into the menu or shelf price you see.
+                </div>
+            </div>
+        </details>
+
+        <section id="moneyInputRoot" class="panel input-panel" aria-labelledby="moneyInHead"></section>
+        <section id="moneyOutputRoot" class="panel" aria-labelledby="moneyOutHead" aria-live="polite"></section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>

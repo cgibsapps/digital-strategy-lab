@@ -3,9 +3,9 @@
 
     const FOCUS_CONFIG = {
         all: {
-            label: 'All 46 Tools',
-            order: ['editorial', 'b2b-strategy', 'client-ops', 'advancement', 'wp-engineering', 'civic-rd', 'after-hours', 'sports-lab'],
-            summary: 'Showing all 8 tracks (46 live prototypes).'
+            label: 'All 53 Tools',
+            order: ['editorial', 'b2b-strategy', 'client-ops', 'advancement', 'wp-engineering', 'civic-rd', 'after-hours', 'sports-lab', 'travel-lab'],
+            summary: 'Showing all 9 tracks (53 live prototypes).'
         },
         agency: {
             label: 'B2B & Agency Strategy',
@@ -24,22 +24,26 @@
         },
         engineering: {
             label: 'Web Engineering & Open-Data R&D',
-            order: ['wp-engineering', 'sports-lab', 'after-hours', 'civic-rd'],
-            summary: 'Filtered for Web Engineering & R&D roles: 4 tracks (21 prototypes) covering WordPress ops, Cloudflare Edge APIs, Chart.js visualizers, and open-data apps.'
+            order: ['wp-engineering', 'travel-lab', 'sports-lab', 'after-hours', 'civic-rd'],
+            summary: 'Filtered for Web Engineering & R&D roles: 5 tracks (28 prototypes) covering WordPress ops, live Open-Meteo/Frankfurter/ESPN APIs, .ics export, and Chart.js apps.'
         },
         fun: {
             label: 'After Hours & Side Quests',
-            order: ['after-hours', 'sports-lab'],
-            summary: 'Showing After Hours & Sports Labs (12 playful, personality-driven tools built off the clock).'
+            order: ['after-hours', 'sports-lab', 'travel-lab'],
+            summary: 'Showing After Hours, Sports & Travel Labs (19 personality-driven & consumer-utility tools).'
         },
         sports: {
             label: 'Sports Analytics & Fan Culture',
             order: ['sports-lab'],
             summary: 'Showing Track 08 — Sports Analytics, Culture & Fan UX (6 live sports prototypes).'
+        },
+        travel: {
+            label: 'Travel Utility & Destination UX',
+            order: ['travel-lab'],
+            summary: 'Showing Track 09 — Travel Utility & Destination UX (7 live travel prototypes).'
         }
     };
 
-    // 1. Focus Filter Bar & ?focus= URL Sync
     const tracksContainer = document.getElementById('tracksContainer');
     const statusEl = document.getElementById('focusStatusText');
     const copyUrlBtn = document.getElementById('copyFocusUrlBtn');
@@ -119,7 +123,6 @@
         applyFocus(initialFocus, { syncUrl: false });
     }
 
-    // 2. "Translate to Corporate Buzzwords" Homepage Easter Egg
     const buzzBtn = document.getElementById('buzzwordToggleBtn');
     const bioEl = document.getElementById('aboutLabBio');
     const buzzNote = document.getElementById('buzzwordNote');

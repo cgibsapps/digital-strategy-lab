@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>&ldquo;Beat the Crowds&rdquo; Shoulder-Season Sweet Spot Finder | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/shoulder-season-finder/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script type="module" src="/projects/shoulder-season-finder/js/main.js"></script>
+</head>
+<body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>&ldquo;Beat the Crowds&rdquo; Shoulder-Season Finder</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/shoulder-season-finder/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">Search Any Place on Earth + 36 Curated Spots &bull; Open-Meteo API</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 09 &bull; Travel Utility &amp; Destination UX</p>
+            <h1>&ldquo;Beat the Crowds&rdquo; Shoulder-Season Sweet Spot Finder</h1>
+            <p class="tool-subtitle">
+                Type <strong>any city, town, or island on Earth</strong>&mdash;or browse 36 curated classics and niche gems across all 6 livable continents&mdash;to pull real 12-month climate data from Open-Meteo and pinpoint the exact 2&ndash;3 shoulder-season months when weather stays great and prices drop 25&ndash;40%.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Most travelers book trips during peak summer or holiday weeks&mdash;paying top dollar to stand in hour-long museum lines&mdash;because it is hard to see which quiet months still have comfortable weather for their exact destination.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Type any place worldwide (powered by Open-Meteo Geocoding + 12-month historical Archive API) or filter 36 curated spots across all 6 continents, dial your comfort sliders, inspect the Chart.js seasonality curve, and copy your top travel window.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Chains three keyless public Open-Meteo APIs (Geocoding, Archive, Forecast) with transparent Live vs. Modeled data banners and destination-marketing seasonality UX.</p>
+            </div>
+        </section>
+
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        Going to Lisbon in October, Oaxaca in November, or Kotor in May feels like a completely different trip than going in July: hotel rates drop 25&ndash;40%, neighborhood restaurants have open tables, and the weather is often better than mid-summer heatwaves.
+                    </p>
+                    <p>
+                        Now you aren&rsquo;t limited to a fixed list&mdash;type <strong>any place you want to visit</strong> (like <em>Reykjavik</em>, <em>Savannah</em>, <em>Chiang Mai</em>, or <em>Bend, Oregon</em>) and the tool dynamically geocodes it, aggregates 365 days of real Open-Meteo temperature and rain data into 12 monthly normals, and builds your shoulder-season sweet spots on the fly.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Type any destination you want:</strong> Enter any city or town into <em>Search Any Place on Earth</em> (try <strong>Reykjavik</strong>, <strong>Savannah</strong>, or <strong>Bariloche</strong>) and click <strong>Search Place</strong>&mdash;the tool pulls real 12-month climate history from Open-Meteo automatically.
+                        </li>
+                        <li>
+                            <strong>Or explore 36 curated global spots:</strong> Click any continent pill (all 6 livable continents) or <strong>Niche Gems Only</strong> and pick from the dropdown.
+                        </li>
+                        <li>
+                            <strong>Tune your comfort sliders:</strong> Adjust <em>Ideal High Temp</em>, <em>Rain Tolerance</em>, and <em>Crowd &amp; Price Priority</em> to watch your <strong>Top 3 Sweet-Spot Months</strong> and 12-month Chart.js curve recalculate live.
+                        </li>
+                        <li>
+                            <strong>Save your timing plan:</strong> Click <strong>Copy Shoulder-Season Plan</strong> to paste your target travel months and estimated savings into your trip notes.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (Live Open-Meteo Archive, Modeled Crowd Curve, Shoulder Season)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>Live Open-Meteo Archive API</strong>
+                    For any custom place you type, the browser fetches 365 days of real historical daily highs and precipitation from Open-Meteo and calculates all 12 monthly averages on the spot.
+                </div>
+                <div class="glossary-item">
+                    <strong>Modeled Crowd &amp; Price Curve</strong>
+                    Curated cities use destination-specific crowd curves; custom searched cities automatically derive a transparent seasonality curve from hemisphere, latitude, and peak-weather months.
+                </div>
+                <div class="glossary-item">
+                    <strong>Shoulder Season</strong>
+                    The 1&ndash;3 months right before or after peak tourist season when flights and hotels drop sharply while attractions stay open and weather remains pleasant.
+                </div>
+            </div>
+        </details>
+
+        <section id="controlsRoot" class="panel controls-panel" aria-labelledby="ctrlHead"></section>
+        <section id="dashboardRoot" class="panel" aria-labelledby="dashHead" aria-live="polite"></section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -7,17 +7,18 @@ Every prototype runs live on zero-cost static hosting or Cloudflare Pages Edge F
 ---
 
 ## Tailored Shareable Views (`?focus=` Deep-Links)
-* **Full 46-Tool Catalog:** [https://cgibsonlab.com/](https://cgibsonlab.com/)
+* **Full 53-Tool Catalog:** [https://cgibsonlab.com/](https://cgibsonlab.com/)
 * **B2B & Agency Strategy View:** [https://cgibsonlab.com/?focus=agency](https://cgibsonlab.com/?focus=agency)
 * **Editorial, SEO & Governance View:** [https://cgibsonlab.com/?focus=editorial](https://cgibsonlab.com/?focus=editorial)
 * **Higher Ed, Fundraising & Civic View:** [https://cgibsonlab.com/?focus=mission](https://cgibsonlab.com/?focus=mission)
 * **Web Engineering & Open-Data R&D View:** [https://cgibsonlab.com/?focus=engineering](https://cgibsonlab.com/?focus=engineering)
 * **After Hours & Side Quests View:** [https://cgibsonlab.com/?focus=fun](https://cgibsonlab.com/?focus=fun)
 * **Sports Analytics & Fan Culture View:** [https://cgibsonlab.com/?focus=sports](https://cgibsonlab.com/?focus=sports)
+* **Travel Utility & Destination UX View:** [https://cgibsonlab.com/?focus=travel](https://cgibsonlab.com/?focus=travel)
 
 ---
 
-## Complete 8-Track Catalog (46 Live Prototypes)
+## Complete 9-Track Catalog (53 Live Prototypes)
 
 ### Track 01: Editorial Strategy, Search & Content Governance (6 Tools)
 Everyday editorial systems that help writers and strategists publish clearer copy, show up in Google and AI search results, keep old articles fresh, and protect team bandwidth.
@@ -112,6 +113,19 @@ Live-data sports calculators, probability literacy tools, perception-vs.-reality
 | **The Pro Athlete Odds & Sacrifice Simulator** | [Live](https://cgibsonlab.com/projects/pro-athlete-simulator/) · [Source](/projects/pro-athlete-simulator/) | Pick from 7 sports, adjust family income, geography, support, and genetics, then weigh 6 sacrifice decisions tracking Pro Odds, Injury Risk, Financial Strain, and Life-After-Sports Readiness. |
 | **Global Sports History & Non-Sports Matcher** | [Live](https://cgibsonlab.com/projects/global-sports-matcher/) · [Source](/projects/global-sports-matcher/) | Match non-sports interests to 3 global sports, or explore the origins, societal benefits, and honest critiques of all Top 20 most-watched sports in the world. |
 | **“Anyone But the Cowboys” NFL Team Matcher** | [Live](https://cgibsonlab.com/projects/anyone-but-cowboys/) · [Source](/projects/anyone-but-cowboys/) | Read 5 factual reasons to skip Dallas, then enter your ZIP code and 9 quirky preferences to score all 31 other NFL franchises and copy an Official Fandom Transfer Certificate. |
+
+### Track 09: Travel Utility & Destination UX (7 Tools)
+Practical consumer travel tools powered by live open APIs and transparent math—helping travelers beat peak-season crowds, dodge hidden currency and hotel fees, plan jet-lag shifts, and discover niche destinations across all six livable continents.
+
+| Tool | Links | What It Does |
+| :--- | :--- | :--- |
+| **“Beat the Crowds” Shoulder-Season Sweet Spot Finder** | [Live](https://cgibsonlab.com/projects/shoulder-season-finder/) · [Source](/projects/shoulder-season-finder/) | Filter 36 iconic and niche destinations across all 6 livable continents, pull live Open-Meteo weather, and pinpoint the top 3 shoulder-season months on a 12-month Chart.js curve. |
+| **Travel Money & “Pay in USD?” Trap Decoder** | [Live](https://cgibsonlab.com/projects/travel-money-decoder/) · [Source](/projects/travel-money-decoder/) | Pull live daily ECB exchange rates via the keyless Frankfurter API, expose the 6–9% Dynamic Currency Conversion markup, and check tipping and VAT etiquette across 20 currencies. |
+| **Door-to-Door “Fly vs. Drive vs. Train” Reality Calculator** | [Live](https://cgibsonlab.com/projects/door-to-door-calc/) · [Source](/projects/door-to-door-calc/) | Compare real door-to-door time and total group cost up to 1,200 miles (1,931 km) with kilometer conversions, local metro/subway airport connections, and 2 cool stops whenever driving wins. |
+| **Jet Lag & Circadian Shift Planner (.ics Calendar Export)** | [Live](https://cgibsonlab.com/projects/jet-lag-planner/) · [Source](/projects/jet-lag-planner/) | Build a 5-day pre-flight and arrival sunlight, caffeine, and sleep schedule for eastbound or westbound flights and download a real `.ics` calendar file directly from your browser. |
+| **“Is That Travel Deal Actually a Deal?” Auditor** | [Live](https://cgibsonlab.com/projects/travel-deal-auditor/) · [Source](/projects/travel-deal-auditor/) | Grade airline/hotel points redemptions in Cents Per Point (CPP) and strip mandatory resort fees, parking, and carry-on charges off side-by-side travel listings. |
+| **“Should I Leave the Airport?” Layover Buffer Calculator** | [Live](https://cgibsonlab.com/projects/layover-buffer-calc/) · [Source](/projects/layover-buffer-calc/) | Pick from 26 major U.S. and global hub airports to calculate real usable downtown minutes after customs, rail transit, and re-screening, with a 1-stop micro-mission if safe. |
+| **“Skip the Overcrowded Classic” Destination Dupe Matcher** | [Live](https://cgibsonlab.com/projects/destination-dupe-matcher/) · [Source](/projects/destination-dupe-matcher/) | Match your trip vibe across 30 niche destinations spanning all 6 livable continents (5 per continent) that replace overcrowded classics at 25–50% lower cost, plus a Strategist Mode funnel view. |
 
 ---
 
