@@ -611,3 +611,125 @@ body.embed-mode .tool-container {
         grid-template-columns: 1fr;
     }
 }
+
+/* ==========================================================================
+   V2 Additions: Paste Lineup Importer, Multi-Day Tabs & Dynamic Stage Grid
+   ========================================================================== */
+.paste-details {
+    background: #f8fafc;
+    border: 1px solid #bfdbfe;
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
+
+.paste-details summary {
+    padding: 0.78rem 1rem;
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    background: #eff6ff;
+}
+
+.paste-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.paste-body {
+    padding: 0.9rem 1rem 1rem;
+    border-top: 1px solid #bfdbfe;
+}
+
+.paste-textarea {
+    width: 100%;
+    min-height: 135px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.77rem;
+    line-height: 1.48;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--text-primary);
+    box-sizing: border-box;
+    resize: vertical;
+    margin-bottom: 0.65rem;
+}
+
+.paste-controls-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+}
+
+.paste-status {
+    margin-top: 0.6rem;
+    font-size: 0.79rem;
+    font-weight: 600;
+    color: var(--success);
+}
+
+.paste-status.is-error {
+    color: var(--danger);
+}
+
+.day-tabs-row {
+    display: flex;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 0.85rem;
+}
+
+.day-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.day-count-pill {
+    font-size: 0.69rem;
+    font-weight: 800;
+    padding: 0.08rem 0.42rem;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.1);
+}
+
+.day-tab-btn[aria-pressed="true"] .day-count-pill {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+
+.grid-filter-bar {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.85rem;
+}
+
+.grid-search-input {
+    flex: 1 1 240px;
+    max-width: 380px;
+}
+
+.stages-dynamic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.8rem;
+}
+
+.stage-col {
+    max-height: 460px;
+    overflow-y: auto;
+}

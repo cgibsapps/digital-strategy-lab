@@ -17,31 +17,31 @@
     <nav class="lab-nav" aria-label="Portfolio navigation">
         <div class="lab-nav-inner">
             <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
-            <span class="nav-badge">4-Stage Clash Detector &bull; Walking Buffers &bull; .ics Calendar Export</span>
+            <span class="nav-badge">Paste Any Multi-Day Lineup &bull; Dynamic Stages &bull; .ics Export</span>
         </div>
     </nav>
 
     <main class="tool-container">
         <header class="tool-header">
             <p class="tool-eyebrow">Track 04 &bull; Personal Planners &amp; Everyday Utilities</p>
-            <h1>Festival Clash &amp; Stamina Planner (With .ics Calendar Export)</h1>
+            <h1>Festival Clash &amp; Stamina Planner (With Lineup Paste &amp; .ics Export)</h1>
             <p class="tool-subtitle">
-                Build a realistic festival day across 4 stages (or add your own custom artists and set times): click the sets you want to catch, automatically flag overlapping set clashes and cross-grounds walking sprints, schedule water and shade breaks, and download an <code>.ics</code> schedule.
+                Paste any real multi-day festival schedule (like <code>Artist (9:05, Main Stage)</code>) or test the built-in sample day: click the sets you want across dynamic stage columns, flag overlapping clashes, tight stage walks, and hydration gaps, and export an offline-ready <code>.ics</code> calendar.
             </p>
         </header>
 
         <section class="framing-grid" aria-label="Strategic context">
             <div class="framing-card">
                 <h2>The Problem</h2>
-                <p>Festivalgoers circle 12 bands on a poster without realizing two headliners overlap, stage-to-stage walks take 15 minutes in crowds, and 7 straight hours in the sun without water or food breaks ruins the headliner.</p>
+                <p>Festivalgoers circle 15 bands on a multi-day poster without realizing headliners overlap, cross-grounds walks take 15 minutes in crowds, and 7 straight hours without water or shade ruins the night.</p>
             </div>
             <div class="framing-card">
                 <h2>How It Works</h2>
-                <p>Click artists from a 4-stage festival day (or add your own custom acts and set times), let the engine detect set overlaps, tight stage walks, and stamina gaps, then copy a pocket text itinerary or download a real <code>.ics</code> calendar file.</p>
+                <p>Paste a full 1-to-3 day festival set-time list directly into the importer (or add custom acts), switch between auto-detected day tabs, search and click artists across dynamic stage columns, and download a real <code>.ics</code> schedule.</p>
             </div>
             <div class="framing-card">
                 <h2>The Leadership Takeaway</h2>
-                <p>Pairs interval-conflict detection and physical walking-buffer math with instant client-side <code>.ics</code> calendar generation&mdash;solving a real weekend headache with zero logins.</p>
+                <p>Pairs forgiving client-side text parsing (multi-day dates, nested parentheses, past-midnight sets) with interval-conflict detection and offline-ready <code>.ics</code> calendar generation.</p>
             </div>
         </section>
 
@@ -50,10 +50,10 @@
                 <div class="guide-why">
                     <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
                     <p>
-                        Anyone who has sprinted half a mile across a muddy festival field only to catch the last two songs of a set knows that poster lineups lie about time.
+                        Anyone who has sprinted half a mile across a crowded festival field only to catch the last two songs of a set knows that poster lineups lie about time.
                     </p>
                     <p>
-                        This planner checks every selected set against real cross-stage walking minutes, warns you whenever you schedule more than 3 consecutive hours without a food/water break, lets you type in your own custom festival lineup, and exports a clean <code>.ics</code> calendar file that works offline when cell service dies at the festival.
+                        Now you can paste an entire multi-day festival schedule straight from an article, Reddit thread, or notes app&mdash;like <code>Sabrina Carpenter (9:05, Coachella Stage)</code>&mdash;and the planner automatically detects each day, builds every stage column, handles past-midnight headliners like <code>12:05 AM</code>, flags clashes and stamina gaps, and exports an <code>.ics</code> calendar that works even when cell service dies.
                     </p>
                 </div>
 
@@ -61,16 +61,16 @@
                     <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
                     <ol class="walkthrough-steps">
                         <li>
-                            <strong>Click sets to build your day:</strong> Toggle artists across all 4 stages (<strong>Main Field</strong>, <strong>Pine Grove Tent</strong>, <strong>River Stage</strong>, and <strong>Discovery Dome</strong>) to add or remove them from your itinerary.
+                            <strong>Paste your real festival lineup:</strong> Open the <strong>Paste a Festival Lineup</strong> box in Section 1, paste a multi-day list in <code>Artist (Time, Stage)</code> format (with day headers like <em>Friday, April 10, 2026</em>), choose a default set length, and click <strong>Parse &amp; Load Lineup</strong>.
                         </li>
                         <li>
-                            <strong>Trigger a clash &amp; sprint warning:</strong> Click two overlapping evening acts (like <em>Midnight Brass</em> and <em>Velvet Static</em>) to see the red <strong>Set Clash Detected</strong> alert and split-set advice.
+                            <strong>Switch days &amp; filter artists fast:</strong> Click any auto-detected <strong>Day Tab</strong> and use the <strong>Filter Artists or Stages</strong> box to spot your must-see acts across all stage columns, then click sets to add them.
                         </li>
                         <li>
-                            <strong>Add your own real festival acts:</strong> Use the <em>Add Custom Artist</em> bar to enter any band, stage, and start/end time from your next real festival weekend.
+                            <strong>Spot clashes &amp; sprint warnings:</strong> Check Section 2 for red <strong>Set Clash</strong> alerts, amber <strong>Tight Stage Sprint</strong> warnings, and <strong>Stamina &amp; Hydration</strong> reminders.
                         </li>
                         <li>
-                            <strong>Export for offline cell-service survival:</strong> Click <strong>Download .ics Calendar File</strong> or <strong>Copy Pocket Schedule</strong> so your schedule works even with zero bars on site.
+                            <strong>Export for offline cell-service survival:</strong> Click <strong>Download .ics Calendar File</strong> (current day or full multi-day weekend) or <strong>Copy Pocket Schedule</strong>.
                         </li>
                     </ol>
                 </div>
@@ -78,19 +78,19 @@
         </section>
 
         <details class="panel glossary-panel">
-            <summary>Plain-English Glossary (Set Clash, Stage-Walk Buffer, Stamina Gap)</summary>
+            <summary>Plain-English Glossary (Supported Paste Formats, Past-Midnight Logic, Set Clash &amp; Walk Buffer)</summary>
             <div class="glossary-grid">
                 <div class="glossary-item">
-                    <strong>Set Clash (Overlap)</strong>
-                    When two chosen artists play at the exact same time on different stages&mdash;forcing you to either pick one or intentionally split 50/50.
+                    <strong>Supported Paste Formats</strong>
+                    Works with <code>Artist (9:05, Stage Name)</code>, <code>Artist (7:00 - 8:15, Stage)</code>, or <code>7:00 PM | Artist | Stage</code>&mdash;even when artist names include parentheses like <em>Joy (Anonymous)</em>.
                 </div>
                 <div class="glossary-item">
-                    <strong>Stage-Walk Buffer (10&ndash;15 mins)</strong>
-                    Realistic crowd walking time between distant stages so you don&rsquo;t accidentally miss the opening songs of the next set.
+                    <strong>Smart Festival Clock &amp; Midnight Logic</strong>
+                    When AM/PM is omitted, 1:00&ndash;11:59 defaults to PM and late-night <code>12:00</code>&ndash;<code>12:59</code> sets (like 12:05 AM closers) automatically roll cleanly past midnight in both clash checks and <code>.ics</code> calendar exports.
                 </div>
                 <div class="glossary-item">
-                    <strong>Stamina &amp; Hydration Check</strong>
-                    Flags runs of 3+ back-to-back hours without a 25-minute break for water refill, shade, or food.
+                    <strong>Set Clash &amp; Stage-Walk Buffer</strong>
+                    Flags overlapping sets in red, warns when walking between distant stages takes longer than your gap, and reminds you to take a 25-minute hydration/food break after 3+ continuous hours.
                 </div>
             </div>
         </details>
@@ -99,7 +99,7 @@
         <section id="festPlanRoot" class="panel" aria-labelledby="fPlanHead" aria-live="polite"></section>
 
         <aside class="original-code-note" aria-label="Original work disclaimer">
-            <strong>Independent Original Code &amp; Scheduling Utility:</strong> Written 100% from scratch for Digital Strategy Lab using fictional sample festival acts (plus custom user entry). No code was copied from any third-party festival app or website.
+            <strong>Independent Original Code &amp; Scheduling Utility:</strong> Written 100% from scratch for Digital Strategy Lab using fictional sample festival acts plus a client-side custom lineup importer. No code was copied from any third-party festival app or website.
         </aside>
     </main>
 
