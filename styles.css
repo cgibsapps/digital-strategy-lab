@@ -869,3 +869,45 @@ footer {
 .job-pack-actions .btn.secondary:hover {
     background: rgba(255, 255, 255, 0.18);
 }
+
+/* ==========================================================================
+   Live Spotify "Currently Spinning" Pill Enhancement
+   ========================================================================== */
+.off-clock-pill.is-live {
+    background: #f0fdf4;
+    border-color: #86efac;
+    color: #166534;
+}
+
+.live-spin-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #16a34a;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55);
+    animation: liveSpinPulse 1.8s infinite;
+}
+
+@keyframes liveSpinPulse {
+    0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55); }
+    70% { box-shadow: 0 0 0 6px rgba(22, 163, 74, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .live-spin-dot {
+        animation: none;
+    }
+}
+
+.now-playing-link {
+    color: #15803d;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.now-playing-link:hover,
+.now-playing-link:focus-visible {
+    text-decoration: underline;
+}

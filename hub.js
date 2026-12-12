@@ -234,4 +234,66 @@
             }
         });
     }
+
+    // Live Spotify "Currently Spinning" Pill (/api/now-playing)
+    const npPill = document.getElementById('nowPlayingPill');
+    const npDot = document.getElementById('nowPlayingDot');
+    const npValue = document.getElementById('nowPlayingValue');
+
+    if (npPill && npValue) {
+        const FALLBACK_TEXT = "Swangin' On Westheimer Radio";
+
+        function setFallbackState() {
+            npPill.classList.remove('is-live');
+            if (npDot) npDot.hidden = true;
+            npValue.textContent = FALLBACK_TEXT;
+        }
+
+        function setLiveTrackState(data) {
+            const label = data.artist ? `${data.title} — ${data.artist}` : data.title;
+            npPill.classList.add('is-live');
+            if (npDot) npDot.hidden = false;
+            npValue.textContent = '';
+
+            if (data.url && /^https:\/\/open\.spotify\.com\//.test(data.url)) {
+                const link = document.createElement('a');
+                link.href = data.url;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.className = 'now-playing-link';
+                link.textContent = label;
+                link.title = 'Open currently playing track on Spotify';
+                npValue.appendChild(link);
+            } else {
+                npValue.textContent = label;
+            }
+        }
+
+        async function refreshNowPlaying() {
+            if (document.hidden) return;
+            try {
+                const res = await fetch('/api/now-playing', {
+                    headers: { Accept: 'application/json' }
+                });
+                if (!res.ok) {
+                    setFallbackState();
+                    return;
+                }
+                const data = await res.json();
+                if (data && data.isPlaying && data.title) {
+                    setLiveTrackState(data);
+                } else {
+                    setFallbackState();
+                }
+            } catch {
+                setFallbackState();
+            }
+        }
+
+        refreshNowPlaying();
+        window.setInterval(refreshNowPlaying, 45000);
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) refreshNowPlaying();
+        });
+    }
 })();
