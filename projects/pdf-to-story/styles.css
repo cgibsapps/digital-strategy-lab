@@ -557,7 +557,7 @@ a:focus-visible {
     color: #cbd5e1;
 }
 
-/* Scrollytelling Chapter Cards */
+/* interactive briefing Chapter Cards */
 .section-subhead {
     font-size: 0.82rem;
     font-weight: 700;
@@ -1078,4 +1078,104 @@ body.embed-mode .embed-bar { display: flex; }
     margin: 0.45rem 0 0;
     line-height: 1.52;
     color: #475569;
+}
+
+/* ==========================================================================
+   V4 Upgrade: Unified Side-by-Side Real PDF Canvas & Interactive Briefing
+   ========================================================================== */
+.byo-loaded-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    padding: 0.55rem 0.85rem;
+    margin-top: 0.55rem;
+}
+
+.byo-loaded-text {
+    font-size: 0.81rem;
+    color: #14532d;
+    font-weight: 600;
+}
+
+.pdf-nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+}
+
+.pdf-page-jump {
+    width: 54px;
+    padding: 0.18rem 0.35rem;
+    border-radius: 4px;
+    border: 1px solid #475569;
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.pdf-page-total {
+    font-size: 0.74rem;
+    color: #cbd5e1;
+    font-weight: 600;
+}
+
+.uploaded-pdf-canvas-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 460px;
+}
+
+.uploaded-pdf-canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    background: #ffffff;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.22);
+    border-radius: 3px;
+}
+
+.pdf-canvas-loading {
+    font-size: 0.8rem;
+    color: #475569;
+    padding: 0.5rem 0.75rem;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    margin-bottom: 0.55rem;
+}
+
+.custom-export-bar {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 0.75rem;
+}
+
+.empty-custom-prompt {
+    background: #f8fafc;
+    border: 1px dashed #94a3b8;
+    border-radius: 10px;
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+    color: #475569;
+    font-size: 0.88rem;
+    line-height: 1.55;
+}
+
+.empty-custom-prompt strong {
+    display: block;
+    color: #0f172a;
+    font-size: 0.96rem;
+    margin-bottom: 0.3rem;
 }

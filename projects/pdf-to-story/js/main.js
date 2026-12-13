@@ -1,12 +1,13 @@
 import { WARD_DATA, METRICS, STORY_CHAPTERS, PDF_PAGES, CTA_PATHS } from './data/canopyData.js';
-import { renderPdfView } from './components/pdfView.js';
-import { renderStoryView } from './components/storyView.js';
-import { renderCanopyChart, destroyCanopyChart } from './components/chartPanel.js';
-import { escapeHtml, buildBriefingSummary, copyToClipboard } from './utils/helpers.js';
+import { renderPdfView, renderUploadedPdfView } from './components/pdfView.js';
+import { renderStoryView, renderCustomStoryView } from './components/storyView.js';
+import { renderCanopyChart, renderCustomStatsChart, destroyCanopyChart } from './components/chartPanel.js';
+import { buildBriefingSummary, copyToClipboard } from './utils/helpers.js';
 import {
     SAMPLE_CUSTOM_REPORT,
     extractPdfFileText,
     analyzeCustomReport,
+    buildSimulatedTextPages,
     buildCustomMarkdown,
     buildCustomBriefingHtml,
     triggerFileDownload
@@ -19,14 +20,24 @@ if (params.get('embed') === 'true') {
 
 const state = {
     sourceMode: 'demo', // 'demo' | 'custom'
-    viewMode: 'split',
+    viewMode: 'split', // 'pdf' | 'split' | 'story'
+    uploaderExpanded: false,
+    // Demo state
     pdfPage: 1,
     activeChapter: 'goal',
     activeMetric: 'canopyPct',
     wardFilter: 'all',
     showDataTable: false,
     ctaAudience: 'resident',
-    customReport: null
+    // Custom uploaded PDF / report state
+    customFileName: '',
+    customPdfDoc: null,
+    customTotalPages: 1,
+    customActivePage: 1,
+    customSimPages: null,
+    customReport: null,
+    customChapterIdx: 0,
+    customChartMetric: ''
 };
 
 let latestSummaryText = '';
@@ -34,6 +45,9 @@ let latestSummaryText = '';
 const dom = {
     sourceDemoBtn: document.getElementById('sourceDemoBtn'),
     sourceCustomBtn: document.getElementById('sourceCustomBtn'),
+    byoLoadedStrip: document.getElementById('byoLoadedStrip'),
+    byoLoadedText: document.getElementById('byoLoadedText'),
+    toggleUploaderBtn: document.getElementById('toggleUploaderBtn'),
     byoUploaderWrap: document.getElementById('byoUploaderWrap'),
     pdfDropZone: document.getElementById('pdfDropZone'),
     pdfFileInput: document.getElementById('pdfFileInput'),
@@ -42,8 +56,14 @@ const dom = {
     convertReportBtn: document.getElementById('convertReportBtn'),
     loadSamplePasteBtn: document.getElementById('loadSamplePasteBtn'),
     byoStatusMsg: document.getElementById('byoStatusMsg'),
-    customBriefingRoot: document.getElementById('customBriefingRoot'),
-    demoModeDeck: document.getElementById('demoModeDeck'),
+    modeBtnPdf: document.getElementById('modeBtnPdf'),
+    compOldText: document.getElementById('compOldText'),
+    compNewText: document.getElementById('compNewText'),
+    pdfHeading: document.getElementById('pdfHeading'),
+    pdfSubtext: document.getElementById('pdfSubtext'),
+    pdfFormatBadge: document.getElementById('pdfFormatBadge'),
+    storyHeading: document.getElementById('storyHeading'),
+    storySubtext: document.getElementById('storySubtext'),
     workspace: document.getElementById('briefingWorkspace'),
     modeBtns: document.querySelectorAll('[data-mode]'),
     pdfRoot: document.getElementById('pdfViewerRoot'),
@@ -57,105 +77,119 @@ function getFilteredWards() {
     return WARD_DATA;
 }
 
-function renderCustomBriefing() {
-    const r = state.customReport;
-    if (!r) {
-        dom.customBriefingRoot.hidden = true;
-        return;
-    }
-
-    const fs = r.filterSummary || {};
-    const filteredParts = [];
-    if (fs.skippedRegulatory > 0) {
-        filteredParts.push(`${fs.skippedRegulatory} regulatory / Form 10-K boilerplate section(s)`);
-    }
-    if (fs.skippedGarbled > 0) {
-        filteredParts.push(`${fs.skippedGarbled} garbled / broken-font section(s)`);
-    }
-
-    const filterBannerHtml = filteredParts.length ? `
-        <div class="smart-filter-banner" role="status">
-            <strong>Smart Content Filter Active:</strong> Automatically skipped <strong>${escapeHtml(filteredParts.join(' and '))}</strong> so your web briefing focuses strictly on clean, reader-friendly highlights.
-        </div>
-    ` : '';
-
-    dom.customBriefingRoot.hidden = false;
-    dom.customBriefingRoot.innerHTML = `
-        <div class="panel-title-row">
-            <div>
-                <h2 class="panel-title">Generated Web Briefing &mdash; ${escapeHtml(r.title)}</h2>
-                <p style="font-size:0.79rem;color:#475569;margin:0.15rem 0 0;">
-                    ${r.wordCount.toLocaleString('en-US')} clean narrative words &bull; ~${r.readMins} min web read
-                    ${r.years.length ? ` &bull; Years referenced: ${escapeHtml(r.years.join(', '))}` : ''}
-                </p>
-            </div>
-            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
-                <button type="button" class="btn-primary" data-action="dl-html">Download Briefing HTML</button>
-                <button type="button" class="btn-secondary" data-action="dl-md">Download Markdown (.md)</button>
-                <button type="button" class="btn-ghost" data-action="copy-custom-md">Copy Briefing Summary</button>
-            </div>
-        </div>
-
-        ${filterBannerHtml}
-
-        <header class="story-hero">
-            <span class="story-kicker">Content-Aware Web Briefing &bull; Distilled From Your Report</span>
-            <h3>${escapeHtml(r.title)}</h3>
-            <p>${escapeHtml(r.leadSummary)}</p>
-        </header>
-
-        ${r.stats.length ? `
-            <h3 style="font-size:0.9rem;margin:0.85rem 0 0.25rem;color:#0f172a;">Standout Figures &amp; Receipts Extracted</h3>
-            <div class="custom-stats-grid">
-                ${r.stats.map(s => `
-                    <article class="custom-stat-card">
-                        <div class="custom-stat-val">${escapeHtml(s.value)}</div>
-                        <div class="custom-stat-ctx">${escapeHtml(s.context)}</div>
-                    </article>
-                `).join('')}
-            </div>
-        ` : ''}
-
-        <h3 style="font-size:0.9rem;margin:0.85rem 0 0.25rem;color:#0f172a;">Useful Web Briefing Chapters (${r.chapters.length})</h3>
-        <div class="custom-chapters-grid">
-            ${r.chapters.map((c, idx) => `
-                <article class="custom-chap-card">
-                    <div class="chap-meta-row">
-                        <span class="chap-topic-badge">${escapeHtml(c.badge)}</span>
-                        ${c.keyStat ? `<span class="chap-stat-pill">${escapeHtml(c.keyStat)}</span>` : ''}
-                    </div>
-                    <h4>${idx + 1}. ${escapeHtml(c.heading)}</h4>
-                    <p class="chap-summary">${escapeHtml(c.summary)}</p>
-                    <details class="chap-source-details">
-                        <summary>Read cleaned source excerpt</summary>
-                        <p>${escapeHtml(c.fullExcerpt)}</p>
-                    </details>
-                </article>
-            `).join('')}
-        </div>
-    `;
-}
-
-function renderApp() {
+function updateDynamicChrome() {
     const isCustom = state.sourceMode === 'custom';
     dom.sourceDemoBtn.setAttribute('aria-pressed', isCustom ? 'false' : 'true');
     dom.sourceCustomBtn.setAttribute('aria-pressed', isCustom ? 'true' : 'false');
-    dom.byoUploaderWrap.hidden = !isCustom;
-    dom.demoModeDeck.hidden = isCustom;
-    dom.workspace.hidden = isCustom;
 
-    if (isCustom) {
-        destroyCanopyChart();
-        renderCustomBriefing();
-        return;
+    const hasCustomLoaded = isCustom && Boolean(state.customReport);
+    dom.byoLoadedStrip.hidden = !hasCustomLoaded;
+    dom.byoUploaderWrap.hidden = !isCustom || (hasCustomLoaded && !state.uploaderExpanded);
+
+    if (hasCustomLoaded) {
+        const pageStr = state.customPdfDoc
+            ? `${state.customTotalPages}-page PDF`
+            : `${state.customReport.wordCount.toLocaleString('en-US')}-word report`;
+        dom.byoLoadedText.textContent = `Loaded: ${state.customFileName || state.customReport.title} (${pageStr} → ${state.customReport.chapters.length} interactive chapters)`;
+        dom.toggleUploaderBtn.textContent = state.uploaderExpanded ? 'Hide Upload Box' : 'Change File / Edit Text';
     }
 
-    dom.customBriefingRoot.hidden = true;
+    if (isCustom && state.customReport) {
+        const r = state.customReport;
+        const pageWord = state.customPdfDoc ? `${state.customTotalPages}-Page` : 'Static';
+        dom.modeBtnPdf.textContent = state.customPdfDoc ? `Traditional ${state.customTotalPages}-Page PDF` : 'Traditional Static Report';
+        dom.pdfHeading.textContent = state.customPdfDoc
+            ? `Traditional ${state.customTotalPages}-Page Research PDF`
+            : 'Traditional Static Report Draft';
+        dom.pdfSubtext.textContent = state.customPdfDoc
+            ? 'Actual uploaded PDF pages rendered locally in your browser via pdf.js'
+            : 'Raw pasted report text shown in a cramped print-style layout';
+        dom.pdfFormatBadge.textContent = state.customPdfDoc ? 'Uploaded PDF • Static' : 'Raw Text • Static';
+
+        const skipCount = (r.filterSummary?.skippedGarbled || 0) + (r.filterSummary?.skippedRegulatory || 0);
+        dom.compOldText.textContent = `Grade ${r.sourceGrade} • ${pageWord} layout${skipCount ? ` • ${skipCount} boilerplate/garbled section(s)` : ''} • Dense blocks`;
+        dom.compNewText.textContent = `~${r.readMins} min web read • ${r.chapters.length} clickable chapters • ${r.stats.length} extracted stats • HTML/MD export`;
+    } else if (isCustom) {
+        dom.modeBtnPdf.textContent = 'Traditional Uploaded PDF';
+        dom.pdfHeading.textContent = 'Traditional Uploaded Research PDF';
+        dom.pdfSubtext.textContent = 'Drop any .PDF or paste report text above to inspect it here';
+        dom.pdfFormatBadge.textContent = 'Ready for Upload';
+        dom.compOldText.textContent = 'Static PDF or raw report draft • Hard to scan on mobile';
+        dom.compNewText.textContent = 'Auto-filtered plain-language chapters • Extracted charts • WCAG tables';
+    } else {
+        dom.modeBtnPdf.textContent = 'Traditional 20-Page PDF';
+        dom.pdfHeading.textContent = 'Traditional 20-Page Research PDF';
+        dom.pdfSubtext.textContent = 'Simulated static white paper layout (common print-first workflow)';
+        dom.pdfFormatBadge.textContent = 'Print-First • Static';
+        dom.compOldText.textContent = 'Grade 16.4 prose • Fixed 2-column print • Buried Ward tables • No direct CTA';
+        dom.compNewText.textContent = 'Grade 8.2 plain language • Mobile-first & WCAG AA • Interactive Chart.js • Role-based CTA';
+    }
+}
+
+function renderApp() {
+    updateDynamicChrome();
+
     dom.workspace.className = `briefing-workspace mode-${state.viewMode}`;
     dom.modeBtns.forEach(btn => {
         btn.setAttribute('aria-pressed', btn.dataset.mode === state.viewMode ? 'true' : 'false');
     });
 
+    if (state.sourceMode === 'custom') {
+        if (!state.customReport) {
+            destroyCanopyChart();
+            dom.pdfRoot.innerHTML = `
+                <div class="empty-custom-prompt">
+                    <strong>No PDF Loaded Yet</strong>
+                    <span>Drop any <code>.pdf</code> or <code>.txt</code> file in the upload box above (or click <em>Try Sample Policy Text</em>) to preview its original pages here.</span>
+                </div>
+            `;
+            renderCustomStoryView(dom.storyRoot, { report: null });
+            latestSummaryText = '';
+            return;
+        }
+
+        if (state.viewMode !== 'story') {
+            renderUploadedPdfView(dom.pdfRoot, {
+                pdfDoc: state.customPdfDoc,
+                fileName: state.customFileName,
+                activePage: state.customActivePage,
+                totalPages: state.customTotalPages,
+                report: state.customReport,
+                simulatedPages: state.customSimPages
+            });
+        }
+
+        if (state.viewMode !== 'pdf') {
+            const metricKeys = Object.keys(state.customReport.chartMetrics || {});
+            const activeMetricKey = metricKeys.includes(state.customChartMetric)
+                ? state.customChartMetric
+                : (metricKeys[0] || '');
+            state.customChartMetric = activeMetricKey;
+
+            renderCustomStoryView(dom.storyRoot, {
+                report: state.customReport,
+                activeChapterIdx: state.customChapterIdx,
+                activeChartMetric: activeMetricKey,
+                showDataTable: state.showDataTable
+            });
+
+            if (activeMetricKey) {
+                const canvasEl = document.getElementById('customStatsCanvas');
+                renderCustomStatsChart(canvasEl, {
+                    metricMeta: state.customReport.chartMetrics[activeMetricKey]
+                });
+            } else {
+                destroyCanopyChart();
+            }
+        } else {
+            destroyCanopyChart();
+        }
+
+        latestSummaryText = buildCustomMarkdown(state.customReport);
+        return;
+    }
+
+    // Built-in DC Canopy Demo
     const filteredRows = getFilteredWards();
     const activeChapterObj = STORY_CHAPTERS.find(c => c.id === state.activeChapter) || STORY_CHAPTERS[0];
     const activeCtaObj = CTA_PATHS[state.ctaAudience] || CTA_PATHS.resident;
@@ -203,7 +237,19 @@ async function handleFileUpload(file) {
         const extracted = await extractPdfFileText(file);
         dom.byoTitleInput.value = extracted.title;
         dom.byoTextInput.value = extracted.text;
+
+        state.customFileName = extracted.fileName || file.name;
+        state.customPdfDoc = extracted.pdfDoc || null;
+        state.customTotalPages = extracted.pageCount || 1;
+        state.customActivePage = 1;
+        state.customSimPages = extracted.pdfDoc ? null : buildSimulatedTextPages(extracted.title, extracted.text);
         state.customReport = analyzeCustomReport(extracted.title, extracted.text, extracted.extractionMeta);
+        state.customChapterIdx = 0;
+        state.customChartMetric = '';
+        state.showDataTable = false;
+        state.sourceMode = 'custom';
+        state.uploaderExpanded = false;
+
         const m = extracted.extractionMeta || {};
         const skipTxt = (m.skippedGarbled || m.skippedRegulatory)
             ? ` (auto-filtered ${(m.skippedGarbled || 0) + (m.skippedRegulatory || 0)} garbled/regulatory pages)`
@@ -222,7 +268,13 @@ dom.sourceDemoBtn.addEventListener('click', () => {
 
 dom.sourceCustomBtn.addEventListener('click', () => {
     state.sourceMode = 'custom';
+    if (!state.customReport) state.uploaderExpanded = true;
     renderApp();
+});
+
+dom.toggleUploaderBtn.addEventListener('click', () => {
+    state.uploaderExpanded = !state.uploaderExpanded;
+    updateDynamicChrome();
 });
 
 dom.pdfFileInput.addEventListener('change', (e) => {
@@ -247,8 +299,17 @@ dom.pdfDropZone.addEventListener('drop', (e) => {
 dom.loadSamplePasteBtn.addEventListener('click', () => {
     dom.byoTitleInput.value = SAMPLE_CUSTOM_REPORT.title;
     dom.byoTextInput.value = SAMPLE_CUSTOM_REPORT.text;
+    state.customFileName = 'MidAtlantic_Transit_2026.txt';
+    state.customPdfDoc = null;
+    state.customSimPages = buildSimulatedTextPages(SAMPLE_CUSTOM_REPORT.title, SAMPLE_CUSTOM_REPORT.text);
+    state.customTotalPages = Object.keys(state.customSimPages).length;
+    state.customActivePage = 1;
     state.customReport = analyzeCustomReport(SAMPLE_CUSTOM_REPORT.title, SAMPLE_CUSTOM_REPORT.text);
-    dom.byoStatusMsg.textContent = 'Loaded sample report and converted to web briefing.';
+    state.customChapterIdx = 0;
+    state.customChartMetric = '';
+    state.sourceMode = 'custom';
+    state.uploaderExpanded = false;
+    dom.byoStatusMsg.textContent = 'Loaded sample policy text into side-by-side briefing!';
     renderApp();
 });
 
@@ -258,26 +319,21 @@ dom.convertReportBtn.addEventListener('click', () => {
         dom.byoStatusMsg.textContent = 'Drop a .PDF/.TXT file or paste report text first.';
         return;
     }
-    state.customReport = analyzeCustomReport(dom.byoTitleInput.value || 'Custom Report Briefing', text);
-    dom.byoStatusMsg.textContent = 'Converted report to scannable web briefing!';
+    const title = dom.byoTitleInput.value.trim() || 'Custom Report Briefing';
+    // Keep uploaded binary PDF if user edited extracted text after uploading a PDF; otherwise build simulated print pages
+    if (!state.customPdfDoc) {
+        state.customFileName = `${title.replace(/[^a-z0-9]+/gi, '_')}.txt`;
+        state.customSimPages = buildSimulatedTextPages(title, text);
+        state.customTotalPages = Object.keys(state.customSimPages).length;
+        state.customActivePage = 1;
+    }
+    state.customReport = analyzeCustomReport(title, text);
+    state.customChapterIdx = 0;
+    state.customChartMetric = '';
+    state.sourceMode = 'custom';
+    state.uploaderExpanded = false;
+    dom.byoStatusMsg.textContent = 'Converted report into side-by-side interactive briefing!';
     renderApp();
-});
-
-dom.customBriefingRoot.addEventListener('click', (e) => {
-    if (!state.customReport) return;
-    const slug = state.customReport.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'web-briefing';
-    if (e.target.closest('[data-action="dl-html"]')) {
-        triggerFileDownload(buildCustomBriefingHtml(state.customReport), `${slug}.html`, 'text/html;charset=utf-8');
-        return;
-    }
-    if (e.target.closest('[data-action="dl-md"]')) {
-        triggerFileDownload(buildCustomMarkdown(state.customReport), `${slug}.md`, 'text/markdown;charset=utf-8');
-        return;
-    }
-    const copyBtn = e.target.closest('[data-action="copy-custom-md"]');
-    if (copyBtn) {
-        copyToClipboard(buildCustomMarkdown(state.customReport), copyBtn, 'Copy Briefing Summary', 'Copied Summary ✓');
-    }
 });
 
 dom.modeBtns.forEach(btn => {
@@ -287,14 +343,95 @@ dom.modeBtns.forEach(btn => {
     });
 });
 
+// Delegated events inside Left PDF Viewer (supports BOTH Demo & Real Uploaded PDFs)
 dom.pdfRoot.addEventListener('click', (e) => {
     const pageBtn = e.target.closest('[data-pdf-page]');
-    if (!pageBtn) return;
-    state.pdfPage = Number(pageBtn.dataset.pdfPage);
-    renderApp();
+    if (pageBtn) {
+        const num = Number(pageBtn.dataset.pdfPage);
+        if (state.sourceMode === 'custom') {
+            state.customActivePage = num;
+        } else {
+            state.pdfPage = num;
+        }
+        renderApp();
+        return;
+    }
+
+    const navBtn = e.target.closest('[data-pdf-nav]');
+    if (navBtn && state.sourceMode === 'custom') {
+        const delta = navBtn.dataset.pdfNav === 'next' ? 1 : -1;
+        state.customActivePage = Math.max(1, Math.min(state.customTotalPages, state.customActivePage + delta));
+        renderUploadedPdfView(dom.pdfRoot, {
+            pdfDoc: state.customPdfDoc,
+            fileName: state.customFileName,
+            activePage: state.customActivePage,
+            totalPages: state.customTotalPages,
+            report: state.customReport,
+            simulatedPages: state.customSimPages
+        });
+    }
 });
 
+dom.pdfRoot.addEventListener('change', (e) => {
+    if (e.target.id === 'pdfPageJumpInput' && state.sourceMode === 'custom') {
+        const target = Math.max(1, Math.min(state.customTotalPages, Number(e.target.value) || 1));
+        state.customActivePage = target;
+        renderUploadedPdfView(dom.pdfRoot, {
+            pdfDoc: state.customPdfDoc,
+            fileName: state.customFileName,
+            activePage: state.customActivePage,
+            totalPages: state.customTotalPages,
+            report: state.customReport,
+            simulatedPages: state.customSimPages
+        });
+    }
+});
+
+// Delegated events inside Right Interactive Briefing (supports BOTH Demo & Custom)
 dom.storyRoot.addEventListener('click', (e) => {
+    // Custom mode chapter switcher
+    const customChapBtn = e.target.closest('[data-custom-chapter]');
+    if (customChapBtn && state.sourceMode === 'custom') {
+        state.customChapterIdx = Number(customChapBtn.dataset.customChapter) || 0;
+        renderApp();
+        return;
+    }
+
+    // Custom mode chart metric switcher
+    const customMetBtn = e.target.closest('[data-custom-metric]');
+    if (customMetBtn && state.sourceMode === 'custom') {
+        state.customChartMetric = customMetBtn.dataset.customMetric;
+        renderApp();
+        return;
+    }
+
+    // Custom mode exports
+    if (state.sourceMode === 'custom' && state.customReport) {
+        const slug = state.customReport.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'web-briefing';
+        if (e.target.closest('[data-action="dl-html"]')) {
+            triggerFileDownload(buildCustomBriefingHtml(state.customReport), `${slug}.html`, 'text/html;charset=utf-8');
+            return;
+        }
+        if (e.target.closest('[data-action="dl-md"]')) {
+            triggerFileDownload(buildCustomMarkdown(state.customReport), `${slug}.md`, 'text/markdown;charset=utf-8');
+            return;
+        }
+        const copyCustomBtn = e.target.closest('[data-action="copy-custom-md"]');
+        if (copyCustomBtn) {
+            copyToClipboard(buildCustomMarkdown(state.customReport), copyCustomBtn, 'Copy Briefing Summary', 'Copied Summary ✓');
+            return;
+        }
+    }
+
+    // Shared WCAG table toggle
+    const tableBtn = e.target.closest('[data-action="toggle-table"]');
+    if (tableBtn) {
+        state.showDataTable = !state.showDataTable;
+        renderApp();
+        return;
+    }
+
+    // Demo mode controls
     const chapterBtn = e.target.closest('[data-chapter]');
     if (chapterBtn) {
         const chapter = STORY_CHAPTERS.find(c => c.id === chapterBtn.dataset.chapter);
@@ -321,13 +458,6 @@ dom.storyRoot.addEventListener('click', (e) => {
         return;
     }
 
-    const tableBtn = e.target.closest('[data-action="toggle-table"]');
-    if (tableBtn) {
-        state.showDataTable = !state.showDataTable;
-        renderApp();
-        return;
-    }
-
     const ctaBtn = e.target.closest('[data-cta]');
     if (ctaBtn && CTA_PATHS[ctaBtn.dataset.cta]) {
         state.ctaAudience = ctaBtn.dataset.cta;
@@ -343,6 +473,7 @@ dom.storyRoot.addEventListener('click', (e) => {
 });
 
 dom.copyBriefingBtn.addEventListener('click', () => {
+    if (!latestSummaryText) return;
     copyToClipboard(latestSummaryText, dom.copyBriefingBtn, 'Copy Briefing Summary', 'Copied Summary ✓');
 });
 

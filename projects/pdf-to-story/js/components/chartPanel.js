@@ -115,3 +115,75 @@ export function renderCanopyChart(canvasEl, { rows, metricMeta }) {
         }
     });
 }
+
+export function renderCustomStatsChart(canvasEl, { metricMeta }) {
+    if (!canvasEl || !metricMeta || !Array.isArray(metricMeta.rows) || !metricMeta.rows.length) return;
+
+    destroyCanopyChart();
+
+    if (typeof window.Chart === 'undefined') {
+        const parent = canvasEl.parentElement;
+        if (parent) {
+            parent.innerHTML = `<p style="color:#475569;font-size:0.86rem;">Chart.js did not load (offline mode). Toggle <strong>Show Accessible Data Table (WCAG)</strong> below to inspect extracted figures.</p>`;
+        }
+        return;
+    }
+
+    const rows = metricMeta.rows;
+    const isPct = metricMeta.id === 'percent';
+    const palette = ['#2563eb', '#15803d', '#0284c7', '#d97706', '#7c3aed', '#0f766e'];
+
+    chartInstance = new window.Chart(canvasEl.getContext('2d'), {
+        type: 'bar',
+        data: {
+            labels: rows.map(r => r.label),
+            datasets: [{
+                label: metricMeta.label,
+                data: rows.map(r => r.numericValue),
+                backgroundColor: rows.map((_, i) => palette[i % palette.length]),
+                borderRadius: 5,
+                maxBarThickness: 32
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: { duration: 260 },
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        label(ctx) {
+                            const row = rows[ctx.dataIndex];
+                            return row ? `${row.displayValue}` : `${ctx.parsed.x}`;
+                        },
+                        afterLabel(ctx) {
+                            const row = rows[ctx.dataIndex];
+                            if (!row || !row.context) return '';
+                            return row.context.length > 90 ? `${row.context.slice(0, 87)}…` : row.context;
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    suggestedMax: isPct ? 100 : undefined,
+                    title: {
+                        display: true,
+                        text: metricMeta.axisTitle,
+                        color: '#475569',
+                        font: { size: 11, weight: '600' }
+                    },
+                    grid: { color: '#e2e8f0' },
+                    ticks: { color: '#475569' }
+                },
+                y: {
+                    grid: { display: false },
+                    ticks: { color: '#0f172a', font: { size: 11, weight: '600' } }
+                }
+            }
+        }
+    });
+}

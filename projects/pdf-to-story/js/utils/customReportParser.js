@@ -218,8 +218,10 @@ export async function extractPdfFileText(file) {
         const text = await file.text();
         return {
             title: name.replace(/\.(txt|md)$/i, ''),
+            fileName: name,
             text,
             pageCount: 1,
+            pdfDoc: null,
             extractionMeta: { scannedPages: 1, usablePages: 1, skippedGarbled: 0, skippedRegulatory: 0 }
         };
     }
@@ -286,8 +288,10 @@ export async function extractPdfFileText(file) {
 
     return {
         title: name.replace(/\.pdf$/i, '').replace(/[_-]+/g, ' '),
+        fileName: name,
         text: usablePageBlocks.join('\n\n'),
         pageCount: pdf.numPages,
+        pdfDoc: pdf,
         extractionMeta: {
             scannedPages: maxPages,
             usablePages: usablePageBlocks.length,
@@ -583,6 +587,14 @@ export function analyzeCustomReport(title, rawText, extractionMeta = null) {
     const totalSkippedGarbled = (extractionMeta?.skippedGarbled || 0) + cleaned.droppedGarbledBlocks;
     const totalSkippedRegulatory = (extractionMeta?.skippedRegulatory || 0) + cleaned.droppedRegulatoryBlocks;
 
+    const sourceGrade = estimateReadingGrade(cleanText);
+    const briefingGrade = estimateReadingGrade(chapters.map(c => c.summary).join(' '));
+    const chartMetrics = extractChartableSeries(stats);
+    const takeaways = chapters.slice(0, 3).map(c => ({
+        title: c.heading,
+        detail: c.summary.split(/(?<=[.!?])\s+/)[0] || c.summary
+    }));
+
     return {
         title: (title || 'Untitled Report').trim(),
         wordCount,
@@ -590,6 +602,10 @@ export function analyzeCustomReport(title, rawText, extractionMeta = null) {
         years,
         stats,
         chapters,
+        takeaways,
+        chartMetrics,
+        sourceGrade,
+        briefingGrade,
         leadSummary: leadCandidate,
         filterSummary: {
             scannedPages: extractionMeta?.scannedPages || null,
@@ -660,4 +676,148 @@ export function triggerFileDownload(content, filename, mimeType) {
     a.click();
     document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// ============================================================================
+// 5. Reading Grade, Auto-Chartable Stat Series & Simulated Print Pages
+// ============================================================================
+function countSyllables(word = '') {
+    const w = word.toLowerCase().replace(/[^a-z]/g, '');
+    if (!w) return 1;
+    if (w.length <= 3) return 1;
+    const cleaned = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, '');
+    const m = cleaned.match(/[aeiouy]{1,2}/g);
+    return Math.max(1, m ? m.length : 1);
+}
+
+export function estimateReadingGrade(text = '') {
+    const sentences = splitCleanSentences(text);
+    const words = String(text || '').match(/[A-Za-z][A-Za-z'-]*/g) || [];
+    if (words.length < 30 || !sentences.length) return 10.5;
+    const sampleWords = words.slice(0, 600);
+    const syllables = sampleWords.reduce((sum, w) => sum + countSyllables(w), 0);
+    const avgWordsPerSent = words.length / Math.max(1, sentences.length);
+    const avgSylPerWord = syllables / Math.max(1, sampleWords.length);
+    const grade = 0.39 * avgWordsPerSent + 11.8 * avgSylPerWord - 15.59;
+    return Number(Math.max(6.0, Math.min(18.0, grade)).toFixed(1));
+}
+
+function makeShortStatLabel(statValue, context = '') {
+    // Strip the stat value itself and pull 3–5 meaningful nearby words for chart axis labels
+    const clean = String(context || '')
+        .replace(statValue, '')
+        .replace(/[^\w\s-]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+    const stop = new Set(['the', 'and', 'for', 'with', 'that', 'this', 'from', 'our', 'are', 'was', 'were', 'have', 'has', 'had', 'will', 'their', 'which', 'been', 'into', 'also', 'over', 'year', 'about', 'through', 'these', 'such', 'other', 'than', 'its', 'they', 'we', 'in', 'of', 'to', 'on', 'at', 'as', 'by', 'is', 'be', 'or', 'an', 'a', 'of', 'per', 'all']);
+    const words = clean.split(' ').filter(w => w.length > 2 && !stop.has(w.toLowerCase()));
+    const picked = words.slice(0, 4).join(' ');
+    return picked ? (picked.length > 28 ? `${picked.slice(0, 26)}…` : picked) : statValue;
+}
+
+export function extractChartableSeries(stats = []) {
+    const pctItems = [];
+    const dollarItems = [];
+
+    for (const st of stats) {
+        const valStr = String(st.value || '').trim();
+        const pctMatch = valStr.match(/^(\d+(?:\.\d+)?)%$/);
+        if (pctMatch) {
+            const num = parseFloat(pctMatch[1]);
+            if (Number.isFinite(num) && num > 0 && num <= 100) {
+                pctItems.push({
+                    label: makeShortStatLabel(valStr, st.context),
+                    displayValue: valStr,
+                    numericValue: num,
+                    context: st.context
+                });
+            }
+            continue;
+        }
+
+        const dolMatch = valStr.match(/^\$(\d[\d,.]*)\s*(billion|million|thousand|B|M|K)?/i);
+        if (dolMatch) {
+            let num = parseFloat(dolMatch[1].replace(/,/g, ''));
+            const unit = (dolMatch[2] || '').toLowerCase();
+            if (unit === 'billion' || unit === 'b') num *= 1000; // normalize to $ Millions
+            else if (unit === 'thousand' || unit === 'k') num /= 1000;
+            else if (!unit) num /= 1000000;
+            if (Number.isFinite(num) && num >= 0.05) {
+                dollarItems.push({
+                    label: makeShortStatLabel(valStr, st.context),
+                    displayValue: valStr,
+                    numericValue: Number(num.toFixed(2)),
+                    context: st.context
+                });
+            }
+        }
+    }
+
+    const metrics = {};
+    if (pctItems.length >= 2) {
+        metrics.percent = {
+            id: 'percent',
+            label: 'Key Percentages (%)',
+            unit: '%',
+            axisTitle: 'Reported Percentage (%)',
+            subtitle: 'Auto-extracted percentage figures from your uploaded report',
+            rows: pctItems.slice(0, 6)
+        };
+    }
+    if (dollarItems.length >= 2) {
+        metrics.dollars = {
+            id: 'dollars',
+            label: 'Dollar Figures ($M)',
+            unit: 'M',
+            axisTitle: 'Reported Dollar Scale ($ Millions)',
+            subtitle: 'Auto-extracted dollar milestones normalized to $ Millions',
+            rows: dollarItems.slice(0, 6)
+        };
+    }
+
+    return metrics;
+}
+
+export function buildSimulatedTextPages(title, rawText) {
+    const clean = String(rawText || '').replace(/\r\n/g, '\n').trim();
+    const paras = clean.split(/\n{2,}/).map(p => p.trim()).filter(Boolean);
+    const pages = {};
+    let pageNum = 1;
+    let bucket = [];
+    let charCount = 0;
+
+    for (const p of paras) {
+        bucket.push(p);
+        charCount += p.length;
+        if (charCount >= 1100 || bucket.length >= 4) {
+            pages[pageNum] = {
+                pageNum: `Page ${pageNum}`,
+                runningHead: `${(title || 'Uploaded Report').toUpperCase()} — STATIC PRINT VIEW`,
+                title: pageNum === 1 ? (title || 'Uploaded Report') : `${title || 'Uploaded Report'} (cont.)`,
+                meta: 'Simulated 2-column dense print layout from pasted/text source',
+                sectionLabel: `SECTION ${pageNum}`,
+                paragraphs: bucket,
+                footnote: 'Dense static text layout prior to plain-language web restructuring.',
+                frictionNote: 'Dense unformatted prose requires readers to scan manually for key statistics and takeaways.'
+            };
+            pageNum += 1;
+            bucket = [];
+            charCount = 0;
+            if (pageNum > 8) break;
+        }
+    }
+    if (bucket.length && pageNum <= 8) {
+        pages[pageNum] = {
+            pageNum: `Page ${pageNum}`,
+            runningHead: `${(title || 'Uploaded Report').toUpperCase()} — STATIC PRINT VIEW`,
+            title: pageNum === 1 ? (title || 'Uploaded Report') : `${title || 'Uploaded Report'} (cont.)`,
+            meta: 'Simulated 2-column dense print layout from pasted/text source',
+            sectionLabel: `SECTION ${pageNum}`,
+            paragraphs: bucket,
+            footnote: 'Dense static text layout prior to plain-language web restructuring.',
+            frictionNote: 'Dense unformatted prose requires readers to scan manually for key statistics and takeaways.'
+        };
+    }
+    return pages;
 }

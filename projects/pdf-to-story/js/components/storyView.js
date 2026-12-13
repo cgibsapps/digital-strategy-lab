@@ -168,3 +168,172 @@ export function renderStoryView(container, {
         </section>
     `;
 }
+
+export function renderCustomStoryView(container, { report, activeChapterIdx = 0, activeChartMetric = '', showDataTable = false }) {
+    if (!container) return;
+
+    if (!report) {
+        container.innerHTML = `
+            <div class="empty-custom-prompt">
+                <strong>Drop a .PDF or Paste a Report Above to Transform It Side-by-Side</strong>
+                <span>Once loaded, the real PDF pages appear on the left and your distilled interactive chapter cards, extracted charts, and HTML/Markdown exports appear right here.</span>
+            </div>
+        `;
+        return;
+    }
+
+    const chapters = report.chapters || [];
+    const safeIdx = Math.max(0, Math.min(chapters.length - 1, activeChapterIdx));
+    const activeChap = chapters[safeIdx] || { heading: 'Summary', badge: 'Overview', summary: report.leadSummary, fullExcerpt: report.leadSummary, keyStat: '' };
+
+    const fs = report.filterSummary || {};
+    const filteredParts = [];
+    if (fs.skippedRegulatory > 0) filteredParts.push(`${fs.skippedRegulatory} regulatory / Form 10-K boilerplate section(s)`);
+    if (fs.skippedGarbled > 0) filteredParts.push(`${fs.skippedGarbled} garbled / broken-font section(s)`);
+
+    const filterBannerHtml = filteredParts.length ? `
+        <div class="smart-filter-banner" role="status">
+            <strong>Smart Content Filter Active:</strong> Automatically skipped <strong>${escapeHtml(filteredParts.join(' and '))}</strong> so this briefing focuses strictly on clean, useful narrative highlights.
+        </div>
+    ` : '';
+
+    const metricKeys = Object.keys(report.chartMetrics || {});
+    const metricMeta = metricKeys.length
+        ? (report.chartMetrics[activeChartMetric] || report.chartMetrics[metricKeys[0]])
+        : null;
+
+    const chartSectionHtml = metricMeta ? `
+        <div class="chart-card">
+            <div class="chart-controls">
+                <div class="chip-group" role="group" aria-label="Select extracted data chart">
+                    ${metricKeys.map(k => {
+                        const m = report.chartMetrics[k];
+                        return `<button type="button" class="chip-btn" data-custom-metric="${escapeHtml(m.id)}" aria-pressed="${m.id === metricMeta.id ? 'true' : 'false'}">${escapeHtml(m.label)}</button>`;
+                    }).join('')}
+                </div>
+            </div>
+
+            <div class="chart-canvas-wrap">
+                <canvas id="customStatsCanvas" role="img" aria-label="Horizontal bar chart displaying ${escapeHtml(metricMeta.axisTitle)}"></canvas>
+            </div>
+
+            <div class="chart-footer-bar">
+                <span>${escapeHtml(metricMeta.subtitle)}</span>
+                <button type="button" class="chip-btn" data-action="toggle-table" aria-expanded="${showDataTable ? 'true' : 'false'}">
+                    ${showDataTable ? 'Hide Accessible Data Table' : 'Show Accessible Data Table (WCAG)'}
+                </button>
+            </div>
+
+            ${showDataTable ? `
+                <div class="wcag-table-wrap">
+                    <table class="wcag-table">
+                        <caption>Auto-Extracted Figures From ${escapeHtml(report.title)}</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Figure</th>
+                                <th scope="col">Source Context</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${(report.stats || []).map(s => `
+                                <tr>
+                                    <td><strong>${escapeHtml(s.value)}</strong></td>
+                                    <td>${escapeHtml(s.context)}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            ` : ''}
+        </div>
+    ` : (report.stats?.length ? `
+        <div class="custom-stats-grid">
+            ${report.stats.map(s => `
+                <article class="custom-stat-card">
+                    <div class="custom-stat-val">${escapeHtml(s.value)}</div>
+                    <div class="custom-stat-ctx">${escapeHtml(s.context)}</div>
+                </article>
+            `).join('')}
+        </div>
+    ` : '');
+
+    container.innerHTML = `
+        ${filterBannerHtml}
+
+        <header class="story-hero">
+            <span class="story-kicker">Audience-First Web Briefing &bull; Distilled Locally</span>
+            <h3>${escapeHtml(report.title)}</h3>
+            <p>${escapeHtml(report.leadSummary)}</p>
+            <div class="kpi-row">
+                <div class="kpi-tile">
+                    <span class="kpi-num">~${report.readMins} min read</span>
+                    <span class="kpi-label">${report.wordCount.toLocaleString('en-US')} clean narrative words</span>
+                </div>
+                <div class="kpi-tile">
+                    <span class="kpi-num">${chapters.length} Chapters</span>
+                    <span class="kpi-label">Content-aware topic cards</span>
+                </div>
+                <div class="kpi-tile">
+                    <span class="kpi-num">${(report.stats || []).length} Key Stats</span>
+                    <span class="kpi-label">${report.years?.length ? `Years: ${escapeHtml(report.years.slice(-3).join(', '))}` : 'Auto-extracted highlights'}</span>
+                </div>
+            </div>
+        </header>
+
+        <h4 class="section-subhead">1. Interactive Story Chapters (Click Any Chapter)</h4>
+        <div class="chapter-grid" role="group" aria-label="Interactive briefing chapters">
+            ${chapters.map((ch, idx) => `
+                <button
+                    type="button"
+                    class="chapter-card"
+                    data-custom-chapter="${idx}"
+                    aria-pressed="${idx === safeIdx ? 'true' : 'false'}"
+                >
+                    <span class="chapter-step">Chapter ${idx + 1} &bull; ${escapeHtml(ch.badge)}</span>
+                    <span class="chapter-title">${escapeHtml(ch.heading)}</span>
+                </button>
+            `).join('')}
+        </div>
+
+        <div class="chapter-spotlight" aria-live="polite">
+            <div class="chap-meta-row">
+                <span class="chap-topic-badge">${escapeHtml(activeChap.badge)}</span>
+                ${activeChap.keyStat ? `<span class="chap-stat-pill">Key Figure: ${escapeHtml(activeChap.keyStat)}</span>` : ''}
+            </div>
+            <h4>${safeIdx + 1}. ${escapeHtml(activeChap.heading)}</h4>
+            <p>${escapeHtml(activeChap.summary)}</p>
+            <details class="chap-source-details">
+                <summary>Read cleaned source excerpt</summary>
+                <p>${escapeHtml(activeChap.fullExcerpt)}</p>
+            </details>
+        </div>
+
+        ${chartSectionHtml}
+
+        ${report.takeaways?.length ? `
+            <h4 class="section-subhead">2. Plain-Language Takeaways</h4>
+            <ul class="takeaway-list">
+                ${report.takeaways.map(tk => `
+                    <li class="takeaway-item">
+                        <strong>${escapeHtml(tk.title)}</strong>
+                        <span>${escapeHtml(tk.detail)}</span>
+                    </li>
+                `).join('')}
+            </ul>
+        ` : ''}
+
+        <section class="cta-box" aria-label="Export web briefing">
+            <div class="cta-header">
+                <h4>3. Publish &amp; Share Your Web Briefing</h4>
+            </div>
+            <div class="cta-body">
+                <p>Export this distilled briefing as a standalone, mobile-friendly HTML page or clean Markdown file for your CMS, newsletter, or stakeholder deck.</p>
+                <div class="custom-export-bar">
+                    <button type="button" class="btn-primary" data-action="dl-html">Download Briefing HTML</button>
+                    <button type="button" class="btn-secondary" data-action="dl-md">Download Markdown (.md)</button>
+                    <button type="button" class="btn-secondary" data-action="copy-custom-md">Copy Briefing Summary</button>
+                </div>
+            </div>
+        </section>
+    `;
+}
