@@ -64,13 +64,28 @@ function renderCustomBriefing() {
         return;
     }
 
+    const fs = r.filterSummary || {};
+    const filteredParts = [];
+    if (fs.skippedRegulatory > 0) {
+        filteredParts.push(`${fs.skippedRegulatory} regulatory / Form 10-K boilerplate section(s)`);
+    }
+    if (fs.skippedGarbled > 0) {
+        filteredParts.push(`${fs.skippedGarbled} garbled / broken-font section(s)`);
+    }
+
+    const filterBannerHtml = filteredParts.length ? `
+        <div class="smart-filter-banner" role="status">
+            <strong>Smart Content Filter Active:</strong> Automatically skipped <strong>${escapeHtml(filteredParts.join(' and '))}</strong> so your web briefing focuses strictly on clean, reader-friendly highlights.
+        </div>
+    ` : '';
+
     dom.customBriefingRoot.hidden = false;
     dom.customBriefingRoot.innerHTML = `
         <div class="panel-title-row">
             <div>
                 <h2 class="panel-title">Generated Web Briefing &mdash; ${escapeHtml(r.title)}</h2>
                 <p style="font-size:0.79rem;color:#475569;margin:0.15rem 0 0;">
-                    ${r.wordCount.toLocaleString('en-US')} words &bull; ~${r.readMins} min web read
+                    ${r.wordCount.toLocaleString('en-US')} clean narrative words &bull; ~${r.readMins} min web read
                     ${r.years.length ? ` &bull; Years referenced: ${escapeHtml(r.years.join(', '))}` : ''}
                 </p>
             </div>
@@ -81,8 +96,10 @@ function renderCustomBriefing() {
             </div>
         </div>
 
+        ${filterBannerHtml}
+
         <header class="story-hero">
-            <span class="story-kicker">Auto-Transformed Local Web Briefing &bull; WCAG Scannable</span>
+            <span class="story-kicker">Content-Aware Web Briefing &bull; Distilled From Your Report</span>
             <h3>${escapeHtml(r.title)}</h3>
             <p>${escapeHtml(r.leadSummary)}</p>
         </header>
@@ -99,12 +116,20 @@ function renderCustomBriefing() {
             </div>
         ` : ''}
 
-        <h3 style="font-size:0.9rem;margin:0.85rem 0 0.25rem;color:#0f172a;">Scannable Web Briefing Chapters (${r.chapters.length})</h3>
+        <h3 style="font-size:0.9rem;margin:0.85rem 0 0.25rem;color:#0f172a;">Useful Web Briefing Chapters (${r.chapters.length})</h3>
         <div class="custom-chapters-grid">
             ${r.chapters.map((c, idx) => `
                 <article class="custom-chap-card">
+                    <div class="chap-meta-row">
+                        <span class="chap-topic-badge">${escapeHtml(c.badge)}</span>
+                        ${c.keyStat ? `<span class="chap-stat-pill">${escapeHtml(c.keyStat)}</span>` : ''}
+                    </div>
                     <h4>${idx + 1}. ${escapeHtml(c.heading)}</h4>
-                    <p style="margin:0;color:#334155;">${escapeHtml(c.body)}</p>
+                    <p class="chap-summary">${escapeHtml(c.summary)}</p>
+                    <details class="chap-source-details">
+                        <summary>Read cleaned source excerpt</summary>
+                        <p>${escapeHtml(c.fullExcerpt)}</p>
+                    </details>
                 </article>
             `).join('')}
         </div>
@@ -178,8 +203,12 @@ async function handleFileUpload(file) {
         const extracted = await extractPdfFileText(file);
         dom.byoTitleInput.value = extracted.title;
         dom.byoTextInput.value = extracted.text;
-        state.customReport = analyzeCustomReport(extracted.title, extracted.text);
-        dom.byoStatusMsg.textContent = `Extracted ${extracted.pageCount} page(s) locally — briefing generated!`;
+        state.customReport = analyzeCustomReport(extracted.title, extracted.text, extracted.extractionMeta);
+        const m = extracted.extractionMeta || {};
+        const skipTxt = (m.skippedGarbled || m.skippedRegulatory)
+            ? ` (auto-filtered ${(m.skippedGarbled || 0) + (m.skippedRegulatory || 0)} garbled/regulatory pages)`
+            : '';
+        dom.byoStatusMsg.textContent = `Scanned ${m.scannedPages || extracted.pageCount} of ${extracted.pageCount} page(s) locally — built ${state.customReport.chapters.length} useful chapters${skipTxt}!`;
         renderApp();
     } catch (err) {
         dom.byoStatusMsg.textContent = err?.message || 'Could not extract PDF text.';
