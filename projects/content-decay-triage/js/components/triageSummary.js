@@ -19,11 +19,12 @@ export function renderTriageSummary(container, { counts, state }) {
 
     container.innerHTML = `
         <div class="panel-title-row">
-            <h2 id="triageSumHeading" class="panel-title">1. Triage Scorecard (${state.isCustom ? 'Custom CSV Audit' : 'Built-In B2B SaaS Audit'})</h2>
-            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <h2 id="triageSumHeading" class="panel-title">1. Triage Scorecard (${state.isCustom ? escapeHtml(state.customLabel || 'Custom CSV Audit') : 'Built-In B2B SaaS Audit'})</h2>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
                 <button type="button" class="btn-secondary" data-action="toggle-csv" aria-expanded="${state.showImport ? 'true' : 'false'}">
-                    ${state.showImport ? 'Close CSV Import' : 'Paste Custom CSV'}
+                    ${state.showImport ? 'Close CSV Upload' : 'Upload / Paste Custom CSV'}
                 </button>
+                <button type="button" class="btn-secondary" id="downloadTriageCsvBtn">Download Triaged CSV</button>
                 <button type="button" class="btn-primary" id="copySprintBtn">Copy Refresh Sprint Plan</button>
             </div>
         </div>
@@ -44,13 +45,19 @@ export function renderTriageSummary(container, { counts, state }) {
 
         ${state.showImport ? `
             <div class="import-box">
+                <div class="csv-drop-zone" id="decayDropZone">
+                    <input type="file" id="decayCsvFileInput" accept=".csv,.txt" class="sr-only">
+                    <label for="decayCsvFileInput" style="cursor:pointer;">
+                        <strong>Drop a real Google Search Console, GA4, or Sheets <code>.csv</code> here</strong> or <span style="text-decoration:underline;font-weight:700;">browse file</span>
+                    </label>
+                </div>
                 <div class="panel-title-row" style="margin-bottom:0.4rem;">
-                    <label for="csvAuditInput" class="field-label" style="margin:0;">Paste CSV (headers: <code>url,title,rank,monthlyClicks,trafficDeltaPct,demos6Mo,monthsOld,intent</code>)</label>
+                    <label for="csvAuditInput" class="field-label" style="margin:0;">Or Paste CSV (e.g. <code>url,title,rank,monthlyClicks,trafficDeltaPct,demos6Mo,monthsOld,intent</code>)</label>
                     <button type="button" class="btn-ghost" data-action="load-sample-csv">Load Sample CSV</button>
                 </div>
                 <textarea id="csvAuditInput" class="field-textarea" rows="5" placeholder="Paste CSV rows here...">${escapeHtml(state.csvText)}</textarea>
                 <div style="display:flex;gap:0.55rem;flex-wrap:wrap;margin-top:0.65rem;">
-                    <button type="button" class="btn-primary" data-action="run-csv">Triage Pasted URLs</button>
+                    <button type="button" class="btn-primary" data-action="run-csv">Triage Uploaded / Pasted URLs</button>
                     <button type="button" class="btn-ghost" data-action="reset-audit">Reset Built-In 10-URL Sample</button>
                 </div>
                 ${state.importError ? `<p class="import-err" role="alert">${escapeHtml(state.importError)}</p>` : ''}

@@ -625,3 +625,31 @@ body.embed-mode .tool-container {
         grid-template-columns: 1fr;
     }
 }
+
+/* ==========================================================================
+   V2 Upgrade: Real .HTML Upload & 1-Click UTM Auto-Tagger Bar
+   ========================================================================== */
+.utm-tagger-bar {
+    margin-top: 0.9rem;
+    padding: 0.8rem 0.95rem;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 9px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    gap: 0.55rem;
+    align-items: end;
+}
+
+.upload-status-line {
+    font-size: 0.77rem;
+    font-weight: 600;
+    color: var(--success);
+    margin-top: 0.55rem;
+}
+
+@media (max-width: 860px) {
+    .utm-tagger-bar {
+        grid-template-columns: 1fr;
+    }
+}

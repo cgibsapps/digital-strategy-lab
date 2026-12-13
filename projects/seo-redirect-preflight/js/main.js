@@ -1,6 +1,16 @@
 import { SNIPPET_SAMPLES, SAMPLE_BROKEN_REDIRECTS } from './data/preflightData.js';
-import { validateRedirects, autoCleanRedirects } from './utils/redirectValidator.js';
-import { buildQaSignoffText, buildRedirectReportText, copyToClipboard } from './utils/helpers.js';
+import {
+    validateRedirects,
+    autoCleanRedirects,
+    normalizeUploadedRedirectCsv,
+    generateDeployableRedirects
+} from './utils/redirectValidator.js';
+import {
+    buildQaSignoffText,
+    buildRedirectReportText,
+    copyToClipboard,
+    triggerTextDownload
+} from './utils/helpers.js';
 import { renderSnippetChecker } from './components/snippetChecker.js';
 import { renderRedirectChecker } from './components/redirectChecker.js';
 
@@ -14,18 +24,12 @@ const state = {
     device: 'desktop',
     snippet: { ...SNIPPET_SAMPLES.needsTrim },
     checks: {
-        kwIntro: true,
-        directAnswer: false,
-        hHierarchy: true,
-        internalLinks: true,
-        altText: false,
-        ctaVisible: true,
-        schema: false,
-        canonical: true,
-        mobileCheck: false,
-        tracking: true
+        kwIntro: true, directAnswer: false, hHierarchy: true, internalLinks: true,
+        altText: false, ctaVisible: true, schema: false, canonical: true,
+        mobileCheck: false, tracking: true
     },
-    redirectText: SAMPLE_BROKEN_REDIRECTS
+    redirectText: SAMPLE_BROKEN_REDIRECTS,
+    uploadStatus: ''
 };
 
 const dom = {
@@ -40,7 +44,7 @@ function renderTabs() {
                 <button type="button" class="chip-btn" data-tool="snippet" aria-pressed="${state.activeTool === 'snippet' ? 'true' : 'false'}">SERP Snippet &amp; On-Page QA</button>
                 <button type="button" class="chip-btn" data-tool="redirects" aria-pressed="${state.activeTool === 'redirects' ? 'true' : 'false'}">301 Redirect Map Validator</button>
             </div>
-            <span class="badge badge-slate">Run both gates before shipping</span>
+            <span class="badge badge-slate">CSV Upload &amp; Deployable Server Exports</span>
         </div>
     `;
 }
@@ -58,11 +62,44 @@ function renderAll() {
     renderWorkspace();
 }
 
+async function handleCsvFile(file) {
+    if (!file) return;
+    try {
+        const text = await file.text();
+        state.redirectText = normalizeUploadedRedirectCsv(text);
+        state.uploadStatus = `Loaded "${file.name}" — scanned immediately!`;
+        renderWorkspace();
+    } catch {
+        state.uploadStatus = 'Could not read that CSV file.';
+        renderWorkspace();
+    }
+}
+
 dom.tabsRoot.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-tool]');
     if (!btn) return;
     state.activeTool = btn.dataset.tool;
     renderAll();
+});
+
+dom.workspaceRoot.addEventListener('dragover', (e) => {
+    const dz = e.target.closest('#redirectDropZone');
+    if (!dz) return;
+    e.preventDefault();
+    dz.classList.add('is-dragover');
+});
+
+dom.workspaceRoot.addEventListener('dragleave', (e) => {
+    const dz = e.target.closest('#redirectDropZone');
+    if (dz) dz.classList.remove('is-dragover');
+});
+
+dom.workspaceRoot.addEventListener('drop', (e) => {
+    const dz = e.target.closest('#redirectDropZone');
+    if (!dz) return;
+    e.preventDefault();
+    dz.classList.remove('is-dragover');
+    handleCsvFile(e.dataTransfer?.files?.[0]);
 });
 
 dom.workspaceRoot.addEventListener('click', (e) => {
@@ -88,13 +125,24 @@ dom.workspaceRoot.addEventListener('click', (e) => {
 
     if (e.target.closest('[data-action="reset-redirects"]')) {
         state.redirectText = SAMPLE_BROKEN_REDIRECTS;
+        state.uploadStatus = '';
         renderWorkspace();
         return;
     }
 
     if (e.target.closest('[data-action="clean-redirects"]')) {
         state.redirectText = autoCleanRedirects(state.redirectText);
+        state.uploadStatus = 'Auto-flattened chains, removed loops/duplicates, and normalized slashes!';
         renderWorkspace();
+        return;
+    }
+
+    const dlBtn = e.target.closest('[data-dl-format]');
+    if (dlBtn) {
+        const fmt = dlBtn.dataset.dlFormat;
+        const content = generateDeployableRedirects(state.redirectText, fmt);
+        const filename = fmt === 'htaccess' ? '.htaccess' : fmt === 'nginx' ? 'redirects-nginx.conf' : '_redirects';
+        triggerTextDownload(content, filename);
         return;
     }
 
@@ -115,16 +163,13 @@ dom.workspaceRoot.addEventListener('input', (e) => {
     const snField = e.target.dataset?.sn;
     if (snField) {
         state.snippet[snField] = e.target.value;
-        // Re-render preview smoothly while preserving active element focus & cursor
         const activeId = e.target.id;
         const pos = e.target.selectionStart;
         renderWorkspace();
         const restored = document.getElementById(activeId);
         if (restored) {
             restored.focus();
-            if (typeof pos === 'number') {
-                restored.setSelectionRange(pos, pos);
-            }
+            if (typeof pos === 'number') restored.setSelectionRange(pos, pos);
         }
         return;
     }
@@ -136,14 +181,16 @@ dom.workspaceRoot.addEventListener('input', (e) => {
         const restored = document.getElementById('redirectMapInput');
         if (restored) {
             restored.focus();
-            if (typeof pos === 'number') {
-                restored.setSelectionRange(pos, pos);
-            }
+            if (typeof pos === 'number') restored.setSelectionRange(pos, pos);
         }
     }
 });
 
 dom.workspaceRoot.addEventListener('change', (e) => {
+    if (e.target.id === 'redirectCsvInput') {
+        handleCsvFile(e.target.files?.[0]);
+        return;
+    }
     const qaId = e.target.dataset?.qaCheck;
     if (!qaId) return;
     state.checks[qaId] = e.target.checked;

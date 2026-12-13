@@ -575,3 +575,30 @@ body.embed-mode .tool-container {
         grid-template-columns: 1fr;
     }
 }
+
+.my-foia-form {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 0.95rem 1.05rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 0.8fr) auto;
+    gap: 0.65rem;
+    align-items: end;
+}
+
+.deadline-box {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.65rem 0.8rem;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    margin-bottom: 0.75rem;
+}
+
+@media (max-width: 860px) {
+    .my-foia-form {
+        grid-template-columns: 1fr;
+    }
+}

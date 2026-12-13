@@ -126,3 +126,50 @@ export async function copyToClipboard(text, buttonEl, defaultLabel) {
         setTimeout(() => { buttonEl.textContent = defaultLabel; }, 2200);
     }
 }
+
+// Auto-inject clean UTM parameters onto every HTTP(S) link in HTML while preserving existing params
+export function autoTagEmailLinks(html = '', { source = 'braze', medium = 'email', campaign = 'newsletter_campaign' } = {}) {
+    const cleanSlug = (str) => String(str || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'cta';
+    const srcVal = cleanSlug(source);
+    const medVal = cleanSlug(medium);
+    const campVal = cleanSlug(campaign);
+
+    let taggedCount = 0;
+    let linkIdx = 0;
+
+    const updatedHtml = String(html || '').replace(/<a\b([^>]*?)href=(["'])([^"']+)\2([^>]*)>([\s\S]*?)<\/a>/gi, (match, before, quote, href, after, inner) => {
+        const trimmed = href.trim();
+        if (!/^https?:\/\//i.test(trimmed)) return match;
+        try {
+            const fixedHref = trimmed.replace(/^http:\/\//i, 'https://');
+            const u = new URL(fixedHref);
+            linkIdx += 1;
+            const plainText = inner.replace(/<[^>]+>/g, '').trim();
+            const contentSlug = cleanSlug(plainText).slice(0, 26) || `link_${linkIdx}`;
+
+            if (!u.searchParams.get('utm_source')) u.searchParams.set('utm_source', srcVal);
+            if (!u.searchParams.get('utm_medium')) u.searchParams.set('utm_medium', medVal);
+            if (!u.searchParams.get('utm_campaign')) u.searchParams.set('utm_campaign', campVal);
+            if (!u.searchParams.get('utm_content')) u.searchParams.set('utm_content', contentSlug);
+
+            taggedCount += 1;
+            return `<a${before}href=${quote}${u.toString()}${quote}${after}>${inner}</a>`;
+        } catch {
+            return match;
+        }
+    });
+
+    return { html: updatedHtml, taggedCount };
+}
+
+export function triggerHtmlDownload(htmlContent, filename = 'cleaned-email.html') {
+    const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

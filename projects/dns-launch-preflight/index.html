@@ -17,31 +17,31 @@
     <nav class="lab-nav" aria-label="Portfolio navigation">
         <div class="lab-nav-inner">
             <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
-            <span class="nav-badge">Modular ES Components &bull; Email-Safe DNS Cutover</span>
+            <span class="nav-badge">Live Cloudflare DoH Inspector &bull; Email-Safe DNS Cutover</span>
         </div>
     </nav>
 
     <main class="tool-container">
         <header class="tool-header">
-            <p class="tool-eyebrow">Track 05 &bull; Agency Web Engineering &amp; WordPress Ops</p>
+            <p class="tool-eyebrow">Track 06 &bull; Building &amp; Checking Better Websites and Emails</p>
             <h1>Zero-Downtime DNS &amp; WordPress Launch Preflight</h1>
             <p class="tool-subtitle">
-                Take the stress out of launch day: visually separate web DNS records (A / CNAME) from protected Microsoft 365 &amp; Google Workspace email records (MX / TXT), track your Flywheel/DigitalOcean staging-to-live checklist, and copy a calm Client Launch Notice.
+                Inspect <strong>any real domain&rsquo;s live DNS, TTLs, MX, SPF, and DMARC records</strong> via Cloudflare DNS-over-HTTPS&mdash;then separate web cutover records (A / CNAME) from protected email records, run an 8-point launch checklist, and copy a calm Client Launch Notice.
             </p>
         </header>
 
         <section class="framing-grid" aria-label="Strategic context">
             <div class="framing-card">
                 <h2>The Problem</h2>
-                <p>Pointing a client&#x27;s domain to a new web server on launch day can accidentally knock out their company email or leave the new site hidden from Google.</p>
+                <p>Pointing a real domain to a new web server on launch day can accidentally knock out company email, leave slow 1-hour TTLs cached, or ship without SPF/DMARC email protection.</p>
             </div>
             <div class="framing-card">
                 <h2>How It Works</h2>
-                <p>Choose the domain registrar, host, and email system to view a color-coded table showing which web records to update and which email records never to touch, plus a cutover checklist and client notice.</p>
+                <p>Enter any real domain to pull live A, AAAA, CNAME, MX, SPF, and DMARC records via Cloudflare&rsquo;s free DNS-over-HTTPS API, flag TTL or email-auth risks automatically, and generate color-coded cutover runbooks and client notices.</p>
             </div>
             <div class="framing-card">
                 <h2>The Leadership Takeaway</h2>
-                <p>Turns high-stress website launches into calm, repeatable steps that protect client email and search rankings.</p>
+                <p>Upgrades a theoretical launch checklist into a real pre-flight diagnostic tool developers and account leads can run on live client domains before every cutover.</p>
             </div>
         </section>
 
@@ -50,10 +50,10 @@
                 <div class="guide-why">
                     <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
                     <p>
-                        Even experienced marketers get nervous on website launch day&mdash;because one wrong click inside GoDaddy or Namecheap can knock out a nonprofit&rsquo;s entire inbox for hours. Worse, launching a WordPress site without checking SSL, contact forms, or search-engine visibility can quietly stall leads for weeks.
+                        Even experienced marketers get nervous on website launch day&mdash;because one wrong click inside GoDaddy, Namecheap, or Cloudflare can knock out an organization&rsquo;s entire inbox for hours or leave visitors stuck on the old server because nobody lowered the TTL early.
                     </p>
                     <p>
-                        This preflight gives both developers and Account Executives complete clarity: green means &ldquo;update this record,&rdquo; red means &ldquo;do not touch&mdash;this powers client email,&rdquo; and one click writes the exact launch-day note to send the client.
+                        Now upgraded with a <strong>Live Domain DNS &amp; Email Auth Inspector</strong>: type any real domain (try <code>cgibsonlab.com</code> or your own site) to pull actual live records, verify SPF/DMARC protection, and pair live findings with an email-safe cutover plan.
                     </p>
                 </div>
 
@@ -61,16 +61,16 @@
                     <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
                     <ol class="walkthrough-steps">
                         <li>
-                            <strong>Configure the launch stack:</strong> The tool opens on <strong>GoDaddy</strong> + <strong>Flywheel Managed WP</strong> + <strong>Microsoft 365 Email</strong>. Click <strong>Namecheap</strong>, <strong>DigitalOcean Droplet</strong>, or <strong>Google Workspace</strong> to see exact DNS records adapt live.
+                            <strong>Inspect a real domain live:</strong> In Section 1, type any real domain (like <code>cgibsonlab.com</code> or a client site) and click <strong>Inspect Live DNS</strong> to fetch real <code>A</code>, <code>AAAA</code>, <code>www CNAME</code>, <code>MX</code>, <code>SPF (TXT)</code>, and <code>_dmarc</code> records via Cloudflare DoH.
                         </li>
                         <li>
-                            <strong>Inspect the Email-Safe DNS Guardrail:</strong> Notice how the <strong>A</strong> and <strong>CNAME (www)</strong> rows are marked <strong>Update at Launch</strong>, while <strong>MX</strong>, <strong>SPF (TXT)</strong>, and <strong>Autodiscover</strong> are locked <strong>DO NOT TOUCH (Email)</strong>.
+                            <strong>Review live TTL &amp; Email Auth diagnostics:</strong> Check the green/amber/red health pills showing whether the domain has <strong>Fast Launch TTL (&le;600s)</strong>, <strong>Protected MX</strong>, <strong>SPF Record</strong>, and <strong>DMARC Policy</strong>.
                         </li>
                         <li>
-                            <strong>Run the 8-point Cutover Sequence:</strong> Check off steps like <em>Lower TTL to 300s (48 hrs early)</em> and <em>Uncheck &ldquo;Discourage search engines&rdquo;</em> to watch the Launch Safety Gate turn green.
+                            <strong>Compare against the Email-Safe Cutover Guardrail:</strong> Switch between <strong>GoDaddy</strong>, <strong>Namecheap</strong>, <strong>Flywheel</strong>, <strong>DigitalOcean</strong>, and <strong>Microsoft 365 / Google Workspace</strong> in Section 2.
                         </li>
                         <li>
-                            <strong>Notify the client cleanly:</strong> Click <strong>Copy Client Launch Notice</strong> (for the AE) or <strong>Copy Dev Cutover Runbook</strong> (for the deployment ticket).
+                            <strong>Check off &amp; export:</strong> Complete the 8-point cutover checklist and click <strong>Copy Client Launch Notice</strong> or <strong>Copy Dev Cutover Runbook</strong> (automatically includes live DNS findings when inspected).
                         </li>
                     </ol>
                 </div>
@@ -78,23 +78,24 @@
         </section>
 
         <details class="panel glossary-panel">
-            <summary>Plain-English Glossary (A Record, MX Record, TTL, DNS Propagation)</summary>
+            <summary>Plain-English Glossary (DNS-over-HTTPS, A/CNAME vs. MX, SPF &amp; DMARC, TTL)</summary>
             <div class="glossary-grid">
                 <div class="glossary-item">
-                    <strong>A Record &amp; CNAME (Web Only)</strong>
-                    The address records inside GoDaddy or Namecheap that point your domain (<code>example.org</code> and <code>www</code>) to your Flywheel or DigitalOcean web server.
+                    <strong>Cloudflare DNS-over-HTTPS (DoH)</strong>
+                    A free, keyless public API (<code>cloudflare-dns.com/dns-query</code>) that lets your browser inspect real global DNS records directly with zero backend servers.
                 </div>
                 <div class="glossary-item">
-                    <strong>MX &amp; SPF/DKIM Records (Email Only)</strong>
-                    Records that route Microsoft 365 or Google Workspace email. Changing nameservers blindly instead of editing only A/CNAME records is what accidentally breaks email!
+                    <strong>A Record &amp; CNAME (Web) vs. MX (Email)</strong>
+                    <code>A</code> and <code>www CNAME</code> point web traffic to your host; <code>MX</code> routes incoming email. Updating only A/CNAME records keeps email running with zero downtime.
                 </div>
                 <div class="glossary-item">
-                    <strong>TTL (Time To Live)</strong>
-                    How long the internet caches your old server address. Lowering TTL to 300 seconds (5 minutes) two days early makes launch-day cutover happen fast with zero downtime.
+                    <strong>SPF, DMARC &amp; TTL</strong>
+                    SPF and DMARC TXT records protect your domain from email spoofing and spam folders; lowering TTL to &le;300 seconds 48 hours early makes launch cutovers propagate in minutes.
                 </div>
             </div>
         </details>
 
+        <section id="dnsLiveRoot" class="panel live-dns-panel" aria-labelledby="liveDnsHead" aria-live="polite"></section>
         <section id="dnsConfigRoot" class="panel config-panel" aria-labelledby="dnsCfgHeading"></section>
         <section id="dnsTableRoot" class="panel table-panel" aria-labelledby="dnsTableHeading" aria-live="polite"></section>
         <div class="cutover-grid">

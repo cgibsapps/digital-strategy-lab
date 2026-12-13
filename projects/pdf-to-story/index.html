@@ -7,49 +7,55 @@
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/projects/pdf-to-story/styles.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script type="module" src="/projects/pdf-to-story/js/main.js"></script>
 </head>
 <body>
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>PDF-to-Story Interactive Briefing</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/pdf-to-story/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
     <nav class="lab-nav" aria-label="Portfolio navigation">
         <div class="lab-nav-inner">
             <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
-            <span class="nav-badge">100% Client-Side &bull; Chart.js + Modular ES</span>
+            <span class="nav-badge">Drop Any Real .PDF / .TXT (100% Local) &bull; HTML/MD Export</span>
         </div>
     </nav>
 
     <main class="tool-container">
         <header class="tool-header">
+            <p class="tool-eyebrow">Track 01 &bull; Clear Stories &amp; Everyday Explainers</p>
             <h1>The &ldquo;PDF-to-Story&rdquo; Interactive Briefing Toggle</h1>
             <p class="tool-subtitle">
-                A side-by-side transformation of a static civic research report into an accessible, audience-first web briefing using Washington, DC urban tree canopy and summer heat equity data.
+                Drop <strong>any real <code>.pdf</code> or <code>.txt</code> report</strong> (processed 100% locally in your browser with zero uploads) or explore the Washington, DC urban tree canopy demo&mdash;automatically extracting key stats, dollar figures, dates, and scannable web briefing cards with HTML &amp; Markdown export.
             </p>
         </header>
 
         <section class="framing-grid" aria-label="Strategic context">
             <div class="framing-card">
                 <h2>The Problem</h2>
-                <p>Think tanks, conservation nonprofits, and policy groups invest months into vital research—only to trap it inside 20-page static PDFs that fail mobile readers, screen readers, and search engines.</p>
+                <p>Think tanks, conservation nonprofits, and policy groups invest months into vital research&mdash;only to trap it inside 20-page static PDFs that fail mobile readers, screen readers, and search engines.</p>
             </div>
             <div class="framing-card">
                 <h2>How It Works</h2>
-                <p>Switch between the cramped traditional PDF view, a split-screen comparison, and an interactive digital briefing featuring chapter cards, filterable Chart.js data, WCAG table parity, and tailored CTAs.</p>
+                <p>Upload any real PDF or paste report text directly in your browser (powered by client-side <code>pdf.js</code>) to auto-extract key stats, headings, and plain-language highlights&mdash;or toggle the built-in DC Tree Canopy side-by-side demo.</p>
             </div>
             <div class="framing-card">
                 <h2>The Leadership Takeaway</h2>
-                <p>This models how I partner with researchers, editors, and front-end developers to turn dense white papers into scannable digital narratives that actually move residents, journalists, and lawmakers to act.</p>
+                <p>Bridges editorial strategy and browser engineering to turn real static white papers into scannable, downloadable web briefings in seconds with zero server costs or privacy risks.</p>
             </div>
         </section>
 
-        <!-- Plain-English Guide & Sample Walkthrough -->
         <section class="panel guide-panel" aria-labelledby="guideHeading">
             <div class="guide-grid">
                 <div class="guide-why">
                     <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
                     <p>
-                        Most people will never download a 20-page policy PDF on their phone—and even fewer will hunt down Appendix B to find out how a trend affects their neighborhood. When critical data stays locked inside print layouts, great research loses its public impact before anyone reads page two.
+                        Most people will never download a 20-page policy PDF on their phone&mdash;and even fewer will hunt down Appendix B to find out how a trend affects their neighborhood. When critical data stays locked inside print layouts, great research loses its public impact before anyone reads page two.
                     </p>
                     <p>
-                        This tool puts the exact same Washington, DC urban canopy dataset into two formats side by side so stakeholders can feel the difference between publishing a file and designing a digital story.
+                        Now upgraded so you can <strong>drop your own real <code>.pdf</code> or <code>.txt</code> file</strong> (or paste any dense report) to auto-build a clean web briefing and export ready-to-publish HTML or Markdown&mdash;while keeping the Washington, DC canopy demo one click away.
                     </p>
                 </div>
 
@@ -57,24 +63,82 @@
                     <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
                     <ol class="walkthrough-steps">
                         <li>
-                            <strong>Compare formats side by side:</strong> The workspace opens in <strong>Side-by-Side Compare</strong> mode. Scroll or flip pages in the left-hand PDF viewer to see how key ward numbers get buried in dense prose and footnotes.
+                            <strong>Try your own real PDF or report:</strong> Click <strong>Upload Your Own .PDF / Paste Report</strong> below, drop any PDF or paste report text, and click <strong>Convert to Web Briefing</strong>&mdash;everything runs 100% locally in your browser.
                         </li>
                         <li>
-                            <strong>Step through the narrative chapters:</strong> On the right, click through the four <strong>Story Chapters</strong> (from <em>The 40% Goal</em> to <em>Heat &amp; Health Cost</em>) and watch the Chart.js visual highlight the exact wards and metrics each insight references.
+                            <strong>Inspect extracted highlights &amp; export:</strong> Review the auto-extracted <strong>Key Stats &amp; Figures</strong>, <strong>Key Dates</strong>, reading time, and scannable chapters, then click <strong>Download Briefing HTML</strong> or <strong>Download Markdown</strong>.
                         </li>
                         <li>
-                            <strong>Test accessibility &amp; filters:</strong> Switch chart metrics (Canopy %, Heat Differential, Impervious Surface), filter to <strong>Priority Heat Wards</strong>, and click <strong>Show Accessible Data Table</strong> to see WCAG-compliant data parity.
+                            <strong>Or explore the DC Tree Canopy Demo:</strong> Switch back to <strong>DC Canopy Demo</strong> in <strong>Side-by-Side Compare</strong> mode, click through all four Story Chapters, and test the WCAG Accessible Data Table.
                         </li>
                         <li>
-                            <strong>Tailor the action &amp; export:</strong> Toggle the bottom CTA between <strong>DC Resident</strong>, <strong>Local Policymaker</strong>, and <strong>Community Partner</strong>, then hit <strong>Copy Briefing Summary</strong> to grab a ready-to-share plain-language memo.
+                            <strong>Share a plain-language summary:</strong> Hit <strong>Copy Briefing Summary</strong> to grab a ready-to-share memo for stakeholders.
                         </li>
                     </ol>
                 </div>
             </div>
         </section>
 
-        <!-- Top Mode Toggle Deck -->
-        <section class="panel mode-deck" aria-label="Experience view switcher">
+        <details class="panel glossary-panel">
+            <summary>Plain-English Glossary (Client-Side PDF.js Extraction, WCAG Table Parity, Scannable Briefing)</summary>
+            <div class="glossary-grid">
+                <div class="glossary-item">
+                    <strong>100% Local Browser Extraction (pdf.js)</strong>
+                    Your PDF never leaves your computer&mdash;the browser reads the text layer directly in memory, making it safe for internal drafts and confidential policy reports.
+                </div>
+                <div class="glossary-item">
+                    <strong>Key Stat &amp; Entity Extraction</strong>
+                    Automatically pulls percentages, dollar figures, dates, and high-signal sentences out of dense walls of text so editors can build KPI cards immediately.
+                </div>
+                <div class="glossary-item">
+                    <strong>WCAG Table Parity</strong>
+                    Pairing every visual chart with a clean semantic HTML data table so screen-reader users and journalists can read every exact number.
+                </div>
+            </div>
+        </details>
+
+        <!-- Bring Your Own PDF / Report Uploader -->
+        <section id="customPdfPanel" class="panel custom-pdf-panel" aria-labelledby="byoPdfHead">
+            <div class="panel-title-row" style="margin-bottom:0.65rem;">
+                <div>
+                    <h2 id="byoPdfHead" class="panel-title">Bring Your Own Report: Drop Any Real .PDF / .TXT or Paste Text</h2>
+                    <p style="font-size:0.79rem;color:#475569;margin:0.15rem 0 0;">100% private &amp; client-side (zero server uploads). Switch back to the DC Tree Canopy demo anytime.</p>
+                </div>
+                <div style="display:flex;gap:0.45rem;flex-wrap:wrap;" role="group" aria-label="Document source switcher">
+                    <button type="button" class="chip-btn" id="sourceDemoBtn" aria-pressed="true">DC Canopy Demo</button>
+                    <button type="button" class="chip-btn" id="sourceCustomBtn" aria-pressed="false">Upload Your Own .PDF / Paste Report</button>
+                </div>
+            </div>
+
+            <div id="byoUploaderWrap" class="byo-uploader-wrap" hidden>
+                <div class="drop-zone" id="pdfDropZone">
+                    <input type="file" id="pdfFileInput" accept=".pdf,.txt,.md" class="sr-only">
+                    <label for="pdfFileInput" class="drop-zone-label">
+                        <strong>Drop a .PDF or .TXT report here</strong> or <span style="color:#2563eb;text-decoration:underline;">browse files</span> (processed locally in browser)
+                    </label>
+                </div>
+
+                <div class="byo-paste-row">
+                    <label for="byoTitleInput" class="field-label" style="font-size:0.8rem;font-weight:700;display:block;margin-bottom:0.25rem;">Report Title</label>
+                    <input id="byoTitleInput" type="text" class="field-input" placeholder="e.g. 2026 Annual Impact Report">
+                </div>
+                <div class="byo-paste-row">
+                    <label for="byoTextInput" class="field-label" style="font-size:0.8rem;font-weight:700;display:block;margin-bottom:0.25rem;">Extracted or Pasted Report Text</label>
+                    <textarea id="byoTextInput" rows="6" class="field-textarea" placeholder="Drop a PDF above to auto-fill, or paste any multi-paragraph report, press release, or white paper here..."></textarea>
+                </div>
+                <div style="display:flex;gap:0.55rem;flex-wrap:wrap;align-items:center;">
+                    <button type="button" class="btn-primary" id="convertReportBtn">Convert to Web Briefing</button>
+                    <button type="button" class="btn-secondary" id="loadSamplePasteBtn">Try Sample Policy Text</button>
+                    <span id="byoStatusMsg" style="font-size:0.8rem;color:#475569;font-weight:600;"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Custom Report Rendered Workspace -->
+        <section id="customBriefingRoot" class="panel" aria-live="polite" hidden></section>
+
+        <!-- Top Mode Toggle Deck (Built-In DC Demo) -->
+        <section id="demoModeDeck" class="panel mode-deck" aria-label="Experience view switcher">
             <div class="mode-deck-top">
                 <div>
                     <span id="modeLabel" class="control-label">Choose Presentation Format</span>
@@ -108,9 +172,8 @@
             </div>
         </section>
 
-        <!-- Dynamic Workspace -->
+        <!-- Dynamic Workspace (Built-In DC Demo) -->
         <div id="briefingWorkspace" class="briefing-workspace mode-split">
-            <!-- Left / Traditional PDF View -->
             <section id="pdfColumn" class="panel pdf-shell" aria-labelledby="pdfHeading">
                 <div class="panel-title-row">
                     <div>
@@ -122,7 +185,6 @@
                 <div id="pdfViewerRoot"></div>
             </section>
 
-            <!-- Right / Interactive Digital Briefing View -->
             <section id="storyColumn" class="panel story-shell" aria-labelledby="storyHeading">
                 <div class="panel-title-row">
                     <div>

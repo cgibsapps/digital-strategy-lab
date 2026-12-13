@@ -165,6 +165,20 @@ Original music-industry and concert-fan tools integrated directly into the 6 pla
 | **Sample DNA & “Why Isn't That Classic Mixtape on Streaming?”** | [Live](https://cgibsonlab.com/projects/sample-dna-explainer/) · [Source](/projects/sample-dna-explainer/) | Traces 5 famous Sample DNA lineage chains and simulates Master Sample vs. Interpolation royalty splits to explain why classic mixtapes get blocked from streaming. |
 | **Festival Clash & Stamina Planner (.ics Calendar Export)** | [Live](https://cgibsonlab.com/projects/festival-clash-planner/) · [Source](/projects/festival-clash-planner/) | Interactive 4-stage festival day builder (with custom act entry) detecting overlapping set clashes, cross-stage walking sprints, and hydration gaps—plus real `.ics` calendar download. |
 
+### Real-World Utility Upgrades (12 Tools Upgraded to "Bring Your Own Data")
+Twelve flagship tools across the lab have been upgraded beyond static demos so everyday users and teams can plug in their own live domains, files, cities, campaigns, and deadlines with zero logins:
+* **`dns-launch-preflight`** — Live real-domain `A`, `AAAA`, `CNAME`, `MX`, `SPF`, and `_dmarc` lookups with actual TTLs via Cloudflare DNS-over-HTTPS.
+* **`pdf-to-story`** — Client-side `.pdf` / `.txt` drag-and-drop upload (`pdf.js`, zero server uploads) with automatic stat extraction and downloadable HTML/Markdown briefings.
+* **`door-to-door-calc`** — Type any two real cities on Earth (Open-Meteo Geocoding) for real highway miles/km, EV/Gas/Diesel CO₂e, and route stops.
+* **`email-preflight-qa`** — Real `.html` upload, 1-click UTM Auto-Tagger across every link, and downloadable clean `.html`.
+* **`multivariate-segment-lab`** — Bring-your-own A/B & multivariate test calculator with 95% z-test confidence and remaining sample-size guidance.
+* **`layover-buffer-calc`** — Real landing/departure clock cutoffs, custom airport override, and downloadable `.ics` layover alarm calendar.
+* **`seo-redirect-preflight`** — Drag-and-drop `.csv` upload + deployable `_redirects`, `.htaccess`, and `nginx.conf` downloads.
+* **`content-decay-triage`** — Drag-and-drop GA4/GSC `.csv` upload with smart column mapping + downloadable triaged sprint CSV.
+* **`campaign-traffic-control` & `digital-pod-planner`** — Add custom campaigns/tasks, automatic browser `localStorage` persistence, and CSV exports.
+* **`foia-oversight-tracker`** — Personal FOIA request tracker with exact federal 20-business-day statutory deadlines (excluding U.S. federal holidays), local save, and `.ics` reminders.
+* **`concert-fee-auditor`** — Paste any real festival poster lineup in Mode 2 to check off only the bands you want to see and compute your true Cost Per Must-See Act.
+
 ---
 
 ## Architecture & Standards

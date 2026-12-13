@@ -1,27 +1,45 @@
 import { CORRIDORS } from '../data/corridorsData.js';
 import { VEHICLE_PROFILES, escapeHtml, miToKm } from '../utils/corridorMath.js';
 
-export function renderCorridorControls(container, { state, corridor }) {
+export function renderCorridorControls(container, { state, corridor, citySearch }) {
     if (!container) return;
 
     const vehOpts = Object.values(VEHICLE_PROFILES).map(v => `
         <option value="${escapeHtml(v.id)}" ${state.vehicleType === v.id ? 'selected' : ''}>${escapeHtml(v.label)}</option>
     `).join('');
 
+    const corrOpts = [
+        ...(state.liveCorridor ? [`<option value="live-cities" ${state.corridorId === 'live-cities' ? 'selected' : ''}>★ ${escapeHtml(state.liveCorridor.label)} [Live Cities]</option>`] : []),
+        ...CORRIDORS.map(c => `<option value="${escapeHtml(c.id)}" ${c.id === state.corridorId ? 'selected' : ''}>${escapeHtml(c.label)}</option>`)
+    ].join('');
+
     container.innerHTML = `
         <div class="panel-title-row">
-            <h2 id="corrCtrlHead" class="panel-title">1. Pick a Corridor (Up to 1,200 mi / 1,931 km), Group Size &amp; Vehicle</h2>
-            <span class="badge badge-green">Miles + km &bull; Climate-Weighted Value</span>
+            <h2 id="corrCtrlHead" class="panel-title">1. Route Any Two Real Cities or Pick a Corridor</h2>
+            <span class="badge badge-green">Live Geocoding &bull; Miles + km &bull; Climate-Weighted Value</span>
+        </div>
+
+        <div class="city-pair-box">
+            <form id="cityPairForm" class="city-pair-form" novalidate>
+                <div>
+                    <label class="field-label" for="originCityIn">Starting City (Any City on Earth)</label>
+                    <input id="originCityIn" class="field-input" value="${escapeHtml(citySearch.origin)}" placeholder="e.g. Richmond, VA or Austin, TX">
+                </div>
+                <div>
+                    <label class="field-label" for="destCityIn">Destination City</label>
+                    <input id="destCityIn" class="field-input" value="${escapeHtml(citySearch.dest)}" placeholder="e.g. Burlington, VT or New Orleans, LA">
+                </div>
+                <button type="submit" class="btn-primary" ${citySearch.loading ? 'disabled' : ''}>
+                    ${citySearch.loading ? 'Geocoding...' : 'Calculate Real Route'}
+                </button>
+            </form>
+            ${citySearch.status ? `<div class="city-pair-status ${citySearch.isError ? 'is-error' : ''}" role="status">${escapeHtml(citySearch.status)}</div>` : ''}
         </div>
 
         <div class="corr-form-grid">
             <div>
-                <label class="field-label" for="corridorSelect">Travel Corridor</label>
-                <select id="corridorSelect" class="field-select">
-                    ${CORRIDORS.map(c => `
-                        <option value="${escapeHtml(c.id)}" ${c.id === state.corridorId ? 'selected' : ''}>${escapeHtml(c.label)}</option>
-                    `).join('')}
-                </select>
+                <label class="field-label" for="corridorSelect">Active Route / Preset Corridor</label>
+                <select id="corridorSelect" class="field-select">${corrOpts}</select>
             </div>
 
             <div>
@@ -33,9 +51,7 @@ export function renderCorridorControls(container, { state, corridor }) {
 
             <div>
                 <label class="field-label" for="vehicleSelect">Vehicle Type (Driving)</label>
-                <select id="vehicleSelect" class="field-select">
-                    ${vehOpts}
-                </select>
+                <select id="vehicleSelect" class="field-select">${vehOpts}</select>
             </div>
 
             <div>

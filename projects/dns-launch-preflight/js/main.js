@@ -1,4 +1,6 @@
 import { buildClientLaunchNotice, buildDevRunbook, copyToClipboard } from './utils/helpers.js';
+import { inspectLiveDomainDns, cleanDomainInput } from './services/dnsLookupService.js';
+import { renderLiveDnsInspector } from './components/liveDnsInspector.js';
 import { renderDnsConfig } from './components/dnsConfig.js';
 import { renderDnsTable } from './components/dnsTable.js';
 import { renderCutoverPanels } from './components/cutoverPanels.js';
@@ -9,18 +11,20 @@ if (params.get('embed') === 'true') {
 }
 
 const DEFAULTS = {
-    registrarId: 'godaddy',
+    registrarId: 'cloudflare',
     hostId: 'flywheel',
     emailId: 'm365',
-    domain: 'trianglehopefoundation.org',
+    domain: params.get('domain') ? cleanDomainInput(params.get('domain')) : 'cgibsonlab.com',
     clientContact: 'Hannah',
     launchWindow: 'Thursday at 10:00 AM ET',
     checks: { ttl: true, backup: true, redirects: true }
 };
 
 const state = { ...DEFAULTS, checks: { ...DEFAULTS.checks } };
+let liveDns = { mode: 'idle', result: null, errorMsg: '' };
 
 const dom = {
+    liveRoot: document.getElementById('dnsLiveRoot'),
     configRoot: document.getElementById('dnsConfigRoot'),
     tableRoot: document.getElementById('dnsTableRoot'),
     checkRoot: document.getElementById('cutoverChecklistRoot'),
@@ -28,10 +32,55 @@ const dom = {
 };
 
 function renderAll() {
+    renderLiveDnsInspector(dom.liveRoot, { domain: state.domain, liveDns });
     renderDnsConfig(dom.configRoot, state);
     renderDnsTable(dom.tableRoot, state);
     renderCutoverPanels(dom.checkRoot, dom.noticeRoot, state);
 }
+
+async function runLiveInspect(targetDomain) {
+    const cleaned = cleanDomainInput(targetDomain);
+    if (!cleaned || !cleaned.includes('.')) {
+        liveDns = { mode: 'error', result: null, errorMsg: 'Enter a valid domain like cgibsonlab.com or example.org.' };
+        renderLiveDnsInspector(dom.liveRoot, { domain: targetDomain, liveDns });
+        return;
+    }
+
+    state.domain = cleaned;
+    liveDns = { mode: 'loading', result: null, errorMsg: '' };
+    renderAll();
+
+    try {
+        const res = await inspectLiveDomainDns(cleaned);
+        liveDns = { mode: 'live', result: res, errorMsg: '' };
+        // Auto-match detected Google Workspace or Microsoft 365 email suite
+        if (res.diagnostics.mailProvider.id) {
+            state.emailId = res.diagnostics.mailProvider.id;
+        }
+        renderAll();
+    } catch (err) {
+        liveDns = {
+            mode: 'error',
+            result: null,
+            errorMsg: err?.message || 'Live Cloudflare DoH lookup failed (network offline). You can still use the cutover planner below.'
+        };
+        renderAll();
+    }
+}
+
+dom.liveRoot.addEventListener('submit', (e) => {
+    if (e.target.id !== 'liveDnsForm') return;
+    e.preventDefault();
+    const inp = dom.liveRoot.querySelector('#liveDomainInput');
+    runLiveInspect(inp?.value || state.domain);
+});
+
+dom.liveRoot.addEventListener('click', (e) => {
+    const qBtn = e.target.closest('[data-quick-domain]');
+    if (qBtn) {
+        runLiveInspect(qBtn.dataset.quickDomain);
+    }
+});
 
 dom.configRoot.addEventListener('click', (e) => {
     const regBtn = e.target.closest('[data-reg]');
@@ -57,7 +106,7 @@ dom.configRoot.addEventListener('click', (e) => {
 
     if (e.target.closest('[data-action="reset-dns"]')) {
         Object.assign(state, DEFAULTS, { checks: { ...DEFAULTS.checks } });
-        renderAll();
+        runLiveInspect(state.domain);
     }
 });
 
@@ -79,7 +128,7 @@ dom.checkRoot.addEventListener('change', (e) => {
 dom.checkRoot.addEventListener('click', (e) => {
     const btn = e.target.closest('#copyRunbookBtn');
     if (btn) {
-        copyToClipboard(buildDevRunbook(state), btn, 'Copy Dev Cutover Runbook', 'Copied Runbook ✓');
+        copyToClipboard(buildDevRunbook(state, liveDns.result), btn, 'Copy Dev Cutover Runbook', 'Copied Runbook ✓');
     }
 });
 
@@ -91,7 +140,7 @@ dom.noticeRoot.addEventListener('click', (e) => {
 });
 
 if (document.readyState === 'loading') {
-    window.addEventListener('DOMContentLoaded', renderAll, { once: true });
+    window.addEventListener('DOMContentLoaded', () => runLiveInspect(state.domain), { once: true });
 } else {
-    renderAll();
+    runLiveInspect(state.domain);
 }

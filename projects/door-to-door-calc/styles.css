@@ -703,3 +703,38 @@ body.embed-mode .tool-container {
         grid-template-columns: 1fr;
     }
 }
+
+/* ==========================================================================
+   V3 Upgrade: Type Any Two Real Cities Geocoder Bar
+   ========================================================================== */
+.city-pair-box {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    margin-bottom: 1rem;
+}
+
+.city-pair-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: 0.6rem;
+    align-items: end;
+}
+
+.city-pair-status {
+    font-size: 0.78rem;
+    margin-top: 0.45rem;
+    font-weight: 600;
+    color: #1e3a8a;
+}
+
+.city-pair-status.is-error {
+    color: var(--danger);
+}
+
+@media (max-width: 820px) {
+    .city-pair-form {
+        grid-template-columns: 1fr;
+    }
+}

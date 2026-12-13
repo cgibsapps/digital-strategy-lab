@@ -30,7 +30,7 @@ export function buildClientLaunchNotice(state) {
     ].join('\n');
 }
 
-export function buildDevRunbook(state) {
+export function buildDevRunbook(state, liveDnsResult = null) {
     const host = HOSTS[state.hostId] || HOSTS.flywheel;
     const mail = EMAIL_SUITES[state.emailId] || EMAIL_SUITES.m365;
     const done = CUTOVER_STEPS.filter(s => state.checks[s.id]).length;
@@ -49,6 +49,12 @@ export function buildDevRunbook(state) {
         '',
         `HOSTING NOTE: ${host.note}`,
         '',
+        ...(liveDnsResult ? [
+            `LIVE DNS AUDIT (${liveDnsResult.domain} @ ${liveDnsResult.checkedAt}):`,
+            `  - Max Web TTL: ${liveDnsResult.diagnostics.maxWebTtl}s (${liveDnsResult.diagnostics.ttlOk ? 'Fast Cutover Ready' : 'LOWER TO 300s EARLY'})`,
+            `  - Mail Provider: ${liveDnsResult.diagnostics.mailProvider.label} | SPF: ${liveDnsResult.diagnostics.hasSpf ? 'YES' : 'MISSING'} | DMARC: ${liveDnsResult.diagnostics.hasDmarc ? 'YES' : 'MISSING'}`,
+            ''
+        ] : []),
         'STAGING-TO-LIVE CHECKLIST:',
         ...CUTOVER_STEPS.map(s => `  [${state.checks[s.id] ? 'x' : ' '}] (${s.phase}) ${s.label}`)
     ].join('\n');

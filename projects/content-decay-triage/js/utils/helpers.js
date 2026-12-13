@@ -7,33 +7,81 @@ export function escapeHtml(str = '') {
         .replace(/'/g, '&#39;');
 }
 
+function splitCsvRow(line) {
+    const out = [];
+    let cur = '';
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+            inQuotes = !inQuotes;
+        } else if (ch === ',' && !inQuotes) {
+            out.push(cur.trim());
+            cur = '';
+        } else {
+            cur += ch;
+        }
+    }
+    out.push(cur.trim());
+    return out;
+}
+
 export function parseAuditCsv(rawText) {
     const trimmed = (rawText || '').trim();
     if (!trimmed) {
-        throw new Error('Paste CSV rows before running the triage audit.');
+        throw new Error('Upload a .CSV file or paste CSV rows before running the triage audit.');
     }
     const lines = trimmed.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
     if (lines.length < 2) {
         throw new Error('CSV needs a header row plus at least one URL row.');
     }
-    const headers = lines[0].split(',').map(h => h.trim());
+    const headers = splitCsvRow(lines[0]).map(h => h.toLowerCase().replace(/[^a-z0-9]/g, ''));
+
+    const pick = (obj, keys, fallback) => {
+        for (const k of keys) {
+            if (obj[k] !== undefined && obj[k] !== '') return obj[k];
+        }
+        return fallback;
+    };
+
     return lines.slice(1).map((line, idx) => {
-        const cols = line.split(',').map(c => c.trim());
+        const cols = splitCsvRow(line);
         const obj = {};
-        headers.forEach((h, i) => { obj[h] = cols[i] || ''; });
-        return {
-            url: obj.url || `/custom-page-${idx + 1}`,
-            title: obj.title || obj.url || `Page ${idx + 1}`,
-            rank: Number(obj.rank) || 12,
-            monthlyClicks: Number(obj.monthlyClicks) || 0,
-            trafficDeltaPct: Number(obj.trafficDeltaPct) || 0,
-            demos6Mo: Number(obj.demos6Mo) || 0,
-            monthsOld: Number(obj.monthsOld) || 12,
-            intent: ['BOFU', 'MOFU', 'TOFU'].includes((obj.intent || '').toUpperCase())
-                ? obj.intent.toUpperCase()
-                : 'MOFU'
-        };
+        headers.forEach((h, i) => { obj[h] = (cols[i] || '').replace(/^"|"$/g, ''); });
+
+        const url = pick(obj, ['url', 'toppages', 'page', 'landingpage', 'path'], `/custom-page-${idx + 1}`);
+        const title = pick(obj, ['title', 'pagetitle', 'headline'], url);
+        const rank = Math.round(Number(pick(obj, ['rank', 'position', 'avgposition'], 12))) || 12;
+        const monthlyClicks = Math.round(Number(String(pick(obj, ['monthlyclicks', 'clicks', 'sessions', 'views'], 0)).replace(/,/g, ''))) || 0;
+        const trafficDeltaPct = Math.round(Number(String(pick(obj, ['trafficdeltapct', 'trend', 'delta', 'change'], -15)).replace(/%/g, ''))) || 0;
+        const demos6Mo = Math.round(Number(pick(obj, ['demos6mo', 'demos', 'conversions', 'leads'], 0))) || 0;
+        const monthsOld = Math.round(Number(pick(obj, ['monthsold', 'age', 'months'], 18))) || 18;
+        const rawIntent = String(pick(obj, ['intent', 'stage'], 'MOFU')).toUpperCase();
+        const intent = ['BOFU', 'MOFU', 'TOFU'].includes(rawIntent) ? rawIntent : 'MOFU';
+
+        return { url, title, rank, monthlyClicks, trafficDeltaPct, demos6Mo, monthsOld, intent };
     });
+}
+
+export function buildTriagedCsv(items) {
+    const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const header = ['URL', 'Title', 'Rank', 'Monthly Clicks', '6-Mo Trend %', 'Demos', 'Months Old', 'Intent', 'Triage Bucket', 'Recommended Action'];
+    const rows = items.map(r => [
+        r.url, r.title, r.rank, r.monthlyClicks, r.trafficDeltaPct, r.demos6Mo, r.monthsOld, r.intent, r.bucketMeta.label, r.recommendation
+    ].map(q).join(','));
+    return [header.map(q).join(','), ...rows].join('\n');
+}
+
+export function triggerCsvDownload(csvText, filename = 'content-decay-triage-sprint.csv') {
+    const blob = new Blob([csvText], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 export function buildSprintPlanText(items) {

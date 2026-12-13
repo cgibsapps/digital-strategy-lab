@@ -5,17 +5,39 @@ export function renderQaToolbar(container, state) {
     if (!container) return;
     container.innerHTML = `
         <div class="panel-title-row" style="margin-bottom:0.75rem;">
-            <h2 id="qaCtrlHead" class="panel-title">1. Choose a Campaign Template to QA</h2>
-            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+            <h2 id="qaCtrlHead" class="panel-title">1. Upload Your Own .HTML Email or Pick a Template</h2>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;">
+                <input type="file" id="emailHtmlUpload" accept=".html,.htm,.txt" class="sr-only">
+                <label for="emailHtmlUpload" class="btn-primary" style="display:inline-block;cursor:pointer;">Upload .HTML File</label>
+                <button type="button" class="btn-secondary" data-action="download-html">Download Clean .HTML</button>
                 <button type="button" class="btn-secondary" data-action="apply-clean">Apply Clean Fix (100% QA)</button>
                 <button type="button" class="btn-ghost" data-action="reset-buggy">Reset Buggy Draft</button>
             </div>
         </div>
+
         <div class="template-pills" role="group" aria-label="Email campaign templates">
             ${EMAIL_TEMPLATES.map(t => `
                 <button type="button" class="chip-btn" data-tpl="${escapeHtml(t.id)}" aria-pressed="${state.templateId === t.id ? 'true' : 'false'}">${escapeHtml(t.label)}</button>
             `).join('')}
+            ${state.uploadedName ? `<span class="badge badge-green">Loaded File: ${escapeHtml(state.uploadedName)}</span>` : ''}
         </div>
+
+        <form id="utmTaggerForm" class="utm-tagger-bar" novalidate>
+            <div>
+                <label class="field-label" for="utmSrcIn">utm_source</label>
+                <input id="utmSrcIn" class="field-input" value="${escapeHtml(state.utm.source)}" placeholder="braze">
+            </div>
+            <div>
+                <label class="field-label" for="utmMedIn">utm_medium</label>
+                <input id="utmMedIn" class="field-input" value="${escapeHtml(state.utm.medium)}" placeholder="email">
+            </div>
+            <div>
+                <label class="field-label" for="utmCampIn">utm_campaign</label>
+                <input id="utmCampIn" class="field-input" value="${escapeHtml(state.utm.campaign)}" placeholder="spring_newsletter_2026">
+            </div>
+            <button type="submit" class="btn-primary">Auto-Tag All Links</button>
+        </form>
+        ${state.statusMsg ? `<div class="upload-status-line" role="status">${escapeHtml(state.statusMsg)}</div>` : ''}
     `;
 }
 
@@ -46,8 +68,6 @@ export function renderQaPreview(container, state) {
     if (!container) return;
     const isMobile = state.viewport === 'mobile';
     const isDark = state.darkMode;
-
-    // Strip any script tags defensively before previewing user-edited HTML
     const safePreviewHtml = (state.html || '').replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '');
 
     container.innerHTML = `
@@ -63,7 +83,7 @@ export function renderQaPreview(container, state) {
         <div class="preview-stage ${isDark ? 'is-dark' : ''}">
             <div class="email-canvas ${isMobile ? 'is-mobile' : ''} ${isDark ? 'is-dark' : ''}">
                 <div class="inbox-header-mock">
-                    <div><strong>From:</strong> National Geographic Partners &lt;dispatch@example.org&gt;</div>
+                    <div><strong>From:</strong> Digital Strategy Lab &lt;dispatch@example.org&gt;</div>
                     <div><strong>Subject:</strong> ${escapeHtml(state.subject)}</div>
                     <div style="color:${state.preheader.trim() ? 'inherit' : '#dc2626'};opacity:0.85;">
                         <strong>Preview:</strong> ${escapeHtml(state.preheader.trim() || '[Blank Preheader — Inbox pulls raw body text!]')}
@@ -111,7 +131,7 @@ export function renderQaChecklist(container, { audit }) {
         <div class="qa-score-banner ${audit.status}">
             <div>
                 <strong style="font-size:1rem;">Pre-Flight Readiness: ${audit.passed} of ${audit.total} Checks Passed (${audit.score}%)</strong>
-                <div style="font-size:0.8rem;color:var(--text-muted);">Fix any red checks in the live HTML editor above or click Apply Clean Fix to compare.</div>
+                <div style="font-size:0.8rem;color:var(--text-muted);">Fix any red checks in the HTML editor, run Auto-Tag All Links, or click Download Clean .HTML when ready.</div>
             </div>
             ${statusBadge}
         </div>

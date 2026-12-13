@@ -18,6 +18,39 @@ const TICKET_PRESETS = [
     { id: 'resale', label: 'Resale Markup Trap ($110)', face: 110, service: 44, facility: 14, resale: 85, parking: 45, qty: 2 }
 ];
 
+const SAMPLE_POSTER_TEXT = `Sabrina Carpenter, The xx, Turnstile, Disclosure, Dijon, Lykke Li, Blood Orange, Ethel Cain, Devo, The Strokes, David Byrne, Alex G, Blondshell, Interpol, PinkPantheress, Jack White, Karol G, Laufey, Clipse, Wet Leg, FKA twigs, Iggy Pop, Little Simz, Röyksopp`;
+
+function parsePosterArtists(rawText) {
+    const cleanedLines = String(rawText || '')
+        .split(/\r?\n/)
+        .map(l => l.trim())
+        .filter(Boolean)
+        .filter(l => !/^(?:friday|saturday|sunday|thursday|day\s+\d+)/i.test(l));
+
+    const names = [];
+    const seen = new Set();
+
+    cleanedLines.forEach(line => {
+        // Strip "(9:05, Stage Name)" suffixes first
+        const stripped = line.replace(/\s*\([^()]+,\s*[^()]+\)\s*$/, '').trim();
+        const chunks = stripped.includes(',') && cleanedLines.length <= 4
+            ? stripped.split(',')
+            : stripped.includes('•')
+                ? stripped.split('•')
+                : [stripped];
+
+        chunks.forEach(raw => {
+            const name = raw.replace(/^[-•*]\s*/, '').trim();
+            if (name && name.length <= 60 && !seen.has(name.toLowerCase())) {
+                seen.add(name.toLowerCase());
+                names.push({ name, picked: false });
+            }
+        });
+    });
+
+    return names.slice(0, 180);
+}
+
 const state = {
     mode: params.get('mode') === 'festival' ? 'festival' : 'ticket',
     ticket: { ...TICKET_PRESETS[1] },
@@ -28,7 +61,9 @@ const state = {
         days: 3,
         foodPerDay: 65,
         mustSeeActs: 7,
-        avgClubShowCost: 58
+        avgClubShowCost: 58,
+        posterDraft: '',
+        posterArtists: []
     }
 };
 
@@ -43,7 +78,7 @@ function renderModeBar() {
             <h2 id="cfModeHead" class="panel-title">Choose Your Live-Music Reality Check</h2>
             <div style="display:flex;gap:0.5rem;flex-wrap:wrap;" role="group" aria-label="Auditor mode">
                 <button type="button" class="chip-btn" data-mode="ticket" aria-pressed="${state.mode === 'ticket' ? 'true' : 'false'}">Mode 1: Ticket Fee Stripper</button>
-                <button type="button" class="chip-btn" data-mode="festival" aria-pressed="${state.mode === 'festival' ? 'true' : 'false'}">Mode 2: Festival Value Check</button>
+                <button type="button" class="chip-btn" data-mode="festival" aria-pressed="${state.mode === 'festival' ? 'true' : 'false'}">Mode 2: Festival Value Check (Paste Lineup)</button>
             </div>
         </div>
     `;
@@ -109,20 +144,46 @@ function renderBody() {
     }
 
     const f = state.fest;
+    const pickedFromPoster = f.posterArtists.filter(a => a.picked);
+    const activeMustSee = f.posterArtists.length > 0 ? Math.max(1, pickedFromPoster.length) : f.mustSeeActs;
+
     const foodTotal = f.days * f.foodPerDay;
     const totalFestCost = f.passPrice + f.passFees + f.hotelAndTravel + foodTotal;
-    const costPerAct = Math.round(totalFestCost / Math.max(1, f.mustSeeActs));
-    const standaloneTotal = f.mustSeeActs * f.avgClubShowCost;
+    const costPerAct = Math.round(totalFestCost / Math.max(1, activeMustSee));
+    const standaloneTotal = activeMustSee * f.avgClubShowCost;
     const diff = totalFestCost - standaloneTotal;
     const tone = costPerAct <= f.avgClubShowCost ? 'good' : costPerAct <= f.avgClubShowCost * 1.45 ? 'warn' : 'bad';
-    const verdict = costPerAct <= f.avgClubShowCost
-        ? `Festival Is a Genuine Deal! At $${costPerAct} per must-see artist (vs. ~$${f.avgClubShowCost} for standalone club shows), the wristband saves you ~$${Math.abs(diff).toLocaleString('en-US')} overall.`
-        : `Skip the Wristband — See Them at Local Clubs! You are paying $${costPerAct} per must-see act for shorter 45-minute festival sets, vs. ~$${standaloneTotal.toLocaleString('en-US')} total ($${f.avgClubShowCost}/show) to catch full headlining sets locally (+$${diff.toLocaleString('en-US')} extra for the festival).`;
+    const verdict = f.posterArtists.length > 0 && pickedFromPoster.length === 0
+        ? 'Click the artists you actually want to see from your pasted lineup above to calculate your real Cost Per Must-See Act!'
+        : costPerAct <= f.avgClubShowCost
+            ? `Festival Is a Genuine Deal! At $${costPerAct} per must-see artist (vs. ~$${f.avgClubShowCost} for standalone club shows), the wristband saves you ~$${Math.abs(diff).toLocaleString('en-US')} overall.`
+            : `Skip the Wristband — See Them at Local Clubs! You are paying $${costPerAct} per must-see act for shorter 45-minute festival sets, vs. ~$${standaloneTotal.toLocaleString('en-US')} total ($${f.avgClubShowCost}/show) to catch full headlining sets locally (+$${diff.toLocaleString('en-US')} extra for the festival).`;
 
     dom.bodyRoot.innerHTML = `
         <div class="panel-title-row">
             <h2 id="cfBodyHead" class="panel-title">Festival Pass Value Check &mdash; True Cost Per Must-See Act</h2>
             <button type="button" class="btn-primary" id="copyConcertBtn">Copy Concert Math Verdict</button>
+        </div>
+
+        <div class="lineup-paste-box">
+            <div class="panel-title-row" style="margin-bottom:0.4rem;">
+                <label class="field-label" for="posterPasteArea" style="margin:0;">Paste a Real Festival Lineup Poster (Comma List, One Per Line, or <code>Artist (Time, Stage)</code>)</label>
+                <button type="button" class="btn-ghost" data-action="load-sample-poster">Load Sample Poster</button>
+            </div>
+            <textarea id="posterPasteArea" rows="3" class="field-textarea" placeholder="Paste any real festival poster or lineup here, then click Load Lineup Chips to check off only the bands you care about...">${escapeHtml(f.posterDraft)}</textarea>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;margin-top:0.5rem;">
+                <button type="button" class="btn-primary" data-action="parse-poster">Load Lineup Chips</button>
+                ${f.posterArtists.length ? `<button type="button" class="btn-ghost" data-action="clear-poster">Clear Pasted Lineup</button><span style="font-size:0.78rem;font-weight:700;color:#1e3a8a;">Checked: ${pickedFromPoster.length} of ${f.posterArtists.length} acts</span>` : ''}
+            </div>
+            ${f.posterArtists.length ? `
+                <div class="lineup-chips-wrap" role="group" aria-label="Check off your must-see festival acts">
+                    ${f.posterArtists.map((a, idx) => `
+                        <button type="button" class="chip-btn" data-toggle-act="${idx}" aria-pressed="${a.picked ? 'true' : 'false'}" style="padding:0.28rem 0.65rem;font-size:0.76rem;">
+                            ${a.picked ? '✓ ' : ''}${escapeHtml(a.name)}
+                        </button>
+                    `).join('')}
+                </div>
+            ` : ''}
         </div>
 
         <div class="cf-grid">
@@ -131,7 +192,10 @@ function renderBody() {
             <div><label class="field-label" for="fHotel">Hotel + Flights / Travel Share ($)</label><input id="fHotel" type="number" min="0" class="field-input" data-fest="hotelAndTravel" value="${f.hotelAndTravel}"></div>
             <div><label class="field-label" for="fDays">Festival Days</label><input id="fDays" type="number" min="1" max="7" class="field-input" data-fest="days" value="${f.days}"></div>
             <div><label class="field-label" for="fFood">Venue Food &amp; Drinks / Day ($)</label><input id="fFood" type="number" min="0" class="field-input" data-fest="foodPerDay" value="${f.foodPerDay}"></div>
-            <div><label class="field-label" for="fActs">Must-See Acts on Lineup</label><input id="fActs" type="number" min="1" max="35" class="field-input" data-fest="mustSeeActs" value="${f.mustSeeActs}"></div>
+            <div>
+                <label class="field-label" for="fActs">Must-See Acts ${f.posterArtists.length ? '(Auto from Poster)' : ''}</label>
+                <input id="fActs" type="number" min="1" max="50" class="field-input" data-fest="mustSeeActs" value="${activeMustSee}" ${f.posterArtists.length ? 'disabled' : ''}>
+            </div>
         </div>
 
         <div class="hero-3-grid">
@@ -143,12 +207,12 @@ function renderBody() {
             <div>
                 <div style="font-size:0.72rem;text-transform:uppercase;color:#93c5fd;font-weight:700;">Real Cost Per Must-See Act</div>
                 <div class="hero-num" style="color:#facc15;">$${costPerAct} / act</div>
-                <div style="font-size:0.74rem;color:#cbd5e1;">Across ${f.mustSeeActs} bands you care about</div>
+                <div style="font-size:0.74rem;color:#cbd5e1;">Across ${activeMustSee} act${activeMustSee === 1 ? '' : 's'} you care about</div>
             </div>
             <div>
                 <div style="font-size:0.72rem;text-transform:uppercase;color:#93c5fd;font-weight:700;">Standalone Club Alternative</div>
                 <div class="hero-num">$${standaloneTotal.toLocaleString('en-US')}</div>
-                <div style="font-size:0.74rem;color:#cbd5e1;">${f.mustSeeActs} full headlining shows @ $${f.avgClubShowCost}</div>
+                <div style="font-size:0.74rem;color:#cbd5e1;">${activeMustSee} full headlining shows @ $${f.avgClubShowCost}</div>
             </div>
         </div>
 
@@ -170,12 +234,50 @@ dom.modeRoot.addEventListener('click', (e) => {
     renderAll();
 });
 
+dom.bodyRoot.addEventListener('input', (e) => {
+    if (e.target.id === 'posterPasteArea') {
+        state.fest.posterDraft = e.target.value;
+    }
+});
+
 dom.bodyRoot.addEventListener('click', async (e) => {
     const pBtn = e.target.closest('[data-tpreset]');
     if (pBtn) {
         const hit = TICKET_PRESETS.find(p => p.id === pBtn.dataset.tpreset);
         if (hit) state.ticket = { ...hit };
         renderBody();
+        return;
+    }
+
+    if (e.target.closest('[data-action="load-sample-poster"]')) {
+        state.fest.posterDraft = SAMPLE_POSTER_TEXT;
+        state.fest.posterArtists = parsePosterArtists(SAMPLE_POSTER_TEXT).map((a, i) => ({ ...a, picked: i < 6 }));
+        renderBody();
+        return;
+    }
+
+    if (e.target.closest('[data-action="parse-poster"]')) {
+        const raw = dom.bodyRoot.querySelector('#posterPasteArea')?.value || state.fest.posterDraft;
+        state.fest.posterDraft = raw;
+        state.fest.posterArtists = parsePosterArtists(raw);
+        renderBody();
+        return;
+    }
+
+    if (e.target.closest('[data-action="clear-poster"]')) {
+        state.fest.posterDraft = '';
+        state.fest.posterArtists = [];
+        renderBody();
+        return;
+    }
+
+    const actBtn = e.target.closest('[data-toggle-act]');
+    if (actBtn) {
+        const idx = Number(actBtn.dataset.toggleAct);
+        if (state.fest.posterArtists[idx]) {
+            state.fest.posterArtists[idx].picked = !state.fest.posterArtists[idx].picked;
+            renderBody();
+        }
         return;
     }
 
@@ -189,8 +291,14 @@ dom.bodyRoot.addEventListener('click', async (e) => {
             text = `CONCERT TICKET FEE AUDIT: Face Value $${base} (${t.qty}x $${t.face}) + Fees/Resale/Parking $${extras} (+${Math.round((extras / Math.max(1, base)) * 100)}%) = $${base + extras} ALL-IN. (cgibsonlab.com/projects/concert-fee-auditor/)`;
         } else {
             const f = state.fest;
+            const picked = f.posterArtists.filter(a => a.picked);
+            const cnt = f.posterArtists.length ? Math.max(1, picked.length) : f.mustSeeActs;
             const total = f.passPrice + f.passFees + f.hotelAndTravel + f.days * f.foodPerDay;
-            text = `FESTIVAL PASS VALUE AUDIT: $${total} All-In / ${f.mustSeeActs} Must-See Acts = $${Math.round(total / Math.max(1, f.mustSeeActs))}/act vs. ~$${f.mustSeeActs * f.avgClubShowCost} for standalone club shows. (cgibsonlab.com/projects/concert-fee-auditor/)`;
+            text = [
+                `FESTIVAL PASS VALUE AUDIT: $${total} All-In / ${cnt} Must-See Acts = $${Math.round(total / cnt)}/act vs. ~$${cnt * f.avgClubShowCost} for standalone club shows.`,
+                ...(picked.length ? [`Checked Acts: ${picked.map(a => a.name).join(', ')}`] : []),
+                '(cgibsonlab.com/projects/concert-fee-auditor/)'
+            ].join('\n');
         }
         try {
             await navigator.clipboard.writeText(text);

@@ -849,3 +849,159 @@ a:focus-visible {
 .embed-mode .tool-container {
     padding: 1rem;
 }
+
+/* ==========================================================================
+   V2 Upgrade: Bring Your Own .PDF / Report Uploader & Custom Briefing View
+   ========================================================================== */
+.embed-bar {
+    display: none;
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 0.5rem 1rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+}
+.embed-bar a { color: #93c5fd; font-weight: 600; text-decoration: none; }
+body.embed-mode .embed-bar { display: flex; }
+
+.tool-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #2563eb;
+    margin-bottom: 0.35rem;
+}
+
+.custom-pdf-panel {
+    margin-bottom: 1.25rem;
+    border-top: 4px solid #2563eb;
+}
+
+.byo-uploader-wrap {
+    margin-top: 0.75rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+.drop-zone {
+    border: 2px dashed #93c5fd;
+    background: #eff6ff;
+    border-radius: 10px;
+    padding: 1.2rem;
+    text-align: center;
+    margin-bottom: 0.85rem;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.drop-zone.is-dragover {
+    background: #dbeafe;
+    border-color: #2563eb;
+}
+
+.drop-zone-label {
+    cursor: pointer;
+    font-size: 0.86rem;
+    color: #1e3a8a;
+}
+
+.byo-paste-row {
+    margin-bottom: 0.75rem;
+}
+
+.field-input,
+.field-textarea {
+    width: 100%;
+    font-family: inherit;
+    font-size: 0.86rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    box-sizing: border-box;
+}
+
+.btn-primary {
+    background: #2563eb;
+    color: #ffffff;
+    border: 1px solid #2563eb;
+    padding: 0.55rem 1rem;
+    border-radius: 7px;
+    font-weight: 600;
+    font-size: 0.84rem;
+    cursor: pointer;
+}
+
+.btn-secondary {
+    background: #ffffff;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    padding: 0.55rem 1rem;
+    border-radius: 7px;
+    font-weight: 600;
+    font-size: 0.84rem;
+    cursor: pointer;
+}
+
+.custom-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 0.75rem;
+    margin: 1rem 0;
+}
+
+.custom-stat-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid #2563eb;
+    border-radius: 9px;
+    padding: 0.8rem 0.9rem;
+}
+
+.custom-stat-val {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.custom-stat-ctx {
+    font-size: 0.74rem;
+    color: #475569;
+    margin-top: 0.2rem;
+    line-height: 1.4;
+}
+
+.custom-chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 0.9rem;
+    margin-top: 0.9rem;
+}
+
+.custom-chap-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #15803d;
+    border-radius: 9px;
+    padding: 0.9rem 1rem;
+    font-size: 0.84rem;
+    line-height: 1.55;
+}
+
+.custom-chap-card h4 {
+    margin: 0 0 0.35rem;
+    font-size: 0.95rem;
+    color: #0f172a;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}

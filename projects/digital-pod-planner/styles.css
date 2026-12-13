@@ -578,3 +578,21 @@ body.embed-mode .tool-container {
         grid-template-columns: 1fr;
     }
 }
+
+.add-task-form {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 9px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.95rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) repeat(4, minmax(0, 0.6fr)) auto;
+    gap: 0.55rem;
+    align-items: end;
+}
+
+@media (max-width: 900px) {
+    .add-task-form {
+        grid-template-columns: 1fr 1fr;
+    }
+}

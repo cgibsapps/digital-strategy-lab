@@ -1,7 +1,7 @@
 import { STAGES } from '../data/campaignsData.js';
 import { escapeHtml, detectCollisions } from '../utils/boardHelpers.js';
 
-export function renderBoardSummary(container, campaigns) {
+export function renderBoardSummary(container, { campaigns, showAddForm, savedLocally }) {
     if (!container) return;
     const readyCnt = campaigns.filter(c => c.stage === 'ready').length;
     const blockedCnt = campaigns.filter(c => c.blocked).length;
@@ -10,12 +10,52 @@ export function renderBoardSummary(container, campaigns) {
 
     container.innerHTML = `
         <div class="panel-title-row">
-            <h2 id="bSumHead" class="panel-title">1. Live 10-Campaign Traffic Health</h2>
-            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-                <button type="button" class="btn-ghost" data-action="reset-board">Reset Queue</button>
+            <div style="display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap;">
+                <h2 id="bSumHead" class="panel-title">1. Live Campaign Traffic Health</h2>
+                ${savedLocally ? '<span class="badge badge-green">Auto-Saved Locally ✓</span>' : ''}
+            </div>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+                <button type="button" class="btn-secondary" data-action="toggle-add-form">${showAddForm ? 'Close Form' : '+ Add Campaign'}</button>
+                <button type="button" class="btn-secondary" id="exportBoardCsvBtn">Export CSV</button>
+                <button type="button" class="btn-ghost" data-action="reset-board">Reset Sample Queue</button>
                 <button type="button" class="btn-primary" id="copyStandupBtn">Copy Teams / Jira Daily Standup</button>
             </div>
         </div>
+
+        ${showAddForm ? `
+            <form id="addCampaignForm" class="add-campaign-form" novalidate>
+                <div>
+                    <label class="field-label" for="ncTitle">Campaign Title</label>
+                    <input id="ncTitle" class="field-input" placeholder="e.g. Spring Member Survey" required>
+                </div>
+                <div>
+                    <label class="field-label" for="ncSlot">Send Window</label>
+                    <input id="ncSlot" class="field-input" value="Fri 9:00 AM ET" placeholder="e.g. Thu 8:00 AM ET">
+                </div>
+                <div>
+                    <label class="field-label" for="ncSeg">Target Segment</label>
+                    <input id="ncSeg" class="field-input" value="All Engaged (480k)" placeholder="e.g. Paid Members">
+                </div>
+                <div>
+                    <label class="field-label" for="ncType">Campaign Type</label>
+                    <select id="ncType" class="field-select">
+                        <option value="Batch Newsletter">Batch Newsletter</option>
+                        <option value="Promo Campaign">Promo Campaign</option>
+                        <option value="Triggered Sequence">Triggered Sequence</option>
+                        <option value="Multivariate Test">Multivariate Test</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="field-label" for="ncStage">Starting Stage</label>
+                    <select id="ncStage" class="field-select">
+                        ${STAGES.map(s => `<option value="${s.id}">${escapeHtml(s.label)}</option>`).join('')}
+                    </select>
+                </div>
+                <div>
+                    <button type="submit" class="btn-primary" style="width:100%;">Save Campaign to Board</button>
+                </div>
+            </form>
+        ` : ''}
 
         <div class="kpi-4-grid">
             <div class="kpi-box"><div class="kpi-lbl">Active Campaigns</div><div class="kpi-val">${campaigns.length}</div></div>
@@ -26,11 +66,11 @@ export function renderBoardSummary(container, campaigns) {
 
         ${collisions.length ? `
             <div class="collision-alert" role="alert">
-                <strong>Audience Overlap Collision Detected:</strong> ${collisions.map(col => `${escapeHtml(col.ids.join(' & '))} both target <strong>${escapeHtml(col.segment)}</strong> at <strong>${escapeHtml(col.slot)}</strong>.`).join(' ')} Select <strong>NG-402</strong> below to stagger its send window.
+                <strong>Audience Overlap Collision Detected:</strong> ${collisions.map(col => `${escapeHtml(col.ids.join(' & '))} both target <strong>${escapeHtml(col.segment)}</strong> at <strong>${escapeHtml(col.slot)}</strong>.`).join(' ')} Select a colliding ticket below to stagger its send window.
             </div>
         ` : `
             <div style="background:var(--success-bg);border:1px solid var(--success-border);border-radius:8px;padding:0.65rem 0.9rem;font-size:0.81rem;color:var(--success);font-weight:600;">
-                Send calendar clear &mdash; zero audience-overlap collisions across all 10 active campaigns (QA Queue: ${qaCnt}).
+                Send calendar clear &mdash; zero audience-overlap collisions across all ${campaigns.length} active campaigns (QA Queue: ${qaCnt}).
             </div>
         `}
     `;
@@ -105,6 +145,12 @@ export function renderTicketInspector(container, { ticket, collisions }) {
                         Reschedule Collision (Move to Thu 2:00 PM ET)
                     </button>
                 ` : ''}
+                <button type="button" class="btn-ghost" data-action="toggle-block">
+                    ${ticket.blocked ? 'Mark Unblocked' : 'Flag Blocker'}
+                </button>
+                <button type="button" class="btn-ghost" data-action="delete-ticket" style="color:var(--danger);">
+                    Remove Ticket From Board
+                </button>
             </div>
         </div>
     `;

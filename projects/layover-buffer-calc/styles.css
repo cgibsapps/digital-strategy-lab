@@ -610,3 +610,60 @@ body.embed-mode .tool-container {
         grid-template-columns: 1fr;
     }
 }
+
+/* ==========================================================================
+   V2 Upgrade: Real Flight Clock Row & Step-by-Step Clock Timeline
+   ========================================================================== */
+.clock-row-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 9px;
+    padding: 0.8rem 0.95rem;
+    margin-bottom: 0.9rem;
+}
+
+.clock-timeline-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin-bottom: 1.1rem;
+}
+
+.clock-step {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 0.65rem 0.75rem;
+    font-size: 0.76rem;
+}
+
+.clock-step.is-cutoff {
+    background: var(--warning-bg);
+    border-color: var(--warning-border);
+    border-top-color: var(--warning);
+}
+
+.clock-time {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 0.15rem 0;
+}
+
+@media (max-width: 900px) {
+    .clock-row-grid,
+    .clock-timeline-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .clock-row-grid,
+    .clock-timeline-grid {
+        grid-template-columns: 1fr;
+    }
+}

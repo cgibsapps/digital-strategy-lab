@@ -1,6 +1,12 @@
 import { SAMPLE_AUDIT_ROWS, SAMPLE_CUSTOM_CSV } from './data/auditData.js';
 import { classifyAuditRows } from './utils/triageEngine.js';
-import { parseAuditCsv, buildSprintPlanText, copyToClipboard } from './utils/helpers.js';
+import {
+    parseAuditCsv,
+    buildTriagedCsv,
+    triggerCsvDownload,
+    buildSprintPlanText,
+    copyToClipboard
+} from './utils/helpers.js';
 import { renderTriageSummary } from './components/triageSummary.js';
 import { renderTriageTable } from './components/triageTable.js';
 
@@ -14,6 +20,7 @@ const validBuckets = new Set(['all', 'refresh', 'rewrite', 'merge', 'keep']);
 const state = {
     rows: SAMPLE_AUDIT_ROWS,
     isCustom: false,
+    customLabel: '',
     filterBucket: validBuckets.has(params.get('bucket')) ? params.get('bucket') : 'all',
     showImport: false,
     csvText: '',
@@ -34,6 +41,50 @@ function renderAll() {
     renderTriageSummary(dom.summaryRoot, { counts: result.counts, state });
     renderTriageTable(dom.tableRoot, { items: result.items, filterBucket: state.filterBucket });
 }
+
+async function handleCsvUpload(file) {
+    if (!file) return;
+    try {
+        const text = await file.text();
+        state.csvText = text;
+        state.rows = parseAuditCsv(text);
+        state.isCustom = true;
+        state.customLabel = `Uploaded: ${file.name}`;
+        state.filterBucket = 'all';
+        state.showImport = false;
+        state.importError = '';
+        renderAll();
+    } catch (err) {
+        state.importError = err?.message || 'Could not parse that CSV file.';
+        renderAll();
+    }
+}
+
+dom.summaryRoot.addEventListener('dragover', (e) => {
+    const dz = e.target.closest('#decayDropZone');
+    if (!dz) return;
+    e.preventDefault();
+    dz.classList.add('is-dragover');
+});
+
+dom.summaryRoot.addEventListener('dragleave', (e) => {
+    const dz = e.target.closest('#decayDropZone');
+    if (dz) dz.classList.remove('is-dragover');
+});
+
+dom.summaryRoot.addEventListener('drop', (e) => {
+    const dz = e.target.closest('#decayDropZone');
+    if (!dz) return;
+    e.preventDefault();
+    dz.classList.remove('is-dragover');
+    handleCsvUpload(e.dataTransfer?.files?.[0]);
+});
+
+dom.summaryRoot.addEventListener('change', (e) => {
+    if (e.target.id === 'decayCsvFileInput') {
+        handleCsvUpload(e.target.files?.[0]);
+    }
+});
 
 dom.summaryRoot.addEventListener('click', (e) => {
     const bucketBtn = e.target.closest('[data-bucket]');
@@ -63,6 +114,7 @@ dom.summaryRoot.addEventListener('click', (e) => {
         try {
             state.rows = parseAuditCsv(state.csvText);
             state.isCustom = true;
+            state.customLabel = 'Custom Pasted CSV Audit';
             state.filterBucket = 'all';
             state.showImport = false;
             state.importError = '';
@@ -77,11 +129,17 @@ dom.summaryRoot.addEventListener('click', (e) => {
     if (e.target.closest('[data-action="reset-audit"]')) {
         state.rows = SAMPLE_AUDIT_ROWS;
         state.isCustom = false;
+        state.customLabel = '';
         state.filterBucket = 'all';
         state.csvText = '';
         state.importError = '';
         state.showImport = false;
         renderAll();
+        return;
+    }
+
+    if (e.target.closest('#downloadTriageCsvBtn')) {
+        triggerCsvDownload(buildTriagedCsv(latestClassified), 'content-decay-triage-sprint.csv');
         return;
     }
 

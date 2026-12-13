@@ -14,18 +14,43 @@ function escapeHtml(str = '') {
         .replace(/'/g, '&#39;');
 }
 
-let tasks = BASE_TASKS.map(t => ({ ...t }));
-let hasBreaking = false;
+const STORAGE_KEY = 'cgibsonlab_pod_planner_v2';
+
+function loadSavedState() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed?.tasks) && parsed.tasks.length) {
+                return { tasks: parsed.tasks, hasBreaking: Boolean(parsed.hasBreaking), savedLocally: true };
+            }
+        }
+    } catch {}
+    return { tasks: BASE_TASKS.map(t => ({ ...t })), hasBreaking: false, savedLocally: false };
+}
+
+const init = loadSavedState();
+let tasks = init.tasks;
+let hasBreaking = init.hasBreaking;
+let savedLocally = init.savedLocally;
+let showAddTask = false;
 
 const dom = {
     metersRoot: document.getElementById('podMetersRoot'),
     tasksRoot: document.getElementById('podTasksRoot')
 };
 
+function persist() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ tasks, hasBreaking }));
+        savedLocally = true;
+    } catch {}
+}
+
 function computeRoleLoads() {
     const activeTasks = tasks.filter(t => !t.paused);
     return POD_ROLES.map(r => {
-        const used = activeTasks.reduce((sum, t) => sum + (t.hrs[r.id] || 0), 0);
+        const used = activeTasks.reduce((sum, t) => sum + (Number(t.hrs?.[r.id]) || 0), 0);
         const pct = Math.round((used / r.capHrs) * 100);
         const tone = pct > 100 ? 'over' : pct >= 88 ? 'warn' : 'ok';
         return { ...r, used, pct, tone };
@@ -39,7 +64,10 @@ function renderMeters() {
     dom.metersRoot.innerHTML = `
         <div class="panel-title-row">
             <div>
-                <h2 id="podMetHead" class="panel-title">1. Live 4-Person Digital Pod Bandwidth (32 Focus Hrs/Wk Each)</h2>
+                <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+                    <h2 id="podMetHead" class="panel-title">1. Live 4-Person Digital Pod Bandwidth (32 Focus Hrs/Wk Each)</h2>
+                    ${savedLocally ? '<span class="badge badge-green">Auto-Saved Locally ✓</span>' : ''}
+                </div>
                 <p style="font-size:0.79rem;color:var(--text-muted);margin:0.15rem 0 0;">
                     ${overloaded.length ? `⚠ ${overloaded.length} team member(s) overloaded (>100%) — pause evergreen work below to protect quality.` : '✓ All 4 specialists sit in a sustainable, high-quality range.'}
                 </p>
@@ -49,6 +77,7 @@ function renderMeters() {
                     ${hasBreaking ? 'Clear Breaking News' : 'Inject Breaking Ethics News!'}
                 </button>
                 <button type="button" class="btn-secondary" data-action="auto-balance">Auto-Rebalance Pod</button>
+                <button type="button" class="btn-ghost" data-action="reset-pod">Reset Baseline</button>
             </div>
         </div>
 
@@ -67,9 +96,39 @@ function renderMeters() {
 function renderTasks() {
     dom.tasksRoot.innerHTML = `
         <div class="panel-title-row">
-            <h2 id="podTaskHead" class="panel-title">2. Weekly Messaging Queue &amp; Trade-Off Controls</h2>
-            <button type="button" class="btn-primary" id="copyBriefBtn">Copy Weekly Messaging &amp; Senior Staff Brief</button>
+            <h2 id="podTaskHead" class="panel-title">2. Weekly Messaging Queue &amp; Trade-Off Controls (${tasks.length} Tasks)</h2>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+                <button type="button" class="btn-secondary" data-action="toggle-add-task">${showAddTask ? 'Close Form' : '+ Add Task'}</button>
+                <button type="button" class="btn-secondary" id="exportPodCsvBtn">Export CSV</button>
+                <button type="button" class="btn-primary" id="copyBriefBtn">Copy Weekly Messaging &amp; Senior Staff Brief</button>
+            </div>
         </div>
+
+        ${showAddTask ? `
+            <form id="addTaskForm" class="add-task-form" novalidate>
+                <div>
+                    <label class="field-label" for="ntTitle">Project / Initiative Name</label>
+                    <input id="ntTitle" class="field-input" placeholder="e.g. Q2 Donor Video Series" required>
+                </div>
+                <div>
+                    <label class="field-label" for="ntDes">Design (h)</label>
+                    <input id="ntDes" type="number" min="0" max="32" class="field-input" value="4">
+                </div>
+                <div>
+                    <label class="field-label" for="ntVid">Video (h)</label>
+                    <input id="ntVid" type="number" min="0" max="32" class="field-input" value="6">
+                </div>
+                <div>
+                    <label class="field-label" for="ntSoc">Social (h)</label>
+                    <input id="ntSoc" type="number" min="0" max="32" class="field-input" value="4">
+                </div>
+                <div>
+                    <label class="field-label" for="ntFun">Fundr. (h)</label>
+                    <input id="ntFun" type="number" min="0" max="32" class="field-input" value="3">
+                </div>
+                <button type="submit" class="btn-primary">Add to Week</button>
+            </form>
+        ` : ''}
 
         <div class="tasks-list">
             ${tasks.map(t => {
@@ -83,12 +142,13 @@ function renderTasks() {
                             </div>
                             <div style="font-size:0.76rem;color:var(--text-muted);">${hrsTxt}</div>
                         </div>
-                        <div>
+                        <div style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;">
                             ${t.pausable ? `
                                 <button type="button" class="chip-btn" data-toggle-task="${escapeHtml(t.id)}" aria-pressed="${t.paused ? 'true' : 'false'}">
                                     ${t.paused ? 'Resume This Week' : 'Pause → Next Week'}
                                 </button>
                             ` : '<span class="badge badge-slate">Locked Priority</span>'}
+                            ${t.custom ? `<button type="button" class="btn-ghost" data-del-task="${escapeHtml(t.id)}" style="color:var(--danger);">Remove</button>` : ''}
                         </div>
                     </div>
                 `;
@@ -106,10 +166,13 @@ dom.metersRoot.addEventListener('click', (e) => {
     if (e.target.closest('[data-action="toggle-breaking"]')) {
         hasBreaking = !hasBreaking;
         if (hasBreaking) {
-            tasks = [{ ...BREAKING_TASK }, ...BASE_TASKS.map(t => ({ ...t }))];
+            if (!tasks.some(t => t.id === BREAKING_TASK.id)) {
+                tasks = [{ ...BREAKING_TASK }, ...tasks];
+            }
         } else {
-            tasks = BASE_TASKS.map(t => ({ ...t }));
+            tasks = tasks.filter(t => t.id !== BREAKING_TASK.id);
         }
+        persist();
         renderAll();
         return;
     }
@@ -119,18 +182,86 @@ dom.metersRoot.addEventListener('click', (e) => {
             if (t.pausable && hasBreaking) t.paused = true;
             else if (t.pausable && !hasBreaking) t.paused = false;
         });
+        persist();
+        renderAll();
+        return;
+    }
+
+    if (e.target.closest('[data-action="reset-pod"]')) {
+        try { localStorage.removeItem(STORAGE_KEY); } catch {}
+        tasks = BASE_TASKS.map(t => ({ ...t }));
+        hasBreaking = false;
+        savedLocally = false;
+        showAddTask = false;
         renderAll();
     }
 });
 
+dom.tasksRoot.addEventListener('submit', (e) => {
+    if (e.target.id !== 'addTaskForm') return;
+    e.preventDefault();
+    const title = (dom.tasksRoot.querySelector('#ntTitle')?.value || '').trim();
+    if (!title) return;
+    tasks.push({
+        id: `custom-${Date.now()}`,
+        title,
+        priority: 'Custom',
+        pausable: true,
+        paused: false,
+        breaking: false,
+        custom: true,
+        hrs: {
+            design: Math.max(0, Number(dom.tasksRoot.querySelector('#ntDes')?.value) || 0),
+            video: Math.max(0, Number(dom.tasksRoot.querySelector('#ntVid')?.value) || 0),
+            social: Math.max(0, Number(dom.tasksRoot.querySelector('#ntSoc')?.value) || 0),
+            fundraising: Math.max(0, Number(dom.tasksRoot.querySelector('#ntFun')?.value) || 0)
+        }
+    });
+    showAddTask = false;
+    persist();
+    renderAll();
+});
+
 dom.tasksRoot.addEventListener('click', async (e) => {
+    if (e.target.closest('[data-action="toggle-add-task"]')) {
+        showAddTask = !showAddTask;
+        renderTasks();
+        return;
+    }
+
     const tBtn = e.target.closest('[data-toggle-task]');
     if (tBtn) {
         const hit = tasks.find(t => t.id === tBtn.dataset.toggleTask);
         if (hit && hit.pausable) {
             hit.paused = !hit.paused;
+            persist();
             renderAll();
         }
+        return;
+    }
+
+    const delBtn = e.target.closest('[data-del-task]');
+    if (delBtn) {
+        tasks = tasks.filter(t => t.id !== delBtn.dataset.delTask);
+        persist();
+        renderAll();
+        return;
+    }
+
+    if (e.target.closest('#exportPodCsvBtn')) {
+        const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const head = ['Task', 'Priority', 'Status', 'Design Hrs', 'Video Hrs', 'Social Hrs', 'Fundraising Hrs'];
+        const rows = tasks.map(t => [t.title, t.priority, t.paused ? 'Paused' : 'Active', t.hrs.design, t.hrs.video, t.hrs.social, t.hrs.fundraising].map(q).join(','));
+        const csv = [head.map(q).join(','), ...rows].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'digital-pod-weekly-plan.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
         return;
     }
 

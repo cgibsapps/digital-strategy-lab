@@ -75,3 +75,24 @@ export async function copyToClipboard(text, buttonEl, defaultLabel) {
         setTimeout(() => { buttonEl.textContent = defaultLabel; }, 2200);
     }
 }
+
+export function buildCampaignsCsv(campaigns) {
+    const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const head = ['Ticket ID', 'Title', 'Type', 'Stage', 'Send Slot', 'Audience Segment', 'Owner', 'Blocked', 'Latest Note'];
+    const rows = campaigns.map(c => [
+        c.id, c.title, c.type, c.stage, c.sendSlot, c.segment, c.owner, c.blocked ? 'YES' : 'NO', c.blockerText
+    ].map(q).join(','));
+    return [head.map(q).join(','), ...rows].join('\n');
+}
+
+export function triggerCsvDownload(csvText, filename = 'email-campaign-traffic-board.csv') {
+    const blob = new Blob([csvText], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

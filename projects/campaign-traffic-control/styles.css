@@ -625,3 +625,21 @@ body.embed-mode .tool-container {
         grid-template-columns: 1fr;
     }
 }
+
+.add-campaign-form {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 9px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.9rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+    align-items: end;
+}
+
+@media (max-width: 820px) {
+    .add-campaign-form {
+        grid-template-columns: 1fr;
+    }
+}
