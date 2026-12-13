@@ -6,10 +6,14 @@
     <title>&ldquo;Where Does Your $11.99 Go?&rdquo; Streaming Payout Calculator | Digital Strategy Lab</title>
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/projects/streaming-payout-calc/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/editorial-theme.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <script type="module" src="/projects/streaming-payout-calc/js/main.js"></script>
 </head>
-<body>
+<body data-track="money-odds">
     <div class="embed-bar" aria-label="Embedded mode navigation">
         <span><strong>&ldquo;Where Does Your $11.99 Go?&rdquo; Streaming Calculator</strong> &bull; Digital Strategy Lab</span>
         <a href="/projects/streaming-payout-calc/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
@@ -31,7 +35,10 @@
             </p>
         </header>
 
-        <section class="framing-grid" aria-label="Strategic context">
+        <details class="tool-notes-drawer">
+            <summary>How It Works, Fast Walkthrough &amp; Strategy Notes</summary>
+            <div class="tool-notes-body">
+            <section class="framing-grid" aria-label="Strategic context">
             <div class="framing-card">
                 <h2>The Problem</h2>
                 <p>Most listeners assume their $11.99 monthly subscription goes straight to the artists they listen to&mdash;when in reality, pro-rata pools send the bulk of that money to top-0.1% superstars while independent artists earn fractions of a cent.</p>
@@ -49,7 +56,7 @@
         <section class="panel guide-panel" aria-labelledby="guideHeading">
             <div class="guide-grid">
                 <div class="guide-why">
-                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <h2 id="guideHeading" class="panel-title">The Backstory</h2>
                     <p>
                         Streaming made nearly all recorded music available for $11.99 a month, but its payout math is surprisingly counterintuitive. Under the standard <strong>Pro-Rata</strong> model, your fee gets tossed into one giant pool and divided by total platform streams&mdash;so even if you only listen to underground jazz or indie rock, most of your subscription still flows to chart-topping pop acts.
                     </p>
@@ -59,7 +66,7 @@
                 </div>
 
                 <div class="guide-walkthrough">
-                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <h3 class="guide-subhead">How to Try It Out (30 Seconds)</h3>
                     <ol class="walkthrough-steps">
                         <li>
                             <strong>Pick your platform &amp; listening hours:</strong> Switch between <strong>Spotify</strong>, <strong>Apple Music</strong>, <strong>Tidal</strong>, and <strong>YouTube Music</strong> and slide your <em>Monthly Listening Hours</em> (5 to 120 hrs/mo).
@@ -77,6 +84,8 @@
                 </div>
             </div>
         </section>
+            </div>
+        </details>
 
         <details class="panel glossary-panel">
             <summary>Plain-English Glossary (Pro-Rata Pool, User-Centric Payouts, Master vs. Publishing Split)</summary>

@@ -6,9 +6,13 @@
     <title>Indie Signal &amp; Scout | Digital Strategy Lab</title>
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/projects/indie-signal/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/editorial-theme.css">
     <script type="module" src="/projects/indie-signal/js/main.js"></script>
 </head>
-<body>
+<body data-track="discovery-matchers">
     <nav class="lab-nav" aria-label="Portfolio navigation">
         <div class="lab-nav-inner">
             <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
@@ -21,13 +25,17 @@
 
     <main class="tool-container">
         <header class="tool-header">
+            <p class="tool-eyebrow">Track 03 &bull; Smart Matchers &amp; Discovery Guides</p>
             <h1>Indie Signal &amp; Scout</h1>
             <p class="tool-subtitle">
                 A dual-lens music discovery and market-intelligence prototype pairing multi-seed recommendations with 4-tier major-label backing detection, logarithmic nicheness scoring, and top-track previews.
             </p>
         </header>
 
-        <!-- Framing Triad -->
+        <details class="tool-notes-drawer">
+            <summary>Backstory, 30-Second Tour &amp; Context</summary>
+            <div class="tool-notes-body">
+            <!-- Framing Triad -->
         <section class="framing-grid" aria-label="Strategic context">
             <div class="framing-card">
                 <h2>The Problem</h2>
@@ -47,7 +55,7 @@
         <section class="panel guide-panel" aria-labelledby="guideHeading">
             <div class="guide-grid">
                 <div class="guide-why">
-                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <h2 id="guideHeading" class="panel-title">What Prompted This</h2>
                     <p>
                         Music recommendation feeds rarely tell you whether an emerging artist is truly independent or backed by one of the Big Three label groups (Universal, Sony, or Warner). Listeners wanting to support independent musicians and A&amp;R teams scouting organic traction both need clear, verifiable market signals.
                     </p>
@@ -57,7 +65,7 @@
                 </div>
 
                 <div class="guide-walkthrough">
-                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <h3 class="guide-subhead">Fast Walkthrough</h3>
                     <ol class="walkthrough-steps">
                         <li>
                             <strong>Load a taste profile or add seeds:</strong> Click one of the 3 sample profiles (<em>Indie Folk &amp; Roots</em>, <em>Left-Field Electronic</em>, or <em>Alt-R&amp;B &amp; Neo-Soul</em>), or toggle <strong>Artist | Song</strong> to search and verify up to 10 seeds.
@@ -75,6 +83,8 @@
                 </div>
             </div>
         </section>
+            </div>
+        </details>
 
         <!-- Seed Controls Component -->
         <section id="seedControls" class="panel control-deck" aria-label="Seed artist and song input"></section>

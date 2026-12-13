@@ -6,9 +6,13 @@
     <title>&ldquo;Is That Travel Deal Actually a Deal?&rdquo; Auditor | Digital Strategy Lab</title>
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/projects/travel-deal-auditor/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/editorial-theme.css">
     <script type="module" src="/projects/travel-deal-auditor/js/main.js"></script>
 </head>
-<body>
+<body data-track="money-odds">
     <div class="embed-bar" aria-label="Embedded mode navigation">
         <span><strong>Points &amp; Hidden-Fee Travel Deal Auditor</strong> &bull; Digital Strategy Lab</span>
         <a href="/projects/travel-deal-auditor/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
@@ -23,14 +27,17 @@
 
     <main class="tool-container">
         <header class="tool-header">
-            <p class="tool-eyebrow">Track 09 &bull; Travel Utility &amp; Destination UX</p>
+            <p class="tool-eyebrow">Track 02 &bull; Honest Money, Odds &amp; Deal Calculators</p>
             <h1>&ldquo;Is That Travel Deal Actually a Deal?&rdquo; &mdash; Points &amp; Hidden-Fee Auditor</h1>
             <p class="tool-subtitle">
                 Two fast reality checks in one workspace: grade whether burning airline/hotel points is a steal or a bad trade (Cents Per Point), and strip mandatory resort fees, parking, carry-ons, and seat charges off side-by-side &ldquo;budget&rdquo; listings.
             </p>
         </header>
 
-        <section class="framing-grid" aria-label="Strategic context">
+        <details class="tool-notes-drawer">
+            <summary>How to Give It a Spin &amp; Strategy Context</summary>
+            <div class="tool-notes-body">
+            <section class="framing-grid" aria-label="Strategic context">
             <div class="framing-card">
                 <h2>The Problem</h2>
                 <p>Loyalty programs make 85,000 points sound like a bargain when it is barely 0.7&cent; per point, while &ldquo;cheap&rdquo; $129 hotels and $89 flights quietly double once resort fees, parking, and carry-on bags hit checkout.</p>
@@ -48,7 +55,7 @@
         <section class="panel guide-panel" aria-labelledby="guideHeading">
             <div class="guide-grid">
                 <div class="guide-why">
-                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <h2 id="guideHeading" class="panel-title">How This Started</h2>
                     <p>
                         Travel booking sites thrive on drip pricing&mdash;showing an eye-catching headline rate up front, then layering on $45/night &ldquo;destination fees,&rdquo; $55 overnight parking, or $70 carry-on fees on step four of checkout.
                     </p>
@@ -58,7 +65,7 @@
                 </div>
 
                 <div class="guide-walkthrough">
-                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <h3 class="guide-subhead">Quick Way to Test It</h3>
                     <ol class="walkthrough-steps">
                         <li>
                             <strong>Grade a Points Redemption:</strong> In <strong>Mode 1: Points vs. Cash Check</strong>, test a preset (like <em>Hyatt Sweet Spot</em> vs. <em>Poor Portal Trade</em>) or type your own cash price, points required, and taxes to see your exact <strong>Cents Per Point (CPP)</strong> grade.
@@ -76,6 +83,8 @@
                 </div>
             </div>
         </section>
+            </div>
+        </details>
 
         <details class="panel glossary-panel">
             <summary>Plain-English Glossary (Cents Per Point / CPP, Drip Pricing, Resort / Destination Fee)</summary>

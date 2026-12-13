@@ -1,0 +1,163 @@
+/* ==========================================================================
+   Digital Strategy Lab — Shared Warm Editorial Theme & Notes Drawer
+   Loaded after each project's styles.css so all 69 tools share a cohesive,
+   human, warm paper-and-ink aesthetic with track-specific accent colors.
+   ========================================================================== */
+
+:root {
+    --bg-color: #faf8f5;
+    --card-bg: #fffefb;
+    --surface-subtle: #f3efe8;
+    --text-primary: #181715;
+    --text-muted: #57534e;
+    --border: #e6e0d6;
+    --border-strong: #d4cbc0;
+    --accent: #c2410c;
+    --accent-dark: #9a3412;
+    --accent-hover: #9a3412;
+    --focus-ring: #fdba74;
+    --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body[data-track="clear-stories"]      { --accent: #c2410c; --accent-dark: #9a3412; --accent-hover: #9a3412; }
+body[data-track="money-odds"]         { --accent: #1f5c43; --accent-dark: #164431; --accent-hover: #164431; }
+body[data-track="discovery-matchers"] { --accent: #0f6b75; --accent-dark: #0a525a; --accent-hover: #0a525a; }
+body[data-track="planners-utilities"] { --accent: #b45309; --accent-dark: #92400e; --accent-hover: #92400e; }
+body[data-track="teams-campaigns"]    { --accent: #374999; --accent-dark: #29387a; --accent-hover: #29387a; }
+body[data-track="web-email-checks"]   { --accent: #6d3b7d; --accent-dark: #542c61; --accent-hover: #542c61; }
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+}
+
+.lab-nav,
+.embed-bar {
+    background: #171614;
+    border-bottom: 1px solid #2c2925;
+}
+
+.back-link {
+    color: #f5f0e8;
+}
+
+.nav-badge {
+    color: #e7e1d7;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.16);
+}
+
+.tool-header h1,
+header.tool-header h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+}
+
+.panel-title,
+.tool-container h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.tool-eyebrow,
+.eyebrow {
+    color: var(--accent);
+}
+
+.panel,
+.framing-card,
+.triad-card {
+    background-color: var(--card-bg);
+    border-color: var(--border);
+}
+
+.framing-card,
+.triad-card,
+.guide-walkthrough {
+    border-left-color: var(--accent);
+}
+
+.tool-notes-drawer {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(24, 23, 21, 0.04);
+}
+
+.tool-notes-drawer > summary {
+    padding: 0.9rem 1.25rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    background: var(--surface-subtle);
+    transition: background-color 0.15s ease;
+}
+
+.tool-notes-drawer > summary:hover {
+    background: #ece6dc;
+}
+
+.tool-notes-drawer > summary::-webkit-details-marker {
+    display: none;
+}
+
+.tool-notes-drawer > summary::after {
+    content: "Open Guide & Walkthrough +";
+    font-size: 0.77rem;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+.tool-notes-drawer[open] > summary::after {
+    content: "Hide Guide −";
+}
+
+.tool-notes-body {
+    padding: 1.15rem 1.25rem 0.2rem;
+    border-top: 1px solid var(--border);
+}
+
+.tool-notes-body .framing-grid,
+.tool-notes-body .framing-triad {
+    margin-bottom: 1rem;
+}
+
+.tool-notes-body .guide-panel {
+    margin-bottom: 1rem;
+    background: var(--bg-color);
+    box-shadow: none;
+}
+
+.glossary-panel {
+    border-color: var(--border);
+    margin-bottom: 1.35rem;
+}
+
+.glossary-panel summary {
+    background: var(--surface-subtle);
+    color: var(--text-primary);
+}
+
+body.embed-mode .tool-notes-drawer {
+    display: none !important;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+}

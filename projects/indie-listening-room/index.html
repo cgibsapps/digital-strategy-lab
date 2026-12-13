@@ -6,9 +6,13 @@
     <title>The Indie Liner-Notes Listening Room | Digital Strategy Lab</title>
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/projects/indie-listening-room/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/editorial-theme.css">
     <script type="module" src="/projects/indie-listening-room/js/main.js"></script>
 </head>
-<body>
+<body data-track="discovery-matchers">
     <div class="embed-bar" aria-label="Embedded mode navigation">
         <span><strong>The Indie Liner-Notes Listening Room</strong> &bull; Digital Strategy Lab</span>
         <a href="/projects/indie-listening-room/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
@@ -23,14 +27,17 @@
 
     <main class="tool-container">
         <header class="tool-header">
-            <p class="tool-eyebrow">Track 07 &bull; After Hours &amp; Side Quests</p>
+            <p class="tool-eyebrow">Track 03 &bull; Smart Matchers &amp; Discovery Guides</p>
             <h1>The Indie Liner-Notes Listening Room</h1>
             <p class="tool-subtitle">
                 Cozy record-shop staff picks powered by the lab&rsquo;s open music API: pick what you are doing right now and your energy level to pull an independent album pick with human liner notes, playable 30-second previews, and direct Bandcamp links.
             </p>
         </header>
 
-        <section class="framing-grid" aria-label="Strategic context">
+        <details class="tool-notes-drawer">
+            <summary>How It Works, Fast Walkthrough &amp; Strategy Notes</summary>
+            <div class="tool-notes-body">
+            <section class="framing-grid" aria-label="Strategic context">
             <div class="framing-card">
                 <h2>The Problem</h2>
                 <p>Algorithmic mood playlists flatten great independent records into anonymous background wallpaper&mdash;stripping away the stories, scenes, and human curation that make music stick.</p>
@@ -48,7 +55,7 @@
         <section class="panel guide-panel" aria-labelledby="guideHeading">
             <div class="guide-grid">
                 <div class="guide-why">
-                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <h2 id="guideHeading" class="panel-title">The Backstory</h2>
                     <p>
                         One of the best parts of walking into a good independent record shop is reading the tiny handwritten staff-pick index card taped under an album you would never have discovered on Spotify&rsquo;s autoplay.
                     </p>
@@ -58,7 +65,7 @@
                 </div>
 
                 <div class="guide-walkthrough">
-                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <h3 class="guide-subhead">How to Try It Out (30 Seconds)</h3>
                     <ol class="walkthrough-steps">
                         <li>
                             <strong>Match your current moment:</strong> Start on <strong>Deep-Focus Coding</strong>, or click <strong>Sunday Morning Coffee</strong>, <strong>Cooking Dinner</strong>, or <strong>Long Metro Ride</strong>.
@@ -76,6 +83,8 @@
                 </div>
             </div>
         </section>
+            </div>
+        </details>
 
         <details class="panel glossary-panel">
             <summary>Plain-English Glossary (Liner Notes, Edge API Reuse, Graceful Fallback)</summary>

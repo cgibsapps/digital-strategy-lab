@@ -6,9 +6,13 @@
     <title>Content Decay &amp; Refresh Triage Tool | Digital Strategy Lab</title>
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/projects/content-decay-triage/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/editorial-theme.css">
     <script type="module" src="/projects/content-decay-triage/js/main.js"></script>
 </head>
-<body>
+<body data-track="clear-stories">
     <div class="embed-bar" aria-label="Embedded mode navigation">
         <span><strong>Content Decay &amp; Refresh Triage Tool</strong> &bull; Digital Strategy Lab</span>
         <a href="/projects/content-decay-triage/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
@@ -30,7 +34,10 @@
             </p>
         </header>
 
-        <section class="framing-grid" aria-label="Strategic context">
+        <details class="tool-notes-drawer">
+            <summary>Backstory, 30-Second Tour &amp; Context</summary>
+            <div class="tool-notes-body">
+            <section class="framing-grid" aria-label="Strategic context">
             <div class="framing-card">
                 <h2>The Problem</h2>
                 <p>Older blog posts quietly lose Google traffic and leads over time, yet teams waste hours sorting spreadsheets instead of knowing which existing pages to update first.</p>
@@ -48,7 +55,7 @@
         <section class="panel guide-panel" aria-labelledby="guideHeading">
             <div class="guide-grid">
                 <div class="guide-why">
-                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <h2 id="guideHeading" class="panel-title">What Prompted This</h2>
                     <p>
                         One of the fastest ways to boost a site&rsquo;s leads isn&rsquo;t publishing another brand-new blog post&mdash;it&rsquo;s rescuing an existing high-intent page that slipped from position #3 to position #9 over the last six months.
                     </p>
@@ -58,7 +65,7 @@
                 </div>
 
                 <div class="guide-walkthrough">
-                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <h3 class="guide-subhead">Fast Walkthrough</h3>
                     <ol class="walkthrough-steps">
                         <li>
                             <strong>Review the 4 triage buckets:</strong> Inspect the built-in 10-URL audit showing exact counts for <strong>Quick-Win Refresh</strong>, <strong>Rewrite for Conversions / AI</strong>, <strong>Merge &amp; 301 Redirect</strong>, and <strong>Leave Alone</strong>.
@@ -76,6 +83,8 @@
                 </div>
             </div>
         </section>
+            </div>
+        </details>
 
         <details class="panel glossary-panel">
             <summary>Plain-English Glossary (Content Decay, Striking Distance, Smart CSV Column Mapping)</summary>

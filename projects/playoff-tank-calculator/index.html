@@ -6,9 +6,13 @@
     <title>Playoff Path &amp; Tank-a-Thon Calculator | Digital Strategy Lab</title>
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/projects/playoff-tank-calculator/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/editorial-theme.css">
     <script type="module" src="/projects/playoff-tank-calculator/js/main.js"></script>
 </head>
-<body>
+<body data-track="money-odds">
     <div class="embed-bar" aria-label="Embedded mode navigation">
         <span><strong>Playoff Path &amp; Tank-a-Thon Calculator</strong> &bull; Digital Strategy Lab</span>
         <a href="/projects/playoff-tank-calculator/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
@@ -23,14 +27,17 @@
 
     <main class="tool-container">
         <header class="tool-header">
-            <p class="tool-eyebrow">Track 08 &bull; Sports Analytics, Culture &amp; Fan UX</p>
+            <p class="tool-eyebrow">Track 02 &bull; Honest Money, Odds &amp; Deal Calculators</p>
             <h1>Playoff Path &amp; Tank-a-Thon Calculator</h1>
             <p class="tool-subtitle">
                 Pick any team across the NFL, NBA, NHL, MLB, WNBA, MLS, or NWSL to see in plain English what they must do in their remaining games to make the playoffs&mdash;or how hard they need to tank for the #1 draft pick (with live offseason detection).
             </p>
         </header>
 
-        <section class="framing-grid" aria-label="Strategic context">
+        <details class="tool-notes-drawer">
+            <summary>How to Give It a Spin &amp; Strategy Context</summary>
+            <div class="tool-notes-body">
+            <section class="framing-grid" aria-label="Strategic context">
             <div class="framing-card">
                 <h2>The Problem</h2>
                 <p>Sports standings tables throw raw win-loss numbers at fans without telling them the two things they actually want to know: how many games their team has to win to make the playoffs, or whether it is time to root for the #1 draft pick.</p>
@@ -48,7 +55,7 @@
         <section class="panel guide-panel" aria-labelledby="guideHeading">
             <div class="guide-grid">
                 <div class="guide-why">
-                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <h2 id="guideHeading" class="panel-title">How This Started</h2>
                     <p>
                         Late in a sports season, every fan splits into one of two camps: doing frantic playoff math on napkins or checking Tankathon to see how many losses lock up the #1 overall draft pick.
                     </p>
@@ -58,7 +65,7 @@
                 </div>
 
                 <div class="guide-walkthrough">
-                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <h3 class="guide-subhead">Quick Way to Test It</h3>
                     <ol class="walkthrough-steps">
                         <li>
                             <strong>Check a live in-season team:</strong> Start in the <strong>NFL</strong> and pick a bubble team or contender from the team selector to see their exact <strong>Playoff Path</strong> and <strong>#1 Draft Pick / Tank Path</strong> side by side.
@@ -76,6 +83,8 @@
                 </div>
             </div>
         </section>
+            </div>
+        </details>
 
         <details class="panel glossary-panel">
             <summary>Plain-English Glossary (Cut-Line, Magic Number, Tanking / Lottery, NWSL CBA)</summary>

@@ -6,9 +6,13 @@
     <title>Travel Money &amp; &ldquo;Pay in USD?&rdquo; Trap Decoder | Digital Strategy Lab</title>
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/projects/travel-money-decoder/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/editorial-theme.css">
     <script type="module" src="/projects/travel-money-decoder/js/main.js"></script>
 </head>
-<body>
+<body data-track="money-odds">
     <div class="embed-bar" aria-label="Embedded mode navigation">
         <span><strong>Travel Money &amp; &ldquo;Pay in USD?&rdquo; Trap Decoder</strong> &bull; Digital Strategy Lab</span>
         <a href="/projects/travel-money-decoder/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
@@ -23,14 +27,17 @@
 
     <main class="tool-container">
         <header class="tool-header">
-            <p class="tool-eyebrow">Track 09 &bull; Travel Utility &amp; Destination UX</p>
+            <p class="tool-eyebrow">Track 02 &bull; Honest Money, Odds &amp; Deal Calculators</p>
             <h1>Travel Money &amp; &ldquo;Pay in USD?&rdquo; Trap Decoder</h1>
             <p class="tool-subtitle">
                 Enter any foreign restaurant bill, hotel charge, or ATM withdrawal across 25+ global currencies to see the live ECB exchange rate, how much you lose clicking &ldquo;Charge me in USD&rdquo; (Dynamic Currency Conversion), and exact local tipping and tax rules.
             </p>
         </header>
 
-        <section class="framing-grid" aria-label="Strategic context">
+        <details class="tool-notes-drawer">
+            <summary>Quick Guide, 30-Second Test Drive &amp; Why I Built This</summary>
+            <div class="tool-notes-body">
+            <section class="framing-grid" aria-label="Strategic context">
             <div class="framing-card">
                 <h2>The Problem</h2>
                 <p>Foreign card terminals and ATMs often ask &ldquo;Pay in USD?&rdquo; as a friendly favor&mdash;quietly tacking on a 6&ndash;9% hidden markup while travelers also guess awkwardly at local tipping norms.</p>
@@ -48,7 +55,7 @@
         <section class="panel guide-panel" aria-labelledby="guideHeading">
             <div class="guide-grid">
                 <div class="guide-why">
-                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <h2 id="guideHeading" class="panel-title">Why I Built This</h2>
                     <p>
                         One of the sneakiest tourist markups happens right at the payment screen: a restaurant card reader or airport ATM asks whether you want to be billed in <strong>Local Currency</strong> or <strong>USD</strong>. Clicking USD triggers <em>Dynamic Currency Conversion (DCC)</em>, letting the terminal invent its own exchange rate at a 6&ndash;9% markup.
                     </p>
@@ -58,7 +65,7 @@
                 </div>
 
                 <div class="guide-walkthrough">
-                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <h3 class="guide-subhead">Quick 30-Second Test Drive</h3>
                     <ol class="walkthrough-steps">
                         <li>
                             <strong>Pick a country &amp; enter a real bill:</strong> Choose from 25+ destinations (try <strong>Japan (JPY)</strong>, <strong>Portugal / Eurozone (EUR)</strong>, or <strong>Mexico (MXN)</strong>) and type a local restaurant or hotel total.
@@ -76,6 +83,8 @@
                 </div>
             </div>
         </section>
+            </div>
+        </details>
 
         <details class="panel glossary-panel">
             <summary>Plain-English Glossary (Dynamic Currency Conversion / DCC, Foreign Transaction Fee, VAT)</summary>

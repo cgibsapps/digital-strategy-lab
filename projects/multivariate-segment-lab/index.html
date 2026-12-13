@@ -6,10 +6,14 @@
     <title>Multivariate Test &amp; Segment Metrics Lab (BYO A/B Calc) | Digital Strategy Lab</title>
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/projects/multivariate-segment-lab/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/editorial-theme.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <script type="module" src="/projects/multivariate-segment-lab/js/main.js"></script>
 </head>
-<body>
+<body data-track="money-odds">
     <div class="embed-bar" aria-label="Embedded mode navigation">
         <span><strong>Multivariate &amp; Segment Metrics Lab</strong> &bull; Digital Strategy Lab</span>
         <a href="/projects/multivariate-segment-lab/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
@@ -31,7 +35,10 @@
             </p>
         </header>
 
-        <section class="framing-grid" aria-label="Strategic context">
+        <details class="tool-notes-drawer">
+            <summary>How to Give It a Spin &amp; Strategy Context</summary>
+            <div class="tool-notes-body">
+            <section class="framing-grid" aria-label="Strategic context">
             <div class="framing-card">
                 <h2>The Problem</h2>
                 <p>Teams routinely declare fake A/B winners on tiny sample sizes (or Apple MPP-inflated open rates), rolling out losing copy to hundreds of thousands of subscribers.</p>
@@ -49,7 +56,7 @@
         <section class="panel guide-panel" aria-labelledby="guideHeading">
             <div class="guide-grid">
                 <div class="guide-why">
-                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <h2 id="guideHeading" class="panel-title">How This Started</h2>
                     <p>
                         Seeing Variant B hit 3.4% CTR vs. Control&rsquo;s 2.9% feels exciting&mdash;but if you only sent 1,200 test emails per cell, that gap is easily random noise. Worse, Apple Mail Privacy Protection inflates raw opens by ~20 points, hiding real click behavior.
                     </p>
@@ -59,7 +66,7 @@
                 </div>
 
                 <div class="guide-walkthrough">
-                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <h3 class="guide-subhead">Quick Way to Test It</h3>
                     <ol class="walkthrough-steps">
                         <li>
                             <strong>Run your own real A/B or Multivariate test:</strong> Click <strong>Test Your Own Campaign</strong> in Section 1, edit the Control &amp; Variant B/C/D rows (or paste CSV/tab data straight from Excel/Braze), and choose whether to test <strong>Click Rate (CTR)</strong> or <strong>Conversion Rate</strong>.
@@ -77,6 +84,8 @@
                 </div>
             </div>
         </section>
+            </div>
+        </details>
 
         <details class="panel glossary-panel">
             <summary>Plain-English Glossary (Two-Proportion Z-Test, Minimum Sample Needed, Apple MPP)</summary>

@@ -6,10 +6,14 @@
     <title>&ldquo;The 30-Second Rule&rdquo; How Streaming Changed Songwriting | Digital Strategy Lab</title>
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/projects/thirty-second-rule/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/editorial-theme.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <script type="module" src="/projects/thirty-second-rule/js/main.js"></script>
 </head>
-<body>
+<body data-track="clear-stories">
     <div class="embed-bar" aria-label="Embedded mode navigation">
         <span><strong>&ldquo;The 30-Second Rule&rdquo; Songwriting Visualizer</strong> &bull; Digital Strategy Lab</span>
         <a href="/projects/thirty-second-rule/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
@@ -31,7 +35,10 @@
             </p>
         </header>
 
-        <section class="framing-grid" aria-label="Strategic context">
+        <details class="tool-notes-drawer">
+            <summary>Guide, Walkthrough &amp; What Prompted This Tool</summary>
+            <div class="tool-notes-body">
+            <section class="framing-grid" aria-label="Strategic context">
             <div class="framing-card">
                 <h2>The Problem</h2>
                 <p>Most listeners feel like songs got shorter and faster recently without knowing the exact economic rule behind it: streaming platforms only count a paid stream once you listen past 30 seconds.</p>
@@ -49,7 +56,7 @@
         <section class="panel guide-panel" aria-labelledby="guideHeading">
             <div class="guide-grid">
                 <div class="guide-why">
-                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <h2 id="guideHeading" class="panel-title">The Idea Behind It</h2>
                     <p>
                         In the 1980s, a hit song could take 25 seconds of slow synthesizer or guitar build-up before a singer opened their mouth. Today, if a listener skips at second 24, the artist earns <strong>$0.00</strong>.
                     </p>
@@ -59,7 +66,7 @@
                 </div>
 
                 <div class="guide-walkthrough">
-                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <h3 class="guide-subhead">Give It a Spin</h3>
                     <ol class="walkthrough-steps">
                         <li>
                             <strong>Log your gut guesses:</strong> Drag the 3 sliders to estimate 2020s Billboard Hot 100 averages for <strong>Intro Length (seconds)</strong>, <strong>Total Song Length (seconds)</strong>, and <strong>Major-Album Track Count</strong>.
@@ -77,6 +84,8 @@
                 </div>
             </div>
         </section>
+            </div>
+        </details>
 
         <details class="panel glossary-panel">
             <summary>Plain-English Glossary (30-Second Stream Threshold, Chorus-First Hook, Album Track Inflation)</summary>

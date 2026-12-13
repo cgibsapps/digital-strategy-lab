@@ -4,20 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Christian Gibson | Digital Strategy Lab</title>
-    <meta name="description" content="69 interactive web prototypes spanning editorial strategy, AI search readiness, B2B revenue modeling, agency client ops, higher-ed web governance, WordPress engineering, and open-data R&amp;D by Christian Gibson in Washington, DC.">
+    <meta name="description" content="69 interactive web tools, live open-data utilities, and plain-English explainers built by Christian Gibson in Washington, DC.">
     <link rel="canonical" href="https://cgibsonlab.com/">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230f172a'/><text x='50' y='67' font-family='system-ui,sans-serif' font-size='52' font-weight='700' fill='%23ffffff' text-anchor='middle'>CG</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23181715'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' font-weight='700' fill='%23fdba74' text-anchor='middle'>CG</text></svg>">
+
+    <!-- Editorial Google Fonts (Fraunces + Plus Jakarta Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Open Graph / Social Link Previews -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://cgibsonlab.com/">
     <meta property="og:title" content="Christian Gibson | Digital Strategy Lab">
-    <meta property="og:description" content="69 live, zero-login web prototypes spanning content strategy, AI search (AEO/GEO), B2B growth, higher-ed advancement ops, WordPress engineering, and civic open-data R&amp;D.">
+    <meta property="og:description" content="69 working web tools, live open-data utilities, and plain-English explainers built by Christian Gibson in Washington, DC.">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Christian Gibson | Digital Strategy Lab">
-    <meta name="twitter:description" content="Interactive digital strategy, content operations, and web engineering prototypes by Christian Gibson (Washington, DC).">
+    <meta name="twitter:description" content="Interactive digital strategy, content operations, travel, music, and web utilities by Christian Gibson (Washington, DC).">
 
-    <!-- Person Schema for Search Name Disambiguation -->
+    <!-- Person Schema -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -39,7 +44,7 @@
         "knowsAbout": [
             "Digital Content Strategy",
             "Content Operations",
-            "B2B Growth and SEO Strategy",
+            "Email & Lifecycle Marketing",
             "SEO, AEO, and GEO",
             "WCAG Web Accessibility",
             "WordPress and Drupal Governance",
@@ -48,48 +53,73 @@
     }
     </script>
 
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="/styles.css">
     <script src="/job-packs.js" defer></script>
     <script src="/hub.js" defer></script>
 </head>
 <body>
     <header class="hero">
         <div class="container">
-            <p class="hero-eyebrow">Christian Gibson &bull; Digital Strategy, Content Ops &amp; Web Engineering &bull; Washington, DC</p>
-            <h1>Digital Strategy Lab</h1>
-            <p class="subtitle">
-                69 interactive tools and open-data prototypes turning content strategy, AI search readiness, B2B growth, and hands-on web operations into working systems.
-            </p>
-            <div class="hero-actions" aria-label="Profile and contact links">
-                <a href="https://www.linkedin.com/in/christiangibson1/" class="hero-link primary" target="_blank" rel="noopener">LinkedIn &#8599;</a>
-                <a href="https://github.com/cgibsapps/digital-strategy-lab" class="hero-link" target="_blank" rel="noopener">GitHub Repo &#8599;</a>
-                <a href="mailto:christian.d.gibs@gmail.com" class="hero-link">Email Me</a>
+            <div class="hero-inner">
+                <p class="hero-eyebrow">Christian Gibson &bull; Washington, DC</p>
+                <h1>Digital Strategy Lab</h1>
+                <p class="subtitle">
+                    Small, working web tools built for real life and digital teams: live DNS and email checks, PDF-to-web converters, honest sports and music math, travel finders, and plain-English explainers.
+                </p>
+                <div class="hero-actions" aria-label="Profile and contact links">
+                    <a href="https://www.linkedin.com/in/christiangibson1/" class="hero-link primary" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+                    <a href="https://github.com/cgibsapps/digital-strategy-lab" class="hero-link" target="_blank" rel="noopener">GitHub Repo &#8599;</a>
+                    <a href="mailto:christian.d.gibs@gmail.com" class="hero-link">Email Me</a>
+                </div>
             </div>
         </div>
     </header>
 
     <main class="container">
-        <section class="intro" aria-labelledby="aboutLabHeading">
-            <div class="intro-header-row">
-                <h2 id="aboutLabHeading">About the Lab</h2>
-                <button type="button" id="buzzwordToggleBtn" class="buzzword-btn" aria-pressed="false">Translate to Corporate Buzzwords</button>
-            </div>
-            <p id="aboutLabBio" class="intro-bio" data-human-bio="With 15 years spanning digital operations, content strategy, and hands-on web development, I build practical systems that help B2B, agency, and mission-driven teams connect strategy to measurable outcomes without sacrificing quality or accessibility. Every prototype below runs live on zero-cost static or edge infrastructure—no logins required.">
-                With 15 years spanning digital operations, content strategy, and hands-on web development, I build practical systems that help B2B, agency, and mission-driven teams connect strategy to measurable outcomes without sacrificing quality or accessibility. Every prototype below runs live on zero-cost static or edge infrastructure&mdash;no logins required.
-            </p>
-            <p id="buzzwordNote" class="buzzword-note" aria-live="polite" hidden>Buzzword Mode Active &mdash; Warning: synergy levels dangerously high.</p>
+        <!-- About the Lab: Human Bio + Casual Photo Frame + How I Build + Live Spotify -->
+        <section class="intro-card" aria-labelledby="aboutLabHeading">
+            <div class="intro-top-grid">
+                <div class="profile-frame" title="Christian Gibson, Washington, DC">
+                    <img
+                        src="/assets/christian.jpg"
+                        alt="Christian Gibson"
+                        class="profile-photo"
+                        onerror="this.style.display='none';this.nextElementSibling.hidden=false;"
+                    >
+                    <div class="profile-fallback" hidden>
+                        <span class="profile-monogram">CG</span>
+                        <span class="profile-sub">DC Lab</span>
+                    </div>
+                </div>
 
-            <!-- Off the Clock personality strip (edit any pill text anytime!) -->
+                <div>
+                    <div class="intro-header-row">
+                        <h2 id="aboutLabHeading">Hey, I&rsquo;m Christian.</h2>
+                        <button type="button" id="buzzwordToggleBtn" class="buzzword-btn" aria-pressed="false">Translate to Corporate Buzzwords</button>
+                    </div>
+
+                    <p id="aboutLabBio" class="intro-bio" data-human-bio="I'm Christian, a Washington, DC digital strategist and builder with 15 years in content operations, web publishing, and audience growth. I like turning messy work problems and weekend rabbit holes into small tools people can actually use: live DNS checks, honest sports-odds math, festival clash planners, and plain-English civic explainers.">
+                        I'm Christian, a Washington, DC digital strategist and builder with 15 years in content operations, web publishing, and audience growth. I like turning messy work problems and weekend rabbit holes into small tools people can actually use: live DNS checks, honest sports-odds math, festival clash planners, and plain-English civic explainers.
+                    </p>
+                    <p id="buzzwordNote" class="buzzword-note" aria-live="polite" hidden>Buzzword Mode Active: warning, synergy levels dangerously high.</p>
+
+                    <div class="how-i-build-note">
+                        <strong>How I build these:</strong> Every tool here runs on vanilla HTML, CSS, and JavaScript on Cloudflare Pages for $0 with zero logins. I dream up the concepts, user flows, and data models, and use AI as a fast coding partner so I can test real ideas in an afternoon instead of writing a 20-slide deck about them.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Off the Clock Strip (with Live Spotify Now Playing!) -->
             <div class="off-clock-strip" aria-label="Off the clock interests">
                 <span class="off-clock-label">Off the Clock</span>
                 <span class="off-clock-pill" id="nowPlayingPill" aria-live="polite"><span class="live-spin-dot" id="nowPlayingDot" aria-hidden="true" hidden></span><strong>Currently spinning:</strong> <span id="nowPlayingValue">Swangin' On Westheimer Radio</span></span>
                 <span class="off-clock-pill"><strong>Exploring:</strong> DC Neighborhoods &amp; Trails</span>
                 <span class="off-clock-pill"><strong>Volunteering:</strong> Coastal Conservation</span>
-                <span class="off-clock-pill"><strong>Built with:</strong> Vanilla JS &amp; Lots of Herbal Tea</span>
+                <span class="off-clock-pill"><strong>Fuel:</strong> Herbal Tea &amp; Good Records</span>
             </div>
         </section>
 
-                        <!-- Curated Job Application Pack Showcase (Auto-Shown for /politics, /crew, /nat-geo or ?pack=...) -->
+        <!-- Curated Job Application Pack Showcase (Auto-Shown for /politics, /crew, /nat-geo, /music) -->
         <section id="jobPackSection" class="job-pack-section" aria-labelledby="jobPackTitle" hidden>
             <div class="job-pack-banner">
                 <div class="job-pack-top">
@@ -106,62 +136,177 @@
             <div id="jobPackGrid" class="projects-grid"></div>
         </section>
 
-        <!-- Start Here: 4 Flagship Prototypes -->
-        <section id="featuredSection" class="featured-section" aria-labelledby="featuredHeading">
-            <div class="featured-header">
-                <span class="track-eyebrow">Start Here</span>
-                <h2 id="featuredHeading">4 Flagship Prototypes Across the Lab</h2>
-                <p class="track-desc">Short on time? Launch these four tools first to see how plain-English storytelling, honest math, live open data, and hands-on web building come together.</p>
+        <!-- Start Here: 12 Hand-Picked Favorites -->
+        <section id="featuredSection" class="favorites-section" aria-labelledby="featuredHeading">
+            <div class="section-heading-row">
+                <div>
+                    <span class="track-eyebrow">Start Here &bull; Best of the Lab</span>
+                    <h2 id="featuredHeading">12 Favorites Worth Clicking First</h2>
+                    <p class="track-desc">Short on time? Start with these twelve. They cover live APIs, real file uploads, honest consumer math, and a bit of DC personality.</p>
+                </div>
             </div>
-            <div class="featured-grid">
-                <a href="/projects/follow-the-money-decoder/" class="featured-card">
-                    <span class="featured-kicker">Clear Stories &amp; Explainers</span>
-                    <h3>&ldquo;Follow the Money&rdquo; Filing Decoder</h3>
-                    <p>See how political money actually moves&mdash;what is public, what stays hidden, and how to explain it in 30 seconds.</p>
-                    <span class="featured-cta">Launch Prototype &rarr;</span>
-                </a>
-                <a href="/projects/shoulder-season-finder/" class="featured-card">
-                    <span class="featured-kicker">Discovery &amp; Live Open Data</span>
-                    <h3>&ldquo;Beat the Crowds&rdquo; Travel Finder</h3>
-                    <p>Type any city on Earth to pull live Open-Meteo climate history and spot the best off-peak months to visit.</p>
-                    <span class="featured-cta">Launch Prototype &rarr;</span>
-                </a>
-                <a href="/projects/odds-reality-lab/" class="featured-card">
-                    <span class="featured-kicker">Honest Money &amp; Odds</span>
-                    <h3>Sports Odds-to-Reality &amp; Parlay Lab</h3>
-                    <p>Decode confusing betting lines, test 25-leg parlay math, and run 100-ticket reality simulations.</p>
-                    <span class="featured-cta">Launch Prototype &rarr;</span>
-                </a>
-                <a href="/projects/email-preflight-qa/" class="featured-card">
-                    <span class="featured-kicker">Web &amp; Email Checkers</span>
-                    <h3>Email Pre-Flight QA &amp; Live HTML Sandbox</h3>
-                    <p>Fix live email HTML bugs, test Mobile &amp; Dark Mode rendering, and verify link tracking before sending.</p>
-                    <span class="featured-cta">Launch Prototype &rarr;</span>
-                </a>
+
+            <div class="projects-grid">
+                <article class="project-card" data-project-slug="shoulder-season-finder" data-track="discovery-matchers">
+                    <div>
+                        <span class="card-tag">Any Place on Earth &bull; Live Open-Meteo</span>
+                        <h3>&ldquo;Beat the Crowds&rdquo; Travel Finder</h3>
+                        <p>Type any city or island on Earth (or browse 36 curated classics and niche gems across all 6 continents) to pull real 12-month climate history and spot the best off-peak months.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/shoulder-season-finder/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/shoulder-season-finder" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="dns-launch-preflight" data-track="web-email-checks">
+                    <div>
+                        <span class="card-tag">Live Cloudflare DoH &bull; Email-Safe DNS</span>
+                        <h3>Zero-Downtime DNS &amp; Launch Preflight</h3>
+                        <p>Type any real domain to inspect live A, CNAME, MX, SPF, and DMARC records with actual TTLs, separate web cutover edits from protected email records, and copy a client launch notice.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/dns-launch-preflight/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/dns-launch-preflight" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="pdf-to-story" data-track="clear-stories">
+                    <div>
+                        <span class="card-tag">Local .PDF Reader &bull; HTML/MD Export</span>
+                        <h3>&ldquo;PDF-to-Story&rdquo; Briefing Converter</h3>
+                        <p>Drop any real PDF right in your browser to see its actual pages next to a clean web briefing. Automatically skips broken fonts and Form 10-K boilerplate, pulls key stats into charts, and exports HTML or Markdown.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/pdf-to-story/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/pdf-to-story" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="odds-reality-lab" data-track="money-odds">
+                    <div>
+                        <span class="card-tag">Live FanDuel Feed &bull; 100-Ticket Sim</span>
+                        <h3>Sports Odds-to-Reality &amp; Parlay Lab</h3>
+                        <p>Decode American betting lines (-2000 to +2000), strip the house cut off live games, stack up to 25 parlay legs, and run 100 simulated tickets to see how fast longshot parlays hit lottery odds.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/odds-reality-lab/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/odds-reality-lab" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="email-preflight-qa" data-track="web-email-checks">
+                    <div>
+                        <span class="card-tag">Upload .HTML &bull; 1-Click UTM Tagger</span>
+                        <h3>Email Pre-Flight QA &amp; Live HTML Sandbox</h3>
+                        <p>Upload your own .html email file, test Desktop, Mobile, and Dark Mode, auto-tag every link with clean UTMs in one click, pass eight QA gates, and download the cleaned file.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/email-preflight-qa/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/email-preflight-qa" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="festival-clash-planner" data-track="planners-utilities">
+                    <div>
+                        <span class="card-tag">Paste Multi-Day Lineups &bull; .ics Export</span>
+                        <h3>Festival Clash &amp; Stamina Planner</h3>
+                        <p>Paste any real 3-day festival schedule, click the sets you want to catch, flag overlapping clashes and long stage walks before you&rsquo;re sprinting in crowds, and export an offline calendar.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/festival-clash-planner/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/festival-clash-planner" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="follow-the-money-decoder" data-track="clear-stories">
+                    <div>
+                        <span class="card-tag">Campaign Finance &bull; Visual Explainer</span>
+                        <h3>&ldquo;Follow the Money&rdquo; Filing Decoder</h3>
+                        <p>Plain-English breakdown of Corporate PACs, Super PACs, Dark Money 501(c)(4)s, and foreign lobbying (FARA). Shows what voters can see, what stays hidden, and the red flags investigators watch.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/follow-the-money-decoder/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/follow-the-money-decoder" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="indie-signal" data-track="discovery-matchers">
+                    <div>
+                        <span class="card-tag">Live Edge APIs &bull; 135+ Labels</span>
+                        <h3>Indie Signal &amp; Scout</h3>
+                        <p>Drop in your favorite artists to discover underground bands via ListenBrainz and MusicBrainz, complete with transparent major-label backing detection and 30-second previews.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/indie-signal/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/indie-signal" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="door-to-door-calc" data-track="money-odds">
+                    <div>
+                        <span class="card-tag">Any Two Real Cities &bull; EV/Gas/Diesel CO&#8322;e</span>
+                        <h3>Fly vs. Drive vs. Train Calculator</h3>
+                        <p>Type any two real cities on Earth to compare true door-to-door time, group cost, and carbon footprint (including EV vs. Gas/Diesel and local metro links), plus 2 cool road-trip stops when driving wins.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/door-to-door-calc/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/door-to-door-calc" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="streaming-payout-calc" data-track="money-odds">
+                    <div>
+                        <span class="card-tag">Music Economics &bull; Chart.js</span>
+                        <h3>&ldquo;Where Does Your $11.99 Go?&rdquo; Streaming Calc</h3>
+                        <p>Compare Spotify, Apple Music, Tidal, and YouTube Music under Pro-Rata vs. User-Centric pools, and see how many thousand streams equal one $10 Bandcamp album or tour shirt.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/streaming-payout-calc/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/streaming-payout-calc" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="survive-launch-friday" data-track="teams-campaigns">
+                    <div>
+                        <span class="card-tag">2-Min Text Adventure &bull; Launch Humor</span>
+                        <h3>&ldquo;Survive Launch Friday&rdquo; Text Adventure</h3>
+                        <p>It&rsquo;s 3:45 PM on a Friday and the CEO just emailed a &ldquo;quick tweak&rdquo; to the live site. Make six calm calls to get through launch day with your sanity intact.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/survive-launch-friday/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/survive-launch-friday" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="dc-weekend-roulette" data-track="discovery-matchers">
+                    <div>
+                        <span class="card-tag">Washington, DC &bull; Local Picks</span>
+                        <h3>&ldquo;Skip the National Mall&rdquo; DC Roulette</h3>
+                        <p>Pick a vibe, budget, and Metro line to spin up an opinionated Washington, DC neighborhood itinerary built around local parks, cafes, record shops, and good food.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/dc-weekend-roulette/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/dc-weekend-roulette" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
             </div>
         </section>
 
-        <!-- Purpose-Based Filter Bar (?focus=...) -->
-        <section id="focusBarSection" class="focus-bar" aria-label="Filter lab by what you want to do">
+        <!-- Full 69-Tool Archive Controls -->
+        <section id="focusBarSection" class="focus-bar" aria-label="Browse all 69 tools by what they help you do">
             <div class="focus-bar-top">
                 <div>
-                    <span class="focus-label">Explore by What It Helps You Do</span>
-                    <p id="focusStatusText" class="focus-note" aria-live="polite">Showing all 6 tracks (69 live prototypes).</p>
+                    <span class="focus-label">Full 69-Tool Archive</span>
+                    <p id="focusStatusText" class="focus-note" aria-live="polite">Showing 12 favorites above. Open the full 69-tool archive or pick a category below.</p>
                 </div>
-                <button type="button" id="copyFocusUrlBtn" class="btn-ghost focus-copy-btn">Copy Share Link for This View</button>
+                <div class="archive-top-actions">
+                    <button type="button" id="toggleArchiveBtn" class="btn primary" aria-expanded="false">Browse All 69 Tools (6 Tracks)</button>
+                    <button type="button" id="copyFocusUrlBtn" class="btn-ghost">Copy Share Link</button>
+                </div>
             </div>
-            <div class="focus-pills" role="group" aria-label="Portfolio purpose views">
-                <button type="button" class="focus-btn" data-focus="all" aria-pressed="true">All 69 Tools (6 Tracks)</button>
-                <button type="button" class="focus-btn" data-focus="stories" aria-pressed="false">Clear Stories &amp; Explainers</button>
-                <button type="button" class="focus-btn" data-focus="calculators" aria-pressed="false">Honest Money, Odds &amp; Deals</button>
-                <button type="button" class="focus-btn" data-focus="discovery" aria-pressed="false">Smart Matchers &amp; Discovery</button>
-                <button type="button" class="focus-btn" data-focus="planners" aria-pressed="false">Personal Planners &amp; Utilities</button>
-                <button type="button" class="focus-btn" data-focus="teams" aria-pressed="false">Running Teams &amp; Campaigns</button>
-                <button type="button" class="focus-btn" data-focus="checks" aria-pressed="false">Website &amp; Email Checkers</button>
+            <div class="focus-pills" role="group" aria-label="Filter full archive by category">
+                <button type="button" class="focus-btn" data-focus="all" aria-pressed="false">All 69 Tools</button>
+                <button type="button" class="focus-btn" data-focus="stories" aria-pressed="false"><span class="track-dot" style="background:#c2410c;"></span>Clear Stories &amp; Explainers (13)</button>
+                <button type="button" class="focus-btn" data-focus="calculators" aria-pressed="false"><span class="track-dot" style="background:#1f5c43;"></span>Honest Money, Odds &amp; Deals (13)</button>
+                <button type="button" class="focus-btn" data-focus="discovery" aria-pressed="false"><span class="track-dot" style="background:#0f6b75;"></span>Smart Matchers &amp; Discovery (9)</button>
+                <button type="button" class="focus-btn" data-focus="planners" aria-pressed="false"><span class="track-dot" style="background:#b45309;"></span>Personal Planners &amp; Utilities (9)</button>
+                <button type="button" class="focus-btn" data-focus="teams" aria-pressed="false"><span class="track-dot" style="background:#374999;"></span>Running Teams &amp; Campaigns (13)</button>
+                <button type="button" class="focus-btn" data-focus="checks" aria-pressed="false"><span class="track-dot" style="background:#6d3b7d;"></span>Website &amp; Email Checkers (12)</button>
             </div>
         </section>
 
-        <div id="tracksContainer">
+        <!-- Full 6-Track Archive (Collapsed by Default Until Opened or Filtered) -->
+        <div id="tracksContainer" hidden>
         <!-- Track 01: Clear Stories &amp; Everyday Explainers -->
         <section class="track-section" id="track-01" data-track-key="clear-stories" data-focus-groups="all,stories" data-tool-count="13" aria-labelledby="track-01Heading">
             <div class="track-header">
@@ -170,177 +315,151 @@
                     <span class="track-count">13 Tools</span>
                 </div>
                 <h2 id="track-01Heading">Clear Stories &amp; Everyday Explainers</h2>
-                <p class="track-desc">Turning dense reports, legal filings, money-in-politics loopholes, songwriting history, music copyright, sports myths, and corporate buzzwords into clear, shareable human stories.</p>
+                <p class="track-desc">Untangling dense reports, campaign finance filings, music history, sports myths, and corporate jargon into clear stories regular people actually enjoy reading.</p>
             </div>
 
             <div class="projects-grid">
-                <article class="project-card" data-project-slug="thirty-second-rule">
+                <article class="project-card" data-project-slug="pdf-to-story" data-track="clear-stories">
                     <div>
-                        <span class="card-tag">1970s&ndash;2020s Data &bull; Guess &amp; Reveal</span>
-                        <h3>&ldquo;The 30-Second Rule&rdquo; &mdash; How Streaming Changed Songwriting</h3>
-                        <p><strong>The Problem:</strong> Listeners feel like modern songs got shorter and faster without realizing why: streaming platforms pay $0 if a listener skips before 0:30.</p>
-                        <p><strong>How It Works:</strong> Guess 2020s intro length, average song duration, and album track counts first, then reveal 6 decades of Chart.js songwriting trends showing how vinyl, CDs, and streaming reshaped pop music.</p>
-                        <p><strong>Leadership Takeaway:</strong> Uses &ldquo;guess first, reveal second&rdquo; data storytelling to show how platform payout rules shape creative culture.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/thirty-second-rule/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/thirty-second-rule" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-                <article class="project-card" data-project-slug="sample-dna-explainer">
-                    <div>
-                        <span class="card-tag">Musical Lineage &bull; Sample Clearance Math</span>
-                        <h3>Sample DNA &amp; &ldquo;Why Isn&rsquo;t That Classic Mixtape on Streaming?&rdquo;</h3>
-                        <p><strong>The Problem:</strong> Fans often wonder why beloved mixtapes are missing from streaming or sound re-recorded&mdash;because songs split legal ownership between Master and Publishing rights.</p>
-                        <p><strong>How It Works:</strong> Trace 5 famous Sample DNA chains from 1969 soul breakbeats to modern hits, then simulate Master Sample vs. Interpolation clearances to see how royalties split and why mixtapes get blocked.</p>
-                        <p><strong>Leadership Takeaway:</strong> Translates dense music-copyright and publishing law into a crisp, engaging cultural explainer.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/sample-dna-explainer/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/sample-dna-explainer" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-                <article class="project-card" data-project-slug="follow-the-money-decoder">
-                    <div>
-                        <span class="card-tag">Campaign Finance Literacy &bull; Chart.js</span>
-                        <h3>&ldquo;Follow the Money&rdquo; Plain-English Explainer &amp; Filing Decoder</h3>
-                        <p><strong>The Problem:</strong> Everyday voters tune out when handed raw FEC spreadsheets or tax-code jargon like 501(c)(4) and FARA, leaving major money-in-politics loopholes invisible.</p>
-                        <p><strong>How It Works:</strong> Pick Corporate PAC, Super PAC, Dark Money 501(c)(4), or Foreign Lobbying (FARA) to see what is disclosed versus hidden on a Chart.js breakdown, check red flags, and copy a 30-second citizen explainer.</p>
-                        <p><strong>Leadership Takeaway:</strong> Turns dense campaign-finance and lobbying law into clear visual storytelling that anyone can understand and share.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/follow-the-money-decoder/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/follow-the-money-decoder" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-                <article class="project-card" data-project-slug="rapid-response-kit">
-                    <div>
-                        <span class="card-tag">4-Channel Sync &bull; Nonpartisan Tone Check</span>
-                        <h3>Rapid-Response &ldquo;Research-to-Channel&rdquo; Launch Kit</h3>
-                        <p><strong>The Problem:</strong> When breaking research or a FOIA document drops, web writers, video producers, social managers, and fundraisers often scramble in separate docs and drift off message.</p>
-                        <p><strong>How It Works:</strong> Enter one verified finding and primary-source receipt, run an automatic nonpartisan tone check, and generate synchronized drafts for web, 60-second video, social threads, and donor email in one click.</p>
-                        <p><strong>Leadership Takeaway:</strong> Shows how to lead fast, accurate rapid-response communications across a multi-specialist team while protecting factual credibility.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/rapid-response-kit/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/rapid-response-kit" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-                <article class="project-card" data-project-slug="foia-oversight-tracker">
-                    <div>
-                        <span class="card-tag">Real 20-Day FOIA Clock &bull; Local Save &bull; .ics Alerts</span>
-                        <h3>Public &ldquo;FOIA &amp; Oversight&rdquo; Accountability Tracker</h3>
-                        <p><strong>The Problem:</strong> Public-records requests and ethics lawsuits take months, and supporters lose track when updates are buried in chronological press releases.</p>
-                        <p><strong>How It Works:</strong> Log your own real FOIA filings (auto-saved locally) to compute exact federal 20-business-day statutory deadlines excluding U.S. holidays with .ics reminder exports, or filter the 8-case public docket.</p>
-                        <p><strong>Leadership Takeaway:</strong> Illustrates how thoughtful website product design turns multi-month legal investigations into engaging, repeatable public storytelling.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/foia-oversight-tracker/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/foia-oversight-tracker" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-                <article class="project-card" data-project-slug="pdf-to-story">
-                    <div>
-                        <span class="card-tag">Drop Any Real .PDF / .TXT &bull; HTML &amp; MD Export</span>
-                        <h3>&ldquo;PDF-to-Story&rdquo; Interactive Briefing Toggle</h3>
-                        <p><strong>The Problem:</strong> Important research often gets buried inside 20-page PDF downloads that are frustrating to read on phones, hard for screen readers to navigate, and invisible in search.</p>
-                        <p><strong>How It Works:</strong> Drop any real .pdf or .txt report (processed 100% locally in your browser via pdf.js) to auto-extract key stats and scannable chapters with HTML/Markdown downloads, or compare the built-in DC canopy demo.</p>
-                        <p><strong>Leadership Takeaway:</strong> Bridges researchers, editors, and web design to turn heavy reports into engaging public stories that drive action.</p>
+                        <span class="card-tag">Local .PDF Reader &bull; HTML/MD Export</span>
+                        <h3>&ldquo;PDF-to-Story&rdquo; Briefing Converter</h3>
+                        <p>Drop any real PDF right in your browser to see its actual pages next to a clean web briefing. Automatically skips broken fonts and Form 10-K boilerplate, pulls key stats into charts, and exports HTML or Markdown.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/pdf-to-story/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/pdf-to-story" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/pdf-to-story" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="aeo-grader">
+                <article class="project-card" data-project-slug="follow-the-money-decoder" data-track="clear-stories">
                     <div>
-                        <span class="card-tag">AI Search • Readability • Accessibility</span>
-                        <h3>AEO/GEO &amp; Plain-Language Content Grader</h3>
-                        <p><strong>The Problem:</strong> More people get answers directly from AI summaries and Google, but teams still publish long, confusing drafts packed with jargon that both readers and search engines skip.</p>
-                        <p><strong>How It Works:</strong> Paste any draft—or test three built-in examples—to get an instant score for clear structure, reading level, and accessibility habits, plus a copyable fix list for writers.</p>
-                        <p><strong>Leadership Takeaway:</strong> Turns editorial quality standards into a quick pre-publish check so teams consistently ship clear, easy-to-find content.</p>
+                        <span class="card-tag">Campaign Finance &bull; Visual Explainer</span>
+                        <h3>&ldquo;Follow the Money&rdquo; Filing Decoder</h3>
+                        <p>Plain-English breakdown of Corporate PACs, Super PACs, Dark Money 501(c)(4)s, and foreign lobbying (FARA). Shows what voters can see, what stays hidden, and the red flags investigators watch.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/follow-the-money-decoder/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/follow-the-money-decoder" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="thirty-second-rule" data-track="clear-stories">
+                    <div>
+                        <span class="card-tag">1970s&ndash;2020s Music Data &bull; Quiz</span>
+                        <h3>&ldquo;The 30-Second Rule&rdquo; Songwriting Chart</h3>
+                        <p>Ever notice how modern songs skip the intro and wrap up in under three minutes? Guess today&rsquo;s numbers first, then see how streaming&rsquo;s 30-second payout clock reshaped six decades of pop songwriting.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/thirty-second-rule/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/thirty-second-rule" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="sample-dna-explainer" data-track="clear-stories">
+                    <div>
+                        <span class="card-tag">Music History &bull; Copyright Math</span>
+                        <h3>Sample DNA &amp; Missing Mixtapes</h3>
+                        <p>Trace famous breakbeats from 1969 soul B-sides to modern records, then compare Master Samples vs. Interpolations to see why clearing one loop keeps classic mixtapes off streaming.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/sample-dna-explainer/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/sample-dna-explainer" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="foia-oversight-tracker" data-track="clear-stories">
+                    <div>
+                        <span class="card-tag">20-Day FOIA Clock &bull; .ics Alerts</span>
+                        <h3>FOIA &amp; Oversight Deadline Tracker</h3>
+                        <p>Log your own public-records requests to calculate the federal 20-business-day statutory deadline (skipping U.S. holidays) with calendar reminders, or browse an embeddable watchdog docket.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/foia-oversight-tracker/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/foia-oversight-tracker" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="rapid-response-kit" data-track="clear-stories">
+                    <div>
+                        <span class="card-tag">4-Channel Sync &bull; Fact-First Tone</span>
+                        <h3>Rapid-Response Launch Kit</h3>
+                        <p>Enter one verified research finding and primary receipt to draft a web explainer, 60-second video script, social thread, and donor email at once, with an automatic check for charged language.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/rapid-response-kit/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/rapid-response-kit" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="aeo-grader" data-track="clear-stories">
+                    <div>
+                        <span class="card-tag">AI Search &bull; Readability &bull; WCAG</span>
+                        <h3>AEO/GEO &amp; Plain-Language Grader</h3>
+                        <p>Paste any draft to check reading grade, structure, AI answer readiness, and accessibility basics in seconds. Built to make pre-publish editorial QA fast and painless.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/aeo-grader/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/aeo-grader" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/aeo-grader" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="jargon-translator">
+                <article class="project-card" data-project-slug="jargon-translator" data-track="clear-stories">
                     <div>
-                        <span class="card-tag">Plain Language &bull; Honesty Dial</span>
+                        <span class="card-tag">Plain English &bull; Humor</span>
                         <h3>Corporate Jargon-to-Human Translator</h3>
-                        <p><strong>The Problem:</strong> Corporate buzzwords hide simple decisions behind vague phrases like &ldquo;align on cross-functional synergies,&rdquo; wasting everyone&rsquo;s time trying to guess what is actually being asked.</p>
-                        <p><strong>How It Works:</strong> Paste any buzzword-heavy email (or generate peak corporate speak), turn the 3-level Honesty Dial from Polite to Blunt Coworker in Slack, inspect the Jargon Density Score, and copy the rewrite.</p>
-                        <p><strong>Leadership Takeaway:</strong> Shows a clear editorial voice and dry sense of humor&mdash;proving respectful plain English always beats buzzword theater.</p>
+                        <p>Paste bloated corporate memos or LinkedIn buzzwords and dial the honesty slider to see what the paragraph actually means in plain English.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/jargon-translator/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/jargon-translator" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/jargon-translator" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="big-tent-calibrator">
+                <article class="project-card" data-project-slug="refs-rain-hamstrings" data-track="clear-stories">
                     <div>
-                        <span class="card-tag">Audience Strategy • Brand Voice</span>
-                        <h3>“Big Tent” Audience &amp; Funnel Calibrator</h3>
-                        <p><strong>The Problem:</strong> Large organizations have to talk to very different groups of people at the same time—and one-size-fits-all messaging either turns key audiences off or makes the brand sound inconsistent.</p>
-                        <p><strong>How It Works:</strong> Filter across 10 real-world themes and 40 audience profiles, then switch between Web, Email, and Social versions to see the right tone, hook, call to action, and copyable brief for each group.</p>
-                        <p><strong>Leadership Takeaway:</strong> Turns audience strategy into a shared playbook that keeps web, email, social, and fundraising teams speaking in one voice.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/big-tent-calibrator/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/big-tent-calibrator" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-                <article class="project-card" data-project-slug="share-of-serp">
-                    <div>
-                        <span class="card-tag">Competitor Search • AI Answers • Briefs</span>
-                        <h3>Share of SERP &amp; AI Answer Surface Auditor</h3>
-                        <p><strong>The Problem:</strong> Ranking on Google is no longer just about regular links—buyers also check AI summaries, comparison pages, review sites, and community threads where competitors may be winning.</p>
-                        <p><strong>How It Works:</strong> Explore three sample software categories (or paste your own spreadsheet data), filter by how close a buyer is to purchasing, and click any missing spot to build a ready-to-assign creative brief.</p>
-                        <p><strong>Leadership Takeaway:</strong> Shows how I turn competitor search gaps directly into clear, prioritized writing assignments for a content team.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/share-of-serp/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/share-of-serp" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-                <article class="project-card" data-project-slug="content-decay-triage">
-                    <div>
-                        <span class="card-tag">Drag-and-Drop .CSV Upload &bull; Triaged CSV Export</span>
-                        <h3>Content Decay &amp; Refresh Triage Tool</h3>
-                        <p><strong>The Problem:</strong> Older blog posts quietly lose Google traffic and leads over time, yet teams waste hours sorting spreadsheets instead of knowing which existing pages to update first.</p>
-                        <p><strong>How It Works:</strong> Drop a real Google Search Console, GA4, or Sheets .csv export (or review the 10-URL sample) to auto-bucket pages into 4 clear sprint priorities and download your triaged CSV.</p>
-                        <p><strong>Leadership Takeaway:</strong> Focuses writer time on fast, high-return updates to pages Google already trusts instead of starting every campaign from scratch.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/content-decay-triage/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/content-decay-triage" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-                <article class="project-card" data-project-slug="qbr-translator">
-                    <div>
-                        <span class="card-tag">Executive Reporting • Charts • Slack</span>
-                        <h3>B2B “Vanity Metrics to QBR Narrative” Translator</h3>
-                        <p><strong>The Problem:</strong> Clients tune out or panic when reports look like confusing Google Analytics spreadsheets—especially if broad blog traffic dips even while real sales leads are climbing.</p>
-                        <p><strong>How It Works:</strong> Switch between a cluttered raw data export, a side-by-side comparison, and a plain-English Quarterly Business Review across three realistic quarters, plus copy a ready-to-send Slack update.</p>
-                        <p><strong>Leadership Takeaway:</strong> Translates messy analytics into calm executive stories that explain what worked, what stalled, and what changes next.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/qbr-translator/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/qbr-translator" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-                <article class="project-card" data-project-slug="refs-rain-hamstrings">
-                    <div>
-                        <span class="card-tag">Chart.js &bull; Perception vs. Reality &bull; WCAG</span>
-                        <h3>&ldquo;Refs, Rain &amp; Hamstrings&rdquo; Game-Impact Visualizer</h3>
-                        <p><strong>The Problem:</strong> Fans routinely blame referees or weather for ruining a season, wildly overestimating some game factors while underestimating wind physics and superstar injuries.</p>
-                        <p><strong>How It Works:</strong> Drag sliders to guess how often refs, injuries, and weather flip games across the NFL, NBA, MLB, and NHL, then reveal Chart.js visuals and accessible tables comparing perception against league data.</p>
-                        <p><strong>Leadership Takeaway:</strong> Uses a &ldquo;guess first, reveal second&rdquo; data-journalism pattern that makes empirical evidence memorable and accessible.</p>
+                        <span class="card-tag">Sports Myths &bull; Chart.js</span>
+                        <h3>&ldquo;Refs, Rain &amp; Hamstrings&rdquo; Visualizer</h3>
+                        <p>We all blame the refs and the weather when our team loses. Guess how much each factor swings real game outcomes, then compare your gut instinct against the actual numbers.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/refs-rain-hamstrings/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/refs-rain-hamstrings" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/refs-rain-hamstrings" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="content-decay-triage" data-track="clear-stories">
+                    <div>
+                        <span class="card-tag">Drag-and-Drop .CSV &bull; Sprint Export</span>
+                        <h3>Content Decay &amp; Refresh Triage</h3>
+                        <p>Drop a Google Search Console or GA4 CSV export to sort aging pages into four clear buckets: Quick-Win Refresh, Rewrite, Merge &amp; 301, or Leave Alone, then download your sprint CSV.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/content-decay-triage/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/content-decay-triage" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="share-of-serp" data-track="clear-stories">
+                    <div>
+                        <span class="card-tag">Search Landscape &bull; Briefs</span>
+                        <h3>Share of SERP &amp; AI Surface Auditor</h3>
+                        <p>See who actually owns page one across organic links, AI Overviews, and video boxes, then export a focused content brief for the gaps worth chasing.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/share-of-serp/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/share-of-serp" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="big-tent-calibrator" data-track="clear-stories">
+                    <div>
+                        <span class="card-tag">Audience Voice &bull; Messaging</span>
+                        <h3>&ldquo;Big Tent&rdquo; Audience Calibrator</h3>
+                        <p>Keep web, email, social, and fundraising copy sounding like one human brand instead of four separate departments talking past each other.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/big-tent-calibrator/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/big-tent-calibrator" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="qbr-translator" data-track="clear-stories">
+                    <div>
+                        <span class="card-tag">Reporting &bull; Charts &bull; Slack</span>
+                        <h3>Vanity Metrics to QBR Story Translator</h3>
+                        <p>Skip the 40-slide traffic dump. Plug in quarterly campaign numbers to frame what worked, what stalled, and what changes next in plain language executives care about.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/qbr-translator/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/qbr-translator" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
             </div>
@@ -354,177 +473,151 @@
                     <span class="track-count">13 Tools</span>
                 </div>
                 <h2 id="track-02Heading">Honest Money, Odds &amp; Deal Calculators</h2>
-                <p class="track-desc">Cutting through music streaming pools, indie tour budgets, concert ticket fees, hidden travel charges, sportsbook odds, fundraising trade-offs, and budget math so you can see what things really cost.</p>
+                <p class="track-desc">Straight math for streaming payouts, indie touring budgets, concert fees, sportsbook parlays, travel money traps, and marketing budgets without the spin.</p>
             </div>
 
             <div class="projects-grid">
-                <article class="project-card" data-project-slug="streaming-payout-calc">
+                <article class="project-card" data-project-slug="odds-reality-lab" data-track="money-odds">
                     <div>
-                        <span class="card-tag">Pro-Rata vs. User-Centric &bull; Chart.js</span>
-                        <h3>&ldquo;Where Does Your $11.99 Go?&rdquo; &mdash; Streaming Payout Calculator</h3>
-                        <p><strong>The Problem:</strong> Most listeners assume their $11.99 streaming fee pays the artists they play&mdash;when pro-rata pools send most of it to top-0.1% superstars while indie artists earn fractions of a cent.</p>
-                        <p><strong>How It Works:</strong> Compare Spotify, Apple Music, Tidal, and YouTube Music, toggle Pro-Rata vs. User-Centric payout pools on Chart.js bars, and see how many thousands of streams equal one $10 Bandcamp album or $30 merch shirt.</p>
-                        <p><strong>Leadership Takeaway:</strong> Turns opaque music-royalty pooling into clear consumer math showing the real impact of direct artist support.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/streaming-payout-calc/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/streaming-payout-calc" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-                <article class="project-card" data-project-slug="indie-tour-economics">
-                    <div>
-                        <span class="card-tag">12-City Tour P&amp;L &bull; Merch Cut Math</span>
-                        <h3>&ldquo;Can This Band Afford to Tour?&rdquo; &mdash; Indie Tour Economics Simulator</h3>
-                        <p><strong>The Problem:</strong> Fans see a packed 300-cap club and assume the band is making bank&mdash;missing how van leases, hotels, agent cuts, and 20% venue merch cuts regularly push mid-sized bands into debt.</p>
-                        <p><strong>How It Works:</strong> Adjust band size, van vs. flights, club guarantees, merch sales, and venue merch cuts across 12 cities to see real Tour P&amp;L, net pay per musician per day, and a Chart.js expense breakdown.</p>
-                        <p><strong>Leadership Takeaway:</strong> Combines empathetic live-music storytelling with clear multi-variable P&amp;L modeling.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/indie-tour-economics/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/indie-tour-economics" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-                <article class="project-card" data-project-slug="concert-fee-auditor">
-                    <div>
-                        <span class="card-tag">Ticket Fee Stripper &bull; Paste Real Festival Lineups</span>
-                        <h3>Concert Fee Stripper &amp; &ldquo;Is That Festival Pass Worth It?&rdquo; Auditor</h3>
-                        <p><strong>The Problem:</strong> Service charges, parking, and resale markups quietly double concert ticket prices, while $450 festival wristbands look cheap until travel and food reveal the real cost per band you care about.</p>
-                        <p><strong>How It Works:</strong> Strip hidden ticketing and resale markups in Mode 1, or paste any real festival lineup poster in Mode 2 to check off only the bands you care about and compute your true Cost Per Must-See Act.</p>
-                        <p><strong>Leadership Takeaway:</strong> Delivers instant, consumer-first pricing transparency for everyday live-music fans.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/concert-fee-auditor/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/concert-fee-auditor" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-                <article class="project-card" data-project-slug="odds-reality-lab">
-                    <div>
-                        <span class="card-tag">FanDuel API Hook &bull; 25-Leg Parlay Math</span>
-                        <h3>Sports Odds-to-Reality &amp; Lottery Comparator</h3>
-                        <p><strong>The Problem:</strong> Sports betting odds like -250 or +650 confuse everyday fans, and flashy multi-leg parlays hide how rapidly true winning odds collapse.</p>
-                        <p><strong>How It Works:</strong> Convert any American odds from -1000 to +1000 into a real win percentage, pull live FanDuel pre-match lines into a 25-leg parlay lab, and compare your odds directly against Powerball and Mega Millions.</p>
-                        <p><strong>Leadership Takeaway:</strong> Turns confusing odds math into plain-English consumer probability literacy backed by secure Cloudflare secret management (ODDS_API_KEY).</p>
+                        <span class="card-tag">Live FanDuel Feed &bull; 100-Ticket Sim</span>
+                        <h3>Sports Odds-to-Reality &amp; Parlay Lab</h3>
+                        <p>Decode American betting lines (-2000 to +2000), strip the house cut off live games, stack up to 25 parlay legs, and run 100 simulated tickets to see how fast longshot parlays hit lottery odds.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/odds-reality-lab/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/odds-reality-lab" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/odds-reality-lab" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="travel-money-decoder">
+                <article class="project-card" data-project-slug="streaming-payout-calc" data-track="money-odds">
                     <div>
-                        <span class="card-tag">Live Frankfurter FX API &bull; DCC Fee Trap &amp; Tipping</span>
-                        <h3>Travel Money &amp; &ldquo;Pay in USD?&rdquo; Trap Decoder</h3>
-                        <p><strong>The Problem:</strong> Foreign card terminals and ATMs often ask &ldquo;Pay in USD?&rdquo; as a favor while quietly adding a 6&ndash;9% markup, and travelers frequently guess awkwardly at local tipping norms.</p>
-                        <p><strong>How It Works:</strong> Pulls live daily ECB exchange rates via the free Frankfurter API across 20 major currencies, compares local payment vs. 3% FX cards vs. the DCC markup trap, and gives plain-English tipping and tax rules.</p>
-                        <p><strong>Leadership Takeaway:</strong> Turns invisible financial markups into instant consumer literacy with live keyless FX data and practical cultural UX.</p>
+                        <span class="card-tag">Music Economics &bull; Chart.js</span>
+                        <h3>&ldquo;Where Does Your $11.99 Go?&rdquo; Streaming Calc</h3>
+                        <p>Compare Spotify, Apple Music, Tidal, and YouTube Music under Pro-Rata vs. User-Centric pools, and see how many thousand streams equal one $10 Bandcamp album or tour shirt.</p>
                     </div>
                     <div class="card-actions">
-                        <a href="/projects/travel-money-decoder/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/travel-money-decoder" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="/projects/streaming-payout-calc/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/streaming-payout-calc" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="travel-deal-auditor">
+                <article class="project-card" data-project-slug="indie-tour-economics" data-track="money-odds">
                     <div>
-                        <span class="card-tag">Cents-Per-Point (CPP) Grader &bull; Hidden-Fee Stripper</span>
-                        <h3>&ldquo;Is That Travel Deal Actually a Deal?&rdquo; Auditor</h3>
-                        <p><strong>The Problem:</strong> Loyalty programs make 85,000 points sound cheap when it is barely 0.7&cent;/point, while &ldquo;budget&rdquo; hotels and flights quietly double once resort fees, parking, and carry-on bags hit checkout.</p>
-                        <p><strong>How It Works:</strong> Switch between the Points vs. Cash CPP Grader and the Side-by-Side Hidden-Fee Stripper to see the honest all-in winner in 15 seconds and copy your audit summary.</p>
-                        <p><strong>Leadership Takeaway:</strong> Showcases consumer-first pricing transparency and crisp dual-mode UX that exposes drip pricing immediately.</p>
+                        <span class="card-tag">12-City Tour P&amp;L &bull; Merch Cuts</span>
+                        <h3>&ldquo;Can This Band Afford to Tour?&rdquo; Simulator</h3>
+                        <p>Step into a tour manager&rsquo;s shoes across band size, van vs. flights, hotels, guarantees, and 20% venue merch cuts to see why packed club tours still lose money.</p>
                     </div>
                     <div class="card-actions">
-                        <a href="/projects/travel-deal-auditor/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/travel-deal-auditor" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="/projects/indie-tour-economics/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/indie-tour-economics" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="door-to-door-calc">
+                <article class="project-card" data-project-slug="concert-fee-auditor" data-track="money-odds">
                     <div>
-                        <span class="card-tag">Type Any Two Real Cities &bull; EV/Gas/Diesel CO&#8322;e</span>
-                        <h3>Door-to-Door &ldquo;Fly vs. Drive vs. Train&rdquo; Reality Calculator</h3>
-                        <p><strong>The Problem:</strong> Airlines advertise a &ldquo;1-hour flight&rdquo; while hiding 3.5+ extra hours of airport transit, TSA lines, and boarding&mdash;plus bag fees that multiply quickly for groups.</p>
-                        <p><strong>How It Works:</strong> Type any starting city and destination (geocoded live via Open-Meteo) or pick a corridor up to 1,200 mi (1,931 km) to compare real time, group cost, EV/Gas/Diesel CO&#8322;e, metro links, and 2 route stops.</p>
-                        <p><strong>Leadership Takeaway:</strong> Translates multi-variable travel logistics into a clear visual comparison with genuinely useful transit and road-trip recommendations.</p>
+                        <span class="card-tag">Fee Stripper &bull; Paste Real Posters</span>
+                        <h3>Concert Fee &amp; Festival Pass Auditor</h3>
+                        <p>Expose hidden ticketing and resale markups on single shows, or paste a real festival poster and check off only the bands you care about to get your honest Cost Per Act.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/concert-fee-auditor/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/concert-fee-auditor" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="door-to-door-calc" data-track="money-odds">
+                    <div>
+                        <span class="card-tag">Any Two Real Cities &bull; EV/Gas/Diesel CO&#8322;e</span>
+                        <h3>Fly vs. Drive vs. Train Calculator</h3>
+                        <p>Type any two real cities on Earth to compare true door-to-door time, group cost, and carbon footprint (including EV vs. Gas/Diesel and local metro links), plus 2 cool road-trip stops when driving wins.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/door-to-door-calc/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/door-to-door-calc" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/door-to-door-calc" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="ltv-cac-modeler">
+                <article class="project-card" data-project-slug="travel-money-decoder" data-track="money-odds">
                     <div>
-                        <span class="card-tag">Revenue Math • Charts • ROI</span>
-                        <h3>B2B Content-to-Pipeline &amp; LTV:CAC Modeler</h3>
-                        <p><strong>The Problem:</strong> Many content reports focus on clicks and pageviews, while business leaders decide budgets based on how many paying customers a campaign brings in and how fast it pays for itself.</p>
-                        <p><strong>How It Works:</strong> Pick from three software company profiles, adjust deal size and monthly budget sliders, and compare broad blog traffic against buyer-focused pages on a live 12-month revenue chart.</p>
-                        <p><strong>Leadership Takeaway:</strong> Connects SEO and content planning directly to the revenue and payback numbers executives care about.</p>
+                        <span class="card-tag">Live ECB Rates &bull; Tipping Rules</span>
+                        <h3>Travel Money &amp; &ldquo;Pay in USD?&rdquo; Trap Decoder</h3>
+                        <p>Pulls live daily exchange rates across 20 currencies to show how much you lose clicking &ldquo;Pay in USD&rdquo; at foreign card readers, alongside clear local tipping and tax rules.</p>
                     </div>
                     <div class="card-actions">
-                        <a href="/projects/ltv-cac-modeler/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/ltv-cac-modeler" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="/projects/travel-money-decoder/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/travel-money-decoder" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="playoff-tank-calculator">
+                <article class="project-card" data-project-slug="travel-deal-auditor" data-track="money-odds">
                     <div>
-                        <span class="card-tag">7 Pro Leagues (incl. NWSL) &bull; Live ESPN API</span>
+                        <span class="card-tag">Points CPP &bull; Hidden Fees</span>
+                        <h3>&ldquo;Is That Travel Deal Actually a Deal?&rdquo;</h3>
+                        <p>Grade airline and hotel points redemptions in cents per point, or strip resort fees, parking, and carry-on charges off two listings to see which one is truly cheaper.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/travel-deal-auditor/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/travel-deal-auditor" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="playoff-tank-calculator" data-track="money-odds">
+                    <div>
+                        <span class="card-tag">7 Pro Leagues &bull; Live ESPN API</span>
                         <h3>Playoff Path &amp; Tank-a-Thon Calculator</h3>
-                        <p><strong>The Problem:</strong> Standings tables throw raw win-loss numbers at fans without clearly saying how many games their team needs to win for the playoffs or lose for the #1 draft pick.</p>
-                        <p><strong>How It Works:</strong> Pick any team across the NFL, NBA, NHL, MLB, WNBA, MLS, or NWSL to check live season status (with offseason notices), toggle upcoming games Win or Loss, and copy a stretch-run rooting guide.</p>
-                        <p><strong>Leadership Takeaway:</strong> Combines a Cloudflare Edge API proxy (/api/sports), live offseason awareness, and clear scenario modeling across seven distinct league rulesets.</p>
+                        <p>Pulls live standings across NFL, NBA, NHL, MLB, WNBA, MLS, and NWSL to test whether your team should push for a wild card or start eyeing draft lottery odds.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/playoff-tank-calculator/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/playoff-tank-calculator" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/playoff-tank-calculator" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="pro-athlete-simulator">
+                <article class="project-card" data-project-slug="pro-athlete-simulator" data-track="money-odds">
                     <div>
-                        <span class="card-tag">7 Sports &bull; Socioeconomics &amp; Sacrifices</span>
-                        <h3>The Pro Athlete Odds &amp; Sacrifice Simulator</h3>
-                        <p><strong>The Problem:</strong> Pro sports highlights make going pro look like pure hustle, hiding the ~0.03% funnel, steep pay-to-play youth costs, and real injury and burnout trade-offs.</p>
-                        <p><strong>How It Works:</strong> Pick from 7 sports, adjust family income, geography, support, and genetics, then make 6 major sacrifice decisions to track live Pro Probability, Injury Risk, Financial Strain, and Life-After-Sports Readiness.</p>
-                        <p><strong>Leadership Takeaway:</strong> Translates socioeconomic research and NCAA-to-pro funnels into an empathetic, interactive decision model.</p>
+                        <span class="card-tag">7 Sports &bull; Real Odds Math</span>
+                        <h3>Pro Athlete Odds &amp; Sacrifice Simulator</h3>
+                        <p>Compare the real funnel from youth travel leagues to a pro roster across seven sports, factoring in family costs, injury risk, and career length.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/pro-athlete-simulator/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/pro-athlete-simulator" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/pro-athlete-simulator" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="low-volume-keyword-justifier">
+                <article class="project-card" data-project-slug="multivariate-segment-lab" data-track="money-odds">
                     <div>
-                        <span class="card-tag">Keyword Strategy • Client Buy-In</span>
-                        <h3>“Low-Volume Gold” Keyword Justifier</h3>
-                        <p><strong>The Problem:</strong> Clients often turn down the highest-converting search terms because SEO tools only show 30 to 60 searches a month, pushing teams toward broad topics that rarely close sales.</p>
-                        <p><strong>How It Works:</strong> Compare a small buyer-ready keyword against a 5,000-search educational topic using live deal-size sliders, then copy a clear 3-sentence explanation for your next client call or Slack message.</p>
-                        <p><strong>Leadership Takeaway:</strong> Settles the traffic-versus-revenue keyword debate in 15 seconds using simple, transparent math.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/low-volume-keyword-justifier/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/low-volume-keyword-justifier" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-                <article class="project-card" data-project-slug="grassroots-fundraising-sim">
-                    <div>
-                        <span class="card-tag">90-Day Donor Math &bull; Agency Oversight</span>
-                        <h3>Grassroots Fundraising vs. Donor-Fatigue Simulator</h3>
-                        <p><strong>The Problem:</strong> Outside fundraising firms often chase short-term clicks with alarmist subject lines and 10+ emails a week&mdash;spiking Week 1 cash while burning out loyal supporters by Month 3.</p>
-                        <p><strong>How It Works:</strong> Adjust weekly email cadence, message tone (Fact-First vs. Urgent vs. Alarmist), and smart segmentation to project 90-day small-dollar revenue, list retention, and brand trust, then copy an Agency Guardrails Memo.</p>
-                        <p><strong>Leadership Takeaway:</strong> Demonstrates smart executive oversight of external fundraising vendors&mdash;growing sustainable grassroots revenue without hollowing out supporter trust.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/grassroots-fundraising-sim/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/grassroots-fundraising-sim" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-                <article class="project-card" data-project-slug="multivariate-segment-lab">
-                    <div>
-                        <span class="card-tag">BYO A/B Test Calculator &bull; 95% Significance &bull; MPP</span>
-                        <h3>Multivariate Test &amp; Segment Metrics Lab (Apple MPP Check)</h3>
-                        <p><strong>The Problem:</strong> Apple Mail Privacy Protection inflates raw open rates by ~20 points, hiding true click performance and segment-level conversion gaps across large media lists.</p>
-                        <p><strong>How It Works:</strong> Enter or paste your own real Control vs. Variant sends, clicks, and conversions for instant 95% z-test confidence and remaining sample size needed, or explore the 500k Apple MPP media segment lab.</p>
-                        <p><strong>Leadership Takeaway:</strong> Shows segment-level subscription analytics, statistically disciplined multivariate testing, and actionable rollout recommendations at high volume.</p>
+                        <span class="card-tag">BYO A/B Calc &bull; 95% Confidence &bull; MPP</span>
+                        <h3>Multivariate &amp; Segment Metrics Lab</h3>
+                        <p>Drop in your own A/B test sends, clicks, and conversions for instant 95% z-test confidence and sample-size guidance, or test how Apple Mail Privacy Protection skews open rates.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/multivariate-segment-lab/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/multivariate-segment-lab" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/multivariate-segment-lab" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="grassroots-fundraising-sim" data-track="money-odds">
+                    <div>
+                        <span class="card-tag">90-Day Donor Math &bull; Agency Guardrails</span>
+                        <h3>Grassroots Fundraising vs. Donor Fatigue</h3>
+                        <p>Test how weekly email volume and tone (fact-first vs. urgent clickbait) affect 90-day small-dollar revenue, unsubscribes, and supporter trust when managing a fundraising firm.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/grassroots-fundraising-sim/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/grassroots-fundraising-sim" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="ltv-cac-modeler" data-track="money-odds">
+                    <div>
+                        <span class="card-tag">B2B Pipeline &bull; Payback Charts</span>
+                        <h3>Content-to-Pipeline &amp; LTV:CAC Modeler</h3>
+                        <p>Connect monthly content budgets to qualified pipeline, payback windows, and customer lifetime value so marketing plans speak the same math as finance.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/ltv-cac-modeler/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/ltv-cac-modeler" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="low-volume-keyword-justifier" data-track="money-odds">
+                    <div>
+                        <span class="card-tag">SEO Strategy &bull; Revenue Math</span>
+                        <h3>&ldquo;Low-Volume Gold&rdquo; Keyword Justifier</h3>
+                        <p>Show why a niche B2B search term with 40 monthly searches and high buying intent can beat a 10,000-search vanity keyword on actual pipeline.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/low-volume-keyword-justifier/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/low-volume-keyword-justifier" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
             </div>
@@ -538,125 +631,107 @@
                     <span class="track-count">9 Tools</span>
                 </div>
                 <h2 id="track-03Heading">Smart Matchers &amp; Discovery Guides</h2>
-                <p class="track-desc">Interactive finders that help you skip overcrowded tourist traps, explore your own backyard, discover real independent music, spot local wildlife, or match with a new sport or team.</p>
+                <p class="track-desc">Finders for skipping overcrowded tourist hotspots, exploring DC beyond the monuments, spotting real indie music, discovering neighborhood wildlife, or picking a new team.</p>
             </div>
 
             <div class="projects-grid">
-                <article class="project-card" data-project-slug="shoulder-season-finder">
+                <article class="project-card" data-project-slug="shoulder-season-finder" data-track="discovery-matchers">
                     <div>
-                        <span class="card-tag">36 Destinations (All 6 Continents) &bull; Open-Meteo API</span>
-                        <h3>&ldquo;Beat the Crowds&rdquo; Shoulder-Season Sweet Spot Finder</h3>
-                        <p><strong>The Problem:</strong> Most travelers book trips during peak summer or holiday weeks&mdash;paying top dollar to wait in long lines&mdash;because it is hard to spot which quieter months still have comfortable weather.</p>
-                        <p><strong>How It Works:</strong> Filter 36 iconic and niche destinations across all 6 livable continents, tune your ideal temperature and crowd sensitivity, view live Open-Meteo weather with a 12-month Chart.js seasonality curve, and copy your best travel window.</p>
-                        <p><strong>Leadership Takeaway:</strong> Pairs keyless live API integration with destination-marketing strategy&mdash;showing how tourism teams spread demand sustainably outside peak months.</p>
+                        <span class="card-tag">Any Place on Earth &bull; Live Open-Meteo</span>
+                        <h3>&ldquo;Beat the Crowds&rdquo; Travel Finder</h3>
+                        <p>Type any city or island on Earth (or browse 36 curated classics and niche gems across all 6 continents) to pull real 12-month climate history and spot the best off-peak months.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/shoulder-season-finder/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/shoulder-season-finder" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/shoulder-season-finder" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="destination-dupe-matcher">
+                <article class="project-card" data-project-slug="destination-dupe-matcher" data-track="discovery-matchers">
                     <div>
-                        <span class="card-tag">30 Global Niche Dupes (All 6 Continents) &bull; Strategist Mode</span>
-                        <h3>&ldquo;Skip the Overcrowded Classic&rdquo; Destination Dupe Matcher</h3>
-                        <p><strong>The Problem:</strong> Social media funnels millions of visitors into the same 15 overcrowded cities, driving up prices and eroding the local character people traveled to experience.</p>
-                        <p><strong>How It Works:</strong> Pick your trip vibes, continent (all 6 livable continents covered), and budget tier to match with 3 cool niche &ldquo;dupes&rdquo; out of 30 global pairings&mdash;plus toggle Strategist Mode to view the tourism-marketing funnel lens.</p>
-                        <p><strong>Leadership Takeaway:</strong> Unites opinionated global curation across every livable continent with multi-factor matching and destination-marketing conversion architecture.</p>
+                        <span class="card-tag">60 Global Niche Spots &bull; 12 Vibes</span>
+                        <h3>&ldquo;Skip the Overcrowded Classic&rdquo; Dupe Matcher</h3>
+                        <p>Pick up to four travel vibes across 60 under-the-radar cities on all 6 livable continents that deliver the magic of famous tourist traps at 25&ndash;50% lower cost.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/destination-dupe-matcher/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/destination-dupe-matcher" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/destination-dupe-matcher" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="dc-weekend-roulette">
+                <article class="project-card" data-project-slug="indie-signal" data-track="discovery-matchers">
                     <div>
-                        <span class="card-tag">Washington, DC &bull; Local Curation</span>
-                        <h3>&ldquo;Skip the National Mall&rdquo; &mdash; DC Weekend Roulette</h3>
-                        <p><strong>The Problem:</strong> Generic DC guides send everyone to the same five monuments, while picking an actual Saturday afternoon loop with friends often turns into 20 minutes of scrolling maps.</p>
-                        <p><strong>How It Works:</strong> Pick a mood and DC quadrant to spin a curated 3-stop neighborhood loop with honest local notes, hit Reroll for a fresh combo, and copy a ready-to-text plan for friends.</p>
-                        <p><strong>Leadership Takeaway:</strong> Showcases local curiosity, opinionated editorial curation, and clean filter-plus-randomizer UX.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/dc-weekend-roulette/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/dc-weekend-roulette" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-                <article class="project-card" data-project-slug="local-wild">
-                    <div>
-                        <span class="card-tag">Live Wildlife API &bull; Localized Content</span>
-                        <h3>&ldquo;Local Wild&rdquo; Citizen-Science Story Starter</h3>
-                        <p><strong>The Problem:</strong> Public wildlife databases hold millions of local nature sightings, but raw scientific tables rarely inspire everyday readers to care or get involved locally.</p>
-                        <p><strong>How It Works:</strong> Type any U.S. ZIP code to pull recent nearby sightings into a 3-species content kit with plain-language blurbs, social posts, accessibility alt text, and a strategist funnel view.</p>
-                        <p><strong>Leadership Takeaway:</strong> Shows how a lean digital team can automatically localize storytelling across dozens of communities and connect it to supporter growth.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/local-wild/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/local-wild" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-                <article class="project-card" data-project-slug="native-field-guide">
-                    <div>
-                        <span class="card-tag">ZIP Personalization &bull; Supporter Funnel</span>
-                        <h3>Native vs. Invasive Field Guide &amp; Swap Planner</h3>
-                        <p><strong>The Problem:</strong> People want to plant wildlife-friendly gardens, but invasive store plants look like native ones and generic checklists ignore whether someone has a small balcony, yard, or park.</p>
-                        <p><strong>How It Works:</strong> Enter any U.S. ZIP code to spot local invasive lookalikes side-by-side, build a custom 3-plant swap plan for your space, and toggle Strategist Mode to see how the page converts searchers into members.</p>
-                        <p><strong>Leadership Takeaway:</strong> Pairs helpful, personalized public education with a clear search-to-email-to-membership conversion journey.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/native-field-guide/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/native-field-guide" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-                <article class="project-card" data-project-slug="indie-signal">
-                    <div>
-                        <span class="card-tag">Serverless Edge &bull; Live Open APIs</span>
+                        <span class="card-tag">Live Edge APIs &bull; 135+ Labels</span>
                         <h3>Indie Signal &amp; Scout</h3>
-                        <p><strong>The Problem:</strong> Streaming apps rarely show which artists are backed by major corporate labels, making it tough for fans to support independent musicians and for scouts to spot genuine underground buzz.</p>
-                        <p><strong>How It Works:</strong> Enter up to 10 favorite artists or songs, set a nicheness floor, pull live recommendations from open music databases, check verifiable record-label receipts, and switch between Listener and Scout views.</p>
-                        <p><strong>Leadership Takeaway:</strong> Demonstrates full-stack product thinking, transparent scoring math, and serverless API integration built on free open data.</p>
+                        <p>Drop in your favorite artists to discover underground bands via ListenBrainz and MusicBrainz, complete with transparent major-label backing detection and 30-second previews.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/indie-signal/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/indie-signal" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/indie-signal" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="indie-listening-room">
+                <article class="project-card" data-project-slug="dc-weekend-roulette" data-track="discovery-matchers">
                     <div>
-                        <span class="card-tag">Record Shop Energy &bull; Live 30s Previews</span>
+                        <span class="card-tag">Washington, DC &bull; Local Picks</span>
+                        <h3>&ldquo;Skip the National Mall&rdquo; DC Roulette</h3>
+                        <p>Pick a vibe, budget, and Metro line to spin up an opinionated Washington, DC neighborhood itinerary built around local parks, cafes, record shops, and good food.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/dc-weekend-roulette/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/dc-weekend-roulette" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="indie-listening-room" data-track="discovery-matchers">
+                    <div>
+                        <span class="card-tag">Record Shop Energy &bull; Live Previews</span>
                         <h3>The Indie Liner-Notes Listening Room</h3>
-                        <p><strong>The Problem:</strong> Algorithmic mood playlists turn great independent records into anonymous background noise, stripping out the human stories and scenes that make albums stick.</p>
-                        <p><strong>How It Works:</strong> Pick what you are doing right now and your energy level (or hit Give Me Something Weird) to read handwritten-style liner notes, play a live 30-second audio preview, and jump straight to Bandcamp.</p>
-                        <p><strong>Leadership Takeaway:</strong> Reuses the lab&rsquo;s existing /api/music edge function for a second playful product while showing cultural taste and graceful API fallbacks.</p>
+                        <p>Browse hand-picked indie records with staff-pick liner notes, genre moods, and instant 30-second audio previews built to feel like flipping bins at a local record store.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/indie-listening-room/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/indie-listening-room" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/indie-listening-room" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="global-sports-matcher">
+                <article class="project-card" data-project-slug="local-wild" data-track="discovery-matchers">
                     <div>
-                        <span class="card-tag">Top 20 Global Sports &bull; Non-Fan Onboarding</span>
-                        <h3>Global Sports History &amp; Non-Sports Matcher</h3>
-                        <p><strong>The Problem:</strong> People who didn&rsquo;t grow up watching sports feel locked out by insider jargon, while few guides honestly explore why sports were invented or what they do and don&rsquo;t give society.</p>
-                        <p><strong>How It Works:</strong> Pick non-sports things you love (TV drama, chess strategy, engineering, zero commercials) to match with 3 global sports, or explore the history, social value, and honest critiques of all Top 20 watched sports worldwide.</p>
-                        <p><strong>Leadership Takeaway:</strong> Shows beginner-first audience empathy and balanced cultural storytelling across 20 global disciplines.</p>
+                        <span class="card-tag">Live iNaturalist API &bull; ZIP Lookup</span>
+                        <h3>&ldquo;Local Wild&rdquo; Citizen-Science Story Starter</h3>
+                        <p>Enter any U.S. ZIP code to pull recent real wildlife sightings around your neighborhood from iNaturalist and spin up a clean local nature story.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/local-wild/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/local-wild" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="native-field-guide" data-track="discovery-matchers">
+                    <div>
+                        <span class="card-tag">ZIP Lookup &bull; 6 U.S. Ecoregions</span>
+                        <h3>Native vs. Invasive Field Guide</h3>
+                        <p>Type your ZIP code to spot sneaky invasive ornamentals in your region and build a 3-plant native swap plan tailored to a sunny yard or shaded balcony.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/native-field-guide/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/native-field-guide" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="global-sports-matcher" data-track="discovery-matchers">
+                    <div>
+                        <span class="card-tag">20 Global Sports &bull; Quick Quiz</span>
+                        <h3>Global Sports History &amp; Non-Fan Matcher</h3>
+                        <p>Not sure which sport fits your attention span or sense of drama? Answer four quick questions to match with a global sport and learn its backstory in 60 seconds.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/global-sports-matcher/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/global-sports-matcher" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/global-sports-matcher" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="anyone-but-cowboys">
+                <article class="project-card" data-project-slug="anyone-but-cowboys" data-track="discovery-matchers">
                     <div>
-                        <span class="card-tag">31 NFL Teams &bull; ZIP Math &bull; Pure Personality</span>
-                        <h3>&ldquo;Anyone But the Cowboys&rdquo; NFL Team Matcher</h3>
-                        <p><strong>The Problem:</strong> Too many casual football fans default to rooting for Dallas out of 1990s inertia&mdash;signing up for endless media hype, blinding sun glare, and a 30-year NFC Championship drought.</p>
-                        <p><strong>How It Works:</strong> Read 5 factual reasons to skip Dallas, then enter your ZIP code and 9 quirky preferences (hobbies, jersey colors, animal, weather, tailgate food, and 2-minute nerves) to match with your ideal team among the 31 other franchises.</p>
-                        <p><strong>Leadership Takeaway:</strong> Pairs multi-factor weighted scoring and Haversine ZIP-to-stadium distance math with sharp, memorable editorial humor.</p>
+                        <span class="card-tag">31 NFL Teams &bull; Pure Personality</span>
+                        <h3>&ldquo;Anyone But the Cowboys&rdquo; NFL Matcher</h3>
+                        <p>A tongue-in-cheek NFL fandom matcher that pairs your ZIP code, tolerance for heartbreak, and vibe with one of the 31 acceptable franchises.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/anyone-but-cowboys/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/anyone-but-cowboys" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/anyone-but-cowboys" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
             </div>
@@ -670,125 +745,107 @@
                     <span class="track-count">9 Tools</span>
                 </div>
                 <h2 id="track-04Heading">Personal Planners &amp; Everyday Utilities</h2>
-                <p class="track-desc">Practical grab-and-go tools for navigating music festivals without clashes, beating jet lag, deciding whether to leave the airport on a layover, stepping away from screens, prepping web photos, and building clear plans.</p>
+                <p class="track-desc">Practical grab-and-go tools for festival weekends, long-haul flights, tight layovers, stepping away from screens, prepping web photos, and sketching campaign plans.</p>
             </div>
 
             <div class="projects-grid">
-                <article class="project-card" data-project-slug="festival-clash-planner">
+                <article class="project-card" data-project-slug="festival-clash-planner" data-track="planners-utilities">
                     <div>
-                        <span class="card-tag">4-Stage Clash Detector &bull; .ics Export</span>
-                        <h3>Festival Clash &amp; Stamina Planner (.ics Calendar Export)</h3>
-                        <p><strong>The Problem:</strong> Festivalgoers circle 12 acts on a poster without realizing headliners overlap, stage-to-stage walks take 15 minutes, and skipping hydration breaks ruins the night.</p>
-                        <p><strong>How It Works:</strong> Toggle artists across 4 stages (or add your own custom lineup and times) to flag overlapping set clashes, tight stage walks, and stamina gaps, then download an offline-ready <code>.ics</code> calendar file.</p>
-                        <p><strong>Leadership Takeaway:</strong> Pairs interval-conflict detection and physical buffer math with instant client-side <code>.ics</code> calendar generation.</p>
+                        <span class="card-tag">Paste Multi-Day Lineups &bull; .ics Export</span>
+                        <h3>Festival Clash &amp; Stamina Planner</h3>
+                        <p>Paste any real 3-day festival schedule, click the sets you want to catch, flag overlapping clashes and long stage walks before you&rsquo;re sprinting in crowds, and export an offline calendar.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/festival-clash-planner/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/festival-clash-planner" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/festival-clash-planner" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="jet-lag-planner">
+                <article class="project-card" data-project-slug="jet-lag-planner" data-track="planners-utilities">
                     <div>
-                        <span class="card-tag">Circadian Phase-Shift Math &bull; Real .ics Export</span>
-                        <h3>Jet Lag &amp; Circadian Shift Planner (.ics Calendar Export)</h3>
-                        <p><strong>The Problem:</strong> Long-haul travelers often lose the first two days of a trip to exhaustion because they guess at when to chase sunlight, cut off caffeine, or shift bedtime.</p>
-                        <p><strong>How It Works:</strong> Enter your home and destination time zones, departure date, and normal bedtime to build a 5-day light, caffeine, and sleep schedule&mdash;then click Download .ics Calendar File to add it straight to Apple or Google Calendar.</p>
-                        <p><strong>Leadership Takeaway:</strong> Delivers practical zero-backend utility engineering, including real client-side RFC 5545 calendar file generation.</p>
+                        <span class="card-tag">Circadian Math &bull; Real .ics Export</span>
+                        <h3>Jet Lag &amp; Sleep Shift Planner</h3>
+                        <p>Plug in your flight time zones, departure date, and bedtime to get a 5-day sunlight, caffeine, and sleep schedule, then download a real .ics file straight into your phone calendar.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/jet-lag-planner/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/jet-lag-planner" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/jet-lag-planner" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="layover-buffer-calc">
+                <article class="project-card" data-project-slug="layover-buffer-calc" data-track="planners-utilities">
                     <div>
-                        <span class="card-tag">Real-Clock Cutoffs &bull; 26 Hubs + Custom &bull; .ics Alarms</span>
-                        <h3>&ldquo;Should I Leave the Airport?&rdquo; Layover Buffer Calculator</h3>
-                        <p><strong>The Problem:</strong> A 5-hour layover feels long until deplaning, customs, round-trip airport transit, and re-clearing security eat 4 hours&mdash;leaving travelers unsure whether leaving the terminal is safe.</p>
-                        <p><strong>How It Works:</strong> Enter your real flight landing and departure times across 26 global hubs (or Custom Airport) to see minute-by-minute clock cutoffs (&ldquo;Board return train by 3:25 PM&rdquo;) and download offline .ics alarms.</p>
-                        <p><strong>Leadership Takeaway:</strong> Combines transparent risk-buffer math with sharp local curation to solve a classic traveler anxiety in seconds.</p>
+                        <span class="card-tag">Real Clock Cutoffs &bull; 26 Hubs &bull; .ics</span>
+                        <h3>&ldquo;Should I Leave the Airport?&rdquo; Calculator</h3>
+                        <p>Enter your real landing and departure times across 26 global hubs (or a custom airport) to get exact return-train cutoffs, a 1-stop city mission, and offline .ics alarms.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/layover-buffer-calc/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/layover-buffer-calc" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/layover-buffer-calc" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="touch-grass">
+                <article class="project-card" data-project-slug="event-media-studio" data-track="planners-utilities">
                     <div>
-                        <span class="card-tag">Anti-Burnout &bull; Screen-Free Timer</span>
-                        <h3>&ldquo;Touch Grass&rdquo; &mdash; 20-Minute Offline Side-Quest Generator</h3>
-                        <p><strong>The Problem:</strong> When a 20-minute gap finally opens between meetings, decision fatigue makes it too easy to keep scrolling at your desk instead of actually resetting your brain.</p>
-                        <p><strong>How It Works:</strong> Pick your free window (10, 20, or 45 minutes), weather outside, and energy level to get one concrete screen-free micro-adventure, a piece of nature or city trivia, and an optional break timer.</p>
-                        <p><strong>Leadership Takeaway:</strong> Reflects grounded outdoor curiosity and sustainable team habits&mdash;remembering that the best ideas show up after stepping away from the laptop.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/touch-grass/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/touch-grass" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-                <article class="project-card" data-project-slug="event-media-studio">
-                    <div>
-                        <span class="card-tag">HTML5 Canvas • Event Photos • WCAG AA</span>
-                        <h3>Event Media-to-Web Prep &amp; Accessibility Studio</h3>
-                        <p><strong>The Problem:</strong> Uploading giant 8MB camera photos right after an alumni reception slows down mobile pages, hides white headline text, and leaves out required accessibility descriptions.</p>
-                        <p><strong>How It Works:</strong> Upload any real photo from your device (or test three built-in scenes) to crop four web sizes, compress under 200KB, check text contrast, download ready-to-upload JPGs, and copy Drupal alt-text notes.</p>
-                        <p><strong>Leadership Takeaway:</strong> Unites event photography, hands-on browser coding, web speed, and accessibility in a real tool anyone on staff can use.</p>
+                        <span class="card-tag">HTML5 Canvas &bull; Under-200KB Prep</span>
+                        <h3>Event Photo Prep &amp; Contrast Studio</h3>
+                        <p>Crop and compress real photos under 200KB right in your browser, test WCAG overlay text contrast, and write clean alt text without opening Photoshop.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/event-media-studio/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/event-media-studio" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/event-media-studio" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="giving-campaign-blueprint">
+                <article class="project-card" data-project-slug="touch-grass" data-track="planners-utilities">
                     <div>
-                        <span class="card-tag">Donor Experience • Fundraising • Assets</span>
-                        <h3>Flagship Fundraising Campaign &amp; Donor UX Blueprint</h3>
-                        <p><strong>The Problem:</strong> Many university fundraising pages look like flat event flyers—listing dates and ticket prices without student stories, mobile giving buttons, or emotional connection.</p>
-                        <p><strong>How It Works:</strong> Compare a basic event notice against an upgraded storytelling hub across four signature campaigns, click any section to read why it helps convert donors, and copy a campus asset checklist.</p>
-                        <p><strong>Leadership Takeaway:</strong> Turns one-off event pages into repeatable donor storytelling hubs backed by clear UX reasoning.</p>
+                        <span class="card-tag">Offline Timer &bull; Anti-Burnout</span>
+                        <h3>&ldquo;Touch Grass&rdquo; 20-Minute Side-Quest</h3>
+                        <p>Need a real reset away from Slack and tabs? Generates a quick 20-minute screen-free walk or neighborhood mini-mission with a calm countdown timer.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/touch-grass/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/touch-grass" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="giving-campaign-blueprint" data-track="planners-utilities">
+                    <div>
+                        <span class="card-tag">Nonprofit Fundraising &bull; Donor UX</span>
+                        <h3>Flagship Giving Campaign Blueprint</h3>
+                        <p>Map out a full fundraising campaign across email, landing pages, social, and donor follow-ups so development and comms teams launch on the same page.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/giving-campaign-blueprint/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/giving-campaign-blueprint" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/giving-campaign-blueprint" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="project-phase-blueprint">
+                <article class="project-card" data-project-slug="project-phase-blueprint" data-track="planners-utilities">
                     <div>
-                        <span class="card-tag">Client Onboarding • 90-Day Planning</span>
-                        <h3>90-Day “Project Phase” Strategy Blueprint Builder</h3>
-                        <p><strong>The Problem:</strong> Dropping every new client into the same generic blog calendar on Day 1 ignores real starting roadblocks like missing sales tracking, technical site issues, or long buying cycles.</p>
-                        <p><strong>How It Works:</strong> Choose a client starting situation, toggle real-world roadblocks on or off, check off the manager goal-approval list, and copy a customized Month 1-to-3 launch roadmap.</p>
-                        <p><strong>Leadership Takeaway:</strong> Treats onboarding as a custom setup phase so goals are grounded in real data and aligned with leadership before publishing begins.</p>
+                        <span class="card-tag">90-Day Roadmap &bull; Client Kickoff</span>
+                        <h3>90-Day Strategy Blueprint Builder</h3>
+                        <p>Lay out realistic Month 1, 2, and 3 milestones for a new client or team initiative without overpromising week-one miracles.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/project-phase-blueprint/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/project-phase-blueprint" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/project-phase-blueprint" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="customer-gen-architect">
+                <article class="project-card" data-project-slug="customer-gen-architect" data-track="planners-utilities">
                     <div>
-                        <span class="card-tag">Buyer-Led Campaigns • Creative Briefs</span>
+                        <span class="card-tag">Buyer-Led Planning &bull; Briefs</span>
                         <h3>Customer Generation Campaign Architect</h3>
-                        <p><strong>The Problem:</strong> Locking boring PDF guides behind email forms inflates lead counts on paper, but most of those contacts have no interest in buying and get ignored by sales teams.</p>
-                        <p><strong>How It Works:</strong> Start with a real customer frustration and a competitor weakness, compare the old gated-PDF approach against an open buyer-first campaign, and generate a 3-piece campaign brief.</p>
-                        <p><strong>Leadership Takeaway:</strong> Builds honest, high-trust campaigns around real buyer objections so writers and designers create work that actually closes deals.</p>
+                        <p>Build a focused campaign brief around real buyer questions instead of gated whitepapers nobody wants to fill out a form for.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/customer-gen-architect/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/customer-gen-architect" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/customer-gen-architect" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="cross-channel-multiplier">
+                <article class="project-card" data-project-slug="cross-channel-multiplier" data-track="planners-utilities">
                     <div>
-                        <span class="card-tag">Multi-Channel • Campaign Planning</span>
-                        <h3>Holistic Cross-Channel Campaign Multiplier</h3>
-                        <p><strong>The Problem:</strong> SEO and content teams often work in a bubble—publishing an article on their own while paid ads, social media, PR, and email teams start from scratch separately.</p>
-                        <p><strong>How It Works:</strong> Pick one flagship content piece and toggle which other marketing teams are involved to map tailored spin-off assets, spot cross-sell opportunities, and lay out a 4-week production plan.</p>
-                        <p><strong>Leadership Takeaway:</strong> Multiplies the return on every research project by wiring content directly into paid search, social, PR, email, and sales.</p>
+                        <span class="card-tag">Multi-Channel Repurposing</span>
+                        <h3>Cross-Channel Campaign Multiplier</h3>
+                        <p>Take one strong piece of original research or storytelling and map how it cleanly adapts across web, newsletter, LinkedIn, video, and partner channels.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/cross-channel-multiplier/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/cross-channel-multiplier" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/cross-channel-multiplier" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
             </div>
@@ -802,177 +859,151 @@
                     <span class="track-count">13 Tools</span>
                 </div>
                 <h2 id="track-05Heading">Running Teams, Deadlines &amp; Big Campaigns</h2>
-                <p class="track-desc">Calm playbooks and interactive scenario games for juggling busy creative teams, breaking news spikes, client expectations, email calendars, and high-stakes launch days without burning out.</p>
+                <p class="track-desc">Calm boards, capacity checks, and quick scenario games for handling busy email queues, breaking news spikes, client conversations, and Friday afternoon launches.</p>
             </div>
 
             <div class="projects-grid">
-                <article class="project-card" data-project-slug="digital-pod-planner">
+                <article class="project-card" data-project-slug="survive-launch-friday" data-track="teams-campaigns">
                     <div>
-                        <span class="card-tag">Add Real Tasks &bull; Auto-Saved Locally &bull; CSV Export</span>
-                        <h3>4-Person Digital Pod &amp; Weekly Messaging Planner</h3>
-                        <p><strong>The Problem:</strong> When breaking news drops mid-week, urgent requests pile onto the same small creative team&mdash;causing silent burnout unless leadership makes visible trade-offs.</p>
-                        <p><strong>How It Works:</strong> Add your team&rsquo;s real weekly projects (auto-saved in browser localStorage), track 4-specialist bandwidth, simulate breaking-news spikes, pause evergreen work visibly, and export to CSV or a Senior Staff Brief.</p>
-                        <p><strong>Leadership Takeaway:</strong> Shows calm people management: protecting creative focus, coordinating weekly messaging, and giving senior leadership clear priority trade-offs.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/digital-pod-planner/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/digital-pod-planner" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-                <article class="project-card" data-project-slug="campaign-traffic-control">
-                    <div>
-                        <span class="card-tag">Add Real Campaigns &bull; Auto-Saved Locally &bull; CSV Export</span>
-                        <h3>&ldquo;10-Campaign Traffic Control&rdquo; &mdash; Email Production Board</h3>
-                        <p><strong>The Problem:</strong> Managing ~10 email campaigns at once across intake, HTML build, peer QA, and stakeholder review makes last-minute photo swaps and audience collisions easy to miss.</p>
-                        <p><strong>How It Works:</strong> Add your own real email campaigns (auto-saved in browser localStorage) or manage 10 preloaded tickets, catch audience-overlap collisions, export to CSV, and copy a 1-click Teams/Jira standup.</p>
-                        <p><strong>Leadership Takeaway:</strong> Demonstrates autonomous multi-campaign project management, peer QA gating, send-calendar stewardship, and crisp async stakeholder communication.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/campaign-traffic-control/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/campaign-traffic-control" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-                <article class="project-card" data-project-slug="survive-launch-friday">
-                    <div>
-                        <span class="card-tag">Interactive Fiction &bull; Launch Humor</span>
-                        <h3>&ldquo;Survive Launch Friday&rdquo; &mdash; A 2-Minute Text Adventure</h3>
-                        <p><strong>The Problem:</strong> Anyone who has shipped websites knows real judgment happens under weird Friday-afternoon pressure, yet resumes flatten all that lived experience into dry bullet points.</p>
-                        <p><strong>How It Works:</strong> Make 5 quick calls at 4:15 PM on Launch Friday while balancing Team Sanity, Site Uptime, and Stakeholder Calm to unlock 4 funny endings and copy a Post-Mortem Badge.</p>
-                        <p><strong>Leadership Takeaway:</strong> Blends creative writing, playful state design, and hard-won web-ops instincts&mdash;showing calm judgment without taking ourselves too seriously.</p>
+                        <span class="card-tag">2-Min Text Adventure &bull; Launch Humor</span>
+                        <h3>&ldquo;Survive Launch Friday&rdquo; Text Adventure</h3>
+                        <p>It&rsquo;s 3:45 PM on a Friday and the CEO just emailed a &ldquo;quick tweak&rdquo; to the live site. Make six calm calls to get through launch day with your sanity intact.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/survive-launch-friday/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/survive-launch-friday" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/survive-launch-friday" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="send-or-suppress">
+                <article class="project-card" data-project-slug="campaign-traffic-control" data-track="teams-campaigns">
                     <div>
-                        <span class="card-tag">2M Subscribers &bull; Deliverability &amp; List Health</span>
-                        <h3>&ldquo;Send or Suppress?&rdquo; &mdash; High-Volume Deliverability Game</h3>
-                        <p><strong>The Problem:</strong> Urgent stakeholder requests&mdash;like blasting 300k cold contacts or resending to non-openers 4 hours later&mdash;can push spam rates past Gmail/Yahoo&rsquo;s 0.30% ceiling.</p>
-                        <p><strong>How It Works:</strong> Play through 6 realistic high-volume email scenarios balancing Inbox Placement, Subscription Revenue, and Spam/Unsub Risk, then copy your Deliverability Scorecard.</p>
-                        <p><strong>Leadership Takeaway:</strong> Highlights enterprise ESP judgment: protecting domain reputation and bulk-sender compliance while offering stakeholders smarter revenue compromises.</p>
+                        <span class="card-tag">Add Real Campaigns &bull; Auto-Saved &bull; CSV</span>
+                        <h3>&ldquo;10-Campaign Traffic Control&rdquo; Board</h3>
+                        <p>Track your own live email queue (auto-saved locally in your browser) across five stages, catch audience-overlap send collisions early, export CSV, and copy a Teams/Jira standup.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/campaign-traffic-control/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/campaign-traffic-control" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="digital-pod-planner" data-track="teams-campaigns">
+                    <div>
+                        <span class="card-tag">4-Role Team Math &bull; Auto-Saved &bull; CSV</span>
+                        <h3>4-Person Digital Pod &amp; Messaging Planner</h3>
+                        <p>Balance weekly hours across Design, Video, Social, and Fundraising, simulate breaking news spikes to make visible trade-offs, save locally, and copy a Senior Staff brief.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/digital-pod-planner/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/digital-pod-planner" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="send-or-suppress" data-track="teams-campaigns">
+                    <div>
+                        <span class="card-tag">2M-List Game &bull; Deliverability</span>
+                        <h3>&ldquo;Send or Suppress?&rdquo; Deliverability Game</h3>
+                        <p>Six fast stakeholder scenarios protecting a 2-million-subscriber list from spam-folder traps, balancing inbox reputation, revenue, and unsubscribe risk.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/send-or-suppress/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/send-or-suppress" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/send-or-suppress" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="ops-triage">
+                <article class="project-card" data-project-slug="ops-triage" data-track="teams-campaigns">
                     <div>
-                        <span class="card-tag">Team Bandwidth • Workflow Planning</span>
+                        <span class="card-tag">Team Bandwidth &bull; Intake</span>
                         <h3>Content Ops Capacity &amp; Triage Simulator</h3>
-                        <p><strong>The Problem:</strong> When every department marks its request as urgent, content teams get overloaded and leaders feel pressured to skip legal or accessibility reviews just to hit deadlines.</p>
-                        <p><strong>How It Works:</strong> Adjust staff and freelancer hours, test what happens when review safeguards are turned on or off, and assign requests to In-House, Freelance, or Next Sprint to create a shareable priority plan.</p>
-                        <p><strong>Leadership Takeaway:</strong> Replaces gut-feel workload arguments with clear math that protects both team health and publishing quality.</p>
+                        <p>Visualize what happens when urgent requests pile onto a lean content team, and show clear trade-offs before burnout hits.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/ops-triage/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/ops-triage" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/ops-triage" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="account-health-radar">
+                <article class="project-card" data-project-slug="account-health-radar" data-track="teams-campaigns">
                     <div>
-                        <span class="card-tag">Client Retention • Account Growth</span>
-                        <h3>Enterprise Account Health &amp; Expansion Radar</h3>
-                        <p><strong>The Problem:</strong> Agencies lose monthly retainers when teams only track weekly tasks and miss early warning signs—like a main client contact leaving or satisfaction slipping—or miss great moments to grow happy accounts.</p>
-                        <p><strong>How It Works:</strong> Adjust goal progress, satisfaction ratings, contact changes, and Slack responsiveness across six sample accounts to trigger early leadership warnings or referral and upsell playbooks.</p>
-                        <p><strong>Leadership Takeaway:</strong> Demonstrates commercial ownership—protecting recurring client revenue while spotting natural moments to expand relationships.</p>
+                        <span class="card-tag">Client Retention &bull; Early Warning</span>
+                        <h3>Account Health &amp; Expansion Radar</h3>
+                        <p>Score key client relationships across communication, results, and stakeholder changes to spot quiet churn risks months before renewal.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/account-health-radar/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/account-health-radar" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/account-health-radar" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="nsm-roadblock-diagnostic">
+                <article class="project-card" data-project-slug="nsm-roadblock-diagnostic" data-track="teams-campaigns">
                     <div>
-                        <span class="card-tag">Funnel Troubleshooting • Leadership Briefs</span>
-                        <h3>NSM Roadblock Diagnostic &amp; AsD Decision Brief Builder</h3>
-                        <p><strong>The Problem:</strong> When a client falls behind their main goal, teams often guess and publish more blog posts—even when the real breakdown is page design, search titles, or unqualified leads.</p>
-                        <p><strong>How It Works:</strong> Toggle four simple funnel gauges (Visibility, Clicks, Page Conversion, and Lead Quality) to pinpoint the exact broken step and write a 1-page manager huddle brief with two options and a recommendation.</p>
-                        <p><strong>Leadership Takeaway:</strong> Models proactive leadership partnership—bringing managers a clear diagnosis and smart solutions instead of just raw problems.</p>
+                        <span class="card-tag">Funnel Diagnostics &bull; Briefs</span>
+                        <h3>North Star Roadblock Diagnostic</h3>
+                        <p>Pinpoint whether a stalled metric is a traffic, messaging, conversion, or handoff bottleneck and draft a one-page leadership decision brief.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/nsm-roadblock-diagnostic/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/nsm-roadblock-diagnostic" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/nsm-roadblock-diagnostic" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="strategy-pivot-simulator">
+                <article class="project-card" data-project-slug="strategy-pivot-simulator" data-track="teams-campaigns">
                     <div>
-                        <span class="card-tag">Strategy Updates • Hours Reallocation</span>
-                        <h3>Living Strategy Optimizer &amp; Mid-Year Pivot Simulator</h3>
-                        <p><strong>The Problem:</strong> Clients lose trust when teams keep following an outdated January plan after business priorities, target buyers, or Google search results shift halfway through the year.</p>
-                        <p><strong>How It Works:</strong> Pick from four realistic mid-year curveballs, review what to Pause, Keep, and Accelerate, adjust how many monthly hours shift into the new plan, and copy a clear revision proposal.</p>
-                        <p><strong>Leadership Takeaway:</strong> Shows how I treat strategy as a living plan—cutting tactics that stall and moving effort into what drives results right now.</p>
+                        <span class="card-tag">Mid-Year Reallocation</span>
+                        <h3>Living Strategy Pivot Simulator</h3>
+                        <p>Rebalance team hours mid-quarter when priorities shift, showing clearly what speeds up and what pauses.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/strategy-pivot-simulator/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/strategy-pivot-simulator" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/strategy-pivot-simulator" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="call-recap-formatter">
+                <article class="project-card" data-project-slug="call-recap-formatter" data-track="teams-campaigns">
                     <div>
-                        <span class="card-tag">Client Recaps • Asana Tasks • Time Saver</span>
-                        <h3>Bi-Weekly Call Prep, Recap &amp; Asana Formatter</h3>
-                        <p><strong>The Problem:</strong> Managing 6 to 10 client accounts eats hours every week rewriting rough meeting notes into Slack updates, follow-up emails, and project tasks.</p>
-                        <p><strong>How It Works:</strong> Enter quick bullet notes and action items once (or load a sample call) to instantly create a friendly Slack recap, an executive email, and copy-paste Asana task cards with clear owners and dates.</p>
-                        <p><strong>Leadership Takeaway:</strong> Keeps agency and client teams aligned after every call while cutting repetitive admin cleanup time.</p>
+                        <span class="card-tag">Client Recaps &bull; Asana Tasks</span>
+                        <h3>Call Prep, Recap &amp; Asana Formatter</h3>
+                        <p>Turn rough meeting notes into a crisp client follow-up email with owners, due dates, and copy-pasteable Asana tasks in two minutes.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/call-recap-formatter/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/call-recap-formatter" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/call-recap-formatter" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="sme-interview-kit">
+                <article class="project-card" data-project-slug="sme-interview-kit" data-track="teams-campaigns">
                     <div>
-                        <span class="card-tag">Expert Interviews • Review Follow-Ups</span>
-                        <h3>15-Minute SME Interview &amp; Review Nudge Kit</h3>
-                        <p><strong>The Problem:</strong> Expert articles stall for weeks when busy engineers, product managers, or sales leaders ignore long Google Docs asking for open-ended feedback.</p>
-                        <p><strong>How It Works:</strong> Pick the expert&#x27;s role and article topic to generate five sharp questions built for a 15-minute call or voice memo, plus polite Day 3, Day 7, and Day 10+ follow-up scripts.</p>
-                        <p><strong>Leadership Takeaway:</strong> Keeps publishing calendars moving on time while capturing genuine expert insights writers cannot fake.</p>
+                        <span class="card-tag">15-Min Interviews &bull; Follow-Ups</span>
+                        <h3>15-Minute SME Interview &amp; Nudge Kit</h3>
+                        <p>Get busy engineers, lawyers, or researchers to share great quotes in 15 minutes flat, plus polite review nudges that actually get replies.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/sme-interview-kit/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/sme-interview-kit" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/sme-interview-kit" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="account-handoff-builder">
+                <article class="project-card" data-project-slug="account-handoff-builder" data-track="teams-campaigns">
                     <div>
-                        <span class="card-tag">Team Transitions • Client Trust</span>
+                        <span class="card-tag">Team Transitions &bull; Continuity</span>
                         <h3>Zero-Drop Account Handoff Builder</h3>
-                        <p><strong>The Problem:</strong> Clients get nervous during internal promotions or team changes when important context—like executive preferences or past frustrations—gets buried in old chats.</p>
-                        <p><strong>How It Works:</strong> Fill out a quick 2-minute intake and readiness checklist to generate both a 1-page internal briefing for the new lead and a warm, reassuring intro email for the client.</p>
-                        <p><strong>Leadership Takeaway:</strong> Turns risky internal account transitions into smooth handoffs that protect client trust and retention.</p>
+                        <p>Package institutional knowledge, client quirks, logins, and active deadlines so team transitions feel effortless to the client.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/account-handoff-builder/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/account-handoff-builder" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/account-handoff-builder" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="scope-tradeoff-scripts">
+                <article class="project-card" data-project-slug="scope-tradeoff-scripts" data-track="teams-campaigns">
                     <div>
-                        <span class="card-tag">Scope Boundaries • Client Comms</span>
-                        <h3>Diplomatic Scope &amp; Trade-Off Script Generator</h3>
-                        <p><strong>The Problem:</strong> Saying yes to every casual last-minute Slack favor burns out the creative team, while pushing back bluntly hurts client satisfaction.</p>
-                        <p><strong>How It Works:</strong> Pick the surprise request, remaining monthly hours, and client mood to generate three polite, ready-to-send replies: swap a planned task, schedule it next month, or offer a small add-on sprint.</p>
-                        <p><strong>Leadership Takeaway:</strong> Protects team capacity and project margins while keeping client relationships warm and collaborative.</p>
+                        <span class="card-tag">Diplomatic Boundaries</span>
+                        <h3>Diplomatic Scope &amp; Trade-Off Scripts</h3>
+                        <p>Clear, friendly wording for saying &ldquo;yes, we can add that, here is what moves to next sprint&rdquo; without sounding defensive.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/scope-tradeoff-scripts/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/scope-tradeoff-scripts" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/scope-tradeoff-scripts" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="advancement-intake-triage">
+                <article class="project-card" data-project-slug="advancement-intake-triage" data-track="teams-campaigns">
                     <div>
-                        <span class="card-tag">Web Intake • Realistic Deadlines</span>
-                        <h3>Advancement Web Request Intake &amp; Deadline Triage Builder</h3>
-                        <p><strong>The Problem:</strong> Last-minute emails missing approved copy, photos, or tested donation links derail planned launches and create frantic rework.</p>
-                        <p><strong>How It Works:</strong> Choose the size of the web request, target launch date, and which materials are actually ready to flag missing blockers upfront and generate a clean project ticket plus a polite reply.</p>
-                        <p><strong>Leadership Takeaway:</strong> Sets calm, transparent expectations across campus partners so web projects launch smoothly and on time.</p>
+                        <span class="card-tag">Web Intake &bull; Deadlines</span>
+                        <h3>Advancement Web Request Triage</h3>
+                        <p>Help campus and nonprofit partners submit complete web requests up front and see realistic turnaround timelines automatically.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/advancement-intake-triage/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/advancement-intake-triage" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/advancement-intake-triage" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
             </div>
@@ -986,164 +1017,140 @@
                     <span class="track-count">12 Tools</span>
                 </div>
                 <h2 id="track-06Heading">Building &amp; Checking Better Websites and Emails</h2>
-                <p class="track-desc">Hands-on pre-flight checkers, live sandboxes, and behind-the-scenes tools that catch broken links, dark-mode bugs, tracking glitches, and website launch errors before anything goes live.</p>
+                <p class="track-desc">Pre-flight checkers and live sandboxes that catch broken DNS records, missing UTMs, dark-mode email glitches, and redirect loops before anything goes live.</p>
             </div>
 
             <div class="projects-grid">
-                <article class="project-card" data-project-slug="email-preflight-qa">
+                <article class="project-card" data-project-slug="dns-launch-preflight" data-track="web-email-checks">
                     <div>
-                        <span class="card-tag">Upload .HTML &bull; 1-Click UTM Auto-Tagger &bull; Dark Mode</span>
-                        <h3>Email Pre-Flight QA, Live HTML Fixer &amp; Dark-Mode Sandbox</h3>
-                        <p><strong>The Problem:</strong> Once an email deploys to 500,000+ subscribers, you cannot recall a broken CTA link, missing UTM tag, raw merge token, or unreadable dark-mode button.</p>
-                        <p><strong>How It Works:</strong> Upload your own real .html email file (or test 3 media templates), preview Desktop/Mobile/Dark Mode, run the 1-Click UTM Auto-Tagger across every link, pass all 8 QA checks, and download the clean .html.</p>
-                        <p><strong>Leadership Takeaway:</strong> Demonstrates hands-on minor HTML editing, rigorous own-and-peer QA checks, device/dark-mode verification, and clean website click attribution.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/email-preflight-qa/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/email-preflight-qa" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-                <article class="project-card" data-project-slug="lifecycle-journey-studio">
-                    <div>
-                        <span class="card-tag">Braze / SFMC Logic &bull; Liquid &bull; Frequency Caps</span>
-                        <h3>Braze-Style Triggered Journey &amp; Click-Data Personalization Studio</h3>
-                        <p><strong>The Problem:</strong> Sending identical batch blasts ignores valuable website click signals and risks over-emailing loyal paid members right before renewal.</p>
-                        <p><strong>How It Works:</strong> Toggle simulated website click events (Wildlife Feature, Expeditions Pricing, Abandoned Checkout, 45-Day Dormancy) to watch triggered branches fire, Liquid blocks swap hero content, and frequency caps suppress fatigue.</p>
-                        <p><strong>Leadership Takeaway:</strong> Proves ESP fluency across batch vs. triggered sequences, Liquid templating, frequency-cap guardrails, and click-attributed customer targeting.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/lifecycle-journey-studio/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/lifecycle-journey-studio" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-                <article class="project-card" data-project-slug="cms-editor-sandbox">
-                    <div>
-                        <span class="card-tag">Drupal Training • Brand Rules • WCAG</span>
-                        <h3>CMS Editor Training &amp; Brand Guardrail Sandbox</h3>
-                        <p><strong>The Problem:</strong> Training staff, faculty, and students one-on-one takes hours every semester, yet messy Word formatting, huge raw photos, and vague links still sneak onto live pages.</p>
-                        <p><strong>How It Works:</strong> Click through six common website editing mistakes to see the clean, accessible fix in action, then answer three quick questions to learn when edits can publish right away versus when central communications must review.</p>
-                        <p><strong>Leadership Takeaway:</strong> Scales website training into a self-service tool that protects brand standards and accessibility across campus.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/cms-editor-sandbox/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/cms-editor-sandbox" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-                <article class="project-card" data-project-slug="seo-redirect-preflight">
-                    <div>
-                        <span class="card-tag">CSV Upload &bull; Deployable _redirects / .htaccess / Nginx</span>
-                        <h3>Pre-Publish SEO &amp; Redirect Preflight</h3>
-                        <p><strong>The Problem:</strong> Cut-off Google titles, sloppy URLs, and broken redirect chains quietly hurt search rankings after routine website publishes or redesigns.</p>
-                        <p><strong>How It Works:</strong> Preview desktop/mobile Google snippets with a 10-point QA gate, or drop any real .csv redirect sheet to auto-flatten chains/loops and download deployable Cloudflare, Apache/WP, or Nginx files.</p>
-                        <p><strong>Leadership Takeaway:</strong> Builds simple quality checks into writer and developer handoffs so avoidable publishing mistakes never go live.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/seo-redirect-preflight/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/seo-redirect-preflight" class="btn secondary" target="_blank" rel="noopener">View Source</a>
-                    </div>
-                </article>
-                <article class="project-card" data-project-slug="dns-launch-preflight">
-                    <div>
-                        <span class="card-tag">Live Cloudflare DoH Inspector &bull; Email-Safe Cutover</span>
-                        <h3>Zero-Downtime DNS &amp; WordPress Launch Preflight</h3>
-                        <p><strong>The Problem:</strong> Pointing a client&#x27;s domain to a new web server on launch day can accidentally knock out their company email or leave the new site hidden from Google.</p>
-                        <p><strong>How It Works:</strong> Type any real domain to pull live A, AAAA, CNAME, MX, SPF, and DMARC records with real TTLs via Cloudflare DNS-over-HTTPS, flag email-auth or TTL risks, and export launch runbooks and client notices.</p>
-                        <p><strong>Leadership Takeaway:</strong> Turns high-stress website launches into calm, repeatable steps that protect client email and search rankings.</p>
+                        <span class="card-tag">Live Cloudflare DoH &bull; Email-Safe DNS</span>
+                        <h3>Zero-Downtime DNS &amp; Launch Preflight</h3>
+                        <p>Type any real domain to inspect live A, CNAME, MX, SPF, and DMARC records with actual TTLs, separate web cutover edits from protected email records, and copy a client launch notice.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/dns-launch-preflight/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/dns-launch-preflight" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/dns-launch-preflight" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="cms-platform-selector">
+                <article class="project-card" data-project-slug="email-preflight-qa" data-track="web-email-checks">
                     <div>
-                        <span class="card-tag">WordPress • Squarespace • Wix Scoping</span>
-                        <h3>Agency CMS &amp; Build-Path Selector</h3>
-                        <p><strong>The Problem:</strong> Agencies run into trouble when proposals sell complex custom WordPress sites to tiny nonprofits with no upkeep budget, or try to force heavy integrations onto simple builders.</p>
-                        <p><strong>How It Works:</strong> Toggle six everyday client factors—budget, integrations, design needs, SEO scale, staff comfort, and timeline—to score four platforms, catch scope traps early, and copy a clear recommendation.</p>
-                        <p><strong>Leadership Takeaway:</strong> Helps account teams pitch the right website platform during sales discovery without pulling a developer into every early call.</p>
+                        <span class="card-tag">Upload .HTML &bull; 1-Click UTM Tagger</span>
+                        <h3>Email Pre-Flight QA &amp; Live HTML Sandbox</h3>
+                        <p>Upload your own .html email file, test Desktop, Mobile, and Dark Mode, auto-tag every link with clean UTMs in one click, pass eight QA gates, and download the cleaned file.</p>
                     </div>
                     <div class="card-actions">
-                        <a href="/projects/cms-platform-selector/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/cms-platform-selector" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="/projects/email-preflight-qa/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/email-preflight-qa" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="creative-dev-handoff">
+                <article class="project-card" data-project-slug="seo-redirect-preflight" data-track="web-email-checks">
                     <div>
-                        <span class="card-tag">Design-to-Dev • Mobile UX • WCAG</span>
-                        <h3>Creative-to-Dev Handoff &amp; Responsive Spec Validator</h3>
-                        <p><strong>The Problem:</strong> Static desktop designs often break during real WordPress builds when mobile stacking, button states, text length, or color contrast are left undefined.</p>
-                        <p><strong>How It Works:</strong> Click through seven common design-to-build traps, switch live previews from broken to build-ready, and copy a clear handoff checklist that aligns designers and developers.</p>
-                        <p><strong>Leadership Takeaway:</strong> Protects the creative team&#x27;s visual design while cutting last-minute layout fixes and accessibility errors.</p>
+                        <span class="card-tag">CSV Upload &bull; _redirects / .htaccess</span>
+                        <h3>Pre-Publish SEO &amp; Redirect Preflight</h3>
+                        <p>Check Google desktop/mobile snippet length, or drop a real redirect CSV to catch loops and chains, auto-flatten them, and download deployable Cloudflare, Apache, or Nginx files.</p>
                     </div>
                     <div class="card-actions">
-                        <a href="/projects/creative-dev-handoff/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/creative-dev-handoff" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="/projects/seo-redirect-preflight/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/seo-redirect-preflight" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="wp-care-plan-monitor">
+                <article class="project-card" data-project-slug="lifecycle-journey-studio" data-track="web-email-checks">
                     <div>
-                        <span class="card-tag">Multi-Site WordPress • Security • Backups</span>
-                        <h3>30-Site WordPress Hosting, Security &amp; Care Plan Monitor</h3>
-                        <p><strong>The Problem:</strong> Maintaining dozens of client websites risks broken plugin updates—and clients often cancel monthly care plans when they cannot see the behind-the-scenes security work protecting their site.</p>
-                        <p><strong>How It Works:</strong> Filter a multi-client WordPress fleet across Flywheel and DigitalOcean, step flagged sites safely through Backup, Staging Test, and Live Push, and copy a plain-English monthly care report.</p>
-                        <p><strong>Leadership Takeaway:</strong> Turns quiet server upkeep and security patching into clear monthly value that retains recurring agency revenue.</p>
+                        <span class="card-tag">Braze / SFMC Logic &bull; Liquid</span>
+                        <h3>Triggered Journey &amp; Click Studio</h3>
+                        <p>Toggle website click events and weekly email caps to see automated lifecycle branches fire, Liquid dynamic blocks swap content, and fatigue guardrails kick in.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/lifecycle-journey-studio/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/lifecycle-journey-studio" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="cms-editor-sandbox" data-track="web-email-checks">
+                    <div>
+                        <span class="card-tag">Editor Training &bull; WCAG</span>
+                        <h3>CMS Editor Training &amp; Brand Sandbox</h3>
+                        <p>Safe practice space where non-technical editors learn heading hierarchy, alt text, and link hygiene before touching a live university or nonprofit website.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/cms-editor-sandbox/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/cms-editor-sandbox" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="wp-care-plan-monitor" data-track="web-email-checks">
+                    <div>
+                        <span class="card-tag">Multi-Site WP &bull; Security</span>
+                        <h3>30-Site WordPress Care Plan Monitor</h3>
+                        <p>Track plugin updates, PHP versions, backups, and security checks across a multi-site agency portfolio in one calm dashboard.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/wp-care-plan-monitor/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/wp-care-plan-monitor" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/wp-care-plan-monitor" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="agency-support-router">
+                <article class="project-card" data-project-slug="cms-platform-selector" data-track="web-email-checks">
                     <div>
-                        <span class="card-tag">Support Triage • Account &amp; Dev Alignment</span>
-                        <h3>Agency Support Ticket Translator &amp; Unified Intake Router</h3>
-                        <p><strong>The Problem:</strong> Forwarding vague client emails like “our site looks weird on my phone” creates long Slack back-and-forth and blurs routine bug fixes with billable feature requests.</p>
-                        <p><strong>How It Works:</strong> Pick from five realistic vague client emails to identify the real technical issue, generate a clear developer ticket for Monday.com, and copy a friendly 3-question reply for the account lead.</p>
-                        <p><strong>Leadership Takeaway:</strong> Saves account managers hours of weekly back-and-forth while giving developers the exact details needed to fix issues fast.</p>
+                        <span class="card-tag">WordPress vs. Squarespace vs. Static</span>
+                        <h3>CMS &amp; Build-Path Selector</h3>
+                        <p>Answer six plain-English questions about budget, editors, and custom features to pick the right website platform without over-engineering.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/cms-platform-selector/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/cms-platform-selector" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="creative-dev-handoff" data-track="web-email-checks">
+                    <div>
+                        <span class="card-tag">Design-to-Dev &bull; Mobile QA</span>
+                        <h3>Creative-to-Dev Handoff Validator</h3>
+                        <p>Catch missing mobile breakpoints, giant uncompressed assets, and contrast issues before Figma files hit developer build.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/creative-dev-handoff/" class="btn primary">Launch Tool</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/creative-dev-handoff" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card" data-project-slug="agency-support-router" data-track="web-email-checks">
+                    <div>
+                        <span class="card-tag">Support Triage &bull; Dev Alignment</span>
+                        <h3>Support Ticket Translator &amp; Router</h3>
+                        <p>Turn vague &ldquo;the site looks weird&rdquo; client emails into reproducible, developer-ready tickets routed to the right person.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/agency-support-router/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/agency-support-router" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/agency-support-router" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="agency-sop-builder">
+                <article class="project-card" data-project-slug="agency-sop-builder" data-track="web-email-checks">
                     <div>
-                        <span class="card-tag">Documentation • Git • Client Guides</span>
-                        <h3>Agency SOP &amp; Client WordPress Offboarding Playbook Builder</h3>
-                        <p><strong>The Problem:</strong> When workflows only live in one developer&#x27;s head, new hires struggle to ramp up and clients keep emailing support for basic photo or text edits after launch.</p>
-                        <p><strong>How It Works:</strong> Choose from four essential WordPress playbooks (Git setup, launch security, client editing guide, and monthly updates), plug in agency and client names, and copy clean Markdown docs.</p>
-                        <p><strong>Leadership Takeaway:</strong> Turns individual good habits into repeatable team playbooks and friendly client guides that reduce support volume.</p>
+                        <span class="card-tag">Documentation &bull; Offboarding</span>
+                        <h3>Agency SOP &amp; Offboarding Builder</h3>
+                        <p>Generate clean client handover guides, Git notes, and repeatable team SOPs so nothing lives only inside one person&rsquo;s head.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/agency-sop-builder/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/agency-sop-builder" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/agency-sop-builder" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="advancement-freshness-auditor">
+                <article class="project-card" data-project-slug="advancement-freshness-auditor" data-track="web-email-checks">
                     <div>
-                        <span class="card-tag">Site Maintenance • Analytics • SEO</span>
-                        <h3>Advancement Content Freshness &amp; Donor-Funnel Auditor</h3>
-                        <p><strong>The Problem:</strong> Between major events, websites quietly collect expired gala dates, outdated scholarship numbers, departed board members, and confusing giving pages that cost real donations.</p>
-                        <p><strong>How It Works:</strong> Filter a health audit across Giving, Alumni, and Event sites, review a 12-month higher-ed maintenance calendar, and click any flagged page to draft a friendly check-in email to its campus owner.</p>
-                        <p><strong>Leadership Takeaway:</strong> Uses downtime proactively to keep multi-site content accurate, easy to find on Google, and ready for donors.</p>
+                        <span class="card-tag">Site Hygiene &bull; Donor Funnels</span>
+                        <h3>Content Freshness &amp; Donor-Funnel Auditor</h3>
+                        <p>Spot stale event dates, broken giving links, and outdated staff pages across large nonprofit and university sites.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/advancement-freshness-auditor/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/advancement-freshness-auditor" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/advancement-freshness-auditor" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="vendor-escalation-packager">
+                <article class="project-card" data-project-slug="vendor-escalation-packager" data-track="web-email-checks">
                     <div>
-                        <span class="card-tag">Central Comms • Web Vendor Support</span>
-                        <h3>Central Comms (OUC) &amp; Web Vendor Escalation Packager</h3>
-                        <p><strong>The Problem:</strong> Vague bug reports turn quick fixes into two-week email chains between Advancement, central communications, and outside web vendors while leaders worry if donors can still give.</p>
-                        <p><strong>How It Works:</strong> Pick from five common website issues to confirm who owns the fix, then generate a detailed technical ticket for engineers alongside a calm, plain-English update for non-technical executives.</p>
-                        <p><strong>Leadership Takeaway:</strong> Bridges technical vendors and fundraising leaders—cutting fix time while keeping donations protected with fast workarounds.</p>
+                        <span class="card-tag">Web Vendors &bull; Clean Escalations</span>
+                        <h3>Web Vendor Escalation Packager</h3>
+                        <p>Bundle URLs, reproduction steps, screenshots, and business impact into one crisp escalation note that gets outside dev vendors moving fast.</p>
                     </div>
                     <div class="card-actions">
                         <a href="/projects/vendor-escalation-packager/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/vendor-escalation-packager" class="btn secondary" target="_blank" rel="noopener">View Source</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/vendor-escalation-packager" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
             </div>
@@ -1153,7 +1160,7 @@
 
     <footer>
         <div class="container">
-            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab &bull; Built with Vanilla HTML, CSS &amp; JavaScript on Cloudflare Pages</p>
+            <p>&copy; 2026 Christian Gibson &bull; Washington, DC &bull; Built with Vanilla HTML, CSS &amp; JavaScript on Cloudflare Pages</p>
         </div>
     </footer>
 </body>

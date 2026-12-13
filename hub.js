@@ -5,37 +5,37 @@
         all: {
             label: 'All 69 Tools',
             order: ['clear-stories', 'money-odds', 'discovery-matchers', 'planners-utilities', 'teams-campaigns', 'web-email-checks'],
-            summary: 'Showing all 6 tracks (69 live prototypes).'
+            summary: 'Showing the full archive: all 6 tracks (69 working tools).'
         },
         stories: {
             label: 'Clear Stories & Explainers',
             order: ['clear-stories'],
-            summary: 'Showing Track 01 — Clear Stories & Everyday Explainers (13 prototypes).'
+            summary: 'Showing Track 01: Clear Stories & Everyday Explainers (13 tools).'
         },
         calculators: {
             label: 'Honest Money, Odds & Deals',
             order: ['money-odds'],
-            summary: 'Showing Track 02 — Honest Money, Odds & Deal Calculators (13 prototypes).'
+            summary: 'Showing Track 02: Honest Money, Odds & Deal Calculators (13 tools).'
         },
         discovery: {
             label: 'Smart Matchers & Discovery',
             order: ['discovery-matchers'],
-            summary: 'Showing Track 03 — Smart Matchers & Discovery Guides (9 prototypes).'
+            summary: 'Showing Track 03: Smart Matchers & Discovery Guides (9 tools).'
         },
         planners: {
             label: 'Personal Planners & Utilities',
             order: ['planners-utilities'],
-            summary: 'Showing Track 04 — Personal Planners & Everyday Utilities (9 prototypes).'
+            summary: 'Showing Track 04: Personal Planners & Everyday Utilities (9 tools).'
         },
         teams: {
             label: 'Running Teams & Campaigns',
             order: ['teams-campaigns'],
-            summary: 'Showing Track 05 — Running Teams, Deadlines & Big Campaigns (13 prototypes).'
+            summary: 'Showing Track 05: Running Teams, Deadlines & Big Campaigns (13 tools).'
         },
         checks: {
             label: 'Website & Email Checkers',
             order: ['web-email-checks'],
-            summary: 'Showing Track 06 — Building & Checking Better Websites and Emails (12 prototypes).'
+            summary: 'Showing Track 06: Building & Checking Better Websites and Emails (12 tools).'
         }
     };
 
@@ -43,6 +43,7 @@
     const featuredSection = document.getElementById('featuredSection');
     const focusBarSection = document.getElementById('focusBarSection');
     const statusEl = document.getElementById('focusStatusText');
+    const toggleArchiveBtn = document.getElementById('toggleArchiveBtn');
     const copyUrlBtn = document.getElementById('copyFocusUrlBtn');
     const focusBtns = Array.from(document.querySelectorAll('.focus-btn[data-focus]'));
 
@@ -57,6 +58,8 @@
 
     const JOB_PACKS = window.LAB_JOB_PACKS || {};
     let activePackSlug = '';
+    let archiveOpen = false;
+    let currentFocus = 'all';
 
     const cardBySlug = new Map();
     if (tracksContainer) {
@@ -65,12 +68,30 @@
         });
     }
 
+    function setArchiveOpen(open, { scrollIntoView = false } = {}) {
+        archiveOpen = Boolean(open);
+        if (tracksContainer) tracksContainer.hidden = !archiveOpen;
+        if (toggleArchiveBtn) {
+            toggleArchiveBtn.setAttribute('aria-expanded', archiveOpen ? 'true' : 'false');
+            toggleArchiveBtn.textContent = archiveOpen
+                ? 'Hide Full Archive'
+                : 'Browse All 69 Tools (6 Tracks)';
+        }
+        if (!archiveOpen && statusEl) {
+            statusEl.textContent = 'Showing 12 favorites above. Open the full 69-tool archive or pick a category below.';
+            focusBtns.forEach(btn => btn.setAttribute('aria-pressed', 'false'));
+        }
+        if (archiveOpen && scrollIntoView && tracksContainer) {
+            tracksContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
     function exitJobPack({ syncUrl = true } = {}) {
         activePackSlug = '';
         if (jobPackSection) jobPackSection.hidden = true;
         if (featuredSection) featuredSection.hidden = false;
         if (focusBarSection) focusBarSection.hidden = false;
-        if (tracksContainer) tracksContainer.hidden = false;
+        setArchiveOpen(false);
 
         if (syncUrl && window.history && typeof window.history.replaceState === 'function') {
             const url = new URL(window.location.href);
@@ -101,7 +122,7 @@
         if (jobPackEyebrow) jobPackEyebrow.textContent = pack.eyebrow || 'Curated Application Pack';
         if (jobPackTitle) jobPackTitle.textContent = pack.title || 'Curated Portfolio Pack';
         if (jobPackSubtitle) jobPackSubtitle.textContent = pack.subtitle || '';
-        if (jobPackCount) jobPackCount.textContent = `${matched} Curated Tools`;
+        if (jobPackCount) jobPackCount.textContent = `${matched} Selected Tools`;
 
         jobPackSection.hidden = false;
         if (featuredSection) featuredSection.hidden = true;
@@ -134,8 +155,9 @@
             sectionByKey.set(sec.dataset.trackKey, sec);
         });
 
-        function applyFocus(rawFocus, { syncUrl = false } = {}) {
+        function applyFocus(rawFocus, { syncUrl = false, openArchive = true, scroll = false } = {}) {
             const focusKey = FOCUS_CONFIG[rawFocus] ? rawFocus : 'all';
+            currentFocus = focusKey;
             const cfg = FOCUS_CONFIG[focusKey];
             const visibleSet = new Set(cfg.order);
 
@@ -154,18 +176,22 @@
                 }
             });
 
-            focusBtns.forEach(btn => {
-                btn.setAttribute('aria-pressed', btn.dataset.focus === focusKey ? 'true' : 'false');
-            });
-
-            if (statusEl) {
-                statusEl.textContent = cfg.summary;
+            if (openArchive) {
+                setArchiveOpen(true, { scrollIntoView: scroll });
+                focusBtns.forEach(btn => {
+                    btn.setAttribute('aria-pressed', btn.dataset.focus === focusKey ? 'true' : 'false');
+                });
+                if (statusEl) {
+                    statusEl.textContent = cfg.summary;
+                }
+            } else {
+                setArchiveOpen(false);
             }
 
             if (syncUrl && window.history && typeof window.history.replaceState === 'function') {
                 const url = new URL(window.location.href);
                 url.searchParams.delete('pack');
-                if (focusKey === 'all') {
+                if (focusKey === 'all' && !archiveOpen) {
                     url.searchParams.delete('focus');
                 } else {
                     url.searchParams.set('focus', focusKey);
@@ -174,20 +200,33 @@
             }
         }
 
+        if (toggleArchiveBtn) {
+            toggleArchiveBtn.addEventListener('click', () => {
+                if (archiveOpen) {
+                    setArchiveOpen(false);
+                    if (window.history && typeof window.history.replaceState === 'function') {
+                        const url = new URL(window.location.href);
+                        url.searchParams.delete('focus');
+                        window.history.replaceState({}, '', url.toString());
+                    }
+                } else {
+                    applyFocus('all', { syncUrl: false, openArchive: true, scroll: true });
+                }
+            });
+        }
+
         focusBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 exitJobPack({ syncUrl: false });
-                applyFocus(btn.dataset.focus, { syncUrl: true });
+                applyFocus(btn.dataset.focus, { syncUrl: true, openArchive: true, scroll: true });
             });
         });
 
         if (copyUrlBtn) {
             copyUrlBtn.addEventListener('click', async () => {
-                const activeBtn = focusBtns.find(b => b.getAttribute('aria-pressed') === 'true');
-                const focusKey = activeBtn ? activeBtn.dataset.focus : 'all';
-                const shareUrl = focusKey === 'all'
+                const shareUrl = (!archiveOpen || currentFocus === 'all')
                     ? 'https://cgibsonlab.com/'
-                    : `https://cgibsonlab.com/?focus=${encodeURIComponent(focusKey)}`;
+                    : `https://cgibsonlab.com/?focus=${encodeURIComponent(currentFocus)}`;
                 const orig = copyUrlBtn.textContent;
                 try {
                     await navigator.clipboard.writeText(shareUrl);
@@ -208,18 +247,21 @@
 
         if (requestedPack) {
             activateJobPack(requestedPack);
+        } else if (focusParam && FOCUS_CONFIG[focusParam]) {
+            applyFocus(focusParam, { syncUrl: false, openArchive: true, scroll: false });
         } else {
-            applyFocus(focusParam || 'all', { syncUrl: false });
+            applyFocus('all', { syncUrl: false, openArchive: false, scroll: false });
         }
     }
 
+    // Corporate Buzzword Easter Egg
     const buzzBtn = document.getElementById('buzzwordToggleBtn');
     const bioEl = document.getElementById('aboutLabBio');
     const buzzNote = document.getElementById('buzzwordNote');
 
     if (buzzBtn && bioEl) {
         const HUMAN_BIO = bioEl.dataset.humanBio || bioEl.textContent.trim();
-        const BUZZWORD_BIO = 'Leveraging 15+ years of cross-functional thought leadership to ideate synergistic, scalable digital ecosystems that move the needle on North Star KPIs while socializing best-in-class omnichannel transformation paradigms—deployed frictionlessly on zero-cost cloud-native edge architecture with zero bandwidth overhead.';
+        const BUZZWORD_BIO = 'Leveraging 15+ years of cross-functional thought leadership to ideate synergistic, scalable digital ecosystems that move the needle on North Star KPIs while socializing best-in-class omnichannel transformation paradigms across zero-cost cloud-native edge architecture.';
 
         let buzzActive = false;
 

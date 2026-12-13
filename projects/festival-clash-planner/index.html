@@ -6,9 +6,13 @@
     <title>Festival Clash &amp; Stamina Planner (.ics Export) | Digital Strategy Lab</title>
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/projects/festival-clash-planner/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/editorial-theme.css">
     <script type="module" src="/projects/festival-clash-planner/js/main.js"></script>
 </head>
-<body>
+<body data-track="planners-utilities">
     <div class="embed-bar" aria-label="Embedded mode navigation">
         <span><strong>Festival Clash &amp; Stamina Planner</strong> &bull; Digital Strategy Lab</span>
         <a href="/projects/festival-clash-planner/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
@@ -30,7 +34,10 @@
             </p>
         </header>
 
-        <section class="framing-grid" aria-label="Strategic context">
+        <details class="tool-notes-drawer">
+            <summary>How It Works, Fast Walkthrough &amp; Strategy Notes</summary>
+            <div class="tool-notes-body">
+            <section class="framing-grid" aria-label="Strategic context">
             <div class="framing-card">
                 <h2>The Problem</h2>
                 <p>Festivalgoers circle 15 bands on a multi-day poster without realizing headliners overlap, cross-grounds walks take 15 minutes in crowds, and 7 straight hours without water or shade ruins the night.</p>
@@ -48,7 +55,7 @@
         <section class="panel guide-panel" aria-labelledby="guideHeading">
             <div class="guide-grid">
                 <div class="guide-why">
-                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <h2 id="guideHeading" class="panel-title">The Backstory</h2>
                     <p>
                         Anyone who has sprinted half a mile across a crowded festival field only to catch the last two songs of a set knows that poster lineups lie about time.
                     </p>
@@ -58,7 +65,7 @@
                 </div>
 
                 <div class="guide-walkthrough">
-                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <h3 class="guide-subhead">How to Try It Out (30 Seconds)</h3>
                     <ol class="walkthrough-steps">
                         <li>
                             <strong>Paste your real festival lineup:</strong> Open the <strong>Paste a Festival Lineup</strong> box in Section 1, paste a multi-day list in <code>Artist (Time, Stage)</code> format (with day headers like <em>Friday, April 10, 2026</em>), choose a default set length, and click <strong>Parse &amp; Load Lineup</strong>.
@@ -76,6 +83,8 @@
                 </div>
             </div>
         </section>
+            </div>
+        </details>
 
         <details class="panel glossary-panel">
             <summary>Plain-English Glossary (Supported Paste Formats, Past-Midnight Logic, Set Clash &amp; Walk Buffer)</summary>

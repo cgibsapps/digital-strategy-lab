@@ -6,9 +6,13 @@
     <title>&ldquo;Should I Leave the Airport?&rdquo; Layover Buffer Calculator | Digital Strategy Lab</title>
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/projects/layover-buffer-calc/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/editorial-theme.css">
     <script type="module" src="/projects/layover-buffer-calc/js/main.js"></script>
 </head>
-<body>
+<body data-track="planners-utilities">
     <div class="embed-bar" aria-label="Embedded mode navigation">
         <span><strong>&ldquo;Should I Leave the Airport?&rdquo; Calculator</strong> &bull; Digital Strategy Lab</span>
         <a href="/projects/layover-buffer-calc/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
@@ -30,7 +34,10 @@
             </p>
         </header>
 
-        <section class="framing-grid" aria-label="Strategic context">
+        <details class="tool-notes-drawer">
+            <summary>Quick Guide, 30-Second Test Drive &amp; Why I Built This</summary>
+            <div class="tool-notes-body">
+            <section class="framing-grid" aria-label="Strategic context">
             <div class="framing-card">
                 <h2>The Problem</h2>
                 <p>A 5-hour layover sounds huge until deplaning, passport control, round-trip airport rail, and re-clearing security eat 4 hours&mdash;and doing mental clock math in a foreign time zone risks a missed connection.</p>
@@ -48,7 +55,7 @@
         <section class="panel guide-panel" aria-labelledby="guideHeading">
             <div class="guide-grid">
                 <div class="guide-why">
-                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <h2 id="guideHeading" class="panel-title">Why I Built This</h2>
                     <p>
                         Leaving Amsterdam Schiphol or Washington Reagan (DCA) for two hours is effortless thanks to 15-minute direct trains right into the heart of the city. Trying the same thing at Heathrow, JFK, or Dulles during international rush hour can cost you your connecting flight.
                     </p>
@@ -58,7 +65,7 @@
                 </div>
 
                 <div class="guide-walkthrough">
-                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <h3 class="guide-subhead">Quick 30-Second Test Drive</h3>
                     <ol class="walkthrough-steps">
                         <li>
                             <strong>Pick your airport (or choose Custom Airport):</strong> Start on <strong>Amsterdam Schiphol (AMS)</strong> or select <strong>Custom Airport (Enter Transit Mins)</strong> for any regional hub worldwide.
@@ -76,6 +83,8 @@
                 </div>
             </div>
         </section>
+            </div>
+        </details>
 
         <details class="panel glossary-panel">
             <summary>Plain-English Glossary (Real-Clock Cutoff, Usable Downtown Minutes, .ics Layover Alarm)</summary>

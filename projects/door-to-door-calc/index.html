@@ -6,10 +6,14 @@
     <title>Door-to-Door &ldquo;Fly vs. Drive vs. Train&rdquo; Reality Calculator | Digital Strategy Lab</title>
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/projects/door-to-door-calc/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/editorial-theme.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <script type="module" src="/projects/door-to-door-calc/js/main.js"></script>
 </head>
-<body>
+<body data-track="money-odds">
     <div class="embed-bar" aria-label="Embedded mode navigation">
         <span><strong>Door-to-Door Fly vs. Drive vs. Train Calculator</strong> &bull; Digital Strategy Lab</span>
         <a href="/projects/door-to-door-calc/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
@@ -31,7 +35,10 @@
             </p>
         </header>
 
-        <section class="framing-grid" aria-label="Strategic context">
+        <details class="tool-notes-drawer">
+            <summary>Quick Test Drive &amp; Behind-the-Scenes Notes</summary>
+            <div class="tool-notes-body">
+            <section class="framing-grid" aria-label="Strategic context">
             <div class="framing-card">
                 <h2>The Problem</h2>
                 <p>Airlines advertise a &ldquo;1-hour flight&rdquo; while hiding 3.5+ extra hours of airport transit and TSA lines, group bag fees, and how sharply per-person carbon emissions differ across flying, trains, and EV vs. gas/diesel road trips.</p>
@@ -49,7 +56,7 @@
         <section class="panel guide-panel" aria-labelledby="guideHeading">
             <div class="guide-grid">
                 <div class="guide-why">
-                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <h2 id="guideHeading" class="panel-title">Why This Matters</h2>
                     <p>
                         When deciding whether to fly, drive, or take Amtrak, total group size and vehicle type flip the math dramatically. Flying scales both ticket prices and CO&#8322; emissions per person, whereas driving an Electric (EV), Gas, or Diesel car splits both cost and emissions across everyone in the cabin.
                     </p>
@@ -59,7 +66,7 @@
                 </div>
 
                 <div class="guide-walkthrough">
-                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <h3 class="guide-subhead">30-Second Tour</h3>
                     <ol class="walkthrough-steps">
                         <li>
                             <strong>Type any two real cities:</strong> Enter a <em>Starting City</em> and <em>Destination City</em> in the top <strong>Route Any Two Real Cities</strong> bar (try <strong>Richmond, VA</strong> to <strong>Burlington, VT</strong>) and click <strong>Calculate Real Route</strong>.
@@ -77,6 +84,8 @@
                 </div>
             </div>
         </section>
+            </div>
+        </details>
 
         <details class="panel glossary-panel">
             <summary>Plain-English Glossary (Live City Geocoding, Group CO&#8322;e, Climate-Weighted Value)</summary>

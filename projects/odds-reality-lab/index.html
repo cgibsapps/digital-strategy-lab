@@ -6,10 +6,14 @@
     <title>Sports Odds-to-Reality &amp; Lottery Comparator | Digital Strategy Lab</title>
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/projects/odds-reality-lab/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/editorial-theme.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <script type="module" src="/projects/odds-reality-lab/js/main.js"></script>
 </head>
-<body>
+<body data-track="money-odds">
     <div class="embed-bar" aria-label="Embedded mode navigation">
         <span><strong>Sports Odds-to-Reality &amp; Lottery Comparator</strong> &bull; Digital Strategy Lab</span>
         <a href="/projects/odds-reality-lab/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
@@ -24,14 +28,17 @@
 
     <main class="tool-container">
         <header class="tool-header">
-            <p class="tool-eyebrow">Track 08 &bull; Sports Analytics, Culture &amp; Fan UX</p>
+            <p class="tool-eyebrow">Track 02 &bull; Honest Money, Odds &amp; Deal Calculators</p>
             <h1>Sports Odds-to-Reality &amp; Lottery Comparator</h1>
             <p class="tool-subtitle">
                 Demystify American betting odds (-2000 to +2000): see your exact break-even win rate, strip the house cut off live FanDuel matchups, get plain-English guidance on when to stop adding parlay legs (plus higher-probability alternatives from today&rsquo;s slate), and compare your real odds against U.S. lotteries.
             </p>
         </header>
 
-        <section class="framing-grid" aria-label="Strategic context">
+        <details class="tool-notes-drawer">
+            <summary>Backstory, 30-Second Tour &amp; Context</summary>
+            <div class="tool-notes-body">
+            <section class="framing-grid" aria-label="Strategic context">
             <div class="framing-card">
                 <h2>The Problem</h2>
                 <p>Sportsbooks display cryptic numbers like -240 or +650 that obscure true win probabilities and hidden house cuts&mdash;while flashy multi-leg parlays disguise how fast your real chance of cashing collapses.</p>
@@ -49,7 +56,7 @@
         <section class="panel guide-panel" aria-labelledby="guideHeading">
             <div class="guide-grid">
                 <div class="guide-why">
-                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <h2 id="guideHeading" class="panel-title">What Prompted This</h2>
                     <p>
                         You don&rsquo;t have to bet on sports to see American odds on every broadcast today. Most fans have no intuitive feel for what <code>-110</code> or <code>+650</code> means in real percentages&mdash;or that winning half of your <code>-110</code> picks still loses money over time.
                     </p>
@@ -59,7 +66,7 @@
                 </div>
 
                 <div class="guide-walkthrough">
-                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <h3 class="guide-subhead">Fast Walkthrough</h3>
                     <ol class="walkthrough-steps">
                         <li>
                             <strong>Decode odds &amp; break-even rate (-2000 to +2000):</strong> Type any exact line (like <code>-110</code> or <code>+450</code>) into <em>Type Exact Odds</em>&mdash;or drag the smooth slider&mdash;to see Implied Win %, your <strong>Break-Even Win Rate</strong>, and click <strong>+ Add to Parlay</strong>.
@@ -77,6 +84,8 @@
                 </div>
             </div>
         </section>
+            </div>
+        </details>
 
         <details class="panel glossary-panel">
             <summary>Plain-English Glossary (Break-Even Rate, No-Vig Fair Line, House Edge, Monte Carlo Sim)</summary>
