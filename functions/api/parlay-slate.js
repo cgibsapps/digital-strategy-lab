@@ -27,7 +27,8 @@ const EXTRA_SOCCER_SPORTS = [
 ];
 
 const BOOKMAKERS_PARAM = 'fanduel,pinnacle,draftkings,betmgm,caesars';
-const EDGE_CACHE_TTL_SEC = 6 * 60 * 60; // 6 hours (covers morning-to-afternoon window)
+const EDGE_CACHE_TTL_SEC = 18 * 60 * 60; // 18 hours (true once-per-day morning cache across Eastern day)
+const REFRESH_LOCKOUT_MS = 15 * 60 * 1000; // 15-minute server-side guard against duplicate manual refreshes
 
 function getEasternDateKey() {
     try {
@@ -393,28 +394,46 @@ export async function onRequest(context) {
     const edgeCache = typeof caches !== 'undefined' ? caches.default : null;
     const edgeCacheKey = new Request(`${url.origin}/api/__cache/${cacheTag}`, { method: 'GET' });
 
-    if (!forceRefresh) {
-        if (kv) {
-            try {
-                const kvRaw = await kv.get(cacheTag);
-                if (kvRaw) {
-                    const parsed = JSON.parse(kvRaw);
-                    return jsonResp({ ...parsed, servedFromCache: 'cloudflare-kv' }, 200);
-                }
-            } catch {
-                // Continue to Edge Cache / live fetch
+    // Read existing cached slate (KV first, then Edge Cache) for both normal loads AND 15-min refresh lockout
+    let cachedPayload = null;
+    let cachedSource = null;
+
+    if (kv) {
+        try {
+            const kvRaw = await kv.get(cacheTag);
+            if (kvRaw) {
+                cachedPayload = JSON.parse(kvRaw);
+                cachedSource = 'cloudflare-kv';
             }
+        } catch {
+            // Continue to Edge Cache / live fetch
         }
-        if (edgeCache) {
-            try {
-                const cached = await edgeCache.match(edgeCacheKey);
-                if (cached) {
-                    const parsed = await cached.json();
-                    return jsonResp({ ...parsed, servedFromCache: 'edge-morning-cache' }, 200);
-                }
-            } catch {
-                // Continue to live fetch
+    }
+    if (!cachedPayload && edgeCache) {
+        try {
+            const cached = await edgeCache.match(edgeCacheKey);
+            if (cached) {
+                cachedPayload = await cached.json();
+                cachedSource = 'edge-morning-cache';
             }
+        } catch {
+            // Continue to live fetch
+        }
+    }
+
+    if (cachedPayload) {
+        const fetchedMs = Date.parse(cachedPayload.fetchedAt || '');
+        const ageMs = Number.isFinite(fetchedMs) ? (Date.now() - fetchedMs) : Infinity;
+
+        if (!forceRefresh) {
+            return jsonResp({ ...cachedPayload, servedFromCache: cachedSource }, 200);
+        }
+        if (forceRefresh && ageMs < REFRESH_LOCKOUT_MS) {
+            const waitMin = Math.max(1, Math.ceil((REFRESH_LOCKOUT_MS - ageMs) / 60000));
+            return jsonResp({
+                ...cachedPayload,
+                servedFromCache: `${cachedSource} (fresh <15m; next live pull in ~${waitMin}m)`
+            }, 200);
         }
     }
 

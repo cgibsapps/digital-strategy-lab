@@ -2,7 +2,7 @@ import { formatAmerican, formatMoney, formatPct } from '../utils/mathEngine.js';
 import { analyzeCustomMatchup } from '../utils/parlayBuilder.js';
 import { buildPickScouting } from '../utils/scoutingEngine.js';
 import { escapeHtml, copyText, formatParlayTicketText } from '../utils/domHelpers.js';
-import { renderParlayCard } from './parlayLab.js';
+import { renderParlayCard, describeBalanceBeta } from './parlayLab.js';
 
 export function renderMatchupSandbox(rootEl, games, state, callbacks) {
     if (!rootEl || !games.length) return;
@@ -20,21 +20,24 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
         mode: state.mode,
         legCount: state.legCount,
         balanceBeta: state.balanceBeta,
-        excludeTraps: true
+        excludeTraps: true,
+        enforceDistinctSports: state.sandboxDistinctSports,
+        includeStabilizers: state.includeStabilizers,
+        maxBigDogs: state.maxBigDogs
     });
 
     if (!analysis) return;
 
-    const { anchorPick, crossSportParlays, sameSportComparison } = analysis;
+    const { anchorPick, crossSportParlays, sameSportComparison, sandboxNote } = analysis;
     const anchorScout = buildPickScouting(anchorPick);
 
     rootEl.innerHTML = `
         <div class="section-header-row">
             <div>
                 <p class="terminal-kicker">MODULE_03 // CUSTOM MATCHUP AUDITOR &amp; SAME-SPORT SWAP ADVISOR</p>
-                <h2 class="section-title">Pick Your Own Matchup &rarr; Cross-Sport Pairings + Same-Sport Upgrade</h2>
+                <h2 class="section-title">Pick Your Own Matchup &rarr; Balanced Cross-Sport Pairings + Same-Sport Check</h2>
                 <p class="section-sub">
-                    Select any game and side you like. The engine audits its real vig &amp; Power-Devig probability, builds optimal cross-sport ${state.legCount}-leg parlays around it, and checks if a statistically stronger play exists in the same sport.
+                    Select any game and side. The engine audits its 0&ndash;100 Balanced Upset Score, pairs it with <strong>1 pick per other sport</strong> (using stabilizers &amp; anti-lottery caps so a +450 pick never gets stacked with two more +400 bombs), and checks for a higher-scoring option in the same sport.
                 </p>
             </div>
         </div>
@@ -88,11 +91,50 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
                     <span class="side-ml">${formatAmerican(activeGame.odds.home)}</span>
                 </button>
             </div>
+
+            <div class="control-block">
+                <label class="control-label" for="sandboxBetaSlider">
+                    PAIRING BALANCE: <strong class="is-good">${describeBalanceBeta(state.balanceBeta)}</strong> (&beta;=${state.balanceBeta.toFixed(2)})
+                </label>
+                <input type="range" id="sandboxBetaSlider" class="matrix-slider" min="0.50" max="1.90" step="0.05" value="${state.balanceBeta}">
+                <div class="slider-ends">
+                    <span>&larr; Bigger Payout</span>
+                    <span>Harmonic Center (1.00)</span>
+                    <span>Higher Hit Prob &rarr;</span>
+                </div>
+            </div>
+
+            <div class="control-row-compact">
+                <div class="toggle-group">
+                    <label class="matrix-check">
+                        <input type="checkbox" id="sandboxDistinctSports" ${state.sandboxDistinctSports ? 'checked' : ''}>
+                        <span>Enforce 1 Pick per Sport (No Duplicate Sports)</span>
+                    </label>
+                    <label class="matrix-check">
+                        <input type="checkbox" id="sandboxIncludeStabilizers" ${state.includeStabilizers ? 'checked' : ''}>
+                        <span>Allow Low-Vig Stabilizer Legs (-265 to -105)</span>
+                    </label>
+                </div>
+
+                <div class="control-block">
+                    <label class="control-label" for="sandboxMaxBigDogs">ANTI-LOTTERY CAP (+350+ LEGS)</label>
+                    <select id="sandboxMaxBigDogs" class="matrix-select">
+                        <option value="1" ${state.maxBigDogs === 1 ? 'selected' : ''}>Max 1 Big Dog (+350+) [Recommended]</option>
+                        <option value="2" ${state.maxBigDogs === 2 ? 'selected' : ''}>Max 2 Big Dogs (+350+)</option>
+                        <option value="6" ${state.maxBigDogs >= 6 ? 'selected' : ''}>No Cap (Moonshot Mode)</option>
+                    </select>
+                </div>
+            </div>
         </div>
 
         <div class="sandbox-split-grid">
             <section class="audit-card ${anchorPick.isTrapLongshot ? 'is-trap' : ''}">
-                <p class="terminal-kicker">YOUR SELECTED ANCHOR PICK</p>
+                <div class="card-top-bar">
+                    <p class="terminal-kicker">YOUR SELECTED ANCHOR PICK</p>
+                    <span class="meta-chip ${anchorPick.upsetScore >= 65 ? 'is-good' : (anchorPick.upsetScore >= 50 ? 'is-warn' : 'is-danger')}">
+                        SCORE ${anchorPick.upsetScore.toFixed(1)}/100
+                    </span>
+                </div>
                 <div class="card-headline-row">
                     <div>
                         <h3 class="pick-team-name">${escapeHtml(anchorPick.teamName)}</h3>
@@ -139,11 +181,15 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
 
         <section class="sandbox-parlays-section">
             <h3 class="sub-section-title">&gt; BEST CROSS-SPORT ${state.legCount}-LEG PARLAYS BUILT AROUND ${escapeHtml(anchorPick.teamName.toUpperCase())}</h3>
-            <p class="section-sub">Every partner leg below is pulled strictly from <strong>other sports</strong> (excluding ${escapeHtml(anchorPick.sport)}) to maximize independence and balance probability with payout.</p>
+            <p class="section-sub">
+                Partner legs come strictly from <strong>other sports</strong> (excluding ${escapeHtml(anchorPick.sport)})${state.sandboxDistinctSports ? ' with <strong>1 pick per sport</strong> enforced' : ''} and ${state.maxBigDogs === 1 ? '<strong>max 1 big dog (+350+)</strong> per parlay' : `max ${state.maxBigDogs} big dogs per parlay`} so probability and payout stay genuinely balanced.
+            </p>
+
+            ${sandboxNote ? `<div class="terminal-notice">&gt; ${escapeHtml(sandboxNote)}</div>` : ''}
 
             ${crossSportParlays.length === 0 ? `
                 <div class="empty-state">
-                    <p>&gt; Not enough clean games in other sports to fill a ${state.legCount}-leg cross-sport ticket right now. Try a smaller leg count.</p>
+                    <p>&gt; Not enough clean games in other sports to fill a ${state.legCount}-leg cross-sport ticket right now. Try a smaller leg count or toggle Stabilizers ON.</p>
                 </div>
             ` : `
                 <div class="parlay-card-list">
@@ -153,7 +199,6 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
         </section>
     `;
 
-    // Wire Sandbox controls
     rootEl.querySelector('#sandboxSportFilter')?.addEventListener('change', (e) => {
         const nextSport = e.target.value;
         const firstMatch = nextSport === 'ALL' ? games[0] : (games.find(g => g.sport === nextSport) || games[0]);
@@ -182,8 +227,24 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
 
     rootEl.querySelectorAll('[data-sandbox-legs]').forEach(btn => {
         btn.addEventListener('click', () => {
-            callbacks.onChangeLegCount(Number(btn.dataset.sandboxLegs));
+            callbacks.onChangeGlobal({ legCount: Number(btn.dataset.sandboxLegs) });
         });
+    });
+
+    rootEl.querySelector('#sandboxBetaSlider')?.addEventListener('input', (e) => {
+        callbacks.onChangeGlobal({ balanceBeta: Number(e.target.value) });
+    });
+
+    rootEl.querySelector('#sandboxDistinctSports')?.addEventListener('change', (e) => {
+        callbacks.onChangeSandbox({ sandboxDistinctSports: e.target.checked });
+    });
+
+    rootEl.querySelector('#sandboxIncludeStabilizers')?.addEventListener('change', (e) => {
+        callbacks.onChangeGlobal({ includeStabilizers: e.target.checked });
+    });
+
+    rootEl.querySelector('#sandboxMaxBigDogs')?.addEventListener('change', (e) => {
+        callbacks.onChangeGlobal({ maxBigDogs: Number(e.target.value) });
     });
 
     rootEl.querySelector('#swapToUpgradeBtn')?.addEventListener('click', (e) => {
@@ -224,7 +285,7 @@ function renderSameSportUpgradeCard(anchorPick, comp, state) {
 
     return `
         <section class="upgrade-card ${comp.isUpgrade ? 'has-upgrade' : 'is-already-best'}">
-            <p class="terminal-kicker">SAME-SPORT ENGINE RECOMMENDATION (${escapeHtml(anchorPick.sport)})</p>
+            <p class="terminal-kicker">SAME-SPORT ENGINE CHECK (${escapeHtml(anchorPick.sport)})</p>
             <h3 class="upgrade-headline">${escapeHtml(comp.headline)}</h3>
             <p class="section-sub">${escapeHtml(comp.reason)}</p>
 
@@ -238,14 +299,19 @@ function renderSameSportUpgradeCard(anchorPick, comp, state) {
                 </thead>
                 <tbody>
                     <tr>
+                        <td>Balanced Upset Score</td>
+                        <td><strong>${anchorPick.upsetScore.toFixed(1)}/100</strong></td>
+                        <td class="${alt.upsetScore > anchorPick.upsetScore ? 'is-good' : ''}"><strong>${alt.upsetScore.toFixed(1)}/100</strong></td>
+                    </tr>
+                    <tr>
                         <td>Team &amp; FanDuel ML</td>
                         <td>${escapeHtml(anchorPick.teamName)} (${formatAmerican(anchorPick.ml)})</td>
-                        <td class="is-good">${escapeHtml(alt.teamName)} (${formatAmerican(alt.ml)})</td>
+                        <td class="${comp.isUpgrade ? 'is-good' : ''}">${escapeHtml(alt.teamName)} (${formatAmerican(alt.ml)})</td>
                     </tr>
                     <tr>
                         <td>FanDuel Hold %</td>
                         <td>${formatPct(anchorPick.hold)}</td>
-                        <td class="${alt.hold <= anchorPick.hold ? 'is-good' : 'is-warn'}">${formatPct(alt.hold)}</td>
+                        <td class="${alt.hold < anchorPick.hold ? 'is-good' : 'is-warn'}">${formatPct(alt.hold)}</td>
                     </tr>
                     <tr>
                         <td>Power-Devig True Win %</td>
@@ -255,13 +321,13 @@ function renderSameSportUpgradeCard(anchorPick, comp, state) {
                     <tr>
                         <td>${state.mode === 'bonus' ? 'Solo Bonus Conv.' : 'Solo Cash EV'}</td>
                         <td>${formatPct(anchorPick.metricRate)}</td>
-                        <td class="${alt.metricRate >= anchorPick.metricRate ? 'is-good' : ''}">${formatPct(alt.metricRate)}</td>
+                        <td class="${alt.metricRate > anchorPick.metricRate ? 'is-good' : ''}">${formatPct(alt.metricRate)}</td>
                     </tr>
                     ${(topBase && topAlt) ? `
                         <tr>
                             <td>#1 Cross-Sport Parlay</td>
-                            <td>${formatPct(topBase.conversionRate)} (${formatMoney(topBase.payout)} pay)</td>
-                            <td class="is-cyan"><strong>${formatPct(topAlt.conversionRate)}</strong> (${formatMoney(topAlt.payout)} pay)</td>
+                            <td>${formatPct(topBase.trueProb)} hit &bull; ${formatMoney(topBase.payout)} (${formatPct(topBase.conversionRate)} conv)</td>
+                            <td class="is-cyan"><strong>${formatPct(topAlt.trueProb)} hit</strong> &bull; ${formatMoney(topAlt.payout)} (${formatPct(topAlt.conversionRate)} conv)</td>
                         </tr>
                     ` : ''}
                 </tbody>
@@ -272,10 +338,12 @@ function renderSameSportUpgradeCard(anchorPick, comp, state) {
             </div>
 
             <div class="card-footer-actions">
-                <button type="button" class="matrix-btn is-primary" id="swapToUpgradeBtn"
+                <button type="button" class="matrix-btn ${comp.isUpgrade ? 'is-primary' : 'is-sm'}" id="swapToUpgradeBtn"
                     data-upgrade-game="${escapeHtml(alt.gameId)}"
                     data-upgrade-side="${escapeHtml(alt.sideKey)}">
-                    [SWAP SANDBOX TO ${escapeHtml(alt.teamName.toUpperCase())} &rarr;]
+                    ${comp.isUpgrade
+                        ? `[UPGRADE TO ${escapeHtml(alt.teamName.toUpperCase())} &rarr;]`
+                        : `[COMPARE WITH ${escapeHtml(alt.teamName.toUpperCase())} ANYWAY &rarr;]`}
                 </button>
             </div>
         </section>

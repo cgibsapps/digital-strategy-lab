@@ -14,18 +14,21 @@ const state = {
     legCount: 3,
     batchSize: 10,
     balanceBeta: 1.0,
-    minConversion: 0.78,
     maxSingleHold: 0.065,
     maxExposure: 4,
+    maxBigDogs: 1, // Anti-lottery cap: max 1 leg >= +350 per parlay by default
+    includeStabilizers: true, // Allow clean low-vig stabilizers (-265..-105) to balance big anchors
     parlaySports: [],
-    parlayCrossSportOnly: false,
+    parlayCrossSportOnly: true, // Enforce 1 pick per sport by default
     parlayExcludeEarly: false,
     boardSport: 'ALL',
+    boardSort: 'balanced',
     boardHideTraps: true,
     boardHideEarly: false,
     sandboxSport: 'ALL',
     sandboxGameId: '',
     sandboxSide: 'home',
+    sandboxDistinctSports: true,
     extraSoccer: false,
     rainEnabled: !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 };
@@ -33,7 +36,6 @@ const state = {
 let slateData = null;
 let refreshCooldownUntil = 0;
 
-// Matrix digital rain backdrop
 const rainCanvas = document.getElementById('matrixRainCanvas');
 const matrixRain = createMatrixRain(rainCanvas);
 if (state.rainEnabled) {
@@ -157,7 +159,6 @@ function renderAllViews() {
     if (!slateData || !Array.isArray(slateData.games)) return;
     const games = slateData.games;
 
-    // Seed initial sandbox matchup cleanly (Hull City if present, else #1 game)
     if (!state.sandboxGameId || !games.some(g => g.id === state.sandboxGameId)) {
         const hull = games.find(g => /hull/i.test(g.homeTeam) || /hull/i.test(g.awayTeam));
         const initGame = hull || games[0];
@@ -187,7 +188,7 @@ function renderAllViews() {
     renderParlayLab(dom.parlayRoot, games, state, {
         onChangeParlayConfig(patch) {
             Object.assign(state, patch);
-            renderParlayLab(dom.parlayRoot, games, state, this);
+            renderAllViews();
         }
     });
 
@@ -196,8 +197,8 @@ function renderAllViews() {
             Object.assign(state, patch);
             renderMatchupSandbox(dom.sandboxRoot, games, state, this);
         },
-        onChangeLegCount(k) {
-            state.legCount = k;
+        onChangeGlobal(patch) {
+            Object.assign(state, patch);
             renderAllViews();
         }
     });

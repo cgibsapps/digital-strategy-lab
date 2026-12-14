@@ -1,10 +1,10 @@
 /**
- * 5-Stage Upset Parlay Math Engine
+ * 5-Stage Upset Parlay Math Engine (v1.1)
  * Stage 1: Exact 2-way & 3-way Overround / Hold calculation
  * Stage 2: Power Devigging (solves sum(p_i^k) = 1 via bisection to kill favorite-longshot bias)
  * Stage 3: Sharp-Market Cross-Check (Pinnacle / consensus true prob vs FanDuel payout)
- * Stage 4: F-beta Harmonic Mean "Sweet Spot" Parlay Scoring (balances hit probability & payout)
- * Stage 5: Correlated Portfolio Monte Carlo Simulation (simulates underlying games, not independent tickets)
+ * Stage 4: Realistic Band-Calibrated Harmonic Mean "Sweet Spot" Parlay Scoring
+ * Stage 5: Correlated Portfolio Monte Carlo Simulation (game-level simulation)
  */
 
 export function americanToDecimal(ml) {
@@ -52,7 +52,6 @@ export function powerDevig(rawProbs) {
     const valid = rawProbs.map(p => Math.max(1e-6, Math.min(0.999999, p)));
     const total = valid.reduce((a, b) => a + b, 0);
 
-    // If overround <= 1 (rare arbitrage / zero-vig feed), normalize proportionally
     if (total <= 1.00001) {
         return {
             probs: valid.map(p => p / total),
@@ -176,8 +175,44 @@ export function formatEasternTime(isoString) {
 }
 
 /**
+ * Computes a transparent 0-100 Balanced Upset Score.
+ * Balances realistic hit probability (live upset zone ~20%-42%), Bonus Bet / Cash EV efficiency,
+ * tight sportsbook hold, and sharp-market edge—so high-vig longshots do not automatically beat
+ * cleaner, more realistic upsets.
+ */
+function computeBalancedUpsetScore({ trueProb, metricRate, hold, sharpEdge, sharpAvailable, mode, isTrapLongshot }) {
+    // 1. Realistic Hit Probability component (0..1): saturates around 36%+ win rate
+    const probNorm = Math.max(0, Math.min(1, trueProb / 0.36));
+
+    // 2. Return Rate component (0..1): Bonus Bet conversion (45%..85%) or Cash EV (85%..105%)
+    const rateNorm = mode === 'bonus'
+        ? Math.max(0, Math.min(1, (metricRate - 0.45) / 0.40))
+        : Math.max(0, Math.min(1, (metricRate - 0.85) / 0.18));
+
+    // Harmonic mean of Hit Probability & Return Rate -> peaks where BOTH are strong
+    const balanceHarmonic = (probNorm + rateNorm) > 0
+        ? (2 * probNorm * rateNorm) / (probNorm + rateNorm)
+        : 0;
+
+    // 3. Vig / Hold efficiency (0..1): <=3.5% hold = 1.0, 5.0% = 0.70, 6.5% = 0.40, >=8.5% = 0
+    const holdNorm = Math.max(0, Math.min(1, 1 - (hold - 0.035) / 0.05));
+
+    // 4. Sharp edge bonus/malus (0..1 centered at 0.5)
+    const sharpNorm = sharpAvailable
+        ? Math.max(0, Math.min(1, 0.5 + sharpEdge * 6.5))
+        : 0.5;
+
+    let score = 100 * (0.58 * balanceHarmonic + 0.30 * holdNorm + 0.12 * sharpNorm);
+
+    if (isTrapLongshot) {
+        score = Math.max(1, score - 60);
+    }
+
+    return Number(Math.max(1, Math.min(99.9, score)).toFixed(1));
+}
+
+/**
  * Evaluates a single pick (sideKey = 'away' | 'home' | 'draw') on a matchup.
- * mode = 'bonus' (stake not returned, default $0.09) or 'cash' (stake returned).
  */
 export function evaluatePick(game, sideKey, options = {}) {
     const stake = Number(options.stake) > 0 ? Number(options.stake) : 0.09;
@@ -189,7 +224,6 @@ export function evaluatePick(game, sideKey, options = {}) {
     const ml = Number(game.odds[sideKey]);
     const dec = americanToDecimal(ml);
 
-    // Opposite reference odds (for display; for 3-way soccer, shows combined other 2 sides)
     let oppMl = null;
     if (game.isThreeWay) {
         const otherKeys = fdMarket.keys.filter(k => k !== sideKey);
@@ -204,26 +238,20 @@ export function evaluatePick(game, sideKey, options = {}) {
     const propProb = fdMarket.propProbs[sideKey];
     const fdPowerProb = fdMarket.powerProbs[sideKey];
     const sharpPowerProb = sharpMarket ? sharpMarket.powerProbs[sideKey] : null;
-
-    // Best true probability: use sharp Power Devig when available, otherwise FanDuel Power Devig
     const trueProb = sharpPowerProb ?? fdPowerProb;
 
-    // Fair American odds implied by trueProb
     const fairDecimal = 1 / Math.max(0.001, trueProb);
     const fairAmerican = decimalToAmerican(fairDecimal);
 
-    // Sharp edge on standard 1-unit cash bet (positive = FanDuel pays better than sharp fair line)
     const cashEvRatio = trueProb * dec;
     const sharpEdge = sharpPowerProb !== null ? (sharpPowerProb * dec - 1) : (fdPowerProb * dec - 1);
 
-    // Bonus bet (stake not returned) vs Cash bet payout & conversion
     const netProfitMultiplier = dec - 1;
     const payout = mode === 'bonus' ? stake * netProfitMultiplier : stake * dec;
     const bonusConversion = trueProb * netProfitMultiplier;
     const metricRate = mode === 'bonus' ? bonusConversion : cashEvRatio;
     const expectedReturn = mode === 'bonus' ? trueProb * (stake * netProfitMultiplier) : trueProb * (stake * dec);
 
-    // Detect favorite-longshot trap (extreme blowouts where proportional devig exaggerates win% by >35%)
     const propVsPowerRatio = propProb / Math.max(0.0005, fdPowerProb);
     const isTrapLongshot = (ml >= 900 && propVsPowerRatio >= 1.35) || (fdMarket.powerExponent >= 1.25 && ml >= 750);
 
@@ -234,19 +262,21 @@ export function evaluatePick(game, sideKey, options = {}) {
         ? 'Either Team Wins'
         : (sideKey === 'home' ? game.awayTeam : game.homeTeam);
 
-    // Identify whether this side is an underdog relative to the opposing side
     const isUnderdog = sideKey === 'draw'
         ? ml >= 150
         : ml > Number(game.odds[sideKey === 'home' ? 'away' : 'home']);
 
     const isEarlyLock = isBeforeFourPmEastern(game.commenceTime);
 
-    // Single-pick composite quality score for ranking upsets (favors high bonus conversion, tight hold, sharp edge, penalizes traps)
-    const holdPenalty = fdMarket.hold * 1.4;
-    const sharpBonus = sharpPowerProb !== null ? Math.max(-0.08, Math.min(0.12, sharpEdge * 0.9)) : 0;
-    const trapPenalty = isTrapLongshot ? 0.55 : 0;
-    const sweetOddsBonus = (ml >= 120 && ml <= 550) ? 0.04 : (ml > 550 && ml <= 800 ? 0.02 : 0);
-    const upsetScore = bonusConversion - holdPenalty + sharpBonus + sweetOddsBonus - trapPenalty;
+    const upsetScore = computeBalancedUpsetScore({
+        trueProb,
+        metricRate,
+        hold: fdMarket.hold,
+        sharpEdge,
+        sharpAvailable: sharpPowerProb !== null,
+        mode,
+        isTrapLongshot
+    });
 
     return {
         pickId: `${game.id}::${sideKey}`,
@@ -291,7 +321,7 @@ export function evaluatePick(game, sideKey, options = {}) {
 }
 
 /**
- * Evaluates an N-leg parlay (2 to 6 legs) using exact compounded Power-Devig probabilities & hold.
+ * Evaluates an N-leg parlay (2 to 6 legs).
  */
 export function evaluateParlay(picks, options = {}) {
     const stake = Number(options.stake) > 0 ? Number(options.stake) : 0.09;
@@ -302,6 +332,7 @@ export function evaluateParlay(picks, options = {}) {
     let propProb = 1;
     let retention = 1;
     let sharpEdgeLegs = 0;
+    let bigDogCount = 0;
 
     const sportsSet = new Set();
     let hasEarlyLock = false;
@@ -316,6 +347,7 @@ export function evaluateParlay(picks, options = {}) {
         if (p.isEarlyLock) hasEarlyLock = true;
         if (p.isTrapLongshot) hasTrapLeg = true;
         if (p.sharpEdge > 0) sharpEdgeLegs++;
+        if (p.ml >= 350) bigDogCount++;
     }
 
     const combinedHold = Math.max(0, 1 - retention);
@@ -333,6 +365,7 @@ export function evaluateParlay(picks, options = {}) {
         legCount: picks.length,
         sports: Array.from(sportsSet),
         sportDiversity: sportsSet.size,
+        bigDogCount,
         dec,
         americanOdds,
         combinedHold,
@@ -352,12 +385,14 @@ export function evaluateParlay(picks, options = {}) {
 }
 
 /**
- * Stage 4: Generalized F-beta Harmonic Mean of Percentile Ranks.
- * beta = 1.0 -> exact balanced Sweet Spot (equal weight to Hit Prob & Payout).
- * beta > 1.0 -> favors higher Hit Probability.
- * beta < 1.0 -> favors higher Payout.
+ * Stage 4: Realistic Band-Calibrated Harmonic Mean "Sweet Spot" Scorer.
+ * Combines:
+ *  - Generalized F-beta Harmonic Mean of Probability & Payout percentile ranks
+ *  - Absolute Realistic Odds Target Window calibrated by leg count & beta
+ *    (so an all-longshot pool never gets an inflated Sweet Spot score on +50,000 tickets!)
+ *  - EV Conversion & Low-Hold reward
  */
-export function scoreParlaysWithSweetSpot(parlays, beta = 1.0) {
+export function scoreParlaysWithSweetSpot(parlays, beta = 1.0, legCount = 3) {
     if (!parlays.length) return [];
     const n = parlays.length;
 
@@ -376,6 +411,12 @@ export function scoreParlaysWithSweetSpot(parlays, beta = 1.0) {
         return (lo + 0.5) / n;
     }
 
+    // Target realistic parlay decimal odds at balanced center (beta = 1.0)
+    // 2L ~ +1,000 (dec 11), 3L ~ +2,100 (dec 22), 4L ~ +3,200 (dec 33), 5L ~ +4,500 (dec 46), 6L ~ +6,000 (dec 61)
+    const baseTargetDec = { 2: 11, 3: 22, 4: 33, 5: 46, 6: 61 }[legCount] || 30;
+    // Higher beta (safer hit prob) lowers target odds; lower beta (bigger payout) raises target odds
+    const targetDec = Math.max(4.5, baseTargetDec * Math.pow(1 / beta, 1.85));
+    const logTarget = Math.log(targetDec);
     const b2 = beta * beta;
 
     return parlays.map(p => {
@@ -384,21 +425,27 @@ export function scoreParlaysWithSweetSpot(parlays, beta = 1.0) {
         const denom = b2 * rp + ry;
         const harmonic = denom > 0 ? ((1 + b2) * rp * ry) / denom : 0;
 
-        // Slight tie-break nudge for higher EV conversion & lower compounded hold
-        const qualityBoost = p.conversionRate * 0.08 - p.combinedHold * 0.05;
+        // Smooth Gaussian fit around the realistic target decimal odds window
+        const logDist = Math.abs(Math.log(Math.max(1.5, p.dec)) - logTarget);
+        const bandFit = Math.exp(-0.5 * Math.pow(logDist / 0.85, 2));
+
+        // Final Sweet Spot Score (0..1) blends realistic odds band fit + relative harmonic balance
+        const calibratedSweetSpot = 0.55 * bandFit + 0.45 * harmonic;
+        const qualityBoost = p.conversionRate * 0.14 - p.combinedHold * 0.08 + (p.sportDiversity / p.legCount) * 0.04;
+
         return {
             ...p,
             probPctRank: rp,
             payoutPctRank: ry,
-            sweetSpotScore: harmonic,
-            compositeRankScore: harmonic + qualityBoost
+            bandFit,
+            sweetSpotScore: calibratedSweetSpot,
+            compositeRankScore: calibratedSweetSpot + qualityBoost
         };
     }).sort((a, b) => b.compositeRankScore - a.compositeRankScore);
 }
 
 /**
  * Stage 5: Correlated Portfolio Monte Carlo Simulation.
- * Simulates each unique underlying game once per trial so shared legs reflect true correlation!
  */
 export function simulatePortfolio(parlays, stake = 0.09, trials = 4000) {
     if (!parlays.length) {
@@ -416,21 +463,16 @@ export function simulatePortfolio(parlays, stake = 0.09, trials = 4000) {
         };
     }
 
-    // Collect distinct games and map each pick to its game outcome probability range
     const gameMap = new Map();
     for (const parlay of parlays) {
         for (const leg of parlay.legs) {
             if (!gameMap.has(leg.gameId)) {
-                gameMap.set(leg.gameId, {
-                    gameId: leg.gameId,
-                    sides: new Map()
-                });
+                gameMap.set(leg.gameId, { gameId: leg.gameId, sides: new Map() });
             }
             gameMap.get(leg.gameId).sides.set(leg.sideKey, leg.trueProb);
         }
     }
 
-    // Precompute cumulative probability buckets per game (ensures mutually exclusive sides on same game)
     const gameList = Array.from(gameMap.values()).map(g => {
         const intervals = [];
         let cursor = 0;
@@ -442,8 +484,6 @@ export function simulatePortfolio(parlays, stake = 0.09, trials = 4000) {
     });
 
     const gameIdxById = new Map(gameList.map((g, idx) => [g.gameId, idx]));
-
-    // Pre-encode parlays for tight loop speed
     const encoded = parlays.map(p => ({
         payout: p.payout,
         reqs: p.legs.map(l => ({ gIdx: gameIdxById.get(l.gameId), sideKey: l.sideKey }))

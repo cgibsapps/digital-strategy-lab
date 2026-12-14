@@ -3,10 +3,17 @@ import { extractRankedUpsets } from '../utils/parlayBuilder.js';
 import { buildPickScouting } from '../utils/scoutingEngine.js';
 import { escapeHtml } from '../utils/domHelpers.js';
 
+const SORT_LABELS = {
+    balanced: 'BALANCED UPSET SCORE (0–100): Harmonic blend of realistic hit probability + return rate (58%), tight FanDuel hold (30%), and sharp-market edge (12%). Matches the Same-Sport Upgrade Advisor 1-to-1.',
+    prob: 'HIGHEST HIT PROBABILITY: Most realistic upsets first (highest Power-Devig true win %).',
+    vig: 'LOWEST FANDUEL HOLD: Tightest sportsbook margins first (best for parlay efficiency).',
+    conv: 'HIGHEST BONUS CONVERSION: Peak theoretical Bonus Bet return rate first (leans toward longer odds).'
+};
+
 export function renderUpsetsBoard(rootEl, games, state, callbacks) {
     if (!rootEl) return;
 
-    const evalOpts = { stake: state.stake, mode: state.mode };
+    const evalOpts = { stake: state.stake, mode: state.mode, sortBy: state.boardSort || 'balanced' };
     const allUpsets = extractRankedUpsets(games, evalOpts);
     const sports = ['ALL', ...Array.from(new Set(games.map(g => g.sport)))];
 
@@ -20,14 +27,15 @@ export function renderUpsetsBoard(rootEl, games, state, callbacks) {
     const cleanCount = allUpsets.filter(p => !p.isTrapLongshot && p.hold <= 0.05).length;
     const trapCount = allUpsets.filter(p => p.isTrapLongshot).length;
     const earlyCount = allUpsets.filter(p => p.isEarlyLock).length;
+    const activeSort = state.boardSort || 'balanced';
 
     rootEl.innerHTML = `
         <div class="section-header-row">
             <div>
                 <p class="terminal-kicker">MODULE_01 // FANDUEL MORNING UPSET SCANNER</p>
-                <h2 class="section-title">Daily Best Bet Upsets Ranked by Power-Devig Value</h2>
+                <h2 class="section-title">Daily Best Bet Upsets Ranked by Balanced Value</h2>
                 <p class="section-sub">
-                    Every upcoming game is stripped of 2-way or 3-way vig, checked for favorite-longshot bias via Power Devig, and benchmarked against sharp market consensus.
+                    Every upcoming game is stripped of 2-way or 3-way vig, checked for favorite-longshot bias via Power Devig, and scored 0&ndash;100 on realistic hit rate, hold tightness, and sharp-market edge.
                 </p>
             </div>
             <div class="mini-kpi-strip">
@@ -56,16 +64,26 @@ export function renderUpsetsBoard(rootEl, games, state, callbacks) {
             </div>
 
             <div class="toggle-group">
+                <label class="control-label-inline" for="boardSortSelect">SORT:</label>
+                <select id="boardSortSelect" class="matrix-select">
+                    <option value="balanced" ${activeSort === 'balanced' ? 'selected' : ''}>Balanced Upset Score (0–100)</option>
+                    <option value="prob" ${activeSort === 'prob' ? 'selected' : ''}>Highest Hit Probability</option>
+                    <option value="vig" ${activeSort === 'vig' ? 'selected' : ''}>Lowest Vig / Hold %</option>
+                    <option value="conv" ${activeSort === 'conv' ? 'selected' : ''}>Highest Bonus Conversion</option>
+                </select>
+
                 <label class="matrix-check">
                     <input type="checkbox" id="boardHideTraps" ${state.boardHideTraps ? 'checked' : ''}>
-                    <span>Filter Trap Longshots (${trapCount})</span>
+                    <span>Filter Traps (${trapCount})</span>
                 </label>
                 <label class="matrix-check">
                     <input type="checkbox" id="boardHideEarly" ${state.boardHideEarly ? 'checked' : ''}>
-                    <span>Hide Pre-4PM Early Locks (${earlyCount})</span>
+                    <span>Hide Pre-4PM (${earlyCount})</span>
                 </label>
             </div>
         </div>
+
+        <div class="terminal-notice">&gt; ORDERING: ${escapeHtml(SORT_LABELS[activeSort] || SORT_LABELS.balanced)}</div>
 
         ${filtered.length === 0 ? `
             <div class="empty-state">
@@ -82,6 +100,10 @@ export function renderUpsetsBoard(rootEl, games, state, callbacks) {
         btn.addEventListener('click', () => {
             callbacks.onChangeBoardFilter({ boardSport: btn.dataset.boardSport });
         });
+    });
+
+    rootEl.querySelector('#boardSortSelect')?.addEventListener('change', (e) => {
+        callbacks.onChangeBoardFilter({ boardSort: e.target.value });
     });
 
     rootEl.querySelector('#boardHideTraps')?.addEventListener('change', (e) => {
@@ -112,12 +134,15 @@ function renderUpsetCard(pick, rank, state) {
         ? `<span class="meta-chip">${escapeHtml(pick.sharpSource)}: ${formatAmerican(pick.sharpMl)}</span>`
         : '';
 
+    const scoreTone = pick.upsetScore >= 65 ? 'is-good' : (pick.upsetScore >= 50 ? 'is-warn' : 'is-danger');
+
     return `
         <article class="${cardClasses}">
             <div class="card-top-bar">
                 <div class="card-rank-wrap">
                     <span class="rank-badge">#${rank}</span>
                     <span class="sport-badge">${escapeHtml(pick.subLeague)}</span>
+                    <span class="meta-chip ${scoreTone}">SCORE ${pick.upsetScore.toFixed(1)}/100</span>
                     ${pick.isThreeWay ? '<span class="meta-chip">3-WAY</span>' : ''}
                     ${pick.isEarlyLock ? '<span class="meta-chip is-purple">PRE-4PM LOCK</span>' : ''}
                 </div>
@@ -148,7 +173,7 @@ function renderUpsetCard(pick, rank, state) {
                 </div>
                 <div class="metric-cell">
                     <span class="metric-lbl">${rateLabel}</span>
-                    <strong class="metric-val ${pick.metricRate >= 0.78 ? 'is-good' : (pick.metricRate >= 0.65 ? 'is-warn' : 'is-danger')}">${formatPct(pick.metricRate)}</strong>
+                    <strong class="metric-val ${pick.metricRate >= 0.72 ? 'is-good' : (pick.metricRate >= 0.58 ? 'is-warn' : 'is-danger')}">${formatPct(pick.metricRate)}</strong>
                     <span class="metric-sub">EV: ${formatMoney(pick.expectedReturn, 3)}</span>
                 </div>
                 <div class="metric-cell">
@@ -169,7 +194,7 @@ function renderUpsetCard(pick, rank, state) {
                     <p><strong>Team Form &amp; Splits:</strong> ${escapeHtml(scout.teamProfile)} ${escapeHtml(scout.oppProfile)}</p>
                     <p><strong>Matchup Tendency:</strong> ${escapeHtml(scout.tendency)}</p>
                     <p><strong>Why This Upset Works:</strong> ${escapeHtml(scout.upsetThesis)}</p>
-                    <p class="math-footnote">Power Devig (k=${pick.powerExponent.toFixed(3)}) = ${formatPct(pick.fdPowerProb)} vs. Naive Prop Devig = ${formatPct(pick.propProb)}.</p>
+                    <p class="math-footnote">Balanced Score: ${pick.upsetScore.toFixed(1)}/100 &bull; Power Devig (k=${pick.powerExponent.toFixed(3)}) = ${formatPct(pick.fdPowerProb)} vs. Naive Prop Devig = ${formatPct(pick.propProb)}.</p>
                 </div>
             </details>
 

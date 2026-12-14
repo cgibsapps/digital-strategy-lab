@@ -8,7 +8,7 @@ import { generateBalancedParlays } from '../utils/parlayBuilder.js';
 import { buildPickScouting, buildParlayScoutingBrief } from '../utils/scoutingEngine.js';
 import { escapeHtml, copyText, formatParlayTicketText } from '../utils/domHelpers.js';
 
-function describeBalanceBeta(beta) {
+export function describeBalanceBeta(beta) {
     if (beta <= 0.68) return 'PAYOUT-TILTED (Longer Odds)';
     if (beta <= 0.88) return 'SLIGHT PAYOUT LEAN';
     if (beta <= 1.15) return 'EXACT HARMONIC SWEET SPOT (50/50)';
@@ -28,11 +28,12 @@ export function renderParlayLab(rootEl, games, state, callbacks) {
         legCount: state.legCount,
         batchSize: state.batchSize,
         balanceBeta: state.balanceBeta,
-        minConversion: state.mode === 'bonus' ? state.minConversion : 0.72,
         maxSingleHold: state.maxSingleHold,
         excludeTraps: true,
         excludeEarly: state.parlayExcludeEarly,
         crossSportOnly: state.parlayCrossSportOnly,
+        includeStabilizers: state.includeStabilizers,
+        maxBigDogs: state.maxBigDogs,
         maxExposure: state.maxExposure,
         allowedSports: activeSports
     });
@@ -45,7 +46,7 @@ export function renderParlayLab(rootEl, games, state, callbacks) {
                 <p class="terminal-kicker">MODULE_02 // HARMONIC SWEET-SPOT PARLAY ENGINE</p>
                 <h2 class="section-title">Balanced Multi-Sport Parlay Generator (2 to 6 Legs)</h2>
                 <p class="section-sub">
-                    Automatically pairs the morning&rsquo;s cleanest low-vig upsets into any parlay size&mdash;balancing hit probability against payout via generalized Harmonic Mean scoring and capping single-team exposure.
+                    Pairs the morning&rsquo;s strongest low-vig upsets across distinct sports&mdash;using anti-lottery big-dog caps, optional low-vig stabilizers, and band-calibrated Harmonic Mean scoring so 4&ndash;6 leg tickets stay realistic.
                 </p>
             </div>
         </div>
@@ -81,6 +82,15 @@ export function renderParlayLab(rootEl, games, state, callbacks) {
                 </div>
 
                 <div class="control-block">
+                    <label class="control-label" for="maxBigDogsSelect">ANTI-LOTTERY CAP (+350+ LEGS)</label>
+                    <select id="maxBigDogsSelect" class="matrix-select">
+                        <option value="1" ${state.maxBigDogs === 1 ? 'selected' : ''}>Max 1 Big Dog (+350+) [Balanced]</option>
+                        <option value="2" ${state.maxBigDogs === 2 ? 'selected' : ''}>Max 2 Big Dogs (+350+)</option>
+                        <option value="6" ${state.maxBigDogs >= 6 ? 'selected' : ''}>No Cap (Moonshot Mode)</option>
+                    </select>
+                </div>
+
+                <div class="control-block">
                     <label class="control-label" for="maxExposureSelect">MAX TEAM EXPOSURE</label>
                     <select id="maxExposureSelect" class="matrix-select">
                         ${[2, 3, 4, 6, 10].map(n => `<option value="${n}" ${state.maxExposure === n ? 'selected' : ''}>Max ${n}x per team</option>`).join('')}
@@ -111,7 +121,11 @@ export function renderParlayLab(rootEl, games, state, callbacks) {
                 <div class="toggle-group">
                     <label class="matrix-check">
                         <input type="checkbox" id="parlayCrossSportOnly" ${state.parlayCrossSportOnly ? 'checked' : ''}>
-                        <span>Force Distinct Sport per Leg</span>
+                        <span>1 Pick per Sport (Distinct Sports)</span>
+                    </label>
+                    <label class="matrix-check">
+                        <input type="checkbox" id="parlayIncludeStabilizers" ${state.includeStabilizers ? 'checked' : ''}>
+                        <span>Mix Low-Vig Stabilizers (for 3–6L)</span>
                     </label>
                     <label class="matrix-check">
                         <input type="checkbox" id="parlayExcludeEarly" ${state.parlayExcludeEarly ? 'checked' : ''}>
@@ -168,7 +182,6 @@ export function renderParlayLab(rootEl, games, state, callbacks) {
         `}
     `;
 
-    // Wire events
     rootEl.querySelectorAll('[data-leg-count]').forEach(btn => {
         btn.addEventListener('click', () => {
             callbacks.onChangeParlayConfig({ legCount: Number(btn.dataset.legCount) });
@@ -183,6 +196,10 @@ export function renderParlayLab(rootEl, games, state, callbacks) {
         callbacks.onChangeParlayConfig({ batchSize: Number(e.target.value) });
     });
 
+    rootEl.querySelector('#maxBigDogsSelect')?.addEventListener('change', (e) => {
+        callbacks.onChangeParlayConfig({ maxBigDogs: Number(e.target.value) });
+    });
+
     rootEl.querySelector('#maxExposureSelect')?.addEventListener('change', (e) => {
         callbacks.onChangeParlayConfig({ maxExposure: Number(e.target.value) });
     });
@@ -193,6 +210,10 @@ export function renderParlayLab(rootEl, games, state, callbacks) {
 
     rootEl.querySelector('#parlayCrossSportOnly')?.addEventListener('change', (e) => {
         callbacks.onChangeParlayConfig({ parlayCrossSportOnly: e.target.checked });
+    });
+
+    rootEl.querySelector('#parlayIncludeStabilizers')?.addEventListener('change', (e) => {
+        callbacks.onChangeParlayConfig({ includeStabilizers: e.target.checked });
     });
 
     rootEl.querySelector('#parlayExcludeEarly')?.addEventListener('change', (e) => {
@@ -231,6 +252,7 @@ export function renderParlayLab(rootEl, games, state, callbacks) {
 export function renderParlayCard(parlay, rank, state, extraTag = '') {
     const brief = buildParlayScoutingBrief(parlay);
     const vigTone = parlay.vigBadge.code === 'GREAT' ? 'is-good' : (parlay.vigBadge.code === 'OK' ? 'is-warn' : 'is-danger');
+    const oneInX = parlay.trueProb > 0 ? Math.round(1 / parlay.trueProb).toLocaleString('en-US') : '∞';
 
     return `
         <article class="parlay-card ${parlay.hasEarlyLock ? 'is-early-lock' : ''}">
@@ -259,10 +281,11 @@ export function renderParlayCard(parlay, rank, state, extraTag = '') {
                 <div class="metric-cell">
                     <span class="metric-lbl">TRUE HIT PROB</span>
                     <strong class="metric-val">${formatPct(parlay.trueProb)}</strong>
+                    <span class="metric-sub">~1 in ${oneInX}</span>
                 </div>
                 <div class="metric-cell">
                     <span class="metric-lbl">${state.mode === 'bonus' ? 'CONV. RATE' : 'CASH EV'}</span>
-                    <strong class="metric-val ${parlay.conversionRate >= 0.80 ? 'is-good' : 'is-warn'}">${formatPct(parlay.conversionRate)}</strong>
+                    <strong class="metric-val ${parlay.conversionRate >= 0.76 ? 'is-good' : 'is-warn'}">${formatPct(parlay.conversionRate)}</strong>
                 </div>
                 <div class="metric-cell">
                     <span class="metric-lbl">COMPOUNDED HOLD</span>
