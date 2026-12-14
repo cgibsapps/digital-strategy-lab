@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <title>UPSET_PARLAY_ENGINE // TERMINAL v1.0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/upset-parlay-engine/styles.css">
+    <script type="module" src="/upset-parlay-engine/js/main.js"></script>
+</head>
+<body>
+    <!-- Full-viewport subtle Matrix digital rain canvas + CRT scanline overlay -->
+    <canvas id="matrixRainCanvas" class="matrix-rain-canvas" aria-hidden="true"></canvas>
+    <div class="crt-scanlines" aria-hidden="true"></div>
+
+    <!-- ============================================================
+         STAGE 0: MATRIX PASSWORD AUTHENTICATION GATE
+         Protected server-side via /api/parlay-auth + PARLAY_ENGINE_PASSWORD
+         ============================================================ -->
+    <main id="authGate" class="auth-gate" aria-label="Encrypted terminal authentication">
+        <div class="auth-terminal">
+            <div class="auth-bar">
+                <span class="dot-live"></span>
+                <span>SECURE NODE // CGIBSONLAB.COM/UPSET-PARLAY-ENGINE</span>
+                <span class="auth-protocol">HMAC-SHA256</span>
+            </div>
+
+            <div class="auth-body">
+                <p class="auth-eyebrow">WAKE UP, OPERATOR...</p>
+                <h1 class="auth-title">UPSET PARLAY ENGINE<span class="cursor-blink" aria-hidden="true">_</span></h1>
+                <p class="auth-subtitle">
+                    Private FanDuel multi-sport upset scanner, Power-Devig vig auditor, and Harmonic Sweet-Spot parlay generator. Enter the Cloudflare access key to decrypt today&rsquo;s slate.
+                </p>
+
+                <form id="authForm" class="auth-form" autocomplete="off">
+                    <label for="passkeyInput" class="auth-label">&gt; ENTER ACCESS PASSKEY:</label>
+                    <div class="auth-input-row">
+                        <input
+                            type="password"
+                            id="passkeyInput"
+                            name="passkey"
+                            class="auth-input"
+                            placeholder="••••••••••••"
+                            autocomplete="current-password"
+                            required
+                        >
+                        <button type="button" id="togglePasskeyBtn" class="matrix-btn is-ghost">[SHOW]</button>
+                    </div>
+                    <button type="submit" id="authSubmitBtn" class="matrix-btn is-primary is-block">[JACK IN]</button>
+                </form>
+
+                <p id="authStatusMsg" class="auth-status is-info" role="status" aria-live="polite">
+                    &gt; INITIALIZING ENCRYPTED HANDSHAKE...
+                </p>
+
+                <div id="authEnvHint" class="auth-env-hint" hidden></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ============================================================
+         MAIN APPLICATION SHELL (Hidden & unpopulated until authenticated)
+         ============================================================ -->
+    <div id="appShell" class="app-shell" hidden>
+        <header class="terminal-topbar">
+            <div class="topbar-inner">
+                <div class="brand-cluster">
+                    <span class="dot-live"></span>
+                    <div>
+                        <div class="brand-code">SYS://UPSET_PARLAY_ENGINE</div>
+                        <div class="brand-sub">FanDuel Multi-Sport Odds &bull; Power Devig &bull; Harmonic Sweet Spot</div>
+                    </div>
+                </div>
+
+                <div class="topbar-controls">
+                    <span id="slateSourceBadge" class="status-pill is-cyan">SYNCING...</span>
+                    <span id="creditsBadge" class="status-pill is-muted" hidden></span>
+                    <button type="button" id="rainToggleBtn" class="matrix-btn is-sm is-ghost">[RAIN: ON]</button>
+                    <button type="button" id="lockTerminalBtn" class="matrix-btn is-sm is-danger">[LOCK TERMINAL]</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="terminal-container">
+            <!-- Global Slate Sync & Wager Bar -->
+            <section class="command-deck" aria-label="Morning odds sync and wager controls">
+                <div class="command-left">
+                    <div class="sync-row">
+                        <button type="button" id="refreshOddsBtn" class="matrix-btn is-primary">[REFRESH FANDUEL ODDS]</button>
+                        <label class="matrix-check is-compact">
+                            <input type="checkbox" id="extraSoccerToggle">
+                            <span>Include Serie A &amp; La Liga (+2 credits)</span>
+                        </label>
+                    </div>
+                    <p id="slateSyncMeta" class="sync-meta">Connecting to morning cache...</p>
+                </div>
+
+                <div class="command-right">
+                    <div class="wager-control">
+                        <label for="globalStakeInput" class="control-label">STAKE ($)</label>
+                        <input
+                            type="number"
+                            id="globalStakeInput"
+                            class="matrix-input-num"
+                            min="0.01"
+                            max="10000"
+                            step="0.01"
+                            value="0.09"
+                        >
+                    </div>
+
+                    <div class="wager-mode-wrap">
+                        <span class="control-label">WAGER TYPE</span>
+                        <div class="pill-group">
+                            <button type="button" class="matrix-pill is-active" data-wager-mode="bonus">BONUS BET (No Stake Back)</button>
+                            <button type="button" class="matrix-pill" data-wager-mode="cash">CASH BET</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div id="globalSlateNotice" class="terminal-notice" hidden></div>
+
+            <!-- Plain-English Walkthrough & Glossary Drawer (Standard Lab Best Practice) -->
+            <details class="walkthrough-drawer">
+                <summary>&gt; PLAIN-ENGLISH WALKTHROUGH, STRATEGY CONTEXT &amp; GLOSSARY (READ IN 60 SECONDS)</summary>
+                <div class="walkthrough-body">
+                    <div class="framing-grid">
+                        <div class="framing-card">
+                            <h3>The Problem</h3>
+                            <p>Sportsbooks hide uneven profit margins (&ldquo;vig&rdquo;) inside every moneyline and punish extreme longshots with favorite-longshot bias&mdash;while random multi-leg parlays either pay too little to convert Bonus Bets or carry 1-in-500 odds that never cash.</p>
+                        </div>
+                        <div class="framing-card">
+                            <h3>How This Engine Works</h3>
+                            <p>Every morning (or on demand via <strong>[REFRESH FANDUEL ODDS]</strong>), the Cloudflare proxy pulls live FanDuel lines alongside sharp-market consensus and ESPN/NHL standings, filters out high-vig traps, and pairs the strongest upsets into balanced cross-sport parlays of any size (2&ndash;6 legs).</p>
+                        </div>
+                        <div class="framing-card">
+                            <h3>Why the Math Beats Guessing</h3>
+                            <p>Combining 2-way/3-way hold stripping, <strong>Power Devigging</strong>, <strong>Harmonic Mean Sweet-Spot scoring</strong>, per-team exposure caps, and 4,000 correlated Monte Carlo simulations keeps your tickets in the highest-value probability-versus-payout zone.</p>
+                        </div>
+                    </div>
+
+                    <div class="walkthrough-columns">
+                        <div>
+                            <h3 class="walkthrough-subhead">Fast 4-Step Walkthrough</h3>
+                            <ol class="walkthrough-steps">
+                                <li><strong>Verify your stake &amp; mode at the top:</strong> Default is <code>$0.09</code> in <strong>Bonus Bet</strong> mode (stake not returned on a win). Switch to <strong>Cash Bet</strong> anytime to audit regular wagers. Click <strong>[REFRESH FANDUEL ODDS]</strong> whenever you want a live pull from FanDuel.</li>
+                                <li><strong>Scan Module 01 (Daily Upsets Radar):</strong> Filter by sport, watch for purple <code>PRE-4PM LOCK</code> badges on afternoon games (great for staggered cashout leverage), open any card&rsquo;s <em>Scouting Report</em> to read team tendencies &amp; trends, and notice how trap blowouts are automatically flagged.</li>
+                                <li><strong>Generate balanced parlays in Module 02 (Parlay Generator):</strong> Pick any size from <strong>2-Leg to 6-Leg</strong>, slide the <em>Probability &harr; Payout Balance</em> bar (center <code>1.00</code> = exact Harmonic Sweet Spot), set your max team exposure cap, and review the live 4,000-trial simulation before clicking <strong>[COPY TICKET]</strong>.</li>
+                                <li><strong>Test your own angle in Module 03 (Pick Your Matchup):</strong> Select any game and side you believe in. The engine audits your pick, builds cross-sport parlays around it using <em>other</em> sports, and shows whether a statistically stronger alternative exists in the <em>same</em> sport&mdash;with a 1-click swap button.</li>
+                            </ol>
+                        </div>
+
+                        <div>
+                            <h3 class="walkthrough-subhead">Plain-English Glossary</h3>
+                            <dl class="glossary-list">
+                                <dt>Hold / Vig (%)</dt>
+                                <dd>The sportsbook&rsquo;s built-in cut. Adding implied probabilities on all sides of a game always exceeds 100% (e.g., 104.2% &rarr; <strong>4.03% hold</strong>). Lower hold leaves more expected cash in your pocket, especially when legs multiply in a parlay.</dd>
+
+                                <dt>Power Devig</dt>
+                                <dd>A smarter way to calculate true win probability than simple division. Because books pack heavier hidden margin onto massive longshots (+1500 to +3000), Power Devig bends implied probabilities exponentially so trap blowouts get caught immediately.</dd>
+
+                                <dt>Bonus Bet Conversion Rate</dt>
+                                <dd>Because FanDuel Bonus Bets don&rsquo;t return your stake when you win, expected cash per $1 of bonus equals <code>True Win % &times; (Decimal Odds &minus; 1)</code>. Underdogs and low-vig 2&ndash;3 leg parlays convert around <strong>80%&ndash;89%</strong> versus ~45% on favorites.</dd>
+
+                                <dt>Harmonic Sweet Spot Score</dt>
+                                <dd>A 0-to-1 balance score combining percentile ranks of <em>Hit Probability</em> and <em>Cash Payout</em>. Because a harmonic mean drops toward zero whenever either side is weak, it surfaces parlays that are genuinely realistic <em>and</em> lucrative.</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Primary Module Navigation Tabs -->
+            <nav class="module-tabs" role="tablist" aria-label="Upset Parlay Engine Modules">
+                <button type="button" class="module-tab is-active" role="tab" aria-selected="true" data-tab-target="upsets">
+                    <span class="tab-idx">01</span> DAILY UPSETS RADAR
+                </button>
+                <button type="button" class="module-tab" role="tab" aria-selected="false" data-tab-target="parlays">
+                    <span class="tab-idx">02</span> PARLAY GENERATOR (2&ndash;6L)
+                </button>
+                <button type="button" class="module-tab" role="tab" aria-selected="false" data-tab-target="sandbox">
+                    <span class="tab-idx">03</span> PICK YOUR MATCHUP
+                </button>
+                <button type="button" class="module-tab" role="tab" aria-selected="false" data-tab-target="math">
+                    <span class="tab-idx">04</span> 5-STAGE MATH PROOF
+                </button>
+            </nav>
+
+            <!-- Module Panels -->
+            <section id="upsetsBoardRoot" class="module-panel" data-tab-panel="upsets" role="tabpanel"></section>
+            <section id="parlayLabRoot" class="module-panel" data-tab-panel="parlays" role="tabpanel" hidden></section>
+            <section id="matchupSandboxRoot" class="module-panel" data-tab-panel="sandbox" role="tabpanel" hidden></section>
+            <section id="mathExplainerRoot" class="module-panel" data-tab-panel="math" role="tabpanel" hidden></section>
+        </main>
+
+        <footer class="terminal-footer">
+            <span>UPSET_PARLAY_ENGINE // UNLISTED PRIVATE NODE // NOINDEX ACTIVE</span>
+            <span>Verify live FanDuel prices before submitting &bull; For personal probability analysis &amp; strategy education</span>
+        </footer>
+    </div>
+</body>
+</html>
