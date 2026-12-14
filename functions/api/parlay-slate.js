@@ -5,12 +5,14 @@ import {
 } from './_parlayAuthHelper.js';
 
 /**
- * Auth-protected multi-sport FanDuel + sharp benchmark odds & ESPN/NHL trends proxy.
+ * Auth-protected multi-sport FanDuel + sharp benchmark odds & ESPN/NHL trends proxy (v1.2).
  * - Reuses existing ODDS_API_KEY secret in Cloudflare Pages.
  * - Uses 5 core sports by default (5 credits/refresh: NFL, NBA, NHL, NCAAB, EPL).
  * - Optional ?extraSoccer=1 adds Serie A + La Liga (+2 credits).
- * - Automatically caches per Eastern morning date (6-hour Edge Cache + optional PARLAY_KV).
- * - Passing ?refresh=1 forces a fresh FanDuel odds grab on demand.
+ * - Matches every Odds API game to its keyless ESPN Scoreboard eventId, team IDs,
+ *   home/away record splits, venue, and soccer L5 form string—enabling zero-hallucination
+ *   on-demand matchup reports via /api/parlay-intel.
+ * - Caches 18 hours per Eastern day in PARLAY_KV / Edge Cache with a 15-min refresh lockout.
  */
 
 const CORE_SPORTS = [
@@ -30,19 +32,26 @@ const BOOKMAKERS_PARAM = 'fanduel,pinnacle,draftkings,betmgm,caesars';
 const EDGE_CACHE_TTL_SEC = 18 * 60 * 60; // 18 hours (true once-per-day morning cache across Eastern day)
 const REFRESH_LOCKOUT_MS = 15 * 60 * 1000; // 15-minute server-side guard against duplicate manual refreshes
 
-function getEasternDateKey() {
+function getEasternDateKey(offsetDays = 0) {
     try {
+        const dt = new Date(Date.now() + offsetDays * 86400_000);
         const parts = new Intl.DateTimeFormat('en-CA', {
             timeZone: 'America/New_York',
             year: 'numeric',
             month: '2-digit',
             day: '2-digit'
-        }).formatToParts(new Date());
+        }).formatToParts(dt);
         const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
         return `${map.year}-${map.month}-${map.day}`;
     } catch {
-        return new Date().toISOString().slice(0, 10);
+        return new Date(Date.now() + offsetDays * 86400_000).toISOString().slice(0, 10);
     }
+}
+
+function getEspnDateRangeParam() {
+    const start = getEasternDateKey(0).replace(/-/g, '');
+    const end = getEasternDateKey(6).replace(/-/g, '');
+    return `${start}-${end}`;
 }
 
 function normalizeTeamKey(name) {
@@ -50,9 +59,41 @@ function normalizeTeamKey(name) {
         .toLowerCase()
         .replace(/&/g, 'and')
         .replace(/[^a-z0-9\s]/g, ' ')
-        .replace(/\b(fc|afc|cf|sc|ac|university|state)\b/g, ' ')
+        .replace(/\b(fc|afc|cf|sc|ac|as|us|rc|cd|ud|sd|ca|university|univ|state|st|the|city|united|hotspur|albion|wanderers|athletic|rovers|club)\b/g, ' ')
         .replace(/\s+/g, ' ')
         .trim();
+}
+
+function normalizeTeamStrict(name) {
+    return String(name || '')
+        .toLowerCase()
+        .replace(/&/g, 'and')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+function teamNamesMatch(nameA, nameB) {
+    const sa = normalizeTeamStrict(nameA);
+    const sb = normalizeTeamStrict(nameB);
+    if (!sa || !sb) return false;
+    if (sa === sb || sa.includes(sb) || sb.includes(sa)) return true;
+
+    const na = normalizeTeamKey(nameA);
+    const nb = normalizeTeamKey(nameB);
+    if (!na || !nb) return false;
+    if (na === nb || na.includes(nb) || nb.includes(na)) return true;
+
+    const tokA = na.split(' ').filter(t => t.length >= 4);
+    const tokB = nb.split(' ').filter(t => t.length >= 4);
+    if (!tokA.length || !tokB.length) return false;
+
+    const overlap = tokA.filter(t => tokB.includes(t));
+    if (overlap.length >= 2) return true;
+    // Match on distinctive last token (mascot / club root >= 5 chars)
+    const lastA = tokA[tokA.length - 1];
+    const lastB = tokB[tokB.length - 1];
+    return Boolean(lastA && lastA === lastB && lastA.length >= 5);
 }
 
 function findTeamStats(teamName, statsMap) {
@@ -60,19 +101,15 @@ function findTeamStats(teamName, statsMap) {
     const rawLower = String(teamName).toLowerCase().trim();
     if (statsMap.has(rawLower)) return statsMap.get(rawLower);
 
+    const strict = normalizeTeamStrict(teamName);
+    if (statsMap.has(strict)) return statsMap.get(strict);
+
     const norm = normalizeTeamKey(teamName);
     if (statsMap.has(norm)) return statsMap.get(norm);
 
-    // Partial match on nickname or city token (e.g. "Wizards" inside "Washington Wizards")
-    const tokens = norm.split(' ').filter(t => t.length >= 4);
-    for (const [k, val] of statsMap.entries()) {
-        if (k.includes(norm) || norm.includes(k)) return val;
-        if (tokens.length && tokens.every(t => k.includes(t))) return val;
-    }
-    const lastToken = norm.split(' ').pop();
-    if (lastToken && lastToken.length >= 5) {
-        for (const [k, val] of statsMap.entries()) {
-            if (k.endsWith(lastToken)) return val;
+    for (const [, val] of statsMap.entries()) {
+        if (teamNamesMatch(teamName, val.name) || (val.shortName && teamNamesMatch(teamName, val.shortName))) {
+            return val;
         }
     }
     return null;
@@ -115,7 +152,7 @@ function parseEspnStandingsMap(raw, sportKey) {
                 const awayRec = getEspnStat(stats, ['road', 'away', 'awayrecord']).display;
                 const lastTen = getEspnStat(stats, ['last ten games', 'l10', 'last10']).display;
                 const streak = getEspnStat(stats, ['streak', 'strk']).display;
-                const diffObj = getEspnStat(stats, ['differential', 'pointdifferential', 'goaldiff', 'diff', 'avgpointsfor']);
+                const diffObj = getEspnStat(stats, ['differential', 'pointdifferential', 'goaldiff', 'diff']);
                 const pfObj = getEspnStat(stats, ['avgpointsfor', 'pointsfor', 'pf']);
                 const paObj = getEspnStat(stats, ['avgpointsagainst', 'pointsagainst', 'pa']);
 
@@ -127,6 +164,7 @@ function parseEspnStandingsMap(raw, sportKey) {
                     : '');
 
                 const statObj = {
+                    teamId: t.id ? String(t.id) : null,
                     name: fullName,
                     shortName: t.shortDisplayName || t.name || fullName,
                     abbr: t.abbreviation || '',
@@ -143,8 +181,8 @@ function parseEspnStandingsMap(raw, sportKey) {
                 };
 
                 map.set(fullName.toLowerCase(), statObj);
+                map.set(normalizeTeamStrict(fullName), statObj);
                 map.set(normalizeTeamKey(fullName), statObj);
-                if (t.name) map.set(normalizeTeamKey(t.name), statObj);
             }
         }
         if (Array.isArray(node.children)) {
@@ -172,6 +210,7 @@ async function fetchNhlOfficialStandings() {
             const otl = Number(s.otLosses || 0);
             const gp = Number(s.gamesPlayed || (wins + losses + otl));
             const statObj = {
+                teamId: null,
                 name: fullName,
                 shortName: s.teamCommonName?.default || fullName,
                 abbr: s.teamAbbrev?.default || '',
@@ -187,8 +226,8 @@ async function fetchNhlOfficialStandings() {
                 winPct: gp > 0 ? Number((wins / gp).toFixed(3)) : null
             };
             map.set(fullName.toLowerCase(), statObj);
+            map.set(normalizeTeamStrict(fullName), statObj);
             map.set(normalizeTeamKey(fullName), statObj);
-            if (statObj.shortName) map.set(normalizeTeamKey(statObj.shortName), statObj);
         }
     } catch {
         // Silent fallback to ESPN standings
@@ -213,6 +252,141 @@ async function fetchSportStandings(sportDef) {
     } catch {
         return new Map();
     }
+}
+
+function parseCompetitorRecords(records) {
+    const out = { overall: '', home: '', away: '' };
+    for (const r of (records || [])) {
+        const type = String(r.type || r.name || '').toLowerCase();
+        const summary = String(r.summary || '').trim();
+        if (!summary) continue;
+        if (type === 'total' || type === 'overall' || type === 'ytd') out.overall = summary;
+        else if (type === 'home') out.home = summary;
+        else if (type === 'road' || type === 'away') out.away = summary;
+    }
+    return out;
+}
+
+/**
+ * Fetches ESPN keyless Scoreboard across today..+6 days to attach exact ESPN eventId,
+ * team IDs, venue, soccer L5 form strings, and home/road record splits to every game.
+ */
+async function fetchEspnScoreboardWindow(sportDef) {
+    try {
+        const range = getEspnDateRangeParam();
+        const limitParam = sportDef.key === 'NCAAB' ? '&groups=50&limit=150' : '&limit=60';
+        const url = `https://site.api.espn.com/apis/site/v2/sports/${sportDef.espnSport}/${sportDef.espnLeague}/scoreboard?dates=${range}${limitParam}`;
+        const res = await fetch(url, {
+            headers: { 'Accept': 'application/json' },
+            cf: { cacheTtl: 1200, cacheEverything: true }
+        });
+        if (!res.ok) return [];
+        const raw = await res.json();
+        const events = Array.isArray(raw?.events) ? raw.events : [];
+
+        return events.map(ev => {
+            const comp = ev.competitions?.[0];
+            const home = comp?.competitors?.find(c => c.homeAway === 'home');
+            const away = comp?.competitors?.find(c => c.homeAway === 'away');
+            if (!home || !away) return null;
+
+            const venueObj = comp?.venue;
+            const venueCity = [venueObj?.address?.city, venueObj?.address?.state || venueObj?.address?.country]
+                .filter(Boolean)
+                .join(', ');
+            const venue = venueObj?.fullName
+                ? (venueCity ? `${venueObj.fullName} (${venueCity})` : venueObj.fullName)
+                : '';
+
+            const headlineObj = comp?.headlines?.[0];
+            const headline = String(headlineObj?.shortLinkText || headlineObj?.description || '').trim();
+
+            return {
+                eventId: String(ev.id || ''),
+                date: ev.date || '',
+                homeTeam: home.team?.displayName || home.team?.name || '',
+                awayTeam: away.team?.displayName || away.team?.name || '',
+                homeShort: home.team?.shortDisplayName || home.team?.name || '',
+                awayShort: away.team?.shortDisplayName || away.team?.name || '',
+                homeTeamId: home.team?.id ? String(home.team.id) : null,
+                awayTeamId: away.team?.id ? String(away.team.id) : null,
+                homeAbbr: home.team?.abbreviation || '',
+                awayAbbr: away.team?.abbreviation || '',
+                homeForm: String(home.form || '').trim(),
+                awayForm: String(away.form || '').trim(),
+                homeRecords: parseCompetitorRecords(home.records),
+                awayRecords: parseCompetitorRecords(away.records),
+                venue,
+                headline,
+                oddsObj: comp?.odds?.[0] || null
+            };
+        }).filter(Boolean);
+    } catch {
+        return [];
+    }
+}
+
+function matchEspnEvent(oddsEvent, espnEvents) {
+    if (!espnEvents || !espnEvents.length) return null;
+    const evMs = Date.parse(oddsEvent.commence_time || '');
+
+    let bestMatch = null;
+    let bestDelta = Infinity;
+
+    for (const ee of espnEvents) {
+        const directMatch =
+            (teamNamesMatch(oddsEvent.home_team, ee.homeTeam) || teamNamesMatch(oddsEvent.home_team, ee.homeShort)) &&
+            (teamNamesMatch(oddsEvent.away_team, ee.awayTeam) || teamNamesMatch(oddsEvent.away_team, ee.awayShort));
+
+        const swappedMatch = !directMatch &&
+            (teamNamesMatch(oddsEvent.home_team, ee.awayTeam) || teamNamesMatch(oddsEvent.home_team, ee.awayShort)) &&
+            (teamNamesMatch(oddsEvent.away_team, ee.homeTeam) || teamNamesMatch(oddsEvent.away_team, ee.homeShort));
+
+        if (!directMatch && !swappedMatch) continue;
+
+        const eeMs = Date.parse(ee.date || '');
+        const delta = Number.isFinite(evMs) && Number.isFinite(eeMs) ? Math.abs(evMs - eeMs) : 0;
+        if (delta <= 48 * 3600_000 && delta < bestDelta) {
+            bestDelta = delta;
+            bestMatch = { ee, swapped: swappedMatch };
+        }
+    }
+
+    return bestMatch;
+}
+
+function mergeTeamStats(standingsStats, espnMeta, side) {
+    const base = standingsStats ? { ...standingsStats } : null;
+    if (!espnMeta) return base;
+
+    const recs = side === 'home' ? espnMeta.homeRecords : espnMeta.awayRecords;
+    const form = side === 'home' ? espnMeta.homeForm : espnMeta.awayForm;
+    const teamId = side === 'home' ? espnMeta.homeTeamId : espnMeta.awayTeamId;
+    const name = side === 'home' ? espnMeta.homeTeam : espnMeta.awayTeam;
+    const abbr = side === 'home' ? espnMeta.homeAbbr : espnMeta.awayAbbr;
+
+    if (!base) {
+        if (!recs.overall && !form && !teamId) return null;
+        return {
+            teamId,
+            name,
+            abbr,
+            record: recs.overall || '',
+            homeRecord: recs.home || '',
+            awayRecord: recs.away || '',
+            lastFiveForm: form || '',
+            lastTen: '',
+            streak: '',
+            diff: null
+        };
+    }
+
+    if (!base.teamId && teamId) base.teamId = teamId;
+    if (!base.record && recs.overall) base.record = recs.overall;
+    if (!base.homeRecord && recs.home) base.homeRecord = recs.home;
+    if (!base.awayRecord && recs.away) base.awayRecord = recs.away;
+    if (form) base.lastFiveForm = form;
+    return base;
 }
 
 function extractBookOdds(bookmaker, homeTeam, awayTeam, isThreeWay) {
@@ -248,7 +422,6 @@ function probToAmerican(p) {
 }
 
 function buildSharpBenchmark(bookmakers, homeTeam, awayTeam, isThreeWay) {
-    // Prefer Pinnacle directly if available; otherwise average across sharp/major non-FanDuel books
     const pin = (bookmakers || []).find(b => b.key === 'pinnacle');
     if (pin) {
         const parsed = extractBookOdds(pin, homeTeam, awayTeam, isThreeWay);
@@ -276,10 +449,9 @@ function buildSharpBenchmark(bookmakers, homeTeam, awayTeam, isThreeWay) {
     };
 }
 
-function formatLiveGames(events, sportDef, statsMap) {
+function formatLiveGames(events, sportDef, statsMap, espnEvents) {
     if (!Array.isArray(events)) return [];
     const nowMs = Date.now();
-    // Keep upcoming games within the next 6 days (skipping already-started events)
     const maxWindowMs = nowMs + 6 * 24 * 60 * 60 * 1000;
     const out = [];
 
@@ -297,8 +469,15 @@ function formatLiveGames(events, sportDef, statsMap) {
         if (!fdOdds) continue;
 
         const sharpOdds = buildSharpBenchmark(ev.bookmakers, ev.home_team, ev.away_team, sportDef.isThreeWay);
-        const homeStats = findTeamStats(ev.home_team, statsMap);
-        const awayStats = findTeamStats(ev.away_team, statsMap);
+        const matched = matchEspnEvent(ev, espnEvents);
+        const ee = matched?.ee || null;
+
+        // If neutral-site home/away flipped between books, map stats accurately to Odds API home/away
+        const espnHomeSide = matched?.swapped ? 'away' : 'home';
+        const espnAwaySide = matched?.swapped ? 'home' : 'away';
+
+        const homeStats = mergeTeamStats(findTeamStats(ev.home_team, statsMap), ee, espnHomeSide);
+        const awayStats = mergeTeamStats(findTeamStats(ev.away_team, statsMap), ee, espnAwaySide);
 
         out.push({
             id: ev.id,
@@ -312,62 +491,70 @@ function formatLiveGames(events, sportDef, statsMap) {
             odds: fdOdds,
             sharpOdds,
             homeStats,
-            awayStats
+            awayStats,
+            espn: {
+                eventId: ee?.eventId || null,
+                sport: sportDef.espnSport,
+                league: sportDef.espnLeague,
+                homeTeamId: (espnHomeSide === 'home' ? ee?.homeTeamId : ee?.awayTeamId) || homeStats?.teamId || null,
+                awayTeamId: (espnAwaySide === 'away' ? ee?.awayTeamId : ee?.homeTeamId) || awayStats?.teamId || null,
+                venue: ee?.venue || '',
+                headline: ee?.headline || '',
+                homeForm: (espnHomeSide === 'home' ? ee?.homeForm : ee?.awayForm) || '',
+                awayForm: (espnAwaySide === 'away' ? ee?.awayForm : ee?.homeForm) || ''
+            }
         });
     }
 
     return out;
 }
 
-async function fetchEspnFallbackGames(sportDef, statsMap) {
-    try {
-        const url = `https://site.api.espn.com/apis/site/v2/sports/${sportDef.espnSport}/${sportDef.espnLeague}/scoreboard`;
-        const res = await fetch(url, {
-            headers: { 'Accept': 'application/json' },
-            cf: { cacheTtl: 1200, cacheEverything: true }
+function buildEspnFallbackGamesFromScoreboard(espnEvents, sportDef, statsMap) {
+    const nowMs = Date.now();
+    const games = [];
+
+    for (const ee of (espnEvents || []).slice(0, 14)) {
+        const startMs = Date.parse(ee.date || '');
+        if (Number.isFinite(startMs) && startMs <= nowMs - 60_000) continue;
+        const oddsObj = ee.oddsObj;
+        if (!oddsObj) continue;
+
+        const homeMl = Number(oddsObj.homeTeamOdds?.moneyLine);
+        const awayMl = Number(oddsObj.awayTeamOdds?.moneyLine);
+        const drawMl = sportDef.isThreeWay ? Number(oddsObj.drawOdds?.moneyLine) : null;
+        if (!Number.isFinite(homeMl) || !Number.isFinite(awayMl) || homeMl === 0 || awayMl === 0) continue;
+        if (sportDef.isThreeWay && (!Number.isFinite(drawMl) || drawMl === 0)) continue;
+
+        const homeStats = mergeTeamStats(findTeamStats(ee.homeTeam, statsMap), ee, 'home');
+        const awayStats = mergeTeamStats(findTeamStats(ee.awayTeam, statsMap), ee, 'away');
+
+        games.push({
+            id: `espn-${sportDef.espnLeague}-${ee.eventId}`,
+            sport: sportDef.key,
+            subLeague: sportDef.subLeague || sportDef.key,
+            isThreeWay: sportDef.isThreeWay,
+            commenceTime: ee.date || '',
+            homeTeam: ee.homeTeam,
+            awayTeam: ee.awayTeam,
+            bookmaker: oddsObj.provider?.name || 'ESPN Consensus',
+            odds: { home: Math.round(homeMl), away: Math.round(awayMl), draw: drawMl ? Math.round(drawMl) : null },
+            sharpOdds: null,
+            homeStats,
+            awayStats,
+            espn: {
+                eventId: ee.eventId || null,
+                sport: sportDef.espnSport,
+                league: sportDef.espnLeague,
+                homeTeamId: ee.homeTeamId || homeStats?.teamId || null,
+                awayTeamId: ee.awayTeamId || awayStats?.teamId || null,
+                venue: ee.venue || '',
+                headline: ee.headline || '',
+                homeForm: ee.homeForm || '',
+                awayForm: ee.awayForm || ''
+            }
         });
-        if (!res.ok) return [];
-        const raw = await res.json();
-        const nowMs = Date.now();
-        const games = [];
-
-        for (const ev of (raw?.events || []).slice(0, 14)) {
-            const startMs = Date.parse(ev.date || '');
-            if (Number.isFinite(startMs) && startMs <= nowMs - 60_000) continue;
-            const comp = ev.competitions?.[0];
-            const oddsObj = comp?.odds?.[0];
-            const home = comp?.competitors?.find(c => c.homeAway === 'home');
-            const away = comp?.competitors?.find(c => c.homeAway === 'away');
-            if (!home || !away || !oddsObj) continue;
-
-            const homeMl = Number(oddsObj.homeTeamOdds?.moneyLine);
-            const awayMl = Number(oddsObj.awayTeamOdds?.moneyLine);
-            const drawMl = sportDef.isThreeWay ? Number(oddsObj.drawOdds?.moneyLine) : null;
-            if (!Number.isFinite(homeMl) || !Number.isFinite(awayMl) || homeMl === 0 || awayMl === 0) continue;
-            if (sportDef.isThreeWay && (!Number.isFinite(drawMl) || drawMl === 0)) continue;
-
-            const homeName = home.team?.displayName || 'Home';
-            const awayName = away.team?.displayName || 'Away';
-
-            games.push({
-                id: `espn-${sportDef.espnLeague}-${ev.id}`,
-                sport: sportDef.key,
-                subLeague: sportDef.subLeague || sportDef.key,
-                isThreeWay: sportDef.isThreeWay,
-                commenceTime: ev.date || '',
-                homeTeam: homeName,
-                awayTeam: awayName,
-                bookmaker: oddsObj.provider?.name || 'ESPN Consensus',
-                odds: { home: Math.round(homeMl), away: Math.round(awayMl), draw: drawMl ? Math.round(drawMl) : null },
-                sharpOdds: null,
-                homeStats: findTeamStats(homeName, statsMap),
-                awayStats: findTeamStats(awayName, statsMap)
-            });
-        }
-        return games;
-    } catch {
-        return [];
     }
+    return games;
 }
 
 export async function onRequest(context) {
@@ -376,7 +563,6 @@ export async function onRequest(context) {
         return jsonResp({ error: 'Method Not Allowed' }, 405);
     }
 
-    // 1. Enforce authentication before serving any odds data
     const cfg = resolvePasswordConfig(env, request);
     const authed = cfg.password ? await verifySessionCookie(request, cfg.password) : false;
     if (!authed) {
@@ -387,14 +573,13 @@ export async function onRequest(context) {
     const forceRefresh = url.searchParams.get('refresh') === '1';
     const extraSoccer = url.searchParams.get('extraSoccer') === '1';
     const dateKey = getEasternDateKey();
-    const cacheTag = `upe-slate-${dateKey}-${extraSoccer ? 'full' : 'core'}`;
+    // Versioned cache tag (v2) so upgraded ESPN scoreboard metadata loads cleanly on first visit
+    const cacheTag = `upe-slate-v2-${dateKey}-${extraSoccer ? 'full' : 'core'}`;
 
-    // 2. Check optional Cloudflare KV or Edge Cache (Morning Grab Caching)
     const kv = env?.PARLAY_KV || null;
     const edgeCache = typeof caches !== 'undefined' ? caches.default : null;
     const edgeCacheKey = new Request(`${url.origin}/api/__cache/${cacheTag}`, { method: 'GET' });
 
-    // Read existing cached slate (KV first, then Edge Cache) for both normal loads AND 15-min refresh lockout
     let cachedPayload = null;
     let cachedSource = null;
 
@@ -437,7 +622,6 @@ export async function onRequest(context) {
         }
     }
 
-    // 3. Live Fetch across sports
     const activeSports = extraSoccer ? [...CORE_SPORTS, ...EXTRA_SOCCER_SPORTS] : CORE_SPORTS;
     const oddsKey = String(env?.ODDS_API_KEY || '').trim();
 
@@ -445,14 +629,18 @@ export async function onRequest(context) {
     let usedCredits = null;
     let liveSuccessCount = 0;
     let espnFallbackCount = 0;
+    let espnMatchedCount = 0;
     const sportStatus = {};
 
-    // Fetch standings in parallel (keyless)
-    const standingsResults = await Promise.all(activeSports.map(s => fetchSportStandings(s)));
+    // Fetch keyless standings + keyless ESPN 6-day scoreboards in parallel
+    const [standingsResults, scoreboardResults] = await Promise.all([
+        Promise.all(activeSports.map(s => fetchSportStandings(s))),
+        Promise.all(activeSports.map(s => fetchEspnScoreboardWindow(s)))
+    ]);
 
-    // Fetch odds in parallel
     const gameBatches = await Promise.all(activeSports.map(async (sportDef, idx) => {
         const statsMap = standingsResults[idx];
+        const espnEvents = scoreboardResults[idx];
 
         if (oddsKey) {
             try {
@@ -466,9 +654,10 @@ export async function onRequest(context) {
 
                 if (res.ok) {
                     const events = await res.json();
-                    const formatted = formatLiveGames(events, sportDef, statsMap);
+                    const formatted = formatLiveGames(events, sportDef, statsMap, espnEvents);
                     if (formatted.length > 0) {
                         liveSuccessCount++;
+                        espnMatchedCount += formatted.filter(g => Boolean(g.espn?.eventId)).length;
                         sportStatus[sportDef.subLeague || sportDef.key] = `fanduel-live (${formatted.length})`;
                         return formatted;
                     }
@@ -481,10 +670,10 @@ export async function onRequest(context) {
             }
         }
 
-        // Graceful keyless ESPN Scoreboard fallback
-        const espnGames = await fetchEspnFallbackGames(sportDef, statsMap);
+        const espnGames = buildEspnFallbackGamesFromScoreboard(espnEvents, sportDef, statsMap);
         if (espnGames.length > 0) {
             espnFallbackCount++;
+            espnMatchedCount += espnGames.length;
             sportStatus[sportDef.subLeague || sportDef.key] = `espn-fallback (${espnGames.length})`;
             return espnGames;
         }
@@ -509,12 +698,12 @@ export async function onRequest(context) {
         remainingCredits,
         usedCredits,
         creditsPerRefresh: activeSports.length,
+        espnMatchedCount,
         sportStatus,
         gameCount: allGames.length,
         games: allGames
     };
 
-    // 4. Persist non-empty live results to KV / Edge Cache so morning visits reuse the same grab
     if (allGames.length > 0) {
         if (kv) {
             try {
@@ -534,7 +723,7 @@ export async function onRequest(context) {
                 });
                 context.waitUntil(edgeCache.put(edgeCacheKey, toCache));
             } catch {
-                // Ignore local cache errors
+                // Ignore Edge cache errors
             }
         }
     }

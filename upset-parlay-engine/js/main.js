@@ -1,6 +1,7 @@
 import { createMatrixRain } from './utils/matrixRain.js';
 import { initAuthGate } from './components/authGate.js';
 import { fetchMorningSlate } from './services/slateService.js';
+import { clearIntelCache } from './services/intelService.js';
 import { renderUpsetsBoard } from './components/upsetsBoard.js';
 import { renderParlayLab } from './components/parlayLab.js';
 import { renderMatchupSandbox } from './components/matchupSandbox.js';
@@ -234,6 +235,7 @@ async function loadSlate(forceRefresh = false) {
     }
 
     if (forceRefresh) {
+        clearIntelCache();
         refreshCooldownUntil = Date.now() + 12_000;
     }
 
@@ -251,6 +253,7 @@ const authController = initAuthGate({
     },
     onLocked() {
         slateData = null;
+        clearIntelCache();
         dom.upsetsRoot.innerHTML = '';
         dom.parlayRoot.innerHTML = '';
         dom.sandboxRoot.innerHTML = '';

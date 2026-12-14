@@ -1,6 +1,7 @@
 import { formatAmerican, formatMoney, formatPct } from '../utils/mathEngine.js';
 import { extractRankedUpsets } from '../utils/parlayBuilder.js';
-import { buildPickScouting } from '../utils/scoutingEngine.js';
+import { buildPickScouting, renderLiveIntelMarkup } from '../utils/scoutingEngine.js';
+import { fetchMatchupIntel, getCachedIntel } from '../services/intelService.js';
 import { escapeHtml } from '../utils/domHelpers.js';
 
 const SORT_LABELS = {
@@ -29,13 +30,15 @@ export function renderUpsetsBoard(rootEl, games, state, callbacks) {
     const earlyCount = allUpsets.filter(p => p.isEarlyLock).length;
     const activeSort = state.boardSort || 'balanced';
 
+    const pickById = new Map(filtered.map(p => [p.pickId, p]));
+
     rootEl.innerHTML = `
         <div class="section-header-row">
             <div>
                 <p class="terminal-kicker">MODULE_01 // FANDUEL MORNING UPSET SCANNER</p>
                 <h2 class="section-title">Daily Best Bet Upsets Ranked by Balanced Value</h2>
                 <p class="section-sub">
-                    Every upcoming game is stripped of 2-way or 3-way vig, checked for favorite-longshot bias via Power Devig, and scored 0&ndash;100 on realistic hit rate, hold tightness, and sharp-market edge.
+                    Every upcoming game is stripped of 2-way or 3-way vig, checked for favorite-longshot bias via Power Devig, and scored 0&ndash;100. Expand any card&rsquo;s <strong>Scouting Report</strong> to load live ESPN last-5 results, official injuries, H2H, and beat headlines on demand (0 Odds API credits).
                 </p>
             </div>
             <div class="mini-kpi-strip">
@@ -119,10 +122,29 @@ export function renderUpsetsBoard(rootEl, games, state, callbacks) {
             callbacks.onSendToSandbox(btn.dataset.inspectGame, btn.dataset.inspectSide);
         });
     });
+
+    // Lazy-load live ESPN matchup intel whenever a Scouting Report drawer is opened
+    rootEl.querySelectorAll('details[data-intel-pick]').forEach(detailsEl => {
+        detailsEl.addEventListener('toggle', async () => {
+            if (!detailsEl.open || detailsEl.dataset.intelLoaded === '1') return;
+            const pick = pickById.get(detailsEl.dataset.intelPick);
+            const target = detailsEl.querySelector('[data-live-intel-slot]');
+            if (!pick || !target) return;
+
+            detailsEl.dataset.intelLoaded = 'loading';
+            target.innerHTML = renderLiveIntelMarkup(null, pick);
+
+            const intel = await fetchMatchupIntel(pick.game);
+            if (!detailsEl.isConnected) return;
+            detailsEl.dataset.intelLoaded = '1';
+            target.innerHTML = renderLiveIntelMarkup(intel, pick);
+        });
+    });
 }
 
 function renderUpsetCard(pick, rank, state) {
     const scout = buildPickScouting(pick);
+    const cachedIntel = getCachedIntel(pick.gameId);
     const rateLabel = state.mode === 'bonus' ? 'BONUS CONV.' : 'CASH EV';
     const cardClasses = [
         'upset-card',
@@ -152,7 +174,7 @@ function renderUpsetCard(pick, rank, state) {
             <div class="card-headline-row">
                 <div>
                     <h3 class="pick-team-name">${escapeHtml(pick.teamName)}</h3>
-                    <p class="pick-matchup-sub">${escapeHtml(pick.matchup)}</p>
+                    <p class="pick-matchup-sub">${escapeHtml(pick.matchup)}${scout.venue ? ` &bull; ${escapeHtml(scout.venue)}` : ''}</p>
                 </div>
                 <div class="odds-callout">
                     <span class="odds-fd">${formatAmerican(pick.ml)}</span>
@@ -188,13 +210,17 @@ function renderUpsetCard(pick, rank, state) {
                 ${sharpLineHtml}
             </div>
 
-            <details class="scouting-drawer">
-                <summary>&gt; SCOUTING REPORT: TENDENCIES, TRENDS &amp; UPSET THESIS</summary>
+            <details class="scouting-drawer" data-intel-pick="${escapeHtml(pick.pickId)}" data-intel-loaded="${cachedIntel ? '1' : '0'}">
+                <summary>&gt; LIVE MATCHUP REPORT: L5 FORM, INJURIES, WIRE &amp; MATH AUDIT</summary>
                 <div class="scouting-body">
-                    <p><strong>Team Form &amp; Splits:</strong> ${escapeHtml(scout.teamProfile)} ${escapeHtml(scout.oppProfile)}</p>
-                    <p><strong>Matchup Tendency:</strong> ${escapeHtml(scout.tendency)}</p>
-                    <p><strong>Why This Upset Works:</strong> ${escapeHtml(scout.upsetThesis)}</p>
-                    <p class="math-footnote">Balanced Score: ${pick.upsetScore.toFixed(1)}/100 &bull; Power Devig (k=${pick.powerExponent.toFixed(3)}) = ${formatPct(pick.fdPowerProb)} vs. Naive Prop Devig = ${formatPct(pick.propProb)}.</p>
+                    <p><strong>Season Splits:</strong> ${escapeHtml(scout.teamProfile)} ${escapeHtml(scout.oppProfile)}</p>
+                    ${scout.scoreboardHeadline ? `<p><strong>Matchup Note:</strong> ${escapeHtml(scout.scoreboardHeadline)}</p>` : ''}
+                    <div data-live-intel-slot>
+                        ${cachedIntel
+                            ? renderLiveIntelMarkup(cachedIntel, pick)
+                            : '<p class="intel-muted">&gt; Expanding loads live ESPN last-5 scores, injury report, H2H &amp; beat headlines...</p>'}
+                    </div>
+                    <p class="math-footnote"><strong>Pricing Audit:</strong> ${escapeHtml(scout.mathAngle)} (Score: ${pick.upsetScore.toFixed(1)}/100 &bull; Power Devig k=${pick.powerExponent.toFixed(3)} = ${formatPct(pick.fdPowerProb)} vs. Prop ${formatPct(pick.propProb)}).</p>
                 </div>
             </details>
 

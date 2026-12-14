@@ -18,7 +18,8 @@ digital-strategy-lab/
     ├── api/
     │   ├── _parlayAuthHelper.js    <-- NEW (HMAC-SHA256 cookie auth)
     │   ├── parlay-auth.js          <-- NEW (verifies PARLAY_ENGINE_PASSWORD)
-    │   └── parlay-slate.js         <-- NEW (auth-gated FanDuel + ESPN/NHL proxy)
+    │   ├── parlay-slate.js         <-- NEW (auth-gated FanDuel + ESPN Scoreboard proxy)
+│   └── parlay-intel.js         <-- NEW (auth-gated lazy ESPN L5/injuries/wire proxy)
     └── upset-parlay-engine/
         └── _middleware.js          <-- NEW (noindex + privacy headers)
 ```
@@ -41,7 +42,7 @@ git push origin main
    * **Variable name:** `PARLAY_ENGINE_PASSWORD`
    * **Value:** *(your chosen passkey)*
 3. Confirm your existing **`ODDS_API_KEY`** secret is still present (this engine reuses it automatically for live FanDuel + Pinnacle/consensus odds!).
-4. *(Optional)* To persist the morning odds cache across edge regions even longer, you can bind a Cloudflare KV Namespace named `PARLAY_KV` under **Settings → Bindings** — completely optional because the Cloudflare Edge Cache automatically caches each Eastern morning grab for 6 hours.
+4. *(Optional)* To persist the morning odds cache across edge regions even longer, you can bind a Cloudflare KV Namespace named `PARLAY_KV` under **Settings → Bindings** — completely optional because the Cloudflare Edge Cache automatically caches each Eastern morning grab for 18 hours (with a 15-minute server-side refresh lockout).
 5. Click **Save**, then trigger a quick **Retry deployment** (under **Deployments**) so the new secret takes effect.
 
 ### Changing the Password on the Go

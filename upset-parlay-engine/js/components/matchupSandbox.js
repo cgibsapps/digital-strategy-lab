@@ -1,11 +1,15 @@
 import { formatAmerican, formatMoney, formatPct } from '../utils/mathEngine.js';
 import { analyzeCustomMatchup } from '../utils/parlayBuilder.js';
-import { buildPickScouting } from '../utils/scoutingEngine.js';
+import { buildPickScouting, renderLiveIntelMarkup } from '../utils/scoutingEngine.js';
+import { fetchMatchupIntel, getCachedIntel } from '../services/intelService.js';
 import { escapeHtml, copyText, formatParlayTicketText } from '../utils/domHelpers.js';
-import { renderParlayCard, describeBalanceBeta } from './parlayLab.js';
+import { renderParlayCard, describeBalanceBeta, wireParlayIntelDrawers } from './parlayLab.js';
+
+let sandboxRenderSeq = 0;
 
 export function renderMatchupSandbox(rootEl, games, state, callbacks) {
     if (!rootEl || !games.length) return;
+    const mySeq = ++sandboxRenderSeq;
 
     const sports = ['ALL', ...Array.from(new Set(games.map(g => g.sport)))];
     const filteredGames = state.sandboxSport === 'ALL'
@@ -30,6 +34,7 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
 
     const { anchorPick, crossSportParlays, sameSportComparison, sandboxNote } = analysis;
     const anchorScout = buildPickScouting(anchorPick);
+    const cachedAnchorIntel = getCachedIntel(anchorPick.gameId);
 
     rootEl.innerHTML = `
         <div class="section-header-row">
@@ -37,7 +42,7 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
                 <p class="terminal-kicker">MODULE_03 // CUSTOM MATCHUP AUDITOR &amp; SAME-SPORT SWAP ADVISOR</p>
                 <h2 class="section-title">Pick Your Own Matchup &rarr; Balanced Cross-Sport Pairings + Same-Sport Check</h2>
                 <p class="section-sub">
-                    Select any game and side. The engine audits its 0&ndash;100 Balanced Upset Score, pairs it with <strong>1 pick per other sport</strong> (using stabilizers &amp; anti-lottery caps so a +450 pick never gets stacked with two more +400 bombs), and checks for a higher-scoring option in the same sport.
+                    Select any game and side. The engine audits its 0&ndash;100 Balanced Upset Score, loads live ESPN form, injuries &amp; beat headlines automatically, pairs it with <strong>1 pick per other sport</strong>, and checks for a higher-scoring option in the same sport.
                 </p>
             </div>
         </div>
@@ -170,9 +175,11 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
                 </div>
 
                 <div class="scouting-inline">
-                    <p><strong>Team &amp; Form:</strong> ${escapeHtml(anchorScout.teamProfile)} ${escapeHtml(anchorScout.oppProfile)}</p>
-                    <p><strong>Tendency:</strong> ${escapeHtml(anchorScout.tendency)}</p>
-                    <p><strong>Math &amp; Upset Thesis:</strong> ${escapeHtml(anchorScout.upsetThesis)}</p>
+                    <p><strong>Season Splits:</strong> ${escapeHtml(anchorScout.teamProfile)} ${escapeHtml(anchorScout.oppProfile)}</p>
+                    <p><strong>Pricing Audit:</strong> ${escapeHtml(anchorScout.mathAngle)}</p>
+                    <div id="sandboxAnchorIntelSlot">
+                        ${renderLiveIntelMarkup(cachedAnchorIntel, anchorPick, { compact: true })}
+                    </div>
                 </div>
             </section>
 
@@ -265,6 +272,27 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
             }
         });
     });
+
+    // Wire lazy intel drawers on all cross-sport parlay cards
+    wireParlayIntelDrawers(rootEl, crossSportParlays);
+
+    // Auto-fetch live ESPN intel immediately for Anchor Pick & Same-Sport Alt (only 1-2 keyless calls, KV-cached!)
+    const anchorSlot = rootEl.querySelector('#sandboxAnchorIntelSlot');
+    if (anchorSlot && !cachedAnchorIntel) {
+        fetchMatchupIntel(anchorPick.game).then(intel => {
+            if (mySeq !== sandboxRenderSeq || !anchorSlot.isConnected) return;
+            anchorSlot.innerHTML = renderLiveIntelMarkup(intel, anchorPick, { compact: true });
+        });
+    }
+
+    const altPick = sameSportComparison?.candidate;
+    const altSlot = rootEl.querySelector('#sandboxAltIntelSlot');
+    if (altPick && altSlot && !getCachedIntel(altPick.gameId)) {
+        fetchMatchupIntel(altPick.game).then(intel => {
+            if (mySeq !== sandboxRenderSeq || !altSlot.isConnected) return;
+            altSlot.innerHTML = renderLiveIntelMarkup(intel, altPick, { compact: true });
+        });
+    }
 }
 
 function renderSameSportUpgradeCard(anchorPick, comp, state) {
@@ -280,6 +308,7 @@ function renderSameSportUpgradeCard(anchorPick, comp, state) {
 
     const alt = comp.candidate;
     const altScout = buildPickScouting(alt);
+    const cachedAltIntel = getCachedIntel(alt.gameId);
     const topBase = comp.currentTopParlay;
     const topAlt = comp.swappedTopParlay;
 
@@ -334,7 +363,10 @@ function renderSameSportUpgradeCard(anchorPick, comp, state) {
             </table>
 
             <div class="scouting-inline">
-                <p><strong>Alt Team Scouting:</strong> ${escapeHtml(altScout.teamProfile)} ${escapeHtml(altScout.upsetThesis)}</p>
+                <p><strong>Alt Splits:</strong> ${escapeHtml(altScout.teamProfile)}</p>
+                <div id="sandboxAltIntelSlot">
+                    ${renderLiveIntelMarkup(cachedAltIntel, alt, { compact: true })}
+                </div>
             </div>
 
             <div class="card-footer-actions">

@@ -1389,3 +1389,200 @@ code {
         grid-template-columns: 1fr;
     }
 }
+
+/* ==========================================================================
+   LIVE ZERO-HALLUCINATION ESPN MATCHUP INTEL BLOCKS
+   ========================================================================== */
+.intel-live-wrap {
+    margin: 0.65rem 0 0.55rem;
+    padding: 0.7rem 0.8rem;
+    background: rgba(0, 18, 6, 0.72);
+    border: 1px solid rgba(0, 255, 65, 0.28);
+    border-radius: 4px;
+}
+
+.intel-header-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.55rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid rgba(0, 255, 65, 0.16);
+}
+
+.intel-venue {
+    color: var(--mx-text-muted);
+}
+
+.intel-preview-headline {
+    margin: 0 0 0.55rem;
+    font-size: 0.78rem;
+    color: var(--mx-cyan);
+}
+
+.intel-teams-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 0.6rem;
+    margin-bottom: 0.55rem;
+}
+
+.intel-teams-grid.is-compact {
+    grid-template-columns: 1fr;
+}
+
+.intel-team-box {
+    background: rgba(0, 0, 0, 0.48);
+    border: 1px solid rgba(0, 255, 65, 0.18);
+    border-radius: 4px;
+    padding: 0.55rem 0.68rem;
+}
+
+.intel-team-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem;
+    margin-bottom: 0.3rem;
+    font-size: 0.82rem;
+    color: #ffffff;
+}
+
+.intel-role {
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    color: var(--mx-green);
+    border: 1px solid rgba(0, 255, 65, 0.35);
+    padding: 0.06rem 0.32rem;
+    border-radius: 2px;
+}
+
+.intel-brief {
+    margin: 0 0 0.45rem;
+    font-size: 0.78rem;
+    color: var(--mx-text);
+    line-height: 1.48;
+}
+
+.intel-l5-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.28rem;
+    margin-bottom: 0.4rem;
+}
+
+.l5-chip {
+    font-size: 0.67rem;
+    padding: 0.1rem 0.38rem;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.l5-chip.is-win {
+    background: rgba(0, 255, 65, 0.14);
+    border-color: rgba(0, 255, 65, 0.4);
+    color: var(--mx-green-soft);
+}
+
+.l5-chip.is-loss {
+    background: rgba(255, 71, 105, 0.14);
+    border-color: rgba(255, 71, 105, 0.4);
+    color: #ff99ab;
+}
+
+.l5-chip.is-draw {
+    background: rgba(255, 190, 59, 0.14);
+    border-color: rgba(255, 190, 59, 0.4);
+    color: #ffe099;
+}
+
+.intel-injuries {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.28rem;
+    margin-top: 0.25rem;
+}
+
+.intel-sub-lbl {
+    font-size: 0.65rem;
+    letter-spacing: 0.07em;
+    color: var(--mx-text-muted);
+    font-weight: 700;
+    margin-right: 0.25rem;
+}
+
+.inj-chip {
+    font-size: 0.68rem;
+    padding: 0.08rem 0.36rem;
+    border-radius: 3px;
+    background: rgba(255, 190, 59, 0.12);
+    border: 1px solid rgba(255, 190, 59, 0.35);
+}
+
+.inj-chip.is-danger {
+    background: rgba(255, 71, 105, 0.14);
+    border-color: rgba(255, 71, 105, 0.42);
+}
+
+.intel-meta-pill {
+    margin-top: 0.4rem;
+    padding: 0.38rem 0.58rem;
+    background: rgba(0, 0, 0, 0.4);
+    border-left: 2px solid var(--mx-cyan);
+    font-size: 0.74rem;
+    color: var(--mx-text);
+}
+
+.h2h-chip {
+    display: inline-block;
+    margin-right: 0.45rem;
+    color: var(--mx-text-muted);
+}
+
+.intel-wire {
+    margin-top: 0.48rem;
+    padding-top: 0.42rem;
+    border-top: 1px dashed rgba(0, 255, 65, 0.2);
+}
+
+.intel-wire-list {
+    margin: 0.28rem 0 0;
+    padding-left: 1.1rem;
+    font-size: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.intel-wire-link {
+    color: var(--mx-green-soft);
+    text-decoration: none;
+}
+
+.intel-wire-link:hover {
+    text-decoration: underline;
+    color: var(--mx-green);
+}
+
+.intel-age {
+    color: var(--mx-text-muted);
+    font-size: 0.7rem;
+}
+
+.intel-loading {
+    margin: 0.35rem 0;
+    font-size: 0.76rem;
+    color: var(--mx-cyan);
+    animation: pulseDot 1.3s infinite;
+}
+
+.intel-muted {
+    margin: 0.25rem 0 0;
+    font-size: 0.73rem;
+    color: var(--mx-text-muted);
+}

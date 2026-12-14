@@ -5,7 +5,8 @@ import {
     simulatePortfolio
 } from '../utils/mathEngine.js';
 import { generateBalancedParlays } from '../utils/parlayBuilder.js';
-import { buildPickScouting, buildParlayScoutingBrief } from '../utils/scoutingEngine.js';
+import { buildPickScouting, buildParlayScoutingBrief, renderLiveIntelMarkup } from '../utils/scoutingEngine.js';
+import { fetchMatchupIntel, getCachedIntel } from '../services/intelService.js';
 import { escapeHtml, copyText, formatParlayTicketText } from '../utils/domHelpers.js';
 
 export function describeBalanceBeta(beta) {
@@ -14,6 +15,41 @@ export function describeBalanceBeta(beta) {
     if (beta <= 1.15) return 'EXACT HARMONIC SWEET SPOT (50/50)';
     if (beta <= 1.48) return 'SLIGHT PROBABILITY LEAN';
     return 'PROBABILITY-TILTED (Safer Hit Rate)';
+}
+
+/**
+ * Attaches lazy on-demand ESPN intel loading to all parlay briefing drawers in a container.
+ */
+export function wireParlayIntelDrawers(containerEl, parlays) {
+    if (!containerEl || !Array.isArray(parlays)) return;
+
+    containerEl.querySelectorAll('details[data-parlay-brief-idx]').forEach(detailsEl => {
+        detailsEl.addEventListener('toggle', async () => {
+            if (!detailsEl.open || detailsEl.dataset.intelLoaded === '1') return;
+            const parlay = parlays[Number(detailsEl.dataset.parlayBriefIdx)];
+            if (!parlay) return;
+
+            detailsEl.dataset.intelLoaded = 'loading';
+            const legSlots = detailsEl.querySelectorAll('[data-parlay-leg-intel]');
+            legSlots.forEach((slot, i) => {
+                const leg = parlay.legs[i];
+                if (leg && !getCachedIntel(leg.gameId)) {
+                    slot.innerHTML = renderLiveIntelMarkup(null, leg, { compact: true });
+                }
+            });
+
+            const results = await Promise.all(parlay.legs.map(leg => fetchMatchupIntel(leg.game)));
+            if (!detailsEl.isConnected) return;
+            detailsEl.dataset.intelLoaded = '1';
+
+            legSlots.forEach((slot, i) => {
+                const leg = parlay.legs[i];
+                if (leg) {
+                    slot.innerHTML = renderLiveIntelMarkup(results[i], leg, { compact: true });
+                }
+            });
+        });
+    });
 }
 
 export function renderParlayLab(rootEl, games, state, callbacks) {
@@ -46,7 +82,7 @@ export function renderParlayLab(rootEl, games, state, callbacks) {
                 <p class="terminal-kicker">MODULE_02 // HARMONIC SWEET-SPOT PARLAY ENGINE</p>
                 <h2 class="section-title">Balanced Multi-Sport Parlay Generator (2 to 6 Legs)</h2>
                 <p class="section-sub">
-                    Pairs the morning&rsquo;s strongest low-vig upsets across distinct sports&mdash;using anti-lottery big-dog caps, optional low-vig stabilizers, and band-calibrated Harmonic Mean scoring so 4&ndash;6 leg tickets stay realistic.
+                    Pairs the morning&rsquo;s strongest low-vig upsets across distinct sports&mdash;using anti-lottery big-dog caps, optional low-vig stabilizers, and band-calibrated Harmonic Mean scoring. Open any ticket&rsquo;s briefing drawer to load live ESPN team reports &amp; injury lists for every leg.
                 </p>
             </div>
         </div>
@@ -247,12 +283,15 @@ export function renderParlayLab(rootEl, games, state, callbacks) {
             }
         });
     });
+
+    wireParlayIntelDrawers(rootEl, buildResult.parlays);
 }
 
 export function renderParlayCard(parlay, rank, state, extraTag = '') {
     const brief = buildParlayScoutingBrief(parlay);
     const vigTone = parlay.vigBadge.code === 'GREAT' ? 'is-good' : (parlay.vigBadge.code === 'OK' ? 'is-warn' : 'is-danger');
     const oneInX = parlay.trueProb > 0 ? Math.round(1 / parlay.trueProb).toLocaleString('en-US') : '∞';
+    const allCached = parlay.legs.every(l => Boolean(getCachedIntel(l.gameId)));
 
     return `
         <article class="parlay-card ${parlay.hasEarlyLock ? 'is-early-lock' : ''}">
@@ -309,19 +348,24 @@ export function renderParlayCard(parlay, rank, state, extraTag = '') {
                 `).join('')}
             </ul>
 
-            <details class="scouting-drawer">
-                <summary>&gt; PARLAY BRIEFING &amp; PER-LEG TEAM TENDENCIES</summary>
+            <details class="scouting-drawer" data-parlay-brief-idx="${rank - 1}" data-intel-loaded="${allCached ? '1' : '0'}">
+                <summary>&gt; PARLAY BRIEFING &amp; LIVE PER-LEG TEAM REPORTS (L5, INJURIES, WIRE)</summary>
                 <div class="scouting-body">
                     <p><strong>Independence:</strong> ${escapeHtml(brief.independenceNote)}</p>
                     <p><strong>Timing &amp; Sweat Window:</strong> ${escapeHtml(brief.pacingNote)}</p>
                     <p><strong>Math Audit:</strong> ${escapeHtml(brief.mathSummary)}</p>
                     <div class="leg-scouting-sublist">
-                        ${parlay.legs.map(leg => {
+                        ${parlay.legs.map((leg, i) => {
                             const sc = buildPickScouting(leg);
+                            const cached = getCachedIntel(leg.gameId);
                             return `
                                 <div class="leg-scout-item">
-                                    <div class="leg-scout-title">&gt; ${escapeHtml(leg.teamName)} (${formatAmerican(leg.ml)}) &mdash; ${escapeHtml(sc.teamProfile)}</div>
-                                    <p>${escapeHtml(sc.tendency)} ${escapeHtml(sc.upsetThesis)}</p>
+                                    <div class="leg-scout-title">&gt; LEG ${i + 1}: ${escapeHtml(leg.teamName)} (${formatAmerican(leg.ml)}) &mdash; ${escapeHtml(sc.teamProfile)}</div>
+                                    <div data-parlay-leg-intel="${i}">
+                                        ${cached
+                                            ? renderLiveIntelMarkup(cached, leg, { compact: true })
+                                            : '<p class="intel-muted">&gt; Opening loads live ESPN last-5 form, injury report &amp; wire...</p>'}
+                                    </div>
                                 </div>
                             `;
                         }).join('')}
