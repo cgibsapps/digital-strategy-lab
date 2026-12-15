@@ -2,6 +2,7 @@ import { formatAmerican, formatMoney, formatPct } from '../utils/mathEngine.js';
 import { analyzeCustomMatchup } from '../utils/parlayBuilder.js';
 import { buildPickScouting, renderLiveIntelMarkup } from '../utils/scoutingEngine.js';
 import { fetchMatchupIntel, getCachedIntel } from '../services/intelService.js';
+import { CASUAL_PRESETS } from '../utils/tierConfig.js';
 import {
     escapeHtml,
     copyText,
@@ -17,6 +18,9 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
     if (!rootEl || !games.length) return;
     const mySeq = ++sandboxRenderSeq;
 
+    const isCasual = state.experienceLevel === 'casual';
+    const isSharp = state.experienceLevel === 'sharp';
+
     const sports = ['ALL', ...Array.from(new Set(games.map(g => g.sport)))];
     const filteredGames = state.sandboxSport === 'ALL'
         ? games
@@ -24,17 +28,20 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
 
     const activeGame = filteredGames.find(g => g.id === state.sandboxGameId) || filteredGames[0] || games[0];
     const validSide = (state.sandboxSide === 'draw' && !activeGame.isThreeWay) ? 'away' : state.sandboxSide;
+    const activeLegCount = isCasual ? Math.max(2, Math.min(4, state.legCount)) : state.legCount;
 
     const analysis = analyzeCustomMatchup(games, activeGame.id, validSide, {
         stake: state.stake,
         mode: state.mode,
-        legCount: state.legCount,
+        devigMethod: isSharp ? state.devigMethod : 'power',
+        scoreWeights: isSharp ? state.scoreWeights : undefined,
+        legCount: activeLegCount,
         balanceBeta: state.balanceBeta,
         excludeTraps: true,
-        enforceDistinctSports: state.sandboxDistinctSports,
-        includeStabilizers: state.includeStabilizers,
-        staggeredSweat: state.staggeredSweat,
-        maxBigDogs: state.maxBigDogs
+        enforceDistinctSports: isCasual ? true : state.sandboxDistinctSports,
+        includeStabilizers: isCasual ? true : state.includeStabilizers,
+        staggeredSweat: isCasual ? false : state.staggeredSweat,
+        maxBigDogs: isCasual ? 1 : state.maxBigDogs
     });
 
     if (!analysis) return;
@@ -43,14 +50,17 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
     const anchorScout = buildPickScouting(anchorPick);
     const cachedAnchorIntel = getCachedIntel(anchorPick.gameId);
     const loggedFingerprints = new Set((state.vaultTickets || []).map(t => t.fingerprint));
+    const activePresetId = state.balanceBeta >= 1.30 ? 'safer' : (state.balanceBeta <= 0.80 ? 'swing' : 'balanced');
 
     rootEl.innerHTML = `
         <div class="section-header-row">
             <div>
-                <p class="terminal-kicker">MODULE_03 // CUSTOM MATCHUP AUDITOR &amp; SAME-SPORT SWAP ADVISOR</p>
-                <h2 class="section-title">Pick Your Own Matchup &rarr; Balanced Cross-Sport Pairings + Same-Sport Check</h2>
+                <p class="terminal-kicker">${isCasual ? 'GUIDED_MODE // TEST YOUR OWN PICK' : 'MODULE_03 // CUSTOM MATCHUP AUDITOR &amp; SAME-SPORT SWAP ADVISOR'}</p>
+                <h2 class="section-title">${isCasual ? 'Pick Any Team You Like &rarr; See Smart Pairings + Better Same-Sport Options' : 'Pick Your Own Matchup &rarr; Balanced Cross-Sport Pairings + Same-Sport Check'}</h2>
                 <p class="section-sub">
-                    Select any game and side. The engine audits its 0&ndash;100 Balanced Upset Score, auto-loads live ESPN form, B2B rest, ATS, weather &amp; injuries, pairs it with <strong>1 pick per other sport</strong>, and checks for a higher-scoring option in the same sport.
+                    ${isCasual
+                        ? 'Choose any game and side below. We’ll show its real win chance and house cut, load live ESPN team form &amp; injuries, pair it cleanly with other sports, and tell you if a stronger pick exists in the same sport.'
+                        : 'Select any game and side. The engine audits its 0&ndash;100 Balanced Upset Score, auto-loads live ESPN form, B2B rest, ATS, weather &amp; injuries, pairs it with <strong>1 pick per other sport</strong>, and checks for a higher-scoring option in the same sport.'}
                 </p>
             </div>
         </div>
@@ -78,8 +88,8 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
                 <div class="control-block">
                     <span class="control-label">TARGET PARLAY SIZE</span>
                     <div class="pill-group">
-                        ${[2, 3, 4, 5, 6].map(k => `
-                            <button type="button" class="matrix-pill ${state.legCount === k ? 'is-active' : ''}" data-sandbox-legs="${k}">${k}L</button>
+                        ${(isCasual ? [2, 3, 4] : [2, 3, 4, 5, 6]).map(k => `
+                            <button type="button" class="matrix-pill ${activeLegCount === k ? 'is-active' : ''}" data-sandbox-legs="${k}">${k}L</button>
                         `).join('')}
                     </div>
                 </div>
@@ -105,43 +115,57 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
                 </button>
             </div>
 
-            <div class="control-block">
-                <label class="control-label" for="sandboxBetaSlider">
-                    PAIRING BALANCE: <strong class="is-good">${describeBalanceBeta(state.balanceBeta)}</strong> (&beta;=${state.balanceBeta.toFixed(2)})
-                </label>
-                <input type="range" id="sandboxBetaSlider" class="matrix-slider" min="0.50" max="1.90" step="0.05" value="${state.balanceBeta}">
-                <div class="slider-ends">
-                    <span>&larr; Bigger Payout</span>
-                    <span>Harmonic Center (1.00)</span>
-                    <span>Higher Hit Prob &rarr;</span>
-                </div>
-            </div>
-
-            <div class="control-row-compact">
-                <div class="toggle-group">
-                    <label class="matrix-check">
-                        <input type="checkbox" id="sandboxStaggeredSweat" ${state.staggeredSweat ? 'checked' : ''}>
-                        <span class="is-purple">Staggered Sweat (Pre-4PM + Evening)</span>
-                    </label>
-                    <label class="matrix-check">
-                        <input type="checkbox" id="sandboxDistinctSports" ${state.sandboxDistinctSports ? 'checked' : ''}>
-                        <span>Enforce 1 Pick per Sport</span>
-                    </label>
-                    <label class="matrix-check">
-                        <input type="checkbox" id="sandboxIncludeStabilizers" ${state.includeStabilizers ? 'checked' : ''}>
-                        <span>Allow Low-Vig Stabilizers</span>
-                    </label>
-                </div>
-
+            ${isCasual ? `
                 <div class="control-block">
-                    <label class="control-label" for="sandboxMaxBigDogs">ANTI-LOTTERY CAP (+350+ LEGS)</label>
-                    <select id="sandboxMaxBigDogs" class="matrix-select">
-                        <option value="1" ${state.maxBigDogs === 1 ? 'selected' : ''}>Max 1 Big Dog (+350+) [Recommended]</option>
-                        <option value="2" ${state.maxBigDogs === 2 ? 'selected' : ''}>Max 2 Big Dogs (+350+)</option>
-                        <option value="6" ${state.maxBigDogs >= 6 ? 'selected' : ''}>No Cap (Moonshot Mode)</option>
-                    </select>
+                    <span class="control-label">PAIRING STYLE</span>
+                    <div class="casual-preset-grid">
+                        ${CASUAL_PRESETS.map(pr => `
+                            <button type="button" class="preset-card-btn ${activePresetId === pr.id ? 'is-active' : ''}" data-sandbox-preset-beta="${pr.beta}">
+                                <strong>${escapeHtml(pr.label)}</strong>
+                                <span>${escapeHtml(pr.desc)}</span>
+                            </button>
+                        `).join('')}
+                    </div>
                 </div>
-            </div>
+            ` : `
+                <div class="control-block">
+                    <label class="control-label" for="sandboxBetaSlider">
+                        PAIRING BALANCE: <strong class="is-good">${describeBalanceBeta(state.balanceBeta)}</strong> (&beta;=${state.balanceBeta.toFixed(2)})
+                    </label>
+                    <input type="range" id="sandboxBetaSlider" class="matrix-slider" min="0.50" max="1.90" step="0.05" value="${state.balanceBeta}">
+                    <div class="slider-ends">
+                        <span>&larr; Bigger Payout</span>
+                        <span>Harmonic Center (1.00)</span>
+                        <span>Higher Hit Prob &rarr;</span>
+                    </div>
+                </div>
+
+                <div class="control-row-compact">
+                    <div class="toggle-group">
+                        <label class="matrix-check">
+                            <input type="checkbox" id="sandboxStaggeredSweat" ${state.staggeredSweat ? 'checked' : ''}>
+                            <span class="is-purple">Staggered Sweat (Pre-4PM + Evening)</span>
+                        </label>
+                        <label class="matrix-check">
+                            <input type="checkbox" id="sandboxDistinctSports" ${state.sandboxDistinctSports ? 'checked' : ''}>
+                            <span>Enforce 1 Pick per Sport</span>
+                        </label>
+                        <label class="matrix-check">
+                            <input type="checkbox" id="sandboxIncludeStabilizers" ${state.includeStabilizers ? 'checked' : ''}>
+                            <span>Allow Low-Vig Stabilizers</span>
+                        </label>
+                    </div>
+
+                    <div class="control-block">
+                        <label class="control-label" for="sandboxMaxBigDogs">ANTI-LOTTERY CAP (+350+ LEGS)</label>
+                        <select id="sandboxMaxBigDogs" class="matrix-select">
+                            <option value="1" ${state.maxBigDogs === 1 ? 'selected' : ''}>Max 1 Big Dog (+350+) [Recommended]</option>
+                            <option value="2" ${state.maxBigDogs === 2 ? 'selected' : ''}>Max 2 Big Dogs (+350+)</option>
+                            <option value="6" ${state.maxBigDogs >= 6 ? 'selected' : ''}>No Cap (Moonshot Mode)</option>
+                        </select>
+                    </div>
+                </div>
+            `}
         </div>
 
         <div class="sandbox-split-grid">
@@ -150,7 +174,7 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
                     <p class="terminal-kicker">YOUR SELECTED ANCHOR PICK</p>
                     <div class="card-rank-wrap">
                         <span class="meta-chip ${anchorPick.upsetScore >= 65 ? 'is-good' : (anchorPick.upsetScore >= 50 ? 'is-warn' : 'is-danger')}">
-                            SCORE ${anchorPick.upsetScore.toFixed(1)}/100
+                            ${isCasual ? `RATING ${anchorPick.upsetScore.toFixed(0)}/100` : `SCORE ${anchorPick.upsetScore.toFixed(1)}/100`}
                         </span>
                         ${anchorPick.fdLink ? `<a href="${escapeHtml(anchorPick.fdLink)}" target="_blank" rel="noopener noreferrer" class="leg-fd-link">FANDUEL &#8599;</a>` : ''}
                     </div>
@@ -168,15 +192,15 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
 
                 <div class="metric-grid-4">
                     <div class="metric-cell">
-                        <span class="metric-lbl">TRUE WIN %</span>
+                        <span class="metric-lbl">${isCasual ? 'REAL WIN CHANCE' : 'TRUE WIN %'}</span>
                         <strong class="metric-val">${formatPct(anchorPick.trueProb)}</strong>
                     </div>
                     <div class="metric-cell">
-                        <span class="metric-lbl">HOLD / VIG</span>
+                        <span class="metric-lbl">${isCasual ? 'HOUSE CUT (VIG)' : 'HOLD / VIG'}</span>
                         <strong class="metric-val ${anchorPick.vigGrade === 'GREAT' ? 'is-good' : (anchorPick.vigGrade === 'OK' ? 'is-warn' : 'is-danger')}">${formatPct(anchorPick.hold)}</strong>
                     </div>
                     <div class="metric-cell">
-                        <span class="metric-lbl">${state.mode === 'bonus' ? 'BONUS CONV.' : 'CASH EV'}</span>
+                        <span class="metric-lbl">${isCasual ? 'RETURN VALUE' : (state.mode === 'bonus' ? 'BONUS CONV.' : 'CASH EV')}</span>
                         <strong class="metric-val ${anchorPick.metricRate >= 0.72 ? 'is-good' : 'is-warn'}">${formatPct(anchorPick.metricRate)}</strong>
                     </div>
                     <div class="metric-cell">
@@ -198,18 +222,18 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
                 </div>
             </section>
 
-            ${renderSameSportUpgradeCard(anchorPick, sameSportComparison, state)}
+            ${renderSameSportUpgradeCard(anchorPick, sameSportComparison, state, isCasual)}
         </div>
 
         <section class="sandbox-parlays-section">
             <div class="section-header-row" style="margin-top:1rem;">
                 <div>
-                    <h3 class="sub-section-title" style="margin-top:0;">&gt; BEST CROSS-SPORT ${state.legCount}-LEG PARLAYS BUILT AROUND ${escapeHtml(anchorPick.teamName.toUpperCase())}</h3>
+                    <h3 class="sub-section-title" style="margin-top:0;">&gt; BEST CROSS-SPORT ${activeLegCount}-LEG PARLAYS BUILT AROUND ${escapeHtml(anchorPick.teamName.toUpperCase())}</h3>
                     <p class="section-sub">
-                        Partner legs come strictly from <strong>other sports</strong> (excluding ${escapeHtml(anchorPick.sport)})${state.sandboxDistinctSports ? ' with <strong>1 pick per sport</strong> enforced' : ''} and ${state.maxBigDogs === 1 ? '<strong>max 1 big dog (+350+)</strong> per parlay' : `max ${state.maxBigDogs} big dogs per parlay`}.
+                        Partner legs come strictly from <strong>other sports</strong> (excluding ${escapeHtml(anchorPick.sport)}) with <strong>1 pick per sport</strong> and balanced odds so probability and payout stay realistic.
                     </p>
                 </div>
-                ${crossSportParlays.length ? `
+                ${(crossSportParlays.length && !isCasual) ? `
                     <div class="pill-group">
                         <button type="button" class="matrix-btn is-sm is-primary" id="sandboxLogAllBtn">[+ LOG ALL ${crossSportParlays.length} TO VAULT]</button>
                         <button type="button" class="matrix-btn is-sm" id="sandboxExportCsvBtn">[EXPORT SHEETS CSV]</button>
@@ -221,11 +245,11 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
 
             ${crossSportParlays.length === 0 ? `
                 <div class="empty-state">
-                    <p>&gt; Not enough clean games in other sports to fill a ${state.legCount}-leg cross-sport ticket right now. Try a smaller leg count or toggle Stabilizers ON.</p>
+                    <p>&gt; Not enough clean games in other sports to fill a ${activeLegCount}-leg cross-sport ticket right now. Try a smaller leg count.</p>
                 </div>
             ` : `
                 <div class="parlay-card-list">
-                    ${crossSportParlays.map((p, idx) => renderParlayCard(p, idx + 1, state, `ANCHOR: ${anchorPick.teamName}`, loggedFingerprints.has(p.id))).join('')}
+                    ${crossSportParlays.map((p, idx) => renderParlayCard(p, idx + 1, state, `ANCHOR: ${anchorPick.teamName}`, loggedFingerprints.has(p.id), isCasual)).join('')}
                 </div>
             `}
         </section>
@@ -249,6 +273,9 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
     });
     rootEl.querySelectorAll('[data-sandbox-legs]').forEach(btn => {
         btn.addEventListener('click', () => callbacks.onChangeGlobal({ legCount: Number(btn.dataset.sandboxLegs) }));
+    });
+    rootEl.querySelectorAll('[data-sandbox-preset-beta]').forEach(btn => {
+        btn.addEventListener('click', () => callbacks.onChangeGlobal({ balanceBeta: Number(btn.dataset.sandboxPresetBeta) }));
     });
     rootEl.querySelector('#sandboxBetaSlider')?.addEventListener('input', (e) => {
         callbacks.onChangeGlobal({ balanceBeta: Number(e.target.value) });
@@ -323,7 +350,7 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
     }
 }
 
-function renderSameSportUpgradeCard(anchorPick, comp, state) {
+function renderSameSportUpgradeCard(anchorPick, comp, state, isCasual) {
     if (!comp) {
         return `
             <section class="upgrade-card">
@@ -356,7 +383,7 @@ function renderSameSportUpgradeCard(anchorPick, comp, state) {
                 </thead>
                 <tbody>
                     <tr>
-                        <td>Balanced Upset Score</td>
+                        <td>${isCasual ? 'Overall Value Rating' : 'Balanced Upset Score'}</td>
                         <td><strong>${anchorPick.upsetScore.toFixed(1)}/100</strong></td>
                         <td class="${alt.upsetScore > anchorPick.upsetScore ? 'is-good' : ''}"><strong>${alt.upsetScore.toFixed(1)}/100</strong></td>
                     </tr>
@@ -366,17 +393,17 @@ function renderSameSportUpgradeCard(anchorPick, comp, state) {
                         <td class="${comp.isUpgrade ? 'is-good' : ''}">${escapeHtml(alt.teamName)} (${formatAmerican(alt.ml)})</td>
                     </tr>
                     <tr>
-                        <td>FanDuel Hold %</td>
+                        <td>${isCasual ? 'House Cut (Vig)' : 'FanDuel Hold %'}</td>
                         <td>${formatPct(anchorPick.hold)}</td>
                         <td class="${alt.hold < anchorPick.hold ? 'is-good' : 'is-warn'}">${formatPct(alt.hold)}</td>
                     </tr>
                     <tr>
-                        <td>Power-Devig True Win %</td>
+                        <td>${isCasual ? 'Real Win Chance' : 'True Win %'}</td>
                         <td>${formatPct(anchorPick.trueProb)}</td>
                         <td>${formatPct(alt.trueProb)}</td>
                     </tr>
                     <tr>
-                        <td>${state.mode === 'bonus' ? 'Solo Bonus Conv.' : 'Solo Cash EV'}</td>
+                        <td>${isCasual ? 'Return Efficiency' : (state.mode === 'bonus' ? 'Solo Bonus Conv.' : 'Solo Cash EV')}</td>
                         <td>${formatPct(anchorPick.metricRate)}</td>
                         <td class="${alt.metricRate > anchorPick.metricRate ? 'is-good' : ''}">${formatPct(alt.metricRate)}</td>
                     </tr>

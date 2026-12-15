@@ -28,7 +28,7 @@ export async function copyText(text) {
 export function formatParlayTicketText(parlay, stake, mode) {
     const modeLabel = mode === 'bonus' ? 'Bonus Bet (Stake Not Returned)' : 'Cash Wager';
     const header = `[UPSET PARLAY ENGINE] ${parlay.legCount}-Leg Parlay | Odds: ${parlay.americanOdds > 0 ? '+' : ''}${parlay.americanOdds.toLocaleString('en-US')} | Stake: $${stake.toFixed(2)} (${modeLabel}) | Payout: $${parlay.payout.toFixed(2)}`;
-    const stats = `True Hit Prob (Power Devig): ${(parlay.trueProb * 100).toFixed(2)}% | Hold: ${(parlay.combinedHold * 100).toFixed(2)}% | Conv: ${(parlay.conversionRate * 100).toFixed(2)}% | Sweet Spot: ${(parlay.sweetSpotScore || 0).toFixed(3)}`;
+    const stats = `True Hit Prob (${parlay.legs?.[0]?.devigMethod || 'power'} devig): ${(parlay.trueProb * 100).toFixed(2)}% | Hold: ${(parlay.combinedHold * 100).toFixed(2)}% | Conv: ${(parlay.conversionRate * 100).toFixed(2)}% | Sweet Spot: ${(parlay.sweetSpotScore || 0).toFixed(3)}`;
     const legs = parlay.legs.map((l, i) => `  ${i + 1}. [${l.subLeague || l.sport}] ${l.teamName} (${(l.ml ?? l.lockedMl) > 0 ? '+' : ''}${l.ml ?? l.lockedMl}) — ${l.matchup} (${l.kickoffLabel || ''})`).join('\n');
     return `${header}\n${stats}\n${legs}`;
 }
@@ -39,10 +39,6 @@ function csvCell(val) {
     return s;
 }
 
-/**
- * Generates a Google Sheets-ready CSV matching the exact Multi-Sport 118 ($0.09) column layout
- * (Date, Sport, Legs 1-5 Pick / Odds / Opp Odds, Parlay Odds, Hit Prob, Payout, Conv Rate, Result).
- */
 export function buildMultiSportSheetCsv(parlays, defaultStake = 0.09) {
     const headers = [
         'Date', 'Sport',
@@ -91,8 +87,69 @@ export function buildMultiSportSheetCsv(parlays, defaultStake = 0.09) {
     return lines.join('\n');
 }
 
-export function triggerCsvDownload(filename, csvString) {
-    const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+export function buildQuantSlateCsv(picks, bankroll = 1000) {
+    const headers = [
+        'League', 'Matchup', 'Kickoff', 'Pick', 'Side', 'FD_ML', 'Opp_ML',
+        'Sharp_Source', 'Sharp_ML', 'Hold_Pct', 'Devig_Method',
+        'Active_True_Prob_Pct', 'Power_Prob_Pct', 'Prop_Prob_Pct', 'Additive_Prob_Pct',
+        'Power_Exponent_k', 'Fair_ML', 'Cash_Edge_Pct', 'Bonus_Conv_Pct',
+        'Kelly_Pct', 'Kelly_Stake_USD', 'Line_Move', 'Score_100', 'Trap_Flag'
+    ];
+    const lines = [headers.map(csvCell).join(',')];
+    for (const p of picks) {
+        lines.push([
+            p.subLeague, p.matchup, p.kickoffLabel, p.teamName, p.sideKey,
+            p.ml, p.oppMl, p.sharpSource || '', p.sharpMl ?? '',
+            (p.hold * 100).toFixed(2), p.devigMethod,
+            (p.trueProb * 100).toFixed(3), (p.fdPowerProb * 100).toFixed(3),
+            (p.propProb * 100).toFixed(3), (p.fdAdditiveProb * 100).toFixed(3),
+            p.powerExponent.toFixed(4), p.fairAmerican,
+            (p.sharpEdge * 100).toFixed(3), (p.bonusConversion * 100).toFixed(2),
+            (p.kellyFraction * 100).toFixed(3), (p.kellyFraction * bankroll).toFixed(2),
+            p.lineMovement?.label || '', p.upsetScore.toFixed(1), p.isTrapLongshot ? 'TRAP' : ''
+        ].map(csvCell).join(','));
+    }
+    return lines.join('\n');
+}
+
+export function buildQuantSlateJson(picks, bankroll = 1000) {
+    return JSON.stringify({
+        exportedAt: new Date().toISOString(),
+        bankrollUsd: bankroll,
+        count: picks.length,
+        picks: picks.map(p => ({
+            league: p.subLeague,
+            matchup: p.matchup,
+            commenceTime: p.commenceTime,
+            pick: p.teamName,
+            side: p.sideKey,
+            fanduelMl: p.ml,
+            oppMl: p.oppMl,
+            sharpSource: p.sharpSource,
+            sharpMl: p.sharpMl,
+            hold: Number(p.hold.toFixed(5)),
+            devigMethod: p.devigMethod,
+            trueProb: Number(p.trueProb.toFixed(6)),
+            devigCompare: {
+                power: Number(p.fdPowerProb.toFixed(6)),
+                proportional: Number(p.propProb.toFixed(6)),
+                additive: Number(p.fdAdditiveProb.toFixed(6)),
+                powerExponent: Number(p.powerExponent.toFixed(4))
+            },
+            fairAmerican: p.fairAmerican,
+            cashEdge: Number(p.sharpEdge.toFixed(5)),
+            bonusConversion: Number(p.bonusConversion.toFixed(5)),
+            kellyFraction: Number(p.kellyFraction.toFixed(5)),
+            kellyStakeUsd: Number((p.kellyFraction * bankroll).toFixed(2)),
+            lineMovement: p.lineMovement?.label || null,
+            upsetScore: p.upsetScore,
+            isTrapLongshot: p.isTrapLongshot
+        }))
+    }, null, 2);
+}
+
+export function triggerFileDownload(filename, content, mime = 'text/csv;charset=utf-8;') {
+    const blob = new Blob([content], { type: mime });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -103,9 +160,10 @@ export function triggerCsvDownload(filename, csvString) {
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-/**
- * Converts an evaluated parlay object into a clean, compact Vault ticket for PARLAY_KV persistence.
- */
+export function triggerCsvDownload(filename, csvString) {
+    triggerFileDownload(filename, csvString, 'text/csv;charset=utf-8;');
+}
+
 export function serializeParlayForVault(parlay, stake, mode) {
     const uid = `tix-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
     return {
@@ -123,7 +181,7 @@ export function serializeParlayForVault(parlay, stake, mode) {
         conversionRate: Number(parlay.conversionRate.toFixed(4)),
         combinedHold: Number(parlay.combinedHold.toFixed(4)),
         trueProb: Number(parlay.trueProb.toFixed(6)),
-        status: 'open', // 'open' | 'won' | 'lost' | 'cashed_out'
+        status: 'open',
         cashedOutAmount: null,
         legs: parlay.legs.map(l => ({
             gameId: l.gameId,
@@ -145,7 +203,7 @@ export function serializeParlayForVault(parlay, stake, mode) {
             espnEventId: l.game?.espn?.eventId || null,
             espnSport: l.game?.espn?.sport || null,
             espnLeague: l.game?.espn?.league || null,
-            status: 'pending', // 'pending' | 'live' | 'win' | 'loss' | 'push'
+            status: 'pending',
             liveScoreLine: ''
         }))
     };

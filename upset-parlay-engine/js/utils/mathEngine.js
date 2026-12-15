@@ -1,9 +1,10 @@
 /**
- * 5-Stage Upset Parlay Math Engine (v2.0)
- * - Exact 2-way & 3-way Hold Stripping + Power Devigging (42-step bisection)
- * - Sharp-Market Cross-Check + Line Movement (Morning Open vs Current) + CLV
+ * 5-Stage Upset Parlay Math Engine (v2.1)
+ * - Exact 2-way & 3-way Hold Stripping
+ * - Three Live Devig Models: Power Devig (FLB), Proportional Devig, and Additive Devig
+ * - Sharp-Market Cross-Check + Line Movement (Morning Open vs Current) + CLV + Kelly Criterion
  * - Realistic Band-Calibrated Harmonic Mean "Sweet Spot" Parlay Scoring
- * - Correlated Game-Level Monte Carlo Portfolio Simulator
+ * - Correlated Game-Level Monte Carlo Simulator + Single-Night Play-Money Reality Simulator
  * - Live Cash-Out Fair Value & Single-Leg Cash Hedge Auditor
  */
 
@@ -68,6 +69,40 @@ export function powerDevig(rawProbs) {
     return { probs: powered.map(p => p / pSum), exponent: k };
 }
 
+/**
+ * Additive Devig: subtracts an equal share of the overround from every outcome,
+ * clamping safely above 0.001 and renormalizing. Penalizes longshots more than Proportional
+ * devig, typically sitting between Proportional and Power Devig.
+ */
+export function additiveDevig(rawProbs) {
+    const valid = rawProbs.map(p => Math.max(1e-6, Math.min(0.999999, p)));
+    const total = valid.reduce((a, b) => a + b, 0);
+    const over = total - 1.0;
+
+    if (over <= 0) {
+        return valid.map(p => p / total);
+    }
+
+    const share = over / valid.length;
+    const adjusted = valid.map(p => Math.max(0.001, p - share));
+    const sumAdj = adjusted.reduce((a, b) => a + b, 0);
+    return adjusted.map(p => p / sumAdj);
+}
+
+/**
+ * Fractional Kelly Criterion stake fraction for cash wagers.
+ * Full Kelly: f* = (p * D - 1) / (D - 1). Returns 0 when edge <= 0.
+ */
+export function computeKellyFraction(trueProb, decOdds, kellyScale = 0.25) {
+    const p = Number(trueProb);
+    const d = Number(decOdds);
+    const scale = Number.isFinite(Number(kellyScale)) ? Math.max(0, Number(kellyScale)) : 0.25;
+    if (!Number.isFinite(p) || !Number.isFinite(d) || d <= 1.001) return 0;
+    const fullKelly = (p * d - 1) / (d - 1);
+    if (fullKelly <= 0) return 0;
+    return Math.min(0.25, fullKelly * scale);
+}
+
 export function analyzeMarket(odds, isThreeWay = false) {
     const keys = isThreeWay && odds.draw !== null && odds.draw !== undefined
         ? ['away', 'home', 'draw']
@@ -85,11 +120,15 @@ export function analyzeMarket(odds, isThreeWay = false) {
     const powerProbs = {};
     keys.forEach((k, idx) => { powerProbs[k] = powList[idx]; });
 
+    const addList = additiveDevig(rawList);
+    const additiveProbs = {};
+    keys.forEach((k, idx) => { additiveProbs[k] = addList[idx]; });
+
     let vigGrade = 'GREAT';
     if (hold > 0.07) vigGrade = 'HIGH_VIG';
     else if (hold > 0.05) vigGrade = 'OK';
 
-    return { keys, overround, retention, hold, vigGrade, propProbs, powerProbs, powerExponent: exponent };
+    return { keys, overround, retention, hold, vigGrade, propProbs, powerProbs, additiveProbs, powerExponent: exponent };
 }
 
 export function getLegVigGrade(legCount, combinedHold) {
@@ -142,11 +181,6 @@ export function formatEasternTime(isoString) {
     }
 }
 
-/**
- * Computes line movement from morning open to current FanDuel price.
- * STEAM = market shortened (money coming in on this pick, e.g., +360 -> +240).
- * DRIFT = market lengthened (payout grew, e.g., +210 -> +255).
- */
 export function computeLineMovement(currentMl, morningMl) {
     if (morningMl === null || morningMl === undefined || !Number.isFinite(Number(morningMl))) {
         return { moved: false, direction: 'flat', deltaProb: 0, label: '' };
@@ -157,7 +191,7 @@ export function computeLineMovement(currentMl, morningMl) {
 
     const pCur = americanToImplied(cur);
     const pOpen = americanToImplied(open);
-    const deltaProb = pCur - pOpen; // positive = steamed shorter (more likely)
+    const deltaProb = pCur - pOpen;
 
     if (Math.abs(deltaProb) < 0.008) {
         return { moved: false, direction: 'flat', deltaProb, label: '' };
@@ -175,9 +209,6 @@ export function computeLineMovement(currentMl, morningMl) {
     };
 }
 
-/**
- * Computes Closing Line Value (CLV) for a logged leg against the latest live true probability.
- */
 export function computeClv(lockedMl, currentTrueProb, currentMl) {
     if (!Number.isFinite(lockedMl) || !Number.isFinite(currentTrueProb) || currentTrueProb <= 0) {
         return null;
@@ -195,7 +226,7 @@ export function computeClv(lockedMl, currentTrueProb, currentMl) {
     };
 }
 
-function computeBalancedUpsetScore({ trueProb, metricRate, hold, sharpEdge, sharpAvailable, mode, isTrapLongshot }) {
+function computeBalancedUpsetScore({ trueProb, metricRate, hold, sharpEdge, sharpAvailable, mode, isTrapLongshot, scoreWeights }) {
     const probNorm = Math.max(0, Math.min(1, trueProb / 0.36));
     const rateNorm = mode === 'bonus'
         ? Math.max(0, Math.min(1, (metricRate - 0.45) / 0.40))
@@ -208,14 +239,34 @@ function computeBalancedUpsetScore({ trueProb, metricRate, hold, sharpEdge, shar
     const holdNorm = Math.max(0, Math.min(1, 1 - (hold - 0.035) / 0.05));
     const sharpNorm = sharpAvailable ? Math.max(0, Math.min(1, 0.5 + sharpEdge * 6.5)) : 0.5;
 
-    let score = 100 * (0.58 * balanceHarmonic + 0.30 * holdNorm + 0.12 * sharpNorm);
+    const wBalRaw = Number(scoreWeights?.balance ?? 58);
+    const wHoldRaw = Number(scoreWeights?.hold ?? 30);
+    const wSharpRaw = Number(scoreWeights?.sharp ?? 12);
+    const wSum = Math.max(1, wBalRaw + wHoldRaw + wSharpRaw);
+
+    const wBal = wBalRaw / wSum;
+    const wHold = wHoldRaw / wSum;
+    const wSharp = wSharpRaw / wSum;
+
+    let score = 100 * (wBal * balanceHarmonic + wHold * holdNorm + wSharp * sharpNorm);
     if (isTrapLongshot) score = Math.max(1, score - 60);
     return Number(Math.max(1, Math.min(99.9, score)).toFixed(1));
+}
+
+function pickMethodProb(market, method, sideKey) {
+    if (!market) return null;
+    if (method === 'proportional') return market.propProbs[sideKey];
+    if (method === 'additive') return market.additiveProbs[sideKey];
+    return market.powerProbs[sideKey];
 }
 
 export function evaluatePick(game, sideKey, options = {}) {
     const stake = Number(options.stake) > 0 ? Number(options.stake) : 0.09;
     const mode = options.mode === 'cash' ? 'cash' : 'bonus';
+    const devigMethod = ['power', 'proportional', 'additive'].includes(options.devigMethod)
+        ? options.devigMethod
+        : 'power';
+    const kellyScale = Number.isFinite(Number(options.kellyScale)) ? Number(options.kellyScale) : 0.25;
 
     const fdMarket = analyzeMarket(game.odds, game.isThreeWay);
     const sharpMarket = game.sharpOdds ? analyzeMarket(game.sharpOdds, game.isThreeWay) : null;
@@ -236,14 +287,19 @@ export function evaluatePick(game, sideKey, options = {}) {
 
     const propProb = fdMarket.propProbs[sideKey];
     const fdPowerProb = fdMarket.powerProbs[sideKey];
-    const sharpPowerProb = sharpMarket ? sharpMarket.powerProbs[sideKey] : null;
-    const trueProb = sharpPowerProb ?? fdPowerProb;
+    const fdAdditiveProb = fdMarket.additiveProbs[sideKey];
 
+    const sharpPowerProb = sharpMarket ? sharpMarket.powerProbs[sideKey] : null;
+    const sharpMethodProb = sharpMarket ? pickMethodProb(sharpMarket, devigMethod, sideKey) : null;
+    const fdMethodProb = pickMethodProb(fdMarket, devigMethod, sideKey);
+
+    const trueProb = sharpMethodProb ?? fdMethodProb;
     const fairDecimal = 1 / Math.max(0.001, trueProb);
     const fairAmerican = decimalToAmerican(fairDecimal);
 
     const cashEvRatio = trueProb * dec;
-    const sharpEdge = sharpPowerProb !== null ? (sharpPowerProb * dec - 1) : (fdPowerProb * dec - 1);
+    const sharpEdge = trueProb * dec - 1;
+    const kellyFraction = computeKellyFraction(trueProb, dec, kellyScale);
 
     const netProfitMultiplier = dec - 1;
     const payout = mode === 'bonus' ? stake * netProfitMultiplier : stake * dec;
@@ -251,6 +307,7 @@ export function evaluatePick(game, sideKey, options = {}) {
     const metricRate = mode === 'bonus' ? bonusConversion : cashEvRatio;
     const expectedReturn = mode === 'bonus' ? trueProb * (stake * netProfitMultiplier) : trueProb * (stake * dec);
 
+    // Trap detection always anchored to Power Devig so extreme blowouts stay safely flagged
     const propVsPowerRatio = propProb / Math.max(0.0005, fdPowerProb);
     const isTrapLongshot = (ml >= 900 && propVsPowerRatio >= 1.35) || (fdMarket.powerExponent >= 1.25 && ml >= 750);
 
@@ -275,9 +332,10 @@ export function evaluatePick(game, sideKey, options = {}) {
         metricRate,
         hold: fdMarket.hold,
         sharpEdge,
-        sharpAvailable: sharpPowerProb !== null,
+        sharpAvailable: sharpMethodProb !== null,
         mode,
-        isTrapLongshot
+        isTrapLongshot,
+        scoreWeights: options.scoreWeights
     });
 
     return {
@@ -303,6 +361,7 @@ export function evaluatePick(game, sideKey, options = {}) {
         lineMovement,
         fdLink,
         dec,
+        devigMethod,
         sharpSource: game.sharpOdds?.source || null,
         sharpMl: game.sharpOdds ? Number(game.sharpOdds[sideKey]) : null,
         hold: fdMarket.hold,
@@ -310,11 +369,13 @@ export function evaluatePick(game, sideKey, options = {}) {
         vigGrade: fdMarket.vigGrade,
         propProb,
         fdPowerProb,
+        fdAdditiveProb,
         sharpPowerProb,
         trueProb,
         powerExponent: fdMarket.powerExponent,
         fairAmerican,
         sharpEdge,
+        kellyFraction,
         payout,
         bonusConversion,
         cashEvRatio,
@@ -537,9 +598,77 @@ export function simulatePortfolio(parlays, stake = 0.09, trials = 4000) {
 }
 
 /**
- * Live Cash-Out Fair Value & Single-Leg Cash Hedge Auditor.
- * Uses latest live probabilities (when matching games are on today's slate) or locked trueProb.
+ * Single-Night Correlated Play-Money Reality Trial (for Tier 1 Novice Tutorial).
+ * Resolves each unique underlying game once using its Power-Devig true probability,
+ * then grades every ticket in the batch so beginners watch real variance unfold.
  */
+export function runSingleNightTrial(parlays, stakePerTicket = 10) {
+    const gameOutcomes = new Map();
+
+    // Resolve each unique game once
+    for (const p of parlays) {
+        for (const leg of p.legs) {
+            if (!gameOutcomes.has(leg.gameId)) {
+                gameOutcomes.set(leg.gameId, {
+                    sides: new Map(),
+                    winner: null
+                });
+            }
+            gameOutcomes.get(leg.gameId).sides.set(leg.sideKey, leg.trueProb);
+        }
+    }
+
+    for (const [, g] of gameOutcomes.entries()) {
+        const r = Math.random();
+        let cursor = 0;
+        let wonSide = null;
+        for (const [sideKey, prob] of g.sides.entries()) {
+            if (r >= cursor && r < cursor + prob) {
+                wonSide = sideKey;
+                break;
+            }
+            cursor += prob;
+        }
+        g.winner = wonSide;
+    }
+
+    let totalStaked = 0;
+    let totalReturned = 0;
+    let wins = 0;
+
+    const ticketResults = parlays.map((p, idx) => {
+        totalStaked += stakePerTicket;
+        const legOutcomes = p.legs.map(l => {
+            const won = gameOutcomes.get(l.gameId)?.winner === l.sideKey;
+            return { teamName: l.teamName, ml: l.ml, sport: l.subLeague || l.sport, won };
+        });
+        const ticketWon = legOutcomes.every(lo => lo.won);
+        const cashOut = ticketWon ? stakePerTicket * p.dec : 0;
+        if (ticketWon) {
+            wins++;
+            totalReturned += cashOut;
+        }
+        return {
+            index: idx + 1,
+            americanOdds: p.americanOdds,
+            trueProb: p.trueProb,
+            potentialReturn: stakePerTicket * p.dec,
+            won: ticketWon,
+            returned: cashOut,
+            legOutcomes
+        };
+    });
+
+    return {
+        totalStaked,
+        totalReturned,
+        netProfit: totalReturned - totalStaked,
+        wins,
+        losses: parlays.length - wins,
+        ticketResults
+    };
+}
+
 export function auditCashout(ticket, offerAmount, liveGamesById = new Map(), hedgeOppMlOverride = null) {
     const legs = ticket.legs || [];
     const lostLegs = legs.filter(l => l.status === 'loss');
@@ -575,7 +704,6 @@ export function auditCashout(ticket, offerAmount, liveGamesById = new Map(), hed
         };
     }
 
-    // Compute exact remaining win probability across open legs using freshest live Power-Devig odds
     let remainingProb = 1;
     const openDetails = openLegs.map(leg => {
         const liveGame = liveGamesById.get(leg.gameId);
@@ -617,7 +745,6 @@ export function auditCashout(ticket, offerAmount, liveGamesById = new Map(), hed
         }
     }
 
-    // Single-Leg Cash Hedge Calculation when exactly 1 open leg remains
     let hedge = null;
     if (openDetails.length === 1) {
         const finalLeg = openDetails[0];
@@ -627,7 +754,6 @@ export function auditCashout(ticket, offerAmount, liveGamesById = new Map(), hed
 
         if (Number.isFinite(oppMl) && oppMl !== 0) {
             const oppDec = americanToDecimal(oppMl);
-            // Equal guaranteed net profit for Bonus Bet (payout - H = H * (oppDec - 1) => H = payout / oppDec)
             const hedgeStake = payout / oppDec;
             const guaranteedNet = ticket.mode === 'bonus'
                 ? (payout - hedgeStake)

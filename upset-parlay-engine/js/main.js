@@ -8,6 +8,14 @@ import {
     recomputeTicketStatus,
     syncLiveTicketScores
 } from './services/ticketsService.js';
+import {
+    DEFAULT_SCORE_WEIGHTS,
+    resolveInitialTier,
+    persistTier,
+    getTierMeta
+} from './utils/tierConfig.js';
+import { renderNoviceTutorial } from './components/noviceTutorial.js';
+import { renderQuantScanner } from './components/quantTable.js';
 import { renderUpsetsBoard } from './components/upsetsBoard.js';
 import { renderParlayLab } from './components/parlayLab.js';
 import { renderMatchupSandbox } from './components/matchupSandbox.js';
@@ -17,10 +25,11 @@ import { formatMoney } from './utils/mathEngine.js';
 import { serializeParlayForVault } from './utils/domHelpers.js';
 
 const state = {
+    experienceLevel: resolveInitialTier(), // 'novice' | 'casual' | 'avid' | 'sharp'
     activeTab: 'upsets',
     stake: 0.09,
     mode: 'bonus',
-    builderMode: 'single', // 'single' | 'budget' | 'roundrobin'
+    builderMode: 'single',
     legCount: 3,
     batchSize: 10,
     sliceBudget: 5.00,
@@ -47,6 +56,29 @@ const state = {
     sandboxSide: 'home',
     sandboxDistinctSports: true,
     extraSoccer: false,
+    // Tier 1 Novice Tutorial interactive state
+    noviceGameId: '',
+    noviceStake: 10,
+    noviceParlayLegIds: [],
+    noviceSimLegs: 3,
+    noviceSimStake: 10,
+    noviceSimHistory: {
+        nights: 0,
+        zeroNights: 0,
+        profitNights: 0,
+        totalStaked: 0,
+        totalReturned: 0,
+        lastTrial: null
+    },
+    // Tier 4 Sharp Quant Terminal state
+    devigMethod: 'power', // 'power' | 'additive' | 'proportional'
+    kellyBankroll: 1000,
+    kellyScale: 0.25,
+    scoreWeights: { ...DEFAULT_SCORE_WEIGHTS },
+    quantSortCol: 'score',
+    quantSortDir: 'desc',
+    quantExpandedPickId: '',
+    // Module 05 Vault state
     vaultTickets: [],
     vaultBudget: 20.0,
     vaultKvConfigured: false,
@@ -67,15 +99,23 @@ const dom = {
     creditsBadge: document.getElementById('creditsBadge'),
     refreshBtn: document.getElementById('refreshOddsBtn'),
     extraSoccerToggle: document.getElementById('extraSoccerToggle'),
+    extraSoccerWrap: document.getElementById('extraSoccerWrap'),
+    sportRefreshStrip: document.getElementById('sportRefreshStrip'),
     refreshSerieABtn: document.getElementById('refreshSerieABtn'),
     refreshLaLigaBtn: document.getElementById('refreshLaLigaBtn'),
     sportRefreshBtns: document.querySelectorAll('[data-refresh-sport]'),
     rainToggleBtn: document.getElementById('rainToggleBtn'),
     stakeInput: document.getElementById('globalStakeInput'),
     modeButtons: document.querySelectorAll('[data-wager-mode]'),
+    tierButtons: document.querySelectorAll('[data-tier-btn]'),
+    tierActiveTagline: document.getElementById('tierActiveTagline'),
+    commandDeckSection: document.getElementById('commandDeckSection'),
+    walkthroughDrawer: document.getElementById('walkthroughDrawer'),
+    moduleTabsNav: document.getElementById('moduleTabsNav'),
     tabButtons: document.querySelectorAll('[data-tab-target]'),
     tabPanels: document.querySelectorAll('[data-tab-panel]'),
     vaultTabBadge: document.getElementById('vaultTabBadge'),
+    noviceRoot: document.getElementById('noviceConstructRoot'),
     upsetsRoot: document.getElementById('upsetsBoardRoot'),
     parlayRoot: document.getElementById('parlayLabRoot'),
     sandboxRoot: document.getElementById('matchupSandboxRoot'),
@@ -97,16 +137,89 @@ dom.rainToggleBtn?.addEventListener('click', () => {
     updateRainButton();
 });
 
-function setActiveTab(tabKey) {
-    state.activeTab = tabKey;
+function syncTierChrome() {
+    const meta = getTierMeta(state.experienceLevel);
+    document.body.dataset.tier = meta.id;
+
+    // Update 4-tier switcher buttons
+    dom.tierButtons.forEach(btn => {
+        const active = btn.dataset.tierBtn === meta.id;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+    });
+    if (dom.tierActiveTagline) {
+        dom.tierActiveTagline.textContent = meta.tagline;
+    }
+
+    // Show/hide Command Deck, 1-Cr Refresh strip, and Walkthrough Drawer per tier
+    if (dom.commandDeckSection) dom.commandDeckSection.hidden = !meta.showCommandDeck;
+    if (dom.sportRefreshStrip) dom.sportRefreshStrip.hidden = !meta.showAdvancedRefresh;
+    if (dom.extraSoccerWrap) dom.extraSoccerWrap.hidden = !meta.showAdvancedRefresh;
+    if (dom.walkthroughDrawer) {
+        dom.walkthroughDrawer.hidden = !meta.showWalkthroughDrawer;
+        if (!meta.showWalkthroughDrawer) dom.walkthroughDrawer.open = false;
+    }
+
+    // Tier 1 Novice shows dedicated Training Construct instead of standard module tabs
+    const isNovice = meta.id === 'novice';
+    if (dom.noviceRoot) dom.noviceRoot.hidden = !isNovice;
+    if (dom.moduleTabsNav) dom.moduleTabsNav.hidden = isNovice;
+
+    if (isNovice) {
+        dom.tabPanels.forEach(p => { p.hidden = true; });
+        return;
+    }
+
+    // Configure visible tabs & labels for Casual (3 tabs) vs Avid / Sharp (5 tabs)
+    const allowedTabs = meta.tabs;
+    if (!allowedTabs.includes(state.activeTab)) {
+        state.activeTab = meta.defaultTab || 'upsets';
+    }
+
+    if (dom.moduleTabsNav) {
+        dom.moduleTabsNav.classList.toggle('is-three', allowedTabs.length === 3);
+        dom.moduleTabsNav.classList.toggle('is-five', allowedTabs.length === 5);
+    }
+
+    let visibleIdx = 0;
     dom.tabButtons.forEach(btn => {
-        const active = btn.dataset.tabTarget === tabKey;
+        const key = btn.dataset.tabTarget;
+        const visible = allowedTabs.includes(key);
+        btn.hidden = !visible;
+        if (visible) {
+            visibleIdx++;
+            const idxEl = btn.querySelector('.tab-idx');
+            const lblEl = btn.querySelector('.tab-label-text');
+            if (idxEl) idxEl.textContent = String(visibleIdx).padStart(2, '0');
+            if (lblEl && meta.tabLabels?.[key]) lblEl.textContent = meta.tabLabels[key];
+        }
+        const active = visible && key === state.activeTab;
         btn.classList.toggle('is-active', active);
         btn.setAttribute('aria-selected', String(active));
     });
+
     dom.tabPanels.forEach(panel => {
-        panel.hidden = panel.dataset.tabPanel !== tabKey;
+        panel.hidden = panel.dataset.tabPanel !== state.activeTab;
     });
+}
+
+function setExperienceLevel(tierId) {
+    const meta = getTierMeta(tierId);
+    state.experienceLevel = meta.id;
+    persistTier(meta.id);
+    syncTierChrome();
+    if (slateData) {
+        renderAllViews();
+    }
+}
+
+dom.tierButtons.forEach(btn => {
+    btn.addEventListener('click', () => setExperienceLevel(btn.dataset.tierBtn));
+});
+
+function setActiveTab(tabKey) {
+    state.activeTab = tabKey;
+    syncTierChrome();
 }
 
 dom.tabButtons.forEach(btn => {
@@ -132,7 +245,6 @@ dom.extraSoccerToggle?.addEventListener('change', () => {
     state.extraSoccer = dom.extraSoccerToggle.checked;
     if (dom.refreshSerieABtn) dom.refreshSerieABtn.hidden = !state.extraSoccer;
     if (dom.refreshLaLigaBtn) dom.refreshLaLigaBtn.hidden = !state.extraSoccer;
-    // Immediately load Serie A & La Liga (only spends 2 credits if not yet cached today; 5 core sports stay in KV!)
     if (slateData) {
         loadSlate({ refresh: false });
     }
@@ -280,29 +392,63 @@ function renderAllViews() {
         }
     }
 
+    syncTierChrome();
     updateSlateHeader();
 
-    renderUpsetsBoard(dom.upsetsRoot, games, state, {
-        onChangeBoardFilter(patch) {
-            Object.assign(state, patch);
-            renderUpsetsBoard(dom.upsetsRoot, games, state, this);
-        },
-        onSendToSandbox(gameId, sideKey) {
-            state.sandboxSport = 'ALL';
-            state.sandboxGameId = gameId;
-            state.sandboxSide = sideKey;
-            renderAllViews();
-            setActiveTab('sandbox');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-    });
+    // TIER 1 ("I KNOW NOTHING"): Render interactive Training Construct & Play-Money Simulator
+    if (state.experienceLevel === 'novice') {
+        renderNoviceTutorial(dom.noviceRoot, games, state, {
+            onUpdateNovice(patch) {
+                Object.assign(state, patch);
+                renderAllViews();
+            },
+            onGraduateToCasual() {
+                setExperienceLevel('casual');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+        return;
+    }
+
+    // MODULE 01: Dense Quant Table in Sharp mode vs Card Radar in Casual/Avid
+    const sendToSandbox = (gameId, sideKey) => {
+        state.sandboxSport = 'ALL';
+        state.sandboxGameId = gameId;
+        state.sandboxSide = sideKey;
+        renderAllViews();
+        setActiveTab('sandbox');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    if (state.experienceLevel === 'sharp') {
+        renderQuantScanner(dom.upsetsRoot, games, state, {
+            onChangeQuant(patch) {
+                Object.assign(state, patch);
+                renderAllViews();
+            },
+            onChangeBoardFilter(patch) {
+                Object.assign(state, patch);
+                renderAllViews();
+            },
+            onSendToSandbox: sendToSandbox
+        });
+    } else {
+        renderUpsetsBoard(dom.upsetsRoot, games, state, {
+            onChangeBoardFilter(patch) {
+                Object.assign(state, patch);
+                renderUpsetsBoard(dom.upsetsRoot, games, state, this);
+            },
+            onSendToSandbox: sendToSandbox
+        });
+    }
 
     renderParlayLab(dom.parlayRoot, games, state, {
         onChangeParlayConfig(patch) {
             Object.assign(state, patch);
             renderAllViews();
         },
-        onLogParlays: handleLogParlays
+        onLogParlays: handleLogParlays,
+        onSwitchTier: setExperienceLevel
     });
 
     renderMatchupSandbox(dom.sandboxRoot, games, state, {
@@ -317,8 +463,10 @@ function renderAllViews() {
         onLogParlays: handleLogParlays
     });
 
-    renderMathExplainer(dom.mathRoot, games, state);
-    renderVaultOnly();
+    if (state.experienceLevel !== 'casual') {
+        renderMathExplainer(dom.mathRoot, games, state);
+        renderVaultOnly();
+    }
 }
 
 async function loadSlate({ refresh = false, sport = '' } = {}) {
@@ -364,6 +512,8 @@ dom.sportRefreshBtns.forEach(btn => {
     });
 });
 
+syncTierChrome();
+
 const authController = initAuthGate({
     async onAuthenticated() {
         const [vault] = await Promise.all([
@@ -378,6 +528,7 @@ const authController = initAuthGate({
     onLocked() {
         slateData = null;
         clearIntelCache();
+        dom.noviceRoot.innerHTML = '';
         dom.upsetsRoot.innerHTML = '';
         dom.parlayRoot.innerHTML = '';
         dom.sandboxRoot.innerHTML = '';

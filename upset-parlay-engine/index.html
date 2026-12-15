@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-    <title>UPSET_PARLAY_ENGINE // TERMINAL v2.0</title>
+    <title>UPSET_PARLAY_ENGINE // TERMINAL v2.1</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/upset-parlay-engine/styles.css">
     <script type="module" src="/upset-parlay-engine/js/main.js"></script>
 </head>
-<body>
+<body data-tier="avid">
     <canvas id="matrixRainCanvas" class="matrix-rain-canvas" aria-hidden="true"></canvas>
     <div class="crt-scanlines" aria-hidden="true"></div>
 
@@ -28,7 +28,7 @@
                 <p class="auth-eyebrow">WAKE UP, OPERATOR...</p>
                 <h1 class="auth-title">UPSET PARLAY ENGINE<span class="cursor-blink" aria-hidden="true">_</span></h1>
                 <p class="auth-subtitle">
-                    Private FanDuel multi-sport upset command center: Power-Devig vig auditor, Harmonic Sweet-Spot parlay &amp; round-robin studio, zero-hallucination ESPN matchup intel, KV ticket vault, and live cashout/hedge calculator.
+                    Private FanDuel multi-sport upset command center with 4 adaptive experience views (from interactive zero-jargon betting tutorial to full Quant Terminal), ESPN matchup intel, KV ticket vault, and live cashout/hedge auditing.
                 </p>
 
                 <form id="authForm" class="auth-form" autocomplete="off">
@@ -64,8 +64,8 @@
                 <div class="brand-cluster">
                     <span class="dot-live"></span>
                     <div>
-                        <div class="brand-code">SYS://UPSET_PARLAY_ENGINE v2.0</div>
-                        <div class="brand-sub">FanDuel Multi-Sport Odds &bull; Power Devig &bull; Live Ticket Vault &amp; Cashout Auditor</div>
+                        <div class="brand-code">SYS://UPSET_PARLAY_ENGINE v2.1</div>
+                        <div class="brand-sub">FanDuel Multi-Sport Odds &bull; 4-Tier Adaptive Interface &bull; Live Ticket Vault</div>
                     </div>
                 </div>
 
@@ -79,17 +79,47 @@
         </header>
 
         <main class="terminal-container">
+            <!-- 4-TIER EXPERIENCE LEVEL SWITCHER (0 Extra API Credits — Re-renders Cached Slate) -->
+            <section class="tier-switcher-bar" aria-label="Choose your betting experience level">
+                <div class="tier-switcher-head">
+                    <span class="tier-prompt">&gt; EXPERIENCE_LEVEL // CHOOSE YOUR VIEW (SWITCH ANYTIME — 0 CREDITS):</span>
+                    <span id="tierActiveTagline" class="tier-tagline">Full 5-module command center.</span>
+                </div>
+                <div class="tier-btn-grid" role="group" aria-label="Experience level views">
+                    <button type="button" class="tier-btn" data-tier-btn="novice" aria-pressed="false">
+                        <span class="tier-step">LVL_01 // TUTORIAL</span>
+                        <strong>I Know Nothing</strong>
+                        <small>Interactive lessons &amp; play-money sim</small>
+                    </button>
+                    <button type="button" class="tier-btn" data-tier-btn="casual" aria-pressed="false">
+                        <span class="tier-step">LVL_02 // GUIDED</span>
+                        <strong>I Know Some</strong>
+                        <small>Plain English &amp; 3 easy presets</small>
+                    </button>
+                    <button type="button" class="tier-btn is-active" data-tier-btn="avid" aria-pressed="true">
+                        <span class="tier-step">LVL_03 // OPERATOR</span>
+                        <strong>I Am an Avid Bettor</strong>
+                        <small>Full 5-module v2.0 studio &amp; Vault</small>
+                    </button>
+                    <button type="button" class="tier-btn" data-tier-btn="sharp" aria-pressed="false">
+                        <span class="tier-step">LVL_04 // QUANT</span>
+                        <strong>I Know Everything</strong>
+                        <small>Dense table, devig models &amp; Kelly</small>
+                    </button>
+                </div>
+            </section>
+
             <!-- Global Slate Sync, Per-Sport 1-Credit Refresh & Wager Bar -->
-            <section class="command-deck" aria-label="Morning odds sync and wager controls">
+            <section id="commandDeckSection" class="command-deck" aria-label="Morning odds sync and wager controls">
                 <div class="command-left">
                     <div class="sync-row">
                         <button type="button" id="refreshOddsBtn" class="matrix-btn is-primary">[REFRESH ALL ODDS]</button>
-                        <label class="matrix-check is-compact">
+                        <label class="matrix-check is-compact" id="extraSoccerWrap">
                             <input type="checkbox" id="extraSoccerToggle">
                             <span>Include Serie A &amp; La Liga (+2 cr once)</span>
                         </label>
                     </div>
-                    <div class="sport-refresh-strip" role="group" aria-label="1-credit single-sport refresh buttons">
+                    <div id="sportRefreshStrip" class="sport-refresh-strip" role="group" aria-label="1-credit single-sport refresh buttons">
                         <span class="control-label-inline">1-CR REFRESH:</span>
                         <button type="button" class="matrix-btn is-xs" data-refresh-sport="NFL">&#8635; NFL</button>
                         <button type="button" class="matrix-btn is-xs" data-refresh-sport="NBA">&#8635; NBA</button>
@@ -128,8 +158,8 @@
 
             <div id="globalSlateNotice" class="terminal-notice" hidden></div>
 
-            <!-- Plain-English Walkthrough & Glossary Drawer -->
-            <details class="walkthrough-drawer">
+            <!-- Plain-English Walkthrough & Glossary Drawer (Shown in Casual & Avid; auto-hidden in Novice & Sharp) -->
+            <details id="walkthroughDrawer" class="walkthrough-drawer">
                 <summary>&gt; PLAIN-ENGLISH WALKTHROUGH, STRATEGY CONTEXT &amp; GLOSSARY (READ IN 60 SECONDS)</summary>
                 <div class="walkthrough-body">
                     <div class="framing-grid">
@@ -138,8 +168,8 @@
                             <p>Sportsbooks hide uneven vig inside every moneyline, exaggerate massive longshots via favorite-longshot bias, and tax live cashout offers by 15%&ndash;35%&mdash;while tracking 50+ micro-wagers manually across 5 sports gets messy fast.</p>
                         </div>
                         <div class="framing-card">
-                            <h3>How v2.0 Closes the Loop</h3>
-                            <p>Each sport caches separately in <code>PARLAY_KV</code> (18h daily TTL + 1-credit single-sport refresh). The engine tracks morning-to-current line movement, opens direct FanDuel deep links, pulls live ESPN L5 form / B2B rest / ATS / weather / injuries on click, logs tickets to your cross-device Vault, auto-grades scores for free, and audits cashout offers &amp; hedges.</p>
+                            <h3>4 Views for Every Skill Level</h3>
+                            <p>Use the 4-tier switcher above anytime (0 extra credits): <strong>I Know Nothing</strong> launches a live interactive tutorial &amp; play-money simulator, <strong>I Know Some</strong> simplifies everything to plain English + 3 presets, <strong>Avid</strong> unlocks the full 5-module studio, and <strong>I Know Everything</strong> opens a dense Quant Terminal with Devig model switching &amp; Kelly sizing.</p>
                         </div>
                         <div class="framing-card">
                             <h3>Why the Math Beats Guessing</h3>
@@ -151,50 +181,53 @@
                         <div>
                             <h3 class="walkthrough-subhead">Fast 5-Step Walkthrough</h3>
                             <ol class="walkthrough-steps">
-                                <li><strong>Check stake &amp; refresh only what you need:</strong> Default is <code>$0.09</code> Bonus Bet (stake not returned). Use the <strong>1-CR REFRESH</strong> buttons to refresh a single league (like NBA before 7 PM) instead of spending 5 credits on all sports.</li>
-                                <li><strong>Scan Module 01 (Daily Upsets Radar):</strong> Sort by 0&ndash;100 Balanced Upset Score, spot <code>STEAM</code>/<code>DRIFT</code> line movers and purple <code>PRE-4PM LOCK</code> early games, click <code>[FANDUEL &nearr;]</code> to jump straight to the market, or open any card&rsquo;s live ESPN report for L5 scores, B2B fatigue, ATS, weather &amp; injuries.</li>
-                                <li><strong>Build &amp; export in Module 02 (Parlay &amp; Budget Studio):</strong> Switch between <strong>Single Size (2&ndash;6L)</strong>, <strong>Budget Slicer</strong> (deploy any remaining balance across 2L/3L/4L tiers with global exposure caps), or <strong>Round Robin (By 2s / 3s)</strong>. Toggle <em>Staggered Sweat</em> to pair pre-4PM legs with evening legs for afternoon cashout leverage.</li>
+                                <li><strong>Choose your view &amp; check stake:</strong> Pick your experience tier above and set your stake (default <code>$0.09</code> Bonus Bet). Use the <strong>1-CR REFRESH</strong> buttons to refresh just one league instead of all 5.</li>
+                                <li><strong>Scan Module 01 (Daily Upsets Radar / Quant Scanner):</strong> Spot <code>STEAM</code>/<code>DRIFT</code> line movers and purple <code>PRE-4PM LOCK</code> games, jump straight to FanDuel via deep links, or expand any card for live ESPN L5 form, B2B fatigue, ATS, weather &amp; injuries.</li>
+                                <li><strong>Build &amp; export in Module 02 (Parlay &amp; Budget Studio):</strong> Use Casual presets or switch between <strong>Single Size (2&ndash;6L)</strong>, <strong>Budget Slicer</strong>, and <strong>Round Robin</strong>. Toggle <em>Staggered Sweat</em> for afternoon-to-evening cashout leverage.</li>
                                 <li><strong>Audit your own pick in Module 03 (Pick Your Matchup):</strong> Pick any team or Soccer Draw to inspect live ESPN intel, generate balanced distinct-sport parlays around it, and check if a stronger play exists in the same sport.</li>
-                                <li><strong>Track, grade &amp; audit cashouts in Module 05 (Ticket Vault):</strong> Click <code>[+ LOG TICKET]</code> on any card to save it to Cloudflare KV (or export to Google Sheets CSV). Hit <code>[SYNC LIVE SCORES (0 CR)]</code> to auto-grade finished legs via ESPN, inspect your CLV, and enter FanDuel&rsquo;s cashout offer to see the exact haircut % and 1-leg cash hedge alternative.</li>
+                                <li><strong>Track, grade &amp; audit cashouts in Module 05 (Ticket Vault):</strong> Click <code>[+ LOG TICKET]</code> to save bets to Cloudflare KV, hit <code>[SYNC LIVE SCORES (0 CR)]</code> to auto-grade via ESPN, and enter FanDuel cashout offers to see the exact haircut % and 1-leg cash hedge.</li>
                             </ol>
                         </div>
 
                         <div>
                             <h3 class="walkthrough-subhead">Plain-English Glossary</h3>
                             <dl class="glossary-list">
-                                <dt>Hold / Vig (%) &amp; Power Devig</dt>
+                                <dt>Hold / Vig (%) &amp; Devigging</dt>
                                 <dd>Hold is the book&rsquo;s built-in margin above 100%. Power Devig solves <code>&Sigma;(1/D<sub>i</sub>)<sup>k</sup> = 1</code> to strip extra hidden margin off extreme longshots, automatically rejecting trap blowouts.</dd>
 
                                 <dt>Line Movement (STEAM / DRIFT) &amp; CLV</dt>
                                 <dd>Comparing current FanDuel lines against the morning KV open snapshot reveals where money moved. <strong>CLV (Closing Line Value)</strong> measures whether your logged ticket beat the later fair market price.</dd>
 
-                                <dt>B2B Fatigue &amp; Staggered Sweat</dt>
-                                <dd><strong>B2B (Back-to-Back)</strong> flags NBA/NHL teams playing with 0 days rest. <strong>Staggered Sweat</strong> intentionally pairs an afternoon (&lt;4 PM EST) leg with evening legs so an early win unlocks cashout or hedge leverage before night games start.</dd>
+                                <dt>Kelly Criterion (Quant Mode)</dt>
+                                <dd>Formula <code>f* = (p &times; D &minus; 1) / (D &minus; 1)</code> that sizes cash wagers proportionally to your mathematical edge (typically scaled to 0.25x Quarter-Kelly to tame variance).</dd>
 
                                 <dt>Cashout Haircut % &amp; 1-Leg Cash Hedge</dt>
-                                <dd>Haircut = <code>1 &minus; (FanDuel Offer / True Remaining Fair Value)</code>. When down to 1 open leg, betting <code>Payout / D<sub>opp</sub></code> in real cash on the opposite side locks equal guaranteed profit&mdash;often beating FanDuel&rsquo;s cashout offer.</dd>
+                                <dd>Haircut = <code>1 &minus; (FanDuel Offer / True Remaining Fair Value)</code>. When down to 1 open leg, betting <code>Payout / D<sub>opp</sub></code> in real cash on the opposite side locks equal guaranteed profit.</dd>
                             </dl>
                         </div>
                     </div>
                 </div>
             </details>
 
-            <!-- Primary 5-Module Navigation Tabs -->
-            <nav class="module-tabs is-five" role="tablist" aria-label="Upset Parlay Engine Modules">
+            <!-- TIER 1 DEDICATED VIEW: INTERACTIVE NOVICE TRAINING CONSTRUCT -->
+            <section id="noviceConstructRoot" class="module-panel" hidden></section>
+
+            <!-- Primary Module Navigation Tabs (Dynamically adapted for Casual / Avid / Sharp) -->
+            <nav id="moduleTabsNav" class="module-tabs is-five" role="tablist" aria-label="Upset Parlay Engine Modules">
                 <button type="button" class="module-tab is-active" role="tab" aria-selected="true" data-tab-target="upsets">
-                    <span class="tab-idx">01</span> UPSETS RADAR
+                    <span class="tab-idx">01</span> <span class="tab-label-text">UPSETS RADAR</span>
                 </button>
                 <button type="button" class="module-tab" role="tab" aria-selected="false" data-tab-target="parlays">
-                    <span class="tab-idx">02</span> PARLAY &amp; BUDGET STUDIO
+                    <span class="tab-idx">02</span> <span class="tab-label-text">PARLAY &amp; BUDGET STUDIO</span>
                 </button>
                 <button type="button" class="module-tab" role="tab" aria-selected="false" data-tab-target="sandbox">
-                    <span class="tab-idx">03</span> PICK YOUR MATCHUP
+                    <span class="tab-idx">03</span> <span class="tab-label-text">PICK YOUR MATCHUP</span>
                 </button>
                 <button type="button" class="module-tab" role="tab" aria-selected="false" data-tab-target="math">
-                    <span class="tab-idx">04</span> 5-STAGE MATH
+                    <span class="tab-idx">04</span> <span class="tab-label-text">5-STAGE MATH</span>
                 </button>
                 <button type="button" class="module-tab" role="tab" aria-selected="false" data-tab-target="vault">
-                    <span class="tab-idx">05</span> TICKET VAULT <span id="vaultTabBadge" class="tab-count-pill">0</span>
+                    <span class="tab-idx">05</span> <span class="tab-label-text">TICKET VAULT</span> <span id="vaultTabBadge" class="tab-count-pill">0</span>
                 </button>
             </nav>
 
@@ -207,7 +240,7 @@
         </main>
 
         <footer class="terminal-footer">
-            <span>UPSET_PARLAY_ENGINE v2.0 // UNLISTED PRIVATE NODE // NOINDEX ACTIVE</span>
+            <span>UPSET_PARLAY_ENGINE v2.1 // 4-TIER ADAPTIVE NODE // NOINDEX ACTIVE</span>
             <span>Verify live FanDuel prices before submitting &bull; For personal probability analysis &amp; strategy education</span>
         </footer>
     </div>
