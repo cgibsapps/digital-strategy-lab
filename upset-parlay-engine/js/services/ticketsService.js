@@ -100,7 +100,7 @@ export async function syncLiveTicketScores(tickets) {
 
     for (const t of openTickets) {
         for (const l of (t.legs || [])) {
-            if (l.status === 'win' || l.status === 'loss' || l.status === 'push') continue;
+            if (l.status === 'win' || l.status === 'loss' || l.status === 'push' || l.isManual || l.sideKey === 'custom') continue;
             const lookupKey = l.espnEventId ? `ev:${l.espnEventId}` : `gm:${l.gameId}`;
             if (!uniqueLegsMap.has(lookupKey)) {
                 uniqueLegsMap.set(lookupKey, {
@@ -143,7 +143,7 @@ export async function syncLiveTicketScores(tickets) {
         const newLegs = (ticket.legs || []).map(leg => {
             const lookupKey = leg.espnEventId ? `ev:${leg.espnEventId}` : `gm:${leg.gameId}`;
             const hit = scoreMap[lookupKey];
-            if (!hit) return leg;
+            if (leg.isManual || leg.sideKey === 'custom' || !hit) return leg;
 
             let nextStatus = leg.status;
             if (hit.state === 'in') {

@@ -55,7 +55,7 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
     rootEl.innerHTML = `
         <div class="section-header-row">
             <div>
-                <p class="terminal-kicker">${isCasual ? 'GUIDED_MODE // TEST YOUR OWN PICK' : 'MODULE_03 // CUSTOM MATCHUP AUDITOR &amp; SAME-SPORT SWAP ADVISOR'}</p>
+                <p class="terminal-kicker">${isCasual ? 'GUIDED_MODE // TEST YOUR OWN PICK' : 'MODULE_04 // CUSTOM MATCHUP AUDITOR &amp; SAME-SPORT SWAP ADVISOR'}</p>
                 <h2 class="section-title">${isCasual ? 'Pick Any Team You Like &rarr; See Smart Pairings + Better Same-Sport Options' : 'Pick Your Own Matchup &rarr; Balanced Cross-Sport Pairings + Same-Sport Check'}</h2>
                 <p class="section-sub">
                     ${isCasual
@@ -63,6 +63,7 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
                         : 'Select any game and side. The engine audits its 0&ndash;100 Balanced Upset Score, auto-loads live ESPN form, B2B rest, ATS, weather &amp; injuries, pairs it with <strong>1 pick per other sport</strong>, and checks for a higher-scoring option in the same sport.'}
                 </p>
             </div>
+            <button type="button" class="matrix-btn is-sm is-primary" id="openCustomAuditorFromSandboxBtn">[+ AUDIT MY OWN MULTI-LEG SLIP &rarr;]</button>
         </div>
 
         <div class="controls-panel">
@@ -254,6 +255,10 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
             `}
         </section>
     `;
+
+    rootEl.querySelector('#openCustomAuditorFromSandboxBtn')?.addEventListener('click', () => {
+        callbacks.onOpenCustomAuditor?.();
+    });
 
     rootEl.querySelector('#sandboxSportFilter')?.addEventListener('change', (e) => {
         const nextSport = e.target.value;

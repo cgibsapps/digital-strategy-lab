@@ -1,32 +1,29 @@
-# Upset Parlay Engine v2.3 — Deployment & Feature Guide
+# Upset Parlay Engine v2.4 — Deployment & Feature Guide
 
 Private Matrix-themed route: **`https://cgibsonlab.com/upset-parlay-engine`**
 Unlisted from every public page on `cgibsonlab.com`, protected by server-side HMAC-SHA256 cookies + `noindex, nofollow` middleware, and backed by 18-hour per-sport `PARLAY_KV` daily caching (1 Odds API pull per day unless manually refreshed).
 
 ---
 
-## 1. Install v2.3 into Your Repo & Push
+## 1. Install v2.4 into Your Repo & Push
 
-Unzip `upset-parlay-engine-v2.3-package.zip` directly inside the root of `digital-strategy-lab/`:
+Unzip `upset-parlay-engine-v2.4-package.zip` directly inside the root of `digital-strategy-lab/`:
 
 ```bash
 cd ~/path/to/digital-strategy-lab
-unzip -o ~/Downloads/upset-parlay-engine-v2.3-package.zip
+unzip -o ~/Downloads/upset-parlay-engine-v2.4-package.zip
 git status
 git add upset-parlay-engine functions
-git commit -m "Add Daily Most Probable & Most Lucrative 2-25 Leg Balanced Parlay Builder with Alternates & Toss-Up Analysis"
+git commit -m "Add Custom Parlay Auditor, Manual Vault Logger & Quick Paste / CSV Bulk Importer (v2.4)"
 git push origin main
 ```
 
 ---
 
-## 2. What’s New in v2.3 (0 Extra Odds API Credits)
+## 2. What’s New in v2.4 (0 Extra Odds API Credits)
 
-* **Module 02 — Best Parlay Builder (2 to 25 Legs):**
-  * **Most Probable, Balanced Overlap & Most Lucrative Modes:** Generates both flagship builds from today's morning FanDuel slate with a live head-to-head comparison banner.
-  * **Even Sport Distribution:** Round-robin sport quota allocation spreads legs evenly across all active sports (NFL, NBA, NHL, NCAAB, Soccer) with a visual Sport Balance bar.
-  * **Any Size 2–25 Legs:** Smooth slider, exact number input, and quick pills up to FanDuel's 25-leg maximum (automatically flagging FanDuel's $1,000,000 payout cap and compounded hold).
-  * **Contextual Per-Leg Explanations:** Explains why each pick ranks best for its sport today (rank in sport, win prob / payout multiplier vs. sport average, hold tightness, record/splits, sharp edge).
-  * **Toss-Up & Not-Guaranteed Risk Breakdown:** Every leg displays a factual Risk Tier badge + concrete risk bullets (exact loss rate, 3-way soccer draw danger, road vulnerability, opponent streak/margin, drift, plus live ESPN B2B/injury/weather intel on click).
-  * **Alternate Leg Options & Game Removal:** Every leg includes `[ALTERNATES]` (Same-Sport swaps that preserve sport balance, Flip Side, and Other-Sport swaps) plus `[REMOVE GAME]` with automatic replacement and 1-click restore.
-* **Zero KV / API Credit Changes:** Reuses your exact `upe-sport-v3-*` `PARLAY_KV` daily cache keys, `PARLAY_ENGINE_PASSWORD`, and `ODDS_API_KEY` automatically.
+* **Module 06 — `AUDIT & VAULT` now includes 3 integrated workspaces:**
+  1. **`LOGGED TICKETS`:** Your cross-device `PARLAY_KV` Ticket Vault, Bonus Bet Budget tracker, free ESPN `[SYNC LIVE SCORES (0 CR)]` auto-grader (protecting manual spread/prop legs from ML overwrites), CLV tracker, and Live Cash-Out Fair Value & 1-Leg Cash Hedge Auditor.
+  2. **`+ AUDIT & LOG CUSTOM SLIP`:** Build any 1–25 leg straight bet or parlay by mixing **Slate-Picked legs** (searchable click-to-add from today’s cached FanDuel games) and **Typed Custom legs** (spreads, totals, player props, futures, other sports). Supports exact 2-way Power Devig when opposite odds are given (or estimated 4.5% hold for props), optional **FanDuel Profit Boost / SGP Odds Override**, Toss-Up warnings, and 1-click Vault logging.
+  3. **`PASTE / CSV BULK IMPORT`:** Paste a plain-text list of legs to load straight into the live auditor (auto-linking matching slate games), OR upload/paste a **Multi-Sport 118 ($0.09)** Google Sheet CSV or Engine CSV export to batch-import placed tickets into `PARLAY_KV` in 1 single write.
+* **Zero KV / API Credit Changes:** `functions/api/parlay-slate.js` is completely unchanged, preserving your exact 18-hour daily `PARLAY_KV` cache keys (`upe-sport-v3-*`).

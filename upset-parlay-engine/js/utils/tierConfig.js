@@ -1,9 +1,9 @@
 /**
- * 4-Tier Experience Level Configuration (v2.2)
+ * 4-Tier Experience Level Configuration (v2.4)
  * Adapts the exact same cached morning slate across 4 distinct UX views (0 extra API credits):
  *   1. novice  — "I Know Nothing"      (Interactive Training Construct + Play-Money Reality Sim)
  *   2. casual  — "I Know Some"         (Guided 4-Tab Plain-English View incl. 2-25L Best Parlay)
- *   3. avid    — "I Am an Avid Bettor" (Full v2.2 6-Module Operator Command Center)
+ *   3. avid    — "I Am an Avid Bettor" (Full v2.4 6-Module Operator Command Center)
  *   4. sharp   — "I Know Everything"   (Dense Quant Terminal + 2-25L Optimal Builder + Exposure Matrix)
  */
 
@@ -30,12 +30,13 @@ export const TIER_CONFIG = {
         buttonLabel: 'I Know Some',
         shortBadge: 'GUIDED CASUAL',
         tagline: 'Plain-English labels, 2–25 leg Most Probable/Lucrative builder, 3 easy presets, and automatic trap guardrails.',
-        tabs: ['upsets', 'optimal', 'parlays', 'sandbox'],
+        tabs: ['upsets', 'optimal', 'parlays', 'sandbox', 'vault'],
         tabLabels: {
             upsets: 'TOP UPSETS',
             optimal: 'BEST PARLAY (2–25L)',
             parlays: 'BUILD A PARLAY',
-            sandbox: 'TEST MY PICK'
+            sandbox: 'TEST MY PICK',
+            vault: 'AUDIT & VAULT'
         },
         defaultTab: 'upsets',
         showWalkthroughDrawer: true,
@@ -46,7 +47,7 @@ export const TIER_CONFIG = {
         id: 'avid',
         step: 'LVL_03',
         buttonLabel: 'I Am an Avid Bettor',
-        shortBadge: 'OPERATOR v2.2',
+        shortBadge: 'OPERATOR v2.4',
         tagline: 'Full 6-module studio: Most Probable/Lucrative 2–25L builder, Parlay Studio, Matchup Auditor, ESPN intel & KV Vault.',
         tabs: ['upsets', 'optimal', 'parlays', 'sandbox', 'math', 'vault'],
         tabLabels: {
@@ -55,7 +56,7 @@ export const TIER_CONFIG = {
             parlays: 'PARLAY STUDIO',
             sandbox: 'PICK A MATCHUP',
             math: '5-STAGE MATH',
-            vault: 'TICKET VAULT'
+            vault: 'AUDIT & VAULT'
         },
         defaultTab: 'upsets',
         showWalkthroughDrawer: true,
@@ -75,7 +76,7 @@ export const TIER_CONFIG = {
             parlays: 'PARLAY STUDIO',
             sandbox: 'MATCHUP AUDITOR',
             math: 'MATH SPEC',
-            vault: 'TICKET VAULT'
+            vault: 'AUDIT & VAULT'
         },
         defaultTab: 'upsets',
         showWalkthroughDrawer: false,

@@ -26,6 +26,17 @@ const ALLOWED_ESPN_PATHS = new Set([
     'soccer/esp.1'
 ]);
 
+function sanitizeHttpsUrl(rawUrl) {
+    const str = String(rawUrl || '').trim();
+    if (!str) return '';
+    try {
+        const parsed = new URL(str);
+        return parsed.protocol === 'https:' ? parsed.toString() : '';
+    } catch {
+        return '';
+    }
+}
+
 function cleanText(str, maxLen = 200) {
     const t = String(str || '').replace(/\s+/g, ' ').trim();
     if (t.length <= maxLen) return t;
@@ -340,7 +351,7 @@ async function fetchTeamNews(sport, league, teamId) {
             headline: cleanText(a.headline || '', 130),
             description: cleanText(a.description || '', 160),
             published: a.published || '',
-            link: a.links?.web?.href || ''
+            link: sanitizeHttpsUrl(a.links?.web?.href)
         })).filter(a => a.headline);
     } catch {
         return [];

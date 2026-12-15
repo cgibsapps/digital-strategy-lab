@@ -1,5 +1,7 @@
 import {
     formatAmerican,
+    formatCompactAmerican,
+    formatCompactMoney,
     formatMoney,
     formatPct,
     evaluatePick,
@@ -11,6 +13,7 @@ import {
     buildMultiSportSheetCsv,
     triggerCsvDownload
 } from '../utils/domHelpers.js';
+import { renderCustomSlipAuditor } from './customSlipAuditor.js';
 
 export function renderTicketVault(rootEl, games, state, callbacks) {
     if (!rootEl) return;
@@ -18,8 +21,8 @@ export function renderTicketVault(rootEl, games, state, callbacks) {
     const tickets = state.vaultTickets || [];
     const budgetTotal = Number(state.vaultBudget ?? 20.0);
     const liveGamesById = new Map((games || []).map(g => [g.id, g]));
+    const viewMode = state.vaultViewMode || 'list'; // 'list' | 'builder' | 'import'
 
-    // Portfolio KPIs
     const totalStaked = tickets.reduce((s, t) => s + (Number(t.stake) || 0), 0);
     const remainingBudget = Math.max(0, budgetTotal - totalStaked);
     const remainingSlots = state.stake > 0 ? Math.floor(remainingBudget / state.stake) : 0;
@@ -53,6 +56,7 @@ export function renderTicketVault(rootEl, games, state, callbacks) {
         }
 
         for (const l of (t.legs || [])) {
+            if (l.isManual || l.sideKey === 'custom') continue;
             const lg = liveGamesById.get(l.gameId);
             if (lg && lg.odds && lg.odds[l.sideKey] !== undefined) {
                 const evNow = evaluatePick(lg, l.sideKey, { stake: t.stake, mode: t.mode });
@@ -73,13 +77,15 @@ export function renderTicketVault(rootEl, games, state, callbacks) {
         return true;
     });
 
+    const draftCount = Array.isArray(state.customDraftLegs) ? state.customDraftLegs.length : 0;
+
     rootEl.innerHTML = `
         <div class="section-header-row">
             <div>
-                <p class="terminal-kicker">MODULE_05 // PLACED TICKET VAULT, AUTO-GRADER &amp; LIVE CASHOUT AUDITOR</p>
-                <h2 class="section-title">Logged Tickets, Bonus Bet Budget &amp; Cash-Out Fair Value</h2>
+                <p class="terminal-kicker">MODULE_06 // CUSTOM SLIP AUDITOR, TICKET VAULT &amp; CASHOUT CALCULATOR</p>
+                <h2 class="section-title">Audit Custom Parlays, Import Tickets &amp; Track Live Vault</h2>
                 <p class="section-sub">
-                    Tickets logged from Modules 02 &amp; 03 sync across devices via <code>PARLAY_KV</code>. Click <strong>[SYNC LIVE SCORES (0 CR)]</strong> to grade finished legs using free ESPN scoreboards, or audit FanDuel cashout offers &amp; single-leg cash hedges in real time.
+                    Build or paste <strong>any external parlay</strong> (slate moneylines, spreads, totals, or player props) to run a full Power-Devig audit before placing, batch-import existing CSV sheets, or track logged tickets in <code>PARLAY_KV</code> with free ESPN auto-grading &amp; live cashout/hedge auditing.
                 </p>
             </div>
             <div class="pill-group">
@@ -89,74 +95,112 @@ export function renderTicketVault(rootEl, games, state, callbacks) {
             </div>
         </div>
 
-        <section class="sim-dashboard" aria-label="Bonus Bet Budget & Realized Performance">
-            <div class="vault-budget-top">
-                <div class="vault-budget-input-wrap">
-                    <label for="vaultBudgetInput" class="control-label">TOTAL BONUS BET REWARD BUDGET ($)</label>
-                    <div class="sync-row">
-                        <input type="number" id="vaultBudgetInput" class="matrix-input-num" min="0.50" max="50000" step="0.50" value="${budgetTotal.toFixed(2)}">
-                        <span class="meta-chip ${state.vaultKvConfigured ? 'is-good' : 'is-warn'}">
-                            ${state.vaultKvConfigured ? 'SYNCED: CLOUDFLARE KV' : 'LOCAL BROWSER STORAGE'}
-                        </span>
-                        ${state.vaultSyncMsg ? `<span class="sync-meta" style="margin:0;">${escapeHtml(state.vaultSyncMsg)}</span>` : ''}
-                    </div>
-                </div>
-                <div class="budget-progress-wrap">
-                    <div class="budget-progress-labels">
-                        <span>Deployed: <strong>${formatMoney(totalStaked)}</strong> (${tickets.length} tickets)</span>
-                        <span>Remaining: <strong class="is-cyan">${formatMoney(remainingBudget)}</strong> (${remainingSlots} &times; ${formatMoney(state.stake)} slots)</span>
-                    </div>
-                    <div class="budget-bar-track">
-                        <div class="budget-bar-fill" style="width:${pctUsed.toFixed(1)}%"></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="sim-kpi-grid" style="margin-top:0.85rem;">
-                <div class="sim-kpi">
-                    <span class="sim-lbl">REALIZED CASH WON</span>
-                    <strong class="is-good">${formatMoney(realizedCash)}</strong>
-                    <small>${wonCount}W &bull; ${cashedCount} Cashout &bull; ${lostCount}L</small>
-                </div>
-                <div class="sim-kpi">
-                    <span class="sim-lbl">REALIZED CONVERSION</span>
-                    <strong class="${realizedConv >= 0.75 ? 'is-good' : 'is-cyan'}">${settledStake > 0 ? formatPct(realizedConv) : '—'}</strong>
-                    <small>On ${formatMoney(settledStake)} settled</small>
-                </div>
-                <div class="sim-kpi">
-                    <span class="sim-lbl">OPEN LIVE FAIR VALUE</span>
-                    <strong class="is-cyan">${formatMoney(openEv)}</strong>
-                    <small>${openCount} open ticket${openCount === 1 ? '' : 's'}</small>
-                </div>
-                <div class="sim-kpi">
-                    <span class="sim-lbl">AVG LIVE CLV EDGE</span>
-                    <strong class="${avgClv !== null && avgClv >= 0 ? 'is-good' : 'is-warn'}">${avgClv !== null ? `${avgClv >= 0 ? '+' : ''}${(avgClv * 100).toFixed(2)}%` : '—'}</strong>
-                    <small>${clvVals.length ? `Across ${clvVals.length} active legs` : 'Refresh odds to track CLV'}</small>
-                </div>
-            </div>
-        </section>
-
-        <div class="filter-toolbar">
-            <div class="pill-group">
-                <button type="button" class="matrix-pill ${filter === 'all' ? 'is-active' : ''}" data-vault-filter="all">ALL (${tickets.length})</button>
-                <button type="button" class="matrix-pill ${filter === 'open' ? 'is-active' : ''}" data-vault-filter="open">OPEN (${openCount})</button>
-                <button type="button" class="matrix-pill ${filter === 'settled' ? 'is-active' : ''}" data-vault-filter="settled">SETTLED (${tickets.length - openCount})</button>
-            </div>
-            <span class="sync-meta" style="margin:0;">Click any leg status badge to cycle Pending &rarr; Win &rarr; Loss manually, or click Sync Live Scores.</span>
+        <!-- 3-MODE VAULT WORKSPACE SWITCHER -->
+        <div class="vault-mode-switcher" role="tablist" aria-label="Vault workspace mode">
+            <button type="button" class="vault-mode-btn ${viewMode === 'list' ? 'is-active' : ''}" data-vault-view="list">
+                <span>LOGGED TICKETS</span>
+                <span class="tab-count-pill">${tickets.length}</span>
+            </button>
+            <button type="button" class="vault-mode-btn ${viewMode === 'builder' ? 'is-active' : ''}" data-vault-view="builder">
+                <span>+ AUDIT &amp; LOG CUSTOM SLIP</span>
+                ${draftCount ? `<span class="tab-count-pill">${draftCount}L</span>` : ''}
+            </button>
+            <button type="button" class="vault-mode-btn ${viewMode === 'import' ? 'is-active' : ''}" data-vault-view="import">
+                <span>PASTE / CSV BULK IMPORT</span>
+            </button>
         </div>
 
-        ${filtered.length === 0 ? `
-            <div class="empty-state">
-                <p>&gt; NO TICKETS IN THIS VIEW YET. Go to <strong>Module 02 (Parlay Generator)</strong> or <strong>Module 03 (Pick Your Matchup)</strong> and click <code>[+ LOG TICKET]</code> to track bets here.</p>
+        <!-- CUSTOM SLIP AUDITOR OR PASTE/CSV IMPORTER SLOT -->
+        ${viewMode !== 'list' ? '<div id="customSlipWorkspaceSlot"></div>' : ''}
+
+        <!-- LOGGED TICKETS VAULT LIST VIEW -->
+        ${viewMode === 'list' ? `
+            <section class="sim-dashboard" aria-label="Bonus Bet Budget & Realized Performance">
+                <div class="vault-budget-top">
+                    <div class="vault-budget-input-wrap">
+                        <label for="vaultBudgetInput" class="control-label">TOTAL BONUS BET REWARD BUDGET ($)</label>
+                        <div class="sync-row">
+                            <input type="number" id="vaultBudgetInput" class="matrix-input-num" min="0.50" max="50000" step="0.50" value="${budgetTotal.toFixed(2)}">
+                            <span class="meta-chip ${state.vaultKvConfigured ? 'is-good' : 'is-warn'}">
+                                ${state.vaultKvConfigured ? 'SYNCED: CLOUDFLARE KV' : 'LOCAL BROWSER STORAGE'}
+                            </span>
+                            ${state.vaultSyncMsg ? `<span class="sync-meta" style="margin:0;">${escapeHtml(state.vaultSyncMsg)}</span>` : ''}
+                        </div>
+                    </div>
+                    <div class="budget-progress-wrap">
+                        <div class="budget-progress-labels">
+                            <span>Deployed: <strong>${formatMoney(totalStaked)}</strong> (${tickets.length} tickets)</span>
+                            <span>Remaining: <strong class="is-cyan">${formatMoney(remainingBudget)}</strong> (${remainingSlots} &times; ${formatMoney(state.stake)} slots)</span>
+                        </div>
+                        <div class="budget-bar-track">
+                            <div class="budget-bar-fill" style="width:${pctUsed.toFixed(1)}%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sim-kpi-grid" style="margin-top:0.85rem;">
+                    <div class="sim-kpi">
+                        <span class="sim-lbl">REALIZED CASH WON</span>
+                        <strong class="is-good">${formatMoney(realizedCash)}</strong>
+                        <small>${wonCount}W &bull; ${cashedCount} Cashout &bull; ${lostCount}L</small>
+                    </div>
+                    <div class="sim-kpi">
+                        <span class="sim-lbl">REALIZED CONVERSION</span>
+                        <strong class="${realizedConv >= 0.75 ? 'is-good' : 'is-cyan'}">${settledStake > 0 ? formatPct(realizedConv) : '—'}</strong>
+                        <small>On ${formatMoney(settledStake)} settled</small>
+                    </div>
+                    <div class="sim-kpi">
+                        <span class="sim-lbl">OPEN LIVE FAIR VALUE</span>
+                        <strong class="is-cyan">${formatMoney(openEv)}</strong>
+                        <small>${openCount} open ticket${openCount === 1 ? '' : 's'}</small>
+                    </div>
+                    <div class="sim-kpi">
+                        <span class="sim-lbl">AVG LIVE CLV EDGE</span>
+                        <strong class="${avgClv !== null && avgClv >= 0 ? 'is-good' : 'is-warn'}">${avgClv !== null ? `${avgClv >= 0 ? '+' : ''}${(avgClv * 100).toFixed(2)}%` : '—'}</strong>
+                        <small>${clvVals.length ? `Across ${clvVals.length} active legs` : 'Refresh odds to track CLV'}</small>
+                    </div>
+                </div>
+            </section>
+
+            <div class="filter-toolbar">
+                <div class="pill-group">
+                    <button type="button" class="matrix-pill ${filter === 'all' ? 'is-active' : ''}" data-vault-filter="all">ALL (${tickets.length})</button>
+                    <button type="button" class="matrix-pill ${filter === 'open' ? 'is-active' : ''}" data-vault-filter="open">OPEN (${openCount})</button>
+                    <button type="button" class="matrix-pill ${filter === 'settled' ? 'is-active' : ''}" data-vault-filter="settled">SETTLED (${tickets.length - openCount})</button>
+                </div>
+                <span class="sync-meta" style="margin:0;">Click any leg status badge to cycle Pending &rarr; Win &rarr; Loss manually, or click Sync Live Scores.</span>
             </div>
-        ` : `
-            <div class="parlay-card-list">
-                ${filtered.map((ticket, idx) => renderVaultTicketCard(ticket, idx + 1, liveGamesById, state)).join('')}
-            </div>
-        `}
+
+            ${filtered.length === 0 ? `
+                <div class="empty-state">
+                    <p style="margin:0 0 0.75rem;">&gt; NO TICKETS IN THIS VIEW YET. Log picks from Modules 02&ndash;04, or enter your own external FanDuel parlay directly.</p>
+                    <div class="pill-group" style="justify-content:center;">
+                        <button type="button" class="matrix-btn is-primary" data-vault-view="builder">[+ AUDIT &amp; LOG CUSTOM PARLAY]</button>
+                        <button type="button" class="matrix-btn" data-vault-view="import">[PASTE / IMPORT CSV]</button>
+                    </div>
+                </div>
+            ` : `
+                <div class="parlay-card-list">
+                    ${filtered.map((ticket, idx) => renderVaultTicketCard(ticket, idx + 1, liveGamesById, state)).join('')}
+                </div>
+            `}
+        ` : ''}
     `;
 
-    // Wire Vault controls
+    // Wire 3-Mode Workspace Switcher
+    rootEl.querySelectorAll('[data-vault-view]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            callbacks.onUpdateCustomState({ vaultViewMode: btn.dataset.vaultView });
+        });
+    });
+
+    // Render Custom Slip Auditor or Paste/CSV Importer when active
+    if (viewMode !== 'list') {
+        const slot = rootEl.querySelector('#customSlipWorkspaceSlot');
+        renderCustomSlipAuditor(slot, games, state, callbacks);
+    }
+
+    // Wire top Vault actions
     rootEl.querySelector('#vaultBudgetInput')?.addEventListener('change', (e) => {
         const val = Math.max(0.5, Math.min(50000, Number(e.target.value) || 20.0));
         callbacks.onUpdateBudget(Number(val.toFixed(2)));
@@ -196,7 +240,6 @@ export function renderTicketVault(rootEl, games, state, callbacks) {
         btn.addEventListener('click', () => callbacks.onDeleteTicket(btn.dataset.deleteTicket));
     });
 
-    // Live Cashout & Single-Leg Hedge Auditor inputs
     rootEl.querySelectorAll('[data-cashout-input]').forEach(input => {
         const ticketId = input.dataset.cashoutInput;
         const recompute = () => {
@@ -282,7 +325,7 @@ function renderCashoutAuditMarkup(audit, ticketId) {
 function renderVaultTicketCard(ticket, idx, liveGamesById, state) {
     const statusMap = {
         open: { label: 'OPEN', cls: 'is-cyan' },
-        won: { label: `WON (+${formatMoney(ticket.payout)})`, cls: 'is-good' },
+        won: { label: `WON (+${formatCompactMoney(ticket.payout)})`, cls: 'is-good' },
         lost: { label: 'LOST ($0.00)', cls: 'is-danger' },
         cashed_out: { label: `CASHED OUT (+${formatMoney(ticket.cashedOutAmount || 0)})`, cls: 'is-warn' }
     };
@@ -290,23 +333,26 @@ function renderVaultTicketCard(ticket, idx, liveGamesById, state) {
     const baseAudit = ticket.status === 'open' ? auditCashout(ticket, null, liveGamesById) : null;
     const wonLegsCount = (ticket.legs || []).filter(l => l.status === 'win').length;
     const autoExpandCashout = ticket.status === 'open' && wonLegsCount > 0;
+    const oddsDisplay = ticket.dec ? formatCompactAmerican(ticket.dec) : formatAmerican(ticket.americanOdds);
 
     return `
         <article class="parlay-card vault-card status-${escapeHtml(ticket.status)}">
             <div class="parlay-card-header">
                 <div class="card-rank-wrap">
                     <span class="rank-badge">VAULT #${idx}</span>
-                    <span class="sport-badge">${ticket.legCount}-LEG</span>
+                    <span class="sport-badge">${ticket.legCount === 1 ? 'STRAIGHT' : `${ticket.legCount}-LEG`}</span>
+                    ${ticket.isCustomEntry ? `<span class="meta-chip is-purple">${escapeHtml(ticket.sourceLabel || 'CUSTOM')}</span>` : ''}
+                    ${ticket.isBoosted ? '<span class="meta-chip is-good">BOOST / OVERRIDE</span>' : ''}
                     <span class="meta-chip ${st.cls}">${escapeHtml(st.label)}</span>
-                    <span class="meta-chip">${formatMoney(ticket.stake)} ${ticket.mode === 'bonus' ? 'BONUS' : 'CASH'} &rarr; ${formatMoney(ticket.payout)}</span>
-                    <span class="meta-chip">${formatAmerican(ticket.americanOdds)}</span>
+                    <span class="meta-chip">${formatMoney(ticket.stake)} ${ticket.mode === 'bonus' ? 'BONUS' : 'CASH'} &rarr; ${formatCompactMoney(ticket.payout)}</span>
+                    <span class="meta-chip">${oddsDisplay}</span>
                 </div>
                 <span class="kickoff-time">Logged ${escapeHtml(String(ticket.loggedAt || '').slice(0, 10))}</span>
             </div>
 
             <ul class="parlay-legs-list">
                 ${(ticket.legs || []).map((leg, legIdx) => {
-                    const lg = liveGamesById.get(leg.gameId);
+                    const lg = (!leg.isManual && leg.sideKey !== 'custom') ? liveGamesById.get(leg.gameId) : null;
                     let clvHtml = '';
                     if (lg && lg.odds && lg.odds[leg.sideKey] !== undefined) {
                         const evNow = evaluatePick(lg, leg.sideKey, { stake: ticket.stake, mode: ticket.mode });
@@ -332,6 +378,7 @@ function renderVaultTicketCard(ticket, idx, liveGamesById, state) {
                                 ${ls.txt}
                             </button>
                             <span class="leg-sport">[${escapeHtml(leg.subLeague || leg.sport)}]</span>
+                            ${leg.isManual ? '<span class="meta-chip is-warn">MANUAL</span>' : ''}
                             <span class="leg-main">
                                 <strong>${escapeHtml(leg.teamName)} (${formatAmerican(leg.lockedMl)})</strong>
                                 <span class="leg-matchup">${escapeHtml(leg.matchup)}${leg.liveScoreLine ? ` &bull; <strong class="is-cyan">${escapeHtml(leg.liveScoreLine)}</strong>` : ` &bull; ${escapeHtml(leg.kickoffLabel)}`}</span>

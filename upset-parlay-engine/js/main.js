@@ -94,6 +94,19 @@ const state = {
     vaultKvConfigured: false,
     vaultFilter: 'all',
     vaultSyncMsg: '',
+    vaultViewMode: 'list', // 'list' | 'builder' | 'import'
+    customDraftLegs: [],
+    customSlipStake: null,
+    customSlipMode: '',
+    customSlipOverrideOdds: '',
+    customSlipEstHold: 4.5,
+    customPickerSport: 'ALL',
+    customPickerSearch: '',
+    customQuickPasteText: '',
+    customCsvRawText: '',
+    customCsvOnlyPlaced: true,
+    customCsvSkipSettled: false,
+    customCsvPreview: null,
     rainEnabled: !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 };
 
@@ -189,6 +202,7 @@ function syncTierChrome() {
 
     if (dom.moduleTabsNav) {
         dom.moduleTabsNav.classList.toggle('is-four', allowedTabs.length === 4);
+        dom.moduleTabsNav.classList.toggle('is-five', allowedTabs.length === 5);
         dom.moduleTabsNav.classList.toggle('is-six', allowedTabs.length === 6);
     }
 
@@ -295,6 +309,24 @@ async function handleLogParlays(parlayList) {
     return added;
 }
 
+async function handleLogRawVaultTickets(rawTickets, { switchToVaultList = false, clearCsvPreview = false } = {}) {
+    const incoming = Array.isArray(rawTickets) ? rawTickets.filter(Boolean) : [];
+    if (!incoming.length) return 0;
+
+    state.vaultTickets = [...incoming, ...state.vaultTickets].slice(0, 250);
+    state.vaultSyncMsg = `Added ${incoming.length} custom ticket${incoming.length === 1 ? '' : 's'} to Vault (1 KV write)`;
+    if (switchToVaultList) {
+        state.vaultViewMode = 'list';
+    }
+    if (clearCsvPreview) {
+        state.customCsvPreview = null;
+        state.customCsvRawText = '';
+    }
+    await persistVault();
+    renderAllViews();
+    return incoming.length;
+}
+
 function updateSlateHeader() {
     if (!slateData) return;
 
@@ -349,6 +381,19 @@ function renderVaultOnly() {
             state.vaultFilter = f;
             renderVaultOnly();
         },
+        onUpdateCustomState(patch, opts = {}) {
+            Object.assign(state, patch);
+            renderVaultOnly();
+            if (opts.preserveFocusId) {
+                const el = document.getElementById(opts.preserveFocusId);
+                if (el) {
+                    el.focus();
+                    const len = el.value.length;
+                    try { el.setSelectionRange(len, len); } catch { /* ignore */ }
+                }
+            }
+        },
+        onLogRawVaultTickets: handleLogRawVaultTickets,
         async onSyncScores() {
             try {
                 const res = await syncLiveTicketScores(state.vaultTickets);
@@ -479,13 +524,19 @@ function renderAllViews() {
             Object.assign(state, patch);
             renderAllViews();
         },
-        onLogParlays: handleLogParlays
+        onLogParlays: handleLogParlays,
+        onOpenCustomAuditor() {
+            state.vaultViewMode = 'builder';
+            setActiveTab('vault');
+            renderVaultOnly();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
     });
 
     if (state.experienceLevel !== 'casual') {
         renderMathExplainer(dom.mathRoot, games, state);
-        renderVaultOnly();
     }
+    renderVaultOnly();
 }
 
 async function loadSlate({ refresh = false, sport = '' } = {}) {
