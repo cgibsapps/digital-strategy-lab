@@ -2,7 +2,13 @@ import { formatAmerican, formatMoney, formatPct } from '../utils/mathEngine.js';
 import { analyzeCustomMatchup } from '../utils/parlayBuilder.js';
 import { buildPickScouting, renderLiveIntelMarkup } from '../utils/scoutingEngine.js';
 import { fetchMatchupIntel, getCachedIntel } from '../services/intelService.js';
-import { escapeHtml, copyText, formatParlayTicketText } from '../utils/domHelpers.js';
+import {
+    escapeHtml,
+    copyText,
+    formatParlayTicketText,
+    buildMultiSportSheetCsv,
+    triggerCsvDownload
+} from '../utils/domHelpers.js';
 import { renderParlayCard, describeBalanceBeta, wireParlayIntelDrawers } from './parlayLab.js';
 
 let sandboxRenderSeq = 0;
@@ -27,6 +33,7 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
         excludeTraps: true,
         enforceDistinctSports: state.sandboxDistinctSports,
         includeStabilizers: state.includeStabilizers,
+        staggeredSweat: state.staggeredSweat,
         maxBigDogs: state.maxBigDogs
     });
 
@@ -35,6 +42,7 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
     const { anchorPick, crossSportParlays, sameSportComparison, sandboxNote } = analysis;
     const anchorScout = buildPickScouting(anchorPick);
     const cachedAnchorIntel = getCachedIntel(anchorPick.gameId);
+    const loggedFingerprints = new Set((state.vaultTickets || []).map(t => t.fingerprint));
 
     rootEl.innerHTML = `
         <div class="section-header-row">
@@ -42,7 +50,7 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
                 <p class="terminal-kicker">MODULE_03 // CUSTOM MATCHUP AUDITOR &amp; SAME-SPORT SWAP ADVISOR</p>
                 <h2 class="section-title">Pick Your Own Matchup &rarr; Balanced Cross-Sport Pairings + Same-Sport Check</h2>
                 <p class="section-sub">
-                    Select any game and side. The engine audits its 0&ndash;100 Balanced Upset Score, loads live ESPN form, injuries &amp; beat headlines automatically, pairs it with <strong>1 pick per other sport</strong>, and checks for a higher-scoring option in the same sport.
+                    Select any game and side. The engine audits its 0&ndash;100 Balanced Upset Score, auto-loads live ESPN form, B2B rest, ATS, weather &amp; injuries, pairs it with <strong>1 pick per other sport</strong>, and checks for a higher-scoring option in the same sport.
                 </p>
             </div>
         </div>
@@ -112,12 +120,16 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
             <div class="control-row-compact">
                 <div class="toggle-group">
                     <label class="matrix-check">
+                        <input type="checkbox" id="sandboxStaggeredSweat" ${state.staggeredSweat ? 'checked' : ''}>
+                        <span class="is-purple">Staggered Sweat (Pre-4PM + Evening)</span>
+                    </label>
+                    <label class="matrix-check">
                         <input type="checkbox" id="sandboxDistinctSports" ${state.sandboxDistinctSports ? 'checked' : ''}>
-                        <span>Enforce 1 Pick per Sport (No Duplicate Sports)</span>
+                        <span>Enforce 1 Pick per Sport</span>
                     </label>
                     <label class="matrix-check">
                         <input type="checkbox" id="sandboxIncludeStabilizers" ${state.includeStabilizers ? 'checked' : ''}>
-                        <span>Allow Low-Vig Stabilizer Legs (-265 to -105)</span>
+                        <span>Allow Low-Vig Stabilizers</span>
                     </label>
                 </div>
 
@@ -136,9 +148,12 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
             <section class="audit-card ${anchorPick.isTrapLongshot ? 'is-trap' : ''}">
                 <div class="card-top-bar">
                     <p class="terminal-kicker">YOUR SELECTED ANCHOR PICK</p>
-                    <span class="meta-chip ${anchorPick.upsetScore >= 65 ? 'is-good' : (anchorPick.upsetScore >= 50 ? 'is-warn' : 'is-danger')}">
-                        SCORE ${anchorPick.upsetScore.toFixed(1)}/100
-                    </span>
+                    <div class="card-rank-wrap">
+                        <span class="meta-chip ${anchorPick.upsetScore >= 65 ? 'is-good' : (anchorPick.upsetScore >= 50 ? 'is-warn' : 'is-danger')}">
+                            SCORE ${anchorPick.upsetScore.toFixed(1)}/100
+                        </span>
+                        ${anchorPick.fdLink ? `<a href="${escapeHtml(anchorPick.fdLink)}" target="_blank" rel="noopener noreferrer" class="leg-fd-link">FANDUEL &#8599;</a>` : ''}
+                    </div>
                 </div>
                 <div class="card-headline-row">
                     <div>
@@ -187,10 +202,20 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
         </div>
 
         <section class="sandbox-parlays-section">
-            <h3 class="sub-section-title">&gt; BEST CROSS-SPORT ${state.legCount}-LEG PARLAYS BUILT AROUND ${escapeHtml(anchorPick.teamName.toUpperCase())}</h3>
-            <p class="section-sub">
-                Partner legs come strictly from <strong>other sports</strong> (excluding ${escapeHtml(anchorPick.sport)})${state.sandboxDistinctSports ? ' with <strong>1 pick per sport</strong> enforced' : ''} and ${state.maxBigDogs === 1 ? '<strong>max 1 big dog (+350+)</strong> per parlay' : `max ${state.maxBigDogs} big dogs per parlay`} so probability and payout stay genuinely balanced.
-            </p>
+            <div class="section-header-row" style="margin-top:1rem;">
+                <div>
+                    <h3 class="sub-section-title" style="margin-top:0;">&gt; BEST CROSS-SPORT ${state.legCount}-LEG PARLAYS BUILT AROUND ${escapeHtml(anchorPick.teamName.toUpperCase())}</h3>
+                    <p class="section-sub">
+                        Partner legs come strictly from <strong>other sports</strong> (excluding ${escapeHtml(anchorPick.sport)})${state.sandboxDistinctSports ? ' with <strong>1 pick per sport</strong> enforced' : ''} and ${state.maxBigDogs === 1 ? '<strong>max 1 big dog (+350+)</strong> per parlay' : `max ${state.maxBigDogs} big dogs per parlay`}.
+                    </p>
+                </div>
+                ${crossSportParlays.length ? `
+                    <div class="pill-group">
+                        <button type="button" class="matrix-btn is-sm is-primary" id="sandboxLogAllBtn">[+ LOG ALL ${crossSportParlays.length} TO VAULT]</button>
+                        <button type="button" class="matrix-btn is-sm" id="sandboxExportCsvBtn">[EXPORT SHEETS CSV]</button>
+                    </div>
+                ` : ''}
+            </div>
 
             ${sandboxNote ? `<div class="terminal-notice">&gt; ${escapeHtml(sandboxNote)}</div>` : ''}
 
@@ -200,7 +225,7 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
                 </div>
             ` : `
                 <div class="parlay-card-list">
-                    ${crossSportParlays.map((p, idx) => renderParlayCard(p, idx + 1, state, `ANCHOR: ${anchorPick.teamName}`)).join('')}
+                    ${crossSportParlays.map((p, idx) => renderParlayCard(p, idx + 1, state, `ANCHOR: ${anchorPick.teamName}`, loggedFingerprints.has(p.id))).join('')}
                 </div>
             `}
         </section>
@@ -210,54 +235,59 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
         const nextSport = e.target.value;
         const firstMatch = nextSport === 'ALL' ? games[0] : (games.find(g => g.sport === nextSport) || games[0]);
         const defaultSide = firstMatch.odds.away >= firstMatch.odds.home ? 'away' : 'home';
-        callbacks.onChangeSandbox({
-            sandboxSport: nextSport,
-            sandboxGameId: firstMatch.id,
-            sandboxSide: defaultSide
-        });
+        callbacks.onChangeSandbox({ sandboxSport: nextSport, sandboxGameId: firstMatch.id, sandboxSide: defaultSide });
     });
 
     rootEl.querySelector('#sandboxGameSelect')?.addEventListener('change', (e) => {
         const g = games.find(x => x.id === e.target.value);
         const defaultSide = g && g.odds.away >= g.odds.home ? 'away' : 'home';
-        callbacks.onChangeSandbox({
-            sandboxGameId: e.target.value,
-            sandboxSide: defaultSide
-        });
+        callbacks.onChangeSandbox({ sandboxGameId: e.target.value, sandboxSide: defaultSide });
     });
 
     rootEl.querySelectorAll('[data-sandbox-side]').forEach(btn => {
-        btn.addEventListener('click', () => {
-            callbacks.onChangeSandbox({ sandboxSide: btn.dataset.sandboxSide });
-        });
+        btn.addEventListener('click', () => callbacks.onChangeSandbox({ sandboxSide: btn.dataset.sandboxSide }));
     });
-
     rootEl.querySelectorAll('[data-sandbox-legs]').forEach(btn => {
-        btn.addEventListener('click', () => {
-            callbacks.onChangeGlobal({ legCount: Number(btn.dataset.sandboxLegs) });
-        });
+        btn.addEventListener('click', () => callbacks.onChangeGlobal({ legCount: Number(btn.dataset.sandboxLegs) }));
     });
-
     rootEl.querySelector('#sandboxBetaSlider')?.addEventListener('input', (e) => {
         callbacks.onChangeGlobal({ balanceBeta: Number(e.target.value) });
     });
-
+    rootEl.querySelector('#sandboxStaggeredSweat')?.addEventListener('change', (e) => {
+        callbacks.onChangeGlobal({ staggeredSweat: e.target.checked });
+    });
     rootEl.querySelector('#sandboxDistinctSports')?.addEventListener('change', (e) => {
         callbacks.onChangeSandbox({ sandboxDistinctSports: e.target.checked });
     });
-
     rootEl.querySelector('#sandboxIncludeStabilizers')?.addEventListener('change', (e) => {
         callbacks.onChangeGlobal({ includeStabilizers: e.target.checked });
     });
-
     rootEl.querySelector('#sandboxMaxBigDogs')?.addEventListener('change', (e) => {
         callbacks.onChangeGlobal({ maxBigDogs: Number(e.target.value) });
     });
-
     rootEl.querySelector('#swapToUpgradeBtn')?.addEventListener('click', (e) => {
-        callbacks.onChangeSandbox({
-            sandboxGameId: e.target.dataset.upgradeGame,
-            sandboxSide: e.target.dataset.upgradeSide
+        callbacks.onChangeSandbox({ sandboxGameId: e.target.dataset.upgradeGame, sandboxSide: e.target.dataset.upgradeSide });
+    });
+
+    rootEl.querySelector('#sandboxLogAllBtn')?.addEventListener('click', async (e) => {
+        const added = await callbacks.onLogParlays(crossSportParlays);
+        e.target.textContent = added > 0 ? `[LOGGED ${added} ✓]` : '[ALREADY IN VAULT]';
+        window.setTimeout(() => { e.target.textContent = `[+ LOG ALL ${crossSportParlays.length} TO VAULT]`; }, 1600);
+    });
+
+    rootEl.querySelector('#sandboxExportCsvBtn')?.addEventListener('click', () => {
+        const csv = buildMultiSportSheetCsv(crossSportParlays, state.stake);
+        const day = new Date().toISOString().slice(0, 10);
+        triggerCsvDownload(`upset-sandbox-${day}.csv`, csv);
+    });
+
+    rootEl.querySelectorAll('[data-log-parlay-idx]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+            const p = crossSportParlays[Number(btn.dataset.logParlayIdx)];
+            if (!p) return;
+            await callbacks.onLogParlays([p]);
+            btn.textContent = '[IN VAULT ✓]';
+            btn.classList.add('is-logged');
         });
     });
 
@@ -268,15 +298,13 @@ export function renderMatchupSandbox(rootEl, games, state, callbacks) {
             const ok = await copyText(formatParlayTicketText(p, state.stake, state.mode));
             if (ok) {
                 btn.textContent = '[COPIED]';
-                window.setTimeout(() => { btn.textContent = '[COPY TICKET]'; }, 1600);
+                window.setTimeout(() => { btn.textContent = '[COPY]'; }, 1500);
             }
         });
     });
 
-    // Wire lazy intel drawers on all cross-sport parlay cards
     wireParlayIntelDrawers(rootEl, crossSportParlays);
 
-    // Auto-fetch live ESPN intel immediately for Anchor Pick & Same-Sport Alt (only 1-2 keyless calls, KV-cached!)
     const anchorSlot = rootEl.querySelector('#sandboxAnchorIntelSlot');
     if (anchorSlot && !cachedAnchorIntel) {
         fetchMatchupIntel(anchorPick.game).then(intel => {

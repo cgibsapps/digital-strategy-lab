@@ -1,11 +1,6 @@
 /**
- * Balanced N-Leg Upset Parlay Builder, Exposure-Cap Portfolio Optimizer,
- * and Custom Matchup Sandbox + Consistent Same-Sport Upgrade Recommender (v1.1).
- *
- * Key upgrades:
- * - Strict 1-pick-per-sport distribution whenever enough active sports exist (never stacks 2-3 NFL games in a 4-leg cross-sport ticket!).
- * - Anti-Lottery Big-Dog Cap (default max 1 leg >= +350 per parlay) + optional low-vig stabilizer legs (-260 to +185) so anchoring on a +450 pick yields realistic 2%-4% hit-rate 4-leg parlays instead of +66,000 moonshots.
- * - Consistent ranking between Daily Upsets Radar and Same-Sport Upgrade Advisor (clicking #1 never falsely recommends swapping to a lower-ranked pick).
+ * Balanced N-Leg Upset Parlay Builder, Staggered Sweat Preset,
+ * Budget Slicer & Round-Robin Portfolio Builder, and Custom Matchup Sandbox (v2.0).
  */
 
 import {
@@ -14,10 +9,6 @@ import {
     scoreParlaysWithSweetSpot
 } from './mathEngine.js';
 
-/**
- * Extracts and ranks the best upset side (underdog, plus live Soccer Draw if strong) per matchup.
- * Supports explicit sort modes: 'balanced' (default 0-100 Upset Score), 'prob', 'vig', 'conv'.
- */
 export function extractRankedUpsets(games, options = {}) {
     const sortBy = options.sortBy || 'balanced';
     const picks = [];
@@ -35,23 +26,12 @@ export function extractRankedUpsets(games, options = {}) {
         }
     }
 
-    if (sortBy === 'prob') {
-        return picks.sort((a, b) => b.trueProb - a.trueProb || b.upsetScore - a.upsetScore);
-    }
-    if (sortBy === 'vig') {
-        return picks.sort((a, b) => a.hold - b.hold || b.upsetScore - a.upsetScore);
-    }
-    if (sortBy === 'conv') {
-        return picks.sort((a, b) => b.metricRate - a.metricRate || a.hold - b.hold);
-    }
+    if (sortBy === 'prob') return picks.sort((a, b) => b.trueProb - a.trueProb || b.upsetScore - a.upsetScore);
+    if (sortBy === 'vig') return picks.sort((a, b) => a.hold - b.hold || b.upsetScore - a.upsetScore);
+    if (sortBy === 'conv') return picks.sort((a, b) => b.metricRate - a.metricRate || a.hold - b.hold);
     return picks.sort((a, b) => b.upsetScore - a.upsetScore || a.hold - b.hold);
 }
 
-/**
- * Extracts a sport-balanced pool of clean partner legs (both mild/medium underdogs AND
- * low-vig stabilizing favorites -260..-105) so multi-leg parlays around a +300/+450 anchor
- * maintain realistic hit probability without stacking multiple +400 bombs.
- */
 function buildBalancedPartnerPool(games, options = {}) {
     const maxSingleHold = Number.isFinite(Number(options.maxSingleHold)) ? Number(options.maxSingleHold) : 0.065;
     const excludeTraps = options.excludeTraps !== false;
@@ -84,7 +64,6 @@ function buildBalancedPartnerPool(games, options = {}) {
             bucket.dogs.push(dog);
         }
 
-        // Clean stabilizing favorites (-265 to -105) keep 4-6 leg parlays genuinely hit-able
         if (includeStabilizers && fav.ml <= -105 && fav.ml >= -265 && !(excludeEarly && fav.isEarlyLock) && fav.hold <= maxSingleHold) {
             bucket.favs.push(fav);
         }
@@ -92,44 +71,36 @@ function buildBalancedPartnerPool(games, options = {}) {
 
     const pool = [];
     for (const [, bucket] of bySport.entries()) {
-        // Keep top balanced upsets + top low-vig stabilizers from EVERY sport equally
-        const topDogs = bucket.dogs
-            .sort((a, b) => b.upsetScore - a.upsetScore)
-            .slice(0, perSportDogs);
-        const topFavs = bucket.favs
-            .sort((a, b) => a.hold - b.hold || b.trueProb - a.trueProb)
-            .slice(0, perSportFavs);
+        const topDogs = bucket.dogs.sort((a, b) => b.upsetScore - a.upsetScore).slice(0, perSportDogs);
+        const topFavs = bucket.favs.sort((a, b) => a.hold - b.hold || b.trueProb - a.trueProb).slice(0, perSportFavs);
         pool.push(...topDogs, ...topFavs);
     }
 
-    return {
-        pool,
-        distinctSportsCount: bySport.size
-    };
+    return { pool, distinctSportsCount: bySport.size };
 }
 
-/**
- * Generates k-combinations with exact per-game uniqueness, per-sport cap, and max big-dog (+350+) cap.
- */
 function buildConstrainedCombos(pool, k, {
-    maxCombos = 3200,
+    maxCombos = 3400,
     maxPerSport = 1,
     maxBigDogs = 1,
     initialBigDogs = 0,
     minUnderdogs = 0,
-    initialUnderdogs = 0
+    initialUnderdogs = 0,
+    requireStaggered = false,
+    initialEarly = 0,
+    initialLate = 0
 } = {}) {
     const out = [];
     const current = [];
     const usedGames = new Set();
     const sportCounts = new Map();
 
-    function backtrack(startIdx, bigDogCount, dogCount) {
+    function backtrack(startIdx, bigDogCount, dogCount, earlyCount, lateCount) {
         if (out.length >= maxCombos) return;
         if (current.length === k) {
-            if (dogCount >= minUnderdogs) {
-                out.push([...current]);
-            }
+            if (dogCount < minUnderdogs) return;
+            if (requireStaggered && (earlyCount < 1 || lateCount < 1)) return;
+            out.push([...current]);
             return;
         }
         const needed = k - current.length;
@@ -144,12 +115,14 @@ function buildConstrainedCombos(pool, k, {
             if (bigDogCount + isBigDog > maxBigDogs) continue;
 
             const isDog = item.ml >= 100 ? 1 : 0;
+            const isEarly = item.isEarlyLock ? 1 : 0;
+            const isLate = item.isEarlyLock ? 0 : 1;
 
             current.push(item);
             usedGames.add(item.gameId);
             sportCounts.set(item.sport, spCount + 1);
 
-            backtrack(i + 1, bigDogCount + isBigDog, dogCount + isDog);
+            backtrack(i + 1, bigDogCount + isBigDog, dogCount + isDog, earlyCount + isEarly, lateCount + isLate);
 
             current.pop();
             usedGames.delete(item.gameId);
@@ -158,20 +131,21 @@ function buildConstrainedCombos(pool, k, {
         }
     }
 
-    backtrack(0, initialBigDogs, initialUnderdogs);
+    backtrack(0, initialBigDogs, initialUnderdogs, initialEarly, initialLate);
     return out;
 }
 
 /**
- * Module 02: Builds a balanced, exposure-capped batch of N-leg parlays (2 to 6 legs).
+ * Module 02A: Single-Size Balanced Parlay Generator (2 to 6 legs) with Staggered Sweat support.
  */
 export function generateBalancedParlays(games, options = {}) {
     const legCount = Math.max(2, Math.min(6, Number(options.legCount) || 3));
-    const batchSize = Math.max(3, Math.min(25, Number(options.batchSize) || 10));
+    const batchSize = Math.max(3, Math.min(40, Number(options.batchSize) || 10));
     const balanceBeta = Number(options.balanceBeta) > 0 ? Number(options.balanceBeta) : 1.0;
     const maxSingleHold = Number.isFinite(Number(options.maxSingleHold)) ? Number(options.maxSingleHold) : 0.065;
     const excludeTraps = options.excludeTraps !== false;
-    const excludeEarly = Boolean(options.excludeEarly);
+    const staggeredSweat = Boolean(options.staggeredSweat);
+    const excludeEarly = staggeredSweat ? false : Boolean(options.excludeEarly);
     const crossSportOnly = options.crossSportOnly !== false;
     const includeStabilizers = options.includeStabilizers !== false;
     const maxBigDogs = Number.isFinite(Number(options.maxBigDogs)) ? Number(options.maxBigDogs) : 1;
@@ -180,7 +154,6 @@ export function generateBalancedParlays(games, options = {}) {
         ? new Set(options.allowedSports)
         : null;
 
-    // Build sport-balanced pool (upsets + clean stabilizers when enabled, especially useful for 4-6 legs)
     const { pool, distinctSportsCount } = buildBalancedPartnerPool(games, {
         ...options,
         maxSingleHold,
@@ -192,7 +165,6 @@ export function generateBalancedParlays(games, options = {}) {
         perSportFavs: legCount >= 4 ? 2 : 1
     });
 
-    // Count unique games available
     const uniqueGameCount = new Set(pool.map(p => p.gameId)).size;
     if (uniqueGameCount < legCount) {
         return {
@@ -203,39 +175,45 @@ export function generateBalancedParlays(games, options = {}) {
         };
     }
 
-    // Strict 1-pick-per-sport whenever enough sports exist; otherwise spread evenly (e.g. 6 legs on 5 sports -> max 2/sport)
+    const hasEarlyInPool = pool.some(p => p.isEarlyLock);
+    const hasLateInPool = pool.some(p => !p.isEarlyLock);
+    const canStagger = staggeredSweat && hasEarlyInPool && hasLateInPool;
+
     const maxPerSport = crossSportOnly
         ? Math.max(1, Math.ceil(legCount / Math.max(1, distinctSportsCount)))
         : legCount;
 
-    // Require at least 1-2 real upsets per parlay so "Upset Parlay Engine" never turns into pure chalk
     const minUnderdogs = includeStabilizers ? Math.min(legCount, legCount >= 4 ? 2 : 1) : legCount;
 
     let rawCombos = buildConstrainedCombos(pool, legCount, {
         maxCombos: 3400,
         maxPerSport,
         maxBigDogs,
-        minUnderdogs
+        minUnderdogs,
+        requireStaggered: canStagger
     });
 
-    let relaxedNote = '';
+    let note = '';
+    if (staggeredSweat && !canStagger) {
+        note = 'Staggered Sweat requires both pre-4:00 PM EST and evening games on the active slate—showing standard balanced builds instead.';
+    }
+
     if (rawCombos.length < Math.min(batchSize, 4)) {
-        // Fallback: relax big-dog cap slightly if slate has mostly long dogs
         rawCombos = buildConstrainedCombos(pool, legCount, {
             maxCombos: 3400,
             maxPerSport: Math.max(maxPerSport, 2),
             maxBigDogs: Math.max(maxBigDogs + 1, 2),
-            minUnderdogs: 1
+            minUnderdogs: 1,
+            requireStaggered: false
         });
-        if (rawCombos.length > 0) {
-            relaxedNote = `Expanded pool constraints slightly to assemble ${legCount}-leg tickets across today's available games.`;
+        if (rawCombos.length > 0 && !note) {
+            note = `Expanded pool constraints slightly to assemble ${legCount}-leg tickets across today's available games.`;
         }
     }
 
     const evaluated = rawCombos.map(combo => evaluateParlay(combo, options));
     const scored = scoreParlaysWithSweetSpot(evaluated, balanceBeta, legCount);
 
-    // Enforce per-game exposure cap across selected batch
     const selected = [];
     const gameUseCounts = new Map();
 
@@ -259,24 +237,175 @@ export function generateBalancedParlays(games, options = {}) {
         }
     }
 
+    if (!note && crossSportOnly && distinctSportsCount < legCount) {
+        note = `${distinctSportsCount} sports active for a ${legCount}-leg build—capped at max ${maxPerSport} picks per sport for maximum spread.`;
+    }
+
     return {
         parlays: selected,
         totalEvaluated: evaluated.length,
         poolSize: pool.length,
         maxPerSportApplied: maxPerSport,
-        note: relaxedNote || (crossSportOnly && distinctSportsCount < legCount
-            ? `${distinctSportsCount} sports active for a ${legCount}-leg build—capped at max ${maxPerSport} picks per sport for maximum spread.`
-            : '')
+        staggeredActive: canStagger,
+        note
+    };
+}
+
+/**
+ * Module 02B: Multi-Tier Budget Slicer (e.g. split $10.64 at $0.09 = 118 slots across 2L / 3L / 4L
+ * with a GLOBAL per-team exposure cap across the entire portfolio!).
+ */
+export function buildBudgetPortfolio(games, options = {}) {
+    const budget = Math.max(0.09, Number(options.budget) || 5.00);
+    const stake = Math.max(0.01, Number(options.stake) || 0.09);
+    const totalSlots = Math.max(1, Math.min(120, Math.floor(budget / stake)));
+    const leftover = Math.max(0, Number((budget - totalSlots * stake).toFixed(2)));
+
+    const pct2 = Math.max(0, Number(options.pct2 ?? 45));
+    const pct3 = Math.max(0, Number(options.pct3 ?? 35));
+    const pct4 = Math.max(0, Number(options.pct4 ?? 20));
+    const pctSum = Math.max(1, pct2 + pct3 + pct4);
+
+    const target2 = Math.round(totalSlots * (pct2 / pctSum));
+    const target3 = Math.round(totalSlots * (pct3 / pctSum));
+    const target4 = Math.max(0, totalSlots - target2 - target3);
+
+    const tiers = [
+        { legs: 2, count: target2, label: '2-Leg Core' },
+        { legs: 3, count: target3, label: '3-Leg Sweet Spot' },
+        { legs: 4, count: target4, label: '4-Leg Upside' }
+    ].filter(t => t.count > 0);
+
+    // Global exposure cap scaled proportionally to total slots so no team dominates
+    const globalMaxExposure = Math.max(2, Number(options.globalMaxExposure) || Math.ceil(totalSlots * 0.25));
+    const globalGameCounts = new Map();
+    const seenParlayIds = new Set();
+    const combined = [];
+    const tierSummary = [];
+
+    for (const tier of tiers) {
+        const res = generateBalancedParlays(games, {
+            ...options,
+            legCount: tier.legs,
+            batchSize: Math.min(40, Math.max(tier.count * 3, 18)),
+            maxExposure: globalMaxExposure
+        });
+
+        let pickedForTier = 0;
+        for (const p of res.parlays) {
+            if (pickedForTier >= tier.count) break;
+            if (seenParlayIds.has(p.id)) continue;
+            if (p.legs.some(l => (globalGameCounts.get(l.gameId) || 0) >= globalMaxExposure)) continue;
+
+            combined.push({ ...p, tierLabel: tier.label });
+            seenParlayIds.add(p.id);
+            for (const l of p.legs) {
+                globalGameCounts.set(l.gameId, (globalGameCounts.get(l.gameId) || 0) + 1);
+            }
+            pickedForTier++;
+        }
+
+        // Backfill tier if global cap was too strict for a small slate
+        if (pickedForTier < tier.count) {
+            for (const p of res.parlays) {
+                if (pickedForTier >= tier.count) break;
+                if (seenParlayIds.has(p.id)) continue;
+                combined.push({ ...p, tierLabel: tier.label });
+                seenParlayIds.add(p.id);
+                for (const l of p.legs) {
+                    globalGameCounts.set(l.gameId, (globalGameCounts.get(l.gameId) || 0) + 1);
+                }
+                pickedForTier++;
+            }
+        }
+
+        tierSummary.push({ legs: tier.legs, label: tier.label, requested: tier.count, built: pickedForTier });
+    }
+
+    return {
+        parlays: combined,
+        totalSlotsRequested: totalSlots,
+        totalBuilt: combined.length,
+        totalStake: Number((combined.length * stake).toFixed(2)),
+        leftover: Number((budget - combined.length * stake).toFixed(2)),
+        plannedLeftover: leftover,
+        tierSummary,
+        globalMaxExposure
+    };
+}
+
+/**
+ * Module 02C: Round-Robin Builder (takes top N balanced upsets across distinct games/sports
+ * and builds all By 2s or By 3s combinations!).
+ */
+export function buildRoundRobinPortfolio(games, options = {}) {
+    const seedCount = Math.max(3, Math.min(8, Number(options.rrSeedCount) || 5));
+    const rrBy = Math.max(2, Math.min(3, Number(options.rrBy) || 2));
+    const maxSingleHold = Number.isFinite(Number(options.maxSingleHold)) ? Number(options.maxSingleHold) : 0.065;
+    const allowedSports = Array.isArray(options.allowedSports) && options.allowedSports.length
+        ? new Set(options.allowedSports)
+        : null;
+
+    let ranked = extractRankedUpsets(games, { ...options, sortBy: 'balanced' }).filter(p => {
+        if (allowedSports && !allowedSports.has(p.sport)) return false;
+        if (p.isTrapLongshot) return false;
+        if (options.excludeEarly && p.isEarlyLock) return false;
+        if (p.hold > maxSingleHold) return false;
+        return true;
+    });
+
+    // Deduplicate to 1 pick per game, preferring spread across sports first
+    const seenGames = new Set();
+    ranked = ranked.filter(p => {
+        if (seenGames.has(p.gameId)) return false;
+        seenGames.add(p.gameId);
+        return true;
+    });
+
+    // Round-robin seed selection: take #1 from each sport first, then fill remaining slots by highest score
+    const seeds = [];
+    const usedIds = new Set();
+    const seenSports = new Set();
+    for (const p of ranked) {
+        if (seeds.length >= seedCount) break;
+        if (!seenSports.has(p.sport)) {
+            seeds.push(p);
+            usedIds.add(p.pickId);
+            seenSports.add(p.sport);
+        }
+    }
+    for (const p of ranked) {
+        if (seeds.length >= seedCount) break;
+        if (!usedIds.has(p.pickId)) {
+            seeds.push(p);
+            usedIds.add(p.pickId);
+        }
+    }
+
+    if (seeds.length < rrBy) {
+        return { seeds, parlays: [], note: `Need at least ${rrBy} eligible upsets to generate a By ${rrBy}s round robin.` };
+    }
+
+    const combos = buildConstrainedCombos(seeds, rrBy, {
+        maxCombos: 120,
+        maxPerSport: rrBy,
+        maxBigDogs: rrBy,
+        minUnderdogs: 0
+    });
+
+    const evaluated = combos.map(c => evaluateParlay(c, options));
+    const scored = scoreParlaysWithSweetSpot(evaluated, options.balanceBeta || 1.0, rrBy);
+
+    return {
+        seeds,
+        parlays: scored.map(p => ({ ...p, tierLabel: `RR By ${rrBy}s` })),
+        rrBy,
+        note: ''
     };
 }
 
 /**
  * Module 03: Custom Matchup Sandbox
- * 1. Audits the user's chosen matchup + side using the EXACT same 0-100 Upset Score as Daily Upsets Radar.
- * 2. Builds balanced cross-sport parlays of size k using STRICTLY distinct other sports (1 pick per sport
- *    whenever enough other sports exist) and caps big dogs (+350+) so a +450 anchor pairs with realistic
- *    stabilizers & mild dogs instead of stacking three +400+ moonshots!
- * 3. Scans the SAME sport for a genuinely higher-scoring alternative—NEVER falsely flagging the #1 pick!
  */
 export function analyzeCustomMatchup(games, gameId, sideKey, options = {}) {
     const targetGame = games.find(g => g.id === gameId) || games[0];
@@ -291,10 +420,9 @@ export function analyzeCustomMatchup(games, gameId, sideKey, options = {}) {
     const maxSingleHold = Number.isFinite(Number(options.maxSingleHold)) ? Number(options.maxSingleHold) : 0.068;
     const enforceDistinctSports = options.enforceDistinctSports !== false;
     const includeStabilizers = options.includeStabilizers !== false;
+    const staggeredSweat = Boolean(options.staggeredSweat);
     const maxBigDogs = Number.isFinite(Number(options.maxBigDogs)) ? Number(options.maxBigDogs) : 1;
 
-    // If user already anchored on a +350+ dog (like Man Utd/Arsenal Draw +450), ensure maxBigDogs >= 1
-    // so the anchor itself is allowed while preventing additional +350+ bombs (like Chargers +730 / Eagles +385) from stacking on top!
     const anchorIsBigDog = anchorPick.ml >= 350 ? 1 : 0;
     const effectiveMaxBigDogs = Math.max(maxBigDogs, anchorIsBigDog);
 
@@ -314,6 +442,13 @@ export function analyzeCustomMatchup(games, gameId, sideKey, options = {}) {
         ? Math.max(1, Math.ceil(neededPartners / Math.max(1, otherSportsCount)))
         : neededPartners;
 
+    const initialEarly = anchorPick.isEarlyLock ? 1 : 0;
+    const initialLate = anchorPick.isEarlyLock ? 0 : 1;
+    const canStagger = staggeredSweat && (
+        (initialEarly >= 1 && otherSportPool.some(p => !p.isEarlyLock)) ||
+        (initialLate >= 1 && otherSportPool.some(p => p.isEarlyLock))
+    );
+
     let crossSportParlays = [];
     let sandboxNote = '';
 
@@ -323,25 +458,27 @@ export function analyzeCustomMatchup(games, gameId, sideKey, options = {}) {
             maxPerSport: maxPerOtherSport,
             maxBigDogs: effectiveMaxBigDogs,
             initialBigDogs: anchorIsBigDog,
-            minUnderdogs: 0
+            minUnderdogs: 0,
+            requireStaggered: canStagger,
+            initialEarly,
+            initialLate
         });
 
         if (partnerCombos.length === 0) {
-            // Relax big-dog cap only if impossible to build without a 2nd big dog
             partnerCombos = buildConstrainedCombos(otherSportPool, neededPartners, {
                 maxCombos: 2600,
                 maxPerSport: Math.max(maxPerOtherSport, 2),
                 maxBigDogs: effectiveMaxBigDogs + 1,
                 initialBigDogs: anchorIsBigDog,
-                minUnderdogs: 0
+                minUnderdogs: 0,
+                requireStaggered: false
             });
-            sandboxNote = 'Relaxed partner cap slightly because fewer moderate-odds games were available in other sports.';
+            sandboxNote = 'Relaxed partner constraints slightly based on active cross-sport games.';
         }
 
         const evaluated = partnerCombos.map(partners => evaluateParlay([anchorPick, ...partners], options));
         const scored = scoreParlaysWithSweetSpot(evaluated, balanceBeta, legCount);
 
-        // Deduplicate partner mixes gently so the top 6 cards show genuinely varied teams (max 3x per partner leg)
         const picked = [];
         const partnerCounts = new Map();
         for (const p of scored) {
@@ -356,12 +493,12 @@ export function analyzeCustomMatchup(games, gameId, sideKey, options = {}) {
         crossSportParlays = picked.length >= 3 ? picked : scored.slice(0, 6);
     }
 
-    if (enforceDistinctSports && otherSportsCount < neededPartners && !sandboxNote) {
+    if (staggeredSweat && !canStagger && !sandboxNote) {
+        sandboxNote = 'No opposite-window (pre-4PM vs evening) partner games available for Staggered Sweat right now.';
+    } else if (enforceDistinctSports && otherSportsCount < neededPartners && !sandboxNote) {
         sandboxNote = `Only ${otherSportsCount} other sport${otherSportsCount === 1 ? '' : 's'} active today for ${neededPartners} partner slots—capped at max ${maxPerOtherSport} picks per sport.`;
     }
 
-    // Same-Sport Statistical Upgrade Finder (100% consistent with Daily Upsets Radar!)
-    // Includes other sides in the same sport (other games, or other side of same game if strictly better)
     const sameSportAll = extractRankedUpsets(
         games.filter(g => g.sport === anchorPick.sport),
         { ...options, sortBy: 'balanced' }
@@ -375,17 +512,13 @@ export function analyzeCustomMatchup(games, gameId, sideKey, options = {}) {
         const rateDelta = bestSameSport.metricRate - anchorPick.metricRate;
         const holdDelta = anchorPick.hold - bestSameSport.hold;
 
-        // Build apples-to-apples parlay swap using the #1 cross-sport parlay's exact partner legs
         let swappedTopParlay = null;
         if (crossSportParlays.length > 0) {
             const partnerLegs = crossSportParlays[0].legs.slice(1);
             swappedTopParlay = evaluateParlay([bestSameSport, ...partnerLegs], options);
         }
 
-        // STRICT CONSISTENCY RULE: Only recommend an upgrade when the alternative ACTUALLY outscores
-        // the user's anchor pick on the Balanced Upset Score (never contradict #1 on the Radar!).
         const isUpgrade = scoreDelta >= 1.0 || (anchorPick.isTrapLongshot && !bestSameSport.isTrapLongshot);
-
         const vigCaveat = !isUpgrade && anchorPick.hold > 0.055
             ? ` Note: ${anchorPick.teamName}'s ${(anchorPick.hold * 100).toFixed(2)}% hold is slightly above our 5% ideal target, though it still holds the #1 Balanced Upset Score in ${anchorPick.sport}.`
             : '';

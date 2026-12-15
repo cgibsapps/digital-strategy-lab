@@ -5,13 +5,16 @@ import {
 } from './_parlayAuthHelper.js';
 
 /**
- * Auth-gated, KV-cached, Zero-Hallucination Live Matchup Intel Endpoint.
- * Uses keyless ESPN public JSON endpoints (/summary, /teams/{id}/schedule, /news)
- * to return real L5 game logs & scores, official injuries, head-to-head history,
- * ESPN win predictor, and human beat-writer headlines — spending 0 Odds API credits.
+ * Auth-gated, KV-cached, Zero-Hallucination Live Matchup Intel Endpoint (v2.0).
+ * Pulls keyless ESPN /summary, /teams/{id}/schedule, and /news:
+ * - Real Last-5 game logs & scores
+ * - Rest & Back-to-Back (B2B) Fatigue Detector (NBA, NHL, NCAAB, NFL, Soccer)
+ * - Against-The-Spread (ATS) Records
+ * - Outdoor Weather Context (NFL & Soccer wind/temp/rain chaos flags)
+ * - Official Injuries, H2H history, ESPN win predictor, and human beat headlines.
  */
 
-const INTEL_CACHE_TTL_SEC = 3 * 60 * 60; // 3 hours in PARLAY_KV / Edge Cache
+const INTEL_CACHE_TTL_SEC = 3 * 60 * 60; // 3 hours
 
 const ALLOWED_ESPN_PATHS = new Set([
     'football/nfl',
@@ -57,14 +60,9 @@ function parseScoreVal(v) {
     return Number.isFinite(n) ? n : null;
 }
 
-/**
- * Parses recent completed games from ESPN /summary (supports BOTH US `lastFiveGames`
- * and Soccer `form` arrays).
- */
 function extractLastFiveFromSummary(summary, teamName, teamId) {
     const out = [];
 
-    // 1. US Sports shape: summary.lastFiveGames[] = [{ team: { id, displayName }, events: [...] }]
     if (Array.isArray(summary?.lastFiveGames)) {
         const block = summary.lastFiveGames.find(b =>
             matchesTeam(b.team?.displayName || b.team?.name, teamName, b.team?.id, teamId)
@@ -85,20 +83,11 @@ function extractLastFiveFromSummary(summary, teamName, teamId) {
                     else if (res === 'L') { pf = Math.min(s1, s2); pa = Math.max(s1, s2); }
                     else { pf = s1; pa = s2; }
                 }
-                out.push({
-                    date: ev.gameDate || '',
-                    result: res || '',
-                    atVs,
-                    opponent: opp,
-                    score,
-                    pf,
-                    pa
-                });
+                out.push({ date: ev.gameDate || '', result: res || '', atVs, opponent: opp, score, pf, pa });
             }
         }
     }
 
-    // 2. Soccer shape: summary.form[] = [{ team: { id, displayName }, events: [...] }]
     if (!out.length && Array.isArray(summary?.form)) {
         const block = summary.form.find(b =>
             matchesTeam(b.team?.displayName || b.team?.name, teamName, b.team?.id, teamId)
@@ -132,10 +121,6 @@ function extractLastFiveFromSummary(summary, teamName, teamId) {
     return out;
 }
 
-/**
- * Fallback if /summary didn't include lastFiveGames (common for NCAAB / some upcoming slates):
- * Fetches /teams/{teamId}/schedule and pulls the last 5 completed games.
- */
 async function fetchLastFiveFromSchedule(sport, league, teamId) {
     if (!teamId) return [];
     try {
@@ -151,8 +136,7 @@ async function fetchLastFiveFromSchedule(sport, league, teamId) {
 
         for (const ev of events) {
             const comp = ev.competitions?.[0];
-            const isDone = Boolean(comp?.status?.type?.completed);
-            if (!isDone) continue;
+            if (!comp?.status?.type?.completed) continue;
 
             const mine = comp.competitors?.find(c => String(c.id || c.team?.id) === String(teamId));
             const opp = comp.competitors?.find(c => String(c.id || c.team?.id) !== String(teamId));
@@ -173,8 +157,6 @@ async function fetchLastFiveFromSchedule(sport, league, teamId) {
                 pa
             });
         }
-
-        // Most recent first
         return completed.slice(-5).reverse();
     } catch {
         return [];
@@ -182,38 +164,117 @@ async function fetchLastFiveFromSchedule(sport, league, teamId) {
 }
 
 /**
- * Extracts official injuries from ESPN /summary (caps to 5 impactful entries per team).
+ * Computes exact rest days & Back-to-Back (B2B) status from lastFive[0].date vs commenceTime.
  */
+function computeRestProfile(lastFive, commenceIso) {
+    if (!Array.isArray(lastFive) || !lastFive.length || !lastFive[0].date || !commenceIso) {
+        return { restDays: null, isBackToBack: false, gamesInLast4Days: null, label: '' };
+    }
+    const gameMs = Date.parse(commenceIso);
+    const lastMs = Date.parse(lastFive[0].date);
+    if (!Number.isFinite(gameMs) || !Number.isFinite(lastMs) || gameMs <= lastMs) {
+        return { restDays: null, isBackToBack: false, gamesInLast4Days: null, label: '' };
+    }
+
+    const diffHours = (gameMs - lastMs) / 3600_000;
+    const restDays = Math.max(0, Math.round(diffHours / 24) - 1);
+    const isBackToBack = diffHours <= 34; // played yesterday / within ~34h
+
+    let gamesInLast4 = 0;
+    for (const ev of lastFive) {
+        const ms = Date.parse(ev.date || '');
+        if (Number.isFinite(ms) && (gameMs - ms) <= 4.2 * 86400_000 && gameMs > ms) {
+            gamesInLast4++;
+        }
+    }
+
+    let label = '';
+    if (isBackToBack) label = 'BACK-TO-BACK (0 days rest)';
+    else if (restDays === 1) label = '1 day rest';
+    else label = `${restDays} days rest`;
+    if (gamesInLast4 >= 3) label += ` · ${gamesInLast4 + 1}-in-5 stretch`;
+
+    return { restDays, isBackToBack, gamesInLast4Days: gamesInLast4, label };
+}
+
+/**
+ * Extracts Against-The-Spread (ATS) records from ESPN /summary (`againstTheSpread`).
+ */
+function extractAtsRecord(summary, teamName, teamId) {
+    const blocks = Array.isArray(summary?.againstTheSpread) ? summary.againstTheSpread : [];
+    const block = blocks.find(b =>
+        matchesTeam(b.team?.displayName || b.team?.name, teamName, b.team?.id, teamId)
+    );
+    if (!block || !Array.isArray(block.records)) return null;
+
+    const out = { overall: '', home: '', away: '' };
+    for (const r of block.records) {
+        const t = String(r.type || r.name || '').toLowerCase();
+        const wins = Number(r.wins);
+        const losses = Number(r.losses);
+        const pushes = Number(r.pushes || 0);
+        if (!Number.isFinite(wins) || !Number.isFinite(losses)) continue;
+        const txt = pushes > 0 ? `${wins}-${losses}-${pushes}` : `${wins}-${losses}`;
+        if (t.includes('overall') || t === 'total' || t === 'ats') out.overall = txt;
+        else if (t.includes('home')) out.home = txt;
+        else if (t.includes('away') || t.includes('road')) out.away = txt;
+    }
+    return (out.overall || out.home || out.away) ? out : null;
+}
+
+/**
+ * Extracts outdoor weather context from ESPN /summary (`gameInfo.weather`).
+ */
+function extractWeather(summary) {
+    const w = summary?.gameInfo?.weather;
+    if (!w) return null;
+    const condition = cleanText(w.displayValue || w.conditionId || '', 60);
+    const temp = Number.isFinite(Number(w.temperature)) ? Math.round(Number(w.temperature)) : (Number.isFinite(Number(w.highTemperature)) ? Math.round(Number(w.highTemperature)) : null);
+    const wind = Number.isFinite(Number(w.windSpeed)) ? Math.round(Number(w.windSpeed)) : null;
+    const gust = Number.isFinite(Number(w.gust)) ? Math.round(Number(w.gust)) : null;
+
+    if (!condition && temp === null && wind === null) return null;
+
+    const isChaos = (wind !== null && wind >= 14) || /rain|snow|storm|shower|wind|sleet|fog/i.test(condition) || (temp !== null && temp <= 32);
+    const bits = [
+        temp !== null ? `${temp}°F` : '',
+        condition,
+        wind !== null ? `Wind ${wind} mph${gust && gust > wind ? ` (gusts ${gust})` : ''}` : ''
+    ].filter(Boolean);
+
+    return {
+        summary: bits.join(' · '),
+        temp,
+        wind,
+        condition,
+        isChaos
+    };
+}
+
 function extractInjuries(summary, teamName, teamId) {
-    const out = [];
     const blocks = Array.isArray(summary?.injuries) ? summary.injuries : [];
     const block = blocks.find(b =>
         matchesTeam(b.team?.displayName || b.team?.name, teamName, b.team?.id, teamId)
     );
-    if (!block || !Array.isArray(block.injuries)) return out;
+    if (!block || !Array.isArray(block.injuries)) return [];
 
     const priority = { out: 1, 'injured reserve': 1, ir: 1, suspended: 1, doubtful: 2, questionable: 3, 'day-to-day': 4 };
 
-    const parsed = block.injuries
+    return block.injuries
         .map(inj => {
             const name = inj.athlete?.displayName || inj.athlete?.shortName || '';
             const pos = inj.athlete?.position?.abbreviation || '';
             const status = String(inj.status || inj.type?.description || '').trim();
             const detail = cleanText(inj.shortComment || inj.details?.type || inj.details?.detail || '', 70);
             if (!name || !status) return null;
-            const rank = priority[status.toLowerCase()] ?? 5;
-            return { name, pos, status, detail, rank };
+            return { name, pos, status, detail, rank: priority[status.toLowerCase()] ?? 5 };
         })
         .filter(Boolean)
         .sort((a, b) => a.rank - b.rank)
-        .slice(0, 5);
-
-    return parsed.map(({ name, pos, status, detail }) => ({ name, pos, status, detail }));
+        .slice(0, 5)
+        .map(({ name, pos, status, detail }) => ({ name, pos, status, detail }));
 }
 
-/**
- * Extracts Head-to-Head recent meetings from ESPN /summary (`headToHeadGames` or `seasonseries`).
- */
 function extractHeadToHead(summary, homeTeam, awayTeam) {
     const meetings = [];
 
@@ -226,24 +287,20 @@ function extractHeadToHead(summary, homeTeam, awayTeam) {
             if (!score) continue;
             meetings.push({
                 date: ev.gameDate ? String(ev.gameDate).slice(0, 10) : '',
-                summary: `${ev.homeTeamId ? '' : ''}${ev.opponent?.displayName ? `${block.team?.shortDisplayName || homeTeam} vs ${ev.opponent.displayName}` : `${awayTeam} @ ${homeTeam}`}: ${score} (${ev.gameResult || ''})`.replace(/\(\s*\)/, '').trim()
+                summary: `${ev.opponent?.displayName ? `${block.team?.shortDisplayName || homeTeam} vs ${ev.opponent.displayName}` : `${awayTeam} @ ${homeTeam}`}: ${score} (${ev.gameResult || ''})`.replace(/\(\s*\)/, '').trim()
             });
         }
     }
 
     if (!meetings.length && Array.isArray(summary?.seasonseries)) {
         for (const ser of summary.seasonseries) {
-            if (ser.summary) {
-                meetings.push({ date: '', summary: cleanText(ser.summary, 110) });
-            }
+            if (ser.summary) meetings.push({ date: '', summary: cleanText(ser.summary, 110) });
             for (const ev of (ser.events || []).slice(0, 3)) {
                 if (!ev.statusType?.completed) continue;
                 const comps = ev.competitors || [];
                 if (comps.length >= 2) {
-                    const c1 = comps[0];
-                    const c2 = comps[1];
-                    const s1 = parseScoreVal(c1.score);
-                    const s2 = parseScoreVal(c2.score);
+                    const c1 = comps[0]; const c2 = comps[1];
+                    const s1 = parseScoreVal(c1.score); const s2 = parseScoreVal(c2.score);
                     if (s1 !== null && s2 !== null) {
                         meetings.push({
                             date: ev.date ? String(ev.date).slice(0, 10) : '',
@@ -254,13 +311,9 @@ function extractHeadToHead(summary, homeTeam, awayTeam) {
             }
         }
     }
-
     return meetings.slice(0, 4);
 }
 
-/**
- * Extracts ESPN's independent pregame win predictor (when published on /summary).
- */
 function extractPredictor(summary) {
     const pred = summary?.predictor;
     if (!pred) return null;
@@ -273,9 +326,6 @@ function extractPredictor(summary) {
     };
 }
 
-/**
- * Fetches latest 2 real human-written beat headlines for a team from ESPN News API.
- */
 async function fetchTeamNews(sport, league, teamId) {
     if (!teamId) return [];
     try {
@@ -286,8 +336,7 @@ async function fetchTeamNews(sport, league, teamId) {
         });
         if (!res.ok) return [];
         const raw = await res.json();
-        const articles = Array.isArray(raw?.articles) ? raw.articles : [];
-        return articles.slice(0, 2).map(a => ({
+        return (raw?.articles || []).slice(0, 2).map(a => ({
             headline: cleanText(a.headline || '', 130),
             description: cleanText(a.description || '', 160),
             published: a.published || '',
@@ -298,11 +347,7 @@ async function fetchTeamNews(sport, league, teamId) {
     }
 }
 
-/**
- * Builds a strictly factual, 1-2 sentence deterministic team report from verified ESPN JSON.
- * ZERO hallucination, ZERO canned sport clichés: only cites facts actually present.
- */
-function buildFactualTeamBrief(teamName, lastFive, injuries, news, unitLabel) {
+function buildFactualTeamBrief(teamName, lastFive, injuries, news, rest, ats, unitLabel) {
     const sentences = [];
 
     if (lastFive.length > 0) {
@@ -313,30 +358,34 @@ function buildFactualTeamBrief(teamName, lastFive, injuries, news, unitLabel) {
             else if (g.result === 'L') l++;
             else if (g.result === 'D' || g.result === 'T') d++;
             if (g.pf !== null && g.pa !== null) {
-                pfSum += g.pf;
-                paSum += g.pa;
-                scoreCnt++;
+                pfSum += g.pf; paSum += g.pa; scoreCnt++;
             }
         }
         const recStr = d > 0 ? `${w}-${l}-${d}` : `${w}-${l}`;
         const avgBit = scoreCnt >= 2
             ? `, averaging ${(pfSum / scoreCnt).toFixed(1)} ${unitLabel} scored and ${(paSum / scoreCnt).toFixed(1)} allowed`
             : '';
-
         const recentSnips = lastFive.slice(0, 2).map(g => {
             const sc = g.score ? ` (${g.score})` : '';
             return `${g.result ? `${g.result} ` : ''}${g.atVs} ${g.opponent}${sc}`.trim();
         }).join('; ');
 
         sentences.push(
-            `${teamName} is ${recStr} across its last ${lastFive.length}${avgBit}${recentSnips ? ` — most recently ${recentSnips}` : ''}.`
+            `${teamName} is ${recStr} in its last ${lastFive.length}${avgBit}${recentSnips ? ` — recently ${recentSnips}` : ''}.`
         );
     }
 
+    const extraFacts = [];
+    if (rest?.isBackToBack) extraFacts.push('Playing on a Back-to-Back (0 days rest)');
+    else if (rest?.restDays !== null && rest?.restDays >= 3) extraFacts.push(`${rest.restDays} days rest`);
+    if (ats?.overall) extraFacts.push(`ATS: ${ats.overall}`);
     if (injuries.length > 0) {
-        const keyList = injuries.slice(0, 3).map(i => `${i.name}${i.pos ? ` (${i.pos})` : ''} — ${i.status}`).join(', ');
-        const more = injuries.length > 3 ? ` (+${injuries.length - 3} more)` : '';
-        sentences.push(`Injury report: ${keyList}${more}.`);
+        const keyList = injuries.slice(0, 2).map(i => `${i.name} (${i.status})`).join(', ');
+        extraFacts.push(`Injuries: ${keyList}${injuries.length > 2 ? ` +${injuries.length - 2}` : ''}`);
+    }
+
+    if (extraFacts.length > 0) {
+        sentences.push(`${extraFacts.join(' · ')}.`);
     } else if (news.length > 0 && sentences.length < 2) {
         sentences.push(`Latest wire: "${news[0].headline}"`);
     }
@@ -344,7 +393,6 @@ function buildFactualTeamBrief(teamName, lastFive, injuries, news, unitLabel) {
     if (!sentences.length) {
         return `No recent ESPN game log or injury bulletin was returned for ${teamName} ahead of this matchup.`;
     }
-
     return sentences.slice(0, 2).join(' ');
 }
 
@@ -368,13 +416,14 @@ export async function onRequest(context) {
     const awayTeam = String(url.searchParams.get('awayTeam') || 'Away').trim();
     const homeTeamIdParam = String(url.searchParams.get('homeTeamId') || '').trim();
     const awayTeamIdParam = String(url.searchParams.get('awayTeamId') || '').trim();
+    const commenceTimeParam = String(url.searchParams.get('commenceTime') || '').trim();
 
     if (!ALLOWED_ESPN_PATHS.has(`${sport}/${league}`)) {
         return jsonResp({ error: 'Unsupported ESPN sport/league path' }, 400);
     }
 
     const cacheKeyId = eventId || `${normKey(awayTeam)}-${normKey(homeTeam)}`.replace(/\s+/g, '_');
-    const cacheTag = `upe-intel-v1-${league}-${cacheKeyId}`;
+    const cacheTag = `upe-intel-v2-${league}-${cacheKeyId}`;
 
     const kv = env?.PARLAY_KV || null;
     const edgeCache = typeof caches !== 'undefined' ? caches.default : null;
@@ -383,26 +432,16 @@ export async function onRequest(context) {
     if (kv) {
         try {
             const kvRaw = await kv.get(cacheTag);
-            if (kvRaw) {
-                return jsonResp({ ...JSON.parse(kvRaw), servedFromCache: 'cloudflare-kv' }, 200);
-            }
-        } catch {
-            // Continue to Edge Cache / live fetch
-        }
+            if (kvRaw) return jsonResp({ ...JSON.parse(kvRaw), servedFromCache: 'cloudflare-kv' }, 200);
+        } catch { /* continue */ }
     }
     if (edgeCache) {
         try {
             const cached = await edgeCache.match(edgeCacheKey);
-            if (cached) {
-                const parsed = await cached.json();
-                return jsonResp({ ...parsed, servedFromCache: 'edge-cache' }, 200);
-            }
-        } catch {
-            // Continue to live fetch
-        }
+            if (cached) return jsonResp({ ...(await cached.json()), servedFromCache: 'edge-cache' }, 200);
+        } catch { /* continue */ }
     }
 
-    // 1. Fetch ESPN Game Summary (if eventId available)
     let summary = null;
     if (eventId && /^\d+$/.test(eventId)) {
         try {
@@ -411,22 +450,20 @@ export async function onRequest(context) {
                 headers: { 'Accept': 'application/json' },
                 cf: { cacheTtl: 1200, cacheEverything: true }
             });
-            if (res.ok) {
-                summary = await res.json();
-            }
+            if (res.ok) summary = await res.json();
         } catch {
             summary = null;
         }
     }
 
-    // Resolve team IDs from summary header if not supplied
-    const headerComps = summary?.header?.competitions?.[0]?.competitors || [];
+    const headerComp = summary?.header?.competitions?.[0];
+    const headerComps = headerComp?.competitors || [];
     const sumHome = headerComps.find(c => c.homeAway === 'home');
     const sumAway = headerComps.find(c => c.homeAway === 'away');
     const homeTeamId = homeTeamIdParam || (sumHome?.id ? String(sumHome.id) : '');
     const awayTeamId = awayTeamIdParam || (sumAway?.id ? String(sumAway.id) : '');
+    const effectiveCommence = commenceTimeParam || headerComp?.date || '';
 
-    // 2. Extract L5 from summary; fall back to /teams/{id}/schedule for any missing team
     let homeLastFive = summary ? extractLastFiveFromSummary(summary, homeTeam, homeTeamId) : [];
     let awayLastFive = summary ? extractLastFiveFromSummary(summary, awayTeam, awayTeamId) : [];
 
@@ -440,6 +477,11 @@ export async function onRequest(context) {
     if (!homeLastFive.length && homeSched.length) homeLastFive = homeSched;
     if (!awayLastFive.length && awaySched.length) awayLastFive = awaySched;
 
+    const homeRest = computeRestProfile(homeLastFive, effectiveCommence);
+    const awayRest = computeRestProfile(awayLastFive, effectiveCommence);
+    const homeAts = summary ? extractAtsRecord(summary, homeTeam, homeTeamId) : null;
+    const awayAts = summary ? extractAtsRecord(summary, awayTeam, awayTeamId) : null;
+    const weather = summary ? extractWeather(summary) : null;
     const homeInjuries = summary ? extractInjuries(summary, homeTeam, homeTeamId) : [];
     const awayInjuries = summary ? extractInjuries(summary, awayTeam, awayTeamId) : [];
     const headToHead = summary ? extractHeadToHead(summary, homeTeam, awayTeam) : [];
@@ -451,15 +493,12 @@ export async function onRequest(context) {
         : '';
 
     const previewArticle = summary?.article?.headline
-        ? {
-            headline: cleanText(summary.article.headline, 140),
-            description: cleanText(summary.article.description || '', 190)
-        }
+        ? { headline: cleanText(summary.article.headline, 140), description: cleanText(summary.article.description || '', 190) }
         : null;
 
     const unitLabel = (sport === 'soccer' || sport === 'hockey') ? 'goals' : 'pts';
-    const homeBrief = buildFactualTeamBrief(homeTeam, homeLastFive, homeInjuries, homeNews, unitLabel);
-    const awayBrief = buildFactualTeamBrief(awayTeam, awayLastFive, awayInjuries, awayNews, unitLabel);
+    const homeBrief = buildFactualTeamBrief(homeTeam, homeLastFive, homeInjuries, homeNews, homeRest, homeAts, unitLabel);
+    const awayBrief = buildFactualTeamBrief(awayTeam, awayLastFive, awayInjuries, awayNews, awayRest, awayAts, unitLabel);
 
     const payload = {
         source: summary ? 'espn-summary-live' : 'espn-team-live',
@@ -467,6 +506,7 @@ export async function onRequest(context) {
         fetchedAt: new Date().toISOString(),
         eventId: eventId || null,
         venue,
+        weather,
         previewArticle,
         predictor,
         headToHead,
@@ -474,6 +514,8 @@ export async function onRequest(context) {
             team: homeTeam,
             brief: homeBrief,
             lastFive: homeLastFive,
+            rest: homeRest,
+            ats: homeAts,
             injuries: homeInjuries,
             news: homeNews
         },
@@ -481,31 +523,24 @@ export async function onRequest(context) {
             team: awayTeam,
             brief: awayBrief,
             lastFive: awayLastFive,
+            rest: awayRest,
+            ats: awayAts,
             injuries: awayInjuries,
             news: awayNews
         }
     };
 
     if (kv) {
-        try {
-            context.waitUntil(kv.put(cacheTag, JSON.stringify(payload), { expirationTtl: INTEL_CACHE_TTL_SEC }));
-        } catch {
-            // Ignore KV write errors
-        }
+        try { context.waitUntil(kv.put(cacheTag, JSON.stringify(payload), { expirationTtl: INTEL_CACHE_TTL_SEC })); } catch { /* ignore */ }
     }
     if (edgeCache) {
         try {
             const toCache = new Response(JSON.stringify(payload), {
                 status: 200,
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Cache-Control': `public, max-age=${INTEL_CACHE_TTL_SEC}`
-                }
+                headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${INTEL_CACHE_TTL_SEC}` }
             });
             context.waitUntil(edgeCache.put(edgeCacheKey, toCache));
-        } catch {
-            // Ignore Edge cache write errors
-        }
+        } catch { /* ignore */ }
     }
 
     return jsonResp(payload, 200);

@@ -1,9 +1,7 @@
 /**
- * On-Demand Matchup Intel Client Service
- * Lazily fetches real ESPN L5 game logs, official injuries, H2H history, ESPN win predictor,
- * and team beat headlines from /api/parlay-intel (0 Odds API credits, 3h PARLAY_KV cache).
- * Deduplicates in-flight requests and caches per browser session so expanding the same game
- * across Module 01, Module 02, and Module 03 never re-fetches.
+ * On-Demand Matchup Intel Client Service (v2.0)
+ * Passes commenceTime so /api/parlay-intel calculates exact Rest Days & Back-to-Back flags
+ * alongside L5 game logs, ATS records, weather, official injuries, H2H, and beat headlines.
  */
 
 const intelCache = new Map();
@@ -38,13 +36,16 @@ function buildSnapshotIntel(game) {
         servedFromCache: 'local-fallback',
         fetchedAt: new Date().toISOString(),
         venue: game.espn?.venue || '',
+        weather: null,
         previewArticle: null,
         predictor: null,
         headToHead: [],
         home: {
             team: game.homeTeam,
-            brief: `${game.homeTeam}${hRec}.${hL10} Snapshot mode active — connect live FanDuel/ESPN feed for live L5 scores, official injury lists, and beat wire headlines.`.trim(),
+            brief: `${game.homeTeam}${hRec}.${hL10} Connect live FanDuel/ESPN feed for live L5 scores, B2B rest flags, ATS, injuries, and wire headlines.`.trim(),
             lastFive: [],
+            rest: null,
+            ats: null,
             injuries: [],
             news: []
         },
@@ -52,6 +53,8 @@ function buildSnapshotIntel(game) {
             team: game.awayTeam,
             brief: `${game.awayTeam}${aRec}.${aL10} ${customAngle}`.trim(),
             lastFive: [],
+            rest: null,
+            ats: null,
             injuries: [],
             news: []
         }
@@ -69,21 +72,15 @@ export function clearIntelCache() {
 
 export async function fetchMatchupIntel(game) {
     if (!game || !game.id) return null;
+    if (intelCache.has(game.id)) return intelCache.get(game.id);
 
-    if (intelCache.has(game.id)) {
-        return intelCache.get(game.id);
-    }
-
-    // Local snapshot games use snapshot metadata cleanly without wasting network calls
     if (String(game.id).startsWith('snap-')) {
         const snap = buildSnapshotIntel(game);
         intelCache.set(game.id, snap);
         return snap;
     }
 
-    if (inFlight.has(game.id)) {
-        return inFlight.get(game.id);
-    }
+    if (inFlight.has(game.id)) return inFlight.get(game.id);
 
     const { sport, league } = resolveEspnPath(game);
     const params = new URLSearchParams({
@@ -95,6 +92,7 @@ export async function fetchMatchupIntel(game) {
     if (game.espn?.eventId) params.set('eventId', game.espn.eventId);
     if (game.espn?.homeTeamId) params.set('homeTeamId', game.espn.homeTeamId);
     if (game.espn?.awayTeamId) params.set('awayTeamId', game.espn.awayTeamId);
+    if (game.commenceTime) params.set('commenceTime', game.commenceTime);
 
     const promise = (async () => {
         try {
@@ -117,7 +115,7 @@ export async function fetchMatchupIntel(game) {
         } catch {
             return {
                 error: true,
-                message: 'Unable to reach /api/parlay-intel (deploy to Cloudflare Pages or run wrangler pages dev).'
+                message: 'Unable to reach /api/parlay-intel.'
             };
         } finally {
             inFlight.delete(game.id);

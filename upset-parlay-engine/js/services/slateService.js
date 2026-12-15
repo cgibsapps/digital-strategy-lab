@@ -1,15 +1,15 @@
 /**
- * Fetches morning-cached or freshly refreshed FanDuel + sharp odds & ESPN/NHL trends
- * from the auth-protected /api/parlay-slate Cloudflare Pages Function.
- * Falls back cleanly to buildFallbackSlate() so the Matrix engine never renders empty.
+ * Fetches per-sport KV-cached or freshly refreshed FanDuel + sharp odds & ESPN/NHL trends
+ * from /api/parlay-slate. Supports full slate loads AND 1-credit single-sport refreshes.
  */
 
 import { buildFallbackSlate } from '../data/fallbackSlate.js';
 
-export async function fetchMorningSlate({ refresh = false, extraSoccer = false } = {}) {
+export async function fetchMorningSlate({ refresh = false, extraSoccer = false, sport = '' } = {}) {
     const params = new URLSearchParams();
     if (refresh) params.set('refresh', '1');
     if (extraSoccer) params.set('extraSoccer', '1');
+    if (sport) params.set('sport', sport);
     const qs = params.toString() ? `?${params.toString()}` : '';
 
     try {
@@ -26,13 +26,8 @@ export async function fetchMorningSlate({ refresh = false, extraSoccer = false }
         if (res.ok) {
             const data = await res.json();
             if (Array.isArray(data.games) && data.games.length >= 2) {
-                return {
-                    unauthorized: false,
-                    ...data,
-                    usedFallback: false
-                };
+                return { unauthorized: false, ...data, usedFallback: false };
             }
-            // Live endpoint responded cleanly, but off-hours/no active games -> enrich with fallback demo slate
             const fb = buildFallbackSlate();
             return {
                 unauthorized: false,
@@ -48,7 +43,7 @@ export async function fetchMorningSlate({ refresh = false, extraSoccer = false }
             };
         }
     } catch {
-        // Network / static dev fallback
+        // Offline / local static fallback
     }
 
     const fb = buildFallbackSlate();

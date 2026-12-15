@@ -1,78 +1,40 @@
-# Upset Parlay Engine — Deployment & Cloudflare Password Guide
+# Upset Parlay Engine v2.0 — Deployment, Cloudflare Secrets & GitHub Privacy Guide
 
-This standalone Matrix-themed project is designed to live privately at:
-**`https://cgibsonlab.com/upset-parlay-engine`**
-
-It is **not linked** from `index.html`, `hub.js`, `job-packs.js`, or any other page on your site, and automatically sends `X-Robots-Tag: noindex, nofollow, noarchive` headers via `functions/upset-parlay-engine/_middleware.js`.
+Private Matrix-themed route: **`https://cgibsonlab.com/upset-parlay-engine`**
+Unlisted from every public page on `cgibsonlab.com` and protected by server-side HMAC-SHA256 cookies + `noindex, nofollow` middleware.
 
 ---
 
-## 1. Install into Your Repo & Push to GitHub
+## 1. Install v2.0 into Your Repo & Push
 
-Unzip `upset-parlay-engine-package.zip` directly inside the root of your `digital-strategy-lab/` repository so the folders merge cleanly:
-
-```text
-digital-strategy-lab/
-├── upset-parlay-engine/            <-- NEW (standalone Matrix app)
-└── functions/
-    ├── api/
-    │   ├── _parlayAuthHelper.js    <-- NEW (HMAC-SHA256 cookie auth)
-    │   ├── parlay-auth.js          <-- NEW (verifies PARLAY_ENGINE_PASSWORD)
-    │   ├── parlay-slate.js         <-- NEW (auth-gated FanDuel + ESPN Scoreboard proxy)
-│   └── parlay-intel.js         <-- NEW (auth-gated lazy ESPN L5/injuries/wire proxy)
-    └── upset-parlay-engine/
-        └── _middleware.js          <-- NEW (noindex + privacy headers)
-```
-
-Then push straight to Cloudflare Pages:
+Unzip `upset-parlay-engine-v2-package.zip` directly inside the root of `digital-strategy-lab/`:
 
 ```bash
+cd ~/path/to/digital-strategy-lab
+unzip -o ~/Downloads/upset-parlay-engine-v2-package.zip
 git status
 git add upset-parlay-engine functions
-git commit -m "Add password-protected Matrix Upset Parlay Engine"
+git commit -m "Upgrade Upset Parlay Engine to v2.0 (Ticket Vault, Cashout Auditor, 1-Cr Refresh, B2B/ATS/Weather, Deep Links)"
 git push origin main
 ```
 
 ---
 
-## 2. Set (or Change) Your Password in Cloudflare Pages
+## 2. Cloudflare Pages Secrets & Bindings
 
-1. Open **Cloudflare Dashboard → Workers & Pages → `digital-strategy-lab` → Settings → Variables and Secrets**.
-2. Click **Add** → select **Secret** (encrypted):
-   * **Variable name:** `PARLAY_ENGINE_PASSWORD`
-   * **Value:** *(your chosen passkey)*
-3. Confirm your existing **`ODDS_API_KEY`** secret is still present (this engine reuses it automatically for live FanDuel + Pinnacle/consensus odds!).
-4. *(Optional)* To persist the morning odds cache across edge regions even longer, you can bind a Cloudflare KV Namespace named `PARLAY_KV` under **Settings → Bindings** — completely optional because the Cloudflare Edge Cache automatically caches each Eastern morning grab for 18 hours (with a 15-minute server-side refresh lockout).
-5. Click **Save**, then trigger a quick **Retry deployment** (under **Deployments**) so the new secret takes effect.
-
-### Changing the Password on the Go
-Whenever you want to change the password:
-1. Edit `PARLAY_ENGINE_PASSWORD` in Cloudflare Pages → **Settings → Variables and Secrets** and redeploy (~20 seconds, zero code edits).
-2. Because every session cookie is HMAC-signed directly with `PARLAY_ENGINE_PASSWORD`, **all previous logins are invalidated immediately** the moment the new password goes live.
+1. **`PARLAY_ENGINE_PASSWORD`** *(Required Secret)*: Controls the Matrix passkey screen. Changing it in Cloudflare and redeploying immediately invalidates all old sessions.
+2. **`PARLAY_KV`** *(Recommended KV Binding)*: Powers:
+   * Per-sport 18-hour daily caching (1-credit single-sport refreshes + 2-credit Serie A/La Liga toggle).
+   * Morning Open odds snapshots (for live `STEAM`/`DRIFT` badges and Closing Line Value).
+   * Cross-device **Ticket Vault** persistence (Module 05).
+   * 3-hour caching of ESPN L5/B2B/ATS/Weather/Injury matchup intel.
+3. **`ODDS_API_KEY`** *(Existing Secret)* — or optionally add a separate **`PARLAY_ODDS_API_KEY`** secret if you want to isolate this private engine's 500-credit monthly quota from the public `odds-reality-lab` tool.
 
 ---
 
-## 3. Local Testing with Wrangler (Optional)
+## 3. Keeping This Project Off Public GitHub (Whenever You're Ready)
 
-Create or update `.dev.vars` in the repo root (ignored by Git):
+Because `digital-strategy-lab` is currently pushed to `github.com/cgibsapps/digital-strategy-lab`, if that repo is Public, anyone browsing GitHub can see the `upset-parlay-engine/` folder (your password itself is safe in Cloudflare Secrets, never in Git). Two clean ways to hide it whenever you want:
 
-```env
-PARLAY_ENGINE_PASSWORD=my-local-pass
-ODDS_API_KEY=your_odds_api_key
-```
-
-Then run:
-
-```bash
-npx wrangler pages dev .
-```
-
-Visit `http://localhost:8788/upset-parlay-engine` (if `.dev.vars` doesn't specify `PARLAY_ENGINE_PASSWORD`, localhost accepts `matrix-local`; production always fails closed until `PARLAY_ENGINE_PASSWORD` is configured in Cloudflare).
-
----
-
-## 4. Odds API Credit Budget (500 Free Credits / Month)
-
-* Standard morning grab (5 core sports: NFL, NBA, NHL, NCAAB, Soccer EPL) with `fanduel,pinnacle,draftkings,betmgm,caesars` costs **5 credits total** (1 credit/sport).
-* 1 cached grab per morning × 30 days = **150 credits/month**, leaving **350 credits (~70 manual `[REFRESH FANDUEL ODDS]` clicks/month)**.
-* Checking **Include Serie A & La Liga** adds +2 credits on that refresh.
+* **Option A (Fastest — 30 seconds):** Switch `cgibsapps/digital-strategy-lab` to **Private** in GitHub (**Settings → Danger Zone → Change visibility → Private**). Cloudflare Pages deploys seamlessly from private GitHub repos on the Free tier, and `cgibsonlab.com` stays 100% public.
+* **Option B (Keep `digital-strategy-lab` Public, hide ONLY the parlay tool):** Move `upset-parlay-engine/` and its `functions/api/parlay-*.js` files into a separate **Private** GitHub repo deployed to its own Cloudflare Pages project (e.g., `engine.cgibsonlab.com`), then `git rm -r upset-parlay-engine functions/upset-parlay-engine functions/api/parlay-*.js functions/api/_parlayAuthHelper.js` from your public lab repo.

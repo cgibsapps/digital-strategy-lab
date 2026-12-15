@@ -28,6 +28,7 @@ export function renderUpsetsBoard(rootEl, games, state, callbacks) {
     const cleanCount = allUpsets.filter(p => !p.isTrapLongshot && p.hold <= 0.05).length;
     const trapCount = allUpsets.filter(p => p.isTrapLongshot).length;
     const earlyCount = allUpsets.filter(p => p.isEarlyLock).length;
+    const movedCount = allUpsets.filter(p => p.lineMovement?.moved).length;
     const activeSort = state.boardSort || 'balanced';
 
     const pickById = new Map(filtered.map(p => [p.pickId, p]));
@@ -38,7 +39,7 @@ export function renderUpsetsBoard(rootEl, games, state, callbacks) {
                 <p class="terminal-kicker">MODULE_01 // FANDUEL MORNING UPSET SCANNER</p>
                 <h2 class="section-title">Daily Best Bet Upsets Ranked by Balanced Value</h2>
                 <p class="section-sub">
-                    Every upcoming game is stripped of 2-way or 3-way vig, checked for favorite-longshot bias via Power Devig, and scored 0&ndash;100. Expand any card&rsquo;s <strong>Scouting Report</strong> to load live ESPN last-5 results, official injuries, H2H, and beat headlines on demand (0 Odds API credits).
+                    Every upcoming game is stripped of 2-way or 3-way vig, checked via Power Devig, tracked for morning-to-current line movement, and linked directly to FanDuel when available. Expand any card for live ESPN L5 form, B2B rest flags, ATS, weather &amp; injuries.
                 </p>
             </div>
             <div class="mini-kpi-strip">
@@ -47,7 +48,11 @@ export function renderUpsetsBoard(rootEl, games, state, callbacks) {
                     <strong class="mini-kpi-val is-good">${cleanCount}</strong>
                 </div>
                 <div class="mini-kpi">
-                    <span class="mini-kpi-label">PRE-4PM EARLY LOCKS</span>
+                    <span class="mini-kpi-label">LINE MOVERS</span>
+                    <strong class="mini-kpi-val is-cyan">${movedCount}</strong>
+                </div>
+                <div class="mini-kpi">
+                    <span class="mini-kpi-label">PRE-4PM LOCKS</span>
                     <strong class="mini-kpi-val is-purple">${earlyCount}</strong>
                 </div>
                 <div class="mini-kpi">
@@ -123,7 +128,6 @@ export function renderUpsetsBoard(rootEl, games, state, callbacks) {
         });
     });
 
-    // Lazy-load live ESPN matchup intel whenever a Scouting Report drawer is opened
     rootEl.querySelectorAll('details[data-intel-pick]').forEach(detailsEl => {
         detailsEl.addEventListener('toggle', async () => {
             if (!detailsEl.open || detailsEl.dataset.intelLoaded === '1') return;
@@ -211,14 +215,14 @@ function renderUpsetCard(pick, rank, state) {
             </div>
 
             <details class="scouting-drawer" data-intel-pick="${escapeHtml(pick.pickId)}" data-intel-loaded="${cachedIntel ? '1' : '0'}">
-                <summary>&gt; LIVE MATCHUP REPORT: L5 FORM, INJURIES, WIRE &amp; MATH AUDIT</summary>
+                <summary>&gt; LIVE MATCHUP REPORT: L5 FORM, REST/B2B, ATS, WEATHER &amp; INJURIES</summary>
                 <div class="scouting-body">
                     <p><strong>Season Splits:</strong> ${escapeHtml(scout.teamProfile)} ${escapeHtml(scout.oppProfile)}</p>
                     ${scout.scoreboardHeadline ? `<p><strong>Matchup Note:</strong> ${escapeHtml(scout.scoreboardHeadline)}</p>` : ''}
                     <div data-live-intel-slot>
                         ${cachedIntel
                             ? renderLiveIntelMarkup(cachedIntel, pick)
-                            : '<p class="intel-muted">&gt; Expanding loads live ESPN last-5 scores, injury report, H2H &amp; beat headlines...</p>'}
+                            : '<p class="intel-muted">&gt; Expanding loads live ESPN last-5 scores, B2B rest flags, ATS, weather, injuries &amp; wire...</p>'}
                     </div>
                     <p class="math-footnote"><strong>Pricing Audit:</strong> ${escapeHtml(scout.mathAngle)} (Score: ${pick.upsetScore.toFixed(1)}/100 &bull; Power Devig k=${pick.powerExponent.toFixed(3)} = ${formatPct(pick.fdPowerProb)} vs. Prop ${formatPct(pick.propProb)}).</p>
                 </div>
@@ -226,8 +230,11 @@ function renderUpsetCard(pick, rank, state) {
 
             <div class="card-footer-actions">
                 <button type="button" class="matrix-btn is-sm" data-inspect-game="${escapeHtml(pick.gameId)}" data-inspect-side="${escapeHtml(pick.sideKey)}">
-                    [BUILD CROSS-SPORT PARLAYS WITH THIS PICK &rarr;]
+                    [BUILD CROSS-SPORT PARLAYS &rarr;]
                 </button>
+                ${pick.fdLink ? `
+                    <a href="${escapeHtml(pick.fdLink)}" target="_blank" rel="noopener noreferrer" class="matrix-btn is-sm is-fd-link">[FANDUEL &#8599;]</a>
+                ` : ''}
             </div>
         </article>
     `;

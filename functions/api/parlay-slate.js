@@ -5,32 +5,30 @@ import {
 } from './_parlayAuthHelper.js';
 
 /**
- * Auth-protected multi-sport FanDuel + sharp benchmark odds & ESPN/NHL trends proxy (v1.2).
- * - Reuses existing ODDS_API_KEY secret in Cloudflare Pages.
- * - Uses 5 core sports by default (5 credits/refresh: NFL, NBA, NHL, NCAAB, EPL).
- * - Optional ?extraSoccer=1 adds Serie A + La Liga (+2 credits).
- * - Matches every Odds API game to its keyless ESPN Scoreboard eventId, team IDs,
- *   home/away record splits, venue, and soccer L5 form string—enabling zero-hallucination
- *   on-demand matchup reports via /api/parlay-intel.
- * - Caches 18 hours per Eastern day in PARLAY_KV / Edge Cache with a 15-min refresh lockout.
+ * Auth-protected multi-sport FanDuel + sharp benchmark odds & ESPN/NHL trends proxy (v2.0).
+ * - Per-sport PARLAY_KV caching (18h TTL per Eastern day) so:
+ *     * Toggling Serie A & La Liga only spends 2 credits (not 7).
+ *     * Clicking a single-sport refresh (?sport=NBA&refresh=1) only spends 1 credit.
+ * - Saves a lightweight Morning Open snapshot per sport in PARLAY_KV so every refresh
+ *   surfaces exact Line Movement (STEAM / DRIFT) and powers CLV tracking in Module 05.
+ * - Requests includeLinks=true (0 extra credits) for direct FanDuel betslip/event links.
+ * - Supports optional dedicated PARLAY_ODDS_API_KEY secret (falling back to ODDS_API_KEY).
  */
 
-const CORE_SPORTS = [
-    { key: 'NFL',    oddsKey: 'americanfootball_nfl', espnSport: 'football',   espnLeague: 'nfl',                     isThreeWay: false },
-    { key: 'NBA',    oddsKey: 'basketball_nba',       espnSport: 'basketball', espnLeague: 'nba',                     isThreeWay: false },
-    { key: 'NHL',    oddsKey: 'icehockey_nhl',        espnSport: 'hockey',     espnLeague: 'nhl',                     isThreeWay: false },
-    { key: 'NCAAB',  oddsKey: 'basketball_ncaab',     espnSport: 'basketball', espnLeague: 'mens-college-basketball', isThreeWay: false },
-    { key: 'Soccer', oddsKey: 'soccer_epl',           espnSport: 'soccer',     espnLeague: 'eng.1',                   isThreeWay: true, subLeague: 'EPL' }
-];
-
-const EXTRA_SOCCER_SPORTS = [
-    { key: 'Soccer', oddsKey: 'soccer_italy_serie_a', espnSport: 'soccer',     espnLeague: 'ita.1',                   isThreeWay: true, subLeague: 'Serie A' },
-    { key: 'Soccer', oddsKey: 'soccer_spain_la_liga', espnSport: 'soccer',     espnLeague: 'esp.1',                   isThreeWay: true, subLeague: 'La Liga' }
+const SPORTS_CATALOG = [
+    { id: 'NFL',    key: 'NFL',    oddsKey: 'americanfootball_nfl', espnSport: 'football',   espnLeague: 'nfl',                     isThreeWay: false, core: true },
+    { id: 'NBA',    key: 'NBA',    oddsKey: 'basketball_nba',       espnSport: 'basketball', espnLeague: 'nba',                     isThreeWay: false, core: true },
+    { id: 'NHL',    key: 'NHL',    oddsKey: 'icehockey_nhl',        espnSport: 'hockey',     espnLeague: 'nhl',                     isThreeWay: false, core: true },
+    { id: 'NCAAB',  key: 'NCAAB',  oddsKey: 'basketball_ncaab',     espnSport: 'basketball', espnLeague: 'mens-college-basketball', isThreeWay: false, core: true },
+    { id: 'EPL',    key: 'Soccer', oddsKey: 'soccer_epl',           espnSport: 'soccer',     espnLeague: 'eng.1',                   isThreeWay: true,  core: true,  subLeague: 'EPL' },
+    { id: 'SERIEA', key: 'Soccer', oddsKey: 'soccer_italy_serie_a', espnSport: 'soccer',     espnLeague: 'ita.1',                   isThreeWay: true,  core: false, subLeague: 'Serie A' },
+    { id: 'LALIGA', key: 'Soccer', oddsKey: 'soccer_spain_la_liga', espnSport: 'soccer',     espnLeague: 'esp.1',                   isThreeWay: true,  core: false, subLeague: 'La Liga' }
 ];
 
 const BOOKMAKERS_PARAM = 'fanduel,pinnacle,draftkings,betmgm,caesars';
-const EDGE_CACHE_TTL_SEC = 18 * 60 * 60; // 18 hours (true once-per-day morning cache across Eastern day)
-const REFRESH_LOCKOUT_MS = 15 * 60 * 1000; // 15-minute server-side guard against duplicate manual refreshes
+const SPORT_CACHE_TTL_SEC = 18 * 60 * 60; // 18h per Eastern day
+const OPEN_SNAP_TTL_SEC = 26 * 60 * 60;   // 26h morning open snapshot for line movement & CLV
+const REFRESH_LOCKOUT_MS = 15 * 60 * 1000; // 15-minute per-sport refresh guard
 
 function getEasternDateKey(offsetDays = 0) {
     try {
@@ -52,6 +50,17 @@ function getEspnDateRangeParam() {
     const start = getEasternDateKey(0).replace(/-/g, '');
     const end = getEasternDateKey(6).replace(/-/g, '');
     return `${start}-${end}`;
+}
+
+function sanitizeHttpsUrl(rawUrl) {
+    const str = String(rawUrl || '').trim();
+    if (!str) return null;
+    try {
+        const parsed = new URL(str);
+        return parsed.protocol === 'https:' ? parsed.toString() : null;
+    } catch {
+        return null;
+    }
 }
 
 function normalizeTeamKey(name) {
@@ -90,7 +99,6 @@ function teamNamesMatch(nameA, nameB) {
 
     const overlap = tokA.filter(t => tokB.includes(t));
     if (overlap.length >= 2) return true;
-    // Match on distinctive last token (mascot / club root >= 5 chars)
     const lastA = tokA[tokA.length - 1];
     const lastB = tokB[tokB.length - 1];
     return Boolean(lastA && lastA === lastB && lastA.length >= 5);
@@ -230,7 +238,7 @@ async function fetchNhlOfficialStandings() {
             map.set(normalizeTeamKey(fullName), statObj);
         }
     } catch {
-        // Silent fallback to ESPN standings
+        // Fallback to ESPN standings
     }
     return map;
 }
@@ -267,10 +275,6 @@ function parseCompetitorRecords(records) {
     return out;
 }
 
-/**
- * Fetches ESPN keyless Scoreboard across today..+6 days to attach exact ESPN eventId,
- * team IDs, venue, soccer L5 form strings, and home/road record splits to every game.
- */
 async function fetchEspnScoreboardWindow(sportDef) {
     try {
         const range = getEspnDateRangeParam();
@@ -389,7 +393,7 @@ function mergeTeamStats(standingsStats, espnMeta, side) {
     return base;
 }
 
-function extractBookOdds(bookmaker, homeTeam, awayTeam, isThreeWay) {
+function extractBookOddsAndLinks(bookmaker, homeTeam, awayTeam, isThreeWay) {
     if (!bookmaker) return null;
     const h2h = (bookmaker.markets || []).find(m => m.key === 'h2h');
     const outcomes = h2h?.outcomes || [];
@@ -402,10 +406,20 @@ function extractBookOdds(bookmaker, homeTeam, awayTeam, isThreeWay) {
     if (!homeOut || !awayOut) return null;
     if (isThreeWay && !drawOut) return null;
 
+    const eventLink = sanitizeHttpsUrl(h2h?.link || bookmaker.link);
+
     return {
-        home: Math.round(Number(homeOut.price)),
-        away: Math.round(Number(awayOut.price)),
-        draw: drawOut ? Math.round(Number(drawOut.price)) : null
+        odds: {
+            home: Math.round(Number(homeOut.price)),
+            away: Math.round(Number(awayOut.price)),
+            draw: drawOut ? Math.round(Number(drawOut.price)) : null
+        },
+        links: {
+            event: eventLink,
+            home: sanitizeHttpsUrl(homeOut.link) || eventLink,
+            away: sanitizeHttpsUrl(awayOut.link) || eventLink,
+            draw: drawOut ? (sanitizeHttpsUrl(drawOut.link) || eventLink) : null
+        }
     };
 }
 
@@ -424,13 +438,13 @@ function probToAmerican(p) {
 function buildSharpBenchmark(bookmakers, homeTeam, awayTeam, isThreeWay) {
     const pin = (bookmakers || []).find(b => b.key === 'pinnacle');
     if (pin) {
-        const parsed = extractBookOdds(pin, homeTeam, awayTeam, isThreeWay);
-        if (parsed) return { ...parsed, source: 'Pinnacle' };
+        const parsed = extractBookOddsAndLinks(pin, homeTeam, awayTeam, isThreeWay);
+        if (parsed) return { ...parsed.odds, source: 'Pinnacle' };
     }
 
     const others = (bookmakers || []).filter(b => b.key !== 'fanduel');
     const parsedList = others
-        .map(b => extractBookOdds(b, homeTeam, awayTeam, isThreeWay))
+        .map(b => extractBookOddsAndLinks(b, homeTeam, awayTeam, isThreeWay)?.odds)
         .filter(Boolean);
 
     if (!parsedList.length) return null;
@@ -465,14 +479,13 @@ function formatLiveGames(events, sportDef, statsMap, espnEvents) {
         const fallbackBook = fdBook || (ev.bookmakers || [])[0];
         if (!fallbackBook) continue;
 
-        const fdOdds = extractBookOdds(fallbackBook, ev.home_team, ev.away_team, sportDef.isThreeWay);
-        if (!fdOdds) continue;
+        const parsedBook = extractBookOddsAndLinks(fallbackBook, ev.home_team, ev.away_team, sportDef.isThreeWay);
+        if (!parsedBook) continue;
 
         const sharpOdds = buildSharpBenchmark(ev.bookmakers, ev.home_team, ev.away_team, sportDef.isThreeWay);
         const matched = matchEspnEvent(ev, espnEvents);
         const ee = matched?.ee || null;
 
-        // If neutral-site home/away flipped between books, map stats accurately to Odds API home/away
         const espnHomeSide = matched?.swapped ? 'away' : 'home';
         const espnAwaySide = matched?.swapped ? 'home' : 'away';
 
@@ -481,6 +494,7 @@ function formatLiveGames(events, sportDef, statsMap, espnEvents) {
 
         out.push({
             id: ev.id,
+            sportId: sportDef.id,
             sport: sportDef.key,
             subLeague: sportDef.subLeague || sportDef.key,
             isThreeWay: sportDef.isThreeWay,
@@ -488,7 +502,8 @@ function formatLiveGames(events, sportDef, statsMap, espnEvents) {
             homeTeam: ev.home_team,
             awayTeam: ev.away_team,
             bookmaker: fdBook ? 'FanDuel' : (fallbackBook.title || fallbackBook.key),
-            odds: fdOdds,
+            odds: parsedBook.odds,
+            links: parsedBook.links,
             sharpOdds,
             homeStats,
             awayStats,
@@ -530,6 +545,7 @@ function buildEspnFallbackGamesFromScoreboard(espnEvents, sportDef, statsMap) {
 
         games.push({
             id: `espn-${sportDef.espnLeague}-${ee.eventId}`,
+            sportId: sportDef.id,
             sport: sportDef.key,
             subLeague: sportDef.subLeague || sportDef.key,
             isThreeWay: sportDef.isThreeWay,
@@ -538,6 +554,7 @@ function buildEspnFallbackGamesFromScoreboard(espnEvents, sportDef, statsMap) {
             awayTeam: ee.awayTeam,
             bookmaker: oddsObj.provider?.name || 'ESPN Consensus',
             odds: { home: Math.round(homeMl), away: Math.round(awayMl), draw: drawMl ? Math.round(drawMl) : null },
+            links: { event: null, home: null, away: null, draw: null },
             sharpOdds: null,
             homeStats,
             awayStats,
@@ -557,6 +574,49 @@ function buildEspnFallbackGamesFromScoreboard(espnEvents, sportDef, statsMap) {
     return games;
 }
 
+async function readCacheEntry(kv, edgeCache, origin, key) {
+    if (kv) {
+        try {
+            const raw = await kv.get(key);
+            if (raw) return { data: JSON.parse(raw), source: 'cloudflare-kv' };
+        } catch {
+            // Ignore KV error
+        }
+    }
+    if (edgeCache) {
+        try {
+            const req = new Request(`${origin}/api/__cache/${key}`, { method: 'GET' });
+            const res = await edgeCache.match(req);
+            if (res) return { data: await res.json(), source: 'edge-cache' };
+        } catch {
+            // Ignore edge cache error
+        }
+    }
+    return { data: null, source: null };
+}
+
+function writeCacheEntry(context, kv, edgeCache, origin, key, data, ttlSec) {
+    if (kv) {
+        try {
+            context.waitUntil(kv.put(key, JSON.stringify(data), { expirationTtl: ttlSec }));
+        } catch {
+            // Ignore KV error
+        }
+    }
+    if (edgeCache) {
+        try {
+            const req = new Request(`${origin}/api/__cache/${key}`, { method: 'GET' });
+            const resp = new Response(JSON.stringify(data), {
+                status: 200,
+                headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${ttlSec}` }
+            });
+            context.waitUntil(edgeCache.put(req, resp));
+        } catch {
+            // Ignore edge cache error
+        }
+    }
+}
+
 export async function onRequest(context) {
     const { request, env } = context;
     if (request.method.toUpperCase() !== 'GET') {
@@ -572,161 +632,195 @@ export async function onRequest(context) {
     const url = new URL(request.url);
     const forceRefresh = url.searchParams.get('refresh') === '1';
     const extraSoccer = url.searchParams.get('extraSoccer') === '1';
+    const targetSportParam = String(url.searchParams.get('sport') || '').trim().toUpperCase();
     const dateKey = getEasternDateKey();
-    // Versioned cache tag (v2) so upgraded ESPN scoreboard metadata loads cleanly on first visit
-    const cacheTag = `upe-slate-v2-${dateKey}-${extraSoccer ? 'full' : 'core'}`;
 
     const kv = env?.PARLAY_KV || null;
     const edgeCache = typeof caches !== 'undefined' ? caches.default : null;
-    const edgeCacheKey = new Request(`${url.origin}/api/__cache/${cacheTag}`, { method: 'GET' });
 
-    let cachedPayload = null;
-    let cachedSource = null;
-
-    if (kv) {
-        try {
-            const kvRaw = await kv.get(cacheTag);
-            if (kvRaw) {
-                cachedPayload = JSON.parse(kvRaw);
-                cachedSource = 'cloudflare-kv';
-            }
-        } catch {
-            // Continue to Edge Cache / live fetch
-        }
-    }
-    if (!cachedPayload && edgeCache) {
-        try {
-            const cached = await edgeCache.match(edgeCacheKey);
-            if (cached) {
-                cachedPayload = await cached.json();
-                cachedSource = 'edge-morning-cache';
-            }
-        } catch {
-            // Continue to live fetch
-        }
-    }
-
-    if (cachedPayload) {
-        const fetchedMs = Date.parse(cachedPayload.fetchedAt || '');
-        const ageMs = Number.isFinite(fetchedMs) ? (Date.now() - fetchedMs) : Infinity;
-
-        if (!forceRefresh) {
-            return jsonResp({ ...cachedPayload, servedFromCache: cachedSource }, 200);
-        }
-        if (forceRefresh && ageMs < REFRESH_LOCKOUT_MS) {
-            const waitMin = Math.max(1, Math.ceil((REFRESH_LOCKOUT_MS - ageMs) / 60000));
-            return jsonResp({
-                ...cachedPayload,
-                servedFromCache: `${cachedSource} (fresh <15m; next live pull in ~${waitMin}m)`
-            }, 200);
-        }
-    }
-
-    const activeSports = extraSoccer ? [...CORE_SPORTS, ...EXTRA_SOCCER_SPORTS] : CORE_SPORTS;
-    const oddsKey = String(env?.ODDS_API_KEY || '').trim();
+    // Optional dedicated private API key (falls back cleanly to shared ODDS_API_KEY)
+    const oddsKey = String(env?.PARLAY_ODDS_API_KEY || env?.ODDS_API_KEY || '').trim();
+    const activeSports = SPORTS_CATALOG.filter(s => s.core || extraSoccer || s.id === targetSportParam);
 
     let remainingCredits = null;
     let usedCredits = null;
-    let liveSuccessCount = 0;
-    let espnFallbackCount = 0;
-    let espnMatchedCount = 0;
+    let creditsSpentThisCall = 0;
+    let lockedOutSports = [];
+    let cacheHitSports = 0;
+    let freshPullSports = 0;
     const sportStatus = {};
+    const sportMeta = {};
 
-    // Fetch keyless standings + keyless ESPN 6-day scoreboards in parallel
-    const [standingsResults, scoreboardResults] = await Promise.all([
-        Promise.all(activeSports.map(s => fetchSportStandings(s))),
-        Promise.all(activeSports.map(s => fetchEspnScoreboardWindow(s)))
-    ]);
+    const results = await Promise.all(activeSports.map(async (sportDef) => {
+        const sportCacheKey = `upe-sport-v3-${dateKey}-${sportDef.id}`;
+        const openSnapKey = `upe-open-v3-${dateKey}-${sportDef.id}`;
 
-    const gameBatches = await Promise.all(activeSports.map(async (sportDef, idx) => {
-        const statsMap = standingsResults[idx];
-        const espnEvents = scoreboardResults[idx];
+        const wantsRefresh = forceRefresh && (!targetSportParam || targetSportParam === sportDef.id || targetSportParam === sportDef.key.toUpperCase());
+
+        const [cachedRes, openSnapRes] = await Promise.all([
+            readCacheEntry(kv, edgeCache, url.origin, sportCacheKey),
+            readCacheEntry(kv, edgeCache, url.origin, openSnapKey)
+        ]);
+
+        const cached = cachedRes.data;
+        let openMap = openSnapRes.data || {};
+
+        // Serve from per-sport cache if not refreshing, OR if within 15-min lockout window
+        if (cached) {
+            const ageMs = Date.now() - (Date.parse(cached.fetchedAt || '') || 0);
+            if (!wantsRefresh) {
+                cacheHitSports++;
+                if (cached.remainingCredits !== null && cached.remainingCredits !== undefined) {
+                    remainingCredits = remainingCredits === null ? cached.remainingCredits : Math.min(remainingCredits, cached.remainingCredits);
+                }
+                sportStatus[sportDef.id] = `cached (${cached.games.length})`;
+                sportMeta[sportDef.id] = { fetchedAt: cached.fetchedAt, source: cached.source, cache: cachedRes.source, count: cached.games.length };
+                return attachMorningOdds(cached.games, openMap);
+            }
+            if (wantsRefresh && ageMs < REFRESH_LOCKOUT_MS) {
+                cacheHitSports++;
+                const waitMin = Math.max(1, Math.ceil((REFRESH_LOCKOUT_MS - ageMs) / 60000));
+                lockedOutSports.push(`${sportDef.id} (~${waitMin}m)`);
+                if (cached.remainingCredits !== null && cached.remainingCredits !== undefined) {
+                    remainingCredits = remainingCredits === null ? cached.remainingCredits : Math.min(remainingCredits, cached.remainingCredits);
+                }
+                sportStatus[sportDef.id] = `locked <15m (${cached.games.length})`;
+                sportMeta[sportDef.id] = { fetchedAt: cached.fetchedAt, source: cached.source, cache: `${cachedRes.source} (<15m)`, count: cached.games.length };
+                return attachMorningOdds(cached.games, openMap);
+            }
+        }
+
+        // Live fetch for THIS sport only (1 Odds API credit!)
+        const [statsMap, espnEvents] = await Promise.all([
+            fetchSportStandings(sportDef),
+            fetchEspnScoreboardWindow(sportDef)
+        ]);
+
+        let games = [];
+        let sportSource = 'empty';
+        let localRem = null;
 
         if (oddsKey) {
             try {
-                const oddsUrl = `https://api.the-odds-api.com/v4/sports/${encodeURIComponent(sportDef.oddsKey)}/odds/?apiKey=${encodeURIComponent(oddsKey)}&bookmakers=${BOOKMAKERS_PARAM}&markets=h2h&oddsFormat=american&dateFormat=iso`;
+                const oddsUrl = `https://api.the-odds-api.com/v4/sports/${encodeURIComponent(sportDef.oddsKey)}/odds/?apiKey=${encodeURIComponent(oddsKey)}&bookmakers=${BOOKMAKERS_PARAM}&markets=h2h&oddsFormat=american&dateFormat=iso&includeLinks=true`;
                 const res = await fetch(oddsUrl, { headers: { 'Accept': 'application/json' } });
 
                 const rem = res.headers.get('x-requests-remaining');
                 const used = res.headers.get('x-requests-used');
-                if (rem !== null) remainingCredits = Number(rem);
+                if (rem !== null) {
+                    localRem = Number(rem);
+                    remainingCredits = remainingCredits === null ? localRem : Math.min(remainingCredits, localRem);
+                }
                 if (used !== null) usedCredits = Number(used);
 
                 if (res.ok) {
                     const events = await res.json();
                     const formatted = formatLiveGames(events, sportDef, statsMap, espnEvents);
                     if (formatted.length > 0) {
-                        liveSuccessCount++;
-                        espnMatchedCount += formatted.filter(g => Boolean(g.espn?.eventId)).length;
-                        sportStatus[sportDef.subLeague || sportDef.key] = `fanduel-live (${formatted.length})`;
-                        return formatted;
+                        games = formatted;
+                        sportSource = 'fanduel-live';
+                        creditsSpentThisCall++;
+                    } else {
+                        sportSource = 'no-upcoming-games';
                     }
-                    sportStatus[sportDef.subLeague || sportDef.key] = 'no-upcoming-games';
-                    return [];
+                } else {
+                    sportSource = `odds-api-http-${res.status}`;
                 }
-                sportStatus[sportDef.subLeague || sportDef.key] = `odds-api-http-${res.status}`;
             } catch {
-                sportStatus[sportDef.subLeague || sportDef.key] = 'odds-api-error';
+                sportSource = 'odds-api-error';
             }
         }
 
-        const espnGames = buildEspnFallbackGamesFromScoreboard(espnEvents, sportDef, statsMap);
-        if (espnGames.length > 0) {
-            espnFallbackCount++;
-            espnMatchedCount += espnGames.length;
-            sportStatus[sportDef.subLeague || sportDef.key] = `espn-fallback (${espnGames.length})`;
-            return espnGames;
+        if (games.length === 0) {
+            const espnGames = buildEspnFallbackGamesFromScoreboard(espnEvents, sportDef, statsMap);
+            if (espnGames.length > 0) {
+                games = espnGames;
+                sportSource = 'espn-scoreboard';
+            }
         }
-        sportStatus[sportDef.subLeague || sportDef.key] = 'empty';
-        return [];
+
+        // Persist Morning Open Snapshot once per Eastern day (never overwrites existing open lines!)
+        if (games.length > 0) {
+            let openUpdated = false;
+            for (const g of games) {
+                if (!openMap[g.id]) {
+                    openMap[g.id] = { ...g.odds, capturedAt: new Date().toISOString() };
+                    openUpdated = true;
+                }
+            }
+            if (openUpdated) {
+                writeCacheEntry(context, kv, edgeCache, url.origin, openSnapKey, openMap, OPEN_SNAP_TTL_SEC);
+            }
+        }
+
+        const fetchedAt = new Date().toISOString();
+        const cacheEntry = {
+            sportId: sportDef.id,
+            source: sportSource,
+            fetchedAt,
+            remainingCredits: localRem,
+            games
+        };
+
+        if (games.length > 0 || sportSource === 'no-upcoming-games') {
+            writeCacheEntry(context, kv, edgeCache, url.origin, sportCacheKey, cacheEntry, SPORT_CACHE_TTL_SEC);
+        }
+
+        freshPullSports++;
+        sportStatus[sportDef.id] = `${sportSource} (${games.length})`;
+        sportMeta[sportDef.id] = { fetchedAt, source: sportSource, cache: null, count: games.length };
+        return attachMorningOdds(games, openMap);
     }));
 
-    const allGames = gameBatches
+    const nowMs = Date.now();
+    const allGames = results
         .flat()
+        .filter(g => {
+            const ms = Date.parse(g.commenceTime || '');
+            return !Number.isFinite(ms) || ms > nowMs - 60_000;
+        })
         .sort((a, b) => Date.parse(a.commenceTime || 0) - Date.parse(b.commenceTime || 0));
 
-    let source = 'snapshot-required';
-    if (liveSuccessCount > 0) source = 'fanduel-live';
-    else if (espnFallbackCount > 0) source = 'espn-scoreboard';
+    const hasLiveFanDuel = Object.values(sportMeta).some(m => m.source === 'fanduel-live');
+    const hasEspn = Object.values(sportMeta).some(m => m.source === 'espn-scoreboard');
+    const overallSource = hasLiveFanDuel ? 'fanduel-live' : (hasEspn ? 'espn-scoreboard' : 'snapshot-required');
 
-    const payload = {
-        source,
-        servedFromCache: null,
+    let cacheSummary = null;
+    if (lockedOutSports.length > 0 && freshPullSports === 0) {
+        cacheSummary = `lockout <15m (${lockedOutSports.join(', ')})`;
+    } else if (freshPullSports === 0 && cacheHitSports > 0) {
+        cacheSummary = kv ? 'cloudflare-kv (0 cr)' : 'edge-cache (0 cr)';
+    } else if (freshPullSports > 0 && cacheHitSports > 0) {
+        cacheSummary = `hybrid: ${freshPullSports} refreshed (${creditsSpentThisCall} cr), ${cacheHitSports} cached`;
+    } else {
+        cacheSummary = `fresh pull (${creditsSpentThisCall} cr)`;
+    }
+
+    return jsonResp({
+        source: overallSource,
+        servedFromCache: cacheSummary,
         dateKey,
         fetchedAt: new Date().toISOString(),
         keyConfigured: Boolean(oddsKey),
+        dedicatedKeyActive: Boolean(env?.PARLAY_ODDS_API_KEY),
         remainingCredits,
         usedCredits,
+        creditsSpentThisCall,
         creditsPerRefresh: activeSports.length,
-        espnMatchedCount,
         sportStatus,
+        sportMeta,
         gameCount: allGames.length,
         games: allGames
-    };
+    }, 200);
+}
 
-    if (allGames.length > 0) {
-        if (kv) {
-            try {
-                context.waitUntil(kv.put(cacheTag, JSON.stringify(payload), { expirationTtl: EDGE_CACHE_TTL_SEC }));
-            } catch {
-                // Ignore KV errors
-            }
-        }
-        if (edgeCache) {
-            try {
-                const toCache = new Response(JSON.stringify(payload), {
-                    status: 200,
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Cache-Control': `public, max-age=${EDGE_CACHE_TTL_SEC}`
-                    }
-                });
-                context.waitUntil(edgeCache.put(edgeCacheKey, toCache));
-            } catch {
-                // Ignore Edge cache errors
-            }
-        }
-    }
-
-    return jsonResp(payload, 200);
+function attachMorningOdds(games, openMap) {
+    if (!Array.isArray(games)) return [];
+    return games.map(g => {
+        const open = openMap?.[g.id] || null;
+        return {
+            ...g,
+            morningOdds: open ? { home: open.home, away: open.away, draw: open.draw ?? null, capturedAt: open.capturedAt || null } : null
+        };
+    });
 }
