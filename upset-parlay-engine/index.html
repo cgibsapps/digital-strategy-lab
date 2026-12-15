@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-    <title>UPSET_PARLAY_ENGINE // TERMINAL v2.1</title>
+    <title>UPSET_PARLAY_ENGINE // TERMINAL v2.3</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -64,7 +64,7 @@
                 <div class="brand-cluster">
                     <span class="dot-live"></span>
                     <div>
-                        <div class="brand-code">SYS://UPSET_PARLAY_ENGINE v2.1</div>
+                        <div class="brand-code">SYS://UPSET_PARLAY_ENGINE v2.3</div>
                         <div class="brand-sub">FanDuel Multi-Sport Odds &bull; 4-Tier Adaptive Interface &bull; Live Ticket Vault</div>
                     </div>
                 </div>
@@ -213,26 +213,30 @@
             <section id="noviceConstructRoot" class="module-panel" hidden></section>
 
             <!-- Primary Module Navigation Tabs (Dynamically adapted for Casual / Avid / Sharp) -->
-            <nav id="moduleTabsNav" class="module-tabs is-five" role="tablist" aria-label="Upset Parlay Engine Modules">
+            <nav id="moduleTabsNav" class="module-tabs is-six" role="tablist" aria-label="Upset Parlay Engine Modules">
                 <button type="button" class="module-tab is-active" role="tab" aria-selected="true" data-tab-target="upsets">
                     <span class="tab-idx">01</span> <span class="tab-label-text">UPSETS RADAR</span>
                 </button>
+                <button type="button" class="module-tab" role="tab" aria-selected="false" data-tab-target="optimal">
+                    <span class="tab-idx">02</span> <span class="tab-label-text">BEST PARLAY (2–25L)</span>
+                </button>
                 <button type="button" class="module-tab" role="tab" aria-selected="false" data-tab-target="parlays">
-                    <span class="tab-idx">02</span> <span class="tab-label-text">PARLAY &amp; BUDGET STUDIO</span>
+                    <span class="tab-idx">03</span> <span class="tab-label-text">PARLAY STUDIO</span>
                 </button>
                 <button type="button" class="module-tab" role="tab" aria-selected="false" data-tab-target="sandbox">
-                    <span class="tab-idx">03</span> <span class="tab-label-text">PICK YOUR MATCHUP</span>
+                    <span class="tab-idx">04</span> <span class="tab-label-text">PICK A MATCHUP</span>
                 </button>
                 <button type="button" class="module-tab" role="tab" aria-selected="false" data-tab-target="math">
-                    <span class="tab-idx">04</span> <span class="tab-label-text">5-STAGE MATH</span>
+                    <span class="tab-idx">05</span> <span class="tab-label-text">5-STAGE MATH</span>
                 </button>
                 <button type="button" class="module-tab" role="tab" aria-selected="false" data-tab-target="vault">
-                    <span class="tab-idx">05</span> <span class="tab-label-text">TICKET VAULT</span> <span id="vaultTabBadge" class="tab-count-pill">0</span>
+                    <span class="tab-idx">06</span> <span class="tab-label-text">TICKET VAULT</span> <span id="vaultTabBadge" class="tab-count-pill">0</span>
                 </button>
             </nav>
 
             <!-- Module Panels -->
             <section id="upsetsBoardRoot" class="module-panel" data-tab-panel="upsets" role="tabpanel"></section>
+            <section id="dailyOptimalRoot" class="module-panel" data-tab-panel="optimal" role="tabpanel" hidden></section>
             <section id="parlayLabRoot" class="module-panel" data-tab-panel="parlays" role="tabpanel" hidden></section>
             <section id="matchupSandboxRoot" class="module-panel" data-tab-panel="sandbox" role="tabpanel" hidden></section>
             <section id="mathExplainerRoot" class="module-panel" data-tab-panel="math" role="tabpanel" hidden></section>
@@ -240,7 +244,7 @@
         </main>
 
         <footer class="terminal-footer">
-            <span>UPSET_PARLAY_ENGINE v2.1 // 4-TIER ADAPTIVE NODE // NOINDEX ACTIVE</span>
+            <span>UPSET_PARLAY_ENGINE v2.3 // 4-TIER ADAPTIVE NODE // NOINDEX ACTIVE</span>
             <span>Verify live FanDuel prices before submitting &bull; For personal probability analysis &amp; strategy education</span>
         </footer>
     </div>

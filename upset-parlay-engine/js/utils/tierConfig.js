@@ -1,10 +1,10 @@
 /**
- * 4-Tier Experience Level Configuration (v2.1)
+ * 4-Tier Experience Level Configuration (v2.2)
  * Adapts the exact same cached morning slate across 4 distinct UX views (0 extra API credits):
  *   1. novice  — "I Know Nothing"      (Interactive Training Construct + Play-Money Reality Sim)
- *   2. casual  — "I Know Some"         (Guided 3-Tab Plain-English View + 3 Balance Presets)
- *   3. avid    — "I Am an Avid Bettor" (Full v2.0 5-Module Operator Command Center)
- *   4. sharp   — "I Know Everything"   (Dense Quant Terminal: Devig Switcher, Kelly, Custom Weights, Exposure Matrix)
+ *   2. casual  — "I Know Some"         (Guided 4-Tab Plain-English View incl. 2-25L Best Parlay)
+ *   3. avid    — "I Am an Avid Bettor" (Full v2.2 6-Module Operator Command Center)
+ *   4. sharp   — "I Know Everything"   (Dense Quant Terminal + 2-25L Optimal Builder + Exposure Matrix)
  */
 
 export const TIER_STORAGE_KEY = 'upe_experience_tier_v1';
@@ -18,7 +18,7 @@ export const TIER_CONFIG = {
         buttonLabel: 'I Know Nothing',
         shortBadge: 'TRAINING CONSTRUCT',
         tagline: 'Interactive 5-lesson betting tutorial + play-money reality simulator built on today’s live games.',
-        tabs: [], // Dedicated Training Construct view replaces standard tabs
+        tabs: [],
         defaultTab: 'upsets',
         showWalkthroughDrawer: false,
         showAdvancedRefresh: false,
@@ -29,10 +29,11 @@ export const TIER_CONFIG = {
         step: 'LVL_02',
         buttonLabel: 'I Know Some',
         shortBadge: 'GUIDED CASUAL',
-        tagline: 'Plain-English labels, 3 one-click parlay presets, and automatic guardrails against trap longshots.',
-        tabs: ['upsets', 'parlays', 'sandbox'],
+        tagline: 'Plain-English labels, 2–25 leg Most Probable/Lucrative builder, 3 easy presets, and automatic trap guardrails.',
+        tabs: ['upsets', 'optimal', 'parlays', 'sandbox'],
         tabLabels: {
             upsets: 'TOP UPSETS',
+            optimal: 'BEST PARLAY (2–25L)',
             parlays: 'BUILD A PARLAY',
             sandbox: 'TEST MY PICK'
         },
@@ -45,13 +46,14 @@ export const TIER_CONFIG = {
         id: 'avid',
         step: 'LVL_03',
         buttonLabel: 'I Am an Avid Bettor',
-        shortBadge: 'OPERATOR v2.0',
-        tagline: 'Full 5-module command center: 2–6 leg builder, Budget Slicer, Round Robin, ESPN intel & KV Ticket Vault.',
-        tabs: ['upsets', 'parlays', 'sandbox', 'math', 'vault'],
+        shortBadge: 'OPERATOR v2.2',
+        tagline: 'Full 6-module studio: Most Probable/Lucrative 2–25L builder, Parlay Studio, Matchup Auditor, ESPN intel & KV Vault.',
+        tabs: ['upsets', 'optimal', 'parlays', 'sandbox', 'math', 'vault'],
         tabLabels: {
             upsets: 'UPSETS RADAR',
-            parlays: 'PARLAY & BUDGET STUDIO',
-            sandbox: 'PICK YOUR MATCHUP',
+            optimal: 'BEST PARLAY (2–25L)',
+            parlays: 'PARLAY STUDIO',
+            sandbox: 'PICK A MATCHUP',
             math: '5-STAGE MATH',
             vault: 'TICKET VAULT'
         },
@@ -65,11 +67,12 @@ export const TIER_CONFIG = {
         step: 'LVL_04',
         buttonLabel: 'I Know Everything',
         shortBadge: 'QUANT TERMINAL',
-        tagline: 'Zero fluff: dense sortable scanner, Power/Prop/Additive devig switcher, Kelly sizing, custom weights & exposure matrix.',
-        tabs: ['upsets', 'parlays', 'sandbox', 'math', 'vault'],
+        tagline: 'Zero fluff: dense sortable scanner, 2–25L Optimal Builder, Power/Prop/Additive devig switcher, Kelly & exposure matrix.',
+        tabs: ['upsets', 'optimal', 'parlays', 'sandbox', 'math', 'vault'],
         tabLabels: {
             upsets: 'QUANT SCANNER',
-            parlays: 'PARLAY & BUDGET STUDIO',
+            optimal: 'OPTIMAL (2–25L)',
+            parlays: 'PARLAY STUDIO',
             sandbox: 'MATCHUP AUDITOR',
             math: 'MATH SPEC',
             vault: 'TICKET VAULT'
@@ -109,20 +112,17 @@ export const DEFAULT_SCORE_WEIGHTS = {
 };
 
 export function resolveInitialTier() {
-    // 1. URL query param (?level=novice or ?tier=sharp) takes priority
     try {
         const params = new URLSearchParams(window.location.search);
         const paramTier = String(params.get('level') || params.get('tier') || '').trim().toLowerCase();
         if (TIER_CONFIG[paramTier]) return paramTier;
     } catch { /* ignore */ }
 
-    // 2. Saved localStorage preference
     try {
         const saved = String(localStorage.getItem(TIER_STORAGE_KEY) || '').trim().toLowerCase();
         if (TIER_CONFIG[saved]) return saved;
     } catch { /* ignore */ }
 
-    // 3. Default to Avid Bettor (preserves existing operator experience)
     return 'avid';
 }
 

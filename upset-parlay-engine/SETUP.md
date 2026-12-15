@@ -1,35 +1,32 @@
-# Upset Parlay Engine v2.1 — Deployment, 4-Tier Switcher & Cloudflare Guide
+# Upset Parlay Engine v2.3 — Deployment & Feature Guide
 
 Private Matrix-themed route: **`https://cgibsonlab.com/upset-parlay-engine`**
-Unlisted from every public page on `cgibsonlab.com` and protected by server-side HMAC-SHA256 cookies + `noindex, nofollow` middleware.
+Unlisted from every public page on `cgibsonlab.com`, protected by server-side HMAC-SHA256 cookies + `noindex, nofollow` middleware, and backed by 18-hour per-sport `PARLAY_KV` daily caching (1 Odds API pull per day unless manually refreshed).
 
 ---
 
-## 1. Install v2.1 into Your Repo & Push
+## 1. Install v2.3 into Your Repo & Push
 
-Unzip `upset-parlay-engine-v2.1-package.zip` directly inside the root of `digital-strategy-lab/`:
+Unzip `upset-parlay-engine-v2.3-package.zip` directly inside the root of `digital-strategy-lab/`:
 
 ```bash
 cd ~/path/to/digital-strategy-lab
-unzip -o ~/Downloads/upset-parlay-engine-v2.1-package.zip
+unzip -o ~/Downloads/upset-parlay-engine-v2.3-package.zip
 git status
 git add upset-parlay-engine functions
-git commit -m "Add 4-tier experience switcher (Novice Training Construct, Guided Casual, Avid, Sharp Quant Terminal)"
+git commit -m "Add Daily Most Probable & Most Lucrative 2-25 Leg Balanced Parlay Builder with Alternates & Toss-Up Analysis"
 git push origin main
 ```
 
 ---
 
-## 2. What’s New in v2.1 (0 Extra Odds API Credits)
+## 2. What’s New in v2.3 (0 Extra Odds API Credits)
 
-* **4-Tier Experience Switcher** (persisted in `localStorage`, plus direct URL overrides `?level=novice`, `?level=casual`, `?level=avid`, `?level=sharp`):
-  1. **I Know Nothing (`novice`):** Interactive 5-lesson "Training Construct" powered by today’s real cached games (`+`/`-` odds translator, `-110` house-cut coin-flip math, 1–5 leg parlay decay clicker, trap-longshot demo, and a Play-Money "Sweat Tonight" 10-ticket simulator).
-  2. **I Know Some (`casual`):** Simplified 3-tab plain-English interface with 3 one-click presets (`Safer Hits`, `Balanced Sweet Spot`, `Big Swing`) and automatic guardrails locked ON.
-  3. **I Am an Avid Bettor (`avid`):** Full v2.0 5-module studio (2–6L Parlay Generator, Budget Slicer, Round Robin, Staggered Sweat, ESPN live intel, KV Ticket Vault, Cashout/Hedge Auditor).
-  4. **I Know Everything (`sharp`):** High-density sortable Quant Scanner table with live Devig Model Switcher (`Power` / `Additive` / `Proportional`), custom 0–100 score weight sliders, Fractional Kelly Criterion sizing, inline ESPN intel row expansion, Team Exposure Matrix, and full Quant CSV/JSON exports.
-
----
-
-## 3. Existing Cloudflare Secrets & Bindings (Unchanged)
-
-Reuses your existing `PARLAY_ENGINE_PASSWORD`, `PARLAY_KV`, and `ODDS_API_KEY` (or optional `PARLAY_ODDS_API_KEY`) with zero changes needed in Cloudflare Dashboard.
+* **Module 02 — Best Parlay Builder (2 to 25 Legs):**
+  * **Most Probable, Balanced Overlap & Most Lucrative Modes:** Generates both flagship builds from today's morning FanDuel slate with a live head-to-head comparison banner.
+  * **Even Sport Distribution:** Round-robin sport quota allocation spreads legs evenly across all active sports (NFL, NBA, NHL, NCAAB, Soccer) with a visual Sport Balance bar.
+  * **Any Size 2–25 Legs:** Smooth slider, exact number input, and quick pills up to FanDuel's 25-leg maximum (automatically flagging FanDuel's $1,000,000 payout cap and compounded hold).
+  * **Contextual Per-Leg Explanations:** Explains why each pick ranks best for its sport today (rank in sport, win prob / payout multiplier vs. sport average, hold tightness, record/splits, sharp edge).
+  * **Toss-Up & Not-Guaranteed Risk Breakdown:** Every leg displays a factual Risk Tier badge + concrete risk bullets (exact loss rate, 3-way soccer draw danger, road vulnerability, opponent streak/margin, drift, plus live ESPN B2B/injury/weather intel on click).
+  * **Alternate Leg Options & Game Removal:** Every leg includes `[ALTERNATES]` (Same-Sport swaps that preserve sport balance, Flip Side, and Other-Sport swaps) plus `[REMOVE GAME]` with automatic replacement and 1-click restore.
+* **Zero KV / API Credit Changes:** Reuses your exact `upe-sport-v3-*` `PARLAY_KV` daily cache keys, `PARLAY_ENGINE_PASSWORD`, and `ODDS_API_KEY` automatically.

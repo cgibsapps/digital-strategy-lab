@@ -2379,3 +2379,375 @@ body[data-tier="sharp"] .command-deck {
         grid-template-columns: 1fr;
     }
 }
+
+/* ==========================================================================
+   V2.2 ADDITIONS: 6-TAB BAR & DAILY OPTIMAL PARLAY BUILDER (2-25 LEGS)
+   ========================================================================== */
+.module-tabs.is-four {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.module-tabs.is-six {
+    grid-template-columns: repeat(6, 1fr);
+}
+
+.optimal-strategy-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.strategy-card-btn {
+    background: var(--mx-bg-panel);
+    border: 1px solid var(--mx-border);
+    border-radius: 6px;
+    padding: 0.95rem 1.1rem;
+    color: var(--mx-text);
+    font-family: var(--mx-font-mono);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    transition: all 0.16s ease;
+}
+
+.strategy-card-btn:hover {
+    border-color: var(--mx-green);
+    background: rgba(0, 255, 65, 0.08);
+}
+
+.strategy-card-btn.is-active {
+    background: rgba(0, 255, 65, 0.14);
+    border-color: var(--mx-green);
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.25);
+}
+
+.strat-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.strat-top strong {
+    font-family: var(--mx-font-display);
+    font-size: 1.08rem;
+    letter-spacing: 0.05em;
+    color: #ffffff;
+}
+
+.strategy-card-btn.is-active .strat-top strong {
+    color: var(--mx-green);
+}
+
+.strat-badge {
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    padding: 0.12rem 0.42rem;
+    border-radius: 3px;
+    border: 1px solid currentColor;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.strat-desc {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--mx-text-muted);
+}
+
+.strat-preview-nums {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    padding-top: 0.45rem;
+    border-top: 1px dashed var(--mx-border);
+    font-size: 0.8rem;
+}
+
+.sport-balance-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.7rem;
+    background: rgba(0, 0, 0, 0.48);
+    border: 1px solid rgba(0, 255, 65, 0.22);
+    border-radius: 4px;
+}
+
+.sport-balance-pill {
+    font-size: 0.73rem;
+    padding: 0.14rem 0.48rem;
+    border-radius: 3px;
+    background: rgba(0, 255, 65, 0.12);
+    border: 1px solid rgba(0, 255, 65, 0.35);
+    color: var(--mx-green-soft);
+}
+
+.excluded-games-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    padding-top: 0.55rem;
+    border-top: 1px dashed var(--mx-border);
+}
+
+.excluded-chip {
+    background: rgba(255, 71, 105, 0.14);
+    border: 1px solid rgba(255, 71, 105, 0.5);
+    color: #ff99ab;
+    font-family: var(--mx-font-mono);
+    font-size: 0.72rem;
+    padding: 0.18rem 0.55rem;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.excluded-chip:hover {
+    background: rgba(255, 71, 105, 0.28);
+}
+
+.optimal-legs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+}
+
+.opt-leg-card {
+    background: var(--mx-bg-card);
+    border: 1px solid var(--mx-border);
+    border-radius: 6px;
+    padding: 0.95rem 1.1rem;
+    box-shadow: var(--mx-glow);
+}
+
+.opt-leg-card.is-early-lock {
+    border-color: var(--mx-purple-border);
+    background: linear-gradient(180deg, rgba(155, 89, 255, 0.10), rgba(5, 19, 8, 0.94) 45%);
+}
+
+.opt-leg-card.is-swapped {
+    border-color: rgba(34, 243, 255, 0.6);
+}
+
+.opt-leg-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
+}
+
+.opt-leg-quick-nums {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.opt-leg-main-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.opt-two-col-insight {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
+
+.opt-why-box, .opt-risk-box {
+    background: rgba(0, 0, 0, 0.48);
+    border: 1px solid rgba(0, 255, 65, 0.2);
+    border-radius: 4px;
+    padding: 0.65rem 0.8rem;
+    font-size: 0.79rem;
+}
+
+.opt-why-box p {
+    margin: 0.3rem 0 0;
+    color: var(--mx-text);
+    line-height: 1.48;
+}
+
+.opt-risk-box.tone-danger {
+    border-color: rgba(255, 71, 105, 0.45);
+    background: rgba(255, 71, 105, 0.06);
+}
+
+.opt-risk-box.tone-warn {
+    border-color: rgba(255, 190, 59, 0.42);
+    background: rgba(255, 190, 59, 0.05);
+}
+
+.opt-risk-box.tone-cyan {
+    border-color: rgba(34, 243, 255, 0.35);
+}
+
+.opt-box-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    margin-bottom: 0.35rem;
+}
+
+.opt-box-lbl {
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+}
+
+.opt-risk-list {
+    margin: 0;
+    padding-left: 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.26rem;
+    color: var(--mx-text);
+    font-size: 0.77rem;
+}
+
+/* Inline Alternate Leg Picker Drawer */
+.alternates-drawer-panel {
+    margin-top: 0.75rem;
+    padding: 0.8rem 0.9rem;
+    background: rgba(1, 15, 5, 0.92);
+    border: 1px solid rgba(34, 243, 255, 0.48);
+    border-radius: 5px;
+}
+
+.alts-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.76rem;
+    color: var(--mx-cyan);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.65rem;
+    border-bottom: 1px solid rgba(34, 243, 255, 0.22);
+}
+
+.alts-group {
+    margin-bottom: 0.7rem;
+}
+
+.alts-group-title {
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.4rem;
+}
+
+.alts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.alt-option-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.5rem 0.65rem;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(0, 255, 65, 0.18);
+    border-radius: 4px;
+}
+
+.alt-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    font-size: 0.79rem;
+    flex: 1;
+    min-width: 210px;
+}
+
+.alt-meta {
+    font-size: 0.71rem;
+    color: var(--mx-text-muted);
+}
+
+.alt-stats {
+    font-size: 0.72rem;
+    color: var(--mx-text);
+}
+
+.other-sport-alts-details {
+    margin-top: 0.4rem;
+    padding-top: 0.45rem;
+    border-top: 1px dashed var(--mx-border);
+}
+
+.other-sport-alts-details > summary {
+    cursor: pointer;
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: var(--mx-text-muted);
+    list-style: none;
+}
+
+.other-sport-alts-details > summary::-webkit-details-marker {
+    display: none;
+}
+
+.other-sport-alts-details > summary:hover {
+    color: var(--mx-green);
+}
+
+@media (max-width: 1120px) {
+    .module-tabs.is-six {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .optimal-strategy-grid, .opt-two-col-insight {
+        grid-template-columns: 1fr;
+    }
+    .module-tabs.is-four, .module-tabs.is-six {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .module-tabs.is-four, .module-tabs.is-six {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* V2.3: 3-Way Optimal Parlay Strategy Grid (Most Probable | Balanced Overlap | Most Lucrative) */
+.optimal-strategy-grid.is-three {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.strategy-card-btn.is-overlap-card {
+    border-color: rgba(200, 140, 255, 0.42);
+}
+
+.strategy-card-btn.is-overlap-card.is-active {
+    border-color: var(--mx-purple);
+    background: linear-gradient(180deg, rgba(155, 89, 255, 0.18), rgba(0, 255, 65, 0.08));
+    box-shadow: 0 0 22px rgba(200, 140, 255, 0.28);
+}
+
+@media (max-width: 1020px) {
+    .optimal-strategy-grid.is-three {
+        grid-template-columns: 1fr;
+    }
+}

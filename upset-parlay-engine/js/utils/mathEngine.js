@@ -131,6 +131,35 @@ export function analyzeMarket(odds, isThreeWay = false) {
     return { keys, overround, retention, hold, vigGrade, propProbs, powerProbs, additiveProbs, powerExponent: exponent };
 }
 
+export function formatCompactAmerican(dec) {
+    const d = Number(dec);
+    if (!Number.isFinite(d) || d <= 1.0001) return '-10,000';
+    if (d < 2.0) return formatAmerican(decimalToAmerican(d));
+    const am = (d - 1) * 100;
+    if (am >= 1e9) return `+${(am / 1e9).toFixed(2)}B`;
+    if (am >= 1e6) return `+${(am / 1e6).toFixed(2)}M`;
+    return `+${Math.round(am).toLocaleString('en-US')}`;
+}
+
+export function formatCompactMoney(val, decimals = 2) {
+    const n = Number(val);
+    if (!Number.isFinite(n)) return '$0.00';
+    if (n >= 1e9) return `$${(n / 1e9).toFixed(2)}B`;
+    if (n >= 1e6) return `$${(n / 1e6).toFixed(2)}M`;
+    if (n >= 1e4) return `$${Math.round(n).toLocaleString('en-US')}`;
+    return `$${n.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}`;
+}
+
+export function formatOneInOdds(prob) {
+    const p = Number(prob);
+    if (!Number.isFinite(p) || p <= 0) return '∞';
+    const inv = 1 / p;
+    if (inv >= 1e9) return `${(inv / 1e9).toFixed(2)}B`;
+    if (inv >= 1e6) return `${(inv / 1e6).toFixed(2)}M`;
+    if (inv >= 1e4) return `${(inv / 1e3).toFixed(1)}K`;
+    return Math.max(1, Math.round(inv)).toLocaleString('en-US');
+}
+
 export function getLegVigGrade(legCount, combinedHold) {
     const thresholds = {
         1: [0.05, 0.07],
@@ -140,7 +169,11 @@ export function getLegVigGrade(legCount, combinedHold) {
         5: [0.20, 0.24],
         6: [0.235, 0.28]
     };
-    const [greatMax, okMax] = thresholds[legCount] || [legCount * 0.042, legCount * 0.055];
+    // Exact compounded hold thresholds for 7..25 legs (based on 4.3% great / 5.7% OK per leg)
+    const [greatMax, okMax] = thresholds[legCount] || [
+        1 - Math.pow(1 - 0.043, legCount),
+        1 - Math.pow(1 - 0.057, legCount)
+    ];
     if (combinedHold <= greatMax) return { code: 'GREAT', label: `GREAT (<=${(greatMax * 100).toFixed(1)}%)` };
     if (combinedHold <= okMax) return { code: 'OK', label: `OK (<=${(okMax * 100).toFixed(1)}%)` };
     return { code: 'HIGH_VIG', label: `HIGH VIG (>${(okMax * 100).toFixed(1)}%)` };

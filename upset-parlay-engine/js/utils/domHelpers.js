@@ -208,3 +208,56 @@ export function serializeParlayForVault(parlay, stake, mode) {
         }))
     };
 }
+
+/**
+ * Exports any 2-to-25 leg Optimal Parlay (1 row per leg + full explanation & toss-up risk)
+ * so large parlays (6-25 legs) are never truncated to 5 columns.
+ */
+export function buildOptimalParlayCsv(optimalResult, stake = 0.09, mode = 'bonus') {
+    const headers = [
+        'Leg #', 'Sport', 'League', 'Pick', 'FanDuel ML', 'Opp ML',
+        'Matchup', 'Kickoff (EST)', 'True Win %', 'FanDuel Hold %',
+        'Strategy', 'Why Best For Sport', 'Toss-Up Risk Tier', 'Why Not Guaranteed'
+    ];
+    const lines = [headers.map(csvCell).join(',')];
+    for (const item of (optimalResult.legs || [])) {
+        const p = item.pick;
+        lines.push([
+            item.slotIdx + 1,
+            p.sport,
+            p.subLeague,
+            p.teamName,
+            p.ml,
+            p.oppMl,
+            p.matchup,
+            p.kickoffLabel,
+            `${(p.trueProb * 100).toFixed(2)}%`,
+            `${(p.hold * 100).toFixed(2)}%`,
+            optimalResult.strategy,
+            item.whyBest,
+            item.tossUp.badge,
+            item.tossUp.bullets.join(' | ')
+        ].map(csvCell).join(','));
+    }
+    if (optimalResult.parlay) {
+        const par = optimalResult.parlay;
+        lines.push('');
+        lines.push([
+            'PARLAY TOTAL',
+            `${par.legCount} Legs`,
+            Object.entries(optimalResult.sportBreakdown || {}).map(([k, v]) => `${k}:${v}`).join(' / '),
+            `${mode === 'bonus' ? 'Bonus Bet' : 'Cash'} $${Number(stake).toFixed(2)}`,
+            par.americanOdds > 0 ? `+${par.americanOdds}` : `${par.americanOdds}`,
+            '',
+            `Payout: $${optimalResult.cappedPayout.toFixed(2)}${optimalResult.hitsFanDuelCap ? ' (FD $1M Cap)' : ''}`,
+            '',
+            `${(par.trueProb * 100).toFixed(4)}%`,
+            `${(par.combinedHold * 100).toFixed(2)}%`,
+            optimalResult.strategy,
+            `Conversion/EV Rate: ${(par.conversionRate * 100).toFixed(2)}%`,
+            '',
+            ''
+        ].map(csvCell).join(','));
+    }
+    return lines.join('\n');
+}

@@ -386,6 +386,119 @@ export function buildFallbackSlate() {
                     upsetAngle: 'Sunday 1:01 PM EST divisional underdog at +235 with clean ~4% hold and slight FanDuel price edge over sharp consensus.'
                 }
             }
+            ,
+            {
+                id: 'snap-epl-ars-mun',
+                sport: 'Soccer',
+                subLeague: 'EPL',
+                isThreeWay: true,
+                commenceTime: relativeIso(1, 11, 30),
+                homeTeam: 'Arsenal',
+                awayTeam: 'Manchester United',
+                bookmaker: 'FanDuel Snapshot',
+                odds: { home: -230, away: 550, draw: 360 },
+                sharpOdds: { home: -225, away: 530, draw: 350, source: 'Pinnacle' },
+                homeStats: { name: 'Arsenal', record: '11-3-2', homeRecord: '6-1-0', lastTen: '7-2-1', streak: 'W2', diff: 18 },
+                awayStats: { name: 'Manchester United', record: '7-4-5', awayRecord: '3-2-3', lastTen: '4-3-3', streak: 'W1', diff: 2 }
+            },
+            {
+                id: 'snap-epl-liv-ful',
+                sport: 'Soccer',
+                subLeague: 'EPL',
+                isThreeWay: true,
+                commenceTime: relativeIso(1, 10, 0),
+                homeTeam: 'Liverpool',
+                awayTeam: 'Fulham',
+                bookmaker: 'FanDuel Snapshot',
+                odds: { home: -310, away: 750, draw: 430 },
+                sharpOdds: { home: -305, away: 720, draw: 420, source: 'Pinnacle' },
+                homeStats: { name: 'Liverpool', record: '12-2-2', homeRecord: '7-0-1', lastTen: '8-1-1', streak: 'W3', diff: 21 },
+                awayStats: { name: 'Fulham', record: '6-5-5', awayRecord: '2-3-3', lastTen: '4-4-2', streak: 'D1', diff: 1 }
+            },
+            {
+                id: 'snap-nhl-edm-mtl',
+                sport: 'NHL',
+                subLeague: 'NHL',
+                isThreeWay: false,
+                commenceTime: relativeIso(0, 19, 30),
+                homeTeam: 'Montreal Canadiens',
+                awayTeam: 'Edmonton Oilers',
+                bookmaker: 'FanDuel Snapshot',
+                odds: { home: 146, away: -176, draw: null },
+                sharpOdds: { home: 142, away: -172, draw: null, source: 'Pinnacle' },
+                homeStats: { name: 'Montreal Canadiens', record: '13-15-3', homeRecord: '8-6-2', lastTen: '5-4-1', streak: 'L1', diff: -9 },
+                awayStats: { name: 'Edmonton Oilers', record: '19-10-2', awayRecord: '9-5-1', lastTen: '7-2-1', streak: 'W3', diff: 16 }
+            },
+            {
+                id: 'snap-nhl-car-cbj',
+                sport: 'NHL',
+                subLeague: 'NHL',
+                isThreeWay: false,
+                commenceTime: relativeIso(0, 19, 0),
+                homeTeam: 'Carolina Hurricanes',
+                awayTeam: 'Columbus Blue Jackets',
+                bookmaker: 'FanDuel Snapshot',
+                odds: { home: -250, away: 205, draw: null },
+                sharpOdds: { home: -242, away: 198, draw: null, source: 'Pinnacle' },
+                homeStats: { name: 'Carolina Hurricanes', record: '20-9-2', homeRecord: '12-3-0', lastTen: '7-3-0', streak: 'W2', diff: 22 },
+                awayStats: { name: 'Columbus Blue Jackets', record: '12-15-4', awayRecord: '4-9-2', lastTen: '4-5-1', streak: 'L2', diff: -11 }
+            },
+            {
+                id: 'snap-ncaab-asu-osu',
+                sport: 'NCAAB',
+                subLeague: 'NCAAB',
+                isThreeWay: false,
+                commenceTime: relativeIso(0, 22, 0),
+                homeTeam: 'Oregon State',
+                awayTeam: 'Arizona State',
+                bookmaker: 'FanDuel Snapshot',
+                odds: { home: -120, away: 100, draw: null },
+                sharpOdds: { home: -118, away: -102, draw: null, source: 'Pinnacle' },
+                homeStats: { name: 'Oregon State', record: '7-3', homeRecord: '5-0', lastTen: '7-3', streak: 'W2', diff: 5.4 },
+                awayStats: { name: 'Arizona State', record: '6-4', awayRecord: '2-2', lastTen: '6-4', streak: 'W1', diff: 4.1 }
+            },
+            {
+                id: 'snap-ncaab-bel-cofc',
+                sport: 'NCAAB',
+                subLeague: 'NCAAB',
+                isThreeWay: false,
+                commenceTime: relativeIso(0, 19, 30),
+                homeTeam: 'Belmont',
+                awayTeam: 'Charleston',
+                bookmaker: 'FanDuel Snapshot',
+                odds: { home: -162, away: 136, draw: null },
+                sharpOdds: { home: -158, away: 132, draw: null, source: 'Pinnacle' },
+                homeStats: { name: 'Belmont', record: '8-2', homeRecord: '5-0', lastTen: '8-2', streak: 'W4', diff: 7.9 },
+                awayStats: { name: 'Charleston', record: '7-3', awayRecord: '3-2', lastTen: '7-3', streak: 'W1', diff: 5.2 }
+            },
+            {
+                id: 'snap-nfl-den-lv',
+                sport: 'NFL',
+                subLeague: 'NFL',
+                isThreeWay: false,
+                commenceTime: relativeIso(6, 16, 26),
+                homeTeam: 'Las Vegas Raiders',
+                awayTeam: 'Denver Broncos',
+                bookmaker: 'FanDuel Snapshot',
+                odds: { home: 215, away: -260, draw: null },
+                sharpOdds: { home: 208, away: -252, draw: null, source: 'Pinnacle' },
+                homeStats: { name: 'Las Vegas Raiders', record: '4-10', homeRecord: '2-5', lastTen: '3-7', streak: 'L2', diff: -6.1 },
+                awayStats: { name: 'Denver Broncos', record: '9-5', awayRecord: '4-3', lastTen: '7-3', streak: 'W2', diff: 5.3 }
+            },
+            {
+                id: 'snap-nfl-dal-lar',
+                sport: 'NFL',
+                subLeague: 'NFL',
+                isThreeWay: false,
+                commenceTime: relativeIso(6, 16, 26),
+                homeTeam: 'Los Angeles Rams',
+                awayTeam: 'Dallas Cowboys',
+                bookmaker: 'FanDuel Snapshot',
+                odds: { home: -230, away: 190, draw: null },
+                sharpOdds: { home: -222, away: 185, draw: null, source: 'Pinnacle' },
+                homeStats: { name: 'Los Angeles Rams', record: '9-5', homeRecord: '5-2', lastTen: '7-3', streak: 'W2', diff: 3.8 },
+                awayStats: { name: 'Dallas Cowboys', record: '6-8', awayRecord: '3-4', lastTen: '4-6', streak: 'L1', diff: -2.9 }
+            }
         ]
     };
 }

@@ -17,6 +17,7 @@ import {
 import { renderNoviceTutorial } from './components/noviceTutorial.js';
 import { renderQuantScanner } from './components/quantTable.js';
 import { renderUpsetsBoard } from './components/upsetsBoard.js';
+import { renderDailyOptimalParlay } from './components/dailyOptimalParlay.js';
 import { renderParlayLab } from './components/parlayLab.js';
 import { renderMatchupSandbox } from './components/matchupSandbox.js';
 import { renderMathExplainer } from './components/mathExplainer.js';
@@ -51,6 +52,15 @@ const state = {
     boardSort: 'balanced',
     boardHideTraps: true,
     boardHideEarly: false,
+    // Module 02: Daily Optimal Parlay (2-25 Legs) state
+    optimalStrategy: 'balanced_overlap',
+    optimalLegCount: 5,
+    optimalSports: [],
+    optimalExcludeEarly: false,
+    optimalAllowTraps: false,
+    optimalExcludedGameIds: [],
+    optimalSlotOverrides: {},
+    optimalOpenAltSlot: null,
     sandboxSport: 'ALL',
     sandboxGameId: '',
     sandboxSide: 'home',
@@ -117,6 +127,7 @@ const dom = {
     vaultTabBadge: document.getElementById('vaultTabBadge'),
     noviceRoot: document.getElementById('noviceConstructRoot'),
     upsetsRoot: document.getElementById('upsetsBoardRoot'),
+    optimalRoot: document.getElementById('dailyOptimalRoot'),
     parlayRoot: document.getElementById('parlayLabRoot'),
     sandboxRoot: document.getElementById('matchupSandboxRoot'),
     mathRoot: document.getElementById('mathExplainerRoot'),
@@ -177,8 +188,8 @@ function syncTierChrome() {
     }
 
     if (dom.moduleTabsNav) {
-        dom.moduleTabsNav.classList.toggle('is-three', allowedTabs.length === 3);
-        dom.moduleTabsNav.classList.toggle('is-five', allowedTabs.length === 5);
+        dom.moduleTabsNav.classList.toggle('is-four', allowedTabs.length === 4);
+        dom.moduleTabsNav.classList.toggle('is-six', allowedTabs.length === 6);
     }
 
     let visibleIdx = 0;
@@ -442,6 +453,14 @@ function renderAllViews() {
         });
     }
 
+    renderDailyOptimalParlay(dom.optimalRoot, games, state, {
+        onChangeOptimal(patch) {
+            Object.assign(state, patch);
+            renderAllViews();
+        },
+        onLogParlays: handleLogParlays
+    });
+
     renderParlayLab(dom.parlayRoot, games, state, {
         onChangeParlayConfig(patch) {
             Object.assign(state, patch);
@@ -530,6 +549,7 @@ const authController = initAuthGate({
         clearIntelCache();
         dom.noviceRoot.innerHTML = '';
         dom.upsetsRoot.innerHTML = '';
+        dom.optimalRoot.innerHTML = '';
         dom.parlayRoot.innerHTML = '';
         dom.sandboxRoot.innerHTML = '';
         dom.mathRoot.innerHTML = '';
