@@ -179,6 +179,111 @@ export function getLegVigGrade(legCount, combinedHold) {
     return { code: 'HIGH_VIG', label: `HIGH VIG (>${(okMax * 100).toFixed(1)}%)` };
 }
 
+export function getEasternDateKey(input = new Date()) {
+    try {
+        const dt = input instanceof Date ? input : new Date(input);
+        if (Number.isNaN(dt.getTime())) return '';
+        const parts = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'America/New_York',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+        }).formatToParts(dt);
+        const m = Object.fromEntries(parts.map(p => [p.type, p.value]));
+        return `${m.year}-${m.month}-${m.day}`;
+    } catch {
+        return '';
+    }
+}
+
+export function getEasternHour(input = new Date()) {
+    try {
+        const dt = input instanceof Date ? input : new Date(input);
+        if (Number.isNaN(dt.getTime())) return 12;
+        const parts = new Intl.DateTimeFormat('en-US', {
+            timeZone: 'America/New_York',
+            hour: 'numeric',
+            hour12: false
+        }).formatToParts(dt);
+        return Number(parts.find(p => p.type === 'hour')?.value ?? 12);
+    } catch {
+        return 12;
+    }
+}
+
+export function classifyGameDate(isoString, now = new Date()) {
+    const todayKey = getEasternDateKey(now);
+    const tomorrowKey = getEasternDateKey(new Date(now.getTime() + 86400_000));
+    const ms = Date.parse(isoString || '');
+    const isStarted = Number.isFinite(ms) && ms <= now.getTime() - 60_000;
+    const dateKey = Number.isFinite(ms) ? getEasternDateKey(new Date(ms)) : '';
+
+    const isToday = Boolean(dateKey && todayKey && dateKey === todayKey);
+    const isTomorrow = Boolean(dateKey && tomorrowKey && dateKey === tomorrowKey);
+    const isFutureDay = Boolean(dateKey && todayKey && dateKey > todayKey);
+
+    let dayTag = '';
+    if (isToday) dayTag = 'TODAY';
+    else if (isTomorrow) dayTag = 'TOMORROW';
+    else if (Number.isFinite(ms)) {
+        try {
+            dayTag = new Intl.DateTimeFormat('en-US', {
+                timeZone: 'America/New_York',
+                weekday: 'short',
+                month: 'numeric',
+                day: 'numeric'
+            }).format(new Date(ms)).toUpperCase();
+        } catch {
+            dayTag = dateKey;
+        }
+    }
+
+    return { dateKey, todayKey, tomorrowKey, isStarted, isToday, isTomorrow, isFutureDay, dayTag };
+}
+
+/**
+ * Filters a list of slate games by Eastern calendar date window ('all' | 'today' | 'future'),
+ * always stripping games that have already tipped off so late-night browsing stays fresh.
+ */
+export function filterGamesByDateWindow(games, dateWindow = 'all', now = new Date()) {
+    const list = Array.isArray(games) ? games : [];
+    const todayKey = getEasternDateKey(now);
+    const tomorrowKey = getEasternDateKey(new Date(now.getTime() + 86400_000));
+    const currentEtHour = getEasternHour(now);
+
+    const upcoming = [];
+    let todayCount = 0;
+    let futureCount = 0;
+
+    for (const g of list) {
+        const info = classifyGameDate(g.commenceTime, now);
+        if (info.isStarted) continue;
+        upcoming.push({ game: g, info });
+        if (info.isToday) todayCount++;
+        else if (info.isFutureDay) futureCount++;
+    }
+
+    let filtered;
+    if (dateWindow === 'today') {
+        filtered = upcoming.filter(x => x.info.isToday).map(x => x.game);
+    } else if (dateWindow === 'future') {
+        filtered = upcoming.filter(x => x.info.isFutureDay).map(x => x.game);
+    } else {
+        filtered = upcoming.map(x => x.game);
+    }
+
+    return {
+        games: filtered,
+        allCount: upcoming.length,
+        todayCount,
+        futureCount,
+        todayKey,
+        tomorrowKey,
+        currentEtHour,
+        isLateEvening: currentEtHour >= 19 // 7:00 PM EST or later
+    };
+}
+
 export function isBeforeFourPmEastern(isoString) {
     if (!isoString) return false;
     try {
@@ -356,6 +461,7 @@ export function evaluatePick(game, sideKey, options = {}) {
         : ml > Number(game.odds[sideKey === 'home' ? 'away' : 'home']);
 
     const isEarlyLock = isBeforeFourPmEastern(game.commenceTime);
+    const dayInfo = classifyGameDate(game.commenceTime);
     const morningMl = game.morningOdds ? game.morningOdds[sideKey] : null;
     const lineMovement = computeLineMovement(ml, morningMl);
     const fdLink = game.links?.[sideKey] || game.links?.event || null;
@@ -384,6 +490,10 @@ export function evaluatePick(game, sideKey, options = {}) {
         matchup: `${game.awayTeam} @ ${game.homeTeam}`,
         commenceTime: game.commenceTime,
         kickoffLabel: formatEasternTime(game.commenceTime),
+        dayTag: dayInfo.dayTag,
+        isTodayGame: dayInfo.isToday,
+        isTomorrowGame: dayInfo.isTomorrow,
+        isFutureDay: dayInfo.isFutureDay,
         isEarlyLock,
         isHome: sideKey === 'home',
         isDraw: sideKey === 'draw',

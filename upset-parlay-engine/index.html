@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-    <title>UPSET_PARLAY_ENGINE // TERMINAL v2.4</title>
+    <title>UPSET_PARLAY_ENGINE // TERMINAL v2.5</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -64,7 +64,7 @@
                 <div class="brand-cluster">
                     <span class="dot-live"></span>
                     <div>
-                        <div class="brand-code">SYS://UPSET_PARLAY_ENGINE v2.4</div>
+                        <div class="brand-code">SYS://UPSET_PARLAY_ENGINE v2.5</div>
                         <div class="brand-sub">FanDuel Multi-Sport Odds &bull; 4-Tier Adaptive Interface &bull; Live Ticket Vault</div>
                     </div>
                 </div>
@@ -129,6 +129,18 @@
                         <button type="button" class="matrix-btn is-xs" data-refresh-sport="SERIEA" id="refreshSerieABtn" hidden>&#8635; SERIE A</button>
                         <button type="button" class="matrix-btn is-xs" data-refresh-sport="LALIGA" id="refreshLaLigaBtn" hidden>&#8635; LA LIGA</button>
                     </div>
+                    <div id="dateWindowStrip" class="date-window-strip" role="group" aria-label="Filter slate by game date">
+                        <span class="control-label-inline">SLATE WINDOW:</span>
+                        <div class="pill-group">
+                            <button type="button" class="matrix-pill is-active" data-date-window="all">ALL UPCOMING <span id="dwCountAll">(0)</span></button>
+                            <button type="button" class="matrix-pill" data-date-window="today">TODAY ONLY <span id="dwCountToday">(0)</span></button>
+                            <button type="button" class="matrix-pill" data-date-window="future">FUTURE DAYS ONLY <span id="dwCountFuture">(0)</span></button>
+                        </div>
+                        <label class="matrix-check is-compact" title="Automatically hide today's games whenever you open the terminal at 8:00 PM EST or later">
+                            <input type="checkbox" id="autoFutureToggle">
+                            <span>Auto-skip today after 8 PM EST</span>
+                        </label>
+                    </div>
                     <p id="slateSyncMeta" class="sync-meta">Connecting to per-sport morning cache...</p>
                 </div>
 
@@ -157,6 +169,13 @@
             </section>
 
             <div id="globalSlateNotice" class="terminal-notice" hidden></div>
+            <div id="lateDayBanner" class="late-day-banner" hidden>
+                <span id="lateDayBannerText">&gt; LATE SLATE DETECTED (EST): Skip tonight&rsquo;s remaining games and view tomorrow &amp; future days only (0 extra credits).</span>
+                <div class="pill-group">
+                    <button type="button" id="lateDaySwitchBtn" class="matrix-btn is-xs is-primary">[VIEW FUTURE DAYS ONLY]</button>
+                    <button type="button" id="lateDayDismissBtn" class="matrix-btn is-xs is-ghost">[DISMISS]</button>
+                </div>
+            </div>
 
             <!-- Plain-English Walkthrough & Glossary Drawer (Shown in Casual & Avid; auto-hidden in Novice & Sharp) -->
             <details id="walkthroughDrawer" class="walkthrough-drawer">
@@ -244,7 +263,7 @@
         </main>
 
         <footer class="terminal-footer">
-            <span>UPSET_PARLAY_ENGINE v2.4 // 4-TIER ADAPTIVE NODE // NOINDEX ACTIVE</span>
+            <span>UPSET_PARLAY_ENGINE v2.5 // 4-TIER ADAPTIVE NODE // NOINDEX ACTIVE</span>
             <span>Verify live FanDuel prices before submitting &bull; For personal probability analysis &amp; strategy education</span>
         </footer>
     </div>

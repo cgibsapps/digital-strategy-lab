@@ -198,6 +198,7 @@ function renderUpsetCard(pick, rank, state, isCasual) {
                         ${isCasual ? `RATING ${pick.upsetScore.toFixed(0)}/100` : `SCORE ${pick.upsetScore.toFixed(1)}/100`}
                     </span>
                     ${pick.isThreeWay ? '<span class="meta-chip">3-WAY</span>' : ''}
+                    ${pick.dayTag && pick.isFutureDay ? `<span class="meta-chip is-cyan">${escapeHtml(pick.dayTag)}</span>` : ''}
                     ${pick.isEarlyLock ? '<span class="meta-chip is-purple">EARLY (&lt;4PM)</span>' : ''}
                 </div>
                 <span class="kickoff-time">${escapeHtml(pick.kickoffLabel)}</span>

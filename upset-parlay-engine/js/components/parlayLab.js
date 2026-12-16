@@ -71,7 +71,8 @@ export function renderParlayLab(rootEl, games, state, callbacks) {
     const isSharp = state.experienceLevel === 'sharp';
 
     const allSports = Array.from(new Set(games.map(g => g.sport)));
-    const activeSports = state.parlaySports.length ? state.parlaySports : allSports;
+    const validSelectedSports = (state.parlaySports || []).filter(sp => allSports.includes(sp));
+    const activeSports = validSelectedSports.length ? validSelectedSports : allSports;
     const modeTab = isCasual ? 'single' : (state.builderMode || 'single');
     const activeLegCount = isCasual ? Math.max(2, Math.min(4, state.legCount)) : state.legCount;
 

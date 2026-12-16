@@ -3019,3 +3019,36 @@ body[data-tier="sharp"] .command-deck {
         grid-template-columns: 1fr;
     }
 }
+
+/* ==========================================================================
+   V2.5 ADDITIONS: GLOBAL SLATE DATE WINDOW FILTER & LATE-DAY BANNER
+   ========================================================================== */
+.date-window-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+    padding-top: 0.55rem;
+    border-top: 1px dashed rgba(0, 255, 65, 0.22);
+}
+
+.date-window-strip .matrix-pill {
+    padding: 0.3rem 0.58rem;
+    font-size: 0.72rem;
+}
+
+.late-day-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.7rem 1rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(90deg, rgba(155, 89, 255, 0.16), rgba(34, 243, 255, 0.08));
+    border: 1px solid var(--mx-purple-border);
+    border-radius: 5px;
+    font-size: 0.8rem;
+    color: var(--mx-text);
+}

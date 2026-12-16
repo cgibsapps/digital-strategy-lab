@@ -56,7 +56,8 @@ export function renderDailyOptimalParlay(rootEl, games, state, callbacks) {
     const isSharp = state.experienceLevel === 'sharp';
 
     const allSports = Array.from(new Set(games.map(g => g.sport)));
-    const activeSports = state.optimalSports.length ? state.optimalSports : allSports;
+    const validSelectedSports = (state.optimalSports || []).filter(sp => allSports.includes(sp));
+    const activeSports = validSelectedSports.length ? validSelectedSports : allSports;
     const validStrategies = new Set(['most_probable', 'balanced_overlap', 'most_lucrative']);
     const strategy = validStrategies.has(state.optimalStrategy) ? state.optimalStrategy : 'balanced_overlap';
     const legCount = Math.max(2, Math.min(25, Number(state.optimalLegCount) || 5));
@@ -445,6 +446,7 @@ function renderOptimalLegCard(item, activeResult, state, isCasual, altsOpen) {
                     <span class="sport-badge">${escapeHtml(p.subLeague)}</span>
                     <span class="meta-chip is-cyan">#${item.rankInSport} OF ${item.totalInSport} ${escapeHtml(p.sport)}</span>
                     ${activeResult.strategy === 'balanced_overlap' ? `<span class="meta-chip is-purple">OVERLAP ${item.overlapScore100.toFixed(0)}/100</span>` : ''}
+                    ${p.dayTag && p.isFutureDay ? `<span class="meta-chip is-cyan">${escapeHtml(p.dayTag)}</span>` : ''}
                     ${p.isEarlyLock ? '<span class="meta-chip is-purple">PRE-4PM LOCK</span>' : ''}
                     ${item.isManualSwap ? '<span class="meta-chip is-good">CUSTOM SWAP</span>' : ''}
                     ${p.lineMovement?.moved ? `<span class="meta-chip ${p.lineMovement.direction === 'steam' ? 'is-cyan' : 'is-warn'}">${escapeHtml(p.lineMovement.label)}</span>` : ''}

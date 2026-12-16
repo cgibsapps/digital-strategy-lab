@@ -31,7 +31,7 @@ import {
 
 const MANUAL_SPORTS = ['NFL', 'NBA', 'NHL', 'NCAAB', 'Soccer', 'MLB', 'UFC/MMA', 'Tennis', 'Golf', 'Custom'];
 
-export function renderCustomSlipAuditor(rootEl, games, state, callbacks) {
+export function renderCustomSlipAuditor(rootEl, games, state, callbacks, pickerGames = games) {
     if (!rootEl) return;
 
     const isCasual = state.experienceLevel === 'casual';
@@ -60,12 +60,13 @@ export function renderCustomSlipAuditor(rootEl, games, state, callbacks) {
         getCachedIntel
     });
 
-    // Slate picker filtering
-    const allSports = ['ALL', ...Array.from(new Set((games || []).map(g => g.sport)))];
-    const pickerSport = state.customPickerSport || 'ALL';
+    // Slate picker filtering (respects Global Date Window while evaluateCustomSlip uses full slate)
+    const sourcePickerGames = Array.isArray(pickerGames) ? pickerGames : (games || []);
+    const allSports = ['ALL', ...Array.from(new Set(sourcePickerGames.map(g => g.sport)))];
+    const pickerSport = allSports.includes(state.customPickerSport) ? state.customPickerSport : 'ALL';
     const pickerSearch = String(state.customPickerSearch || '').trim().toLowerCase();
 
-    const matchingGames = (games || []).filter(g => {
+    const matchingGames = sourcePickerGames.filter(g => {
         if (pickerSport !== 'ALL' && g.sport !== pickerSport) return false;
         if (pickerSearch) {
             const hay = `${g.awayTeam} ${g.homeTeam} ${g.subLeague} ${g.sport}`.toLowerCase();

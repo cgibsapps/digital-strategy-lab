@@ -22,8 +22,54 @@ import { renderParlayLab } from './components/parlayLab.js';
 import { renderMatchupSandbox } from './components/matchupSandbox.js';
 import { renderMathExplainer } from './components/mathExplainer.js';
 import { renderTicketVault } from './components/ticketVault.js';
-import { formatMoney } from './utils/mathEngine.js';
+import { formatMoney, filterGamesByDateWindow, getEasternDateKey, getEasternHour } from './utils/mathEngine.js';
 import { serializeParlayForVault } from './utils/domHelpers.js';
+
+const DATE_WINDOW_STORAGE_KEY = 'upe_date_window_v1';
+const AUTO_FUTURE_STORAGE_KEY = 'upe_auto_future_8pm_v1';
+
+function loadAutoFuturePref() {
+    try {
+        return localStorage.getItem(AUTO_FUTURE_STORAGE_KEY) === '1';
+    } catch {
+        return false;
+    }
+}
+
+function saveAutoFuturePref(val) {
+    try {
+        localStorage.setItem(AUTO_FUTURE_STORAGE_KEY, val ? '1' : '0');
+    } catch { /* ignore */ }
+}
+
+function loadInitialDateWindow(autoFutureAfter8pm) {
+    const todayKey = getEasternDateKey();
+    try {
+        const raw = localStorage.getItem(DATE_WINDOW_STORAGE_KEY);
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.dateKey === todayKey && ['all', 'today', 'future'].includes(parsed.window)) {
+                return parsed.window;
+            }
+        }
+    } catch { /* ignore */ }
+
+    if (autoFutureAfter8pm && getEasternHour() >= 20) {
+        return 'future';
+    }
+    return 'all';
+}
+
+function persistDateWindow(win) {
+    try {
+        localStorage.setItem(DATE_WINDOW_STORAGE_KEY, JSON.stringify({
+            window: win,
+            dateKey: getEasternDateKey()
+        }));
+    } catch { /* ignore */ }
+}
+
+const initialAutoFuture = loadAutoFuturePref();
 
 const state = {
     experienceLevel: resolveInitialTier(), // 'novice' | 'casual' | 'avid' | 'sharp'
@@ -66,6 +112,10 @@ const state = {
     sandboxSide: 'home',
     sandboxDistinctSports: true,
     extraSoccer: false,
+    autoFutureAfter8pm: initialAutoFuture,
+    dateWindow: loadInitialDateWindow(initialAutoFuture), // 'all' | 'today' | 'future'
+    lateDayDismissed: false,
+    activeFilteredGames: [],
     // Tier 1 Novice Tutorial interactive state
     noviceGameId: '',
     noviceStake: 10,
@@ -123,6 +173,15 @@ const dom = {
     refreshBtn: document.getElementById('refreshOddsBtn'),
     extraSoccerToggle: document.getElementById('extraSoccerToggle'),
     extraSoccerWrap: document.getElementById('extraSoccerWrap'),
+    dateWindowButtons: document.querySelectorAll('[data-date-window]'),
+    dwCountAll: document.getElementById('dwCountAll'),
+    dwCountToday: document.getElementById('dwCountToday'),
+    dwCountFuture: document.getElementById('dwCountFuture'),
+    autoFutureToggle: document.getElementById('autoFutureToggle'),
+    lateDayBanner: document.getElementById('lateDayBanner'),
+    lateDayBannerText: document.getElementById('lateDayBannerText'),
+    lateDaySwitchBtn: document.getElementById('lateDaySwitchBtn'),
+    lateDayDismissBtn: document.getElementById('lateDayDismissBtn'),
     sportRefreshStrip: document.getElementById('sportRefreshStrip'),
     refreshSerieABtn: document.getElementById('refreshSerieABtn'),
     refreshLaLigaBtn: document.getElementById('refreshLaLigaBtn'),
@@ -275,6 +334,38 @@ dom.extraSoccerToggle?.addEventListener('change', () => {
     }
 });
 
+function setDateWindow(nextWin) {
+    if (!['all', 'today', 'future'].includes(nextWin)) return;
+    state.dateWindow = nextWin;
+    persistDateWindow(nextWin);
+    // Reset board sport filter if current sport has 0 games in the new window
+    state.boardSport = 'ALL';
+    state.optimalSlotOverrides = {};
+    state.optimalOpenAltSlot = null;
+    renderAllViews();
+}
+
+dom.dateWindowButtons.forEach(btn => {
+    btn.addEventListener('click', () => setDateWindow(btn.dataset.dateWindow));
+});
+
+if (dom.autoFutureToggle) {
+    dom.autoFutureToggle.checked = state.autoFutureAfter8pm;
+    dom.autoFutureToggle.addEventListener('change', () => {
+        state.autoFutureAfter8pm = dom.autoFutureToggle.checked;
+        saveAutoFuturePref(state.autoFutureAfter8pm);
+        if (state.autoFutureAfter8pm && getEasternHour() >= 20 && state.dateWindow !== 'future') {
+            setDateWindow('future');
+        }
+    });
+}
+
+dom.lateDaySwitchBtn?.addEventListener('click', () => setDateWindow('future'));
+dom.lateDayDismissBtn?.addEventListener('click', () => {
+    state.lateDayDismissed = true;
+    if (dom.lateDayBanner) dom.lateDayBanner.hidden = true;
+});
+
 function updateVaultBadge() {
     if (!dom.vaultTabBadge) return;
     const openCnt = state.vaultTickets.filter(t => t.status === 'open').length;
@@ -327,7 +418,7 @@ async function handleLogRawVaultTickets(rawTickets, { switchToVaultList = false,
     return incoming.length;
 }
 
-function updateSlateHeader() {
+function updateSlateHeader(dateRes) {
     if (!slateData) return;
 
     const srcMap = {
@@ -351,7 +442,35 @@ function updateSlateHeader() {
         : 'Now';
 
     const cacheTag = slateData.servedFromCache ? ` (${slateData.servedFromCache})` : '';
-    dom.syncMeta.textContent = `${slateData.games.length} upcoming games · Synced ${syncedTime}${cacheTag}`;
+    if (dateRes) {
+        if (dom.dwCountAll) dom.dwCountAll.textContent = `(${dateRes.allCount})`;
+        if (dom.dwCountToday) dom.dwCountToday.textContent = `(${dateRes.todayCount})`;
+        if (dom.dwCountFuture) dom.dwCountFuture.textContent = `(${dateRes.futureCount})`;
+
+        dom.dateWindowButtons.forEach(btn => {
+            const active = btn.dataset.dateWindow === state.dateWindow;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', String(active));
+        });
+
+        const winLabel = state.dateWindow === 'future'
+            ? `Showing ${dateRes.games.length} future-day game${dateRes.games.length === 1 ? '' : 's'} (skipping ${dateRes.todayCount} today)`
+            : (state.dateWindow === 'today'
+                ? `Showing ${dateRes.games.length} game${dateRes.games.length === 1 ? '' : 's'} today (${dateRes.futureCount} future hidden)`
+                : `${dateRes.allCount} upcoming games (${dateRes.todayCount} today · ${dateRes.futureCount} future)`);
+
+        dom.syncMeta.textContent = `${winLabel} · Synced ${syncedTime}${cacheTag}`;
+
+        const showLatePrompt = dateRes.isLateEvening && state.dateWindow !== 'future' && dateRes.futureCount > 0 && !state.lateDayDismissed && state.experienceLevel !== 'novice';
+        if (dom.lateDayBanner) {
+            dom.lateDayBanner.hidden = !showLatePrompt;
+            if (showLatePrompt && dom.lateDayBannerText) {
+                dom.lateDayBannerText.textContent = `> LATE SLATE DETECTED (EST): Skip today's remaining ${dateRes.todayCount} game${dateRes.todayCount === 1 ? '' : 's'} and focus on ${dateRes.futureCount} upcoming future-day game${dateRes.futureCount === 1 ? '' : 's'} (0 extra credits).`;
+            }
+        }
+    } else {
+        dom.syncMeta.textContent = `${slateData.games.length} upcoming games · Synced ${syncedTime}${cacheTag}`;
+    }
 
     if (slateData.remainingCredits !== null && slateData.remainingCredits !== undefined) {
         dom.creditsBadge.hidden = false;
@@ -437,7 +556,10 @@ function renderVaultOnly() {
 
 function renderAllViews() {
     if (!slateData || !Array.isArray(slateData.games)) return;
-    const games = slateData.games;
+    const rawGames = slateData.games;
+    const dateRes = filterGamesByDateWindow(rawGames, state.dateWindow);
+    const games = dateRes.games;
+    state.activeFilteredGames = games;
 
     if (!state.sandboxGameId || !games.some(g => g.id === state.sandboxGameId)) {
         const hull = games.find(g => /hull/i.test(g.homeTeam) || /hull/i.test(g.awayTeam));
@@ -445,15 +567,17 @@ function renderAllViews() {
         if (initGame) {
             state.sandboxGameId = initGame.id;
             state.sandboxSide = initGame.odds.home > initGame.odds.away ? 'home' : 'away';
+        } else {
+            state.sandboxGameId = '';
         }
     }
 
     syncTierChrome();
-    updateSlateHeader();
+    updateSlateHeader(dateRes);
 
     // TIER 1 ("I KNOW NOTHING"): Render interactive Training Construct & Play-Money Simulator
     if (state.experienceLevel === 'novice') {
-        renderNoviceTutorial(dom.noviceRoot, games, state, {
+        renderNoviceTutorial(dom.noviceRoot, games.length ? games : rawGames, state, {
             onUpdateNovice(patch) {
                 Object.assign(state, patch);
                 renderAllViews();
@@ -525,6 +649,9 @@ function renderAllViews() {
             renderAllViews();
         },
         onLogParlays: handleLogParlays,
+        onResetDateWindow() {
+            setDateWindow('all');
+        },
         onOpenCustomAuditor() {
             state.vaultViewMode = 'builder';
             setActiveTab('vault');

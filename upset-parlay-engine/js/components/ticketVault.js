@@ -197,7 +197,7 @@ export function renderTicketVault(rootEl, games, state, callbacks) {
     // Render Custom Slip Auditor or Paste/CSV Importer when active
     if (viewMode !== 'list') {
         const slot = rootEl.querySelector('#customSlipWorkspaceSlot');
-        renderCustomSlipAuditor(slot, games, state, callbacks);
+        renderCustomSlipAuditor(slot, games, state, callbacks, state.activeFilteredGames || games);
     }
 
     // Wire top Vault actions

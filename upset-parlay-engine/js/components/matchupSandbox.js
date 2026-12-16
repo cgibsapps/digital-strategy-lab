@@ -15,7 +15,18 @@ import { renderParlayCard, describeBalanceBeta, wireParlayIntelDrawers } from '.
 let sandboxRenderSeq = 0;
 
 export function renderMatchupSandbox(rootEl, games, state, callbacks) {
-    if (!rootEl || !games.length) return;
+    if (!rootEl) return;
+    if (!games.length) {
+        rootEl.innerHTML = `
+            <div class="empty-state">
+                <p style="margin:0 0 0.65rem;">&gt; NO MATCHUPS AVAILABLE IN THE CURRENT SLATE DATE WINDOW (${escapeHtml(state.dateWindow === 'future' ? 'FUTURE DAYS ONLY' : (state.dateWindow === 'today' ? 'TODAY ONLY' : 'ALL UPCOMING'))}).</p>
+                <p class="intel-muted" style="margin:0 0 0.85rem;">FanDuel may not have posted lines for that date window yet, or all games for today have already started.</p>
+                <button type="button" class="matrix-btn is-sm is-primary" id="sandboxResetWindowBtn">[SHOW ALL UPCOMING GAMES]</button>
+            </div>
+        `;
+        rootEl.querySelector('#sandboxResetWindowBtn')?.addEventListener('click', () => callbacks.onResetDateWindow?.());
+        return;
+    }
     const mySeq = ++sandboxRenderSeq;
 
     const isCasual = state.experienceLevel === 'casual';
