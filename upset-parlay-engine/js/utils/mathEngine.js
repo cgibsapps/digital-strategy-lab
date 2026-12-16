@@ -203,9 +203,10 @@ export function getEasternHour(input = new Date()) {
         const parts = new Intl.DateTimeFormat('en-US', {
             timeZone: 'America/New_York',
             hour: 'numeric',
-            hour12: false
+            hourCycle: 'h23'
         }).formatToParts(dt);
-        return Number(parts.find(p => p.type === 'hour')?.value ?? 12);
+        const raw = Number(parts.find(p => p.type === 'hour')?.value ?? 12);
+        return Number.isFinite(raw) ? (raw % 24) : 12;
     } catch {
         return 12;
     }
@@ -293,9 +294,10 @@ export function isBeforeFourPmEastern(isoString) {
             timeZone: 'America/New_York',
             hour: 'numeric',
             minute: 'numeric',
-            hour12: false
+            hourCycle: 'h23'
         }).formatToParts(dt);
-        const h = Number(parts.find(p => p.type === 'hour')?.value ?? 19);
+        const raw = Number(parts.find(p => p.type === 'hour')?.value ?? 19);
+        const h = Number.isFinite(raw) ? (raw % 24) : 19;
         return h >= 9 && h < 16;
     } catch {
         return false;

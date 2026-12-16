@@ -115,6 +115,8 @@ const state = {
     autoFutureAfter8pm: initialAutoFuture,
     dateWindow: loadInitialDateWindow(initialAutoFuture), // 'all' | 'today' | 'future'
     lateDayDismissed: false,
+    futureDailyDismissed: false,
+    missingDailyFutureIds: [],
     activeFilteredGames: [],
     // Tier 1 Novice Tutorial interactive state
     noviceGameId: '',
@@ -182,6 +184,10 @@ const dom = {
     lateDayBannerText: document.getElementById('lateDayBannerText'),
     lateDaySwitchBtn: document.getElementById('lateDaySwitchBtn'),
     lateDayDismissBtn: document.getElementById('lateDayDismissBtn'),
+    futureDailyBanner: document.getElementById('futureDailyBanner'),
+    futureDailyBannerText: document.getElementById('futureDailyBannerText'),
+    refreshMissingDailyBtn: document.getElementById('refreshMissingDailyBtn'),
+    futureDailyDismissBtn: document.getElementById('futureDailyDismissBtn'),
     sportRefreshStrip: document.getElementById('sportRefreshStrip'),
     refreshSerieABtn: document.getElementById('refreshSerieABtn'),
     refreshLaLigaBtn: document.getElementById('refreshLaLigaBtn'),
@@ -366,6 +372,17 @@ dom.lateDayDismissBtn?.addEventListener('click', () => {
     if (dom.lateDayBanner) dom.lateDayBanner.hidden = true;
 });
 
+dom.refreshMissingDailyBtn?.addEventListener('click', () => {
+    const ids = state.missingDailyFutureIds || [];
+    if (!ids.length) return;
+    loadSlate({ refresh: true, sport: ids.join(',') });
+});
+
+dom.futureDailyDismissBtn?.addEventListener('click', () => {
+    state.futureDailyDismissed = true;
+    if (dom.futureDailyBanner) dom.futureDailyBanner.hidden = true;
+});
+
 function updateVaultBadge() {
     if (!dom.vaultTabBadge) return;
     const openCnt = state.vaultTickets.filter(t => t.status === 'open').length;
@@ -418,6 +435,94 @@ async function handleLogRawVaultTickets(rawTickets, { switchToVaultList = false,
     return incoming.length;
 }
 
+function formatShortEtTime(isoStr) {
+    if (!isoStr) return '';
+    const dt = new Date(isoStr);
+    if (Number.isNaN(dt.getTime())) return '';
+    try {
+        return new Intl.DateTimeFormat('en-US', {
+            timeZone: 'America/New_York',
+            hour: 'numeric',
+            minute: '2-digit'
+        }).format(dt);
+    } catch {
+        return '';
+    }
+}
+
+function updateSportRefreshBadges(dateRes) {
+    const sportMeta = slateData?.sportMeta || {};
+    const rawGames = slateData?.games || [];
+    const todayKey = dateRes?.todayKey || getEasternDateKey();
+    const nowMs = Date.now();
+
+    // Compute live future/today counts per sportId directly from slateData.games (works for both live KV & snapshot fallback)
+    const liveCounts = {};
+    for (const g of rawGames) {
+        const ms = Date.parse(g.commenceTime || '');
+        if (Number.isFinite(ms) && ms <= nowMs - 60_000) continue;
+        const sId = g.sportId || (g.subLeague === 'Serie A' ? 'SERIEA' : (g.subLeague === 'La Liga' ? 'LALIGA' : (g.sport === 'Soccer' ? 'EPL' : g.sport)));
+        if (!liveCounts[sId]) liveCounts[sId] = { today: 0, future: 0, total: 0 };
+        liveCounts[sId].total += 1;
+        const gKey = getEasternDateKey(new Date(ms));
+        if (gKey === todayKey) liveCounts[sId].today += 1;
+        else if (gKey > todayKey) liveCounts[sId].future += 1;
+    }
+
+    dom.sportRefreshBtns.forEach(btn => {
+        const sId = btn.dataset.refreshSport;
+        const metaSpan = btn.querySelector('[data-sport-meta]');
+        const m = sportMeta[sId] || null;
+        const c = liveCounts[sId] || { today: 0, future: 0, total: 0 };
+        const futCount = m && Number.isFinite(m.futureCount) ? m.futureCount : c.future;
+        const todCount = m && Number.isFinite(m.todayCount) ? m.todayCount : c.today;
+        const syncTime = m?.fetchedAt ? formatShortEtTime(m.fetchedAt) : '';
+
+        if (metaSpan) {
+            const bits = [`${futCount} fut`];
+            if (syncTime) bits.push(syncTime);
+            metaSpan.textContent = `· ${bits.join(' · ')}`;
+        }
+
+        const isZeroFuture = futCount === 0;
+        btn.classList.toggle('is-zero-future', isZeroFuture && state.dateWindow === 'future');
+        btn.classList.toggle('has-future', futCount > 0);
+        btn.title = `${sId}: ${todCount} today, ${futCount} future day${futCount === 1 ? '' : 's'}${syncTime ? ` · Last synced ${syncTime} EST` : ''}${m?.cache ? ` (${m.cache})` : ''} — Click to refresh ${sId} only (1 credit)`;
+    });
+
+    // Check if daily sports (NBA, NHL, NCAAB) have 0 future games while FUTURE DAYS ONLY is active
+    const dailyIds = ['NBA', 'NHL', 'NCAAB'];
+    const missingDaily = dailyIds.filter(id => {
+        const m = sportMeta[id];
+        const fut = m && Number.isFinite(m.futureCount) ? m.futureCount : (liveCounts[id]?.future || 0);
+        return fut === 0;
+    });
+    state.missingDailyFutureIds = missingDaily;
+
+    const showFutureDailyBanner = state.dateWindow === 'future'
+        && missingDaily.length > 0
+        && !slateData?.usedFallback
+        && !state.futureDailyDismissed
+        && state.experienceLevel !== 'novice';
+
+    if (dom.futureDailyBanner) {
+        dom.futureDailyBanner.hidden = !showFutureDailyBanner;
+        if (showFutureDailyBanner) {
+            const oldestDailyTime = missingDaily
+                .map(id => sportMeta[id]?.fetchedAt)
+                .filter(Boolean)
+                .sort()[0];
+            const timeBit = oldestDailyTime ? ` (cached ${formatShortEtTime(oldestDailyTime)} EST)` : '';
+            if (dom.futureDailyBannerText) {
+                dom.futureDailyBannerText.textContent = `> ${missingDaily.join(', ')} currently show 0 future-day games${timeBit} — their KV cache predates FanDuel posting tomorrow's lines.`;
+            }
+            if (dom.refreshMissingDailyBtn) {
+                dom.refreshMissingDailyBtn.textContent = `[PULL TOMORROW'S ${missingDaily.join('/')} (${missingDaily.length} CR)]`;
+            }
+        }
+    }
+}
+
 function updateSlateHeader(dateRes) {
     if (!slateData) return;
 
@@ -430,16 +535,23 @@ function updateSlateHeader(dateRes) {
     dom.sourceBadge.textContent = badge.text;
     dom.sourceBadge.className = `status-pill ${badge.cls}`;
 
-    const syncedTime = slateData.fetchedAt
-        ? new Intl.DateTimeFormat('en-US', {
-            timeZone: 'America/New_York',
-            month: 'short',
-            day: 'numeric',
-            hour: 'numeric',
-            minute: '2-digit',
-            timeZoneName: 'short'
-        }).format(new Date(slateData.fetchedAt))
-        : 'Now';
+    const fmtFullEt = (iso) => new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/New_York',
+        month: 'short',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+        timeZoneName: 'short'
+    }).format(new Date(iso));
+
+    const latestIso = slateData.latestSyncedAt || slateData.fetchedAt;
+    const oldestIso = slateData.oldestSyncedAt || latestIso;
+    const latestStr = latestIso ? fmtFullEt(latestIso) : 'Now';
+    const oldestShort = oldestIso ? formatShortEtTime(oldestIso) : '';
+    const latestShort = latestIso ? formatShortEtTime(latestIso) : '';
+    const syncRangeStr = (oldestShort && latestShort && oldestShort !== latestShort)
+        ? `Cached ${oldestShort}–${latestStr}`
+        : `Synced ${latestStr}`;
 
     const cacheTag = slateData.servedFromCache ? ` (${slateData.servedFromCache})` : '';
     if (dateRes) {
@@ -459,7 +571,7 @@ function updateSlateHeader(dateRes) {
                 ? `Showing ${dateRes.games.length} game${dateRes.games.length === 1 ? '' : 's'} today (${dateRes.futureCount} future hidden)`
                 : `${dateRes.allCount} upcoming games (${dateRes.todayCount} today · ${dateRes.futureCount} future)`);
 
-        dom.syncMeta.textContent = `${winLabel} · Synced ${syncedTime}${cacheTag}`;
+        dom.syncMeta.textContent = `${winLabel} · ${syncRangeStr}${cacheTag}`;
 
         const showLatePrompt = dateRes.isLateEvening && state.dateWindow !== 'future' && dateRes.futureCount > 0 && !state.lateDayDismissed && state.experienceLevel !== 'novice';
         if (dom.lateDayBanner) {
@@ -469,8 +581,10 @@ function updateSlateHeader(dateRes) {
             }
         }
     } else {
-        dom.syncMeta.textContent = `${slateData.games.length} upcoming games · Synced ${syncedTime}${cacheTag}`;
+        dom.syncMeta.textContent = `${slateData.games.length} upcoming games · ${syncRangeStr}${cacheTag}`;
     }
+
+    updateSportRefreshBadges(dateRes);
 
     if (slateData.remainingCredits !== null && slateData.remainingCredits !== undefined) {
         dom.creditsBadge.hidden = false;
@@ -669,8 +783,9 @@ function renderAllViews() {
 async function loadSlate({ refresh = false, sport = '' } = {}) {
     if (dom.refreshBtn) {
         dom.refreshBtn.disabled = true;
+        const spCount = sport ? sport.split(',').filter(Boolean).length : 0;
         dom.refreshBtn.textContent = sport
-            ? `[REFRESHING ${sport} (1 CR)...]`
+            ? `[REFRESHING ${sport.replace(/,/g, '/')} (${spCount} CR)...]`
             : (refresh ? '[PULLING FANDUEL ODDS...]' : '[SYNCING MORNING SLATE...]');
     }
     dom.sportRefreshBtns.forEach(b => { b.disabled = true; });
@@ -692,8 +807,9 @@ async function loadSlate({ refresh = false, sport = '' } = {}) {
         return;
     }
 
-    if (refresh && !sport) {
-        clearIntelCache();
+    if (refresh) {
+        state.futureDailyDismissed = false;
+        if (!sport) clearIntelCache();
     }
 
     slateData = res;

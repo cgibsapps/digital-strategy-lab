@@ -3052,3 +3052,48 @@ body[data-tier="sharp"] .command-deck {
     font-size: 0.8rem;
     color: var(--mx-text);
 }
+
+/* ==========================================================================
+   V2.5.1 ADDITIONS: PER-SPORT CACHE TIMESTAMPS, FUTURE COUNTS & DAILY BANNER
+   ========================================================================== */
+.sport-refresh-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.sr-meta {
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: var(--mx-text-muted);
+    letter-spacing: 0.02em;
+}
+
+.sport-refresh-btn.has-future .sr-meta {
+    color: var(--mx-cyan);
+}
+
+.sport-refresh-btn.is-zero-future {
+    border-color: rgba(255, 190, 59, 0.55);
+    background: rgba(255, 190, 59, 0.08);
+}
+
+.sport-refresh-btn.is-zero-future .sr-meta {
+    color: var(--mx-warn);
+    font-weight: 700;
+}
+
+.future-daily-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.68rem 1rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(90deg, rgba(255, 190, 59, 0.14), rgba(0, 255, 65, 0.06));
+    border: 1px solid rgba(255, 190, 59, 0.55);
+    border-radius: 5px;
+    font-size: 0.79rem;
+    color: #ffe8b5;
+}

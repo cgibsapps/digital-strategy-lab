@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-    <title>UPSET_PARLAY_ENGINE // TERMINAL v2.5</title>
+    <title>UPSET_PARLAY_ENGINE // TERMINAL v2.5.1</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -64,7 +64,7 @@
                 <div class="brand-cluster">
                     <span class="dot-live"></span>
                     <div>
-                        <div class="brand-code">SYS://UPSET_PARLAY_ENGINE v2.5</div>
+                        <div class="brand-code">SYS://UPSET_PARLAY_ENGINE v2.5.1</div>
                         <div class="brand-sub">FanDuel Multi-Sport Odds &bull; 4-Tier Adaptive Interface &bull; Live Ticket Vault</div>
                     </div>
                 </div>
@@ -119,15 +119,15 @@
                             <span>Include Serie A &amp; La Liga (+2 cr once)</span>
                         </label>
                     </div>
-                    <div id="sportRefreshStrip" class="sport-refresh-strip" role="group" aria-label="1-credit single-sport refresh buttons">
+                    <div id="sportRefreshStrip" class="sport-refresh-strip" role="group" aria-label="1-credit single-sport refresh buttons with per-sport cache timestamps and future counts">
                         <span class="control-label-inline">1-CR REFRESH:</span>
-                        <button type="button" class="matrix-btn is-xs" data-refresh-sport="NFL">&#8635; NFL</button>
-                        <button type="button" class="matrix-btn is-xs" data-refresh-sport="NBA">&#8635; NBA</button>
-                        <button type="button" class="matrix-btn is-xs" data-refresh-sport="NHL">&#8635; NHL</button>
-                        <button type="button" class="matrix-btn is-xs" data-refresh-sport="NCAAB">&#8635; NCAAB</button>
-                        <button type="button" class="matrix-btn is-xs" data-refresh-sport="EPL">&#8635; EPL</button>
-                        <button type="button" class="matrix-btn is-xs" data-refresh-sport="SERIEA" id="refreshSerieABtn" hidden>&#8635; SERIE A</button>
-                        <button type="button" class="matrix-btn is-xs" data-refresh-sport="LALIGA" id="refreshLaLigaBtn" hidden>&#8635; LA LIGA</button>
+                        <button type="button" class="matrix-btn is-xs sport-refresh-btn" data-refresh-sport="NFL"><span class="sr-name">&#8635; NFL</span><span class="sr-meta" data-sport-meta="NFL"></span></button>
+                        <button type="button" class="matrix-btn is-xs sport-refresh-btn" data-refresh-sport="NBA"><span class="sr-name">&#8635; NBA</span><span class="sr-meta" data-sport-meta="NBA"></span></button>
+                        <button type="button" class="matrix-btn is-xs sport-refresh-btn" data-refresh-sport="NHL"><span class="sr-name">&#8635; NHL</span><span class="sr-meta" data-sport-meta="NHL"></span></button>
+                        <button type="button" class="matrix-btn is-xs sport-refresh-btn" data-refresh-sport="NCAAB"><span class="sr-name">&#8635; NCAAB</span><span class="sr-meta" data-sport-meta="NCAAB"></span></button>
+                        <button type="button" class="matrix-btn is-xs sport-refresh-btn" data-refresh-sport="EPL"><span class="sr-name">&#8635; EPL</span><span class="sr-meta" data-sport-meta="EPL"></span></button>
+                        <button type="button" class="matrix-btn is-xs sport-refresh-btn" data-refresh-sport="SERIEA" id="refreshSerieABtn" hidden><span class="sr-name">&#8635; SERIE A</span><span class="sr-meta" data-sport-meta="SERIEA"></span></button>
+                        <button type="button" class="matrix-btn is-xs sport-refresh-btn" data-refresh-sport="LALIGA" id="refreshLaLigaBtn" hidden><span class="sr-name">&#8635; LA LIGA</span><span class="sr-meta" data-sport-meta="LALIGA"></span></button>
                     </div>
                     <div id="dateWindowStrip" class="date-window-strip" role="group" aria-label="Filter slate by game date">
                         <span class="control-label-inline">SLATE WINDOW:</span>
@@ -174,6 +174,13 @@
                 <div class="pill-group">
                     <button type="button" id="lateDaySwitchBtn" class="matrix-btn is-xs is-primary">[VIEW FUTURE DAYS ONLY]</button>
                     <button type="button" id="lateDayDismissBtn" class="matrix-btn is-xs is-ghost">[DISMISS]</button>
+                </div>
+            </div>
+            <div id="futureDailyBanner" class="future-daily-banner" hidden>
+                <span id="futureDailyBannerText">&gt; Daily leagues are still on earlier today&rsquo;s KV cache with 0 future games.</span>
+                <div class="pill-group">
+                    <button type="button" id="refreshMissingDailyBtn" class="matrix-btn is-xs is-primary">[PULL TOMORROW&rsquo;S DAILY SPORTS]</button>
+                    <button type="button" id="futureDailyDismissBtn" class="matrix-btn is-xs is-ghost">[DISMISS]</button>
                 </div>
             </div>
 
@@ -263,7 +270,7 @@
         </main>
 
         <footer class="terminal-footer">
-            <span>UPSET_PARLAY_ENGINE v2.5 // 4-TIER ADAPTIVE NODE // NOINDEX ACTIVE</span>
+            <span>UPSET_PARLAY_ENGINE v2.5.1 // 4-TIER ADAPTIVE NODE // NOINDEX ACTIVE</span>
             <span>Verify live FanDuel prices before submitting &bull; For personal probability analysis &amp; strategy education</span>
         </footer>
     </div>

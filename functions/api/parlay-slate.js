@@ -46,6 +46,23 @@ function getEasternDateKey(offsetDays = 0) {
     }
 }
 
+function getEasternDateKeyForIso(isoStr) {
+    const ms = Date.parse(isoStr || '');
+    if (!Number.isFinite(ms)) return '';
+    try {
+        const parts = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'America/New_York',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+        }).formatToParts(new Date(ms));
+        const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
+        return `${map.year}-${map.month}-${map.day}`;
+    } catch {
+        return new Date(ms).toISOString().slice(0, 10);
+    }
+}
+
 function getEspnDateRangeParam() {
     const start = getEasternDateKey(0).replace(/-/g, '');
     const end = getEasternDateKey(6).replace(/-/g, '');
@@ -633,6 +650,9 @@ export async function onRequest(context) {
     const forceRefresh = url.searchParams.get('refresh') === '1';
     const extraSoccer = url.searchParams.get('extraSoccer') === '1';
     const targetSportParam = String(url.searchParams.get('sport') || '').trim().toUpperCase();
+    const targetSportsSet = new Set(
+        targetSportParam.split(',').map(s => s.trim()).filter(Boolean)
+    );
     const dateKey = getEasternDateKey();
 
     const kv = env?.PARLAY_KV || null;
@@ -640,7 +660,9 @@ export async function onRequest(context) {
 
     // Optional dedicated private API key (falls back cleanly to shared ODDS_API_KEY)
     const oddsKey = String(env?.PARLAY_ODDS_API_KEY || env?.ODDS_API_KEY || '').trim();
-    const activeSports = SPORTS_CATALOG.filter(s => s.core || extraSoccer || s.id === targetSportParam);
+    const activeSports = SPORTS_CATALOG.filter(
+        s => s.core || extraSoccer || targetSportsSet.has(s.id) || targetSportsSet.has(s.key.toUpperCase())
+    );
 
     let remainingCredits = null;
     let usedCredits = null;
@@ -655,7 +677,7 @@ export async function onRequest(context) {
         const sportCacheKey = `upe-sport-v3-${dateKey}-${sportDef.id}`;
         const openSnapKey = `upe-open-v3-${dateKey}-${sportDef.id}`;
 
-        const wantsRefresh = forceRefresh && (!targetSportParam || targetSportParam === sportDef.id || targetSportParam === sportDef.key.toUpperCase());
+        const wantsRefresh = forceRefresh && (targetSportsSet.size === 0 || targetSportsSet.has(sportDef.id) || targetSportsSet.has(sportDef.key.toUpperCase()));
 
         const [cachedRes, openSnapRes] = await Promise.all([
             readCacheEntry(kv, edgeCache, url.origin, sportCacheKey),
@@ -781,6 +803,29 @@ export async function onRequest(context) {
         })
         .sort((a, b) => Date.parse(a.commenceTime || 0) - Date.parse(b.commenceTime || 0));
 
+    // Attach accurate post-filter upcoming/today/future counts onto each sportMeta entry
+    for (const sId of Object.keys(sportMeta)) {
+        sportMeta[sId].upcomingCount = 0;
+        sportMeta[sId].todayCount = 0;
+        sportMeta[sId].futureCount = 0;
+    }
+    for (const g of allGames) {
+        const sId = g.sportId || (g.subLeague === 'Serie A' ? 'SERIEA' : (g.subLeague === 'La Liga' ? 'LALIGA' : (g.sport === 'Soccer' ? 'EPL' : g.sport)));
+        if (!sportMeta[sId]) continue;
+        sportMeta[sId].upcomingCount += 1;
+        const gDate = getEasternDateKeyForIso(g.commenceTime);
+        if (gDate === dateKey) sportMeta[sId].todayCount += 1;
+        else if (gDate > dateKey) sportMeta[sId].futureCount += 1;
+    }
+
+    // Compute true oldest & latest per-sport sync timestamps (never disguise morning caches as 'now')
+    const syncTimestamps = Object.values(sportMeta)
+        .map(m => Date.parse(m.fetchedAt || ''))
+        .filter(Number.isFinite)
+        .sort((a, b) => a - b);
+    const oldestSyncedAt = syncTimestamps.length ? new Date(syncTimestamps[0]).toISOString() : new Date().toISOString();
+    const latestSyncedAt = syncTimestamps.length ? new Date(syncTimestamps[syncTimestamps.length - 1]).toISOString() : new Date().toISOString();
+
     const hasLiveFanDuel = Object.values(sportMeta).some(m => m.source === 'fanduel-live');
     const hasEspn = Object.values(sportMeta).some(m => m.source === 'espn-scoreboard');
     const overallSource = hasLiveFanDuel ? 'fanduel-live' : (hasEspn ? 'espn-scoreboard' : 'snapshot-required');
@@ -800,7 +845,9 @@ export async function onRequest(context) {
         source: overallSource,
         servedFromCache: cacheSummary,
         dateKey,
-        fetchedAt: new Date().toISOString(),
+        fetchedAt: latestSyncedAt,
+        oldestSyncedAt,
+        latestSyncedAt,
         keyConfigured: Boolean(oddsKey),
         dedicatedKeyActive: Boolean(env?.PARLAY_ODDS_API_KEY),
         remainingCredits,
