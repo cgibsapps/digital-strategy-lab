@@ -45,7 +45,7 @@ export function renderObserverSidebar(root, { choices, latestChoice, profile, sh
                 <h3 class="decoder-headline">Waiting for Your First Move</h3>
                 <p class="decoder-meaning">
                     The instant you pick any choice on the left, this panel decodes what that instinct reveals psychologically,
-                    which of the Top 10 free aptitude tests it maps to, and how your 6-axis signal shifts.
+                    which of the Top 10 free aptitude tests it maps to, and how your 6-axis signal shifts across all 30 ordered archetypes.
                 </p>
             </div>
         `;
@@ -53,10 +53,18 @@ export function renderObserverSidebar(root, { choices, latestChoice, profile, sh
     const metersHtml = AXES.map((ax) => {
         const val = profile.scores[ax.id] || 0;
         const delta = latestChoice?.option?.weights?.[ax.id] || 0;
+        const isPrimary = choices.length >= 1 && profile.primaryAxis.id === ax.id;
+        const isSecondary = choices.length >= 1 && profile.secondaryAxis.id === ax.id;
+        const rankBadge = isPrimary
+            ? `<span class="rank-chip is-primary">1st</span>`
+            : isSecondary
+                ? `<span class="rank-chip is-secondary">2nd</span>`
+                : '';
+
         return `
             <div class="meter-row">
                 <div class="meter-head">
-                    <span class="meter-label">${ax.shortLabel}</span>
+                    <span class="meter-label">${ax.shortLabel} ${rankBadge}</span>
                     <span class="meter-val">
                         ${val > 0 ? `${val}` : '&mdash;'}
                         ${delta ? `<em class="meter-delta" style="color:${ax.color}">+${delta}</em>` : ''}
@@ -110,7 +118,12 @@ export function renderObserverSidebar(root, { choices, latestChoice, profile, sh
                 <div class="meters-stack">${metersHtml}</div>
                 ${
                     choices.length >= 2
-                        ? `<p class="emerging-read">Emerging Archetype: <strong>${escapeHtml(profile.archetype.title)}</strong></p>`
+                        ? `
+                            <div class="emerging-read">
+                                <span>Emerging (1 of 30): <strong>${escapeHtml(profile.archetype.title)}</strong></span>
+                                <span class="emerging-order">${escapeHtml(profile.primaryAxis.shortLabel)} &rarr; ${escapeHtml(profile.secondaryAxis.shortLabel)}</span>
+                            </div>
+                        `
                         : ''
                 }
             </section>

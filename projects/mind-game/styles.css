@@ -1375,3 +1375,114 @@ body.embed-mode .mind-notes-wrap {
         align-items: flex-start;
     }
 }
+
+/* ==========================================================================
+   30-ARCHETYPE ORDERED PAIRING DISPLAY (Primary -> Secondary Engine)
+   ========================================================================== */
+.axis-order-strip {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin: 0.9rem auto 1.15rem;
+}
+
+.axis-order-pill {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+    padding: 0.48rem 0.9rem;
+    border-radius: 12px;
+    background: rgba(10, 6, 28, 0.62);
+    border: 1px solid var(--axis-color, rgba(103, 232, 249, 0.5));
+    box-shadow: 0 0 18px rgba(103, 232, 249, 0.12);
+    text-align: left;
+}
+
+.axis-order-pill em {
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--axis-color, #67e8f9);
+}
+
+.axis-order-pill strong {
+    font-size: 0.88rem;
+    color: #ffffff;
+}
+
+.axis-order-arrow {
+    font-size: 1.2rem;
+    color: var(--aurora-gold);
+    font-weight: 700;
+}
+
+.order-nuance-box {
+    max-width: 70ch;
+    margin: 0 auto 1.45rem;
+    padding: 0.85rem 1.15rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(216, 180, 254, 0.24);
+    text-align: left;
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+}
+
+.order-nuance-box strong {
+    color: #ffffff;
+}
+
+.inverse-sibling {
+    padding-top: 0.42rem;
+    border-top: 1px dashed rgba(255, 255, 255, 0.14);
+    font-size: 0.82rem;
+    color: var(--ink-dim);
+}
+
+.inverse-sibling strong {
+    color: var(--aurora-pink);
+}
+
+.rank-chip {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 0.06rem 0.36rem;
+    border-radius: 5px;
+    margin-left: 0.3rem;
+    vertical-align: middle;
+}
+
+.rank-chip.is-primary {
+    background: rgba(252, 211, 77, 0.2);
+    border: 1px solid rgba(252, 211, 77, 0.55);
+    color: #fef08a;
+}
+
+.rank-chip.is-secondary {
+    background: rgba(103, 232, 249, 0.16);
+    border: 1px solid rgba(103, 232, 249, 0.45);
+    color: #bae6fd;
+}
+
+.emerging-read {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+}
+
+.emerging-order {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--chamber-accent);
+}

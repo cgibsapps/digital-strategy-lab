@@ -2,15 +2,36 @@ import { AXES } from '../data/topTenFrameworks.js';
 import { escapeHtml } from '../utils/helpers.js';
 
 export function renderMirrorResults(root, { profile, choices, mode }) {
-    const { archetype, rankedAxes, topTenCrosswalk } = profile;
+    const { archetype, inverseArchetype, primaryAxis, secondaryAxis, rankedAxes, topTenCrosswalk, totalArchetypes } = profile;
 
     root.innerHTML = `
         <section class="dream-stage results-stage" aria-labelledby="mirrorHeading">
             <div class="results-hero">
-                <span class="eyebrow-dream">The Mirror at the End of the World &bull; Synthesis Complete</span>
+                <span class="eyebrow-dream">The Mirror at the End of the World &bull; 1 of ${totalArchetypes} Ordered Archetypes</span>
                 <h1 id="mirrorHeading" class="archetype-title">${escapeHtml(archetype.title)}</h1>
                 <p class="archetype-subtitle">&ldquo;${escapeHtml(archetype.subtitle)}&rdquo;</p>
+
+                <div class="axis-order-strip" aria-label="Primary and secondary axis pairing">
+                    <span class="axis-order-pill" style="--axis-color:${primaryAxis.color}">
+                        <em>Primary Engine</em>
+                        <strong>${escapeHtml(primaryAxis.label)} (${primaryAxis.score})</strong>
+                    </span>
+                    <span class="axis-order-arrow" aria-hidden="true">&rarr;</span>
+                    <span class="axis-order-pill" style="--axis-color:${secondaryAxis.color}">
+                        <em>Secondary Instrument</em>
+                        <strong>${escapeHtml(secondaryAxis.label)} (${secondaryAxis.score})</strong>
+                    </span>
+                </div>
+
                 <p class="archetype-summary">${escapeHtml(archetype.summary)}</p>
+
+                <div class="order-nuance-box">
+                    <p><strong>Why Order Matters:</strong> ${escapeHtml(archetype.orderNote)}</p>
+                    <p class="inverse-sibling">
+                        <span>Flip the order (${escapeHtml(secondaryAxis.shortLabel)} &rarr; ${escapeHtml(primaryAxis.shortLabel)}) and you become:</span>
+                        <strong>${escapeHtml(inverseArchetype.title)}</strong> &mdash; &ldquo;${escapeHtml(inverseArchetype.subtitle)}&rdquo;
+                    </p>
+                </div>
 
                 <div class="results-actions">
                     <button type="button" class="primary-dream-btn" id="copyMirrorBtn">Copy Full Mirror Dossier</button>
@@ -37,6 +58,7 @@ export function renderMirrorResults(root, { profile, choices, mode }) {
                             <caption>Six-Axis Aptitude Scores (0 to 100)</caption>
                             <thead>
                                 <tr>
+                                    <th scope="col">Rank</th>
                                     <th scope="col">Aptitude Axis</th>
                                     <th scope="col">Score</th>
                                     <th scope="col">Core Frameworks</th>
@@ -45,8 +67,9 @@ export function renderMirrorResults(root, { profile, choices, mode }) {
                             <tbody>
                                 ${rankedAxes
                                     .map(
-                                        (ax) => `
+                                        (ax, idx) => `
                                             <tr>
+                                                <td>${idx === 0 ? 'Primary' : idx === 1 ? 'Secondary' : `#${idx + 1}`}</td>
                                                 <td><strong>${escapeHtml(ax.label)}</strong></td>
                                                 <td>${ax.score}/100</td>
                                                 <td>${escapeHtml(ax.frameworks.join(', '))}</td>
