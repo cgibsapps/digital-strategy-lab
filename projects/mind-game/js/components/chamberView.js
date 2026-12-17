@@ -22,26 +22,26 @@ export function renderIntro(root, { totalChambers }) {
                 <div class="orb-ring"></div>
                 <div class="orb-core"></div>
             </div>
-            <p class="eyebrow-dream">Track 03 &bull; Starter Aptitude Lab &bull; Inspired by Ender&rsquo;s Mind Game</p>
+            <p class="eyebrow-dream">Track 03 &bull; Aptitude Labyrinth &bull; Inspired by Ender&rsquo;s Mind Game</p>
             <h1 id="introTitle" class="dream-title">The Mind Game</h1>
             <p class="dream-lead">
-                Twelve surreal, conversational chambers synthesized from the <strong>Top 10 free aptitude tests</strong>
-                (O*NET, Big Five, VIA, CareerExplorer, HIGH5, MAPP, Truity, 16Personalities, 123test &amp; CareerFitter)&mdash;with
-                zero Likert scales, zero &ldquo;right&rdquo; answers, and two distinct ways to play.
+                Twelve surreal, story-driven chambers built from the <strong>Top 10 free aptitude tests</strong>
+                (O*NET, Big Five, VIA, CareerExplorer, HIGH5, MAPP, Truity, 16Personalities, 123test &amp; CareerFitter),
+                with zero corporate quizzes, zero &ldquo;right&rdquo; answers, and 30 ordered archetypes waiting at the Mirror.
             </p>
 
             <div class="version-picker" role="group" aria-label="Choose Mind Game version">
                 <button type="button" class="version-card v-immersive" data-start-mode="immersive">
                     <span class="version-tag">Version 1 &bull; Pure Experience</span>
                     <h2>Enter the Mind Game</h2>
-                    <p>Full-screen dreamlike journey with no spoilers. Drift through all ${totalChambers} chambers uninterrupted until the Mirror at the End of the World reveals your complete aptitude profile.</p>
+                    <p>Full-screen dreamlike journey with no spoilers. Drift through all ${totalChambers} chambers uninterrupted until the Mirror at the End of the World reveals your full profile.</p>
                     <span class="version-cta">Begin Immersive Run &rarr;</span>
                 </button>
 
                 <button type="button" class="version-card v-observer" data-start-mode="observer">
-                    <span class="version-tag">Version 2 &bull; Live Psychometric Console</span>
+                    <span class="version-tag">Version 2 &bull; Live Decoder Console</span>
                     <h2>Play With the Observer Sidebar</h2>
-                    <p>Opens a live decoder panel on the right that immediately tells you what every single choice signaled, which of the Top 10 tests it maps to, and how your 6 aptitude axes shift in real time.</p>
+                    <p>Opens a live decoder panel on the right that immediately explains what every choice reveals, which of the Top 10 tests it connects to, and how your 6 axes shift in real time.</p>
                     <span class="version-cta">Launch With Right Sidebar &rarr;</span>
                 </button>
             </div>
@@ -71,7 +71,7 @@ export function renderChamber(root, { chamber, index, total, options, selectedOp
         <article class="dream-stage chamber-stage" style="--chamber-accent: ${chamber.accent}">
             <div class="chamber-progress-row">
                 <div class="chamber-meta">
-                    <span class="chamber-numeral">Chamber ${chamber.numeral} of ${total}</span>
+                    <span class="chamber-numeral">Chamber ${chamber.number} of ${total}</span>
                     <span class="chamber-realm">${escapeHtml(chamber.realm)}</span>
                 </div>
                 <div class="progress-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Mind Game progress">
@@ -124,13 +124,13 @@ export function renderChamber(root, { chamber, index, total, options, selectedOp
                 ${
                     mode === 'observer' && awaitingAdvance
                         ? `<button type="button" class="primary-dream-btn pulse-cta" data-action="next-chamber">
-                               ${index + 1 === total ? 'Step Before the Mirror &rarr;' : 'Continue to Next Chamber &rarr;'}
+                               ${index + 1 === total ? 'Step Before the Mirror &rarr;' : 'Continue to Chamber ' + (chamber.number + 1) + ' &rarr;'}
                            </button>`
                         : `<span class="chamber-hint">
                                ${
                                    mode === 'observer'
-                                       ? 'Pick a choice to inspect its live psychometric meaning on the right &rarr;'
-                                       : 'Trust your first honest instinct&mdash;every choice is balanced.'
+                                       ? 'Pick a choice to read its live meaning on the right &rarr;'
+                                       : 'Trust your first honest instinct. Every path is balanced.'
                                }
                            </span>`
                 }

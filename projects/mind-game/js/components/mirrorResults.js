@@ -85,15 +85,15 @@ export function renderMirrorResults(root, { profile, choices, mode }) {
                 <div class="glass-card insights-card">
                     <h2>Unfiltered Mirror Read</h2>
                     <div class="insight-pill-box is-glow">
-                        <span class="insight-kicker">Where You Create Outsized Leverage</span>
+                        <span class="insight-kicker">Where You Naturally Shine</span>
                         <p>${escapeHtml(archetype.superpower)}</p>
                     </div>
                     <div class="insight-pill-box is-shadow">
-                        <span class="insight-kicker">Your Honest Shadow Trade-Off</span>
+                        <span class="insight-kicker">Your Honest Watch-Out</span>
                         <p>${escapeHtml(archetype.shadow)}</p>
                     </div>
                     <div class="insight-pill-box is-horizon">
-                        <span class="insight-kicker">Uncapped Horizon Arenas to Investigate</span>
+                        <span class="insight-kicker">Worlds &amp; Paths Worth Exploring</span>
                         <ul class="horizon-list">
                             ${archetype.horizons.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
                         </ul>
@@ -104,12 +104,12 @@ export function renderMirrorResults(root, { profile, choices, mode }) {
             <section class="glass-card crosswalk-section" aria-labelledby="crosswalkHeading">
                 <div class="card-head-row">
                     <div>
-                        <span class="eyebrow-dream">Phase 1 Benchmark Bridge</span>
-                        <h2 id="crosswalkHeading">Predicted Signal Across the Top 10 Free Aptitude Tests</h2>
+                        <span class="eyebrow-dream">Real-World Test Comparison</span>
+                        <h2 id="crosswalkHeading">How This Connects to the Top 10 Free Aptitude Tests</h2>
                     </div>
                 </div>
                 <p class="crosswalk-intro">
-                    Compare this map against the real free psychometric instruments (O*NET, Big Five, VIA, CareerExplorer, and beyond)&mdash;notice where the live tests confirm these signals and where they diverge.
+                    Curious how your Mind Game instincts line up with the top free career and personality tests? Here is what your choices predict across all ten frameworks.
                 </p>
                 <div class="crosswalk-grid">
                     ${topTenCrosswalk
@@ -135,7 +135,7 @@ export function renderMirrorResults(root, { profile, choices, mode }) {
                             (c) => `
                                 <article class="debrief-card">
                                     <div class="debrief-top">
-                                        <span class="debrief-ch">Chamber ${c.chamberNumeral} &bull; ${escapeHtml(c.chamberTitle)}</span>
+                                        <span class="debrief-ch">Chamber ${c.chamberNumber} &bull; ${escapeHtml(c.chamberTitle)}</span>
                                     </div>
                                     <h3>${escapeHtml(c.option.observer.headline)}</h3>
                                     <p class="debrief-choice">&ldquo;${escapeHtml(c.option.label)}&rdquo;</p>

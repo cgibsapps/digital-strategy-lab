@@ -7,13 +7,13 @@ export function renderObserverSidebar(root, { choices, latestChoice, profile, sh
             <div class="decoder-card is-live">
                 <div class="decoder-card-top">
                     <span class="live-dot" aria-hidden="true"></span>
-                    <span class="decoder-kicker">Chamber ${latestChoice.chamberNumeral} Decoded Immediately</span>
+                    <span class="decoder-kicker">Chamber ${latestChoice.chamberNumber} Decoded</span>
                 </div>
                 <h3 class="decoder-headline">${escapeHtml(latestChoice.option.observer.headline)}</h3>
                 <p class="decoder-quote">&ldquo;${escapeHtml(latestChoice.option.label)}&rdquo;</p>
                 <p class="decoder-meaning">${escapeHtml(latestChoice.option.observer.meaning)}</p>
                 <div class="decoder-tradeoff">
-                    <strong>Shadow / Watch-Out:</strong> ${escapeHtml(latestChoice.option.observer.tradeoff)}
+                    <strong>Watch-Out:</strong> ${escapeHtml(latestChoice.option.observer.tradeoff)}
                 </div>
 
                 <div class="delta-strip" aria-label="Trait shifts from this choice">
@@ -44,8 +44,8 @@ export function renderObserverSidebar(root, { choices, latestChoice, profile, sh
                 </div>
                 <h3 class="decoder-headline">Waiting for Your First Move</h3>
                 <p class="decoder-meaning">
-                    The instant you pick any choice on the left, this panel decodes what that instinct reveals psychologically,
-                    which of the Top 10 free aptitude tests it maps to, and how your 6-axis signal shifts across all 30 ordered archetypes.
+                    The instant you pick any choice on the left, this panel explains what that instinct reveals,
+                    which of the Top 10 free aptitude tests it connects to, and how your 6 axes shift across all 30 ordered archetypes.
                 </p>
             </div>
         `;
@@ -85,7 +85,7 @@ export function renderObserverSidebar(root, { choices, latestChoice, profile, sh
                   .map(
                       (c) => `
                         <li class="trail-item">
-                            <span class="trail-num">Ch. ${c.chamberNumeral}</span>
+                            <span class="trail-num">Ch. ${c.chamberNumber}</span>
                             <div>
                                 <strong>${escapeHtml(c.option.observer.headline)}</strong>
                                 <span class="trail-sub">${escapeHtml(c.chamberTitle)}</span>
@@ -129,7 +129,7 @@ export function renderObserverSidebar(root, { choices, latestChoice, profile, sh
             </section>
 
             <section class="observer-block tester-deck" aria-label="Aptitude testing controls">
-                <h3>Test Harness Controls</h3>
+                <h3>Test Controls</h3>
                 <div class="tester-btn-row">
                     <button type="button" class="tester-chip ${showWeights ? 'is-active' : ''}" data-action="toggle-weights" aria-pressed="${showWeights ? 'true' : 'false'}">
                         ${showWeights ? 'Hide Raw Weights' : 'Show Raw Weights'}

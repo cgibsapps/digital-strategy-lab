@@ -114,7 +114,7 @@ function recordChoice(optionId) {
 
     const entry = {
         chamberId: chamber.id,
-        chamberNumeral: chamber.numeral,
+        chamberNumber: chamber.number,
         chamberTitle: chamber.title,
         option
     };
@@ -176,7 +176,7 @@ function simulateRestOfRun() {
         const pick = ch.options[Math.floor(Math.random() * ch.options.length)];
         const entry = {
             chamberId: ch.id,
-            chamberNumeral: ch.numeral,
+            chamberNumber: ch.number,
             chamberTitle: ch.title,
             option: pick
         };

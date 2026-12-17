@@ -122,87 +122,87 @@ function buildTopTenCrosswalk(scores, rankedAxes) {
         {
             test: TOP_TEN_TESTS[0].name,
             predictedSignal: `Holland Code ${hollandCode} (${riasec[0].code} + ${riasec[1].code})`,
-            note: 'Watch for Job Zone 4 & 5 leadership roles matching your top two letters.'
+            note: 'Look for high-autonomy, complex paths matching your top two letters rather than settling for familiar titles.'
         },
         {
             test: TOP_TEN_TESTS[1].name,
             predictedSignal: `Openness (${Math.round((scores.strategy + scores.creation + scores.horizon) / 3)}%), Conscientiousness (${scores.architecture}%), Stability (${scores.horizon}%)`,
-            note: 'Notice your sub-facets (Intellect, Assertiveness, Orderliness) rather than just broad domain scores.'
+            note: 'Pay attention to the specific sub-traits (like Intellect, Assertiveness, and Orderliness) rather than just the five big buckets.'
         },
         {
             test: TOP_TEN_TESTS[2].name,
             predictedSignal: `${viaMap[rankedAxes[0].id]} + ${viaMap[rankedAxes[1].id]}`,
-            note: 'Look for signature virtues you use off the clock that your current job title underuses.'
+            note: 'Notice which signature strengths you naturally use off the clock that your current routine rarely asks for.'
         },
         {
             test: TOP_TEN_TESTS[3].name,
-            predictedSignal: `${rankedAxes[0].shortLabel}-led hybrid roles amplified by ${rankedAxes[1].shortLabel}`,
-            note: 'Pay attention to the Workplace Preferences section—your Horizon & Architecture scores signal your true culture fit.'
+            predictedSignal: `${rankedAxes[0].shortLabel}-led hybrid paths amplified by ${rankedAxes[1].shortLabel}`,
+            note: 'Check the Workplace Preferences section closely. Your Horizon and Architecture scores hint at what kind of room actually suits you.'
         },
         {
             test: TOP_TEN_TESTS[4].name,
             predictedSignal: `${high5Map[rankedAxes[0].id]} + ${high5Map[rankedAxes[1].id]}`,
-            note: 'Compare which strengths genuinely recharge you vs. learned skills that quietly drain you.'
+            note: 'Separate the strengths that genuinely recharge you from skills you are good at that quietly drain you.'
         },
         {
             test: TOP_TEN_TESTS[5].name,
             predictedSignal:
                 scores.drive >= scores.stewardship
-                    ? 'Primary Driver: Agency, Ownership & High-Stakes Solving'
-                    : 'Primary Driver: Meaning, Human Alignment & Craft',
-            note: 'Your Lantern Market and Price of the Crown answers reveal what wins in a tie.'
+                    ? 'Core Pull: Freedom, Ownership & Big Puzzles'
+                    : 'Core Pull: Meaning, Human Connection & Craft',
+            note: 'Your choices at the Lantern Market and the High Balcony show what wins when two good values collide.'
         },
         {
             test: TOP_TEN_TESTS[6].name,
-            predictedSignal: `${riasec[0].code.split(' ')[1].replace(/[()]/g, '')} × ${scores.architecture >= 60 ? 'Structured' : 'Adaptive'} Work Style`,
-            note: 'Cross-check Truity’s hybrid lens against your real day-to-day tolerance for meetings vs. deep build blocks.'
+            predictedSignal: `${riasec[0].code.split(' ')[1].replace(/[()]/g, '')} × ${scores.architecture >= 60 ? 'Structured' : 'Flexible'} Rhythm`,
+            note: 'Compare this against how much of your week you actually enjoy spending in live group rooms versus deep solo focus.'
         },
         {
             test: TOP_TEN_TESTS[7].name,
-            predictedSignal: `${scores.strategy + scores.creation > scores.architecture * 2 ? 'Intuitive (N)' : 'Grounded (S)'} • ${scores.stewardship > scores.drive ? 'Diplomatic (F)' : 'Analytical (T)'} leaning`,
-            note: 'Treat Jungian labels lightly—use them only as communication style clues.'
+            predictedSignal: `${scores.strategy + scores.creation > scores.architecture * 2 ? 'Intuitive (N)' : 'Grounded (S)'} • ${scores.stewardship > scores.drive ? 'People-First (F)' : 'Logic-First (T)'} leaning`,
+            note: 'Hold four-letter personality labels lightly and use them mainly as clues to how you communicate.'
         },
         {
             test: TOP_TEN_TESTS[8].name,
             predictedSignal: `Lateral Reasoning (${scores.strategy}%) & Structural Logic (${scores.architecture}%)`,
-            note: 'Your Giant’s Drink reflex highlights how you solve ill-defined executive problems.'
+            note: 'Your instinct at the Giant’s Table reflects how you handle messy, ill-defined dilemmas.'
         },
         {
             test: TOP_TEN_TESTS[9].name,
             predictedSignal:
                 scores.horizon >= 65
-                    ? 'Best Environment: High-Autonomy Frontier / Turnaround Team'
-                    : 'Best Environment: High-Trust, Well-Scaffolded Mission Organization',
-            note: 'Use this as a non-negotiable filter when researching target organizations in Phase 3.'
+                    ? 'Best Fit: High-Freedom Frontier or Fast-Changing Team'
+                    : 'Best Fit: High-Trust, Well-Grounded Mission Team',
+            note: 'Use this as an honest gut-check whenever you are sizing up a new team, project, or chapter.'
         }
     ];
 }
 
 export function buildMirrorExportText(profile, choices, mode) {
     const lines = [
-        'THE MIND GAME — STARTER WHOLE-LIFE APTITUDE DOSSIER',
-        `Mode Completed: ${mode === 'observer' ? 'Observer Console (Live Decoder)' : 'Immersive Mind Game'}`,
+        'THE MIND GAME — PERSONAL APTITUDE DOSSIER',
+        `Mode Completed: ${mode === 'observer' ? 'Observer Console (Live Decoder)' : 'Pure Immersive Mode'}`,
         `Archetype (1 of ${profile.totalArchetypes} Ordered Pairings): ${profile.archetype.title} — "${profile.archetype.subtitle}"`,
         `Primary Engine: ${profile.primaryAxis.label} (${profile.primaryAxis.score}/100) -> Secondary Instrument: ${profile.secondaryAxis.label} (${profile.secondaryAxis.score}/100)`,
-        `Order Nuance: ${profile.archetype.orderNote}`,
-        `Inverse Sibling Pairing: ${profile.inverseArchetype.title} (${profile.secondaryAxis.shortLabel} -> ${profile.primaryAxis.shortLabel})`,
+        `Why Order Matters: ${profile.archetype.orderNote}`,
+        `Flip the Order: ${profile.inverseArchetype.title} (${profile.secondaryAxis.shortLabel} -> ${profile.primaryAxis.shortLabel})`,
         '',
         '6-AXIS APTITUDE PROFILE (0-100):',
         ...profile.rankedAxes.map((ax, i) => `${i + 1}. ${ax.label}: ${ax.score}/100`),
         '',
-        `CORE SUPERPOWER: ${profile.archetype.superpower}`,
-        `HONEST SHADOW TRADE-OFF: ${profile.archetype.shadow}`,
+        `WHERE YOU SHINE: ${profile.archetype.superpower}`,
+        `HONEST WATCH-OUT: ${profile.archetype.shadow}`,
         '',
-        'UNCAPPED HORIZON ARENAS TO EXPLORE:',
+        'WORLDS & PATHS WORTH EXPLORING:',
         ...profile.archetype.horizons.map((h) => `- ${h}`),
         '',
-        'PREDICTED CROSSWALK ACROSS THE TOP 10 FREE APTITUDE TESTS:',
+        'HOW THIS CONNECTS TO THE TOP 10 FREE APTITUDE TESTS:',
         ...profile.topTenCrosswalk.map((row) => `- ${row.test}: ${row.predictedSignal}`),
         '',
         'CHAMBER CHOICE TRAIL:',
         ...choices.map(
-            (c, idx) =>
-                `${idx + 1}. ${c.chamberTitle}: "${c.option.label}" -> [${c.option.observer.headline}]`
+            (c) =>
+                `Chamber ${c.chamberNumber} (${c.chamberTitle}): "${c.option.label}" -> [${c.option.observer.headline}]`
         )
     ];
     return lines.join('\n');

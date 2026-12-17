@@ -1,7 +1,7 @@
 /**
  * Complete 30-Archetype Ordered Matrix (6 Primary Engines × 5 Secondary Instruments)
- * Primary = what drives your instinct and identity first.
- * Secondary = the instrument you instinctively reach for to express or amplify it.
+ * Primary = what drives your instinct first.
+ * Secondary = the gift you naturally reach for to express or amplify it.
  */
 export const ARCHETYPES = [
     // =========================================================================
@@ -12,17 +12,17 @@ export const ARCHETYPES = [
         primary: 'strategy',
         secondary: 'creation',
         title: 'The Pattern Alchemist',
-        subtitle: 'Turns complex intelligence into vivid prototypes, stories, and third options.',
+        subtitle: 'Turns tangled mysteries into vivid stories, models, and unexpected third options.',
         summary:
-            'Diagnosis comes first for you—and imagination is how you make that diagnosis impossible to ignore. Rather than handing executives a dry spreadsheet, you fuse sharp analytical clarity into stories, metaphors, and working proofs-of-concept.',
+            'Understanding the real puzzle always comes first for you, and imagination is how you make that insight impossible to ignore. Instead of handing people dry notes, you turn sharp clarity into stories, sketches, and working examples anyone can feel.',
         orderNote:
-            'Because Strategy leads Creation, you start with the underlying structural truth and invent original forms to express it—not art for its own sake.',
-        superpower: 'Walking into a complex room and showing—not just arguing—a fresh solution nobody else imagined.',
-        shadow: 'Routine maintenance drains you fast; you need high-agency environments where invention is rewarded.',
+            'Because Strategy leads Creation, you start by uncovering what is truly going on underneath, then invent fresh forms to show it clearly.',
+        superpower: 'Walking into a confused room and showing a fresh, original way forward nobody else had pictured yet.',
+        shadow: 'Repetitive busywork drains you fast. You need room to investigate real puzzles and make things from scratch.',
         horizons: [
-            'Chief Experience / Digital Innovation Officer',
-            'Head of Strategic Narrative & Interactive Product R&D',
-            'Executive Solution-Selling Advisor (B2B / Civic Tech)'
+            'Creative product design, interactive storytelling, or applied research labs',
+            'Leading digital innovation where data and original design live side by side',
+            'Independent advising where you solve thorny problems with live demos instead of slide decks'
         ]
     },
     {
@@ -30,17 +30,17 @@ export const ARCHETYPES = [
         primary: 'strategy',
         secondary: 'stewardship',
         title: 'The Bridge-Builder in the Fog',
-        subtitle: 'Reads both the chessboard and the unspoken human currents in the room.',
+        subtitle: 'Reads both the hidden puzzle and the unspoken feelings in the room.',
         summary:
-            'You see the true bottleneck before anyone else names it, then use empathy and psychological safety to walk divided stakeholders toward alignment without triggering defensiveness.',
+            'You spot the real knot before anyone else names it, then use empathy and steady patience to walk divided people toward common ground without making anyone feel cornered.',
         orderNote:
-            'Because Strategy leads Stewardship, your compass stays anchored to the hardest truth—even as you protect human dignity along the way.',
-        superpower: 'Aligning divided stakeholders around a shared diagnosis when loud authority fails.',
-        shadow: 'Can spend too much energy protecting everyone else’s comfort before claiming your own bold seat.',
+            'Because Strategy leads Stewardship, your compass stays loyal to the honest truth even while you look out for everyone’s dignity.',
+        superpower: 'Bringing stubborn, divided groups together around a clear diagnosis when loud authority fails.',
+        shadow: 'You can spend so much energy smoothing everyone else’s discomfort that you hesitate to claim the boldest seat for yourself.',
         horizons: [
-            'VP of Strategy, Brand & Stakeholder Experience',
-            'Chief of Staff / Transformation Partner to a CEO',
-            'Executive Organizational Change & Advisory Lead'
+            'Leading brand, audience, or community strategy across diverse groups',
+            'Serving as a trusted right-hand partner guiding a mission-driven leader through complex change',
+            'Mediation, organizational change, or human-centered strategy work'
         ]
     },
     {
@@ -48,17 +48,17 @@ export const ARCHETYPES = [
         primary: 'strategy',
         secondary: 'drive',
         title: 'The Zero-G Strategist',
-        subtitle: 'Spots the winning angle under pressure and commits decisively.',
+        subtitle: 'Spots the winning angle under pressure and commits without blinking.',
         summary:
-            'Like Ender realizing the enemy’s gate is down, you dissect the rules of a rigged room first and then bring decisive agency to execute the winning move while competitors are still debating.',
+            'When the rules suddenly tilt sideways, you study the new room first and then bring decisive nerve to take the winning path while everyone else is still arguing over the old map.',
         orderNote:
-            'Because Strategy leads Drive, your boldness is calculated rather than reckless—you press the gas only after seeing the real lever.',
-        superpower: 'Cutting through noise to name the exact bottleneck—and leading the room straight through it.',
-        shadow: 'High standards and fast synthesis can feel intense to peers; narrating your thought process builds instant allies.',
+            'Because Strategy leads Drive, your boldness is sharp rather than reckless. You push hard only after spotting the real hinge.',
+        superpower: 'Cutting straight through noise to name the exact bottleneck, then moving the whole room past it.',
+        shadow: 'Moving fast with high standards can feel intense to others. Sharing two sentences of your thinking brings people along with you.',
         horizons: [
-            'VP of Corporate Strategy & Commercial Growth',
-            'Principal Solution Architect / Executive Advisor',
-            'Head of AI Transformation & Digital Strategy'
+            'High-stakes strategy, commercial growth, or competitive problem solving',
+            'Architecting major shifts inside fast-moving tech, media, or civic groups',
+            'Independent consulting focused on diagnosing and fixing stuck organizations'
         ]
     },
     {
@@ -66,17 +66,17 @@ export const ARCHETYPES = [
         primary: 'strategy',
         secondary: 'architecture',
         title: 'The Unbound Architect',
-        subtitle: 'Sees the hidden system, then builds the durable machine to match.',
+        subtitle: 'Sees the hidden system first, then builds a calm, durable machine to match.',
         summary:
-            'You operate like an executive systems thinker who refuses false binaries. You spot upstream structural flaws quickly and translate messy ambiguity into clean, repeatable operating engines.',
+            'You refuse false either-or traps. You spot why smart groups keep tripping over the same upstream snag, then replace chaotic workarounds with clean, repeatable ways of working.',
         orderNote:
-            'Because Strategy leads Architecture, you question whether the right game is being played before you ever optimize the workflow.',
-        superpower: 'Diagnosing why smart organizations stall—and turning tangled workflows into calm, measurable leverage.',
-        shadow: 'Can occasionally underestimate how much emotional storytelling people need before they trust a cleaner system.',
+            'Because Strategy leads Architecture, you always check whether people are playing the right game before tuning the machinery.',
+        superpower: 'Figuring out why talented teams stall and turning tangled habits into calm, dependable progress.',
+        shadow: 'Remember that people often need a warm story about why a change helps them before they trust a cleaner system.',
         horizons: [
-            'VP of Digital Transformation / Enterprise Operations',
-            'Principal Strategy & Systems Advisory Consultant',
-            'Head of Product Operations & AI Workflow Architecture'
+            'Leading digital transformation, product systems, or modern team workflows',
+            'Designing practical tools and clear structures for sprawling organizations',
+            'Principal strategy and systems advising across multiple sectors'
         ]
     },
     {
@@ -84,17 +84,17 @@ export const ARCHETYPES = [
         primary: 'strategy',
         secondary: 'horizon',
         title: 'The Horizon Cartographer',
-        subtitle: 'Maps emerging shifts three moves early and charts clear passages through the fog.',
+        subtitle: 'Maps big shifts early and charts calm passages through unfamiliar fog.',
         summary:
-            'Your mind treats uncertainty as a puzzle to decode ahead of the market. While legacy organizations cling to last year’s playbook, you connect faint signals into a calm, navigable map of what comes next.',
+            'Uncertainty does not scare you; it intrigues you. While most people cling to yesterday’s map, you connect faint early clues into a clear picture of where a field or community is heading next.',
         orderNote:
-            'Because Strategy leads Horizon, you enter uncharted territory with a sharp analytical compass rather than wandering for pure thrill.',
-        superpower: 'Spotting structural industry disruptions 12–24 months early and positioning leaders ahead of the wave.',
-        shadow: 'Seeing three moves ahead can feel lonely if you skip translating your map into next Tuesday’s first step.',
+            'Because Strategy leads Horizon, you walk into unmapped territory with a sharp analytical compass rather than wandering for pure thrill.',
+        superpower: 'Spotting major cultural or industry waves a year or two early and helping people prepare calmly.',
+        shadow: 'Seeing three moves ahead can feel lonely if you skip translating your map into one simple step for tomorrow morning.',
         horizons: [
-            'VP of Foresight, Market Strategy & Emerging Tech',
-            'Principal AI & Sector Disruption Advisor',
-            'Head of New Market Architecture & Strategic Bets'
+            'Foresight, emerging technology research, or long-range market strategy',
+            'Guiding established groups through AI and digital shifts with clear eyes',
+            'Exploring and shaping brand-new spaces before formal job titles even exist'
         ]
     },
 
@@ -106,17 +106,17 @@ export const ARCHETYPES = [
         primary: 'creation',
         secondary: 'strategy',
         title: 'The Mythic Frame-Maker',
-        subtitle: 'Invents original worlds and narratives first, then sharpens them with surgical intent.',
+        subtitle: 'Invents original worlds and voices first, then sharpens them with clear intent.',
         summary:
-            'Originality is your starting spark—you see fresh concepts, voices, and category-defining ideas instinctively, then apply rigorous strategic framing so your creative vision wins executive rooms and budgets.',
+            'Originality is your starting spark. Fresh concepts, vivid language, and unmistakable point of view arrive first, and then your sharp strategic mind shapes them so they genuinely land in the real world.',
         orderNote:
-            'Unlike The Pattern Alchemist (Strategy → Creation), your creative leap arrives first and strategy serves to focus and defend it.',
-        superpower: 'Reframing tired categories with unmistakable creative identity that competitors cannot copy.',
-        shadow: 'Can resist shrinking a rich creative vision to fit cautious stakeholders—pair your spark with crisp business proof.',
+            'Unlike The Pattern Alchemist (Strategy leading Creation), your creative leap comes first and strategy serves to focus and protect it.',
+        superpower: 'Breathing fresh, unmistakable identity into tired spaces that everyone else treats as boring.',
+        shadow: 'You can resist trimming a rich creative idea for cautious audiences. Pairing your vision with simple real-world proof wins skeptics fast.',
         horizons: [
-            'Chief Brand & Creative Strategy Officer',
-            'VP of Editorial Product, Storytelling & Positioning',
-            'Founder / Principal of a Strategic Creative Studio'
+            'Creative direction, brand storytelling, or editorial product leadership',
+            'Shaping original media, public campaigns, or cultural institutions',
+            'Running a small creative studio built around sharp ideas and strong voice'
         ]
     },
     {
@@ -124,17 +124,17 @@ export const ARCHETYPES = [
         primary: 'creation',
         secondary: 'stewardship',
         title: 'The Resonant Alchemist',
-        subtitle: 'Translates dense reality into human meaning that moves hearts and budgets.',
+        subtitle: 'Turns dense reality into warm human meaning that people actually remember.',
         summary:
-            'You care deeply about craft, authenticity, and how work actually feels to the people it touches. You turn cold technical or institutional material into living experiences people remember and rally behind.',
+            'You care deeply about honesty, craft, and how an experience genuinely feels to the person on the other end. You take cold, intimidating material and turn it into something vivid, welcoming, and real.',
         orderNote:
-            'Because Creation leads Stewardship, you use original craft and emotional storytelling as your primary vehicle for serving real people.',
-        superpower: 'Making intimidating ideas feel warm, obvious, and unmistakably human—without dumbing them down.',
-        shadow: 'Guard against underpricing your craft or letting others treat your strategic clarity as mere "polish."',
+            'Because Creation leads Stewardship, original storytelling and thoughtful craft are your favorite ways to serve and uplift real people.',
+        superpower: 'Making complicated topics feel warm, clear, and deeply human without ever talking down to your audience.',
+        shadow: 'Watch out for undervaluing your craft or letting others treat clear storytelling as a minor finishing touch.',
         horizons: [
-            'VP of Brand, Narrative & Audience Experience',
-            'Head of Creative Product & Community Storytelling',
-            'Executive Communications & Civic Innovation Director'
+            'Editorial storytelling, documentary media, or mission-driven brand work',
+            'Designing welcoming public guides, exhibitions, or community experiences',
+            'Creative communications for conservation, arts, education, or civic groups'
         ]
     },
     {
@@ -142,17 +142,17 @@ export const ARCHETYPES = [
         primary: 'creation',
         secondary: 'drive',
         title: 'The Audacious Auteur',
-        subtitle: 'Turns unmistakable creative conviction into flagship offerings and commercial momentum.',
+        subtitle: 'Turns bold creative conviction into real, finished work on a big stage.',
         summary:
-            'You refuse to leave great ideas sitting politely in a sketchbook. You combine bold originality with the executive drive to claim center stage, rally resources, and ship signature work at scale.',
+            'You refuse to leave great ideas gathering dust in a notebook. You pair unmistakable originality with the nerve to claim center stage, gather backing, and push signature work all the way out the door.',
         orderNote:
-            'Because Creation leads Drive, you push hard specifically to protect original vision and build things that carry a distinct fingerprint.',
-        superpower: 'Willing bold, high-taste concepts into reality even when committees prefer safe, forgettable defaults.',
-        shadow: 'Strong creative conviction can clash with consensus cultures—bring allies into the studio early enough to co-own the win.',
+            'Because Creation leads Drive, you push hard specifically to protect original taste and build work that carries a real fingerprint.',
+        superpower: 'Willing bold, memorable projects into existence even when committees prefer safe, forgettable defaults.',
+        shadow: 'Strong creative conviction can rub cautious groups the wrong way. Inviting a few allies into the studio early builds fierce defenders.',
         horizons: [
-            'VP of Creative Direction & Product Innovation',
-            'Executive Producer / Head of Flagship Ventures',
-            'Founder / Brand-Led Commercial Principal'
+            'Leading flagship creative launches, original studios, or product innovation',
+            'Executive producing films, interactive platforms, or cultural ventures',
+            'Founding an independent brand or creative venture on your own terms'
         ]
     },
     {
@@ -160,17 +160,17 @@ export const ARCHETYPES = [
         primary: 'creation',
         secondary: 'architecture',
         title: 'The Clockwork Dreamer',
-        subtitle: 'Pairs boundless originality with structural craft so wild concepts actually ship and scale.',
+        subtitle: 'Pairs wild originality with clean craftsmanship so imaginative ideas actually work.',
         summary:
-            'Many dreamers stall at sketches and many operators lack spark—you bridge both. You conjure fresh ideas and immediately care about the clean mechanics, design systems, and workflows that make them real.',
+            'Many dreamers stop at rough sketches and many builders lack spark. You live in both worlds: dreaming up fresh experiences and caring just as much about the clean mechanics that make them run smoothly.',
         orderNote:
-            'Because Creation leads Architecture, systems are never rigid cages for you—they are the stage machinery that keeps great craft alive.',
-        superpower: 'Building original interactive products, content ecosystems, and design systems that look effortless and run cleanly.',
-        shadow: 'High craft standards on both concept and mechanics can tempt you into over-building before testing with real users.',
+            'Because Creation leads Architecture, structure never feels like a cage to you. It is the hidden stagecraft that lets great ideas shine.',
+        superpower: 'Building original websites, interactive tools, or creative ecosystems that feel magical on the surface and spotless underneath.',
+        shadow: 'Caring about both beauty and mechanics can tempt you to keep tinkering privately instead of letting real people play with version one.',
         horizons: [
-            'VP of Design Systems, UX & Creative Technology',
-            'Head of Product Experience & Editorial Engineering',
-            'Principal Interactive R&D Architect'
+            'Creative technology, interactive design systems, or UX engineering',
+            'Building original web tools, digital publications, or maker labs',
+            'Leading teams where writers, designers, and engineers build together'
         ]
     },
     {
@@ -178,17 +178,17 @@ export const ARCHETYPES = [
         primary: 'creation',
         secondary: 'horizon',
         title: 'The Luminous Explorer',
-        subtitle: 'Fuses curiosity, play, and reinvention into uncharted offerings.',
+        subtitle: 'Blends curiosity, play, and reinvention into things nobody has seen yet.',
         summary:
-            'You are happiest at the frontier—where new tools, cultural shifts, and human questions collide. You learn fastest by building live experiments rather than reading old playbooks.',
+            'You light up at the frontier where new tools, fresh art, and human curiosity collide. You learn fastest by tinkering in the open rather than memorizing someone else’s old manual.',
         orderNote:
-            'Because Creation leads Horizon, you explore unfamiliar worlds primarily to synthesize brand-new forms nobody has seen yet.',
-        superpower: 'Spotting cultural and technological waves early and prototyping what comes next before competitors react.',
-        shadow: 'Build lightweight finishing rhythms so your best prototypes turn into lasting career assets.',
+            'Because Creation leads Horizon, you wander into unfamiliar territory primarily to synthesize brand-new forms and stories.',
+        superpower: 'Catching cultural and creative waves early and building lively experiments long before the crowd arrives.',
+        shadow: 'Put light finishing rituals around your favorite ideas so they become lasting assets instead of half-forgotten sketches.',
         horizons: [
-            'Head of Innovation Labs / Applied R&D',
-            'Creative Technologist & Product Strategy Lead',
-            'Independent Studio Founder / Advisory Builder'
+            'Applied creative R&D, experimental media, or independent maker studios',
+            'Exploring new creative mediums, games, or interactive public art',
+            'Guiding curious teams that need fresh sparks and bold new experiments'
         ]
     },
 
@@ -200,17 +200,17 @@ export const ARCHETYPES = [
         primary: 'stewardship',
         secondary: 'strategy',
         title: 'The Diplomatic Oracle',
-        subtitle: 'Leads with deep human trust, then guides complex rooms toward clear-eyed breakthroughs.',
+        subtitle: 'Earns real human trust first, then turns candid listening into sharp direction.',
         summary:
-            'People open up to you first because they feel genuinely understood—and that candid trust gives you access to real ground truth no consultant ever sees, letting you craft razor-sharp strategy.',
+            'People tell you the honest truth quickly because they feel genuinely heard, not judged. That deep ground-level understanding lets you spot what is really broken and guide a group toward smart, lasting choices.',
         orderNote:
-            'Unlike The Bridge-Builder in the Fog (Strategy → Stewardship), human trust is your primary lens and strategic diagnosis grows out of listening.',
-        superpower: 'Uncovering the unspoken organizational truth through Habit 5 listening—and turning it into consensus strategy.',
-        shadow: 'Watch for delaying a hard strategic call because you are waiting for 100% of the room to feel completely ready.',
+            'Unlike The Bridge-Builder in the Fog (Strategy leading Stewardship), human care comes first for you and clear strategy grows directly out of listening.',
+        superpower: 'Listening closely enough to hear what people actually need before anyone pitches an answer, then turning that insight into a plan everyone trusts.',
+        shadow: 'Watch out for delaying a necessary tough call because you are waiting for every single person in the room to feel completely comfortable.',
         horizons: [
-            'VP of Stakeholder Strategy & Executive Advisory',
-            'Chief of Staff / Senior Partner to a Nonprofit or Enterprise CEO',
-            'Head of Enterprise Customer & Community Strategy'
+            'Trusted advisor or chief partner to leaders navigating complex human decisions',
+            'Leading community, member, or client strategy where long-term trust is everything',
+            'Research, coaching, or public-interest leadership grounded in real listening'
         ]
     },
     {
@@ -218,17 +218,17 @@ export const ARCHETYPES = [
         primary: 'stewardship',
         secondary: 'creation',
         title: 'The Lantern Weaver',
-        subtitle: 'Protects human belonging first and uses vivid craft to turn quiet values into living culture.',
+        subtitle: 'Protects human belonging first and uses vivid craft to turn shared values into living culture.',
         summary:
-            'Your first instinct is to ask how real people experience the world—then you reach for story, voice, and thoughtful design to make communities feel seen, energized, and proud to belong.',
+            'Your first question is always how real people will feel when they walk through the door. Then you reach for story, atmosphere, and thoughtful design to help communities feel seen, welcome, and proud.',
         orderNote:
-            'Unlike The Resonant Alchemist (Creation → Stewardship), community care leads your choices and creative craft serves the people you champion.',
-        superpower: 'Turning fragmented audiences, members, or employees into loyal, high-trust communities around shared purpose.',
-        shadow: 'Ensure you claim clear business/mission metrics for community trust so leadership funds your work at an executive tier.',
+            'Unlike The Resonant Alchemist (Creation leading Stewardship), caring for people leads your choices and creative craft serves the community you champion.',
+        superpower: 'Turning scattered visitors, neighbors, or coworkers into warm, loyal communities united around genuine meaning.',
+        shadow: 'Make sure you also name the concrete results your warmth creates so practical decision-makers appreciate its full value.',
         horizons: [
-            'VP of Community, Culture & Mission Storytelling',
-            'Chief Audience / Member Experience Officer',
-            'Head of Purpose-Driven Brand & Public Engagement'
+            'Community building, cultural programming, or audience engagement leadership',
+            'Storytelling and brand voice for nonprofits, education, or local ecosystems',
+            'Designing welcoming gathering spaces, workshops, or human-first member programs'
         ]
     },
     {
@@ -236,17 +236,17 @@ export const ARCHETYPES = [
         primary: 'stewardship',
         secondary: 'drive',
         title: 'The Velvet Commander',
-        subtitle: 'Rallies fierce loyalty through genuine care, then channels that trust into decisive wins.',
+        subtitle: 'Earns fierce loyalty through genuine care, then channels that trust into bold wins.',
         summary:
-            'You prove that warmth and ambition are not opposites. Teams run through walls for you because they know you protect their humanity—and you use that earned trust to push for bold, high-stakes results.',
+            'You prove that warmth and ambition belong in the same person. People gladly walk through tough stretches with you because they know you protect their humanity, and you use that trust to reach ambitious goals.',
         orderNote:
-            'Because Stewardship leads Drive, you earn followership through trust and fairness first, then convert it into fearless execution.',
-        superpower: 'Elevating underappreciated teams into confident, high-performing units that punch far above their weight.',
-        shadow: 'Absorbing team friction personally can hide how much executive lift you are carrying—make your impact visible upward.',
+            'Because Stewardship leads Drive, you earn followership through fairness and care first, then turn it into confident forward motion.',
+        superpower: 'Helping overlooked or worn-out teams rediscover their confidence and pull off results nobody expected.',
+        shadow: 'Shielding your people quietly can hide how much heavy lifting you are doing. Let the right people see the wins you are driving.',
         horizons: [
-            'SVP / VP of People-First Commercial or Mission Operations',
-            'Executive Director / General Manager of a High-Growth Division',
-            'VP of Client Success & Enterprise Account Leadership'
+            'Leading creative, editorial, or mission-driven teams that need both heart and spine',
+            'Directing growing programs or divisions where retention and results matter equally',
+            'Client leadership or community organizing built on fierce mutual respect'
         ]
     },
     {
@@ -254,17 +254,17 @@ export const ARCHETYPES = [
         primary: 'stewardship',
         secondary: 'architecture',
         title: 'The Humane Architect',
-        subtitle: 'Designs systems that protect people while elevating quality.',
+        subtitle: 'Designs clear, fair systems that protect people while raising the bar on quality.',
         summary:
-            'You believe great operations are an act of care. You naturally build clear guardrails, fair workflows, and transparent expectations so creative and technical teams do their best work sustainably.',
+            'To you, good structure is an act of kindness. You build clear expectations, fair rhythms, and clean handoffs so creative and technical people can do their best work without burning out.',
         orderNote:
-            'Because Stewardship leads Architecture, every workflow you build starts with protecting human sanity and dignity.',
-        superpower: 'Turning burned-out, reactive departments into resilient teams with unmistakable standards.',
-        shadow: 'Ensure you also claim strategic revenue/mission seats—not only internal support roles.',
+            'Because Stewardship leads Architecture, every system you design starts with protecting human sanity and respect.',
+        superpower: 'Turning stressed, chaotic groups into calm, dependable teams that take real pride in their craft.',
+        shadow: 'Make sure you also step into big-picture direction rather than only holding up the support beams behind the scenes.',
         horizons: [
-            'VP of People-First Operations & Enablement',
-            'VP of Content Systems, Culture & Governance',
-            'Organizational Design & Transformation Lead'
+            'People-first team operations, editorial systems, or studio management',
+            'Redesigning messy publishing or project habits so teams breathe easier',
+            'Helping growing organizations scale without losing their soul'
         ]
     },
     {
@@ -272,17 +272,17 @@ export const ARCHETYPES = [
         primary: 'stewardship',
         secondary: 'horizon',
         title: 'The Sanctuary Guide',
-        subtitle: 'Keeps people steady, brave, and whole while leading them into unfamiliar territory.',
+        subtitle: 'Keeps people steady, brave, and whole while leading them across unfamiliar thresholds.',
         summary:
-            'Major change scares most teams into freezing. You combine deep relational steadiness with genuine comfort in ambiguity, giving nervous organizations the psychological safety to cross big thresholds.',
+            'Big changes often make people freeze up. You combine deep emotional steadiness with comfort in the unknown, giving nervous groups the courage to step into a new chapter without losing themselves.',
         orderNote:
-            'Because Stewardship leads Horizon, you make bold transitions feel survivable and human rather than reckless.',
-        superpower: 'Guiding legacy teams smoothly through AI adoption, restructures, or reinvention without losing top talent.',
-        shadow: 'Holding space for everyone’s anxiety during big change is heavy work—guard your own recovery boundaries fiercely.',
+            'Because Stewardship leads Horizon, you make bold transitions feel human and survivable rather than reckless.',
+        superpower: 'Guiding traditional teams smoothly through big technological or life shifts without leaving good people behind.',
+        shadow: 'Holding space for everyone else’s nerves during big transitions is heavy work. Guard your own quiet recovery time closely.',
         horizons: [
-            'VP of Change Management & Workforce Transformation',
-            'Head of AI Enablement & Human-Centered Adoption',
-            'Executive Coach & Organizational Transition Partner'
+            'Change leadership, mentoring, or guiding teams through new tools and transitions',
+            'Teaching, coaching, or helping people navigate career and life reinventions',
+            'Leading human-centered adoption inside schools, nonprofits, or growing companies'
         ]
     },
 
@@ -294,17 +294,17 @@ export const ARCHETYPES = [
         primary: 'drive',
         secondary: 'strategy',
         title: 'The Chessboard Captain',
-        subtitle: 'Steps straight into ownership first, then outmaneuvers entrenched competition with asymmetric bets.',
+        subtitle: 'Steps straight into ownership first, then outthinks entrenched rooms with smart bets.',
         summary:
-            'You are energized by high stakes, clear scoreboards, and real authority. Once you claim ownership of an outcome, you pair that competitive drive with sharp strategic selectivity to win bigger rooms.',
+            'Real stakes, clear goals, and genuine authority wake you up. Once you claim responsibility for an outcome, you pair your competitive drive with sharp selectivity to win rooms others assume are locked.',
         orderNote:
-            'Unlike The Zero-G Strategist (Strategy → Drive), ownership and momentum come first—and strategy is your sharpest weapon to win the board.',
-        superpower: 'Stepping into stagnant or fiercely competitive arenas and capturing decisive ground fast.',
-        shadow: 'Slow consensus cycles frustrate you—invest just enough upfront alignment so internal politics never undercut your wins.',
+            'Unlike The Zero-G Strategist (Strategy leading Drive), ownership and momentum come first for you, and strategy is the sharpest tool you use to win.',
+        superpower: 'Walking into stuck, competitive arenas and capturing real ground faster than anyone thought possible.',
+        shadow: 'Slow consensus meetings test your patience. Spend just enough time winning key allies early so friction never trips you up later.',
         horizons: [
-            'Chief Growth Officer / VP of Commercial Strategy',
-            'Managing Director / Practice Lead (Advisory or Agency)',
-            'Head of Revenue Expansion & Strategic Partnerships'
+            'Growth leadership, business development, or running a commercial practice',
+            'Leading ambitious expansions, partnerships, or competitive strategy',
+            'Entrepreneurship or senior leadership with direct ownership of outcomes'
         ]
     },
     {
@@ -312,17 +312,17 @@ export const ARCHETYPES = [
         primary: 'drive',
         secondary: 'creation',
         title: 'The Category Breaker',
-        subtitle: 'Refuses incremental playbooks—uses relentless agency to force original ideas into the arena.',
+        subtitle: 'Refuses small, safe templates and uses bold originality to shake up sleepy rooms.',
         summary:
-            'You have zero appetite for blending in or waiting for permission. You lead with bold ambition and wield original storytelling, products, and positioning to disrupt sleepy markets on your own terms.',
+            'You have zero interest in blending into the wallpaper or waiting for permission. You lead with fearless momentum and wield fresh storytelling, original ideas, and sharp positioning to reset the conversation.',
         orderNote:
-            'Unlike The Audacious Auteur (Creation → Drive), winning a bigger arena drives you first—and bold creativity is how you smash through.',
-        superpower: 'Launching unmistakable initiatives and pitches that immediately change the conversation in an industry.',
-        shadow: 'Moving at high velocity with bold ideas can leave operational details trailing behind—pair with strong systems partners.',
+            'Unlike The Audacious Auteur (Creation leading Drive), winning a bigger arena drives you first, and bold creativity is how you break through.',
+        superpower: 'Launching unforgettable projects and pitches that immediately change how people talk about a space.',
+        shadow: 'Charging ahead with big creative bets can leave small practical details trailing behind. Pair up with a steady builder you trust.',
         horizons: [
-            'Chief Marketing & Brand Officer (CMO)',
-            'VP of Product Marketing & Category Creation',
-            'Entrepreneur-in-Residence / Venture Builder'
+            'Brand leadership, bold campaign creation, or launching new offerings',
+            'Starting an independent studio, media brand, or challenger venture',
+            'Pitching and shaping brand-new seats inside ambitious organizations'
         ]
     },
     {
@@ -330,17 +330,17 @@ export const ARCHETYPES = [
         primary: 'drive',
         secondary: 'stewardship',
         title: 'The Coalition Forger',
-        subtitle: 'Takes command of ambitious outcomes by uniting diverse allies and clearing roadblocks.',
+        subtitle: 'Claims ambitious goals out front by uniting diverse allies and clearing roadblocks.',
         summary:
-            'You love big, consequential goals—and you know big wins take coalitions, not solo heroes. You claim accountability at the front while building loyal, cross-functional alliances that stick together under fire.',
+            'You love big, meaningful targets and know that big wins take coalitions, not lone wolves. You take real responsibility at the front while building loyal alliances that hold together under pressure.',
         orderNote:
-            'Unlike The Velvet Commander (Stewardship → Drive), the bold mission target leads first—and coalition care is how you mobilize people to hit it.',
-        superpower: 'Turning siloed departments, boards, or external partners into one energized front moving toward a shared goal.',
-        shadow: 'When urgency spikes, make sure allies still feel genuinely heard rather than merely enlisted.',
+            'Unlike The Velvet Commander (Stewardship leading Drive), the bold mission target leads first, and caring for allies is how you mobilize people to reach it.',
+        superpower: 'Turning separate departments, partners, or community groups into one energized front chasing a shared win.',
+        shadow: 'When deadlines heat up, pause long enough to make sure allies still feel genuinely heard rather than just recruited.',
         horizons: [
-            'VP of Strategic Partnerships, Advocacy & Growth',
-            'Executive Director / Chief External Affairs Officer',
-            'VP of Cross-Functional Delivery & Enterprise Accounts'
+            'Advocacy campaigns, strategic partnerships, or public-interest leadership',
+            'Directing multi-team initiatives, fundraising drives, or community coalitions',
+            'Leading organizations where external relationships and bold goals collide'
         ]
     },
     {
@@ -348,17 +348,17 @@ export const ARCHETYPES = [
         primary: 'drive',
         secondary: 'architecture',
         title: 'The Calm Commander',
-        subtitle: 'Turns stalled ambition into disciplined, high-trust execution.',
+        subtitle: 'Turns stalled ambition into disciplined, high-trust follow-through.',
         summary:
-            'You blend executive ownership with operational backbone. You love clear stakes, concrete math, and building disciplined operating systems that deliver big wins without chaos.',
+            'You pair clear ownership with sturdy practical backbone. You love concrete goals, honest math, and building clean operating rhythms that deliver big wins without constant chaos.',
         orderNote:
-            'Because Drive leads Architecture, you build systems strictly to accelerate major outcomes—never bureaucracy for bureaucracy’s sake.',
-        superpower: 'Taking chaotic, overcommitted organizations and giving them focus, cadence, and executive confidence.',
-        shadow: 'Watch for becoming so reliable at fixing today’s engine that you forget to ask if you want a bigger horizon.',
+            'Because Drive leads Architecture, you build structure strictly to help people hit bigger goals, never red tape for its own sake.',
+        superpower: 'Walking into scattered, overcommitted groups and giving them focus, momentum, and genuine confidence.',
+        shadow: 'Be careful not to get so reliable at fixing today’s engine that you forget to ask whether you want a bigger horizon.',
         horizons: [
-            'Chief Operating Officer / VP of Operations',
-            'SVP of Integrated Marketing & Content Operations',
-            'Enterprise Program & Delivery Executive'
+            'Operations leadership, general management, or running large multi-team programs',
+            'Directing high-volume publishing, marketing, or production engines',
+            'Turning big organizational visions into clear, repeatable quarterly progress'
         ]
     },
     {
@@ -366,17 +366,17 @@ export const ARCHETYPES = [
         primary: 'drive',
         secondary: 'horizon',
         title: 'The Sovereign Pathfinder',
-        subtitle: 'Outgrows rigged games and claims higher rooms through sheer agency.',
+        subtitle: 'Outgrows rigged games and claims larger rooms through sheer nerve and agency.',
         summary:
-            'You are wired for bigger stakes, real autonomy, and unmapped territory. When an old container gets too small, you do not wait to be picked—you redesign the wager and claim your seat.',
+            'You are wired for real autonomy, bigger stakes, and unmapped territory. When an old room starts feeling too small for who you are, you do not wait to be invited—you redesign the path and move.',
         orderNote:
-            'Because Drive leads Horizon, your appetite for agency and bigger outcomes pulls you boldly into brand-new arenas.',
-        superpower: 'Breaking organizational inertia, stepping into intimidating arenas, and turning bold bets into movement.',
-        shadow: 'Can outrun slower institutions; pairing your velocity with crisp stakeholder buy-in multiplies your reach.',
+            'Because Drive leads Horizon, your hunger for freedom and meaningful impact pulls you boldly into unfamiliar arenas.',
+        superpower: 'Breaking inertia, stepping into intimidating new spaces, and turning bold personal bets into real momentum.',
+        shadow: 'You can outpace slower groups around you. Bringing a couple of key allies into your vision early multiplies what you can build.',
         horizons: [
-            'General Manager / VP of Growth & New Ventures',
-            'Fractional Executive & Solution-Selling Principal',
-            'Founder / Head of a Mission-Driven Product Line'
+            'Launching new ventures, leading bold pivots, or designing your own role',
+            'Independent consulting or part-time leadership across multiple worlds',
+            'Stepping up into general management or founding something of your own'
         ]
     },
 
@@ -388,17 +388,17 @@ export const ARCHETYPES = [
         primary: 'architecture',
         secondary: 'strategy',
         title: 'The Master Systems Steward',
-        subtitle: 'Builds bulletproof operational engines first, then reads structural bottlenecks to steer strategy.',
+        subtitle: 'Builds rock-solid engines first, then spots hidden leverage from how things actually run.',
         summary:
-            'You trust what holds up under real-world load. By mastering how workflows, platforms, and data actually run on the ground, you uncover strategic leverage that ivory-tower theorists completely miss.',
+            'You trust what holds up under real daily load. Because you understand how tools, workflows, and details genuinely behave on the ground, you see smart strategic moves that armchair theorists miss completely.',
         orderNote:
-            'Unlike The Unbound Architect (Strategy → Architecture), grounded operational rigor comes first and informs your executive strategy.',
-        superpower: 'Turning fragile, duct-taped platforms and processes into scalable foundations that unlock whole new strategic bets.',
-        shadow: 'Guard against waiting for an ideal system before pitching bold strategic direction to senior leadership.',
+            'Unlike The Unbound Architect (Strategy leading Architecture), hands-on structural mastery comes first and grounds your bigger vision.',
+        superpower: 'Turning fragile, duct-taped setups into clean foundations that quietly unlock whole new possibilities.',
+        shadow: 'Do not wait until every single gear is spotless before sharing your bigger strategic instincts with leadership.',
         horizons: [
-            'VP of Platform Operations & Enterprise Architecture',
-            'Head of Digital Infrastructure & Governance Strategy',
-            'Principal Operations & Systems Transformation Advisor'
+            'Platform architecture, digital infrastructure, or complex systems leadership',
+            'Modernizing legacy tools and publishing systems for large institutions',
+            'Advising organizations on how to turn technical foundations into real growth'
         ]
     },
     {
@@ -406,17 +406,17 @@ export const ARCHETYPES = [
         primary: 'architecture',
         secondary: 'creation',
         title: 'The Precision Artisan',
-        subtitle: 'Uses clean mechanics and structural elegance as a canvas for refined, unforgettable craft.',
+        subtitle: 'Uses clean structure and thoughtful detail as a canvas for refined, lasting craft.',
         summary:
-            'To you, great engineering and great aesthetics are the exact same discipline. You build rock-solid foundations, accessible interfaces, and thoughtful details that quietly elevate everything built on top of them.',
+            'To you, solid engineering and great beauty are the same discipline. You build dependable foundations, accessible designs, and thoughtful touches that quietly elevate everything resting on them.',
         orderNote:
-            'Unlike The Clockwork Dreamer (Creation → Architecture), structural integrity comes first—and refined originality blooms inside clean craft.',
-        superpower: 'Delivering polished, zero-defect digital products and editorial systems where beauty never breaks usability.',
-        shadow: 'Perfectionism in the details can stretch timelines—define "great enough to ship" early so momentum stays high.',
+            'Unlike The Clockwork Dreamer (Creation leading Architecture), structural reliability comes first, and originality blooms inside clean craft.',
+        superpower: 'Shipping polished, accessible products and experiences where beauty never gets in the way of usability.',
+        shadow: 'High craft standards can stretch timelines if you polish forever. Decide what "strong enough to share" looks like early.',
         horizons: [
-            'VP of Digital Product Craft & UX Engineering',
-            'Head of Design Operations & Accessibility Excellence',
-            'Principal Front-End & Content Architecture Lead'
+            'UX engineering, accessibility leadership, or digital product craft',
+            'Design systems, front-end architecture, or high-craft editorial engineering',
+            'Building enduring tools, books, or creative spaces where detail matters'
         ]
     },
     {
@@ -424,17 +424,17 @@ export const ARCHETYPES = [
         primary: 'architecture',
         secondary: 'stewardship',
         title: 'The Quiet Pillar',
-        subtitle: 'Grounds chaotic organizations in reliable rituals and fair guardrails so teams can breathe.',
+        subtitle: 'Steadies chaotic spaces with fair rituals and clean handoffs so everyone can breathe.',
         summary:
-            'When everything around an organization feels noisy and reactive, you bring calm structure. You build predictable cadences, clean handoffs, and transparent standards that quietly earn deep team gratitude.',
+            'When everything around a group feels frantic and reactive, you bring grounded order. You build predictable habits, fair standards, and clear documentation that quietly earn deep gratitude from everyone around you.',
         orderNote:
-            'Unlike The Humane Architect (Stewardship → Architecture), building reliable structure is your primary reflex—and human calm is its finest result.',
-        superpower: 'Eliminating recurring fire drills so creative, technical, and executive teams can finally focus on meaningful work.',
-        shadow: 'Because you keep the machine running smoothly without drama, leadership can take your work for granted unless you narrate its ROI.',
+            'Unlike The Humane Architect (Stewardship leading Architecture), building dependable structure is your first instinct, and human peace is its finest reward.',
+        superpower: 'Eliminating endless fire drills so creative and technical people can finally focus on work that matters.',
+        shadow: 'Because you keep things running smoothly without drama, leaders can overlook your impact unless you clearly show what you prevented.',
         horizons: [
-            'VP of Operations, Delivery & Team Enablement',
-            'Director / VP of Publishing Operations & Governance',
-            'Chief Administrative & Operations Partner'
+            'Team operations, publishing management, or studio production leadership',
+            'Building calm, reliable internal systems for nonprofits, schools, or agencies',
+            'Being the steady anchor behind fast-moving creative or research teams'
         ]
     },
     {
@@ -442,17 +442,17 @@ export const ARCHETYPES = [
         primary: 'architecture',
         secondary: 'drive',
         title: 'The Turnaround Operator',
-        subtitle: 'Walks into fragile, overstretched machines and systematically converts chaos into performance.',
+        subtitle: 'Walks into overstretched, tangled machines and steadily converts chaos into results.',
         summary:
-            'You are at your absolute best when handed a sprawling, underperforming operation with real revenue or mission stakes. You diagnose the gears, tighten execution, and drive measurable turnaround quarter after quarter.',
+            'You are at your best when handed a sprawling, messy operation with real stakes. You inspect every gear, clear out wasted motion, and drive steady, measurable improvement month after month.',
         orderNote:
-            'Unlike The Calm Commander (Drive → Architecture), structural mastery leads your approach—backed by relentless executive follow-through.',
-        superpower: 'Rescuing stalled multi-team programs, cutting operational waste, and hitting aggressive commitments reliably.',
-        shadow: 'Fixing broken engines is addictive—make sure you choose turnarounds that actually reward you with long-term upside.',
+            'Unlike The Calm Commander (Drive leading Architecture), structural mastery leads your approach, backed by strong follow-through.',
+        superpower: 'Rescuing stalled multi-team projects, cutting needless waste, and hitting tough goals reliably.',
+        shadow: 'Fixing broken machines can become addictive. Make sure the rescues you pick actually give you real growth and reward.',
         horizons: [
-            'Chief Operating Officer (Turnaround / Scale-Up)',
-            'VP of Enterprise Operations & Transformation',
-            'Principal Restructuring & Delivery Executive'
+            'Rescuing and scaling complex operations or multi-team delivery programs',
+            'Senior operational leadership inside growing companies or large institutions',
+            'Hands-on restructuring and systems advising for teams outgrowing old habits'
         ]
     },
     {
@@ -460,17 +460,17 @@ export const ARCHETYPES = [
         primary: 'architecture',
         secondary: 'horizon',
         title: 'The Scaffolding Pioneer',
-        subtitle: 'Builds the practical rails, standards, and infrastructure that make new frontiers usable at scale.',
+        subtitle: 'Builds the practical rails and standards that make wild new frontiers usable for everyone.',
         summary:
-            'Hype fades fast without rails. You love stepping into emerging domains—like AI workflows, new digital ecosystems, or modern civic platforms—and building the first clean, dependable standards everyone else relies on.',
+            'Hype fades fast without sturdy tracks. You enjoy stepping into brand-new spaces—like emerging tech, fresh digital platforms, or modern civic tools—and building the first clean standards others can rely on.',
         orderNote:
-            'Because Architecture leads Horizon, you tame brand-new frontiers by turning wild experiments into trustworthy, scalable platforms.',
-        superpower: 'Bridging bleeding-edge experimentation and enterprise-grade reliability so organizations can adopt new tech safely.',
-        shadow: 'Don’t freeze standards too early in fast-moving spaces—leave modular seams so your scaffolding evolves with the frontier.',
+            'Because Architecture leads Horizon, you tame unfamiliar territory by turning messy experiments into trustworthy, durable foundations.',
+        superpower: 'Bridging wild early experimentation and real-world reliability so everyday teams can adopt new ideas safely.',
+        shadow: 'Leave loose seams in your early structures so they can bend and grow as the new frontier keeps changing.',
         horizons: [
-            'VP of AI Governance, Workflows & Platform Readiness',
-            'Head of Emerging Technology Operations',
-            'Principal Digital Ecosystem Architect'
+            'Practical AI workflow design, digital standards, or emerging platform operations',
+            'Building the first dependable tools and guides inside a brand-new field',
+            'Technical architecture for forward-looking media, civic, or startup teams'
         ]
     },
 
@@ -482,17 +482,17 @@ export const ARCHETYPES = [
         primary: 'horizon',
         secondary: 'strategy',
         title: 'The Frontier Navigator',
-        subtitle: 'Runs toward disruption where rules are dissolving, spotting clean pathways while others freeze.',
+        subtitle: 'Moves straight toward shifting ground and spots clear paths while others freeze.',
         summary:
-            'Where other leaders wait for certainty, ambiguity switches your brain into high gear. You step directly into shifting markets and rapidly decode the new geometry into smart strategic choices.',
+            'Where other people wait for certainty, shifting rules switch your mind into high gear. You step directly into unfamiliar territory and rapidly read the new landscape into smart, clear choices.',
         orderNote:
-            'Unlike The Horizon Cartographer (Strategy → Horizon), appetite for unmapped ground pulls you forward first—and sharp strategy keeps you winning there.',
-        superpower: 'Thriving during industry pivots, leadership transitions, and AI-era rewrites where old playbooks stop working.',
-        shadow: 'Once a frontier settles into predictable routine, your energy dips—design roles with recurring reinvention built in.',
+            'Unlike The Horizon Cartographer (Strategy leading Horizon), appetite for unmapped ground pulls you forward first, and strategy keeps you sharp once you arrive.',
+        superpower: 'Thriving during big industry pivots, fresh chapters, and fast-moving shifts where old habits stop working.',
+        shadow: 'Once a new world settles into routine, your energy can dip. Look for paths that have regular reinvention built into them.',
         horizons: [
-            'VP of Transformation, Innovation & New Horizons',
-            'Principal Cross-Industry Strategy Consultant',
-            'Head of Emerging Market & AI Product Strategy'
+            'Leading pivots, innovation efforts, or cross-industry strategy work',
+            'Stepping into new sectors as a fresh-eyed strategist and problem solver',
+            'Emerging product strategy where the map gets redrawn every year'
         ]
     },
     {
@@ -500,17 +500,17 @@ export const ARCHETYPES = [
         primary: 'horizon',
         secondary: 'creation',
         title: 'The Wild Prototype Maker',
-        subtitle: 'Lives at the cultural and tech edge, learning unfamiliar worlds by building live experiments fast.',
+        subtitle: 'Lives at the creative edge, learning unfamiliar worlds by building live experiments fast.',
         summary:
-            'You do not learn a new arena by reading a 90-page textbook—you dive straight into the sandbox and build something real by Friday. Your curiosity and creative speed turn unfamiliar territory into tangible proof.',
+            'You do not learn a new arena by reading a dry textbook. You jump straight into the sandbox and build something real by Friday. Your curiosity and creative speed turn strange new ground into tangible proof.',
         orderNote:
-            'Unlike The Luminous Explorer (Creation → Horizon), the pull of uncharted territory leads first—and rapid creative building is how you explore it.',
-        superpower: 'Going from zero familiarity to a working, shareable prototype faster than traditional teams finish a kickoff deck.',
-        shadow: 'Pick 1–2 breakthrough experiments to scale into flagship case studies rather than scattering energy across ten sparks.',
+            'Unlike The Luminous Explorer (Creation leading Horizon), the pull of uncharted ground sparks first, and hands-on making is how you explore it.',
+        superpower: 'Going from zero familiarity to a working, shareable experiment faster than most groups finish planning a meeting.',
+        shadow: 'Pick one or two favorite experiments to polish into signature showcases instead of scattering energy across ten unfinished sparks.',
         horizons: [
-            'Head of Rapid Prototyping & Applied Innovation Labs',
-            'Principal Creative Technologist / Venture Builder',
-            'VP of Experimental Product & Audience R&D'
+            'Rapid prototyping, creative labs, or independent interactive building',
+            'Experimental product design, creative coding, or media R&D',
+            'Venture building where live demos matter more than long proposals'
         ]
     },
     {
@@ -518,17 +518,17 @@ export const ARCHETYPES = [
         primary: 'horizon',
         secondary: 'stewardship',
         title: 'The Compassionate Scout',
-        subtitle: 'Explores intimidating transitions ahead of the group and brings back calm, human maps.',
+        subtitle: 'Ventures ahead into intimidating change and brings back warm, human maps.',
         summary:
-            'You have the rare courage to venture into unfamiliar domains first—and the empathy to never forget what it felt like to be a beginner. You translate scary shifts into welcoming paths others can trust.',
+            'You have the rare nerve to explore unfamiliar territory first and the empathy to remember what it felt like to be a beginner. You turn intimidating shifts into welcoming paths everyday people can trust.',
         orderNote:
-            'Unlike The Sanctuary Guide (Stewardship → Horizon), your personal hunger for new edges sends you out ahead—and stewardship brings everyone with you.',
-        superpower: 'Demystifying disruptive shifts (AI, new business models, career pivots) so real humans feel empowered instead of left behind.',
-        shadow: 'Watch for over-explaining every step to cautious groups when you are already itching to scout the next ridge.',
+            'Unlike The Sanctuary Guide (Stewardship leading Horizon), personal curiosity sends you out ahead first, and your care brings everyone safely along.',
+        superpower: 'Demystifying scary shifts—like new technology, career pivots, or big life changes—so real people feel capable instead of left behind.',
+        shadow: 'Avoid getting stuck endlessly reassuring cautious crowds when part of you is eager to scout the next ridge.',
         horizons: [
-            'VP of Learning, Transformation & Ecosystem Enablement',
-            'Head of Public-Interest Tech & Digital Literacy',
-            'Executive Advisor on Human-Centered AI Transition'
+            'Public education, digital literacy, or human-centered tech guidance',
+            'Teaching, writing, or mentoring people through big personal and career transitions',
+            'Civic or community innovation focused on making new tools approachable for all'
         ]
     },
     {
@@ -536,17 +536,17 @@ export const ARCHETYPES = [
         primary: 'horizon',
         secondary: 'drive',
         title: 'The Frontier Catalyst',
-        subtitle: 'Spots the next wave before it crests and supplies the nerve to turn unfamiliar bets into reality.',
+        subtitle: 'Spots the next wave early and supplies the nerve to turn bold bets into reality.',
         summary:
-            'Uncharted territory excites you—and you are not content just observing it. You bring the executive nerve to champion unproven bets, enter new industries as a confident outsider, and create seats that did not exist before.',
+            'Uncharted territory pulls at you, and you are never satisfied just watching from the shore. You bring the courage to back unproven bets, walk into brand-new fields as a confident outsider, and carve out seats that did not exist before.',
         orderNote:
-            'Unlike The Sovereign Pathfinder (Drive → Horizon), curiosity for the unmapped edge sparks first—and decisive drive turns discovery into funded reality.',
-        superpower: 'Breaking out of legacy industry ceilings and convincing decision-makers to back bold, next-generation solutions.',
-        shadow: 'Ground your boldest frontier pitches in concrete short-term proof so risk-averse boards feel safe saying yes.',
+            'Unlike The Sovereign Pathfinder (Drive leading Horizon), curiosity for the unmapped edge sparks first, and decisive nerve turns discovery into reality.',
+        superpower: 'Breaking past narrow expectations and convincing cautious people to back bold, next-chapter ideas.',
+        shadow: 'Anchor your wildest frontier ideas in one small, concrete proof point so cautious partners feel safe saying yes.',
         horizons: [
-            'VP of New Ventures, Incubation & Commercial Innovation',
-            'Independent Solution-Selling Executive & Advisor',
-            'Head of Strategic Reinvention / Chief Future Officer'
+            'New ventures, launching fresh initiatives, or carving out custom leadership roles',
+            'Independent advising for groups ready to try something genuinely new',
+            'Entrepreneurial projects that cross traditional boundaries'
         ]
     },
     {
@@ -554,17 +554,17 @@ export const ARCHETYPES = [
         primary: 'horizon',
         secondary: 'architecture',
         title: 'The Adaptive Builder',
-        subtitle: 'Thrives in zero-gravity shifts by rapidly assembling modular systems that bend without breaking.',
+        subtitle: 'Thrives when gravity shifts by snapping together nimble systems that bend without breaking.',
         summary:
-            'When the floor tilts ninety degrees, you neither panic nor cling to rigid legacy rules. You enjoy fluid environments and instinctively snap together lightweight, resilient systems built to evolve as conditions change.',
+            'When the floor tilts ninety degrees, you neither panic nor cling to rigid old habits. You enjoy fluid environments and naturally assemble lightweight, sturdy ways of working that evolve cleanly as conditions change.',
         orderNote:
-            'Unlike The Scaffolding Pioneer (Architecture → Horizon), comfort with constant flux leads first—and modular architecture keeps your footing solid.',
-        superpower: 'Standing up nimble, zero-bloat operating systems for fast-changing teams, startups, and rapid-response initiatives.',
-        shadow: 'Make sure lightweight systems still document key handoffs clearly so others can run them when you move to the next challenge.',
+            'Unlike The Scaffolding Pioneer (Architecture leading Horizon), comfort with constant change leads first, and modular building keeps your footing solid.',
+        superpower: 'Standing up nimble, zero-bloat systems for fast-changing teams, early projects, and unpredictable moments.',
+        shadow: 'Jot down a few clear notes on how your flexible setup works so others can step in smoothly whenever you move on.',
         horizons: [
-            'VP of Agile Operations & Modular Digital Systems',
-            'Head of Rapid-Response Platform & Content Ops',
-            'Fractional COO / Scaling Systems Architect'
+            'Flexible operations for startups, rapid-response teams, or creative studios',
+            'Building modular digital tools and lightweight workflows from scratch',
+            'Helping nimble projects scale cleanly without turning stiff or bureaucratic'
         ]
     }
 ];
