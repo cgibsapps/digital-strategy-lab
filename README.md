@@ -7,7 +7,7 @@ Every prototype runs live on zero-cost static hosting or Cloudflare Pages Edge F
 ---
 
 ## Tailored Shareable Views (`?focus=` Deep-Links)
-* **Full 69-Tool Catalog:** [https://cgibsonlab.com/](https://cgibsonlab.com/)
+* **Full 70-Tool Catalog:** [https://cgibsonlab.com/](https://cgibsonlab.com/)
 * **B2B & Agency Strategy View:** [https://cgibsonlab.com/?focus=agency](https://cgibsonlab.com/?focus=agency)
 * **Editorial, SEO & Governance View:** [https://cgibsonlab.com/?focus=editorial](https://cgibsonlab.com/?focus=editorial)
 * **Higher Ed, Fundraising & Civic View:** [https://cgibsonlab.com/?focus=mission](https://cgibsonlab.com/?focus=mission)
@@ -22,7 +22,7 @@ Every prototype runs live on zero-cost static hosting or Cloudflare Pages Edge F
 
 ---
 
-## Complete 6-Track Catalog (69 Live Prototypes)
+## Complete 6-Track Catalog (70 Live Prototypes)
 
 ### Track 01: Editorial Strategy, Search & Content Governance (6 Tools)
 Everyday editorial systems that help writers and strategists publish clearer copy, show up in Google and AI search results, keep old articles fresh, and protect team bandwidth.
@@ -180,6 +180,13 @@ Twelve flagship tools across the lab have been upgraded beyond static demos so e
 * **`concert-fee-auditor`** — Paste any real festival poster lineup in Mode 2 to check off only the bands you want to see and compute your true Cost Per Must-See Act.
 
 ---
+
+### Starter Aptitude R&D Prototype (1 Tool — Dreamlike Ender's Game Experience)
+An intentionally distinct, surreal interactive prototype exploring non-leading whole-life aptitude assessment synthesized from the Top 10 free career and personality tests.
+
+| Tool | Links | What It Does |
+| :--- | :--- | :--- |
+| **The Mind Game — Starter Aptitude Labyrinth** | [Live](https://cgibsonlab.com/projects/mind-game/) · [Observer Mode](https://cgibsonlab.com/projects/mind-game/?mode=observer) · [Source](/projects/mind-game/) | Twelve surreal, conversational chambers inspired by *Ender's Game* with shuffled choices, zero Likert steering, a live right-hand Observer Sidebar that decodes every instinct immediately, a 6-axis luminous radar chart (with WCAG table parity), and a predicted crosswalk across the Top 10 free aptitude tests. |
 
 ## Architecture & Standards
 * **Modular Vanilla ES Modules:** Clean separation of semantic HTML, scoped CSS, static data modules, UI components, and utility logic across `/projects/<slug>/`.

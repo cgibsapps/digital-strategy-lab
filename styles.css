@@ -813,3 +813,140 @@ footer {
         height: 84px;
     }
 }
+
+/* ==========================================================================
+   THE MIND GAME — Dreamlike Colorscape Project Card (Homepage & Track 03)
+   Intentionally contrasts with the warm paper-and-ink Lab cards.
+   ========================================================================== */
+.project-card.mind-game-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(216, 180, 254, 0.52);
+    border-top: 3px solid #f0abfc;
+    background:
+        radial-gradient(circle at 12% 18%, rgba(103, 232, 249, 0.36), transparent 46%),
+        radial-gradient(circle at 88% 22%, rgba(240, 171, 252, 0.38), transparent 48%),
+        radial-gradient(circle at 66% 94%, rgba(252, 211, 77, 0.30), transparent 46%),
+        linear-gradient(135deg, #12092c 0%, #271357 48%, #113454 100%);
+    color: #f8fafc;
+    box-shadow:
+        0 14px 36px rgba(24, 11, 62, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transition: transform 0.26s ease, box-shadow 0.26s ease, border-color 0.26s ease;
+}
+
+.project-card.mind-game-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(103, 232, 249, 0.85);
+    box-shadow:
+        0 20px 44px rgba(34, 16, 84, 0.34),
+        0 0 28px rgba(240, 171, 252, 0.26);
+}
+
+.project-card.mind-game-card.mind-game-featured {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    padding: 1.55rem 1.75rem;
+    gap: 1.75rem;
+}
+
+.project-card.mind-game-card.mind-game-featured .mind-card-content {
+    flex: 1 1 540px;
+}
+
+.project-card.mind-game-card.mind-game-featured .mind-card-actions {
+    flex: 0 0 auto;
+    padding-top: 0;
+}
+
+.mind-card-aurora {
+    position: absolute;
+    inset: -38%;
+    background: conic-gradient(
+        from 120deg at 50% 50%,
+        rgba(103, 232, 249, 0.16),
+        rgba(240, 171, 252, 0.24),
+        rgba(252, 211, 77, 0.16),
+        rgba(110, 231, 183, 0.16),
+        rgba(103, 232, 249, 0.16)
+    );
+    filter: blur(42px);
+    opacity: 0.78;
+    pointer-events: none;
+    animation: mindAuroraDrift 20s linear infinite;
+}
+
+@keyframes mindAuroraDrift {
+    to { transform: rotate(360deg); }
+}
+
+.mind-card-content,
+.mind-card-actions {
+    position: relative;
+    z-index: 1;
+}
+
+.project-card.mind-game-card h3 {
+    color: #ffffff;
+    font-size: 1.22rem;
+    letter-spacing: 0.005em;
+    text-shadow: 0 2px 14px rgba(103, 232, 249, 0.24);
+}
+
+.project-card.mind-game-card.mind-game-featured h3 {
+    font-size: 1.42rem;
+}
+
+.project-card.mind-game-card p {
+    color: #e2e8f0;
+}
+
+.card-tag.mind-card-tag {
+    color: #fef08a;
+    background: rgba(255, 255, 255, 0.11);
+    border: 1px solid rgba(240, 171, 252, 0.42);
+    border-radius: 999px;
+    padding: 0.18rem 0.62rem;
+    margin-bottom: 0.55rem;
+    backdrop-filter: blur(8px);
+}
+
+.btn.mind-btn-primary {
+    background: linear-gradient(135deg, #67e8f9, #f0abfc);
+    color: #0e0824;
+    border-color: transparent;
+    font-weight: 700;
+}
+
+.btn.mind-btn-primary:hover {
+    filter: brightness(1.06);
+    color: #0e0824;
+}
+
+.btn.mind-btn-secondary {
+    background: rgba(255, 255, 255, 0.11);
+    color: #f8fafc;
+    border-color: rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(8px);
+}
+
+.btn.mind-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+
+@media (max-width: 860px) {
+    .project-card.mind-game-card.mind-game-featured {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1.3rem 1.35rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mind-card-aurora {
+        animation: none;
+    }
+}

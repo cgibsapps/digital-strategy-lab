@@ -1,0 +1,267 @@
+import { CHAMBERS } from './data/chambers.js';
+import { shuffleOptions, computeProfile, buildMirrorExportText } from './services/psychometricEngine.js';
+import { initAmbientCanvas } from './components/ambientCanvas.js';
+import { renderIntro, renderChamber } from './components/chamberView.js';
+import { renderObserverSidebar } from './components/observerSidebar.js';
+import { renderMirrorResults } from './components/mirrorResults.js';
+import { copyToClipboard } from './utils/helpers.js';
+
+const params = new URLSearchParams(window.location.search);
+if (params.get('embed') === 'true') {
+    document.body.classList.add('embed-mode');
+}
+
+const initialUrlMode = (params.get('mode') || '').trim().toLowerCase();
+
+const state = {
+    stage: initialUrlMode === 'observer' || initialUrlMode === 'immersive' ? 'playing' : 'intro',
+    mode: initialUrlMode === 'observer' ? 'observer' : 'immersive',
+    chamberIndex: 0,
+    shuffledMap: {},
+    choices: [],
+    latestChoice: null,
+    awaitingAdvance: false,
+    showWeights: false
+};
+
+const dom = {
+    layout: document.getElementById('mindLayout'),
+    mainRoot: document.getElementById('mindMainRoot'),
+    sidebarRoot: document.getElementById('observerSidebarRoot'),
+    modePillBtn: document.getElementById('navModeToggle'),
+    canvas: document.getElementById('ambientCanvas')
+};
+
+const ambient = initAmbientCanvas(dom.canvas);
+
+function getShuffledOptions(chamber) {
+    if (!state.shuffledMap[chamber.id]) {
+        state.shuffledMap[chamber.id] = shuffleOptions(chamber.options);
+    }
+    return state.shuffledMap[chamber.id];
+}
+
+function updateBackdropPalette() {
+    if (state.stage === 'playing') {
+        const ch = CHAMBERS[state.chamberIndex];
+        if (ch) {
+            document.documentElement.style.setProperty('--bg-1', ch.palette[0]);
+            document.documentElement.style.setProperty('--bg-2', ch.palette[1]);
+            document.documentElement.style.setProperty('--bg-3', ch.palette[2]);
+            ambient.setAccent(ch.accent);
+        }
+    } else {
+        document.documentElement.style.setProperty('--bg-1', '#0e0824');
+        document.documentElement.style.setProperty('--bg-2', '#21114a');
+        document.documentElement.style.setProperty('--bg-3', '#0e2d48');
+        ambient.setAccent('#f0abfc');
+    }
+}
+
+function render() {
+    const showSidebar = state.mode === 'observer' && state.stage !== 'intro';
+    dom.layout.classList.toggle('has-observer', showSidebar);
+    dom.sidebarRoot.hidden = !showSidebar;
+
+    if (dom.modePillBtn) {
+        dom.modePillBtn.hidden = state.stage === 'intro';
+        dom.modePillBtn.textContent =
+            state.mode === 'observer' ? 'Observer Sidebar: ON' : 'Observer Sidebar: OFF';
+        dom.modePillBtn.setAttribute('aria-pressed', state.mode === 'observer' ? 'true' : 'false');
+    }
+
+    updateBackdropPalette();
+    const profile = computeProfile(state.choices, CHAMBERS);
+
+    if (state.stage === 'intro') {
+        renderIntro(dom.mainRoot, { totalChambers: CHAMBERS.length });
+    } else if (state.stage === 'playing') {
+        const chamber = CHAMBERS[state.chamberIndex];
+        const existing = state.choices.find((c) => c.chamberId === chamber.id);
+        renderChamber(dom.mainRoot, {
+            chamber,
+            index: state.chamberIndex,
+            total: CHAMBERS.length,
+            options: getShuffledOptions(chamber),
+            selectedOptionId: existing?.option?.id || null,
+            showWeights: state.showWeights && state.mode === 'observer',
+            awaitingAdvance: state.awaitingAdvance,
+            mode: state.mode
+        });
+    } else if (state.stage === 'results') {
+        renderMirrorResults(dom.mainRoot, {
+            profile,
+            choices: state.choices,
+            mode: state.mode
+        });
+    }
+
+    if (showSidebar) {
+        renderObserverSidebar(dom.sidebarRoot, {
+            choices: state.choices,
+            latestChoice: state.latestChoice,
+            profile,
+            showWeights: state.showWeights,
+            stage: state.stage
+        });
+    }
+}
+
+function recordChoice(optionId) {
+    const chamber = CHAMBERS[state.chamberIndex];
+    const option = chamber.options.find((o) => o.id === optionId);
+    if (!option) return;
+
+    const entry = {
+        chamberId: chamber.id,
+        chamberNumeral: chamber.numeral,
+        chamberTitle: chamber.title,
+        option
+    };
+
+    const existingIdx = state.choices.findIndex((c) => c.chamberId === chamber.id);
+    if (existingIdx >= 0) {
+        state.choices[existingIdx] = entry;
+    } else {
+        state.choices.push(entry);
+    }
+    state.latestChoice = entry;
+
+    if (state.mode === 'observer') {
+        state.awaitingAdvance = true;
+        render();
+        const card = dom.sidebarRoot.querySelector('.decoder-card');
+        if (card) {
+            card.classList.remove('flash-pop');
+            void card.offsetWidth;
+            card.classList.add('flash-pop');
+        }
+    } else {
+        state.awaitingAdvance = false;
+        render();
+        setTimeout(() => {
+            advanceChamber();
+        }, 280);
+    }
+}
+
+function advanceChamber() {
+    state.awaitingAdvance = false;
+    if (state.chamberIndex + 1 < CHAMBERS.length) {
+        state.chamberIndex += 1;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+        state.stage = 'results';
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+}
+
+function restartGame() {
+    state.stage = 'intro';
+    state.chamberIndex = 0;
+    state.shuffledMap = {};
+    state.choices = [];
+    state.latestChoice = null;
+    state.awaitingAdvance = false;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function simulateRestOfRun() {
+    for (let i = state.chamberIndex; i < CHAMBERS.length; i++) {
+        const ch = CHAMBERS[i];
+        if (state.choices.some((c) => c.chamberId === ch.id)) continue;
+        const pick = ch.options[Math.floor(Math.random() * ch.options.length)];
+        const entry = {
+            chamberId: ch.id,
+            chamberNumeral: ch.numeral,
+            chamberTitle: ch.title,
+            option: pick
+        };
+        state.choices.push(entry);
+        state.latestChoice = entry;
+    }
+    state.stage = 'results';
+    state.awaitingAdvance = false;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.addEventListener('click', (e) => {
+    const startBtn = e.target.closest('[data-start-mode]');
+    if (startBtn) {
+        state.mode = startBtn.dataset.startMode;
+        state.stage = 'playing';
+        state.chamberIndex = 0;
+        state.choices = [];
+        state.latestChoice = null;
+        state.awaitingAdvance = false;
+        render();
+        return;
+    }
+
+    const optBtn = e.target.closest('[data-choose-option]');
+    if (optBtn) {
+        recordChoice(optBtn.dataset.chooseOption);
+        return;
+    }
+
+    const actionEl = e.target.closest('[data-action]');
+    if (actionEl) {
+        const act = actionEl.dataset.action;
+        if (act === 'next-chamber') {
+            advanceChamber();
+        } else if (act === 'prev-chamber') {
+            if (state.chamberIndex > 0) {
+                state.chamberIndex -= 1;
+                const ch = CHAMBERS[state.chamberIndex];
+                const prevChoice = state.choices.find((c) => c.chamberId === ch.id);
+                state.latestChoice = prevChoice || state.latestChoice;
+                state.awaitingAdvance = Boolean(prevChoice && state.mode === 'observer');
+                render();
+            }
+        } else if (act === 'toggle-mode') {
+            state.mode = state.mode === 'observer' ? 'immersive' : 'observer';
+            if (state.stage === 'playing') {
+                const ch = CHAMBERS[state.chamberIndex];
+                const existing = state.choices.find((c) => c.chamberId === ch.id);
+                state.awaitingAdvance = Boolean(existing && state.mode === 'observer');
+            }
+            render();
+        } else if (act === 'toggle-weights') {
+            state.showWeights = !state.showWeights;
+            render();
+        } else if (act === 'simulate-rest') {
+            simulateRestOfRun();
+        } else if (act === 'restart-game') {
+            restartGame();
+        }
+        return;
+    }
+
+    const copyBtn = e.target.closest('#copyMirrorBtn');
+    if (copyBtn) {
+        const profile = computeProfile(state.choices, CHAMBERS);
+        const text = buildMirrorExportText(profile, state.choices, state.mode);
+        copyToClipboard(text, copyBtn, 'Copy Full Mirror Dossier', 'Copied Mirror Dossier ✓');
+    }
+});
+
+document.addEventListener('keydown', (e) => {
+    if (state.stage !== 'playing') return;
+    if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+
+    const key = e.key.toLowerCase();
+    const map = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
+    if (map[key] !== undefined) {
+        const btns = dom.mainRoot.querySelectorAll('[data-choose-option]');
+        const target = btns[map[key]];
+        if (target) target.click();
+    } else if (key === 'enter' && state.mode === 'observer' && state.awaitingAdvance) {
+        advanceChamber();
+    }
+});
+
+render();

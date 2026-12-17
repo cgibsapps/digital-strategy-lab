@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Mind Game &mdash; Starter Aptitude Lab | Christian Gibson</title>
+    <meta name="description" content="A surreal, non-leading aptitude fable inspired by Ender's Game and synthesized from the Top 10 free aptitude tests, featuring Pure Immersive and Live Observer Sidebar modes.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%2312092c'/><circle cx='50' cy='50' r='26' fill='%23f0abfc' opacity='0.85'/><circle cx='50' cy='50' r='14' fill='%2367e8f9'/></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/projects/mind-game/styles.css">
+</head>
+<body data-track="discovery-matchers">
+    <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>The Mind Game</strong> &bull; Starter Aptitude Lab</span>
+        <a href="/projects/mind-game/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="dream-nav" aria-label="Lab navigation">
+        <div class="dream-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <div class="nav-right-controls">
+                <button type="button" id="navModeToggle" class="nav-mode-pill" data-action="toggle-mode" aria-pressed="false" hidden>
+                    Observer Sidebar: OFF
+                </button>
+                <span class="nav-tag">Track 03 &bull; Starter Aptitude Prototype &bull; Zero Login</span>
+            </div>
+        </div>
+    </nav>
+
+    <main id="mindLayout" class="mind-layout">
+        <div id="mindMainRoot"></div>
+        <aside id="observerSidebarRoot" class="observer-sidebar" aria-label="Live psychometric choice decoder" aria-live="polite" hidden></aside>
+    </main>
+
+    <div class="mind-notes-wrap">
+        <details class="mind-notes-drawer">
+            <summary>Quick Test Drive &amp; Behind-the-Scenes Psychometric Notes</summary>
+            <div class="mind-notes-body">
+                <section class="mind-triad" aria-label="Strategic context">
+                    <div class="mind-triad-card">
+                        <h2>The Problem</h2>
+                        <p>Most free career quizzes rely on obvious Likert statements (&ldquo;I enjoy leading teams&rdquo;) that trigger social-desirability steering, trap users behind paywalls, and flatten complex minds into rigid stereotypes.</p>
+                    </div>
+                    <div class="mind-triad-card">
+                        <h2>How It Works</h2>
+                        <p>Distills the core dimensions of the Top 10 free aptitude tests into 12 balanced, shuffled narrative chambers inspired by <em>Ender&rsquo;s Game</em>, with an optional right-hand Observer Sidebar that decodes every instinct live.</p>
+                    </div>
+                    <div class="mind-triad-card">
+                        <h2>The Leadership Takeaway</h2>
+                        <p>Demonstrates human-centered product R&amp;D: breaking out of a standard template when an experience demands atmosphere, exposing transparent scoring telemetry for QA testing, and delivering a WCAG-accessible export with zero login friction.</p>
+                    </div>
+                </section>
+
+                <section class="mind-walkthrough" aria-label="30-second walkthrough">
+                    <h3>Try This 30-Second Walkthrough</h3>
+                    <ol>
+                        <li><strong>Compare both versions:</strong> Launch <strong>Play With the Observer Sidebar</strong> (or open <code>?mode=observer</code>) to see the right-hand decoder flash immediately after each click, or start in <strong>Pure Experience</strong> for zero spoilers.</li>
+                        <li><strong>Audit the scoring engine live:</strong> Inside the Observer Sidebar, toggle <strong>Show Raw Weights</strong> to inspect the multi-dimensional point math on every shuffled choice, or press <strong>1&ndash;4</strong> / <strong>A&ndash;D</strong> on your keyboard to play quickly.</li>
+                        <li><strong>Inspect the final Mirror &amp; Top-10 Crosswalk:</strong> Complete all 12 chambers (or click <strong>Auto-Finish Test Run</strong>) to view your luminous 6-axis radar chart, toggle the <strong>Accessible Data Table</strong>, compare predictions across all 10 free tests, and click <strong>Copy Full Mirror Dossier</strong>.</li>
+                    </ol>
+                </section>
+            </div>
+        </details>
+    </div>
+
+    <footer class="dream-footer">
+        <p>The Mind Game &bull; Synthesized from the Top 10 Free Aptitude Frameworks &bull; Christian Gibson Lab</p>
+    </footer>
+
+    <script type="module" src="/projects/mind-game/js/main.js"></script>
+</body>
+</html>
