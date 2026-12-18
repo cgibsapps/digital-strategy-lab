@@ -25,16 +25,16 @@ export function renderIntro(root, { totalChambers }) {
             <p class="eyebrow-dream">Track 03 &bull; Aptitude Labyrinth &bull; Inspired by Ender&rsquo;s Mind Game</p>
             <h1 id="introTitle" class="dream-title">The Mind Game</h1>
             <p class="dream-lead">
-                Twelve surreal, story-driven chambers built from the <strong>Top 10 free aptitude tests</strong>
-                (O*NET, Big Five, VIA, CareerExplorer, HIGH5, MAPP, Truity, 16Personalities, 123test &amp; CareerFitter),
-                with zero corporate quizzes, zero &ldquo;right&rdquo; answers, and 30 ordered archetypes waiting at the Mirror.
+                Twelve connected, dreamlike chambers built from the <strong>Top 10 free aptitude tests</strong>
+                (O*NET, Big Five, VIA, CareerExplorer, HIGH5, MAPP, Truity, 16Personalities, 123test &amp; CareerFitter).
+                Every choice shapes how you step into the next room, with zero &ldquo;right&rdquo; answers and 30 ordered archetypes waiting at the Mirror.
             </p>
 
             <div class="version-picker" role="group" aria-label="Choose Mind Game version">
                 <button type="button" class="version-card v-immersive" data-start-mode="immersive">
                     <span class="version-tag">Version 1 &bull; Pure Experience</span>
                     <h2>Enter the Mind Game</h2>
-                    <p>Full-screen dreamlike journey with no spoilers. Drift through all ${totalChambers} chambers uninterrupted until the Mirror at the End of the World reveals your full profile.</p>
+                    <p>Full-screen dreamlike journey with no spoilers. Drift through all ${totalChambers} connected chambers until the Mirror at the End of the World reveals your full profile.</p>
                     <span class="version-cta">Begin Immersive Run &rarr;</span>
                 </button>
 
@@ -63,9 +63,12 @@ export function renderIntro(root, { totalChambers }) {
     `;
 }
 
-export function renderChamber(root, { chamber, index, total, options, selectedOptionId, showWeights, awaitingAdvance, mode }) {
+export function renderChamber(root, { chamber, index, total, options, selectedOptionId, showWeights, awaitingAdvance, mode, transitionBridge }) {
     const pct = Math.round((index / total) * 100);
     const svg = MOTIF_SVGS[chamber.motif] || MOTIF_SVGS.threshold;
+    const bridgeHtml = transitionBridge
+        ? `<p class="chamber-transition">${escapeHtml(transitionBridge)}</p>`
+        : '';
 
     root.innerHTML = `
         <article class="dream-stage chamber-stage" style="--chamber-accent: ${chamber.accent}">
@@ -86,6 +89,7 @@ export function renderChamber(root, { chamber, index, total, options, selectedOp
                 </div>
             </div>
 
+            ${bridgeHtml}
             <p class="chamber-narrative">${escapeHtml(chamber.narrative)}</p>
 
             <div class="choices-grid" role="group" aria-label="Choose your response">

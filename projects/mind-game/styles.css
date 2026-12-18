@@ -1486,3 +1486,32 @@ body.embed-mode .mind-notes-wrap {
     font-size: 0.72rem;
     color: var(--chamber-accent);
 }
+
+/* ==========================================================================
+   LIVING NARRATIVE TRANSITION BRIDGE (Tailored to Your Previous Choice)
+   ========================================================================== */
+.chamber-transition {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.15rem;
+    line-height: 1.58;
+    color: #e9d5ff;
+    background: linear-gradient(90deg, rgba(240, 171, 252, 0.12), rgba(103, 232, 249, 0.04));
+    border-left: 3px solid var(--chamber-accent);
+    border-radius: 0 12px 12px 0;
+    padding: 0.78rem 1.05rem;
+    margin-bottom: 1.15rem;
+    max-width: 66ch;
+    animation: bridgeFadeIn 0.5s ease;
+}
+
+@keyframes bridgeFadeIn {
+    from { opacity: 0; transform: translateX(-6px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chamber-transition {
+        animation: none;
+    }
+}

@@ -41,6 +41,14 @@ function getShuffledOptions(chamber) {
     return state.shuffledMap[chamber.id];
 }
 
+function getTransitionBridgeForIndex(chamberIndex) {
+    if (chamberIndex <= 0) return '';
+    const prevChamber = CHAMBERS[chamberIndex - 1];
+    if (!prevChamber) return '';
+    const prevChoice = state.choices.find((c) => c.chamberId === prevChamber.id);
+    return prevChoice?.option?.nextBridge || '';
+}
+
 function updateBackdropPalette() {
     if (state.stage === 'playing') {
         const ch = CHAMBERS[state.chamberIndex];
@@ -78,6 +86,7 @@ function render() {
     } else if (state.stage === 'playing') {
         const chamber = CHAMBERS[state.chamberIndex];
         const existing = state.choices.find((c) => c.chamberId === chamber.id);
+        const transitionBridge = getTransitionBridgeForIndex(state.chamberIndex);
         renderChamber(dom.mainRoot, {
             chamber,
             index: state.chamberIndex,
@@ -86,7 +95,8 @@ function render() {
             selectedOptionId: existing?.option?.id || null,
             showWeights: state.showWeights && state.mode === 'observer',
             awaitingAdvance: state.awaitingAdvance,
-            mode: state.mode
+            mode: state.mode,
+            transitionBridge
         });
     } else if (state.stage === 'results') {
         renderMirrorResults(dom.mainRoot, {

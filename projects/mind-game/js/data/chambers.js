@@ -5,27 +5,31 @@ export const CHAMBERS = [
         title: 'The Mousehole & The Threshold',
         realm: 'The Outer Corridor',
         motif: 'threshold',
-        palette: ['#130b2e', '#1f1547', '#0f304d'],
+        palette: ['#130b2e', '#241352', '#122b4d'],
         accent: '#67e8f9',
         narrative:
-            'A low archway opens at the edge of a quiet stone hall. No sign explains what waits on the other side, only a cool draft and a scatter of half-erased chalk marks left by travelers who turned back. Before you duck inside, what do you actually do?',
+            'A low, open stone archway curves into the wall at the end of a quiet corridor. No sign explains what lies beyond—only a cool draft pulling inward. Along the stone beside the opening, earlier travelers have scratched a jumble of arrows and symbols in white chalk, half of them smudged out, and someone left a stub of chalk resting on a ledge. Before you move past the arch, what do you actually do?',
         options: [
             {
                 id: 'th-a',
-                label: 'Crouch down and read the chalk marks first to figure out what made the earlier travelers stop.',
+                label: 'Crouch beside the wall and study the smudged chalk marks first to figure out what made earlier travelers hesitate.',
                 weights: { strategy: 3, architecture: 2, horizon: 1 },
+                nextBridge:
+                    'After a minute of tracing the overlapping chalk arrows, one sketch clicks into focus: a towering figure seated right past the bend. Tucking that quiet warning away, you duck under the low stone arch and follow the draft into a vaulted hall.',
                 observer: {
                     headline: 'Quiet Detective Before Moving',
                     meaning:
-                        'You look for clues before stepping into the dark. Instead of dismissing old warnings, you treat other people’s false starts as free intelligence.',
-                    tradeoff: 'Sometimes the real clues only appear once you cross the doorway, so watch out for waiting too long on the outside.',
+                        'You look for clues before stepping into the dark. Instead of brushing off old warnings, you treat other people’s false starts as free intelligence.',
+                    tradeoff: 'Sometimes the real clues only appear once you cross the doorway, so watch out for lingering too long on the outside.',
                     frameworks: ['O*NET: Investigative', '123test: Pattern Reading', 'Big Five: Intellect']
                 }
             },
             {
                 id: 'th-b',
-                label: 'Duck straight through. You only really understand a strange room once you are standing inside it.',
+                label: 'Duck straight under the arch. You only really understand a strange place once you are standing inside it.',
                 weights: { horizon: 3, drive: 2, creation: 1 },
+                nextBridge:
+                    'You duck straight under the low stone arch without looking back, letting the cool draft pull you through a winding tunnel until it opens into a vaulted hall.',
                 observer: {
                     headline: 'First-Step Explorer',
                     meaning:
@@ -36,8 +40,10 @@ export const CHAMBERS = [
             },
             {
                 id: 'th-c',
-                label: 'Leave a fresh chalk mark of your own by the arch so whoever walks past next has a clear sign.',
+                label: 'Pick up the chalk stub from the ledge and draw a clear mark of your own beside the arch so whoever walks past next has a clean sign.',
                 weights: { stewardship: 3, creation: 2, architecture: 1 },
+                nextBridge:
+                    'You set the chalk stub back on the ledge, glance once at the fresh arrow you left for the next traveler, and duck under the stone arch into a winding passage that opens into a vaulted hall.',
                 observer: {
                     headline: 'Thoughtful Trail-Maker',
                     meaning:
@@ -48,13 +54,15 @@ export const CHAMBERS = [
             },
             {
                 id: 'th-d',
-                label: 'Press a hand against the frame and check the latch so you know how the door opens back out.',
+                label: 'Test the curved stonework and check the footing just inside the arch so you know the passage is solid and the way back stays clear.',
                 weights: { architecture: 3, drive: 1, strategy: 2 },
+                nextBridge:
+                    'Satisfied that the carved arch is solid and your retreat stays unobstructed, you duck beneath the stone curve and follow the cool draft into a vaulted hall.',
                 observer: {
                     headline: 'Grounded Builder',
                     meaning:
-                        'You are totally willing to walk into unfamiliar places, as long as you understand how the room is put together and where the exits sit.',
-                    tradeoff: 'Checking every hinge keeps you safe, though once in a while a great leap asks you to step before every detail is certain.',
+                        'You are totally willing to walk into unfamiliar places, as long as you understand how the passage is built and where the exits sit.',
+                    tradeoff: 'Checking every stone keeps you safe, though once in a while a great leap asks you to step before every detail is certain.',
                     frameworks: ['Truity: Practical Planner', 'CareerFitter: Grounded Pace', 'Big Five: Deliberation']
                 }
             }
@@ -66,39 +74,45 @@ export const CHAMBERS = [
         title: "The Giant's Drink",
         realm: 'The Impossible Table',
         motif: 'goblets',
-        palette: ['#1b0b2e', '#3a1347', '#1a2749'],
+        palette: ['#1b0b2e', '#3a134d', '#1c244f'],
         accent: '#f0abfc',
         narrative:
-            'A towering Giant sets two mismatched goblets on a slab of dark stone. "One takes you to Fairyland," he grins. "One turns you to ash. Pick, or go back the way you came." Something in the corners of his smile tells you both cups are poisoned. What is your honest gut move?',
+            'In the center of the hall, a towering Giant rests two mismatched goblets on a slab of dark stone. "One takes you to Fairyland," he grins. "One turns you to ash. Pick, or walk back down the tunnel." Something in the way he smiles makes you wonder whether the game itself is rigged, or if he is only trying to make you doubt yourself. What is your honest gut move?',
         options: [
             {
                 id: 'gd-a',
                 label: 'Ignore both cups, look past his elbow, and hunt for a loose stone or hidden passage behind the table.',
                 weights: { strategy: 3, horizon: 3, drive: 1 },
+                nextBridge:
+                    'Sure enough, a narrow seam in the masonry sits unguarded behind his chair. You slip past while he chuckles over his own cups and push through an ivy-draped archway into open twilight air.',
                 observer: {
                     headline: 'Refuses Rigged Choices',
                     meaning:
-                        'When someone hands you two bad options, you refuse to accept the trap. You instinctively step outside the rules and inspect the room itself.',
-                    tradeoff: 'People who love strict rules can misunderstand your side-door thinking until you show them why the original game was rigged.',
+                        'When someone hands you a suspicious binary, you refuse to accept the container. You instinctively step outside the rules and inspect the room itself.',
+                    tradeoff: 'People who love strict rules can misunderstand your side-door thinking until you show them why the original game felt off.',
                     frameworks: ['123test: Lateral Reasoning', 'MAPP: Problem-Solving Instinct', 'Big Five: Divergent Thinking']
                 }
             },
             {
                 id: 'gd-b',
-                label: 'Pull up a stool and ask why he is stuck guarding this table at all. Keep him talking until he slips.',
+                label: 'Pull up a stool and ask why he is stuck guarding this table at all. Keep him talking until you see what he actually wants.',
                 weights: { stewardship: 3, strategy: 2, creation: 1 },
+                nextBridge:
+                    'Ten minutes later, the Giant is still rambling about how nobody ever asks how he ended up at that table. Grinning for real now, he leans back and waves you past his elbow toward an ivy-draped archway.',
                 observer: {
                     headline: 'Reads the Person Behind the Gate',
                     meaning:
-                        'You assume every stubborn barrier has a story or motive underneath it. Curiosity and calm conversation are your favorite keys.',
+                        'You assume every stubborn barrier has a human story or motive underneath it. Curiosity and calm conversation are your favorite keys.',
                     tradeoff: 'A few rigged traps do not soften with conversation, so knowing when to walk around matters too.',
                     frameworks: ['16Personalities: Perceptive Listener', 'VIA: Social Intelligence', 'HIGH5: Empathizer']
                 }
             },
             {
                 id: 'gd-c',
-                label: 'Sweep both cups off the stone and offer him a brand-new riddle on your own terms.',
+                label: 'Push both cups aside and offer him a brand-new riddle on your own terms.',
                 weights: { drive: 3, horizon: 2, creation: 1 },
+                nextBridge:
+                    'Startled to meet a traveler who refuses to play by his script, the Giant lets out a booming laugh, calls your wager fair, and swings open an ivy-draped archway behind him.',
                 observer: {
                     headline: 'Bold Rule-Breaker',
                     meaning:
@@ -109,12 +123,14 @@ export const CHAMBERS = [
             },
             {
                 id: 'gd-d',
-                label: 'Step back into the shadows and watch another traveler take a turn first to see how the trick works.',
+                label: 'Hang back in the shadows and watch another traveler take a turn first to see how the table actually behaves.',
                 weights: { architecture: 3, strategy: 2, stewardship: 1 },
+                nextBridge:
+                    'Watching the next traveler step up reveals a subtle tilt in the stone slab—and an unlatched side passage behind the Giant’s knee. Waiting for the table to reset, you slip quietly out through an ivy-draped archway.',
                 observer: {
                     headline: 'Patient Systems Watcher',
                     meaning:
-                        'You treat illusions like mechanics. Watching one full cycle tells you more than guessing in the dark ever could.',
+                        'You treat mystery like mechanics. Watching one full cycle tells you more than guessing in the dark ever could.',
                     tradeoff: 'Waiting to gather clean proof is smart, though sometimes a bolder traveler grabs the opening while you are still measuring.',
                     frameworks: ['O*NET: Investigative', 'Big Five: Cautiousness', 'Truity: Analytical Observer']
                 }
@@ -127,15 +143,17 @@ export const CHAMBERS = [
         title: 'The Clearing Beyond the Giant',
         realm: 'Unmapped Fairyland',
         motif: 'horizon',
-        palette: ['#0a2335', '#153a54', '#1d1d4f'],
+        palette: ['#131138', '#221b54', '#133752'],
         accent: '#6ee7b7',
         narrative:
-            'Past the stone table lies a wide valley glowing under violet twilight. Four landmarks shimmer in the distance, none of them marked on any map. Which one genuinely pulls your eyes first?',
+            'Ahead stretches an impossibly wide valley glowing under violet twilight. Four landmarks shimmer in the distance, none of them marked on any map. Which one genuinely pulls your eyes first?',
         options: [
             {
                 id: 'fl-a',
                 label: 'A glass observatory on the highest ridge where you can see how every river, bridge, and road connects.',
                 weights: { strategy: 3, architecture: 2, horizon: 1 },
+                nextBridge:
+                    'You follow a slate trail climbing toward the glass observatory—until the hillside drops suddenly into a misty canyon spanned by a swaying rope bridge.',
                 observer: {
                     headline: 'Drawn to the Whole Map',
                     meaning:
@@ -148,6 +166,8 @@ export const CHAMBERS = [
                 id: 'fl-b',
                 label: 'An open-air lantern theater where travelers are trading songs, sketches, and strange stories.',
                 weights: { creation: 3, stewardship: 2, horizon: 1 },
+                nextBridge:
+                    'Drawn by the warm hum of music, you head toward the lantern theater—only to discover a misty canyon cutting straight across your path, spanned by a swaying rope bridge.',
                 observer: {
                     headline: 'Pulled Toward Craft & Atmosphere',
                     meaning:
@@ -160,6 +180,8 @@ export const CHAMBERS = [
                 id: 'fl-c',
                 label: 'A busy wooden harbor where half-rigged ships sit waiting for someone to rally the crews and set sail.',
                 weights: { drive: 3, architecture: 2, stewardship: 1 },
+                nextBridge:
+                    'You set off briskly toward the masts of the harbor—until the lane narrows at the edge of a misty canyon, where the only way across is a swaying rope bridge.',
                 observer: {
                     headline: 'Gets Things Moving',
                     meaning:
@@ -172,6 +194,8 @@ export const CHAMBERS = [
                 id: 'fl-d',
                 label: 'A narrow deer path winding straight off the edge of the valley into misty, unnamed hills.',
                 weights: { horizon: 3, creation: 2, strategy: 1 },
+                nextBridge:
+                    'You follow the narrow deer path toward the unnamed hills until the ferns part suddenly at the rim of a misty canyon, crossed by a single swaying rope bridge.',
                 observer: {
                     headline: 'Chases the Unmapped Edge',
                     meaning:
@@ -188,51 +212,59 @@ export const CHAMBERS = [
         title: 'The Bridge of Two Voices',
         realm: 'The Rift Crossing',
         motif: 'bridge',
-        palette: ['#0f2830', '#183e4a', '#2b1c47'],
+        palette: ['#18123a', '#242954', '#143c4a'],
         accent: '#6ee7b7',
         narrative:
-            'Halfway across a swaying rope bridge over a misty canyon, two travelers are stuck arguing. One swears moving fast will keep the ropes steady; the other swears slow steps are the only way to keep the planks from snapping. Nobody is budging, and the wind is picking up. What naturally comes out of you?',
+            'Halfway across the swaying rope bridge, two travelers are stuck arguing. One wants to hurry across before the wind picks up; the other wants to inch along slowly so the ropes stay steady. Neither is budging, and nobody can get past. What feels like your honest first instinct?',
         options: [
             {
                 id: 'gb-a',
-                label: 'Say back what each person is actually afraid of in plain words until their shoulders drop and they can hear each other.',
+                label: 'Ask each of them what they are actually seeing—maybe one hears a storm coming and the other spotted a frayed rope—so they stop talking past each other.',
                 weights: { stewardship: 3, creation: 1, strategy: 2 },
+                nextBridge:
+                    'Once they actually hear each other out, the tension breaks—one really did spot dark clouds and the other saw a loose plank near the rail. Working together, all three of you cross safely and follow a terraced path toward the hum of turning brass wheels.',
                 observer: {
                     headline: 'Calms the Storm in the Room',
                     meaning:
-                        'You hear the honest worry hiding underneath loud arguments. Once people feel understood instead of brushed off, you unlock movement nobody else could force.',
+                        'You hear the real worry hiding underneath loud disagreement. Once people feel understood instead of brushed off, you unlock movement nobody else could force.',
                     tradeoff: 'Soaking up other people’s stress takes real energy, so remember not to carry everyone’s tension home with you.',
                     frameworks: ['VIA: Perspective & Fairness', '16Personalities: Mediator Instinct', 'Big Five: High Agreeableness']
                 }
             },
             {
                 id: 'gb-b',
-                label: 'Tap the next plank with your boot, count a steady beat out loud, and test two steps together to prove what holds.',
+                label: 'Suggest testing just the next ten feet together at a medium pace so everyone can feel how the bridge actually handles before arguing about the rest.',
                 weights: { architecture: 3, strategy: 2, drive: 1 },
+                nextBridge:
+                    'Ten calm feet prove the ropes hold far steadier than either feared. With the guesswork out of the way, everyone crosses smoothly and heads down a terraced path echoing with the hum of brass wheels.',
                 observer: {
                     headline: 'Replaces Arguing With a Small Test',
                     meaning:
-                        'Instead of debating theories in midair, you run a tiny, safe experiment that lets real evidence settle the argument.',
-                    tradeoff: 'Sometimes stressed people need thirty seconds to feel heard before they are ready to trust even a great experiment.',
+                        'Instead of debating theories in midair, you propose a tiny, safe experiment that lets real evidence settle the disagreement.',
+                    tradeoff: 'Sometimes nervous people need thirty seconds to feel heard before they are ready to trust even a smart small test.',
                     frameworks: ['Truity: Practical Investigator', '123test: Applied Logic', 'HIGH5: Problem Solver']
                 }
             },
             {
                 id: 'gb-c',
-                label: 'Settle the stalemate: pick the crossing order, take the lead rope yourself, and walk out onto the next plank.',
+                label: 'Offer to go across first yourself and call back from the far bank so they can see the ropes hold instead of standing frozen in the wind.',
                 weights: { drive: 3, horizon: 1, stewardship: 2 },
+                nextBridge:
+                    'Seeing you reach the far bank calmly breaks the stalemate. Both travelers hurry across behind you, and the trail winds down a terraced hillside echoing with the hum of brass wheels.',
                 observer: {
                     headline: 'Steps Forward When Everyone Freezes',
                     meaning:
-                        'When standing still is riskier than moving, you step up and take the first uncertain step so everyone else can follow.',
-                    tradeoff: 'If you always take the lead rope first, people around you can get used to waiting instead of stepping up themselves.',
+                        'When standing still is riskier than moving, you step up and take the first uncertain move so everyone else can follow.',
+                    tradeoff: 'If you always volunteer to go first, people around you can get used to waiting instead of building their own nerve.',
                     frameworks: ['MAPP: Decisive Drive', 'HIGH5: Commander', 'Big Five: Assertiveness']
                 }
             },
             {
                 id: 'gb-d',
-                label: 'Point out that both rails carry weight separately and show them how to stagger footsteps side by side.',
+                label: 'Suggest stopping the clump altogether: go one at a time at whatever pace each person wants, leaving a gap so nobody shakes the ropes for the next person.',
                 weights: { creation: 3, strategy: 2, architecture: 1 },
+                nextBridge:
+                    'Both travelers blink at how simple that is. One crosses briskly, the next takes their time, and you follow last—stepping off the far bank onto a terraced path humming with turning brass wheels.',
                 observer: {
                     headline: 'Invents the Third Way',
                     meaning:
@@ -249,15 +281,17 @@ export const CHAMBERS = [
         title: 'The Clockwork Orchard',
         realm: 'The Living Engine',
         motif: 'orchard',
-        palette: ['#10262b', '#1c3b36', '#281d45'],
+        palette: ['#181236', '#1e2c45', '#1b3a3a'],
         accent: '#93c5fd',
         narrative:
-            'You step into a glowing terraced orchard watered by old brass wheels. Half the wheels are tangled in thick vines, yet the overgrown branches are heavy with the brightest fruit in the valley. You have one hour of twilight left here. Where do your hands go?',
+            'You step into a glowing terraced orchard fed by a narrow hillside stream that flows through stone water channels to turn a row of old brass wheels. Half the brass wheels are jammed with tangled vines, yet the wild overgrown branches are heavy with the brightest fruit in the valley. You have one hour of twilight left here. Where do your hands go?',
         options: [
             {
                 id: 'co-a',
-                label: 'Untangle the main waterwheel and wedge a wooden guard beside it so the whole hillside flows cleanly on its own.',
+                label: 'Untangle the main brass wheel and wedge a flat stone guard beside it so the stream turns the whole hillside cleanly on its own.',
                 weights: { architecture: 3, strategy: 2, drive: 1 },
+                nextBridge:
+                    'With a satisfying metallic clank, the main brass wheel catches the stream and the whole orchard hums back to life. Wiping your hands, you follow the warm lantern glow out the orchard gate into a quiet midnight plaza.',
                 observer: {
                     headline: 'Fixes the Root Gear Once',
                     meaning:
@@ -268,8 +302,10 @@ export const CHAMBERS = [
             },
             {
                 id: 'co-b',
-                label: 'Taste the fruit on the wild vines and trace their roots to figure out why the untamed rows are beating the neat ones.',
+                label: 'Taste the fruit on the wild vines and trace where their roots reach into the hillside stream to figure out why the untamed rows are beating the neat ones.',
                 weights: { strategy: 3, creation: 2, horizon: 1 },
+                nextBridge:
+                    'Tracing the roots reveals a rich mineral seam hidden beneath the old stone channels—a quiet discovery worth keeping. Pocketing a bright piece of fruit, you stroll out the orchard gate into a quiet midnight plaza.',
                 observer: {
                     headline: 'Curiosity Over Old Assumptions',
                     meaning:
@@ -280,8 +316,10 @@ export const CHAMBERS = [
             },
             {
                 id: 'co-c',
-                label: 'Fill two baskets with the ripest fruit right now and set them by the gate so tired travelers actually taste it tonight.',
+                label: 'Fill two baskets with the ripest fruit right now and set them by the orchard gate so tired travelers passing through actually taste it tonight.',
                 weights: { creation: 2, stewardship: 3, drive: 1 },
+                nextBridge:
+                    'By the time you step through the orchard gate yourself, two passing travelers are already grinning over the baskets you left. Still smiling, you follow the lantern-lit lane into a quiet midnight plaza.',
                 observer: {
                     headline: 'Brings the Work to Real People',
                     meaning:
@@ -292,8 +330,10 @@ export const CHAMBERS = [
             },
             {
                 id: 'co-d',
-                label: 'Follow the main creek and open the wooden gates toward the healthiest terraces so none of the precious water goes to dry dirt.',
+                label: 'Adjust the wooden gates along the stone water channels so the strongest stream current goes straight to the terraces bearing the heaviest fruit instead of dry dirt.',
                 weights: { drive: 3, strategy: 2, architecture: 1 },
+                nextBridge:
+                    'The redirected stream surges down the best terraces, turning a trickle into a real harvest. Stepping out past the orchard gate, you follow the lantern-lit lane into a quiet midnight plaza.',
                 observer: {
                     headline: 'Focuses Energy Where It Counts',
                     meaning:
@@ -313,12 +353,14 @@ export const CHAMBERS = [
         palette: ['#221138', '#3e1a4a', '#4a2439'],
         accent: '#fcd34d',
         narrative:
-            'In a quiet midnight square, a lantern-maker sets four glowing glass lamps on a velvet cloth. Each one lights a real road ahead, and each one is too heavy to carry alongside the others. If you can only lift one for the next stretch of your life, which wins?',
+            'In the midnight plaza, a quiet lantern-maker sets four glowing glass lamps on a violet velvet cloth. Each one lights a real road ahead, and each one is too heavy to carry alongside the others. If you can only lift one for the next stretch of your life, which wins?',
         options: [
             {
                 id: 'lm-a',
                 label: 'The Wind Lantern. Total freedom to choose your own roads, hours, and direction, even when the trail is steep.',
                 weights: { horizon: 3, drive: 2, creation: 1 },
+                nextBridge:
+                    'Lifting the Wind Lantern, you feel the lane open wide ahead of you. Half a mile up the ridge, its pale blue beam catches a circle of travelers huddled around dying embers.',
                 observer: {
                     headline: 'Freedom Comes First',
                     meaning:
@@ -331,6 +373,8 @@ export const CHAMBERS = [
                 id: 'lm-b',
                 label: 'The Prism Lantern. Quiet mastery of a craft so sharp and original that people pause just to take it in.',
                 weights: { creation: 3, architecture: 2, strategy: 1 },
+                nextBridge:
+                    'As you lift the Prism Lantern, soft bands of violet and gold ripple across the cobblestones. Carrying its bright glow up the ridge, you come upon a circle of travelers huddled around dying embers.',
                 observer: {
                     headline: 'Devoted to Real Craft',
                     meaning:
@@ -343,6 +387,8 @@ export const CHAMBERS = [
                 id: 'lm-c',
                 label: 'The Beacon Lantern. A bright light set high enough that one bold turn from you reshapes the whole valley below.',
                 weights: { drive: 3, strategy: 2, stewardship: 1 },
+                nextBridge:
+                    'The Beacon Lantern throws a wide golden beam halfway across the hills. Following its reach up the ridge, you walk up to a circle of travelers huddled around dying embers.',
                 observer: {
                     headline: 'Hungry for Real Reach',
                     meaning:
@@ -355,6 +401,8 @@ export const CHAMBERS = [
                 id: 'lm-d',
                 label: 'The Hearth Lantern. Deep trust, loyal companions, and a life that stays warm and full long after the work is put away.',
                 weights: { stewardship: 3, architecture: 1, horizon: 2 },
+                nextBridge:
+                    'The Hearth Lantern warms your palms like a cup of tea on a cold night. Carrying its steady amber glow up the ridge, you arrive at a circle of travelers huddled around dying embers.',
                 observer: {
                     headline: 'Protects a Whole, Rich Life',
                     meaning:
@@ -374,12 +422,14 @@ export const CHAMBERS = [
         palette: ['#1a1130', '#311a42', '#3d2536'],
         accent: '#fda4af',
         narrative:
-            'Seven tired travelers sit around dying embers arguing over three different routes for tomorrow’s hike. Everyone has a fair point, midnight is closing in, and the mood around the fire is sinking fast. Without even trying, what part do you slip into?',
+            'Seven tired travelers sit around the fading fire arguing over three different trails for tomorrow’s climb. Everyone has a fair point, midnight is closing in, and the mood in the circle is sinking fast. Without even trying, what part do you slip into?',
         options: [
             {
                 id: 'cc-a',
                 label: 'Listen quietly while the noise swirls, then drop one simple observation that suddenly makes two stubborn camps nod.',
                 weights: { strategy: 3, stewardship: 2, creation: 1 },
+                nextBridge:
+                    'The circle goes quiet for a beat, then two travelers laugh and agree on a shared trail. As camp settles down, one of them points you toward a round stone tower nearby—the old Library of Maps, left unlocked for anyone still wide awake.',
                 observer: {
                     headline: 'Speaks Rarely, Lands Hard',
                     meaning:
@@ -392,6 +442,8 @@ export const CHAMBERS = [
                 id: 'cc-b',
                 label: 'Pick up a dry twig and sketch the three trails, water stops, and steep climbs in the dirt so everyone can actually see them.',
                 weights: { architecture: 3, strategy: 2, drive: 1 },
+                nextBridge:
+                    'Seeing the three routes scratched side by side in the dirt settles the debate in five minutes. Impressed by your sketch, a traveler gestures up the hill to a round stone tower—the old Library of Maps, open to anyone still awake.',
                 observer: {
                     headline: 'Turns Fog Into a Clear Picture',
                     meaning:
@@ -404,6 +456,8 @@ export const CHAMBERS = [
                 id: 'cc-c',
                 label: 'Look over at the two quiet travelers who stopped talking an hour ago, ask what they noticed, and warm the circle back up.',
                 weights: { stewardship: 3, horizon: 1, drive: 2 },
+                nextBridge:
+                    'Once the two quiet travelers speak up, they point out a sheltered pass nobody else remembered. Grateful for the warmth you brought back to the fire, one of them hands you a brass key to a round stone tower nearby—the old Library of Maps.',
                 observer: {
                     headline: 'Brings Out the Quiet Voices',
                     meaning:
@@ -416,6 +470,8 @@ export const CHAMBERS = [
                 id: 'cc-d',
                 label: 'Stand up, name the biggest storm risk waiting at dawn, point to the ridge that beats it, and ask who is walking with you.',
                 weights: { drive: 3, horizon: 2, strategy: 1 },
+                nextBridge:
+                    'Your clear call snaps the circle out of its loop, and everyone packs their gear with fresh energy. Before turning in, a guide points up the hill to a round stone tower—the old Library of Maps, stocked with charts for tomorrow’s climb.',
                 observer: {
                     headline: 'Breaks the Deadlock',
                     meaning:
@@ -432,39 +488,45 @@ export const CHAMBERS = [
         title: 'The Library of Half-Finished Maps',
         realm: 'The Archive Spire',
         motif: 'library',
-        palette: ['#131135', '#211c52', '#173452'],
+        palette: ['#171038', '#291c5c', '#183254'],
         accent: '#f0abfc',
         narrative:
-            'You unlock a round tower room packed with half-built brass contraptions, unfinished atlases, and ink-stained journals left behind by past wanderers. You have a whole rainy weekend inside with zero interruptions. Which table pulls you in?',
+            'Inside the round stone tower, tall shelves overflow with half-drawn atlases, torn coastline charts, faded city maps, and jars of ink left behind by past wanderers. You have a whole quiet night inside with zero interruptions. Which map table pulls you in?',
         options: [
             {
                 id: 'hf-a',
-                label: 'The blank oak table by the window. Pull three weird scraps from different shelves and invent something totally new.',
+                label: 'Unroll a blank sheet of vellum, borrow rivers, harbors, and mountain passes from three half-drawn maps, and start charting a brand-new island nobody has imagined yet.',
                 weights: { creation: 3, horizon: 2, strategy: 1 },
+                nextBridge:
+                    'Hours slip by in a happy blur as fresh ink dries across your brand-new coastline. Rolling your map up as dawn turns the skylight violet, you push open the tall glass doors leading into the tower’s upper conservatory.',
                 observer: {
                     headline: 'Original Mash-Up Maker',
                     meaning:
-                        'Your mind sparks when combining ideas from totally separate worlds into something nobody else thought to stitch together.',
+                        'Your mind sparks when combining pieces from totally separate worlds into something nobody else thought to stitch together.',
                     tradeoff: 'Starting fresh creations is thrilling; light finishing habits help your favorite sparks cross the finish line.',
                     frameworks: ['O*NET: Artistic', 'VIA: Creativity', 'HIGH5: Chameleon']
                 }
             },
             {
                 id: 'hf-b',
-                label: 'The workbench with the almost-working brass compass. Hunt down the last jammed spring and finally make it spin.',
+                label: 'Grab the nearly finished city map whose last neighborhood was left smudged and misaligned, pull out a brass ruler, and carefully true up the streets so the map actually works.',
                 weights: { architecture: 3, drive: 2, strategy: 1 },
+                nextBridge:
+                    'With the final district squared and inked cleanly, the once-broken city map finally works from edge to edge. Stretching your shoulders as dawn turns the skylight violet, you push open the glass doors into the tower’s upper conservatory.',
                 observer: {
                     headline: 'Satisfied Finisher',
                     meaning:
-                        'The world is full of abandoned dreams. You get genuine satisfaction from solving the stubborn final knot and making something real actually work.',
+                        'The world is full of abandoned drafts. You get genuine satisfaction from fixing the stubborn final knot and making a real tool actually work.',
                     tradeoff: 'Be careful not to spend all your time fixing other people’s half-baked projects instead of building your own.',
                     frameworks: ['HIGH5: Deliverer', 'Big Five: Self-Discipline', 'Truity: Finisher']
                 }
             },
             {
                 id: 'hf-c',
-                label: 'The wall of loose star charts. Piece together how six scattered scraps actually trace one hidden coastline.',
+                label: 'Pin six torn regional maps onto the cork wall and slide their edges together until you uncover how they all fit into one hidden continent.',
                 weights: { strategy: 3, architecture: 2, creation: 1 },
+                nextBridge:
+                    'When the sixth torn coastline clicks into place, a whole forgotten continent appears across the cork wall. Stepping back with a quiet grin, you push through the tall glass doors into the tower’s upper conservatory.',
                 observer: {
                     headline: 'Hidden-Pattern Connector',
                     meaning:
@@ -475,8 +537,10 @@ export const CHAMBERS = [
             },
             {
                 id: 'hf-d',
-                label: 'The storyteller’s desk. Turn the densest, dustiest riddle books into vivid plain-spoken tales anyone could fall in love with.',
+                label: 'Take the most intimidating navigator’s map—covered in cryptic compass marks—and redraw it as a clear, welcoming illustrated map any first-time traveler could actually read.',
                 weights: { creation: 3, stewardship: 3 },
+                nextBridge:
+                    'You leave your bright, easy-to-read map drying by the front table where the next tired traveler cannot miss it. Smiling to yourself, you push through the tall glass doors into the tower’s upper conservatory.',
                 observer: {
                     headline: 'Plain-Spoken Translator',
                     meaning:
@@ -490,54 +554,62 @@ export const CHAMBERS = [
     {
         id: 'shifting-gravity',
         number: 9,
-        title: 'The Shifting Gravity Room',
-        realm: 'The Weightless Hall',
+        title: 'The Upside-Down Conservatory',
+        realm: 'The Weightless Garden',
         motif: 'gravity',
-        palette: ['#09172e', '#102a4c', '#291547'],
+        palette: ['#180c36', '#2e1659', '#162c52'],
         accent: '#67e8f9',
         narrative:
-            'Mid-stride, the floor tilts ninety degrees and gravity lets go. What used to be the wall is now the path forward, and your neatly packed satchel floats open in midair. What is your honest gut reaction in the first thirty seconds?',
+            'You step into a luminous violet glass conservatory where orchids bloom from the ceiling and teacups sit on tables bolted sideways to the walls. Mid-step, a silver chime rings and gravity tips ninety degrees, turning the far glass wall into the floor. Velvet cushions, floating oranges, your lantern, and a startled fellow traveler all lift gently into midair around you. What is your honest first reaction?',
         options: [
             {
                 id: 'sg-a',
-                label: 'A sudden calm snap of focus. If down is sideways now, what brand-new doors just came within reach?',
+                label: 'A sudden grin and a snap of focus: if the far wall is the floor now, all those high secret balconies are suddenly right within reach.',
                 weights: { horizon: 3, strategy: 3 },
+                nextBridge:
+                    'Gliding toward what used to be a high balcony, you spot an open spiral staircase tucked behind the floating ferns and climb straight up into the high wind of a glass watchtower.',
                 observer: {
                     headline: 'Sharpens When the Floor Moves',
                     meaning:
-                        'Sudden change wakes up your best thinking instead of scattering it. While others miss the old floor, you are already mapping the new angles.',
+                        'Sudden change wakes up your best thinking instead of scattering it. While others miss the old floor, you are already spotting brand-new doors.',
                     tradeoff: 'Remember that people beside you may still be catching their breath while you are already three moves ahead.',
                     frameworks: ['Big Five: Emotional Stability + Openness', 'CareerFitter: High-Change Resilience', '123test: Spatial Flexibility']
                 }
             },
             {
                 id: 'sg-b',
-                label: 'Catch your three essential tools first and clip them to your belt so nothing vital drifts out of reach.',
+                label: 'Snag your lantern, your rolled-up map, and a cushion out of midair first so nothing important drifts away while the room settles.',
                 weights: { architecture: 3, drive: 2, horizon: 1 },
+                nextBridge:
+                    'With your lantern and map tucked safely under one arm, you touch down cleanly on the new floor and head up a spiral staircase winding into a high glass watchtower.',
                 observer: {
                     headline: 'Steady Under Sudden Chaos',
                     meaning:
                         'When everything flips at once, your calm reflex is protecting what actually matters first instead of chasing floating clutter.',
-                    tradeoff: 'Once the room settles, check whether all three old tools still fit the new rules.',
+                    tradeoff: 'Once the room settles, check whether all the old items you saved still fit the new rules.',
                     frameworks: ['Big Five: Composure & Order', 'HIGH5: Focus', 'CareerFitter: Steady Operator']
                 }
             },
             {
                 id: 'sg-c',
-                label: 'Reach out and steady the nearest floating companion first so nobody drifts into a stone wall alone.',
+                label: 'Reach out and catch the startled traveler drifting past you so nobody tumbles awkwardly into the glass orchids alone.',
                 weights: { stewardship: 3, horizon: 2, drive: 1 },
+                nextBridge:
+                    'You steady your fellow traveler until you both touch down laughing beside a patch of lavender. Spotting a spiral staircase winding upward into the clouds, you climb into a high glass watchtower.',
                 observer: {
                     headline: 'Looks Out for People First',
                     meaning:
                         'Your instinct tracks human beings before objects. When life gets bumpy, people naturally gravitate toward you because they know you have their back.',
-                    tradeoff: 'Remember to clip your own tether too so you do not wear yourself out catching everyone else.',
+                    tradeoff: 'Remember to look out for your own footing too so you do not wear yourself out catching everyone else.',
                     frameworks: ['VIA: Bravery & Kindness', '16Personalities: Protector', 'HIGH5: Empathizer']
                 }
             },
             {
                 id: 'sg-d',
-                label: 'Push lightly off the nearest pillar with a grin just to feel how the air moves before deciding where to aim.',
+                label: 'Kick lightly off a floating bench and try a slow midair somersault just to feel how the room moves before deciding where to land.',
                 weights: { creation: 2, horizon: 3, strategy: 1 },
+                nextBridge:
+                    'Halfway through a slow, weightless spin, you spot a sunlit hatch in the glass roof opening onto a spiral staircase, so you push off a chandelier and glide straight up into a high watchtower.',
                 observer: {
                     headline: 'Playful Experimenter',
                     meaning:
@@ -554,15 +626,17 @@ export const CHAMBERS = [
         title: 'The Silent Signal Tower',
         realm: 'The High Watch',
         motif: 'tower',
-        palette: ['#141036', '#261857', '#0e3752'],
+        palette: ['#161038', '#2a185c', '#103554'],
         accent: '#67e8f9',
         narrative:
-            'From a glass watchtower above the clouds, you spot a massive dark squall rolling toward the valley below. Down in the streets, nobody has noticed the sky changing yet. You have four ways to warn them. Which feels most natural to you?',
+            'From the glass watchtower above the clouds, you spot a massive dark squall rolling toward the valley below. Down in the streets, nobody has noticed the sky changing yet. You have four ways to warn them. Which feels most natural to you?',
         options: [
             {
                 id: 'st-a',
                 label: 'Rig a small spinning wind-vane and drop it straight into the market square so people can see the shifting air with their own eyes.',
                 weights: { creation: 3, architecture: 2, strategy: 2 },
+                nextBridge:
+                    'Watching your spinning wind-vane wake up the square below proves how far one clear demonstration travels. Beside the parapet, a quiet caretaker nods and unlocks an iron gate onto the tower’s highest balcony.',
                 observer: {
                     headline: 'Shows Proof Instead of Arguing',
                     meaning:
@@ -575,6 +649,8 @@ export const CHAMBERS = [
                 id: 'st-b',
                 label: 'Send a single crisp note down the bell-wire naming the exact bridge and river bend the rain will hit first.',
                 weights: { strategy: 3, drive: 2, creation: 1 },
+                nextBridge:
+                    'Down below, lanterns flare along the exact river bend you named as crews hustle to secure the bridge. Beside you, a quiet caretaker nods with respect and unlocks an iron gate onto the tower’s highest balcony.',
                 observer: {
                     headline: 'Cuts Straight to What Matters',
                     meaning:
@@ -587,6 +663,8 @@ export const CHAMBERS = [
                 id: 'st-c',
                 label: 'Hurry down the spiral stairs and knock quietly on the doors of two trusted town elders so they can prepare without causing a stampede.',
                 weights: { stewardship: 3, drive: 2, strategy: 1 },
+                nextBridge:
+                    'Within minutes, calm voices are guiding neighbors indoors with zero panic. Climbing back up the tower steps, you meet a quiet caretaker who unlocks an iron gate onto the highest balcony.',
                 observer: {
                     headline: 'Quiet, Trusted Messenger',
                     meaning:
@@ -597,13 +675,15 @@ export const CHAMBERS = [
             },
             {
                 id: 'st-d',
-                label: 'Strike a match to the great bronze brazier at the top of the tower and call the whole valley toward high ground before dark.',
+                label: 'Pull the tower’s storm bell yourself, hurry down to the square, and start helping neighbors lash down market stalls and haul goods inside before the first drop falls.',
                 weights: { drive: 3, stewardship: 2, architecture: 1 },
+                nextBridge:
+                    'By the time the first fat raindrops hit the cobblestones, every stall is tied down and half the square is grinning at how fast the town pulled together. Back atop the spire, a quiet caretaker unlocks an iron gate onto the highest balcony.',
                 observer: {
-                    headline: 'Rallies the Whole Town',
+                    headline: 'Steps Into the Square & Mobilizes',
                     meaning:
-                        'When a real moment arrives, you do not hesitate. You know how to wake up a sleepy crowd and turn scattered concern into shared action.',
-                    tradeoff: 'Double-check the horizon before lighting the biggest signal fire so people always trust your call.',
+                        'When a real moment arrives, you do not wait around for somebody else to act. You sound the alert and put your own shoulder into rallying everyone around you.',
+                    tradeoff: 'Make sure you pause long enough to check the horizon before ringing the biggest bell so people always trust your call.',
                     frameworks: ['O*NET: Enterprising + Social', 'HIGH5: Catalyst / Commander', 'Big Five: Energy & Agency']
                 }
             }
@@ -615,15 +695,17 @@ export const CHAMBERS = [
         title: 'The High Balcony',
         realm: 'The Upper Terrace',
         motif: 'crown',
-        palette: ['#241136', '#3d194d', '#1c2a54'],
+        palette: ['#241138', '#3d1952', '#1c2a54'],
         accent: '#fcd34d',
         narrative:
-            'A quiet caretaker unlocks an iron gate onto a wide stone balcony two stories above any room you have stood in before. Below stretches a living city of workshops, bridges, and dark forests. "Every higher vantage asks something real of the person standing here," she says. "Which weight are you honestly willing to carry?"',
+            'Out on the wide stone balcony—two stories above any room you have stood in before—stretches a living city of workshops, bridges, and dark forests. "Every higher vantage asks something real of the person standing here," the caretaker says softly. "Which weight are you honestly willing to carry?"',
         options: [
             {
                 id: 'pc-a',
                 label: 'Holding the front lantern when the fog rolls in, knowing there is no map and everyone is watching which step you take next.',
                 weights: { drive: 3, horizon: 2, strategy: 1 },
+                nextBridge:
+                    'The caretaker smiles softly and steps aside. Holding your own lantern steady in the night breeze, you climb the final twelve marble steps to the very peak of the spire.',
                 observer: {
                     headline: 'Ready to Stand at the Front',
                     meaning:
@@ -636,6 +718,8 @@ export const CHAMBERS = [
                 id: 'pc-b',
                 label: 'Setting down your own chisel so ten younger makers in the courtyard have the space, tools, and nerve to build something bigger than you could alone.',
                 weights: { stewardship: 3, architecture: 2, drive: 1 },
+                nextBridge:
+                    'The caretaker nods as if she has waited a long time to hear that answer, and points you up the final twelve marble steps to the very peak of the spire.',
                 observer: {
                     headline: 'Multiplies Other People’s Gifts',
                     meaning:
@@ -648,6 +732,8 @@ export const CHAMBERS = [
                 id: 'pc-c',
                 label: 'Leaving familiar walls behind to walk into a strange city where nobody knows your name, earning trust from scratch by what you notice and build.',
                 weights: { horizon: 3, strategy: 2, creation: 1 },
+                nextBridge:
+                    'A cool breeze sweeps in from the distant hills as the caretaker steps aside, gesturing up the final twelve marble steps to the very peak of the spire.',
                 observer: {
                     headline: 'Unbound Reinventor',
                     meaning:
@@ -660,6 +746,8 @@ export const CHAMBERS = [
                 id: 'pc-d',
                 label: 'Turning down noisy invitations from the lower square so you can pour real time into one unmistakable body of work that lasts.',
                 weights: { creation: 3, architecture: 2, horizon: 1 },
+                nextBridge:
+                    'The chatter from the lower square fades to a gentle hush as the caretaker opens the way up the final twelve marble steps to the very peak of the spire.',
                 observer: {
                     headline: 'Depth Over Noise',
                     meaning:
@@ -676,10 +764,10 @@ export const CHAMBERS = [
         title: 'The Mirror at the End of the World',
         realm: 'The Tower Glass',
         motif: 'mirror',
-        palette: ['#130b2e', '#261452', '#0d344f'],
+        palette: ['#150b33', '#291559', '#0e3252'],
         accent: '#f0abfc',
         narrative:
-            'At the very top of the spire stands a tall silver mirror framed in starlight. Before the glass clears to show your reflection, it asks one quiet, ordinary question, like an old friend over late-night tea: "A year from tonight, what would make you smile and think, yeah, I really stepped into myself?"',
+            'Standing at the top of the spire is a tall silver mirror framed in starlight. Before the glass clears to show your reflection, it asks one quiet, ordinary question, like an old friend over late-night tea: "A year from tonight, what would make you smile and think, yeah, I really stepped into myself?"',
         options: [
             {
                 id: 'mw-a',
