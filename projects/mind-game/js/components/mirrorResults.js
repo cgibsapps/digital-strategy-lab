@@ -1,8 +1,31 @@
-import { AXES } from '../data/topTenFrameworks.js';
 import { escapeHtml } from '../utils/helpers.js';
+import { drawConstellationRadar } from '../services/radarRenderer.js';
+import { PDF_THEMES } from '../services/pdfExporter.js';
 
-export function renderMirrorResults(root, { profile, choices, mode }) {
+export function renderMirrorResults(root, { profile, choices, mode, pdfTheme = 'twilight' }) {
     const { archetype, inverseArchetype, primaryAxis, secondaryAxis, rankedAxes, topTenCrosswalk, totalArchetypes } = profile;
+
+    const themeCardsHtml = PDF_THEMES.map((t) => {
+        const isActive = t.id === pdfTheme;
+        const swatchesHtml = t.swatches
+            .map((hex) => `<span class="swatch-dot" style="background:${hex}" aria-hidden="true"></span>`)
+            .join('');
+        return `
+            <button
+                type="button"
+                class="pdf-theme-card ${isActive ? 'is-active' : ''}"
+                data-pdf-theme="${t.id}"
+                aria-pressed="${isActive ? 'true' : 'false'}"
+            >
+                <span class="pdf-theme-top">
+                    <span class="pdf-theme-swatches">${swatchesHtml}</span>
+                    <span class="pdf-theme-badge">${escapeHtml(t.badge)}</span>
+                </span>
+                <strong class="pdf-theme-name">${escapeHtml(t.name)}</strong>
+                <span class="pdf-theme-purpose">${escapeHtml(t.purpose)}</span>
+            </button>
+        `;
+    }).join('');
 
     root.innerHTML = `
         <section class="dream-stage results-stage" aria-labelledby="mirrorHeading">
@@ -33,8 +56,35 @@ export function renderMirrorResults(root, { profile, choices, mode }) {
                     </p>
                 </div>
 
+                <!-- Save & Export Studio: 3-Theme PDF Dossier + Shareable PNG Keepsake Card -->
+                <div class="export-studio" aria-labelledby="exportStudioHeading">
+                    <div class="export-studio-head">
+                        <div>
+                            <span class="eyebrow-dream" style="margin-bottom:0.2rem;">Take Your Results With You &bull; 1-Click Local Downloads</span>
+                            <h2 id="exportStudioHeading">Download Your PDF Dossier or Keepsake Card</h2>
+                        </div>
+                        <span class="export-privacy-pill">100% Local &bull; Zero Sign-Up</span>
+                    </div>
+
+                    <div class="pdf-theme-grid" role="group" aria-label="Choose your PDF dossier style">
+                        ${themeCardsHtml}
+                    </div>
+
+                    <div class="export-action-row">
+                        <button type="button" class="primary-dream-btn" id="downloadPdfBtn">
+                            Download 3&ndash;4 Page PDF Dossier
+                        </button>
+                        <button type="button" class="keepsake-png-btn" id="downloadPngCardBtn">
+                            Save Shareable Summary Card (PNG)
+                        </button>
+                        <button type="button" class="ghost-dream-btn" id="copyMirrorBtn">
+                            Copy Plain-Text Dossier
+                        </button>
+                    </div>
+                    <p id="exportStatusNote" class="export-status-note" aria-live="polite"></p>
+                </div>
+
                 <div class="results-actions">
-                    <button type="button" class="primary-dream-btn" id="copyMirrorBtn">Copy Full Mirror Dossier</button>
                     <button type="button" class="ghost-dream-btn" data-action="toggle-mode">
                         ${mode === 'observer' ? 'Switch to Clean Full-Width View' : 'Open Observer Decoder Sidebar'}
                     </button>
@@ -149,7 +199,7 @@ export function renderMirrorResults(root, { profile, choices, mode }) {
         </section>
     `;
 
-    drawConstellationRadar(document.getElementById('mindRadarCanvas'), profile.scores);
+    drawConstellationRadar(document.getElementById('mindRadarCanvas'), profile.scores, { theme: 'dark' });
 
     const toggleBtn = document.getElementById('toggleWcagTableBtn');
     const tableWrap = document.getElementById('wcagRadarTableWrap');
@@ -167,91 +217,4 @@ export function renderMirrorResults(root, { profile, choices, mode }) {
             }
         });
     }
-}
-
-function drawConstellationRadar(canvas, scores) {
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = 380;
-    const h = 340;
-    canvas.width = w * dpr;
-    canvas.height = h * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    const cx = w / 2;
-    const cy = h / 2 + 4;
-    const maxR = 112;
-    const count = AXES.length;
-
-    ctx.clearRect(0, 0, w, h);
-
-    [0.25, 0.5, 0.75, 1].forEach((level) => {
-        ctx.beginPath();
-        for (let i = 0; i < count; i++) {
-            const angle = -Math.PI / 2 + (i * 2 * Math.PI) / count;
-            const r = maxR * level;
-            const x = cx + Math.cos(angle) * r;
-            const y = cy + Math.sin(angle) * r;
-            if (i === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-        }
-        ctx.closePath();
-        ctx.strokeStyle = 'rgba(226, 232, 240, 0.14)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-    });
-
-    ctx.font = '600 11px "Plus Jakarta Sans", system-ui, sans-serif';
-    AXES.forEach((ax, i) => {
-        const angle = -Math.PI / 2 + (i * 2 * Math.PI) / count;
-        const xEnd = cx + Math.cos(angle) * maxR;
-        const yEnd = cy + Math.sin(angle) * maxR;
-
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.lineTo(xEnd, yEnd);
-        ctx.strokeStyle = 'rgba(226, 232, 240, 0.16)';
-        ctx.stroke();
-
-        const lx = cx + Math.cos(angle) * (maxR + 24);
-        const ly = cy + Math.sin(angle) * (maxR + 20);
-        ctx.fillStyle = ax.color;
-        ctx.textAlign = Math.abs(Math.cos(angle)) < 0.2 ? 'center' : Math.cos(angle) > 0 ? 'left' : 'right';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(`${ax.shortLabel} (${scores[ax.id]})`, lx, ly);
-    });
-
-    const grad = ctx.createLinearGradient(cx - maxR, cy - maxR, cx + maxR, cy + maxR);
-    grad.addColorStop(0, 'rgba(103, 232, 249, 0.36)');
-    grad.addColorStop(0.5, 'rgba(240, 171, 252, 0.32)');
-    grad.addColorStop(1, 'rgba(252, 211, 77, 0.30)');
-
-    ctx.beginPath();
-    const pts = AXES.map((ax, i) => {
-        const angle = -Math.PI / 2 + (i * 2 * Math.PI) / count;
-        const r = maxR * ((scores[ax.id] || 0) / 100);
-        return { x: cx + Math.cos(angle) * r, y: cy + Math.sin(angle) * r, color: ax.color };
-    });
-
-    pts.forEach((p, i) => {
-        if (i === 0) ctx.moveTo(p.x, p.y);
-        else ctx.lineTo(p.x, p.y);
-    });
-    ctx.closePath();
-    ctx.fillStyle = grad;
-    ctx.fill();
-    ctx.strokeStyle = '#e0f2fe';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    pts.forEach((p) => {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.fill();
-        ctx.strokeStyle = '#0f0a24';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-    });
 }

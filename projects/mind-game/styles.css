@@ -1515,3 +1515,174 @@ body.embed-mode .mind-notes-wrap {
         animation: none;
     }
 }
+
+/* ==========================================================================
+   SAVE & EXPORT STUDIO (3-Theme PDF Picker + Shareable PNG Keepsake Card)
+   ========================================================================== */
+.export-studio {
+    max-width: 780px;
+    margin: 0 auto 1.4rem;
+    padding: 1.25rem 1.35rem 1.15rem;
+    border-radius: 18px;
+    background: linear-gradient(155deg, rgba(240, 171, 252, 0.1), rgba(16, 12, 42, 0.72));
+    border: 1px solid rgba(216, 180, 254, 0.34);
+    box-shadow: 0 14px 36px rgba(6, 3, 22, 0.42);
+    text-align: left;
+}
+
+.export-studio-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.95rem;
+}
+
+.export-studio-head h2 {
+    font-family: var(--font-display);
+    font-size: 1.48rem;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.15;
+}
+
+.export-privacy-pill {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--aurora-mint);
+    background: rgba(110, 231, 183, 0.12);
+    border: 1px solid rgba(110, 231, 183, 0.32);
+    border-radius: 999px;
+    padding: 0.24rem 0.65rem;
+}
+
+.pdf-theme-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin-bottom: 1.05rem;
+}
+
+.pdf-theme-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.36rem;
+    padding: 0.82rem 0.88rem;
+    border-radius: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(11, 7, 30, 0.62);
+    color: var(--ink);
+    text-align: left;
+    transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.pdf-theme-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(103, 232, 249, 0.55);
+    background: rgba(20, 13, 50, 0.78);
+}
+
+.pdf-theme-card.is-active {
+    border-color: var(--aurora-pink);
+    background: linear-gradient(155deg, rgba(240, 171, 252, 0.2), rgba(103, 232, 249, 0.12));
+    box-shadow: 0 0 22px rgba(240, 171, 252, 0.24);
+}
+
+.pdf-theme-top {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.pdf-theme-swatches {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.22rem;
+}
+
+.swatch-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.38);
+}
+
+.pdf-theme-badge {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--aurora-gold);
+}
+
+.pdf-theme-name {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.25;
+}
+
+.pdf-theme-purpose {
+    font-size: 0.76rem;
+    color: var(--ink-dim);
+    line-height: 1.4;
+}
+
+.pdf-theme-card.is-active .pdf-theme-purpose {
+    color: var(--ink-soft);
+}
+
+.export-action-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.keepsake-png-btn {
+    background: linear-gradient(135deg, rgba(240, 171, 252, 0.26), rgba(124, 58, 237, 0.44));
+    color: #ffffff;
+    border: 1px solid rgba(240, 171, 252, 0.65);
+    border-radius: 12px;
+    padding: 0.7rem 1.2rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.keepsake-png-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, rgba(240, 171, 252, 0.36), rgba(139, 92, 246, 0.58));
+    box-shadow: 0 10px 26px rgba(240, 171, 252, 0.28);
+}
+
+.keepsake-png-btn:disabled,
+.primary-dream-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.export-status-note {
+    min-height: 1.15rem;
+    margin-top: 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--aurora-mint);
+}
+
+@media (max-width: 760px) {
+    .pdf-theme-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .export-action-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

@@ -1,5 +1,7 @@
 import { CHAMBERS } from './data/chambers.js';
 import { shuffleOptions, computeProfile, buildMirrorExportText } from './services/psychometricEngine.js';
+import { exportMindGamePdf } from './services/pdfExporter.js';
+import { exportShareableSummaryCardPng } from './services/summaryCardExporter.js';
 import { initAmbientCanvas } from './components/ambientCanvas.js';
 import { renderIntro, renderChamber } from './components/chamberView.js';
 import { renderObserverSidebar } from './components/observerSidebar.js';
@@ -21,7 +23,8 @@ const state = {
     choices: [],
     latestChoice: null,
     awaitingAdvance: false,
-    showWeights: false
+    showWeights: false,
+    pdfTheme: 'twilight' // 'twilight' | 'hybrid' | 'light'
 };
 
 const dom = {
@@ -102,7 +105,8 @@ function render() {
         renderMirrorResults(dom.mainRoot, {
             profile,
             choices: state.choices,
-            mode: state.mode
+            mode: state.mode,
+            pdfTheme: state.pdfTheme
         });
     }
 
@@ -218,6 +222,69 @@ document.addEventListener('click', (e) => {
         return;
     }
 
+    const themeBtn = e.target.closest('[data-pdf-theme]');
+    if (themeBtn) {
+        state.pdfTheme = themeBtn.dataset.pdfTheme;
+        // Lightweight pressed-state update without rebuilding the entire results DOM
+        dom.mainRoot.querySelectorAll('[data-pdf-theme]').forEach((btn) => {
+            const active = btn.dataset.pdfTheme === state.pdfTheme;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        return;
+    }
+
+    const pdfBtn = e.target.closest('#downloadPdfBtn');
+    if (pdfBtn) {
+        const statusNote = document.getElementById('exportStatusNote');
+        const origLabel = pdfBtn.textContent;
+        pdfBtn.disabled = true;
+        pdfBtn.textContent = 'Generating PDF Dossier...';
+        try {
+            const profile = computeProfile(state.choices, CHAMBERS);
+            const filename = exportMindGamePdf({
+                profile,
+                choices: state.choices,
+                mode: state.mode,
+                themeId: state.pdfTheme
+            });
+            pdfBtn.textContent = 'Downloaded PDF ✓';
+            if (statusNote) statusNote.textContent = `Saved ${filename} locally.`;
+        } catch (err) {
+            pdfBtn.textContent = 'PDF Unavailable';
+            if (statusNote) statusNote.textContent = err?.message || 'Could not generate PDF right now.';
+        } finally {
+            setTimeout(() => {
+                pdfBtn.disabled = false;
+                pdfBtn.textContent = origLabel;
+            }, 2200);
+        }
+        return;
+    }
+
+    const pngBtn = e.target.closest('#downloadPngCardBtn');
+    if (pngBtn) {
+        const statusNote = document.getElementById('exportStatusNote');
+        const origLabel = pngBtn.textContent;
+        pngBtn.disabled = true;
+        pngBtn.textContent = 'Rendering Keepsake Card...';
+        try {
+            const profile = computeProfile(state.choices, CHAMBERS);
+            const filename = exportShareableSummaryCardPng(profile);
+            pngBtn.textContent = 'Saved PNG Card ✓';
+            if (statusNote) statusNote.textContent = `Saved ${filename} (1200x1500 purple keepsake card).`;
+        } catch (err) {
+            pngBtn.textContent = 'PNG Unavailable';
+            if (statusNote) statusNote.textContent = err?.message || 'Could not render summary card.';
+        } finally {
+            setTimeout(() => {
+                pngBtn.disabled = false;
+                pngBtn.textContent = origLabel;
+            }, 2200);
+        }
+        return;
+    }
+
     const actionEl = e.target.closest('[data-action]');
     if (actionEl) {
         const act = actionEl.dataset.action;
@@ -255,7 +322,7 @@ document.addEventListener('click', (e) => {
     if (copyBtn) {
         const profile = computeProfile(state.choices, CHAMBERS);
         const text = buildMirrorExportText(profile, state.choices, state.mode);
-        copyToClipboard(text, copyBtn, 'Copy Full Mirror Dossier', 'Copied Mirror Dossier ✓');
+        copyToClipboard(text, copyBtn, 'Copy Plain-Text Dossier', 'Copied Plain-Text ✓');
     }
 });
 
