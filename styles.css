@@ -630,6 +630,8 @@ main.container {
 .project-card[data-track="teams-campaigns"]    { --track-accent: #374999; }
 [data-track-key="web-email-checks"],
 .project-card[data-track="web-email-checks"]   { --track-accent: #6d3b7d; }
+[data-track-key="social-connection"],
+.project-card[data-track="social-connection"]  { --track-accent: #d95d39; }
 
 .job-pack-section {
     margin-bottom: 2.5rem;

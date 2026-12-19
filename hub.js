@@ -3,9 +3,9 @@
 
     const FOCUS_CONFIG = {
         all: {
-            label: 'All 70 Tools',
-            order: ['clear-stories', 'money-odds', 'discovery-matchers', 'planners-utilities', 'teams-campaigns', 'web-email-checks'],
-            summary: 'Showing the full archive: all 7 tracks (70 working tools).'
+            label: 'All 73 Tools',
+            order: ['clear-stories', 'money-odds', 'discovery-matchers', 'planners-utilities', 'teams-campaigns', 'web-email-checks', 'social-connection'],
+            summary: 'Showing the full archive: all 7 tracks (73 working tools).'
         },
         stories: {
             label: 'Clear Stories & Explainers',
@@ -38,8 +38,9 @@
             summary: 'Showing Track 06: Building & Checking Better Websites and Emails (12 tools).'
         },
         social: {
-            title: 'Social Connection & Human-Centered Experiments',
-            status: 'Showing Track 07: Social Connection & Human-Centered Experiments (3 live prototypes).'
+            label: 'Social & Human Experiments',
+            order: ['social-connection'],
+            summary: 'Showing Track 07: Social Connection & Human-Centered Experiments (3 tools).'
         }
     };
 
@@ -79,10 +80,10 @@
             toggleArchiveBtn.setAttribute('aria-expanded', archiveOpen ? 'true' : 'false');
             toggleArchiveBtn.textContent = archiveOpen
                 ? 'Hide Full Archive'
-                : 'Browse All 70 Tools (7 Tracks)';
+                : 'Browse All 73 Tools (7 Tracks)';
         }
         if (!archiveOpen && statusEl) {
-            statusEl.textContent = 'Showing 12 favorites above. Open the full 70-tool archive or pick a category below.';
+            statusEl.textContent = 'Showing 12 favorites above. Open the full 73-tool archive or pick a category below.';
             focusBtns.forEach(btn => btn.setAttribute('aria-pressed', 'false'));
         }
         if (archiveOpen && scrollIntoView && tracksContainer) {

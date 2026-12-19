@@ -1,6 +1,6 @@
 /* ==========================================================================
    Digital Strategy Lab — Shared Warm Editorial Theme & Notes Drawer
-   Loaded after each project's styles.css so all 69 tools share a cohesive,
+   Loaded after each project's styles.css so all 73 tools share a cohesive,
    human, warm paper-and-ink aesthetic with track-specific accent colors.
    ========================================================================== */
 
@@ -26,6 +26,7 @@ body[data-track="discovery-matchers"] { --accent: #0f6b75; --accent-dark: #0a525
 body[data-track="planners-utilities"] { --accent: #b45309; --accent-dark: #92400e; --accent-hover: #92400e; }
 body[data-track="teams-campaigns"]    { --accent: #374999; --accent-dark: #29387a; --accent-hover: #29387a; }
 body[data-track="web-email-checks"]   { --accent: #6d3b7d; --accent-dark: #542c61; --accent-hover: #542c61; }
+body[data-track="social-connection"]  { --accent: #d95d39; --accent-dark: #bf4a28; --accent-hover: #bf4a28; }
 
 body {
     font-family: var(--font-sans);

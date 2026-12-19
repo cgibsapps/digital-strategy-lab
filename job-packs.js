@@ -79,5 +79,15 @@ window.LAB_JOB_PACKS = {
             'shoulder-season-finder',
             'destination-dupe-matcher'
         ]
+    },
+    'common-thread': {
+        eyebrow: '3-Project Product Lab Series • Washington, DC',
+        title: 'Common Thread — Social Connection Trilogy',
+        subtitle: 'Three connected prototypes exploring a warm, peer-blind, soft-75% compatibility speed-dating pool with pre-arranged neighborhood activities in Washington, DC: strategy & unit economics, live clustering simulation, and a working Thursday-night host companion.',
+        projects: [
+            'common-thread-blueprint',
+            'common-thread-simulator',
+            'common-thread-pilot'
+        ]
     }
 };
