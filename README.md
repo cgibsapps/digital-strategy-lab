@@ -201,3 +201,13 @@ python3 -m http.server 8000
 ```
 
 Then open [http://localhost:8000/](http://localhost:8000/) in Chrome or Safari. *(To test Cloudflare Edge Functions for `indie-signal`, run `npx wrangler pages dev .`)*
+
+### Track 07 — Social Connection & Human-Centered Experiments (3 Tools)
+
+Warm, down-to-earth prototypes exploring how honest questions, soft-75% compatibility clustering, and peer-blind human verification can make meeting people in Washington, DC feel natural again (and the upcoming home for **Life Compass Lab**):
+
+1. **[Common Thread: Product & Economics Blueprint](/projects/common-thread-blueprint/)** — Category teardown (*Swipe Apps vs. Blind Speed Dating vs. Mystery Clubs vs. Common Thread*), clickable 5-stage phone wireframe with behavioral science & tone checks, 4-layer *Peer-Blind, Platform-Verified* trust ladder, and live Washington, DC pilot unit-economics calculator.
+2. **[Common Thread: Compatibility Pool Simulator](/projects/common-thread-simulator/)** — 10-question anti-steering forced-choice quiz, local browser vault verification preview, live 16- or 24-person DC pool clustering simulator with inline SVG distribution chart, live 3-point date cards, post-date mystery clue game, and next-morning Spark/Friend match reveal.
+3. **[Common Thread: Live DC Pilot Companion MVP](/projects/common-thread-pilot/)** — Working browser companion (`localStorage` sandbox + production `docs/pilot-d1-schema.sql`) covering attendee intake & vault check-in, host control room with zero-repeat round-robin seating, live countdown clock & attendee phone cards, unlocked mystery clues, and next-morning double-opt-in matching.
+
+Full 3-project master spec: [`docs/common-thread-master-spec.md`](docs/common-thread-master-spec.md)

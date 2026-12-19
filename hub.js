@@ -5,7 +5,7 @@
         all: {
             label: 'All 70 Tools',
             order: ['clear-stories', 'money-odds', 'discovery-matchers', 'planners-utilities', 'teams-campaigns', 'web-email-checks'],
-            summary: 'Showing the full archive: all 6 tracks (70 working tools).'
+            summary: 'Showing the full archive: all 7 tracks (70 working tools).'
         },
         stories: {
             label: 'Clear Stories & Explainers',
@@ -36,6 +36,10 @@
             label: 'Website & Email Checkers',
             order: ['web-email-checks'],
             summary: 'Showing Track 06: Building & Checking Better Websites and Emails (12 tools).'
+        },
+        social: {
+            title: 'Social Connection & Human-Centered Experiments',
+            status: 'Showing Track 07: Social Connection & Human-Centered Experiments (3 live prototypes).'
         }
     };
 
@@ -75,7 +79,7 @@
             toggleArchiveBtn.setAttribute('aria-expanded', archiveOpen ? 'true' : 'false');
             toggleArchiveBtn.textContent = archiveOpen
                 ? 'Hide Full Archive'
-                : 'Browse All 70 Tools (6 Tracks)';
+                : 'Browse All 70 Tools (7 Tracks)';
         }
         if (!archiveOpen && statusEl) {
             statusEl.textContent = 'Showing 12 favorites above. Open the full 70-tool archive or pick a category below.';

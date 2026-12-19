@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Common Thread — Live DC Pilot Companion MVP | Digital Strategy Lab</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/common-thread-pilot/styles.css">
+    <script type="module" src="/projects/common-thread-pilot/js/main.js"></script>
+</head>
+<body>
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <div class="nav-right">
+                <span class="nav-badge ct-nav-badge">Common Thread &bull; Part 3 of 3</span>
+                <a href="/projects/common-thread-pilot/" target="_blank" rel="noopener" class="fullscreen-link">Open Full Screen &#8599;</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header ct-header">
+            <div class="ct-eyebrow-row">
+                <span class="ct-kicker">Track 07 &bull; Social Connection &amp; Human-Centered Experiments</span>
+                <span class="ct-pill-note">Live Event Companion MVP &bull; Browser Sandbox + D1 Schema Ready</span>
+            </div>
+            <h1>Common Thread: Live DC Pilot Companion MVP</h1>
+            <p class="tool-subtitle">
+                A working browser companion built to run an actual 16- or 24-person Thursday night pilot in Washington, DC—covering attendee intake &amp; vault verification check-in, zero-repeat round-robin seating, live round timer with 3-point phone cards, post-date mystery clues, and next-morning mutual Spark/Friend matching.
+            </p>
+            <nav class="series-bar" aria-label="Common Thread 3-Project Series">
+                <span class="series-label">Common Thread Trilogy:</span>
+                <a href="/projects/common-thread-blueprint/" class="series-pill">1. Strategy &amp; Economics Blueprint</a>
+                <a href="/projects/common-thread-simulator/" class="series-pill">2. Compatibility Pool Simulator</a>
+                <a href="/projects/common-thread-pilot/" class="series-pill is-active" aria-current="page">3. Live DC Pilot Companion</a>
+            </nav>
+        </header>
+
+        <!-- Framing Triad -->
+        <section class="framing-grid" aria-label="Strategic context">
+            <div class="framing-card">
+                <h2>The Problem</h2>
+                <p>Even great IRL dating concepts collapse on event night when hosts juggle clipboards, spreadsheets, manual timers, stand-in guests, and clunky post-event Google Forms.</p>
+            </div>
+            <div class="framing-card">
+                <h2>How It Works</h2>
+                <p>Pre-loaded with a realistic 16-person DC test night stored locally in your browser. Walk through all four operational views—Attendee Intake, Host Control Room, Live Night Deck, and Next-Morning Match Engine—with zero server setup required to test.</p>
+            </div>
+            <div class="framing-card">
+                <h2>The Leadership Takeaway</h2>
+                <p>Demonstrates end-to-end operational product thinking: bridging strategy and simulation into a calm, run-of-show tool with clean privacy boundaries and a ready-to-bind Cloudflare D1 schema for real paid pilots.</p>
+            </div>
+        </section>
+
+        <!-- Plain-English Onboarding & 30-Second Walkthrough -->
+        <section class="panel guide-panel" aria-labelledby="guideHeading">
+            <div class="guide-grid">
+                <div class="guide-why">
+                    <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                    <p>
+                        You don&rsquo;t need a $200k native iOS app to test whether 16 locals in Adams Morgan have a great Thursday night. A fast, mobile-friendly web companion lets a host verify check-ins, run smooth rounds, serve 3 curated bonding points per pairing, and compute private next-morning matches in minutes.
+                    </p>
+                    <p>
+                        <strong>Privacy Sandbox Notice:</strong> This public Lab version runs 100% inside your browser&rsquo;s <code>localStorage</code> using fictional DC test guests—nothing you type or upload leaves your device. For live paid events, deploy behind authenticated Cloudflare Pages Functions using the included <code>docs/pilot-d1-schema.sql</code>.
+                    </p>
+                </div>
+
+                <div class="guide-walkthrough">
+                    <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                    <ol class="walkthrough-steps">
+                        <li>
+                            <strong>Inspect the Host Control Room:</strong> Start on <strong>2. Host Control Room</strong> to see the pre-loaded 16-person Adams Morgan roster, toggle door check-ins, and click <strong>Generate Zero-Repeat Seating Chart</strong>.
+                        </li>
+                        <li>
+                            <strong>Run the live clock &amp; phone cards:</strong> Open <strong>3. Live Night &amp; Timer</strong>, press <strong>Start Round</strong>, switch between attendees to inspect their 3 shared talking points, then jump to <strong>Post-Date Group Activity</strong> to unlock the mystery clue deck.
+                        </li>
+                        <li>
+                            <strong>Compute mutual matches:</strong> Open <strong>4. Morning Match Engine</strong>, click <strong>Auto-Simulate Full Room Votes</strong> (or vote manually), and review the mutual <strong>Spark</strong> DC date nudges and <strong>Friend</strong> pods.
+                        </li>
+                        <li>
+                            <strong>Add yourself &amp; export:</strong> Try <strong>1. Attendee Intake</strong> to add a custom test guest with a simulated vault check, then grab the complete report via <strong>Copy Host Run-of-Show Report</strong>.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pilot Workspace Navigation Bar -->
+        <nav id="pilotTabsNav" class="pilot-tabs" role="tablist" aria-label="Pilot Companion Views"></nav>
+
+        <!-- Active Pilot Workspace -->
+        <section id="pilotWorkspace" class="panel ct-panel" aria-live="polite"></section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab &bull; Common Thread Series (Part 3 of 3) &bull; Local Browser Sandbox (Zero External PII Transmission)</p>
+        </div>
+    </footer>
+</body>
+</html>
