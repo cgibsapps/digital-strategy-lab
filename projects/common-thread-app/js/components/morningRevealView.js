@@ -140,7 +140,7 @@ export function renderMorningRevealView(container, state, userProfile, pool, han
 
                 <div class="chat-quick-replies">
                     <button type="button" class="quirk-chip" data-quick="So glad we matched! Down for ${escapeHtml(activeSpark.dateSpot)} this weekend?">Suggest the DC spot</button>
-                    <button type="button" class="quirk-chip" data-quick="Had the best time talking last night—still laughing about the mystery clues!">Mention last night</button>
+                    <button type="button" class="quirk-chip" data-quick="Had the best time talking last night, and I'm still laughing about the mystery clues!">Mention last night</button>
                 </div>
 
                 <form id="ctChatForm" class="chat-form">

@@ -24,7 +24,7 @@ export function renderHubView(container, state, pool, handlers) {
             </div>
             <h2 class="pass-title">See you Thursday, ${escapeHtml(u.name || "Friend")}.</h2>
             <p class="pass-subline">
-                Zero cryptic alley drops&mdash;here&rsquo;s your exact neighborhood venue and schedule 24 hours ahead.
+                No cryptic alley drops. Here&rsquo;s your exact neighborhood spot and schedule 24 hours ahead.
             </p>
 
             <div class="pass-meta-grid">
@@ -59,7 +59,7 @@ export function renderHubView(container, state, pool, handlers) {
             <section class="hub-card is-highlight">
                 <span class="onboard-kicker">Wednesday 6:00 PM &bull; Room Tease</span>
                 <h3>3 fun facts floating around your room</h3>
-                <p style="margin:0; font-size:0.86rem; color:var(--ct-muted);">Zero homework&mdash;just a playful preview before walk-in. The full mystery clue deck unlocks at the ${escapeHtml(actSlot.label)} hangout after your rounds.</p>
+                <p style="margin:0; font-size:0.86rem; color:var(--ct-muted);">No homework here, just a fun preview before you walk in. The full mystery clue deck unlocks at the ${escapeHtml(actSlot.label)} hangout after your rounds.</p>
                 <ul class="tease-bullets">
                     ${teasers.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}
                 </ul>

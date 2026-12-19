@@ -54,7 +54,7 @@ export function renderHostControl(container, pilot, handlers) {
 
         <div class="roster-columns">
             <div>
-                <strong style="display:block; font-size:0.8rem; text-transform:uppercase; color:var(--ct-secondary); margin-bottom:0.45rem;">Track A — Table Anchors (${trackA.length})</strong>
+                <strong style="display:block; font-size:0.8rem; text-transform:uppercase; color:var(--ct-secondary); margin-bottom:0.45rem;">Track A: Table Anchors (${trackA.length})</strong>
                 ${trackA.map((p, i) => `
                     <div class="roster-card ${p.checkedIn ? "checked-in" : ""}">
                         <div>
@@ -68,7 +68,7 @@ export function renderHostControl(container, pilot, handlers) {
                 `).join("")}
             </div>
             <div>
-                <strong style="display:block; font-size:0.8rem; text-transform:uppercase; color:var(--ct-accent-dark); margin-bottom:0.45rem;">Track B — Rotators (${trackB.length})</strong>
+                <strong style="display:block; font-size:0.8rem; text-transform:uppercase; color:var(--ct-accent-dark); margin-bottom:0.45rem;">Track B: Rotators (${trackB.length})</strong>
                 ${trackB.map((p) => `
                     <div class="roster-card ${p.checkedIn ? "checked-in" : ""}">
                         <div>

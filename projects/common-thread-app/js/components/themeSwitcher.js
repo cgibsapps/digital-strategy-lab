@@ -8,7 +8,7 @@ export function renderThemeBar(container, state, handlers) {
         <div class="theme-studio-inner">
             <div class="theme-studio-meta">
                 <span class="theme-studio-label">Common Thread Theme Studio (Synced Across All 4 Parts)</span>
-                <span class="theme-studio-desc"><strong>${escapeHtml(current.name)}</strong> &mdash; ${escapeHtml(current.tagline)}</span>
+                <span class="theme-studio-desc"><strong>${escapeHtml(current.name)}</strong>: ${escapeHtml(current.tagline)}</span>
             </div>
             <div class="theme-studio-controls" role="group" aria-label="Switch Common Thread theme">
                 ${THEMES.map((t) => `
@@ -46,7 +46,7 @@ export function renderCompareAllView(container, state, handlers) {
                     <span class="onboard-kicker">2 Finalist Visual Identities &bull; Synced Across Parts 1&ndash;4</span>
                     <h2 class="onboard-title" style="margin-bottom:0.25rem;">Compare The Loom &amp; Stitch vs. Golden Hour Patio</h2>
                     <p class="onboard-sub" style="margin-bottom:0;">
-                        Both themes are fully wired across the entire 4-part Common Thread suite. Pick either card below to experience the live app in that look—or copy a standalone link to send straight to friends.
+                        Both themes are fully wired across the entire 4-part Common Thread suite. Pick either card below to test the live app in that look, or copy a standalone link to text straight to friends.
                     </p>
                 </div>
             </div>
@@ -69,7 +69,7 @@ export function renderCompareAllView(container, state, handlers) {
                                 <span class="mini-badge">${escapeHtml(t.heroBadge)}</span>
                                 <div class="mini-headline">
                                     ${t.id === "loom"
-                                        ? "Meet people you already share threads with—before you ever say hello."
+                                        ? "Meet people you already have real things in common with, before you even sit down."
                                         : "Easy Thursday chemistry in Adams Morgan, without the awkward interview."}
                                 </div>
                             </div>
@@ -88,7 +88,7 @@ export function renderCompareAllView(container, state, handlers) {
 
                         <div class="compare-actions">
                             <button type="button" class="compare-launch-btn" data-launch-theme="${t.id}">
-                                ${state.theme === t.id ? "Currently Active — Test Full App →" : `Switch to ${escapeHtml(t.shortName)} →`}
+                                ${state.theme === t.id ? "Active Now: Test Full App →" : `Switch to ${escapeHtml(t.shortName)} →`}
                             </button>
                             <button type="button" class="compare-copy-btn" data-copy-theme="${t.id}" title="Copy pure standalone app link in this theme">
                                 Copy Link

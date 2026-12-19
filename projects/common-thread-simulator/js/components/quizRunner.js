@@ -14,7 +14,7 @@ export function renderQuizRunner(container, state, handlers) {
             <div>
                 <span class="ct-step-tag">Step 1 &bull; Anti-Steering Intake Quiz</span>
                 <h2 id="quizHeading">Build Your 5-Dimension Vibe Profile (${answeredCount} / ${QUESTIONS.length})</h2>
-                <p>Every choice is balanced and respectable—shuffled cleanly with Fisher-Yates randomization so there is no &ldquo;right&rdquo; answer to game.</p>
+                <p>Every option is honest and balanced, shuffled automatically so there is no obvious &ldquo;right&rdquo; answer.</p>
             </div>
             <div class="ct-pill-group">
                 <button type="button" id="loadDemoProfileBtn" class="ct-btn-secondary">Load Quick Demo Profile</button>
@@ -29,7 +29,7 @@ export function renderQuizRunner(container, state, handlers) {
         <div class="quiz-card">
             <div class="quiz-meta">
                 <span>Question ${state.currentQuestionIdx + 1} of ${QUESTIONS.length}</span>
-                <span>${isComplete ? "Profile Ready — Feel free to tweak any answer" : "Pick whichever feels closer to your real life"}</span>
+                <span>${isComplete ? "Profile ready. Feel free to tweak any answer." : "Pick whichever feels closer to your real life"}</span>
             </div>
             <h3 class="quiz-prompt">${escapeHtml(currentQ.prompt)}</h3>
             <div class="choice-grid">

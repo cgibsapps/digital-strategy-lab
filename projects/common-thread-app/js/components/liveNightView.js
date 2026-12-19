@@ -8,7 +8,7 @@ export function renderLiveNightView(container, state, userProfile, pool, timerSt
 
     const idx = Math.min(state.live.roundIdx, pool.length - 1);
     const partner = pool[idx];
-    const points = getBondingPoints(userProfile, partner);
+    const points = getBondingPoints(userProfile, partner, state.user.answers);
     const noteVal = state.live.notes[partner.id] || "";
     const isLastRound = idx === pool.length - 1;
 

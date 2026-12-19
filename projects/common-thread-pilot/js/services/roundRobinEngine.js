@@ -31,20 +31,20 @@ export function buildBondingPoints(a, b) {
 
     const copy = {
         pace: (v) => v >= 50
-            ? "Both of you like active weekends—swap your favorite DC walk, market, or day trip."
-            : "Both of you protect slow weekend mornings—compare ideal cozy coffee rituals.",
+            ? "You both like active weekends. Swap your favorite DC walk, market, or day trip."
+            : "You both protect slow weekend mornings. Compare your ideal coffee rituals.",
         depth: (v) => v >= 50
-            ? "Both of you love real conversation—ask what interesting rabbit hole they've been exploring lately."
-            : "Both of you bond over quick wit—trade your funniest DC neighborhood story.",
+            ? "You both enjoy real conversation. Ask what interesting rabbit hole they've been exploring lately."
+            : "You both bond over quick wit. Trade your funniest DC neighborhood story.",
         battery: (v) => v >= 50
-            ? "Both of you enjoy lively group rooms—ask about their favorite patio or trivia spot."
-            : "Both of you prefer cozy spots where you can hear each other—swap favorite hidden-gem bars.",
+            ? "You both enjoy lively rooms. Ask about their favorite patio or trivia spot."
+            : "You both prefer cozy spots where you can actually hear each other. Swap favorite hidden-gem bars.",
         planning: (v) => v >= 50
-            ? "Both of you like thoughtful plans—compare your saved DC restaurant lists."
-            : "Both of you love spontaneous detours—ask about the best unplanned evening they've had recently.",
+            ? "You both like a solid game plan. Compare your saved DC restaurant lists."
+            : "You both love spontaneous detours. Ask about the best unplanned evening they've had recently.",
         play: (v) => v >= 50
-            ? "Both of you are drawn to offbeat experiences—ask what quirky class or weird hobby is next."
-            : "Both of you love timeless local classics—trade your undisputed #1 comfort meal in DC."
+            ? "You both enjoy offbeat plans. Ask what quirky class or side hobby is next on their list."
+            : "You both love neighborhood classics. Trade your #1 comfort meal in DC."
     };
     return ranked.map((r) => copy[r.id](r.avg));
 }

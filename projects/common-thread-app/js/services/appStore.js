@@ -104,7 +104,7 @@ export function saveAppState(state) {
 export function populateDemoUser(state) {
     const demoAnswers = {};
     VIBE_QUESTIONS.forEach((q, idx) => {
-        demoAnswers[q.id] = idx % 2 === 0 ? "B" : "A";
+        demoAnswers[q.id] = q.options[idx % q.options.length].id;
     });
     state.user = {
         ...state.user,

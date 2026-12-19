@@ -9,7 +9,7 @@ export function renderVaultPreview(container, state, handlers) {
             <div>
                 <span class="ct-step-tag">Step 2 &bull; Peer-Blind, Platform-Verified Preview</span>
                 <h2 id="vaultHeading">How Human Verification Works Without Spoiling the Blind Reveal</h2>
-                <p>Try the interactive verification preview below. Nothing is uploaded, transmitted, or stored—it runs 100% locally in your browser.</p>
+                <p>Try the interactive verification preview below. Nothing is uploaded or stored. Everything runs right inside your browser.</p>
             </div>
             <span class="ct-pill-note" style="${isVerified ? "background:var(--ct-secondary-tint); color:var(--ct-secondary); border-color:var(--ct-secondary);" : ""}">
                 ${isVerified ? "✓ Verified for Door Check-In (Hidden From Pool)" : "Simulation Ready"}
@@ -46,10 +46,10 @@ export function renderVaultPreview(container, state, handlers) {
             <div>
                 <strong style="font-size:0.9rem; display:block; margin-bottom:0.25rem;">What Happens Behind the Scenes</strong>
                 <ul class="vault-checks">
-                    <li class="${v.smsDone ? "done" : ""}">${v.smsDone ? "✓" : "1."} SMS Phone &amp; 21+ Gate — Enforces 1 real human per account (hidden from peers).</li>
-                    <li class="${v.photoDone ? "done" : ""}">${v.photoDone ? "✓" : "2."} Solo Face Photo + Auto EXIF/GPS Strip — Stored strictly in private host vault.</li>
-                    <li class="${v.livenessDone ? "done" : ""}">${v.livenessDone ? "✓" : "3."} 3-Second Active Liveness Match — Confirms live person, then auto-purges raw video frames.</li>
-                    <li class="${isVerified ? "done" : ""}">${isVerified ? "✓" : "4."} Host Check-In Ready — Peers stay photo-blind until walk-in; host matches face at the door.</li>
+                    <li class="${v.smsDone ? "done" : ""}">${v.smsDone ? "✓" : "1."} SMS Phone &amp; 21+ Gate: keeps it to one real person per account (hidden from other guests).</li>
+                    <li class="${v.photoDone ? "done" : ""}">${v.photoDone ? "✓" : "2."} Solo Face Photo + EXIF/GPS Strip: stored privately in the host vault only.</li>
+                    <li class="${v.livenessDone ? "done" : ""}">${v.livenessDone ? "✓" : "3."} 3-Second Liveness Match: confirms a live person, then auto-deletes raw video frames.</li>
+                    <li class="${isVerified ? "done" : ""}">${isVerified ? "✓" : "4."} Host Check-In Ready: guests stay photo-blind until walk-in, and your host checks you in at the door.</li>
                 </ul>
             </div>
         </div>

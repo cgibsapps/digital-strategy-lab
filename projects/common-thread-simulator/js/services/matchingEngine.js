@@ -91,20 +91,20 @@ export function generateBondingPoints(userProfile, partner) {
     const top3 = diffs.slice(0, 3);
     const pointMap = {
         pace: (avg) => avg >= 50
-            ? "You both like weekends with momentum—ask what neighborhood walk, market, or trail they'd recommend first."
-            : "You both fiercely protect unhurried weekend mornings—compare ideal slow-coffee rituals or Sunday reset playlists.",
+            ? "You both like active weekends. Ask what neighborhood walk, market, or trail they recommend first."
+            : "You both protect slow weekend mornings. Compare ideal coffee rituals or Sunday reset playlists.",
         depth: (avg) => avg >= 50
-            ? "You both love skipping surface small talk—ask what recent rabbit hole or surprising perspective changed their mind lately."
-            : "You both click fastest through playful banter—trade your funniest DC neighborhood story or mild hot take.",
+            ? "You both like skipping surface small talk. Ask what recent rabbit hole or story has had their attention lately."
+            : "You both click fast over playful banter. Trade your funniest DC neighborhood story or mild hot take.",
         battery: (avg) => avg >= 50
-            ? "You both get energized by lively rooms—ask about their favorite group hang, trivia spot, or patio in DC."
-            : "You both prefer cozy, hear-each-other spaces—swap your favorite quiet bar corner or neighborhood café.",
+            ? "You both love lively rooms. Ask about their favorite group hang, trivia night, or patio in DC."
+            : "You both prefer cozy spots where you can actually hear each other. Swap your favorite quiet bar corner or cafe.",
         planning: (avg) => avg >= 50
-            ? "You both appreciate a thoughtful game plan—compare your go-to saved restaurant list or best-planned weekend trip."
-            : "You both enjoy leaving room for spontaneous detours—ask about the best unplanned night they've stumbled into recently.",
+            ? "You both appreciate a solid game plan. Compare your saved DC restaurant lists or favorite weekend trips."
+            : "You both like leaving room for lucky detours. Ask about the best unplanned night they stumbled into recently.",
         play: (avg) => avg >= 50
-            ? "You both gravitate toward offbeat experiences—ask what quirky hobby, class, or weird event is next on their list."
-            : "You both value timeless neighborhood classics—trade your undisputed #1 comfort-food spot in the District."
+            ? "You both enjoy offbeat plans. Ask what quirky hobby, class, or weird event is next on their list."
+            : "You both love neighborhood classics. Trade your #1 comfort-food spot in the District."
     };
 
     return top3.map((item) => pointMap[item.dim.id](item.avg));

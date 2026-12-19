@@ -46,7 +46,7 @@ export function renderWelcomeView(container, state, handlers) {
                 </div>
                 <h1 class="hero-display">Easy Thursday chemistry, without the awkward first-date interview.</h1>
                 <p class="hero-lead">
-                    We quietly cluster <strong>${escapeHtml(poolSlot.label)}</strong> around honest lifestyle overlap in <strong>${escapeHtml(hoodSlot.label)}</strong>—then hand you 3 shared conversation sparks at every table.
+                    We quietly group <strong>${escapeHtml(poolSlot.label)}</strong> around real lifestyle overlap in <strong>${escapeHtml(hoodSlot.label)}</strong>, then put 3 shared talking points on your card at every table.
                 </p>
                 ${renderSelectorGrid(poolSlot, hoodSlot, vibeSlot, actSlot)}
                 <div class="hero-cta-row">
@@ -59,9 +59,9 @@ export function renderWelcomeView(container, state, handlers) {
             <section class="hero-loom" aria-label="Build your woven Thursday night">
                 <div class="loom-stitch-frame">
                     <div class="hero-top-tag">Woven in Washington, DC &bull; Photo-Blind &amp; Human-Verified</div>
-                    <h1 class="hero-display">Meet people you already share threads with&mdash;before you ever say hello.</h1>
+                    <h1 class="hero-display">Meet people you already have real things in common with, before you even sit down.</h1>
                     <p class="hero-lead">
-                        Answer 8 honest trade-off prompts, stay photo-blind until walk-in, and sit down with <strong>${escapeHtml(poolSlot.label)}</strong> at <strong>${escapeHtml(hoodSlot.venue)}</strong>. Tap any woven card below to tailor your Thursday night:
+                        Answer 14 honest questions, stay photo-blind until walk-in, and sit down with <strong>${escapeHtml(poolSlot.label)}</strong> at <strong>${escapeHtml(hoodSlot.venue)}</strong>. Tap any card below to customize your night:
                     </p>
                     <svg class="loom-thread-svg" viewBox="0 0 600 18" width="100%" height="18" aria-hidden="true">
                         <path d="M0 9 Q 75 1, 150 9 T 300 9 T 450 9 T 600 9" fill="none" stroke="#d99a2e" stroke-width="2" stroke-dasharray="6 5"/>
@@ -91,7 +91,7 @@ export function renderWelcomeView(container, state, handlers) {
                 </div>
                 <div class="promise-card">
                     <strong>Spark, Friend, or Pass</strong>
-                    <p>Romance-forward without boxing anyone in. Vote privately Friday morning—mutual Sparks unlock a 72h chat + DC date spot.</p>
+                    <p>Leans romantic without boxing anyone in. Vote privately Friday morning, and mutual Sparks unlock a 72-hour chat with a DC date idea.</p>
                 </div>
             </section>
         </div>

@@ -67,7 +67,7 @@ export const QUESTIONS = [
         dim: "depth",
         prompt: "When a friend asks for advice on a messy personal decision, what's your instinct?",
         options: [
-            { id: "A", text: "Keep it grounded and practical—help them laugh a little and pick one clear next step.", weights: { depth: -1.0, planning: 0.2 } },
+            { id: "A", text: "Keep it grounded and practical. Help them laugh a little and pick one clear next step.", weights: { depth: -1.0, planning: 0.2 } },
             { id: "B", text: "Sit in the nuance with them and ask follow-up questions until the real feeling surfaces.", weights: { depth: 1.0, battery: -0.2 } }
         ]
     },
@@ -85,7 +85,7 @@ export const QUESTIONS = [
         dim: "planning",
         prompt: "Your dinner reservation unexpectedly falls through 20 minutes beforehand. What's your reaction?",
         options: [
-            { id: "A", text: "Honestly kind of fun—let's walk down 14th Street and grab the first open patio seats.", weights: { planning: -1.0, play: 0.3 } },
+            { id: "A", text: "Honestly kind of fun. Walk down 14th Street and grab the first open patio seats.", weights: { planning: -1.0, play: 0.3 } },
             { id: "B", text: "Quickly pull up a saved backup list so we still land somewhere reliably delicious.", weights: { planning: 1.0, pace: -0.1 } }
         ]
     },
@@ -94,8 +94,8 @@ export const QUESTIONS = [
         dim: "play",
         prompt: "When you have a free evening to learn or make something just for fun, what pulls you in?",
         options: [
-            { id: "A", text: "Perfecting a timeless skill—like a signature recipe, running a route faster, or a great book.", weights: { play: -1.0, pace: -0.1 } },
-            { id: "B", text: "Going down a random rabbit hole—trying a niche hobby, obscure vinyl, or weird side project.", weights: { play: 1.0, depth: 0.2 } }
+            { id: "A", text: "Getting better at a classic skill, like a signature recipe, a faster 5K route, or a great book.", weights: { play: -1.0, pace: -0.1 } },
+            { id: "B", text: "Going down a random rabbit hole like a niche hobby, obscure vinyl, or a weird side project.", weights: { play: 1.0, depth: 0.2 } }
         ]
     }
 ];

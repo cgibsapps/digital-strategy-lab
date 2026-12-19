@@ -18,7 +18,7 @@ export function renderLiveNightDeck(container, pilot, ui, handlers) {
 
     const clueCards = pilot.roster.slice(0, 6).map((p, i) => ({
         num: i + 1,
-        text: `Find the neighbor in tonight's room who ${p.quirk} — and also ${p.mismatchTake}.`,
+        text: `Find the neighbor in tonight's room who ${p.quirk}, and also ${p.mismatchTake}.`,
         answer: `${p.name} (${p.neighborhood})`
     }));
 
@@ -26,7 +26,7 @@ export function renderLiveNightDeck(container, pilot, ui, handlers) {
         <div class="ct-section-head">
             <div>
                 <span class="ct-step-tag">Tab 3 &bull; Live Night Run-of-Show &amp; Attendee Phone View</span>
-                <h2>${isActivityPhase ? "Post-Date Group Activity & Mystery Clue Deck" : `Round ${ui.activeRoundIdx + 1} of ${rounds.length} — Live Speed-Date Cards`}</h2>
+                <h2>${isActivityPhase ? "Post-Date Group Activity & Mystery Clue Deck" : `Round ${ui.activeRoundIdx + 1} of ${rounds.length}: Live Speed-Date Cards`}</h2>
                 <p>Run the room timer on the host laptop/tablet and preview any attendee&rsquo;s real-time 3-point phone card (scores stay strictly hidden).</p>
             </div>
         </div>
@@ -62,7 +62,7 @@ export function renderLiveNightDeck(container, pilot, ui, handlers) {
         ${isActivityPhase ? `
             <div style="background:var(--ct-secondary-tint); border:1.5px solid var(--ct-secondary); border-radius:14px; padding:1.1rem 1.2rem; margin-bottom:1rem;">
                 <strong style="display:block; color:var(--ct-secondary); margin-bottom:0.25rem;">Pre-Arranged Group Wind-Down Unlocked: ${escapeHtml(pilot.event.postActivity)}</strong>
-                <p style="margin:0; font-size:0.9rem; color:var(--ct-ink);">Everyone gathers together—zero awkward post-event lingering. Hand out or unlock these anonymous match/mismatch clues as an effortless conversation spark.</p>
+                <p style="margin:0; font-size:0.9rem; color:var(--ct-ink);">Everyone hangs out together with zero awkward lingering. Unlock these anonymous match and mismatch clues as an easy conversation opener.</p>
             </div>
             <div class="clue-grid">
                 ${clueCards.map((c) => `
@@ -122,7 +122,7 @@ export function renderLiveNightDeck(container, pilot, ui, handlers) {
                         <p style="margin:0.85rem 0 0; font-size:0.8rem; color:var(--ct-muted);">
                             Tip: Glance at one prompt, put your phone face-down, and vote privately tomorrow morning!
                         </p>
-                    ` : `<p>This guest is on standby this round—grab a quick drink at the bar!</p>`}
+                    ` : `<p>This guest is on a quick breather this round. Good time to grab a refill at the bar.</p>`}
                 </div>
             </div>
         `}

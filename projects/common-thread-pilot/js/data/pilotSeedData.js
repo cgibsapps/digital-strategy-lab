@@ -13,7 +13,7 @@ export const DC_NEIGHBORHOODS = [
 ];
 
 export const DEFAULT_EVENT = {
-    title: "Common Thread DC Pilot #01 — Adams Morgan",
+    title: "Common Thread DC Pilot #01: Adams Morgan",
     venue: "Tryst Back Lounge",
     neighborhood: "Adams Morgan",
     dateLabel: "Thursday • 7:00 PM",

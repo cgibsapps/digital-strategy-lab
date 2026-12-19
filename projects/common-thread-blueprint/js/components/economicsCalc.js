@@ -128,7 +128,7 @@ export function renderEconomicsCalc(container, state, handlers) {
                     </div>
                     <p class="phone-sub">
                         <strong>Logistics verdict:</strong> ${res.netProfit >= 150
-                            ? `Healthy neighborhood pilot economics—covers a paid host, verification checks ($${e.verificationPerPerson.toFixed(2)}/seat), and group activity while leaving ${formatCurrency(res.netProfit)}/night to reinvest into venue perks or referrals.`
+                            ? `Solid local pilot numbers. This covers a paid host, verification checks ($${e.verificationPerPerson.toFixed(2)}/seat), and group activity while leaving ${formatCurrency(res.netProfit)}/night to reinvest into venue perks or referrals.`
                             : res.netProfit >= 0
                                 ? `Near break-even (${formatCurrency(res.netProfit)}/night). Negotiating a waived off-peak Thursday venue fee or bumping tickets by $4–$6 creates real cushion.`
                                 : `Currently underwater by ${formatCurrency(Math.abs(res.netProfit))}. Lower the fixed venue fee (use an off-peak Tue/Thu bar spend guarantee) or shift to a 24-seat room.`}
@@ -162,7 +162,7 @@ export function renderEconomicsCalc(container, state, handlers) {
 
     container.querySelector("#copyBriefBtn").addEventListener("click", async () => {
         const brief = [
-            "COMMON THREAD — WASHINGTON, DC PILOT BUSINESS BRIEF",
+            "COMMON THREAD: WASHINGTON, DC PILOT BUSINESS BRIEF",
             "===================================================",
             "Format: Photo-blind, soft-75% compatibility speed-dating pool + pre-arranged group activity",
             "Trust Layer: SMS/21+ gate + vault-only solo face photo & active liveness + host door check-in",

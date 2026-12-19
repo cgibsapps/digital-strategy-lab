@@ -16,7 +16,7 @@ export function renderMatchEnginePanel(container, pilot, ui, handlers) {
             <div>
                 <span class="ct-step-tag">Tab 4 &bull; Next-Morning Private Double-Opt-In Match Engine</span>
                 <h2>Compute Mutual Sparks, Friend Pods &amp; DC Date Nudges</h2>
-                <p>Votes open the next morning for 12–24 hours so the group activity counts. Cast votes as any guest—or simulate full-room votes in one click.</p>
+                <p>Votes open the next morning for 12–24 hours so the group activity counts. Cast votes as any guest, or simulate full-room votes in one click.</p>
             </div>
             <div class="ct-pill-group">
                 <button type="button" id="autoVoteBtn" class="ct-btn-primary">Auto-Simulate Full Room Votes</button>
@@ -73,7 +73,7 @@ export function renderMatchEnginePanel(container, pilot, ui, handlers) {
             <div>
                 <h3 style="font-family:var(--ct-display); font-size:1.18rem; margin:0 0 0.6rem;">Mutual Spark Matches (72h Expiring Chat + DC Spot)</h3>
                 ${results.sparks.length === 0
-                    ? `<p style="font-size:0.9rem; color:var(--ct-muted); margin-bottom:1rem;">No mutual Sparks computed yet—click <strong>Auto-Simulate Full Room Votes</strong> above or cast matching Spark votes from two guests.</p>`
+                    ? `<p style="font-size:0.9rem; color:var(--ct-muted); margin-bottom:1rem;">No mutual Sparks yet. Click <strong>Auto-Simulate Full Room Votes</strong> above or cast matching Spark picks from two guests.</p>`
                     : results.sparks.map((m) => `
                         <div class="match-card spark-card">
                             <strong>${escapeHtml(m.a.name)} &harr; ${escapeHtml(m.b.name)}</strong>
@@ -115,7 +115,7 @@ export function renderMatchEnginePanel(container, pilot, ui, handlers) {
 
     container.querySelector("#copyReportBtn").addEventListener("click", async () => {
         const lines = [
-            `COMMON THREAD DC PILOT REPORT — ${pilot.event.title}`,
+            `COMMON THREAD DC PILOT REPORT: ${pilot.event.title}`,
             "================================================================",
             `Venue: ${pilot.event.venue} (${pilot.event.neighborhood}) | ${pilot.event.dateLabel}`,
             `Roster: ${pilot.roster.length} verified guests | Rounds: ${pilot.schedule.rounds.length} x ${pilot.event.roundMinutes} min`,

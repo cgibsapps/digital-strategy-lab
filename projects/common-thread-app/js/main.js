@@ -222,7 +222,7 @@ function renderApp() {
 
     const userProfile = scoreProfile(state.user.answers);
     const poolSize = SENTENCE_SLOTS.poolSize[state.slots.poolSizeIdx].value;
-    const pool = getClusteredPool(userProfile, poolSize);
+    const pool = getClusteredPool(userProfile, poolSize, state.user.answers);
 
     if (state.screen === "welcome") {
         renderWelcomeView(stage, state, {
@@ -270,7 +270,7 @@ function renderApp() {
             },
             onVibeFastForward: () => {
                 VIBE_QUESTIONS.forEach((q, i) => {
-                    if (!state.user.answers[q.id]) state.user.answers[q.id] = i % 2 === 0 ? "B" : "A";
+                    if (!state.user.answers[q.id]) state.user.answers[q.id] = q.options[i % q.options.length].id;
                 });
                 state.onboardStep = "vault";
                 saveAppState(state);
@@ -402,7 +402,7 @@ function renderApp() {
                 setTimeout(() => {
                     const replyText = isFirstMsg
                         ? partner.chatReply
-                        : "Sounds like a plan—see you there!!";
+                        : "Sounds like a plan, see you there!!";
                     state.reveal.chats[partner.id].push({ from: "them", text: replyText });
                     saveAppState(state);
                     if (state.screen === "reveal" && state.reveal.revealed) {
@@ -436,9 +436,9 @@ document.addEventListener("DOMContentLoaded", () => {
     modal.querySelectorAll("[data-safety]").forEach((btn) => {
         btn.addEventListener("click", () => {
             const messages = {
-                check: "Sent quietly to your host—they'll swing by your table casually in about 60 seconds.",
-                skip: "Got it! Take a breather at the bar for the next round—your host will smooth out the table rotation.",
-                flag: "Logged privately for immediate host review. Thank you for speaking up—we take care of our room."
+                check: "Sent quietly to your host. They'll swing by your table casually in about a minute.",
+                skip: "Got it! Take a breather at the bar for the next round, and your host will handle the rotation.",
+                flag: "Logged privately for immediate host review. Thank you for speaking up. We take care of our room."
             };
             fb.textContent = messages[btn.dataset.safety] || "Notified your on-site host.";
         });

@@ -15,8 +15,8 @@ export function renderNightOfPreview(container, state, userProfile, sim, handler
     const mysteryTarget = partners[Math.min(2, partners.length - 1)];
     const clueGuessResult = state.clueGuessId
         ? (state.clueGuessId === mysteryTarget.id
-            ? `Spot on! That clue belongs to ${mysteryTarget.name} (${mysteryTarget.neighborhood})—instant excuse to go say hi at the trivia table.`
-            : `Not quite—that one wasn't ${partners.find((x) => x.id === state.clueGuessId)?.name || "them"}. Try another neighbor from your rounds!`)
+            ? `Spot on! That clue belongs to ${mysteryTarget.name} (${mysteryTarget.neighborhood}). Easy excuse to walk over and say hi at the trivia table.`
+            : `Not quite! That one wasn't ${partners.find((x) => x.id === state.clueGuessId)?.name || "them"}. Try another neighbor from your rounds.`)
         : "";
 
     const votedCount = Object.keys(state.votes).length;
@@ -36,7 +36,7 @@ export function renderNightOfPreview(container, state, userProfile, sim, handler
         </div>
 
         <div class="tease-banner">
-            <h3>Day-Before Pool Tease (Sent 24h Ahead — Zero Homework)</h3>
+            <h3>Day-Before Pool Tease (Sent 24h Ahead, Zero Homework)</h3>
             <ul class="tease-list">
                 ${teasers.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}
             </ul>
@@ -92,7 +92,7 @@ export function renderNightOfPreview(container, state, userProfile, sim, handler
         <div class="clue-card">
             <span class="ct-step-tag">Post-Date Group Activity Bonus &bull; Mystery Clue Game</span>
             <p style="margin:0.25rem 0 0.75rem; font-size:0.93rem;">
-                <strong>Unlocked at the Trivia / Wine-Bar Hangout:</strong> Find the person in tonight&rsquo;s room who <em>${escapeHtml(mysteryTarget.quirk)}</em>&mdash;and also <em>${escapeHtml(mysteryTarget.mismatchTake)}</em>!
+                <strong>Unlocked at the Trivia / Wine-Bar Hangout:</strong> Find the person in tonight&rsquo;s room who <em>${escapeHtml(mysteryTarget.quirk)}</em>, and also <em>${escapeHtml(mysteryTarget.mismatchTake)}</em>!
             </p>
             <div class="ct-pill-group">
                 ${partners.slice(0, 6).map((p) => `
@@ -117,7 +117,7 @@ export function renderNightOfPreview(container, state, userProfile, sim, handler
             <div class="reveal-box" aria-live="polite">
                 <h3 style="font-family:var(--ct-serif); margin:0 0 0.35rem;">Friday 9:00 AM &bull; Private Mutual Match Reveal</h3>
                 <p style="margin:0 0 0.75rem; font-size:0.9rem; color:var(--ct-muted);">
-                    Double-opt-in only—nobody ever sees unrequited votes. Mutual Sparks unlock a 72-hour chat with a tailored DC hangout idea.
+                    Double-opt-in only, so nobody ever sees an unrequited pick. Mutual Sparks unlock a 72-hour chat with a tailored DC spot.
                 </p>
                 ${reveal.sparks.length === 0 && reveal.friends.length === 0
                     ? `<p style="margin:0; font-weight:700;">Mark at least one person as <strong>Spark</strong> or <strong>Friend</strong> above (or try a couple more picks) to see mutual next-morning connections!</p>`
@@ -157,7 +157,7 @@ export function renderNightOfPreview(container, state, userProfile, sim, handler
 
     container.querySelector("#copySimSummaryBtn").addEventListener("click", async () => {
         const text = [
-            "COMMON THREAD — DC COMPATIBILITY POOL SIMULATION SUMMARY",
+            "COMMON THREAD: DC COMPATIBILITY POOL SIMULATION SUMMARY",
             "========================================================",
             `Pool Size: ${sim.poolSize} attendees (${sim.rounds} one-on-one rounds)`,
             `Random Room Average: ${sim.randomStats.avg.toFixed(1)}% (min ${sim.randomStats.min}%, >=75%: ${sim.randomStats.above75}/${sim.rounds})`,
