@@ -96,6 +96,10 @@ function syncThemeUrl() {
     if (pureLink) {
         pureLink.href = `/projects/common-thread-app/?app=true&theme=${encodeURIComponent(state.theme)}`;
     }
+    document.querySelectorAll(".series-pill[href]").forEach((link) => {
+        const base = link.getAttribute("href").split("?")[0];
+        link.setAttribute("href", `${base}?theme=${encodeURIComponent(state.theme)}`);
+    });
 }
 
 function applyTheme(themeId, { exitCompare = true } = {}) {
@@ -152,7 +156,7 @@ function renderChrome() {
     }
 
     const hood = SENTENCE_SLOTS.neighborhood[state.slots.neighborhoodIdx].label;
-    const brandText = state.theme === "riso" ? "COMMON THREAD" : "Common Thread";
+    const brandText = "Common Thread";
 
     header.innerHTML = `
         <button type="button" id="brandHomeBtn" class="ct-brand-btn" aria-label="Common Thread home">

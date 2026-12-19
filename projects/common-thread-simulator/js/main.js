@@ -1,3 +1,4 @@
+import { initThemeToggle } from "./utils/themeSync.js";
 import { QUESTIONS, DEMO_ANSWERS } from "./data/questions.js";
 import { generateDcWaitlist } from "./data/dcWaitlist.js";
 import { scoreUserProfile, simulatePools } from "./services/matchingEngine.js";
@@ -136,4 +137,7 @@ function renderAll() {
     });
 }
 
-document.addEventListener("DOMContentLoaded", renderAll);
+document.addEventListener("DOMContentLoaded", () => {
+    initThemeToggle();
+    renderAll();
+});

@@ -53,7 +53,6 @@ export function renderHubView(container, state, pool, handlers) {
                     ${u.checkedIn ? "Enter Round 1 →" : "Check In &amp; Start Thursday Night →"}
                 </button>
             </div>
-            ${state.theme === "matchbook" ? `<div class="mb-striker-strip pass-striker" aria-hidden="true"><span>COMMON THREAD DC &bull; ADMIT ONE VERIFIED LOCAL</span></div>` : ""}
         </section>
 
         <div class="hub-grid">
@@ -66,7 +65,7 @@ export function renderHubView(container, state, pool, handlers) {
                 </ul>
             </section>
 
-            <section class="hub-card ${state.theme === "riso" ? "riso-stub-card" : ""}">
+            <section class="hub-card">
                 <span class="onboard-kicker">Thursday 6:50 PM &bull; Door Check-In Pass</span>
                 <h3>Peer-blind, host-verified</h3>
                 <div class="qr-checkin-box">

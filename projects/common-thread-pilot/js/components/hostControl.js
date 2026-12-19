@@ -41,9 +41,9 @@ export function renderHostControl(container, pilot, handlers) {
             </div>
         </div>
 
-        <div style="background:var(--ct-marigold-bg); border:1px solid #ebd097; border-radius:12px; padding:0.95rem 1.1rem; margin-bottom:1.1rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;">
+        <div style="background:var(--ct-highlight-bg); border:1.5px solid var(--ct-highlight); border-radius:12px; padding:0.95rem 1.1rem; margin-bottom:1.1rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;">
             <div>
-                <strong style="display:block; font-size:0.84rem; text-transform:uppercase; color:#8c5a06; margin-bottom:0.25rem;">Ready-to-Send Day-Before Pool Tease (24h SMS / Email)</strong>
+                <strong style="display:block; font-size:0.84rem; text-transform:uppercase; color:var(--ct-highlight-ink); margin-bottom:0.25rem;">Ready-to-Send Day-Before Pool Tease (24h SMS / Email)</strong>
                 <div style="font-size:0.88rem; line-height:1.5;">${teasers.map((t) => escapeHtml(t)).join("<br>")}</div>
             </div>
             <button type="button" id="copyTeaseBtn" class="ct-btn-secondary">Copy Room Tease</button>
@@ -54,7 +54,7 @@ export function renderHostControl(container, pilot, handlers) {
 
         <div class="roster-columns">
             <div>
-                <strong style="display:block; font-size:0.8rem; text-transform:uppercase; color:var(--ct-sage); margin-bottom:0.45rem;">Track A — Table Anchors (${trackA.length})</strong>
+                <strong style="display:block; font-size:0.8rem; text-transform:uppercase; color:var(--ct-secondary); margin-bottom:0.45rem;">Track A — Table Anchors (${trackA.length})</strong>
                 ${trackA.map((p, i) => `
                     <div class="roster-card ${p.checkedIn ? "checked-in" : ""}">
                         <div>
@@ -68,7 +68,7 @@ export function renderHostControl(container, pilot, handlers) {
                 `).join("")}
             </div>
             <div>
-                <strong style="display:block; font-size:0.8rem; text-transform:uppercase; color:var(--ct-coral-dark); margin-bottom:0.45rem;">Track B — Rotators (${trackB.length})</strong>
+                <strong style="display:block; font-size:0.8rem; text-transform:uppercase; color:var(--ct-accent-dark); margin-bottom:0.45rem;">Track B — Rotators (${trackB.length})</strong>
                 ${trackB.map((p) => `
                     <div class="roster-card ${p.checkedIn ? "checked-in" : ""}">
                         <div>

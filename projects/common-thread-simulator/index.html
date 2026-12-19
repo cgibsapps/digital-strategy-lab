@@ -4,11 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Common Thread — Compatibility Pool Simulator | Digital Strategy Lab</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/projects/common-thread-simulator/styles.css">
     <script type="module" src="/projects/common-thread-simulator/js/main.js"></script>
 </head>
-<body>
+<body data-track="social-connection" data-ct-theme="loom">
     <nav class="lab-nav" aria-label="Portfolio navigation">
         <div class="lab-nav-inner">
             <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
@@ -29,13 +32,26 @@
             <p class="tool-subtitle">
                 Take a 10-question forced-choice quiz with zero &ldquo;right&rdquo; answers, preview how our peer-blind verification vault works, watch a soft-75% clustering algorithm build a 16- or 24-person DC room from a 64-person waitlist, and test-drive live 3-point date cards and next-morning reveals.
             </p>
-            <nav class="series-bar" aria-label="Common Thread 4-Project Series">
-                <span class="series-label">Common Thread Series:</span>
-                <a href="/projects/common-thread-blueprint/" class="series-pill">1. Strategy &amp; Economics Blueprint</a>
-                <a href="/projects/common-thread-simulator/" class="series-pill is-active" aria-current="page">2. Compatibility Pool Simulator</a>
-                <a href="/projects/common-thread-pilot/" class="series-pill">3. Live DC Pilot Companion</a>
-            <a href="/projects/common-thread-app/" class="series-pill">4. Interactive Web App</a>
-            </nav>
+                        <div class="series-top-row">
+                <nav class="series-bar" aria-label="Common Thread 4-Project Series">
+                    <span class="series-label">Common Thread Series:</span>
+                    <a href="/projects/common-thread-blueprint/" class="series-pill " >1. Strategy &amp; Economics</a>
+                    <a href="/projects/common-thread-simulator/" class="series-pill is-active" aria-current="page">2. Pool Simulator</a>
+                    <a href="/projects/common-thread-pilot/" class="series-pill " >3. Live Host Companion</a>
+                    <a href="/projects/common-thread-app/" class="series-pill " >4. Interactive Web App</a>
+                </nav>
+                <div class="ct-theme-toggle" role="group" aria-label="Switch Common Thread theme">
+                    <span class="ct-theme-label">Theme:</span>
+                    <button type="button" class="ct-theme-pill is-active" data-ct-theme-btn="loom" aria-pressed="true">
+                        <span class="ct-swatch-dots" aria-hidden="true"><i style="background:#263b5e;"></i><i style="background:#e2a43b;"></i><i style="background:#2a6b62;"></i></span>
+                        Loom &amp; Stitch
+                    </button>
+                    <button type="button" class="ct-theme-pill" data-ct-theme-btn="golden" aria-pressed="false">
+                        <span class="ct-swatch-dots" aria-hidden="true"><i style="background:#4a2e4b;"></i><i style="background:#d64f6c;"></i><i style="background:#f4b041;"></i></span>
+                        Golden Hour Patio
+                    </button>
+                </div>
+            </div>
         </header>
 
         <!-- Framing Triad -->

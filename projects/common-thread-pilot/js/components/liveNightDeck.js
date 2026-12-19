@@ -33,7 +33,7 @@ export function renderLiveNightDeck(container, pilot, ui, handlers) {
 
         <div class="timer-banner">
             <div>
-                <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; color:#f4cfa0; font-weight:800;">
+                <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--ct-on-primary-muted); font-weight:800;">
                     ${isActivityPhase ? "Group Wind-Down Phase" : `Active Round Clock • Round ${ui.activeRoundIdx + 1} of ${rounds.length}`}
                 </div>
                 <div class="clock-readout" id="liveClockReadout">${formatClock(ui.secondsLeft)}</div>
@@ -60,16 +60,16 @@ export function renderLiveNightDeck(container, pilot, ui, handlers) {
         </div>
 
         ${isActivityPhase ? `
-            <div style="background:var(--ct-sage-tint); border:1px solid #b8dcd0; border-radius:14px; padding:1.1rem 1.2rem; margin-bottom:1rem;">
-                <strong style="display:block; color:var(--ct-sage); margin-bottom:0.25rem;">Pre-Arranged Group Wind-Down Unlocked: ${escapeHtml(pilot.event.postActivity)}</strong>
+            <div style="background:var(--ct-secondary-tint); border:1.5px solid var(--ct-secondary); border-radius:14px; padding:1.1rem 1.2rem; margin-bottom:1rem;">
+                <strong style="display:block; color:var(--ct-secondary); margin-bottom:0.25rem;">Pre-Arranged Group Wind-Down Unlocked: ${escapeHtml(pilot.event.postActivity)}</strong>
                 <p style="margin:0; font-size:0.9rem; color:var(--ct-ink);">Everyone gathers together—zero awkward post-event lingering. Hand out or unlock these anonymous match/mismatch clues as an effortless conversation spark.</p>
             </div>
             <div class="clue-grid">
                 ${clueCards.map((c) => `
                     <div class="clue-box">
-                        <strong style="display:block; font-size:0.78rem; text-transform:uppercase; color:#8c5a06; margin-bottom:0.3rem;">Mystery Clue #${c.num}</strong>
+                        <strong style="display:block; font-size:0.78rem; text-transform:uppercase; color:var(--ct-highlight-ink); margin-bottom:0.3rem;">Mystery Clue #${c.num}</strong>
                         <div>${escapeHtml(c.text)}</div>
-                        ${ui.revealClueAnswers ? `<div style="margin-top:0.45rem; font-size:0.8rem; font-weight:800; color:var(--ct-sage);">Host Key: ${escapeHtml(c.answer)}</div>` : ""}
+                        ${ui.revealClueAnswers ? `<div style="margin-top:0.45rem; font-size:0.8rem; font-weight:800; color:var(--ct-secondary);">Host Key: ${escapeHtml(c.answer)}</div>` : ""}
                     </div>
                 `).join("")}
             </div>
@@ -94,7 +94,7 @@ export function renderLiveNightDeck(container, pilot, ui, handlers) {
                             </thead>
                             <tbody>
                                 ${(rounds[ui.activeRoundIdx]?.tables || []).map((t) => `
-                                    <tr style="${activeTable && activeTable.table === t.table ? "background:var(--ct-coral-tint); font-weight:700;" : ""}">
+                                    <tr style="${activeTable && activeTable.table === t.table ? "background:var(--ct-primary-tint); font-weight:700;" : ""}">
                                         <td>Table ${t.table}</td>
                                         <td>${escapeHtml(byId[t.aId]?.name || "")}</td>
                                         <td>${escapeHtml(byId[t.bId]?.name || "")}</td>
@@ -113,7 +113,7 @@ export function renderLiveNightDeck(container, pilot, ui, handlers) {
                         </div>
                         <h3 style="font-family:var(--ct-serif); font-size:1.38rem; margin:0 0 0.25rem;">Meet ${escapeHtml(partner.name)}</h3>
                         <p style="margin:0; font-size:0.86rem; color:var(--ct-muted);">${escapeHtml(partner.neighborhood)} &bull; ${escapeHtml(partner.intent)}</p>
-                        <strong style="display:block; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--ct-sage); margin-top:0.9rem;">
+                        <strong style="display:block; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--ct-secondary); margin-top:0.9rem;">
                             3 Curated Bonding Points for You Two
                         </strong>
                         <ul class="bonding-list">

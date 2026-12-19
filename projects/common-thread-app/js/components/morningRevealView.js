@@ -45,7 +45,7 @@ export function renderMorningRevealView(container, state, userProfile, pool, han
             <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap; margin-top:1.25rem;">
                 <span style="font-size:0.84rem; color:var(--ct-muted);">${votedCount} of ${pool.length} selected</span>
                 <button type="button" id="unlockRevealBtn" class="btn-pill-primary">
-                    ${state.theme === "matchbook" ? "Strike the Match &amp; Reveal →" : "Submit Private Picks &amp; Reveal Matches →"}
+                    Submit Private Picks &amp; Reveal Matches →
                 </button>
             </div>
         `;

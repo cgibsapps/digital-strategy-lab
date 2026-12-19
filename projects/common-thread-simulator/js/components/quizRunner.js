@@ -49,7 +49,7 @@ export function renderQuizRunner(container, state, handlers) {
                         <button type="button"
                             class="ct-btn-pill ${idx === state.currentQuestionIdx ? "is-selected" : ""}"
                             data-jump="${idx}"
-                            style="padding:0.24rem 0.55rem; font-size:0.76rem; ${state.answers[q.id] && idx !== state.currentQuestionIdx ? "background:#ebf5f1; border-color:#a5d4c5;" : ""}">
+                            style="padding:0.24rem 0.55rem; font-size:0.76rem; ${state.answers[q.id] && idx !== state.currentQuestionIdx ? "background:var(--ct-secondary-tint); border-color:var(--ct-secondary);" : ""}">
                             ${idx + 1}
                         </button>
                     `).join("")}

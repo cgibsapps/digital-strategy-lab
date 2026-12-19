@@ -115,16 +115,16 @@ export function renderEconomicsCalc(container, state, handlers) {
                 <div class="phone-card">
                     <strong>Revenue Split Breakdown (Per Event Night)</strong>
                     <div class="stacked-bar" role="img" aria-label="Cost and profit breakdown bar">
-                        <div class="bar-seg" style="width:${venuePct.toFixed(1)}%; background:#d95d39;" title="Venue Fee"></div>
-                        <div class="bar-seg" style="width:${hostPct.toFixed(1)}%; background:#e8a838;" title="Host Stipend"></div>
-                        <div class="bar-seg" style="width:${varPct.toFixed(1)}%; background:#8c7a6b;" title="Activity, Verification & Fees"></div>
-                        <div class="bar-seg" style="width:${profitPct.toFixed(1)}%; background:#2e6f5e;" title="Net Contribution"></div>
+                        <div class="bar-seg" style="width:${venuePct.toFixed(1)}%; background:var(--ct-primary);" title="Venue Fee"></div>
+                        <div class="bar-seg" style="width:${hostPct.toFixed(1)}%; background:var(--ct-highlight);" title="Host Stipend"></div>
+                        <div class="bar-seg" style="width:${varPct.toFixed(1)}%; background:var(--ct-accent);" title="Activity, Verification & Fees"></div>
+                        <div class="bar-seg" style="width:${profitPct.toFixed(1)}%; background:var(--ct-secondary);" title="Net Contribution"></div>
                     </div>
                     <div class="bar-legend">
-                        <span><span class="legend-dot" style="background:#d95d39;"></span>Venue ${formatCurrency(res.venueFee)}</span>
-                        <span><span class="legend-dot" style="background:#e8a838;"></span>Host ${formatCurrency(res.hostStipend)}</span>
-                        <span><span class="legend-dot" style="background:#8c7a6b;"></span>Activity + Verify + Stripe ${formatCurrency(res.activityCost + res.verificationCost + res.processingFees)}</span>
-                        <span><span class="legend-dot" style="background:#2e6f5e;"></span>Net ${formatCurrency(Math.max(0, res.netProfit))}</span>
+                        <span><span class="legend-dot" style="background:var(--ct-primary);"></span>Venue ${formatCurrency(res.venueFee)}</span>
+                        <span><span class="legend-dot" style="background:var(--ct-highlight);"></span>Host ${formatCurrency(res.hostStipend)}</span>
+                        <span><span class="legend-dot" style="background:var(--ct-accent);"></span>Activity + Verify + Stripe ${formatCurrency(res.activityCost + res.verificationCost + res.processingFees)}</span>
+                        <span><span class="legend-dot" style="background:var(--ct-secondary);"></span>Net ${formatCurrency(Math.max(0, res.netProfit))}</span>
                     </div>
                     <p class="phone-sub">
                         <strong>Logistics verdict:</strong> ${res.netProfit >= 150

@@ -50,7 +50,7 @@ export function renderIntakePanel(container, appState, handlers) {
                 </div>
             </div>
 
-            <div style="margin-top:1.25rem; padding:1rem 1.15rem; background:var(--ct-canvas); border:1px solid var(--ct-sand); border-radius:12px;">
+            <div style="margin-top:1.25rem; padding:1rem 1.15rem; background:var(--ct-canvas); border:1px solid var(--ct-border); border-radius:12px;">
                 <strong style="display:block; margin-bottom:0.65rem; font-size:0.9rem;">5 Everyday Trade-Off Dimensions (Drives Soft-75% Clustering &amp; 3 Bonding Points)</strong>
                 <div class="form-grid">
                     ${DIMENSIONS.map((d) => `
@@ -62,8 +62,8 @@ export function renderIntakePanel(container, appState, handlers) {
                 </div>
             </div>
 
-            <div style="margin-top:1.25rem; padding:1rem 1.15rem; background:var(--ct-sage-tint); border:1px solid #b9ddd1; border-radius:12px;">
-                <strong style="display:block; margin-bottom:0.4rem; color:#1c4f41;">Peer-Blind Verification Vault (Never Shown to Other Attendees)</strong>
+            <div style="margin-top:1.25rem; padding:1rem 1.15rem; background:var(--ct-secondary-tint); border:1.5px solid var(--ct-secondary); border-radius:12px;">
+                <strong style="display:block; margin-bottom:0.4rem; color:var(--ct-secondary);">Peer-Blind Verification Vault (Never Shown to Other Attendees)</strong>
                 <p style="margin:0 0 0.75rem; font-size:0.86rem; color:var(--ct-muted);">
                     Confirm SMS/21+ gate and run a simulated vault photo + liveness check so the host can verify you at the door.
                 </p>

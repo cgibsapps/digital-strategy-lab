@@ -1,3 +1,4 @@
+import { initThemeToggle } from "./utils/themeSync.js";
 import { loadPilotState, savePilotState, createFreshState } from "./services/pilotStore.js";
 import { buildRoundRobinSchedule, simulateRealisticVotes } from "./services/roundRobinEngine.js";
 import { renderIntakePanel } from "./components/intakePanel.js";
@@ -195,6 +196,7 @@ function renderWorkspace() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+    initThemeToggle();
     renderTabs();
     renderWorkspace();
 });

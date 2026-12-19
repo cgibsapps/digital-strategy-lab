@@ -14,11 +14,7 @@ export function renderLiveNightView(container, state, userProfile, pool, timerSt
 
     const promptsHeading = state.theme === "loom"
         ? "3 Shared Threads Woven Between You Two"
-        : state.theme === "riso"
-            ? "3 TALKING POINTS — SKIP THE SMALL TALK"
-            : state.theme === "matchbook"
-                ? "3 Conversation Sparks on the House"
-                : "3 Easy Ways to Kick Off This Round";
+        : "3 Easy Ways to Kick Off This Round";
 
     container.innerHTML = `
         <div class="evening-top">

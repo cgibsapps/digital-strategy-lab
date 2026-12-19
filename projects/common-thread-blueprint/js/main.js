@@ -1,3 +1,4 @@
+import { initThemeToggle } from "./utils/themeSync.js";
 import { DC_VENUE_PRESETS } from "./data/blueprintData.js";
 import { renderLandscapeCompare } from "./components/landscapeCompare.js";
 import { renderJourneyWireframe } from "./components/journeyWireframe.js";
@@ -74,6 +75,7 @@ function renderEcon() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+    initThemeToggle();
     renderLandscape();
     renderWireframe();
     renderTrust();

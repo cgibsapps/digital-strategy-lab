@@ -11,7 +11,7 @@ export function renderVaultPreview(container, state, handlers) {
                 <h2 id="vaultHeading">How Human Verification Works Without Spoiling the Blind Reveal</h2>
                 <p>Try the interactive verification preview below. Nothing is uploaded, transmitted, or stored—it runs 100% locally in your browser.</p>
             </div>
-            <span class="ct-pill-note" style="${isVerified ? "background:#ebf5f1; color:#1c5344; border-color:#a5d4c5;" : ""}">
+            <span class="ct-pill-note" style="${isVerified ? "background:var(--ct-secondary-tint); color:var(--ct-secondary); border-color:var(--ct-secondary);" : ""}">
                 ${isVerified ? "✓ Verified for Door Check-In (Hidden From Pool)" : "Simulation Ready"}
             </span>
         </div>

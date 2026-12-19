@@ -71,20 +71,20 @@ export function renderMatchEnginePanel(container, pilot, ui, handlers) {
             </div>
 
             <div>
-                <h3 style="font-family:var(--ct-serif); font-size:1.18rem; margin:0 0 0.6rem;">Mutual Spark Matches (72h Expiring Chat + DC Spot)</h3>
+                <h3 style="font-family:var(--ct-display); font-size:1.18rem; margin:0 0 0.6rem;">Mutual Spark Matches (72h Expiring Chat + DC Spot)</h3>
                 ${results.sparks.length === 0
                     ? `<p style="font-size:0.9rem; color:var(--ct-muted); margin-bottom:1rem;">No mutual Sparks computed yet—click <strong>Auto-Simulate Full Room Votes</strong> above or cast matching Spark votes from two guests.</p>`
                     : results.sparks.map((m) => `
                         <div class="match-card spark-card">
                             <strong>${escapeHtml(m.a.name)} &harr; ${escapeHtml(m.b.name)}</strong>
-                            <span style="font-size:0.78rem; color:#8c5a06; font-weight:700; margin-left:0.4rem;">(${m.score}% hidden compatibility)</span>
+                            <span style="font-size:0.78rem; color:var(--ct-highlight-ink); font-weight:700; margin-left:0.4rem;">(${m.score}% hidden compatibility)</span>
                             <div style="font-size:0.86rem; margin-top:0.25rem;">
                                 <strong>Auto-Loaded DC Date Nudge:</strong> ${escapeHtml(m.dateSpot)}
                             </div>
                         </div>
                     `).join("")}
 
-                <h3 style="font-family:var(--ct-serif); font-size:1.18rem; margin:1.15rem 0 0.6rem;">Mutual Friend Connections (Optional Follow-Up Hang)</h3>
+                <h3 style="font-family:var(--ct-display); font-size:1.18rem; margin:1.15rem 0 0.6rem;">Mutual Friend Connections (Optional Follow-Up Hang)</h3>
                 ${results.friends.length === 0
                     ? `<p style="font-size:0.9rem; color:var(--ct-muted);">No mutual Friend connections yet.</p>`
                     : results.friends.map((m) => `
