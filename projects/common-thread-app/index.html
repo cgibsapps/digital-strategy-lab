@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>common thread &mdash; real-life speed-dating pools in DC</title>
+    <meta name="description" content="Meet 16 or 24 compatible locals in Washington, DC. Photo-blind until walk-in, verified behind the scenes, 3 live talking points per round, and a neighborhood hangout after.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/common-thread-app/styles.css">
+    <script type="module" src="/projects/common-thread-app/js/main.js"></script>
+</head>
+<body data-track="social-connection">
+    <!-- Slim Lab Wrapper Nav (Auto-hidden in ?app=true or ?embed=true mode) -->
+    <nav class="lab-nav ct-lab-chrome" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <div class="nav-right">
+                <span class="nav-badge ct-nav-badge">Common Thread &bull; Part 4 of 4</span>
+                <button type="button" id="copyPureAppLinkBtn" class="ct-share-btn" title="Copy clean prototype link without Lab navigation">Share Pure App Link</button>
+                <a href="/projects/common-thread-app/?app=true" target="_blank" rel="noopener" class="fullscreen-link">Open Pure App &#8599;</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Collapsible Lab Context, Framing Triad & 30-Second Walkthrough (Hidden in ?app=true / ?embed=true) -->
+    <div class="ct-lab-chrome ct-lab-drawer-wrap">
+        <nav class="series-bar" aria-label="Common Thread 4-Project Series">
+            <span class="series-label">Common Thread Series:</span>
+            <a href="/projects/common-thread-blueprint/" class="series-pill">1. Strategy &amp; Economics</a>
+            <a href="/projects/common-thread-simulator/" class="series-pill">2. Pool Simulator</a>
+            <a href="/projects/common-thread-pilot/" class="series-pill">3. Live Host Companion</a>
+            <a href="/projects/common-thread-app/" class="series-pill is-active" aria-current="page">4. Interactive Web App</a>
+        </nav>
+
+        <details class="tool-notes-drawer ct-notes-drawer">
+            <summary>
+                <span><strong>Lab Notes &amp; 30-Second Walkthrough</strong> &mdash; Why this prototype feels like a real DC consumer app (plus how to test every screen)</span>
+            </summary>
+            <div class="tool-notes-body">
+                <section class="framing-grid" aria-label="Strategic context">
+                    <div class="framing-card">
+                        <h2>The Problem</h2>
+                        <p>Strategy decks and math simulators prove an idea on paper, but friends, testers, and investors only truly <em>feel</em> a social product when they can tap through it like a real app on their phone.</p>
+                    </div>
+                    <div class="framing-card">
+                        <h2>How It Works</h2>
+                        <p>Takes 222&rsquo;s tactile fill-in-the-sentence editorial charm and flips it into a brighter, more playful, zero-mystery Washington, DC web app&mdash;working end-to-end from customizable night picker and real camera/photo vault verification to candlelit live 3-point date cards, mystery clues, and an interactive 72-hour match chat.</p>
+                    </div>
+                    <div class="framing-card">
+                        <h2>The Leadership Takeaway</h2>
+                        <p>Bridges product strategy and real consumer craft: one shareable URL (<code>?app=true</code>) lets anyone experience the entire attendee journey with zero logins, zero servers, and zero saved personal data.</p>
+                    </div>
+                </section>
+
+                <section class="panel guide-panel" aria-labelledby="guideHeading">
+                    <div class="guide-grid">
+                        <div class="guide-why">
+                            <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
+                            <p>
+                                Parts 1&ndash;3 explored the business math, clustering algorithm, and host run-of-show behind Common Thread. Part 4 puts the real consumer app directly in someone&rsquo;s hands so you can text them a link and ask: <em>&ldquo;Would you actually go to this on a Thursday night in DC?&rdquo;</em>
+                            </p>
+                            <p>
+                                Everything runs locally in your browser (<code>localStorage</code>) so your answers, optional camera/photo vault check, private round notes, and match chats stay 100% on your device. Click <strong>Share Pure App Link</strong> above to send someone the distraction-free standalone app view (<code>?app=true</code>).
+                            </p>
+                        </div>
+
+                        <div class="guide-walkthrough">
+                            <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
+                            <ol class="walkthrough-steps">
+                                <li>
+                                    <strong>Customize your Thursday night:</strong> Tap the glowing pill slots in the welcome sentence (try switching <strong>16 locals</strong> &rarr; <strong>24 locals</strong> or <strong>adams morgan</strong> &rarr; <strong>dupont circle</strong>), then hit <strong>save my seat &rarr;</strong>.
+                                </li>
+                                <li>
+                                    <strong>Try the vibe check &amp; verification vault:</strong> Answer the 8 quick trade-off cards (or tap <em>quick-fill demo</em>), then test the peer-blind verification check with your live camera, a local photo, or 1-tap demo pass.
+                                </li>
+                                <li>
+                                    <strong>Step into Thursday night:</strong> Open your boarding pass, tap <strong>Check In at Door</strong>, run a live <strong>candlelit 1-on-1 round</strong> with 3 bonding points tailored to your real answers, and jot a quick memory note.
+                                </li>
+                                <li>
+                                    <strong>Play clues &amp; test the 72h chat:</strong> Guess a mystery clue at the group hangout, cast <strong>Spark / Friend / Pass</strong> votes on Friday morning, and send a message inside a mutual match&rsquo;s <strong>72-hour DC date chat</strong>.
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </details>
+    </div>
+
+    <!-- Real Consumer Web App Stage -->
+    <div id="ctAppShell" class="ct-app-shell">
+        <header id="ctAppHeader" class="ct-app-header"></header>
+        <main id="ctAppStage" class="ct-app-stage" aria-live="polite"></main>
+        <nav id="ctAppDock" class="ct-app-dock" aria-label="App timeline navigation"></nav>
+    </div>
+
+    <!-- Discreet Host / Safety Support Modal -->
+    <div id="ctSafetyModal" class="ct-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="safetyModalTitle">
+        <div class="ct-modal-card">
+            <div class="ct-modal-head">
+                <h2 id="safetyModalTitle">need your host? we&rsquo;ve got you.</h2>
+                <button type="button" id="closeSafetyModalBtn" class="ct-icon-btn" aria-label="Close safety drawer">&times;</button>
+            </div>
+            <p class="ct-modal-sub">
+                Your Common Thread host is on-site all evening near the check-in bar. Anything you tap below goes privately to them&mdash;zero awkward scene.
+            </p>
+            <div class="ct-safety-options">
+                <button type="button" class="ct-safety-action" data-safety="check">
+                    <strong>quiet check-in at my table</strong>
+                    <span>host casually walks over for a quick refill check</span>
+                </button>
+                <button type="button" class="ct-safety-action" data-safety="skip">
+                    <strong>sit out the next round</strong>
+                    <span>take a 6-minute breather at the bar, no questions asked</span>
+                </button>
+                <button type="button" class="ct-safety-action" data-safety="flag">
+                    <strong>flag uncomfortable behavior privately</strong>
+                    <span>triggers immediate confidential host review &amp; follow-up</span>
+                </button>
+            </div>
+            <p id="safetyFeedback" class="ct-safety-feedback" aria-live="polite"></p>
+        </div>
+    </div>
+
+    <footer class="ct-lab-chrome">
+        <div class="container">
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab &bull; Common Thread Series (Part 4 of 4) &bull; Interactive Client-Side Prototype (Zero PII Sent)</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -81,10 +81,11 @@ window.LAB_JOB_PACKS = {
         ]
     },
     'common-thread': {
-        eyebrow: '3-Project Product Lab Series • Washington, DC',
-        title: 'Common Thread — Social Connection Trilogy',
-        subtitle: 'Three connected prototypes exploring a warm, peer-blind, soft-75% compatibility speed-dating pool with pre-arranged neighborhood activities in Washington, DC: strategy & unit economics, live clustering simulation, and a working Thursday-night host companion.',
+        eyebrow: '4-Project Product Lab Series • Washington, DC',
+        title: 'Common Thread — Washington, DC Social Connection Series',
+        subtitle: 'Four connected prototypes exploring a warm, peer-blind, soft-75% compatibility speed-dating pool in Washington, DC: a real-feel interactive consumer web app prototype, product & unit-economics blueprint, live clustering simulator, and Thursday-night host companion.',
         projects: [
+            'common-thread-app',
             'common-thread-blueprint',
             'common-thread-simulator',
             'common-thread-pilot'
