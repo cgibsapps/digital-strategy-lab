@@ -3,24 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>common thread &mdash; real-life speed-dating pools in DC</title>
+    <title>Common Thread — Real-Life Speed-Dating Pools in DC</title>
     <meta name="description" content="Meet 16 or 24 compatible locals in Washington, DC. Photo-blind until walk-in, verified behind the scenes, 3 live talking points per round, and a neighborhood hangout after.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=IBM+Plex+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Outfit:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/projects/common-thread-app/styles.css">
     <script type="module" src="/projects/common-thread-app/js/main.js"></script>
 </head>
-<body data-track="social-connection">
+<body data-track="social-connection" data-ct-theme="loom">
     <!-- Slim Lab Wrapper Nav (Auto-hidden in ?app=true or ?embed=true mode) -->
     <nav class="lab-nav ct-lab-chrome" aria-label="Portfolio navigation">
         <div class="lab-nav-inner">
             <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
             <div class="nav-right">
                 <span class="nav-badge ct-nav-badge">Common Thread &bull; Part 4 of 4</span>
-                <button type="button" id="copyPureAppLinkBtn" class="ct-share-btn" title="Copy clean prototype link without Lab navigation">Share Pure App Link</button>
-                <a href="/projects/common-thread-app/?app=true" target="_blank" rel="noopener" class="fullscreen-link">Open Pure App &#8599;</a>
+                <button type="button" id="copyPureAppLinkBtn" class="ct-share-btn" title="Copy clean standalone app link locked to your currently active theme">Share Pure App Link</button>
+                <a href="/projects/common-thread-app/?app=true&theme=loom" id="openPureAppLink" target="_blank" rel="noopener" class="fullscreen-link">Open Pure App &#8599;</a>
             </div>
         </div>
     </nav>
@@ -37,21 +37,21 @@
 
         <details class="tool-notes-drawer ct-notes-drawer">
             <summary>
-                <span><strong>Lab Notes &amp; 30-Second Walkthrough</strong> &mdash; Why this prototype feels like a real DC consumer app (plus how to test every screen)</span>
+                <span><strong>Lab Notes &amp; 30-Second Walkthrough</strong> &mdash; Test all 4 original Common Thread visual themes live &amp; side-by-side</span>
             </summary>
             <div class="tool-notes-body">
                 <section class="framing-grid" aria-label="Strategic context">
                     <div class="framing-card">
                         <h2>The Problem</h2>
-                        <p>Strategy decks and math simulators prove an idea on paper, but friends, testers, and investors only truly <em>feel</em> a social product when they can tap through it like a real app on their phone.</p>
+                        <p>Great IRL dating apps need a look and feel that belongs entirely to them—warm, playful, and grounded in Washington, DC without copying dark mystery-club tropes.</p>
                     </div>
                     <div class="framing-card">
                         <h2>How It Works</h2>
-                        <p>Takes 222&rsquo;s tactile fill-in-the-sentence editorial charm and flips it into a brighter, more playful, zero-mystery Washington, DC web app&mdash;working end-to-end from customizable night picker and real camera/photo vault verification to candlelit live 3-point date cards, mystery clues, and an interactive 72-hour match chat.</p>
+                        <p>Built as a real-feel end-to-end prototype with a live 4-Theme Preview Studio (<strong>Loom &amp; Stitch</strong>, <strong>Neighborhood Risograph</strong>, <strong>Collectible Bar Matchbook</strong>, and <strong>Golden Hour Patio</strong>) that reshapes the welcome hero, door pass, evening round atmosphere, typography, and colors in one click.</p>
                     </div>
                     <div class="framing-card">
                         <h2>The Leadership Takeaway</h2>
-                        <p>Bridges product strategy and real consumer craft: one shareable URL (<code>?app=true</code>) lets anyone experience the entire attendee journey with zero logins, zero servers, and zero saved personal data.</p>
+                        <p>Lets you test distinct brand identities side-by-side on the exact same working UX—then copy a distraction-free <code>?app=true&amp;theme=...</code> link to send straight to friends or beta testers.</p>
                     </div>
                 </section>
 
@@ -60,10 +60,10 @@
                         <div class="guide-why">
                             <h2 id="guideHeading" class="panel-title">Why This Exists (And Why It Matters)</h2>
                             <p>
-                                Parts 1&ndash;3 explored the business math, clustering algorithm, and host run-of-show behind Common Thread. Part 4 puts the real consumer app directly in someone&rsquo;s hands so you can text them a link and ask: <em>&ldquo;Would you actually go to this on a Thursday night in DC?&rdquo;</em>
+                                Before locking in one visual brand for Common Thread, it helps to feel how different aesthetics change the emotional temperature of the exact same Thursday night. Every button, camera/photo check, round timer, mystery clue, and 72-hour chat works across all four themes.
                             </p>
                             <p>
-                                Everything runs locally in your browser (<code>localStorage</code>) so your answers, optional camera/photo vault check, private round notes, and match chats stay 100% on your device. Click <strong>Share Pure App Link</strong> above to send someone the distraction-free standalone app view (<code>?app=true</code>).
+                                When you find your favorite look, click <strong>Share Pure App Link</strong> in the top bar—it automatically encodes your active theme (<code>?app=true&amp;theme=...</code>) and hides the Lab chrome and theme studio bar for whoever opens it.
                             </p>
                         </div>
 
@@ -71,16 +71,16 @@
                             <h3 class="guide-subhead">Try This 30-Second Walkthrough</h3>
                             <ol class="walkthrough-steps">
                                 <li>
-                                    <strong>Customize your Thursday night:</strong> Tap the glowing pill slots in the welcome sentence (try switching <strong>16 locals</strong> &rarr; <strong>24 locals</strong> or <strong>adams morgan</strong> &rarr; <strong>dupont circle</strong>), then hit <strong>save my seat &rarr;</strong>.
+                                    <strong>Compare all 4 themes side-by-side:</strong> Click <strong>Compare All 4 Side-by-Side</strong> in the Theme Preview Studio bar right below to see every palette, font pairing, and hero concept at once.
                                 </li>
                                 <li>
-                                    <strong>Try the vibe check &amp; verification vault:</strong> Answer the 8 quick trade-off cards (or tap <em>quick-fill demo</em>), then test the peer-blind verification check with your live camera, a local photo, or 1-tap demo pass.
+                                    <strong>Switch themes mid-flow:</strong> Click any theme pill (<strong>Loom &amp; Stitch</strong>, <strong>Risograph Flyer</strong>, <strong>Bar Matchbook</strong>, or <strong>Golden Hour Patio</strong>) on any screen—your progress, notes, and chat stay intact while the entire UI transforms.
                                 </li>
                                 <li>
-                                    <strong>Step into Thursday night:</strong> Open your boarding pass, tap <strong>Check In at Door</strong>, run a live <strong>candlelit 1-on-1 round</strong> with 3 bonding points tailored to your real answers, and jot a quick memory note.
+                                    <strong>Test the live night &amp; verification vault:</strong> Customize your DC pool on Screen 1, try the live camera/photo check on Screen 2, then step into Screen 4 to see each theme&rsquo;s distinct evening round atmosphere.
                                 </li>
                                 <li>
-                                    <strong>Play clues &amp; test the 72h chat:</strong> Guess a mystery clue at the group hangout, cast <strong>Spark / Friend / Pass</strong> votes on Friday morning, and send a message inside a mutual match&rsquo;s <strong>72-hour DC date chat</strong>.
+                                    <strong>Share your winner cleanly:</strong> Once one theme feels right, click <strong>Share Pure App Link</strong> to send a standalone, switcher-free prototype locked to that theme.
                                 </li>
                             </ol>
                         </div>
@@ -90,8 +90,11 @@
         </details>
     </div>
 
+    <!-- Live 4-Theme Preview Studio Bar (Hidden automatically in ?app=true standalone share mode) -->
+    <section id="ctThemeStudioBar" class="ct-theme-studio ct-lab-chrome" aria-label="4-Theme Preview Switcher"></section>
+
     <!-- Real Consumer Web App Stage -->
-    <div id="ctAppShell" class="ct-app-shell">
+    <div id="ctAppShell" class="ct-app-shell" data-ct-theme="loom">
         <header id="ctAppHeader" class="ct-app-header"></header>
         <main id="ctAppStage" class="ct-app-stage" aria-live="polite"></main>
         <nav id="ctAppDock" class="ct-app-dock" aria-label="App timeline navigation"></nav>
@@ -101,7 +104,7 @@
     <div id="ctSafetyModal" class="ct-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="safetyModalTitle">
         <div class="ct-modal-card">
             <div class="ct-modal-head">
-                <h2 id="safetyModalTitle">need your host? we&rsquo;ve got you.</h2>
+                <h2 id="safetyModalTitle">Need your host? We&rsquo;ve got you.</h2>
                 <button type="button" id="closeSafetyModalBtn" class="ct-icon-btn" aria-label="Close safety drawer">&times;</button>
             </div>
             <p class="ct-modal-sub">
@@ -109,16 +112,16 @@
             </p>
             <div class="ct-safety-options">
                 <button type="button" class="ct-safety-action" data-safety="check">
-                    <strong>quiet check-in at my table</strong>
-                    <span>host casually walks over for a quick refill check</span>
+                    <strong>Quiet check-in at my table</strong>
+                    <span>Host casually walks over for a quick refill check</span>
                 </button>
                 <button type="button" class="ct-safety-action" data-safety="skip">
-                    <strong>sit out the next round</strong>
-                    <span>take a 6-minute breather at the bar, no questions asked</span>
+                    <strong>Sit out the next round</strong>
+                    <span>Take a 6-minute breather at the bar, no questions asked</span>
                 </button>
                 <button type="button" class="ct-safety-action" data-safety="flag">
-                    <strong>flag uncomfortable behavior privately</strong>
-                    <span>triggers immediate confidential host review &amp; follow-up</span>
+                    <strong>Flag uncomfortable behavior privately</strong>
+                    <span>Triggers immediate confidential host review &amp; follow-up</span>
                 </button>
             </div>
             <p id="safetyFeedback" class="ct-safety-feedback" aria-live="polite"></p>
@@ -127,7 +130,7 @@
 
     <footer class="ct-lab-chrome">
         <div class="container">
-            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab &bull; Common Thread Series (Part 4 of 4) &bull; Interactive Client-Side Prototype (Zero PII Sent)</p>
+            <p>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab &bull; Common Thread Series (Part 4 of 4) &bull; Interactive 4-Theme Client-Side Prototype (Zero PII Sent)</p>
         </div>
     </footer>
 </body>

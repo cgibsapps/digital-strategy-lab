@@ -1,6 +1,8 @@
 import { SENTENCE_SLOTS, VIBE_QUESTIONS } from "./data/appData.js";
+import { THEMES } from "./data/themes.js";
 import { loadAppState, saveAppState, createFreshAppState, populateDemoUser } from "./services/appStore.js";
 import { scoreProfile, getClusteredPool } from "./services/matchingService.js";
+import { renderThemeBar, renderCompareAllView } from "./components/themeSwitcher.js";
 import { renderWelcomeView } from "./components/welcomeView.js";
 import { renderOnboardingView, stopCameraStream } from "./components/onboardingView.js";
 import { renderHubView } from "./components/hubView.js";
@@ -16,6 +18,11 @@ if (params.get("embed") === "true") {
 if (params.get("app") === "true") {
     document.body.classList.add("pure-app-mode");
 }
+if (params.get("preview") === "true") {
+    document.body.classList.add("show-theme-studio");
+}
+
+const VALID_THEME_IDS = THEMES.map((t) => t.id);
 
 const shuffledOptions = {};
 VIBE_QUESTIONS.forEach((q) => {
@@ -23,6 +30,18 @@ VIBE_QUESTIONS.forEach((q) => {
 });
 
 let state = loadAppState();
+
+const urlTheme = (params.get("theme") || "").trim().toLowerCase();
+if (VALID_THEME_IDS.includes(urlTheme)) {
+    state.theme = urlTheme;
+} else if (!VALID_THEME_IDS.includes(state.theme)) {
+    state.theme = "loom";
+}
+
+if (params.get("compare") === "true") {
+    state.compareMode = true;
+}
+
 if (params.get("screen") && ["welcome", "onboard", "hub", "live", "clues", "reveal"].includes(params.get("screen"))) {
     if (params.get("screen") !== "welcome" && params.get("screen") !== "onboard") {
         populateDemoUser(state);
@@ -65,6 +84,30 @@ function resetRoundTimer() {
     timerState.secondsLeft = SENTENCE_SLOTS.poolSize[state.slots.poolSizeIdx].mins * 60;
 }
 
+function syncThemeUrl() {
+    if (window.history && typeof window.history.replaceState === "function") {
+        const url = new URL(window.location.href);
+        url.searchParams.set("theme", state.theme);
+        if (state.compareMode) url.searchParams.set("compare", "true");
+        else url.searchParams.delete("compare");
+        window.history.replaceState({}, "", url.toString());
+    }
+    const pureLink = document.getElementById("openPureAppLink");
+    if (pureLink) {
+        pureLink.href = `/projects/common-thread-app/?app=true&theme=${encodeURIComponent(state.theme)}`;
+    }
+}
+
+function applyTheme(themeId, { exitCompare = true } = {}) {
+    if (!VALID_THEME_IDS.includes(themeId)) return;
+    state.theme = themeId;
+    if (exitCompare) state.compareMode = false;
+    document.body.dataset.ctTheme = state.theme;
+    saveAppState(state);
+    syncThemeUrl();
+    renderApp();
+}
+
 function goScreen(nextScreen) {
     if (state.screen === "onboard" && nextScreen !== "onboard") {
         stopCameraStream();
@@ -75,32 +118,51 @@ function goScreen(nextScreen) {
     if (["hub", "live", "clues", "reveal"].includes(nextScreen) && !state.user.vaultVerified) {
         populateDemoUser(state);
     }
+    state.compareMode = false;
     state.screen = nextScreen;
     saveAppState(state);
+    syncThemeUrl();
     renderApp();
     const shell = document.getElementById("ctAppShell");
     if (shell) shell.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function renderChrome() {
+    document.body.dataset.ctTheme = state.theme;
     const shell = document.getElementById("ctAppShell");
     const header = document.getElementById("ctAppHeader");
     const dock = document.getElementById("ctAppDock");
-    const isEvening = state.screen === "live";
+    const themeBar = document.getElementById("ctThemeStudioBar");
+    const isEvening = state.screen === "live" && !state.compareMode;
 
+    shell.dataset.ctTheme = state.theme;
     shell.classList.toggle("is-evening", isEvening);
 
+    if (themeBar) {
+        renderThemeBar(themeBar, state, {
+            onSelectTheme: (id) => applyTheme(id, { exitCompare: true }),
+            onToggleCompare: () => {
+                stopTimer();
+                stopCameraStream();
+                state.compareMode = !state.compareMode;
+                syncThemeUrl();
+                renderApp();
+            }
+        });
+    }
+
     const hood = SENTENCE_SLOTS.neighborhood[state.slots.neighborhoodIdx].label;
+    const brandText = state.theme === "riso" ? "COMMON THREAD" : "Common Thread";
 
     header.innerHTML = `
         <button type="button" id="brandHomeBtn" class="ct-brand-btn" aria-label="Common Thread home">
-            <span class="ct-brand-mark" aria-hidden="true">ct</span>
-            <span>common thread</span>
+            <span class="ct-brand-mark" aria-hidden="true">CT</span>
+            <span>${brandText}</span>
         </button>
         <div class="ct-header-pills">
-            <span class="ct-quiet-pill" style="cursor:default;">dc &bull; ${hood}</span>
-            <button type="button" id="openSafetyBtn" class="ct-quiet-pill is-safety">need host?</button>
-            <button type="button" id="resetProtoBtn" class="ct-quiet-pill" title="Start prototype fresh">restart</button>
+            <span class="ct-quiet-pill" style="cursor:default;">DC &bull; ${hood}</span>
+            <button type="button" id="openSafetyBtn" class="ct-quiet-pill is-safety">Need Host?</button>
+            <button type="button" id="resetProtoBtn" class="ct-quiet-pill" title="Start prototype fresh">Restart</button>
         </div>
     `;
 
@@ -112,24 +174,24 @@ function renderChrome() {
     header.querySelector("#resetProtoBtn").addEventListener("click", () => {
         stopTimer();
         stopCameraStream();
-        state = createFreshAppState();
+        state = createFreshAppState(state.theme);
         saveAppState(state);
         resetRoundTimer();
         renderApp();
     });
 
     const dockItems = [
-        { id: "welcome", label: "1. pick night" },
-        { id: "onboard", label: "2. vibe & vault" },
-        { id: "hub", label: "3. my pass" },
-        { id: "live", label: "4. live rounds" },
-        { id: "clues", label: "5. clues" },
-        { id: "reveal", label: "6. fri 9am matches" }
+        { id: "welcome", label: "1. Pick Night" },
+        { id: "onboard", label: "2. Vibe & Vault" },
+        { id: "hub", label: "3. My Pass" },
+        { id: "live", label: "4. Live Rounds" },
+        { id: "clues", label: "5. Clues" },
+        { id: "reveal", label: "6. Fri 9AM Matches" }
     ];
 
     dock.innerHTML = dockItems.map((it) => `
-        <button type="button" class="ct-dock-btn ${state.screen === it.id ? "is-active" : ""}" data-dock="${it.id}">
-            ${state.screen === it.id ? `<span class="ct-dock-dot" aria-hidden="true"></span>` : ""}
+        <button type="button" class="ct-dock-btn ${!state.compareMode && state.screen === it.id ? "is-active" : ""}" data-dock="${it.id}">
+            ${!state.compareMode && state.screen === it.id ? `<span class="ct-dock-dot" aria-hidden="true"></span>` : ""}
             ${it.label}
         </button>
     `).join("");
@@ -142,6 +204,18 @@ function renderChrome() {
 function renderApp() {
     renderChrome();
     const stage = document.getElementById("ctAppStage");
+
+    if (state.compareMode) {
+        renderCompareAllView(stage, state, {
+            onLaunchTheme: (id) => applyTheme(id, { exitCompare: true }),
+            onCopyThemeLink: async (id) => {
+                const url = `${window.location.origin}/projects/common-thread-app/?app=true&theme=${encodeURIComponent(id)}`;
+                await copyToClipboard(url);
+            }
+        });
+        return;
+    }
+
     const userProfile = scoreProfile(state.user.answers);
     const poolSize = SENTENCE_SLOTS.poolSize[state.slots.poolSizeIdx].value;
     const pool = getClusteredPool(userProfile, poolSize);
@@ -321,7 +395,6 @@ function renderApp() {
                 saveAppState(state);
                 renderApp();
 
-                // Realistic friendly reply from DC match so testing feels alive
                 setTimeout(() => {
                     const replyText = isFirstMsg
                         ? partner.chatReply
@@ -338,19 +411,17 @@ function renderApp() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    // Wire pure-app share link button in Lab nav
     const shareBtn = document.getElementById("copyPureAppLinkBtn");
     if (shareBtn) {
         shareBtn.addEventListener("click", async () => {
-            const url = `${window.location.origin}/projects/common-thread-app/?app=true`;
+            const url = `${window.location.origin}/projects/common-thread-app/?app=true&theme=${encodeURIComponent(state.theme)}`;
             await copyToClipboard(url);
             const orig = shareBtn.textContent;
-            shareBtn.textContent = "Copied Pure App Link ✓";
+            shareBtn.textContent = `Copied (${state.theme}) Link ✓`;
             setTimeout(() => { shareBtn.textContent = orig; }, 2200);
         });
     }
 
-    // Wire discreet host safety modal
     const modal = document.getElementById("ctSafetyModal");
     const closeBtn = document.getElementById("closeSafetyModalBtn");
     const fb = document.getElementById("safetyFeedback");
@@ -369,5 +440,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
+    syncThemeUrl();
     renderApp();
 });

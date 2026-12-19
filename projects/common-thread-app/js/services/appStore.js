@@ -1,9 +1,11 @@
 import { VIBE_QUESTIONS } from "../data/appData.js";
 
-const STORAGE_KEY = "common_thread_real_app_v1";
+const STORAGE_KEY = "common_thread_real_app_v2";
 
-export function createFreshAppState() {
+export function createFreshAppState(theme = "loom") {
     return {
+        theme,
+        compareMode: false,
         screen: "welcome", // welcome | onboard | hub | live | clues | reveal
         onboardStep: "hello", // hello | vibe | vault
         vibeIdx: 0,
@@ -51,21 +53,21 @@ export function loadAppState() {
         if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && parsed.slots && parsed.user) {
+                if (!parsed.theme) parsed.theme = "loom";
+                parsed.compareMode = false;
                 return parsed;
             }
         }
     } catch {
         // Ignore storage errors
     }
-    return createFreshAppState();
+    return createFreshAppState("loom");
 }
 
 export function saveAppState(state) {
     try {
-        // Keep base64 photo compact or safe in localStorage
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {
-        // Fallback without photo if quota exceeded
         try {
             const slim = { ...state, user: { ...state.user, vaultPhotoDataUrl: null } };
             localStorage.setItem(STORAGE_KEY, JSON.stringify(slim));

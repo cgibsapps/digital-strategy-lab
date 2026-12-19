@@ -1,10 +1,12 @@
 import { SENTENCE_SLOTS } from "../data/appData.js";
+import { getThemeById } from "../data/themes.js";
 import { escapeHtml, renderDoorQrSvg } from "../utils/helpers.js";
 
 export function renderHubView(container, state, pool, handlers) {
     const poolSlot = SENTENCE_SLOTS.poolSize[state.slots.poolSizeIdx];
     const hoodSlot = SENTENCE_SLOTS.neighborhood[state.slots.neighborhoodIdx];
     const actSlot = SENTENCE_SLOTS.activity[state.slots.activityIdx];
+    const themeObj = getThemeById(state.theme);
     const u = state.user;
 
     const avgCompat = Math.round(pool.reduce((acc, p) => acc + p.hiddenScore, 0) / pool.length);
@@ -15,57 +17,58 @@ export function renderHubView(container, state, pool, handlers) {
     ];
 
     container.innerHTML = `
-        <section class="boarding-pass" aria-label="Your Thursday Common Thread Boarding Pass">
+        <section class="boarding-pass pass-style-${state.theme}" aria-label="Your Thursday Common Thread Boarding Pass">
             <div class="pass-top">
-                <span class="live-badge"><span class="pulse-dot" aria-hidden="true"></span> your dc pool is locked (${poolSlot.value}/${poolSlot.value} verified)</span>
-                <span class="live-badge">soft-75% cluster ready</span>
+                <span class="live-badge"><span class="pulse-dot" aria-hidden="true"></span> ${escapeHtml(themeObj.passTitlePrefix)} (${poolSlot.value}/${poolSlot.value} verified)</span>
+                <span class="live-badge">soft-75% pool locked</span>
             </div>
-            <h2 class="pass-title">see you thursday, ${escapeHtml((u.name || "friend").toLowerCase())}.</h2>
-            <p style="margin:0; font-size:0.9rem; color:var(--ct-pine-muted);">
+            <h2 class="pass-title">See you Thursday, ${escapeHtml(u.name || "Friend")}.</h2>
+            <p class="pass-subline">
                 Zero cryptic alley drops&mdash;here&rsquo;s your exact neighborhood venue and schedule 24 hours ahead.
             </p>
 
             <div class="pass-meta-grid">
                 <div>
-                    <span class="pass-meta-label">where</span>
+                    <span class="pass-meta-label">Where</span>
                     <span class="pass-meta-val">${escapeHtml(hoodSlot.venue)}</span>
-                    <div style="font-size:0.78rem; color:var(--ct-pine-muted);">${escapeHtml(hoodSlot.address)} &bull; ${escapeHtml(hoodSlot.label)}</div>
+                    <div class="pass-meta-detail">${escapeHtml(hoodSlot.address)} &bull; ${escapeHtml(hoodSlot.label)}</div>
                 </div>
                 <div>
-                    <span class="pass-meta-label">when &amp; format</span>
+                    <span class="pass-meta-label">When &amp; Format</span>
                     <span class="pass-meta-val">Thursday &bull; 7:00 PM</span>
-                    <div style="font-size:0.78rem; color:var(--ct-pine-muted);">${poolSlot.rounds} rounds &times; ${poolSlot.mins} min (photo-blind)</div>
+                    <div class="pass-meta-detail">${poolSlot.rounds} rounds &times; ${poolSlot.mins} min (photo-blind)</div>
                 </div>
                 <div>
-                    <span class="pass-meta-label">8:15 pm group wind-down</span>
+                    <span class="pass-meta-label">8:15 PM Wind-Down</span>
                     <span class="pass-meta-val">${escapeHtml(actSlot.label)}</span>
-                    <div style="font-size:0.78rem; color:var(--ct-pine-muted);">${escapeHtml(actSlot.full)}</div>
+                    <div class="pass-meta-detail">${escapeHtml(actSlot.full)}</div>
                 </div>
             </div>
 
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap;">
-                <span style="font-size:0.82rem; color:var(--ct-pine-muted);">
-                    Quietly clustered around your vibe (~${avgCompat}% room avg &bull; hidden live)
+            <div class="pass-bottom-row">
+                <span class="pass-compat-note">
+                    Quietly clustered around your answers (~${avgCompat}% room avg &bull; hidden live)
                 </span>
-                <button type="button" id="enterLiveNightBtn" class="ct-cta-cream" style="padding:0.72rem 1.45rem; font-size:0.96rem;">
-                    ${u.checkedIn ? "enter round 1 &rarr;" : "check in &amp; start thursday night &rarr;"}
+                <button type="button" id="enterLiveNightBtn" class="pass-cta-btn">
+                    ${u.checkedIn ? "Enter Round 1 →" : "Check In &amp; Start Thursday Night →"}
                 </button>
             </div>
+            ${state.theme === "matchbook" ? `<div class="mb-striker-strip pass-striker" aria-hidden="true"><span>COMMON THREAD DC &bull; ADMIT ONE VERIFIED LOCAL</span></div>` : ""}
         </section>
 
         <div class="hub-grid">
-            <section class="hub-card is-gold">
-                <span class="onboard-kicker" style="color:#8a5a05;">wednesday 6:00 pm &bull; room tease</span>
+            <section class="hub-card is-highlight">
+                <span class="onboard-kicker">Wednesday 6:00 PM &bull; Room Tease</span>
                 <h3>3 fun facts floating around your room</h3>
-                <p style="margin:0; font-size:0.86rem; color:#6b4c14;">Zero homework&mdash;just a playful preview before walk-in. Full mystery clue game unlocks at the ${escapeHtml(actSlot.label)} hangout after your rounds.</p>
+                <p style="margin:0; font-size:0.86rem; color:var(--ct-muted);">Zero homework&mdash;just a playful preview before walk-in. The full mystery clue deck unlocks at the ${escapeHtml(actSlot.label)} hangout after your rounds.</p>
                 <ul class="tease-bullets">
                     ${teasers.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}
                 </ul>
             </section>
 
-            <section class="hub-card">
-                <span class="onboard-kicker">thursday 6:50 pm &bull; door check-in pass</span>
-                <h3>peer-blind, host-verified</h3>
+            <section class="hub-card ${state.theme === "riso" ? "riso-stub-card" : ""}">
+                <span class="onboard-kicker">Thursday 6:50 PM &bull; Door Check-In Pass</span>
+                <h3>Peer-blind, host-verified</h3>
                 <div class="qr-checkin-box">
                     ${renderDoorQrSvg((u.name || "CT") + hoodSlot.id)}
                     <div>
