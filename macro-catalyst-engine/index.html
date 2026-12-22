@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <title>MACRO_CATALYST_ENGINE // DAYLIGHT CONSTRUCT v1.0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/macro-catalyst-engine/styles.css">
+    <script type="module" src="/macro-catalyst-engine/js/main.js"></script>
+</head>
+<body>
+    <canvas id="matrixRainCanvas" class="matrix-rain-canvas" aria-hidden="true"></canvas>
+    <div class="light-scanlines" aria-hidden="true"></div>
+
+    <!-- STAGE 0: PASSWORD-GATED DAYLIGHT MATRIX AUTH SCREEN -->
+    <main id="authGate" class="auth-gate" aria-label="Encrypted personal workbench login">
+        <div class="auth-terminal">
+            <div class="auth-bar">
+                <span class="dot-live"></span>
+                <span>PRIVATE WORKBENCH // CGIBSONLAB.COM/MACRO-CATALYST-ENGINE</span>
+                <span class="auth-protocol">HMAC-SHA256</span>
+            </div>
+
+            <div class="auth-body">
+                <p class="auth-eyebrow">WAKE UP, ANALYST...</p>
+                <h1 class="auth-title">MACRO CATALYST ENGINE<span class="cursor-blink" aria-hidden="true">_</span></h1>
+                <p class="auth-subtitle">
+                    Your private, plain-English macro intelligence &amp; stock research workbench. Switch effortlessly across 5 investing strategies, track tomorrow&rsquo;s 2046 sectors, inspect daily setups with built-in Red-Team Pre-Mortems, and run a full Hedge-Fund X-Ray on any stock ticker.
+                </p>
+
+                <form id="authForm" class="auth-form" autocomplete="off">
+                    <label for="passkeyInput" class="auth-label">&gt; ENTER PERSONAL WORKBENCH PASSKEY:</label>
+                    <div class="auth-input-row">
+                        <input
+                            type="password"
+                            id="passkeyInput"
+                            name="passkey"
+                            class="auth-input"
+                            placeholder="••••••••••••"
+                            autocomplete="current-password"
+                            required
+                        >
+                        <button type="button" id="togglePasskeyBtn" class="matrix-btn is-ghost">[SHOW]</button>
+                    </div>
+                    <button type="submit" id="authSubmitBtn" class="matrix-btn is-primary is-block">[ENTER WORKBENCH]</button>
+                </form>
+
+                <p id="authStatusMsg" class="auth-status is-info" role="status" aria-live="polite">
+                    &gt; INITIALIZING DAYLIGHT CONSTRUCT HANDSHAKE...
+                </p>
+
+                <div id="authEnvHint" class="auth-env-hint" hidden></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MAIN APPLICATION SHELL -->
+    <div id="appShell" class="app-shell" hidden>
+        <header class="terminal-topbar">
+            <div class="topbar-inner">
+                <div class="brand-cluster">
+                    <span class="dot-live"></span>
+                    <div>
+                        <div class="brand-code">SYS://MACRO_CATALYST_ENGINE v1.0</div>
+                        <div class="brand-sub">Plain-English Macro Research &bull; 5 Switchable Strategies &bull; Any-Ticker Hedge-Fund X-Ray</div>
+                    </div>
+                </div>
+
+                <div class="topbar-controls">
+                    <span id="quoteSourceBadge" class="status-pill is-cyan">READY</span>
+                    <button type="button" id="refreshQuotesBtn" class="matrix-btn is-sm is-primary">[SYNC QUOTES]</button>
+                    <button type="button" id="rainToggleBtn" class="matrix-btn is-sm is-ghost">[RAIN: ON]</button>
+                    <button type="button" id="lockTerminalBtn" class="matrix-btn is-sm is-danger">[LOCK]</button>
+                </div>
+            </div>
+            <div class="topbar-meta-strip">
+                <span id="quoteSyncMeta">Loading market snapshot...</span>
+                <span>Hover or tap any <span class="jargon-tip" tabindex="0" role="button" data-jargon-key="pick-and-shovel">dotted green term</span> for instant plain-English explanations</span>
+            </div>
+        </header>
+
+        <main class="terminal-container">
+            <!-- PERSISTENT 5-STRATEGY SWITCHER + LIVE EXPLAINER -->
+            <section id="strategyBarRoot" class="strategy-bar" aria-label="Investment strategy switcher"></section>
+
+            <!-- 5 CORE WORKBENCH MODULES -->
+            <nav class="module-tabs" role="tablist" aria-label="Macro Catalyst Engine Modules">
+                <button type="button" class="module-tab" role="tab" aria-selected="false" data-tab-target="academy">
+                    <span class="tab-idx">01</span> <span>WHAT / WHY / HOW</span>
+                </button>
+                <button type="button" class="module-tab is-active" role="tab" aria-selected="true" data-tab-target="daily">
+                    <span class="tab-idx">02</span> <span>TODAY&rsquo;S SETUPS &amp; SECTORS</span>
+                </button>
+                <button type="button" class="module-tab" role="tab" aria-selected="false" data-tab-target="nextwave">
+                    <span class="tab-idx">03</span> <span>NEXT SECTORS (2027–2046)</span>
+                </button>
+                <button type="button" class="module-tab" role="tab" aria-selected="false" data-tab-target="xray">
+                    <span class="tab-idx">04</span> <span>ANY-TICKER X-RAY</span>
+                </button>
+                <button type="button" class="module-tab" role="tab" aria-selected="false" data-tab-target="scorecard">
+                    <span class="tab-idx">05</span> <span>SCORECARD</span> <span id="scorecardTabBadge" class="tab-count-pill">4</span>
+                </button>
+            </nav>
+
+            <!-- MODULE PANELS -->
+            <section id="academyRoot" class="module-panel" data-tab-panel="academy" role="tabpanel" hidden></section>
+            <section id="dailyBoardRoot" class="module-panel" data-tab-panel="daily" role="tabpanel"></section>
+            <section id="nextWaveRoot" class="module-panel" data-tab-panel="nextwave" role="tabpanel" hidden></section>
+            <section id="tickerXrayRoot" class="module-panel" data-tab-panel="xray" role="tabpanel" hidden></section>
+            <section id="scorecardRoot" class="module-panel" data-tab-panel="scorecard" role="tabpanel" hidden></section>
+        </main>
+
+        <!-- SLIDE-OVER 6-ANGLE DOSSIER DRAWER -->
+        <div id="tickerDrawerRoot" class="drawer-layer" hidden></div>
+
+        <footer class="terminal-footer">
+            <span>MACRO_CATALYST_ENGINE v1.0 // DAYLIGHT MATRIX CONSTRUCT // NOINDEX ACTIVE</span>
+            <span>For personal market research &amp; financial literacy — not personalized investment advice. Verify live quotes before acting.</span>
+        </footer>
+    </div>
+</body>
+</html>

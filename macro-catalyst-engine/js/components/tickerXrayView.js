@@ -1,0 +1,281 @@
+/**
+ * MODULE 04: ANY-TICKER HEDGE FUND & ANALYST X-RAY
+ * Type ANY stock ticker (e.g., GEV, NVDA, AAPL, CLF, MP, HII, TSLA, COST, LMT, etc.)
+ * and get:
+ *  - Plain-English company overview & live/curated hedge-fund financial grid
+ *  - Active Strategy Verdict + Principle Conflict Override (updates live when strategy changes!)
+ *  - Expected Return-Horizon Clock
+ *  - 6-Pillar Hedge Fund & Wall Street Analyst Audit Checklist
+ *  - Connected Sectors & 2-Way Price-Influence Network:
+ *      * Stock Tickers Influencing Its Price (Upstream / Buyers / Macro)
+ *      * Stock Tickers Influenced By Its Price (Downstream / Peers / Sympathy)
+ *    (Every node is 1-click jumpable to X-Ray that ticker next!)
+ *  - Related 2046 Emerging Fields (S-Curve Stage + Horizon)
+ *  - Sovereign Money / Federal Contracts & Senate Lobbying Signals
+ *  - Bull Case vs. Red-Team Bear Case Pre-Mortem & Kill Switch
+ */
+
+import { INVESTMENT_STRATEGIES } from '../../data/strategiesAndPrinciples.js';
+import { buildTickerXrayProfile } from '../utils/scoringEngine.js';
+import {
+    escapeHtml,
+    formatMoney,
+    formatSignedPct,
+    formatMarketCapB,
+    formatMultiple
+} from '../utils/domHelpers.js';
+import { autoJargon, jt } from '../utils/jargonTooltips.js';
+
+const QUICK_TICKERS = ['GEV', 'NVDA', 'MP', 'HII', 'CLF', 'LEU', 'ETN', 'CEG', 'KTOS', 'TSLA', 'MSFT', 'AAPL', 'PLTR', 'SYM'];
+
+export function renderTickerXrayView(rootEl, state, callbacks) {
+    if (!rootEl) return;
+
+    const currentSymbol = (state.xraySymbol || 'GEV').toUpperCase();
+    const isLoading = Boolean(state.xrayLoading);
+    const strat = INVESTMENT_STRATEGIES[state.strategyId] || INVESTMENT_STRATEGIES.upset;
+    const profile = buildTickerXrayProfile(currentSymbol, state.xrayLiveData, state.strategyId);
+
+    rootEl.innerHTML = `
+        <div class="module-hero-card">
+            <div style="flex:1;">
+                <p class="terminal-kicker">MODULE_04 // ANY-TICKER HEDGE FUND &amp; ANALYST X-RAY</p>
+                <h2 class="section-title">Type Any Stock Ticker for a Full Multi-Angle Breakdown</h2>
+                <p class="section-sub">
+                    See everything hedge funds and Wall Street analysts look at—translated into plain English with interactive tooltips—plus <strong>which tickers move this stock</strong>, <strong>which tickers it moves</strong>, connected sectors, federal contracts, and related 2046 emerging fields.
+                </p>
+
+                <form id="xraySearchForm" class="xray-search-row" autocomplete="off">
+                    <input
+                        type="text"
+                        id="xrayTickerInput"
+                        class="matrix-input is-ticker-input"
+                        placeholder="Enter any US ticker (e.g. GEV, NVDA, MP, AAPL, LMT)..."
+                        value="${escapeHtml(currentSymbol)}"
+                        maxlength="10"
+                        required
+                    >
+                    <button type="submit" class="matrix-btn is-primary" ${isLoading ? 'disabled' : ''}>
+                        ${isLoading ? '[SCANNING WALL STREET DATA...]' : '[RUN HEDGE-FUND X-RAY]'}
+                    </button>
+                    ${state.hasFinnhub ? `<button type="button" id="xrayRefreshLiveBtn" class="matrix-btn is-ghost" ${isLoading ? 'disabled' : ''}>[REFRESH LIVE]</button>` : ''}
+                </form>
+
+                <div class="quick-ticker-strip">
+                    <span class="control-label-inline">QUICK JUMP:</span>
+                    ${QUICK_TICKERS.map(sym => `
+                        <button type="button" class="matrix-pill ${sym === currentSymbol ? 'is-active' : ''}" data-quick-sym="${sym}">${sym}</button>
+                    `).join('')}
+                </div>
+            </div>
+        </div>
+
+        ${!profile.found ? `
+            <section class="panel-card">
+                <div class="empty-box">
+                    <h3>Ticker &ldquo;${escapeHtml(profile.symbol)}&rdquo; Not Found Locally</h3>
+                    <p>${escapeHtml(profile.message)}</p>
+                </div>
+            </section>
+        ` : `
+            <!-- TOP COMPANY SNAPSHOT & STRATEGY VERDICT -->
+            <section class="panel-card is-highlight-panel">
+                <div class="xray-company-head">
+                    <div>
+                        <div class="card-top-bar" style="margin-bottom:0.4rem;">
+                            <span class="step-pill is-solid">${escapeHtml(profile.symbol)}</span>
+                            <span class="meta-chip is-cyan">${escapeHtml(profile.industry)}</span>
+                            <span class="meta-chip ${profile.isLive ? 'is-good' : ''}">${escapeHtml(profile.sourceLabel)}</span>
+                        </div>
+                        <h3 class="xray-company-name">${escapeHtml(profile.name)}</h3>
+                        <p class="xray-plain-summary">${autoJargon(profile.plainSummary)}</p>
+                    </div>
+                    <div class="xray-price-box">
+                        <span class="control-label">CURRENT / REFERENCE PRICE</span>
+                        <strong class="xray-big-price">${profile.price ? formatMoney(profile.price) : '—'}</strong>
+                        <span class="${(profile.changePct || 0) >= 0 ? 'is-good' : 'is-danger'}">
+                            ${profile.price ? formatSignedPct(profile.changePct, 2) + ' today' : ''}
+                        </span>
+                        ${profile.pctBelowHigh !== null ? `<small>${profile.pctBelowHigh}% below 52-week high</small>` : ''}
+                    </div>
+                </div>
+
+                <!-- LIVE STRATEGY VERDICT & PRINCIPLE OVERRIDE -->
+                <div class="xray-verdict-banner">
+                    <div class="xv-top">
+                        <strong>ACTIVE STRATEGY VERDICT (${escapeHtml(strat.name.toUpperCase())}):</strong>
+                        <span class="horizon-pill">Return Clock: ${escapeHtml(profile.horizonLabel)}</span>
+                    </div>
+                    <p>${autoJargon(profile.strategyVerdict)}</p>
+                    ${profile.activeOverride ? `
+                        <div class="conflict-box" style="margin-top:0.65rem;">
+                            <div class="conflict-head">
+                                <span class="conflict-kicker">WHICH PRINCIPLE WINS HERE:</span>
+                                <span class="conflict-vs">
+                                    <strong class="is-good">${escapeHtml(profile.activeOverride.winner)}</strong>
+                                    <em>overrides</em>
+                                    <span class="is-muted-strike">${escapeHtml(profile.activeOverride.overridden)}</span>
+                                </span>
+                            </div>
+                            <p>${autoJargon(profile.activeOverride.explanation)}</p>
+                        </div>
+                    ` : ''}
+                </div>
+
+                <!-- HEDGE FUND FINANCIAL METRICS GRID -->
+                <div class="xray-kpi-grid">
+                    <div class="xkpi"><span>${jt('market cap', 'Market Cap')}</span><strong>${formatMarketCapB(profile.marketCapB)}</strong></div>
+                    <div class="xkpi"><span>${jt('p/e ratio', 'Trailing P/E')}</span><strong>${formatMultiple(profile.metrics.peTTM)}</strong></div>
+                    <div class="xkpi"><span>${jt('forward p/e', 'Forward P/E')}</span><strong>${formatMultiple(profile.metrics.forwardPE)}</strong></div>
+                    <div class="xkpi"><span>${jt('ev/ebitda', 'EV / EBITDA')}</span><strong>${formatMultiple(profile.metrics.evEbitda)}</strong></div>
+                    <div class="xkpi"><span>Sales Growth (YoY)</span><strong class="${(profile.metrics.revGrowthPct ?? 0) >= 10 ? 'is-good' : ''}">${profile.metrics.revGrowthPct !== null ? formatSignedPct(profile.metrics.revGrowthPct, 1) : '—'}</strong></div>
+                    <div class="xkpi"><span>${jt('gross margin', 'Gross Margin')}</span><strong>${profile.metrics.grossMarginPct !== null ? profile.metrics.grossMarginPct.toFixed(1) + '%' : '—'}</strong></div>
+                    <div class="xkpi"><span>${jt('operating margin', 'Operating Margin')}</span><strong>${profile.metrics.opMarginPct !== null ? profile.metrics.opMarginPct.toFixed(1) + '%' : '—'}</strong></div>
+                    <div class="xkpi"><span>${jt('roic', 'ROIC / ROI')}</span><strong>${profile.metrics.roicPct !== null ? profile.metrics.roicPct.toFixed(1) + '%' : '—'}</strong></div>
+                    <div class="xkpi"><span>${jt('debt-to-equity', 'Debt / Equity')}</span><strong class="${(profile.metrics.debtToEquity ?? 0) > 1.1 ? 'is-danger' : 'is-good'}">${profile.metrics.debtToEquity !== null ? profile.metrics.debtToEquity.toFixed(2) + 'x' : '—'}</strong></div>
+                    <div class="xkpi"><span>${jt('beta', 'Beta (Volatility)')}</span><strong>${profile.metrics.beta !== null ? profile.metrics.beta.toFixed(2) : '—'}</strong></div>
+                    <div class="xkpi"><span>52-Week Range</span><strong>${profile.metrics.low52w && profile.metrics.high52w ? `${formatMoney(profile.metrics.low52w, 0)}–${formatMoney(profile.metrics.high52w, 0)}` : '—'}</strong></div>
+                    <div class="xkpi"><span>${jt('short interest', 'Short Interest')}</span><strong>${profile.metrics.shortInterestPct !== null ? profile.metrics.shortInterestPct.toFixed(1) + '%' : '—'}</strong></div>
+                </div>
+            </section>
+
+            <!-- 2-WAY PRICE INFLUENCE NETWORK (WHO MOVES IT ↔ WHO IT MOVES) -->
+            <section class="panel-card">
+                <div class="panel-head-row">
+                    <h3 class="panel-heading">&gt; PRICE-INFLUENCE NETWORK: WHAT MOVES ${escapeHtml(profile.symbol)} &amp; WHAT ${escapeHtml(profile.symbol)} MOVES</h3>
+                    <span class="meta-chip is-cyan">CLICK ANY TICKER TO JUMP ITS X-RAY</span>
+                </div>
+                <p class="panel-lead">Stocks never trade in isolation. Hedge funds map upstream suppliers, big customers, and ${jt('sympathy mover', 'sympathy movers')} so they know *why* a stock moved before headlines explain it.</p>
+
+                <div class="influence-two-col">
+                    <div class="influence-col">
+                        <h4 class="inf-col-title">&larr; TICKERS INFLUENCING ${escapeHtml(profile.symbol)}&rsquo;S PRICE (UPSTREAM / BUYERS / MACRO)</h4>
+                        <div class="inf-node-list">
+                            ${profile.influencedBy.map(node => `
+                                <button type="button" class="inf-node-card" data-quick-sym="${escapeHtml(node.symbol)}">
+                                    <div class="inf-node-top">
+                                        <strong class="inf-sym">${escapeHtml(node.symbol)}</strong>
+                                        <span class="inf-rel">${escapeHtml(node.relation)}</span>
+                                    </div>
+                                    <p>${autoJargon(node.why)}</p>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="influence-col">
+                        <h4 class="inf-col-title">TICKERS INFLUENCED BY ${escapeHtml(profile.symbol)}&rsquo;S PRICE (DOWNSTREAM / PEERS / SYMPATHY) &rarr;</h4>
+                        <div class="inf-node-list">
+                            ${profile.influences.map(node => `
+                                <button type="button" class="inf-node-card is-downstream" data-quick-sym="${escapeHtml(node.symbol)}">
+                                    <div class="inf-node-top">
+                                        <strong class="inf-sym">${escapeHtml(node.symbol)}</strong>
+                                        <span class="inf-rel">${escapeHtml(node.relation)}</span>
+                                    </div>
+                                    <p>${autoJargon(node.why)}</p>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONNECTED SECTORS & RELATED 2046 EMERGING FIELDS -->
+            <section class="panel-card">
+                <h3 class="panel-heading">&gt; CONNECTED SECTORS &amp; RELATED 2046 EMERGING FIELDS</h3>
+                <div class="connected-chips-row">
+                    <span class="control-label-inline">CONNECTED SECTORS:</span>
+                    ${profile.connectedSectors.map(sec => `<span class="meta-chip is-good">${escapeHtml(sec)}</span>`).join('')}
+                </div>
+
+                <div class="three-col-grid" style="margin-top:0.85rem;">
+                    ${profile.emergingFields.map(ef => `
+                        <article class="sub-card is-accent-left">
+                            <div class="card-top-bar" style="margin-bottom:0.35rem;">
+                                <span class="step-pill">${escapeHtml(ef.stage)}</span>
+                                <span class="meta-chip">${escapeHtml(ef.horizon)}</span>
+                            </div>
+                            <h4>${escapeHtml(ef.field)}</h4>
+                            <p>${autoJargon(ef.tie)}</p>
+                        </article>
+                    `).join('')}
+                </div>
+            </section>
+
+            <!-- HEDGE FUND & WALL STREET ANALYST 6-PILLAR CHECKLIST -->
+            <section class="panel-card">
+                <h3 class="panel-heading">&gt; HEDGE FUND &amp; WALL STREET ANALYST CHECKLIST</h3>
+                <div class="two-col-grid">
+                    ${profile.hfChecks.map(chk => `
+                        <article class="hf-check-card">
+                            <div class="card-top-bar">
+                                <strong>${escapeHtml(chk.pillar)}</strong>
+                                <span class="status-chip ${chk.tone}">${escapeHtml(chk.grade)}</span>
+                            </div>
+                            <p>${autoJargon(chk.plain)}</p>
+                        </article>
+                    `).join('')}
+                </div>
+            </section>
+
+            <!-- SOVEREIGN MONEY, BULL CASE & RED-TEAM PRE-MORTEM -->
+            <section class="panel-card">
+                <h3 class="panel-heading">&gt; MULTI-ANGLE OUTLOOK: SOVEREIGN MONEY, BULL CASE &amp; RED-TEAM BEAR CASE</h3>
+                <div class="three-col-grid">
+                    <article class="sub-card">
+                        <span class="step-pill">SOVEREIGN MONEY &amp; POLICY</span>
+                        <h4>Government Contracts, Tariffs &amp; Lobbying</h4>
+                        <p>${autoJargon(profile.sovereignSummary)}</p>
+                    </article>
+
+                    <article class="sub-card is-good-border">
+                        <span class="step-pill is-solid">BULL CASE // CATALYST STACK</span>
+                        <h4>How This Stock Wins Big</h4>
+                        <p>${autoJargon(profile.bullCase)}</p>
+                    </article>
+
+                    <article class="sub-card is-danger-border">
+                        <span class="step-pill is-danger-pill">RED-TEAM PRE-MORTEM &amp; KILL SWITCH</span>
+                        <h4>How This Thesis Fails</h4>
+                        <p>${autoJargon(profile.bearCase)}</p>
+                    </article>
+                </div>
+
+                ${profile.news && profile.news.length > 0 ? `
+                    <div class="xray-news-block">
+                        <h4 class="panel-sub-heading">&gt; LATEST LIVE WIRE HEADLINES (30-DAY FINNHUB FEED)</h4>
+                        <ul class="news-list">
+                            ${profile.news.map(n => `
+                                <li>
+                                    <a href="${escapeHtml(n.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(n.headline)}</a>
+                                    <span class="news-meta">${escapeHtml(n.source)} &bull; ${n.datetime ? new Date(n.datetime * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : ''}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                ` : ''}
+            </section>
+        `}
+    `;
+
+    rootEl.querySelector('#xraySearchForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const raw = rootEl.querySelector('#xrayTickerInput')?.value || '';
+        const sym = raw.trim().toUpperCase().replace(/[^A-Z0-9.\-]/g, '');
+        if (sym) callbacks.onSearchTicker(sym, false);
+    });
+
+    rootEl.querySelector('#xrayRefreshLiveBtn')?.addEventListener('click', () => {
+        callbacks.onSearchTicker(currentSymbol, true);
+    });
+
+    rootEl.querySelectorAll('[data-quick-sym]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const sym = btn.dataset.quickSym;
+            if (sym) {
+                callbacks.onSearchTicker(sym, false);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+    });
+}
