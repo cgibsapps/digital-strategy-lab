@@ -1,4 +1,4 @@
-# Macro Catalyst Engine v1.1 — Private Workbench Setup Guide
+# Macro Catalyst Engine v1.2 — Private Workbench Setup Guide
 
 Private Lighter-Matrix Route: **`https://cgibsonlab.com/macro-catalyst-engine`**
 Unlisted from every public page on `cgibsonlab.com`, protected by server-side HMAC-SHA256 cookies + `noindex, nofollow` middleware.
@@ -7,14 +7,14 @@ Unlisted from every public page on `cgibsonlab.com`, protected by server-side HM
 
 ## 1. Install into `digital-strategy-lab` & Push
 
-Unzip `macro-catalyst-engine-v1.1-package.zip` directly in the root of your `digital-strategy-lab/` repository:
+Unzip `macro-catalyst-engine-v1.2-package.zip` directly in the root of your `digital-strategy-lab/` repository:
 
 ```bash
 cd ~/path/to/digital-strategy-lab
-unzip -o ~/Downloads/macro-catalyst-engine-v1.1-package.zip
+unzip -o ~/Downloads/macro-catalyst-engine-v1.2-package.zip
 git status
 git add macro-catalyst-engine functions
-git commit -m "Add password-gated Macro Catalyst Engine workbench v1.1"
+git commit -m "Add password-gated Macro Catalyst Engine workbench v1.2"
 git push origin main
 ```
 

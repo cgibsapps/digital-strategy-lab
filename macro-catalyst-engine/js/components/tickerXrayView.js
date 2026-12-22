@@ -87,7 +87,10 @@ export function renderTickerXrayView(rootEl, state, callbacks) {
                             <span class="meta-chip is-cyan">${escapeHtml(profile.industry)}</span>
                             <span class="meta-chip ${profile.isLive ? 'is-good' : ''}">${escapeHtml(profile.sourceLabel)}</span>
                         </div>
-                        <h3 class="xray-company-name">${escapeHtml(profile.name)}</h3>
+                        <div class="sync-row" style="display:flex; flex-wrap:wrap; align-items:center; gap:0.6rem;">
+                            <h3 class="xray-company-name" style="margin:0;">${escapeHtml(profile.name)}</h3>
+                            <button type="button" class="matrix-btn is-sm is-primary" id="xrayRunChainBtn">[⚡ RUN 5-STEP PLAIN-ENGLISH REPORT]</button>
+                        </div>
                         <p class="xray-plain-summary">${autoJargon(profile.plainSummary)}</p>
                     </div>
                     <div class="xray-price-box">
@@ -296,6 +299,9 @@ export function renderTickerXrayView(rootEl, state, callbacks) {
 
     rootEl.querySelector('#xrayRefreshLiveBtn')?.addEventListener('click', () => {
         callbacks.onSearchTicker(currentSymbol, true);
+    });
+    rootEl.querySelector('#xrayRunChainBtn')?.addEventListener('click', () => {
+        callbacks.onRunChain('ticker', currentSymbol);
     });
 
     rootEl.querySelectorAll('[data-quick-sym]').forEach(btn => {

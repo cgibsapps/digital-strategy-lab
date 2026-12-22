@@ -114,10 +114,10 @@ export const INVESTMENT_STRATEGIES = {
         id: 'proxy',
         code: 'MODE_06 // CAUSAL PROXY',
         name: 'Causal Proxy & Physical Signal',
-        inspiredBy: 'Eduardo Saverin’s Weather→Oil Logic & Alt-Data Macro Funds',
-        shortTag: 'Track real-world signals before earnings hit',
+        inspiredBy: 'Universal Causal-Proxy Strategy (Weather→Oil Logic Applied to ANY Industry)',
+        shortTag: 'Any industry’s #1 real-world leading driver',
         headline: 'Predicting market moves from measurable physical reality—weather, power loads, shipping lanes, and commodity spot curves—weeks before Wall Street sees the earnings report.',
-        whatItMeans: 'Switching to Causal Proxy mode activates the **"If you can predict the weather, you can predict oil futures"** mindset. Instead of waiting for backward-looking quarterly earnings, every stock below is re-ranked by **how directly an observable, real-world physical signal drives its price right now** (like Gulf hurricane tracks, winter/summer degree days, ERCOT grid peaks, transformer PPI waitlists, uranium spot prices, or Red Sea freight rates). Pure long-range stories with no trackable near-term physical dial get flagged so you stay focused on verifiable cause-and-effect.',
+        whatItMeans: 'Switching to Causal Proxy mode applies the universal strategy behind Eduardo Saverin’s **"predict the weather to predict oil"** insight to **ANY industry you select**. Earnings reports are backward-looking; real-world determining factors are forward-looking—whether that is **30-year mortgage rates** for Housing, **TSMC monthly wafer sales** for AI Chips, **daily TSA passenger counts** for Airlines, **ISM New Orders** for Robotics, **FDA trial dates** for Biotech, or **weather & storage** for Energy. Use the **Universal Determining-Factor Engine** right below to pick any industry, while all 24 board stocks re-rank by how directly a verifiable leading signal drives their price right now.',
         horizonBias: 'Typically 2 weeks to 9 months (Physical Signal → Price Reaction window)',
         riskGuardrail: 'Physical signals reverse fast! A hurricane turns out to sea or a warm winter melts a gas rally overnight—always check whether futures already priced the forecast in, and never confuse a seasonal trade with a 10-year hold.',
         weights: {

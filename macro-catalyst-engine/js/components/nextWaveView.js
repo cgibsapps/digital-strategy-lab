@@ -128,6 +128,7 @@ export function renderNextWaveView(rootEl, state, callbacks) {
                             </div>
 
                             <div class="nw-tickers-row">
+                                <button type="button" class="matrix-btn is-xs is-primary" data-run-chain-industry="${escapeHtml(sec.id)}">[⚡ 5-STEP REPORT]</button>
                                 ${sec.tickers.length > 0 ? `
                                     <span class="control-label-inline">KEY TICKERS:</span>
                                     ${sec.tickers.map(tk => `
@@ -193,5 +194,8 @@ export function renderNextWaveView(rootEl, state, callbacks) {
 
     rootEl.querySelectorAll('[data-open-xray]').forEach(btn => {
         btn.addEventListener('click', () => callbacks.onOpenXray(btn.dataset.openXray));
+    });
+    rootEl.querySelectorAll('[data-run-chain-industry]').forEach(btn => {
+        btn.addEventListener('click', () => callbacks.onRunChain('industry', btn.dataset.runChainIndustry));
     });
 }

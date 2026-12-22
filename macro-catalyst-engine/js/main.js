@@ -7,6 +7,7 @@ import { renderDailyBoardView } from './components/dailyBoardView.js';
 import { renderNextWaveView } from './components/nextWaveView.js';
 import { renderTickerXrayView } from './components/tickerXrayView.js';
 import { renderScorecardView } from './components/scorecardView.js';
+import { renderChainReportView } from './components/chainReportView.js';
 import { renderTickerDrawer } from './components/tickerDrawer.js';
 import {
     fetchWatchlistQuotes,
@@ -28,8 +29,9 @@ function resolveInitialStrategy() {
 }
 
 const state = {
-    activeTab: 'daily', // 'academy' | 'daily' | 'nextwave' | 'xray' | 'scorecard'
+    activeTab: 'daily', // 'academy' | 'daily' | 'nextwave' | 'xray' | 'scorecard' | 'chain'
     strategyId: resolveInitialStrategy(),
+    proxyIndustryQuery: 'semiconductors-ai',
     hasFinnhub: false,
     liveQuotes: {},
     quoteSource: 'snapshot-fallback',
@@ -54,6 +56,12 @@ const state = {
     // Module 05 (Scorecard)
     predictions: [...BASELINE_PREDICTIONS],
     scorecardKvConfigured: false,
+    // Module 06 (Automated 5-Step Intelligence Chain Report)
+    chainTargetType: 'industry',
+    chainTargetValue: 'semiconductors-ai',
+    chainRunning: false,
+    chainStepProgress: 5,
+    chainLiveTickerData: null,
     // 6-Angle Drawer
     dossierSymbol: '',
     dossierAngle: 'geopolitical',
@@ -61,12 +69,14 @@ const state = {
     rainEnabled: !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 };
 
-// If URL explicitly passed ?ticker=XYZ, jump straight to X-Ray tab
 if (new URLSearchParams(window.location.search).get('ticker')) {
     state.activeTab = 'xray';
+} else if (new URLSearchParams(window.location.search).get('report')) {
+    state.activeTab = 'chain';
+    state.chainTargetType = 'industry';
+    state.chainTargetValue = new URLSearchParams(window.location.search).get('report');
 }
 
-// Start Lighter Daylight Matrix Rain & Global Jargon Tooltips
 const rainCanvas = document.getElementById('matrixRainCanvas');
 const matrixRain = createLightMatrixRain(rainCanvas);
 if (state.rainEnabled) matrixRain.start();
@@ -75,6 +85,7 @@ initJargonTooltipSystem();
 const dom = {
     sourceBadge: document.getElementById('quoteSourceBadge'),
     syncMeta: document.getElementById('quoteSyncMeta'),
+    topRunChainBtn: document.getElementById('topRunChainBtn'),
     refreshBtn: document.getElementById('refreshQuotesBtn'),
     rainBtn: document.getElementById('rainToggleBtn'),
     strategyBarRoot: document.getElementById('strategyBarRoot'),
@@ -85,6 +96,7 @@ const dom = {
     nextWaveRoot: document.getElementById('nextWaveRoot'),
     xrayRoot: document.getElementById('tickerXrayRoot'),
     scorecardRoot: document.getElementById('scorecardRoot'),
+    chainReportRoot: document.getElementById('chainReportRoot'),
     drawerRoot: document.getElementById('tickerDrawerRoot'),
     scorecardBadge: document.getElementById('scorecardTabBadge')
 };
@@ -101,7 +113,7 @@ dom.rainBtn?.addEventListener('click', () => {
     updateRainButton();
 });
 
-function setActiveTab(tabId) {
+function syncTabChrome(tabId) {
     state.activeTab = tabId;
     dom.tabButtons.forEach(btn => {
         const active = btn.dataset.tabTarget === tabId;
@@ -111,11 +123,26 @@ function setActiveTab(tabId) {
     dom.tabPanels.forEach(panel => {
         panel.hidden = panel.dataset.tabPanel !== tabId;
     });
+}
+
+function setActiveTab(tabId) {
+    syncTabChrome(tabId);
     renderActiveViews();
 }
 
 dom.tabButtons.forEach(btn => {
     btn.addEventListener('click', () => setActiveTab(btn.dataset.tabTarget));
+});
+
+// Top Command Bar always-reachable "[⚡ 5-STEP REPORT]" button
+dom.topRunChainBtn?.addEventListener('click', () => {
+    if (state.activeTab === 'xray' && state.xraySymbol) {
+        runAutoChain('ticker', state.xraySymbol);
+    } else if (state.strategyId === 'proxy' && state.proxyIndustryQuery) {
+        runAutoChain('industry', state.proxyIndustryQuery);
+    } else {
+        runAutoChain(state.chainTargetType || 'industry', state.chainTargetValue || 'semiconductors-ai');
+    }
 });
 
 function updateTopMeta() {
@@ -142,19 +169,10 @@ async function runTickerXray(symbol, forceRefresh = false) {
     const clean = String(symbol || '').trim().toUpperCase();
     if (!clean) return;
     state.xraySymbol = clean;
-    state.activeTab = 'xray';
     state.xrayLoading = true;
     state.xrayLiveData = null;
 
-    // Sync tabs immediately & render loading button state
-    dom.tabButtons.forEach(btn => {
-        const active = btn.dataset.tabTarget === 'xray';
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-selected', String(active));
-    });
-    dom.tabPanels.forEach(panel => {
-        panel.hidden = panel.dataset.tabPanel !== 'xray';
-    });
+    syncTabChrome('xray');
     renderXrayOnly();
 
     const liveData = await fetchTickerXrayLive(clean, { refresh: forceRefresh });
@@ -168,11 +186,72 @@ async function runTickerXray(symbol, forceRefresh = false) {
     renderXrayOnly();
 }
 
+/**
+ * Automatically executes all 5 Steps of the Sunday Intelligence Chain for ANY industry or stock ticker!
+ */
+let chainRunToken = 0;
+async function runAutoChain(targetType, targetValue) {
+    const myToken = ++chainRunToken;
+    state.chainTargetType = targetType || 'industry';
+    state.chainTargetValue = String(targetValue || (targetType === 'ticker' ? 'GEV' : 'semiconductors-ai')).trim();
+    state.chainRunning = true;
+    state.chainStepProgress = 1;
+    state.chainLiveTickerData = null;
+
+    syncTabChrome('chain');
+    renderChainOnly();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Kick off live Finnhub pull in parallel if running on a specific ticker
+    const livePromise = state.chainTargetType === 'ticker'
+        ? fetchTickerXrayLive(state.chainTargetValue, { refresh: false })
+        : Promise.resolve(null);
+
+    // Snappy 5-step execution visual pulse (~380ms total)
+    for (let step = 1; step <= 5; step++) {
+        if (myToken !== chainRunToken) return;
+        state.chainStepProgress = step;
+        renderChainOnly();
+        await new Promise(r => setTimeout(r, 75));
+    }
+
+    const liveData = await livePromise;
+    if (myToken !== chainRunToken) return;
+    if (liveData?.unauthorized) {
+        authController.forceLock('> SESSION EXPIRED // PLEASE RE-ENTER PASSKEY');
+        return;
+    }
+
+    state.chainLiveTickerData = liveData;
+    state.chainRunning = false;
+    state.chainStepProgress = 5;
+    renderChainOnly();
+}
+
+async function addPredictionAndSync(item) {
+    state.predictions = [item, ...state.predictions];
+    const res = await saveScorecard(state.predictions);
+    state.scorecardKvConfigured = res.kvConfigured;
+    setActiveTab('scorecard');
+}
+
 function renderStrategy() {
-    renderStrategyBar(dom.strategyBarRoot, state.strategyId, (nextStrategyId) => {
-        state.strategyId = nextStrategyId;
-        localStorage.setItem(STRATEGY_STORAGE_KEY, nextStrategyId);
-        renderActiveViews();
+    renderStrategyBar(dom.strategyBarRoot, state, {
+        onSelectStrategy(nextStrategyId) {
+            state.strategyId = nextStrategyId;
+            localStorage.setItem(STRATEGY_STORAGE_KEY, nextStrategyId);
+            renderActiveViews();
+        },
+        onChangeProxyIndustry(query) {
+            state.proxyIndustryQuery = query;
+            renderStrategy();
+        },
+        onOpenXray(sym) {
+            runTickerXray(sym, false);
+        },
+        onRunChain(type, val) {
+            runAutoChain(type, val);
+        }
     });
 }
 
@@ -188,13 +267,28 @@ function renderDrawer() {
         },
         onJumpXray(sym) {
             runTickerXray(sym, false);
+        },
+        onRunChain(type, val) {
+            runAutoChain(type, val);
         }
     });
 }
 
 function renderXrayOnly() {
     renderTickerXrayView(dom.xrayRoot, state, {
-        onSearchTicker: runTickerXray
+        onSearchTicker: runTickerXray,
+        onRunChain: runAutoChain
+    });
+}
+
+function renderChainOnly() {
+    renderChainReportView(dom.chainReportRoot, state, {
+        onRunChain: runAutoChain,
+        onOpenXray(sym) {
+            runTickerXray(sym, false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+        onLogPrediction: addPredictionAndSync
     });
 }
 
@@ -204,7 +298,10 @@ function renderActiveViews() {
     renderDrawer();
 
     renderAcademyView(dom.academyRoot, state, {
-        onJumpTab: setActiveTab,
+        onJumpTab(tab) {
+            if (tab === 'chain') runAutoChain('industry', state.proxyIndustryQuery || 'semiconductors-ai');
+            else setActiveTab(tab);
+        },
         onUpdateGlossaryQuery(q, cursorPos) {
             state.glossaryQuery = q;
             renderAcademyView(dom.academyRoot, state, this);
@@ -229,7 +326,8 @@ function renderActiveViews() {
         onOpenXray(sym) {
             runTickerXray(sym, false);
             window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+        },
+        onRunChain: runAutoChain
     });
 
     renderNextWaveView(dom.nextWaveRoot, state, {
@@ -240,10 +338,12 @@ function renderActiveViews() {
         onOpenXray(sym) {
             runTickerXray(sym, false);
             window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+        },
+        onRunChain: runAutoChain
     });
 
     renderXrayOnly();
+    renderChainOnly();
 
     renderScorecardView(dom.scorecardRoot, state, {
         async onAddPrediction(item) {
@@ -270,7 +370,7 @@ function renderActiveViews() {
 async function syncQuotes(forceRefresh = false) {
     if (dom.refreshBtn) {
         dom.refreshBtn.disabled = true;
-        dom.refreshBtn.textContent = '[SYNCING QUOTES...]';
+        dom.refreshBtn.textContent = '[SYNCING...]';
     }
     const res = await fetchWatchlistQuotes({ refresh: forceRefresh });
     if (dom.refreshBtn) {

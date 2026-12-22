@@ -113,7 +113,8 @@ export function renderDailyBoardView(rootEl, state, callbacks) {
 
                             <div class="card-actions">
                                 <button type="button" class="matrix-btn is-sm is-primary" data-open-dossier="${escapeHtml(t.symbol)}">[6-ANGLE OUTLOOK]</button>
-                                <button type="button" class="matrix-btn is-sm is-ghost" data-open-xray="${escapeHtml(t.symbol)}">[FULL HEDGE-FUND X-RAY]</button>
+                                <button type="button" class="matrix-btn is-sm is-ghost" data-open-xray="${escapeHtml(t.symbol)}">[X-RAY]</button>
+                                <button type="button" class="matrix-btn is-sm" data-run-chain-ticker="${escapeHtml(t.symbol)}">[⚡ 5-STEP REPORT]</button>
                             </div>
                         </article>
                     `;
@@ -142,6 +143,7 @@ export function renderDailyBoardView(rootEl, state, callbacks) {
                                         <strong>${escapeHtml(tk.symbol)}</strong> <span>${tk.dailyEntryScore}</span>
                                     </button>
                                 `).join('')}
+                                <button type="button" class="matrix-btn is-xs is-primary" data-run-chain-industry="${escapeHtml(sec.id)}">[⚡ 5-STEP SECTOR REPORT]</button>
                             </div>
                         </article>
                     `;
@@ -244,7 +246,8 @@ export function renderDailyBoardView(rootEl, state, callbacks) {
 
                             <div class="card-actions">
                                 <button type="button" class="matrix-btn is-sm is-primary" data-open-dossier="${escapeHtml(t.symbol)}">[6-ANGLE OUTLOOK &amp; RED-TEAM]</button>
-                                <button type="button" class="matrix-btn is-sm is-ghost" data-open-xray="${escapeHtml(t.symbol)}">[TICKER X-RAY &amp; INFLUENCE MAP]</button>
+                                <button type="button" class="matrix-btn is-sm is-ghost" data-open-xray="${escapeHtml(t.symbol)}">[TICKER X-RAY]</button>
+                                <button type="button" class="matrix-btn is-sm" data-run-chain-ticker="${escapeHtml(t.symbol)}">[⚡ 5-STEP REPORT]</button>
                             </div>
                         </article>
                     `;
@@ -264,5 +267,11 @@ export function renderDailyBoardView(rootEl, state, callbacks) {
     });
     rootEl.querySelectorAll('[data-open-xray]').forEach(btn => {
         btn.addEventListener('click', () => callbacks.onOpenXray(btn.dataset.openXray));
+    });
+    rootEl.querySelectorAll('[data-run-chain-ticker]').forEach(btn => {
+        btn.addEventListener('click', () => callbacks.onRunChain('ticker', btn.dataset.runChainTicker));
+    });
+    rootEl.querySelectorAll('[data-run-chain-industry]').forEach(btn => {
+        btn.addEventListener('click', () => callbacks.onRunChain('industry', btn.dataset.runChainIndustry));
     });
 }

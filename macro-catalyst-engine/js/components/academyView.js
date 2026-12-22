@@ -68,7 +68,10 @@ export function renderAcademyView(rootEl, state, callbacks) {
 
         <!-- HOW TO DO IT PROPERLY (THE 5-STEP INTELLIGENCE CHAIN) -->
         <section class="panel-card">
-            <h3 class="panel-heading">&gt; 03. HOW TO DO IT PROPERLY: THE 5-STEP SUNDAY INTELLIGENCE CHAIN</h3>
+            <div class="panel-head-row">
+                <h3 class="panel-heading">&gt; 03. HOW TO DO IT PROPERLY: THE 5-STEP SUNDAY INTELLIGENCE CHAIN</h3>
+                <button type="button" class="matrix-btn is-sm is-primary" data-jump-tab="chain">[⚡ RUN THIS 5-STEP CHAIN AUTOMATICALLY &rarr;]</button>
+            </div>
             <p class="panel-lead">Instead of guessing off headlines or social media tips, run every idea through these five steps in order. Takes 15 minutes a week and filters out 90% of bad bets.</p>
             <div class="pipeline-grid">
                 ${ACADEMY_CONTENT.howToDoIt.map(st => `

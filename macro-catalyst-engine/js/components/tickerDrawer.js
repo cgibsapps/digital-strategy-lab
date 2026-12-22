@@ -110,8 +110,11 @@ export function renderTickerDrawer(drawerRoot, state, callbacks) {
                     </div>
                 </div>
 
-                <div class="drawer-footer-actions">
-                    <button type="button" class="matrix-btn is-primary is-block" id="drawerOpenFullXrayBtn">
+                <div class="drawer-footer-actions" style="display:flex; flex-direction:column; gap:0.45rem;">
+                    <button type="button" class="matrix-btn is-primary is-block" id="drawerRunChainBtn">
+                        [⚡ RUN AUTOMATIC 5-STEP PLAIN-ENGLISH REPORT FOR ${escapeHtml(t.symbol)} &rarr;]
+                    </button>
+                    <button type="button" class="matrix-btn is-ghost is-block" id="drawerOpenFullXrayBtn">
                         [OPEN FULL HEDGE-FUND X-RAY &amp; INFLUENCE MAP FOR ${escapeHtml(t.symbol)} &rarr;]
                     </button>
                 </div>
@@ -123,6 +126,10 @@ export function renderTickerDrawer(drawerRoot, state, callbacks) {
     drawerRoot.querySelector('#drawerBackdrop')?.addEventListener('click', () => callbacks.onClose());
     drawerRoot.querySelectorAll('[data-angle-id]').forEach(btn => {
         btn.addEventListener('click', () => callbacks.onChangeAngle(btn.dataset.angleId));
+    });
+    drawerRoot.querySelector('#drawerRunChainBtn')?.addEventListener('click', () => {
+        callbacks.onClose();
+        callbacks.onRunChain('ticker', t.symbol);
     });
     drawerRoot.querySelector('#drawerOpenFullXrayBtn')?.addEventListener('click', () => {
         callbacks.onClose();
