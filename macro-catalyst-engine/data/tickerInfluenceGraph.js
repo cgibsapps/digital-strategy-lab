@@ -8,6 +8,64 @@
  */
 
 export const EXTRA_TICKER_GRAPH = {
+    'META': {
+        name: 'Meta Platforms, Inc.',
+        sectorName: 'Social Media, Behavioral Advertising & AI',
+        connectedSectors: ['Digital Advertising & Attention Economy', 'AI Data Centers (Power Pull-Through)', 'VR / AR Hardware', 'Youth Online Safety & Antitrust Policy'],
+        plainSummary: 'The owner of Facebook, Instagram, and WhatsApp—an extraordinarily profitable behavioral-advertising machine ($160B+ sales) that scores low on our Planet & Human Environment Audit due to addictive feed mechanics, youth mental-health harm, surveillance tracking, and outrage/propaganda amplification.',
+        snapshot: { price: 618.40, changePct: -0.45, ma50: 604.20, ma200: 552.80, high52w: 654.00, low52w: 442.10, marketCapB: 1560, peTTM: 28.4, forwardPE: 24.6, evEbitda: 17.8, revGrowthPct: 19.2, grossMarginPct: 81.4, opMarginPct: 41.8, roicPct: 29.4, debtToEquity: 0.24, beta: 1.34, shortInterestPct: 1.1 },
+        horizonLabel: '1–5 Years (High-Margin Ad Giant — Heavy Regulatory & Ethical Risk)',
+        influencedBy: [
+            { symbol: 'NVDA', relation: 'AI Capex Supplier', why: 'Meta spends $50B+/yr buying Nvidia AI clusters to train ad-targeting and Llama models.' },
+            { symbol: 'GOOGL', relation: 'Digital Ad Duopoly Peer', why: 'Advertising budgets shifting across digital platforms move Meta and Alphabet together.' },
+            { symbol: 'AAPL', relation: 'Mobile Privacy Gatekeeper', why: 'iOS privacy rules directly affect how much personal behavior Meta can track across apps.' }
+        ],
+        influences: [
+            { symbol: 'VRT', relation: 'AI Data-Center Cooling', why: 'Meta’s giant AI data-center capex raises lift Vertiv and grid-power suppliers.' },
+            { symbol: 'GEV', relation: 'Grid & Power Demand', why: 'New gigawatt Meta AI campuses directly tighten U.S. electricity and transformer supply.' },
+            { symbol: 'SNAP', relation: 'Social Ad Sympathy', why: 'Meta’s quarterly ad-pricing commentary immediately swings Snap and Pinterest.' }
+        ],
+        emergingFields: [
+            { field: 'Open-Weight AI Models & Smart Glasses (AR)', stage: 'Early Commercial', horizon: '3–8 yrs', tie: 'Trying to own the next post-smartphone wearable interface so Apple cannot gatekeep its tracking.' }
+        ],
+        causalProxy: {
+            signal: 'Global Digital Ad-Price (CPM) Surveys + Hyperscaler Capex Guidance + U.S./EU Online Safety & Antitrust Rulings',
+            whereToCheck: 'Quarterly digital-ad agency CPM trackers, FTC antitrust docket, and EU Digital Services Act (DSA) fines',
+            causalChain: 'Rising ad prices + AI-driven time-spent boosts revenue fast—while EU/U.S. privacy or youth-safety laws threaten the behavioral-targeting engine.'
+        },
+        sovereignNote: 'Faces active FTC antitrust scrutiny, bipartisan U.S. youth mental-health lawsuits, and strict EU Digital Services Act penalties for disinformation and behavioral tracking.',
+        bullCase: '1) AI ad-ranking keeps raising ad prices and 40%+ operating margins; 2) WhatsApp business messaging scales globally; 3) Trades at a modest ~24.6x forward P/E relative to Big Tech peers.',
+        bearCase: 'Pre-Mortem: Binding U.S./EU youth-safety laws and behavioral-ad bans crack its core targeting moat while $60B+/yr AI capex eats free cash flow. Kill Switch: Ad impressions or average price-per-ad drops for two consecutive quarters alongside major regulatory divestiture orders.'
+    },
+    'GOOGL': {
+        name: 'Alphabet Inc. (Google)',
+        sectorName: 'Search, YouTube, Cloud & AI',
+        connectedSectors: ['Search & Digital Advertising', 'Cloud Infrastructure (GCP)', 'Autonomous Robotaxis (Waymo)', 'Quantum & Scientific AI'],
+        plainSummary: 'The parent company of Google Search, YouTube, Android, Google Cloud, and Waymo—combining high-utility everyday tools with a massive surveillance-ad business facing antitrust and AI-search disruption.',
+        snapshot: { price: 194.20, changePct: 0.88, ma50: 186.50, ma200: 174.10, high52w: 206.80, low52w: 148.20, marketCapB: 2380, peTTM: 24.8, forwardPE: 21.4, evEbitda: 15.6, revGrowthPct: 14.2, grossMarginPct: 58.1, opMarginPct: 32.4, roicPct: 26.8, debtToEquity: 0.09, beta: 1.06, shortInterestPct: 0.8 },
+        horizonLabel: '2–5 Years (Reasonably Priced Tech Giant — Watch AI Search & Antitrust)',
+        influencedBy: [
+            { symbol: 'MSFT', relation: 'Cloud & AI Search Rival', why: 'Azure and OpenAI search adoption test Google’s traditional search ad monopoly.' },
+            { symbol: 'META', relation: 'Digital Ad Market Pulse', why: 'Macro ad-spend strength moves Meta and Google together.' }
+        ],
+        influences: [
+            { symbol: 'AAPL', relation: '$20B Search Payment Partner', why: 'Antitrust remedies affecting Google’s default Safari payment directly impact Apple Services.' },
+            { symbol: 'AVGO', relation: 'Custom TPU Chip Partner', why: 'Google’s custom AI TPU buildout drives huge revenue for Broadcom.' },
+            { symbol: 'UBER', relation: 'Waymo Robotaxi Shift', why: 'Waymo’s real-world autonomous ride expansion reshapes rideshare economics.' }
+        ],
+        emergingFields: [
+            { field: 'Commercial Autonomous Robotaxis (Waymo)', stage: 'Early Commercial Scale', horizon: '2–6 yrs', tie: 'Already operating hundreds of thousands of paid driverless rides weekly across major U.S. cities.' },
+            { field: 'AI Protein Folding & Quantum Computing', stage: 'Lab → Early Industrial', horizon: '5–12 yrs', tie: 'DeepMind AlphaFold and Willow quantum chips create deep scientific optionality.' }
+        ],
+        causalProxy: {
+            signal: 'Global Search Market Share + Waymo Weekly Paid Ride Counts + DOJ Antitrust Remedy Rulings',
+            whereToCheck: 'StatCounter search share, Waymo public ride milestones, and federal court antitrust docket',
+            causalChain: 'Steady search share + surging Google Cloud margins disprove "AI killed Google" fears, while antitrust rulings set structural limits.'
+        },
+        sovereignNote: 'Active DOJ antitrust remedies targeting Search and AdTech monopolies alongside EU Digital Markets Act compliance.',
+        bullCase: '1) Google Cloud and YouTube scale into twin profit engines; 2) Waymo leads real-world autonomous mobility; 3) Cheapest valuation (~21x forward P/E) among the major AI hyperscalers.',
+        bearCase: 'Pre-Mortem: AI answer engines erode high-margin search clicks while DOJ breaks up key distribution agreements. Kill Switch: Core Google Search revenue growth slows under 5% YoY.'
+    },
     'NVDA': {
         name: 'NVIDIA Corporation',
         sectorName: 'AI Semiconductors & Compute Infrastructure',

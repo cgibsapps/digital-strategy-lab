@@ -26,7 +26,7 @@ import {
 } from '../utils/domHelpers.js';
 import { autoJargon, jt } from '../utils/jargonTooltips.js';
 
-const QUICK_TICKERS = ['LNG', 'XOM', 'VST', 'GEV', 'NVDA', 'MP', 'HII', 'CLF', 'LEU', 'ETN', 'CEG', 'KTOS', 'TSLA', 'MSFT', 'AAPL', 'PLTR'];
+const QUICK_TICKERS = ['META', 'XOM', 'FLNC', 'GEV', 'LNG', 'VST', 'NVDA', 'MP', 'HII', 'CLF', 'LEU', 'CEG', 'GOOGL', 'TSLA', 'MSFT', 'AAPL', 'PLTR'];
 
 export function renderTickerXrayView(rootEl, state, callbacks) {
     if (!rootEl) return;
@@ -142,6 +142,100 @@ export function renderTickerXrayView(rootEl, state, callbacks) {
                 </div>
             </section>
 
+
+
+            <!-- 16-FACTOR PLANET & HUMAN ENVIRONMENT SCORE (PHYSICAL + MENTAL/EMOTIONAL + CIVIC/INFO) -->
+            ${profile.envScore ? `
+                <section class="panel-card ${profile.envScore.overall < 45 ? 'is-env-harm-panel' : 'is-highlight-panel'}">
+                    <div class="panel-head-row">
+                        <div>
+                            <h3 class="panel-heading">&gt; PLANET &amp; HUMAN ENVIRONMENT SCORE (16 TRANSPARENT FACTORS &mdash; PHYSICAL + MENTAL + CIVIC)</h3>
+                            <p class="strategy-bar-sub" style="margin:0.15rem 0 0;">Lower score = heavier physical, emotional, mental, or propaganda harm (e.g., crude oil, addictive feeds, disinformation). Higher score = cleaner &amp; healthier for planet and people.</p>
+                        </div>
+                        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
+                            <span class="meta-chip">${escapeHtml(profile.envScore.sourceTag)}</span>
+                            <span class="status-chip ${profile.envScore.grade.tone}" style="font-size:0.84rem; padding:0.35rem 0.72rem;">
+                                ${profile.envScore.overall}/100 &mdash; ${escapeHtml(profile.envScore.grade.label)}
+                            </span>
+                        </div>
+                    </div>
+
+                    <p class="xray-plain-summary" style="margin:0.65rem 0 0.85rem; max-width:95ch;">${autoJargon(profile.envScore.summary)}</p>
+
+                    ${profile.envScore.harmCapTriggered ? `
+                        <div class="warn-banner is-danger" style="margin-bottom:0.85rem;">
+                            &gt; SEVERE HARM CAP TRIGGERED: A company causing heavy damage in ANY single pillar (like oil emissions OR addictive youth feeds/propaganda) cannot mask that harm with good marks in another pillar.
+                        </div>
+                    ` : ''}
+
+                    ${profile.envScore.liveLobbyNote ? `
+                        <div class="warn-banner is-warn" style="margin-bottom:0.85rem;">
+                            &gt; ${escapeHtml(profile.envScore.liveLobbyNote)}
+                        </div>
+                    ` : ''}
+
+                    <!-- 3 PILLAR SUMMARY CARDS -->
+                    <div class="three-col-grid" style="margin-bottom:0.9rem;">
+                        <article class="sub-card">
+                            <div class="card-top-bar">
+                                <span class="step-pill">PILLAR 1 &bull; 45% WEIGHT</span>
+                                <strong class="${profile.envScore.pillars.physical.score < 45 ? 'is-danger' : (profile.envScore.pillars.physical.score >= 70 ? 'is-good' : 'is-cyan')}">${profile.envScore.pillars.physical.score}/100</strong>
+                            </div>
+                            <h4>Physical &amp; Ecological Planet</h4>
+                            <p>Carbon footprint, clean-grid impact, water/toxics, habitat, circularity, and EPA safety compliance.</p>
+                        </article>
+                        <article class="sub-card">
+                            <div class="card-top-bar">
+                                <span class="step-pill">PILLAR 2 &bull; 30% WEIGHT</span>
+                                <strong class="${profile.envScore.pillars.mental.score < 45 ? 'is-danger' : (profile.envScore.pillars.mental.score >= 70 ? 'is-good' : 'is-cyan')}">${profile.envScore.pillars.mental.score}/100</strong>
+                            </div>
+                            <h4>Mental, Emotional &amp; Attention</h4>
+                            <p>Addictive design, youth mental health, behavioral surveillance ads, dark patterns, and worker dignity.</p>
+                        </article>
+                        <article class="sub-card">
+                            <div class="card-top-bar">
+                                <span class="step-pill">PILLAR 3 &bull; 25% WEIGHT</span>
+                                <strong class="${profile.envScore.pillars.civic.score < 45 ? 'is-danger' : (profile.envScore.pillars.civic.score >= 70 ? 'is-good' : 'is-cyan')}">${profile.envScore.pillars.civic.score}/100</strong>
+                            </div>
+                            <h4>Information, Civic &amp; Ethics</h4>
+                            <p>Propaganda/outrage amplification, Senate lobbying capture, greenwashing honesty, conflict impact, and community utility.</p>
+                        </article>
+                    </div>
+
+                    <!-- POSITIVES vs. NEGATIVES PLAIN ENGLISH -->
+                    <div class="two-col-grid" style="margin-bottom:0.9rem;">
+                        <article class="sub-card is-good-border">
+                            <span class="step-pill is-solid">HOW ${escapeHtml(profile.symbol)} CONTRIBUTES POSITIVELY</span>
+                            <ul class="env-bullet-list">
+                                ${profile.envScore.positives.map(p => `<li>${autoJargon(p)}</li>`).join('')}
+                            </ul>
+                        </article>
+                        <article class="sub-card is-danger-border">
+                            <span class="step-pill is-danger-pill">HOW ${escapeHtml(profile.symbol)} CAUSES PHYSICAL, MENTAL OR CIVIC HARM</span>
+                            <ul class="env-bullet-list">
+                                ${profile.envScore.negatives.map(n => `<li>${autoJargon(n)}</li>`).join('')}
+                            </ul>
+                        </article>
+                    </div>
+
+                    <!-- FULL 16-FACTOR TRANSPARENT RUBRIC GRID -->
+                    <details class="env-factors-details" open>
+                        <summary class="env-factors-summary">&gt; INSPECT ALL 16 EXPLAINED FACTORS FOR ${escapeHtml(profile.symbol)} (CLICK TO COLLAPSE/EXPAND)</summary>
+                        <div class="env-factors-grid">
+                            ${profile.envScore.allFactors.map((f, idx) => `
+                                <div class="env-factor-tile">
+                                    <div class="eft-top">
+                                        <span class="eft-name">${String(idx + 1).padStart(2, '0')}. ${escapeHtml(f.name)}</span>
+                                        <strong class="${f.score < 45 ? 'is-danger' : (f.score >= 70 ? 'is-good' : 'is-cyan')}">${f.score}/100</strong>
+                                    </div>
+                                    <div class="mini-bar" style="margin:0.32rem 0;"><div style="width:${f.score}%" class="${f.score < 45 ? 'is-bar-bad' : (f.score >= 70 ? 'is-bar-good' : 'is-bar-mid')}"></div></div>
+                                    <p class="eft-note">${autoJargon(f.note)}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </details>
+                </section>
+            ` : ''}
 
             <!-- MODE_06 REAL-WORLD CAUSAL PROXY (WEATHER -> OIL LOGIC) -->
             ${profile.causalProxy ? `

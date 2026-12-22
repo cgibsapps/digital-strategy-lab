@@ -1,4 +1,4 @@
-# Macro Catalyst Engine (v1.2) — Complete Architecture, Philosophy & Step-by-Step User Manual
+# Macro Catalyst Engine (v1.3) — Complete Architecture, Philosophy & Step-by-Step User Manual
 
 **Private Workbench Route:** `https://cgibsonlab.com/macro-catalyst-engine`  
 **Theme:** Daylight Mint-Phosphor Matrix Construct (`#eef8f2` canvas, soft emerald Matrix rain, frosted mint-white surfaces, deep pine-charcoal ink)  
@@ -25,7 +25,7 @@
 
 Most everyday investors read markets backwards: they hear about a hot sector after it hits the front page, buy when prices are stretched, and panic-sell on the first 15% dip—or they fall in love with a futuristic 2040 technology that runs out of cash in 2028.
 
-**The Macro Catalyst Engine (v1.2)** translates professional macro hedge-fund thinking into an interactive, plain-English personal workbench built around **five core design advantages**:
+**The Macro Catalyst Engine (v1.3)** translates professional macro hedge-fund thinking into an interactive, plain-English personal workbench built around **five core design advantages**:
 
 1. **Separates "Great Company" from "Good Price Today":** Every curated stock gets both a **Strategy Fit Score** (0–100) and **Today's Tactical Entry Score** (0–100) so you never confuse an amazing business with an overheated entry point.
 2. **Makes Investment Principle Clashes Visible:** On every ticker card, X-Ray, and 5-Step Report, the **Principle Conflict Resolver** names *which* investing principle is winning right now and *which* principle it is overriding.
@@ -98,7 +98,7 @@ Weather is just the determining factor for *oil, natural gas, power, and crops*.
 
 ## 5. Deep Dive: Module 06 — The One-Click Automatic 5-Step Sunday Intelligence Chain Report
 
-Every time you click **`[⚡ 5-STEP REPORT]`** anywhere in the project—from the persistent **Top Command Bar**, any **Sector Card**, any **Ticker Card**, any **Next-Wave Card**, the **6-Angle Drawer**, the **Universal Proxy Engine**, or **Any-Ticker X-Ray**—the workbench automatically jumps to **Module 06**, runs a 5-step execution pipeline (`STEP 01 ✓ → STEP 02 ✓ → STEP 03 ✓ → STEP 04 ✓ → STEP 05 ✓`), pulls live Finnhub financials/federal contracts if you ran it on a stock ticker, and renders a **complete plain-English report written so an average high schooler can understand every word**:
+Every time you click **`[⚡ 5-STEP REPORT]`** anywhere in the project—from the persistent **Top Command Bar**, any **Sector Card**, any **Ticker Card**, any **Next-Wave Card**, the **7-Angle Drawer**, the **Universal Proxy Engine**, or **Any-Ticker X-Ray**—the workbench automatically jumps to **Module 06**, runs a 5-step execution pipeline (`STEP 01 ✓ → STEP 02 ✓ → STEP 03 ✓ → STEP 04 ✓ → STEP 05 ✓`), pulls live Finnhub financials/federal contracts if you ran it on a stock ticker, and renders a **complete plain-English report written so an average high schooler can understand every word**:
 
 1. **Executive "Explain It Like I’m in High School" Snapshot:** A crisp 3-sentence plain-English summary, **Verdict Badge**, **Realistic Payoff Clock**, and (for stocks) a 7-metric quick strip (Price, Off 52W High, Market Cap, P/E, Gross Margin, Debt/Equity, Bounciness/Beta).
 2. **Leading Signal Box ("The Weather to Its Oil"):** Automatically names the exact real-world determining factor for that industry or stock, why it moves prices before earnings, and where anyone can check it free.
@@ -112,6 +112,34 @@ Every time you click **`[⚡ 5-STEP REPORT]`** anywhere in the project—from th
    - **`[PRINT / PDF]`** — Opens a clean, ink-friendly print/PDF view (hiding the Matrix background, navbars, and buttons automatically!).
 
 ---
+
+---
+
+## 5B. Deep Dive: The 16-Factor Planet & Human Environment Score (0–100)
+
+### Why We Built Our Own Transparent 16-Factor Model (Instead of Paid Wall Street ESG)
+* **No Free Public Full-Coverage ESG API Exists:** Commercial corporate ESG APIs (including Finnhub's `Company ESG Scores` endpoint, EODHD ESG, MSCI, and Sustainalytics) are paywalled.
+* **Wall Street ESG Misses Mental, Emotional & Propaganda Harm:** Even paid Wall Street ESG ratings measure financial risk *to the company*, not real-world damage to Earth or human minds—so crude oil drillers and addictive social-media giants frequently receive misleadingly high corporate ESG scores.
+* **Live Public Data Integration Where It Exists:** Whenever your free `FINNHUB_API_KEY` is connected, our engine cross-checks live **Senate Lobbying Disclosures** (`$1M+` and `$5M+` spend tiers automatically tighten the **Lobbying & Regulatory Capture** factor).
+
+### The 3 Pillars & All 16 Explained Factors
+**Score Scale (0–100):** **Lower scores = heavier negative harm** (e.g., crude oil extraction, addictive youth feeds, disinformation amplification); **Higher scores = cleaner & healthier for Earth and people**.
+
+| Pillar (Weight) | Factors Audited (All 16 Explained Plainly in App) | Benchmark Examples |
+| :--- | :--- | :--- |
+| **1. Physical & Ecological Planet (45%)** | 1. Carbon & Fossil Footprint · 2. Clean-Transition Enabler · 3. Water, Soil & Toxic Waste · 4. Land, Habitat & Biodiversity · 5. Resource Circularity & E-Waste · 6. Physical Safety & EPA Compliance | **Low:** `XOM` (crude oil/refining), `LNG` (methane/fossil), `CLF` (blast-furnace steel) · **High:** `FLNC` (grid batteries), `CEG` (zero-carbon nuclear), `ETN` (grid upgrades) |
+| **2. Mental, Emotional & Attention (30%)** | 7. Addictive Design & Attention Extraction · 8. Youth & Everyday Mental Health · 9. Surveillance & Personal Data Harvesting · 10. Manipulative Marketing & Consumer Traps · 11. Worker Dignity, Safety & Burnout | **Low:** `META` (addictive infinite scroll, teen mental health, surveillance ads), `GOOGL` (behavioral tracking), `AMZN` (warehouse injury/quotas) · **High:** B2B grid/clean-energy enablers (`FLNC`, `PWR`, `ETN`) |
+| **3. Information, Civic & Ethics (25%)** | 12. Propaganda, Outrage & Disinformation · 13. Lobbying & Regulatory Capture *(live Senate data!)* · 14. Greenwashing vs. Radical Honesty · 15. Weapons, Mass-Surveillance & Conflict Impact · 16. Everyday Community & Human Utility | **Low:** `META` (outrage/propaganda amplification & lobbying), `XOM` (climate lobbying & greenwashing), `PLTR`/`LMT`/`GD` (military/surveillance systems) · **High:** `FLNC`, `PWR`, `POWL` |
+
+### The "Severe Harm Cap" Guardrail
+If a company causes heavy damage in **any single pillar** (`≤ 22` caps overall score at `minPillar + 14`; `≤ 34` caps at `minPillar + 20`), it **cannot hide severe harm** behind a strong mark elsewhere. That is why **`META` (~24/100)** scores just as low as **`XOM` (~23/100)**—proving that mental, emotional, and propaganda pollution counts just as seriously as smokestack pollution.
+
+### Step-by-Step: How to Use the Planet & Human Environment Score
+1. **Scan Every Card in Module 02 (`TODAY'S SETUPS`):** Check the `PLANET & HUMAN ENV SCORE` strip showing the overall `0–100` badge plus the three mini-pillars (`Planet`, `Mental`, `Civic`).
+2. **Filter or Sort by Values:** Use the **`ENV IMPACT:`** dropdown (`All Impact Scores`, `Skip Heavy Harm (45+)`, or `Clean & Human-Positive (70+)`) and sort by **`Highest Planet & Human Score (0–100)`**.
+3. **Inspect Tab 7 Inside the 7-Angle Drawer:** Click **`[7-ANGLE OUTLOOK & ENV]`** on any card and open **`7. Planet & Human Env`** for all 16 factor bars.
+4. **Compare Any Stock in Module 04 (`ANY-TICKER X-RAY`):** Click **`META`**, **`XOM`**, **`FLNC`**, or type literally **any U.S. stock ticker** to inspect the full 3-Pillar Breakdown, Positives vs. Harms, live Senate Lobbying cross-check, and all 16 explained factors.
+5. **Auto-Included in Module 06 (`⚡ 5-STEP REPORT`):** Every one-click 5-Step Report and downloaded `.md` brief automatically includes the Planet & Human Environment Audit.
 
 ## 6. Step-by-Step Guide to Every Screen, Module & Element
 
@@ -146,13 +174,13 @@ Every time you click **`[⚡ 5-STEP REPORT]`** anywhere in the project—from th
 
 ## 9. Deployment, Cloudflare Secrets, KV Setup & Updating Your Data
 
-### Drop-In Upgrade to v1.2 in `digital-strategy-lab`
+### Drop-In Upgrade to v1.3 in `digital-strategy-lab`
 ```bash
 cd ~/path/to/digital-strategy-lab
-unzip -o ~/Downloads/macro-catalyst-engine-v1.2-package.zip
+unzip -o ~/Downloads/macro-catalyst-engine-v1.3-package.zip
 git status
 git add macro-catalyst-engine functions
-git commit -m "Upgrade Macro Catalyst Engine to v1.2 (Universal Any-Industry Causal Proxy + Auto 5-Step Report Page)"
+git commit -m "Upgrade Macro Catalyst Engine to v1.3 (Universal Any-Industry Causal Proxy + Auto 5-Step Report Page)"
 git push origin main
 ```
 

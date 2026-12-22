@@ -4,6 +4,7 @@
  */
 
 import { INVESTMENT_STRATEGIES } from '../../data/strategiesAndPrinciples.js';
+import { computeEnvironmentScore } from '../../data/environmentScoreEngine.js';
 import { CURATED_TICKERS, SECTORS } from '../../data/sectorsAndTickers.js';
 import {
     EXTRA_TICKER_GRAPH,
@@ -145,6 +146,8 @@ export function evaluateCuratedTicker(rawTicker, strategyId = 'upset', liveQuote
     }
 
     const conflict = t.principleConflict?.[strategyId] || t.principleConflict?.upset;
+    const secName = SECTORS.find(s => s.id === t.sectorId)?.name || '';
+    const envScore = computeEnvironmentScore(t.symbol, secName, null);
 
     return {
         ...t,
@@ -155,7 +158,8 @@ export function evaluateCuratedTicker(rawTicker, strategyId = 'upset', liveQuote
         vsMa50Pct: Number(vsMa50Pct.toFixed(1)),
         entryBadge,
         conflict,
-        warnings
+        warnings,
+        envScore
     };
 }
 
@@ -434,6 +438,7 @@ export function buildTickerXrayProfile(rawSymbol, livePayload, strategyId = 'ups
         influences,
         emergingFields,
         causalProxy: curated?.causalProxy || extra?.causalProxy || matchedInd.causalProxy || DEFAULT_INDUSTRY_FALLBACK.causalProxy,
+        envScore: computeEnvironmentScore(symbol, industry, live?.sovereignSignals || null),
         hfChecks,
         sovereignSummary,
         strategyVerdict,

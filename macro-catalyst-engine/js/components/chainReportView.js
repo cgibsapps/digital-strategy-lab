@@ -143,6 +143,7 @@ export function renderChainReportView(rootEl, state, callbacks) {
 
                 <div class="report-verdict-row">
                     <span class="status-chip ${report.verdictTone}" style="font-size:0.78rem; padding:0.32rem 0.7rem;">VERDICT: ${escapeHtml(report.verdictLabel)}</span>
+                    ${report.envScore ? `<span class="status-chip ${report.envScore.grade.tone}" style="font-size:0.78rem; padding:0.32rem 0.7rem;">PLANET &amp; HUMAN ENV: ${report.envScore.overall}/100 (${escapeHtml(report.envScore.grade.short)})</span>` : ''}
                     <span class="horizon-pill">Realistic Payoff Clock: ${escapeHtml(report.horizonLabel)}</span>
                 </div>
 
@@ -301,6 +302,45 @@ export function renderChainReportView(rootEl, state, callbacks) {
                     </div>
                 </div>
             </section>
+
+
+            <!-- PLANET & HUMAN ENVIRONMENT AUDIT (PHYSICAL + MENTAL/EMOTIONAL + CIVIC) -->
+            ${report.envScore ? `
+                <section class="report-step-card ${report.envScore.overall < 45 ? 'is-danger-step' : 'is-proxy-step'}">
+                    <div class="rsc-head">
+                        <span class="step-pill ${report.envScore.overall < 45 ? 'is-danger-pill' : 'is-solid'}">PLANET &amp; HUMAN ENV</span>
+                        <h4>How This Affects Earth, Human Minds &amp; Society (${report.envScore.overall}/100 &mdash; ${escapeHtml(report.envScore.grade.label)})</h4>
+                    </div>
+                    <p class="rsc-body">${autoJargon(report.envScore.summary)}</p>
+                    <div class="three-col-grid" style="margin-bottom:0.75rem;">
+                        <div class="sub-card">
+                            <span class="control-label">PHYSICAL &amp; PLANET (45%)</span>
+                            <strong style="font-size:1.15rem;" class="${report.envScore.pillars.physical.score < 45 ? 'is-danger' : (report.envScore.pillars.physical.score >= 70 ? 'is-good' : 'is-cyan')}">${report.envScore.pillars.physical.score}/100</strong>
+                            <p style="margin-top:0.25rem;">Air, climate emissions, water/toxics, habitat, and clean-grid contribution.</p>
+                        </div>
+                        <div class="sub-card">
+                            <span class="control-label">MENTAL &amp; EMOTIONAL (30%)</span>
+                            <strong style="font-size:1.15rem;" class="${report.envScore.pillars.mental.score < 45 ? 'is-danger' : (report.envScore.pillars.mental.score >= 70 ? 'is-good' : 'is-cyan')}">${report.envScore.pillars.mental.score}/100</strong>
+                            <p style="margin-top:0.25rem;">Addictive design, youth mental health, surveillance ads, marketing traps, and worker dignity.</p>
+                        </div>
+                        <div class="sub-card">
+                            <span class="control-label">INFO, CIVIC &amp; ETHICS (25%)</span>
+                            <strong style="font-size:1.15rem;" class="${report.envScore.pillars.civic.score < 45 ? 'is-danger' : (report.envScore.pillars.civic.score >= 70 ? 'is-good' : 'is-cyan')}">${report.envScore.pillars.civic.score}/100</strong>
+                            <p style="margin-top:0.25rem;">Propaganda/outrage amplification, Senate lobbying, greenwashing, and real community utility.</p>
+                        </div>
+                    </div>
+                    <div class="two-col-grid">
+                        <div class="sub-card is-good-border">
+                            <span class="control-label">WHERE IT HELPS</span>
+                            <ul class="env-bullet-list">${report.envScore.positives.map(p => `<li>${autoJargon(p)}</li>`).join('')}</ul>
+                        </div>
+                        <div class="sub-card is-danger-border">
+                            <span class="control-label is-danger">WHERE IT HARMS</span>
+                            <ul class="env-bullet-list">${report.envScore.negatives.map(n => `<li>${autoJargon(n)}</li>`).join('')}</ul>
+                        </div>
+                    </div>
+                </section>
+            ` : ''}
 
             <!-- STEP 05: CAPITAL FLOW, ENTRY TIMING & SCORECARD -->
             <section class="report-step-card is-good-step">

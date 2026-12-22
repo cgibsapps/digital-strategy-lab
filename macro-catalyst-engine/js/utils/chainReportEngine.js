@@ -11,6 +11,7 @@
 import { CURATED_TICKERS, SECTORS } from '../../data/sectorsAndTickers.js';
 import { INVESTMENT_STRATEGIES } from '../../data/strategiesAndPrinciples.js';
 import { resolveIndustryCausalBlueprint } from '../../data/industryCausalEngine.js';
+import { computeEnvironmentScore } from '../../data/environmentScoreEngine.js';
 import { evaluateCuratedTicker, buildTickerXrayProfile } from './scoringEngine.js';
 import { formatMoney, formatSignedPct, formatMultiple, formatMarketCapB } from './domHelpers.js';
 
@@ -65,6 +66,7 @@ export function buildAutoFiveStepReport({
             verdictLabel,
             verdictTone,
             horizonLabel: bp.horizonLabel,
+            envScore: computeEnvironmentScore(topPick ? topPick.symbol : bp.keyTickers.core, bp.name, null),
             highSchoolTldr: hsSummary,
             causalProxy: {
                 analogyShort: bp.analogyShort,
@@ -206,6 +208,7 @@ export function buildAutoFiveStepReport({
         verdictLabel,
         verdictTone,
         horizonLabel: xray.horizonLabel,
+        envScore: xray.envScore,
         priceSnapshot: {
             price: xray.price ? formatMoney(xray.price) : '—',
             changePct: xray.price ? formatSignedPct(xray.changePct, 2) : '',
@@ -300,6 +303,14 @@ export function buildMarkdownReportExport(report) {
         `- **Timing Trap Check:** ${report.step4.timingTrap}`,
         `- **HARD KILL SWITCH:** ${report.step4.killSwitch}`,
         '',
+        ...(report.envScore ? [
+            `## Planet & Human Environment Audit (${report.envScore.overall}/100 — ${report.envScore.grade.label})`,
+            `- **Physical & Planet (45%):** ${report.envScore.pillars.physical.score}/100 | **Mental & Emotional (30%):** ${report.envScore.pillars.mental.score}/100 | **Info, Civic & Ethics (25%):** ${report.envScore.pillars.civic.score}/100`,
+            `- **Plain-English Impact Summary:** ${report.envScore.summary}`,
+            ...report.envScore.positives.map(p => `- **Positive:** ${p}`),
+            ...report.envScore.negatives.map(n => `- **Harm / Trade-Off:** ${n}`),
+            ''
+        ] : []),
         `## STEP 05 — Entry Timing, Sizing & Scorecard: ${report.step5.headline}`,
         `- **Strategy Take (${report.strategyName}):** ${report.step5.strategyTake}`,
         `- **Position Sizing Rule:** ${report.step5.sizingPlain}`,

@@ -32,19 +32,25 @@ export function renderDailyBoardView(rootEl, state, callbacks) {
         .slice(0, 3);
 
     const sectorFilter = state.boardSectorFilter || 'ALL';
+    const envFilter = state.boardEnvFilter || 'ALL';
     const sortBy = state.boardSortBy || 'dailyEntryScore';
 
     let visibleTickers = evaluatedAll.filter(t => {
-        if (sectorFilter === 'ALL') return true;
-        if (sectorFilter === 'WAVE1') {
-            const sec = SECTORS.find(s => s.id === t.sectorId);
-            return sec && sec.wave === 1;
-        }
-        return t.sectorId === sectorFilter;
+        const secOk = sectorFilter === 'ALL'
+            ? true
+            : (sectorFilter === 'WAVE1'
+                ? Boolean(SECTORS.find(s => s.id === t.sectorId)?.wave === 1)
+                : t.sectorId === sectorFilter);
+        if (!secOk) return false;
+        const envVal = t.envScore?.overall ?? 60;
+        if (envFilter === 'NO_HARM') return envVal >= 45;
+        if (envFilter === 'CLEAN_ONLY') return envVal >= 70;
+        return true;
     });
 
     visibleTickers.sort((a, b) => {
         if (sortBy === 'strategyScore') return b.strategyScore - a.strategyScore;
+        if (sortBy === 'envScore') return (b.envScore?.overall ?? 0) - (a.envScore?.overall ?? 0);
         if (sortBy === 'pullback') return b.pctBelowHigh - a.pctBelowHigh;
         if (sortBy === 'catalyst') return a.nextCatalystDays - b.nextCatalystDays;
         return b.dailyEntryScore - a.dailyEntryScore;
@@ -103,8 +109,8 @@ export function renderDailyBoardView(rootEl, state, callbacks) {
                                     <strong class="is-cyan">${t.strategyScore}/100</strong>
                                 </div>
                                 <div class="score-pill-box">
-                                    <span>OFF 52W HIGH</span>
-                                    <strong>-${t.pctBelowHigh}%</strong>
+                                    <span>PLANET &amp; HUMAN</span>
+                                    <strong class="${t.envScore?.grade?.tone || 'is-cyan'}">${t.envScore?.overall ?? '—'}/100</strong>
                                 </div>
                             </div>
 
@@ -112,7 +118,7 @@ export function renderDailyBoardView(rootEl, state, callbacks) {
                             <p class="spot-why">${autoJargon(t.conflict?.explanation || t.plainSummary)}</p>
 
                             <div class="card-actions">
-                                <button type="button" class="matrix-btn is-sm is-primary" data-open-dossier="${escapeHtml(t.symbol)}">[6-ANGLE OUTLOOK]</button>
+                                <button type="button" class="matrix-btn is-sm is-primary" data-open-dossier="${escapeHtml(t.symbol)}">[7-ANGLE + ENV]</button>
                                 <button type="button" class="matrix-btn is-sm is-ghost" data-open-xray="${escapeHtml(t.symbol)}">[X-RAY]</button>
                                 <button type="button" class="matrix-btn is-sm" data-run-chain-ticker="${escapeHtml(t.symbol)}">[⚡ 5-STEP REPORT]</button>
                             </div>
@@ -162,11 +168,18 @@ export function renderDailyBoardView(rootEl, state, callbacks) {
                     `).join('')}
                 </div>
 
-                <div class="sort-wrap">
+                <div class="sort-wrap" style="display:flex; flex-wrap:wrap; align-items:center; gap:0.55rem;">
+                    <label for="boardEnvFilterSelect" class="control-label-inline">ENV IMPACT:</label>
+                    <select id="boardEnvFilterSelect" class="matrix-select">
+                        <option value="ALL" ${envFilter === 'ALL' ? 'selected' : ''}>All Impact Scores</option>
+                        <option value="NO_HARM" ${envFilter === 'NO_HARM' ? 'selected' : ''}>Skip Heavy Harm (45+)</option>
+                        <option value="CLEAN_ONLY" ${envFilter === 'CLEAN_ONLY' ? 'selected' : ''}>Clean &amp; Human-Positive (70+)</option>
+                    </select>
                     <label for="boardSortSelect" class="control-label-inline">SORT BY:</label>
                     <select id="boardSortSelect" class="matrix-select">
                         <option value="dailyEntryScore" ${sortBy === 'dailyEntryScore' ? 'selected' : ''}>Best Setup Today (Entry Score)</option>
                         <option value="strategyScore" ${sortBy === 'strategyScore' ? 'selected' : ''}>Highest Strategy Fit (${escapeHtml(strat.name)})</option>
+                        <option value="envScore" ${sortBy === 'envScore' ? 'selected' : ''}>Highest Planet &amp; Human Score (0–100)</option>
                         <option value="pullback" ${sortBy === 'pullback' ? 'selected' : ''}>Biggest Pullback Off 52W High</option>
                         <option value="catalyst" ${sortBy === 'catalyst' ? 'selected' : ''}>Soonest Upcoming Catalyst</option>
                     </select>
@@ -207,6 +220,21 @@ export function renderDailyBoardView(rootEl, state, callbacks) {
                             </div>
 
 
+
+                            ${t.envScore ? `
+                                <div class="env-mini-strip">
+                                    <div class="ems-left">
+                                        <span class="ems-kicker">PLANET &amp; HUMAN ENV SCORE:</span>
+                                        <strong class="status-chip ${t.envScore.grade.tone}">${t.envScore.overall}/100 &bull; ${escapeHtml(t.envScore.grade.short)}</strong>
+                                    </div>
+                                    <div class="ems-pillars">
+                                        <span title="Physical & Ecological Environment">Planet: <strong>${t.envScore.pillars.physical.score}</strong></span>
+                                        <span title="Mental, Emotional & Attention Environment">Mental: <strong>${t.envScore.pillars.mental.score}</strong></span>
+                                        <span title="Information, Civic & Ethics Environment">Civic: <strong>${t.envScore.pillars.civic.score}</strong></span>
+                                    </div>
+                                </div>
+                            ` : ''}
+
                             ${state.strategyId === 'proxy' && t.causalProxy ? `
                                 <div class="proxy-signal-box">
                                     <div class="psb-head">
@@ -245,7 +273,7 @@ export function renderDailyBoardView(rootEl, state, callbacks) {
                             </div>
 
                             <div class="card-actions">
-                                <button type="button" class="matrix-btn is-sm is-primary" data-open-dossier="${escapeHtml(t.symbol)}">[6-ANGLE OUTLOOK &amp; RED-TEAM]</button>
+                                <button type="button" class="matrix-btn is-sm is-primary" data-open-dossier="${escapeHtml(t.symbol)}">[7-ANGLE OUTLOOK &amp; ENV]</button>
                                 <button type="button" class="matrix-btn is-sm is-ghost" data-open-xray="${escapeHtml(t.symbol)}">[TICKER X-RAY]</button>
                                 <button type="button" class="matrix-btn is-sm" data-run-chain-ticker="${escapeHtml(t.symbol)}">[⚡ 5-STEP REPORT]</button>
                             </div>
@@ -258,6 +286,9 @@ export function renderDailyBoardView(rootEl, state, callbacks) {
 
     rootEl.querySelectorAll('[data-sec-filter]').forEach(btn => {
         btn.addEventListener('click', () => callbacks.onChangeFilter({ boardSectorFilter: btn.dataset.secFilter }));
+    });
+    rootEl.querySelector('#boardEnvFilterSelect')?.addEventListener('change', (e) => {
+        callbacks.onChangeFilter({ boardEnvFilter: e.target.value });
     });
     rootEl.querySelector('#boardSortSelect')?.addEventListener('change', (e) => {
         callbacks.onChangeFilter({ boardSortBy: e.target.value });

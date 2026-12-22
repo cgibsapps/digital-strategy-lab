@@ -17,7 +17,8 @@ const ANGLE_TABS = [
     { id: 'supplyChain', label: '3. Supply Chain' },
     { id: 'financial', label: '4. Hedge-Fund Lens' },
     { id: 'bullCase', label: '5. Bull Catalysts' },
-    { id: 'bearCase', label: '6. Bear Red-Team' }
+    { id: 'bearCase', label: '6. Bear Red-Team' },
+    { id: 'environment', label: '7. Planet & Human Env' }
 ];
 
 export function renderTickerDrawer(drawerRoot, state, callbacks) {
@@ -43,10 +44,10 @@ export function renderTickerDrawer(drawerRoot, state, callbacks) {
     drawerRoot.hidden = false;
     drawerRoot.innerHTML = `
         <div class="drawer-backdrop" id="drawerBackdrop"></div>
-        <aside class="dossier-drawer" role="dialog" aria-modal="true" aria-label="${escapeHtml(t.symbol)} 6-Angle Outlook">
+        <aside class="dossier-drawer" role="dialog" aria-modal="true" aria-label="${escapeHtml(t.symbol)} 7-Angle Outlook">
             <div class="drawer-head">
                 <div>
-                    <span class="terminal-kicker">6-ANGLE OUTLOOK DOSSIER // ${escapeHtml(sec?.shortName?.toUpperCase() || '')}</span>
+                    <span class="terminal-kicker">7-ANGLE OUTLOOK DOSSIER // ${escapeHtml(sec?.shortName?.toUpperCase() || '')}</span>
                     <h3>${escapeHtml(t.symbol)} &mdash; ${escapeHtml(t.name)}</h3>
                     <div class="drawer-sub-row">
                         <strong>${formatMoney(t.price)}</strong>
@@ -90,8 +91,31 @@ export function renderTickerDrawer(drawerRoot, state, callbacks) {
                 </div>
 
                 <div class="angle-content-card">
-                    <h4>${escapeHtml(ANGLE_TABS.find(x => x.id === activeAngle)?.label || '')}</h4>
-                    <p>${autoJargon(t.angles?.[activeAngle] || '')}</p>
+                    ${activeAngle === 'environment' && t.envScore ? `
+                        <div class="card-top-bar">
+                            <h4>7. Planet &amp; Human Environment Audit (16 Factors)</h4>
+                            <span class="status-chip ${t.envScore.grade.tone}">${t.envScore.overall}/100 &mdash; ${escapeHtml(t.envScore.grade.label)}</span>
+                        </div>
+                        <p style="margin-bottom:0.65rem;">${autoJargon(t.envScore.summary)}</p>
+                        ${t.envScore.harmCapTriggered ? `<div class="warn-banner is-danger" style="margin-bottom:0.65rem;">&gt; SEVERE HARM CAP ACTIVE: Heavy physical, mental, or civic harm caps the overall score so a company cannot hide damage behind high marks in another pillar.</div>` : ''}
+                        <div class="score-duo-row" style="margin-bottom:0.75rem;">
+                            <div class="score-pill-box"><span>PHYSICAL &amp; PLANET (45%)</span><strong>${t.envScore.pillars.physical.score}/100</strong></div>
+                            <div class="score-pill-box"><span>MENTAL &amp; EMOTIONAL (30%)</span><strong>${t.envScore.pillars.mental.score}/100</strong></div>
+                            <div class="score-pill-box"><span>INFO, CIVIC &amp; ETHICS (25%)</span><strong>${t.envScore.pillars.civic.score}/100</strong></div>
+                        </div>
+                        <div class="drawer-env-list">
+                            ${t.envScore.allFactors.map(f => `
+                                <div class="drawer-env-row">
+                                    <span>${escapeHtml(f.name)}</span>
+                                    <div class="mini-bar"><div style="width:${f.score}%" class="${f.score < 45 ? 'is-bar-bad' : (f.score >= 70 ? 'is-bar-good' : 'is-bar-mid')}"></div></div>
+                                    <strong class="${f.score < 45 ? 'is-danger' : (f.score >= 70 ? 'is-good' : '')}">${f.score}</strong>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : `
+                        <h4>${escapeHtml(ANGLE_TABS.find(x => x.id === activeAngle)?.label || '')}</h4>
+                        <p>${autoJargon(t.angles?.[activeAngle] || '')}</p>
+                    `}
                 </div>
 
                 <!-- QUICK PRICE-INFLUENCE PREVIEW -->

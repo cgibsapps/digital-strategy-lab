@@ -41,6 +41,7 @@ const state = {
     glossaryQuery: '',
     // Module 02
     boardSectorFilter: 'ALL',
+    boardEnvFilter: 'ALL',
     boardSortBy: 'dailyEntryScore',
     // Module 03
     emergenceWeights: {

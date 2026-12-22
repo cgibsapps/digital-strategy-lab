@@ -108,6 +108,35 @@ export function renderAcademyView(rootEl, state, callbacks) {
             </section>
         ` : ''}
 
+
+        <!-- 16-FACTOR PLANET & HUMAN ENVIRONMENT SCORE EXPLAINER -->
+        <section class="panel-card is-highlight-panel">
+            <div class="panel-head-row">
+                <h3 class="panel-heading">&gt; 04C. THE 16-FACTOR PLANET &amp; HUMAN ENVIRONMENT SCORE (WHY WE BUILT OUR OWN)</h3>
+                <span class="meta-chip is-good">PHYSICAL + MENTAL + CIVIC</span>
+            </div>
+            <p class="panel-lead">
+                Paid Wall Street ${autoJargon('ESG')} scores are locked behind paywalls—and worse, they usually only measure financial risk <em>to the company</em>, often giving oil giants or addictive social-media companies flattering ratings. Our transparent <strong>0–100 Planet &amp; Human Environment Score</strong> audits every ticker across <strong>16 explained factors</strong> (and enforces a <strong>Severe Harm Cap</strong> so heavy harm in any one area can never be hidden):
+            </p>
+            <div class="three-col-grid">
+                <article class="sub-card is-accent-left">
+                    <span class="step-pill is-solid">PILLAR 1 &bull; 45% (6 FACTORS)</span>
+                    <h4>Physical &amp; Ecological Planet</h4>
+                    <p>Carbon &amp; fossil footprint, clean-transition enabler role, water/soil/toxics, land &amp; biodiversity, circularity/e-waste, and EPA safety compliance. <em>(Low scores: crude oil &amp; heavy polluters like XOM.)</em></p>
+                </article>
+                <article class="sub-card is-accent-left">
+                    <span class="step-pill is-solid">PILLAR 2 &bull; 30% (5 FACTORS)</span>
+                    <h4>Mental, Emotional &amp; Attention</h4>
+                    <p>Addictive dopamine loops, youth &amp; everyday mental health, behavioral surveillance tracking, manipulative ${autoJargon('dark patterns')}, and worker dignity. <em>(Low scores: social-ad giants like META.)</em></p>
+                </article>
+                <article class="sub-card is-accent-left">
+                    <span class="step-pill is-solid">PILLAR 3 &bull; 25% (5 FACTORS)</span>
+                    <h4>Information, Civic &amp; Social Ethics</h4>
+                    <p>Propaganda/outrage amplification, Senate lobbying &amp; ${autoJargon('regulatory capture')} (cross-checked live with Finnhub Senate filings!), ${autoJargon('greenwashing')} honesty, conflict/weapons impact, and real community utility.</p>
+                </article>
+            </div>
+        </section>
+
         <!-- WORLD GEOPOLITICAL SNAPSHOT -->
         <section class="panel-card">
             <div class="panel-head-row">

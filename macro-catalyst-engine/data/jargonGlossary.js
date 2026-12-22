@@ -279,6 +279,36 @@ export const JARGON_GLOSSARY = {
         title: 'Ocean Freight & Container Rate Index',
         plain: 'What it costs right now to ship a cargo container or tanker across major sea lanes (like the Red Sea, Suez Canal, or Panama Canal).',
         whyCares: 'Spiking freight rates warn of global supply-chain choke points, inflation pressure, and urgent government demand for naval security and autonomous sea drones.'
+    },
+    'esg': {
+        title: 'ESG (Environmental, Social & Governance)',
+        plain: 'Wall Street’s standard checklist for judging corporate responsibility—though paid Wall Street ESG scores mostly measure financial risk TO the company, often missing real-world mental-health harm, propaganda, or oil lobbying.',
+        whyCares: 'That is why our workbench uses a transparent 16-Factor Planet & Human Environment Score covering physical ecology, mental/emotional harm, and civic/information impact.'
+    },
+    'greenwashing': {
+        title: 'Greenwashing',
+        plain: 'When a company spends big money on glossy "eco-friendly" commercials and press releases while its actual core business keeps polluting or lobbying against clean rules.',
+        whyCares: 'Checking real revenue mix and Senate lobbying spend cuts right through corporate PR spin.'
+    },
+    'attention economy': {
+        title: 'Attention Economy (Attention Extraction)',
+        plain: 'Business models—like ad-driven social media—that make money by keeping your eyeballs glued to a screen as long as possible, often by pushing outrage, anxiety, or endless scrolling.',
+        whyCares: 'Even if a social-media giant has low smokestack pollution, extracting human focus and harming teen mental health is a real environmental cost.'
+    },
+    'dark patterns': {
+        title: 'Dark Patterns (Manipulative Design)',
+        plain: 'Sneaky app, website, or marketing tricks—like impossible-to-find cancel buttons, fake countdown timers, or addictive auto-play—designed to push people into choices they wouldn’t calmly make.',
+        whyCares: 'Companies built on dark patterns face growing consumer backlash and sudden regulatory crackdowns.'
+    },
+    'regulatory capture': {
+        title: 'Regulatory Capture',
+        plain: 'When powerful companies spend millions lobbying politicians and regulators until the government referees start protecting the industry instead of protecting the public.',
+        whyCares: 'We cross-check live Senate lobbying filings so you can see who is spending heavily to shape or block safety and climate rules.'
+    },
+    'externalities': {
+        title: 'Negative Externalities (Hidden Costs)',
+        plain: 'Real-world damage caused by a company—like polluted air, teen anxiety, or disinformation—that the company doesn’t have to pay for on its own accounting sheet, leaving society to pick up the tab.',
+        whyCares: 'Spotting big hidden externalities helps you see both ethical trade-offs AND future lawsuit or regulation risks.'
     }
 };
 
@@ -311,5 +341,7 @@ export const JARGON_ALIASES = {
     'hdd': 'degree days',
     'cdd': 'degree days',
     'freight rates': 'freight rate',
-    'causal proxies': 'causal proxy'
+    'causal proxies': 'causal proxy',
+    'externality': 'externalities',
+    'dark pattern': 'dark patterns'
 };
