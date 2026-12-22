@@ -104,10 +104,33 @@ export const INVESTMENT_STRATEGIES = {
             value: 0.12,
             balanceSheet: 0.22,
             scurve: 0.08,
-            tactical: 0.06
+            tactical: 0.06,
+            proxySignal: 0.00
         },
         dominantPrinciples: ['barbell_sizing', 'bottleneck_moat', 'catalyst_stack'],
         deprioritizedPrinciple: 'tactical_pullback'
+    },
+    proxy: {
+        id: 'proxy',
+        code: 'MODE_06 // CAUSAL PROXY',
+        name: 'Causal Proxy & Physical Signal',
+        inspiredBy: 'Eduardo Saverin’s Weather→Oil Logic & Alt-Data Macro Funds',
+        shortTag: 'Track real-world signals before earnings hit',
+        headline: 'Predicting market moves from measurable physical reality—weather, power loads, shipping lanes, and commodity spot curves—weeks before Wall Street sees the earnings report.',
+        whatItMeans: 'Switching to Causal Proxy mode activates the **"If you can predict the weather, you can predict oil futures"** mindset. Instead of waiting for backward-looking quarterly earnings, every stock below is re-ranked by **how directly an observable, real-world physical signal drives its price right now** (like Gulf hurricane tracks, winter/summer degree days, ERCOT grid peaks, transformer PPI waitlists, uranium spot prices, or Red Sea freight rates). Pure long-range stories with no trackable near-term physical dial get flagged so you stay focused on verifiable cause-and-effect.',
+        horizonBias: 'Typically 2 weeks to 9 months (Physical Signal → Price Reaction window)',
+        riskGuardrail: 'Physical signals reverse fast! A hurricane turns out to sea or a warm winter melts a gas rally overnight—always check whether futures already priced the forecast in, and never confuse a seasonal trade with a 10-year hold.',
+        weights: {
+            moat: 0.10,
+            catalyst: 0.22,
+            value: 0.08,
+            balanceSheet: 0.06,
+            scurve: 0.00,
+            tactical: 0.16,
+            proxySignal: 0.38
+        },
+        dominantPrinciples: ['causal_proxy', 'tactical_pullback', 'catalyst_stack'],
+        deprioritizedPrinciple: 'scurve_vision'
     }
 };
 
@@ -165,6 +188,12 @@ export const CORE_PRINCIPLES = [
         name: 'Tactical Entry Discipline',
         badge: 'ENTRY',
         plain: 'Separate "Is this a great company?" from "Is today a smart day to buy it?" Wait for calm pullbacks instead of chasing +30% hype spikes.'
+    },
+    {
+        id: 'causal_proxy',
+        name: 'Causal Proxy & Physical Signal Tracking (Weather → Oil Logic)',
+        badge: 'PROXY',
+        plain: 'Earnings reports tell you what happened 3 months ago; physical reality tells you what happens next. Track real-world dials—weather systems, degree days, grid loads, freight rates, export permits, and spot prices—to spot price moves ahead of Wall Street.'
     }
 ];
 
@@ -235,5 +264,17 @@ export const ACADEMY_CONTENT = {
             title: 'Check Today’s Entry Window & Keep Score',
             body: 'Use the Strategy Switcher and Daily Setup Board to check whether today’s price is calm or overheated, match your position size to the risk sleeve, and log your call in the Prediction Scorecard to grade yourself 6–12 months later.'
         }
-    ]
+    ],
+    causalProxyBox: {
+        title: 'The "Weather → Oil Futures" Secret (Mode_06 Causal Proxy Logic)',
+        lead: 'Remember Eduardo Saverin in The Social Network explaining that if you can predict the weather, you can predict oil futures? Real macro hedge funds run entire desks on that exact principle—called Alternative Data & Causal Proxy Trading.',
+        pairs: [
+            { signal: 'Gulf Hurricane Tracks & Severe Winter Freezes (NOAA / ECMWF)', target: 'Oil Futures, LNG Exports & Refining (XOM, LNG)', why: 'Storms shut down offshore oil platforms and Gulf refineries while cold snaps drain European/Asian gas storage—moving futures weeks before quarterly earnings print.' },
+            { signal: 'Extreme Summer Heatwaves & Polar Vortexes (Heating/Cooling Degree Days)', target: 'Wholesale Power & Grid Reliability (VST, CEG, GEV)', why: 'Air-conditioning and heating spikes push electric grids to the redline, spiking wholesale megawatt prices and forcing utilities to fast-track transformers and 24/7 power.' },
+            { signal: 'Transformer Waitlists & U.S. Factory PPI (FRED / Utility Filings)', target: 'Grid Hardware Bottlenecks (GEV, ETN, POWL)', why: 'When factory wait times stay above 24 months and wholesale PPI keeps climbing, equipment makers hold locked-in pricing power.' },
+            { signal: 'Beijing Rare-Earth Export Permit Approval Rates', target: 'Ex-China Refiners & Magnet Builders (MP, UUUU)', why: 'When Chinese export-license approvals fall below 25%, Western defense and auto buyers scramble immediately for non-Chinese supply.' },
+            { signal: 'Red Sea Container Freight Rates & Undersea Cable Incidents', target: 'Allied Maritime & Autonomous Sea Drones (HII, KTOS)', why: 'Spiking ocean freight rates and maritime chokepoint attacks accelerate allied defense appropriations for modular ships and GPS-denied USVs.' },
+            { signal: 'Uranium Spot Price & DOE Russian Waiver Deadlines', target: 'Nuclear Fuel & Enrichment Chokepoints (CCJ, LEU)', why: 'Tight physical uranium spot supply directly drives utility long-term contract renegotiations and U.S. centrifuge urgency.' }
+        ]
+    }
 };

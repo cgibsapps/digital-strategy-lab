@@ -84,6 +84,27 @@ export function renderAcademyView(rootEl, state, callbacks) {
             </div>
         </section>
 
+
+        <!-- MODE_06 WEATHER -> OIL CAUSAL PROXY PLAYBOOK -->
+        ${ACADEMY_CONTENT.causalProxyBox ? `
+            <section class="panel-card is-highlight-panel">
+                <div class="panel-head-row">
+                    <h3 class="panel-heading">&gt; 04B. ${escapeHtml(ACADEMY_CONTENT.causalProxyBox.title.toUpperCase())}</h3>
+                    <span class="meta-chip is-good">MODE_06 // CAUSAL PROXY</span>
+                </div>
+                <p class="panel-lead">${autoJargon(ACADEMY_CONTENT.causalProxyBox.lead)}</p>
+                <div class="two-col-grid">
+                    ${ACADEMY_CONTENT.causalProxyBox.pairs.map(pair => `
+                        <article class="sub-card is-accent-left">
+                            <span class="step-pill">REAL-WORLD SIGNAL</span>
+                            <h4>${escapeHtml(pair.signal)} &rarr; <span class="is-good">${escapeHtml(pair.target)}</span></h4>
+                            <p>${autoJargon(pair.why)}</p>
+                        </article>
+                    `).join('')}
+                </div>
+            </section>
+        ` : ''}
+
         <!-- WORLD GEOPOLITICAL SNAPSHOT -->
         <section class="panel-card">
             <div class="panel-head-row">
@@ -102,9 +123,9 @@ export function renderAcademyView(rootEl, state, callbacks) {
             </div>
         </section>
 
-        <!-- THE 9 INVESTMENT PRINCIPLES -->
+        <!-- THE 10 INVESTMENT PRINCIPLES -->
         <section class="panel-card">
-            <h3 class="panel-heading">&gt; 05. THE 9 INVESTMENT PRINCIPLES POWERING THIS WORKBENCH</h3>
+            <h3 class="panel-heading">&gt; 05. THE 10 INVESTMENT PRINCIPLES POWERING THIS WORKBENCH</h3>
             <p class="panel-lead">Great investors often clash because they prioritize different principles. Inside the Daily Board and Ticker X-Ray, you will always see a <strong>Principle Conflict Resolver</strong> telling you which rule is winning right now—and why.</p>
             <div class="principles-grid">
                 ${CORE_PRINCIPLES.map(pr => `

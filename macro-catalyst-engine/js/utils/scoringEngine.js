@@ -56,12 +56,13 @@ export function evaluateCuratedTicker(rawTicker, strategyId = 'upset', liveQuote
     const fs = t.factorScores;
 
     let rawStrategyScore =
-        fs.moat * w.moat +
-        fs.catalyst * w.catalyst +
-        fs.value * w.value +
-        fs.balanceSheet * w.balanceSheet +
-        fs.scurve * w.scurve +
-        fs.tactical * w.tactical;
+        fs.moat * (w.moat || 0) +
+        fs.catalyst * (w.catalyst || 0) +
+        fs.value * (w.value || 0) +
+        fs.balanceSheet * (w.balanceSheet || 0) +
+        fs.scurve * (w.scurve || 0) +
+        fs.tactical * (w.tactical || 0) +
+        (fs.proxySignal ?? 70) * (w.proxySignal || 0);
 
     // Barbell mode rewards clean anchors OR high-torque asymmetric plays, penalizes muddy middle
     if (strategyId === 'barbell') {
@@ -95,6 +96,15 @@ export function evaluateCuratedTicker(rawTicker, strategyId = 'upset', liveQuote
 
     if (strategyId === 'visionary' && (t.horizonCode === 'moonshot' || fs.balanceSheet < 60)) {
         warnings.push({ tone: 'is-warn', text: 'TIMING TRAP GUARDRAIL: Exciting 2040s vision, but watch cash burn & dilution.' });
+    }
+
+    if (strategyId === 'proxy') {
+        if ((fs.proxySignal ?? 70) < 55) {
+            rawStrategyScore -= 18;
+            warnings.push({ tone: 'is-danger', text: 'WEAK PHYSICAL PROXY: Pre-revenue or pure narrative stock — real-world weather/spot dials do NOT move sales yet.' });
+        } else if ((fs.proxySignal ?? 70) >= 88) {
+            rawStrategyScore += 4;
+        }
     }
 
     const strategyScore = Math.max(15, Math.min(98, Math.round(rawStrategyScore)));
@@ -378,6 +388,13 @@ export function buildTickerXrayProfile(rawSymbol, livePayload, strategyId = 'ups
                 overridden: 'Near-Term Valuation Multiple',
                 explanation: `Visionary mode looks 10–20 years ahead to see if ${symbol} owns the standards or infrastructure of 2046.`
             };
+        } else if (strategyId === 'proxy') {
+            strategyVerdict = `Causal Proxy Lens (Weather → Oil Logic): track ${symbol}’s leading physical indicator (${(curated?.causalProxy || extra?.causalProxy || matchedInd.causalProxy)?.signal || 'sector spot/freight/weather dials'}) weeks before quarterly earnings to spot inflection points early.`;
+            activeOverride = {
+                winner: 'Leading Real-World Physical Signal',
+                overridden: 'Backward-Looking Quarterly Reports',
+                explanation: `Mode_06 prioritizes measurable physical cause-and-effect (weather, spot curves, monthly factory/freight output) over waiting for lagging financial statements.`
+            };
         } else if (strategyId === 'barbell') {
             const isCore = (metrics.beta || 1.2) <= 1.4 && pe !== null && (metrics.debtToEquity === null || metrics.debtToEquity <= 1.0);
             strategyVerdict = isCore
@@ -416,6 +433,7 @@ export function buildTickerXrayProfile(rawSymbol, livePayload, strategyId = 'ups
         influencedBy,
         influences,
         emergingFields,
+        causalProxy: curated?.causalProxy || extra?.causalProxy || matchedInd.causalProxy || DEFAULT_INDUSTRY_FALLBACK.causalProxy,
         hfChecks,
         sovereignSummary,
         strategyVerdict,

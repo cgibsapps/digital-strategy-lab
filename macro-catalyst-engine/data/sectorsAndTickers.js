@@ -207,6 +207,33 @@ export const SECTORS = [
             'Cheap oil and natural gas keep traditional petrochemicals unbeatable on price for another decade.'
         ],
         household2046: 'Programmable bio-foundries brewing custom materials, fuels, and medicines on demand.'
+    },
+    {
+        id: 'weather-energy-proxies',
+        wave: 1,
+        waveLabel: 'ACTIVE WAVE 1 // MODE_06 SPECIAL',
+        name: 'Weather-Driven Energy, Oil/LNG & Power Grid Proxies',
+        shortName: 'Weather, Oil/LNG & Power',
+        etfBenchmark: 'XLE / UNG / XLU',
+        sCurveStage: 'Mature Physical Markets Driven by Real-Time Weather & Chokepoints',
+        horizonBand: 'Short-to-Medium (2 wks – 12 mos) for seasonal/weather swings • 2–5 yrs for LNG & AI power',
+        emergenceFactors: { grantVelocity: 62, chokepointSeverity: 90, costCurveProximity: 94, mainstreamBlindness: 66 },
+        plainEnglish: 'The literal modern home of Eduardo Saverin’s "predict the weather, predict oil futures" trade—tracking Gulf hurricane tracks, winter cold snaps, summer heatwaves, and global shipping chokepoints to anticipate moves in oil, liquefied natural gas (LNG), and wholesale electricity.',
+        whyUnderRadar: 'Most retail stock pickers only read tech headlines and ignore NOAA 14-day weather forecasts, European gas storage percentages, and Texas ERCOT peak-load charts—even though those physical dials move billions of dollars in energy futures every week.',
+        consensusLine: 'Everyday investors treat oil, gas, and power stocks as boring, unpredictable coin flips rather than physical systems governed by weather, storage levels, and chokepoints.',
+        mispricingThesis: 'Because physical energy inventories operate on thin margins, extreme weather anomalies (cold European/Asian winters, hot U.S. summers, Gulf hurricanes) combined with AI data-center power load create repeatable, measurable price spikes before earnings reports catch up.',
+        catalystStack: [
+            { leg: 'Leg 1', prob: 'High', text: 'Winter Heating Degree Days (HDD) in Europe/Asia or summer Cooling Degree Days (CDD) in Texas/PJM jump sharply above 10-year norms, straining gas storage and power reserves.' },
+            { leg: 'Leg 2', prob: 'Medium', text: 'Gulf hurricane tracks or Middle East/Red Sea maritime chokepoint disruptions tighten global crude oil, refining crack spreads, or LNG tanker routes.' },
+            { leg: 'Leg 3', prob: 'High', text: 'U.S. LNG export terminal expansions and AI data-center electricity contracts lock in structural baseline demand underneath seasonal weather swings.' }
+        ],
+        killSwitch: 'Back-to-back unusually mild winters/summers leave global gas and oil inventories overflowing AND OPEC floods supply into a weakening global economy.',
+        preMortem: [
+            'Weather forecasts shift warmer/calmer 72 hours later, causing natural gas and power futures to give back a 15% rally in two sessions.',
+            'Trying to trade short-term weather headlines AFTER futures have already spiked leaves you buying the exact peak.',
+            'A sharp global recession cuts industrial fuel demand, overpowering temporary storm disruptions.'
+        ],
+        household2046: 'Integrated global LNG, low-carbon energy, and weather-resilient power-generation titans.'
     }
 ];
 
@@ -244,14 +271,20 @@ export const CURATED_TICKERS = [
         nextCatalystLabel: 'Q4 Earnings & $200B+ Total Backlog Milestone (Late Jan 2027)',
         horizonCode: 'tactical_secular',
         horizonLabel: '6–24 Months (Pullback Re-Rating) • 3–5 Yrs (Compounder)',
-        factorScores: { moat: 94, catalyst: 88, value: 58, balanceSheet: 88, scurve: 72, tactical: 86 },
+        factorScores: { moat: 94, catalyst: 88, value: 58, balanceSheet: 88, scurve: 72, tactical: 86 , proxySignal: 86 },
         plainSummary: 'The heavy-duty kingpin of electricity generation and grid hardware—building the giant gas turbines, transformers, and grid gear that AI data centers and utilities are lined up years in advance to buy.',
+        causalProxy: {
+            signal: "U.S. Transformer Producer Price Index (FRED PPI) + Utility Interconnection Queue Wait Times + Extreme Heatwave Grid Alerts",
+            whereToCheck: "FRED (PCU335311), EIA Grid Monitor, and PJM/ERCOT summer/winter reserve-margin alerts",
+            causalChain: "Heatwaves & AI load spikes → Utility grid emergencies → Multi-year turbine/transformer orders stay sold out → GEV pricing power & margins climb."
+        },
         principleConflict: {
             upset: { winner: 'Bottleneck Moat & Pullback Reset', overridden: 'Pure Value Multiple', explanation: 'Even after pulling back ~41% off its summer high on AI financing jitters, GEV still trades above a bargain P/E—but a ~$197B total backlog ($42.2B in electrification alone) overrides strict value rules.' },
             compounder: { winner: 'Backlog Moat + Clean Balance Sheet', overridden: 'Deep Value', explanation: 'Near-zero net debt, 96% organic order surges, and sold-out turbine/transformer slots through 2029 make GEV a textbook Fortress Compounder despite a rich earnings multiple.' },
             value: { winner: 'Margin of Safety Caution', overridden: 'Growth Momentum', explanation: 'Value mode respects the 41% pullback off highs, but still flags ~34.5x forward earnings as pricey—keeping GEV on "Watch for Deeper Margin of Safety" rather than #1.' },
             visionary: { winner: 'Grid Backbone Today', overridden: 'Early-Stage S-Curve', explanation: 'GEV is the proven giant of today’s grid crunch rather than a tiny 2046 startup, though its grid-software and solid-state R&D keep it future-proof.' },
-            barbell: { winner: 'Core Anchor (85% Sleeve)', overridden: 'Speculative Upside', explanation: 'Acts as the heavy cash-flowing anchor for the entire electrification theme—limiting ruin risk while capturing AI power spending.' }
+            barbell: { winner: 'Core Anchor (85% Sleeve)', overridden: 'Speculative Upside', explanation: 'Acts as the heavy cash-flowing anchor for the entire electrification theme—limiting ruin risk while capturing AI power spending.' },
+            proxy: { winner: "Real-World Grid Load & PPI Signal", overridden: "Rich P/E Multiple", explanation: "Factory wait times (2–4 yrs) and +88% transformer PPI are hard physical dials proving demand is still tight right now—confirming GEV’s backlog ahead of earnings." }
         },
         angles: {
             geopolitical: 'Direct winner from U.S. & European energy-security mandates and reshoring; exposed to steel/copper tariffs on raw inputs, though backlog escalation clauses pass most costs to buyers.',
@@ -310,14 +343,20 @@ export const CURATED_TICKERS = [
         nextCatalystLabel: 'Q4 Electrical Americas Backlog & New SC Plant Ramp (Feb 2027)',
         horizonCode: 'secular',
         horizonLabel: '1–5 Years (Steady Secular Compounder)',
-        factorScores: { moat: 92, catalyst: 80, value: 56, balanceSheet: 90, scurve: 64, tactical: 76 },
+        factorScores: { moat: 92, catalyst: 80, value: 56, balanceSheet: 90, scurve: 64, tactical: 76 , proxySignal: 78 },
         plainSummary: 'The electrical nervous system inside data centers, factories, and airplanes—making the switchgear, circuit breakers, transformers, and liquid cooling gear that keep high-voltage power safe.',
+        causalProxy: {
+            signal: "U.S. Commercial Data-Center Construction Starts + Electrical Equipment Lead Times + Copper/Switchgear Order Books",
+            whereToCheck: "Dodge Construction Network summaries, Hyperscaler quarterly capex releases, and Census factory orders",
+            causalChain: "Hyperscaler concrete pours & power hookup permits → 6–12 months later Eaton switchgear & liquid cooling ship → Earnings beats."
+        },
         principleConflict: {
             upset: { winner: 'Steady Compounder', overridden: 'Explosive Upset', explanation: 'Eaton is already well-loved by Wall Street, so it scores higher in Fortress mode than Upset mode—less surprise upside, far less blow-up risk.' },
             compounder: { winner: 'High-Margin Moat + Consistency', overridden: 'Bargain Valuation', explanation: '38% gross margins, 21%+ operating margins, and an Electrical Americas backlog up 33% justify paying a quality premium.' },
             value: { winner: 'Valuation Discipline', overridden: 'Quality Moat', explanation: 'Trading near 32x forward earnings leaves a thin Margin of Safety—Value mode waits for a market-wide dip.' },
             visionary: { winner: 'Thermal + Grid Bridge', overridden: 'Pure Moonshot', explanation: 'Expanding into liquid cooling keeps Eaton relevant as AI server racks get hotter over the next decade.' },
-            barbell: { winner: 'Core Anchor (85% Sleeve)', overridden: 'High-Beta Torque', explanation: 'Textbook sleep-well anchor stock with lower volatility (Beta 1.16) than pure AI plays.' }
+            barbell: { winner: 'Core Anchor (85% Sleeve)', overridden: 'High-Beta Torque', explanation: 'Textbook sleep-well anchor stock with lower volatility (Beta 1.16) than pure AI plays.' },
+            proxy: { winner: "Construction & Capex Lead Indicator", overridden: "Short-Term Noise", explanation: "Tracking U.S. data-center permits and utility grid budgets gives a 2-to-4-quarter head start on Eaton’s Electrical Americas revenue." }
         },
         angles: {
             geopolitical: 'Massive U.S. manufacturing footprint (including new South Carolina transformer capacity) insulates it from tariffs and captures reshoring incentives.',
@@ -374,14 +413,20 @@ export const CURATED_TICKERS = [
         nextCatalystLabel: 'FY27 Utility Transmission Backlog Update (Feb 2027)',
         horizonCode: 'secular',
         horizonLabel: '1–5 Years (Multi-Year Grid Buildout Compounder)',
-        factorScores: { moat: 89, catalyst: 82, value: 48, balanceSheet: 82, scurve: 60, tactical: 78 },
+        factorScores: { moat: 89, catalyst: 82, value: 48, balanceSheet: 82, scurve: 60, tactical: 78 , proxySignal: 80 },
         plainSummary: 'North America’s largest army of specialized high-voltage electrical line workers—the company utilities hire to physically build transmission lines, substations, and grid hookups.',
+        causalProxy: {
+            signal: "Severe Storm / Hurricane Grid Outage Maps + FERC High-Voltage Transmission Approvals",
+            whereToCheck: "PowerOutage.us storm tracks, NOAA hurricane cones, and state utility storm-hardening filings",
+            causalChain: "Major hurricanes, ice storms & wildfire-hardening mandates → Emergency utility restoration + undergrounding contracts → Immediate overtime revenue & backlog boost for Quanta."
+        },
         principleConflict: {
             upset: { winner: 'Labor Monopoly Moat', overridden: 'High Valuation', explanation: 'You cannot outsource high-voltage linemen overseas—that scarce labor moat keeps PWR winning even at a rich multiple.' },
             compounder: { winner: 'Irreplaceable Labor Moat', overridden: 'Thin Contracting Margins', explanation: 'Normally contractors have weak moats, but Quanta’s union-trained workforce and utility relationships act like a real barrier to entry.' },
             value: { winner: 'Margin of Safety Warning', overridden: 'Secular Tailwind', explanation: '38x forward earnings is steep for an engineering contractor—Value mode demands patience for a deeper pullback.' },
             visionary: { winner: 'Physical Bottleneck', overridden: 'Software Scalability', explanation: 'Every 2046 energy vision (solar, nuclear, storage) physically requires Quanta’s crews to connect it.' },
-            barbell: { winner: 'Core Anchor (85% Sleeve)', overridden: 'High-Risk Upside', explanation: 'Steady multi-year utility contracts make PWR a durable core infrastructure holding.' }
+            barbell: { winner: 'Core Anchor (85% Sleeve)', overridden: 'High-Risk Upside', explanation: 'Steady multi-year utility contracts make PWR a durable core infrastructure holding.' },
+            proxy: { winner: "Weather-Driven Storm Restoration + Grid Permits", overridden: "Steep Forward Multiple", explanation: "Severe weather literally creates urgent, high-margin storm-recovery work for Quanta’s linemen while accelerating multi-year grid hardening budgets." }
         },
         angles: {
             geopolitical: '100% insulated from foreign import competition—nobody can ship a U.S. high-voltage crew from overseas.',
@@ -435,14 +480,20 @@ export const CURATED_TICKERS = [
         nextCatalystLabel: 'Q1 FY27 Utility & Data-Center Order Intake (Early Feb 2027)',
         horizonCode: 'tactical',
         horizonLabel: '3–18 Months (Tactical Re-Rating + Backlog Execution)',
-        factorScores: { moat: 80, catalyst: 86, value: 88, balanceSheet: 96, scurve: 58, tactical: 85 },
+        factorScores: { moat: 80, catalyst: 86, value: 88, balanceSheet: 96, scurve: 58, tactical: 85 , proxySignal: 82 },
         plainSummary: 'A nimble, zero-debt Texas specialist that builds custom electrical control rooms and substations for utilities, LNG export terminals, and AI data centers—quietly earning ~30% ROIC at half the valuation of giant peers.',
+        causalProxy: {
+            signal: "U.S. Gulf Coast LNG Terminal Permits + Regional Utility Substation Orders",
+            whereToCheck: "FERC LNG export facility approvals & EIA natural gas export capacity charts",
+            causalChain: "New Gulf LNG export trains & industrial factories approved → Custom substation orders hit Powell’s Texas backlog → Margin expansion with zero debt."
+        },
         principleConflict: {
             upset: { winner: 'Under-Covered Value + Debt-Free Catalyst', overridden: 'Small-Cap Volatility', explanation: 'Only a handful of Wall Street analysts cover POWL, yet it carries zero debt, ~30% ROIC, and trades around 16x forward earnings—classic asymmetric mispricing.' },
             compounder: { winner: 'Zero Debt + 29% ROIC', overridden: 'Cyclical Oil/Gas History', explanation: 'Fortress balance sheet and surging utility/data-center mix overcome old concerns that Powell is only an oil-refinery stock.' },
             value: { winner: 'Margin of Safety + Cash Cushion', overridden: 'Cyclicality Fear', explanation: 'Trading ~40% off its 52-week high at ~12x EV/EBITDA with zero debt makes POWL a rare true Deep Value grid play.' },
             visionary: { winner: 'Cash-Flow Bridge', overridden: '2046 Moonshot', explanation: 'Not a sci-fi tech bet—but a super-clean profitable enabler of the next decade’s power buildout.' },
-            barbell: { winner: 'Bridges Core & Asymmetric', overridden: 'Mega-Cap Liquidity', explanation: 'Smaller market cap ($2.6B) brings bigger daily swings, making it an ideal high-quality asymmetric pick.' }
+            barbell: { winner: 'Bridges Core & Asymmetric', overridden: 'Mega-Cap Liquidity', explanation: 'Smaller market cap ($2.6B) brings bigger daily swings, making it an ideal high-quality asymmetric pick.' },
+            proxy: { winner: "Physical Industrial Permit Flow + Low Multiple", overridden: "Small-Cap Liquidity", explanation: "Combining real LNG/utility physical permit volume with a debt-free ~16x multiple makes Powell a crisp causal-proxy value play." }
         },
         angles: {
             geopolitical: 'Wins both ways on U.S. energy policy: benefits from domestic LNG export approvals AND grid electrification reshoring.',
@@ -496,14 +547,20 @@ export const CURATED_TICKERS = [
         nextCatalystLabel: 'Q4 Liquid-Cooling Order Book & 2027 Guidance (Feb 2027)',
         horizonCode: 'tactical_secular',
         horizonLabel: '6–24 Months (AI Cooling Cycle) • 3–5 Yrs (Compounder)',
-        factorScores: { moat: 84, catalyst: 87, value: 64, balanceSheet: 74, scurve: 80, tactical: 82 },
+        factorScores: { moat: 84, catalyst: 87, value: 64, balanceSheet: 74, scurve: 80, tactical: 82 , proxySignal: 84 },
         plainSummary: 'The specialist keeping AI supercomputers from melting—making the liquid-cooling racks, backup power systems, and thermal units co-designed right alongside Nvidia’s hottest chips.',
+        causalProxy: {
+            signal: "AI Rack Kilowatt Density Specs (Nvidia Blackwell/Rubin Thermal Load) + Hyperscaler Power-Shell Builds",
+            whereToCheck: "Nvidia data-center architecture spec sheets & TSMC CoWoS packaging ramp trackers",
+            causalChain: "Every jump from 40kW to 120kW+ per server rack physically makes air cooling impossible → Forced liquid-cooling orders flow directly to Vertiv."
+        },
         principleConflict: {
             upset: { winner: 'Thermal Bottleneck + Pullback', overridden: 'High Beta Volatility', explanation: 'Co-engineering with Nvidia makes VRT the direct liquid-cooling pick-and-shovel, and a 26% pullback off highs resets expectations.' },
             compounder: { winner: '21% ROIC + High Switching Costs', overridden: 'Higher Debt/Beta', explanation: 'Vertiv’s global field-service technician network creates sticky recurring revenue.' },
             value: { winner: 'Moderate Multiple Watch', overridden: 'AI Growth Hype', explanation: 'At ~30x forward earnings, Value mode prefers Powell or waits for sub-25x pullbacks.' },
             visionary: { winner: 'Liquid-Cooling S-Curve', overridden: 'Legacy Air-Cooling Base', explanation: 'AI rack heat density is forcing a 10-year physical upgrade across global data centers.' },
-            barbell: { winner: 'Growth Enabler', overridden: 'Low-Volatility Safety', explanation: 'Beta of 1.82 means sharp swings—pair with steadier utilities/grid anchors.' }
+            barbell: { winner: 'Growth Enabler', overridden: 'Low-Volatility Safety', explanation: 'Beta of 1.82 means sharp swings—pair with steadier utilities/grid anchors.' },
+            proxy: { winner: "Laws of Physics (Rack Heat Density)", overridden: "High Volatility", explanation: "Thermodynamics is an unbeatable causal proxy: hotter AI chips physically mandate liquid cooling regardless of stock-market mood swings." }
         },
         angles: {
             geopolitical: 'Global manufacturing footprint lets it shift production between Mexico, U.S., and Europe as tariff rules evolve.',
@@ -558,14 +615,20 @@ export const CURATED_TICKERS = [
         nextCatalystLabel: 'U.S. Section 301 Tariff Ruling & Auto/GOES Pricing Update (Q1 2027)',
         horizonCode: 'catalyst',
         horizonLabel: '1–3 Years (Cyclical & Tariff Turnaround)',
-        factorScores: { moat: 68, catalyst: 78, value: 86, balanceSheet: 32, scurve: 44, tactical: 74 },
+        factorScores: { moat: 68, catalyst: 78, value: 86, balanceSheet: 32, scurve: 44, tactical: 74 , proxySignal: 85 },
         plainSummary: 'America’s largest flat-rolled steelmaker and the ONLY U.S. producer of the specialty magnetic steel (GOES) needed inside power transformers—a beaten-down turnaround carrying heavy debt.',
+        causalProxy: {
+            signal: "Midwest Hot-Rolled Coil (HRC) Steel Futures + U.S. Court of International Trade Tariff Rulings + U.S. Auto Plant Build Schedules",
+            whereToCheck: "CME Midwest HRC Steel Futures, USTR tariff docket, and monthly U.S. SAAR auto sales",
+            causalChain: "Tariffs tighten imports → Domestic HRC & GOES steel spot futures jump → Cliffs’ highly leveraged margins swing sharply upward."
+        },
         principleConflict: {
             upset: { winner: 'Domestic Monopoly + Tariff Torque', overridden: 'Ugly Current Earnings', explanation: 'High short interest (11.4%) + sole U.S. GOES monopoly + $400M military contract create sharp upside torque if steel prices turn up.' },
             compounder: { winner: 'Balance-Sheet Safety OVERRIDES Monopoly', overridden: 'GOES Monopoly', explanation: 'DISQUALIFIED in Fortress mode! Thin 7% gross margins, negative trailing profits, and heavy debt violate Buffett’s #1 quality rule.' },
             value: { winner: 'Replacement-Cost Deep Value', overridden: 'Recent Earnings Slump', explanation: 'Trading near $12 (~9x normalized EV/EBITDA) well below what it would cost to rebuild its U.S. mills—classic deep-value contrarian setup.' },
             visionary: { winner: 'Legacy Steel Constraint', overridden: '2046 Tech Disruption', explanation: 'Solid-state transformers could eventually bypass GOES steel—making CLF a 1–3 year trade, NOT a 20-year hold.' },
-            barbell: { winner: 'Capped 15% Speculative Turnaround', overridden: 'Core Safety', explanation: 'Strictly small-sleeve only—high debt and 1.95 beta mean it cannot sit in the 85% core.' }
+            barbell: { winner: 'Capped 15% Speculative Turnaround', overridden: 'Core Safety', explanation: 'Strictly small-sleeve only—high debt and 1.95 beta mean it cannot sit in the 85% core.' },
+            proxy: { winner: "Spot Steel Futures & Tariff Rulings", overridden: "Weak Balance Sheet", explanation: "In Causal Proxy mode, CLF is a direct leveraged dial on U.S. steel futures and court tariff rulings—a tactical trade, not a Buffett hold." }
         },
         angles: {
             geopolitical: 'One of the loudest direct beneficiaries of aggressive U.S. steel tariffs and Buy-American defense rules—and vulnerable if tariffs get struck down in court.',
@@ -622,14 +685,20 @@ export const CURATED_TICKERS = [
         nextCatalystLabel: 'Texas Magnet Factory Commercial Deliveries & Heavy REE Separation Update (Q1 2027)',
         horizonCode: 'catalyst',
         horizonLabel: '1–3 Years (Mine-to-Magnet Commercial Inflection)',
-        factorScores: { moat: 86, catalyst: 94, value: 66, balanceSheet: 66, scurve: 84, tactical: 84 },
+        factorScores: { moat: 86, catalyst: 94, value: 66, balanceSheet: 66, scurve: 84, tactical: 84 , proxySignal: 88 },
         plainSummary: 'The owner of Mountain Pass—America’s only scaled rare-earth mine and refining hub—now transitioning from selling raw rock into delivering finished U.S.-made permanent magnets for EVs, robots, and defense.',
+        causalProxy: {
+            signal: "China NdPr Rare-Earth Oxide Spot Prices + Beijing Export-License Approval Percentages",
+            whereToCheck: "Asian Metal / SMM NdPr oxide spot trackers, Chinese MOFCOM export notices, and EU CRMA stockpile updates",
+            causalChain: "Beijing tightens rare-earth export permits → European/U.S. magnet prices spike → Western buyers lock in long-term non-Chinese MP contracts."
+        },
         principleConflict: {
             upset: { winner: 'National-Security Monopoly + Short-Squeeze Fuel', overridden: 'Near-Term Earnings Noise', explanation: 'Down ~49% from its 52-week high with 14.2% short interest right as U.S. magnet deliveries and heavy rare-earth separation ramp up—classic asymmetric setup.' },
             compounder: { winner: 'Profitability Caution', overridden: 'Strategic Asset Value', explanation: 'Compounder mode likes the irreplaceable Mountain Pass asset, but waits for two quarters of steady free cash flow before ranking it above Eaton or GE Vernova.' },
             value: { winner: 'Pullback Discount vs. Strategic Replacement Cost', overridden: 'High Forward P/E', explanation: 'Cut nearly in half from $100 highs; hard to put a traditional P/E on a strategic factory just turning on.' },
             visionary: { winner: 'Robotics & Defense Magnet Backbone', overridden: 'Commodity Swings', explanation: 'Every humanoid robot, drone motor, and fighter jet needs rare-earth magnets—MP is building the Western platform.' },
-            barbell: { winner: 'High-Conviction Asymmetric Core', overridden: 'Low Volatility', explanation: 'Sovereign backing limits total wipeout risk while commercial magnet scale offers multi-year upside.' }
+            barbell: { winner: 'High-Conviction Asymmetric Core', overridden: 'Low Volatility', explanation: 'Sovereign backing limits total wipeout risk while commercial magnet scale offers multi-year upside.' },
+            proxy: { winner: "China Export-Permit & NdPr Spot Signal", overridden: "Near-Term Factory Ramp Noise", explanation: "Tracking Chinese export-license bottlenecks and NdPr spot prices moves MP weeks before quarterly financial statements show the contract wins." }
         },
         angles: {
             geopolitical: 'Ground zero for the U.S.–China rare-earth licensing standoff. Every time Beijing slows magnet permits, Western automakers and defense primes line up at MP’s door.',
@@ -686,14 +755,20 @@ export const CURATED_TICKERS = [
         nextCatalystLabel: 'White Mesa Heavy Rare-Earth Commercial Scale & EU Magnet Partnership Update (Q1 2027)',
         horizonCode: 'catalyst',
         horizonLabel: '1–3 Years (Dual Uranium + Rare-Earth Processing Ramp)',
-        factorScores: { moat: 78, catalyst: 91, value: 76, balanceSheet: 80, scurve: 80, tactical: 82 },
+        factorScores: { moat: 78, catalyst: 91, value: 76, balanceSheet: 80, scurve: 80, tactical: 82 , proxySignal: 86 },
         plainSummary: 'The only licensed conventional uranium AND rare-earth chemical processing mill operating in the United States (White Mesa, Utah)—giving you two national-security bottlenecks in one debt-free stock.',
+        causalProxy: {
+            signal: "Uranium U3O8 Spot Price + Heavy Rare-Earth (Dy/Tb) Spot Prices + DOE Contract Awards",
+            whereToCheck: "UxC / Numerco Uranium spot trackers and DOE MESC award bulletins",
+            causalChain: "Uranium spot climbs above $85/lb OR Beijing restricts heavy rare earths → White Mesa’s dual-commodity inventory & refining value re-rates immediately."
+        },
         principleConflict: {
             upset: { winner: 'Dual-Catalyst Bottleneck + Zero Debt', overridden: 'Small Size / Negative Trailing EPS', explanation: 'Rare combination: plays BOTH the nuclear-fuel revival AND ex-China heavy rare-earth refining—with almost zero debt to protect the downside.' },
             compounder: { winner: 'Proven Profit Requirement', overridden: 'Irreplaceable Permit Moat', explanation: 'Compounder mode admires the zero-debt balance sheet and impossible-to-replicate mill license, but waits for consistent positive operating profit.' },
             value: { winner: 'Clean Balance Sheet + Strategic Asset Floor', overridden: 'Commodity Volatility', explanation: 'Holding hard uranium inventory plus a licensed U.S. chemical mill with no debt creates a real asset floor.' },
             visionary: { winner: 'Circular Midstream Refinery Archetype', overridden: 'Early Commercial Scale', explanation: 'White Mesa is the exact blueprint for future Western multi-mineral refining hubs.' },
-            barbell: { winner: 'Prime 15% Asymmetric Sleeve', overridden: 'Core Stability', explanation: 'Volatile small-cap ($1.56B), but zero debt makes it one of the cleanest asymmetric tickets in minerals.' }
+            barbell: { winner: 'Prime 15% Asymmetric Sleeve', overridden: 'Core Stability', explanation: 'Volatile small-cap ($1.56B), but zero debt makes it one of the cleanest asymmetric tickets in minerals.' },
+            proxy: { winner: "Dual Commodity Spot Price Proxy", overridden: "Small Market Cap", explanation: "Two independent physical commodity dials (uranium spot + heavy rare earths) give UUUU strong causal-proxy responsiveness with zero debt." }
         },
         angles: {
             geopolitical: 'Directly rides two geopolitical tailwinds at once: Western bans on Russian uranium AND EU/U.S. urgency to secure non-Chinese heavy rare earths (highlighted by its late-2026 European magnet supply tie-up).',
@@ -748,14 +823,20 @@ export const CURATED_TICKERS = [
         nextCatalystLabel: 'Stillwater Oklahoma Magnet Line Commissioning & Commerce/DOE Financing Milestones (H1 2027)',
         horizonCode: 'moonshot',
         horizonLabel: '3–7+ Years (High-Risk Early Industrial Buildout)',
-        factorScores: { moat: 60, catalyst: 84, value: 52, balanceSheet: 34, scurve: 86, tactical: 68 },
+        factorScores: { moat: 60, catalyst: 84, value: 52, balanceSheet: 34, scurve: 86, tactical: 68 , proxySignal: 44 },
         plainSummary: 'An early-stage U.S. challenger building a sintered permanent magnet factory in Oklahoma with long-term plans for a Texas heavy rare-earth deposit—pure policy-backed upside paired with real cash-burn risk.',
+        causalProxy: {
+            signal: "Federal Commerce/DOE Loan Closing Milestones (Policy-Driven — Not Yet Tied to Daily Commodity Spot)",
+            whereToCheck: "U.S. Commerce Dept / DOE Loan Programs Office announcements",
+            causalChain: "Because USAR is still pre-revenue, daily spot commodity moves only move sentiment—real value depends on factory commissioning & government checks."
+        },
         principleConflict: {
             upset: { winner: 'High-Torque Policy Optionality', overridden: 'Pre-Revenue Risk', explanation: 'Up to $1.6B in potential federal financing leverage gives explosive upset torque—but only if sized tiny with a strict Kill Switch.' },
             compounder: { winner: 'Cash-Flow Safety OVERRIDES Story', overridden: 'Domestic Magnet Potential', explanation: 'FAILS Fortress Compounder screen—pre-revenue companies with high cash burn belong nowhere near a conservative core.' },
             value: { winner: 'Zero Earnings Floor Warning', overridden: '50% Drawdown From Highs', explanation: 'A 50% drop is not automatically "value" when a business does not generate profits yet.' },
             visionary: { winner: '2046 Circular Magnet Challenger', overridden: 'Balance-Sheet Risk', explanation: 'Visionary mode tracks USAR closely—while flashing a bright Timing Trap / Dilution warning.' },
-            barbell: { winner: 'Tiny Venture Slice Only', overridden: 'Core Safety', explanation: 'Textbook 1%–2% asymmetric lottery ticket inside the 15% sleeve—never bet the farm.' }
+            barbell: { winner: 'Tiny Venture Slice Only', overridden: 'Core Safety', explanation: 'Textbook 1%–2% asymmetric lottery ticket inside the 15% sleeve—never bet the farm.' },
+            proxy: { winner: "Pre-Revenue Signal Guardrail", overridden: "Rare-Earth Headline Hype", explanation: "Causal Proxy mode downgrades pre-revenue stocks: you cannot reliably trade weather/spot signals on a factory that is not shipping product yet." }
         },
         angles: {
             geopolitical: 'Pure play on U.S. decoupling from Chinese magnet monopolies and binding defense FEOC rules.',
@@ -810,14 +891,20 @@ export const CURATED_TICKERS = [
         nextCatalystLabel: 'FY27 Defense Appropriations & Distributed Shipbuilding Rollout (Q1 2027)',
         horizonCode: 'tactical_secular',
         horizonLabel: '6–24 Months (Valuation Recovery + FY27 Budget) • 3–5 Yrs',
-        factorScores: { moat: 90, catalyst: 84, value: 88, balanceSheet: 78, scurve: 72, tactical: 84 },
+        factorScores: { moat: 90, catalyst: 84, value: 88, balanceSheet: 78, scurve: 72, tactical: 84 , proxySignal: 76 },
         plainSummary: 'America’s largest military shipbuilder (aircraft carriers, nuclear subs, destroyers) PLUS an underrated Mission Technologies division whose Odyssey autonomy software already runs on 35+ unmanned sea vessels.',
+        causalProxy: {
+            signal: "Red Sea / Global Maritime Chokepoint Disruptions + Congressional FY27 Defense Appropriations Votes",
+            whereToCheck: "Drewry World Container Freight Index, UKMTO Red Sea maritime alerts, and Congress.gov Appropriations tracker",
+            causalChain: "Contested sea lanes & rising ocean freight disruption → Urgent bipartisan naval funding & USV orders → Multi-year HII backlog visibility."
+        },
         principleConflict: {
             upset: { winner: 'Hidden Autonomy Layer Inside Cheap Legacy Stock', overridden: 'Slow Legacy Growth', explanation: 'Market prices HII like a sleepy 14x shipyard while ignoring its Odyssey USV software and the $59.9B FY27 NDAA tailwind.' },
             compounder: { winner: 'Impossible-to-Replicate Shipyard Moat', overridden: 'Modest Operating Margins', explanation: 'Nobody is building a competing nuclear aircraft carrier yard—plus low Beta (0.78) and a steady dividend anchor portfolios.' },
             value: { winner: 'True Deep Value (~14x Forward P/E)', overridden: 'Labor Headwinds', explanation: 'Trades at a steep discount to broader defense peers while sitting on a ~$48B+ multi-year backlog.' },
             visionary: { winner: 'Distributed Yards + USV Autonomy Bridge', overridden: 'Legacy Hull Base', explanation: 'Combines traditional naval steel with the exact software-defined sea drones mandated in FY27.' },
-            barbell: { winner: 'Core Anchor (85% Sleeve)', overridden: 'Hyper-Growth', explanation: 'Rare pick that works in Fortress, Value, AND Barbell core sleeves simultaneously.' }
+            barbell: { winner: 'Core Anchor (85% Sleeve)', overridden: 'Hyper-Growth', explanation: 'Rare pick that works in Fortress, Value, AND Barbell core sleeves simultaneously.' },
+            proxy: { winner: "Maritime Chokepoint & Appropriations Signal", overridden: "Slow Legacy Shipyard Pace", explanation: "Ocean-lane security alerts and actual appropriations bills act as clean physical/policy tripwires for America’s largest naval builder." }
         },
         angles: {
             geopolitical: 'Direct backbone of U.S. Indo-Pacific naval deterrence and Red Sea sea-lane defense—strong bipartisan backing even in a divided Congress.',
@@ -873,14 +960,20 @@ export const CURATED_TICKERS = [
         nextCatalystLabel: 'Q4 Marine Systems Margin & Virginia/Columbia Sub Deliveries (Jan 2027)',
         horizonCode: 'secular',
         horizonLabel: '1–5 Years (Low-Volatility Fortress Compounder)',
-        factorScores: { moat: 91, catalyst: 74, value: 78, balanceSheet: 92, scurve: 52, tactical: 79 },
+        factorScores: { moat: 91, catalyst: 74, value: 78, balanceSheet: 92, scurve: 52, tactical: 79 , proxySignal: 68 },
         plainSummary: 'The rock-steady naval and defense titan—owner of Electric Boat (America’s premier submarine builder), Bath Iron Works, Gulfstream jets, and massive defense IT contracts.',
+        causalProxy: {
+            signal: "NATO Defense Spend % of GDP + Business Jet Flight-Hour Activity (Gulfstream)",
+            whereToCheck: "NATO annual budget releases & FAA private-aviation flight trackers",
+            causalChain: "Allied defense budgets and corporate flight hours stay elevated → Steady, predictable backlog compounding."
+        },
         principleConflict: {
             upset: { winner: 'Steady Core', overridden: 'Explosive Upset', explanation: 'GD will not triple overnight—it shines in Fortress and Barbell modes rather than Upset Hunter.' },
             compounder: { winner: 'Dividend Aristocrat + Naval Moat', overridden: 'Hyper-Growth', explanation: 'Low 0.65 beta, ~$95B backlog, 0.42 debt/equity, and 30+ years of dividend hikes make GD a textbook Fortress Compounder.' },
             value: { winner: 'Reasonable 18.6x Forward Multiple', overridden: 'Deep Distress Discount', explanation: 'Fairly priced quality with solid margin of safety.' },
             visionary: { winner: 'Legacy Anchor', overridden: 'Early-Stage S-Curve', explanation: 'Provides stable cash flow while smaller peers chase autonomous sea tech.' },
-            barbell: { winner: 'Core Anchor (85% Sleeve)', overridden: 'Speculative Upside', explanation: 'One of the calmest ballast stocks in the entire workbench.' }
+            barbell: { winner: 'Core Anchor (85% Sleeve)', overridden: 'Speculative Upside', explanation: 'One of the calmest ballast stocks in the entire workbench.' },
+            proxy: { winner: "Slow Multi-Year Budget Cycle", overridden: "Fast Short-Term Proxy", explanation: "GD is a calm long-term compounder rather than a fast weather/commodity swing trade—better suited for Fortress or Barbell mode." }
         },
         angles: {
             geopolitical: 'Cornerstone of AUKUS allied submarine pact (U.S./UK/Australia) and NATO European land-defense restocking.',
@@ -934,14 +1027,20 @@ export const CURATED_TICKERS = [
         nextCatalystLabel: 'Q4 Naval + Commercial Nuclear Backlog Update (Feb 2027)',
         horizonCode: 'secular',
         horizonLabel: '1–5 Years (Dual Naval + Nuclear Renaissance Compounder)',
-        factorScores: { moat: 96, catalyst: 84, value: 64, balanceSheet: 78, scurve: 82, tactical: 83 },
+        factorScores: { moat: 96, catalyst: 84, value: 64, balanceSheet: 78, scurve: 82, tactical: 83 , proxySignal: 74 },
         plainSummary: 'The ONLY company licensed to manufacture nuclear reactors and fuel for U.S. Navy submarines and aircraft carriers—AND the top pick-and-shovel parts maker for commercial small nuclear reactors.',
+        causalProxy: {
+            signal: "U.S. Navy Submarine Build Schedules + Global Nuclear Plant Restart Announcements",
+            whereToCheck: "CRS Naval Shipbuilding reports & NRC commercial reactor filings",
+            causalChain: "Every approved submarine keel or commercial SMR hardware order flows directly through BWXT’s sole-source nuclear factories."
+        },
         principleConflict: {
             upset: { winner: 'Double-Theme Monopoly + 27% Pullback', overridden: 'Rich Multiple', explanation: 'Rare bridge uniting Sector 3 (Naval Shipbuilding) AND Next-Wave 1 (Nuclear SMRs)—down ~27% YoY into a calm entry zone.' },
             compounder: { winner: '96/100 Monopoly Moat', overridden: 'Moderate Debt', explanation: 'Literally nobody else holds the security clearances and nuclear-grade factories to supply the U.S. Navy.' },
             value: { winner: 'Valuation Watch', overridden: 'Monopoly Moat', explanation: 'At ~31x forward P/E, Value mode respects the pullback from $178 highs but still sees moderate valuation stretch.' },
             visionary: { winner: 'Agnostic SMR Pick-and-Shovel', overridden: 'Single-Design Risk', explanation: 'Instead of guessing which tiny SMR startup survives, BWXT sells the precision nuclear parts to multiple winners.' },
-            barbell: { winner: 'Core Anchor (85% Sleeve)', overridden: 'High Volatility', explanation: 'Low 0.92 beta with massive sovereign revenue visibility makes BWXT an elite anchor.' }
+            barbell: { winner: 'Core Anchor (85% Sleeve)', overridden: 'High Volatility', explanation: 'Low 0.92 beta with massive sovereign revenue visibility makes BWXT an elite anchor.' },
+            proxy: { winner: "Sole-Source Nuclear Hardware Demand", overridden: "Short-Term Trading Speed", explanation: "Physical nuclear licensing bottlenecks make BWXT a steady medium-term proxy rather than a rapid weekly trade." }
         },
         angles: {
             geopolitical: 'Direct beneficiary of AUKUS nuclear submarine builds AND Western nuclear power revival.',
@@ -995,14 +1094,20 @@ export const CURATED_TICKERS = [
         nextCatalystLabel: 'Pentagon Drone Procurement Reviews & $400M Hypersonic Pipeline Update (Jan 2027)',
         horizonCode: 'catalyst',
         horizonLabel: '1–3 Years (Unmanned Production Scaling)',
-        factorScores: { moat: 74, catalyst: 88, value: 44, balanceSheet: 78, scurve: 88, tactical: 76 },
+        factorScores: { moat: 74, catalyst: 88, value: 44, balanceSheet: 78, scurve: 88, tactical: 76 , proxySignal: 79 },
         plainSummary: 'The builder of affordable, mass-producible unmanned military drones, jet engines for drones, and hypersonic test systems—down roughly 75% from its January hype peak even while sales keep climbing.',
+        causalProxy: {
+            signal: "Modern Battlefield Drone Attrition Data + DoD \"Replicator\" / Unmanned Procurement Announcements",
+            whereToCheck: "DoD.gov daily 5:00 PM ET contract awards feed (free public wire!)",
+            causalChain: "High drone attrition in modern conflicts → Pentagon shifts budget from $100M jets to mass-produced $2M drones → Daily DoD contract awards re-rate KTOS."
+        },
         principleConflict: {
             upset: { winner: '75% Valuation Reset + Pentagon Drone Shift', overridden: 'Sky-High Trailing P/E', explanation: 'Classic post-hype reset: Kratos got way ahead of itself at $134, crashed back to ~$33 while revenue actually grew, and sits directly in the Pentagon’s shift to cheap unmanned systems.' },
             compounder: { winner: 'Profitability & Multiple Discipline', overridden: 'Unmanned Tech Edge', explanation: 'A 285x trailing P/E and 4% operating margin fail Fortress Compounder standards until full-rate production widens margins.' },
             value: { winner: 'Multiple Still Stretched', overridden: 'Huge Price Drop', explanation: 'Even down 75% from highs, ~58x forward P/E is NOT cheap on traditional value math—Value mode stays patient.' },
             visionary: { winner: 'Attritable Autonomous Warfare S-Curve', overridden: 'Near-Term Margin Noise', explanation: 'Modern warfare is shifting permanently from $100M crewed jets to swarms of $2M unmanned systems—Kratos is already flying real hardware.' },
-            barbell: { winner: 'Asymmetric Sleeve (15% Sleeve)', overridden: 'Core Safety', explanation: 'Clean balance sheet (0.16 debt/equity) helps survival, but high valuation keeps it strictly in the asymmetric bucket.' }
+            barbell: { winner: 'Asymmetric Sleeve (15% Sleeve)', overridden: 'Core Safety', explanation: 'Clean balance sheet (0.16 debt/equity) helps survival, but high valuation keeps it strictly in the asymmetric bucket.' },
+            proxy: { winner: "Daily DoD Contract Wire Proxy", overridden: "Sky-High Trailing P/E", explanation: "Checking the free daily 5 PM DoD contract awards page is a textbook alternative-data signal for spotting unmanned production inflections." }
         },
         angles: {
             geopolitical: 'Directly reflects lessons from Ukraine, the Red Sea, and Pacific deterrence: militaries need thousands of affordable unmanned systems fast.',
@@ -1056,14 +1161,20 @@ export const CURATED_TICKERS = [
         nextCatalystLabel: 'Q4 U.S. Commercial AIP & Navy/DoD Software Awards (Feb 2027)',
         horizonCode: 'secular',
         horizonLabel: '3–7 Years (Platform Compounder — Valuation Sensitive)',
-        factorScores: { moat: 90, catalyst: 84, value: 18, balanceSheet: 98, scurve: 94, tactical: 56 },
+        factorScores: { moat: 90, catalyst: 84, value: 18, balanceSheet: 98, scurve: 94, tactical: 56 , proxySignal: 62 },
         plainSummary: 'The operating system for military decision-making and complex industrial supply chains—turning messy satellite, sensor, and factory data into real-time action for the Pentagon and Fortune 500 companies.',
+        causalProxy: {
+            signal: "USASpending.gov Federal Software Awards + Enterprise AI Bootcamp Conversion Announcements",
+            whereToCheck: "USASpending.gov contract tracker (also pulled automatically in our Any-Ticker X-Ray!)",
+            causalChain: "Government contract awards appear on USASpending.gov weeks before earnings—though PLTR’s huge valuation already prices in rapid growth."
+        },
         principleConflict: {
             upset: { winner: 'Software Monopoly vs. Crowded Price', overridden: 'Under-the-Radar Mispricing', explanation: 'Everyone knows Palantir now—its software moat is elite, but at >100x forward earnings it is no longer an overlooked upset.' },
             compounder: { winner: 'Valuation Guardrail vs. Elite Software Moat', overridden: 'Pure Growth Hype', explanation: '81% gross margins and zero debt are gorgeous, but paying 112x forward earnings lowers the Compounder score until valuation cools.' },
             value: { winner: 'Margin of Safety OVERRIDES Everything', overridden: 'AI Software Moat', explanation: 'Classic Deep Value warning: "World-class business, priced for perfection." Value mode waits for a major multiple reset.' },
             visionary: { winner: '2046 AI Operating System Archetype', overridden: 'Near-Term Valuation Multiple', explanation: 'Visionary mode scores PLTR near the top because it already looks like a 2046 household-name platform owner.' },
-            barbell: { winner: 'Capped Growth Position', overridden: 'Value Floor', explanation: 'High valuation risk (Beta 2.15) means sizing carefully despite its zero-debt fortress balance sheet.' }
+            barbell: { winner: 'Capped Growth Position', overridden: 'Value Floor', explanation: 'High valuation risk (Beta 2.15) means sizing carefully despite its zero-debt fortress balance sheet.' },
+            proxy: { winner: "Valuation Already Prices In Signals", overridden: "Public Contract Velocity", explanation: "Even with strong public federal-contract data, >100x forward earnings leaves very little edge for a short-term Causal Proxy trade." }
         },
         angles: {
             geopolitical: 'Direct winner from global fragmentation: allied militaries, NATO logistics, and reshoring factories all run on Palantir’s Gotham and Foundry platforms.',
@@ -1119,14 +1230,20 @@ export const CURATED_TICKERS = [
         nextCatalystLabel: 'Hyperscaler Behind-the-Meter Power Rules & Q4 Guidance (Feb 2027)',
         horizonCode: 'tactical_secular',
         horizonLabel: '6–24 Months (Pullback Rebound) • 3–7 Yrs (Compounder)',
-        factorScores: { moat: 93, catalyst: 85, value: 78, balanceSheet: 84, scurve: 72, tactical: 86 },
+        factorScores: { moat: 93, catalyst: 85, value: 78, balanceSheet: 84, scurve: 72, tactical: 86 , proxySignal: 90 },
         plainSummary: 'America’s largest operator of already-built nuclear power plants—selling 24/7 zero-carbon electricity directly to utilities and AI data centers today, with zero "wait 10 years for a lab reactor" risk.',
+        causalProxy: {
+            signal: "PJM Capacity Auction Clearing Prices + Summer/Winter Degree-Day Heat & Cold Spikes + Natural Gas Futures",
+            whereToCheck: "PJM Interconnection auction notices, NOAA 14-day temperature maps, and Henry Hub natural gas futures",
+            causalChain: "Extreme heat/cold + AI load spikes → Wholesale electricity & PJM capacity auction prices jump → Constellation’s 24/7 nuclear fleet captures pure margin upside."
+        },
         principleConflict: {
             upset: { winner: '35% Pullback on Proven Nuclear Assets', overridden: 'Utility Label', explanation: 'Down ~35% from $412 highs on regulatory noise over data-center hookups, while the physical scarcity of 24/7 clean power only gets tighter.' },
             compounder: { winner: 'Irreplaceable Fleet + ~24x P/E', overridden: 'Regulatory Headlines', explanation: 'You literally cannot build 20+ gigawatts of nuclear plants quickly—giving CEG one of the strongest physical moats in America.' },
             value: { winner: 'Pullback Valuation Floor', overridden: 'Power Price Volatility', explanation: 'At ~24x forward earnings with federal nuclear production tax credit floors, CEG now offers real Margin of Safety.' },
             visionary: { winner: 'Baseload Bridge to 2046', overridden: 'Pure SMR Startup', explanation: 'Delivers the nuclear renaissance today while SMRs are still in licensing.' },
-            barbell: { winner: 'Core Anchor (85% Sleeve)', overridden: 'Moonshot Torque', explanation: 'Pairs perfectly with a tiny speculative slice of LEU or SMR.' }
+            barbell: { winner: 'Core Anchor (85% Sleeve)', overridden: 'Moonshot Torque', explanation: 'Pairs perfectly with a tiny speculative slice of LEU or SMR.' },
+            proxy: { winner: "Wholesale Power & Weather Load Proxy", overridden: "Regulatory Noise", explanation: "Electricity grid auctions and temperature extremes are direct physical cash-register dials for Constellation’s existing nuclear fleet." }
         },
         angles: {
             geopolitical: '100% domestic baseload energy security—protected from global oil shocks and foreign tariff wars.',
@@ -1180,14 +1297,20 @@ export const CURATED_TICKERS = [
         nextCatalystLabel: 'DOE Centrifuge Expansion Funding & Q1 2027 Supplier Cascade Milestones',
         horizonCode: 'catalyst',
         horizonLabel: '1–3 Years (Post-Crash Re-Rating & DOE Enrichment Buildout)',
-        factorScores: { moat: 88, catalyst: 92, value: 84, balanceSheet: 70, scurve: 86, tactical: 88 },
+        factorScores: { moat: 88, catalyst: 92, value: 84, balanceSheet: 70, scurve: 86, tactical: 88 , proxySignal: 91 },
         plainSummary: 'The ONLY U.S.-owned company licensed to enrich advanced nuclear fuel (HALEU) needed by next-gen reactors—crushed ~77% off its wild $345 bubble peak down to a profitable ~19x earnings with real DOE funding.',
+        causalProxy: {
+            signal: "SWU (Uranium Enrichment) Spot Prices + Russian Uranium Import Waiver Deadlines + DOE Centrifuge Disbursements",
+            whereToCheck: "UxC SWU enrichment price index & DOE Office of Nuclear Energy bulletins",
+            causalChain: "Enrichment (SWU) spot prices stay near record highs as Russian supply phases out → Centrus’s unique U.S. centrifuge license becomes exponentially more valuable."
+        },
         principleConflict: {
             upset: { winner: 'Massive Post-Bubble Reset + Sovereign Monopoly', overridden: 'Extreme Volatility', explanation: 'Rare setup: a profitable (~19.4x P/E) sole U.S. enrichment chokepoint trading near 52-week lows ($79 vs $345 high) right ahead of DOE centrifuge expansion updates.' },
             compounder: { winner: 'Volatility & Execution Caution', overridden: 'Unique License Moat', explanation: 'Beta of 2.18 and transition away from legacy Russian fuel brokerage keep Compounder mode cautious.' },
             value: { winner: '19x P/E + 77% Pullback Cushion', overridden: 'Capex Uncertainty', explanation: 'Unlike money-losing SMR startups, Centrus actually makes money today (~19x P/E) while building a strategic monopoly.' },
             visionary: { winner: 'Fuel Chokepoint for Every SMR', overridden: 'Short-Term Chart Pain', explanation: 'Almost every next-gen U.S. SMR needs HALEU fuel—Centrus is the ultimate pick-and-shovel gas station for 2046 nuclear.' },
-            barbell: { winner: 'Top 15% Asymmetric Sleeve Pick', overridden: 'Low-Beta Safety', explanation: 'Wild price swings demand modest sizing, but the asymmetry at ~$79 is compelling.' }
+            barbell: { winner: 'Top 15% Asymmetric Sleeve Pick', overridden: 'Low-Beta Safety', explanation: 'Wild price swings demand modest sizing, but the asymmetry at ~$79 is compelling.' },
+            proxy: { winner: "SWU Spot Curve & Legal Cutoff Deadline", overridden: "Extreme Stock Volatility", explanation: "Hard legal import cutoffs plus soaring SWU enrichment spot prices create a crystal-clear physical causal chain behind LEU." }
         },
         angles: {
             geopolitical: 'Direct beneficiary of the U.S. ban on Russian enriched uranium (full cutoff in 2028)—Washington cannot build Western nuclear independence without domestic centrifuges.',
@@ -1241,14 +1364,20 @@ export const CURATED_TICKERS = [
         nextCatalystLabel: 'Q4 Utility Long-Term Contracting Volumes & Westinghouse Update (Feb 2027)',
         horizonCode: 'secular',
         horizonLabel: '1–5 Years (Global Nuclear Fuel Compounder)',
-        factorScores: { moat: 92, catalyst: 83, value: 60, balanceSheet: 89, scurve: 76, tactical: 80 },
+        factorScores: { moat: 92, catalyst: 83, value: 60, balanceSheet: 89, scurve: 76, tactical: 80 , proxySignal: 89 },
         plainSummary: 'The Western world’s premier uranium producer (ultra-high-grade Canadian mines) plus a 49% stake in Westinghouse—meaning Cameco gets paid on both nuclear fuel AND building/servicing reactors.',
+        causalProxy: {
+            signal: "Weekly Uranium U3O8 Spot & Term Prices + Kazakhstan/Niger Mine Output Disruptions",
+            whereToCheck: "Numerco / TradingEconomics Uranium spot chart & Kazatomprom quarterly production reports",
+            causalChain: "Central Asian sulfuric-acid shortages or mine delays cut global uranium supply → Spot & long-term contract prices climb → Cameco’s Tier-1 Canadian mines capture immediate upside."
+        },
         principleConflict: {
             upset: { winner: 'Western Supply Deficit', overridden: 'High Consensus Ownership', explanation: 'Widely recognized as the blue-chip uranium king—less hidden, but built on a structural global supply shortfall.' },
             compounder: { winner: 'Tier-1 Reserves + Westinghouse Moat', overridden: 'Elevated P/E', explanation: 'Low 0.22 debt/equity and decades of utility contracts make CCJ the safest way to own nuclear fuel.' },
             value: { winner: 'Multiple Discipline', overridden: 'Asset Scarcity', explanation: 'At ~42x forward earnings, Value mode prefers buying on 30%+ pullbacks.' },
             visionary: { winner: 'Nuclear Backbone', overridden: 'Early-Stage S-Curve', explanation: 'Essential fuel supplier to the entire 2046 nuclear buildout.' },
-            barbell: { winner: 'Core Anchor (85% Sleeve)', overridden: 'Small-Cap Torque', explanation: 'Ideal core anchor paired with LEU or tiny SMR optionality.' }
+            barbell: { winner: 'Core Anchor (85% Sleeve)', overridden: 'Small-Cap Torque', explanation: 'Ideal core anchor paired with LEU or tiny SMR optionality.' },
+            proxy: { winner: "Direct Uranium Spot & Mine-Supply Proxy", overridden: "Elevated P/E Multiple", explanation: "Cameco responds almost tick-for-tick to global uranium supply disruptions and utility long-term contracting spikes." }
         },
         angles: {
             geopolitical: 'Kazakhstan/Russia supply bottlenecks push U.S., European, and Asian utilities straight to safe Canadian jurisdiction.',
@@ -1302,14 +1431,20 @@ export const CURATED_TICKERS = [
         nextCatalystLabel: 'NRC Combined License Milestones & Binding Data-Center Power Contracts (2027)',
         horizonCode: 'moonshot',
         horizonLabel: '5–10+ Years (Moonshot / High Timing-Trap Risk)',
-        factorScores: { moat: 58, catalyst: 76, value: 24, balanceSheet: 54, scurve: 90, tactical: 52 },
+        factorScores: { moat: 58, catalyst: 76, value: 24, balanceSheet: 54, scurve: 90, tactical: 52 , proxySignal: 36 },
         plainSummary: 'A headline-grabbing small nuclear reactor startup backed by prominent AI founders—down ~76% from its $193 euphoria peak because it still has ZERO commercial revenue and faces years of nuclear safety licensing.',
+        causalProxy: {
+            signal: "NRC Licensing Docket Filings (Pure Regulatory Binary — Zero Physical Sales Tied to Power Prices Today)",
+            whereToCheck: "NRC ADAMS public licensing database",
+            causalChain: "Heatwaves or rising power prices today earn Oklo $0 because it has no operating reactors yet—pure long-term visionary option, NOT a Mode_06 physical proxy."
+        },
         principleConflict: {
             upset: { winner: 'Timing-Trap Red-Team Guardrail', overridden: 'Huge TAM Story', explanation: 'Even after crashing 76%, a $6.4B valuation on $0 revenue is still a high-wire act—Upset mode prefers profitable LEU or BWXT first.' },
             compounder: { winner: 'Profitability & Cash Flow OVERRIDE Hype', overridden: '2046 Vision', explanation: 'HARD FAIL in Fortress mode—zero revenue and years of regulatory hurdles violate every Buffett rule.' },
             value: { winner: 'No Earnings Floor', overridden: '76% Drop From Highs', explanation: 'Value mode teaches a crucial lesson here: a stock down 76% can still drop another 50% if it has no profits.' },
             visionary: { winner: '2046 Micro-Reactor Archetype (WITH WARNING)', overridden: 'Near-Term Earnings', explanation: 'Visionary mode loves the fuel-recycling fast-reactor concept—while flashing a bright red "2040 reality with 2028 cash-burn risk" badge.' },
-            barbell: { winner: 'Strictly Tiny Venture Slice (or Watchlist)', overridden: 'Core Safety', explanation: 'Never more than 1%–2% of a portfolio until NRC licensing and binding funded contracts clear.' }
+            barbell: { winner: 'Strictly Tiny Venture Slice (or Watchlist)', overridden: 'Core Safety', explanation: 'Never more than 1%–2% of a portfolio until NRC licensing and binding funded contracts clear.' },
+            proxy: { winner: "Zero Near-Term Physical Revenue Guardrail", overridden: "Nuclear Power Hype", explanation: "Mode_06 strictly flags OKLO: if you want to play real power-price and weather spikes TODAY, buy CEG or VST instead of a 2030 reactor startup." }
         },
         angles: {
             geopolitical: 'Strong U.S. political cheerleading for "American nuclear renaissance," though NRC safety reviews cannot be rushed carelessly.',
@@ -1364,14 +1499,20 @@ export const CURATED_TICKERS = [
         nextCatalystLabel: 'U.S. Domestic Battery Module Margin Expansion (Q1 2027)',
         horizonCode: 'catalyst',
         horizonLabel: '1–3 Years (Domestic Grid-Storage Scaling)',
-        factorScores: { moat: 72, catalyst: 84, value: 80, balanceSheet: 78, scurve: 85, tactical: 81 },
+        factorScores: { moat: 72, catalyst: 84, value: 80, balanceSheet: 78, scurve: 85, tactical: 81 , proxySignal: 83 },
         plainSummary: 'A joint spinout of Siemens and AES that builds giant utility battery parks and the AI software that buys cheap grid power and sells it back at peak prices—with a $4.5B+ backlog and a U.S.-made battery supply chain.',
+        causalProxy: {
+            signal: "Lithium-Ion Battery Pack Spot Prices (Falling Input Cost!) + Peak-vs-Off-Peak Grid Electricity Price Spreads",
+            whereToCheck: "BloombergNEF / Benchmark Lithium Carbonate spot prices & CAISO/ERCOT evening power spreads",
+            causalChain: "Cheaper lithium battery cells lower Fluence’s cost while extreme weather widens evening grid price swings → Utility battery ROI jumps and Fluence’s margins expand."
+        },
         principleConflict: {
             upset: { winner: 'Cheaper Cells + U.S. Domestic Content Edge', overridden: 'Thin Hardware Margins', explanation: 'Market fears battery tariffs, overlooking Fluence’s U.S. domestic cell partnership and fast-growing high-margin software layer.' },
             compounder: { winner: 'Margin Caution', overridden: 'Strong Backlog', explanation: '14% gross margins are still thin compared to Eaton (38%)—Fortress mode wants higher recurring software share first.' },
             value: { winner: 'Reasonable ~21x Forward P/E on 26% Growth', overridden: 'Clean-Tech Sentiment', explanation: 'Trades ~40% below highs with low debt and $4.5B+ backlog—solid Value + Growth crossover.' },
             visionary: { winner: 'Grid Shock-Absorber S-Curve', overridden: 'Near-Term Tariff Noise', explanation: 'Grid-scale storage is climbing the vertical knee of its adoption curve globally.' },
-            barbell: { winner: 'Asymmetric Clean-Grid Sleeve', overridden: 'Low Volatility', explanation: 'Low debt helps downside protection; high beta (2.05) keeps sizing moderate.' }
+            barbell: { winner: 'Asymmetric Clean-Grid Sleeve', overridden: 'Low Volatility', explanation: 'Low debt helps downside protection; high beta (2.05) keeps sizing moderate.' },
+            proxy: { winner: "Inverse Input-Cost Proxy (Cheap Lithium = Higher Margin)", overridden: "Clean-Tech Sentiment Drag", explanation: "Smart causal-proxy twist: falling lithium spot prices hurt miners, but act as a massive margin tailwind for grid-battery builders like Fluence!" }
         },
         angles: {
             geopolitical: 'Early mover shifting to U.S.-made battery cells to dodge Chinese import tariffs and capture domestic-content tax bonuses.',
@@ -1426,14 +1567,20 @@ export const CURATED_TICKERS = [
         nextCatalystLabel: 'Non-Walmart New Customer Deployment Rollout (Feb 2027)',
         horizonCode: 'secular',
         horizonLabel: '2–5 Years (Physical AI Warehouse Scaling)',
-        factorScores: { moat: 82, catalyst: 85, value: 48, balanceSheet: 88, scurve: 92, tactical: 77 },
+        factorScores: { moat: 82, catalyst: 85, value: 48, balanceSheet: 88, scurve: 92, tactical: 77 , proxySignal: 72 },
         plainSummary: 'Builds swarms of AI-guided warehouse robots that unpack, sort, and stack pallets at superhuman speed—backed by a massive $22B+ contract backlog anchored by Walmart, Target, and Albertsons.',
+        causalProxy: {
+            signal: "U.S. Warehouse Wage Inflation + Logistics Vacancy / E-Commerce Parcel Volume",
+            whereToCheck: "BLS Transportation & Warehousing wage data & Walmart/Target capex filings",
+            causalChain: "Tight warehouse labor and rising hourly wages cut robot payback periods → Big-box retailers accelerate automated warehouse installations."
+        },
         principleConflict: {
             upset: { winner: 'Real Physical AI Revenue + $22B Backlog', overridden: 'Customer Concentration', explanation: 'Unlike sci-fi humanoid demos, Symbotic already has $22B in signed contracts and zero debt—with 14.8% short interest skeptical about execution.' },
             compounder: { winner: 'Customer Concentration Caution', overridden: 'Zero-Debt Balance Sheet', explanation: 'Heavy reliance on Walmart keeps Compounder mode cautious until third-party customer revenue diversifies.' },
             value: { winner: 'Valuation Caution', overridden: 'Huge Backlog', explanation: '48x forward earnings requires rapid software margin expansion to look cheap.' },
             visionary: { winner: 'Real-World Physical AI Leader', overridden: 'Near-Term Margin Noise', explanation: 'Ranks near the top in 20-Year Visionary mode as the leading commercial blueprint for autonomous physical logistics.' },
-            barbell: { winner: 'High-Conviction Asymmetric Sleeve', overridden: 'Low Volatility', explanation: 'Zero debt + $22B backlog soften downside, while 2.10 beta demands asymmetric sizing.' }
+            barbell: { winner: 'High-Conviction Asymmetric Sleeve', overridden: 'Low Volatility', explanation: 'Zero debt + $22B backlog soften downside, while 2.10 beta demands asymmetric sizing.' },
+            proxy: { winner: "Labor-Cost Payback Signal", overridden: "Short-Term Trading Noise", explanation: "Wage inflation is a slower-moving macro proxy (quarters, not weeks), making SYM stronger in Visionary/Upset modes than short-term Mode_06." }
         },
         angles: {
             geopolitical: 'U.S. labor shortages and supply-chain reshoring push big-box retailers and distributors to automate warehouses permanently.',
@@ -1487,14 +1634,20 @@ export const CURATED_TICKERS = [
         nextCatalystLabel: 'Q1 FY27 U.S. Reshoring Order Recovery (Feb 2027)',
         horizonCode: 'secular',
         horizonLabel: '1–4 Years (Reshoring Factory Capex Cycle)',
-        factorScores: { moat: 88, catalyst: 76, value: 72, balanceSheet: 82, scurve: 74, tactical: 79 },
+        factorScores: { moat: 88, catalyst: 76, value: 72, balanceSheet: 82, scurve: 74, tactical: 79 , proxySignal: 81 },
         plainSummary: 'The dominant U.S. factory-brain company—selling the controllers, sensors, and software that run automated assembly lines across North America, sitting right in the path of American factory reshoring.',
+        causalProxy: {
+            signal: "Monthly ISM Manufacturing PMI New Orders Index + U.S. Factory Construction Spending",
+            whereToCheck: "ISM Manufacturing Report (released 1st business day of every month at 10 AM ET) & FRED TLRESCONS",
+            causalChain: "When ISM New Orders crosses back above 50 after a slump → North American factories unlock deferred automation budgets → Rockwell orders inflect upward."
+        },
         principleConflict: {
             upset: { winner: 'Steady Reshoring Proxy', overridden: 'Explosive Upset', explanation: 'Rockwell is a steady quality compounder rather than a 3x overnight upset.' },
             compounder: { winner: '40% Gross Margins + Sticky Factory Lock-In', overridden: 'Cyclical Order Swings', explanation: 'Once a factory wires its assembly lines on Rockwell controllers, switching to a rival is a nightmare—giving 19%+ ROIC.' },
             value: { winner: 'Fair Quality Price (~25x Forward)', overridden: 'Deep Bargain', explanation: 'Reasonably priced for an elite industrial software/hardware franchise.' },
             visionary: { winner: 'Physical AI Factory Distribution', overridden: 'Pure Startup Growth', explanation: 'Partnering with Nvidia to embed AI vision directly onto existing U.S. factory floors.' },
-            barbell: { winner: 'Core Anchor (85% Sleeve)', overridden: 'Moonshot Upside', explanation: 'Durable industrial automation core to balance higher-beta robotics bets like SYM.' }
+            barbell: { winner: 'Core Anchor (85% Sleeve)', overridden: 'Moonshot Upside', explanation: 'Durable industrial automation core to balance higher-beta robotics bets like SYM.' },
+            proxy: { winner: "Monthly ISM New-Orders Leading Dial", overridden: "Slow Recent Sales", explanation: "The monthly ISM Manufacturing New Orders number is one of Wall Street’s oldest, cleanest causal proxies for Rockwell’s next 2–4 quarters." }
         },
         angles: {
             geopolitical: 'Top beneficiary of U.S. tariff-driven manufacturing reshoring—new U.S. factories cannot compete with cheap overseas wages without heavy automation.',
@@ -1514,6 +1667,209 @@ export const CURATED_TICKERS = [
         ],
         emergingFields: [
             { field: 'AI-Orchestrated Lights-Out Factories', stage: 'Niche Industrial', horizon: '3–8 yrs', tie: 'Self-diagnosing manufacturing plants that adjust automatically to part shortages.' }
+        ]
+    },
+
+    // ==================== WEATHER, OIL/LNG & POWER CAUSAL PROXIES (MODE_06) ====================
+    {
+        symbol: 'LNG',
+        name: 'Cheniere Energy',
+        sectorId: 'weather-energy-proxies',
+        tier: 'Core Anchor',
+        barbellRole: 'Core Anchor (85% Sleeve)',
+        supplyChainLayer: 'Largest U.S. Liquefied Natural Gas (LNG) Exporter',
+        price: 214.60,
+        changePct: 1.48,
+        ma50: 219.40,
+        ma200: 198.20,
+        high52w: 238.50,
+        low52w: 156.80,
+        rsi: 47,
+        marketCapB: 48.2,
+        peTTM: 15.6,
+        forwardPE: 16.2,
+        evEbitda: 11.2,
+        revGrowthPct: 9.5,
+        grossMarginPct: 44.0,
+        opMarginPct: 31.2,
+        roicPct: 16.8,
+        debtToEquity: 2.40,
+        fcfStatus: 'Massive Cash Flow ($3.5B+ FCF + Aggressive Share Buybacks)',
+        beta: 0.88,
+        shortInterestPct: 1.8,
+        analystConsensus: { buy: 19, hold: 2, sell: 0 },
+        insiderSignal: 'Heavy Share Repurchases & Dividend Growth',
+        nextCatalystDays: 30,
+        nextCatalystLabel: 'Peak Northern Hemisphere Winter Heating Degree Days & Corpus Christi Stage 3 Cargo Ramp (Jan 2027)',
+        horizonCode: 'tactical_secular',
+        horizonLabel: '2 Weeks – 6 Months (Winter Weather Proxy) • 2–5 Yrs (Contracted Cash Compounder)',
+        factorScores: { moat: 91, catalyst: 86, value: 84, balanceSheet: 72, scurve: 58, tactical: 86, proxySignal: 97 },
+        plainSummary: 'The literal modern blueprint of Eduardo Saverin’s weather-to-energy trade—America’s biggest liquefied natural gas exporter, locking in steady 20-year base contracts while capturing huge spot-cargo windfalls whenever cold winters hit Europe or Asia.',
+        causalProxy: {
+            signal: 'European & Northeast Asian 14-Day Winter Temperature Forecasts (HDD) + EU Gas Storage % Full (AGSI+) + TTF-vs-Henry Hub Spread',
+            whereToCheck: 'NOAA/ECMWF 14-day cold maps, AGSI+ European Gas Storage tracker (free), and Dutch TTF natural gas futures',
+            causalChain: 'Polar vortex or cold snap hits Europe/Asia → EU gas storage drains faster than normal → European TTF futures spike above U.S. Henry Hub → Cheniere’s uncontracted spot LNG cargoes print windfall profits.'
+        },
+        principleConflict: {
+            upset: { winner: 'Asymmetric Weather Upside + Contracted Floor', overridden: 'Legacy Energy Label', explanation: '85%+ of capacity is locked into take-or-pay contracts (downside shield), while the open 10%–15% spot slice explodes during cold snaps or geopolitical gas squeezes.' },
+            compounder: { winner: 'Toll-Road Cash Flow + Buybacks', overridden: 'Project-Finance Debt', explanation: 'Debt looks elevated on paper, but long-term take-or-pay liquefied gas contracts behave like an irreplaceable toll bridge.' },
+            value: { winner: '~16x Forward Earnings + $3.5B+ FCF', overridden: 'Headline Debt Ratio', explanation: 'Strong free cash flow yield and disciplined share buybacks offer genuine Margin of Safety.' },
+            visionary: { winner: 'Global Energy Transition Bridge', overridden: 'Pure Zero-Carbon Tech', explanation: 'LNG replaces coal across Asia for the next 15–20 years, even if it is not a sci-fi startup.' },
+            barbell: { winner: 'Core Anchor (85% Sleeve)', overridden: 'Speculative Volatility', explanation: 'Low 0.88 beta with built-in weather/geopolitical upside optionality.' },
+            proxy: { winner: '97/100 Weather & Gas-Storage Causal Proxy', overridden: 'Slow Quarterly Earnings Wait', explanation: 'The #1 Mode_06 showcase: watching free European gas storage levels and 14-day winter temperature anomalies gives a direct real-world read on Cheniere’s spot margins weeks before earnings.' }
+        },
+        angles: {
+            geopolitical: 'Europe’s permanent break from Russian pipeline gas makes U.S. LNG exports a geopolitical lifeline—and Washington’s top trade-bargaining chip in tariff talks.',
+            sovereign: 'Benefits directly from U.S. LNG export-permit renewals and allied European/Japanese energy-security buying commitments.',
+            supplyChain: 'Massive physical liquefaction terminals (Sabine Pass & Corpus Christi) with multi-year permitting and $20B+ replacement-cost moats.',
+            financial: '~16x forward P/E, 44% gross margins, $3.5B+ free cash flow, low 0.88 beta, calmly sitting right below its 50-DMA heading into peak winter.',
+            bullCase: '1) Cold Jan–Feb winter across Europe/Asia drains storage and widens global LNG spreads; 2) Corpus Christi Stage 3 expansion boosts export volumes cleanly; 3) Aggressive buybacks shrink share count.',
+            bearCase: 'Pre-Mortem: Unusually warm winter + wave of new Qatari/U.S. LNG terminals in 2027–2028 flood global gas supply, compressing spot margins to bare contract floors. Kill Switch: Global LNG spot spreads collapse near break-even while Corpus Christi faces major construction delays.'
+        },
+        influencedBy: [
+            { symbol: 'UNG', relation: 'U.S. Natural Gas Input', why: 'Cheap domestic Henry Hub gas paired with expensive overseas gas creates Cheniere’s widest profit spread.' },
+            { symbol: 'XOM', relation: 'Global LNG & Energy Giant', why: 'Exxon’s global gas demand forecasts and rival LNG project timelines sway LNG sentiment.' }
+        ],
+        influences: [
+            { symbol: 'POWL', relation: 'Gulf LNG Electrical Supplier', why: 'Cheniere terminal expansions pull through custom high-voltage substations from Powell Industries.' },
+            { symbol: 'EQT', relation: 'U.S. Gas Producer', why: 'Higher LNG export feedgas demand directly pulls U.S. natural gas volume from EQT.' }
+        ],
+        emergingFields: [
+            { field: 'Lower-Carbon LNG & Carbon-Capture Export Hubs', stage: 'Early Industrial', horizon: '3–7 yrs', tie: 'Adding methane tracking and carbon capture to meet strict EU import rules.' }
+        ]
+    },
+    {
+        symbol: 'XOM',
+        name: 'Exxon Mobil Corporation',
+        sectorId: 'weather-energy-proxies',
+        tier: 'Core Anchor',
+        barbellRole: 'Core Anchor (85% Sleeve)',
+        supplyChainLayer: 'Integrated Crude Oil, Gulf Coast Refining & Carbon Capture',
+        price: 112.80,
+        changePct: 0.62,
+        ma50: 116.40,
+        ma200: 114.90,
+        high52w: 126.34,
+        low52w: 102.40,
+        rsi: 45,
+        marketCapB: 492.0,
+        peTTM: 13.8,
+        forwardPE: 13.4,
+        evEbitda: 7.4,
+        revGrowthPct: 3.2,
+        grossMarginPct: 31.4,
+        opMarginPct: 14.2,
+        roicPct: 14.8,
+        debtToEquity: 0.16,
+        fcfStatus: 'Fortress Cash Giant ($34B+ FCF + ~3.4% Dividend)',
+        beta: 0.82,
+        shortInterestPct: 0.9,
+        analystConsensus: { buy: 16, hold: 8, sell: 0 },
+        insiderSignal: '40+ Years of Consecutive Dividend Increases',
+        nextCatalystDays: 37,
+        nextCatalystLabel: 'Q4 Permian/Guyana Volume & Refining Crack-Spread Update (Late Jan 2027)',
+        horizonCode: 'tactical_secular',
+        horizonLabel: '1–6 Months (Oil Futures / Weather / Geopolitics) • 3–7 Yrs (Income Compounder)',
+        factorScores: { moat: 89, catalyst: 76, value: 90, balanceSheet: 96, scurve: 42, tactical: 84, proxySignal: 94 },
+        plainSummary: 'The cleanest public-equity proxy for crude oil futures, Gulf Coast hurricane refining spreads, and Middle East shipping chokepoints—backed by rock-bottom 0.16 debt, a 3.4% dividend, and low-cost Permian & Guyana oilfields.',
+        causalProxy: {
+            signal: 'WTI / Brent Crude Oil Futures + Gulf Hurricane Storm Tracks + Weekly EIA Crude/Gasoline Inventory Draws + Refining Crack Spreads',
+            whereToCheck: 'EIA Weekly Petroleum Status Report (every Wednesday 10:30 AM ET), NOAA National Hurricane Center, and WTI crude futures',
+            causalChain: 'Gulf hurricane shuts in rival rigs/refineries OR Strait of Hormuz/Red Sea tension flares → Oil futures & gasoline crack spreads spike → Exxon’s diversified global production and inland/coastal refineries capture instant cash flow.'
+        },
+        principleConflict: {
+            upset: { winner: 'Geopolitical & Weather Hedge', overridden: 'Fast Hyper-Growth', explanation: 'Not a 5x startup—acts as your portfolio’s inflation, weather-shock, and energy-crisis insurance policy.' },
+            compounder: { winner: '0.16 Debt/Equity + 3.4% Dividend + Scale Moat', overridden: 'Commodity Cyclicality', explanation: 'Pioneer acquisition + low-cost Guyana barrels let Exxon generate massive cash even if oil dips to $55/bbl.' },
+            value: { winner: '13.4x Forward P/E & 7.4x EV/EBITDA', overridden: 'Slow Top-Line Growth', explanation: 'Textbook Deep Value + Fortress balance sheet trading near its 200-DMA.' },
+            visionary: { winner: 'Legacy Fossil Anchor', overridden: '2046 Clean-Tech S-Curve', explanation: 'Visionary mode ranks XOM lower because it is today’s energy bedrock, though its carbon-capture & lithium-brine units add long-term optionality.' },
+            barbell: { winner: 'Core Anchor (85% Sleeve)', overridden: 'Moonshot Upside', explanation: 'Low 0.82 beta + negatively correlated to tech selloffs when energy inflation spikes.' },
+            proxy: { winner: '94/100 Direct Oil Futures & Weather Shock Dial', overridden: 'Slow Revenue Growth', explanation: 'Mode_06 elevates XOM: every Wednesday’s EIA inventory report, Gulf hurricane cone, and OPEC meeting translates cleanly into XOM’s cash generation.' }
+        },
+        angles: {
+            geopolitical: 'Classic geopolitical hedge: whenever Middle East supply lanes tighten or energy inflation resurfaces, XOM tends to rally while crowded tech stocks stumble.',
+            sovereign: 'Benefits from U.S. domestic drilling certainty, federal 45Q carbon-capture tax credits, and global energy-security partnerships.',
+            supplyChain: 'Vertically integrated from upstream low-cost wells (Permian/Guyana) to massive refineries and chemical plants—earning money even when crude dips and refining spreads widen.',
+            financial: '13.4x forward P/E, 7.4x EV/EBITDA, 0.16 debt/equity, ~3.4% dividend yield, trading calmly ~3% under its 50-DMA.',
+            bullCase: '1) Oil futures rebound on supply discipline or geopolitical shocks; 2) Guyana + Permian output exceeds 5M barrels/day at ultra-low breakeven cost; 3) $20B/yr share buybacks compound EPS.',
+            bearCase: 'Pre-Mortem: OPEC breaks ranks and floods crude below $50/bbl during a global slowdown; EV adoption accelerates oil-demand peaking in China/Europe. Kill Switch: Sustained sub-$50 Brent crude forcing buyback cuts.'
+        },
+        influencedBy: [
+            { symbol: 'USO', relation: 'WTI Crude Oil Futures', why: 'Oil futures are the primary daily driver of Exxon’s upstream earnings expectations.' },
+            { symbol: 'CVX', relation: 'Direct Supermajor Peer', why: 'Chevron’s refining and Permian commentary moves XOM in tandem.' }
+        ],
+        influences: [
+            { symbol: 'SLB', relation: 'Oilfield Services Supplier', why: 'Exxon’s drilling capex directly drives orders for Schlumberger and Halliburton.' },
+            { symbol: 'DAL', relation: 'Inverse Jet-Fuel Cost', why: 'Spiking oil/refining spreads boost XOM while squeezing airline profit margins.' }
+        ],
+        emergingFields: [
+            { field: 'Direct Lithium Extraction (Arkansas Brine) & Carbon Capture', stage: 'Early Industrial', horizon: '3–8 yrs', tie: 'Using subsurface drilling expertise to pump domestic battery lithium and store industrial CO2 for data centers.' }
+        ]
+    },
+    {
+        symbol: 'VST',
+        name: 'Vistra Corp.',
+        sectorId: 'weather-energy-proxies',
+        tier: 'Asymmetric Catalyst',
+        barbellRole: 'Core / Growth Hybrid',
+        supplyChainLayer: 'Merchant Natural Gas, Nuclear & Grid-Battery Power Generator',
+        price: 146.40,
+        changePct: 2.05,
+        ma50: 158.20,
+        ma200: 138.90,
+        high52w: 199.84,
+        low52w: 88.50,
+        rsi: 44,
+        marketCapB: 49.8,
+        peTTM: 24.2,
+        forwardPE: 19.6,
+        evEbitda: 12.8,
+        revGrowthPct: 16.4,
+        grossMarginPct: 38.5,
+        opMarginPct: 24.8,
+        roicPct: 15.2,
+        debtToEquity: 2.35,
+        fcfStatus: 'Strong Free Cash Flow ($2.8B+ FCF + Heavy Buybacks)',
+        beta: 1.56,
+        shortInterestPct: 3.4,
+        analystConsensus: { buy: 13, hold: 2, sell: 0 },
+        insiderSignal: 'Aggressive Management Buyback Program',
+        nextCatalystDays: 44,
+        nextCatalystLabel: 'ERCOT / PJM Winter Peak Power Prints & Data-Center Nuclear Deal Update (Feb 2027)',
+        horizonCode: 'tactical_secular',
+        horizonLabel: '1–9 Months (Heatwave/Freeze Power Spikes) • 2–5 Yrs (AI Electricity Shortage)',
+        factorScores: { moat: 84, catalyst: 89, value: 82, balanceSheet: 66, scurve: 78, tactical: 87, proxySignal: 96 },
+        plainSummary: 'A powerhouse blend of nuclear reactors, fast-start natural gas plants, and utility-scale batteries across Texas (ERCOT) and the Mid-Atlantic (PJM)—turning extreme summer heatwaves, winter freezes, and AI data-center power crunches directly into cash.',
+        causalProxy: {
+            signal: 'Texas ERCOT & PJM Real-Time Wholesale Electricity Prices + Summer Cooling Degree Days (CDD) + Winter Freeze Alerts',
+            whereToCheck: 'ERCOT Grid Conditions live dashboard (free), PJM real-time locational pricing, and NOAA 14-day U.S. heat/cold anomaly maps',
+            causalChain: 'Brutal Texas heatwave or winter freeze hits → Air conditioners/heaters push ERCOT reserve margins thin → Wholesale power futures surge → Vistra’s nuclear, gas, and battery fleet locks in higher forward hedges.'
+        },
+        principleConflict: {
+            upset: { winner: 'Nuclear + Gas + Weather Power Torque', overridden: 'Higher Utility Debt', explanation: 'Pulled back ~27% off highs to under 20x forward earnings—cheaper than Constellation while riding both Texas weather spikes AND AI nuclear deals.' },
+            compounder: { winner: 'Debt-Ratio Caution', overridden: 'Strong Free Cash Flow', explanation: 'Higher utility leverage (2.35x D/E) keeps Fortress mode ranking CEG slightly safer than VST.' },
+            value: { winner: '~19.6x Forward P/E + 27% Pullback', overridden: 'Past Stock Rally', explanation: 'At under 20x forward earnings and ~12.8x EV/EBITDA, VST offers genuine value inside the AI power theme.' },
+            visionary: { winner: 'Hybrid Nuclear + Grid Battery Model', overridden: 'Pure Clean-Tech Label', explanation: 'Owns both 24/7 nuclear baseload and massive grid batteries (Moss Landing/Texas).' },
+            barbell: { winner: 'Bridges Core Power & Asymmetric Upside', overridden: 'Low-Beta Calm', explanation: 'Beta of 1.56 swings harder than traditional utilities—great complement to CEG.' },
+            proxy: { winner: '96/100 Real-Time Grid Load & Weather Proxy', overridden: 'Leverage Noise', explanation: 'Few stocks connect weather straight to revenue as cleanly as VST: watch free Texas ERCOT & PJM temperature forecasts and wholesale power futures.' }
+        },
+        angles: {
+            geopolitical: '100% U.S. domestic power generation—insulated from foreign tariffs while riding U.S. industrial & AI reshoring.',
+            sovereign: 'Nuclear fleet protected by federal Nuclear Production Tax Credits (PTC), putting a solid cash-flow floor under downside scenarios.',
+            supplyChain: 'Controls scarce dispatchable power plants (nuclear + gas + batteries) that cannot be built overnight.',
+            financial: '~19.6x forward P/E, ~12.8x EV/EBITDA, $2.8B+ free cash flow, down ~27% from its $199 high into a clean pullback between its 50-DMA and 200-DMA.',
+            bullCase: '1) Announces major hyperscaler nuclear/gas co-location deal in Texas or PJM; 2) Extreme winter/summer weather tightens forward power curves; 3) Share buybacks retire 5%+ of float annually.',
+            bearCase: 'Pre-Mortem: Mild weather plus rapid solar/battery additions cap Texas wholesale power prices; regulators restrict behind-the-meter data-center hookups. Kill Switch: PJM/ERCOT forward power curves drop >25% alongside rising debt.'
+        },
+        influencedBy: [
+            { symbol: 'CEG', relation: 'Nuclear Power Peer', why: 'Constellation’s data-center power deals and FERC rulings immediately re-rate Vistra.' },
+            { symbol: 'UNG', relation: 'Natural Gas Power Curve', why: 'Higher natural gas prices lift wholesale electricity prices—expanding Vistra’s nuclear profit margins.' }
+        ],
+        influences: [
+            { symbol: 'NRG', relation: 'Texas Power Peer', why: 'Vistra’s ERCOT demand commentary moves NRG and regional power producers.' },
+            { symbol: 'FLNC', relation: 'Grid Battery Demand', why: 'Vistra’s utility-battery expansion validates grid-storage economics.' }
+        ],
+        emergingFields: [
+            { field: 'Hybrid Nuclear + Grid-Battery AI Power Hubs', stage: 'Cost-Curve Crossover', horizon: '1–5 yrs', tie: 'Pairing nuclear baseload with massive battery banks to deliver ultra-reliable power to AI campuses.' }
         ]
     }
 ];

@@ -9,7 +9,7 @@ import { INVESTMENT_STRATEGIES } from '../../data/strategiesAndPrinciples.js';
 import { escapeHtml } from '../utils/domHelpers.js';
 import { autoJargon } from '../utils/jargonTooltips.js';
 
-const STRATEGY_ORDER = ['upset', 'compounder', 'value', 'visionary', 'barbell'];
+const STRATEGY_ORDER = ['upset', 'compounder', 'value', 'visionary', 'barbell', 'proxy'];
 
 export function renderStrategyBar(rootEl, activeStrategyId, onSelectStrategy) {
     if (!rootEl) return;
@@ -19,7 +19,7 @@ export function renderStrategyBar(rootEl, activeStrategyId, onSelectStrategy) {
         <div class="strategy-bar-head">
             <div>
                 <span class="terminal-kicker">&gt; INVESTMENT_STRATEGY_LENS // SWITCH ANYTIME (INSTANT RE-RANKING)</span>
-                <p class="strategy-bar-sub">Flip between the five proven investing mindsets below—every ticker ranking, warning badge, and principle conflict below updates live.</p>
+                <p class="strategy-bar-sub">Flip between the six proven investing mindsets below—every ticker ranking, warning badge, and principle conflict below updates live.</p>
             </div>
             <span class="meta-chip is-good">ACTIVE: ${escapeHtml(active.name.toUpperCase())}</span>
         </div>

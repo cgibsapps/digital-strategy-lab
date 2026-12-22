@@ -32,6 +32,11 @@ export const EXTRA_TICKER_GRAPH = {
             { field: 'Sovereign National AI Clouds', stage: 'Cost-Curve Crossover', horizon: '2–6 yrs', tie: 'Governments buying domestic AI compute clusters for national security.' },
             { field: 'AI-Accelerated Drug Discovery', stage: 'Early Industrial', horizon: '4–10 yrs', tie: 'Using GPU clusters to simulate protein folding and bio-manufacturing.' }
         ],
+        causalProxy: {
+            signal: "TSMC Monthly Revenue Releases (10th of Every Month!) + Hyperscaler Quarterly Capex Guidance",
+            whereToCheck: "TSMC Investor Relations monthly sales bulletin (free on the 10th of each month) & Taiwan server export data",
+            causalChain: "TSMC reports monthly chip sales + Taiwan customs reports monthly AI server exports → Gives a live physical read on Nvidia shipments 4–6 weeks before NVDA earnings!"
+        },
         sovereignNote: 'Caught directly in U.S.–China semiconductor export controls (high geopolitical sensitivity), while simultaneously winning sovereign AI cloud orders from allied governments.',
         bullCase: '1) Next-gen architectures keep CUDA software lock-in intact; 2) Sovereign AI and enterprise adoption replace hyperscaler concentration; 3) Physical AI robotics opens a second multi-trillion market.',
         bearCase: 'Pre-Mortem: Hyperscalers cut AI capex by 30% to prove ROI, while custom in-house chips (Google TPUs / Amazon Trainium) nibble at 73% gross margins. Kill Switch: Data-center gross margins drop below 65% alongside slowing cloud capex.'
@@ -57,6 +62,11 @@ export const EXTRA_TICKER_GRAPH = {
             { field: 'Quantum Computing (Topological Qubits)', stage: 'Lab → Prototype', horizon: '8–15 yrs', tie: 'Long-term cloud quantum leadership via Azure Quantum.' },
             { field: 'Dedicated Nuclear-Powered AI Campuses', stage: 'Early Commercial', horizon: '2–6 yrs', tie: 'Pioneering 20-year nuclear power deals (like Three Mile Island) to lock in clean baseload.' }
         ],
+        causalProxy: {
+            signal: "Enterprise Cloud Job Postings + Data-Center Utility Power Permit Filings",
+            whereToCheck: "Regional utility interconnection filings (Virginia/Ohio/Texas) & cloud developer seat growth trackers",
+            causalChain: "Accelerating regional power-hookup filings confirm real Azure AI capacity buildouts rather than empty press releases."
+        },
         sovereignNote: 'Huge federal cloud and defense cybersecurity contractor (DoD/intelligence), while facing antitrust and electricity-affordability oversight from Congress.',
         bullCase: '1) Azure cloud growth re-accelerates on AI workloads; 2) Enterprise Copilot upgrades lift recurring revenue per worker; 3) AAA-grade balance sheet compounds through any recession.',
         bearCase: 'Pre-Mortem: Heavy $80B+ annual AI capex depresses free cash flow for years before enterprise AI software pays back. Kill Switch: Azure growth slows under 20% while capital spending keeps climbing.'
@@ -82,6 +92,11 @@ export const EXTRA_TICKER_GRAPH = {
             { field: 'On-Device Private Edge AI', stage: 'Cost-Curve Crossover', horizon: '1–5 yrs', tie: 'Running personal AI models locally on phones/wearables with zero cloud privacy leaks.' },
             { field: 'Spatial Computing & Wearable Health Sensors', stage: 'Early Niche', horizon: '4–10 yrs', tie: 'Turning glasses, watches, and rings into continuous preventative health monitors.' }
         ],
+        causalProxy: {
+            signal: "Foxconn (Hon Hai) Monthly Revenue Reports + India/China Smartphone Export Customs Data",
+            whereToCheck: "Hon Hai monthly sales releases (5th of each month) & App Store global spending trackers",
+            causalChain: "Foxconn builds the vast majority of iPhones—its monthly factory shipment numbers preview Apple’s holiday/quarterly volume weeks early."
+        },
         sovereignNote: 'Heavily exposed to U.S.–China tariff crossfire and EU Digital Markets Act rules, pushing rapid assembly diversification into India and Vietnam.',
         bullCase: '1) Services revenue crosses $115B+ at 70%+ gross margins; 2) Edge-AI features trigger a multi-year iPhone/Mac upgrade cycle; 3) Massive share buybacks lift EPS steadily.',
         bearCase: 'Pre-Mortem: U.S. tariffs on China/India squeeze hardware margins while regulators force App Store fee cuts. Kill Switch: Services growth drops under 8% YoY.'
@@ -108,6 +123,11 @@ export const EXTRA_TICKER_GRAPH = {
             { field: 'General-Purpose Humanoid Robots (Optimus)', stage: 'Prototype', horizon: '5–12 yrs', tie: 'Solving global factory and service labor shortages.' },
             { field: 'Grid-Scale Battery Storage (Megapack)', stage: 'Cost-Curve Crossover', horizon: '1–5 yrs', tie: 'Tesla’s fastest-growing high-margin business right now.' }
         ],
+        causalProxy: {
+            signal: "Weekly China EV Insurance Registrations + Lithium Carbonate Spot Prices + California/Texas Robotaxi Permit Logs",
+            whereToCheck: "Weekly China EV registration trackers, CME Lithium futures, and California DMV autonomous mileage reports",
+            causalChain: "Weekly vehicle registrations and Megapack utility announcements act as live physical scoreboards ahead of quarterly delivery reports."
+        },
         sovereignNote: 'Highly sensitive to federal EV tax-credit policy, autonomous-driving safety rules (NHTSA), and U.S.–China trade dynamics.',
         bullCase: '1) Megapack energy storage grows 50%+ YoY into a massive profit engine; 2) Unsupervised robotaxi rollout unlocks software-like margins; 3) Optimus scales inside factories.',
         bearCase: 'Pre-Mortem: Unsupervised autonomy takes 5 years longer than promised while core car margins shrink, causing a steep valuation reset from ~88x forward earnings. Kill Switch: Energy storage growth stalls AND autonomy timelines slip repeatedly.'
@@ -133,6 +153,11 @@ export const EXTRA_TICKER_GRAPH = {
             { field: 'Low-Earth-Orbit Satellite Broadband (Project Kuiper)', stage: 'Early Deployment', horizon: '3–7 yrs', tie: 'Competing with Starlink for global rural and enterprise connectivity.' },
             { field: 'Autonomous Warehouse & Drone Fulfillment', stage: 'Early Industrial', horizon: '2–6 yrs', tie: 'Cutting cost-to-serve per package every year via physical robotics.' }
         ],
+        causalProxy: {
+            signal: "U.S. Freight / Parcel Shipping Volumes + Monthly Retail E-Commerce Sales + Cloud Capex Filings",
+            whereToCheck: "U.S. Census Monthly Retail Trade Report & Cass Freight Index",
+            causalChain: "Real-time retail parcel volume and AWS data-center power leases signal revenue velocity before quarterly earnings."
+        },
         sovereignNote: 'Major U.S. intelligence/defense cloud provider (AWS GovCloud) while facing FTC scrutiny and tariff impacts on third-party imported retail goods.',
         bullCase: '1) AWS + Advertising expand operating margins toward 14%+; 2) Custom Trainium chips lower AI compute costs; 3) Warehouse robotics steadily boost retail profit.',
         bearCase: 'Pre-Mortem: Tariffs on imported consumer goods crimp retail volumes while massive capex holds down free cash flow. Kill Switch: AWS growth decelerates meaningfully behind Azure/GCP.'
@@ -156,6 +181,11 @@ export const EXTRA_TICKER_GRAPH = {
         emergingFields: [
             { field: 'Hypersonic Defense & Cislunar Space Systems', stage: 'Grant-Funded Prototype', horizon: '4–10 yrs', tie: 'Counter-hypersonic interceptors and space-based missile tracking.' }
         ],
+        causalProxy: {
+            signal: "Daily 5:00 PM ET Pentagon Contract Awards + Allied Missile Restocking Appropriations",
+            whereToCheck: "Defense.gov Daily Contracts feed & DSCA Foreign Military Sales announcements",
+            causalChain: "Foreign military sales notices publish publicly months before revenue hits Lockheed’s income statement."
+        },
         sovereignNote: 'Literally tied to U.S. and NATO defense budgets—strong bipartisan missile-restocking tailwind, offset by Pentagon scrutiny on legacy fighter cost overruns.',
         bullCase: '1) Allied missile restocking fills multi-year factory lines; 2) Cheap ~16.4x forward P/E + ~2.7% dividend offer defensive shelter; 3) Low 0.52 beta cushions market drops.',
         bearCase: 'Pre-Mortem: Shift toward cheap autonomous drones eats into legacy manned-aircraft budgets over the next decade. Kill Switch: F-35 production rates get permanently slashed in appropriations.'
@@ -180,6 +210,11 @@ export const EXTRA_TICKER_GRAPH = {
         emergingFields: [
             { field: '3D Chiplets & Silicon Photonics', stage: 'Early Industrial', horizon: '3–7 yrs', tie: 'Using light instead of copper wires between chips to slash AI energy consumption.' }
         ],
+        causalProxy: {
+            signal: "TSMC’s Own Official Monthly Revenue Report + ASML Lithography Tool Bookings",
+            whereToCheck: "TSMC.com monthly revenue page (published ~10th of every month) & Taiwan semiconductor export figures",
+            causalChain: "Unlike U.S. firms that report every 90 days, Taiwanese law requires TSMC to publish actual monthly revenue—a built-in real-time causal proxy!"
+        },
         sovereignNote: 'Received $6.6B+ in U.S. CHIPS Act grants to build Arizona fabs—yet Taiwan Strait geopolitical risk remains the single biggest wildcard in global markets.',
         bullCase: '1) Agnostic winner of the entire AI chip war at ~22x forward P/E; 2) Arizona and Japan fabs reduce single-island risk; 3) 57%+ gross margins reflect total monopoly pricing power.',
         bearCase: 'Pre-Mortem: A Taiwan Strait crisis or blockade disrupts global chip shipments overnight—classic low-probability, catastrophic tail risk. Kill Switch: Sharp escalation in cross-strait military blockades.'
@@ -203,6 +238,11 @@ export const EXTRA_TICKER_GRAPH = {
         emergingFields: [
             { field: 'Open-Source AI Software Ecosystems (ROCm)', stage: 'Niche Industrial', horizon: '2–5 yrs', tie: 'Breaking single-vendor software lock-in across enterprise AI clusters.' }
         ],
+        causalProxy: {
+            signal: "Taiwan Server Motherboard Shipments + Hyperscaler Custom-Chip vs. GPU Mix Disclosures",
+            whereToCheck: "Taiwan monthly tech export statistics & TSMC 3nm/4nm wafer allocation reports",
+            causalChain: "Upstream wafer allocation and server-chassis shipment surges confirm whether AMD’s MI-series AI chips are gaining real cloud traction."
+        },
         sovereignNote: 'Subject to U.S. AI chip export controls to China; zero-debt balance sheet offers resilience.',
         bullCase: '1) Hyperscalers shift 15%–20% of AI inference to AMD to cut costs; 2) Server CPU dominance continues; 3) Trading at ~27x forward P/E after a 33% pullback off highs.',
         bearCase: 'Pre-Mortem: Custom cloud chips (Broadcom/Marvell) squeeze out the #2 merchant GPU slot while Nvidia holds the #1 spot. Kill Switch: Data-center AI GPU revenue guidance misses expectations two quarters straight.'
@@ -217,6 +257,11 @@ export const EXTRA_TICKER_GRAPH = {
 export const INDUSTRY_FALLBACK_MAP = [
     {
         match: /semiconductor|chip|tech|software|internet|cloud/i,
+        causalProxy: {
+            signal: "TSMC Monthly Sales + Taiwan Server Exports + 10-Year Treasury Yield",
+            whereToCheck: "TSMC monthly revenue bulletin (10th of month) & FRED 10-Year Treasury rate",
+            causalChain: "Physical silicon shipments confirm real hardware demand while interest-rate shifts move tech valuation multiples immediately."
+        },
         connectedSectors: ['AI Compute & Cloud Infrastructure', 'Grid Power Bottlenecks (Downstream Pull)', 'Cybersecurity & Enterprise Automation'],
         influencedBy: [
             { symbol: 'NVDA', relation: 'Tech/AI Risk Bellwether', why: 'Sets broad institutional appetite and capital-spending expectations across tech.' },
@@ -234,6 +279,11 @@ export const INDUSTRY_FALLBACK_MAP = [
     },
     {
         match: /energy|oil|gas|utilit|power|electric|solar|nuclear/i,
+        causalProxy: {
+            signal: "NOAA 14-Day Weather Anomalies (HDD/CDD) + Weekly EIA Energy Inventories + Regional Grid Load",
+            whereToCheck: "EIA Wednesday 10:30 AM ET inventory report, NOAA temperature maps, and Henry Hub/WTI futures",
+            causalChain: "Weather extremes and physical inventory draws move oil, gas, and electricity futures weeks before earnings reports confirm the windfall."
+        },
         connectedSectors: ['Grid Bottleneck Hardware', 'Nuclear Baseload & Enrichment', 'Grid-Scale Energy Storage'],
         influencedBy: [
             { symbol: 'GEV', relation: 'Power Equipment Supply', why: 'Turbine and transformer waitlists affect how fast new generation comes online.' },
@@ -251,6 +301,11 @@ export const INDUSTRY_FALLBACK_MAP = [
     },
     {
         match: /defense|aerospace|industrial|machinery|ship|manufactur|steel|metal|mining|material/i,
+        causalProxy: {
+            signal: "ISM Manufacturing New Orders + Daily Pentagon Contract Awards + Commodity Spot Futures",
+            whereToCheck: "ISM Report (1st business day monthly), Defense.gov 5 PM contracts, and CME metal futures",
+            causalChain: "Factory order surveys, raw-metal futures, and federal contract awards predict industrial revenue 1–3 quarters ahead."
+        },
         connectedSectors: ['Allied Defense & Autonomous Systems', 'Ex-China Critical Minerals', 'Physical AI & Factory Reshoring'],
         influencedBy: [
             { symbol: 'CAT', relation: 'Global Industrial Cycle', why: 'Tracks global construction, mining, and factory capital spending.' },
@@ -268,6 +323,11 @@ export const INDUSTRY_FALLBACK_MAP = [
     },
     {
         match: /health|bio|pharma|med/i,
+        causalProxy: {
+            signal: "FDA PDUFA Approval Calendar + Weekly Prescription Volume Trackers + NIH/DARPA Grant Flows",
+            whereToCheck: "FDA.gov calendar & ClinicalTrials.gov readout dates",
+            causalChain: "Binary clinical-trial dates and real-world prescription counts drive healthcare stocks far more than macro weather."
+        },
         connectedSectors: ['Healthcare & Biotech', 'Bio-Manufacturing (2040+)', 'AI-Accelerated Drug Discovery'],
         influencedBy: [
             { symbol: 'LLY', relation: 'Pharma Innovation Leader', why: 'Sets commercial pricing and R&D expectations across big pharma and biotech.' },
@@ -284,6 +344,11 @@ export const INDUSTRY_FALLBACK_MAP = [
     },
     {
         match: /bank|financ|insur|reit|real estate|credit/i,
+        causalProxy: {
+            signal: "2-Year vs. 10-Year Yield Curve Spread + Weekly Fed Bank Lending & Credit-Card Delinquency Data",
+            whereToCheck: "FRED Yield Curve (T10Y2Y) & High-Yield Credit Spreads (BAMLH0A0HYM2)",
+            causalChain: "Steepening yield curves and calm credit spreads directly expand bank lending profits before quarterly calls."
+        },
         connectedSectors: ['Financials & Capital Flows', 'Private Credit & Infrastructure Financing', 'Tokenized / On-Chain Settlement'],
         influencedBy: [
             { symbol: 'JPM', relation: 'Banking Sector Bellwether', why: 'Sets credit-quality, net-interest-margin, and M&A deal-flow tone.' },
@@ -300,6 +365,11 @@ export const INDUSTRY_FALLBACK_MAP = [
 ];
 
 export const DEFAULT_INDUSTRY_FALLBACK = {
+    causalProxy: {
+        signal: "U.S. Consumer Spending, Freight Rates, Interest Rates & Industry Input Costs",
+        whereToCheck: "FRED economic releases, Cass Freight Index, and sector commodity spot curves",
+        causalChain: "Tracking real-world customer traffic, freight costs, and input prices previews margin squeezes or surges ahead of quarterly earnings."
+    },
     connectedSectors: ['Broad U.S. Equities', 'Macro Interest-Rate & Consumer Cycle', 'Supply-Chain & Tariff Sensitivity'],
     influencedBy: [
         { symbol: 'SPY', relation: 'Broad Market Liquidity', why: 'Overall market risk appetite and Federal Reserve liquidity drive daily beta swings.' },

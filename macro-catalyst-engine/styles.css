@@ -485,7 +485,7 @@ html, body {
 
 .strategy-btn-grid {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 0.55rem;
     margin-bottom: 0.85rem;
 }
@@ -1950,4 +1950,47 @@ html, body {
     .strategy-btn-grid, .pipeline-grid, .module-tabs {
         grid-template-columns: 1fr;
     }
+}
+
+/* ==========================================================================
+   MODE_06 CAUSAL PROXY SIGNAL BOX (WEATHER -> OIL LOGIC)
+   ========================================================================== */
+.proxy-signal-box {
+    background: linear-gradient(135deg, #ecfeff, #ecfdf5);
+    border: 1.5px solid rgba(2, 132, 199, 0.36);
+    border-left: 4px solid var(--mx-cyan);
+    border-radius: 7px;
+    padding: 0.68rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+}
+
+.psb-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.12rem;
+}
+
+.psb-tag {
+    font-family: var(--mx-font-mono);
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: var(--mx-cyan);
+    letter-spacing: 0.04em;
+}
+
+.psb-where {
+    font-family: var(--mx-font-mono);
+    font-size: 0.67rem;
+    color: var(--mx-ink-muted);
+}
+
+.proxy-signal-box p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--mx-ink);
 }

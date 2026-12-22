@@ -63,6 +63,7 @@ export function renderTickerDrawer(drawerRoot, state, callbacks) {
                 <div class="drawer-horizon-box">
                     <div><strong>Expected Return Clock:</strong> ${escapeHtml(t.horizonLabel)}</div>
                     <div><strong>Next Catalyst (~${t.nextCatalystDays} days):</strong> ${autoJargon(t.nextCatalystLabel)}</div>
+                    ${t.causalProxy ? `<div><strong>Mode_06 Physical Proxy:</strong> ${autoJargon(t.causalProxy.signal)}</div>` : ''}
                 </div>
 
                 ${t.conflict ? `

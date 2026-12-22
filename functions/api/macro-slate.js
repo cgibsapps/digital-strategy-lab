@@ -11,7 +11,8 @@ const WATCHLIST_TICKERS = [
     'MP', 'UUUU', 'USAR', 'ALB',
     'HII', 'GD', 'BWXT', 'KTOS', 'AVAV', 'LHX', 'PLTR',
     'CEG', 'CCJ', 'LEU', 'OKLO', 'SMR',
-    'FLNC', 'SYM', 'ROK', 'TER'
+    'FLNC', 'SYM', 'ROK', 'TER',
+    'XOM', 'LNG', 'VST'
 ];
 
 const CACHE_KEY = 'mce_slate_quotes_v1';

@@ -244,6 +244,41 @@ export const JARGON_GLOSSARY = {
         title: 'Sympathy Mover',
         plain: 'A stock that jumps or drops purely because a closely related company, customer, or rival announced big news.',
         whyCares: 'Understanding which tickers move each other stops you from getting blindsided when a stock drops on zero company news.'
+    },
+    'causal proxy': {
+        title: 'Causal Proxy (Weather → Oil Logic)',
+        plain: 'A measurable, real-world physical signal—like Gulf hurricane tracks, winter cold snaps, shipping-lane delays, or transformer waitlists—that causes a downstream commodity or stock price to move BEFORE quarterly earnings report it.',
+        whyCares: 'Popularized in pop culture by Eduardo Saverin’s weather-to-oil-futures trade in The Social Network, hedge funds use causal proxies to spot real-world supply and demand shocks weeks ahead of Wall Street.'
+    },
+    'alternative data': {
+        title: 'Alternative Data (Alt-Data)',
+        plain: 'Non-financial real-world clues—like satellite weather maps, ship-tracking GPS, power-grid load meters, factory permit logs, or wholesale price indexes—used to predict business results before official financial reports come out.',
+        whyCares: 'Every investor gets the same quarterly earnings report on the same day; alternative data gives you an early look at physical reality.'
+    },
+    'futures contract': {
+        title: 'Futures Contract (Oil / Gas / Power Futures)',
+        plain: 'A binding contract to buy or sell a physical commodity—like a barrel of crude oil, natural gas, or megawatt-hour of electricity—at a locked-in price on a specific future date.',
+        whyCares: 'When a hurricane threatens Gulf rigs or a deep freeze hits Europe, futures prices jump immediately—pulling energy and utility stocks right behind them.'
+    },
+    'spot price': {
+        title: 'Spot Price',
+        plain: 'What a physical commodity (oil, natural gas, uranium, rare earths, electricity) costs if you buy it for immediate delivery RIGHT NOW, as opposed to months from now.',
+        whyCares: 'Spiking spot prices above long-term averages signal an immediate physical shortage—often sparking sharp rallies in producers and refiners.'
+    },
+    'degree days': {
+        title: 'Heating & Cooling Degree Days (HDD / CDD)',
+        plain: 'The exact weather-math metric energy traders use to measure how much colder or hotter the weather is than a comfortable 65°F baseline—directly predicting how hard furnaces and air conditioners will run.',
+        whyCares: 'A 10-day spike in winter Heating Degree Days across Europe or Texas can drain natural gas storage and send LNG and power stocks surging.'
+    },
+    'crack spread': {
+        title: 'Refining Crack Spread',
+        plain: 'The profit margin between buying raw crude oil and selling the refined gasoline, diesel, and jet fuel made from it.',
+        whyCares: 'When storms shut down Gulf Coast refineries, crude oil might dip while gasoline/diesel jump—making refining margins explode for undamaged plants.'
+    },
+    'freight rate': {
+        title: 'Ocean Freight & Container Rate Index',
+        plain: 'What it costs right now to ship a cargo container or tanker across major sea lanes (like the Red Sea, Suez Canal, or Panama Canal).',
+        whyCares: 'Spiking freight rates warn of global supply-chain choke points, inflation pressure, and urgent government demand for naval security and autonomous sea drones.'
     }
 };
 
@@ -269,5 +304,12 @@ export const JARGON_ALIASES = {
     'drawdown': 'pullback',
     'multiples': 'valuation multiple',
     'multiple': 'valuation multiple',
-    'appropriations': 'appropriated'
+    'appropriations': 'appropriated',
+    'alt-data': 'alternative data',
+    'oil futures': 'futures contract',
+    'futures': 'futures contract',
+    'hdd': 'degree days',
+    'cdd': 'degree days',
+    'freight rates': 'freight rate',
+    'causal proxies': 'causal proxy'
 };

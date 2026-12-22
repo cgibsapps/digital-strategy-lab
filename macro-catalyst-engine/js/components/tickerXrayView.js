@@ -26,7 +26,7 @@ import {
 } from '../utils/domHelpers.js';
 import { autoJargon, jt } from '../utils/jargonTooltips.js';
 
-const QUICK_TICKERS = ['GEV', 'NVDA', 'MP', 'HII', 'CLF', 'LEU', 'ETN', 'CEG', 'KTOS', 'TSLA', 'MSFT', 'AAPL', 'PLTR', 'SYM'];
+const QUICK_TICKERS = ['LNG', 'XOM', 'VST', 'GEV', 'NVDA', 'MP', 'HII', 'CLF', 'LEU', 'ETN', 'CEG', 'KTOS', 'TSLA', 'MSFT', 'AAPL', 'PLTR'];
 
 export function renderTickerXrayView(rootEl, state, callbacks) {
     if (!rootEl) return;
@@ -138,6 +138,35 @@ export function renderTickerXrayView(rootEl, state, callbacks) {
                     <div class="xkpi"><span>${jt('short interest', 'Short Interest')}</span><strong>${profile.metrics.shortInterestPct !== null ? profile.metrics.shortInterestPct.toFixed(1) + '%' : '—'}</strong></div>
                 </div>
             </section>
+
+
+            <!-- MODE_06 REAL-WORLD CAUSAL PROXY (WEATHER -> OIL LOGIC) -->
+            ${profile.causalProxy ? `
+                <section class="panel-card">
+                    <div class="panel-head-row">
+                        <h3 class="panel-heading">&gt; MODE_06 REAL-WORLD CAUSAL PROXY (&ldquo;WEATHER &rarr; OIL FUTURES&rdquo; SIGNAL FOR ${escapeHtml(profile.symbol)})</h3>
+                        <span class="meta-chip is-good">LEADING PHYSICAL DIAL</span>
+                    </div>
+                    <p class="panel-lead">Don&rsquo;t wait for lagging quarterly earnings reports. Here is the observable, real-world physical signal that tends to move <strong>${escapeHtml(profile.symbol)}</strong> before Wall Street headlines catch up:</p>
+                    <div class="three-col-grid">
+                        <article class="sub-card is-accent-left">
+                            <span class="step-pill is-solid">1. PHYSICAL SIGNAL TO WATCH</span>
+                            <h4>What Actually Causes the Move</h4>
+                            <p>${autoJargon(profile.causalProxy.signal)}</p>
+                        </article>
+                        <article class="sub-card">
+                            <span class="step-pill">2. WHERE TO CHECK IT FREE</span>
+                            <h4>Public / Alternative Data Source</h4>
+                            <p>${autoJargon(profile.causalProxy.whereToCheck)}</p>
+                        </article>
+                        <article class="sub-card is-good-border">
+                            <span class="step-pill">3. CAUSE &rarr; PRICE CHAIN</span>
+                            <h4>How It Hits ${escapeHtml(profile.symbol)}</h4>
+                            <p>${autoJargon(profile.causalProxy.causalChain)}</p>
+                        </article>
+                    </div>
+                </section>
+            ` : ''}
 
             <!-- 2-WAY PRICE INFLUENCE NETWORK (WHO MOVES IT ↔ WHO IT MOVES) -->
             <section class="panel-card">

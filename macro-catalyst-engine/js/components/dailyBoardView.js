@@ -123,8 +123,8 @@ export function renderDailyBoardView(rootEl, state, callbacks) {
 
         <!-- ACTIVE WAVE 1 SECTORS AT A GLANCE -->
         <section class="panel-card">
-            <h3 class="panel-heading">&gt; ACTIVE WAVE 1 SECTORS: WHY THESE 3 BOTTLENECKS MATTER RIGHT NOW</h3>
-            <div class="three-col-grid">
+            <h3 class="panel-heading">&gt; ACTIVE WAVE 1 SECTORS: WHY THESE 4 REAL-WORLD BOTTLENECK & PROXY SECTORS MATTER RIGHT NOW</h3>
+            <div class="two-col-grid">
                 ${wave1Sectors.map(sec => {
                     const secTickers = evaluatedAll.filter(t => t.sectorId === sec.id);
                     return `
@@ -203,6 +203,18 @@ export function renderDailyBoardView(rootEl, state, callbacks) {
                                 <div><span>${jt('debt-to-equity', 'DEBT/EQ')}</span><strong>${t.debtToEquity !== null ? t.debtToEquity.toFixed(2) + 'x' : '—'}</strong></div>
                                 <div><span>VS ${jt('50-day moving average', '50-DMA')}</span><strong class="${t.vsMa50Pct <= 0 ? 'is-good' : 'is-warn'}">${formatSignedPct(t.vsMa50Pct, 1)}</strong></div>
                             </div>
+
+
+                            ${state.strategyId === 'proxy' && t.causalProxy ? `
+                                <div class="proxy-signal-box">
+                                    <div class="psb-head">
+                                        <span class="psb-tag">MODE_06 CAUSAL PROXY DIAL (${t.factorScores?.proxySignal ?? 70}/100)</span>
+                                        <span class="psb-where">Check free: ${escapeHtml(t.causalProxy.whereToCheck)}</span>
+                                    </div>
+                                    <p><strong>Real-World Signal:</strong> ${autoJargon(t.causalProxy.signal)}</p>
+                                    <p><strong>Causal Chain:</strong> ${autoJargon(t.causalProxy.causalChain)}</p>
+                                </div>
+                            ` : ''}
 
                             <!-- PRINCIPLE CONFLICT RESOLVER -->
                             ${t.conflict ? `

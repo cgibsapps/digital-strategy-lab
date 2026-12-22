@@ -21,9 +21,9 @@ const STRATEGY_STORAGE_KEY = 'mce_active_strategy_v1';
 function resolveInitialStrategy() {
     const params = new URLSearchParams(window.location.search);
     const fromUrl = (params.get('strategy') || '').toLowerCase();
-    if (['upset', 'compounder', 'value', 'visionary', 'barbell'].includes(fromUrl)) return fromUrl;
+    if (['upset', 'compounder', 'value', 'visionary', 'barbell', 'proxy'].includes(fromUrl)) return fromUrl;
     const saved = localStorage.getItem(STRATEGY_STORAGE_KEY);
-    if (['upset', 'compounder', 'value', 'visionary', 'barbell'].includes(saved)) return saved;
+    if (['upset', 'compounder', 'value', 'visionary', 'barbell', 'proxy'].includes(saved)) return saved;
     return 'upset';
 }
 
