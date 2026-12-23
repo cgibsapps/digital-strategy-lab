@@ -57,7 +57,7 @@ Every single project in your lab (all **74 public prototypes** across Tracks 01�
 | 9 | **“Skip the National Mall” DC Roulette** | [`dc-weekend-roulette-guide.md`](./dc-weekend-roulette-guide.md) | `/projects/dc-weekend-roulette/` | Pick a vibe, budget, and Metro line to spin up an opinionated Washington, DC neighborhood itinerary built around local parks, cafes, re... |
 | 10 | **“Skip the Overcrowded Classic” Dupe Matcher** | [`destination-dupe-matcher-guide.md`](./destination-dupe-matcher-guide.md) | `/projects/destination-dupe-matcher/` | Pick up to four travel vibes across 60 under-the-radar cities on all 6 livable continents that deliver the magic of famous tourist trap... |
 
-## Track 04: Personal Planners & Everyday Utilities (9 Projects)
+## Track 04: Personal Planners & Everyday Utilities (11 Projects)
 
 | # | Project | Manual | Route | Plain-English Summary |
 | :--- | :--- | :--- | :--- | :--- |
@@ -70,6 +70,8 @@ Every single project in your lab (all **74 public prototypes** across Tracks 01�
 | 7 | **Jet Lag & Sleep Shift Planner** | [`jet-lag-planner-guide.md`](./jet-lag-planner-guide.md) | `/projects/jet-lag-planner/` | Plug in your flight time zones, departure date, and bedtime to get a 5-day sunlight, caffeine, and sleep schedule, then download a real... |
 | 8 | **“Should I Leave the Airport?” Calculator** | [`layover-buffer-calc-guide.md`](./layover-buffer-calc-guide.md) | `/projects/layover-buffer-calc/` | Enter your real landing and departure times across 26 global hubs (or a custom airport) to get exact return-train cutoffs, a 1-stop cit... |
 | 9 | **“Touch Grass” 20-Minute Side-Quest** | [`touch-grass-guide.md`](./touch-grass-guide.md) | `/projects/touch-grass/` | Need a real reset away from Slack and tabs? Generates a quick 20-minute screen-free walk or neighborhood mini-mission with a calm count... |
+| 10 | **Rollcall Sandbox (v1): Adaptive Group Trip Planner** | [`rollcall-sandbox-guide.md`](./rollcall-sandbox-guide.md) | `/projects/rollcall-sandbox/` | Public zero-PII sandbox across 6 trip modes (`Person 1`–`Person 24`, `Kid 1`–`Kid 5`) with weighted rooms, payback math, and carpool pods. |
+| 11 | **Rollcall Live (v2): Real-Friends Trip & Hosting Hub** | [`rollcall-live-guide.md`](./rollcall-live-guide.md) | `/projects/rollcall-live/` | Real-friends trip app with tutorial, 10 presets + custom builder, bulk roster paste, actual costs, private/shared notes, and zero-login PINs. |
 
 ## Track 05: Running Teams, Deadlines & Big Campaigns (13 Projects)
 

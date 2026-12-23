@@ -7,7 +7,7 @@ Every prototype runs live on zero-cost static hosting or Cloudflare Pages Edge F
 ---
 
 ## Tailored Shareable Views (`?focus=` Deep-Links)
-* **Full 82-Tool Catalog:** [https://cgibsonlab.com/](https://cgibsonlab.com/)
+* **Full 84-Tool Catalog:** [https://cgibsonlab.com/](https://cgibsonlab.com/)
 * **B2B & Agency Strategy View:** [https://cgibsonlab.com/?focus=agency](https://cgibsonlab.com/?focus=agency)
 * **Editorial, SEO & Governance View:** [https://cgibsonlab.com/?focus=editorial](https://cgibsonlab.com/?focus=editorial)
 * **Higher Ed, Fundraising & Civic View:** [https://cgibsonlab.com/?focus=mission](https://cgibsonlab.com/?focus=mission)
@@ -22,7 +22,7 @@ Every prototype runs live on zero-cost static hosting or Cloudflare Pages Edge F
 
 ---
 
-## Complete 7-Track Catalog (82 Live Prototypes)
+## Complete 7-Track Catalog (84 Live Prototypes)
 
 ### Track 01: Editorial Strategy, Search & Content Governance (6 Tools)
 Everyday editorial systems that help writers and strategists publish clearer copy, show up in Google and AI search results, keep old articles fresh, and protect team bandwidth.
@@ -215,6 +215,14 @@ Eight client-side personal growth, parenting, stress-resilience, learning, and c
 | **Home Cue & Identity Studio** | [Live](https://cgibsonlab.com/projects/home-cue-studio/) · [Guide](/docs/guides/home-cue-studio-guide.md) · [Source](/projects/home-cue-studio/) | Audit 4 everyday home zones using James Clear's Four Laws of Behavior Change, build Habit Stacks and seasonal traditions, and draft a framed 4-promise Truth Foundation Manifesto. |
 | **The Anti-Algorithm Learning Diet Studio** | [Live](https://cgibsonlab.com/projects/anti-algorithm-learning-diet/) · [Guide](/docs/guides/anti-algorithm-learning-diet-guide.md) · [Source](/projects/anti-algorithm-learning-diet/) | Balance 25 deep-growth domains with 10 active-rest pressure valves on a live Intellectual Nutrition Plate—launching 105 long-form YouTube queries in one click and saving theses to a local Action Archive. |
 | **The Monday Seminar & Values Playbook Engine** | [Live](https://cgibsonlab.com/projects/monday-seminar-engine/) · [Guide](/docs/guides/monday-seminar-engine-guide.md) · [Source](/projects/monday-seminar-engine/) | Run a guided 3-step weekly couple's seminar across all 8 curriculum books (or any custom topic) with a pacing clock, Blind Debrief privacy notes, Hypothetical Test cards, and a printable Master Family Values Notebook. |
+
+### Rollcall Two-Stage Group Trip Suite (Track 04 Additions — 2 Tools)
+| Tool | Links | What It Does |
+| :--- | :--- | :--- |
+| **Rollcall Sandbox (v1): Adaptive Group Trip Planner** | [Live](https://cgibsonlab.com/projects/rollcall-sandbox/) · [Source](/projects/rollcall-sandbox/) | Public zero-PII playground across 6 trip modes (`Person 1`–`Person 24`, `Kid 1`–`Kid 5`) featuring Weighted Room Equity, Solo-Fronted Deposit payback, Cancel-Out Risk Buffer, Greedy Debt Simplification, and Airport Overlap Pods. |
+| **Rollcall Live (v2): Real-Friends Trip & Hosting Hub** | [Live](https://cgibsonlab.com/projects/rollcall-live/) · [Source](/projects/rollcall-live/) | Real-friends hosting app with 5-step tutorial, 10 blueprints + custom builder, bulk roster paste, actual cost tracking, Private/Shared notes, Pure App Mode (`?app=true`), and zero-login unguessable URL + 6-digit Host / 4-digit Guest PINs backed by free Cloudflare D1. |
+
+---
 
 ## Architecture & Standards
 * **Modular Vanilla ES Modules:** Clean separation of semantic HTML, scoped CSS, static data modules, UI components, and utility logic across `/projects/<slug>/`.

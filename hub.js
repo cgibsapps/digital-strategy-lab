@@ -3,9 +3,9 @@
 
     const FOCUS_CONFIG = {
         all: {
-            label: 'All 82 Tools',
+            label: 'All 84 Tools',
             order: ['clear-stories', 'money-odds', 'discovery-matchers', 'planners-utilities', 'teams-campaigns', 'web-email-checks', 'social-connection'],
-            summary: 'Showing the full archive: all 7 tracks (82 working tools).'
+            summary: 'Showing the full archive: all 7 tracks (84 working tools).'
         },
         stories: {
             label: 'Clear Stories & Explainers',
@@ -25,7 +25,7 @@
         planners: {
             label: 'Personal Planners & Utilities',
             order: ['planners-utilities'],
-            summary: 'Showing Track 04: Personal Planners & Everyday Utilities (9 tools).'
+            summary: 'Showing Track 04: Personal Planners & Everyday Utilities (11 tools).'
         },
         teams: {
             label: 'Running Teams & Campaigns',
@@ -80,10 +80,10 @@
             toggleArchiveBtn.setAttribute('aria-expanded', archiveOpen ? 'true' : 'false');
             toggleArchiveBtn.textContent = archiveOpen
                 ? 'Hide Full Archive'
-                : 'Browse All 82 Tools (7 Tracks)';
+                : 'Browse All 84 Tools (7 Tracks)';
         }
         if (!archiveOpen && statusEl) {
-            statusEl.textContent = 'Showing 12 favorites above. Open the full 82-tool archive or pick a category below.';
+            statusEl.textContent = 'Showing 12 favorites above. Open the full 84-tool archive or pick a category below.';
             focusBtns.forEach(btn => btn.setAttribute('aria-pressed', 'false'));
         }
         if (archiveOpen && scrollIntoView && tracksContainer) {

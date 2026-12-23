@@ -757,6 +757,41 @@
     "title": "The Truth Foundation",
     "plain": "A family commitment to speak honestly about race and history while fiercely protecting warmth, joy, and ambition.",
     "why": "Equips children for reality without shrinking their sense of wonder or possibility."
+  },
+  "Weighted Room Equity": {
+    "title": "Weighted Room Equity",
+    "plain": "Pricing bedrooms by quality (for example, 1.25x for an oceanfront en-suite King vs. 0.72x for a twin bunk) instead of charging every adult the same flat amount.",
+    "why": "Eliminates the #1 source of group-house resentment when rooms vary wildly in privacy and comfort."
+  },
+  "Solo-Fronted Deposit": {
+    "title": "Solo-Fronted Deposit",
+    "plain": "A big upfront booking payment put on one organizer's credit card while the rest of the group pays them back in stages.",
+    "why": "Tracking deposit milestones and reminders separately protects the host from getting stuck carrying thousands of dollars."
+  },
+  "Cancel-Out Risk Buffer": {
+    "title": "Cancel-Out Risk Buffer",
+    "plain": "A quick stress test that recalculates everyone's share assuming 1 to 6 guests drop out before final payment.",
+    "why": "Lets a group pick a house budget they can still comfortably afford even if plans change."
+  },
+  "Greedy Debt Simplification": {
+    "title": "Greedy Debt Simplification",
+    "plain": "A clean math shortcut that matches whoever owes the most with whoever is owed the most so the whole group settles up in the fewest possible transfers.",
+    "why": "Turns 35 messy back-and-forth Venmo requests into roughly 6–10 crisp payments."
+  },
+  "Overlap Pod": {
+    "title": "Airport Overlap Pod",
+    "plain": "An automatic cluster of travelers landing at the same airport within roughly 90 minutes of each other.",
+    "why": "Helps guests—even friends-of-friends who don't know each other yet—split a rental SUV or carpool effortlessly."
+  },
+  "Unguessable Token": {
+    "title": "Unguessable URL Token",
+    "plain": "A randomly generated 20-character code built into your trip link (like rc_9k2m7x...) that cannot be guessed or brute-forced.",
+    "why": "Lets you share a private group trip safely with zero account sign-ups or passwords."
+  },
+  "Cloudflare D1": {
+    "title": "Cloudflare D1 (Free Edge SQLite)",
+    "plain": "Cloudflare's serverless SQLite database whose free tier gives 5 million reads and 100,000 writes per day without pausing on idle projects.",
+    "why": "Lets a real-friends group app sync votes and grocery claims across phones for $0/month."
   }
 };
 

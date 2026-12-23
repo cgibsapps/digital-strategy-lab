@@ -106,5 +106,17 @@ window.LAB_JOB_PACKS = {
             'common-thread-simulator',
             'common-thread-pilot'
         ]
+    },
+    'rollcall': {
+        eyebrow: '2-Stage Group Trip & Hosting Suite • Track 04',
+        title: 'Rollcall — Adaptive Group Trip & Hosting Command Center',
+        subtitle: 'Start in the zero-PII Rollcall v1 Sandbox to stress-test 6 trip modes and room-equity math, then launch Rollcall Live (v2) to coordinate real friend trips with an unguessable URL, 6-digit Host PIN, 4-digit Guest PIN, and free Cloudflare D1 sync.',
+        projects: [
+            'rollcall-sandbox',
+            'rollcall-live',
+            'festival-clash-planner',
+            'layover-buffer-calc',
+            'jet-lag-planner'
+        ]
     }
 };

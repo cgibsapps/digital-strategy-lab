@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rollcall Sandbox (v1): Adaptive Group Trip Planner | Digital Strategy Lab</title>
+    <meta name="description" content="Public zero-PII sandbox of Rollcall: test 6 adaptive group-trip modes with weighted room equity, solo-fronted house payback, grocery claiming, opt-in outing voting, and airport carpool pods.">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/editorial-theme.css">
+    <link rel="stylesheet" href="/projects/rollcall-sandbox/styles.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <script type="module" src="/projects/rollcall-sandbox/js/main.js"></script>
+</head>
+<body data-track="planners-utilities">
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>Rollcall Sandbox (v1)</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/rollcall-sandbox/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">Track 04 &bull; Rollcall v1 Lab Sandbox &bull; Zero-PII Demo</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 04 &bull; Personal Planners &amp; Everyday Utilities</p>
+            <h1>Rollcall Sandbox (v1): Adaptive Group Trip Command Center</h1>
+            <p class="tool-subtitle">
+                Switch between 6 real-world trip modes—starting with a 24-adult, 5-kid Outer Banks beach house using anonymized guests (<code>Person 1</code>–<code>Person 24</code>, <code>Kid 1</code>–<code>Kid 5</code>)—to test Weighted Room Equity, Solo-Fronted Deposit payback, Greedy Debt Simplification, and Airport Overlap Pods right in your browser.
+            </p>
+        </header>
+
+        <details class="tool-notes-drawer">
+            <summary>How It Works, 30-Second Walkthrough &amp; Architecture Notes</summary>
+            <div class="tool-notes-body">
+                <section class="framing-grid" aria-label="Strategy framing">
+                    <div class="framing-card">
+                        <h2>The Problem</h2>
+                        <p>Planning a big friend or family trip usually splinters across a messy group text, three spreadsheets, and a paywalled expense splitter—leaving one host fronting $10,000+ with awkward Venmo chases and unfair room splits.</p>
+                    </div>
+                    <div class="framing-card">
+                        <h2>How It Works</h2>
+                        <p>Picking a Trip Mode automatically reconfigures the fairness math (Kids Free, Honoree Pays $0, EUR FX buffer, or Weighted Room Equity), tracks house deposits and cancel-out risk, matches airport arrivals into carpool Overlap Pods, and protects opt-out budgets on group outings.</p>
+                    </div>
+                    <div class="framing-card">
+                        <h2>Key Takeaway</h2>
+                        <p>This v1 Sandbox runs 100% client-side with zero personal data using a clean Repository Adapter so anyone can test it safely—and connects directly to the Stage 2 Live App (Rollcall Live) backed by zero-login PINs and free Cloudflare D1.</p>
+                    </div>
+                </section>
+                <div class="walkthrough-box">
+                    <h3>30-Second Walkthrough</h3>
+                    <ol>
+                        <li><strong>Pick a Trip Mode:</strong> Click any of the 6 preset buttons below (start with <em>Beach House 24A + 5K</em> or test <em>Bach Weekend</em> to watch the Honoree $0 rule kick in).</li>
+                        <li><strong>Test Room Fairness &amp; Cancel-Out Risk:</strong> Open <em>Payments &amp; Payback</em>, toggle <em>Weighted Room Equity</em>, and slide the <em>Cancel-Out Risk Buffer</em> to watch every adult's share recalculate live.</li>
+                        <li><strong>Inspect the Storage Adapter:</strong> Click <em>Adapter &amp; Snapshot</em> to export JSON or reset the sandbox—or jump to <strong>Rollcall Live (v2)</strong> to plan a real trip with friends.</li>
+                    </ol>
+                </div>
+            </div>
+        </details>
+
+        <div class="rc-shell">
+            <div class="rc-series-bar" aria-label="Rollcall two-stage suite">
+                <div class="rc-series-links">
+                    <strong style="font-size:0.84rem;color:#57534e;">Rollcall Suite:</strong>
+                    <a href="/projects/rollcall-sandbox/" class="rc-series-pill active">v1 · Lab Sandbox (Playable Demo)</a>
+                    <a href="/projects/rollcall-live/" class="rc-series-pill">v2 · Rollcall Live (Real Trips + PINs) &#8599;</a>
+                </div>
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                    <button type="button" id="openAdapterModalBtn" class="rc-btn">Storage Adapter &amp; Snapshot</button>
+                    <button type="button" id="resetSandboxBtn" class="rc-btn">Reset Demo</button>
+                </div>
+            </div>
+
+            <section id="modeBar" class="rc-mode-bar" aria-label="Switch trip mode presets"></section>
+
+            <section id="tripBanner" class="rc-trip-banner"></section>
+            <section id="kpiGrid" class="rc-kpi-grid" aria-label="Live trip metrics"></section>
+
+            <nav id="tabBar" class="rc-tabs" aria-label="Active trip modules"></nav>
+            <section id="moduleContainer" class="rc-panel" aria-live="polite"></section>
+        </div>
+    </main>
+
+    <div id="adapterModal" class="rc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="adapterModalTitle">
+        <div class="rc-modal">
+            <div class="rc-panel-head">
+                <h3 id="adapterModalTitle">v1 Storage Adapter &amp; Stage 2 Handoff</h3>
+                <button type="button" id="closeAdapterModalBtn" class="rc-btn">Close</button>
+            </div>
+            <p style="font-size:0.9rem;color:#57534e;margin-top:0;">
+                This sandbox uses <strong>LocalStorageAdapter</strong> so visitors can explore safely without creating accounts or storing real names. Ready to invite real friends with a 4-digit Guest PIN and 6-digit Host PIN? Launch <a href="/projects/rollcall-live/">Rollcall Live (v2)</a>.
+            </p>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.85rem;">
+                <button type="button" id="copyJsonBtn" class="rc-btn primary">Copy Active Trip JSON</button>
+                <button type="button" id="downloadJsonBtn" class="rc-btn">Download JSON Backup</button>
+            </div>
+            <pre id="adapterJsonPreview" class="rc-pre"></pre>
+        </div>
+    </div>
+
+    <div id="rcToast" class="rc-toast" role="status" aria-live="polite"></div>
+</body>
+</html>

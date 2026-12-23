@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rollcall Live (v2): Real-Friends Trip &amp; Hosting Hub | Digital Strategy Lab</title>
+    <meta name="description" content="Free-to-run live group trip & hosting app: guided onboarding, 10 presets + custom builder, bulk roster paste, actual costs, private/shared notes, and zero-login unguessable URL + 4-digit Guest PIN / 6-digit Host PIN.">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/editorial-theme.css">
+    <link rel="stylesheet" href="/projects/rollcall-live/styles.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <script type="module" src="/projects/rollcall-live/js/main.js"></script>
+</head>
+<body data-track="planners-utilities">
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>Rollcall Live (v2)</strong> &bull; Digital Strategy Lab</span>
+        <a href="/projects/rollcall-live/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <span class="nav-badge">Track 04 &bull; Rollcall v2 Live App &bull; Zero-Login PINs + Free Cloudflare D1</span>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 04 &bull; Personal Planners &amp; Everyday Utilities</p>
+            <h1>Rollcall Live (v2): Real-Friends Group Trip &amp; Hosting Command Center</h1>
+            <p class="tool-subtitle">
+                Start from 10 ready-made trip blueprints or build a Custom Trip from scratch, paste your real guest list, log actual lodging and group costs, keep Private Host Notes separate from Shared Guest Notes, and share an <strong>Unguessable Token</strong> URL protected by a set-once <strong>6-digit Host PIN</strong> and a changeable <strong>4-digit Guest PIN</strong>—zero accounts required.
+            </p>
+        </header>
+
+        <details class="tool-notes-drawer">
+            <summary>How It Works, 30-Second Walkthrough &amp; Free Live Hosting Notes</summary>
+            <div class="tool-notes-body">
+                <section class="framing-grid" aria-label="Strategy framing">
+                    <div class="framing-card">
+                        <h2>The Problem</h2>
+                        <p>Most group-trip apps fail in the real world for one simple reason: friends refuse to create yet another account just to vote on a boat tour or claim a bag of ice, while hosts have nowhere clean to track actual house costs and private planning notes.</p>
+                    </div>
+                    <div class="framing-card">
+                        <h2>How It Works</h2>
+                        <p>Creating a trip mints a random unguessable link plus two numeric PINs: a set-once 6-digit Host PIN for full admin control and a changeable 4-digit Guest PIN for instant friend voting, grocery claiming, arrival matching, and shared notes. Syncs via free Cloudflare D1 in production (and falls back cleanly to browser localStorage locally).</p>
+                    </div>
+                    <div class="framing-card">
+                        <h2>Key Takeaway</h2>
+                        <p>Zero-login URL-plus-PIN architecture eliminates sign-up drop-off while keeping host finances, private notes, and Guest PIN rotation securely separated—at $0/month on Cloudflare Pages.</p>
+                    </div>
+                </section>
+                <div class="walkthrough-box">
+                    <h3>30-Second Walkthrough</h3>
+                    <ol>
+                        <li><strong>Walk Through or Skip Tutorial:</strong> Review the 5-step welcome guide or hit <em>Skip Tutorial</em> to jump straight to the 10 Trip Suggestions + Custom Trip Builder.</li>
+                        <li><strong>Pick a Blueprint &amp; Lock Your PINs:</strong> Choose a preset (or build custom), set your one-time 6-digit Host PIN and changeable 4-digit Guest PIN, and generate your unguessable share URL.</li>
+                        <li><strong>Customize Modules &amp; Send Pure App Link:</strong> Paste your real guest list, enter actual costs, add/remove modules, and click <em>Share &amp; PIN Gate</em> to preview the Guest PIN view before texting the link to friends.</li>
+                    </ol>
+                </div>
+            </div>
+        </details>
+
+        <div class="rc2-shell">
+            <div class="rc-series-bar" aria-label="Rollcall two-stage suite">
+                <div class="rc-series-links">
+                    <strong style="font-size:0.84rem;color:#57534e;">Rollcall Suite:</strong>
+                    <a href="/projects/rollcall-sandbox/" class="rc-series-pill">v1 · Lab Sandbox (Playable Demo)</a>
+                    <a href="/projects/rollcall-live/" class="rc-series-pill active">v2 · Rollcall Live (Real Trips + PINs)</a>
+                </div>
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+                    <span id="backendStatusBadge" class="rc2-badge teal">Ready</span>
+                    <button type="button" id="replayTutorialBtn" class="rc2-btn sm">Tutorial</button>
+                    <button type="button" id="goLauncherBtn" class="rc2-btn sm">New / Switch Trip</button>
+                </div>
+            </div>
+
+            <!-- Dynamic App Root: Launcher OR PIN Gate OR Active Trip Dashboard -->
+            <div id="appRoot"></div>
+        </div>
+    </main>
+
+    <!-- 5-Step Guided Onboarding Tutorial Modal -->
+    <div id="tutorialModal" class="rc2-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle">
+        <div class="rc2-modal">
+            <div class="rc2-step-dots" id="tutorialDots"></div>
+            <span class="rc2-badge amber" id="tutorialStepTag">Step 1 of 5</span>
+            <h3 id="tutorialTitle" style="font-family:'Fraunces',Georgia,serif;font-size:1.4rem;margin:0.45rem 0 0.5rem;"></h3>
+            <p id="tutorialBody" style="color:#44403c;line-height:1.6;margin:0 0 1.2rem;"></p>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+                <button type="button" id="skipTutorialBtn" class="rc2-btn">Skip Tutorial</button>
+                <div style="display:flex;gap:0.5rem;">
+                    <button type="button" id="prevTutorialBtn" class="rc2-btn">Back</button>
+                    <button type="button" id="nextTutorialBtn" class="rc2-btn primary">Next</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PIN Setup Modal (When Creating a Trip) -->
+    <div id="pinSetupModal" class="rc2-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pinSetupTitle">
+        <div class="rc2-modal">
+            <div class="rc2-head-row">
+                <h3 id="pinSetupTitle">Create Your Unguessable Trip Link &amp; PINs</h3>
+                <button type="button" id="closePinSetupBtn" class="rc2-btn sm">Cancel</button>
+            </div>
+            <p style="font-size:0.88rem;color:#57534e;margin-top:0;">
+                Zero accounts needed. Rollcall auto-generates an <strong>unguessable trip URL</strong> (locked so nobody can guess it). Set your <strong>6-digit Host PIN once</strong> and a <strong>4-digit Guest PIN</strong> you can change anytime.
+            </p>
+            <form id="pinSetupForm" style="display:grid;gap:0.85rem;">
+                <div class="rc2-form-grid">
+                    <div class="rc2-field">
+                        <label for="setupHostPin">6-Digit Host PIN (Set Once)</label>
+                        <input id="setupHostPin" name="hostPin" class="rc2-input" inputmode="numeric" pattern="\d{6}" maxlength="6" placeholder="e.g. 482910" required>
+                    </div>
+                    <div class="rc2-field">
+                        <label for="setupGuestPin">4-Digit Guest PIN (Changeable Anytime)</label>
+                        <input id="setupGuestPin" name="guestPin" class="rc2-input" inputmode="numeric" pattern="\d{4}" maxlength="4" placeholder="e.g. 2026" required>
+                    </div>
+                </div>
+                <div style="display:flex;justify-content:flex-end;gap:0.5rem;">
+                    <button type="submit" class="rc2-btn primary">Mint Unguessable Link &amp; Launch Dashboard</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Share & Access / Module Drawer / Paste Roster Modals -->
+    <div id="utilityModal" class="rc2-modal-backdrop" role="dialog" aria-modal="true">
+        <div class="rc2-modal" id="utilityModalBody"></div>
+    </div>
+
+    <div id="rc2Toast" class="rc2-toast" role="status" aria-live="polite"></div>
+</body>
+</html>
