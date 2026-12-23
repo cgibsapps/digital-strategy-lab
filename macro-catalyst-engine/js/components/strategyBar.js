@@ -11,7 +11,7 @@ import {
 import { escapeHtml } from '../utils/domHelpers.js';
 import { autoJargon } from '../utils/jargonTooltips.js';
 
-const STRATEGY_ORDER = ['upset', 'compounder', 'value', 'visionary', 'barbell', 'proxy'];
+const STRATEGY_ORDER = ['upset', 'compounder', 'value', 'visionary', 'barbell', 'proxy', 'planet'];
 
 export function renderStrategyBar(rootEl, state, callbacks) {
     if (!rootEl) return;
@@ -24,9 +24,20 @@ export function renderStrategyBar(rootEl, state, callbacks) {
         <div class="strategy-bar-head">
             <div>
                 <span class="terminal-kicker">&gt; INVESTMENT_STRATEGY_LENS // SWITCH ANYTIME (INSTANT RE-RANKING)</span>
-                <p class="strategy-bar-sub">Flip between the six proven investing mindsets below—every ticker ranking, warning badge, principle conflict, and 5-Step Report updates live.</p>
+                <p class="strategy-bar-sub">Flip between the seven investing mindsets below (including Mode_07 Planet &amp; Human First)—every ticker ranking, warning badge, principle conflict, and 5-Step Report updates live.</p>
             </div>
-            <span class="meta-chip is-good">ACTIVE: ${escapeHtml(active.name.toUpperCase())}</span>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
+                <button
+                    type="button"
+                    id="strategyBarEnv75Btn"
+                    class="matrix-btn is-sm ${state.strictEnv75Only ? 'is-env75-active' : 'is-ghost'}"
+                    aria-pressed="${Boolean(state.strictEnv75Only)}"
+                    title="Hide every ticker scoring 75 or below on the 16-Factor Planet & Human Environment Score"
+                >
+                    ${state.strictEnv75Only ? '[🛡️ >75 ENV ONLY: ON]' : '[🛡️ >75 ENV ONLY: OFF]'}
+                </button>
+                <span class="meta-chip is-good">ACTIVE: ${escapeHtml(active.name.toUpperCase())}</span>
+            </div>
         </div>
 
         <div class="strategy-btn-grid" role="group" aria-label="Switch investment strategy">
@@ -34,7 +45,7 @@ export function renderStrategyBar(rootEl, state, callbacks) {
                 const s = INVESTMENT_STRATEGIES[id];
                 const isActive = id === active.id;
                 return `
-                    <button type="button" class="strategy-btn ${isActive ? 'is-active' : ''}" data-strategy-id="${escapeHtml(id)}" aria-pressed="${isActive}">
+                    <button type="button" class="strategy-btn ${isActive ? 'is-active' : ''} ${id === 'planet' ? 'is-planet-mode' : ''}" data-strategy-id="${escapeHtml(id)}" aria-pressed="${isActive}">
                         <span class="strat-code">${escapeHtml(s.code)}</span>
                         <strong>${escapeHtml(s.name)}</strong>
                         <small>${escapeHtml(s.shortTag)}</small>
@@ -60,6 +71,23 @@ export function renderStrategyBar(rootEl, state, callbacks) {
                 </div>
             </div>
         </div>
+
+
+        ${activeStrategyId === 'planet' ? `
+            <div class="planet-mode-strip">
+                <div>
+                    <span class="terminal-kicker">MODE_07 ACTIVE // 40% WEIGHT ON 16-FACTOR PLANET, MENTAL &amp; CIVIC SCORE</span>
+                    <p style="margin:0.15rem 0 0; font-size:0.84rem;">
+                        ${state.strictEnv75Only
+                            ? '<strong>Strict &gt;75 Setting is ON:</strong> Every board, sector chip, Quick Jump, and 5-Step Report now shows ONLY tickers scoring strictly above 75/100.'
+                            : 'Want to hide every ticker scoring 75 or below across the entire workbench? Flip the global <strong>&gt;75 Env Only</strong> setting on right now.'}
+                    </p>
+                </div>
+                <button type="button" id="planetStripEnv75Btn" class="matrix-btn is-sm ${state.strictEnv75Only ? 'is-env75-active' : 'is-primary'}">
+                    ${state.strictEnv75Only ? '[✓ SHOWING ONLY >75 TICKERS — TURN OFF]' : '[🛡️ ENABLE >75 TICKERS ONLY]'}
+                </button>
+            </div>
+        ` : ''}
 
         ${activeStrategyId === 'proxy' ? `
             <div class="universal-proxy-finder">
@@ -119,6 +147,13 @@ export function renderStrategyBar(rootEl, state, callbacks) {
             </div>
         ` : ''}
     `;
+
+    rootEl.querySelector('#strategyBarEnv75Btn')?.addEventListener('click', () => {
+        callbacks.onToggleStrictEnv75();
+    });
+    rootEl.querySelector('#planetStripEnv75Btn')?.addEventListener('click', () => {
+        callbacks.onToggleStrictEnv75();
+    });
 
     rootEl.querySelectorAll('[data-strategy-id]').forEach(btn => {
         btn.addEventListener('click', () => {

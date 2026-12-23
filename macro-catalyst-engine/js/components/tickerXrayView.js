@@ -17,6 +17,7 @@
 
 import { INVESTMENT_STRATEGIES } from '../../data/strategiesAndPrinciples.js';
 import { buildTickerXrayProfile } from '../utils/scoringEngine.js';
+import { computeEnvironmentScore } from '../../data/environmentScoreEngine.js';
 import {
     escapeHtml,
     formatMoney,
@@ -35,6 +36,17 @@ export function renderTickerXrayView(rootEl, state, callbacks) {
     const isLoading = Boolean(state.xrayLoading);
     const strat = INVESTMENT_STRATEGIES[state.strategyId] || INVESTMENT_STRATEGIES.upset;
     const profile = buildTickerXrayProfile(currentSymbol, state.xrayLiveData, state.strategyId);
+    const strict75 = Boolean(state.strictEnv75Only);
+    const visibleQuickTickers = strict75
+        ? QUICK_TICKERS.filter(sym => computeEnvironmentScore(sym, '', null).overall > 75)
+        : QUICK_TICKERS;
+    const isBlockedBy75 = Boolean(
+        strict75 &&
+        profile.found &&
+        profile.envScore &&
+        profile.envScore.overall <= 75 &&
+        !(state.xrayOverrideBelow75 || []).includes(currentSymbol)
+    );
 
     rootEl.innerHTML = `
         <div class="module-hero-card">
@@ -62,8 +74,8 @@ export function renderTickerXrayView(rootEl, state, callbacks) {
                 </form>
 
                 <div class="quick-ticker-strip">
-                    <span class="control-label-inline">QUICK JUMP:</span>
-                    ${QUICK_TICKERS.map(sym => `
+                    <span class="control-label-inline">${strict75 ? 'QUICK JUMP (&gt;75 ENV ONLY):' : 'QUICK JUMP:'}</span>
+                    ${visibleQuickTickers.map(sym => `
                         <button type="button" class="matrix-pill ${sym === currentSymbol ? 'is-active' : ''}" data-quick-sym="${sym}">${sym}</button>
                     `).join('')}
                 </div>
@@ -75,6 +87,24 @@ export function renderTickerXrayView(rootEl, state, callbacks) {
                 <div class="empty-box">
                     <h3>Ticker &ldquo;${escapeHtml(profile.symbol)}&rdquo; Not Found Locally</h3>
                     <p>${escapeHtml(profile.message)}</p>
+                </div>
+            </section>
+        ` : isBlockedBy75 ? `
+            <section class="panel-card is-env-harm-panel">
+                <div class="card-top-bar">
+                    <span class="step-pill is-danger-pill">🛡️ HIDDEN BY YOUR &gt;75 PLANET &amp; HUMAN SETTING</span>
+                    <span class="status-chip ${profile.envScore.grade.tone}">${escapeHtml(profile.symbol)} SCORED ${profile.envScore.overall}/100</span>
+                </div>
+                <h3 style="margin:0.35rem 0 0.45rem;">${escapeHtml(profile.symbol)} &mdash; ${escapeHtml(profile.name)} Did Not Pass Your &gt;75 Threshold</h3>
+                <p style="margin:0 0 0.75rem;">${autoJargon(profile.envScore.summary)}</p>
+                <div class="score-duo-row" style="max-width:520px; margin-bottom:0.9rem;">
+                    <div class="score-pill-box"><span>PHYSICAL &amp; PLANET</span><strong>${profile.envScore.pillars.physical.score}/100</strong></div>
+                    <div class="score-pill-box"><span>MENTAL &amp; EMOTIONAL</span><strong>${profile.envScore.pillars.mental.score}/100</strong></div>
+                    <div class="score-pill-box"><span>INFO, CIVIC &amp; ETHICS</span><strong>${profile.envScore.pillars.civic.score}/100</strong></div>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:0.55rem;">
+                    <button type="button" class="matrix-btn is-sm is-primary" id="xrayOverride75Btn">[INSPECT ${escapeHtml(profile.symbol)} AUDIT ANYWAY]</button>
+                    <button type="button" class="matrix-btn is-sm is-ghost" id="xrayDisable75Btn">[TURN OFF &gt;75 FILTER GLOBALLY]</button>
                 </div>
             </section>
         ` : `
@@ -396,6 +426,12 @@ export function renderTickerXrayView(rootEl, state, callbacks) {
     });
     rootEl.querySelector('#xrayRunChainBtn')?.addEventListener('click', () => {
         callbacks.onRunChain('ticker', currentSymbol);
+    });
+    rootEl.querySelector('#xrayOverride75Btn')?.addEventListener('click', () => {
+        callbacks.onOverrideEnv75(currentSymbol);
+    });
+    rootEl.querySelector('#xrayDisable75Btn')?.addEventListener('click', () => {
+        callbacks.onSetStrictEnv75(false);
     });
 
     rootEl.querySelectorAll('[data-quick-sym]').forEach(btn => {

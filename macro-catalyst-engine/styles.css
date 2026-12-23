@@ -485,7 +485,7 @@ html, body {
 
 .strategy-btn-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 0.55rem;
     margin-bottom: 0.85rem;
 }
@@ -2510,4 +2510,64 @@ html, body {
     .env-factors-grid {
         grid-template-columns: 1fr;
     }
+}
+
+/* ==========================================================================
+   v1.4 — MODE_07 PLANET & HUMAN FIRST + GLOBAL >75 ONLY FILTER STYLES
+   ========================================================================== */
+.strategy-btn.is-planet-mode {
+    border-color: rgba(5, 150, 105, 0.45);
+    background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+}
+
+.strategy-btn.is-planet-mode.is-active {
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+    border-color: var(--mx-green-deep);
+}
+
+.matrix-btn.is-env75-active {
+    background: var(--mx-green-deep);
+    border-color: #065f46;
+    color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+}
+
+.matrix-btn.is-env75-active:hover:not(:disabled) {
+    background: #065f46;
+    color: #ffffff;
+}
+
+.planet-mode-strip {
+    margin-top: 0.8rem;
+    padding: 0.78rem 0.95rem;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #ecfdf5, #f0fdfa);
+    border: 1.5px solid var(--mx-green);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+}
+
+.env75-active-banner {
+    margin-bottom: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    background: #d1fae5;
+    border: 1.5px solid var(--mx-green);
+    color: #064e3b;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    font-size: 0.84rem;
+}
+
+.muted-filter-note {
+    font-family: var(--mx-font-mono);
+    font-size: 0.72rem;
+    color: var(--mx-ink-muted);
+    font-style: italic;
 }

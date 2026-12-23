@@ -20,7 +20,8 @@ export function buildAutoFiveStepReport({
     targetValue = 'GEV',
     strategyId = 'upset',
     liveQuotes = {},
-    liveTickerPayload = null
+    liveTickerPayload = null,
+    strictEnv75Only = false
 }) {
     const strat = INVESTMENT_STRATEGIES[strategyId] || INVESTMENT_STRATEGIES.upset;
     const generatedAt = new Date().toLocaleString('en-US', {
@@ -32,7 +33,10 @@ export function buildAutoFiveStepReport({
         const bp = resolveIndustryCausalBlueprint(targetValue);
         const matchedSector = SECTORS.find(s => s.id === bp.id) || null;
         const sectorTickers = matchedSector
-            ? CURATED_TICKERS.filter(t => t.sectorId === matchedSector.id).map(t => evaluateCuratedTicker(t, strategyId, liveQuotes))
+            ? CURATED_TICKERS
+                .filter(t => t.sectorId === matchedSector.id)
+                .map(t => evaluateCuratedTicker(t, strategyId, liveQuotes))
+                .filter(t => !strictEnv75Only || (t.envScore?.overall ?? 0) > 75)
             : [];
 
         const topPick = [...sectorTickers].sort((a, b) => b.dailyEntryScore - a.dailyEntryScore)[0] || null;

@@ -55,6 +55,8 @@ export function evaluateCuratedTicker(rawTicker, strategyId = 'upset', liveQuote
     const strat = INVESTMENT_STRATEGIES[strategyId] || INVESTMENT_STRATEGIES.upset;
     const w = strat.weights;
     const fs = t.factorScores;
+    const secName = SECTORS.find(s => s.id === t.sectorId)?.name || '';
+    const envScore = computeEnvironmentScore(t.symbol, secName, null);
 
     let rawStrategyScore =
         fs.moat * (w.moat || 0) +
@@ -63,7 +65,8 @@ export function evaluateCuratedTicker(rawTicker, strategyId = 'upset', liveQuote
         fs.balanceSheet * (w.balanceSheet || 0) +
         fs.scurve * (w.scurve || 0) +
         fs.tactical * (w.tactical || 0) +
-        (fs.proxySignal ?? 70) * (w.proxySignal || 0);
+        (fs.proxySignal ?? 70) * (w.proxySignal || 0) +
+        (envScore?.overall ?? 60) * (w.envImpact || 0);
 
     // Barbell mode rewards clean anchors OR high-torque asymmetric plays, penalizes muddy middle
     if (strategyId === 'barbell') {
@@ -108,6 +111,19 @@ export function evaluateCuratedTicker(rawTicker, strategyId = 'upset', liveQuote
         }
     }
 
+    if (strategyId === 'planet') {
+        const ev = envScore?.overall ?? 60;
+        if (ev < 45 || envScore?.harmCapTriggered) {
+            rawStrategyScore -= 28;
+            warnings.push({ tone: 'is-danger', text: `FAILS PLANET & HUMAN SCREEN (${ev}/100): Heavy physical, mental, or propaganda harm detected.` });
+        } else if (ev < 68) {
+            rawStrategyScore -= 10;
+            warnings.push({ tone: 'is-warn', text: `TRANSITIONAL IMPACT (${ev}/100): Mixed physical, defense, or civic trade-offs — check the 16-factor breakdown.` });
+        } else if (ev > 75) {
+            rawStrategyScore += 4;
+        }
+    }
+
     const strategyScore = Math.max(15, Math.min(98, Math.round(rawStrategyScore)));
 
     // Compute Today's Tactical Setup Score (honest entry-window math)
@@ -145,9 +161,29 @@ export function evaluateCuratedTicker(rawTicker, strategyId = 'upset', liveQuote
         entryBadge = { label: 'CLASHES WITH STRATEGY', tone: 'is-danger', explain: 'Fails a core rule of your active investment strategy—switch modes to see why another lens likes it.' };
     }
 
-    const conflict = t.principleConflict?.[strategyId] || t.principleConflict?.upset;
-    const secName = SECTORS.find(s => s.id === t.sectorId)?.name || '';
-    const envScore = computeEnvironmentScore(t.symbol, secName, null);
+    let conflict = t.principleConflict?.[strategyId] || t.principleConflict?.upset;
+    if (strategyId === 'planet' && !t.principleConflict?.planet) {
+        const ev = envScore.overall;
+        if (ev > 75) {
+            conflict = {
+                winner: `Planet & Human Integrity (${ev}/100)`,
+                overridden: 'Pure Short-Term Speculation',
+                explanation: `${t.symbol} clears the strict >75 threshold (Planet ${envScore.pillars.physical.score}, Mental ${envScore.pillars.mental.score}, Civic ${envScore.pillars.civic.score})—actively advancing clean infrastructure or honest utility without exploiting human attention.`
+            };
+        } else if (ev < 45 || envScore.harmCapTriggered) {
+            conflict = {
+                winner: `Harm Screen OVERRIDES Financial Value (${ev}/100)`,
+                overridden: 'Cheap Valuation / Cash Flow',
+                explanation: `Even if ${t.symbol} looks financially attractive in Value or Causal Proxy mode, Mode_07 refuses to overlook heavy physical, mental, or civic externalities.`
+            };
+        } else {
+            conflict = {
+                winner: `Impact Trade-Off Audit (${ev}/100)`,
+                overridden: 'Unfiltered Return Chasing',
+                explanation: `${t.symbol} sits in the middle (${ev}/100 — Planet ${envScore.pillars.physical.score}, Mental ${envScore.pillars.mental.score}, Civic ${envScore.pillars.civic.score}). Mode_07 weights cleaner >75 leaders ahead of transitional or defense-linked plays.`
+            };
+        }
+    }
 
     return {
         ...t,
@@ -352,6 +388,8 @@ export function buildTickerXrayProfile(rawSymbol, livePayload, strategyId = 'ups
         sovereignSummary = `${parts.join(' ')} ${curated?.angles?.sovereign || extra?.sovereignNote || ''}`.trim();
     }
 
+    const computedEnvScore = computeEnvironmentScore(symbol, industry, live?.sovereignSignals || null);
+
     // 8. Compute Strategy-Aware Verdict for ANY stock
     let evaluatedCurated = curated ? evaluateCuratedTicker(curated, strategyId, live?.quote ? { [symbol]: live.quote } : {}) : null;
     let strategyVerdict = '';
@@ -399,6 +437,21 @@ export function buildTickerXrayProfile(rawSymbol, livePayload, strategyId = 'ups
                 overridden: 'Backward-Looking Quarterly Reports',
                 explanation: `Mode_06 prioritizes measurable physical cause-and-effect (weather, spot curves, monthly factory/freight output) over waiting for lagging financial statements.`
             };
+        } else if (strategyId === 'planet') {
+            const ev = computedEnvScore.overall;
+            const passes75 = ev > 75;
+            strategyVerdict = passes75
+                ? `Passes Planet & Human First (${ev}/100 — strictly above 75): strong alignment across Earth (${computedEnvScore.pillars.physical.score}), Mental (${computedEnvScore.pillars.mental.score}), and Civic (${computedEnvScore.pillars.civic.score}) pillars.`
+                : (ev < 45 || computedEnvScore.harmCapTriggered
+                    ? `FAILS Planet & Human First (${ev}/100): Severe physical, mental, or propaganda harm detected—disqualified under ethical screening regardless of profit margins.`
+                    : `Transitional / Mixed under Planet & Human First (${ev}/100): below the strict >75 threshold. Inspect the 16 factors below before deciding if its trade-offs fit your values.`);
+            activeOverride = {
+                winner: passes75 ? `Planet & Human Integrity (${ev}/100)` : `16-Factor Harm Guardrail (${ev}/100)`,
+                overridden: passes75 ? 'Pure Short-Term Speculation' : 'Financial Profit / Valuation Alone',
+                explanation: passes75
+                    ? `Mode_07 elevates ${symbol} because it combines real business utility with clean ecological, mental-health, and civic scores above 75.`
+                    : `Mode_07 weights real-world harm at 40%—refusing to let high profits or cheap multiples hide negative physical, emotional, or propaganda externalities.`
+            };
         } else if (strategyId === 'barbell') {
             const isCore = (metrics.beta || 1.2) <= 1.4 && pe !== null && (metrics.debtToEquity === null || metrics.debtToEquity <= 1.0);
             strategyVerdict = isCore
@@ -438,7 +491,7 @@ export function buildTickerXrayProfile(rawSymbol, livePayload, strategyId = 'ups
         influences,
         emergingFields,
         causalProxy: curated?.causalProxy || extra?.causalProxy || matchedInd.causalProxy || DEFAULT_INDUSTRY_FALLBACK.causalProxy,
-        envScore: computeEnvironmentScore(symbol, industry, live?.sovereignSignals || null),
+        envScore: computedEnvScore,
         hfChecks,
         sovereignSummary,
         strategyVerdict,

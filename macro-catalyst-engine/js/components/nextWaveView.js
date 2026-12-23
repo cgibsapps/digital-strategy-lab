@@ -7,6 +7,7 @@
 
 import { SECTORS, CURATED_TICKERS } from '../../data/sectorsAndTickers.js';
 import { computeSectorEmergenceScore } from '../utils/scoringEngine.js';
+import { computeEnvironmentScore } from '../../data/environmentScoreEngine.js';
 import { escapeHtml } from '../utils/domHelpers.js';
 import { autoJargon, jt } from '../utils/jargonTooltips.js';
 
@@ -24,7 +25,7 @@ export function renderNextWaveView(rootEl, state, callbacks) {
     const rankedSectors = SECTORS.map(sec => ({
         ...sec,
         emergenceScore: computeSectorEmergenceScore(sec, weights),
-        tickers: CURATED_TICKERS.filter(t => t.sectorId === sec.id)
+        tickers: CURATED_TICKERS.filter(t => t.sectorId === sec.id && (!state.strictEnv75Only || computeEnvironmentScore(t.symbol, sec.name, null).overall > 75))
     })).sort((a, b) => b.emergenceScore - a.emergenceScore);
 
     const nextWaveOnly = rankedSectors.filter(s => s.wave === 2);

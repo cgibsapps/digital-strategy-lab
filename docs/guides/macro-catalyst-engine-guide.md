@@ -1,4 +1,4 @@
-# Macro Catalyst Engine (v1.3) — Complete Architecture, Philosophy & Step-by-Step User Manual
+# Macro Catalyst Engine (v1.4) — Complete Architecture, Philosophy & Step-by-Step User Manual
 
 **Private Workbench Route:** `https://cgibsonlab.com/macro-catalyst-engine`  
 **Theme:** Daylight Mint-Phosphor Matrix Construct (`#eef8f2` canvas, soft emerald Matrix rain, frosted mint-white surfaces, deep pine-charcoal ink)  
@@ -11,7 +11,7 @@
 
 1. [What This Project Is — And Why It Works](#1-what-this-project-is--and-why-it-works)
 2. [How the Architecture Works Under the Hood](#2-how-the-architecture-works-under-the-hood)
-3. [The 6 Switchable Investment Strategies](#3-the-6-switchable-investment-strategies)
+3. [The 7 Switchable Investment Strategies](#3-the-7-switchable-investment-strategies)
 4. [Deep Dive: Mode_06 — The Universal "Weather → Oil" Determining-Factor Strategy (Works for ANY Industry)](#4-deep-dive-mode_06--the-universal-weather--oil-determining-factor-strategy-works-for-any-industry)
 5. [Deep Dive: Module 06 — The One-Click Automatic 5-Step Sunday Intelligence Chain Report](#5-deep-dive-module-06--the-one-click-automatic-5-step-sunday-intelligence-chain-report)
 6. [Step-by-Step Guide to Every Screen, Module & Element](#6-step-by-step-guide-to-every-screen-module--element)
@@ -25,7 +25,7 @@
 
 Most everyday investors read markets backwards: they hear about a hot sector after it hits the front page, buy when prices are stretched, and panic-sell on the first 15% dip—or they fall in love with a futuristic 2040 technology that runs out of cash in 2028.
 
-**The Macro Catalyst Engine (v1.3)** translates professional macro hedge-fund thinking into an interactive, plain-English personal workbench built around **five core design advantages**:
+**The Macro Catalyst Engine (v1.4)** translates professional macro hedge-fund thinking into an interactive, plain-English personal workbench built around **five core design advantages**:
 
 1. **Separates "Great Company" from "Good Price Today":** Every curated stock gets both a **Strategy Fit Score** (0–100) and **Today's Tactical Entry Score** (0–100) so you never confuse an amazing business with an overheated entry point.
 2. **Makes Investment Principle Clashes Visible:** On every ticker card, X-Ray, and 5-Step Report, the **Principle Conflict Resolver** names *which* investing principle is winning right now and *which* principle it is overriding.
@@ -42,14 +42,14 @@ Most everyday investors read markets backwards: they hear about a hot sector aft
 | **Security & Middleware** | `functions/macro-catalyst-engine/_middleware.js`, `functions/api/_macroAuthHelper.js`, `functions/api/macro-auth.js` | Blocks search engines (`noindex, nofollow`), verifies `MACRO_ENGINE_PASSWORD` in constant time, and issues a signed 14-day `HttpOnly; Secure` cookie. |
 | **Live Market & X-Ray APIs** | `functions/api/macro-slate.js`, `functions/api/macro-ticker.js` | Pulls Finnhub free-tier quotes for all 24 watchlist stocks (cached 6h in `MACRO_KV`) and on-demand Any-Ticker X-Ray data—quotes, profile, 16 financials, Wall Street peers, analyst buy/hold/sell ratings, insider sentiment, 30-day news, **USA Spending federal contracts**, and **Senate lobbying filings** (cached 4h per ticker). |
 | **Cross-Device Scorecard Sync** | `functions/api/macro-scorecard.js` | Syncs logged predictions, grades, and lessons to `MACRO_KV` + `localStorage`. |
-| **Editable Intelligence Data** | `data/strategiesAndPrinciples.js`, `data/sectorsAndTickers.js`, `data/industryCausalEngine.js`, `data/tickerInfluenceGraph.js`, `data/jargonGlossary.js` | Separates all 6 strategies, 24 curated tickers, 16 universal industry blueprints, and 55+ jargon tooltips cleanly from UI code. |
+| **Editable Intelligence Data** | `data/strategiesAndPrinciples.js`, `data/sectorsAndTickers.js`, `data/industryCausalEngine.js`, `data/tickerInfluenceGraph.js`, `data/jargonGlossary.js` | Separates all 7 strategies, 24 curated tickers, 16 universal industry blueprints, and 55+ jargon tooltips cleanly from UI code. |
 | **Engines & UI Modules** | `js/utils/scoringEngine.js`, `js/utils/chainReportEngine.js`, `js/utils/jargonTooltips.js`, `js/components/*` | Powers instant client-side strategy re-scoring, the Universal Determining-Factor Finder, and the Automated 5-Step Report generator. |
 
 ---
 
-## 3. The 6 Switchable Investment Strategies
+## 3. The 7 Switchable Investment Strategies
 
-Clicking any of the 6 buttons in the persistent top **Strategy Switcher Bar** recalculates every score, warning badge, Principle Conflict Resolver, X-Ray verdict, and 5-Step Report instantaneously (**0 API calls**):
+Clicking any of the 7 buttons in the persistent top **Strategy Switcher Bar** recalculates every score, warning badge, Principle Conflict Resolver, X-Ray verdict, and 5-Step Report instantaneously (**0 API calls**):
 
 | Mode | Name & Philosophy | Typical Payoff Clock | What Changes On Screen |
 | :--- | :--- | :--- | :--- |
@@ -59,6 +59,7 @@ Clicking any of the 6 buttons in the persistent top **Strategy Switcher Bar** re
 | **MODE_04** | **20-Year S-Curve Visionary** *(Perez & Wright’s Law)* | **5–15+ Years** | Highlights 2046 platform archetypes (`PLTR`, `SYM`, `KTOS`, `MP`, `LEU`, `FLNC`, `OKLO`) with mandatory **Timing Trap / Cash-Burn** warnings. |
 | **MODE_05** | **Barbell Protector (85 / 15)** *(Nassim Taleb)* | **Blended (1–10 Yrs)** | Separates durable Core Anchors (85% sleeve) from capped high-upside shots (15% sleeve) while pushing down the fragile middle. |
 | **MODE_06** | **Causal Proxy & Physical Signal** *(Universal Weather→Oil Strategy for ANY Industry)* | **2 Weeks – 9 Months** | Opens the **Universal Determining-Factor Engine** right in the Strategy Bar for **any industry**, surfaces Mode_06 Causal Proxy boxes on every card, and flags pre-revenue stories (`OKLO`, `USAR`) with `WEAK PHYSICAL PROXY`. |
+| **MODE_07** | **Planet & Human First** *(16-Factor Ecological, Mental & Civic Integrity)* | **2–7+ Years** | Actively weights the 16-Factor Planet & Human Environment Score at **40%** of every stock's ranking (`FLNC`, `ETN`, `PWR`, `CEG`, `POWL`, `ROK`, `SYM`, `LEU` rise to the top), penalizes heavy-harm stocks (`-28 pts` + red alert), and pairs with the global **`>75 ENV ONLY`** switch. |
 
 ---
 
@@ -134,9 +135,15 @@ Every time you click **`[⚡ 5-STEP REPORT]`** anywhere in the project—from th
 ### The "Severe Harm Cap" Guardrail
 If a company causes heavy damage in **any single pillar** (`≤ 22` caps overall score at `minPillar + 14`; `≤ 34` caps at `minPillar + 20`), it **cannot hide severe harm** behind a strong mark elsewhere. That is why **`META` (~24/100)** scores just as low as **`XOM` (~23/100)**—proving that mental, emotional, and propaganda pollution counts just as seriously as smokestack pollution.
 
-### Step-by-Step: How to Use the Planet & Human Environment Score
+### Global Setting: "Strictly Above 75 (>75 Env Only)"
+You can flip **`[🛡️ >75 ENV: ON]`** anytime from the **Top Command Bar**, the **Strategy Switcher Bar**, the **MODE_07 Quick Strip**, or the Module 02 **`ENV IMPACT`** dropdown (saved automatically in `localStorage`, or bookmarkable via `?minEnv=75` or `?strategy=planet&minEnv=75`). When enabled:
+* **Module 02 (Today's Setups & Sectors):** Filters Top 3 Setups, Wave 1 Sector ticker chips, and the main Ticker Cards grid to show **ONLY tickers scoring strictly above 75/100** (showing the 12 qualifying clean/human-positive tickers: `FLNC`, `ETN`, `PWR`, `CEG`, `POWL`, `ROK`, `SYM`, `LEU`, `CCJ`, `OKLO`, `GEV`, `VRT` and hiding the 12 lower-scoring tickers).
+* **Module 03 (Next Sectors) & Module 06 (5-Step Report):** Filters displayed ticker buttons and sector pick recommendations to strictly `> 75`.
+* **Module 04 (Any-Ticker X-Ray):** Filters Quick Jump pills to `> 75` tickers AND puts a protective **`>75 Shield Card`** in front of any manually searched ticker scoring `≤ 75` (like `META` at 32/100 or `XOM` at 31/100), letting you stay shielded or click **`[INSPECT AUDIT ANYWAY]`** intentionally.
+
+### Step-by-Step: How to Use MODE_07 & the >75 Setting
 1. **Scan Every Card in Module 02 (`TODAY'S SETUPS`):** Check the `PLANET & HUMAN ENV SCORE` strip showing the overall `0–100` badge plus the three mini-pillars (`Planet`, `Mental`, `Civic`).
-2. **Filter or Sort by Values:** Use the **`ENV IMPACT:`** dropdown (`All Impact Scores`, `Skip Heavy Harm (45+)`, or `Clean & Human-Positive (70+)`) and sort by **`Highest Planet & Human Score (0–100)`**.
+2. **Switch to MODE_07 or Flip Global `>75 Only`:** Click **`MODE_07 // PLANET & HUMAN FIRST`** to weight the 16-factor score at 40% of all rankings, or toggle **`[🛡️ >75 ENV: ON]`** in the top bar (or pick `Strictly Above 75` in the `ENV IMPACT` dropdown) to hide every ticker ≤ 75 across the entire app.
 3. **Inspect Tab 7 Inside the 7-Angle Drawer:** Click **`[7-ANGLE OUTLOOK & ENV]`** on any card and open **`7. Planet & Human Env`** for all 16 factor bars.
 4. **Compare Any Stock in Module 04 (`ANY-TICKER X-RAY`):** Click **`META`**, **`XOM`**, **`FLNC`**, or type literally **any U.S. stock ticker** to inspect the full 3-Pillar Breakdown, Positives vs. Harms, live Senate Lobbying cross-check, and all 16 explained factors.
 5. **Auto-Included in Module 06 (`⚡ 5-STEP REPORT`):** Every one-click 5-Step Report and downloaded `.md` brief automatically includes the Planet & Human Environment Audit.
@@ -144,9 +151,9 @@ If a company causes heavy damage in **any single pillar** (`≤ 22` caps overall
 ## 6. Step-by-Step Guide to Every Screen, Module & Element
 
 * **Stage 0 (Passkey Gate):** Open `https://cgibsonlab.com/macro-catalyst-engine` (or type `PREVIEW` on localhost) and enter your `MACRO_ENGINE_PASSWORD`.
-* **Top Command Bar:** Always shows **`[⚡ 5-STEP REPORT]`** (runs an instant report on whatever ticker or industry you're viewing), **`[SYNC QUOTES]`** (refreshes Finnhub quotes), **`[RAIN: ON/OFF]`**, and **`[LOCK]`**.
-* **Module 01 (`WHAT / WHY / HOW`):** Plain-English academy covering the Big Idea, Why It Matters, 5-Step Sunday Chain (with a 1-click auto-run button), Mode_06 Weather→Oil Playbook, Late-2026 Geopolitical Baseline, all 10 Investment Principles, and the searchable 55+ Term Jargon Dictionary.
-* **Module 02 (`TODAY’S SETUPS & SECTORS`):** Top 3 Tactical Entry Windows Today, 4 Active Wave 1 Sectors, filter/sort toolbar across all 24 curated tickers, **Principle Conflict Resolver** on every card, **Mode_06 Causal Proxy Box** when Mode_06 is active, and 1-click buttons for **`[6-ANGLE OUTLOOK]`**, **`[TICKER X-RAY]`**, and **`[⚡ 5-STEP REPORT]`**.
+* **Top Command Bar:** Always shows **`[🛡️ >75 ENV: OFF/ON]`** (global >75 filter), **`[⚡ 5-STEP REPORT]`** (runs an instant report on whatever ticker or industry you're viewing), **`[SYNC QUOTES]`** (refreshes Finnhub quotes), **`[RAIN: ON/OFF]`**, and **`[LOCK]`**.
+* **Module 01 (`WHAT / WHY / HOW`):** Plain-English academy covering the Big Idea, Why It Matters, 5-Step Sunday Chain (with a 1-click auto-run button), Mode_06 Weather→Oil Playbook, Late-2026 Geopolitical Baseline, all 11 Investment Principles, and the searchable 55+ Term Jargon Dictionary.
+* **Module 02 (`TODAY’S SETUPS & SECTORS`):** Top 3 Tactical Entry Windows Today, 4 Active Wave 1 Sectors, filter/sort toolbar across all 24 curated tickers, **Principle Conflict Resolver** on every card, **Mode_06 Causal Proxy Box** when Mode_06 is active, and 1-click buttons for **`[7-ANGLE OUTLOOK & ENV]`**, **`[TICKER X-RAY]`**, and **`[⚡ 5-STEP REPORT]`**.
 * **Module 03 (`NEXT SECTORS 2027–2046`):** Interactive 4-Factor Emergence Sliders (Grant Velocity, Chokepoint Severity, Cost-Curve Proximity, Mainstream Blindness), Next-Wave Deep Cards (Nuclear, Grid Storage, Physical AI, plus Watchlist-Only Bio-Manufacturing), and 1-click **`[⚡ 5-STEP REPORT]`** buttons on every emerging sector.
 * **Module 04 (`ANY-TICKER X-RAY`):** Type any U.S. stock ticker to get a 12-metric Hedge-Fund KPI Grid, Live Strategy Verdict, **Mode_06 Real-World Causal Proxy Panel**, **2-Way Price-Influence Network** (every upstream/downstream stock 1-click jumpable), Connected Sectors & 2046 Emerging Fields, 6-Pillar Wall Street Analyst Audit Checklist, Live USA Spending Federal Contracts & Senate Lobbying (with Finnhub key), and **`[⚡ RUN 5-STEP PLAIN-ENGLISH REPORT]`**.
 * **Module 05 (`SCORECARD`):** Pre-loaded with your 4 falsifiable 2027 baseline calls; receives 1-click logged predictions directly from Module 06 reports; tracks Hit Rate, grades Hits/Misses, records lessons, syncs via `MACRO_KV`, and exports JSON backups.
@@ -156,7 +163,7 @@ If a company causes heavy damage in **any single pillar** (`≤ 22` caps overall
 
 ## 7. How the Math & Scoring Engine Work
 
-* **Strategy Fit Score (0–100):** Weighted blend of 7 normalized factors (`moat`, `catalyst`, `value`, `balanceSheet`, `scurve`, `tactical`, `proxySignal`), plus mode-specific guardrails (`-20` Fortress balance-sheet penalty, `-16` Deep Value no-earnings-floor penalty, `-18` Mode_06 weak-physical-proxy penalty on pre-revenue startups, `+4/-6` Barbell core/asymmetric sharpening).
+* **Strategy Fit Score (0–100):** Weighted blend of 8 normalized factors (`envImpact` at 40% in Mode_07) (`moat`, `catalyst`, `value`, `balanceSheet`, `scurve`, `tactical`, `proxySignal`), plus mode-specific guardrails (`-20` Fortress balance-sheet penalty, `-16` Deep Value no-earnings-floor penalty, `-18` Mode_06 weak-physical-proxy penalty on pre-revenue startups, `+4/-6` Barbell core/asymmetric sharpening).
 * **Today's Tactical Entry Score (0–100):**
   $$\text{Daily Entry Score} = 0.50(\text{Strategy Score}) + 0.22(\text{Pullback vs. 50-DMA}) + 0.13(\text{RSI Calmness}) + 0.15(\text{Catalyst Proximity})$$
 * **Sector Emergence Score (0–100):** Live weighted average of your 4 interactive sliders in Module 03.
@@ -174,13 +181,13 @@ If a company causes heavy damage in **any single pillar** (`≤ 22` caps overall
 
 ## 9. Deployment, Cloudflare Secrets, KV Setup & Updating Your Data
 
-### Drop-In Upgrade to v1.3 in `digital-strategy-lab`
+### Drop-In Upgrade to v1.4 in `digital-strategy-lab`
 ```bash
 cd ~/path/to/digital-strategy-lab
-unzip -o ~/Downloads/macro-catalyst-engine-v1.3-package.zip
+unzip -o ~/Downloads/macro-catalyst-engine-v1.4-package.zip
 git status
 git add macro-catalyst-engine functions
-git commit -m "Upgrade Macro Catalyst Engine to v1.3 (Universal Any-Industry Causal Proxy + Auto 5-Step Report Page)"
+git commit -m "Upgrade Macro Catalyst Engine to v1.4 (Universal Any-Industry Causal Proxy + Auto 5-Step Report Page)"
 git push origin main
 ```
 

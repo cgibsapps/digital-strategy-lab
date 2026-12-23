@@ -131,6 +131,29 @@ export const INVESTMENT_STRATEGIES = {
         },
         dominantPrinciples: ['causal_proxy', 'tactical_pullback', 'catalyst_stack'],
         deprioritizedPrinciple: 'scurve_vision'
+    },
+    planet: {
+        id: 'planet',
+        code: 'MODE_07 // PLANET & HUMAN FIRST',
+        name: 'Planet & Human First',
+        inspiredBy: '16-Factor Ecological, Mental Health & Civic Integrity Model',
+        shortTag: 'Clean planet + healthy minds weighted #1 (40%)',
+        headline: 'Putting Earth’s ecology, human mental health, and civic honesty in the driver’s seat—while still demanding real moats, catalysts, and clean balance sheets.',
+        whatItMeans: 'Switching to Planet & Human First actively weights our **16-Factor Planet & Human Environment Score at 40%** of every stock’s ranking—evaluating physical carbon/water/habitat, addictive design & youth mental health, behavioral surveillance, propaganda, and live Senate lobbying. Clean-grid, storage, zero-carbon nuclear, and honest automation leaders rise to the top, while crude oil, fossil LNG, heavy-harm social/ad platforms, and conflict-heavy stocks get penalized and flagged. Pair this with the global **>75 Env Only** switch to hide every ticker scoring 75 or below across the entire workbench.',
+        horizonBias: 'Typically 2 to 7+ years (Clean-Transition & Durable Stewardship Compounders)',
+        riskGuardrail: 'A clean mission does NOT guarantee a good stock price! Always check valuation, Debt/Equity, and Today’s Tactical Setup so you don’t overpay for a great clean-tech story (or buy a pre-revenue startup too early).',
+        weights: {
+            moat: 0.16,
+            catalyst: 0.14,
+            value: 0.05,
+            balanceSheet: 0.12,
+            scurve: 0.08,
+            tactical: 0.05,
+            proxySignal: 0.00,
+            envImpact: 0.40
+        },
+        dominantPrinciples: ['planet_human_integrity', 'bottleneck_moat', 'balance_sheet'],
+        deprioritizedPrinciple: 'deep_value'
     }
 };
 
@@ -194,6 +217,12 @@ export const CORE_PRINCIPLES = [
         name: 'Causal Proxy & Physical Signal Tracking (Weather → Oil Logic)',
         badge: 'PROXY',
         plain: 'Earnings reports tell you what happened 3 months ago; physical reality tells you what happens next. Track real-world dials—weather systems, degree days, grid loads, freight rates, export permits, and spot prices—to spot price moves ahead of Wall Street.'
+    },
+    {
+        id: 'planet_human_integrity',
+        name: 'Planet & Human Environment Integrity (16-Factor Audit)',
+        badge: 'PLANET+',
+        plain: 'Measure true real-world impact across Earth’s climate/water, human mental health & attention, and civic/information honesty—with a Severe Harm Cap so no company can hide heavy physical, mental, or propaganda damage behind high marks elsewhere.'
     }
 ];
 

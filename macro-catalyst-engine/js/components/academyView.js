@@ -116,7 +116,7 @@ export function renderAcademyView(rootEl, state, callbacks) {
                 <span class="meta-chip is-good">PHYSICAL + MENTAL + CIVIC</span>
             </div>
             <p class="panel-lead">
-                Paid Wall Street ${autoJargon('ESG')} scores are locked behind paywalls—and worse, they usually only measure financial risk <em>to the company</em>, often giving oil giants or addictive social-media companies flattering ratings. Our transparent <strong>0–100 Planet &amp; Human Environment Score</strong> audits every ticker across <strong>16 explained factors</strong> (and enforces a <strong>Severe Harm Cap</strong> so heavy harm in any one area can never be hidden):
+                Paid Wall Street ${autoJargon('ESG')} scores are locked behind paywalls—and worse, they usually only measure financial risk <em>to the company</em>, often giving oil giants or addictive social-media companies flattering ratings. Our transparent <strong>0–100 Planet &amp; Human Environment Score</strong> audits every ticker across <strong>16 explained factors</strong> (and enforces a <strong>Severe Harm Cap</strong> so heavy harm in any one area can never be hidden). Flip on <strong>MODE_07 // PLANET &amp; HUMAN FIRST</strong> to weight this score at 40% of all rankings, or toggle <strong>&gt;75 ENV ONLY</strong> in the top bar to hide every ticker scoring 75 or below everywhere:
             </p>
             <div class="three-col-grid">
                 <article class="sub-card is-accent-left">
@@ -155,9 +155,9 @@ export function renderAcademyView(rootEl, state, callbacks) {
             </div>
         </section>
 
-        <!-- THE 10 INVESTMENT PRINCIPLES -->
+        <!-- THE 11 INVESTMENT PRINCIPLES -->
         <section class="panel-card">
-            <h3 class="panel-heading">&gt; 05. THE 10 INVESTMENT PRINCIPLES POWERING THIS WORKBENCH</h3>
+            <h3 class="panel-heading">&gt; 05. THE 11 INVESTMENT PRINCIPLES POWERING THIS WORKBENCH</h3>
             <p class="panel-lead">Great investors often clash because they prioritize different principles. Inside the Daily Board and Ticker X-Ray, you will always see a <strong>Principle Conflict Resolver</strong> telling you which rule is winning right now—and why.</p>
             <div class="principles-grid">
                 ${CORE_PRINCIPLES.map(pr => `

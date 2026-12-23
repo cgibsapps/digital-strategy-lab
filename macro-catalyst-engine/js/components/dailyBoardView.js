@@ -24,18 +24,23 @@ export function renderDailyBoardView(rootEl, state, callbacks) {
 
     const strat = INVESTMENT_STRATEGIES[state.strategyId] || INVESTMENT_STRATEGIES.upset;
     const evaluatedAll = CURATED_TICKERS.map(t => evaluateCuratedTicker(t, state.strategyId, state.liveQuotes));
+    const strict75 = Boolean(state.strictEnv75Only);
+    const eligiblePool = strict75
+        ? evaluatedAll.filter(t => (t.envScore?.overall ?? 0) > 75)
+        : evaluatedAll;
+    const hiddenBy75Count = evaluatedAll.length - eligiblePool.length;
 
-    // Top 3 Daily Tactical Setups across all sectors for the active strategy
-    const topToday = [...evaluatedAll]
+    // Top 3 Daily Tactical Setups across eligible tickers for the active strategy
+    const topToday = [...eligiblePool]
         .filter(t => t.warnings.every(w => w.tone !== 'is-danger'))
         .sort((a, b) => b.dailyEntryScore - a.dailyEntryScore)
         .slice(0, 3);
 
     const sectorFilter = state.boardSectorFilter || 'ALL';
-    const envFilter = state.boardEnvFilter || 'ALL';
+    const envFilter = strict75 ? 'STRICT_75' : (state.boardEnvFilter || 'ALL');
     const sortBy = state.boardSortBy || 'dailyEntryScore';
 
-    let visibleTickers = evaluatedAll.filter(t => {
+    let visibleTickers = eligiblePool.filter(t => {
         const secOk = sectorFilter === 'ALL'
             ? true
             : (sectorFilter === 'WAVE1'
@@ -43,6 +48,7 @@ export function renderDailyBoardView(rootEl, state, callbacks) {
                 : t.sectorId === sectorFilter);
         if (!secOk) return false;
         const envVal = t.envScore?.overall ?? 60;
+        if (envFilter === 'STRICT_75') return envVal > 75;
         if (envFilter === 'NO_HARM') return envVal >= 45;
         if (envFilter === 'CLEAN_ONLY') return envVal >= 70;
         return true;
@@ -72,6 +78,17 @@ export function renderDailyBoardView(rootEl, state, callbacks) {
                 <p>Not personalized financial advice. Every pick displays its realistic return clock and Red-Team ${jt('kill switch', 'Kill Switch')} so you always know what you own and why.</p>
             </div>
         </div>
+
+
+        ${strict75 ? `
+            <div class="env75-active-banner" role="status">
+                <div>
+                    <strong>🛡️ STRICT &gt;75 PLANET &amp; HUMAN SETTING IS ON:</strong>
+                    Showing only the <strong>${eligiblePool.length} of ${evaluatedAll.length}</strong> tracked tickers scoring strictly above 75/100 on our 16-Factor Planet, Mental &amp; Civic Environment Audit (<strong>${hiddenBy75Count}</strong> lower-scoring tickers hidden).
+                </div>
+                <button type="button" id="disableEnv75BannerBtn" class="matrix-btn is-xs is-ghost">[SHOW ALL 24 TICKERS]</button>
+            </div>
+        ` : ''}
 
         <!-- TOP 3 SETUPS TODAY SPOTLIGHT -->
         <section class="panel-card is-highlight-panel">
@@ -133,7 +150,7 @@ export function renderDailyBoardView(rootEl, state, callbacks) {
             <h3 class="panel-heading">&gt; ACTIVE WAVE 1 SECTORS: WHY THESE 4 REAL-WORLD BOTTLENECK & PROXY SECTORS MATTER RIGHT NOW</h3>
             <div class="two-col-grid">
                 ${wave1Sectors.map(sec => {
-                    const secTickers = evaluatedAll.filter(t => t.sectorId === sec.id);
+                    const secTickers = eligiblePool.filter(t => t.sectorId === sec.id);
                     return `
                         <article class="sector-summary-card">
                             <div class="card-top-bar">
@@ -144,11 +161,11 @@ export function renderDailyBoardView(rootEl, state, callbacks) {
                             <p class="sec-plain">${autoJargon(sec.plainEnglish)}</p>
                             <p class="sec-clock"><strong>Return Horizon:</strong> ${escapeHtml(sec.horizonBand)}</p>
                             <div class="sec-ticker-chips">
-                                ${secTickers.map(tk => `
+                                ${secTickers.length > 0 ? secTickers.map(tk => `
                                     <button type="button" class="mini-ticker-btn" data-open-xray="${escapeHtml(tk.symbol)}">
                                         <strong>${escapeHtml(tk.symbol)}</strong> <span>${tk.dailyEntryScore}</span>
                                     </button>
-                                `).join('')}
+                                `).join('') : `<span class="muted-filter-note">No tickers &gt;75 in this sector</span>`}
                                 <button type="button" class="matrix-btn is-xs is-primary" data-run-chain-industry="${escapeHtml(sec.id)}">[⚡ 5-STEP SECTOR REPORT]</button>
                             </div>
                         </article>
@@ -161,7 +178,7 @@ export function renderDailyBoardView(rootEl, state, callbacks) {
         <section class="panel-card">
             <div class="filter-bar">
                 <div class="pill-group" role="group" aria-label="Filter by sector">
-                    <button type="button" class="matrix-pill ${sectorFilter === 'ALL' ? 'is-active' : ''}" data-sec-filter="ALL">All Tracked (${evaluatedAll.length})</button>
+                    <button type="button" class="matrix-pill ${sectorFilter === 'ALL' ? 'is-active' : ''}" data-sec-filter="ALL">All Eligible (${eligiblePool.length})</button>
                     <button type="button" class="matrix-pill ${sectorFilter === 'WAVE1' ? 'is-active' : ''}" data-sec-filter="WAVE1">Wave 1 Only</button>
                     ${SECTORS.filter(s => s.id !== 'biomanufacturing').map(s => `
                         <button type="button" class="matrix-pill ${sectorFilter === s.id ? 'is-active' : ''}" data-sec-filter="${escapeHtml(s.id)}">${escapeHtml(s.shortName)}</button>
@@ -174,6 +191,7 @@ export function renderDailyBoardView(rootEl, state, callbacks) {
                         <option value="ALL" ${envFilter === 'ALL' ? 'selected' : ''}>All Impact Scores</option>
                         <option value="NO_HARM" ${envFilter === 'NO_HARM' ? 'selected' : ''}>Skip Heavy Harm (45+)</option>
                         <option value="CLEAN_ONLY" ${envFilter === 'CLEAN_ONLY' ? 'selected' : ''}>Clean &amp; Human-Positive (70+)</option>
+                        <option value="STRICT_75" ${envFilter === 'STRICT_75' ? 'selected' : ''}>Strictly Above 75 (&gt;75 Only — Global)</option>
                     </select>
                     <label for="boardSortSelect" class="control-label-inline">SORT BY:</label>
                     <select id="boardSortSelect" class="matrix-select">
@@ -187,7 +205,16 @@ export function renderDailyBoardView(rootEl, state, callbacks) {
             </div>
 
             <div class="ticker-cards-grid">
-                ${visibleTickers.map((t, idx) => {
+                ${visibleTickers.length === 0 ? `
+                    <div class="sub-card" style="grid-column: 1 / -1; text-align:center; padding:1.4rem;">
+                        <h4 style="margin-top:0;">No Tickers in This Sector Score Strictly Above 75/100</h4>
+                        <p style="margin-bottom:0.75rem;">Your global <strong>&gt;75 Planet &amp; Human Only</strong> setting is filtering out fossil, heavy-industrial, or defense-linked tickers in this view.</p>
+                        <div style="display:flex; justify-content:center; gap:0.5rem; flex-wrap:wrap;">
+                            <button type="button" class="matrix-btn is-sm is-primary" data-sec-filter="ALL">[SHOW ALL ${eligiblePool.length} TICKERS ABOVE 75]</button>
+                            <button type="button" class="matrix-btn is-sm is-ghost" id="emptyDisableEnv75Btn">[TURN OFF &gt;75 SETTING]</button>
+                        </div>
+                    </div>
+                ` : visibleTickers.map((t, idx) => {
                     const sec = SECTORS.find(s => s.id === t.sectorId);
                     return `
                         <article class="ticker-card ${t.warnings.some(w => w.tone === 'is-danger') ? 'is-caution-card' : ''}">
@@ -288,7 +315,18 @@ export function renderDailyBoardView(rootEl, state, callbacks) {
         btn.addEventListener('click', () => callbacks.onChangeFilter({ boardSectorFilter: btn.dataset.secFilter }));
     });
     rootEl.querySelector('#boardEnvFilterSelect')?.addEventListener('change', (e) => {
-        callbacks.onChangeFilter({ boardEnvFilter: e.target.value });
+        const val = e.target.value;
+        if (val === 'STRICT_75') {
+            callbacks.onSetStrictEnv75(true);
+        } else {
+            callbacks.onChangeFilter({ boardEnvFilter: val, strictEnv75Only: false });
+        }
+    });
+    rootEl.querySelector('#disableEnv75BannerBtn')?.addEventListener('click', () => {
+        callbacks.onSetStrictEnv75(false);
+    });
+    rootEl.querySelector('#emptyDisableEnv75Btn')?.addEventListener('click', () => {
+        callbacks.onSetStrictEnv75(false);
     });
     rootEl.querySelector('#boardSortSelect')?.addEventListener('change', (e) => {
         callbacks.onChangeFilter({ boardSortBy: e.target.value });

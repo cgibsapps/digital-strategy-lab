@@ -18,19 +18,22 @@ import {
 import { BASELINE_PREDICTIONS } from '../data/sectorsAndTickers.js';
 
 const STRATEGY_STORAGE_KEY = 'mce_active_strategy_v1';
+const STRICT_ENV75_STORAGE_KEY = 'mce_strict_env75_v1';
 
 function resolveInitialStrategy() {
     const params = new URLSearchParams(window.location.search);
     const fromUrl = (params.get('strategy') || '').toLowerCase();
-    if (['upset', 'compounder', 'value', 'visionary', 'barbell', 'proxy'].includes(fromUrl)) return fromUrl;
+    if (['upset', 'compounder', 'value', 'visionary', 'barbell', 'proxy', 'planet'].includes(fromUrl)) return fromUrl;
     const saved = localStorage.getItem(STRATEGY_STORAGE_KEY);
-    if (['upset', 'compounder', 'value', 'visionary', 'barbell', 'proxy'].includes(saved)) return saved;
+    if (['upset', 'compounder', 'value', 'visionary', 'barbell', 'proxy', 'planet'].includes(saved)) return saved;
     return 'upset';
 }
 
 const state = {
     activeTab: 'daily', // 'academy' | 'daily' | 'nextwave' | 'xray' | 'scorecard' | 'chain'
     strategyId: resolveInitialStrategy(),
+    strictEnv75Only: (new URLSearchParams(window.location.search).get('minEnv') === '75' || new URLSearchParams(window.location.search).get('env75') === '1' || localStorage.getItem(STRICT_ENV75_STORAGE_KEY) === '1'),
+    xrayOverrideBelow75: [],
     proxyIndustryQuery: 'semiconductors-ai',
     hasFinnhub: false,
     liveQuotes: {},
@@ -86,6 +89,7 @@ initJargonTooltipSystem();
 const dom = {
     sourceBadge: document.getElementById('quoteSourceBadge'),
     syncMeta: document.getElementById('quoteSyncMeta'),
+    env75ToggleBtn: document.getElementById('env75ToggleBtn'),
     topRunChainBtn: document.getElementById('topRunChainBtn'),
     refreshBtn: document.getElementById('refreshQuotesBtn'),
     rainBtn: document.getElementById('rainToggleBtn'),
@@ -107,11 +111,61 @@ function updateRainButton() {
 }
 updateRainButton();
 
+function updateEnv75ToggleButton() {
+    if (!dom.env75ToggleBtn) return;
+    const on = Boolean(state.strictEnv75Only);
+    dom.env75ToggleBtn.textContent = on ? '[🛡️ >75 ENV: ON]' : '[🛡️ >75 ENV: OFF]';
+    dom.env75ToggleBtn.setAttribute('aria-pressed', String(on));
+    dom.env75ToggleBtn.classList.toggle('is-env75-active', on);
+    dom.env75ToggleBtn.classList.toggle('is-ghost', !on);
+}
+
+function setStrictEnv75(enabled) {
+    state.strictEnv75Only = Boolean(enabled);
+    localStorage.setItem(STRICT_ENV75_STORAGE_KEY, state.strictEnv75Only ? '1' : '0');
+    if (state.strictEnv75Only) {
+        state.boardEnvFilter = 'STRICT_75';
+    } else if (state.boardEnvFilter === 'STRICT_75') {
+        state.boardEnvFilter = 'ALL';
+    }
+    updateEnv75ToggleButton();
+    renderActiveViews();
+}
+
+updateEnv75ToggleButton();
+dom.env75ToggleBtn?.addEventListener('click', () => setStrictEnv75(!state.strictEnv75Only));
+
+
 dom.rainBtn?.addEventListener('click', () => {
     state.rainEnabled = !state.rainEnabled;
     if (state.rainEnabled) matrixRain.start();
     else matrixRain.stop();
     updateRainButton();
+
+function updateEnv75ToggleButton() {
+    if (!dom.env75ToggleBtn) return;
+    const on = Boolean(state.strictEnv75Only);
+    dom.env75ToggleBtn.textContent = on ? '[🛡️ >75 ENV: ON]' : '[🛡️ >75 ENV: OFF]';
+    dom.env75ToggleBtn.setAttribute('aria-pressed', String(on));
+    dom.env75ToggleBtn.classList.toggle('is-env75-active', on);
+    dom.env75ToggleBtn.classList.toggle('is-ghost', !on);
+}
+
+function setStrictEnv75(enabled) {
+    state.strictEnv75Only = Boolean(enabled);
+    localStorage.setItem(STRICT_ENV75_STORAGE_KEY, state.strictEnv75Only ? '1' : '0');
+    if (state.strictEnv75Only) {
+        state.boardEnvFilter = 'STRICT_75';
+    } else if (state.boardEnvFilter === 'STRICT_75') {
+        state.boardEnvFilter = 'ALL';
+    }
+    updateEnv75ToggleButton();
+    renderActiveViews();
+}
+
+updateEnv75ToggleButton();
+dom.env75ToggleBtn?.addEventListener('click', () => setStrictEnv75(!state.strictEnv75Only));
+
 });
 
 function syncTabChrome(tabId) {
@@ -252,6 +306,9 @@ function renderStrategy() {
         },
         onRunChain(type, val) {
             runAutoChain(type, val);
+        },
+        onToggleStrictEnv75() {
+            setStrictEnv75(!state.strictEnv75Only);
         }
     });
 }
@@ -278,7 +335,14 @@ function renderDrawer() {
 function renderXrayOnly() {
     renderTickerXrayView(dom.xrayRoot, state, {
         onSearchTicker: runTickerXray,
-        onRunChain: runAutoChain
+        onRunChain: runAutoChain,
+        onSetStrictEnv75: setStrictEnv75,
+        onOverrideEnv75(sym) {
+            if (!state.xrayOverrideBelow75.includes(sym)) {
+                state.xrayOverrideBelow75 = [...state.xrayOverrideBelow75, sym];
+            }
+            renderXrayOnly();
+        }
     });
 }
 
@@ -316,9 +380,15 @@ function renderActiveViews() {
 
     renderDailyBoardView(dom.dailyRoot, state, {
         onChangeFilter(patch) {
+            if (typeof patch.strictEnv75Only === 'boolean') {
+                state.strictEnv75Only = patch.strictEnv75Only;
+                localStorage.setItem(STRICT_ENV75_STORAGE_KEY, state.strictEnv75Only ? '1' : '0');
+                updateEnv75ToggleButton();
+            }
             Object.assign(state, patch);
             renderActiveViews();
         },
+        onSetStrictEnv75: setStrictEnv75,
         onOpenDossier(sym) {
             state.dossierSymbol = sym;
             state.dossierAngle = 'geopolitical';

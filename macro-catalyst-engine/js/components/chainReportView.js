@@ -11,6 +11,7 @@
  */
 
 import { UNIVERSAL_INDUSTRIES } from '../../data/industryCausalEngine.js';
+import { computeEnvironmentScore } from '../../data/environmentScoreEngine.js';
 import {
     buildAutoFiveStepReport,
     buildMarkdownReportExport
@@ -33,8 +34,12 @@ export function renderChainReportView(rootEl, state, callbacks) {
         targetValue,
         strategyId: state.strategyId,
         liveQuotes: state.liveQuotes,
-        liveTickerPayload: state.chainLiveTickerData
+        liveTickerPayload: state.chainLiveTickerData,
+        strictEnv75Only: Boolean(state.strictEnv75Only)
     });
+    const visibleQuickReportTickers = state.strictEnv75Only
+        ? QUICK_REPORT_TICKERS.filter(sym => computeEnvironmentScore(sym, '', null).overall > 75)
+        : QUICK_REPORT_TICKERS;
 
     const stepLabels = [
         { num: 1, tag: 'STEP 01', label: 'Real Cash & Politics' },
@@ -101,7 +106,7 @@ export function renderChainReportView(rootEl, state, callbacks) {
                         </form>
                         <div class="quick-ticker-strip" style="margin-top:0.5rem;">
                             <span class="control-label-inline">QUICK TICKERS:</span>
-                            ${QUICK_REPORT_TICKERS.map(sym => `
+                            ${visibleQuickReportTickers.map(sym => `
                                 <button type="button" class="matrix-pill ${sym === targetValue ? 'is-active' : ''}" data-chain-quick-ticker="${sym}">${sym}</button>
                             `).join('')}
                         </div>
