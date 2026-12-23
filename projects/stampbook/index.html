@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stampbook — Travel Bucket-List Atlas &amp; Milestone Engine | Digital Strategy Lab</title>
+    <meta name="description" content="Track your travel bucket lists across 195 countries, 7 wonders, 63 US National Parks, 50 US states, Australia, Seven Summits, plus private and public user-created lists.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/projects/stampbook/styles.css">
+    <link rel="stylesheet" href="/editorial-theme.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <script type="module" src="/projects/stampbook/js/main.js"></script>
+</head>
+<body data-track="planners-utilities">
+    <!-- Embedded Workbench Bar (Hidden unless ?embed=true) -->
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>Stampbook</strong> &bull; Travel Bucket-List Atlas &bull; Digital Strategy Lab</span>
+        <a href="/projects/stampbook/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
+    </div>
+
+    <!-- Standard Digital Strategy Lab Top Navigation -->
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+            <div class="nav-right-group">
+                <span class="nav-badge">Track 04 &bull; Travel Command Suite &bull; v1 Atlas</span>
+                <button type="button" id="storageBadgeBtn" class="storage-pill is-local" title="Inspect Stage 1 Local / Stage 2 Cloudflare D1 Storage Adapter">
+                    <span class="storage-dot" aria-hidden="true"></span>
+                    <span id="storageBadgeText">Local Mode (D1-Ready)</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <!-- Editorial Header -->
+        <header class="tool-header">
+            <p class="tool-eyebrow">Track 04 &bull; Travel Inspiration &amp; Lifetime Horizon</p>
+            <h1>Stampbook: Travel Bucket-List Atlas</h1>
+            <p class="tool-subtitle">
+                Check off a place once and watch it ripple across 15 curated global checklists—from the 7 Natural &amp; Ancient Wonders to all 195 countries, 63 US National Parks, 50 states, and Australia—then discover the highest-leverage trip to take next or build your own private &amp; public lists.
+            </p>
+        </header>
+
+        <!-- Collapsible Plain-English Walkthrough & Glossary Drawer (Auto-hidden in ?embed=true) -->
+        <details class="tool-notes-drawer">
+            <summary>How Stampbook Works, Why It Encourages Real Trips &amp; Plain-English Glossary</summary>
+            <div class="tool-notes-body">
+                <div class="framing-grid">
+                    <div class="framing-card">
+                        <h3>The Problem</h3>
+                        <p>Staring at &ldquo;0 of 195 countries&rdquo; feels overwhelming, and tracking separate lists for wonders, national parks, states, and regions means checking off the exact same trip four different times.</p>
+                    </div>
+                    <div class="framing-card">
+                        <h3>The Cross-List Ripple</h3>
+                        <p>Stampbook runs on one connected Place Graph. Stamp <strong>Grand Canyon</strong> once and it automatically updates <em>7 Natural Wonders</em>, <em>63 US National Parks</em>, <em>Arizona</em>, <em>United States</em>, and <em>North America</em> in one click.</p>
+                    </div>
+                    <div class="framing-card">
+                        <h3>Private vs. User-Created Lists</h3>
+                        <p>Build <strong>Private</strong> lists that stay strictly on your device, or publish <strong>Public (&ldquo;User-Created&rdquo;)</strong> lists to the Community Hub with instant share links. Powered by a clean <code>StorageAdapter</code> ready for Cloudflare D1.</p>
+                    </div>
+                </div>
+
+                <div class="guide-panel">
+                    <h3>Fast 4-Step Walkthrough</h3>
+                    <ol class="walkthrough-list">
+                        <li><strong>Start with curated suggestions (or try a demo):</strong> Browse the 15 starter lists in <em>My Lists &amp; Explorer</em>, click any continent on the interactive World Atlas map to filter, or tap <em>Load Sample Explorer</em> in the bar below to see a populated passport immediately.</li>
+                        <li><strong>Stamp places &amp; add memories:</strong> Click <strong>Been There</strong> on any stop to watch the Cross-List Ripple update all connected lists at once. Tap the star for <strong>Wishlist</strong> or the pencil icon to save a trip year and quick memory note.</li>
+                        <li><strong>Find your highest-leverage next trip:</strong> Open <em>Where Next?</em> to see which single trip knocks out 3 to 6 tracked milestones at once—and flip the <strong>Quick-Win / Weekend</strong> switch when you want a doable 3-to-5-day escape.</li>
+                        <li><strong>Build Private or Public (&ldquo;User-Created&rdquo;) lists:</strong> Switch to <em>Community &amp; Custom Lists</em> to create your own list using searchable canonical places or custom stops, toggle Private vs. Public, and copy a shareable URL link.</li>
+                    </ol>
+                </div>
+
+                <dl class="mini-glossary">
+                    <div>
+                        <dt>Place Graph (Cross-List Ripple)</dt>
+                        <dd>A connected map of 380 canonical places where smaller stops (like Machu Picchu or Zion National Park) know their parent state, country, and continent—so one checkmark updates every related list automatically.</dd>
+                    </div>
+                    <div>
+                        <dt>195 UN-Recognized Countries</dt>
+                        <dd>The standard global count used by travelers: 193 United Nations Member States plus the 2 non-member observer states (Vatican City and Palestine).</dd>
+                    </div>
+                    <div>
+                        <dt>Seven Summits</dt>
+                        <dd>The highest mountain on each of the seven continents. Oceania has two classic interpretations—Mount Kosciuszko in Australia (a doable day hike) or Puncak Jaya in Indonesia—and Stampbook notes both candidly.</dd>
+                    </div>
+                    <div>
+                        <dt>Storage Adapter (D1-Ready)</dt>
+                        <dd>A clean code boundary that runs 100% locally in your browser today (zero accounts, zero PII) and upgrades to global Cloudflare D1 cloud syncing for Public &ldquo;User-Created&rdquo; lists when a database binding is added.</dd>
+                    </div>
+                </dl>
+            </div>
+        </details>
+
+        <!-- Shared Custom List Import Banner (Shown automatically when URL has #list=...) -->
+        <section id="sharedListBanner" class="shared-banner" hidden aria-live="polite">
+            <div class="shared-banner-copy">
+                <span class="pill-tag is-public">Shared Bucket List Link</span>
+                <strong id="sharedBannerTitle">Shared List</strong>
+                <span id="sharedBannerMeta" class="muted-text"></span>
+            </div>
+            <div class="shared-banner-actions">
+                <button type="button" id="importSharedPrivateBtn" class="btn-solid is-sm">Save to My Private Lists</button>
+                <button type="button" id="importSharedPublicBtn" class="btn-outline is-sm">Add to Community Hub</button>
+                <button type="button" id="dismissSharedBtn" class="btn-ghost is-sm">Dismiss</button>
+            </div>
+        </section>
+
+        <!-- Compact Global Quick-Stats & Utility Ribbon -->
+        <section class="summary-ribbon" aria-label="Travel progress snapshot">
+            <div class="stat-tile">
+                <span class="stat-label">Countries</span>
+                <strong id="statCountries">0 <small>/ 195</small></strong>
+            </div>
+            <div class="stat-tile">
+                <span class="stat-label">Continents</span>
+                <strong id="statContinents">0 <small>/ 7</small></strong>
+            </div>
+            <div class="stat-tile">
+                <span class="stat-label">US States</span>
+                <strong id="statStates">0 <small>/ 50</small></strong>
+            </div>
+            <div class="stat-tile">
+                <span class="stat-label">US Parks</span>
+                <strong id="statParks">0 <small>/ 63</small></strong>
+            </div>
+            <div class="stat-tile">
+                <span class="stat-label">Wonders</span>
+                <strong id="statWonders">0 <small>/ 21</small></strong>
+            </div>
+            <div class="ribbon-actions">
+                <label class="toggle-chip" title="When ON, checking a park, wonder, or country also marks its parent state, country, and continent">
+                    <input type="checkbox" id="autoRippleToggle" checked>
+                    <span>Auto-Ripple</span>
+                </label>
+                <button type="button" id="loadSampleBtn" class="btn-outline is-sm">Load Sample Explorer</button>
+            </div>
+        </section>
+
+        <!-- Primary 4-Tab Workspace Navigation -->
+        <nav class="workspace-tabs" role="tablist" aria-label="Stampbook sections">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="lists">
+                <span class="tab-num">01</span> My Lists &amp; Atlas
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="next">
+                <span class="tab-num">02</span> Where Next? <span id="nextTabCount" class="tab-pill">0</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="community">
+                <span class="tab-num">03</span> Community &amp; Custom Lists <span id="customTabCount" class="tab-pill">0</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="passport">
+                <span class="tab-num">04</span> Passport Snapshot
+            </button>
+        </nav>
+
+        <!-- ================================================================
+             TAB 01: MY LISTS & INTERACTIVE WORLD ATLAS
+             ================================================================ -->
+        <section id="tabPanelLists" class="tab-panel" data-panel="lists" role="tabpanel">
+            <!-- Interactive World Atlas Map Card -->
+            <div class="panel atlas-panel">
+                <div class="panel-head-row">
+                    <div>
+                        <h2 class="panel-title">Interactive World Atlas</h2>
+                        <p class="panel-sub">Click any continent to filter your bucket lists and explorer below—or tap <strong>All Regions</strong> to zoom back out.</p>
+                    </div>
+                    <div class="atlas-filter-controls">
+                        <span id="activeRegionBadge" class="region-badge">Showing: All Regions</span>
+                        <button type="button" id="clearRegionBtn" class="btn-ghost is-sm" hidden>Reset Region</button>
+                    </div>
+                </div>
+                <div id="worldAtlasRoot"></div>
+            </div>
+
+            <!-- Two-Column Workspace: Left = Tracked Lists Deck, Right = Active List Inspector -->
+            <div class="lists-workspace">
+                <aside class="lists-sidebar panel" aria-label="Bucket lists directory">
+                    <div class="sidebar-head">
+                        <div>
+                            <h2 class="panel-title">Your Bucket Lists</h2>
+                            <p class="panel-sub">Pick a list to check off stops, or turn starter suggestions on/off.</p>
+                        </div>
+                        <button type="button" id="openCatalogToggleBtn" class="btn-outline is-sm">+ Starter Lists</button>
+                    </div>
+
+                    <!-- Collapsible Curated Catalog Picker (All 15 Starter Decks) -->
+                    <div id="curatedCatalogDrawer" class="catalog-drawer" hidden>
+                        <div class="catalog-drawer-head">
+                            <strong>All 15 Built-In Starter Lists</strong>
+                            <button type="button" id="closeCatalogBtn" class="btn-ghost is-xs">Done</button>
+                        </div>
+                        <p class="muted-text small-copy">Toggle any curated suggestion into your active tracker. Your stamps stay synced even if you hide a list.</p>
+                        <div id="curatedCatalogChecklist" class="catalog-checklist"></div>
+                    </div>
+
+                    <div id="trackedListsNav" class="tracked-lists-nav"></div>
+
+                    <div class="sidebar-footer-cta">
+                        <button type="button" id="jumpCreateListBtn" class="btn-solid is-block">+ Create Private or Public List</button>
+                    </div>
+                </aside>
+
+                <section class="list-inspector panel" aria-label="Active bucket list items">
+                    <div id="listInspectorHeader" class="inspector-header"></div>
+
+                    <!-- Filter & Search Bar inside Active List -->
+                    <div class="inspector-controls">
+                        <input type="search" id="placeSearchInput" class="text-input" placeholder="Search places in this list (e.g. Peru, Zion, Egypt)...">
+                        <div class="filter-pills" role="group" aria-label="Filter items by status">
+                            <button type="button" class="filter-pill is-active" data-status-filter="all">All</button>
+                            <button type="button" class="filter-pill" data-status-filter="todo">Remaining</button>
+                            <button type="button" class="filter-pill" data-status-filter="done">Been There</button>
+                            <button type="button" class="filter-pill" data-status-filter="wish">Wishlist</button>
+                        </div>
+                    </div>
+
+                    <div id="listBonusOptions" class="bonus-options" hidden></div>
+
+                    <div id="listItemsGrid" class="place-items-grid"></div>
+                </section>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 02: WHERE NEXT? (HIGHEST-LEVERAGE NEXT TRIP RECOMMENDER)
+             ================================================================ -->
+        <section id="tabPanelNext" class="tab-panel" data-panel="next" role="tabpanel" hidden>
+            <div class="panel">
+                <div class="panel-head-row">
+                    <div>
+                        <h2 class="panel-title">Where Next? Highest-Leverage Trips</h2>
+                        <p class="panel-sub">Instead of picking blindly, Stampbook scans every list you are tracking and ranks single trips that knock out multiple milestones at once.</p>
+                    </div>
+                    <div class="next-controls">
+                        <label class="toggle-chip">
+                            <input type="checkbox" id="quickWinOnlyToggle">
+                            <span>Quick-Win / Weekend Momentum Only</span>
+                        </label>
+                        <select id="nextRegionSelect" class="select-input" aria-label="Filter recommendations by continent">
+                            <option value="ALL">All Continents</option>
+                            <option value="North America">North America</option>
+                            <option value="South America">South America</option>
+                            <option value="Europe">Europe</option>
+                            <option value="Africa">Africa</option>
+                            <option value="Asia">Asia</option>
+                            <option value="Oceania">Oceania</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="recommendationsGrid" class="recs-grid"></div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 03: COMMUNITY ("USER-CREATED") & CUSTOM LIST STUDIO
+             ================================================================ -->
+        <section id="tabPanelCommunity" class="tab-panel" data-panel="community" role="tabpanel" hidden>
+            <div class="community-layout">
+                <!-- Left: Create a New Private or Public ("User-Created") Bucket List -->
+                <section class="panel builder-panel" aria-labelledby="builderHeading">
+                    <h2 id="builderHeading" class="panel-title">Create a Custom Bucket List</h2>
+                    <p class="panel-sub">Build a personal checklist or publish a <strong>Public (&ldquo;User-Created&rdquo;)</strong> list for other travelers to adopt and share.</p>
+
+                    <form id="customListForm" class="custom-form">
+                        <div class="visibility-selector" role="radiogroup" aria-label="List visibility">
+                            <label class="vis-option">
+                                <input type="radio" name="listVisibility" value="private" checked>
+                                <span class="vis-card">
+                                    <strong>Private List</strong>
+                                    <small>Saved only on your device. Never shown in the Community Hub.</small>
+                                </span>
+                            </label>
+                            <label class="vis-option">
+                                <input type="radio" name="listVisibility" value="public">
+                                <span class="vis-card">
+                                    <strong>Public (&ldquo;User-Created&rdquo;)</strong>
+                                    <small>Published to the Community Hub with a creator badge &amp; share link.</small>
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="form-row-2">
+                            <div class="field-group">
+                                <label for="customTitleInput">List Title</label>
+                                <input type="text" id="customTitleInput" class="text-input" maxlength="80" placeholder="e.g. All 30 MLB Ballparks or Dream Desert Drives" required>
+                            </div>
+                            <div class="field-group">
+                                <label for="customCategorySelect">Theme / Category</label>
+                                <select id="customCategorySelect" class="select-input">
+                                    <option value="Personal Goal">Personal Goal</option>
+                                    <option value="Quick Wins">Quick Wins</option>
+                                    <option value="Food & Culture">Food &amp; Culture</option>
+                                    <option value="Wild Nature">Wild Nature</option>
+                                    <option value="Slow Travel">Slow Travel</option>
+                                    <option value="History & Culture">History &amp; Culture</option>
+                                    <option value="Coasts & Islands">Coasts &amp; Islands</option>
+                                    <option value="Sports & Stadiums">Sports &amp; Stadiums</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row-2">
+                            <div class="field-group">
+                                <label for="customIconSelect">Stamp Emblem</label>
+                                <select id="customIconSelect" class="select-input">
+                                    <option value="📌">📌 Pin</option>
+                                    <option value="✈️">✈️ Flight</option>
+                                    <option value="🚗">🚗 Road Trip</option>
+                                    <option value="🥾">🥾 Hiking</option>
+                                    <option value="🍜">🍜 Food</option>
+                                    <option value="🚂">🚂 Rail</option>
+                                    <option value="⛵">⛵ Island / Coast</option>
+                                    <option value="🏟️">🏟️ Stadiums</option>
+                                    <option value="🏛️">🏛️ History</option>
+                                    <option value="🌌">🌌 Night Sky</option>
+                                </select>
+                            </div>
+                            <div class="field-group" id="creatorHandleField">
+                                <label for="customCreatorInput">Creator Handle <small class="muted-text">(shown on Public lists)</small></label>
+                                <input type="text" id="customCreatorInput" class="text-input" maxlength="28" placeholder="@yourhandle">
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="customDescInput">Short Pitch (Why should someone do this list?)</label>
+                            <textarea id="customDescInput" class="text-area" rows="2" maxlength="220" placeholder="e.g. A 3-year roadmap of affordable long-weekend trips I can take without burning two weeks of PTO."></textarea>
+                        </div>
+
+                        <!-- Smart Place Graph Picker + Free-Text Custom Stop -->
+                        <div class="item-picker-box">
+                            <label for="canonicalPickerInput">Add Stops from the Canonical Place Graph <small class="muted-text">(ripples across all lists!)</small></label>
+                            <input type="search" id="canonicalPickerInput" class="text-input" placeholder="Search 380 places (countries, parks, wonders, states)...">
+                            <div id="canonicalPickerResults" class="picker-results" hidden></div>
+
+                            <div class="custom-stop-divider"><span>OR add any custom destination / experience</span></div>
+
+                            <div class="custom-stop-row">
+                                <input type="text" id="freeTextStopInput" class="text-input" maxlength="80" placeholder="e.g. Drive Iceland's Ring Road or Visit Fenway Park">
+                                <select id="freeTextRegionSelect" class="select-input is-compact" aria-label="Region for custom stop">
+                                    <option value="Custom">Any Region</option>
+                                    <option value="North America">North America</option>
+                                    <option value="South America">South America</option>
+                                    <option value="Europe">Europe</option>
+                                    <option value="Africa">Africa</option>
+                                    <option value="Asia">Asia</option>
+                                    <option value="Oceania">Oceania</option>
+                                </select>
+                                <button type="button" id="addFreeTextStopBtn" class="btn-outline">Add Stop</button>
+                            </div>
+
+                            <div class="draft-stops-wrap">
+                                <div class="draft-stops-head">
+                                    <span>Draft Stops (<strong id="draftStopCount">0</strong>)</span>
+                                    <button type="button" id="clearDraftStopsBtn" class="btn-ghost is-xs">Clear</button>
+                                </div>
+                                <ul id="draftStopsList" class="draft-stops-list"></ul>
+                            </div>
+                        </div>
+
+                        <div class="form-submit-row">
+                            <button type="submit" id="saveCustomListBtn" class="btn-solid">Save Private Bucket List</button>
+                            <span id="customFormStatus" class="form-status" aria-live="polite"></span>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Right: Public "User-Created" Community Hub + Your Private Lists -->
+                <section class="community-directory">
+                    <div class="panel">
+                        <div class="panel-head-row">
+                            <div>
+                                <h2 class="panel-title">Community Hub (&ldquo;User-Created&rdquo; Lists)</h2>
+                                <p class="panel-sub">Public travel bucket lists published by travelers. Adopt any deck into your tracker or copy a share link.</p>
+                            </div>
+                            <select id="communityCategoryFilter" class="select-input is-compact" aria-label="Filter community lists by category">
+                                <option value="ALL">All Themes</option>
+                                <option value="Food & Culture">Food &amp; Culture</option>
+                                <option value="Slow Travel">Slow Travel</option>
+                                <option value="Quick Wins">Quick Wins</option>
+                                <option value="History & Culture">History &amp; Culture</option>
+                                <option value="Wild Nature">Wild Nature</option>
+                                <option value="Coasts & Islands">Coasts &amp; Islands</option>
+                                <option value="Personal Goal">Personal Goal</option>
+                                <option value="Sports & Stadiums">Sports &amp; Stadiums</option>
+                            </select>
+                        </div>
+                        <div id="communityListsGrid" class="deck-cards-grid"></div>
+                    </div>
+
+                    <div class="panel private-lists-panel">
+                        <div class="panel-head-row">
+                            <div>
+                                <h2 class="panel-title">Your Private Lists</h2>
+                                <p class="panel-sub">Stored strictly in your browser. Share one selectively with a compact URL link whenever you want.</p>
+                            </div>
+                        </div>
+                        <div id="privateListsGrid" class="deck-cards-grid"></div>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 04: PASSPORT SNAPSHOT & BACKUP
+             ================================================================ -->
+        <section id="tabPanelPassport" class="tab-panel" data-panel="passport" role="tabpanel" hidden>
+            <div class="passport-layout">
+                <article id="passportCard" class="passport-card">
+                    <div class="passport-card-top">
+                        <div>
+                            <span class="passport-eyebrow">STAMPBOOK // TRAVELER LEDGER</span>
+                            <h2 id="passportArchetypeTitle">Blank Passport</h2>
+                            <p id="passportArchetypeSub" class="passport-sub"></p>
+                        </div>
+                        <div class="passport-seal" aria-hidden="true">
+                            <span>STAMP</span>
+                            <strong id="passportSealCount">0</strong>
+                        </div>
+                    </div>
+
+                    <div id="passportStatsGrid" class="passport-stats-grid"></div>
+
+                    <div class="passport-section">
+                        <h3>Earned Milestone Stamps</h3>
+                        <div id="passportBadgesRow" class="badges-row"></div>
+                    </div>
+
+                    <div class="passport-section">
+                        <h3>Completed Lists</h3>
+                        <div id="passportCompletedLists" class="completed-lists-row"></div>
+                    </div>
+                </article>
+
+                <aside class="panel backup-panel">
+                    <h2 class="panel-title">Share &amp; Backup Your Ledger</h2>
+                    <p class="panel-sub">Zero accounts required. Copy your passport stats, print a clean keepsake sheet, or move your entire progress between browsers via JSON.</p>
+
+                    <div class="backup-actions-stack">
+                        <button type="button" id="copyPassportSummaryBtn" class="btn-solid is-block">Copy Passport Summary Text</button>
+                        <button type="button" id="printPassportBtn" class="btn-outline is-block">Print / Save Passport PDF</button>
+                        <hr class="soft-rule">
+                        <button type="button" id="exportJsonBtn" class="btn-outline is-block">Download JSON Backup (.json)</button>
+                        <label class="btn-outline is-block file-upload-btn">
+                            <span>Import JSON Backup</span>
+                            <input type="file" id="importJsonInput" accept="application/json,.json" hidden>
+                        </label>
+                        <hr class="soft-rule">
+                        <button type="button" id="passportSampleBtn" class="btn-ghost is-block">Load Sample Explorer Profile</button>
+                        <button type="button" id="resetAllDataBtn" class="btn-danger-ghost is-block">Clear All Stamps &amp; Reset</button>
+                    </div>
+                    <p id="backupFeedback" class="form-status" aria-live="polite"></p>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <!-- Ripple Celebration Toast -->
+    <div id="rippleToast" class="ripple-toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Trip Year & Memory Note Modal -->
+    <div id="noteModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="noteModalTitle">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3 id="noteModalTitle">Trip Memory</h3>
+                <button type="button" id="closeNoteModalBtn" class="btn-ghost is-xs" aria-label="Close">✕</button>
+            </div>
+            <p id="noteModalSubtitle" class="muted-text small-copy"></p>
+            <form id="noteModalForm" class="custom-form">
+                <div class="field-group">
+                    <label for="noteYearInput">Year Visited (optional)</label>
+                    <input type="text" id="noteYearInput" class="text-input" maxlength="10" placeholder="e.g. 2025">
+                </div>
+                <div class="field-group">
+                    <label for="noteTextInput">Favorite Memory / Tip (optional)</label>
+                    <textarea id="noteTextInput" class="text-area" rows="3" maxlength="200" placeholder="e.g. Beat the sunrise crowd by starting at 6:30 AM."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn-solid">Save Memory</button>
+                    <button type="button" id="cancelNoteModalBtn" class="btn-ghost">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Storage Adapter Architecture Modal -->
+    <div id="storageModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="storageModalTitle">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3 id="storageModalTitle">Storage Architecture (Stage 1 &rarr; Stage 2 D1-Ready)</h3>
+                <button type="button" id="closeStorageModalBtn" class="btn-ghost is-xs" aria-label="Close">✕</button>
+            </div>
+            <div id="storageModalBody" class="storage-modal-body"></div>
+            <div class="modal-actions">
+                <button type="button" id="recheckD1Btn" class="btn-outline is-sm">Re-Check D1 Endpoint</button>
+                <button type="button" id="doneStorageModalBtn" class="btn-solid is-sm">Got It</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="lab-footer">
+        <div class="lab-footer-inner">
+            <span>Stampbook v1 &bull; Part of the <strong>Travel Command Suite</strong> on <a href="/">cgibsonlab.com</a></span>
+            <span>Zero accounts &bull; Zero tracking &bull; Ready for Stage 2 Cloudflare D1 Community Sync</span>
+        </div>
+    </footer>
+</body>
+</html>

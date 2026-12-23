@@ -3,9 +3,9 @@
 
     const FOCUS_CONFIG = {
         all: {
-            label: 'All 84 Tools',
+            label: 'All 85 Tools',
             order: ['clear-stories', 'money-odds', 'discovery-matchers', 'planners-utilities', 'teams-campaigns', 'web-email-checks', 'social-connection'],
-            summary: 'Showing the full archive: all 7 tracks (84 working tools).'
+            summary: 'Showing the full archive: all 7 tracks (85 working tools).'
         },
         stories: {
             label: 'Clear Stories & Explainers',
@@ -25,7 +25,7 @@
         planners: {
             label: 'Personal Planners & Utilities',
             order: ['planners-utilities'],
-            summary: 'Showing Track 04: Personal Planners & Everyday Utilities (11 tools).'
+            summary: 'Showing Track 04: Personal Planners & Everyday Utilities (12 tools).'
         },
         teams: {
             label: 'Running Teams & Campaigns',
@@ -80,7 +80,7 @@
             toggleArchiveBtn.setAttribute('aria-expanded', archiveOpen ? 'true' : 'false');
             toggleArchiveBtn.textContent = archiveOpen
                 ? 'Hide Full Archive'
-                : 'Browse All 84 Tools (7 Tracks)';
+                : 'Browse All 85 Tools (7 Tracks)';
         }
         if (!archiveOpen && statusEl) {
             statusEl.textContent = 'Showing all 17 flagship workbenches & standalones above. Open the individual 84-module archive or pick a track below.';

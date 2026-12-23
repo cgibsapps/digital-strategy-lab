@@ -105,7 +105,8 @@ window.LAB_JOB_PACKS = {
             'local-wild',
             'native-field-guide',
             'shoulder-season-finder',
-            'destination-dupe-matcher'
+            'destination-dupe-matcher',
+            'stampbook'
         ]
     },
     'common-thread': {

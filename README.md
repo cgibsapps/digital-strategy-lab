@@ -259,3 +259,4 @@ python3 -m http.server 8000
 ```
 
 Then open [http://localhost:8000/](http://localhost:8000/) in Chrome or Safari. *(To test Cloudflare Edge Functions for `indie-signal`, run `npx wrangler pages dev .`)*
+- **[Stampbook: Travel Bucket-List Atlas](/projects/stampbook/)** *(Travel Command Suite — Inspiration & Bucket Lists)* — Cross-List Ripple atlas tracking 15 curated global lists, Private & Public ("User-Created") lists, URL-hash sharing, Where Next? high-leverage trip recommender, and a D1-ready `StorageAdapter`. ([User Guide](docs/guides/stampbook-guide.md))

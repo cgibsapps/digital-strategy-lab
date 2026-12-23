@@ -792,7 +792,24 @@
     "title": "Cloudflare D1 (Free Edge SQLite)",
     "plain": "Cloudflare's serverless SQLite database whose free tier gives 5 million reads and 100,000 writes per day without pausing on idle projects.",
     "why": "Lets a real-friends group app sync votes and grocery claims across phones for $0/month."
-  }
+  },
+
+    'Place Graph': {
+        title: 'Place Graph (Connected Travel Atlas)',
+        plain: 'A shared map of canonical destinations where landmarks, parks, and states link upward to their country and continent.',
+        whyCares: 'Check off one place like Machu Picchu or Zion and every connected bucket list updates automatically with zero double-entry.'
+    },
+    'Seven Summits': {
+        title: 'The Seven Summits',
+        plain: 'The highest mountain on each of the seven continents (noting both Mt. Kosciuszko in Australia and Puncak Jaya in Indonesia for Oceania).',
+        whyCares: 'One of the world\'s most famous adventure checklists—ranging from a doable day hike in Australia to full expeditions.'
+    },
+    'StorageAdapter': {
+        title: 'Storage Adapter (Stage 1 -> Stage 2 Seam)',
+        plain: 'A clean code boundary that runs 100% in your browser today and upgrades to a cloud database like Cloudflare D1 later without rewriting the app.',
+        whyCares: 'Lets prototypes ship fast with zero logins or personal data while staying ready for live multi-user sync.'
+    }
+
 };
 
     const KEYS = Object.keys(GLOSSARY).sort((a, b) => b.length - a.length);
