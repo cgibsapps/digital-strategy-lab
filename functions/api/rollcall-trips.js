@@ -38,11 +38,45 @@ export async function onRequest(context) {
     return new Response(null, { status: 204, headers: { Allow: 'GET, POST, PUT, PATCH, OPTIONS' } });
   }
 
+  const url = new URL(request.url);
+
+  // Lightweight live health check (?health=1) so /projects/rollcall-live/ detects D1 immediately on load
+  if (method === 'GET' && url.searchParams.get('health') === '1') {
+    if (!env?.ROLLCALL_DB) {
+      return jsonResp({
+        ok: true,
+        d1Connected: false,
+        schemaReady: false,
+        secretConfigured: Boolean(env?.ROLLCALL_SESSION_SECRET),
+        localFallback: true,
+        reason: 'ROLLCALL_DB binding not found on this deployment.'
+      }, 200);
+    }
+    try {
+      await env.ROLLCALL_DB.prepare('SELECT 1 FROM rollcall_trips LIMIT 1').first();
+      return jsonResp({
+        ok: true,
+        d1Connected: true,
+        schemaReady: true,
+        secretConfigured: Boolean(env?.ROLLCALL_SESSION_SECRET),
+        localFallback: false
+      }, 200);
+    } catch (err) {
+      return jsonResp({
+        ok: false,
+        d1Connected: true,
+        schemaReady: false,
+        secretConfigured: Boolean(env?.ROLLCALL_SESSION_SECRET),
+        localFallback: true,
+        reason: 'ROLLCALL_DB is bound, but table rollcall_trips was not found. Execute docs/rollcall-d1-schema.sql.'
+      }, 200);
+    }
+  }
+
   if (!env?.ROLLCALL_DB) {
     return jsonResp({ ok: false, localFallback: true, reason: 'ROLLCALL_DB not bound yet' }, 200);
   }
 
-  const url = new URL(request.url);
   const tripId = String(url.searchParams.get('id') || '').trim();
 
   if (method === 'POST') {

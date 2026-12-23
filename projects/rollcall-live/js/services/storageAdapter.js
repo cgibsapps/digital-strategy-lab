@@ -26,7 +26,42 @@ function saveLocalMap(map) {
 
 export class RollcallStorageService {
   constructor() {
-    this.backendMode = 'checking'; // 'cloud_d1' | 'local_fallback'
+    this.backendMode = 'checking'; // 'checking' | 'cloud_d1' | 'schema_missing' | 'local_fallback'
+    this.backendReason = '';
+  }
+
+  /**
+   * Probes /api/rollcall-trips?health=1 on page boot so the UI immediately reflects
+   * whether Cloudflare D1 (ROLLCALL_DB) and the rollcall_trips table are live.
+   */
+  async checkHealth() {
+    try {
+      const res = await fetch('/api/rollcall-trips?health=1', { cache: 'no-store' });
+      if (res.ok) {
+        const ct = res.headers.get('content-type') || '';
+        if (ct.includes('application/json')) {
+          const data = await res.json();
+          if (data.d1Connected && data.schemaReady) {
+            this.backendMode = 'cloud_d1';
+            this.backendReason = data.secretConfigured
+              ? 'Connected to live Cloudflare D1 (ROLLCALL_DB) with signing secret active.'
+              : 'Connected to live Cloudflare D1 (ROLLCALL_DB). Tip: add ROLLCALL_SESSION_SECRET in Cloudflare Pages settings.';
+            return this.backendMode;
+          }
+          if (data.d1Connected && !data.schemaReady) {
+            this.backendMode = 'schema_missing';
+            this.backendReason = data.reason || 'ROLLCALL_DB is bound, but docs/rollcall-d1-schema.sql has not been executed yet.';
+            return this.backendMode;
+          }
+          this.backendMode = 'local_fallback';
+          this.backendReason = data.reason || 'ROLLCALL_DB binding not detected on this deployment yet.';
+          return this.backendMode;
+        }
+      }
+    } catch { /* local static server or offline */ }
+    this.backendMode = 'local_fallback';
+    this.backendReason = 'Running in local browser mode (no Cloudflare Pages Function detected).';
+    return this.backendMode;
   }
 
   getStoredSession(tripId) {

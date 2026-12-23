@@ -1,3 +1,205 @@
+/* ==========================================================================
+   Shared Digital Strategy Lab Chrome, Accessible Embed Bar & Page Margins
+   ========================================================================== */
+
+.lab-nav {
+  background: #171614;
+  color: #faf8f5;
+  border-bottom: 1px solid #2c2925;
+}
+
+.lab-nav-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.78rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.back-link {
+  color: #faf8f5;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.back-link:hover,
+.back-link:focus-visible {
+  color: #fdba74;
+  text-decoration: underline;
+}
+
+.nav-badge {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #f5f0e8;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.25rem 0.68rem;
+  border-radius: 999px;
+}
+
+/* Hidden by default; only shown when ?embed=true (body.embed-mode) with AAA contrast */
+.embed-bar {
+  display: none;
+  background: #171614;
+  color: #faf8f5;
+  border-bottom: 1px solid #2c2925;
+  padding: 0.6rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
+}
+
+.embed-bar span,
+.embed-bar strong {
+  color: #faf8f5;
+}
+
+.embed-bar a {
+  color: #fdba74;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.embed-bar a:hover,
+.embed-bar a:focus-visible {
+  color: #ffffff;
+}
+
+body.embed-mode .embed-bar {
+  display: flex;
+}
+
+body.embed-mode .lab-nav,
+body.embed-mode .tool-header,
+body.embed-mode .tool-notes-drawer,
+body.embed-mode footer {
+  display: none !important;
+}
+
+body.embed-mode .tool-container {
+  padding-top: 1.25rem;
+  padding-bottom: 2rem;
+}
+
+.tool-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2.25rem 1.75rem 4rem;
+  box-sizing: border-box;
+}
+
+.tool-header {
+  margin-bottom: 1.5rem;
+}
+
+.tool-eyebrow {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent, #b45309);
+  margin: 0 0 0.4rem;
+}
+
+.tool-header h1 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+  line-height: 1.18;
+  color: var(--text-primary, #181715);
+  margin: 0 0 0.6rem;
+}
+
+.tool-subtitle {
+  font-size: 1rem;
+  color: var(--text-muted, #57534e);
+  max-width: 820px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.framing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.framing-card {
+  background: var(--card-bg, #fffefb);
+  border: 1px solid var(--border, #e6e0d6);
+  border-left: 4px solid var(--accent, #b45309);
+  border-radius: 10px;
+  padding: 1.05rem 1.2rem;
+}
+
+.framing-card h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent, #b45309);
+  margin: 0 0 0.45rem;
+}
+
+.framing-card p {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-muted, #57534e);
+  margin: 0;
+}
+
+.walkthrough-box {
+  background: var(--bg-color, #faf8f5);
+  border: 1px solid var(--border, #e6e0d6);
+  border-left: 4px solid var(--accent, #b45309);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.walkthrough-box h3 {
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent, #b45309);
+  margin: 0 0 0.55rem;
+}
+
+.walkthrough-box ol {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-primary, #181715);
+}
+
+@media (max-width: 820px) {
+  .framing-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .lab-nav-inner {
+    padding: 0.7rem 1rem;
+  }
+  .tool-container {
+    padding: 1.35rem 1rem 3rem;
+  }
+}
+
 /* Rollcall v1 Lab Sandbox — Scoped Editorial Styles (Track 04: planners-utilities) */
 
 .rc-shell {

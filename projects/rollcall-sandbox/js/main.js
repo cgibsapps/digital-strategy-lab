@@ -596,7 +596,7 @@ function bindEvents() {
 
 document.addEventListener('DOMContentLoaded', () => {
   if (new URLSearchParams(window.location.search).get('embed') === 'true') {
-    document.body.classList.add('is-embedded');
+    document.body.classList.add('embed-mode');
   }
   bindEvents();
   renderAll();

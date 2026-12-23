@@ -71,12 +71,22 @@ function showToast(msg) {
 function updateBackendBadge() {
   const el = document.getElementById('backendStatusBadge');
   if (!el) return;
-  if (storageService.backendMode === 'cloud_d1') {
+  if (storageService.backendMode === 'checking') {
+    el.className = 'rc2-badge';
+    el.textContent = 'Checking Cloud Sync…';
+    el.title = 'Checking Cloudflare D1 connection...';
+  } else if (storageService.backendMode === 'cloud_d1') {
     el.className = 'rc2-badge green';
     el.textContent = 'Live Cloud Sync (Cloudflare D1)';
+    el.title = storageService.backendReason || 'Connected to Cloudflare D1';
+  } else if (storageService.backendMode === 'schema_missing') {
+    el.className = 'rc2-badge amber';
+    el.textContent = 'D1 Bound — Run Schema SQL';
+    el.title = storageService.backendReason || 'Run docs/rollcall-d1-schema.sql in Cloudflare D1 Console';
   } else {
     el.className = 'rc2-badge teal';
     el.textContent = 'Local Mode (D1-Ready)';
+    el.title = storageService.backendReason || 'Using browser localStorage';
   }
 }
 
@@ -143,6 +153,14 @@ function renderLauncher() {
         </div>
       </section>
     ` : ''}
+
+    <div class="rc2-sandbox-callout">
+      <div>
+        <strong>Aren&rsquo;t ready to make a trip yet? Want to test things out first?</strong>
+        <p>Play with 6 pre-filled sample trips (beach house, flights, international, bach weekend) in the zero-setup sandbox before creating a real trip.</p>
+      </div>
+      <a href="/projects/rollcall-sandbox/" class="rc2-sandbox-link">Open v1 Lab Sandbox &rarr;</a>
+    </div>
 
     <section class="rc2-card" style="margin-bottom:1.15rem;">
       <div class="rc2-head-row">
@@ -1425,18 +1443,24 @@ async function openTripById(tripId) {
 
 document.addEventListener('DOMContentLoaded', async () => {
   const params = new URLSearchParams(window.location.search);
-  if (params.get('embed') === 'true') document.body.classList.add('is-embedded');
+  if (params.get('embed') === 'true') document.body.classList.add('embed-mode');
   if (params.get('app') === 'true') document.body.classList.add('is-pure-app');
 
   bindEvents();
+  updateBackendBadge();
+
+  // Immediately verify live Cloudflare D1 health on load (no need to create a trip first)
+  const healthPromise = storageService.checkHealth().then(() => updateBackendBadge());
 
   const tripParam = params.get('trip');
   if (tripParam) {
     await openTripById(tripParam);
+    await healthPromise;
   } else {
     renderApp();
     try {
       if (!localStorage.getItem(TUTORIAL_KEY)) openTutorial();
     } catch { openTutorial(); }
+    await healthPromise;
   }
 });
