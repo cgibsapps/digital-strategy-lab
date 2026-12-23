@@ -1,14 +1,13 @@
 /**
  * Stampbook — Stage 1 -> Stage 2 Storage Adapter
  *
- * Stage 1 (Default v1): Uses LocalStorageAdapter for 100% client-side, zero-PII
- * persistence of personal stamps, notes, private lists, and local "User-Created"
- * public lists — plus zero-backend URL-hash list sharing (#list=...).
+ * Stage 1 (Default v1.5): LocalStorageAdapter keeps personal stamps, memories,
+ * wishlist, Private lists, and local User-Created public lists in the browser
+ * with zero logins and zero-backend URL-hash sharing (#list=...).
  *
- * Stage 2 (Drop-In Cloudflare D1 Upgrade): When `/api/stampbook-lists` is deployed
- * and bound to Cloudflare D1 (`STAMPBOOK_DB`), `D1ApiAdapter` activates automatically
- * on boot so "User-Created" public lists publish globally across all visitors while
- * personal stamps & Private lists remain safely local in the browser.
+ * Stage 2 (Drop-In Cloudflare D1 Upgrade): Auto-detects `/api/stampbook-lists?health=1`
+ * on boot and upgrades Public "User-Created" lists to live global Cloudflare D1 sync
+ * while personal stamps & Private lists remain strictly local in the browser.
  */
 
 export const PERSONAL_STORAGE_KEY = 'stampbook_personal_v1';
@@ -17,21 +16,23 @@ export const D1_API_ENDPOINT = '/api/stampbook-lists';
 
 export const DEFAULT_PERSONAL_STATE = {
     version: 1,
-    stamps: {},         // { [itemId]: { year: '', note: '', stampedAt: ISO } }
-    wishlist: {},       // { [itemId]: true }
+    stamps: {},
+    wishlist: {},
     activeListIds: [
-        'curated-natural-wonders',
-        'curated-new-wonders',
-        'curated-ancient-wonders',
         'curated-continents',
-        'curated-us-states',
-        'curated-us-parks',
         'curated-all-countries',
         'curated-south-america',
-        'curated-africa'
+        'curated-us-states',
+        'curated-natural-wonders',
+        'curated-new-wonders',
+        'curated-world-museums',
+        'curated-us-parks',
+        'curated-mlb-ballparks',
+        'curated-nfl-stadiums',
+        'curated-quick-wins'
     ],
-    privateLists: [],   // User-created Private lists (always local)
-    adoptedCommunityIds: [], // Community public lists the user opted to track
+    privateLists: [],
+    adoptedCommunityIds: [],
     settings: {
         autoRipple: true,
         includeDcInStates: true
@@ -66,14 +67,10 @@ function deepMergePersonal(saved) {
     };
 }
 
-/**
- * Encode/Decode any custom list into a compact URL hash (#list=...)
- * so users can share custom lists with friends even in 100% client-side v1.
- */
 export function encodeListToHash(list) {
     const compact = {
         t: String(list.title || '').slice(0, 90),
-        c: String(list.category || 'Custom').slice(0, 40),
+        c: String(list.theme || list.category || 'Personal Goal').slice(0, 40),
         i: String(list.icon || '📌').slice(0, 8),
         a: String(list.creator || '@traveler').slice(0, 32),
         d: String(list.description || '').slice(0, 220),
@@ -120,7 +117,8 @@ export function decodeListFromHash(hashStr, placeById) {
         return {
             id: `shared-${Date.now()}`,
             title: String(parsed.t),
-            category: String(parsed.c || 'User-Created'),
+            theme: String(parsed.c || 'Personal Goal'),
+            category: String(parsed.c || 'Personal Goal'),
             icon: String(parsed.i || '📌'),
             creator: String(parsed.a || '@traveler'),
             description: String(parsed.d || 'Shared custom travel bucket list.'),
@@ -134,9 +132,6 @@ export function decodeListFromHash(hashStr, placeById) {
     }
 }
 
-/**
- * Stage 1 Adapter: 100% Browser localStorage
- */
 export class LocalStorageAdapter {
     constructor() {
         this.mode = 'local';
@@ -175,11 +170,6 @@ export class LocalStorageAdapter {
     }
 }
 
-/**
- * Stage 2 Adapter: Cloudflare Pages Function + D1 Global Community Directory
- * Personal stamps & Private lists STILL stay strictly client-side (zero PII).
- * Public "User-Created" lists sync to `/api/stampbook-lists`.
- */
 export class D1ApiAdapter extends LocalStorageAdapter {
     constructor(endpoint = D1_API_ENDPOINT) {
         super();
@@ -228,11 +218,6 @@ export class D1ApiAdapter extends LocalStorageAdapter {
     }
 }
 
-/**
- * Auto-detecting Storage Service
- * Boots instantly in Local Mode and runs a lightweight non-blocking health probe
- * against `/api/stampbook-lists?health=1` to upgrade seamlessly when D1 is live.
- */
 export class StampbookStorageService {
     constructor() {
         this.local = new LocalStorageAdapter();
@@ -251,13 +236,9 @@ export class StampbookStorageService {
             const res = await fetch(`${D1_API_ENDPOINT}?health=1`, {
                 headers: { Accept: 'application/json' }
             });
-            if (!res.ok) {
-                return this.healthStatus;
-            }
+            if (!res.ok) return this.healthStatus;
             const ct = res.headers.get('content-type') || '';
-            if (!ct.includes('application/json')) {
-                return this.healthStatus;
-            }
+            if (!ct.includes('application/json')) return this.healthStatus;
             const data = await res.json();
             if (data && data.ok && data.d1Bound && data.schemaReady) {
                 this.active = new D1ApiAdapter(D1_API_ENDPOINT);
@@ -278,28 +259,14 @@ export class StampbookStorageService {
                 };
             }
         } catch {
-            // Expected in Stage 1 static hosting — stay silently in Local Mode (D1-Ready)
+            // Expected in Stage 1 static hosting
         }
         return this.healthStatus;
     }
 
-    loadPersonalState() {
-        return this.local.loadPersonalState();
-    }
-
-    savePersonalState(state) {
-        return this.local.savePersonalState(state);
-    }
-
-    async listPublicUserLists() {
-        return this.active.listPublicUserLists();
-    }
-
-    async publishPublicList(listObj) {
-        return this.active.publishPublicList(listObj);
-    }
-
-    async deletePublicList(listId, editPin = '') {
-        return this.active.deletePublicList(listId, editPin);
-    }
+    loadPersonalState() { return this.local.loadPersonalState(); }
+    savePersonalState(state) { return this.local.savePersonalState(state); }
+    async listPublicUserLists() { return this.active.listPublicUserLists(); }
+    async publishPublicList(listObj) { return this.active.publishPublicList(listObj); }
+    async deletePublicList(listId, editPin = '') { return this.active.deletePublicList(listId, editPin); }
 }

@@ -1,5 +1,5 @@
 import { PLACES, PLACE_BY_ID } from './data/placesData.js';
-import { CURATED_LISTS } from './data/curatedLists.js';
+import { CURATED_LISTS, LIST_THEMES } from './data/curatedLists.js';
 import { SEEDED_COMMUNITY_LISTS } from './data/communityLists.js';
 import {
     StampbookStorageService,
@@ -7,8 +7,9 @@ import {
     decodeListFromHash
 } from './services/storageAdapter.js';
 import {
-    resolveListItems,
+    getAllCuratedDecorated,
     getAllTrackedLists,
+    getAllInspectableLists,
     computeListProgress,
     togglePlaceStamp,
     toggleWishlistItem,
@@ -20,17 +21,11 @@ import {
 } from './engine/atlasEngine.js';
 import { renderWorldAtlasSvg } from './components/worldAtlasSvg.js';
 
-// ============================================================================
-// Embed Mode Detection (?embed=true for Travel Command Suite Workbench)
-// ============================================================================
 const urlParams = new URLSearchParams(window.location.search);
 if (urlParams.get('embed') === 'true') {
     document.body.classList.add('embed-mode');
 }
 
-// ============================================================================
-// App State & Services
-// ============================================================================
 const storage = new StampbookStorageService();
 let personalState = storage.loadPersonalState();
 let userPublicLists = [];
@@ -38,6 +33,9 @@ let pendingSharedList = null;
 
 const ui = {
     activeTab: 'lists',
+    sidebarMode: 'tracked',   // 'tracked' | 'catalog'
+    activeTheme: 'ALL',       // 'ALL' | 'Geography' | 'Attractions' | 'Nature' | 'Sports' | 'Culture' | 'Journeys' | 'Custom'
+    listTitleSearch: '',
     selectedListId: 'curated-natural-wonders',
     activeRegion: 'ALL',
     placeSearch: '',
@@ -51,9 +49,6 @@ const ui = {
 
 let toastTimer = null;
 
-// ============================================================================
-// DOM References
-// ============================================================================
 const dom = {
     storageBadgeBtn: document.getElementById('storageBadgeBtn'),
     storageBadgeText: document.getElementById('storageBadgeText'),
@@ -68,7 +63,7 @@ const dom = {
     statContinents: document.getElementById('statContinents'),
     statStates: document.getElementById('statStates'),
     statParks: document.getElementById('statParks'),
-    statWonders: document.getElementById('statWonders'),
+    statIcons: document.getElementById('statIcons'),
     autoRippleToggle: document.getElementById('autoRippleToggle'),
     loadSampleBtn: document.getElementById('loadSampleBtn'),
 
@@ -80,10 +75,15 @@ const dom = {
     worldAtlasRoot: document.getElementById('worldAtlasRoot'),
     activeRegionBadge: document.getElementById('activeRegionBadge'),
     clearRegionBtn: document.getElementById('clearRegionBtn'),
-    openCatalogToggleBtn: document.getElementById('openCatalogToggleBtn'),
-    closeCatalogBtn: document.getElementById('closeCatalogBtn'),
-    curatedCatalogDrawer: document.getElementById('curatedCatalogDrawer'),
-    curatedCatalogChecklist: document.getElementById('curatedCatalogChecklist'),
+
+    modeTrackedBtn: document.getElementById('modeTrackedBtn'),
+    modeCatalogBtn: document.getElementById('modeCatalogBtn'),
+    trackedTotalCount: document.getElementById('trackedTotalCount'),
+    listTitleSearchInput: document.getElementById('listTitleSearchInput'),
+    trackThemeBatchBtn: document.getElementById('trackThemeBatchBtn'),
+    themeFilterPills: document.getElementById('themeFilterPills'),
+    sidebarHeading: document.getElementById('sidebarHeading'),
+    sidebarSub: document.getElementById('sidebarSub'),
     trackedListsNav: document.getElementById('trackedListsNav'),
     jumpCreateListBtn: document.getElementById('jumpCreateListBtn'),
 
@@ -102,7 +102,6 @@ const dom = {
     customCategorySelect: document.getElementById('customCategorySelect'),
     customIconSelect: document.getElementById('customIconSelect'),
     customCreatorInput: document.getElementById('customCreatorInput'),
-    creatorHandleField: document.getElementById('creatorHandleField'),
     customDescInput: document.getElementById('customDescInput'),
     canonicalPickerInput: document.getElementById('canonicalPickerInput'),
     canonicalPickerResults: document.getElementById('canonicalPickerResults'),
@@ -150,9 +149,6 @@ const dom = {
     doneStorageModalBtn: document.getElementById('doneStorageModalBtn')
 };
 
-// ============================================================================
-// Helpers
-// ============================================================================
 function esc(str) {
     return String(str ?? '')
         .replace(/&/g, '&amp;')
@@ -180,9 +176,7 @@ function showToast(title, body = '') {
     dom.rippleToast.innerHTML = `<strong>${esc(title)}</strong>${body ? `<span>${esc(body)}</span>` : ''}`;
     dom.rippleToast.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-        dom.rippleToast.hidden = true;
-    }, 4200);
+    toastTimer = setTimeout(() => { dom.rippleToast.hidden = true; }, 4200);
 }
 
 function setActiveTab(tabKey) {
@@ -206,6 +200,21 @@ function updateStorageBadge() {
     }
 }
 
+function toggleCuratedTracked(listId) {
+    const set = new Set(personalState.activeListIds || []);
+    if (set.has(listId)) {
+        if (set.size <= 1) {
+            showToast('Keep at least one list tracked', 'Track another list first before hiding your last one.');
+            return;
+        }
+        set.delete(listId);
+    } else {
+        set.add(listId);
+    }
+    personalState.activeListIds = Array.from(set);
+    persistPersonal();
+}
+
 async function copyShareLinkForList(listObj) {
     const hash = encodeListToHash(listObj);
     const base = `${window.location.origin}${window.location.pathname}`;
@@ -227,11 +236,13 @@ function renderSummaryRibbon(trackedLists) {
     dom.statContinents.innerHTML = `${snap.continents} <small>/ 7</small>`;
     dom.statStates.innerHTML = `${snap.usStates} <small>/ 50</small>`;
     dom.statParks.innerHTML = `${snap.usParks} <small>/ 63</small>`;
-    dom.statWonders.innerHTML = `${snap.totalWonders} <small>/ 21</small>`;
+    const iconsCount = snap.totalWonders + snap.sportsVenues + snap.museums + snap.skiResorts;
+    dom.statIcons.innerHTML = `${iconsCount} <small>stamped</small>`;
     dom.autoRippleToggle.checked = personalState.settings?.autoRipple !== false;
 
     const allPublic = getAllPublicLists();
     dom.customTabCount.textContent = String(allPublic.length + (personalState.privateLists || []).length);
+    dom.trackedTotalCount.textContent = String(trackedLists.length);
 }
 
 function renderWorldAtlas() {
@@ -258,61 +269,139 @@ function renderWorldAtlas() {
     });
 }
 
-function renderCuratedCatalogChecklist() {
-    const activeSet = new Set(personalState.activeListIds || []);
-    dom.curatedCatalogChecklist.innerHTML = CURATED_LISTS.map(l => {
-        const checked = activeSet.has(l.id) ? 'checked' : '';
+function renderThemeBar(trackedLists, allCurated) {
+    const isCatalog = ui.sidebarMode === 'catalog';
+    dom.modeTrackedBtn.classList.toggle('is-active', !isCatalog);
+    dom.modeCatalogBtn.classList.toggle('is-active', isCatalog);
+
+    const pool = isCatalog ? allCurated : trackedLists;
+    const countForTheme = themeId => {
+        if (themeId === 'ALL') return pool.length;
+        if (themeId === 'Custom') return pool.filter(l => l.sourceType !== 'curated').length;
+        return pool.filter(l => (l.theme || l.category) === themeId).length;
+    };
+
+    const pillDefs = [
+        { id: 'ALL', label: 'All Themes', icon: '✦' },
+        ...LIST_THEMES.map(t => ({ id: t.id, label: t.id === 'Attractions' ? 'Attractions' : t.id, icon: t.icon })),
+        ...(!isCatalog ? [{ id: 'Custom', label: 'My Custom', icon: '📌' }] : [])
+    ];
+
+    if (isCatalog && ui.activeTheme === 'Custom') {
+        ui.activeTheme = 'ALL';
+    }
+
+    dom.themeFilterPills.innerHTML = pillDefs.map(p => {
+        const cnt = countForTheme(p.id);
+        const active = ui.activeTheme === p.id;
         return `
-            <label class="catalog-check-item">
-                <input type="checkbox" data-toggle-curated="${esc(l.id)}" ${checked}>
-                <span>${esc(l.icon)} <strong>${esc(l.title)}</strong> <small class="muted-text">(${l.itemIds.length})</small></span>
-            </label>
+            <button type="button" class="theme-pill-btn ${active ? 'is-active' : ''}" data-theme-pill="${esc(p.id)}">
+                <span>${esc(p.icon)} ${esc(p.label)}</span>
+                <span class="theme-pill-count">${cnt}</span>
+            </button>
         `;
     }).join('');
 
-    dom.curatedCatalogChecklist.querySelectorAll('[data-toggle-curated]').forEach(cb => {
-        cb.addEventListener('change', () => {
-            const id = cb.dataset.toggleCurated;
-            const set = new Set(personalState.activeListIds || []);
-            if (cb.checked) set.add(id);
-            else if (set.size > 1) set.delete(id);
-            else {
-                cb.checked = true;
-                showToast('Keep at least one list active', 'You can always swap in a different list first.');
-                return;
+    dom.themeFilterPills.querySelectorAll('[data-theme-pill]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            ui.activeTheme = btn.dataset.themePill;
+            // If user clicks a theme that has 0 tracked lists while in tracked mode, auto-switch to All 50 catalog so they immediately see the lists!
+            if (ui.sidebarMode === 'tracked' && ui.activeTheme !== 'ALL' && ui.activeTheme !== 'Custom') {
+                const trackedInTheme = trackedLists.filter(l => (l.theme || l.category) === ui.activeTheme).length;
+                if (trackedInTheme === 0) {
+                    ui.sidebarMode = 'catalog';
+                    showToast(`Switched to All 50 Pre-Loaded Lists`, `Showing all ${ui.activeTheme} lists — click + on any list to add it to your Tracked deck.`);
+                }
             }
-            personalState.activeListIds = Array.from(set);
-            persistPersonal();
             renderAll();
         });
     });
+
+    // Show "+ Track All in Theme" button when browsing catalog with a specific theme active
+    const showBatch = isCatalog && ui.activeTheme !== 'ALL' && ui.activeTheme !== 'Custom';
+    dom.trackThemeBatchBtn.hidden = !showBatch;
+    if (showBatch) {
+        const themeCurated = allCurated.filter(l => l.theme === ui.activeTheme);
+        const untracked = themeCurated.filter(l => !l.isTracked);
+        dom.trackThemeBatchBtn.textContent = untracked.length
+            ? `+ Track All ${themeCurated.length} ${ui.activeTheme} Lists`
+            : `✓ All ${themeCurated.length} ${ui.activeTheme} Lists Tracked`;
+        dom.trackThemeBatchBtn.disabled = untracked.length === 0;
+    }
 }
 
-function renderTrackedListsNav(trackedLists) {
-    if (!trackedLists.some(l => l.id === ui.selectedListId) && trackedLists.length) {
-        ui.selectedListId = trackedLists[0].id;
+function renderListsSidebar(trackedLists, allCurated) {
+    const isCatalog = ui.sidebarMode === 'catalog';
+    dom.sidebarHeading.textContent = isCatalog ? 'All 50 Pre-Loaded Lists' : 'Your Tracked Lists';
+    dom.sidebarSub.textContent = isCatalog
+        ? 'Click any list to inspect & stamp immediately, or tap + / ✓ to pin it to your Tracked deck.'
+        : 'Filtered by theme above. Switch to "Browse All 50" anytime to explore Sports, Museums, Ski & more.';
+
+    const pool = isCatalog ? allCurated : trackedLists;
+    const q = ui.listTitleSearch.trim().toLowerCase();
+
+    const visible = pool.filter(l => {
+        if (ui.activeTheme === 'Custom') {
+            if (l.sourceType === 'curated') return false;
+        } else if (ui.activeTheme !== 'ALL') {
+            if ((l.theme || l.category) !== ui.activeTheme) return false;
+        }
+        if (q) {
+            const hay = `${l.title} ${l.theme || ''} ${l.category || ''} ${l.description || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+        }
+        return true;
+    });
+
+    if (!visible.length) {
+        dom.trackedListsNav.innerHTML = `
+            <div class="empty-state">
+                No lists match this filter.
+                ${!isCatalog ? '<br><button type="button" id="emptySwitchCatalogBtn" class="btn-outline is-xs" style="margin-top:0.55rem;">Browse All 50 Pre-Loaded Lists</button>' : ''}
+            </div>
+        `;
+        document.getElementById('emptySwitchCatalogBtn')?.addEventListener('click', () => {
+            ui.sidebarMode = 'catalog';
+            renderAll();
+        });
+        return;
     }
 
-    dom.trackedListsNav.innerHTML = trackedLists.map(list => {
+    dom.trackedListsNav.innerHTML = visible.map(list => {
         const prog = computeListProgress(list, personalState);
         const isSel = list.id === ui.selectedListId;
-        const badgeCls = list.sourceType === 'private' ? 'is-private' : (list.sourceType === 'community' ? 'is-public' : 'is-curated');
-        const badgeLbl = list.sourceType === 'private' ? 'Private' : (list.sourceType === 'community' ? 'User-Created' : list.category);
+        const themeKey = list.theme || list.category || 'Geography';
+        const badgeCls = list.sourceType === 'private'
+            ? 'is-private'
+            : (list.sourceType === 'community' ? 'is-public' : `is-theme-${themeKey}`);
+        const badgeLbl = list.sourceType === 'private'
+            ? 'Private'
+            : (list.sourceType === 'community' ? 'User-Created' : themeKey);
 
         return `
-            <button type="button" class="list-nav-card ${isSel ? 'is-selected' : ''}" data-select-list="${esc(list.id)}">
-                <div class="list-nav-top">
-                    <span class="list-nav-title">${esc(list.icon || '📌')} ${esc(list.title)}</span>
-                    <span class="list-nav-count">${prog.done}/${prog.total}</span>
-                </div>
-                <div class="progress-track">
-                    <div class="progress-fill ${prog.pct === 100 ? 'is-complete' : ''}" style="width: ${prog.pct}%"></div>
-                </div>
-                <div class="list-nav-meta">
-                    <span class="pill-tag ${badgeCls}">${esc(badgeLbl)}</span>
-                    <span>${prog.pct}% done${prog.wishCount ? ` · ${prog.wishCount} ★` : ''}</span>
-                </div>
-            </button>
+            <div class="list-nav-row">
+                <button type="button" class="list-nav-card ${isSel ? 'is-selected' : ''}" data-select-list="${esc(list.id)}">
+                    <div class="list-nav-top">
+                        <span class="list-nav-title">${esc(list.icon || '📌')} ${esc(list.title)}</span>
+                        <span class="list-nav-count">${prog.done}/${prog.total}</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill ${prog.pct === 100 ? 'is-complete' : ''}" style="width: ${prog.pct}%"></div>
+                    </div>
+                    <div class="list-nav-meta">
+                        <span class="pill-tag ${badgeCls}">${esc(badgeLbl)}</span>
+                        <span>${prog.pct}% done${prog.wishCount ? ` · ${prog.wishCount} ★` : ''}</span>
+                    </div>
+                </button>
+                ${isCatalog ? `
+                    <button type="button"
+                            class="quick-track-btn ${list.isTracked ? 'is-tracked' : ''}"
+                            data-quick-track="${esc(list.id)}"
+                            title="${list.isTracked ? 'Pinned in My Tracked Lists (click to hide)' : 'Pin to My Tracked Lists'}">
+                        ${list.isTracked ? '✓' : '+'}
+                    </button>
+                ` : ''}
+            </div>
         `;
     }).join('');
 
@@ -324,10 +413,17 @@ function renderTrackedListsNav(trackedLists) {
             renderAll();
         });
     });
+
+    dom.trackedListsNav.querySelectorAll('[data-quick-track]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            toggleCuratedTracked(btn.dataset.quickTrack);
+            renderAll();
+        });
+    });
 }
 
-function renderListInspector(trackedLists) {
-    const list = trackedLists.find(l => l.id === ui.selectedListId) || trackedLists[0];
+function renderListInspector(trackedLists, allInspectable) {
+    const list = allInspectable.get(ui.selectedListId) || trackedLists[0] || CURATED_LISTS[0];
     if (!list) {
         dom.listInspectorHeader.innerHTML = '<p class="muted-text">Select or create a bucket list to get started.</p>';
         dom.listItemsGrid.innerHTML = '';
@@ -335,10 +431,18 @@ function renderListInspector(trackedLists) {
     }
 
     const prog = computeListProgress(list, personalState);
-    const badgeCls = list.sourceType === 'private' ? 'is-private' : (list.sourceType === 'community' ? 'is-public' : 'is-curated');
+    const themeKey = list.theme || list.category || 'Geography';
+    const badgeCls = list.sourceType === 'private'
+        ? 'is-private'
+        : (list.sourceType === 'community' ? 'is-public' : `is-theme-${themeKey}`);
     const badgeText = list.sourceType === 'private'
         ? 'Private (Local Only)'
-        : (list.sourceType === 'community' ? `User-Created by ${list.creator || '@traveler'}` : `Curated • ${list.difficulty || list.category}`);
+        : (list.sourceType === 'community'
+            ? `User-Created by ${list.creator || '@traveler'}`
+            : `${themeKey} • ${list.difficulty || 'Pre-Loaded'}`);
+
+    const isCurated = list.sourceType === 'curated';
+    const isTracked = (personalState.activeListIds || []).includes(list.id);
 
     dom.listInspectorHeader.innerHTML = `
         <div class="inspector-top-row">
@@ -349,7 +453,15 @@ function renderListInspector(trackedLists) {
                 </div>
                 <p class="inspector-desc">${esc(list.description || '')}</p>
             </div>
-            ${list.sourceType !== 'curated' ? `<button type="button" id="shareActiveListBtn" class="btn-outline is-sm">Copy Share Link</button>` : ''}
+            <div class="inspector-header-actions">
+                ${isCurated ? `
+                    <button type="button" id="inspectorTrackToggleBtn" class="${isTracked ? 'btn-outline' : 'btn-solid'} is-sm">
+                        ${isTracked ? '✓ In My Tracked Lists' : '+ Add to My Tracked Lists'}
+                    </button>
+                ` : `
+                    <button type="button" id="shareActiveListBtn" class="btn-outline is-sm">Copy Share Link</button>
+                `}
+            </div>
         </div>
         <div class="inspector-progress-bar">
             <div class="progress-track">
@@ -359,12 +471,12 @@ function renderListInspector(trackedLists) {
         </div>
     `;
 
-    const shareBtn = document.getElementById('shareActiveListBtn');
-    if (shareBtn) {
-        shareBtn.addEventListener('click', () => copyShareLinkForList(list));
-    }
+    document.getElementById('shareActiveListBtn')?.addEventListener('click', () => copyShareLinkForList(list));
+    document.getElementById('inspectorTrackToggleBtn')?.addEventListener('click', () => {
+        toggleCuratedTracked(list.id);
+        renderAll();
+    });
 
-    // Optional bonus toggle (e.g., Include Washington, D.C. in 50 US States)
     if (list.optionalBonusId === 'us-dc') {
         dom.listBonusOptions.hidden = false;
         dom.listBonusOptions.innerHTML = `
@@ -372,7 +484,7 @@ function renderListInspector(trackedLists) {
                 <input type="checkbox" id="includeDcToggle" ${personalState.settings?.includeDcInStates !== false ? 'checked' : ''}>
                 <span>Include Washington, D.C. (+1 capital bonus)</span>
             </label>
-            <span class="muted-text">Tip: Clicking any US National Park automatically stamps its home state too!</span>
+            <span class="muted-text">Tip: Stamping any US National Park, NFL/MLB/NBA stadium, capital, or highpoint automatically stamps its home state!</span>
         `;
         document.getElementById('includeDcToggle')?.addEventListener('change', e => {
             personalState.settings.includeDcInStates = e.target.checked;
@@ -384,12 +496,21 @@ function renderListInspector(trackedLists) {
         dom.listBonusOptions.innerHTML = `
             <span><strong>Candid Historical Note:</strong> Only the Great Pyramid of Giza still stands. Checking off the other 6 tracks visiting their ancient ruins, sanctuaries, or historic harbors.</span>
         `;
+    } else if (list.id === 'curated-nfl-stadiums') {
+        dom.listBonusOptions.hidden = false;
+        dom.listBonusOptions.innerHTML = `
+            <span><strong>30 Venues = All 32 NFL Teams:</strong> MetLife Stadium hosts both the Giants &amp; Jets, and SoFi Stadium hosts both the Rams &amp; Chargers. Every stadium ripples straight into its home state.</span>
+        `;
+    } else if (list.id === 'curated-nba-arenas' || list.id === 'curated-nhl-arenas') {
+        dom.listBonusOptions.hidden = false;
+        dom.listBonusOptions.innerHTML = `
+            <span><strong>Shared Arena Sync:</strong> Buildings that host both NBA &amp; NHL (MSG, TD Garden, United Center, Scotiabank Arena, Capital One Arena, etc.) are linked—stamp once to credit both leagues!</span>
+        `;
     } else {
         dom.listBonusOptions.hidden = true;
         dom.listBonusOptions.innerHTML = '';
     }
 
-    // Filter items by active region, search query, and status filter
     const q = ui.placeSearch.trim().toLowerCase();
     const stamps = personalState.stamps || {};
     const wishlist = personalState.wishlist || {};
@@ -469,7 +590,7 @@ function renderListInspector(trackedLists) {
                 if (count > 1) {
                     showToast(
                         `Cross-List Ripple: +${count} milestones unlocked!`,
-                        `Stamping ${placeName} updated ${res.affectedListCount} active bucket list${res.affectedListCount === 1 ? '' : 's'} at once.`
+                        `Stamping ${placeName} updated ${Math.max(1, res.affectedListCount)} active bucket list${res.affectedListCount === 1 ? '' : 's'} at once.`
                     );
                 } else {
                     showToast(`Stamped: ${placeName}`, `Updated ${Math.max(1, res.affectedListCount)} active list${res.affectedListCount === 1 ? '' : 's'}.`);
@@ -576,7 +697,7 @@ function renderRecommendations(trackedLists) {
 function renderDraftStops() {
     dom.draftStopCount.textContent = String(ui.draftStops.length);
     if (!ui.draftStops.length) {
-        dom.draftStopsList.innerHTML = '<li class="muted-text small-copy">No stops added yet. Search the Place Graph above or type any custom goal.</li>';
+        dom.draftStopsList.innerHTML = '<li class="muted-text small-copy">No stops added yet. Search the 855-place graph above or type any custom goal.</li>';
         return;
     }
     dom.draftStopsList.innerHTML = ui.draftStops.map((s, idx) => `
@@ -598,19 +719,21 @@ function renderDraftStops() {
 }
 
 function renderCommunityAndPrivate() {
-    const allPub = getAllPublicLists().filter(l =>
-        ui.communityCategory === 'ALL' || l.category === ui.communityCategory
-    );
+    const allPub = getAllPublicLists().filter(l => {
+        const theme = l.theme || l.category || 'Personal Goal';
+        return ui.communityCategory === 'ALL' || theme === ui.communityCategory;
+    });
     const adoptedSet = new Set(personalState.adoptedCommunityIds || []);
 
     dom.communityListsGrid.innerHTML = allPub.map(list => {
         const prog = computeListProgress(list, personalState);
         const isAdopted = adoptedSet.has(list.id) || Boolean(list.isOwnedByUser);
+        const themeLbl = list.theme || list.category || 'User-Created';
         return `
             <article class="deck-card">
                 <div>
                     <div class="deck-card-head">
-                        <span class="pill-tag is-public">User-Created</span>
+                        <span class="pill-tag is-public">User-Created • ${esc(themeLbl)}</span>
                         <span class="muted-text small-copy">${esc(list.creator || '@traveler')}</span>
                     </div>
                     <h3>${esc(list.icon || '📌')} ${esc(list.title)}</h3>
@@ -643,7 +766,7 @@ function renderCommunityAndPrivate() {
                 <div>
                     <div class="deck-card-head">
                         <span class="pill-tag is-private">Private</span>
-                        <span class="muted-text small-copy">${esc(list.category || 'Personal')}</span>
+                        <span class="muted-text small-copy">${esc(list.theme || list.category || 'Personal')}</span>
                     </div>
                     <h3>${esc(list.icon || '📌')} ${esc(list.title)}</h3>
                     <p>${esc(list.description || '')}</p>
@@ -662,7 +785,6 @@ function renderCommunityAndPrivate() {
         `;
     }).join('') || '<div class="empty-state">You have no Private lists yet. Use the form on the left to build a personal shortlist!</div>';
 
-    // Wire Community actions
     const pubById = new Map(getAllPublicLists().map(l => [l.id, l]));
     dom.communityListsGrid.querySelectorAll('[data-adopt-pub]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -683,6 +805,8 @@ function renderCommunityAndPrivate() {
                 personalState.adoptedCommunityIds.push(id);
                 persistPersonal();
             }
+            ui.sidebarMode = 'tracked';
+            ui.activeTheme = 'ALL';
             ui.selectedListId = id;
             setActiveTab('lists');
             renderAll();
@@ -708,9 +832,10 @@ function renderCommunityAndPrivate() {
         });
     });
 
-    // Wire Private actions
     dom.privateListsGrid.querySelectorAll('[data-open-priv]').forEach(btn => {
         btn.addEventListener('click', () => {
+            ui.sidebarMode = 'tracked';
+            ui.activeTheme = 'ALL';
             ui.selectedListId = btn.dataset.openPriv;
             setActiveTab('lists');
             renderAll();
@@ -746,10 +871,10 @@ function renderPassport(trackedLists) {
         <div class="passport-stat-box"><span>Continents</span><strong>${snap.continents}</strong> <small>/ 7</small></div>
         <div class="passport-stat-box"><span>US States</span><strong>${snap.usStates}</strong> <small>/ 50</small></div>
         <div class="passport-stat-box"><span>US National Parks</span><strong>${snap.usParks}</strong> <small>/ 63</small></div>
+        <div class="passport-stat-box"><span>Sports Venues</span><strong>${snap.sportsVenues}</strong> <small>stamped</small></div>
+        <div class="passport-stat-box"><span>Top Museums</span><strong>${snap.museums}</strong> <small>/ 15</small></div>
+        <div class="passport-stat-box"><span>Top Ski Resorts</span><strong>${snap.skiResorts}</strong> <small>/ 15</small></div>
         <div class="passport-stat-box"><span>World Wonders</span><strong>${snap.totalWonders}</strong> <small>/ 21</small></div>
-        <div class="passport-stat-box"><span>Seven Summits</span><strong>${snap.summits}</strong> <small>/ 7</small></div>
-        <div class="passport-stat-box"><span>Australia States</span><strong>${snap.auStates}</strong> <small>/ 8</small></div>
-        <div class="passport-stat-box"><span>Wishlist Stops</span><strong>${snap.wishlistTotal}</strong> <small>next up</small></div>
     `;
 
     dom.passportBadgesRow.innerHTML = snap.badges.length
@@ -758,18 +883,20 @@ function renderPassport(trackedLists) {
 
     dom.passportCompletedLists.innerHTML = snap.completedLists.length
         ? snap.completedLists.map(l => `<span class="passport-badge">🏆 ${esc(l.icon || '')} ${esc(l.title)}</span>`).join('')
-        : '<span class="muted-text small-copy">No 100% completed lists yet — try finishing a 6-stop quick-win list or South America (12)!</span>';
+        : '<span class="muted-text small-copy">No 100% completed lists yet — try finishing the 5 US Territories, 6 Euro Microstates, or South America (12)!</span>';
 }
 
 function renderAll() {
     const publicLists = getAllPublicLists();
+    const allCurated = getAllCuratedDecorated(personalState);
     const trackedLists = getAllTrackedLists(personalState, publicLists);
+    const allInspectable = getAllInspectableLists(personalState, publicLists);
 
     renderSummaryRibbon(trackedLists);
     renderWorldAtlas();
-    renderCuratedCatalogChecklist();
-    renderTrackedListsNav(trackedLists);
-    renderListInspector(trackedLists);
+    renderThemeBar(trackedLists, allCurated);
+    renderListsSidebar(trackedLists, allCurated);
+    renderListInspector(trackedLists, allInspectable);
     renderRecommendations(trackedLists);
     renderDraftStops();
     renderCommunityAndPrivate();
@@ -778,7 +905,7 @@ function renderAll() {
 }
 
 // ============================================================================
-// Modals & Event Wiring
+// Event Wiring
 // ============================================================================
 function openNoteModal(placeId, placeLabel) {
     ui.editingNotePlaceId = placeId;
@@ -817,7 +944,7 @@ function openStorageModal() {
         <p><strong>Active Adapter:</strong> <code>${esc(hs.label)}</code></p>
         <p>${esc(hs.detail)}</p>
         <p><strong>Privacy Boundary:</strong> Your personal stamps, trip memories, wishlist, and <em>Private</em> bucket lists are always saved locally in your browser (<code>stampbook_personal_v1</code>) — zero login, zero PII.</p>
-        <p><strong>Stage 2 Cloudflare D1 Seam:</strong> When you bind <code>STAMPBOOK_DB</code> and deploy <code>functions/api/stampbook-lists.js</code> using <code>docs/stampbook-d1-schema.sql</code>, this app automatically switches Public <em>&ldquo;User-Created&rdquo;</em> lists from local storage to global Cloudflare D1 sync on load.</p>
+        <p><strong>Stage 2 Cloudflare D1 Seam:</strong> When you bind <code>STAMPBOOK_DB</code> and deploy <code>functions/api/stampbook-lists.js</code> using <code>docs/stampbook-d1-schema.sql</code>, Public <em>&ldquo;User-Created&rdquo;</em> lists automatically switch to global Cloudflare D1 sync on load.</p>
     `;
     dom.storageModal.hidden = false;
 }
@@ -832,19 +959,17 @@ dom.recheckD1Btn.addEventListener('click', async () => {
     renderAll();
 });
 
-// Tab navigation
 dom.tabBtns.forEach(btn => {
     btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
 });
 
-// Ribbon controls
 dom.autoRippleToggle.addEventListener('change', () => {
     personalState.settings.autoRipple = dom.autoRippleToggle.checked;
     persistPersonal();
     showToast(
         personalState.settings.autoRipple ? 'Cross-List Ripple ON' : 'Cross-List Ripple OFF',
         personalState.settings.autoRipple
-            ? 'Stamping a landmark or park will automatically unlock its parent state, country, and continent.'
+            ? 'Stamping a stadium, museum, ski resort, or park automatically unlocks its parent state, country, and continent.'
             : 'Checkmarks now toggle only the individual item clicked.'
     );
 });
@@ -852,30 +977,57 @@ dom.autoRippleToggle.addEventListener('change', () => {
 function loadSampleProfile() {
     personalState = buildSampleExplorerState();
     persistPersonal();
-    showToast('Sample Explorer Loaded!', '32 curated trips rippled across 6 continents, 18 countries, 13 US states, and 5 National Parks.');
+    showToast('Sample Explorer Loaded!', 'Loaded realistic stamps across Geography, Sports (MLB/NFL/NBA/Soccer), Museums, Ski Resorts & Parks.');
     renderAll();
 }
 dom.loadSampleBtn.addEventListener('click', loadSampleProfile);
 dom.passportSampleBtn.addEventListener('click', loadSampleProfile);
 
-// Region & Catalog controls
 dom.clearRegionBtn.addEventListener('click', () => {
     ui.activeRegion = 'ALL';
     renderAll();
 });
 
-dom.openCatalogToggleBtn.addEventListener('click', () => {
-    dom.curatedCatalogDrawer.hidden = !dom.curatedCatalogDrawer.hidden;
+dom.modeTrackedBtn.addEventListener('click', () => {
+    ui.sidebarMode = 'tracked';
+    renderAll();
 });
-dom.closeCatalogBtn.addEventListener('click', () => {
-    dom.curatedCatalogDrawer.hidden = true;
+
+dom.modeCatalogBtn.addEventListener('click', () => {
+    ui.sidebarMode = 'catalog';
+    renderAll();
 });
+
+dom.listTitleSearchInput.addEventListener('input', () => {
+    ui.listTitleSearch = dom.listTitleSearchInput.value;
+    // If searching while in tracked mode and user types a term, auto-search across all 50 lists so they never hit a dead end!
+    if (ui.listTitleSearch.trim().length >= 2 && ui.sidebarMode === 'tracked') {
+        ui.sidebarMode = 'catalog';
+    }
+    renderAll();
+});
+
+dom.trackThemeBatchBtn.addEventListener('click', () => {
+    if (ui.activeTheme === 'ALL' || ui.activeTheme === 'Custom') return;
+    const set = new Set(personalState.activeListIds || []);
+    let added = 0;
+    CURATED_LISTS.filter(l => l.theme === ui.activeTheme).forEach(l => {
+        if (!set.has(l.id)) {
+            set.add(l.id);
+            added += 1;
+        }
+    });
+    personalState.activeListIds = Array.from(set);
+    persistPersonal();
+    showToast(`Tracked All ${ui.activeTheme} Lists`, `Added ${added} new ${ui.activeTheme} bucket list${added === 1 ? '' : 's'} to your active tracker.`);
+    renderAll();
+});
+
 dom.jumpCreateListBtn.addEventListener('click', () => {
     setActiveTab('community');
     dom.customTitleInput.focus();
 });
 
-// Active list search & status filters
 dom.placeSearchInput.addEventListener('input', () => {
     ui.placeSearch = dom.placeSearchInput.value;
     renderAll();
@@ -889,7 +1041,6 @@ dom.statusFilterBtns.forEach(btn => {
     });
 });
 
-// Where Next? filters
 dom.quickWinOnlyToggle.addEventListener('change', () => {
     ui.quickWinOnly = dom.quickWinOnlyToggle.checked;
     renderAll();
@@ -899,7 +1050,6 @@ dom.nextRegionSelect.addEventListener('change', () => {
     renderAll();
 });
 
-// Custom List Builder: Visibility radio toggle
 dom.customListForm.querySelectorAll('input[name="listVisibility"]').forEach(radio => {
     radio.addEventListener('change', () => {
         const isPub = radio.value === 'public';
@@ -909,7 +1059,6 @@ dom.customListForm.querySelectorAll('input[name="listVisibility"]').forEach(radi
     });
 });
 
-// Custom List Builder: Canonical Place Graph live search
 dom.canonicalPickerInput.addEventListener('input', () => {
     const q = dom.canonicalPickerInput.value.trim().toLowerCase();
     if (q.length < 2) {
@@ -919,8 +1068,8 @@ dom.canonicalPickerInput.addEventListener('input', () => {
     }
     const existingIds = new Set(ui.draftStops.map(s => s.placeId).filter(Boolean));
     const matches = PLACES
-        .filter(p => !existingIds.has(p.id) && (`${p.name} ${p.region} ${p.subregion || ''}`.toLowerCase().includes(q)))
-        .slice(0, 12);
+        .filter(p => !existingIds.has(p.id) && (`${p.name} ${p.region} ${p.subregion || ''} ${p.note || ''}`.toLowerCase().includes(q)))
+        .slice(0, 14);
 
     if (!matches.length) {
         dom.canonicalPickerResults.hidden = false;
@@ -931,7 +1080,7 @@ dom.canonicalPickerInput.addEventListener('input', () => {
     dom.canonicalPickerResults.hidden = false;
     dom.canonicalPickerResults.innerHTML = matches.map(p => `
         <button type="button" class="picker-result-btn" data-pick-place="${esc(p.id)}">
-            <span><strong>${esc(p.name)}</strong> <small class="muted-text">(${esc(p.region)})</small></span>
+            <span><strong>${esc(p.name)}</strong> <small class="muted-text">(${esc(p.subregion || p.region)})</small></span>
             <span class="pill-tag is-curated">+ Add</span>
         </button>
     `).join('');
@@ -948,7 +1097,6 @@ dom.canonicalPickerInput.addEventListener('input', () => {
     });
 });
 
-// Custom List Builder: Free-text custom stop
 function addFreeTextStop() {
     const label = dom.freeTextStopInput.value.trim();
     if (!label) return;
@@ -970,7 +1118,6 @@ dom.clearDraftStopsBtn.addEventListener('click', () => {
     renderDraftStops();
 });
 
-// Custom List Builder: Save Private or Publish Public ("User-Created")
 dom.customListForm.addEventListener('submit', async e => {
     e.preventDefault();
     const title = dom.customTitleInput.value.trim();
@@ -985,11 +1132,13 @@ dom.customListForm.addEventListener('submit', async e => {
     const creator = vis === 'public'
         ? (rawCreator ? (rawCreator.startsWith('@') ? rawCreator : `@${rawCreator}`) : '@traveler')
         : 'You';
+    const themeVal = dom.customCategorySelect.value;
 
     const newList = {
         id: `${vis === 'public' ? 'userpub' : 'priv'}-${Date.now()}`,
         title,
-        category: dom.customCategorySelect.value,
+        theme: themeVal,
+        category: themeVal,
         icon: dom.customIconSelect.value,
         creator,
         visibility: vis,
@@ -1036,20 +1185,16 @@ dom.communityCategoryFilter.addEventListener('change', () => {
     renderCommunityAndPrivate();
 });
 
-// Passport Export / Import / Print / Reset
 dom.copyPassportSummaryBtn.addEventListener('click', async () => {
     const tracked = getAllTrackedLists(personalState, getAllPublicLists());
     const snap = computePassportSnapshot(personalState, tracked);
     const lines = [
         `STAMPBOOK PASSPORT SNAPSHOT — ${snap.archetype.title}`,
-        `• Countries: ${snap.countries}/195`,
-        `• Continents: ${snap.continents}/7`,
-        `• US States: ${snap.usStates}/50`,
-        `• US National Parks: ${snap.usParks}/63`,
-        `• World Wonders: ${snap.totalWonders}/21`,
-        `• Seven Summits: ${snap.summits}/7`,
-        `• Australia States/Territories: ${snap.auStates}/8`,
-        `Track yours at https://cgibsonlab.com/projects/stampbook/`
+        `• Countries: ${snap.countries}/195 | Continents: ${snap.continents}/7`,
+        `• US States: ${snap.usStates}/50 | US National Parks: ${snap.usParks}/63`,
+        `• World Wonders: ${snap.totalWonders}/21 | Top Museums: ${snap.museums}/15`,
+        `• Sports Venues: ${snap.sportsVenues} | Top Ski Resorts: ${snap.skiResorts}/15`,
+        `Track all 50 lists at https://cgibsonlab.com/projects/stampbook/`
     ].join('\n');
     try {
         await navigator.clipboard.writeText(lines);
@@ -1064,7 +1209,7 @@ dom.printPassportBtn.addEventListener('click', () => window.print());
 dom.exportJsonBtn.addEventListener('click', () => {
     const payload = {
         exportedAt: new Date().toISOString(),
-        app: 'stampbook-v1',
+        app: 'stampbook-v1.5',
         personalState,
         userPublicLists
     };
@@ -1109,7 +1254,6 @@ dom.resetAllDataBtn.addEventListener('click', () => {
     renderAll();
 });
 
-// Shared URL Hash (#list=...) Import Handling
 function checkIncomingSharedHash() {
     const decoded = decodeListFromHash(window.location.hash, PLACE_BY_ID);
     if (!decoded) return;
@@ -1150,15 +1294,11 @@ dom.dismissSharedBtn.addEventListener('click', () => {
     pendingSharedList = null;
 });
 
-// ============================================================================
-// Boot Sequence
-// ============================================================================
 async function boot() {
     checkIncomingSharedHash();
     userPublicLists = await storage.listPublicUserLists();
     renderAll();
 
-    // Non-blocking Stage 2 Cloudflare D1 health probe
     const hs = await storage.checkHealth();
     updateStorageBadge();
     if (hs.mode === 'd1') {

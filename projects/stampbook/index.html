@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Stampbook — Travel Bucket-List Atlas &amp; Milestone Engine | Digital Strategy Lab</title>
-    <meta name="description" content="Track your travel bucket lists across 195 countries, 7 wonders, 63 US National Parks, 50 US states, Australia, Seven Summits, plus private and public user-created lists.">
+    <meta name="description" content="Track 50 pre-loaded travel bucket lists across Geography, Attractions, Nature, Sports, Culture & Journeys (855 canonical destinations)—plus private and public user-created lists.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,18 +16,16 @@
     <script type="module" src="/projects/stampbook/js/main.js"></script>
 </head>
 <body data-track="planners-utilities">
-    <!-- Embedded Workbench Bar (Hidden unless ?embed=true) -->
     <div class="embed-bar" aria-label="Embedded mode navigation">
-        <span><strong>Stampbook</strong> &bull; Travel Bucket-List Atlas &bull; Digital Strategy Lab</span>
+        <span><strong>Stampbook</strong> &bull; 50-List Travel Bucket-List Atlas &bull; Digital Strategy Lab</span>
         <a href="/projects/stampbook/" target="_blank" rel="noopener">Open Full Screen &#8599;</a>
     </div>
 
-    <!-- Standard Digital Strategy Lab Top Navigation -->
     <nav class="lab-nav" aria-label="Portfolio navigation">
         <div class="lab-nav-inner">
             <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
             <div class="nav-right-group">
-                <span class="nav-badge">Track 04 &bull; Travel Command Suite &bull; v1 Atlas</span>
+                <span class="nav-badge">Track 04 &bull; Travel Command Suite &bull; 50 Pre-Loaded Lists</span>
                 <button type="button" id="storageBadgeBtn" class="storage-pill is-local" title="Inspect Stage 1 Local / Stage 2 Cloudflare D1 Storage Adapter">
                     <span class="storage-dot" aria-hidden="true"></span>
                     <span id="storageBadgeText">Local Mode (D1-Ready)</span>
@@ -37,66 +35,63 @@
     </nav>
 
     <main class="tool-container">
-        <!-- Editorial Header -->
         <header class="tool-header">
             <p class="tool-eyebrow">Track 04 &bull; Travel Inspiration &amp; Lifetime Horizon</p>
             <h1>Stampbook: Travel Bucket-List Atlas</h1>
             <p class="tool-subtitle">
-                Check off a place once and watch it ripple across 15 curated global checklists—from the 7 Natural &amp; Ancient Wonders to all 195 countries, 63 US National Parks, 50 states, and Australia—then discover the highest-leverage trip to take next or build your own private &amp; public lists.
+                Check off a place once and watch it ripple across <strong>50 pre-loaded bucket lists</strong> filterable by theme—Geography, Attractions, Nature, Sports (MLB, NFL, NBA, NHL &amp; World Soccer), Culture, and Journeys—plus your own Private and Public (&ldquo;User-Created&rdquo;) lists.
             </p>
         </header>
 
-        <!-- Collapsible Plain-English Walkthrough & Glossary Drawer (Auto-hidden in ?embed=true) -->
         <details class="tool-notes-drawer">
-            <summary>How Stampbook Works, Why It Encourages Real Trips &amp; Plain-English Glossary</summary>
+            <summary>How Stampbook Works, Theme Filtering &amp; Plain-English Glossary</summary>
             <div class="tool-notes-body">
                 <div class="framing-grid">
                     <div class="framing-card">
                         <h3>The Problem</h3>
-                        <p>Staring at &ldquo;0 of 195 countries&rdquo; feels overwhelming, and tracking separate lists for wonders, national parks, states, and regions means checking off the exact same trip four different times.</p>
+                        <p>Staring at &ldquo;0 of 195 countries&rdquo; feels intimidating, and juggling separate trackers for states, parks, stadiums, museums, and ski resorts forces you to log the same trip over and over.</p>
                     </div>
                     <div class="framing-card">
                         <h3>The Cross-List Ripple</h3>
-                        <p>Stampbook runs on one connected Place Graph. Stamp <strong>Grand Canyon</strong> once and it automatically updates <em>7 Natural Wonders</em>, <em>63 US National Parks</em>, <em>Arizona</em>, <em>United States</em>, and <em>North America</em> in one click.</p>
+                        <p>Stampbook runs on an <strong>855-place connected Place Graph</strong>. Stamp <strong>Fenway Park</strong> or <strong>The Louvre</strong> once and it automatically updates your state, country, continent, and any shared arena/wonder lists.</p>
                     </div>
                     <div class="framing-card">
-                        <h3>Private vs. User-Created Lists</h3>
-                        <p>Build <strong>Private</strong> lists that stay strictly on your device, or publish <strong>Public (&ldquo;User-Created&rdquo;)</strong> lists to the Community Hub with instant share links. Powered by a clean <code>StorageAdapter</code> ready for Cloudflare D1.</p>
+                        <h3>50 Curated Lists + Custom Decks</h3>
+                        <p>Filter all 50 built-in lists across 6 themes (<em>Geography, Attractions, Nature, Sports, Culture, Journeys</em>), build local <strong>Private</strong> lists, or publish <strong>Public (&ldquo;User-Created&rdquo;)</strong> lists with instant share links.</p>
                     </div>
                 </div>
 
                 <div class="guide-panel">
                     <h3>Fast 4-Step Walkthrough</h3>
                     <ol class="walkthrough-list">
-                        <li><strong>Start with curated suggestions (or try a demo):</strong> Browse the 15 starter lists in <em>My Lists &amp; Explorer</em>, click any continent on the interactive World Atlas map to filter, or tap <em>Load Sample Explorer</em> in the bar below to see a populated passport immediately.</li>
-                        <li><strong>Stamp places &amp; add memories:</strong> Click <strong>Been There</strong> on any stop to watch the Cross-List Ripple update all connected lists at once. Tap the star for <strong>Wishlist</strong> or the pencil icon to save a trip year and quick memory note.</li>
-                        <li><strong>Find your highest-leverage next trip:</strong> Open <em>Where Next?</em> to see which single trip knocks out 3 to 6 tracked milestones at once—and flip the <strong>Quick-Win / Weekend</strong> switch when you want a doable 3-to-5-day escape.</li>
-                        <li><strong>Build Private or Public (&ldquo;User-Created&rdquo;) lists:</strong> Switch to <em>Community &amp; Custom Lists</em> to create your own list using searchable canonical places or custom stops, toggle Private vs. Public, and copy a shareable URL link.</li>
+                        <li><strong>Filter by theme &amp; browse all 50 lists:</strong> Use the theme pills (<em>Geography, Attractions, Nature, Sports, Culture, Journeys</em>) and flip between <strong>My Tracked</strong> and <strong>All 50 Pre-Loaded</strong> right in the left sidebar—or tap <em>Load Sample Explorer</em> below to preview a populated passport.</li>
+                        <li><strong>Stamp places &amp; add memories:</strong> Click <strong>+ Been There</strong> on any stop to watch the Cross-List Ripple update every connected list. Tap <strong>☆</strong> for Wishlist or <strong>✎</strong> on stamped stops to save the year and a favorite tip.</li>
+                        <li><strong>Find your highest-leverage next trip:</strong> Open <em>Where Next?</em> to see single trips that clear 4 to 8 tracked milestones across geography, museums, parks, and stadiums at once.</li>
+                        <li><strong>Create Private or Public (&ldquo;User-Created&rdquo;) lists:</strong> Switch to <em>Community &amp; Custom Lists</em> to build lists from the 855-place graph or custom text stops, filter community decks by theme, and share compact URL links.</li>
                     </ol>
                 </div>
 
                 <dl class="mini-glossary">
                     <div>
                         <dt>Place Graph (Cross-List Ripple)</dt>
-                        <dd>A connected map of 380 canonical places where smaller stops (like Machu Picchu or Zion National Park) know their parent state, country, and continent—so one checkmark updates every related list automatically.</dd>
+                        <dd>A connected map of 855 canonical places where stadiums, museums, ski resorts, parks, and capitals link upward to their state, province, country, and continent—so one checkmark updates every related list automatically.</dd>
                     </div>
                     <div>
                         <dt>195 UN-Recognized Countries</dt>
                         <dd>The standard global count used by travelers: 193 United Nations Member States plus the 2 non-member observer states (Vatican City and Palestine).</dd>
                     </div>
                     <div>
-                        <dt>Seven Summits</dt>
-                        <dd>The highest mountain on each of the seven continents. Oceania has two classic interpretations—Mount Kosciuszko in Australia (a doable day hike) or Puncak Jaya in Indonesia—and Stampbook notes both candidly.</dd>
+                        <dt>Shared Arenas (NBA / NHL &amp; NFL)</dt>
+                        <dd>Shared buildings like Madison Square Garden, TD Garden, and Scotiabank Arena use one shared canonical ID so stamping them credits both NBA and NHL automatically; MetLife and SoFi represent both resident NFL teams.</dd>
                     </div>
                     <div>
                         <dt>Storage Adapter (D1-Ready)</dt>
-                        <dd>A clean code boundary that runs 100% locally in your browser today (zero accounts, zero PII) and upgrades to global Cloudflare D1 cloud syncing for Public &ldquo;User-Created&rdquo; lists when a database binding is added.</dd>
+                        <dd>Runs 100% locally in your browser today (zero accounts, zero PII) and upgrades automatically to global Cloudflare D1 syncing for Public &ldquo;User-Created&rdquo; lists when a database binding is attached.</dd>
                     </div>
                 </dl>
             </div>
         </details>
 
-        <!-- Shared Custom List Import Banner (Shown automatically when URL has #list=...) -->
         <section id="sharedListBanner" class="shared-banner" hidden aria-live="polite">
             <div class="shared-banner-copy">
                 <span class="pill-tag is-public">Shared Bucket List Link</span>
@@ -129,11 +124,11 @@
                 <strong id="statParks">0 <small>/ 63</small></strong>
             </div>
             <div class="stat-tile">
-                <span class="stat-label">Wonders</span>
-                <strong id="statWonders">0 <small>/ 21</small></strong>
+                <span class="stat-label">Venues &amp; Icons</span>
+                <strong id="statIcons">0 <small>stamped</small></strong>
             </div>
             <div class="ribbon-actions">
-                <label class="toggle-chip" title="When ON, checking a park, wonder, or country also marks its parent state, country, and continent">
+                <label class="toggle-chip" title="When ON, checking a stadium, museum, park, wonder, or city also stamps its parent state, province, country, and continent">
                     <input type="checkbox" id="autoRippleToggle" checked>
                     <span>Auto-Ripple</span>
                 </label>
@@ -144,13 +139,13 @@
         <!-- Primary 4-Tab Workspace Navigation -->
         <nav class="workspace-tabs" role="tablist" aria-label="Stampbook sections">
             <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="lists">
-                <span class="tab-num">01</span> My Lists &amp; Atlas
+                <span class="tab-num">01</span> 50 Lists &amp; Atlas
             </button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="next">
                 <span class="tab-num">02</span> Where Next? <span id="nextTabCount" class="tab-pill">0</span>
             </button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="community">
-                <span class="tab-num">03</span> Community &amp; Custom Lists <span id="customTabCount" class="tab-pill">0</span>
+                <span class="tab-num">03</span> Community &amp; Custom <span id="customTabCount" class="tab-pill">0</span>
             </button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="passport">
                 <span class="tab-num">04</span> Passport Snapshot
@@ -158,15 +153,14 @@
         </nav>
 
         <!-- ================================================================
-             TAB 01: MY LISTS & INTERACTIVE WORLD ATLAS
+             TAB 01: 50 PRE-LOADED LISTS, THEME FILTERS & WORLD ATLAS
              ================================================================ -->
         <section id="tabPanelLists" class="tab-panel" data-panel="lists" role="tabpanel">
-            <!-- Interactive World Atlas Map Card -->
             <div class="panel atlas-panel">
                 <div class="panel-head-row">
                     <div>
                         <h2 class="panel-title">Interactive World Atlas</h2>
-                        <p class="panel-sub">Click any continent to filter your bucket lists and explorer below—or tap <strong>All Regions</strong> to zoom back out.</p>
+                        <p class="panel-sub">Click any continent to filter destinations inside your active list—or tap <strong>Reset Region</strong> to zoom back out.</p>
                     </div>
                     <div class="atlas-filter-controls">
                         <span id="activeRegionBadge" class="region-badge">Showing: All Regions</span>
@@ -176,25 +170,33 @@
                 <div id="worldAtlasRoot"></div>
             </div>
 
-            <!-- Two-Column Workspace: Left = Tracked Lists Deck, Right = Active List Inspector -->
+            <!-- Theme Filter Ribbon Above the Lists Workspace -->
+            <div class="panel theme-bar-panel">
+                <div class="theme-bar-top">
+                    <div class="mode-switch" role="group" aria-label="Switch between tracked lists and all 50 pre-loaded lists">
+                        <button type="button" class="mode-pill is-active" data-sidebar-mode="tracked" id="modeTrackedBtn">
+                            My Tracked Lists (<span id="trackedTotalCount">11</span>)
+                        </button>
+                        <button type="button" class="mode-pill" data-sidebar-mode="catalog" id="modeCatalogBtn">
+                            Browse All 50 Pre-Loaded Lists
+                        </button>
+                    </div>
+                    <div class="theme-bar-right">
+                        <input type="search" id="listTitleSearchInput" class="text-input is-sm-input" placeholder="Find a list (e.g. NFL, Ski, Museums, Capitals, Japan)...">
+                        <button type="button" id="trackThemeBatchBtn" class="btn-outline is-sm" hidden>+ Track All in Theme</button>
+                    </div>
+                </div>
+                <div id="themeFilterPills" class="theme-pills-row" role="group" aria-label="Filter bucket lists by theme"></div>
+            </div>
+
+            <!-- Two-Column Workspace -->
             <div class="lists-workspace">
                 <aside class="lists-sidebar panel" aria-label="Bucket lists directory">
                     <div class="sidebar-head">
                         <div>
-                            <h2 class="panel-title">Your Bucket Lists</h2>
-                            <p class="panel-sub">Pick a list to check off stops, or turn starter suggestions on/off.</p>
+                            <h2 class="panel-title" id="sidebarHeading">Your Tracked Lists</h2>
+                            <p class="panel-sub" id="sidebarSub">Filtered by theme above. Click any deck to inspect &amp; stamp stops.</p>
                         </div>
-                        <button type="button" id="openCatalogToggleBtn" class="btn-outline is-sm">+ Starter Lists</button>
-                    </div>
-
-                    <!-- Collapsible Curated Catalog Picker (All 15 Starter Decks) -->
-                    <div id="curatedCatalogDrawer" class="catalog-drawer" hidden>
-                        <div class="catalog-drawer-head">
-                            <strong>All 15 Built-In Starter Lists</strong>
-                            <button type="button" id="closeCatalogBtn" class="btn-ghost is-xs">Done</button>
-                        </div>
-                        <p class="muted-text small-copy">Toggle any curated suggestion into your active tracker. Your stamps stay synced even if you hide a list.</p>
-                        <div id="curatedCatalogChecklist" class="catalog-checklist"></div>
                     </div>
 
                     <div id="trackedListsNav" class="tracked-lists-nav"></div>
@@ -207,9 +209,8 @@
                 <section class="list-inspector panel" aria-label="Active bucket list items">
                     <div id="listInspectorHeader" class="inspector-header"></div>
 
-                    <!-- Filter & Search Bar inside Active List -->
                     <div class="inspector-controls">
-                        <input type="search" id="placeSearchInput" class="text-input" placeholder="Search places in this list (e.g. Peru, Zion, Egypt)...">
+                        <input type="search" id="placeSearchInput" class="text-input" placeholder="Search places in this list (e.g. Fenway, Louvre, Peru, Zion)...">
                         <div class="filter-pills" role="group" aria-label="Filter items by status">
                             <button type="button" class="filter-pill is-active" data-status-filter="all">All</button>
                             <button type="button" class="filter-pill" data-status-filter="todo">Remaining</button>
@@ -219,21 +220,20 @@
                     </div>
 
                     <div id="listBonusOptions" class="bonus-options" hidden></div>
-
                     <div id="listItemsGrid" class="place-items-grid"></div>
                 </section>
             </div>
         </section>
 
         <!-- ================================================================
-             TAB 02: WHERE NEXT? (HIGHEST-LEVERAGE NEXT TRIP RECOMMENDER)
+             TAB 02: WHERE NEXT?
              ================================================================ -->
         <section id="tabPanelNext" class="tab-panel" data-panel="next" role="tabpanel" hidden>
             <div class="panel">
                 <div class="panel-head-row">
                     <div>
                         <h2 class="panel-title">Where Next? Highest-Leverage Trips</h2>
-                        <p class="panel-sub">Instead of picking blindly, Stampbook scans every list you are tracking and ranks single trips that knock out multiple milestones at once.</p>
+                        <p class="panel-sub">Scans every list you are tracking across geography, attractions, nature, and sports to rank single trips that clear the most milestones at once.</p>
                     </div>
                     <div class="next-controls">
                         <label class="toggle-chip">
@@ -260,10 +260,9 @@
              ================================================================ -->
         <section id="tabPanelCommunity" class="tab-panel" data-panel="community" role="tabpanel" hidden>
             <div class="community-layout">
-                <!-- Left: Create a New Private or Public ("User-Created") Bucket List -->
                 <section class="panel builder-panel" aria-labelledby="builderHeading">
                     <h2 id="builderHeading" class="panel-title">Create a Custom Bucket List</h2>
-                    <p class="panel-sub">Build a personal checklist or publish a <strong>Public (&ldquo;User-Created&rdquo;)</strong> list for other travelers to adopt and share.</p>
+                    <p class="panel-sub">Build a local <strong>Private</strong> checklist or publish a <strong>Public (&ldquo;User-Created&rdquo;)</strong> list for other travelers to adopt and share.</p>
 
                     <form id="customListForm" class="custom-form">
                         <div class="visibility-selector" role="radiogroup" aria-label="List visibility">
@@ -286,19 +285,18 @@
                         <div class="form-row-2">
                             <div class="field-group">
                                 <label for="customTitleInput">List Title</label>
-                                <input type="text" id="customTitleInput" class="text-input" maxlength="80" placeholder="e.g. All 30 MLB Ballparks or Dream Desert Drives" required>
+                                <input type="text" id="customTitleInput" class="text-input" maxlength="80" placeholder="e.g. Dream Coffee Cities or Every Stadium With My Dad" required>
                             </div>
                             <div class="field-group">
-                                <label for="customCategorySelect">Theme / Category</label>
+                                <label for="customCategorySelect">Theme</label>
                                 <select id="customCategorySelect" class="select-input">
-                                    <option value="Personal Goal">Personal Goal</option>
-                                    <option value="Quick Wins">Quick Wins</option>
-                                    <option value="Food & Culture">Food &amp; Culture</option>
-                                    <option value="Wild Nature">Wild Nature</option>
-                                    <option value="Slow Travel">Slow Travel</option>
-                                    <option value="History & Culture">History &amp; Culture</option>
-                                    <option value="Coasts & Islands">Coasts &amp; Islands</option>
-                                    <option value="Sports & Stadiums">Sports &amp; Stadiums</option>
+                                    <option value="Geography">Geography</option>
+                                    <option value="Attractions">Attractions &amp; Landmarks</option>
+                                    <option value="Nature">Nature &amp; Adventure</option>
+                                    <option value="Sports">Sports &amp; Stadiums</option>
+                                    <option value="Culture">Culture, Food &amp; Music</option>
+                                    <option value="Journeys">Journeys &amp; Quick Wins</option>
+                                    <option value="Personal Goal" selected>Personal Goal</option>
                                 </select>
                             </div>
                         </div>
@@ -309,14 +307,14 @@
                                 <select id="customIconSelect" class="select-input">
                                     <option value="📌">📌 Pin</option>
                                     <option value="✈️">✈️ Flight</option>
+                                    <option value="🏟️">🏟️ Stadiums</option>
+                                    <option value="🎿">🎿 Skiing</option>
+                                    <option value="🖼️">🖼️ Museums</option>
                                     <option value="🚗">🚗 Road Trip</option>
                                     <option value="🥾">🥾 Hiking</option>
                                     <option value="🍜">🍜 Food</option>
                                     <option value="🚂">🚂 Rail</option>
                                     <option value="⛵">⛵ Island / Coast</option>
-                                    <option value="🏟️">🏟️ Stadiums</option>
-                                    <option value="🏛️">🏛️ History</option>
-                                    <option value="🌌">🌌 Night Sky</option>
                                 </select>
                             </div>
                             <div class="field-group" id="creatorHandleField">
@@ -327,19 +325,18 @@
 
                         <div class="field-group">
                             <label for="customDescInput">Short Pitch (Why should someone do this list?)</label>
-                            <textarea id="customDescInput" class="text-area" rows="2" maxlength="220" placeholder="e.g. A 3-year roadmap of affordable long-weekend trips I can take without burning two weeks of PTO."></textarea>
+                            <textarea id="customDescInput" class="text-area" rows="2" maxlength="220" placeholder="e.g. A 3-year roadmap of affordable long-weekend trips we can take without burning two weeks of PTO."></textarea>
                         </div>
 
-                        <!-- Smart Place Graph Picker + Free-Text Custom Stop -->
                         <div class="item-picker-box">
-                            <label for="canonicalPickerInput">Add Stops from the Canonical Place Graph <small class="muted-text">(ripples across all lists!)</small></label>
-                            <input type="search" id="canonicalPickerInput" class="text-input" placeholder="Search 380 places (countries, parks, wonders, states)...">
+                            <label for="canonicalPickerInput">Add Stops from the 855-Place Graph <small class="muted-text">(ripples across all 50 lists!)</small></label>
+                            <input type="search" id="canonicalPickerInput" class="text-input" placeholder="Search countries, parks, stadiums, museums, ski resorts, cities...">
                             <div id="canonicalPickerResults" class="picker-results" hidden></div>
 
                             <div class="custom-stop-divider"><span>OR add any custom destination / experience</span></div>
 
                             <div class="custom-stop-row">
-                                <input type="text" id="freeTextStopInput" class="text-input" maxlength="80" placeholder="e.g. Drive Iceland's Ring Road or Visit Fenway Park">
+                                <input type="text" id="freeTextStopInput" class="text-input" maxlength="80" placeholder="e.g. Watch sunrise at Angkor Wat or Eat beignets at Cafe Du Monde">
                                 <select id="freeTextRegionSelect" class="select-input is-compact" aria-label="Region for custom stop">
                                     <option value="Custom">Any Region</option>
                                     <option value="North America">North America</option>
@@ -368,24 +365,22 @@
                     </form>
                 </section>
 
-                <!-- Right: Public "User-Created" Community Hub + Your Private Lists -->
                 <section class="community-directory">
                     <div class="panel">
                         <div class="panel-head-row">
                             <div>
                                 <h2 class="panel-title">Community Hub (&ldquo;User-Created&rdquo; Lists)</h2>
-                                <p class="panel-sub">Public travel bucket lists published by travelers. Adopt any deck into your tracker or copy a share link.</p>
+                                <p class="panel-sub">Public bucket lists created by travelers. Filter by theme, adopt any list into your tracker, or share via URL link.</p>
                             </div>
-                            <select id="communityCategoryFilter" class="select-input is-compact" aria-label="Filter community lists by category">
+                            <select id="communityCategoryFilter" class="select-input is-compact" aria-label="Filter community lists by theme">
                                 <option value="ALL">All Themes</option>
-                                <option value="Food & Culture">Food &amp; Culture</option>
-                                <option value="Slow Travel">Slow Travel</option>
-                                <option value="Quick Wins">Quick Wins</option>
-                                <option value="History & Culture">History &amp; Culture</option>
-                                <option value="Wild Nature">Wild Nature</option>
-                                <option value="Coasts & Islands">Coasts &amp; Islands</option>
+                                <option value="Geography">Geography</option>
+                                <option value="Attractions">Attractions &amp; Landmarks</option>
+                                <option value="Nature">Nature &amp; Adventure</option>
+                                <option value="Sports">Sports &amp; Stadiums</option>
+                                <option value="Culture">Culture, Food &amp; Music</option>
+                                <option value="Journeys">Journeys &amp; Quick Wins</option>
                                 <option value="Personal Goal">Personal Goal</option>
-                                <option value="Sports & Stadiums">Sports &amp; Stadiums</option>
                             </select>
                         </div>
                         <div id="communityListsGrid" class="deck-cards-grid"></div>
@@ -417,7 +412,7 @@
                             <p id="passportArchetypeSub" class="passport-sub"></p>
                         </div>
                         <div class="passport-seal" aria-hidden="true">
-                            <span>STAMP</span>
+                            <span>STAMPS</span>
                             <strong id="passportSealCount">0</strong>
                         </div>
                     </div>
@@ -458,10 +453,8 @@
         </section>
     </main>
 
-    <!-- Ripple Celebration Toast -->
     <div id="rippleToast" class="ripple-toast" role="status" aria-live="polite" hidden></div>
 
-    <!-- Trip Year & Memory Note Modal -->
     <div id="noteModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="noteModalTitle">
         <div class="modal-card">
             <div class="modal-head">
@@ -486,7 +479,6 @@
         </div>
     </div>
 
-    <!-- Storage Adapter Architecture Modal -->
     <div id="storageModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="storageModalTitle">
         <div class="modal-card">
             <div class="modal-head">
@@ -503,7 +495,7 @@
 
     <footer class="lab-footer">
         <div class="lab-footer-inner">
-            <span>Stampbook v1 &bull; Part of the <strong>Travel Command Suite</strong> on <a href="/">cgibsonlab.com</a></span>
+            <span>Stampbook v1.5 &bull; 50 Pre-Loaded Lists (855 Places) &bull; Part of the <strong>Travel Command Suite</strong> on <a href="/">cgibsonlab.com</a></span>
             <span>Zero accounts &bull; Zero tracking &bull; Ready for Stage 2 Cloudflare D1 Community Sync</span>
         </div>
     </footer>

@@ -57,10 +57,10 @@ window.LAB_WORKBENCH_REGISTRY = {
           "slug": "stampbook",
           "tab": "Stampbook Atlas",
           "group": "Where & When",
-          "hint": "Track 15 global travel bucket lists + private & public user-created lists",
+          "hint": "Track 50 themed bucket lists (Geography, Attractions, Nature, Sports, Culture & Journeys) + custom lists",
           "fullTitle": "Stampbook: Travel Bucket-List Atlas & Milestone Engine",
-          "tag": "Travel Atlas • 15 Curated Lists • D1-Ready",
-          "desc": "Check off a destination once and watch it ripple across 195 countries, 7 Natural, New & Ancient Wonders, 63 US National Parks, 50 US states, Australia, and Seven Summits—plus Private & Public (“User-Created”) lists and a Where Next? recommender."
+          "tag": "Travel Atlas • 50 Pre-Loaded Lists • 6 Themes",
+          "desc": "Check off any of 855 destinations once and watch it ripple across 50 pre-loaded lists filterable by theme—Geography, Attractions (Wonders, Museums, Castles, Theme Parks), Nature (Parks, Ski Resorts, Hikes, Safaris), Sports (MLB, NFL, NBA, NHL & World Soccer), Culture, and Journeys—plus Private & Public (“User-Created”) lists."
         },
         {
           "slug": "destination-dupe-matcher",

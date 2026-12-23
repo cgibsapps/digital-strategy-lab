@@ -1693,3 +1693,161 @@ body.embed-mode .tool-container {
         print-color-adjust: exact;
     }
 }
+
+
+/* ==========================================================================
+   v1.5 Theme Filter Bar, 50-List Mode Switch & Quick-Track Controls
+   ========================================================================== */
+.theme-bar-panel {
+    margin-bottom: 1.1rem;
+    padding: 0.95rem 1.15rem;
+}
+
+.theme-bar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.75rem;
+}
+
+.mode-switch {
+    display: inline-flex;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.22rem;
+    gap: 0.22rem;
+}
+
+.mode-pill {
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.4rem 0.78rem;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.14s ease;
+}
+
+.mode-pill:hover {
+    color: var(--text-primary);
+}
+
+.mode-pill.is-active {
+    background: #171614;
+    color: #faf8f5;
+    box-shadow: 0 2px 6px rgba(23, 22, 20, 0.14);
+}
+
+.theme-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1 1 260px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+.is-sm-input {
+    max-width: 310px;
+    padding: 0.42rem 0.72rem;
+    font-size: 0.82rem;
+}
+
+.theme-pills-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.42rem;
+}
+
+.theme-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.38rem 0.74rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-color);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.14s ease;
+}
+
+.theme-pill-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+}
+
+.theme-pill-btn.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+}
+
+.theme-pill-count {
+    font-size: 0.7rem;
+    padding: 0.05rem 0.38rem;
+    border-radius: 999px;
+    background: rgba(24, 23, 21, 0.08);
+    color: inherit;
+}
+
+.theme-pill-btn.is-active .theme-pill-count {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.list-nav-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0.35rem;
+}
+
+.list-nav-row .list-nav-card {
+    flex: 1;
+}
+
+.quick-track-btn {
+    flex-shrink: 0;
+    width: 34px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.14s ease;
+}
+
+.quick-track-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent-dark);
+}
+
+.quick-track-btn.is-tracked {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+    color: var(--success);
+}
+
+.inspector-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+}
+
+.pill-tag.is-theme-Geography   { background: #e0f2fe; color: #075985; }
+.pill-tag.is-theme-Attractions { background: #fef3c7; color: #92400e; }
+.pill-tag.is-theme-Nature      { background: #dcfce7; color: #166534; }
+.pill-tag.is-theme-Sports      { background: #fee2e2; color: #991b1b; }
+.pill-tag.is-theme-Culture     { background: #fae8ff; color: #86198f; }
+.pill-tag.is-theme-Journeys    { background: #ffedd5; color: #9a3412; }

@@ -4,14 +4,9 @@ import { TRIP_COMBOS } from '../data/communityLists.js';
 
 export const CONTINENT_IDS = ['cont-na', 'cont-sa', 'cont-eu', 'cont-af', 'cont-as', 'cont-oc', 'cont-an'];
 
-/**
- * Normalize a curated or custom list into a unified item list:
- * [{ id, placeId, label, region, subregion, note, quickWin }]
- */
 export function resolveListItems(list, settings = {}) {
     if (!list) return [];
 
-    // Curated list (canonical itemIds)
     if (Array.isArray(list.itemIds)) {
         const ids = [...list.itemIds];
         if (list.optionalBonusId && settings.includeDcInStates !== false && !ids.includes(list.optionalBonusId)) {
@@ -31,7 +26,6 @@ export function resolveListItems(list, settings = {}) {
         });
     }
 
-    // Custom (Private or Community Public) list
     return (list.items || []).map(it => {
         const p = it.placeId ? PLACE_BY_ID.get(it.placeId) : null;
         return {
@@ -46,6 +40,16 @@ export function resolveListItems(list, settings = {}) {
     });
 }
 
+export function getAllCuratedDecorated(state) {
+    const activeSet = new Set(state.activeListIds || []);
+    return CURATED_LISTS.map(l => ({
+        ...l,
+        sourceType: 'curated',
+        visibility: 'curated',
+        isTracked: activeSet.has(l.id)
+    }));
+}
+
 export function getAllTrackedLists(state, publicCommunityLists) {
     const activeSet = new Set(state.activeListIds || []);
     const adoptedSet = new Set(state.adoptedCommunityIds || []);
@@ -53,24 +57,37 @@ export function getAllTrackedLists(state, publicCommunityLists) {
     const curated = CURATED_LISTS.filter(l => activeSet.has(l.id)).map(l => ({
         ...l,
         sourceType: 'curated',
-        visibility: 'curated'
+        visibility: 'curated',
+        isTracked: true
     }));
 
     const priv = (state.privateLists || []).map(l => ({
         ...l,
+        theme: l.theme || l.category || 'Personal Goal',
         sourceType: 'private',
-        visibility: 'private'
+        visibility: 'private',
+        isTracked: true
     }));
 
     const adoptedPub = (publicCommunityLists || [])
         .filter(l => adoptedSet.has(l.id) || l.isOwnedByUser)
         .map(l => ({
             ...l,
+            theme: l.theme || l.category || 'Personal Goal',
             sourceType: 'community',
-            visibility: 'public'
+            visibility: 'public',
+            isTracked: true
         }));
 
     return [...curated, ...priv, ...adoptedPub];
+}
+
+export function getAllInspectableLists(state, publicCommunityLists) {
+    const map = new Map();
+    getAllCuratedDecorated(state).forEach(l => map.set(l.id, l));
+    (state.privateLists || []).forEach(l => map.set(l.id, { ...l, theme: l.theme || l.category || 'Personal Goal', sourceType: 'private', visibility: 'private', isTracked: true }));
+    (publicCommunityLists || []).forEach(l => map.set(l.id, { ...l, theme: l.theme || l.category || 'Personal Goal', sourceType: 'community', visibility: 'public', isTracked: (state.adoptedCommunityIds || []).includes(l.id) || Boolean(l.isOwnedByUser) }));
+    return map;
 }
 
 export function computeListProgress(list, state) {
@@ -90,13 +107,6 @@ export function computeListProgress(list, state) {
     return { done, total, pct, wishCount, items };
 }
 
-/**
- * Cross-List Ripple Stamp Toggle:
- * - Marking an item as "Been There" automatically stamps canonical parent places
- *   (e.g., Zion National Park -> Utah -> United States -> North America) when autoRipple is ON.
- * - Unchecking an item ONLY removes that single item so you never accidentally erase
- *   other trips in the same state or country.
- */
 export function togglePlaceStamp(state, itemId, allTrackedLists) {
     const stamps = { ...(state.stamps || {}) };
     const wishlist = { ...(state.wishlist || {}) };
@@ -158,9 +168,7 @@ export function togglePlaceStamp(state, itemId, allTrackedLists) {
 
 export function toggleWishlistItem(state, itemId) {
     const wishlist = { ...(state.wishlist || {}) };
-    if (state.stamps?.[itemId]) {
-        return state; // Already visited
-    }
+    if (state.stamps?.[itemId]) return state;
     if (wishlist[itemId]) delete wishlist[itemId];
     else wishlist[itemId] = true;
     return { ...state, wishlist };
@@ -179,9 +187,6 @@ export function updateStampMetadata(state, itemId, { year, note }) {
     return { ...state, stamps };
 }
 
-/**
- * Per-continent progress for the Interactive World Atlas SVG
- */
 export function computeRegionStats(state) {
     const stamps = state.stamps || {};
     const regions = [
@@ -201,26 +206,14 @@ export function computeRegionStats(state) {
         const pct = countries.length
             ? Math.round((visitedCountries / countries.length) * 100)
             : (visitedContinent ? 100 : 0);
-        return {
-            ...r,
-            visitedContinent,
-            visitedCountries,
-            totalCountries: countries.length,
-            pct
-        };
+        return { ...r, visitedContinent, visitedCountries, totalCountries: countries.length, pct };
     });
 }
 
-/**
- * "Where Next?" Highest-Leverage Next Trip Recommender
- * Evaluates both curated single-trip clusters (TRIP_COMBOS) and individual
- * high-ripple destinations against the user's currently tracked lists.
- */
 export function computeNextTripRecommendations(state, trackedLists, { quickWinOnly = false, regionFilter = 'ALL' } = {}) {
     const stamps = state.stamps || {};
     const wishlist = state.wishlist || {};
 
-    // Build reverse lookup: placeId -> list titles that include it
     const listsContainingPlace = new Map();
     trackedLists.forEach(list => {
         const items = resolveListItems(list, state.settings);
@@ -232,7 +225,6 @@ export function computeNextTripRecommendations(state, trackedLists, { quickWinOn
 
     const recs = [];
 
-    // 1. Score curated multi-stop trip combos
     TRIP_COMBOS.forEach(combo => {
         if (quickWinOnly && !combo.quickWin) return;
         if (regionFilter !== 'ALL' && combo.region !== regionFilter) return;
@@ -278,160 +270,157 @@ export function computeNextTripRecommendations(state, trackedLists, { quickWinOn
         });
     });
 
-    // 2. Score single high-leverage destinations (wonders, summits, parks, landmarks)
     const comboPrimaryIds = new Set(recs.flatMap(r => r.placeIds));
-    PLACES.filter(p => ['natural_wonder', 'new_wonder', 'ancient_wonder', 'summit', 'us_park', 'au_state'].includes(p.type))
-        .forEach(p => {
-            if (stamps[p.id]) return;
-            if (quickWinOnly && !p.quickWin) return;
-            if (regionFilter !== 'ALL' && p.region !== regionFilter) return;
-            if (comboPrimaryIds.has(p.id)) return;
+    const singleTypes = new Set([
+        'natural_wonder', 'new_wonder', 'ancient_wonder', 'summit', 'us_park',
+        'au_state', 'ca_province', 'museum', 'ski_resort', 'stadium_mlb',
+        'stadium_nfl', 'arena_nba', 'stadium_soccer', 'castle', 'theme_park'
+    ]);
 
-            const expansion = [p.id, ...getAncestorIds(p.id)].filter(id => !stamps[id]);
-            const trackedClears = [];
-            const touchedLists = new Set();
-            let wishlistHits = 0;
+    PLACES.filter(p => singleTypes.has(p.type)).forEach(p => {
+        if (stamps[p.id]) return;
+        if (quickWinOnly && !p.quickWin) return;
+        if (regionFilter !== 'ALL' && p.region !== regionFilter) return;
+        if (comboPrimaryIds.has(p.id)) return;
 
-            expansion.forEach(id => {
-                const listNames = listsContainingPlace.get(id);
-                if (listNames && listNames.length) {
-                    trackedClears.push(id);
-                    listNames.forEach(ln => touchedLists.add(ln));
-                    if (wishlist[id]) wishlistHits += 1;
-                }
-            });
+        const expansion = [p.id, ...getAncestorIds(p.id)].filter(id => !stamps[id]);
+        const trackedClears = [];
+        const touchedLists = new Set();
+        let wishlistHits = 0;
 
-            if (touchedLists.size < 2 && trackedClears.length < 2) return;
-
-            const score = trackedClears.length * 9 + touchedLists.size * 8 + wishlistHits * 6 + (p.quickWin ? 3 : 0);
-            recs.push({
-                id: `single-${p.id}`,
-                kind: 'single',
-                title: p.name,
-                region: p.region,
-                duration: p.quickWin ? '3–5 Days' : '6–10 Days',
-                quickWin: Boolean(p.quickWin),
-                pitch: p.note || `Visiting ${p.name} ripples across ${touchedLists.size} of your active bucket lists at once.`,
-                placeIds: [p.id],
-                clearsIds: trackedClears,
-                clearsNames: trackedClears.map(id => PLACE_BY_ID.get(id)?.name || id),
-                touchedLists: Array.from(touchedLists),
-                wishlistHits,
-                score
-            });
+        expansion.forEach(id => {
+            const listNames = listsContainingPlace.get(id);
+            if (listNames && listNames.length) {
+                trackedClears.push(id);
+                listNames.forEach(ln => touchedLists.add(ln));
+                if (wishlist[id]) wishlistHits += 1;
+            }
         });
 
+        if (touchedLists.size < 2 && trackedClears.length < 2) return;
+
+        const score = trackedClears.length * 9 + touchedLists.size * 8 + wishlistHits * 6 + (p.quickWin ? 3 : 0);
+        recs.push({
+            id: `single-${p.id}`,
+            kind: 'single',
+            title: p.name,
+            region: p.region,
+            duration: p.quickWin ? '3–4 Days' : '6–10 Days',
+            quickWin: Boolean(p.quickWin),
+            pitch: p.note || `Visiting ${p.name} ripples across ${touchedLists.size} of your active bucket lists at once.`,
+            placeIds: [p.id],
+            clearsIds: trackedClears,
+            clearsNames: trackedClears.map(id => PLACE_BY_ID.get(id)?.name || id),
+            touchedLists: Array.from(touchedLists),
+            wishlistHits,
+            score
+        });
+    });
+
     recs.sort((a, b) => b.score - a.score || b.clearsIds.length - a.clearsIds.length);
-    return recs.slice(0, 12);
+    return recs.slice(0, 14);
 }
 
-/**
- * Passport Snapshot & Traveler Archetype Engine
- */
 export function computePassportSnapshot(state, trackedLists) {
     const stamps = state.stamps || {};
     const countType = type => PLACES.filter(p => p.type === type && stamps[p.id]).length;
+    const countTypes = types => PLACES.filter(p => types.includes(p.type) && stamps[p.id]).length;
 
     const countries = countType('country');
     const continents = CONTINENT_IDS.filter(cid => stamps[cid]).length;
     const usStates = countType('us_state');
     const usParks = countType('us_park');
+    const caProvinces = countType('ca_province');
     const auStates = countType('au_state');
     const naturalWonders = countType('natural_wonder');
     const newWonders = countType('new_wonder');
     const ancientWonders = countType('ancient_wonder');
-    const summits = countType('summit');
     const totalWonders = naturalWonders + newWonders + ancientWonders;
+    const summits = countType('summit');
+    const museums = countType('museum');
+    const skiResorts = countType('ski_resort');
+    const sportsVenues = countTypes(['stadium_mlb', 'stadium_nfl', 'arena_nba', 'arena_nhl', 'stadium_soccer', 'stadium_cfb', 'sport_venue']);
     const totalStamps = Object.keys(stamps).length;
     const wishlistTotal = Object.keys(state.wishlist || {}).length;
 
     let archetype = {
         title: 'Blank Passport',
-        subtitle: 'Check off your first hometown state, national park, or dream trip to bring your atlas to life.'
+        subtitle: 'Check off your first hometown state, ballpark, museum, national park, or dream trip to bring your atlas to life.'
     };
     if (countries >= 50 || continents >= 6) {
         archetype = {
             title: 'World-Class Cartographer',
-            subtitle: 'Six-continent energy. Your passport has serious ink and you are hunting the rare corners of the globe.'
+            subtitle: 'Six-continent energy. Your passport has serious ink across geography, culture, nature, and iconic arenas.'
         };
     } else if (countries >= 25 || continents >= 4 || totalWonders >= 8) {
         archetype = {
             title: 'Cross-Continent Wayfarer',
-            subtitle: 'Seasoned global traveler knocking down wonders, regions, and multi-continent milestones.'
+            subtitle: 'Seasoned global traveler knocking down wonders, museums, regions, and multi-continent milestones.'
         };
-    } else if (countries >= 10 || usStates >= 20 || usParks >= 12) {
+    } else if (countries >= 10 || usStates >= 20 || usParks >= 12 || sportsVenues >= 15) {
         archetype = {
             title: 'Regional Pathfinder',
-            subtitle: 'Strong travel momentum — ripe for high-leverage combo trips that sweep 3–5 list milestones at once.'
+            subtitle: 'Strong travel momentum — ripe for high-leverage combo trips that sweep 4–6 list milestones at once.'
         };
     } else if (totalStamps >= 1) {
         archetype = {
             title: 'Weekend Momentum Explorer',
-            subtitle: 'Off the starting block! Mix doable long-weekend parks and states with one flagship international anchor each year.'
+            subtitle: 'Off the starting block! Mix doable long-weekend parks, ballparks, and cities with one flagship trip each year.'
         };
     }
 
-    // Earned badges
     const badges = [];
     if (totalStamps >= 1) badges.push({ icon: '🛂', label: 'First Stamp' });
     if (continents >= 3) badges.push({ icon: '🌍', label: `${continents}/7 Continents` });
     if (countries >= 10) badges.push({ icon: '🧭', label: `${countries} Countries` });
     if (usStates >= 10) badges.push({ icon: '🇺🇸', label: `${usStates}/50 US States` });
     if (usParks >= 5) badges.push({ icon: '🌲', label: `${usParks}/63 US Parks` });
-    if (naturalWonders >= 1) badges.push({ icon: '🌋', label: `${naturalWonders}/7 Natural Wonders` });
-    if (newWonders >= 1) badges.push({ icon: '🏛️', label: `${newWonders}/7 New Wonders` });
-    if (ancientWonders >= 1) badges.push({ icon: '🏺', label: `${ancientWonders}/7 Ancient Sites` });
-    if (summits >= 1) badges.push({ icon: '🏔️', label: `${summits}/7 Summits` });
+    if (totalWonders >= 2) badges.push({ icon: '🏛️', label: `${totalWonders}/21 Wonders` });
+    if (sportsVenues >= 3) badges.push({ icon: '🏟️', label: `${sportsVenues} Sports Venues` });
+    if (museums >= 2) badges.push({ icon: '🖼️', label: `${museums}/15 Top Museums` });
+    if (skiResorts >= 1) badges.push({ icon: '🎿', label: `${skiResorts}/15 Ski Resorts` });
+    if (caProvinces >= 2) badges.push({ icon: '🍁', label: `${caProvinces}/13 Canada` });
     if (auStates >= 2) badges.push({ icon: '🦘', label: `${auStates}/8 Australia` });
+    if (summits >= 1) badges.push({ icon: '🏔️', label: `${summits}/7 Summits` });
 
     const completedLists = trackedLists
         .map(l => ({ title: l.title, icon: l.icon, ...computeListProgress(l, state) }))
         .filter(p => p.total > 0 && p.done === p.total);
 
     return {
-        countries,
-        continents,
-        usStates,
-        usParks,
-        auStates,
-        naturalWonders,
-        newWonders,
-        ancientWonders,
-        totalWonders,
-        summits,
-        totalStamps,
-        wishlistTotal,
-        archetype,
-        badges,
-        completedLists
+        countries, continents, usStates, usParks, caProvinces, auStates,
+        naturalWonders, newWonders, ancientWonders, totalWonders, summits,
+        museums, skiResorts, sportsVenues, totalStamps, wishlistTotal,
+        archetype, badges, completedLists
     };
 }
 
-/**
- * Curated Sample Profile ("Demo Explorer") so first-time Lab visitors can test
- * ripple stats, recommendations, and passport cards in 1 click.
- */
 export function buildSampleExplorerState() {
     const sampleIds = [
         'nw-grand-canyon', 'new7-colosseum', 'new7-chichen-itza', 'aw-giza',
         'np-shenandoah', 'np-acadia', 'np-zion', 'np-yosemite', 'np-great-smoky-mountains',
+        'mlb-fenway-park', 'mlb-nationals-park', 'mlb-oriole-park-at-camden-yards', 'mlb-wrigley-field',
+        'nfl-lambeau-field', 'nfl-m-t-bank-stadium', 'nba-madison-square-garden', 'nba-capital-one-arena',
+        'soc-wembley-stadium', 'mus-the-louvre', 'mus-the-british-museum',
+        'mus-smithsonian-national-museum-of-natural-history', 'mus-the-metropolitan-museum-of-art-the-met',
+        'ski-vail-mountain', 'ski-banff-lake-louise-ski-resort',
         'us-va', 'us-dc', 'us-ny', 'us-ca', 'us-ut', 'us-me', 'us-co', 'us-fl', 'us-tx', 'us-wa', 'us-ma', 'us-il',
         'ctry-canada', 'ctry-united-kingdom', 'ctry-france', 'ctry-spain', 'ctry-portugal',
-        'ctry-japan', 'ctry-costa-rica', 'ctry-iceland', 'ctry-morocco', 'ctry-colombia',
-        'au-nsw'
+        'ctry-japan', 'ctry-costa-rica', 'ctry-iceland', 'ctry-morocco', 'ctry-colombia', 'au-nsw'
     ];
     const now = new Date().toISOString();
     const stamps = {};
     sampleIds.forEach(id => {
+        if (!PLACE_BY_ID.has(id)) return;
         stamps[id] = { year: '2024', note: '', stampedAt: now };
         getAncestorIds(id).forEach(aid => {
             if (!stamps[aid]) stamps[aid] = { year: '', note: '', stampedAt: now, rippledFrom: id };
         });
     });
-    stamps['new7-colosseum'].note = 'Early-morning arena floor entry + espresso around the corner.';
-    stamps['np-zion'].note = 'Hiked The Narrows at sunrise before the crowds arrived.';
-    stamps['aw-giza'].year = '2025';
-    stamps['aw-giza'].note = 'Unreal standing in front of the only surviving Ancient Wonder.';
+    if (stamps['new7-colosseum']) stamps['new7-colosseum'].note = 'Early-morning arena floor entry + espresso around the corner.';
+    if (stamps['np-zion']) stamps['np-zion'].note = 'Hiked The Narrows at sunrise before the crowds arrived.';
+    if (stamps['mlb-fenway-park']) stamps['mlb-fenway-park'].note = 'Green Monster seats on a warm summer night.';
+    if (stamps['aw-giza']) { stamps['aw-giza'].year = '2025'; stamps['aw-giza'].note = 'Unreal standing in front of the only surviving Ancient Wonder.'; }
 
     return {
         version: 1,
@@ -441,24 +430,30 @@ export function buildSampleExplorerState() {
             'new7-petra': true,
             'nw-great-barrier-reef': true,
             'np-arches': true,
-            'np-bryce-canyon': true,
+            'ski-niseko-united-hokkaido': true,
+            'soc-spotify-camp-nou': true,
             'sum-kilimanjaro': true
         },
         activeListIds: [
-            'curated-natural-wonders',
-            'curated-new-wonders',
-            'curated-ancient-wonders',
             'curated-continents',
-            'curated-us-states',
-            'curated-us-parks',
             'curated-all-countries',
             'curated-south-america',
-            'curated-africa'
+            'curated-us-states',
+            'curated-natural-wonders',
+            'curated-new-wonders',
+            'curated-world-museums',
+            'curated-us-parks',
+            'curated-mlb-ballparks',
+            'curated-nfl-stadiums',
+            'curated-nba-arenas',
+            'curated-ski-resorts',
+            'curated-quick-wins'
         ],
         privateLists: [
             {
                 id: 'priv-2027-shortlist',
                 title: 'My 2027 Shortlist (Private)',
+                theme: 'Personal Goal',
                 category: 'Personal Goal',
                 icon: '✈️',
                 creator: 'You',
@@ -468,12 +463,12 @@ export function buildSampleExplorerState() {
                 items: [
                     { id: 'new7-machu-picchu', placeId: 'new7-machu-picchu', label: 'Machu Picchu' },
                     { id: 'np-arches', placeId: 'np-arches', label: 'Arches National Park' },
-                    { id: 'stop-azores', placeId: 'stop-azores', label: 'The Azores (Portugal)' },
+                    { id: 'ski-niseko-united-hokkaido', placeId: 'ski-niseko-united-hokkaido', label: 'Niseko United (Hokkaido)' },
                     { id: 'custom-aurora-cabin', placeId: null, label: 'Sleep in a glass-roof Northern Lights cabin', region: 'Europe' }
                 ]
             }
         ],
-        adoptedCommunityIds: ['comm-street-food-capitals'],
+        adoptedCommunityIds: ['comm-dc-daytrip-starter'],
         settings: {
             autoRipple: true,
             includeDcInStates: true
