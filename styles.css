@@ -1119,27 +1119,3 @@ footer {
     border-color: var(--border-strong, #d4cbc0);
 }
 
-.module-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.34rem;
-    margin: 0.75rem 0 0.35rem;
-}
-
-.module-chip {
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: var(--text-primary, #181715);
-    background: var(--surface-subtle, #f3efe8);
-    border: 1px solid var(--border, #e6e0d6);
-    border-radius: 7px;
-    padding: 0.2rem 0.5rem;
-    text-decoration: none;
-    transition: all 0.12s ease;
-}
-
-.module-chip:hover {
-    border-color: var(--track-accent, #c2410c);
-    color: var(--track-accent, #c2410c);
-    background: #fffefb;
-}
