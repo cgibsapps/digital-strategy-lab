@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Gardener vs. Carpenter Diagnostic — Digital Strategy Lab</title>
+  <meta name="description" content="Spot where you quietly try to mold an outcome instead of building healthy soil—and translate insight into a concrete Surrender List and neighborhood Stewardship Ledger.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+  <link rel="stylesheet" href="/projects/gardener-carpenter-diagnostic/styles.css">
+  <script src="/assets/lab-jargon-tooltips.js" defer></script>
+</head>
+<body>
+  <nav class="lab-nav" aria-label="Portfolio navigation">
+    <div class="lab-nav-inner">
+      <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+      <div class="nav-right">
+        <span class="nav-badge">Human OS • 5 of 8</span>
+        <label class="sr-only" for="suiteSwitcher">Jump to another Human OS Suite tool</label>
+        <select id="suiteSwitcher" class="suite-select" aria-label="Switch Human OS Suite tool"></select>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <header class="hero">
+      <div class="hero-eyebrow">De-Stressing Outcomes & Ecological Stewardship</div>
+      <h1>The Gardener vs. Carpenter Diagnostic</h1>
+      <p class="hero-sub">Spot where you quietly try to mold an outcome instead of building healthy soil—and translate insight into a concrete Surrender List and neighborhood Stewardship Ledger.</p>
+    </header>
+
+    <section class="triad-grid" aria-label="Project overview">
+      <div class="triad-card"><h2>The Problem</h2><p>Modern parenting and mentorship culture pushes a high-anxiety 'Carpenter' myth—treating kids and loved ones like projects to engineer rather than living gardens.</p></div>
+<div class="triad-card"><h2>How It Works</h2><p>Answer 12 balanced, anti-steering trade-offs (with zero 'obviously saintly' options) to map your instincts across Soil vs. Molding and Gift Economy vs. Nuclear Sanctuary.</p></div>
+<div class="triad-card"><h2>Key Takeaway</h2><p>Letting go of rigid outcomes doesn't mean caring less—it frees your energy to build rich soil and generous community roots.</p></div>
+    </section>
+
+    <details class="walkthrough">
+      <summary>30-Second Plain-English Walkthrough (How to use this tool)</summary>
+      <ol>
+        <li>Work through the <strong>12 forced-choice scenarios</strong> in Tab 1 (or click <em>Fill Demo Answers</em> to preview).</li>
+<li>Inspect your live <strong>2&times;2 Archetype Matrix</strong> in Tab 2 to see your natural tilt and blind spot.</li>
+<li>Open Tab 3 to write your personal <strong>Surrender List</strong> and <strong>Stewardship Ledger</strong>, then copy or print.</li>
+      </ol>
+    </details>
+
+    
+<div class="pill-tabs" role="tablist" aria-label="Diagnostic sections">
+  <button type="button" class="pill-tab is-active" role="tab" aria-selected="true" data-tab="quiz">1. 12 Anti-Steering Trade-Offs</button>
+  <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab="results">2. Your Archetype Matrix</button>
+  <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab="surrender">3. Surrender List &amp; Stewardship Ledger</button>
+</div>
+
+<section id="tab-quiz" class="tab-panel">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+      <span class="section-label" style="margin:0;">Forced-Choice Trade-Offs (Zero "Saintly" Answers)</span>
+      <span class="badge accent" id="qProgress">Question 1 of 12</span>
+    </div>
+    <div class="q-box" id="questionStage"></div>
+    <div class="btn-row" style="margin-top:14px;">
+      <button type="button" id="prevQBtn" class="btn btn-ghost btn-sm">&larr; Previous</button>
+      <button type="button" id="nextQBtn" class="btn btn-secondary btn-sm">Next &rarr;</button>
+      <button type="button" id="demoQuizBtn" class="btn btn-ghost btn-sm" style="margin-left:auto;">Fill Demo Answers</button>
+    </div>
+  </div>
+</section>
+
+<section id="tab-results" class="tab-panel" hidden>
+  <div class="grid-2">
+    <div class="card matrix-wrap">
+      <span class="section-label">2&times;2 Archetype Plot</span>
+      <h2>Soil Building vs. Outcome Control</h2>
+      <div id="matrixSvg"></div>
+      <details style="margin-top:12px;text-align:left;">
+        <summary style="font-size:0.84rem;font-weight:600;cursor:pointer;">Accessible Axis Breakdown Table</summary>
+        <table class="data-table" id="axisTable"></table>
+      </details>
+    </div>
+    <div class="card" id="archetypeCard" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="tab-surrender" class="tab-panel" hidden>
+  <div class="grid-2">
+    <div class="card">
+      <span class="section-label">Gopnik &bull; Letting Go of the Product</span>
+      <h2>The Surrender List</h2>
+      <p style="font-size:0.88rem;color:var(--ink-muted);">Name specific outcomes, timelines, or personality traits you catch yourself trying to "Carpenter," and pair each with how you'll cultivate the soil instead.</p>
+      <div class="field">
+        <label for="surrControl">Outcome I'm tempted to control:</label>
+        <input type="text" id="surrControl" placeholder="e.g., Hoping my child loves the same sports/career path I do">
+      </div>
+      <div class="field">
+        <label for="surrSoil">How I'll Garden the soil instead:</label>
+        <input type="text" id="surrSoil" placeholder="e.g., Expose them to 5 varied hobbies and let them surprise us">
+      </div>
+      <button type="button" id="addSurrenderBtn" class="btn btn-primary btn-sm">+ Add to Surrender List</button>
+      <div id="surrenderList" style="margin-top:14px;"></div>
+    </div>
+
+    <div class="card">
+      <span class="section-label">Kimmerer &bull; <span class="jargon-tip" tabindex="0" data-jargon="Gift Economy">Gift Economy</span> &amp; Stewardship</span>
+      <h2>The Reciprocity &amp; Community Ledger</h2>
+      <p style="font-size:0.88rem;color:var(--ink-muted);">Track non-transactional habits that teach your household to be good citizens of your neighborhood and living earth.</p>
+      <div class="field">
+        <label for="stewHabit">Reciprocity Habit:</label>
+        <input type="text" id="stewHabit" placeholder="e.g., Monthly local park trash walk &amp; native plant tending">
+      </div>
+      <div class="field">
+        <label for="stewRhythm">Rhythm / Cadence:</label>
+        <input type="text" id="stewRhythm" placeholder="e.g., First Saturday morning of each month">
+      </div>
+      <button type="button" id="addStewBtn" class="btn btn-sage btn-sm">+ Add to Stewardship Ledger</button>
+      <div id="stewList" style="margin-top:14px;"></div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button type="button" id="copyGardenBtn" class="btn btn-primary">Copy Full Diagnostic + Lists (Markdown)</button>
+    <button type="button" id="printGardenBtn" class="btn btn-secondary">Print 1-Page Handout</button>
+  </div>
+</section>
+
+
+    <footer class="lab-footer">
+      <span>Human Operating System Suite &bull; Track 07 (Social Connection &amp; Human-Centered Experiments)</span>
+      <span>100% browser-only &bull; Zero logins &bull; Saved locally on your device &bull; <a href="/?pack=human-os">View all 8 tools</a></span>
+    </footer>
+  </main>
+
+  <script type="module" src="/projects/gardener-carpenter-diagnostic/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upstairs / Downstairs Conflict Flight Simulator — Digital Strategy Lab</title>
+  <meta name="description" content="Practice high-heat parenting and couples moments with zero real-world stakes—watching the Hand Model of the Brain shift from flipped-lid panic to calm connection.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+  <link rel="stylesheet" href="/projects/upstairs-downstairs-sim/styles.css">
+  <script src="/assets/lab-jargon-tooltips.js" defer></script>
+</head>
+<body>
+  <nav class="lab-nav" aria-label="Portfolio navigation">
+    <div class="lab-nav-inner">
+      <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+      <div class="nav-right">
+        <span class="nav-badge">Human OS • 2 of 8</span>
+        <label class="sr-only" for="suiteSwitcher">Jump to another Human OS Suite tool</label>
+        <select id="suiteSwitcher" class="suite-select" aria-label="Switch Human OS Suite tool"></select>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <header class="hero">
+      <div class="hero-eyebrow">Emotional Integration & Co-Regulation Sandbox</div>
+      <h1>Upstairs / Downstairs Conflict Flight Simulator</h1>
+      <p class="hero-sub">Practice high-heat parenting and couples moments with zero real-world stakes—watching the Hand Model of the Brain shift from flipped-lid panic to calm connection.</p>
+    </header>
+
+    <section class="triad-grid" aria-label="Project overview">
+      <div class="triad-card"><h2>The Problem</h2><p>In the middle of a toddler meltdown, teen blow-up, or partner stress spiral, our default instinct is to lecture or over-manage—which escalates the fight.</p></div>
+<div class="triad-card"><h2>How It Works</h2><p>Test 12 real-world scenarios beside a live Hand Model nervous-system gauge. Compare Manager fixes against Connect & Redirect Consultant responses.</p></div>
+<div class="triad-card"><h2>Key Takeaway</h2><p>Connection comes before correction. Rehearsing calm phrases when the room is quiet makes them automatic when emotions run hot.</p></div>
+    </section>
+
+    <details class="walkthrough">
+      <summary>30-Second Plain-English Walkthrough (How to use this tool)</summary>
+      <ol>
+        <li>Filter by <strong>Parenting</strong>, <strong>Couples</strong>, or browse all 12 pressure scenarios.</li>
+<li>Read the situation and pick the response you want to test—watch the <strong>Hand Model SVG</strong> and <strong>Heat Meter</strong> respond immediately.</li>
+<li>Save any winning Consultant line straight to your <strong>Pocket Card</strong> tab, add your own household phrases, and print or copy it for the fridge.</li>
+      </ol>
+    </details>
+
+    
+<div class="pill-tabs" role="tablist" aria-label="Simulator mode">
+  <button type="button" class="pill-tab is-active" role="tab" aria-selected="true" data-mode="all">All 12 Scenarios</button>
+  <button type="button" class="pill-tab" role="tab" aria-selected="false" data-mode="parenting">Parenting (6)</button>
+  <button type="button" class="pill-tab" role="tab" aria-selected="false" data-mode="couples">Couples &amp; Partners (6)</button>
+  <button type="button" class="pill-tab" role="tab" aria-selected="false" data-mode="scripts">My Consultant's Pocket Card</button>
+</div>
+
+<div id="simWorkspace" class="sim-grid">
+  <div>
+    <div class="card">
+      <span class="section-label">Live Pressure Scenario</span>
+      <div id="scenarioStage"></div>
+    </div>
+    <div class="card">
+      <span class="section-label">Choose a Scenario to Practice</span>
+      <div id="scenarioList"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="gauge-box" aria-live="polite">
+      <span class="badge accent" id="brainBadge">Downstairs Brain Active</span>
+      <h3 style="color:#fff;margin:8px 0 4px;" id="brainHeading">Lid Flipped — Logic Offline</h3>
+      <div id="handModelSvg"></div>
+      <div class="meter-bar" aria-hidden="true">
+        <div class="meter-fill" id="stressFill" style="width:78%;background:#d95d39;"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.74rem;color:#c7d4cc;">
+        <span>Calm &amp; Integrated</span>
+        <span id="stressLabel">Heat: 78%</span>
+        <span>Full Meltdown</span>
+      </div>
+      <p id="brainExplain" style="font-size:0.86rem;color:#dfd8ce;margin:12px 0 0;text-align:left;"></p>
+    </div>
+
+    <div class="card" style="margin-top:18px;">
+      <span class="section-label">Quick Neuroscience Rule</span>
+      <p style="font-size:0.9rem;margin:0;color:var(--ink-muted);">
+        When someone's <span class="jargon-tip" tabindex="0" data-jargon="Downstairs Brain">Downstairs Brain</span> takes over, lecturing from logic feels like pouring gasoline on a fire. Use <span class="jargon-tip" tabindex="0" data-jargon="Connect and Redirect">Connect and Redirect</span> and shift into a calm <span class="jargon-tip" tabindex="0" data-jargon="Consultant vs. Manager">Consultant</span> before teaching.
+      </p>
+      <div style="margin-top:12px;font-family:var(--font-mono);font-size:0.8rem;" id="scoreBoard"></div>
+    </div>
+  </div>
+</div>
+
+<section id="scriptsPanel" class="card" hidden>
+  <span class="section-label">Your Take-Home Communication Toolkit</span>
+  <h2>The Consultant's &amp; Co-Regulation Pocket Card</h2>
+  <p style="font-size:0.92rem;color:var(--ink-muted);">Save the exact calm phrases you want to reach for when tensions rise. Add your own household scripts below.</p>
+  <div id="scriptList"></div>
+  <div class="field" style="margin-top:14px;">
+    <label for="newScriptInput">Add Your Own Phrase</label>
+    <div class="btn-row">
+      <input type="text" id="newScriptInput" placeholder="e.g., I love you too much to fight about this right now—let's breathe for 2 minutes." style="flex:1;min-width:220px;">
+      <button type="button" id="addScriptBtn" class="btn btn-primary">Add Phrase</button>
+    </div>
+  </div>
+  <div class="btn-row" style="margin-top:14px;">
+    <button type="button" id="copyScriptsBtn" class="btn btn-sage">Copy Pocket Card</button>
+    <button type="button" id="printScriptsBtn" class="btn btn-secondary">Print Fridge Card</button>
+  </div>
+</section>
+
+
+    <footer class="lab-footer">
+      <span>Human Operating System Suite &bull; Track 07 (Social Connection &amp; Human-Centered Experiments)</span>
+      <span>100% browser-only &bull; Zero logins &bull; Saved locally on your device &bull; <a href="/?pack=human-os">View all 8 tools</a></span>
+    </footer>
+  </main>
+
+  <script type="module" src="/projects/upstairs-downstairs-sim/js/main.js"></script>
+</body>
+</html>

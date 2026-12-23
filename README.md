@@ -7,7 +7,7 @@ Every prototype runs live on zero-cost static hosting or Cloudflare Pages Edge F
 ---
 
 ## Tailored Shareable Views (`?focus=` Deep-Links)
-* **Full 74-Tool Catalog:** [https://cgibsonlab.com/](https://cgibsonlab.com/)
+* **Full 82-Tool Catalog:** [https://cgibsonlab.com/](https://cgibsonlab.com/)
 * **B2B & Agency Strategy View:** [https://cgibsonlab.com/?focus=agency](https://cgibsonlab.com/?focus=agency)
 * **Editorial, SEO & Governance View:** [https://cgibsonlab.com/?focus=editorial](https://cgibsonlab.com/?focus=editorial)
 * **Higher Ed, Fundraising & Civic View:** [https://cgibsonlab.com/?focus=mission](https://cgibsonlab.com/?focus=mission)
@@ -22,7 +22,7 @@ Every prototype runs live on zero-cost static hosting or Cloudflare Pages Edge F
 
 ---
 
-## Complete 7-Track Catalog (74 Live Prototypes)
+## Complete 7-Track Catalog (82 Live Prototypes)
 
 ### Track 01: Editorial Strategy, Search & Content Governance (6 Tools)
 Everyday editorial systems that help writers and strategists publish clearer copy, show up in Google and AI search results, keep old articles fresh, and protect team bandwidth.
@@ -201,6 +201,20 @@ Warm, down-to-earth prototypes exploring how honest questions, soft-75% compatib
 Full 4-project master spec: [`docs/common-thread-master-spec.md`](docs/common-thread-master-spec.md)
 
 ---
+
+#### Human Operating System Suite (8 Tools — Track 07)
+Eight client-side personal growth, parenting, stress-resilience, learning, and couples-alignment tools (also available as a curated pack at [`/human-os`](https://cgibsonlab.com/human-os)):
+
+| Tool | Links | What It Does |
+| :--- | :--- | :--- |
+| **The Ordinary Tuesday Architect** | [Live](https://cgibsonlab.com/projects/ordinary-tuesday-architect/) · [Guide](/docs/guides/ordinary-tuesday-architect-guide.md) · [Source](/projects/ordinary-tuesday-architect/) | Score 8 life domains on a live radar chart to detect your single Lead Domino, script an aligned 2036 everyday Tuesday, run a Chaos Week 50% Rule stress test, and export a recurring Sunday Pivot .ics calendar block. |
+| **Upstairs / Downstairs Conflict Flight Simulator** | [Live](https://cgibsonlab.com/projects/upstairs-downstairs-sim/) · [Guide](/docs/guides/upstairs-downstairs-sim-guide.md) · [Source](/projects/upstairs-downstairs-sim/) | Practice 12 high-heat parenting and couples moments beside an animated Hand Model nervous-system gauge—comparing Manager fixes against Connect & Redirect Consultant responses and building a printable Pocket Card. |
+| **The Praise & Monologue X-Ray** | [Live](https://cgibsonlab.com/projects/praise-monologue-xray/) · [Guide](/docs/guides/praise-monologue-xray-guide.md) · [Source](/projects/praise-monologue-xray/) | Decode hidden fixed-mindset traps inside 32 everyday compliments, critiques, and self-talk lines—or paste any custom sentence to X-ray it into Process Praise and build a household Scripting Sheet. |
+| **The Stimulus–Response Gap Lab** | [Live](https://cgibsonlab.com/projects/stimulus-response-lab/) · [Guide](/docs/guides/stimulus-response-lab-guide.md) · [Source](/projects/stimulus-response-lab/) | Click-sort stressful situations into Outside Control vs. Inside Agency trays, watch your Stress Gauge shift from Toxic Fog to Healthy Agency, run a 5-second pause timer, and export a Logotherapy If-Then card. |
+| **The Gardener vs. Carpenter Diagnostic** | [Live](https://cgibsonlab.com/projects/gardener-carpenter-diagnostic/) · [Guide](/docs/guides/gardener-carpenter-diagnostic-guide.md) · [Source](/projects/gardener-carpenter-diagnostic/) | Answer 12 balanced, anti-steering trade-offs to map your instincts across Soil Building vs. Outcome Control and Gift Economy vs. Nuclear Sanctuary, then build your Surrender List and Stewardship Ledger. |
+| **Home Cue & Identity Studio** | [Live](https://cgibsonlab.com/projects/home-cue-studio/) · [Guide](/docs/guides/home-cue-studio-guide.md) · [Source](/projects/home-cue-studio/) | Audit 4 everyday home zones using James Clear's Four Laws of Behavior Change, build Habit Stacks and seasonal traditions, and draft a framed 4-promise Truth Foundation Manifesto. |
+| **The Anti-Algorithm Learning Diet Studio** | [Live](https://cgibsonlab.com/projects/anti-algorithm-learning-diet/) · [Guide](/docs/guides/anti-algorithm-learning-diet-guide.md) · [Source](/projects/anti-algorithm-learning-diet/) | Balance 25 deep-growth domains with 10 active-rest pressure valves on a live Intellectual Nutrition Plate—launching 105 long-form YouTube queries in one click and saving theses to a local Action Archive. |
+| **The Monday Seminar & Values Playbook Engine** | [Live](https://cgibsonlab.com/projects/monday-seminar-engine/) · [Guide](/docs/guides/monday-seminar-engine-guide.md) · [Source](/projects/monday-seminar-engine/) | Run a guided 3-step weekly couple's seminar across all 8 curriculum books (or any custom topic) with a pacing clock, Blind Debrief privacy notes, Hypothetical Test cards, and a printable Master Family Values Notebook. |
 
 ## Architecture & Standards
 * **Modular Vanilla ES Modules:** Clean separation of semantic HTML, scoped CSS, static data modules, UI components, and utility logic across `/projects/<slug>/`.

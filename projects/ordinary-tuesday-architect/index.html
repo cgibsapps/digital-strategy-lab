@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Ordinary Tuesday Architect — Digital Strategy Lab</title>
+  <meta name="description" content="Turn an honest 8-area life audit into one high-leverage Lead Domino, a grounded 2036 everyday rhythm, and a chaos-proof 90-day plan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+  <link rel="stylesheet" href="/projects/ordinary-tuesday-architect/styles.css">
+  <script src="/assets/lab-jargon-tooltips.js" defer></script>
+</head>
+<body>
+  <nav class="lab-nav" aria-label="Portfolio navigation">
+    <div class="lab-nav-inner">
+      <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+      <div class="nav-right">
+        <span class="nav-badge">Human OS • 1 of 8</span>
+        <label class="sr-only" for="suiteSwitcher">Jump to another Human OS Suite tool</label>
+        <select id="suiteSwitcher" class="suite-select" aria-label="Switch Human OS Suite tool"></select>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <header class="hero">
+      <div class="hero-eyebrow">Life Design & 10-Year Horizon Blueprint</div>
+      <h1>The Ordinary Tuesday Architect</h1>
+      <p class="hero-sub">Turn an honest 8-area life audit into one high-leverage Lead Domino, a grounded 2036 everyday rhythm, and a chaos-proof 90-day plan.</p>
+    </header>
+
+    <section class="triad-grid" aria-label="Project overview">
+      <div class="triad-card"><h2>The Problem</h2><p>Most 10-year plans feel like vacation daydreams—and collapse the moment a messy week hits because people try to fix eight areas at once.</p></div>
+<div class="triad-card"><h2>How It Works</h2><p>Score 8 domains on a live radar chart to find your single Lead Domino, script an ordinary 2036 Tuesday, cascade into 3 mini-goals, and stress-test them with the 50% Rule.</p></div>
+<div class="triad-card"><h2>Key Takeaway</h2><p>A vision only changes your life when it changes next week's calendar—and builds in grace so a bad week never breaks the whole system.</p></div>
+    </section>
+
+    <details class="walkthrough">
+      <summary>30-Second Plain-English Walkthrough (How to use this tool)</summary>
+      <ol>
+        <li>In <strong>Tab 1</strong>, slide all 8 domains on gut instinct (or click <em>Load Realistic Sample Profile</em>) to see your radar chart and auto-detected <strong>Lead Domino</strong>.</li>
+<li>In <strong>Tab 2</strong>, write your 2036 Deep Why and ideal everyday Tuesday rhythm in the present tense.</li>
+<li>In <strong>Tab 3</strong>, name your year, outline 4 behavioral seasons, set 3 quarterly mini-goals, and write your Not-To-Do guardrails.</li>
+<li>In <strong>Tab 4</strong>, click <strong>Simulate a Chaos Week</strong> to generate your If-Then fallback, then download your recurring <code>.ics</code> Sunday Pivot calendar block or print your 1-pager.</li>
+      </ol>
+    </details>
+
+    
+<div class="pill-tabs" role="tablist" aria-label="Blueprint stages">
+  <button type="button" class="pill-tab is-active" role="tab" aria-selected="true" data-tab="audit">1. 360° Life Audit &amp; Lead Domino</button>
+  <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab="vision">2. 2036 Ordinary Tuesday</button>
+  <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab="roadmap">3. Macro-to-Micro Roadmap</button>
+  <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab="guardrails">4. Chaos Stress Test &amp; Export</button>
+</div>
+
+<section id="tab-audit" class="tab-panel">
+  <div class="grid-2">
+    <div class="card">
+      <span class="section-label">Part 1 &bull; Honest Baseline (No Perfectionism)</span>
+      <h2>Rate Your 8 Life Domains</h2>
+      <p style="font-size:0.9rem;color:var(--ink-muted);margin-top:-6px;">Slide on gut instinct from 1 (draining) to 10 (thriving). We will spot the single <span class="jargon-tip" tabindex="0" data-jargon="Lead Domino">Lead Domino</span> that lifts everything else.</p>
+      <div id="auditSliders"></div>
+      <div class="btn-row" style="margin-top:12px;">
+        <button type="button" id="loadSampleBtn" class="btn btn-secondary btn-sm">Load Realistic Sample Profile</button>
+        <button type="button" id="resetAuditBtn" class="btn btn-ghost btn-sm">Reset All</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="section-label">Live Visual &amp; Domino Detector</span>
+      <h2>Your 360° Horizon Radar</h2>
+      <div class="radar-wrap" id="radarContainer"></div>
+      <div class="domino-box" id="dominoCard" aria-live="polite"></div>
+      <details style="margin-top:14px;">
+        <summary style="font-size:0.86rem;font-weight:600;cursor:pointer;">Accessible Score Table (Screen-Reader &amp; Print Parity)</summary>
+        <table class="data-table" id="radarTable">
+          <thead><tr><th>Domain</th><th>Score</th><th>Lift Ripple</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="tab-vision" class="tab-panel" hidden>
+  <div class="card">
+    <span class="section-label">Part 2 &bull; Target Year: 2036</span>
+    <h2>Design an Ordinary, Deeply Fulfilling Tuesday</h2>
+    <div class="callout sage">
+      <strong>Identity Shift Trick:</strong> Skip vacation daydreams. Write your ideal everyday weekday in the <em>present tense</em> ("I wake rested at 6:30 AM and..." instead of "I want to...").
+    </div>
+    <div class="field">
+      <label for="deepWhy">Your Deep "Why" (Who relies on you in 2036, and what legacy are you protecting?)</label>
+      <textarea id="deepWhy" placeholder="Example: I am a calm, present partner and parent whose home feels steady, curious, and financially unhurried..."></textarea>
+    </div>
+    <div class="grid-3">
+      <div class="field">
+        <label for="tueMorning">Morning (Energy &amp; Mindset)</label>
+        <textarea id="tueMorning" placeholder="Example: I wake at 6:30 without an alarm sprint, walk outside for 20 minutes, and eat breakfast unhurried with family."></textarea>
+      </div>
+      <div class="field">
+        <label for="tueMidday">Mid-Day (Contribution &amp; Deep Focus)</label>
+        <textarea id="tueMidday" placeholder="Example: I protect two 90-minute deep-work blocks on creative systems I am proud of, leaving margin before 4:30 PM."></textarea>
+      </div>
+      <div class="field">
+        <label for="tueEvening">Evening (Connection &amp; Recovery)</label>
+        <textarea id="tueEvening" placeholder="Example: Phones stay docked after 7 PM. We cook together, read, and close the night feeling connected instead of depleted."></textarea>
+      </div>
+    </div>
+    <div class="field">
+      <label for="legacyNote">Contributions &amp; Legacy by 2036</label>
+      <textarea id="legacyNote" placeholder="What have you built, sustained, or given back to your family and neighborhood by 2036?"></textarea>
+    </div>
+  </div>
+</section>
+
+<section id="tab-roadmap" class="tab-panel" hidden>
+  <div class="card">
+    <span class="section-label">Part 3 &bull; From 10 Years Down to This Week</span>
+    <h2>The Macro-to-Micro Cascade</h2>
+    <div class="cascade-flow" aria-hidden="true">
+      <span class="cascade-node">10-Year Vision</span> &rarr;
+      <span class="cascade-node">3-Year Milestone</span> &rarr;
+      <span class="cascade-node">Year Theme</span> &rarr;
+      <span class="cascade-node">4 Seasons</span> &rarr;
+      <span class="cascade-node">3 Mini-Goals (90 Days)</span>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="milestone3Yr">3-Year Milestone (Target: 2029) — What must be true in 3 years?</label>
+        <textarea id="milestone3Yr" placeholder="Example: 12 months of runway saved, recurring Monday family seminar established, 4 days/week strength habit automatic."></textarea>
+      </div>
+      <div class="field">
+        <label for="yearTheme">Current Year Theme Name (A compass, not a brittle resolution list)</label>
+        <input type="text" id="yearTheme" placeholder="e.g., The Year of Deep Foundation &amp; Margin">
+        <div class="btn-row" style="margin-top:8px;">
+          <button type="button" class="btn btn-ghost btn-sm theme-chip" data-theme="The Year of Deep Foundation">Deep Foundation</button>
+          <button type="button" class="btn btn-ghost btn-sm theme-chip" data-theme="The Year of Systematization">Systematization</button>
+          <button type="button" class="btn btn-ghost btn-sm theme-chip" data-theme="The Year of Calm Margin">Calm Margin</button>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:14px;">The Four Behavioral Seasons (No 12-Month Sprints)</h3>
+    <div class="season-grid" id="seasonsGrid"></div>
+
+    <h3 style="margin-top:20px;">Next 90 Days: Pick Only 3 High-Impact Mini-Goals</h3>
+    <p style="font-size:0.88rem;color:var(--ink-muted);margin-top:-6px;">Tie Goal #1 directly to your Lead Domino (<strong id="dominoInlineName">Time Mastery</strong>).</p>
+    <div id="goalsContainer"></div>
+
+    <div class="field" style="margin-top:14px;">
+      <label for="notToDo">The "Not-To-Do" List (What are you actively pausing for 90 days to protect focus?)</label>
+      <textarea id="notToDo" placeholder="Example: No late-night work Slack checks, pause low-value side favors, no mindless evening scrolling after 9 PM."></textarea>
+    </div>
+  </div>
+</section>
+
+<section id="tab-guardrails" class="tab-panel" hidden>
+  <div class="card">
+    <span class="section-label">Part 4 &bull; Anti-Fragility &amp; Calendar Execution</span>
+    <h2>Chaos Week Stress Test &amp; Review Cadence</h2>
+    <p style="font-size:0.92rem;color:var(--ink-muted);">Most life plans die on the first messy Tuesday. Flip the switch below to apply the <span class="jargon-tip" tabindex="0" data-jargon="50% Rule">50% Rule</span> and generate your automatic <span class="jargon-tip" tabindex="0" data-jargon="Friction Map">Friction Map</span> backup plan.</p>
+    <div class="btn-row">
+      <button type="button" id="toggleChaosBtn" class="btn btn-primary" aria-pressed="false">Simulate a Chaos Week (Run Stress Test)</button>
+      <button type="button" id="downloadIcsBtn" class="btn btn-sage">Download Sunday Pivot Calendar (.ics)</button>
+      <button type="button" id="copyBlueprintBtn" class="btn btn-secondary">Copy Markdown Blueprint</button>
+      <button type="button" id="printBlueprintBtn" class="btn btn-ghost">Print Clean 1-Pager</button>
+    </div>
+
+    <div id="chaosOutput" class="chaos-panel" hidden></div>
+
+    <div class="grid-3" style="margin-top:20px;">
+      <div class="callout sage" style="margin:0;">
+        <strong>Monthly Reality Check (15 min)</strong><br>Last Sunday of each month: re-score the 8 sliders to catch quiet drift early.
+      </div>
+      <div class="callout ochre" style="margin:0;">
+        <strong>Quarterly Reset (60 min)</strong><br>Every 90 days: close out 3 goals, celebrate wins, roll any 50% leftovers with zero guilt.
+      </div>
+      <div class="callout slate" style="margin:0;">
+        <strong>Annual Re-Alignment (Half-Day)</strong><br>Once a year with your partner: update the 3-year milestone and confirm parallel trajectories.
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;background:var(--bg);box-shadow:none;">
+      <span class="section-label">Live One-Page Blueprint Preview</span>
+      <div id="blueprintPreview"></div>
+    </div>
+  </div>
+</section>
+
+
+    <footer class="lab-footer">
+      <span>Human Operating System Suite &bull; Track 07 (Social Connection &amp; Human-Centered Experiments)</span>
+      <span>100% browser-only &bull; Zero logins &bull; Saved locally on your device &bull; <a href="/?pack=human-os">View all 8 tools</a></span>
+    </footer>
+  </main>
+
+  <script type="module" src="/projects/ordinary-tuesday-architect/js/main.js"></script>
+</body>
+</html>

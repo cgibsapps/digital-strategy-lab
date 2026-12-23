@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Cue & Identity Studio — Digital Strategy Lab</title>
+  <meta name="description" content="Move past good intentions by redesigning 4 everyday home zones with James Clear's Four Laws, stacking cultural rituals, and drafting your Truth Foundation Manifesto.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+  <link rel="stylesheet" href="/projects/home-cue-studio/styles.css">
+  <script src="/assets/lab-jargon-tooltips.js" defer></script>
+</head>
+<body>
+  <nav class="lab-nav" aria-label="Portfolio navigation">
+    <div class="lab-nav-inner">
+      <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+      <div class="nav-right">
+        <span class="nav-badge">Human OS • 6 of 8</span>
+        <label class="sr-only" for="suiteSwitcher">Jump to another Human OS Suite tool</label>
+        <select id="suiteSwitcher" class="suite-select" aria-label="Switch Human OS Suite tool"></select>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <header class="hero">
+      <div class="hero-eyebrow">Environmental Design, Habits & Truth Foundation</div>
+      <h1>Home Cue & Identity Studio</h1>
+      <p class="hero-sub">Move past good intentions by redesigning 4 everyday home zones with James Clear's Four Laws, stacking cultural rituals, and drafting your Truth Foundation Manifesto.</p>
+    </header>
+
+    <section class="triad-grid" aria-label="Project overview">
+      <div class="triad-card"><h2>The Problem</h2><p>Families care deeply about culture, curiosity, and honest dialogue—yet busy evenings default to whoever designed the room and the autoplay screen.</p></div>
+<div class="triad-card"><h2>How It Works</h2><p>Audit 4 household zones, flip Four Laws switches to make identity cues obvious and easy, build Habit Stacks, and frame a 4-promise Truth Foundation Manifesto.</p></div>
+<div class="triad-card"><h2>Key Takeaway</h2><p>Every bookshelf, meal routine, and calendar invite casts a quiet vote for your family culture—design your defaults on purpose.</p></div>
+    </section>
+
+    <details class="walkthrough">
+      <summary>30-Second Plain-English Walkthrough (How to use this tool)</summary>
+      <ol>
+        <li>In <strong>Tab 1</strong>, click each of the 4 home zones and turn on the Four Laws switches you want in your house.</li>
+<li>In <strong>Tab 2</strong>, build concrete <strong>Habit Stacks</strong> and calendar-anchored <strong>Traditions</strong>.</li>
+<li>In <strong>Tab 3</strong>, customize your 4-part <strong>Truth Foundation Manifesto</strong> and copy or print your Family Identity Checklist.</li>
+      </ol>
+    </details>
+
+    
+<div class="pill-tabs" role="tablist" aria-label="Home Cue Studio tabs">
+  <button type="button" class="pill-tab is-active" role="tab" aria-selected="true" data-tab="zones">1. 4-Zone Home Cue Auditor</button>
+  <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab="stacks">2. Habit Stacks &amp; Traditions</button>
+  <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab="manifesto">3. Truth Foundation Manifesto</button>
+</div>
+
+<section id="tab-zones" class="tab-panel">
+  <div class="card">
+    <span class="section-label">Clear &amp; Nayani &bull; Every Cue Casts a Vote</span>
+    <h2>Inspect Your 4 Everyday Home Zones</h2>
+    <p style="font-size:0.9rem;color:var(--ink-muted);margin-top:-4px;">Click a zone in your home to audit the invisible "votes" your space casts right now—then toggle James Clear's <strong>Four Laws of Behavior Change</strong> to redesign the room.</p>
+    <div class="zone-grid" id="zoneGrid"></div>
+    <div id="zoneDetail" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="tab-stacks" class="tab-panel" hidden>
+  <div class="grid-2">
+    <div class="card">
+      <span class="section-label">Formula 1 &bull; <span class="jargon-tip" tabindex="0" data-jargon="Habit Stacking">Habit Stacking</span></span>
+      <h2>Attach Identity Rituals to Existing Anchors</h2>
+      <p style="font-size:0.88rem;color:var(--ink-muted);">Formula: <em>"After I [current daily habit], I will [new 2-minute identity ritual]."</em></p>
+      <div class="field">
+        <label for="stackAnchor">Existing Daily Anchor:</label>
+        <input type="text" id="stackAnchor" placeholder="e.g., After we clear dinner plates on Tuesdays">
+      </div>
+      <div class="field">
+        <label for="stackHabit">New Identity-Affirming Ritual:</label>
+        <input type="text" id="stackHabit" placeholder="e.g., We read one short story from our diverse bookshelf together">
+      </div>
+      <button type="button" id="addStackBtn" class="btn btn-primary btn-sm">+ Lock Habit Stack</button>
+      <div id="stackList" style="margin-top:14px;"></div>
+    </div>
+
+    <div class="card">
+      <span class="section-label">Formula 2 &bull; <span class="jargon-tip" tabindex="0" data-jargon="Implementation Intention">Implementation Intention</span></span>
+      <h2>Engineer Joyful Family Traditions</h2>
+      <p style="font-size:0.88rem;color:var(--ink-muted);">Turn cultural milestones and community roots from "we should do that someday" into automatic calendar fixtures.</p>
+      <div class="field">
+        <label for="tradWhen">When (Day / Season):</label>
+        <input type="text" id="tradWhen" placeholder="e.g., First Sunday evening of every month at 5 PM">
+      </div>
+      <div class="field">
+        <label for="tradWhat">Tradition &amp; Place:</label>
+        <input type="text" id="tradWhat" placeholder="e.g., Cook a heritage dish from one side of our family and share a story about it">
+      </div>
+      <button type="button" id="addTradBtn" class="btn btn-sage btn-sm">+ Add Tradition</button>
+      <div id="tradList" style="margin-top:14px;"></div>
+    </div>
+  </div>
+</section>
+
+<section id="tab-manifesto" class="tab-panel" hidden>
+  <div class="grid-2">
+    <div class="card">
+      <span class="section-label">Coates &amp; Hudson &bull; <span class="jargon-tip" tabindex="0" data-jargon="Truth Foundation">The Truth Foundation</span></span>
+      <h2>Draft Your 4 Core Household Promises</h2>
+      <p style="font-size:0.88rem;color:var(--ink-muted);">Hold space for systemic honesty about race and history while fiercely protecting warmth, joy, and ambition.</p>
+      <div class="field">
+        <label for="mHonesty">1. Promise of Absolute Honesty (Age-appropriate truth):</label>
+        <textarea id="mHonesty"></textarea>
+      </div>
+      <div class="field">
+        <label for="mSafety">2. Promise of Sanctuary &amp; Safety (Bringing any hard question home):</label>
+        <textarea id="mSafety"></textarea>
+      </div>
+      <div class="field">
+        <label for="mPride">3. Promise of Identity &amp; Heritage Pride:</label>
+        <textarea id="mPride"></textarea>
+      </div>
+      <div class="field">
+        <label for="mJoy">4. Promise of Fierce Warmth, Joy &amp; Ambition:</label>
+        <textarea id="mJoy"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="section-label">Live Printable Artifact</span>
+      <div class="manifesto-box" id="manifestoPreview"></div>
+      <div class="btn-row" style="margin-top:14px;">
+        <button type="button" id="copyHomeBtn" class="btn btn-primary">Copy Full Checklist &amp; Manifesto</button>
+        <button type="button" id="printHomeBtn" class="btn btn-secondary">Print Framing Page</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <footer class="lab-footer">
+      <span>Human Operating System Suite &bull; Track 07 (Social Connection &amp; Human-Centered Experiments)</span>
+      <span>100% browser-only &bull; Zero logins &bull; Saved locally on your device &bull; <a href="/?pack=human-os">View all 8 tools</a></span>
+    </footer>
+  </main>
+
+  <script type="module" src="/projects/home-cue-studio/js/main.js"></script>
+</body>
+</html>

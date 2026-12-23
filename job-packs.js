@@ -10,6 +10,22 @@
  * 4. Share https://cgibsonlab.com/spotify-ops (or https://cgibsonlab.com/?pack=spotify-ops)!
  */
 window.LAB_JOB_PACKS = {
+    'human-os': {
+        eyebrow: 'Track 07 • Curated Life, Parenting & Growth Collection',
+        title: 'Human Operating System Suite (8 Tools)',
+        subtitle: 'Eight practical, browser-only tools designed to help individuals, couples, and parents audit their decade, navigate heated conflict calmly, rewire fixed self-talk, build identity-affirming home habits, curate a zero-clickbait learning diet, and run a weekly values seminar.',
+        projects: [
+            'ordinary-tuesday-architect',
+            'upstairs-downstairs-sim',
+            'praise-monologue-xray',
+            'stimulus-response-lab',
+            'gardener-carpenter-diagnostic',
+            'home-cue-studio',
+            'anti-algorithm-learning-diet',
+            'monday-seminar-engine'
+        ]
+    },
+
     'music': {
         eyebrow: 'Curated Music & Culture Pack • Economics, Songwriting, Live Shows & Indie Discovery',
         title: 'Music Industry, Live-Show Math & Independent Culture Pack',

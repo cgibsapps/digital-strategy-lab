@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Praise & Monologue X-Ray — Digital Strategy Lab</title>
+  <meta name="description" content="Decode hidden fixed-mindset traps inside everyday compliments, critiques, and self-talk—then flip them into process-oriented language that builds durable confidence.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+  <link rel="stylesheet" href="/projects/praise-monologue-xray/styles.css">
+  <script src="/assets/lab-jargon-tooltips.js" defer></script>
+</head>
+<body>
+  <nav class="lab-nav" aria-label="Portfolio navigation">
+    <div class="lab-nav-inner">
+      <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+      <div class="nav-right">
+        <span class="nav-badge">Human OS • 3 of 8</span>
+        <label class="sr-only" for="suiteSwitcher">Jump to another Human OS Suite tool</label>
+        <select id="suiteSwitcher" class="suite-select" aria-label="Switch Human OS Suite tool"></select>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <header class="hero">
+      <div class="hero-eyebrow">Growth Language & Internal Monologue Studio</div>
+      <h1>The Praise & Monologue X-Ray</h1>
+      <p class="hero-sub">Decode hidden fixed-mindset traps inside everyday compliments, critiques, and self-talk—then flip them into process-oriented language that builds durable confidence.</p>
+    </header>
+
+    <section class="triad-grid" aria-label="Project overview">
+      <div class="triad-card"><h2>The Problem</h2><p>Even loving praise like 'You're so smart!' or casual self-talk like 'I'm bad at math' quietly wires fear of failure and avoidance of hard challenges.</p></div>
+<div class="triad-card"><h2>How It Works</h2><p>Explore 32 real-life X-ray cards across Self-Talk, Parenting, Marriage, and Work—or paste any custom sentence to expose its trap and generate a Growth upgrade.</p></div>
+<div class="triad-card"><h2>Key Takeaway</h2><p>Praise strategy, patience, and process—not innate labels. Build a shared Scripting Sheet so growth language becomes second nature.</p></div>
+    </section>
+
+    <details class="walkthrough">
+      <summary>30-Second Plain-English Walkthrough (How to use this tool)</summary>
+      <ol>
+        <li>Paste any phrase into the dark <strong>Live Sentence Decoder</strong> at the top and hit <strong>X-Ray Phrase</strong>.</li>
+<li>Filter the 32 built-in cards by <strong>Self-Talk, Parenting, Partner, or Workplace</strong> and click <strong>Flip to Growth</strong> to inspect the rewrite.</li>
+<li>Save your favorites to <strong>My Scripting Sheet</strong>, then copy or print a 1-page household cheat sheet.</li>
+      </ol>
+    </details>
+
+    
+<div class="custom-analyzer">
+  <span class="badge accent" style="margin-bottom:8px;">Live Sentence Decoder</span>
+  <h2>Paste Any Phrase to X-Ray It</h2>
+  <p style="font-size:0.9rem;color:#d6cfc4;margin-top:0;">Type a compliment, critique, or inner-critic sentence (e.g., <em>"You're such a natural at math!"</em> or <em>"I'm terrible at public speaking"</em>) to spot hidden <span class="jargon-tip" tabindex="0" data-jargon="Fixed Mindset">Fixed Mindset</span> traps and flip them into <span class="jargon-tip" tabindex="0" data-jargon="Process Praise">Process Praise</span> or the <span class="jargon-tip" tabindex="0" data-jargon="Power of Yet">Power of Yet</span>.</p>
+  <div class="btn-row">
+    <input type="text" id="customInput" placeholder="Type a phrase to scan..." aria-label="Phrase to analyze" style="flex:1;min-width:240px;padding:11px 13px;border-radius:9px;">
+    <button type="button" id="scanBtn" class="btn btn-primary">X-Ray Phrase</button>
+  </div>
+  <div id="customResult" style="margin-top:14px;" aria-live="polite"></div>
+</div>
+
+<div class="pill-tabs" role="tablist" aria-label="Context filter">
+  <button type="button" class="pill-tab is-active" role="tab" aria-selected="true" data-ctx="all">All 32 Phrases</button>
+  <button type="button" class="pill-tab" role="tab" aria-selected="false" data-ctx="self">Self-Talk (8)</button>
+  <button type="button" class="pill-tab" role="tab" aria-selected="false" data-ctx="child">Parenting &amp; Kids (8)</button>
+  <button type="button" class="pill-tab" role="tab" aria-selected="false" data-ctx="partner">Partner &amp; Marriage (8)</button>
+  <button type="button" class="pill-tab" role="tab" aria-selected="false" data-ctx="work">Workplace &amp; Teams (8)</button>
+  <button type="button" class="pill-tab" role="tab" aria-selected="false" data-ctx="sheet">My Scripting Sheet (<span id="sheetCount">0</span>)</button>
+</div>
+
+<div id="cardsWrap">
+  <div class="btn-row" style="margin-bottom:14px;">
+    <button type="button" id="flipAllBtn" class="btn btn-secondary btn-sm">Flip All Cards to Growth</button>
+    <button type="button" id="resetFlipBtn" class="btn btn-ghost btn-sm">Reset Cards</button>
+  </div>
+  <div class="phrase-grid" id="phraseGrid"></div>
+</div>
+
+<section id="sheetPanel" class="card" hidden>
+  <span class="section-label">Family Values Notebook Artifact</span>
+  <h2>Your Household Scripting Sheet</h2>
+  <p style="font-size:0.9rem;color:var(--ink-muted);">Your saved Fixed-to-Growth translations—ready to copy into your Family Values Notebook or print for the wall.</p>
+  <div id="sheetList"></div>
+  <div class="btn-row" style="margin-top:16px;">
+    <button type="button" id="copySheetBtn" class="btn btn-sage">Copy Scripting Sheet (Markdown)</button>
+    <button type="button" id="printSheetBtn" class="btn btn-secondary">Print Sheet</button>
+  </div>
+</section>
+
+
+    <footer class="lab-footer">
+      <span>Human Operating System Suite &bull; Track 07 (Social Connection &amp; Human-Centered Experiments)</span>
+      <span>100% browser-only &bull; Zero logins &bull; Saved locally on your device &bull; <a href="/?pack=human-os">View all 8 tools</a></span>
+    </footer>
+  </main>
+
+  <script type="module" src="/projects/praise-monologue-xray/js/main.js"></script>
+</body>
+</html>

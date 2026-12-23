@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Stimulus–Response Gap Lab — Digital Strategy Lab</title>
+  <meta name="description" content="Untangle toxic stress from real agency by sorting what you can and cannot control, practicing Viktor Frankl's 5-second pause, and writing a pocket If-Then protocol.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+  <link rel="stylesheet" href="/projects/stimulus-response-lab/styles.css">
+  <script src="/assets/lab-jargon-tooltips.js" defer></script>
+</head>
+<body>
+  <nav class="lab-nav" aria-label="Portfolio navigation">
+    <div class="lab-nav-inner">
+      <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+      <div class="nav-right">
+        <span class="nav-badge">Human OS • 4 of 8</span>
+        <label class="sr-only" for="suiteSwitcher">Jump to another Human OS Suite tool</label>
+        <select id="suiteSwitcher" class="suite-select" aria-label="Switch Human OS Suite tool"></select>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <header class="hero">
+      <div class="hero-eyebrow">Stress Triage, Agency & Logotherapy Workbench</div>
+      <h1>The Stimulus–Response Gap Lab</h1>
+      <p class="hero-sub">Untangle toxic stress from real agency by sorting what you can and cannot control, practicing Viktor Frankl's 5-second pause, and writing a pocket If-Then protocol.</p>
+    </header>
+
+    <section class="triad-grid" aria-label="Project overview">
+      <div class="triad-card"><h2>The Problem</h2><p>Overwhelm turns into toxic stress when uncontrollable external noise gets tangled up with things you can actually influence.</p></div>
+<div class="triad-card"><h2>How It Works</h2><p>Click-sort every piece of a stressor into Release vs. Own, watch your Agency Clarity gauge shift, run a 5-second reset breath, and pick a Logotherapy meaning anchor.</p></div>
+<div class="triad-card"><h2>Key Takeaway</h2><p>Peace rarely comes from controlling everything—it comes from releasing what isn't yours and acting cleanly on the 20% that is.</p></div>
+    </section>
+
+    <details class="walkthrough">
+      <summary>30-Second Plain-English Walkthrough (How to use this tool)</summary>
+      <ol>
+        <li>Pick a built-in stressor preset (or type your own pieces into the <strong>Unsorted Pile</strong>).</li>
+<li>Click <strong>Release</strong> (outside control) or <strong>Own</strong> (inside agency) on each card and watch the <strong>Stress Gauge</strong> shift from Toxic Fog to Healthy Agency.</li>
+<li>Run the <strong>5-Second Reset Gap</strong> timer, choose one of Viktor Frankl's <strong>3 Meaning Paths</strong>, and export your 1-card Stress Protocol.</li>
+      </ol>
+    </details>
+
+    
+<div class="card">
+  <span class="section-label">Step 1 &bull; Load or Type a Real Stressor</span>
+  <h2>Separate Uncontrollable Noise From Real Agency</h2>
+  <p style="font-size:0.9rem;color:var(--ink-muted);margin-top:-4px;">
+    Neuroscience shows <span class="jargon-tip" tabindex="0" data-jargon="Toxic Stress">Toxic Stress</span> spikes when you feel powerless. Sorting one heavy situation into what sits inside your <span class="jargon-tip" tabindex="0" data-jargon="Internal Locus of Control">Internal Locus of Control</span> immediately lowers overwhelm.
+  </p>
+  <div class="btn-row" style="margin-bottom:14px;">
+    <button type="button" class="btn btn-secondary btn-sm preset-btn" data-preset="work">Preset: Chaotic Work Reorg</button>
+    <button type="button" class="btn btn-secondary btn-sm preset-btn" data-preset="money">Preset: Surprise Major Expense</button>
+    <button type="button" class="btn btn-secondary btn-sm preset-btn" data-preset="family">Preset: Exhausting Family Season</button>
+    <button type="button" class="btn btn-ghost btn-sm" id="clearSortBtn">Start Blank</button>
+  </div>
+  <div class="btn-row" style="margin-bottom:14px;">
+    <input type="text" id="newFactorInput" placeholder="Add a piece of what's stressing you out right now..." style="flex:1;min-width:230px;padding:10px 12px;border-radius:9px;border:1px solid var(--border-strong);">
+    <button type="button" id="addFactorBtn" class="btn btn-primary">Add to Unsorted Pile</button>
+  </div>
+
+  <div class="tray-grid">
+    <div class="tray" id="trayUnsorted">
+      <span class="badge">1. Unsorted Stress Pieces</span>
+      <p style="font-size:0.8rem;color:var(--ink-muted);margin:6px 0 10px;">Click <strong>Release</strong> (outside control) or <strong>Own</strong> (inside agency).</p>
+      <div id="listUnsorted"></div>
+    </div>
+    <div class="tray external" id="trayExternal">
+      <span class="badge danger">2. Outside My Control (Release)</span>
+      <p style="font-size:0.8rem;color:var(--ink-muted);margin:6px 0 10px;">Acknowledge without spending nervous-system fuel fighting it.</p>
+      <div id="listExternal"></div>
+    </div>
+    <div class="tray agency" id="trayAgency">
+      <span class="badge sage">3. Inside My Agency (Act Here)</span>
+      <p style="font-size:0.8rem;color:var(--ink-muted);margin:6px 0 10px;">Where your next 10% of calm effort actually changes the outcome.</p>
+      <div id="listAgency"></div>
+    </div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <span class="section-label">Step 2 &bull; Live Stress Telemetry</span>
+    <h2>Toxic vs. Healthy Stress Gauge</h2>
+    <div id="stressGaugeSvg" style="text-align:center;"></div>
+    <div id="gaugeVerdict" class="callout" aria-live="polite"></div>
+  </div>
+
+  <div class="card" style="text-align:center;">
+    <span class="section-label">Step 3 &bull; Viktor Frankl's Space</span>
+    <h2>Widen the Stimulus–Response Gap</h2>
+    <p style="font-size:0.88rem;color:var(--ink-muted);">"Between stimulus and response there is a space. In that space is our power to choose our response."</p>
+    <div class="breath-circle" id="breathCircle">5s</div>
+    <p id="breathPrompt" style="font-size:0.88rem;font-weight:600;min-height:24px;">Click below before reacting to a hard message or tough moment.</p>
+    <button type="button" id="startPauseBtn" class="btn btn-sage">Run 5-Second Reset Gap</button>
+  </div>
+</div>
+
+<div class="card">
+  <span class="section-label">Step 4 &bull; <span class="jargon-tip" tabindex="0" data-jargon="Logotherapy">Logotherapy</span> &amp; <span class="jargon-tip" tabindex="0" data-jargon="Tragic Optimism">Tragic Optimism</span></span>
+  <h2>Choose Your 3-Path Meaning Reframe &amp; Friction Card</h2>
+  <div class="meaning-grid" id="meaningPaths"></div>
+  <div class="grid-2" style="margin-top:16px;">
+    <div class="field">
+      <label for="meaningSentence">Your Chosen Response (What does this season ask of me right now?)</label>
+      <textarea id="meaningSentence" placeholder="Example: I can't control the reorg timeline, so I will protect my calm at home, update my portfolio calmly, and treat teammates with steadiness."></textarea>
+    </div>
+    <div class="field">
+      <label for="ifThenLine">Your If-Then Micro-Pivot (When anxiety spikes tonight...)</label>
+      <textarea id="ifThenLine" placeholder="Example: If I catch myself doom-scrolling or catastrophizing after 8 PM, then I will close the laptop, take 5 slow breaths, and walk outside for 5 minutes."></textarea>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button type="button" id="copyProtocolBtn" class="btn btn-primary">Copy 1-Card Stress Protocol</button>
+    <button type="button" id="downloadProtocolBtn" class="btn btn-secondary">Download Protocol (.md)</button>
+    <button type="button" id="printProtocolBtn" class="btn btn-ghost">Print Card</button>
+  </div>
+</div>
+
+
+    <footer class="lab-footer">
+      <span>Human Operating System Suite &bull; Track 07 (Social Connection &amp; Human-Centered Experiments)</span>
+      <span>100% browser-only &bull; Zero logins &bull; Saved locally on your device &bull; <a href="/?pack=human-os">View all 8 tools</a></span>
+    </footer>
+  </main>
+
+  <script type="module" src="/projects/stimulus-response-lab/js/main.js"></script>
+</body>
+</html>

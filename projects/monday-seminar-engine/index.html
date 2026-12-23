@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Monday Seminar & Values Playbook Engine — Digital Strategy Lab</title>
+  <meta name="description" content="Turn any book, podcast, or life topic into a calm 30-to-45 minute weekly couple's ritual—automatically compiling your shared scripts into a printable Master Family Values Notebook.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+  <link rel="stylesheet" href="/projects/monday-seminar-engine/styles.css">
+  <script src="/assets/lab-jargon-tooltips.js" defer></script>
+</head>
+<body>
+  <nav class="lab-nav" aria-label="Portfolio navigation">
+    <div class="lab-nav-inner">
+      <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+      <div class="nav-right">
+        <span class="nav-badge">Human OS • 8 of 8</span>
+        <label class="sr-only" for="suiteSwitcher">Jump to another Human OS Suite tool</label>
+        <select id="suiteSwitcher" class="suite-select" aria-label="Switch Human OS Suite tool"></select>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <header class="hero">
+      <div class="hero-eyebrow">Couples Ritual Runner & Living Values Playbook</div>
+      <h1>The Monday Seminar & Values Playbook Engine</h1>
+      <p class="hero-sub">Turn any book, podcast, or life topic into a calm 30-to-45 minute weekly couple's ritual—automatically compiling your shared scripts into a printable Master Family Values Notebook.</p>
+    </header>
+
+    <section class="triad-grid" aria-label="Project overview">
+      <div class="triad-card"><h2>The Problem</h2><p>Great books fade into good intentions the moment a busy week hits—leaving couples debating tough parenting and life questions mid-crisis instead of during calm alignment.</p></div>
+<div class="triad-card"><h2>How It Works</h2><p>Pick one of the 8 pre-loaded curriculum modules (or any custom topic), run the timed Blind 5-Minute Debrief + Hypothetical Card + Action Step protocol, and compile straight into your playbook.</p></div>
+<div class="triad-card"><h2>Key Takeaway</h2><p>Shared values shouldn't live only in your heads—30 calm minutes every Monday builds a living North Star your household can actually use.</p></div>
+    </section>
+
+    <details class="walkthrough">
+      <summary>30-Second Plain-English Walkthrough (How to use this tool)</summary>
+      <ol>
+        <li>Select one of the <strong>8 curriculum books</strong> (or switch to Custom Topic) and click a pacing clock button.</li>
+<li>Complete Step 1 (<strong>Blind Debrief</strong>: Partner A writes &amp; hides, Partner B writes, then <strong>Reveal Both</strong>).</li>
+<li>Draw a <strong>Hypothetical Test Card</strong> in Step 2, lock your shared script &amp; weekly action in Step 3, and view or export your compiled book in <strong>Tab 2</strong>.</li>
+      </ol>
+    </details>
+
+    
+<div class="pill-tabs" role="tablist" aria-label="Seminar sections">
+  <button type="button" class="pill-tab is-active" role="tab" aria-selected="true" data-tab="runner">1. Monday 8 PM Session Runner</button>
+  <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab="notebook">2. Master Family Values Notebook (<span id="nbCount">0</span>)</button>
+</div>
+
+<section id="tab-runner" class="tab-panel">
+  <div class="card">
+    <div class="grid-2" style="align-items:end;">
+      <div class="field" style="margin-bottom:0;">
+        <label for="bookSelect">Choose Curriculum Module (All 8 Books + Custom Mode)</label>
+        <select id="bookSelect"></select>
+      </div>
+      <div class="field" style="margin-bottom:0;" id="customTopicWrap" hidden>
+        <label for="customTopic">Custom Book, Podcast, or Life Topic</label>
+        <input type="text" id="customTopic" placeholder="e.g., Podcast on Financial Boundaries">
+      </div>
+    </div>
+    <div id="moduleMeta" class="callout slate" style="margin-top:14px;"></div>
+
+    <div class="timer-strip">
+      <div>
+        <div style="font-family:var(--font-mono);font-size:0.72rem;text-transform:uppercase;color:#c7d4cc;">3-Step Seminar Pacing Clock</div>
+        <div class="timer-clock" id="clockDisplay">05:00</div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary btn-sm set-timer" data-min="5">Step 1: 5m Debrief</button>
+        <button type="button" class="btn btn-secondary btn-sm set-timer" data-min="15">Step 2: 15m Hypothetical</button>
+        <button type="button" class="btn btn-secondary btn-sm set-timer" data-min="10">Step 3: 10m Action &amp; Log</button>
+        <button type="button" id="toggleClockBtn" class="btn btn-primary btn-sm">Start Clock</button>
+      </div>
+    </div>
+
+    <!-- Step 1: Blind 5-Minute Debrief -->
+    <h3>Step 1: The <span class="jargon-tip" tabindex="0" data-jargon="Blind Debrief">Blind 5-Minute Debrief</span></h3>
+    <p style="font-size:0.88rem;color:var(--ink-muted);margin-top:-4px;">Pass the screen: each partner writes privately and hides their note before hitting <strong>Reveal Both</strong>—so nobody anchors the other first.</p>
+    <div class="grid-2">
+      <div class="blind-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong>Partner A's Takeaway</strong>
+          <button type="button" id="hideABtn" class="btn btn-ghost btn-sm">Hide Note</button>
+        </div>
+        <textarea id="noteA" placeholder="One idea from this week that shifted your perspective on your upbringing or our home..."></textarea>
+      </div>
+      <div class="blind-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong>Partner B's Takeaway</strong>
+          <button type="button" id="hideBBtn" class="btn btn-ghost btn-sm">Hide Note</button>
+        </div>
+        <textarea id="noteB" placeholder="One idea from this week that landed hardest for you..."></textarea>
+      </div>
+    </div>
+    <div class="btn-row" style="margin-top:10px;margin-bottom:22px;">
+      <button type="button" id="revealBothBtn" class="btn btn-sage btn-sm">Reveal Both Notes Together</button>
+    </div>
+
+    <!-- Step 2: Hypothetical Test Card -->
+    <h3>Step 2: Draw a "Hypothetical Test" Card</h3>
+    <div class="hypo-card" id="hypoCard" aria-live="polite"></div>
+    <div class="btn-row" style="margin-bottom:22px;">
+      <button type="button" id="drawCardBtn" class="btn btn-secondary btn-sm">Draw Next Hypothetical Card &rarr;</button>
+    </div>
+
+    <!-- Step 3: Lock Weekly Action Step into Master Notebook -->
+    <h3>Step 3: Lock Weekly Action Step &amp; Save to Master Playbook</h3>
+    <div class="grid-2">
+      <div class="field">
+        <label for="agreedScript">Shared Principle or Script We Agreed On Tonight</label>
+        <textarea id="agreedScript" placeholder="e.g., Before giving unsolicited advice this week, we will ask: 'Do you want to brainstorm or just vent?'"></textarea>
+      </div>
+      <div class="field">
+        <label for="weeklyAction">Concrete Action Step for This Week</label>
+        <textarea id="weeklyAction" placeholder="e.g., Put 3 diverse picture books face-out on the living room shelf by Friday."></textarea>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button type="button" id="saveSessionBtn" class="btn btn-primary">+ Save Tonight's Session to Master Values Notebook</button>
+      <button type="button" id="viewNbBtn" class="btn btn-ghost">Open Master Notebook &rarr;</button>
+    </div>
+  </div>
+</section>
+
+<section id="tab-notebook" class="tab-panel" hidden>
+  <div class="card">
+    <span class="section-label">Living Dual-Notebook Synthesis</span>
+    <h2>Master Family Values Notebook</h2>
+    <p style="font-size:0.9rem;color:var(--ink-muted);">Every locked Monday session compiles cleanly by chapter below—your permanent household North Star.</p>
+    <div id="notebookChapters"></div>
+    <div class="btn-row" style="margin-top:18px;">
+      <button type="button" id="copyNbBtn" class="btn btn-primary">Copy Complete Playbook (Markdown)</button>
+      <button type="button" id="dlNbMdBtn" class="btn btn-sage">Download Playbook (.md)</button>
+      <button type="button" id="dlNbJsonBtn" class="btn btn-secondary">Backup JSON</button>
+      <button type="button" id="printNbBtn" class="btn btn-ghost">Print Values Book</button>
+    </div>
+  </div>
+</section>
+
+
+    <footer class="lab-footer">
+      <span>Human Operating System Suite &bull; Track 07 (Social Connection &amp; Human-Centered Experiments)</span>
+      <span>100% browser-only &bull; Zero logins &bull; Saved locally on your device &bull; <a href="/?pack=human-os">View all 8 tools</a></span>
+    </footer>
+  </main>
+
+  <script type="module" src="/projects/monday-seminar-engine/js/main.js"></script>
+</body>
+</html>

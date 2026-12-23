@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Anti-Algorithm Learning Diet Studio — Digital Strategy Lab</title>
+  <meta name="description" content="Rescue your brain from passive doomscrolling by balancing 25 deep-growth domains with 10 active-rest pressure valves—with 105 ready-to-click long-form YouTube launchers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+  <link rel="stylesheet" href="/projects/anti-algorithm-learning-diet/styles.css">
+  <script src="/assets/lab-jargon-tooltips.js" defer></script>
+</head>
+<body>
+  <nav class="lab-nav" aria-label="Portfolio navigation">
+    <div class="lab-nav-inner">
+      <a href="/" class="back-link">&larr; Back to Digital Strategy Lab</a>
+      <div class="nav-right">
+        <span class="nav-badge">Human OS • 7 of 8</span>
+        <label class="sr-only" for="suiteSwitcher">Jump to another Human OS Suite tool</label>
+        <select id="suiteSwitcher" class="suite-select" aria-label="Switch Human OS Suite tool"></select>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <header class="hero">
+      <div class="hero-eyebrow">Intentional Curiosity & Zero-Clickbait Study Playlists</div>
+      <h1>The Anti-Algorithm Learning Diet Studio</h1>
+      <p class="hero-sub">Rescue your brain from passive doomscrolling by balancing 25 deep-growth domains with 10 active-rest pressure valves—with 105 ready-to-click long-form YouTube launchers.</p>
+    </header>
+
+    <section class="triad-grid" aria-label="Project overview">
+      <div class="triad-card"><h2>The Problem</h2><p>Default recommendation feeds reward outrage and 45-second clips, leaving curious people feeling simultaneously overstimulated and intellectually stagnant.</p></div>
+<div class="triad-card"><h2>How It Works</h2><p>Audit your short-vs-long ratio on an Intellectual Nutrition Plate, select categories from 9 life domains, launch 20+ minute YouTube queries in one click, and log core theses.</p></div>
+<div class="triad-card"><h2>Key Takeaway</h2><p>Treat attention like nutrition: pair 3–5 deep study playlists with 1–2 joyful active-rest categories so learning compounds without burnout.</p></div>
+    </section>
+
+    <details class="walkthrough">
+      <summary>30-Second Plain-English Walkthrough (How to use this tool)</summary>
+      <ol>
+        <li>In <strong>Tab 1</strong>, slide your current short-form video % and inspect your <strong>Intellectual Nutrition Plate</strong> diagnosis.</li>
+<li>In <strong>Tab 2</strong>, filter across all <strong>35 categories</strong> (25 Deep Growth + 10 Active Rest) and click any query pill to launch a long-form YouTube search.</li>
+<li>In <strong>Tab 3</strong>, turn passive watching into real retention by logging takeaways into your exportable <strong>Action Archive</strong>.</li>
+      </ol>
+    </details>
+
+    
+<div class="pill-tabs" role="tablist" aria-label="Learning Diet tabs">
+  <button type="button" class="pill-tab is-active" role="tab" aria-selected="true" data-tab="plate">1. Intellectual Nutrition Plate</button>
+  <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab="catalog">2. 35-Category Playlist Builder (105 Queries)</button>
+  <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab="archive">3. My Action Archive (<span id="archiveCount">0</span>)</button>
+</div>
+
+<section id="tab-plate" class="tab-panel">
+  <div class="plate-grid">
+    <div class="card" style="text-align:center;">
+      <span class="section-label">Balance Diagnostic</span>
+      <h2>Your Media Nutrition Plate</h2>
+      <div id="plateSvg"></div>
+      <div id="plateDiagnosis" class="callout" style="text-align:left;" aria-live="polite"></div>
+    </div>
+
+    <div class="card">
+      <span class="section-label">Feed Audit &amp; Guardrails</span>
+      <h2>Break Out of Short-Form Drift</h2>
+      <div class="field">
+        <label for="shortRatio">Roughly what % of your weekly video watching is short clips / Reels / autoplay fluff? (<strong id="shortRatioVal">40%</strong>)</label>
+        <input type="range" id="shortRatio" min="0" max="100" step="5" value="40" style="width:100%;accent-color:var(--accent);">
+      </div>
+      <div class="law-toggle" style="display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);margin-bottom:14px;">
+        <div>
+          <strong><span class="jargon-tip" tabindex="0" data-jargon="20-Minute Minimum Rule">20-Minute Minimum Rule</span> Filter</strong>
+          <div style="font-size:0.84rem;color:var(--ink-muted);">Appends YouTube's native 20+ minute duration filter (<code>sp=EgIYAg==</code>) to every deep-growth launcher.</div>
+        </div>
+        <input type="checkbox" id="longFormOnly" checked style="width:20px;height:20px;accent-color:var(--sage);">
+      </div>
+      <h3 style="margin-bottom:6px;">Your Active Study Lineup (<span id="pickedCount">0</span> selected)</h3>
+      <p style="font-size:0.84rem;color:var(--ink-muted);margin-top:0;">Sweet spot: <strong>3–5 Deep Growth</strong> categories + <strong>1–2 Active Rest</strong> pressure valves so you stay sharp without burning out.</p>
+      <div id="selectedLauncherList"></div>
+      <div class="btn-row" style="margin-top:12px;">
+        <button type="button" id="goCatalogBtn" class="btn btn-primary btn-sm">Pick From All 35 Categories &rarr;</button>
+        <button type="button" id="copyPlanBtn" class="btn btn-secondary btn-sm">Copy Playlist Plan (Markdown)</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tab-catalog" class="tab-panel" hidden>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+      <div>
+        <span class="section-label" style="margin:0;">25 Deep Growth + 10 Active Rest Pressure Valves</span>
+        <h2 style="margin:0;">Browse All 35 Curated Categories</h2>
+      </div>
+      <div class="btn-row">
+        <select id="domainFilter" style="padding:8px 11px;border-radius:8px;border:1px solid var(--border-strong);"></select>
+        <input type="text" id="catSearch" placeholder="Search topics..." style="padding:8px 11px;border-radius:8px;border:1px solid var(--border-strong);width:180px;">
+      </div>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+  </div>
+</section>
+
+<section id="tab-archive" class="tab-panel" hidden>
+  <div class="grid-2">
+    <div class="card">
+      <span class="section-label">Turn Watching Into Retention</span>
+      <h2>Log a Core Thesis Note</h2>
+      <p style="font-size:0.88rem;color:var(--ink-muted);">When a long-form video genuinely shifts your mental model, capture its 2-sentence thesis here so it becomes a searchable reference library.</p>
+      <div class="field">
+        <label for="noteTitle">Video / Lecture Title</label>
+        <input type="text" id="noteTitle" placeholder="e.g., Dr. Dan Siegel — Hand Model of the Brain">
+      </div>
+      <div class="field">
+        <label for="noteCat">Category</label>
+        <select id="noteCat"></select>
+      </div>
+      <div class="field">
+        <label for="noteThesis">Core Thesis &amp; 1 Actionable Takeaway</label>
+        <textarea id="noteThesis" placeholder="What changed in your thinking, and how will you actually use it this week?"></textarea>
+      </div>
+      <button type="button" id="addNoteBtn" class="btn btn-sage">+ Save to Action Archive</button>
+    </div>
+
+    <div class="card">
+      <span class="section-label">Your Local Knowledge Vault</span>
+      <h2>Saved Action Archive</h2>
+      <div id="archiveList"></div>
+      <div class="btn-row" style="margin-top:14px;">
+        <button type="button" id="exportMdBtn" class="btn btn-primary btn-sm">Download Markdown (.md)</button>
+        <button type="button" id="exportJsonBtn" class="btn btn-secondary btn-sm">Export JSON</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <footer class="lab-footer">
+      <span>Human Operating System Suite &bull; Track 07 (Social Connection &amp; Human-Centered Experiments)</span>
+      <span>100% browser-only &bull; Zero logins &bull; Saved locally on your device &bull; <a href="/?pack=human-os">View all 8 tools</a></span>
+    </footer>
+  </main>
+
+  <script type="module" src="/projects/anti-algorithm-learning-diet/js/main.js"></script>
+</body>
+</html>

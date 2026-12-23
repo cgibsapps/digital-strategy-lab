@@ -687,6 +687,76 @@
     "title": "Capex (Capital Expenditure)",
     "plain": "Big upfront money companies or governments spend building physical stuff—like factories, data centers, power grids, or ships.",
     "why": "Tracking where capex flows reveals which unsexy suppliers are about to get flooded with orders."
+  },
+  "Lead Domino": {
+    "title": "Lead Domino",
+    "plain": "The single lowest-scoring or highest-leverage area of your life that, once fixed, naturally lifts adjacent areas.",
+    "why": "Fixing eight things at once causes burnout; pushing the lead domino creates chain-reaction momentum."
+  },
+  "50% Rule": {
+    "title": "The 50% Rule (Anti-Fragility Buffer)",
+    "plain": "Treating a half-finished 90-day goal as useful data rather than failure and carrying the remaining half forward without guilt.",
+    "why": "Prevents perfectionist collapse when chaotic weeks, illness, or work emergencies hit."
+  },
+  "Friction Map": {
+    "title": "Friction Map (If-Then Planning)",
+    "plain": "Pre-deciding a tiny 5-minute backup habit before stress hits so you never abandon the routine completely.",
+    "why": "Under fatigue your brain defaults to old habits unless a simple fallback is already wired."
+  },
+  "Upstairs Brain": {
+    "title": "Upstairs Brain",
+    "plain": "The logical, empathetic, planning part of the brain (prefrontal cortex) that temporarily goes offline during emotional meltdowns.",
+    "why": "You cannot deliver a logical lesson until the nervous system calms down first."
+  },
+  "Downstairs Brain": {
+    "title": "Downstairs Brain",
+    "plain": "The fast emotional alarm center driving fight, flight, freeze, and intense frustration.",
+    "why": "Recognizing a flipped lid stops you from escalating conflict with lectures."
+  },
+  "Connect and Redirect": {
+    "title": "Connect and Redirect",
+    "plain": "Validating the feeling first to calm the nervous system (Connect), then guiding behavior or solving the problem (Redirect).",
+    "why": "Skipping connection triggers defensiveness and blocks real learning."
+  },
+  "Consultant vs. Manager": {
+    "title": "Consultant vs. Manager Dynamic",
+    "plain": "Shifting from giving orders and controlling outcomes (Manager) to offering calm perspective and questions while letting the other person own their choice (Consultant).",
+    "why": "Over-managing spikes anxiety; consulting builds intrinsic confidence and trust."
+  },
+  "Process Praise": {
+    "title": "Process-Oriented Praise",
+    "plain": "Praising observable strategy, focus, and patience instead of fixed traits like smart or talented.",
+    "why": "Encourages tackling hard challenges instead of playing it safe to protect an image."
+  },
+  "Power of Yet": {
+    "title": "The Power of Yet",
+    "plain": "Adding the word yet to a stuck statement (I have not mastered this yet) to signal active skill building.",
+    "why": "Keeps setbacks framed as temporary milestones rather than permanent limits."
+  },
+  "Internal Locus of Control": {
+    "title": "Internal Locus of Control",
+    "plain": "Focusing your energy on the choices, boundaries, and attitudes you genuinely own rather than external noise.",
+    "why": "Strongly linked in research to lower anxiety and faster recovery from setbacks."
+  },
+  "Tragic Optimism": {
+    "title": "Tragic Optimism",
+    "plain": "Acknowledging real hardship, loss, or injustice with clear eyes while refusing to surrender warmth, agency, or hope.",
+    "why": "Replaces brittle naive positivity with durable resilience."
+  },
+  "Gardener vs. Carpenter": {
+    "title": "Gardener vs. Carpenter Model",
+    "plain": "Building rich, safe soil so someone can grow authentically (Gardener) rather than trying to carve them into a predetermined product (Carpenter).",
+    "why": "Relieves outcome anxiety while deepening curiosity and warmth."
+  },
+  "Gift Economy": {
+    "title": "Gift Economy & Reciprocity",
+    "plain": "Treating neighborhood and nature as relationships of mutual care rather than purely transactional exchanges.",
+    "why": "Cultivates belonging, stewardship, and civic citizenship beyond your front door."
+  },
+  "Truth Foundation": {
+    "title": "The Truth Foundation",
+    "plain": "A family commitment to speak honestly about race and history while fiercely protecting warmth, joy, and ambition.",
+    "why": "Equips children for reality without shrinking their sense of wonder or possibility."
   }
 };
 
