@@ -794,22 +794,21 @@
     "why": "Lets a real-friends group app sync votes and grocery claims across phones for $0/month."
   },
 
-    'Place Graph': {
-        title: 'Place Graph (Connected Travel Atlas)',
-        plain: 'A shared map of canonical destinations where landmarks, parks, and states link upward to their country and continent.',
-        whyCares: 'Check off one place like Machu Picchu or Zion and every connected bucket list updates automatically with zero double-entry.'
-    },
-    'Seven Summits': {
-        title: 'The Seven Summits',
-        plain: 'The highest mountain on each of the seven continents (noting both Mt. Kosciuszko in Australia and Puncak Jaya in Indonesia for Oceania).',
-        whyCares: 'One of the world\'s most famous adventure checklists—ranging from a doable day hike in Australia to full expeditions.'
-    },
-    'StorageAdapter': {
-        title: 'Storage Adapter (Stage 1 -> Stage 2 Seam)',
-        plain: 'A clean code boundary that runs 100% in your browser today and upgrades to a cloud database like Cloudflare D1 later without rewriting the app.',
-        whyCares: 'Lets prototypes ship fast with zero logins or personal data while staying ready for live multi-user sync.'
-    }
-
+  "Place Graph": {
+    "title": "Place Graph (Connected Travel Atlas)",
+    "plain": "A shared map of canonical destinations where landmarks, parks, and states link upward to their country and continent.",
+    "why": "Check off one place like Machu Picchu or Zion and every connected bucket list updates automatically with zero double-entry."
+  },
+  "Seven Summits": {
+    "title": "The Seven Summits",
+    "plain": "The highest mountain on each of the seven continents (noting both Mt. Kosciuszko in Australia and Puncak Jaya in Indonesia for Oceania).",
+    "why": "One of the world's most famous adventure checklists—ranging from a doable day hike in Australia to full expeditions."
+  },
+  "StorageAdapter": {
+    "title": "Storage Adapter (Stage 1 -> Stage 2 Seam)",
+    "plain": "A clean code boundary that runs 100% in your browser today and upgrades to a cloud database like Cloudflare D1 later without rewriting the app.",
+    "why": "Lets prototypes ship fast with zero logins or personal data while staying ready for live multi-user sync."
+  }
 };
 
     const KEYS = Object.keys(GLOSSARY).sort((a, b) => b.length - a.length);

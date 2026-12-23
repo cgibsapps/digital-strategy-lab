@@ -133,6 +133,7 @@ window.LAB_JOB_PACKS = {
         projects: [
             'rollcall-sandbox',
             'rollcall-live',
+            'stampbook',
             'festival-clash-planner',
             'layover-buffer-calc',
             'jet-lag-planner'

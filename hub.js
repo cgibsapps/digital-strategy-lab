@@ -83,7 +83,7 @@
                 : 'Browse All 85 Tools (7 Tracks)';
         }
         if (!archiveOpen && statusEl) {
-            statusEl.textContent = 'Showing all 17 flagship workbenches & standalones above. Open the individual 84-module archive or pick a track below.';
+            statusEl.textContent = 'Showing all 17 flagship workbenches & standalones above. Open the individual 85-module archive or pick a track below.';
             focusBtns.forEach(btn => btn.setAttribute('aria-pressed', 'false'));
         }
         if (archiveOpen && scrollIntoView && tracksContainer) {
@@ -354,7 +354,7 @@
         });
     }
 
-    // Flagship Workbenches Filter Pills & Live 84-Module Quick-Jump Search
+    // Flagship Workbenches Filter Pills & Live 85-Module Quick-Jump Search
     const suiteFilterBtns = Array.from(document.querySelectorAll('.suite-filter-btn[data-suite-filter]'));
     const suiteCards = Array.from(document.querySelectorAll('#suitesGrid .suite-card'));
 

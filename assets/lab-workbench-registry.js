@@ -1,11 +1,11 @@
 /**
  * Digital Strategy Lab — Modular Workbench Registry (v1.0)
- * Single source of truth mapping 13 Flagship Workbenches (80 modules) + 4 Standalones = 84 live tools.
+ * Single source of truth mapping 13 Flagship Workbenches (81 modules) + 4 Standalones = 85 live tools.
  */
 window.LAB_WORKBENCH_REGISTRY = {
   "version": "1.0.0",
   "generated": "2026-12-22",
-  "totalModules": 84,
+  "totalModules": 85,
   "workbenches": [
     {
       "id": "travel-command-suite",
@@ -14,11 +14,11 @@ window.LAB_WORKBENCH_REGISTRY = {
       "shortTitle": "Travel Command Suite",
       "track": "planners-utilities",
       "trackLabel": "Track 04 • Planners & Utilities",
-      "eyebrow": "8-Module Trip Planning & Group Hosting Workbench",
-      "tagline": "Plan where to go, audit whether a deal is real, compare fly vs. drive, decode foreign fees, map layovers & jet lag, and stress-test a full group trip in one place.",
-      "problem": "Planning a real trip usually takes eight open browser tabs—weather averages in one, currency fees in another, flight connections in a third, and group room splits in a messy spreadsheet.",
-      "howItWorks": "Switch across all eight travel modules inside one shared trip shell. Your trip name, destination, dates, and group size stay pinned in the Shared Trip Context bar while every tool keeps its state live as you jump between tabs.",
-      "takeaway": "Shows how eight single-purpose consumer utilities combine into one coherent travel workflow—while preserving a clean privacy boundary between the zero-PII Rollcall Sandbox and live friend-trip hosting in Rollcall Live.",
+      "eyebrow": "9-Module Trip Planning, Bucket-List & Group Hosting Workbench",
+      "tagline": "Track global travel bucket lists, pick where to go, audit whether a deal is real, compare fly vs. drive, decode foreign fees, map layovers & jet lag, and stress-test a full group trip in one place.",
+      "problem": "Planning a real trip usually takes nine open browser tabs—bucket lists in one, weather averages in another, currency fees in a third, flight connections in a fourth, and group room splits in a messy spreadsheet.",
+      "howItWorks": "Switch across all nine travel modules inside one shared trip shell. Your trip name, destination, dates, and group size stay pinned in the Shared Trip Context bar while every tool keeps its state live as you jump between tabs.",
+      "takeaway": "Shows how nine single-purpose consumer utilities combine into one coherent travel workflow—from lifetime bucket-list tracking to zero-PII Rollcall Sandbox hosting and live Cloudflare D1 friend trips in Rollcall Live.",
       "specialMode": "travel-rollcall",
       "contextTitle": "Shared Trip Context",
       "contextFields": [
@@ -52,6 +52,15 @@ window.LAB_WORKBENCH_REGISTRY = {
           "fullTitle": "Rollcall Sandbox (v1): Adaptive Group Trip Planner",
           "tag": "Rollcall v1 • 6 Trip Modes • Zero-PII Demo",
           "desc": "Test 6 adaptive group-trip modes with anonymized rosters (Person 1–24, Kid 1–5): weighted room equity, solo-fronted house payback, cancel-out risk buffer, greedy debt simplifier, and airport carpool pods."
+        },
+        {
+          "slug": "stampbook",
+          "tab": "Stampbook Atlas",
+          "group": "Where & When",
+          "hint": "Track 15 global travel bucket lists + private & public user-created lists",
+          "fullTitle": "Stampbook: Travel Bucket-List Atlas & Milestone Engine",
+          "tag": "Travel Atlas • 15 Curated Lists • D1-Ready",
+          "desc": "Check off a destination once and watch it ripple across 195 countries, 7 Natural, New & Ancient Wonders, 63 US National Parks, 50 US states, Australia, and Seven Summits—plus Private & Public (“User-Created”) lists and a Where Next? recommender."
         },
         {
           "slug": "destination-dupe-matcher",
