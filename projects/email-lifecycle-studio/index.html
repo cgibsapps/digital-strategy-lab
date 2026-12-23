@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email &amp; Lifecycle Marketing Studio | Digital Strategy Lab</title>
+    <meta name="description" content="Run the complete lifecycle workflow in order: architect triggered journeys, decide who to send or suppress, preflight-QA real HTML emails with 1-click UTM tagging, and validate A/B segment tests.">
+    <link rel="canonical" href="https://cgibsonlab.com/projects/email-lifecycle-studio/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23181715'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' font-weight='700' fill='%23fdba74' text-anchor='middle'>CG</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/editorial-theme.css">
+    <link rel="stylesheet" href="/assets/lab-workbench.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <script src="/assets/lab-workbench-registry.js" defer></script>
+    <script src="/assets/lab-workbench.js" defer></script>
+</head>
+<body class="workbench-page" data-track="web-email-checks" data-suite="email-lifecycle-studio">
+    <nav class="wb-nav" aria-label="Workbench navigation">
+        <div class="wb-nav-inner">
+            <a href="/" class="wb-back-link">&larr; Back to Digital Strategy Lab</a>
+            <div class="wb-nav-right">
+                <span class="wb-nav-pill">Track 06 • Website &amp; Email Checkers &bull; 4 Modules</span>
+                <a href="https://github.com/cgibsapps/digital-strategy-lab/blob/main/docs/guides/email-lifecycle-studio-guide.md" target="_blank" rel="noopener" class="wb-nav-btn">Read Guide &#8599;</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="wb-container">
+        <header class="wb-header">
+            <div class="wb-header-copy">
+                <p class="wb-eyebrow">4-Stage End-to-End CRM &amp; Email Operations Workbench</p>
+                <h1>Email &amp; Lifecycle Marketing Studio</h1>
+                <p class="wb-subtitle">Run the complete lifecycle workflow in order: architect triggered journeys, decide who to send or suppress, preflight-QA real HTML emails with 1-click UTM tagging, and validate A/B segment tests.</p>
+            </div>
+            <div class="wb-header-actions">
+                <button type="button" id="wbCopyModuleLinkBtn" class="wb-btn">Copy Module Link</button>
+                <a href="/projects/lifecycle-journey-studio/" id="wbOpenStandaloneLink" target="_blank" rel="noopener" class="wb-btn primary">Open Active Standalone &#8599;</a>
+            </div>
+        </header>
+
+        <details class="tool-notes-drawer">
+            <summary>How This 4-Module Workbench Fits Together (Plain-English Guide)</summary>
+            <div class="tool-notes-body">
+                <div class="wb-triad-grid">
+                    <div class="wb-triad-card">
+                        <h3>The Problem</h3>
+                        <p>High-volume email teams lose subscribers and sender reputation when journey design, suppression rules, HTML QA, and A/B test math happen in disconnected silos.</p>
+                    </div>
+                    <div class="wb-triad-card">
+                        <h3>How It Works</h3>
+                        <p>Follow the four chronological CRM stages from left to right while pinning your campaign name, audience, and goal in the shared brief bar.</p>
+                    </div>
+                    <div class="wb-triad-card">
+                        <h3>Leadership Takeaway</h3>
+                        <p>Showcases senior CRM and lifecycle operations discipline—protecting deliverability, dark-mode rendering, clean attribution, and honest statistical rigor.</p>
+                    </div>
+                </div>
+                <ol class="wb-guide-steps">
+                    <li><strong>01 Journey Architect</strong> — Map triggers, delays &amp; Braze-style personalization.</li>
+                    <li><strong>02 Send or Suppress</strong> — Protect deliverability &amp; prevent donor/reader fatigue.</li>
+                    <li><strong>03 HTML Preflight QA</strong> — Upload .html, test Dark Mode &amp; auto-tag UTMs.</li>
+                    <li><strong>04 A/B Segment Lab</strong> — Verify sample size &amp; statistical significance.</li>
+                </ol>
+            </div>
+        </details>
+
+        <div id="wbSpecialMount"></div>
+        <div id="wbContextMount"></div>
+
+        <section aria-label="Interactive module workbench">
+            <div class="wb-module-nav-wrap" id="wbModuleNav"></div>
+
+            <div class="wb-active-bar">
+                <div class="wb-active-meta">
+                    <h2 class="wb-active-title" id="wbActiveTitle">Triggered Journey &amp; Click Studio</h2>
+                    <p class="wb-active-desc" id="wbActiveDesc">Toggle website click events and weekly email caps to see automated lifecycle branches fire, Liquid dynamic blocks swap content, and fatigue guardrails kick in.</p>
+                </div>
+                <div class="wb-active-actions">
+                    <span class="wb-step-indicator" id="wbStepIndicator">Module 1 of 4</span>
+                </div>
+            </div>
+
+            <div class="wb-stage" id="wbStage">
+                <div class="wb-loading" id="wbLoading">
+                    <span class="wb-spinner" aria-hidden="true"></span>
+                    <span>Loading module&hellip;</span>
+                </div>
+            </div>
+
+            <div class="wb-workflow-footer">
+                <button type="button" id="wbPrevBtn" class="wb-btn">&larr; Start of Suite</button>
+                <span class="wb-step-indicator">All 4 modules stay live in memory while you switch tabs.</span>
+                <button type="button" id="wbNextBtn" class="wb-btn primary">Next Module &rarr;</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="wb-footer">
+        <span>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab (Washington, DC) &bull; Zero-Login Browser Workbench</span>
+        <span>Clean URL: <a href="/email-studio">cgibsonlab.com/email-studio</a></span>
+    </footer>
+</body>
+</html>

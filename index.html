@@ -55,6 +55,7 @@
 
     <link rel="stylesheet" href="/styles.css">
     <script src="/job-packs.js" defer></script>
+    <script src="/assets/lab-workbench-registry.js" defer></script>
     <script src="/hub.js" defer></script>
     <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
     <script src="/assets/lab-jargon-tooltips.js" defer></script>
@@ -131,167 +132,387 @@
                 <h2 id="jobPackTitle">Curated Portfolio Pack</h2>
                 <p id="jobPackSubtitle" class="track-desc"></p>
                 <div class="job-pack-actions">
-                    <button type="button" id="copyPackUrlBtn" class="btn primary">Copy Direct Pack Link</button>
-                    <button type="button" id="exitPackBtn" class="btn secondary">View Full Lab (All 84 Tools)</button>
+                    <a href="#" id="jobPackWorkbenchBtn" class="btn primary" hidden>Open Combined Workbench &rarr;</a>
+                    <button type="button" id="copyPackUrlBtn" class="btn secondary">Copy Direct Pack Link</button>
+                    <button type="button" id="exitPackBtn" class="btn secondary">View Full Lab (17 Suites / 84 Modules)</button>
                 </div>
             </div>
             <div id="jobPackGrid" class="projects-grid"></div>
         </section>
 
-        <!-- Start Here: 12 Hand-Picked Favorites -->
-        <section id="featuredSection" class="favorites-section" aria-labelledby="featuredHeading">
-            <div class="section-heading-row">
+        <!-- Start Here: 17 Flagship Workbenches & Standalones (Housing All 84 Live Modules) -->
+        <section id="featuredSection" class="favorites-section suites-showcase" aria-labelledby="featuredHeading">
+            <div class="section-heading-row suites-header-row">
                 <div>
-                    <span class="track-eyebrow">Start Here &bull; Best of the Lab</span>
-                    <h2 id="featuredHeading">12 Favorites Worth Clicking First</h2>
-                    <p class="track-desc">Short on time? Start with these twelve. They cover live APIs, real file uploads, honest consumer math, and a bit of DC personality.</p>
+                    <span class="track-eyebrow">Modular Lab Architecture &bull; 13 Multi-Module Workbenches + 4 Standalones</span>
+                    <h2 id="featuredHeading">17 Flagship Workbenches &amp; Standalones</h2>
+                    <p class="track-desc">All 84 interactive lab tools organized into 13 cohesive multi-module workbenches (with shared workflow context and live tab switching) plus 4 distinct standalones. Click any module chip to jump straight into that tool.</p>
                 </div>
             </div>
 
-            <div class="projects-grid">
-                <article class="project-card" data-project-slug="shoulder-season-finder" data-track="discovery-matchers">
+            <div class="suites-controls">
+                <div class="suite-filter-pills" role="group" aria-label="Filter flagship destinations">
+                    <button type="button" class="suite-filter-btn" data-suite-filter="all" aria-pressed="true">All 17 Destinations</button>
+                    <button type="button" class="suite-filter-btn" data-suite-filter="workbench" aria-pressed="false">Workbenches (13)</button>
+                    <button type="button" class="suite-filter-btn" data-suite-filter="standalone" aria-pressed="false">Standalones (4)</button>
+                    <button type="button" class="suite-filter-btn" data-suite-filter="track:clear-stories" aria-pressed="false">Editorial &amp; Civic</button>
+                    <button type="button" class="suite-filter-btn" data-suite-filter="track:money-odds" aria-pressed="false">Money, Music &amp; Sports</button>
+                    <button type="button" class="suite-filter-btn" data-suite-filter="track:teams-campaigns" aria-pressed="false">Agency &amp; Ops</button>
+                    <button type="button" class="suite-filter-btn" data-suite-filter="track:web-email-checks" aria-pressed="false">Web &amp; Email</button>
+                    <button type="button" class="suite-filter-btn" data-suite-filter="track:planners-utilities" aria-pressed="false">Travel &amp; Local</button>
+                    <button type="button" class="suite-filter-btn" data-suite-filter="track:social-connection" aria-pressed="false">Human OS &amp; Social</button>
+                </div>
+
+                <div class="module-jump-box">
+                    <label class="sr-only" for="moduleQuickJumpInput">Search and jump to any of the 84 lab modules</label>
+                    <input type="search" id="moduleQuickJumpInput" class="module-jump-input" placeholder="Quick-jump across all 84 modules (e.g., DNS, FOIA, Jet Lag, Praise)..." autocomplete="off">
+                    <div id="moduleQuickJumpResults" class="module-jump-results" hidden></div>
+                </div>
+            </div>
+
+            <div id="suitesGrid" class="projects-grid suites-grid">
+                <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="travel-command-suite" data-track="planners-utilities">
                     <div>
-                        <span class="card-tag">Any Place on Earth &bull; Live Open-Meteo</span>
-                        <h3>&ldquo;Beat the Crowds&rdquo; Travel Finder</h3>
-                        <p>Type any city or island on Earth (or browse 36 curated classics and niche gems across all 6 continents) to pull real 12-month climate history and spot the best off-peak months.</p>
+                        <div class="suite-card-top">
+                            <span class="card-tag">Track 04 • Planners &amp; Utilities</span>
+                            <span class="workbench-badge">8 Modules</span>
+                        </div>
+                        <h3>Rollcall &amp; Smart Travel Command Suite</h3>
+                        <p>Plan where to go, audit whether a deal is real, compare fly vs. drive, decode foreign fees, map layovers &amp; jet lag, and stress-test a full group trip in one place.</p>
+                        <div class="module-chips" aria-label="Jump directly to a module in Travel Command Suite">
+                            <a href="/projects/travel-command-suite/?module=rollcall-sandbox" class="module-chip" title="Test 6 group trip modes &amp; room-equity math">Rollcall Sandbox</a>
+                            <a href="/projects/travel-command-suite/?module=destination-dupe-matcher" class="module-chip" title="Find lower-crowd, better-value alternatives">Destination Dupes</a>
+                            <a href="/projects/travel-command-suite/?module=shoulder-season-finder" class="module-chip" title="Pull live 12-month Open-Meteo climate history">Shoulder Season</a>
+                            <a href="/projects/travel-command-suite/?module=travel-deal-auditor" class="module-chip" title="Check if a flight or hotel bundle actually saves money">Deal Auditor</a>
+                            <a href="/projects/travel-command-suite/?module=travel-money-decoder" class="module-chip" title="Decode ATM markups, DCC traps &amp; card fees">Money &amp; FX</a>
+                            <a href="/projects/travel-command-suite/?module=door-to-door-calc" class="module-chip" title="Compare true door-to-door time, cost &amp; CO2e">Fly vs. Drive</a>
+                            <a href="/projects/travel-command-suite/?module=layover-buffer-calc" class="module-chip" title="Stress-test connection risk &amp; terminal walks">Layover Buffer</a>
+                            <a href="/projects/travel-command-suite/?module=jet-lag-planner" class="module-chip" title="Build a light-exposure &amp; sleep shift schedule">Jet Lag Planner</a>
+                        </div>
                     </div>
                     <div class="card-actions">
-                        <a href="/projects/shoulder-season-finder/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/shoulder-season-finder" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                        <a href="/projects/travel-command-suite/" class="btn primary">Open Workbench &rarr;</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/blob/main/docs/guides/travel-command-suite-guide.md" class="btn secondary" target="_blank" rel="noopener">Guide</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="dns-launch-preflight" data-track="web-email-checks">
+                <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="human-os-workbench" data-track="social-connection">
                     <div>
-                        <span class="card-tag">Live Cloudflare DoH &bull; Email-Safe DNS</span>
-                        <h3>Zero-Downtime DNS &amp; Launch Preflight</h3>
-                        <p>Type any real domain to inspect live A, CNAME, MX, SPF, and DMARC records with actual TTLs, separate web cutover edits from protected email records, and copy a client launch notice.</p>
+                        <div class="suite-card-top">
+                            <span class="card-tag">Track 07 • Social &amp; Human Experiments</span>
+                            <span class="workbench-badge">8 Modules</span>
+                        </div>
+                        <h3>Human Operating System Workbench</h3>
+                        <p>Audit your decade, practice staying calm in heated moments, rewire fixed self-talk, design identity-affirming home habits, curate a clickbait-free learning diet, and run a weekly family seminar.</p>
+                        <div class="module-chips" aria-label="Jump directly to a module in Human OS Workbench">
+                            <a href="/projects/human-os-workbench/?module=ordinary-tuesday-architect" class="module-chip" title="Design your ideal ordinary Tuesday 10 years out">01 Tuesday Architect</a>
+                            <a href="/projects/human-os-workbench/?module=upstairs-downstairs-sim" class="module-chip" title="Practice staying in your upstairs brain during friction">02 Conflict Sim</a>
+                            <a href="/projects/human-os-workbench/?module=praise-monologue-xray" class="module-chip" title="Rewrite fixed praise &amp; inner monologue into growth language">03 Praise X-Ray</a>
+                            <a href="/projects/human-os-workbench/?module=stimulus-response-lab" class="module-chip" title="Build If-Then pause plans for everyday triggers">04 Stimulus Gap</a>
+                            <a href="/projects/human-os-workbench/?module=gardener-carpenter-diagnostic" class="module-chip" title="Audit control vs. soil-building habits">05 Gardener vs. Carpenter</a>
+                            <a href="/projects/human-os-workbench/?module=home-cue-studio" class="module-chip" title="Shape physical room cues &amp; a household manifesto">06 Home Cue Studio</a>
+                            <a href="/projects/human-os-workbench/?module=anti-algorithm-learning-diet" class="module-chip" title="Replace doomscrolling with intentional learning inputs">07 Learning Diet</a>
+                            <a href="/projects/human-os-workbench/?module=monday-seminar-engine" class="module-chip" title="Run a structured weekly values conversation &amp; notebook">08 Monday Seminar</a>
+                        </div>
                     </div>
                     <div class="card-actions">
-                        <a href="/projects/dns-launch-preflight/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/dns-launch-preflight" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                        <a href="/projects/human-os-workbench/" class="btn primary">Open Workbench &rarr;</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/blob/main/docs/guides/human-os-workbench-guide.md" class="btn secondary" target="_blank" rel="noopener">Guide</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="pdf-to-story" data-track="clear-stories">
+                <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="common-thread-studio" data-track="social-connection">
                     <div>
-                        <span class="card-tag">Local .PDF Reader &bull; HTML/MD Export</span>
-                        <h3>&ldquo;PDF-to-Story&rdquo; Briefing Converter</h3>
-                        <p>Drop any real PDF right in your browser to see its actual pages next to a clean web briefing. Automatically skips broken fonts and Form 10-K boilerplate, pulls key stats into charts, and exports HTML or Markdown.</p>
+                        <div class="suite-card-top">
+                            <span class="card-tag">Track 07 • Social &amp; Human Experiments</span>
+                            <span class="workbench-badge">4 Modules</span>
+                        </div>
+                        <h3>Common Thread Studio — DC Social Connection</h3>
+                        <p>Explore the entire Washington, DC speed-dating &amp; social connection concept in one studio: consumer phone prototype, unit-economics blueprint, soft-75% pool simulator, and live Thursday-night host run-of-show.</p>
+                        <div class="module-chips" aria-label="Jump directly to a module in Common Thread Studio">
+                            <a href="/projects/common-thread-studio/?module=common-thread-app" class="module-chip" title="Interactive phone app prototype + 14-question match quiz">01 Consumer App</a>
+                            <a href="/projects/common-thread-studio/?module=common-thread-blueprint" class="module-chip" title="Category teardown, 5-stage wireframe &amp; DC pilot P&amp;L">02 Product &amp; Economics</a>
+                            <a href="/projects/common-thread-studio/?module=common-thread-simulator" class="module-chip" title="Test soft-75% clustering vs. random rooms">03 Pool Simulator</a>
+                            <a href="/projects/common-thread-studio/?module=common-thread-pilot" class="module-chip" title="Door check-in, zero-repeat seating &amp; morning reveals">04 Host Run-of-Show</a>
+                        </div>
                     </div>
                     <div class="card-actions">
-                        <a href="/projects/pdf-to-story/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/pdf-to-story" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                        <a href="/projects/common-thread-studio/" class="btn primary">Open Workbench &rarr;</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/blob/main/docs/guides/common-thread-studio-guide.md" class="btn secondary" target="_blank" rel="noopener">Guide</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="odds-reality-lab" data-track="money-odds">
+                <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="music-culture-lab" data-track="money-odds">
                     <div>
-                        <span class="card-tag">Live FanDuel Feed &bull; 100-Ticket Sim</span>
-                        <h3>Sports Odds-to-Reality &amp; Parlay Lab</h3>
-                        <p>Decode American betting lines (-2000 to +2000), strip the house cut off live games, stack up to 25 parlay legs, and run 100 simulated tickets to see how fast longshot parlays hit lottery odds.</p>
+                        <div class="suite-card-top">
+                            <span class="card-tag">Track 02 • Honest Money, Odds &amp; Deals</span>
+                            <span class="workbench-badge">8 Modules</span>
+                        </div>
+                        <h3>Music Industry, Craft &amp; Live-Show Lab</h3>
+                        <p>Decode how streaming pools pay artists, stress-test indie tour P&amp;L, dissect songwriting hooks and sample clearances, discover verified indie bands, map festival clashes, and audit ticket fees.</p>
+                        <div class="module-chips" aria-label="Jump directly to a module in Music &amp; Live-Show Lab">
+                            <a href="/projects/music-culture-lab/?module=streaming-payout-calc" class="module-chip" title="Compare Pro-Rata vs. User-Centric royalty pools">Streaming Payouts</a>
+                            <a href="/projects/music-culture-lab/?module=indie-tour-economics" class="module-chip" title="Model van costs, venue splits &amp; merch break-even">Tour P&amp;L</a>
+                            <a href="/projects/music-culture-lab/?module=thirty-second-rule" class="module-chip" title="See how streaming reshaped song intros &amp; structure">30-Second Rule</a>
+                            <a href="/projects/music-culture-lab/?module=sample-dna-explainer" class="module-chip" title="Trace master vs. publishing sample clearance math">Sample DNA</a>
+                            <a href="/projects/music-culture-lab/?module=indie-signal" class="module-chip" title="Discover bands via ListenBrainz + major-label detection">Indie Signal</a>
+                            <a href="/projects/music-culture-lab/?module=indie-listening-room" class="module-chip" title="Audition &amp; verify independent artists">Listening Room</a>
+                            <a href="/projects/music-culture-lab/?module=festival-clash-planner" class="module-chip" title="Map overlapping sets, stage walks &amp; .ics export">Festival Clashes</a>
+                            <a href="/projects/music-culture-lab/?module=concert-fee-auditor" class="module-chip" title="Expose junk fees &amp; true Cost Per Must-See Act">Ticket Fee Auditor</a>
+                        </div>
                     </div>
                     <div class="card-actions">
-                        <a href="/projects/odds-reality-lab/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/odds-reality-lab" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                        <a href="/projects/music-culture-lab/" class="btn primary">Open Workbench &rarr;</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/blob/main/docs/guides/music-culture-lab-guide.md" class="btn secondary" target="_blank" rel="noopener">Guide</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="email-preflight-qa" data-track="web-email-checks">
+                <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="email-lifecycle-studio" data-track="web-email-checks">
                     <div>
-                        <span class="card-tag">Upload .HTML &bull; 1-Click UTM Tagger</span>
-                        <h3>Email Pre-Flight QA &amp; Live HTML Sandbox</h3>
-                        <p>Upload your own .html email file, test Desktop, Mobile, and Dark Mode, auto-tag every link with clean UTMs in one click, pass eight QA gates, and download the cleaned file.</p>
+                        <div class="suite-card-top">
+                            <span class="card-tag">Track 06 • Website &amp; Email Checkers</span>
+                            <span class="workbench-badge">4 Modules</span>
+                        </div>
+                        <h3>Email &amp; Lifecycle Marketing Studio</h3>
+                        <p>Run the complete lifecycle workflow in order: architect triggered journeys, decide who to send or suppress, preflight-QA real HTML emails with 1-click UTM tagging, and validate A/B segment tests.</p>
+                        <div class="module-chips" aria-label="Jump directly to a module in Email &amp; Lifecycle Studio">
+                            <a href="/projects/email-lifecycle-studio/?module=lifecycle-journey-studio" class="module-chip" title="Map triggers, delays &amp; Braze-style personalization">01 Journey Architect</a>
+                            <a href="/projects/email-lifecycle-studio/?module=send-or-suppress" class="module-chip" title="Protect deliverability &amp; prevent donor/reader fatigue">02 Send or Suppress</a>
+                            <a href="/projects/email-lifecycle-studio/?module=email-preflight-qa" class="module-chip" title="Upload .html, test Dark Mode &amp; auto-tag UTMs">03 HTML Preflight QA</a>
+                            <a href="/projects/email-lifecycle-studio/?module=multivariate-segment-lab" class="module-chip" title="Verify sample size &amp; statistical significance">04 A/B Segment Lab</a>
+                        </div>
                     </div>
                     <div class="card-actions">
-                        <a href="/projects/email-preflight-qa/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/email-preflight-qa" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                        <a href="/projects/email-lifecycle-studio/" class="btn primary">Open Workbench &rarr;</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/blob/main/docs/guides/email-lifecycle-studio-guide.md" class="btn secondary" target="_blank" rel="noopener">Guide</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="festival-clash-planner" data-track="planners-utilities">
+                <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="editorial-search-studio" data-track="clear-stories">
                     <div>
-                        <span class="card-tag">Paste Multi-Day Lineups &bull; .ics Export</span>
-                        <h3>Festival Clash &amp; Stamina Planner</h3>
-                        <p>Paste any real 3-day festival schedule, click the sets you want to catch, flag overlapping clashes and long stage walks before you&rsquo;re sprinting in crowds, and export an offline calendar.</p>
+                        <div class="suite-card-top">
+                            <span class="card-tag">Track 01 • Clear Stories &amp; Explainers</span>
+                            <span class="workbench-badge">7 Modules</span>
+                        </div>
+                        <h3>Editorial, Plain-Language &amp; Search Intelligence Studio</h3>
+                        <p>Turn dense PDFs into web briefings, calibrate voice for broad audiences, strip corporate jargon, grade AEO/GEO clarity, map SERP competition, defend high-intent niche topics, and triage decaying content.</p>
+                        <div class="module-chips" aria-label="Jump directly to a module in Editorial &amp; Search Studio">
+                            <a href="/projects/editorial-search-studio/?module=pdf-to-story" class="module-chip" title="Convert real .pdf reports into clean web briefings">PDF-to-Story</a>
+                            <a href="/projects/editorial-search-studio/?module=big-tent-calibrator" class="module-chip" title="Balance insider authority with broad public clarity">Big Tent Voice</a>
+                            <a href="/projects/editorial-search-studio/?module=jargon-translator" class="module-chip" title="Strip buzzwords into honest human English">Jargon Translator</a>
+                            <a href="/projects/editorial-search-studio/?module=aeo-grader" class="module-chip" title="Grade reading level, answer clarity &amp; schema readiness">AEO/GEO Grader</a>
+                            <a href="/projects/editorial-search-studio/?module=share-of-serp" class="module-chip" title="Audit search-page real estate &amp; zero-click risk">Share of SERP</a>
+                            <a href="/projects/editorial-search-studio/?module=low-volume-keyword-justifier" class="module-chip" title="Build the ROI case for high-intent low-volume queries">Niche Keyword Case</a>
+                            <a href="/projects/editorial-search-studio/?module=content-decay-triage" class="module-chip" title="Sort aging URLs into Refresh, Rewrite, Merge or Prune">Decay Triage</a>
+                        </div>
                     </div>
                     <div class="card-actions">
-                        <a href="/projects/festival-clash-planner/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/festival-clash-planner" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                        <a href="/projects/editorial-search-studio/" class="btn primary">Open Workbench &rarr;</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/blob/main/docs/guides/editorial-search-studio-guide.md" class="btn secondary" target="_blank" rel="noopener">Guide</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="follow-the-money-decoder" data-track="clear-stories">
+                <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="growth-strategy-workbench" data-track="money-odds">
                     <div>
-                        <span class="card-tag">Campaign Finance &bull; Visual Explainer</span>
-                        <h3>&ldquo;Follow the Money&rdquo; Filing Decoder</h3>
-                        <p>Plain-English breakdown of Corporate PACs, Super PACs, Dark Money 501(c)(4)s, and foreign lobbying (FARA). Shows what voters can see, what stays hidden, and the red flags investigators watch.</p>
+                        <div class="suite-card-top">
+                            <span class="card-tag">Track 02 • Honest Money, Odds &amp; Deals</span>
+                            <span class="workbench-badge">6 Modules</span>
+                        </div>
+                        <h3>B2B Growth &amp; Executive Strategy Workbench</h3>
+                        <p>Model LTV:CAC payback, blueprint 90-day phases, design demand generation programs, multiply flagship assets across channels, simulate mid-year budget pivots, and translate channel metrics into CFO-ready QBRs.</p>
+                        <div class="module-chips" aria-label="Jump directly to a module in B2B Growth Workbench">
+                            <a href="/projects/growth-strategy-workbench/?module=ltv-cac-modeler" class="module-chip" title="Model CAC payback, churn &amp; lifetime margin">01 LTV:CAC Modeler</a>
+                            <a href="/projects/growth-strategy-workbench/?module=project-phase-blueprint" class="module-chip" title="Sequence discovery, quick wins &amp; scale phases">02 90-Day Blueprint</a>
+                            <a href="/projects/growth-strategy-workbench/?module=customer-gen-architect" class="module-chip" title="Map full-funnel capture &amp; conversion levers">03 Demand Architect</a>
+                            <a href="/projects/growth-strategy-workbench/?module=cross-channel-multiplier" class="module-chip" title="Repurpose 1 flagship asset cleanly across channels">04 Channel Multiplier</a>
+                            <a href="/projects/growth-strategy-workbench/?module=strategy-pivot-simulator" class="module-chip" title="Reallocate budget when a channel stalls mid-quarter">05 Pivot Simulator</a>
+                            <a href="/projects/growth-strategy-workbench/?module=qbr-translator" class="module-chip" title="Turn raw channel stats into an executive story">06 QBR Translator</a>
+                        </div>
                     </div>
                     <div class="card-actions">
-                        <a href="/projects/follow-the-money-decoder/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/follow-the-money-decoder" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                        <a href="/projects/growth-strategy-workbench/" class="btn primary">Open Workbench &rarr;</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/blob/main/docs/guides/growth-strategy-workbench-guide.md" class="btn secondary" target="_blank" rel="noopener">Guide</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="indie-signal" data-track="discovery-matchers">
+                <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="agency-ops-os" data-track="teams-campaigns">
                     <div>
-                        <span class="card-tag">Live Edge APIs &bull; 135+ Labels</span>
-                        <h3>Indie Signal &amp; Scout</h3>
-                        <p>Drop in your favorite artists to discover underground bands via ListenBrainz and MusicBrainz, complete with transparent major-label backing detection and 30-second previews.</p>
+                        <div class="suite-card-top">
+                            <span class="card-tag">Track 05 • Running Teams &amp; Campaigns</span>
+                            <span class="workbench-badge">12 Modules</span>
+                        </div>
+                        <h3>Agency Client Ops &amp; Delivery OS</h3>
+                        <p>Run an entire digital agency or in-house creative team from one command center: monitor account health, diagnose North Star roadblocks, balance pod capacity, manage 10 concurrent launches, and standardize handoffs and escalations.</p>
+                        <div class="module-chips" aria-label="Jump directly to a module in Agency Client Ops OS">
+                            <a href="/projects/agency-ops-os/?module=account-health-radar" class="module-chip" title="Spot renewal risk &amp; expansion signals early">Account Radar</a>
+                            <a href="/projects/agency-ops-os/?module=nsm-roadblock-diagnostic" class="module-chip" title="Diagnose why a North Star metric stalled">NSM Roadblocks</a>
+                            <a href="/projects/agency-ops-os/?module=call-recap-formatter" class="module-chip" title="Format crisp client recaps &amp; Asana action items">Call Recaps</a>
+                            <a href="/projects/agency-ops-os/?module=sme-interview-kit" class="module-chip" title="Extract real stories from busy subject-matter experts">SME Interviews</a>
+                            <a href="/projects/agency-ops-os/?module=ops-triage" class="module-chip" title="Balance urgent requests against real team bandwidth">Ops Triage</a>
+                            <a href="/projects/agency-ops-os/?module=digital-pod-planner" class="module-chip" title="Allocate weekly hours across a lean digital pod">4-Person Pod</a>
+                            <a href="/projects/agency-ops-os/?module=campaign-traffic-control" class="module-chip" title="Track 10 concurrent campaigns &amp; approval gates">Traffic Control</a>
+                            <a href="/projects/agency-ops-os/?module=account-handoff-builder" class="module-chip" title="Transition accounts cleanly with zero tribal knowledge lost">Zero-Drop Handoff</a>
+                            <a href="/projects/agency-ops-os/?module=scope-tradeoff-scripts" class="module-chip" title="Say yes-if instead of reactive no on out-of-scope asks">Scope Scripts</a>
+                            <a href="/projects/agency-ops-os/?module=agency-sop-builder" class="module-chip" title="Draft repeatable delivery &amp; offboarding SOPs">SOP Builder</a>
+                            <a href="/projects/agency-ops-os/?module=agency-support-router" class="module-chip" title="Translate vague client tickets into clean dev specs">Support Router</a>
+                            <a href="/projects/agency-ops-os/?module=vendor-escalation-packager" class="module-chip" title="Package crisp evidence when holding vendors accountable">Vendor Escalation</a>
+                        </div>
                     </div>
                     <div class="card-actions">
-                        <a href="/projects/indie-signal/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/indie-signal" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                        <a href="/projects/agency-ops-os/" class="btn primary">Open Workbench &rarr;</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/blob/main/docs/guides/agency-ops-os-guide.md" class="btn secondary" target="_blank" rel="noopener">Guide</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="door-to-door-calc" data-track="money-odds">
+                <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="web-launch-care-suite" data-track="web-email-checks">
                     <div>
-                        <span class="card-tag">Any Two Real Cities &bull; EV/Gas/Diesel CO&#8322;e</span>
-                        <h3>Fly vs. Drive vs. Train Calculator</h3>
-                        <p>Type any two real cities on Earth to compare true door-to-door time, group cost, and carbon footprint (including EV vs. Gas/Diesel and local metro links), plus 2 cool road-trip stops when driving wins.</p>
+                        <div class="suite-card-top">
+                            <span class="card-tag">Track 06 • Website &amp; Email Checkers</span>
+                            <span class="workbench-badge">6 Modules</span>
+                        </div>
+                        <h3>Website Launch &amp; CMS Care Suite</h3>
+                        <p>Guide a website from platform selection through editor training, creative-to-dev handoff, live Cloudflare DoH DNS checks, 301 redirect preflight, and ongoing WordPress care monitoring.</p>
+                        <div class="module-chips" aria-label="Jump directly to a module in Web Launch &amp; CMS Suite">
+                            <a href="/projects/web-launch-care-suite/?module=cms-platform-selector" class="module-chip" title="Match team governance needs to the right CMS">01 CMS Selector</a>
+                            <a href="/projects/web-launch-care-suite/?module=cms-editor-sandbox" class="module-chip" title="Test brand-safe content guardrails for editors">02 Editor Sandbox</a>
+                            <a href="/projects/web-launch-care-suite/?module=creative-dev-handoff" class="module-chip" title="Catch missing states &amp; responsive specs before coding">03 Dev Handoff</a>
+                            <a href="/projects/web-launch-care-suite/?module=dns-launch-preflight" class="module-chip" title="Inspect real A/CNAME/MX/SPF/DMARC records via DoH">04 Live DNS Check</a>
+                            <a href="/projects/web-launch-care-suite/?module=seo-redirect-preflight" class="module-chip" title="Validate redirect maps &amp; stop launch-day 404 drops">05 301 Redirects</a>
+                            <a href="/projects/web-launch-care-suite/?module=wp-care-plan-monitor" class="module-chip" title="Audit plugin risk, backups &amp; monthly care cadence">06 WP Care Plan</a>
+                        </div>
                     </div>
                     <div class="card-actions">
-                        <a href="/projects/door-to-door-calc/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/door-to-door-calc" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                        <a href="/projects/web-launch-care-suite/" class="btn primary">Open Workbench &rarr;</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/blob/main/docs/guides/web-launch-care-suite-guide.md" class="btn secondary" target="_blank" rel="noopener">Guide</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="streaming-payout-calc" data-track="money-odds">
+                <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="advancement-mission-hub" data-track="teams-campaigns">
                     <div>
-                        <span class="card-tag">Music Economics &bull; Chart.js</span>
-                        <h3>&ldquo;Where Does Your $11.99 Go?&rdquo; Streaming Calc</h3>
-                        <p>Compare Spotify, Apple Music, Tidal, and YouTube Music under Pro-Rata vs. User-Centric pools, and see how many thousand streams equal one $10 Bandcamp album or tour shirt.</p>
+                        <div class="suite-card-top">
+                            <span class="card-tag">Track 05 • Running Teams &amp; Campaigns</span>
+                            <span class="workbench-badge">4 Modules</span>
+                        </div>
+                        <h3>Advancement &amp; Mission Digital Ops Hub</h3>
+                        <p>Plan annual giving campaigns, triage incoming campus and stakeholder web requests, audit stale donor-funnel pages, and prep accessible event media kits from one mission-sector hub.</p>
+                        <div class="module-chips" aria-label="Jump directly to a module in Advancement Ops Hub">
+                            <a href="/projects/advancement-mission-hub/?module=giving-campaign-blueprint" class="module-chip" title="Sequence donor countdowns, matching gifts &amp; channels">01 Giving Blueprint</a>
+                            <a href="/projects/advancement-mission-hub/?module=advancement-intake-triage" class="module-chip" title="Score stakeholder web asks by donor impact &amp; effort">02 Request Triage</a>
+                            <a href="/projects/advancement-mission-hub/?module=advancement-freshness-auditor" class="module-chip" title="Spot stale giving forms, broken links &amp; old deadlines">03 Freshness Audit</a>
+                            <a href="/projects/advancement-mission-hub/?module=event-media-studio" class="module-chip" title="Prep photo/video specs, captions &amp; accessibility checks">04 Event Media Kit</a>
+                        </div>
                     </div>
                     <div class="card-actions">
-                        <a href="/projects/streaming-payout-calc/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/streaming-payout-calc" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                        <a href="/projects/advancement-mission-hub/" class="btn primary">Open Workbench &rarr;</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/blob/main/docs/guides/advancement-mission-hub-guide.md" class="btn secondary" target="_blank" rel="noopener">Guide</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="survive-launch-friday" data-track="teams-campaigns">
+                <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="civic-accountability-desk" data-track="clear-stories">
                     <div>
-                        <span class="card-tag">2-Min Text Adventure &bull; Launch Humor</span>
-                        <h3>&ldquo;Survive Launch Friday&rdquo; Text Adventure</h3>
-                        <p>It&rsquo;s 3:45 PM on a Friday and the CEO just emailed a &ldquo;quick tweak&rdquo; to the live site. Make six calm calls to get through launch day with your sanity intact.</p>
+                        <div class="suite-card-top">
+                            <span class="card-tag">Track 01 • Clear Stories &amp; Explainers</span>
+                            <span class="workbench-badge">4 Modules</span>
+                        </div>
+                        <h3>Civic Transparency &amp; Accountability Desk</h3>
+                        <p>Decode campaign-finance filings in plain English, track live FOIA requests and agency deadlines, orchestrate 4-channel rapid-response launches, and stress-test grassroots email fundraising against donor fatigue.</p>
+                        <div class="module-chips" aria-label="Jump directly to a module in Civic Accountability Desk">
+                            <a href="/projects/civic-accountability-desk/?module=follow-the-money-decoder" class="module-chip" title="Decode PACs, Super PACs, 501(c)(4)s &amp; FARA">01 Follow the Money</a>
+                            <a href="/projects/civic-accountability-desk/?module=foia-oversight-tracker" class="module-chip" title="Track statutory clocks, appeals &amp; public releases">02 FOIA Tracker</a>
+                            <a href="/projects/civic-accountability-desk/?module=rapid-response-kit" class="module-chip" title="Coordinate web, email, social &amp; press in 60 minutes">03 Rapid Response</a>
+                            <a href="/projects/civic-accountability-desk/?module=grassroots-fundraising-sim" class="module-chip" title="Model short-term donation spikes vs. list burnout">04 Grassroots Sim</a>
+                        </div>
                     </div>
                     <div class="card-actions">
-                        <a href="/projects/survive-launch-friday/" class="btn primary">Launch Tool</a>
+                        <a href="/projects/civic-accountability-desk/" class="btn primary">Open Workbench &rarr;</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/blob/main/docs/guides/civic-accountability-desk-guide.md" class="btn secondary" target="_blank" rel="noopener">Guide</a>
+                    </div>
+                </article>
+                <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="sports-reality-lab" data-track="money-odds">
+                    <div>
+                        <div class="suite-card-top">
+                            <span class="card-tag">Track 02 • Honest Money, Odds &amp; Deals</span>
+                            <span class="workbench-badge">5 Modules</span>
+                        </div>
+                        <h3>Sports Reality &amp; Probability Lab</h3>
+                        <p>Strip the house cut off live betting odds, simulate 100 parlay tickets, calculate when tanking beats a wild-card chase, model pro-athlete career variance, dissect fluke game narratives, and match yourself to a global sport.</p>
+                        <div class="module-chips" aria-label="Jump directly to a module in Sports Reality Lab">
+                            <a href="/projects/sports-reality-lab/?module=odds-reality-lab" class="module-chip" title="Live odds vig stripper &amp; 100-ticket reality sim">Odds &amp; Parlay Lab</a>
+                            <a href="/projects/sports-reality-lab/?module=playoff-tank-calculator" class="module-chip" title="Compare lottery odds against a first-round exit">Playoff vs. Tank</a>
+                            <a href="/projects/sports-reality-lab/?module=pro-athlete-simulator" class="module-chip" title="Simulate career earnings, injury risk &amp; draft odds">Pro Athlete Sim</a>
+                            <a href="/projects/sports-reality-lab/?module=refs-rain-hamstrings" class="module-chip" title="Separate skill from weather, refs &amp; fumble luck">Fluke Explainer</a>
+                            <a href="/projects/sports-reality-lab/?module=global-sports-matcher" class="module-chip" title="Match your sports personality to a new global league">Global Sports Match</a>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/sports-reality-lab/" class="btn primary">Open Workbench &rarr;</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/blob/main/docs/guides/sports-reality-lab-guide.md" class="btn secondary" target="_blank" rel="noopener">Guide</a>
+                    </div>
+                </article>
+                <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="dc-field-weekend-guide" data-track="discovery-matchers">
+                    <div>
+                        <div class="suite-card-top">
+                            <span class="card-tag">Track 03 • Smart Matchers &amp; Discovery</span>
+                            <span class="workbench-badge">4 Modules</span>
+                        </div>
+                        <h3>DC Field, Nature &amp; Weekend Guide</h3>
+                        <p>Skip the tourist traps with a Metro-friendly DC neighborhood roulette, get an instant outdoor reset nudge, spot real local wildlife around you, and browse a native plant &amp; ecology field guide.</p>
+                        <div class="module-chips" aria-label="Jump directly to a module in DC Field &amp; Weekend Guide">
+                            <a href="/projects/dc-field-weekend-guide/?module=dc-weekend-roulette" class="module-chip" title="Spin an opinionated off-the-Mall DC itinerary">01 DC Roulette</a>
+                            <a href="/projects/dc-field-weekend-guide/?module=touch-grass" class="module-chip" title="Get a realistic, low-friction outdoor break plan">02 Touch Grass</a>
+                            <a href="/projects/dc-field-weekend-guide/?module=local-wild" class="module-chip" title="Explore real nearby wildlife sightings via open APIs">03 Local Wild</a>
+                            <a href="/projects/dc-field-weekend-guide/?module=native-field-guide" class="module-chip" title="Identify native plants, pollinators &amp; local habitat">04 Native Field Guide</a>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/dc-field-weekend-guide/" class="btn primary">Open Workbench &rarr;</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/blob/main/docs/guides/dc-field-weekend-guide-guide.md" class="btn secondary" target="_blank" rel="noopener">Guide</a>
+                    </div>
+                </article>
+                <article class="project-card suite-card standalone-card" data-suite-kind="standalone" data-project-slug="rollcall-live" data-track="planners-utilities">
+                    <div>
+                        <div class="suite-card-top">
+                            <span class="card-tag">Standalone Live App • Cloudflare D1 + PINs</span>
+                            <span class="workbench-badge is-standalone">Standalone</span>
+                        </div>
+                        <h3>Rollcall Live (v2): Real-Friends Trip &amp; Hosting Hub</h3>
+                        <p>Live group-trip deployment kept cleanly isolated from the zero-PII lab sandbox: unguessable trip URLs, 6-digit Host PIN, 4-digit Guest PIN, bulk roster paste, actual cost tracking, and Pure App Mode (?app=true).</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/rollcall-live/" class="btn primary">Open Rollcall Live</a>
+                        <a href="/projects/rollcall-live/?app=true" class="btn secondary">Pure App Mode</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/rollcall-live" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card mind-game-card mind-game-featured suite-card" data-suite-kind="standalone" data-project-slug="mind-game" data-track="discovery-matchers">
+                    <div class="mind-card-aurora" aria-hidden="true"></div>
+                    <div class="mind-card-content">
+                        <span class="card-tag mind-card-tag">Standalone Labyrinth • Ender&#x27;s Game Inspired</span>
+                        <h3>The Mind Game — Surreal Starter Aptitude Labyrinth</h3>
+                        <p>Twelve surreal, conversational chambers synthesized from the top 10 free aptitude tests with zero Likert scales. Play in Pure Immersive mode or toggle the Battle School Observer Sidebar to decode every choice in real time.</p>
+                    </div>
+                    <div class="card-actions mind-card-actions">
+                        <a href="/projects/mind-game/" class="btn primary mind-btn-primary">Enter the Mind Game →</a>
+                        <a href="/projects/mind-game/?mode=observer" class="btn secondary mind-btn-secondary">Observer Sidebar</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/mind-game" class="btn secondary mind-btn-secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+                <article class="project-card suite-card standalone-card" data-suite-kind="standalone" data-project-slug="survive-launch-friday" data-track="teams-campaigns">
+                    <div>
+                        <div class="suite-card-top">
+                            <span class="card-tag">Standalone 2-Min Game • Launch Humor</span>
+                            <span class="workbench-badge is-standalone">Standalone</span>
+                        </div>
+                        <h3>“Survive Launch Friday” Text Adventure</h3>
+                        <p>It&#x27;s 3:45 PM on a Friday and the CEO just emailed a “quick tweak” to the live site. Make six calm calls to get through launch day with your sanity intact.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/survive-launch-friday/" class="btn primary">Play Adventure</a>
                         <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/survive-launch-friday" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-                <article class="project-card" data-project-slug="dc-weekend-roulette" data-track="discovery-matchers">
+                <article class="project-card suite-card standalone-card" data-suite-kind="standalone" data-project-slug="anyone-but-cowboys" data-track="discovery-matchers">
                     <div>
-                        <span class="card-tag">Washington, DC &bull; Local Picks</span>
-                        <h3>&ldquo;Skip the National Mall&rdquo; DC Roulette</h3>
-                        <p>Pick a vibe, budget, and Metro line to spin up an opinionated Washington, DC neighborhood itinerary built around local parks, cafes, record shops, and good food.</p>
+                        <div class="suite-card-top">
+                            <span class="card-tag">Standalone Novelty • NFL Fandom Matcher</span>
+                            <span class="workbench-badge is-standalone">Standalone</span>
+                        </div>
+                        <h3>“Anyone But the Cowboys” NFL Matcher</h3>
+                        <p>Need a new NFL team with zero bandwagon guilt? Answer a few quick personality questions to get paired with your ideal non-Cowboys franchise and instant trash-talk starter pack.</p>
                     </div>
                     <div class="card-actions">
-                        <a href="/projects/dc-weekend-roulette/" class="btn primary">Launch Tool</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/dc-weekend-roulette" class="btn secondary" target="_blank" rel="noopener">Source</a>
-                    </div>
-                </article>
-                <article class="project-card mind-game-card mind-game-featured" data-project-slug="mind-game" data-track="discovery-matchers">
-                    <div class="mind-card-aurora" aria-hidden="true"></div>
-                    <div class="mind-card-content">
-                        <span class="card-tag mind-card-tag">New Lab Experiment &bull; Ender&rsquo;s Game Inspired &bull; Top 10 Free Aptitude Tests</span>
-                        <h3>The Mind Game &mdash; Surreal Starter Aptitude Labyrinth</h3>
-                        <p>Something completely different from the rest of the lab: twelve surreal, conversational chambers synthesized from the top 10 free aptitude tests with zero Likert scales. Choose Pure Immersive mode or launch the Battle School Observer Sidebar to decode what every single choice signals in real time.</p>
-                    </div>
-                    <div class="card-actions mind-card-actions">
-                        <a href="/projects/mind-game/" class="btn primary mind-btn-primary">Enter the Mind Game &rarr;</a>
-                        <a href="/projects/mind-game/?mode=observer" class="btn secondary mind-btn-secondary">Observer Sidebar Mode</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/mind-game" class="btn secondary mind-btn-secondary" target="_blank" rel="noopener">Source</a>
+                        <a href="/projects/anyone-but-cowboys/" class="btn primary">Find Your Team</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/anyone-but-cowboys" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
             </div>
@@ -301,8 +522,8 @@
         <section id="focusBarSection" class="focus-bar" aria-label="Browse all 84 tools by what they help you do">
             <div class="focus-bar-top">
                 <div>
-                    <span class="focus-label">Full 84-Tool Archive</span>
-                    <p id="focusStatusText" class="focus-note" aria-live="polite">Showing 12 favorites above. Open the full 84-tool archive or pick a category below.</p>
+                    <span class="focus-label">Individual 84-Module Archive (Every Standalone URL Preserved)</span>
+                    <p id="focusStatusText" class="focus-note" aria-live="polite">Showing all 17 flagship workbenches & standalones above. Open the individual 84-module archive or pick a track below.</p>
                 </div>
                 <div class="archive-top-actions">
                     <button type="button" id="toggleArchiveBtn" class="btn primary" aria-expanded="false">Browse All 84 Tools (7 Tracks)</button>

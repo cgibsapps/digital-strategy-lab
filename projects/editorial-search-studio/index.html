@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editorial, Plain-Language &amp; Search Intelligence Studio | Digital Strategy Lab</title>
+    <meta name="description" content="Turn dense PDFs into web briefings, calibrate voice for broad audiences, strip corporate jargon, grade AEO/GEO clarity, map SERP competition, defend high-intent niche topics, and triage decaying content.">
+    <link rel="canonical" href="https://cgibsonlab.com/projects/editorial-search-studio/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23181715'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' font-weight='700' fill='%23fdba74' text-anchor='middle'>CG</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/editorial-theme.css">
+    <link rel="stylesheet" href="/assets/lab-workbench.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <script src="/assets/lab-workbench-registry.js" defer></script>
+    <script src="/assets/lab-workbench.js" defer></script>
+</head>
+<body class="workbench-page" data-track="clear-stories" data-suite="editorial-search-studio">
+    <nav class="wb-nav" aria-label="Workbench navigation">
+        <div class="wb-nav-inner">
+            <a href="/" class="wb-back-link">&larr; Back to Digital Strategy Lab</a>
+            <div class="wb-nav-right">
+                <span class="wb-nav-pill">Track 01 • Clear Stories &amp; Explainers &bull; 7 Modules</span>
+                <a href="https://github.com/cgibsapps/digital-strategy-lab/blob/main/docs/guides/editorial-search-studio-guide.md" target="_blank" rel="noopener" class="wb-nav-btn">Read Guide &#8599;</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="wb-container">
+        <header class="wb-header">
+            <div class="wb-header-copy">
+                <p class="wb-eyebrow">7-Module Publishing, AEO/GEO &amp; Content Lifecycle Workbench</p>
+                <h1>Editorial, Plain-Language &amp; Search Intelligence Studio</h1>
+                <p class="wb-subtitle">Turn dense PDFs into web briefings, calibrate voice for broad audiences, strip corporate jargon, grade AEO/GEO clarity, map SERP competition, defend high-intent niche topics, and triage decaying content.</p>
+            </div>
+            <div class="wb-header-actions">
+                <button type="button" id="wbCopyModuleLinkBtn" class="wb-btn">Copy Module Link</button>
+                <a href="/projects/pdf-to-story/" id="wbOpenStandaloneLink" target="_blank" rel="noopener" class="wb-btn primary">Open Active Standalone &#8599;</a>
+            </div>
+        </header>
+
+        <details class="tool-notes-drawer">
+            <summary>How This 7-Module Workbench Fits Together (Plain-English Guide)</summary>
+            <div class="tool-notes-body">
+                <div class="wb-triad-grid">
+                    <div class="wb-triad-card">
+                        <h3>The Problem</h3>
+                        <p>Modern editorial leaders have to balance human clarity, accessibility, executive buy-in, traditional SEO, and AI answer engines without turning writers into robots.</p>
+                    </div>
+                    <div class="wb-triad-card">
+                        <h3>How It Works</h3>
+                        <p>Move from raw document conversion and voice calibration through pre-publish AEO grading and post-publish refresh triage inside one editorial command center.</p>
+                    </div>
+                    <div class="wb-triad-card">
+                        <h3>Leadership Takeaway</h3>
+                        <p>Proves hands-on editorial systems thinking—connecting reader empathy directly to measurable organic search and AI-citation readiness.</p>
+                    </div>
+                </div>
+                <ol class="wb-guide-steps">
+                    <li><strong>PDF-to-Story</strong> — Convert real .pdf reports into clean web briefings.</li>
+                    <li><strong>Big Tent Voice</strong> — Balance insider authority with broad public clarity.</li>
+                    <li><strong>Jargon Translator</strong> — Strip buzzwords into honest human English.</li>
+                    <li><strong>AEO/GEO Grader</strong> — Grade reading level, answer clarity &amp; schema readiness.</li>
+                    <li><strong>Share of SERP</strong> — Audit search-page real estate &amp; zero-click risk.</li>
+                    <li><strong>Niche Keyword Case</strong> — Build the ROI case for high-intent low-volume queries.</li>
+                    <li><strong>Decay Triage</strong> — Sort aging URLs into Refresh, Rewrite, Merge or Prune.</li>
+                </ol>
+            </div>
+        </details>
+
+        <div id="wbSpecialMount"></div>
+        <div id="wbContextMount"></div>
+
+        <section aria-label="Interactive module workbench">
+            <div class="wb-module-nav-wrap" id="wbModuleNav"></div>
+
+            <div class="wb-active-bar">
+                <div class="wb-active-meta">
+                    <h2 class="wb-active-title" id="wbActiveTitle">“PDF-to-Story” Briefing Converter</h2>
+                    <p class="wb-active-desc" id="wbActiveDesc">Drop any real PDF right in your browser to see its actual pages next to a clean web briefing. Automatically skips broken fonts and Form 10-K boilerplate, pulls key stats into charts, and exports HTML or Markdown.</p>
+                </div>
+                <div class="wb-active-actions">
+                    <span class="wb-step-indicator" id="wbStepIndicator">Module 1 of 7</span>
+                </div>
+            </div>
+
+            <div class="wb-stage" id="wbStage">
+                <div class="wb-loading" id="wbLoading">
+                    <span class="wb-spinner" aria-hidden="true"></span>
+                    <span>Loading module&hellip;</span>
+                </div>
+            </div>
+
+            <div class="wb-workflow-footer">
+                <button type="button" id="wbPrevBtn" class="wb-btn">&larr; Start of Suite</button>
+                <span class="wb-step-indicator">All 7 modules stay live in memory while you switch tabs.</span>
+                <button type="button" id="wbNextBtn" class="wb-btn primary">Next Module &rarr;</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="wb-footer">
+        <span>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab (Washington, DC) &bull; Zero-Login Browser Workbench</span>
+        <span>Clean URL: <a href="/editorial-studio">cgibsonlab.com/editorial-studio</a></span>
+    </footer>
+</body>
+</html>

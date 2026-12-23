@@ -1,8 +1,30 @@
-# Digital Strategy Lab (cgibsonlab.com) — Master Directory of All 76 Project Guides
+# Digital Strategy Lab (cgibsonlab.com) — Master Directory of All 99 Project & Workbench Guides (13 Workbenches + 84 Modules + 2 Private)
 
 Every single project in your lab (all **74 public prototypes** across Tracks 01–07 + both **2 private password-gated workbenches**) now has:
 1. A dedicated, plain-English **Detailed Project Guide & Step-by-Step User Manual** (`docs/guides/<slug>-guide.md`).
 2. Live **Plain-English Jargon Tooltips** across every static and dynamically rendered screen via `/assets/lab-jargon-tooltips.js` + `/assets/lab-jargon-tooltips.css`.
+
+---
+
+## Flagship Multi-Module Workbenches (13 Consolidated Suites • 80 Modules)
+
+Each flagship workbench unites related individual tools under one tabbed roof with `?module=` deep-linking, keep-alive tab state, and a shared workflow context bar (while keeping every original standalone URL working).
+
+| # | Flagship Workbench | Manual | Route | Plain-English Summary |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | **Rollcall & Smart Travel Command Suite** (8 modules) | [`travel-command-suite-guide.md`](./travel-command-suite-guide.md) | `/projects/travel-command-suite/` (`/travel-suite`) | Plan where to go, audit whether a deal is real, compare fly vs. drive, decode foreign fees, map layovers & jet lag, and stress-test a full group trip in one place. |
+| 2 | **Human Operating System Workbench** (8 modules) | [`human-os-workbench-guide.md`](./human-os-workbench-guide.md) | `/projects/human-os-workbench/` (`/human-os-workbench`) | Audit your decade, practice staying calm in heated moments, rewire fixed self-talk, design identity-affirming home habits, curate a clickbait-free learning diet, and run a weekly family seminar. |
+| 3 | **Common Thread Studio — DC Social Connection** (4 modules) | [`common-thread-studio-guide.md`](./common-thread-studio-guide.md) | `/projects/common-thread-studio/` (`/common-thread-studio`) | Explore the entire Washington, DC speed-dating & social connection concept in one studio: consumer phone prototype, unit-economics blueprint, soft-75% pool simulator, and live Thursday-night host run-of-show. |
+| 4 | **Music Industry, Craft & Live-Show Lab** (8 modules) | [`music-culture-lab-guide.md`](./music-culture-lab-guide.md) | `/projects/music-culture-lab/` (`/music-lab`) | Decode how streaming pools pay artists, stress-test indie tour P&L, dissect songwriting hooks and sample clearances, discover verified indie bands, map festival clashes, and audit ticket fees. |
+| 5 | **Email & Lifecycle Marketing Studio** (4 modules) | [`email-lifecycle-studio-guide.md`](./email-lifecycle-studio-guide.md) | `/projects/email-lifecycle-studio/` (`/email-studio`) | Run the complete lifecycle workflow in order: architect triggered journeys, decide who to send or suppress, preflight-QA real HTML emails with 1-click UTM tagging, and validate A/B segment tests. |
+| 6 | **Editorial, Plain-Language & Search Intelligence Studio** (7 modules) | [`editorial-search-studio-guide.md`](./editorial-search-studio-guide.md) | `/projects/editorial-search-studio/` (`/editorial-studio`) | Turn dense PDFs into web briefings, calibrate voice for broad audiences, strip corporate jargon, grade AEO/GEO clarity, map SERP competition, defend high-intent niche topics, and triage decaying content. |
+| 7 | **B2B Growth & Executive Strategy Workbench** (6 modules) | [`growth-strategy-workbench-guide.md`](./growth-strategy-workbench-guide.md) | `/projects/growth-strategy-workbench/` (`/growth-workbench`) | Model LTV:CAC payback, blueprint 90-day phases, design demand generation programs, multiply flagship assets across channels, simulate mid-year budget pivots, and translate channel metrics into CFO-ready QBRs. |
+| 8 | **Agency Client Ops & Delivery OS** (12 modules) | [`agency-ops-os-guide.md`](./agency-ops-os-guide.md) | `/projects/agency-ops-os/` (`/agency-ops`) | Run an entire digital agency or in-house creative team from one command center: monitor account health, diagnose North Star roadblocks, balance pod capacity, manage 10 concurrent launches, and standardize handoffs and escalations. |
+| 9 | **Website Launch & CMS Care Suite** (6 modules) | [`web-launch-care-suite-guide.md`](./web-launch-care-suite-guide.md) | `/projects/web-launch-care-suite/` (`/web-launch`) | Guide a website from platform selection through editor training, creative-to-dev handoff, live Cloudflare DoH DNS checks, 301 redirect preflight, and ongoing WordPress care monitoring. |
+| 10 | **Advancement & Mission Digital Ops Hub** (4 modules) | [`advancement-mission-hub-guide.md`](./advancement-mission-hub-guide.md) | `/projects/advancement-mission-hub/` (`/advancement-hub`) | Plan annual giving campaigns, triage incoming campus and stakeholder web requests, audit stale donor-funnel pages, and prep accessible event media kits from one mission-sector hub. |
+| 11 | **Civic Transparency & Accountability Desk** (4 modules) | [`civic-accountability-desk-guide.md`](./civic-accountability-desk-guide.md) | `/projects/civic-accountability-desk/` (`/civic-desk`) | Decode campaign-finance filings in plain English, track live FOIA requests and agency deadlines, orchestrate 4-channel rapid-response launches, and stress-test grassroots email fundraising against donor fatigue. |
+| 12 | **Sports Reality & Probability Lab** (5 modules) | [`sports-reality-lab-guide.md`](./sports-reality-lab-guide.md) | `/projects/sports-reality-lab/` (`/sports-lab`) | Strip the house cut off live betting odds, simulate 100 parlay tickets, calculate when tanking beats a wild-card chase, model pro-athlete career variance, dissect fluke game narratives, and match yourself to a global sport. |
+| 13 | **DC Field, Nature & Weekend Guide** (4 modules) | [`dc-field-weekend-guide-guide.md`](./dc-field-weekend-guide-guide.md) | `/projects/dc-field-weekend-guide/` (`/dc-guide`) | Skip the tourist traps with a Metro-friendly DC neighborhood roulette, get an instant outdoor reset nudge, spot real local wildlife around you, and browse a native plant & ecology field guide. |
 
 ---
 

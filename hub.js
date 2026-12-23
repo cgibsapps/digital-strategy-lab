@@ -83,7 +83,7 @@
                 : 'Browse All 84 Tools (7 Tracks)';
         }
         if (!archiveOpen && statusEl) {
-            statusEl.textContent = 'Showing 12 favorites above. Open the full 84-tool archive or pick a category below.';
+            statusEl.textContent = 'Showing all 17 flagship workbenches & standalones above. Open the individual 84-module archive or pick a track below.';
             focusBtns.forEach(btn => btn.setAttribute('aria-pressed', 'false'));
         }
         if (archiveOpen && scrollIntoView && tracksContainer) {
@@ -128,6 +128,16 @@
         if (jobPackTitle) jobPackTitle.textContent = pack.title || 'Curated Portfolio Pack';
         if (jobPackSubtitle) jobPackSubtitle.textContent = pack.subtitle || '';
         if (jobPackCount) jobPackCount.textContent = `${matched} Selected Tools`;
+        const jobPackWbBtn = document.getElementById('jobPackWorkbenchBtn');
+        if (jobPackWbBtn) {
+            if (pack.workbenchUrl) {
+                jobPackWbBtn.href = pack.workbenchUrl;
+                jobPackWbBtn.textContent = pack.workbenchLabel || 'Open Combined Workbench →';
+                jobPackWbBtn.hidden = false;
+            } else {
+                jobPackWbBtn.hidden = true;
+            }
+        }
 
         jobPackSection.hidden = false;
         if (featuredSection) featuredSection.hidden = true;
@@ -343,4 +353,117 @@
             if (!document.hidden) refreshNowPlaying();
         });
     }
+
+    // Flagship Workbenches Filter Pills & Live 84-Module Quick-Jump Search
+    const suiteFilterBtns = Array.from(document.querySelectorAll('.suite-filter-btn[data-suite-filter]'));
+    const suiteCards = Array.from(document.querySelectorAll('#suitesGrid .suite-card'));
+
+    if (suiteFilterBtns.length && suiteCards.length) {
+        function applySuiteFilter(filterVal) {
+            suiteFilterBtns.forEach(btn => {
+                btn.setAttribute('aria-pressed', btn.dataset.suiteFilter === filterVal ? 'true' : 'false');
+            });
+            suiteCards.forEach(card => {
+                if (filterVal === 'all') {
+                    card.hidden = false;
+                } else if (filterVal === 'workbench' || filterVal === 'standalone') {
+                    card.hidden = card.dataset.suiteKind !== filterVal;
+                } else if (filterVal === 'track:planners-utilities') {
+                    card.hidden = !(card.dataset.track === 'planners-utilities' || card.dataset.suiteId === 'dc-field-weekend-guide');
+                } else if (filterVal.startsWith('track:')) {
+                    const targetTrack = filterVal.slice(6);
+                    card.hidden = card.dataset.track !== targetTrack;
+                } else {
+                    card.hidden = false;
+                }
+            });
+        }
+
+        suiteFilterBtns.forEach(btn => {
+            btn.addEventListener('click', () => applySuiteFilter(btn.dataset.suiteFilter));
+        });
+    }
+
+    const jumpInput = document.getElementById('moduleQuickJumpInput');
+    const jumpResults = document.getElementById('moduleQuickJumpResults');
+    const wbRegistry = window.LAB_WORKBENCH_REGISTRY;
+
+    if (jumpInput && jumpResults && wbRegistry) {
+        const searchIndex = [];
+        (wbRegistry.workbenches || []).forEach(wb => {
+            (wb.modules || []).forEach(m => {
+                searchIndex.push({
+                    title: m.fullTitle || m.tab,
+                    subtitle: m.hint || m.desc || '',
+                    suiteLabel: wb.shortTitle || wb.title,
+                    url: `/projects/${wb.id}/?module=${encodeURIComponent(m.slug)}`,
+                    haystack: `${m.fullTitle || ''} ${m.tab || ''} ${m.slug || ''} ${m.hint || ''} ${m.desc || ''} ${wb.title || ''}`.toLowerCase()
+                });
+            });
+        });
+        (wbRegistry.standalones || []).forEach(st => {
+            searchIndex.push({
+                title: st.title,
+                subtitle: st.desc,
+                suiteLabel: 'Standalone',
+                url: st.url,
+                haystack: `${st.title || ''} ${st.slug || ''} ${st.desc || ''} ${st.badge || ''}`.toLowerCase()
+            });
+        });
+
+        function renderJumpResults(q) {
+            const term = q.trim().toLowerCase();
+            if (!term) {
+                jumpResults.hidden = true;
+                jumpResults.innerHTML = '';
+                return;
+            }
+            const tokens = term.split(/\s+/).filter(Boolean);
+            const matches = searchIndex
+                .filter(item => tokens.every(tk => item.haystack.includes(tk)))
+                .slice(0, 12);
+
+            jumpResults.innerHTML = '';
+            if (!matches.length) {
+                const empty = document.createElement('div');
+                empty.className = 'module-jump-item';
+                empty.innerHTML = '<div><strong>No matching module</strong><span>Try DNS, FOIA, Travel, Email, Music, Praise, or Odds.</span></div>';
+                jumpResults.appendChild(empty);
+            } else {
+                matches.forEach(m => {
+                    const a = document.createElement('a');
+                    a.className = 'module-jump-item';
+                    a.href = m.url;
+
+                    const left = document.createElement('div');
+                    const strong = document.createElement('strong');
+                    strong.textContent = m.title;
+                    const span = document.createElement('span');
+                    span.textContent = m.subtitle;
+                    left.appendChild(strong);
+                    left.appendChild(span);
+
+                    const tag = document.createElement('span');
+                    tag.className = 'module-jump-suite-tag';
+                    tag.textContent = m.suiteLabel;
+
+                    a.appendChild(left);
+                    a.appendChild(tag);
+                    jumpResults.appendChild(a);
+                });
+            }
+            jumpResults.hidden = false;
+        }
+
+        jumpInput.addEventListener('input', () => renderJumpResults(jumpInput.value));
+        jumpInput.addEventListener('focus', () => {
+            if (jumpInput.value.trim()) renderJumpResults(jumpInput.value);
+        });
+        document.addEventListener('click', (ev) => {
+            if (!jumpInput.contains(ev.target) && !jumpResults.contains(ev.target)) {
+                jumpResults.hidden = true;
+            }
+        });
+    }
+
 })();

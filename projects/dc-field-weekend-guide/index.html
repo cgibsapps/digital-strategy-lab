@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DC Field, Nature &amp; Weekend Guide | Digital Strategy Lab</title>
+    <meta name="description" content="Skip the tourist traps with a Metro-friendly DC neighborhood roulette, get an instant outdoor reset nudge, spot real local wildlife around you, and browse a native plant &amp; ecology field guide.">
+    <link rel="canonical" href="https://cgibsonlab.com/projects/dc-field-weekend-guide/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23181715'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' font-weight='700' fill='%23fdba74' text-anchor='middle'>CG</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/editorial-theme.css">
+    <link rel="stylesheet" href="/assets/lab-workbench.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <script src="/assets/lab-workbench-registry.js" defer></script>
+    <script src="/assets/lab-workbench.js" defer></script>
+</head>
+<body class="workbench-page" data-track="discovery-matchers" data-suite="dc-field-weekend-guide">
+    <nav class="wb-nav" aria-label="Workbench navigation">
+        <div class="wb-nav-inner">
+            <a href="/" class="wb-back-link">&larr; Back to Digital Strategy Lab</a>
+            <div class="wb-nav-right">
+                <span class="wb-nav-pill">Track 03 • Smart Matchers &amp; Discovery &bull; 4 Modules</span>
+                <a href="https://github.com/cgibsapps/digital-strategy-lab/blob/main/docs/guides/dc-field-weekend-guide-guide.md" target="_blank" rel="noopener" class="wb-nav-btn">Read Guide &#8599;</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="wb-container">
+        <header class="wb-header">
+            <div class="wb-header-copy">
+                <p class="wb-eyebrow">4-Module Local Washington, DC Outdoors &amp; Neighborhood Companion</p>
+                <h1>DC Field, Nature &amp; Weekend Guide</h1>
+                <p class="wb-subtitle">Skip the tourist traps with a Metro-friendly DC neighborhood roulette, get an instant outdoor reset nudge, spot real local wildlife around you, and browse a native plant &amp; ecology field guide.</p>
+            </div>
+            <div class="wb-header-actions">
+                <button type="button" id="wbCopyModuleLinkBtn" class="wb-btn">Copy Module Link</button>
+                <a href="/projects/dc-weekend-roulette/" id="wbOpenStandaloneLink" target="_blank" rel="noopener" class="wb-btn primary">Open Active Standalone &#8599;</a>
+            </div>
+        </header>
+
+        <details class="tool-notes-drawer">
+            <summary>How This 4-Module Workbench Fits Together (Plain-English Guide)</summary>
+            <div class="tool-notes-body">
+                <div class="wb-triad-grid">
+                    <div class="wb-triad-card">
+                        <h3>The Problem</h3>
+                        <p>Even people who live in Washington, DC fall into repeating the same three blocks—missing neighborhood gems, Rock Creek trails, and real urban biodiversity right outside.</p>
+                    </div>
+                    <div class="wb-triad-card">
+                        <h3>How It Works</h3>
+                        <p>Four local-first discovery guides inside one weekend companion: spin a neighborhood plan, pick a quick outdoor reset, check live local wildlife sightings, and identify native species.</p>
+                    </div>
+                    <div class="wb-triad-card">
+                        <h3>Leadership Takeaway</h3>
+                        <p>Blends open ecological APIs with genuine local taste to build useful, calm consumer utilities.</p>
+                    </div>
+                </div>
+                <ol class="wb-guide-steps">
+                    <li><strong>01 DC Roulette</strong> — Spin an opinionated off-the-Mall DC itinerary.</li>
+                    <li><strong>02 Touch Grass</strong> — Get a realistic, low-friction outdoor break plan.</li>
+                    <li><strong>03 Local Wild</strong> — Explore real nearby wildlife sightings via open APIs.</li>
+                    <li><strong>04 Native Field Guide</strong> — Identify native plants, pollinators &amp; local habitat.</li>
+                </ol>
+            </div>
+        </details>
+
+        <div id="wbSpecialMount"></div>
+        <div id="wbContextMount"></div>
+
+        <section aria-label="Interactive module workbench">
+            <div class="wb-module-nav-wrap" id="wbModuleNav"></div>
+
+            <div class="wb-active-bar">
+                <div class="wb-active-meta">
+                    <h2 class="wb-active-title" id="wbActiveTitle">“Skip the National Mall” DC Roulette</h2>
+                    <p class="wb-active-desc" id="wbActiveDesc">Pick a vibe, budget, and Metro line to spin up an opinionated Washington, DC neighborhood itinerary built around local parks, cafes, record shops, and good food.</p>
+                </div>
+                <div class="wb-active-actions">
+                    <span class="wb-step-indicator" id="wbStepIndicator">Module 1 of 4</span>
+                </div>
+            </div>
+
+            <div class="wb-stage" id="wbStage">
+                <div class="wb-loading" id="wbLoading">
+                    <span class="wb-spinner" aria-hidden="true"></span>
+                    <span>Loading module&hellip;</span>
+                </div>
+            </div>
+
+            <div class="wb-workflow-footer">
+                <button type="button" id="wbPrevBtn" class="wb-btn">&larr; Start of Suite</button>
+                <span class="wb-step-indicator">All 4 modules stay live in memory while you switch tabs.</span>
+                <button type="button" id="wbNextBtn" class="wb-btn primary">Next Module &rarr;</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="wb-footer">
+        <span>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab (Washington, DC) &bull; Zero-Login Browser Workbench</span>
+        <span>Clean URL: <a href="/dc-guide">cgibsonlab.com/dc-guide</a></span>
+    </footer>
+</body>
+</html>

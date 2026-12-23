@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Reality &amp; Probability Lab | Digital Strategy Lab</title>
+    <meta name="description" content="Strip the house cut off live betting odds, simulate 100 parlay tickets, calculate when tanking beats a wild-card chase, model pro-athlete career variance, dissect fluke game narratives, and match yourself to a global sport.">
+    <link rel="canonical" href="https://cgibsonlab.com/projects/sports-reality-lab/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23181715'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' font-weight='700' fill='%23fdba74' text-anchor='middle'>CG</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/editorial-theme.css">
+    <link rel="stylesheet" href="/assets/lab-workbench.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <script src="/assets/lab-workbench-registry.js" defer></script>
+    <script src="/assets/lab-workbench.js" defer></script>
+</head>
+<body class="workbench-page" data-track="money-odds" data-suite="sports-reality-lab">
+    <nav class="wb-nav" aria-label="Workbench navigation">
+        <div class="wb-nav-inner">
+            <a href="/" class="wb-back-link">&larr; Back to Digital Strategy Lab</a>
+            <div class="wb-nav-right">
+                <span class="wb-nav-pill">Track 02 • Honest Money, Odds &amp; Deals &bull; 5 Modules</span>
+                <a href="https://github.com/cgibsapps/digital-strategy-lab/blob/main/docs/guides/sports-reality-lab-guide.md" target="_blank" rel="noopener" class="wb-nav-btn">Read Guide &#8599;</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="wb-container">
+        <header class="wb-header">
+            <div class="wb-header-copy">
+                <p class="wb-eyebrow">5-Module Public Sports Math, Variance &amp; Fandom Workbench</p>
+                <h1>Sports Reality &amp; Probability Lab</h1>
+                <p class="wb-subtitle">Strip the house cut off live betting odds, simulate 100 parlay tickets, calculate when tanking beats a wild-card chase, model pro-athlete career variance, dissect fluke game narratives, and match yourself to a global sport.</p>
+            </div>
+            <div class="wb-header-actions">
+                <button type="button" id="wbCopyModuleLinkBtn" class="wb-btn">Copy Module Link</button>
+                <a href="/projects/odds-reality-lab/" id="wbOpenStandaloneLink" target="_blank" rel="noopener" class="wb-btn primary">Open Active Standalone &#8599;</a>
+            </div>
+        </header>
+
+        <details class="tool-notes-drawer">
+            <summary>How This 5-Module Workbench Fits Together (Plain-English Guide)</summary>
+            <div class="tool-notes-body">
+                <div class="wb-triad-grid">
+                    <div class="wb-triad-card">
+                        <h3>The Problem</h3>
+                        <p>Sports coverage is flooded with hot takes and flashy parlay promos that hide basic probability, sample-size noise, and sportsbook margin.</p>
+                    </div>
+                    <div class="wb-triad-card">
+                        <h3>How It Works</h3>
+                        <p>Five plain-English public sports explainers and simulators in one lab—including live odds math, Monte Carlo ticket runs, and interactive fandom tools.</p>
+                    </div>
+                    <div class="wb-triad-card">
+                        <h3>Leadership Takeaway</h3>
+                        <p>Turns complex probability and sports analytics into fast, honest interactive stories anyone can play with in 30 seconds.</p>
+                    </div>
+                </div>
+                <ol class="wb-guide-steps">
+                    <li><strong>Odds &amp; Parlay Lab</strong> — Live odds vig stripper &amp; 100-ticket reality sim.</li>
+                    <li><strong>Playoff vs. Tank</strong> — Compare lottery odds against a first-round exit.</li>
+                    <li><strong>Pro Athlete Sim</strong> — Simulate career earnings, injury risk &amp; draft odds.</li>
+                    <li><strong>Fluke Explainer</strong> — Separate skill from weather, refs &amp; fumble luck.</li>
+                    <li><strong>Global Sports Match</strong> — Match your sports personality to a new global league.</li>
+                </ol>
+            </div>
+        </details>
+
+        <div id="wbSpecialMount"></div>
+        <div id="wbContextMount"></div>
+
+        <section aria-label="Interactive module workbench">
+            <div class="wb-module-nav-wrap" id="wbModuleNav"></div>
+
+            <div class="wb-active-bar">
+                <div class="wb-active-meta">
+                    <h2 class="wb-active-title" id="wbActiveTitle">Sports Odds-to-Reality &amp; Parlay Lab</h2>
+                    <p class="wb-active-desc" id="wbActiveDesc">Decode American betting lines (-2000 to +2000), strip the house cut off live games, stack up to 25 parlay legs, and run 100 simulated tickets to see how fast longshot parlays hit lottery odds.</p>
+                </div>
+                <div class="wb-active-actions">
+                    <span class="wb-step-indicator" id="wbStepIndicator">Module 1 of 5</span>
+                </div>
+            </div>
+
+            <div class="wb-stage" id="wbStage">
+                <div class="wb-loading" id="wbLoading">
+                    <span class="wb-spinner" aria-hidden="true"></span>
+                    <span>Loading module&hellip;</span>
+                </div>
+            </div>
+
+            <div class="wb-workflow-footer">
+                <button type="button" id="wbPrevBtn" class="wb-btn">&larr; Start of Suite</button>
+                <span class="wb-step-indicator">All 5 modules stay live in memory while you switch tabs.</span>
+                <button type="button" id="wbNextBtn" class="wb-btn primary">Next Module &rarr;</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="wb-footer">
+        <span>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab (Washington, DC) &bull; Zero-Login Browser Workbench</span>
+        <span>Clean URL: <a href="/sports-lab">cgibsonlab.com/sports-lab</a></span>
+    </footer>
+</body>
+</html>
