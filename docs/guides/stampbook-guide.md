@@ -44,3 +44,13 @@ Instead of handing you an empty box, Stampbook ships pre-loaded with **50 curate
 * **Place Graph:** The 855-place network linking venues, landmarks, parks, and capitals upward to states, provinces, countries, and continents.
 * **Cross-List Ripple:** Automatic upward syncing so checking one specific destination updates every connected bucket list at once.
 * **StorageAdapter:** Clean local-first persistence layer ready to flip Public "User-Created" lists to live Cloudflare D1 global sync without changing frontend UI code.
+
+---
+
+## 6. Stage 2 Free Cloudflare D1 Community Features
+When `STAMPBOOK_DB` is bound in Cloudflare Pages (`docs/stampbook-stage2-setup.md`), Stampbook automatically unlocks global Stage 2 features at **$0/month** while keeping personal stamps and Private lists strictly local:
+* **Global "User-Created" Directory:** Public lists published by any traveler appear worldwide in Tab 03 with **Trending**, **Most Adopted**, **Most Upvoted**, and **Newest** sorting plus theme & keyword filters.
+* **4-Digit Author Edit PIN (Zero Accounts):** Setting an optional 4-digit PIN when publishing lets you edit or delete your list later from any device (salted SHA-256 hashed on Cloudflare Edge; never stored in plaintext).
+* **Live Community Upvotes & Adoptions:** Clicking **▲** or **+ Adopt** updates real global counters in D1.
+* **Short Shareable Deep-Links (`?list=sb_...`):** D1-published public lists share via compact URLs instead of long base64 hashes (Private lists continue using zero-server `#list=...` hash links).
+* **Zero-PII Spam & Safety Guardrails:** Blocks spam URLs and abusive language server-side, caps hourly publishes per daily-salted IP hash, and includes a **⚑ Report** button that automatically hides lists flagged by 3+ unique travelers.

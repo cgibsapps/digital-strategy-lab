@@ -1,13 +1,15 @@
 /**
- * Stampbook — Stage 1 -> Stage 2 Storage Adapter
+ * Stampbook — Stage 1 -> Stage 2 Storage Adapter (Full Cloudflare D1 Client)
  *
- * Stage 1 (Default v1.5): LocalStorageAdapter keeps personal stamps, memories,
- * wishlist, Private lists, and local User-Created public lists in the browser
- * with zero logins and zero-backend URL-hash sharing (#list=...).
+ * Stage 1 (Local Mode): LocalStorageAdapter keeps everything running offline / on localhost.
+ * Stage 2 (Cloudflare D1): Auto-detects `/api/stampbook-lists?health=1` on boot and upgrades
+ *   Public ("User-Created") lists to live global Cloudflare D1 sync:
+ *   - Global community directory with Trending / Most Adopted / Most Upvoted / Newest sorting
+ *   - 4-digit Author Edit PIN for editing or deleting published lists from any device
+ *   - Live adoption counters, community upvotes, and self-moderating report/flag support
+ *   - Clean short share links (?list=sb_...) for D1 lists (while Private lists stay local + #list=... hash)
  *
- * Stage 2 (Drop-In Cloudflare D1 Upgrade): Auto-detects `/api/stampbook-lists?health=1`
- * on boot and upgrades Public "User-Created" lists to live global Cloudflare D1 sync
- * while personal stamps & Private lists remain strictly local in the browser.
+ * Privacy Boundary: Personal stamps, trip memories, wishlists, and Private lists NEVER leave the browser.
  */
 
 export const PERSONAL_STORAGE_KEY = 'stampbook_personal_v1';
@@ -33,6 +35,9 @@ export const DEFAULT_PERSONAL_STATE = {
     ],
     privateLists: [],
     adoptedCommunityIds: [],
+    upvotedCommunityIds: [],
+    reportedCommunityIds: [],
+    ownedPublicIds: [],
     settings: {
         autoRipple: true,
         includeDcInStates: true
@@ -60,6 +65,9 @@ function deepMergePersonal(saved) {
             : [...DEFAULT_PERSONAL_STATE.activeListIds],
         privateLists: Array.isArray(saved.privateLists) ? saved.privateLists : [],
         adoptedCommunityIds: Array.isArray(saved.adoptedCommunityIds) ? saved.adoptedCommunityIds : [],
+        upvotedCommunityIds: Array.isArray(saved.upvotedCommunityIds) ? saved.upvotedCommunityIds : [],
+        reportedCommunityIds: Array.isArray(saved.reportedCommunityIds) ? saved.reportedCommunityIds : [],
+        ownedPublicIds: Array.isArray(saved.ownedPublicIds) ? saved.ownedPublicIds : [],
         settings: {
             autoRipple: saved.settings?.autoRipple !== false,
             includeDcInStates: saved.settings?.includeDcInStates !== false
@@ -136,7 +144,7 @@ export class LocalStorageAdapter {
     constructor() {
         this.mode = 'local';
         this.label = 'Local Mode (D1-Ready)';
-        this.detail = 'Personal stamps, notes, and private lists stay in your browser. Public lists publish locally and share via URL hash.';
+        this.detail = 'Personal stamps, notes, and private lists stay in your browser. Public lists save locally and share via URL hash until Cloudflare D1 is bound.';
     }
 
     loadPersonalState() {
@@ -155,11 +163,47 @@ export class LocalStorageAdapter {
         return Array.isArray(parsed) ? parsed : [];
     }
 
+    async getPublicListById(listId) {
+        const all = await this.listPublicUserLists();
+        return all.find(l => l.id === listId) || null;
+    }
+
     async publishPublicList(listObj) {
+        const clean = {
+            ...listObj,
+            storageSource: 'local',
+            hasEditPin: Boolean(listObj.editPin),
+            adoptionsCount: Number(listObj.adoptionsCount || 1),
+            upvotesCount: Number(listObj.upvotesCount || 0)
+        };
+        // Never keep raw editPin in public list blob
+        delete clean.editPin;
         const current = await this.listPublicUserLists();
-        const next = [listObj, ...current.filter(l => l.id !== listObj.id)];
+        const next = [clean, ...current.filter(l => l.id !== clean.id)];
         window.localStorage.setItem(PUBLIC_LISTS_STORAGE_KEY, JSON.stringify(next));
-        return { ok: true, list: listObj, mode: 'local' };
+        return { ok: true, list: clean, mode: 'local' };
+    }
+
+    async updatePublicList(listId, updates) {
+        const current = await this.listPublicUserLists();
+        let updatedList = null;
+        const next = current.map(l => {
+            if (l.id !== listId) return l;
+            updatedList = {
+                ...l,
+                title: updates.title,
+                theme: updates.theme,
+                category: updates.theme,
+                icon: updates.icon,
+                creator: updates.creator,
+                description: updates.description,
+                items: updates.items,
+                updatedAt: new Date().toISOString().slice(0, 10)
+            };
+            return updatedList;
+        });
+        window.localStorage.setItem(PUBLIC_LISTS_STORAGE_KEY, JSON.stringify(next));
+        return { ok: true, list: updatedList, mode: 'local' };
     }
 
     async deletePublicList(listId) {
@@ -167,6 +211,29 @@ export class LocalStorageAdapter {
         const next = current.filter(l => l.id !== listId);
         window.localStorage.setItem(PUBLIC_LISTS_STORAGE_KEY, JSON.stringify(next));
         return { ok: true, mode: 'local' };
+    }
+
+    async patchReaction(listId, action) {
+        const current = await this.listPublicUserLists();
+        let adoptionsCount = 0;
+        let upvotesCount = 0;
+        const next = current.map(l => {
+            if (l.id !== listId) return l;
+            const copy = { ...l };
+            if (action === 'adopt') copy.adoptionsCount = Number(copy.adoptionsCount || 0) + 1;
+            if (action === 'unadopt') copy.adoptionsCount = Math.max(0, Number(copy.adoptionsCount || 0) - 1);
+            if (action === 'upvote') copy.upvotesCount = Number(copy.upvotesCount || 0) + 1;
+            if (action === 'unupvote') copy.upvotesCount = Math.max(0, Number(copy.upvotesCount || 0) - 1);
+            adoptionsCount = copy.adoptionsCount || 0;
+            upvotesCount = copy.upvotesCount || 0;
+            return copy;
+        });
+        window.localStorage.setItem(PUBLIC_LISTS_STORAGE_KEY, JSON.stringify(next));
+        return { ok: true, adoptionsCount, upvotesCount, mode: 'local' };
+    }
+
+    async reportPublicList() {
+        return { ok: true, message: 'Report noted locally (live moderation activates automatically when Cloudflare D1 is bound).', mode: 'local' };
     }
 }
 
@@ -176,17 +243,33 @@ export class D1ApiAdapter extends LocalStorageAdapter {
         this.endpoint = endpoint;
         this.mode = 'd1';
         this.label = 'Live Cloud Sync (Cloudflare D1)';
-        this.detail = 'Public "User-Created" lists sync globally via Cloudflare D1. Your personal stamps and Private lists stay local in your browser.';
+        this.detail = 'Public "User-Created" lists, upvotes, adoption counts, and short links sync globally via Cloudflare D1 ($0/mo). Your personal stamps and Private lists stay strictly local in your browser.';
     }
 
-    async listPublicUserLists() {
+    async listPublicUserLists({ sort = 'trending', theme = 'ALL' } = {}) {
         try {
-            const res = await fetch(this.endpoint, { headers: { Accept: 'application/json' } });
+            const qs = new URLSearchParams({ sort, theme });
+            const res = await fetch(`${this.endpoint}?${qs.toString()}`, {
+                headers: { Accept: 'application/json' }
+            });
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const data = await res.json();
             return Array.isArray(data.lists) ? data.lists : [];
         } catch {
             return super.listPublicUserLists();
+        }
+    }
+
+    async getPublicListById(listId) {
+        try {
+            const res = await fetch(`${this.endpoint}?id=${encodeURIComponent(listId)}`, {
+                headers: { Accept: 'application/json' }
+            });
+            if (!res.ok) return null;
+            const data = await res.json();
+            return data?.list || null;
+        } catch {
+            return null;
         }
     }
 
@@ -196,12 +279,24 @@ export class D1ApiAdapter extends LocalStorageAdapter {
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify(listObj)
         });
-        if (!res.ok) {
-            const err = await res.json().catch(() => ({}));
-            throw new Error(err.error || `Cloud publish failed (${res.status})`);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+            throw new Error(data.error || `Cloud publish failed (${res.status})`);
         }
-        const data = await res.json();
         return { ok: true, list: data.list || listObj, mode: 'd1' };
+    }
+
+    async updatePublicList(listId, updates, editPin = '') {
+        const res = await fetch(`${this.endpoint}?id=${encodeURIComponent(listId)}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ ...updates, editPin })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+            throw new Error(data.error || `Cloud update failed (${res.status})`);
+        }
+        return { ok: true, list: data.list, mode: 'd1' };
     }
 
     async deletePublicList(listId, editPin = '') {
@@ -210,11 +305,38 @@ export class D1ApiAdapter extends LocalStorageAdapter {
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify({ editPin })
         });
-        if (!res.ok) {
-            const err = await res.json().catch(() => ({}));
-            throw new Error(err.error || `Cloud delete failed (${res.status})`);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+            throw new Error(data.error || `Cloud delete failed (${res.status})`);
         }
         return { ok: true, mode: 'd1' };
+    }
+
+    async patchReaction(listId, action) {
+        try {
+            const res = await fetch(`${this.endpoint}?id=${encodeURIComponent(listId)}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify({ action })
+            });
+            const data = await res.json().catch(() => ({}));
+            return { ok: res.ok && Boolean(data.ok), ...data, mode: 'd1' };
+        } catch {
+            return { ok: false, mode: 'd1' };
+        }
+    }
+
+    async reportPublicList(listId, reason = 'Spam or inappropriate') {
+        const res = await fetch(`${this.endpoint}?id=${encodeURIComponent(listId)}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ action: 'report', reason })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+            throw new Error(data.error || 'Could not submit report.');
+        }
+        return { ...data, mode: 'd1' };
     }
 }
 
@@ -227,7 +349,8 @@ export class StampbookStorageService {
             label: this.local.label,
             detail: this.local.detail,
             d1Bound: false,
-            schemaReady: false
+            schemaReady: false,
+            publicCount: 0
         };
     }
 
@@ -247,26 +370,34 @@ export class StampbookStorageService {
                     label: this.active.label,
                     detail: this.active.detail,
                     d1Bound: true,
-                    schemaReady: true
+                    schemaReady: true,
+                    publicCount: Number(data.publicCount || 0)
                 };
             } else if (data && data.d1Bound && !data.schemaReady) {
+                this.active = this.local;
                 this.healthStatus = {
                     mode: 'd1-pending',
                     label: 'D1 Bound — Run Schema SQL',
-                    detail: 'Cloudflare D1 binding detected, but stampbook_public_lists table is not created yet. Using browser local mode until schema SQL is applied.',
+                    detail: data.reason || 'Cloudflare D1 binding detected, but Stage 2 schema SQL has not been applied yet.',
                     d1Bound: true,
-                    schemaReady: false
+                    schemaReady: false,
+                    publicCount: 0
                 };
             }
         } catch {
-            // Expected in Stage 1 static hosting
+            // Static / local preview without Pages Functions
         }
         return this.healthStatus;
     }
 
+    isCloudActive() { return this.healthStatus.mode === 'd1'; }
     loadPersonalState() { return this.local.loadPersonalState(); }
     savePersonalState(state) { return this.local.savePersonalState(state); }
-    async listPublicUserLists() { return this.active.listPublicUserLists(); }
+    async listPublicUserLists(opts) { return this.active.listPublicUserLists(opts); }
+    async getPublicListById(id) { return this.active.getPublicListById(id); }
     async publishPublicList(listObj) { return this.active.publishPublicList(listObj); }
-    async deletePublicList(listId, editPin = '') { return this.active.deletePublicList(listId, editPin); }
+    async updatePublicList(id, updates, pin) { return this.active.updatePublicList(id, updates, pin); }
+    async deletePublicList(id, pin) { return this.active.deletePublicList(id, pin); }
+    async patchReaction(id, action) { return this.active.patchReaction(id, action); }
+    async reportPublicList(id, reason) { return this.active.reportPublicList(id, reason); }
 }

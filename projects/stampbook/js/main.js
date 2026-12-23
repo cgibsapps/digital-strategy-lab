@@ -34,7 +34,7 @@ let pendingSharedList = null;
 const ui = {
     activeTab: 'lists',
     sidebarMode: 'tracked',   // 'tracked' | 'catalog'
-    activeTheme: 'ALL',       // 'ALL' | 'Geography' | 'Attractions' | 'Nature' | 'Sports' | 'Culture' | 'Journeys' | 'Custom'
+    activeTheme: 'ALL',
     listTitleSearch: '',
     selectedListId: 'curated-natural-wonders',
     activeRegion: 'ALL',
@@ -43,7 +43,10 @@ const ui = {
     quickWinOnly: false,
     nextRegion: 'ALL',
     communityCategory: 'ALL',
+    communitySort: 'trending',
+    communitySearch: '',
     draftStops: [],
+    editingPublicListId: null,
     editingNotePlaceId: null
 };
 
@@ -97,11 +100,15 @@ const dom = {
     nextRegionSelect: document.getElementById('nextRegionSelect'),
     recommendationsGrid: document.getElementById('recommendationsGrid'),
 
+    builderHeading: document.getElementById('builderHeading'),
     customListForm: document.getElementById('customListForm'),
     customTitleInput: document.getElementById('customTitleInput'),
     customCategorySelect: document.getElementById('customCategorySelect'),
     customIconSelect: document.getElementById('customIconSelect'),
     customCreatorInput: document.getElementById('customCreatorInput'),
+    editPinRow: document.getElementById('editPinRow'),
+    customEditPinLabel: document.getElementById('customEditPinLabel'),
+    customEditPinInput: document.getElementById('customEditPinInput'),
     customDescInput: document.getElementById('customDescInput'),
     canonicalPickerInput: document.getElementById('canonicalPickerInput'),
     canonicalPickerResults: document.getElementById('canonicalPickerResults'),
@@ -112,8 +119,15 @@ const dom = {
     clearDraftStopsBtn: document.getElementById('clearDraftStopsBtn'),
     draftStopsList: document.getElementById('draftStopsList'),
     saveCustomListBtn: document.getElementById('saveCustomListBtn'),
+    cancelEditListBtn: document.getElementById('cancelEditListBtn'),
     customFormStatus: document.getElementById('customFormStatus'),
+
+    refreshCommunityBtn: document.getElementById('refreshCommunityBtn'),
+    communitySyncBanner: document.getElementById('communitySyncBanner'),
+    communitySyncText: document.getElementById('communitySyncText'),
+    communitySearchInput: document.getElementById('communitySearchInput'),
     communityCategoryFilter: document.getElementById('communityCategoryFilter'),
+    communitySortSelect: document.getElementById('communitySortSelect'),
     communityListsGrid: document.getElementById('communityListsGrid'),
     privateListsGrid: document.getElementById('privateListsGrid'),
 
@@ -159,11 +173,29 @@ function esc(str) {
 }
 
 function getAllPublicLists() {
+    const ownedSet = new Set(personalState.ownedPublicIds || []);
     const map = new Map();
-    userPublicLists.forEach(l => map.set(l.id, l));
-    SEEDED_COMMUNITY_LISTS.forEach(l => {
-        if (!map.has(l.id)) map.set(l.id, l);
+
+    userPublicLists.forEach(l => {
+        map.set(l.id, {
+            ...l,
+            isOwnedByUser: Boolean(l.isOwnedByUser) || ownedSet.has(l.id),
+            adoptionsCount: Number(l.adoptionsCount ?? 1),
+            upvotesCount: Number(l.upvotesCount ?? 0)
+        });
     });
+
+    SEEDED_COMMUNITY_LISTS.forEach(l => {
+        if (!map.has(l.id)) {
+            map.set(l.id, {
+                ...l,
+                storageSource: 'seeded',
+                adoptionsCount: Number(l.adoptionsCount ?? 12),
+                upvotesCount: Number(l.upvotesCount ?? 8)
+            });
+        }
+    });
+
     return Array.from(map.values());
 }
 
@@ -177,6 +209,12 @@ function showToast(title, body = '') {
     dom.rippleToast.hidden = false;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { dom.rippleToast.hidden = true; }, 4200);
+}
+
+function setFormStatus(msg, isError = false) {
+    if (!dom.customFormStatus) return;
+    dom.customFormStatus.textContent = msg;
+    dom.customFormStatus.classList.toggle('is-error', isError);
 }
 
 function setActiveTab(tabKey) {
@@ -196,7 +234,21 @@ function updateStorageBadge() {
     if (dom.storageBadgeText) dom.storageBadgeText.textContent = hs.label;
     if (dom.storageBadgeBtn) {
         dom.storageBadgeBtn.classList.toggle('is-cloud', hs.mode === 'd1');
-        dom.storageBadgeBtn.classList.toggle('is-local', hs.mode !== 'd1');
+        dom.storageBadgeBtn.classList.toggle('is-pending', hs.mode === 'd1-pending');
+        dom.storageBadgeBtn.classList.toggle('is-local', hs.mode === 'local');
+    }
+    if (dom.communitySyncBanner && dom.communitySyncText) {
+        dom.communitySyncBanner.classList.toggle('is-cloud', hs.mode === 'd1');
+        dom.communitySyncBanner.classList.toggle('is-pending', hs.mode === 'd1-pending');
+        dom.communitySyncBanner.classList.toggle('is-local', hs.mode === 'local');
+        if (hs.mode === 'd1') {
+            const liveCount = userPublicLists.filter(l => l.storageSource === 'd1').length;
+            dom.communitySyncText.innerHTML = `<strong>Live Global Community (Cloudflare D1):</strong> ${liveCount} traveler-published list${liveCount === 1 ? '' : 's'} synced worldwide + 6 starter community decks. Your personal stamps &amp; Private lists remain strictly local.`;
+        } else if (hs.mode === 'd1-pending') {
+            dom.communitySyncText.innerHTML = `<strong>D1 Bound — Action Needed:</strong> Run <code>docs/stampbook-d1-schema.sql</code> in Cloudflare D1 Console to unlock live global community sync.`;
+        } else {
+            dom.communitySyncText.innerHTML = `<strong>Local Mode (D1-Ready):</strong> Public lists save locally and share via URL links until Cloudflare D1 (<code>STAMPBOOK_DB</code>) is attached.`;
+        }
     }
 }
 
@@ -216,15 +268,85 @@ function toggleCuratedTracked(listId) {
 }
 
 async function copyShareLinkForList(listObj) {
-    const hash = encodeListToHash(listObj);
     const base = `${window.location.origin}${window.location.pathname}`;
-    const fullUrl = `${base}${hash}`;
+    let fullUrl = '';
+    let note = '';
+
+    // D1-backed Public lists get super-clean short deep-links (?list=sb_...)!
+    if (listObj.visibility === 'public' && listObj.storageSource === 'd1' && storage.isCloudActive()) {
+        fullUrl = `${base}?list=${encodeURIComponent(listObj.id)}`;
+        note = `Clean short Cloudflare D1 link copied for "${listObj.title}".`;
+    } else {
+        const hash = encodeListToHash(listObj);
+        fullUrl = `${base}${hash}`;
+        note = `Zero-server shareable URL link copied for "${listObj.title}".`;
+    }
+
     try {
         await navigator.clipboard.writeText(fullUrl);
-        showToast('Shareable List Link Copied!', `Anyone with this link can preview and adopt "${listObj.title}" with zero backend required.`);
+        showToast('Shareable List Link Copied!', note);
     } catch {
         window.prompt('Copy this shareable bucket-list link:', fullUrl);
     }
+}
+
+function syncBuilderVisibilityUi() {
+    const vis = dom.customListForm.querySelector('input[name="listVisibility"]:checked')?.value || 'private';
+    const isPub = vis === 'public';
+    const isEditing = Boolean(ui.editingPublicListId);
+
+    if (dom.editPinRow) {
+        dom.editPinRow.hidden = !isPub;
+    }
+
+    if (isEditing) {
+        dom.builderHeading.textContent = 'Edit Public ("User-Created") List';
+        dom.saveCustomListBtn.textContent = 'Save Changes to Public List';
+        dom.cancelEditListBtn.hidden = false;
+        dom.customEditPinLabel.innerHTML = '4-Digit Author Edit PIN <small class="muted-text">(required to verify ownership in Cloudflare D1)</small>';
+    } else {
+        dom.builderHeading.textContent = 'Create a Custom Bucket List';
+        dom.saveCustomListBtn.textContent = isPub
+            ? (storage.isCloudActive() ? 'Publish Globally to Community Hub' : 'Publish Public ("User-Created") List')
+            : 'Save Private Bucket List';
+        dom.cancelEditListBtn.hidden = true;
+        dom.customEditPinLabel.innerHTML = '4-Digit Author Edit PIN <small class="muted-text">(optional — lets you edit or delete this Public list later with zero account)</small>';
+    }
+}
+
+function exitEditMode() {
+    ui.editingPublicListId = null;
+    ui.draftStops = [];
+    dom.customListForm.reset();
+    dom.customListForm.querySelectorAll('input[name="listVisibility"]').forEach(r => { r.disabled = false; });
+    setFormStatus('');
+    syncBuilderVisibilityUi();
+    renderDraftStops();
+}
+
+function startEditingPublicList(list) {
+    ui.editingPublicListId = list.id;
+    dom.customListForm.querySelectorAll('input[name="listVisibility"]').forEach(r => {
+        r.checked = r.value === 'public';
+        r.disabled = true;
+    });
+    dom.customTitleInput.value = list.title || '';
+    dom.customCategorySelect.value = list.theme || list.category || 'Personal Goal';
+    dom.customIconSelect.value = list.icon || '📌';
+    dom.customCreatorInput.value = list.creator || '@traveler';
+    dom.customDescInput.value = list.description || '';
+    dom.customEditPinInput.value = '';
+    ui.draftStops = (list.items || []).map(it => ({
+        id: it.placeId || it.id,
+        placeId: it.placeId || null,
+        label: it.label,
+        region: it.region || 'Custom'
+    }));
+    syncBuilderVisibilityUi();
+    renderDraftStops();
+    setActiveTab('community');
+    dom.builderHeading.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    dom.customTitleInput.focus();
 }
 
 // ============================================================================
@@ -305,7 +427,6 @@ function renderThemeBar(trackedLists, allCurated) {
     dom.themeFilterPills.querySelectorAll('[data-theme-pill]').forEach(btn => {
         btn.addEventListener('click', () => {
             ui.activeTheme = btn.dataset.themePill;
-            // If user clicks a theme that has 0 tracked lists while in tracked mode, auto-switch to All 50 catalog so they immediately see the lists!
             if (ui.sidebarMode === 'tracked' && ui.activeTheme !== 'ALL' && ui.activeTheme !== 'Custom') {
                 const trackedInTheme = trackedLists.filter(l => (l.theme || l.category) === ui.activeTheme).length;
                 if (trackedInTheme === 0) {
@@ -317,7 +438,6 @@ function renderThemeBar(trackedLists, allCurated) {
         });
     });
 
-    // Show "+ Track All in Theme" button when browsing catalog with a specific theme active
     const showBatch = isCatalog && ui.activeTheme !== 'ALL' && ui.activeTheme !== 'Custom';
     dom.trackThemeBatchBtn.hidden = !showBatch;
     if (showBatch) {
@@ -450,6 +570,7 @@ function renderListInspector(trackedLists, allInspectable) {
                 <div class="inspector-title-row">
                     <h2>${esc(list.icon || '📌')} ${esc(list.title)}</h2>
                     <span class="pill-tag ${badgeCls}">${esc(badgeText)}</span>
+                    ${list.storageSource === 'd1' ? '<span class="pill-tag is-cloud">☁ Live D1</span>' : ''}
                 </div>
                 <p class="inspector-desc">${esc(list.description || '')}</p>
             </div>
@@ -718,22 +839,60 @@ function renderDraftStops() {
     });
 }
 
-function renderCommunityAndPrivate() {
-    const allPub = getAllPublicLists().filter(l => {
-        const theme = l.theme || l.category || 'Personal Goal';
-        return ui.communityCategory === 'ALL' || theme === ui.communityCategory;
-    });
-    const adoptedSet = new Set(personalState.adoptedCommunityIds || []);
+function sortCommunityLists(lists) {
+    const copy = [...lists];
+    if (ui.communitySort === 'adopted') {
+        copy.sort((a, b) => (b.adoptionsCount || 0) - (a.adoptionsCount || 0) || (b.upvotesCount || 0) - (a.upvotesCount || 0));
+    } else if (ui.communitySort === 'upvoted') {
+        copy.sort((a, b) => (b.upvotesCount || 0) - (a.upvotesCount || 0) || (b.adoptionsCount || 0) - (a.adoptionsCount || 0));
+    } else if (ui.communitySort === 'newest') {
+        copy.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+    } else {
+        // Trending: live D1 lists get natural ranking by upvotes*3 + adoptions*2
+        copy.sort((a, b) => {
+            const scoreA = (a.upvotesCount || 0) * 3 + (a.adoptionsCount || 0) * 2 + (a.storageSource === 'd1' ? 4 : 0);
+            const scoreB = (b.upvotesCount || 0) * 3 + (b.adoptionsCount || 0) * 2 + (b.storageSource === 'd1' ? 4 : 0);
+            return scoreB - scoreA;
+        });
+    }
+    return copy;
+}
 
-    dom.communityListsGrid.innerHTML = allPub.map(list => {
+function renderCommunityAndPrivate() {
+    const q = ui.communitySearch.trim().toLowerCase();
+    const filteredPub = getAllPublicLists().filter(l => {
+        const theme = l.theme || l.category || 'Personal Goal';
+        if (ui.communityCategory !== 'ALL' && theme !== ui.communityCategory) return false;
+        if (q) {
+            const hay = `${l.title} ${l.creator || ''} ${l.description || ''} ${theme}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+        }
+        return true;
+    });
+
+    const sortedPub = sortCommunityLists(filteredPub);
+    const adoptedSet = new Set(personalState.adoptedCommunityIds || []);
+    const upvotedSet = new Set(personalState.upvotedCommunityIds || []);
+
+    dom.communityListsGrid.innerHTML = sortedPub.map(list => {
         const prog = computeListProgress(list, personalState);
         const isAdopted = adoptedSet.has(list.id) || Boolean(list.isOwnedByUser);
+        const isUpvoted = upvotedSet.has(list.id);
+        const isD1 = list.storageSource === 'd1';
+        const isLocalUser = list.storageSource === 'local' || (!isD1 && !list.isSeededCommunity);
+        const canEditOrDelete = isLocalUser || (isD1 && (list.hasEditPin || list.isOwnedByUser));
         const themeLbl = list.theme || list.category || 'User-Created';
+        const upvotesDisplay = Number(list.upvotesCount || 0) + (list.isSeededCommunity && isUpvoted ? 1 : 0);
+        const adoptsDisplay = Number(list.adoptionsCount || 0) + (list.isSeededCommunity && isAdopted ? 1 : 0);
+
         return `
             <article class="deck-card">
                 <div>
                     <div class="deck-card-head">
-                        <span class="pill-tag is-public">User-Created • ${esc(themeLbl)}</span>
+                        <div class="deck-badge-row">
+                            <span class="pill-tag is-public">User-Created • ${esc(themeLbl)}</span>
+                            ${isD1 ? '<span class="pill-tag is-cloud">☁ Live D1</span>' : ''}
+                        </div>
                         <span class="muted-text small-copy">${esc(list.creator || '@traveler')}</span>
                     </div>
                     <h3>${esc(list.icon || '📌')} ${esc(list.title)}</h3>
@@ -743,20 +902,27 @@ function renderCommunityAndPrivate() {
                     <div class="deck-card-meta">
                         <span>${prog.total} stops</span>
                         <span>&bull;</span>
-                        <span>${prog.done}/${prog.total} already stamped (${prog.pct}%)</span>
+                        <span>${prog.done}/${prog.total} stamped (${prog.pct}%)</span>
+                        <span>&bull;</span>
+                        <span>👥 ${adoptsDisplay}</span>
                     </div>
                     <div class="deck-card-actions">
                         <button type="button" class="${isAdopted ? 'btn-outline' : 'btn-solid'} is-xs" data-adopt-pub="${esc(list.id)}">
-                            ${isAdopted ? '✓ Tracking' : '+ Adopt List'}
+                            ${isAdopted ? '✓ Tracking' : '+ Adopt'}
+                        </button>
+                        <button type="button" class="upvote-btn ${isUpvoted ? 'is-upvoted' : ''}" data-upvote-pub="${esc(list.id)}" title="${isUpvoted ? 'Remove upvote' : 'Upvote this bucket list'}">
+                            ▲ ${upvotesDisplay}
                         </button>
                         <button type="button" class="btn-ghost is-xs" data-open-pub="${esc(list.id)}">Inspect</button>
-                        <button type="button" class="btn-ghost is-xs" data-share-pub="${esc(list.id)}">Share Link</button>
-                        ${list.isOwnedByUser ? `<button type="button" class="btn-danger-ghost is-xs" data-delete-pub="${esc(list.id)}">Delete</button>` : ''}
+                        <button type="button" class="btn-ghost is-xs" data-share-pub="${esc(list.id)}">Share</button>
+                        ${canEditOrDelete ? `<button type="button" class="btn-ghost is-xs" data-edit-pub="${esc(list.id)}">Edit</button>` : ''}
+                        ${canEditOrDelete ? `<button type="button" class="btn-danger-ghost is-xs" data-delete-pub="${esc(list.id)}">Delete</button>` : ''}
+                        ${isD1 && !list.isOwnedByUser ? `<button type="button" class="flag-btn" data-report-pub="${esc(list.id)}" title="Report spam or inappropriate list">⚑</button>` : ''}
                     </div>
                 </div>
             </article>
         `;
-    }).join('') || '<div class="empty-state">No community lists match that theme yet — be the first to publish one!</div>';
+    }).join('') || '<div class="empty-state">No community lists match that filter yet — publish the first one on the left!</div>';
 
     const privLists = personalState.privateLists || [];
     dom.privateListsGrid.innerHTML = privLists.map(list => {
@@ -786,14 +952,49 @@ function renderCommunityAndPrivate() {
     }).join('') || '<div class="empty-state">You have no Private lists yet. Use the form on the left to build a personal shortlist!</div>';
 
     const pubById = new Map(getAllPublicLists().map(l => [l.id, l]));
+
     dom.communityListsGrid.querySelectorAll('[data-adopt-pub]').forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', async () => {
             const id = btn.dataset.adoptPub;
+            const list = pubById.get(id);
             const set = new Set(personalState.adoptedCommunityIds || []);
-            if (set.has(id)) set.delete(id);
-            else set.add(id);
+            const adding = !set.has(id);
+            if (adding) set.add(id);
+            else set.delete(id);
             personalState.adoptedCommunityIds = Array.from(set);
             persistPersonal();
+
+            if (list && list.storageSource === 'd1') {
+                const res = await storage.patchReaction(id, adding ? 'adopt' : 'unadopt');
+                if (res.ok) {
+                    userPublicLists = userPublicLists.map(l => l.id === id
+                        ? { ...l, adoptionsCount: res.adoptionsCount, upvotesCount: res.upvotesCount }
+                        : l);
+                }
+            }
+            renderAll();
+        });
+    });
+
+    dom.communityListsGrid.querySelectorAll('[data-upvote-pub]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+            const id = btn.dataset.upvotePub;
+            const list = pubById.get(id);
+            const set = new Set(personalState.upvotedCommunityIds || []);
+            const adding = !set.has(id);
+            if (adding) set.add(id);
+            else set.delete(id);
+            personalState.upvotedCommunityIds = Array.from(set);
+            persistPersonal();
+
+            if (list && list.storageSource === 'd1') {
+                const res = await storage.patchReaction(id, adding ? 'upvote' : 'unupvote');
+                if (res.ok) {
+                    userPublicLists = userPublicLists.map(l => l.id === id
+                        ? { ...l, adoptionsCount: res.adoptionsCount, upvotesCount: res.upvotesCount }
+                        : l);
+                }
+            }
             renderAll();
         });
     });
@@ -820,18 +1021,62 @@ function renderCommunityAndPrivate() {
         });
     });
 
-    dom.communityListsGrid.querySelectorAll('[data-delete-pub]').forEach(btn => {
-        btn.addEventListener('click', async () => {
-            const id = btn.dataset.deletePub;
-            if (!window.confirm('Remove this User-Created public list?')) return;
-            await storage.deletePublicList(id);
-            userPublicLists = userPublicLists.filter(l => l.id !== id);
-            personalState.adoptedCommunityIds = (personalState.adoptedCommunityIds || []).filter(x => x !== id);
-            persistPersonal();
-            renderAll();
+    dom.communityListsGrid.querySelectorAll('[data-edit-pub]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const list = pubById.get(btn.dataset.editPub);
+            if (list) startEditingPublicList(list);
         });
     });
 
+    dom.communityListsGrid.querySelectorAll('[data-delete-pub]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+            const id = btn.dataset.deletePub;
+            const list = pubById.get(id);
+            if (!list) return;
+
+            let pin = '';
+            if (list.storageSource === 'd1') {
+                pin = window.prompt(`Enter the 4-digit Author Edit PIN for "${list.title}" to delete it globally:`) || '';
+                if (!pin.trim()) return;
+            } else {
+                if (!window.confirm(`Remove "${list.title}" from your local Community Hub?`)) return;
+            }
+
+            try {
+                await storage.deletePublicList(id, pin.trim());
+                userPublicLists = userPublicLists.filter(l => l.id !== id);
+                personalState.adoptedCommunityIds = (personalState.adoptedCommunityIds || []).filter(x => x !== id);
+                personalState.ownedPublicIds = (personalState.ownedPublicIds || []).filter(x => x !== id);
+                persistPersonal();
+                showToast('Public List Deleted', `"${list.title}" was removed cleanly.`);
+                renderAll();
+            } catch (err) {
+                showToast('Could Not Delete List', err.message || 'Check your 4-digit Author Edit PIN.');
+            }
+        });
+    });
+
+    dom.communityListsGrid.querySelectorAll('[data-report-pub]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+            const id = btn.dataset.reportPub;
+            const list = pubById.get(id);
+            if (!list) return;
+            const reason = window.prompt(`Report "${list.title}" for spam or inappropriate content? Enter a short reason:`, 'Spam or inappropriate');
+            if (reason === null) return;
+            try {
+                const res = await storage.reportPublicList(id, reason.trim() || 'Spam or inappropriate');
+                if (res.hidden) {
+                    userPublicLists = userPublicLists.filter(l => l.id !== id);
+                }
+                showToast('Community Moderation', res.message || 'Report submitted.');
+                renderAll();
+            } catch (err) {
+                showToast('Report Failed', err.message || 'Could not submit report.');
+            }
+        });
+    });
+
+    // Private lists actions
     dom.privateListsGrid.querySelectorAll('[data-open-priv]').forEach(btn => {
         btn.addEventListener('click', () => {
             ui.sidebarMode = 'tracked';
@@ -902,6 +1147,7 @@ function renderAll() {
     renderCommunityAndPrivate();
     renderPassport(trackedLists);
     updateStorageBadge();
+    syncBuilderVisibilityUi();
 }
 
 // ============================================================================
@@ -943,8 +1189,8 @@ function openStorageModal() {
     dom.storageModalBody.innerHTML = `
         <p><strong>Active Adapter:</strong> <code>${esc(hs.label)}</code></p>
         <p>${esc(hs.detail)}</p>
-        <p><strong>Privacy Boundary:</strong> Your personal stamps, trip memories, wishlist, and <em>Private</em> bucket lists are always saved locally in your browser (<code>stampbook_personal_v1</code>) — zero login, zero PII.</p>
-        <p><strong>Stage 2 Cloudflare D1 Seam:</strong> When you bind <code>STAMPBOOK_DB</code> and deploy <code>functions/api/stampbook-lists.js</code> using <code>docs/stampbook-d1-schema.sql</code>, Public <em>&ldquo;User-Created&rdquo;</em> lists automatically switch to global Cloudflare D1 sync on load.</p>
+        <p><strong>Free Stage 2 D1 Capabilities:</strong> Global Community Hub, Trending/Adopted/Upvoted/Newest sorting, salted SHA-256 4-digit Author Edit PINs, short <code>?list=sb_...</code> share URLs, zero-PII hashed-IP rate limiting, and community flag auto-moderation—all at $0/month on Cloudflare D1.</p>
+        <p><strong>Privacy Boundary:</strong> Your personal stamps, trip memories, wishlist, and <em>Private</em> bucket lists are strictly local in your browser (<code>stampbook_personal_v1</code>) — zero login, zero PII.</p>
     `;
     dom.storageModal.hidden = false;
 }
@@ -953,7 +1199,7 @@ dom.closeStorageModalBtn.addEventListener('click', () => { dom.storageModal.hidd
 dom.doneStorageModalBtn.addEventListener('click', () => { dom.storageModal.hidden = true; });
 dom.recheckD1Btn.addEventListener('click', async () => {
     await storage.checkHealth();
-    userPublicLists = await storage.listPublicUserLists();
+    userPublicLists = await storage.listPublicUserLists({ sort: ui.communitySort });
     updateStorageBadge();
     openStorageModal();
     renderAll();
@@ -1000,7 +1246,6 @@ dom.modeCatalogBtn.addEventListener('click', () => {
 
 dom.listTitleSearchInput.addEventListener('input', () => {
     ui.listTitleSearch = dom.listTitleSearchInput.value;
-    // If searching while in tracked mode and user types a term, auto-search across all 50 lists so they never hit a dead end!
     if (ui.listTitleSearch.trim().length >= 2 && ui.sidebarMode === 'tracked') {
         ui.sidebarMode = 'catalog';
     }
@@ -1051,13 +1296,9 @@ dom.nextRegionSelect.addEventListener('change', () => {
 });
 
 dom.customListForm.querySelectorAll('input[name="listVisibility"]').forEach(radio => {
-    radio.addEventListener('change', () => {
-        const isPub = radio.value === 'public';
-        dom.saveCustomListBtn.textContent = isPub
-            ? 'Publish Public ("User-Created") List'
-            : 'Save Private Bucket List';
-    });
+    radio.addEventListener('change', syncBuilderVisibilityUi);
 });
+dom.cancelEditListBtn.addEventListener('click', exitEditMode);
 
 dom.canonicalPickerInput.addEventListener('input', () => {
     const q = dom.canonicalPickerInput.value.trim().toLowerCase();
@@ -1121,9 +1362,12 @@ dom.clearDraftStopsBtn.addEventListener('click', () => {
 dom.customListForm.addEventListener('submit', async e => {
     e.preventDefault();
     const title = dom.customTitleInput.value.trim();
-    if (!title) return;
+    if (title.length < 3) {
+        setFormStatus('Title must be at least 3 characters.', true);
+        return;
+    }
     if (!ui.draftStops.length) {
-        dom.customFormStatus.textContent = 'Add at least 1 stop before saving.';
+        setFormStatus('Add at least 1 stop before saving.', true);
         return;
     }
 
@@ -1133,6 +1377,39 @@ dom.customListForm.addEventListener('submit', async e => {
         ? (rawCreator ? (rawCreator.startsWith('@') ? rawCreator : `@${rawCreator}`) : '@traveler')
         : 'You';
     const themeVal = dom.customCategorySelect.value;
+    const editPin = dom.customEditPinInput.value.trim();
+
+    if (vis === 'public' && editPin && !/^\d{4}$/.test(editPin)) {
+        setFormStatus('Author Edit PIN must be exactly 4 digits (or left blank).', true);
+        return;
+    }
+
+    // Handle Edit Mode for an existing Public list
+    if (ui.editingPublicListId) {
+        const targetId = ui.editingPublicListId;
+        const updates = {
+            title,
+            theme: themeVal,
+            category: themeVal,
+            icon: dom.customIconSelect.value,
+            creator,
+            description: dom.customDescInput.value.trim() || 'Custom travel bucket list.',
+            items: [...ui.draftStops]
+        };
+        try {
+            const res = await storage.updatePublicList(targetId, updates, editPin);
+            const updated = res.list;
+            if (updated) {
+                userPublicLists = userPublicLists.map(l => l.id === targetId ? updated : l);
+            }
+            exitEditMode();
+            showToast('Public List Updated!', `"${title}" changes are now live.`);
+            renderAll();
+        } catch (err) {
+            setFormStatus(err.message || 'Could not update list. Check your 4-digit Edit PIN.', true);
+        }
+        return;
+    }
 
     const newList = {
         id: `${vis === 'public' ? 'userpub' : 'priv'}-${Date.now()}`,
@@ -1142,6 +1419,7 @@ dom.customListForm.addEventListener('submit', async e => {
         icon: dom.customIconSelect.value,
         creator,
         visibility: vis,
+        editPin: vis === 'public' ? editPin : '',
         isOwnedByUser: true,
         createdAt: new Date().toISOString().slice(0, 10),
         description: dom.customDescInput.value.trim() || 'Custom travel bucket list.',
@@ -1150,41 +1428,70 @@ dom.customListForm.addEventListener('submit', async e => {
 
     if (vis === 'public') {
         try {
+            dom.saveCustomListBtn.disabled = true;
             const saved = await storage.publishPublicList(newList);
             const published = saved.list || newList;
             userPublicLists = [published, ...userPublicLists.filter(l => l.id !== published.id)];
             if (!personalState.adoptedCommunityIds.includes(published.id)) {
                 personalState.adoptedCommunityIds.push(published.id);
             }
+            if (!personalState.ownedPublicIds.includes(published.id)) {
+                personalState.ownedPublicIds.push(published.id);
+            }
             persistPersonal();
             showToast(
-                'Published to Community Hub!',
-                `"${published.title}" is now live as a User-Created list (${saved.mode === 'd1' ? 'Cloudflare D1' : 'Local + Shareable Link'}).`
+                saved.mode === 'd1' ? 'Published Globally to Cloudflare D1!' : 'Published to Local Community Hub!',
+                `"${published.title}" is live${editPin ? ' (protected by your 4-digit Author Edit PIN)' : ''}.`
             );
+            ui.selectedListId = published.id;
         } catch (err) {
-            dom.customFormStatus.textContent = err.message || 'Could not publish list.';
+            setFormStatus(err.message || 'Could not publish list.', true);
+            dom.saveCustomListBtn.disabled = false;
             return;
+        } finally {
+            dom.saveCustomListBtn.disabled = false;
         }
     } else {
+        delete newList.editPin;
         personalState.privateLists = [newList, ...(personalState.privateLists || [])];
         persistPersonal();
         showToast('Private Bucket List Saved', `"${newList.title}" is now in your tracker (stored only on this device).`);
+        ui.selectedListId = newList.id;
     }
 
-    ui.selectedListId = newList.id;
     ui.draftStops = [];
     dom.customListForm.reset();
-    dom.saveCustomListBtn.textContent = 'Save Private Bucket List';
-    dom.customFormStatus.textContent = 'Saved!';
-    setTimeout(() => { dom.customFormStatus.textContent = ''; }, 2800);
+    setFormStatus('Saved ✓', false);
+    setTimeout(() => setFormStatus(''), 2800);
+    syncBuilderVisibilityUi();
     renderAll();
 });
 
+// Community Hub toolbar controls
+dom.communitySearchInput.addEventListener('input', () => {
+    ui.communitySearch = dom.communitySearchInput.value;
+    renderCommunityAndPrivate();
+});
 dom.communityCategoryFilter.addEventListener('change', () => {
     ui.communityCategory = dom.communityCategoryFilter.value;
     renderCommunityAndPrivate();
 });
+dom.communitySortSelect.addEventListener('change', async () => {
+    ui.communitySort = dom.communitySortSelect.value;
+    if (storage.isCloudActive()) {
+        userPublicLists = await storage.listPublicUserLists({ sort: ui.communitySort });
+    }
+    renderCommunityAndPrivate();
+});
+dom.refreshCommunityBtn.addEventListener('click', async () => {
+    dom.refreshCommunityBtn.textContent = 'Refreshing…';
+    userPublicLists = await storage.listPublicUserLists({ sort: ui.communitySort });
+    dom.refreshCommunityBtn.textContent = '↻ Refresh';
+    showToast('Community Hub Refreshed', `Loaded ${userPublicLists.length} traveler-created list${userPublicLists.length === 1 ? '' : 's'}.`);
+    renderAll();
+});
 
+// Passport Export / Import / Print / Reset
 dom.copyPassportSummaryBtn.addEventListener('click', async () => {
     const tracked = getAllTrackedLists(personalState, getAllPublicLists());
     const snap = computePassportSnapshot(personalState, tracked);
@@ -1209,9 +1516,9 @@ dom.printPassportBtn.addEventListener('click', () => window.print());
 dom.exportJsonBtn.addEventListener('click', () => {
     const payload = {
         exportedAt: new Date().toISOString(),
-        app: 'stampbook-v1.5',
+        app: 'stampbook-stage2',
         personalState,
-        userPublicLists
+        userPublicLists: userPublicLists.filter(l => l.storageSource !== 'd1')
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
@@ -1231,14 +1538,8 @@ dom.importJsonInput.addEventListener('change', async () => {
         if (!parsed || !parsed.personalState) throw new Error('Not a valid Stampbook backup file.');
         personalState = parsed.personalState;
         persistPersonal();
-        if (Array.isArray(parsed.userPublicLists)) {
-            for (const pub of parsed.userPublicLists) {
-                await storage.publishPublicList(pub);
-            }
-            userPublicLists = await storage.listPublicUserLists();
-        }
         dom.backupFeedback.textContent = 'Backup imported successfully ✓';
-        showToast('Stampbook Restored', 'Your stamps, memories, and custom lists have been imported.');
+        showToast('Stampbook Restored', 'Your stamps, memories, and private lists have been imported.');
         renderAll();
     } catch (err) {
         dom.backupFeedback.textContent = err.message || 'Could not import JSON file.';
@@ -1247,45 +1548,91 @@ dom.importJsonInput.addEventListener('change', async () => {
 });
 
 dom.resetAllDataBtn.addEventListener('click', () => {
-    if (!window.confirm('Clear all stamps, memories, wishlist items, and Private lists in this browser?')) return;
+    if (!window.confirm('Clear all personal stamps, memories, wishlist items, and Private lists in this browser?')) return;
     window.localStorage.removeItem('stampbook_personal_v1');
     personalState = storage.loadPersonalState();
     dom.backupFeedback.textContent = 'Cleared all local stamps ✓';
     renderAll();
 });
 
-function checkIncomingSharedHash() {
-    const decoded = decodeListFromHash(window.location.hash, PLACE_BY_ID);
-    if (!decoded) return;
-    pendingSharedList = decoded;
-    dom.sharedBannerTitle.textContent = `${decoded.icon} ${decoded.title}`;
-    dom.sharedBannerMeta.textContent = `${decoded.items.length} stops · shared by ${decoded.creator}`;
-    dom.sharedListBanner.hidden = false;
+// Shared Link Handling: supports BOTH short D1 (?list=sb_...) AND zero-server hash (#list=...)
+async function checkIncomingSharedLink() {
+    // 1. Zero-server URL hash (#list=...)
+    const hashDecoded = decodeListFromHash(window.location.hash, PLACE_BY_ID);
+    if (hashDecoded) {
+        pendingSharedList = hashDecoded;
+        dom.sharedBannerTitle.textContent = `${hashDecoded.icon} ${hashDecoded.title}`;
+        dom.sharedBannerMeta.textContent = `${hashDecoded.items.length} stops · shared by ${hashDecoded.creator}`;
+        dom.sharedListBanner.hidden = false;
+        return;
+    }
+
+    // 2. Short Cloudflare D1 community link (?list=sb_...)
+    const sharedD1Id = (urlParams.get('list') || '').trim();
+    if (sharedD1Id && storage.isCloudActive()) {
+        const remote = await storage.getPublicListById(sharedD1Id);
+        if (remote) {
+            if (!userPublicLists.some(l => l.id === remote.id)) {
+                userPublicLists = [remote, ...userPublicLists];
+            }
+            pendingSharedList = remote;
+            dom.sharedBannerTitle.textContent = `${remote.icon} ${remote.title}`;
+            dom.sharedBannerMeta.textContent = `${remote.items.length} stops · published by ${remote.creator} (Live D1)`;
+            dom.importSharedPublicBtn.textContent = '+ Adopt & Open List';
+            dom.sharedListBanner.hidden = false;
+        }
+    }
 }
 
 dom.importSharedPrivateBtn.addEventListener('click', () => {
     if (!pendingSharedList) return;
-    const privCopy = { ...pendingSharedList, visibility: 'private', id: `priv-shared-${Date.now()}` };
+    const privCopy = {
+        ...pendingSharedList,
+        visibility: 'private',
+        storageSource: 'local',
+        id: `priv-shared-${Date.now()}`
+    };
     personalState.privateLists = [privCopy, ...(personalState.privateLists || [])];
     persistPersonal();
     ui.selectedListId = privCopy.id;
     dom.sharedListBanner.hidden = true;
-    window.history.replaceState({}, '', window.location.pathname + window.location.search);
+    const cleanUrl = new URL(window.location.href);
+    cleanUrl.searchParams.delete('list');
+    cleanUrl.hash = '';
+    window.history.replaceState({}, '', cleanUrl.toString());
     showToast('Shared List Saved Privately!', `"${privCopy.title}" is ready in your tracker.`);
     renderAll();
 });
 
 dom.importSharedPublicBtn.addEventListener('click', async () => {
     if (!pendingSharedList) return;
-    const pubCopy = { ...pendingSharedList, visibility: 'public', isOwnedByUser: true, id: `pub-shared-${Date.now()}` };
-    await storage.publishPublicList(pubCopy);
-    userPublicLists = await storage.listPublicUserLists();
-    personalState.adoptedCommunityIds.push(pubCopy.id);
-    persistPersonal();
-    ui.selectedListId = pubCopy.id;
+    if (pendingSharedList.storageSource === 'd1') {
+        if (!personalState.adoptedCommunityIds.includes(pendingSharedList.id)) {
+            personalState.adoptedCommunityIds.push(pendingSharedList.id);
+            persistPersonal();
+            await storage.patchReaction(pendingSharedList.id, 'adopt');
+        }
+        ui.selectedListId = pendingSharedList.id;
+    } else {
+        const pubCopy = {
+            ...pendingSharedList,
+            visibility: 'public',
+            isOwnedByUser: true,
+            id: `pub-shared-${Date.now()}`
+        };
+        const saved = await storage.publishPublicList(pubCopy);
+        const liveList = saved.list || pubCopy;
+        userPublicLists = [liveList, ...userPublicLists.filter(l => l.id !== liveList.id)];
+        personalState.adoptedCommunityIds.push(liveList.id);
+        persistPersonal();
+        ui.selectedListId = liveList.id;
+    }
     dom.sharedListBanner.hidden = true;
-    window.history.replaceState({}, '', window.location.pathname + window.location.search);
-    showToast('Added to Community Hub!', `"${pubCopy.title}" is now tracked and visible under Community Lists.`);
+    const cleanUrl = new URL(window.location.href);
+    cleanUrl.searchParams.delete('list');
+    cleanUrl.hash = '';
+    window.history.replaceState({}, '', cleanUrl.toString());
+    showToast('Adopted Into Your Tracker!', `"${pendingSharedList.title}" is now open in your lists.`);
     renderAll();
 });
 
@@ -1295,16 +1642,18 @@ dom.dismissSharedBtn.addEventListener('click', () => {
 });
 
 async function boot() {
-    checkIncomingSharedHash();
+    // Immediate fast paint with local data
     userPublicLists = await storage.listPublicUserLists();
     renderAll();
 
+    // Live Stage 2 Cloudflare D1 probe on load
     const hs = await storage.checkHealth();
     updateStorageBadge();
     if (hs.mode === 'd1') {
-        userPublicLists = await storage.listPublicUserLists();
-        renderAll();
+        userPublicLists = await storage.listPublicUserLists({ sort: ui.communitySort });
     }
+    await checkIncomingSharedLink();
+    renderAll();
 }
 
 boot();
