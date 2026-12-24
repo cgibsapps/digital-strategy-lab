@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mender DSP Mixer — 10-Track Audio Feature Synthesizer | Digital Strategy Lab</title>
+    <meta name="description" content="Blend up to 5 seed artists, reference songs, and genre tags, dial 8 lockable audio-feature sliders and a Popularity Spectrum, and synthesize a custom 10-song mix with 30-second previews.">
+    <link rel="canonical" href="https://cgibsonlab.com/projects/mender-studio/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23181715'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' font-weight='700' fill='%2334d399' text-anchor='middle'>M</text></svg>">
+
+    <script>
+        (function () {
+            try {
+                var h = new Date().getHours();
+                var clockTheme = (h >= 6 && h < 19) ? 'day' : 'night';
+                var saved = localStorage.getItem('pairing_v3_theme_pref_v1');
+                var t = (saved === 'day' || saved === 'night') ? saved : clockTheme;
+                document.documentElement.setAttribute('data-theme', t);
+                document.documentElement.style.colorScheme = t === 'night' ? 'dark' : 'light';
+                if (new URLSearchParams(window.location.search).get('embed') === 'true') {
+                    document.documentElement.classList.add('is-embedded');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <link rel="stylesheet" href="/projects/mender-studio/styles.css">
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <script type="module" src="/projects/mender-studio/js/main.js"></script>
+</head>
+<body>
+    <header class="ms-topbar">
+        <div class="ms-brand">
+            <a href="/projects/audio-culture-studio/" class="ms-back-link">&larr; Audio &amp; Culture Studio</a>
+            <div>
+                <div class="ms-title-row">
+                    <h1>Mender DSP Mixer</h1>
+                    <span class="ms-pill">Keyless Deezer + ReccoBeats</span>
+                </div>
+                <p class="ms-subtitle">Pick up to 5 seeds, lock the exact sound traits you want, and build a 10-song playlist tuned to your Popularity Spectrum.</p>
+            </div>
+        </div>
+        <div class="ms-top-actions">
+            <button type="button" id="msThemeBtn" class="ms-btn ghost">Switch Theme</button>
+            <button type="button" id="msGenerateBtn" class="ms-btn primary">Generate 10-Song Mix</button>
+        </div>
+    </header>
+
+    <section class="ms-presets-bar" aria-label="Quick sound presets">
+        <span class="ms-eyebrow">Quick Presets</span>
+        <div class="ms-preset-list" id="msPresetList"></div>
+    </section>
+
+    <div id="msErrorBanner" class="ms-banner error" hidden></div>
+
+    <main class="ms-grid">
+        <section class="ms-card" aria-label="Seeds and Popularity Spectrum">
+            <div class="ms-card-head">
+                <h2>1. Seeds &amp; Discovery Depth</h2>
+                <span class="ms-mono" id="msSeedCount">2 / 5 seeds</span>
+            </div>
+
+            <div class="ms-field">
+                <label for="msArtistInput">Seed Artist</label>
+                <input id="msArtistInput" type="search" placeholder="Search any artist (e.g., Maren Morris, Khruangbin)" autocomplete="off">
+                <div id="msArtistDropdown" class="ms-dropdown" hidden></div>
+            </div>
+
+            <div class="ms-field">
+                <label for="msTrackInput">Reference Song</label>
+                <input id="msTrackInput" type="search" placeholder="Search a track to anchor the vibe" autocomplete="off">
+                <div id="msTrackDropdown" class="ms-dropdown" hidden></div>
+            </div>
+
+            <div class="ms-field">
+                <label for="msGenreInput">Genre or Vibe Tag</label>
+                <div class="ms-inline-row">
+                    <input id="msGenreInput" type="search" placeholder="Type any genre (e.g., country, shoegaze)" autocomplete="off">
+                    <button type="button" id="msAddGenreBtn" class="ms-btn ghost small">Add</button>
+                </div>
+                <div id="msGenreDropdown" class="ms-dropdown" hidden></div>
+            </div>
+
+            <div class="ms-chips-wrap" id="msActiveSeeds" aria-live="polite"></div>
+
+            <div class="ms-pop-box">
+                <div class="ms-slider-head">
+                    <label for="msPopSlider"><strong>Popularity Spectrum</strong></label>
+                    <span class="ms-mono" id="msPopLabel">Balanced &middot; 55%</span>
+                </div>
+                <input id="msPopSlider" type="range" min="0" max="100" step="5" value="55">
+                <div class="ms-scale-labels">
+                    <span>Deep Cuts</span>
+                    <span>Balanced</span>
+                    <span>Mainstream</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="ms-card" aria-label="Audio Feature Sliders">
+            <div class="ms-card-head">
+                <h2>2. Audio Feature Targets</h2>
+                <button type="button" id="msResetSlidersBtn" class="ms-link-btn">Reset Defaults</button>
+            </div>
+            <p class="ms-helper">Check any trait to lock it into the Euclidean Distance formula. Unchecked sliders stay flexible so the mix breathes naturally.</p>
+            <div id="msSliderList" class="ms-slider-list"></div>
+        </section>
+
+        <section class="ms-card ms-results-card" aria-label="Synthesized 10-Track Playlist">
+            <div class="ms-card-head">
+                <h2>3. Synthesized 10-Track Mix</h2>
+                <span class="ms-mono" id="msPoolMeta">Ready</span>
+            </div>
+
+            <div id="msPlaylistWrap" class="ms-playlist" aria-live="polite">
+                <div class="ms-empty">
+                    <p><strong>Ready to synthesize.</strong></p>
+                    <p>Adjust your seeds or sliders and click <strong>Generate 10-Song Mix</strong>. Every track includes live ISRC audio-feature scoring and a 30-second preview.</p>
+                </div>
+            </div>
+
+            <div id="msExportBar" class="ms-export-bar" hidden>
+                <button type="button" id="msCopyMdBtn" class="ms-btn ghost small">Copy Tracklist</button>
+                <button type="button" id="msDownloadCsvBtn" class="ms-btn ghost small">Export CSV</button>
+                <button type="button" id="msRegenBtn" class="ms-btn primary small">Resynthesize Unlocked</button>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

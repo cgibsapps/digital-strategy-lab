@@ -1,7 +1,7 @@
 window.LAB_WORKBENCH_REGISTRY = {
   "version": "1.0.0",
   "generated": "2026-12-22",
-  "totalModules": 87,
+  "totalModules": 88,
   "workbenches": [
     {
       "id": "audio-culture-studio",
@@ -10,11 +10,11 @@ window.LAB_WORKBENCH_REGISTRY = {
       "shortTitle": "Audio & Culture Studio",
       "track": "discovery-matchers",
       "trackLabel": "Track 03 • Smart Matchers & Discovery",
-      "eyebrow": "5-Module Audio Discovery & Cross-Media Curation Workbench",
-      "tagline": "Discover verified independent artists, trace sample lineage, and compare two generations of cross-media recommenders—Pairing Table v2.1 alongside Pairing Engine v3's 4-stage neural ranker.",
-      "shortTagline": "Five audio & cultural curation tools: verified indie discovery, sample lineage, Pairing Table v2.1, and Pairing Engine v3's 4-stage ranker.",
+      "eyebrow": "6-Module Audio Discovery & Cross-Media Curation Workbench",
+      "tagline": "Discover verified independent artists, trace sample lineage, dial 8 manual audio-feature sliders in Mender DSP Mixer, and compare two generations of cross-media recommenders—Pairing Table v2.1 alongside Pairing Engine v3's 4-stage neural ranker.",
+      "shortTagline": "Six audio & cultural curation tools: verified indie discovery, sample lineage, Mender 8-slider playlist mixer, Pairing Table v2.1, and Pairing Engine v3.",
       "problem": "Streaming algorithms trap listeners inside shallow genre loops and opaque feeds, while book, film, and music discovery live in disconnected silos.",
-      "howItWorks": "Unites five curation tools across two wings: Cross-Media Pairing Engines (Pairing Engine v3's Retrieval → Cross-Encoder → MMR → Rocchio funnel beside Pairing Table v2.1) and Audio Discovery & Lineage (Indie Signal, Listening Room, and Sample DNA).",
+      "howItWorks": "Unites six curation tools across two wings: Cross-Media Pairing Engines (Pairing Engine v3's Retrieval → Cross-Encoder → MMR → Rocchio funnel beside Pairing Table v2.1) and Audio Discovery & Synthesis (Indie Signal, Listening Room, Sample DNA, and Mender DSP Mixer).",
       "takeaway": "Showcases side-by-side recommendation systems engineering—comparing transparent editorial matching (v2.1) against a multi-stage neural retrieval, re-ranking, and closed-loop feedback stack (v3).",
       "specialMode": null,
       "contextTitle": "Shared Curation Scratchpad",
@@ -37,9 +37,9 @@ window.LAB_WORKBENCH_REGISTRY = {
       ],
       "tour": {
         "themeLabel": "Audio Discovery & Cross-Media Curation",
-        "headline": "Five connected curation tools—including two generations of cross-media recommenders.",
+        "headline": "Six connected curation tools—spanning neural cross-media pairing, indie verification, and manual DSP playlist mixing.",
         "why": "Great curation combines human taste with transparent algorithms. Compare our 4-stage neural recommender (Pairing Engine v3) side-by-side with the editorial Pairing Table v2.1, then verify independent artists and trace sample DNA without leaving one studio.",
-        "tip": "Start on Part 01 (Pairing Engine v3) to test live 👍/👎 Rocchio feedback and Algorithm X-Ray, or jump straight to Part 02 for the preserved v2.1 Pairing Table."
+        "tip": "Start on Part 01 (Pairing Engine v3) for automatic 4-stage cross-media discovery, or jump to Part 06 (Mender DSP Mixer) to dial exact BPM, Energy, Valence, and Popularity sliders."
       },
       "modules": [
         {
@@ -86,6 +86,15 @@ window.LAB_WORKBENCH_REGISTRY = {
           "fullTitle": "Sample DNA — Songwriting Lineage & Clearance Explainer",
           "tag": "Music Craft • Sample Lineage & Rights",
           "desc": "Trace how iconic songs borrow, flip, and clear historical recordings across master and publishing rights."
+        },
+        {
+          "slug": "mender-studio",
+          "tab": "06 Mender DSP Mixer",
+          "group": "Audio Discovery & Lineage",
+          "hint": "Dial 8 audio sliders & popularity for a 10-song mix",
+          "fullTitle": "Mender DSP Mixer — 10-Track Audio Feature Synthesizer",
+          "tag": "Playlist Synthesizer • ReccoBeats DSP + Deezer",
+          "desc": "Blend up to 5 artist, track, and genre seeds, lock explicit Energy, Valence, Acousticness, and BPM sliders, steer the Popularity Spectrum, and synthesize a playable 10-song mix."
         }
       ]
     },

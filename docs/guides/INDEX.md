@@ -150,5 +150,6 @@ Each flagship workbench unites related individual tools under one tabbed roof wi
 - **[Stampbook: Travel Bucket-List Atlas](./stampbook-guide.md)** — Cross-List Ripple travel tracker (195 countries, 7 Natural/Ancient/New Wonders, 63 US National Parks, 50 US states, Australia, Seven Summits, Private & Public User-Created lists, and Where Next? trip recommender).
 
 - **[The Pairing Table — Plain-English User Manual & Architecture Guide](./the-pairing-table-guide.md)** *(Track 03 · 4-Medium Cultural Sommelier & 8-Axis Aesthetic DNA)*
-- **[Audio & Culture Curation Studio — 5-Module Workbench Guide](./audio-culture-studio-guide.md)** *(Track 03 · Audio Discovery & Cross-Media Curation)*
+- **[Audio & Culture Curation Studio — 6-Module Workbench Guide](./audio-culture-studio-guide.md)** *(Track 03 · Audio Discovery & Cross-Media Curation)*
 - **[Pairing Engine v3 — 4-Stage Neural Recommender Manual](./pairing-engine-v3-guide.md)** *(Track 03 · Two-Tower Vectorize, Cross-Encoder, MMR & Rocchio)*
+- **[Mender DSP Mixer — 10-Track Audio Feature Synthesizer Manual](./mender-studio-guide.md)** *(Track 03 · 8-Slider ReccoBeats DSP, Multi-Seed & Popularity Spectrum)*

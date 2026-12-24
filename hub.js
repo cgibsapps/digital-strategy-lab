@@ -3,9 +3,9 @@
 
     const FOCUS_CONFIG = {
         all: {
-            label: 'All 87 Tools',
+            label: 'All 88 Tools',
             order: ['clear-stories', 'money-odds', 'discovery-matchers', 'planners-utilities', 'teams-campaigns', 'web-email-checks', 'social-connection'],
-            summary: 'Showing the full archive: all 7 tracks (87 working tools).'
+            summary: 'Showing the full archive: all 7 tracks (88 working tools).'
         },
         stories: {
             label: 'Clear Stories & Explainers',
@@ -80,10 +80,10 @@
             toggleArchiveBtn.setAttribute('aria-expanded', archiveOpen ? 'true' : 'false');
             toggleArchiveBtn.textContent = archiveOpen
                 ? 'Hide Full Archive'
-                : 'Browse All 87 Tools (7 Tracks)';
+                : 'Browse All 88 Tools (7 Tracks)';
         }
         if (!archiveOpen && statusEl) {
-            statusEl.textContent = 'Showing all 19 flagship destinations above (5 standalones + 14 workbenches). Open the individual 87-module archive or pick a track below.';
+            statusEl.textContent = 'Showing all 19 flagship destinations above (5 standalones + 14 workbenches). Open the individual 88-module archive or pick a track below.';
             focusBtns.forEach(btn => btn.setAttribute('aria-pressed', 'false'));
         }
         if (archiveOpen && scrollIntoView && tracksContainer) {

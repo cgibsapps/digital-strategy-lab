@@ -46,7 +46,8 @@ window.LAB_JOB_PACKS = {
             'indie-signal',
             'indie-listening-room',
             'the-pairing-table',
-            'pairing-engine-v3'
+            'pairing-engine-v3',
+            'mender-studio'
         ]
     },
     'politics': {

@@ -867,6 +867,31 @@
         "title": "Cloudflare Vectorize (Edge Vector Database)",
         "plain": "Cloudflare’s serverless vector index that stores semantic embeddings and runs millisecond nearest-neighbor searches directly at the edge.",
         "why": "Unlocks real semantic catalog retrieval across thousands of books, films, and songs inside Cloudflare’s $0/month free tier."
+    },
+    "Valence": {
+        "title": "Valence (Musical Positivity)",
+        "plain": "A 0% to 100% score measuring how emotionally bright, cheerful, or euphoric a track sounds compared to dark, tense, or melancholic.",
+        "why": "Lets you separate upbeat songs from moody ones even when both share the same tempo and genre."
+    },
+    "Acousticness": {
+        "title": "Acousticness",
+        "plain": "How likely a song is built around organic, unplugged instruments rather than synthesizers, drum machines, or heavy electronic processing.",
+        "why": "Quickly separates stripped-back folk or chamber tracks from glossy studio pop or club music."
+    },
+    "ISRC": {
+        "title": "ISRC (International Standard Recording Code)",
+        "plain": "A permanent 12-character serial number assigned to one specific recorded track across every streaming platform.",
+        "why": "Allows Mender to look up exact audio telemetry in ReccoBeats from a Deezer track without needing a Spotify API key."
+    },
+    "Euclidean Distance": {
+        "title": "Euclidean Distance Scoring",
+        "plain": "Straight-line geometric distance across multiple sliders at once—measuring how close a song's actual traits sit to your locked targets.",
+        "why": "Balances every locked slider together so a track cannot win by nailing BPM while completely missing your mood target."
+    },
+    "Popularity Spectrum": {
+        "title": "Popularity Spectrum",
+        "plain": "A continuous dial that weights each candidate song's relative mainstream rank inside your seed pool from Deep Cuts (0%) to Mainstream (100%).",
+        "why": "Gives you explicit control over whether a mix surfaces familiar staples or obscure B-sides."
     }
 };
 
