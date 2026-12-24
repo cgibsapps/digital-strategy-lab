@@ -35,7 +35,7 @@ export async function onRequestGet(context) {
 
     const kv = context.env?.PAIRING_KV;
     const normQ = normalizeText(q);
-    const kvKey = `pt:search:v2:${medium}:${normQ.slice(0, 64)}`;
+    const kvKey = `pt:search:v3:${medium}:${normQ.slice(0, 64)}`;
 
     if (kv && normQ.length >= 2) {
         try {

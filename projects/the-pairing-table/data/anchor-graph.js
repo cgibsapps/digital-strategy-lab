@@ -1856,6 +1856,531 @@ export const ANCHOR_WORKS = [
             ripples: ['film-shaun-of-the-dead', 'music-rock-lobster']
         }
     }
+// =========================================================================
+    // v2.0 BALANCED CULTURAL PILLARS (+28 -> 120 Total · 30 Per Medium)
+    // =========================================================================
+    ,{
+        id: 'book-picture-of-dorian-gray',
+        medium: 'book',
+        title: 'The Picture of Dorian Gray',
+        creator: 'Oscar Wilde',
+        year: 1890,
+        subLabel: 'Victorian Gothic · 254 pp.',
+        movement: 'Victorian Decadence / Gothic',
+        dna: { luminosity: 26, tempo: 42, warmth: 30, density: 76, reality: 62, friction: 74, texture: 18, scale: 38 },
+        tags: ['victorian', 'gothic', 'obsession', 'london', 'double', 'vanity', 'mystery', 'secret', 'decadent', 'portrait'],
+        essence: 'Gas-lit Victorian London, glittering epigrams, and a locked attic portrait rotting quietly with its owner’s sins.',
+        openLibraryIsbn: '9780141439570',
+        wikiTitle: 'The_Picture_of_Dorian_Gray',
+        lineage: {
+            roots: ['book-frankenstein'],
+            ripples: ['book-secret-history', 'film-the-prestige', 'art-madame-x']
+        }
+    },
+    {
+        id: 'book-night-circus',
+        medium: 'book',
+        title: 'The Night Circus',
+        creator: 'Erin Morgenstern',
+        year: 2011,
+        subLabel: 'Historical Fantasy · 387 pp.',
+        movement: 'Contemporary Gothic Fantasy',
+        dna: { luminosity: 24, tempo: 38, warmth: 58, density: 82, reality: 86, friction: 48, texture: 20, scale: 64 },
+        tags: ['magic', 'magicians', 'rivalry', 'victorian', 'black and white', 'illusion', 'mystery', 'atmospheric', 'enchanted'],
+        essence: 'Black-and-white tents appearing only after dark, where two rival illusionists wage a lifelong duel of impossible beauty.',
+        openLibraryIsbn: '9780307744432',
+        wikiTitle: 'The_Night_Circus',
+        lineage: {
+            roots: ['book-picture-of-dorian-gray', 'book-invisible-cities'],
+            ripples: ['book-piranesi', 'film-the-prestige']
+        }
+    },
+    {
+        id: 'book-great-gatsby',
+        medium: 'book',
+        title: 'The Great Gatsby',
+        creator: 'F. Scott Fitzgerald',
+        year: 1925,
+        subLabel: 'American Modernist Classic · 180 pp.',
+        movement: 'Jazz Age Modernism',
+        dna: { luminosity: 58, tempo: 48, warmth: 44, density: 68, reality: 32, friction: 62, texture: 22, scale: 52 },
+        tags: ['glamour', 'jazz age', 'fame', 'wealth', 'longing', 'tragedy', 'new york', 'secrets', 'golden', 'ambition'],
+        essence: 'Champagne-lit Long Island mansions, green harbor light, and the hollow ache behind dazzling self-invention.',
+        openLibraryIsbn: '9780743273565',
+        wikiTitle: 'The_Great_Gatsby',
+        lineage: {
+            roots: ['art-madame-x'],
+            ripples: ['film-sunset-boulevard', 'film-la-la-land', 'music-video-games']
+        }
+    },
+    {
+        id: 'book-perks-of-wallflower',
+        medium: 'book',
+        title: 'The Perks of Being a Wallflower',
+        creator: 'Stephen Chbosky',
+        year: 1999,
+        subLabel: 'Coming-of-Age Epistolary · 213 pp.',
+        movement: 'Contemporary Coming-of-Age',
+        dna: { luminosity: 44, tempo: 38, warmth: 76, density: 34, reality: 22, friction: 52, texture: 24, scale: 20 },
+        tags: ['coming of age', 'high school', 'mixtape', 'friendship', 'grief', 'letters', 'youth', 'melancholy', 'tender', 'teen'],
+        essence: 'Anonymous high-school letters, tunnel drives with mixtapes blasting, and learning to survive grief alongside misfit friends.',
+        openLibraryIsbn: '9781451696196',
+        wikiTitle: 'The_Perks_of_Being_a_Wallflower',
+        lineage: {
+            roots: ['book-norwegian-wood'],
+            ripples: ['film-lady-bird', 'music-motion-sickness', 'art-christinas-world']
+        }
+    },
+    {
+        id: 'book-between-the-world-and-me',
+        medium: 'book',
+        title: 'Between the World and Me',
+        creator: 'Ta-Nehisi Coates',
+        year: 2015,
+        subLabel: 'Epistolary Memoir · 152 pp.',
+        movement: 'Contemporary American Nonfiction',
+        dna: { luminosity: 32, tempo: 46, warmth: 58, density: 62, reality: 12, friction: 76, texture: 18, scale: 62 },
+        tags: ['memoir', 'baltimore', 'howard', 'dc', 'history', 'reckoning', 'identity', 'fatherhood', 'lyrical', 'urgent'],
+        essence: 'A fiercely lyrical letter from a father to his teenage son confronting American history, vulnerability, and hard-won clarity.',
+        openLibraryIsbn: '9780812993547',
+        wikiTitle: 'Between_the_World_and_Me',
+        lineage: {
+            roots: ['art-the-migration-series', 'book-kindred'],
+            ripples: ['film-moonlight', 'music-alright', 'music-ny-state-of-mind']
+        }
+    },
+    {
+        id: 'book-daisy-jones',
+        medium: 'book',
+        title: 'Valley of the Dolls',
+        creator: 'Jacqueline Susann',
+        year: 1966,
+        subLabel: 'Showbiz Melodrama · 442 pp.',
+        movement: 'Mid-Century Hollywood Drama',
+        dna: { luminosity: 54, tempo: 62, warmth: 42, density: 60, reality: 16, friction: 68, texture: 34, scale: 46 },
+        tags: ['hollywood', 'fame', 'glamour', 'actress', 'secrets', 'ambition', 'melodrama', '1960s', 'broadway', 'tragedy'],
+        essence: 'Velvet spotlights, Manhattan ambition, and the steep private price paid for mid-century stardom.',
+        openLibraryIsbn: '9780802135193',
+        wikiTitle: 'Valley_of_the_Dolls',
+        lineage: {
+            roots: ['book-great-gatsby', 'film-sunset-boulevard'],
+            ripples: ['film-la-la-land', 'music-video-games']
+        }
+    },
+    {
+        id: 'book-beloved',
+        medium: 'book',
+        title: 'Beloved',
+        creator: 'Toni Morrison',
+        year: 1987,
+        subLabel: 'Historical Gothic Novel · 324 pp.',
+        movement: 'American Literary Modernism',
+        dna: { luminosity: 26, tempo: 34, warmth: 62, density: 82, reality: 64, friction: 84, texture: 14, scale: 66 },
+        tags: ['haunting', 'memory', 'history', 'grief', 'motherhood', 'lyrical', 'gothic', 'ohio', 'reckoning'],
+        essence: 'A haunted Ohio farmhouse where memory refuses to stay buried, written in prose with the cadence of spirituals.',
+        openLibraryIsbn: '9781400033416',
+        wikiTitle: 'Beloved_(novel)',
+        lineage: {
+            roots: ['book-kindred', 'art-the-migration-series'],
+            ripples: ['film-moonlight', 'art-kerry-james-marshall']
+        }
+    },
+    {
+        id: 'film-the-prestige',
+        medium: 'film',
+        title: 'The Prestige',
+        creator: 'Christopher Nolan',
+        year: 2006,
+        subLabel: 'Victorian Mystery Thriller · 130 min',
+        movement: 'Modern Prestige Mystery',
+        dna: { luminosity: 24, tempo: 56, warmth: 26, density: 78, reality: 56, friction: 80, texture: 28, scale: 54 },
+        tags: ['magicians', 'victorian', 'obsession', 'rivalry', 'london', 'illusion', 'twist', 'mystery', 'secret', 'stage'],
+        essence: 'Gas-lit 1890s London theaters, nested diaries, and two rival magicians sacrificing everything for one impossible trick.',
+        wikiTitle: 'The_Prestige_(film)',
+        tmdbQuery: 'The Prestige',
+        lineage: {
+            roots: ['book-picture-of-dorian-gray', 'art-whistler-nocturne'],
+            ripples: ['book-night-circus', 'film-shutter-island']
+        }
+    },
+    {
+        id: 'film-sunset-boulevard',
+        medium: 'film',
+        title: 'Sunset Boulevard',
+        creator: 'Billy Wilder',
+        year: 1950,
+        subLabel: 'Hollywood Film Noir · 110 min',
+        movement: 'Classic Hollywood Noir',
+        dna: { luminosity: 22, tempo: 44, warmth: 28, density: 68, reality: 30, friction: 76, texture: 26, scale: 42 },
+        tags: ['hollywood', 'fame', 'glamour', 'noir', 'actress', 'mansion', 'tragedy', 'obsession', 'classic', 'secrets'],
+        essence: 'A decaying Beverly Hills mansion, razor-edged narration, and a silent-screen legend clinging fiercely to the spotlight.',
+        wikiTitle: 'Sunset_Boulevard_(film)',
+        tmdbQuery: 'Sunset Boulevard',
+        lineage: {
+            roots: ['book-great-gatsby', 'book-big-sleep'],
+            ripples: ['film-la-la-land', 'music-video-games', 'art-madame-x']
+        }
+    },
+    {
+        id: 'film-la-la-land',
+        medium: 'film',
+        title: 'La La Land',
+        creator: 'Damien Chazelle',
+        year: 2016,
+        subLabel: 'Romantic Musical Drama · 128 min',
+        movement: 'Contemporary Cinema Musical',
+        dna: { luminosity: 66, tempo: 62, warmth: 76, density: 72, reality: 52, friction: 36, texture: 30, scale: 56 },
+        tags: ['hollywood', 'los angeles', 'jazz', 'glamour', 'romance', 'ambition', 'bittersweet', 'dreamers', 'twilight'],
+        essence: 'Purple Griffith Park twilights, technicolor musical dreams, and the bittersweet choice between love and ambition.',
+        wikiTitle: 'La_La_Land',
+        tmdbQuery: 'La La Land',
+        lineage: {
+            roots: ['film-sunset-boulevard', 'book-great-gatsby', 'music-autumn-leaves'],
+            ripples: ['film-past-lives']
+        }
+    },
+    {
+        id: 'film-lady-bird',
+        medium: 'film',
+        title: 'Lady Bird',
+        creator: 'Greta Gerwig',
+        year: 2017,
+        subLabel: 'Coming-of-Age Drama · 94 min',
+        movement: 'Contemporary American Indie',
+        dna: { luminosity: 68, tempo: 54, warmth: 84, density: 42, reality: 14, friction: 34, texture: 20, scale: 22 },
+        tags: ['coming of age', 'high school', 'sacramento', 'mother-daughter', 'youth', 'tender', 'bittersweet', 'growing up'],
+        essence: 'Golden Sacramento afternoons, fierce mother-daughter arguments, and realizing you loved home only as you leave it.',
+        wikiTitle: 'Lady_Bird_(film)',
+        tmdbQuery: 'Lady Bird',
+        lineage: {
+            roots: ['book-perks-of-wallflower'],
+            ripples: ['music-motion-sickness', 'art-christinas-world']
+        }
+    },
+    {
+        id: 'film-dead-poets-society',
+        medium: 'film',
+        title: 'Dead Poets Society',
+        creator: 'Peter Weir',
+        year: 1989,
+        subLabel: 'Boarding-School Drama · 128 min',
+        movement: 'Classic Coming-of-Age Drama',
+        dna: { luminosity: 48, tempo: 38, warmth: 74, density: 50, reality: 22, friction: 56, texture: 16, scale: 34 },
+        tags: ['boarding school', 'poetry', 'autumn', 'youth', 'grief', 'friendship', 'coming of age', 'rebellion', 'tender'],
+        essence: 'Autumnal New England cloisters, midnight poetry caves, and the fragile collision between youthful idealism and grief.',
+        wikiTitle: 'Dead_Poets_Society',
+        tmdbQuery: 'Dead Poets Society',
+        lineage: {
+            roots: ['book-perks-of-wallflower'],
+            ripples: ['book-secret-history', 'film-lady-bird']
+        }
+    },
+    {
+        id: 'film-moonlight',
+        medium: 'film',
+        title: 'Moonlight',
+        creator: 'Barry Jenkins',
+        year: 2016,
+        subLabel: 'Poetic Coming-of-Age · 111 min',
+        movement: 'Contemporary A24 Poetic Cinema',
+        dna: { luminosity: 34, tempo: 24, warmth: 76, density: 44, reality: 26, friction: 54, texture: 22, scale: 28 },
+        tags: ['miami', 'ocean', 'moonlight', 'identity', 'coming of age', 'tender', 'hip-hop', 'strings', 'intimate', 'poetic'],
+        essence: 'Indigo Miami moonlight, chopped-and-screwed strings, and three quiet chapters of a boy learning who he is allowed to be.',
+        wikiTitle: 'Moonlight_(2016_film)',
+        tmdbQuery: 'Moonlight',
+        lineage: {
+            roots: ['film-in-the-mood-for-love', 'book-between-the-world-and-me'],
+            ripples: ['art-kerry-james-marshall', 'music-blonde']
+        }
+    },
+    {
+        id: 'film-shutter-island',
+        medium: 'film',
+        title: 'Shutter Island',
+        creator: 'Martin Scorsese',
+        year: 2010,
+        subLabel: 'Psychological Mystery Thriller · 138 min',
+        movement: 'Neo-Gothic Psychological Thriller',
+        dna: { luminosity: 20, tempo: 52, warmth: 24, density: 74, reality: 68, friction: 86, texture: 26, scale: 52 },
+        tags: ['mystery', 'island', 'storm', 'twist', 'grief', 'psychological', '1950s', 'paranoia', 'gothic', 'detective'],
+        essence: 'A hurricane-lashed 1954 island asylum where memory, guilt, and detective noir fold inward on themselves.',
+        wikiTitle: 'Shutter_Island_(film)',
+        tmdbQuery: 'Shutter Island',
+        lineage: {
+            roots: ['film-the-prestige', 'book-big-sleep'],
+            ripples: ['art-the-scream']
+        }
+    },
+    {
+        id: 'music-ny-state-of-mind',
+        medium: 'music',
+        title: 'N.Y. State of Mind',
+        creator: 'Nas (Illmatic)',
+        year: 1994,
+        subLabel: 'East Coast Boom-Bap · Columbia',
+        movement: 'Golden Age Hip-Hop',
+        dna: { luminosity: 24, tempo: 56, warmth: 38, density: 68, reality: 14, friction: 76, texture: 46, scale: 42 },
+        tags: ['hip-hop', 'rap', 'boom bap', 'new york', 'piano', 'street', 'gritty', 'lyrical', 'nocturnal', 'storytelling'],
+        essence: 'DJ Premier’s eerie two-bar piano chop under razor-sharp Queensbridge storytelling that never blinks.',
+        itunesQuery: 'Nas N.Y. State of Mind',
+        wikiTitle: 'N.Y._State_of_Mind',
+        lineage: {
+            roots: ['art-basquiat-skull', 'film-do-the-right-thing'],
+            ripples: ['music-alright', 'book-between-the-world-and-me']
+        }
+    },
+    {
+        id: 'music-motion-sickness',
+        medium: 'music',
+        title: 'Motion Sickness',
+        creator: 'Phoebe Bridgers',
+        year: 2017,
+        subLabel: 'Indie Folk Rock · Dead Oceans',
+        movement: 'Contemporary Indie Singer-Songwriter',
+        dna: { luminosity: 48, tempo: 56, warmth: 66, density: 42, reality: 22, friction: 52, texture: 26, scale: 22 },
+        tags: ['indie', 'coming of age', 'heartbreak', 'bittersweet', 'guitar', 'youth', 'melancholy', 'honest', 'tender'],
+        essence: 'Wry, devastating lyricism wrapped in driving indie guitars—turning emotional wreckage into a sing-along.',
+        itunesQuery: 'Phoebe Bridgers Motion Sickness',
+        wikiTitle: 'Motion_Sickness_(Phoebe_Bridgers_song)',
+        lineage: {
+            roots: ['music-pink-moon', 'music-between-the-bars'],
+            ripples: ['film-lady-bird', 'book-perks-of-wallflower']
+        }
+    },
+    {
+        id: 'music-between-the-bars',
+        medium: 'music',
+        title: 'Between the Bars',
+        creator: 'Elliott Smith',
+        year: 1997,
+        subLabel: 'Lo-Fi Acoustic Folk · Kill Rock Stars',
+        movement: '90s Indie Acoustic',
+        dna: { luminosity: 24, tempo: 22, warmth: 60, density: 18, reality: 24, friction: 54, texture: 10, scale: 14 },
+        tags: ['acoustic', 'whisper', 'melancholy', 'grief', 'intimate', 'guitar', 'lonely', 'fragile', 'late night'],
+        essence: 'Close-mic’d nylon guitar and a double-tracked whisper holding immense tenderness inside quiet sorrow.',
+        itunesQuery: 'Elliott Smith Between the Bars',
+        wikiTitle: 'Either/Or_(album)',
+        lineage: {
+            roots: ['music-pink-moon', 'book-perks-of-wallflower'],
+            ripples: ['music-motion-sickness', 'film-dead-poets-society']
+        }
+    },
+    {
+        id: 'music-video-games',
+        medium: 'music',
+        title: 'Video Games',
+        creator: 'Lana Del Rey',
+        year: 2011,
+        subLabel: 'Baroque Dream Pop · Interscope',
+        movement: 'Cinematic Old-Hollywood Pop',
+        dna: { luminosity: 38, tempo: 26, warmth: 66, density: 64, reality: 50, friction: 44, texture: 32, scale: 48 },
+        tags: ['hollywood', 'glamour', 'harp', 'strings', 'nostalgia', 'fame', 'vintage', 'melancholy', 'romantic', 'cinematic'],
+        essence: 'Sweeping harp arpeggios, church bells, and sepia-toned Old Hollywood glamour mourning modern devotion.',
+        itunesQuery: 'Lana Del Rey Video Games',
+        wikiTitle: 'Video_Games_(song)',
+        lineage: {
+            roots: ['film-sunset-boulevard', 'book-great-gatsby'],
+            ripples: ['film-la-la-land', 'art-madame-x']
+        }
+    },
+    {
+        id: 'music-time-hans-zimmer',
+        medium: 'music',
+        title: 'Time (Inception)',
+        creator: 'Hans Zimmer',
+        year: 2010,
+        subLabel: 'Minimalist Film Score · WaterTower',
+        movement: 'Modern Orchestral Film Score',
+        dna: { luminosity: 28, tempo: 28, warmth: 42, density: 72, reality: 62, friction: 60, texture: 44, scale: 90 },
+        tags: ['piano', 'strings', 'crescendo', 'ticking', 'obsession', 'cinematic', 'mystery', 'nolan', 'dramatic', 'suspense'],
+        essence: 'Four hypnotic minor chords cycling from lonely piano into a towering, clockwork wall of brass and strings.',
+        itunesQuery: 'Hans Zimmer Time Inception',
+        wikiTitle: 'Inception:_Music_from_the_Motion_Picture',
+        lineage: {
+            roots: ['music-spiegel-im-spiegel', 'film-the-prestige'],
+            ripples: ['film-arrival']
+        }
+    },
+    {
+        id: 'music-solitude-billie-holiday',
+        medium: 'music',
+        title: 'Solitude',
+        creator: 'Billie Holiday',
+        year: 1952,
+        subLabel: 'Torch Jazz Vocal · Clef / Verve',
+        movement: 'Classic Vocal Jazz',
+        dna: { luminosity: 24, tempo: 18, warmth: 62, density: 30, reality: 20, friction: 46, texture: 14, scale: 20 },
+        tags: ['jazz', 'torch song', 'glamour', 'heartbreak', 'vintage', 'velvet', 'late night', 'smoke', 'intimate'],
+        essence: 'Unrushed phrasing and smoky, lived-in heartbreak glowing like a single spotlight in an empty supper club.',
+        itunesQuery: 'Billie Holiday Solitude',
+        wikiTitle: 'Billie_Holiday',
+        lineage: {
+            roots: ['book-great-gatsby'],
+            ripples: ['music-almost-blue', 'film-sunset-boulevard']
+        }
+    },
+    {
+        id: 'music-ex-factor',
+        medium: 'music',
+        title: 'Ex-Factor',
+        creator: 'Lauryn Hill',
+        year: 1998,
+        subLabel: 'Neo-Soul Hip-Hop · Ruffhouse',
+        movement: '90s Neo-Soul / Hip-Hop',
+        dna: { luminosity: 34, tempo: 46, warmth: 72, density: 62, reality: 20, friction: 64, texture: 34, scale: 34 },
+        tags: ['neo-soul', 'hip-hop', 'heartbreak', 'truth', 'warm', 'drums', 'vocals', '1990s', 'vulnerable', 'soul'],
+        essence: 'Boom-bap drums cradling raw vocal vulnerability, turning personal reckoning into timeless soul architecture.',
+        itunesQuery: 'Lauryn Hill Ex-Factor',
+        wikiTitle: 'Ex-Factor',
+        lineage: {
+            roots: ['music-ny-state-of-mind', 'music-lovely-day'],
+            ripples: ['music-blonde', 'music-alright']
+        }
+    },
+    {
+        id: 'art-madame-x',
+        medium: 'art',
+        title: 'Portrait of Madame X',
+        creator: 'John Singer Sargent',
+        year: 1884,
+        subLabel: 'Oil on canvas · The Met, New York',
+        movement: 'Belle Époque / Society Portraiture',
+        dna: { luminosity: 32, tempo: 24, warmth: 42, density: 54, reality: 16, friction: 52, texture: 16, scale: 46 },
+        tags: ['glamour', 'portrait', 'scandal', 'black gown', 'fame', 'paris', 'dramatic', 'elegance', 'high society'],
+        essence: 'A razor-sharp profile in black satin against dark shadow—the portrait that electrified and scandalized Belle Époque Paris.',
+        imageUrl: 'https://images.metmuseum.org/CRDImages/ad/web-large/DT1970.jpg',
+        metId: 12127,
+        wikiTitle: 'Portrait_of_Madame_X',
+        museumUrl: 'https://www.metmuseum.org/art/collection/search/12127',
+        plaqueOnly: false,
+        lineage: {
+            roots: ['art-calling-st-matthew'],
+            ripples: ['book-great-gatsby', 'film-sunset-boulevard', 'music-video-games']
+        }
+    },
+    {
+        id: 'art-whistler-nocturne',
+        medium: 'art',
+        title: 'Nocturne in Black and Gold: The Falling Rocket',
+        creator: 'James Abbott McNeill Whistler',
+        year: 1875,
+        subLabel: 'Oil on panel · Detroit Institute of Arts',
+        movement: 'Tonalism / Aestheticism',
+        dna: { luminosity: 16, tempo: 38, warmth: 36, density: 52, reality: 60, friction: 46, texture: 16, scale: 54 },
+        tags: ['victorian', 'london', 'night', 'sparks', 'fireworks', 'nocturne', 'mist', 'illusion', 'gold', 'mystery'],
+        essence: 'Golden sparks cascading through misty Victorian London darkness—half spectacle, half vanishing illusion.',
+        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Whistler-Nocturne_in_black_and_gold.jpg/800px-Whistler-Nocturne_in_black_and_gold.jpg',
+        wikiTitle: 'Nocturne_in_Black_and_Gold_%E2%80%93_The_Falling_Rocket',
+        museumUrl: 'https://dia.org/collection/nocturne-black-and-gold-falling-rocket-64931',
+        plaqueOnly: false,
+        lineage: {
+            roots: ['art-wanderer-sea-fog'],
+            ripples: ['film-the-prestige', 'book-night-circus', 'art-rothko-no-61']
+        }
+    },
+    {
+        id: 'art-christinas-world',
+        medium: 'art',
+        title: 'Christina’s World',
+        creator: 'Andrew Wyeth',
+        year: 1948,
+        subLabel: 'Tempera on panel · MoMA, New York',
+        movement: 'American Magic Realism',
+        dna: { luminosity: 58, tempo: 18, warmth: 52, density: 36, reality: 30, friction: 48, texture: 14, scale: 62 },
+        tags: ['field', 'longing', 'american', 'solitude', 'rural', 'melancholy', 'coming of age', 'quiet', 'house', 'grass'],
+        essence: 'A solitary figure gazing across dry Maine grass toward a distant weathered farmhouse—quietly ache-filled and unforgettable.',
+        imageUrl: '',
+        wikiTitle: 'Christina%27s_World',
+        museumUrl: 'https://www.moma.org/collection/works/78455',
+        plaqueOnly: true,
+        plaqueNote: 'Copyrighted post-1930 artwork — displayed as an archival gallery plaque with direct MoMA catalog link.',
+        lineage: {
+            roots: ['art-nighthawks'],
+            ripples: ['book-perks-of-wallflower', 'film-lady-bird', 'music-motion-sickness']
+        }
+    },
+    {
+        id: 'art-the-scream',
+        medium: 'art',
+        title: 'The Scream',
+        creator: 'Edvard Munch',
+        year: 1893,
+        subLabel: 'Oil, tempera & pastel on cardboard · National Museum, Oslo',
+        movement: 'Expressionism / Symbolism',
+        dna: { luminosity: 30, tempo: 72, warmth: 24, density: 62, reality: 72, friction: 94, texture: 18, scale: 66 },
+        tags: ['anxiety', 'dread', 'expressionism', 'bridge', 'crimson sky', 'psychological', 'unsettling', 'iconic'],
+        essence: 'Swirling blood-orange sky and a solitary figure clutching their ears as raw existential dread ripples through the fjord.',
+        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg/800px-Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg',
+        wikiTitle: 'The_Scream',
+        museumUrl: 'https://www.nasjonalmuseet.no/en/collection/object/NG.M.00939',
+        plaqueOnly: false,
+        lineage: {
+            roots: ['art-saturn-devouring', 'art-starry-night'],
+            ripples: ['film-shutter-island', 'music-paranoid-android']
+        }
+    },
+    {
+        id: 'art-night-watch',
+        medium: 'art',
+        title: 'The Night Watch',
+        creator: 'Rembrandt van Rijn',
+        year: 1642,
+        subLabel: 'Oil on canvas · Rijksmuseum, Amsterdam',
+        movement: 'Dutch Golden Age Baroque',
+        dna: { luminosity: 24, tempo: 60, warmth: 44, density: 86, reality: 18, friction: 58, texture: 16, scale: 88 },
+        tags: ['baroque', 'chiaroscuro', 'shadow', 'theater', 'drama', 'golden light', 'crowd', 'mystery', 'masterpiece'],
+        essence: 'A monumental militia company stepping straight out of gilded shadow into theatrical chiaroscuro motion.',
+        imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/The_Night_Watch_-_HD.jpg/960px-The_Night_Watch_-_HD.jpg',
+        wikiTitle: 'The_Night_Watch',
+        museumUrl: 'https://www.rijksmuseum.nl/en/collection/SK-C-5',
+        plaqueOnly: false,
+        lineage: {
+            roots: ['art-calling-st-matthew'],
+            ripples: ['film-godfather', 'film-the-prestige', 'art-whistler-nocturne']
+        }
+    },
+    {
+        id: 'art-son-of-man',
+        medium: 'art',
+        title: 'The Son of Man',
+        creator: 'René Magritte',
+        year: 1964,
+        subLabel: 'Oil on canvas · Private Collection',
+        movement: 'Belgian Surrealism',
+        dna: { luminosity: 58, tempo: 24, warmth: 30, density: 36, reality: 88, friction: 52, texture: 24, scale: 42 },
+        tags: ['surrealism', 'illusion', 'bowler hat', 'mystery', 'hidden face', 'apple', 'sea', 'deception', 'uncanny'],
+        essence: 'A bowler-hatted silhouette before a calm overcast sea, his face hidden cleanly behind a hovering green apple.',
+        imageUrl: '',
+        wikiTitle: 'The_Son_of_Man',
+        museumUrl: 'https://en.wikipedia.org/wiki/The_Son_of_Man',
+        plaqueOnly: true,
+        plaqueNote: 'Copyrighted post-1930 artwork — displayed as an archival gallery plaque with direct reference link.',
+        lineage: {
+            roots: ['art-persistence-of-memory'],
+            ripples: ['film-the-prestige', 'book-invisible-cities']
+        }
+    },
+    {
+        id: 'art-kerry-james-marshall',
+        medium: 'art',
+        title: 'Past Times',
+        creator: 'Kerry James Marshall',
+        year: 1997,
+        subLabel: 'Acrylic & collage on unstretched canvas · Contemporary',
+        movement: 'Contemporary Figurative Narrative',
+        dna: { luminosity: 74, tempo: 46, warmth: 76, density: 82, reality: 38, friction: 44, texture: 30, scale: 86 },
+        tags: ['chicago', 'park', 'leisure', 'history', 'narrative', 'black joy', 'mural', 'music', 'american', 'community'],
+        essence: 'A sweeping sunlit lakeside pastoral reimagining American leisure, lyric snippets, and monumental Black presence.',
+        imageUrl: '',
+        wikiTitle: 'Past_Times',
+        museumUrl: 'https://en.wikipedia.org/wiki/Past_Times',
+        plaqueOnly: true,
+        plaqueNote: 'Copyrighted contemporary artwork — displayed as an archival gallery plaque with direct reference link.',
+        lineage: {
+            roots: ['art-sunday-grande-jatte', 'art-the-migration-series'],
+            ripples: ['film-moonlight', 'book-between-the-world-and-me']
+        }
+    }
 ];
 
 export const ANCHOR_BY_ID = new Map(ANCHOR_WORKS.map(w => [w.id, w]));

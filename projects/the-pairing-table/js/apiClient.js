@@ -18,10 +18,11 @@ const HYDRATION_CACHE = new Map();
 const SEARCH_CACHE = new Map();
 const SEARCH_CACHE_TTL_MS = 5 * 60 * 1000;
 
-const BOOK_NOISE_RE = /\b(study guide|summary of|cliffsnotes|sparknotes|bookcaps|workbook|coloring book|trivia quiz|test prep|flashcards|lesson plans|supersummary|litcharts|reading guide)\b/i;
+const BOOK_NOISE_RE = /\b(study guide|summary of|cliffsnotes|sparknotes|bookcaps|workbook|coloring book|trivia quiz|test prep|flashcards|lesson plans|supersummary|litcharts|reading guide|development of the|rediscovering|handbook of|companion to|critical essays|literary criticism|history of .* film|introduction to|perspectives on|theory of|analysis of|encyclopedia of)\b/i;
 const FINE_ART_TYPES_RE = /\b(painting|print|drawing|watercolor|photograph|sculpture|mural|fresco|etching|woodblock|lithograph|collage|pastel|mixed media|installation)\b/i;
 const DECORATIVE_NOISE_RE = /\b(fragment|sherd|coin|snuff bottle|teapot|saucer|spoon|button|textile sample|costume|furniture|armor|weapon)\b/i;
-const WIKI_ART_DESC_RE = /\b(painting|artwork|sculpture|mural|fresco|woodblock|print|photograph|installation|painter|sculptor|visual artist|printmaker|illustrator|cartoonist|photographer|street artist|contemporary artist|modernist|surrealist|impressionist|renaissance artist|baroque artist|architect)\b/i;
+const WIKI_ART_CATEGORY_REJECT_RE = /\b(style of|art movement|painting produced in|western painting|eastern painting|history of|list of|genre of|type of|form of|visual arts|painting in|art of|school of painting)\b/i;
+const WIKI_ART_DESC_RE = /\b(painting by|oil on canvas|oil painting|watercolor by|mural by|fresco by|sculpture by|woodblock print|print by|photograph by|artwork by|painter|sculptor|visual artist|printmaker|photographer|illustrator|street artist|contemporary artist)\b/i;
 const WIKI_FILM_DESC_RE = /\b(film|movie|television series|tv series|miniseries|anime|animated|documentary|sitcom|drama series|thriller|sci-fi|filmmaker|film director)\b/i;
 
 let edgeApiStatus = 'unknown'; // 'unknown' | 'online' | 'local-only'
@@ -534,7 +535,7 @@ async function searchWikipediaClient(query, mediumHint = 'art', limit = 3) {
         const extract = String(sum.extract || '');
         const combined = `${desc} ${extract.slice(0, 220)}`;
 
-        if (mediumHint === 'art' && !WIKI_ART_DESC_RE.test(combined)) return null;
+        if (mediumHint === 'art' && (WIKI_ART_CATEGORY_REJECT_RE.test(desc) || WIKI_ART_CATEGORY_REJECT_RE.test(sum.title || '') || !WIKI_ART_DESC_RE.test(combined))) return null;
         if (mediumHint === 'film' && !WIKI_FILM_DESC_RE.test(combined)) return null;
 
         const yearMatch = (desc + ' ' + extract).match(/\b(1[4-9]\d{2}|20[0-2]\d)\b/);

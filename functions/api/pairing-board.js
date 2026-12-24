@@ -1,19 +1,17 @@
 /**
- * Cloudflare Pages Edge Function — The Pairing Table 3-Layer Waterfall Engine (v1.5)
+ * Cloudflare Pages Edge Function — The Pairing Table v2.0 (Complete Architecture Rework)
  * Route:
- *   GET  /api/pairing-board?health=1
- *   POST /api/pairing-board   { seed: {...}, lens: 'echo'|'counterpoint'|'lineage', excludeTitles: [...] }
+ *   GET  /api/pairing-board?health=1              (Status check)
+ *   GET  /api/pairing-board?health=1&testAi=1     (Live 1-second Workers AI binding test)
+ *   POST /api/pairing-board                       { seed, lens, excludeTitles }
  *
- * Upgrades in v1.5 (Full 4-Source Deep Telemetry Into the Locked 8 Axes):
- *   1. Music: Deezer Track (ISRC, BPM, Gain, Duration, Year, Genres) -> ReccoBeats DSP Audio Features
- *      (Valence, Energy, Danceability, Acousticness, Instrumentalness, Speechiness, Liveness, Loudness, Mode)
- *      + ReccoBeats Audio-Feature-Steered Recommendations for Echo & Counterpoint!
- *   2. Visual Art: Art Institute of Chicago HSL Color, Colorfulness, Physical Dimensions (cm), Materials &
- *      Techniques + The Met Measurements & Tags.
- *   3. Books: Open Library Work JSON (Description, Pages, Places, Times, People, First Sentence) + Google Books Maturity & Pages.
- *   4. Film & TV: TMDB append_to_response=keywords,credits (Runtime, Budget, Keywords, Tagline, Director, Composer)
- *      + Keyless iTunes Movie/TV Runtime & Content Advisory Rating.
- *   5. KV cache key prefix bumped to pt:v5: so every board recomputes with full deep telemetry.
+ * Clean 3-Step Pipeline:
+ *   Step 1: Enrich exact seed with 4-source deep telemetry + compute bounded weighted-average DNA.
+ *   Step 2: Layer 2 (Workers AI — Primary Brain): compact 8-work JSON output (~650 tokens, 2–4s)
+ *           across a verified 3-model Cloudflare ladder (Llama 3.3 70B → Mistral Small 3.1 24B → Llama 3.1 8B),
+ *           automatically falling back to plain JSON if JSON Mode rejects a request.
+ *   Step 3: Verify & hydrate every pick against real catalogs with strict anti-encyclopedia,
+ *           anti-textbook, and anti-SEO-spam filters, caching verified boards in PAIRING_KV (`pt:v7:`).
  */
 
 import {
@@ -23,6 +21,7 @@ import {
     clampAxis,
     normalizeText,
     isFlatDefaultDna,
+    isCleanCreatorName,
     estimateWorkDna,
     buildSignalsReadout,
     buildCounterpointTargetServer,
@@ -41,14 +40,16 @@ import {
     getListenBrainzSimilarMusic,
     searchArtInstitute,
     searchMetMuseum,
-    searchWikipediaCatalog,
     verifyAndHydrateCandidate
 } from './_pairingCatalogs.js';
 
 const KV_TTL_SECONDS = 60 * 60 * 24 * 30; // 30 days
+
+// Verified late-2026 Cloudflare Workers AI model ladder (exact supported params per model!)
 const AI_MODELS = [
-    { id: '@cf/meta/llama-3.3-70b-instruct-fp8-fast', timeoutMs: 9500 },
-    { id: '@cf/meta/llama-3.1-8b-instruct-fp8', timeoutMs: 6000 }
+    { id: '@cf/meta/llama-3.3-70b-instruct-fp8-fast', useJsonMode: true,  timeoutMs: 13000 },
+    { id: '@cf/mistralai/mistral-small-3.1-24b-instruct', useJsonMode: false, timeoutMs: 11000 },
+    { id: '@cf/meta/llama-3.1-8b-instruct', useJsonMode: false, timeoutMs: 8500 }
 ];
 
 const OVERUSED_CLICHES = [
@@ -58,7 +59,6 @@ const OVERUSED_CLICHES = [
     'Nights by Frank Ocean',
     'Blade Runner',
     'Lost in Translation',
-    'The Great Gatsby',
     '1984',
     'Kind of Blue'
 ];
@@ -68,7 +68,7 @@ function makeCacheKey(seed, lens) {
     const cleanCreator = normalizeText(seed.creator || '').replace(/\s+/g, '-').slice(0, 40);
     const med = String(seed.medium || 'any').toLowerCase();
     const kind = String(seed.entityKind || 'work').toLowerCase();
-    return `pt:v6:${lens}:${med}:${kind}:${cleanTitle}:${cleanCreator}`;
+    return `pt:v7:${lens}:${med}:${kind}:${cleanTitle}:${cleanCreator}`;
 }
 
 const AXIS_POLES = {
@@ -82,11 +82,22 @@ const AXIS_POLES = {
     scale: ['Intimate', 'Sweeping']
 };
 
+const AXIS_LABELS = {
+    luminosity: 'Lighting',
+    tempo: 'Pacing',
+    warmth: 'Warmth',
+    density: 'Density',
+    reality: 'Realism',
+    friction: 'Tension',
+    texture: 'Texture',
+    scale: 'Scale'
+};
+
 function describePoleServer(k, v) {
     const [low, high] = AXIS_POLES[k] || ['Low', 'High'];
-    if (v <= 36) return low;
-    if (v >= 64) return high;
-    return `Balanced ${k}`;
+    if (v <= 38) return low;
+    if (v >= 62) return high;
+    return `Balanced ${AXIS_LABELS[k] || k}`;
 }
 
 function buildDnaBridgesServer(seedDna, candDna, lens) {
@@ -126,23 +137,23 @@ function buildServerRationale(seed, cand, seedDna, candDna, lens) {
             ? 'luminosity' : 'warmth';
         const heldK = Math.abs(seedDna.scale - candDna.scale) <= Math.abs(seedDna.reality - candDna.reality)
             ? 'scale' : 'reality';
-        return `Holds ${seed.title}’s ${describePoleServer(heldK, candDna[heldK]).toLowerCase()} sensibility while answering its ${describePoleServer(flipK, seedDna[flipK]).toLowerCase()} pull with a ${describePoleServer(flipK, candDna[flipK]).toLowerCase()} counterpoint.`;
+        return `Matches ${seed.title}’s ${describePoleServer(heldK, candDna[heldK]).toLowerCase()} focus while answering its ${describePoleServer(flipK, seedDna[flipK]).toLowerCase()} mood with a ${describePoleServer(flipK, candDna[flipK]).toLowerCase()} counterpoint.`;
     }
     if (lens === 'lineage') {
         const rel = seed.year && cand.year && cand.year < seed.year ? 'earlier creative cousin' : 'cross-medium descendant';
-        return `Acts as a ${rel} to ${seed.title}, sharing its ${describePoleServer('texture', candDna.texture).toLowerCase()} craft and ${describePoleServer('luminosity', candDna.luminosity).toLowerCase()} mood.`;
+        return `Connects as an ${rel} to ${seed.title}, sharing its ${describePoleServer('texture', candDna.texture).toLowerCase()} craft and ${describePoleServer('luminosity', candDna.luminosity).toLowerCase()} tone.`;
     }
     const bridges = buildDnaBridgesServer(seedDna, candDna, 'echo');
     const t1 = describePoleServer(bridges[0].key, (seedDna[bridges[0].key] + candDna[bridges[0].key]) / 2).toLowerCase();
     const t2 = describePoleServer(bridges[1].key, (seedDna[bridges[1].key] + candDna[bridges[1].key]) / 2).toLowerCase();
-    return `Echoes ${seed.title} through a shared ${t1} atmosphere and ${t2} cadence (${cand.sourceLabel || 'verified catalog'}).`;
+    return `Pairs with ${seed.title} through a shared ${t1} mood and ${t2} texture (${cand.sourceLabel || 'verified catalog'}).`;
 }
 
 function extractJsonObject(rawText) {
     if (!rawText) return null;
     if (typeof rawText === 'object') {
         if (rawText.seedDna || rawText.pairings) return rawText;
-        if (rawText.response) return extractJsonObject(rawText.response);
+        if (rawText.response !== undefined) return extractJsonObject(rawText.response);
         if (rawText.choices?.[0]?.message?.content) return extractJsonObject(rawText.choices[0].message.content);
         return null;
     }
@@ -163,131 +174,116 @@ function extractJsonObject(rawText) {
     }
 }
 
-function formatTelemetryForAi(seed, measuredDna) {
+function formatTelemetryForAi(seed) {
     const bits = [];
-    if (seed.telemetryLabel) bits.push(`Measured Signals: ${seed.telemetryLabel}`);
-    if (seed.audioFeatures) {
-        const af = seed.audioFeatures;
-        const afParts = [];
-        if (Number.isFinite(af.valence)) afParts.push(`valence=${af.valence.toFixed(2)}`);
-        if (Number.isFinite(af.energy)) afParts.push(`energy=${af.energy.toFixed(2)}`);
-        if (Number.isFinite(af.danceability)) afParts.push(`danceability=${af.danceability.toFixed(2)}`);
-        if (Number.isFinite(af.acousticness)) afParts.push(`acousticness=${af.acousticness.toFixed(2)}`);
-        if (Number.isFinite(af.instrumentalness)) afParts.push(`instrumentalness=${af.instrumentalness.toFixed(2)}`);
-        if (Number.isFinite(af.tempo)) afParts.push(`tempo=${Math.round(af.tempo)}bpm`);
-        if (af.mode === 0 || af.mode === 1) afParts.push(`mode=${af.mode === 1 ? 'Major' : 'Minor'}`);
-        if (afParts.length) bits.push(`DSP Audio (${afParts.join(', ')})`);
-    }
-    if (seed.artColorHsl) bits.push(`Measured Dominant Color: HSL(${Math.round(seed.artColorHsl.h)}deg, S=${Math.round(seed.artColorHsl.s)}%, L=${Math.round(seed.artColorHsl.l)}%)`);
-    if (seed.dimensionsCm?.maxCm) bits.push(`Physical Dimensions: ${seed.dimensionsCm.heightCm}x${seed.dimensionsCm.widthCm} cm`);
-    if (seed.materials?.length) bits.push(`Materials/Techniques: ${seed.materials.slice(0, 4).join(', ')}`);
-    if (seed.pageCount) bits.push(`Length: ${seed.pageCount} pages`);
-    if (seed.subjectPlaces?.length) bits.push(`Settings: ${seed.subjectPlaces.slice(0, 4).join(', ')}`);
-    if (seed.subjectTimes?.length) bits.push(`Era/Period: ${seed.subjectTimes.slice(0, 3).join(', ')}`);
-    if (seed.runtimeMin) bits.push(`Runtime: ${seed.runtimeMin} min`);
+    if (seed.telemetryLabel) bits.push(`Signals: ${seed.telemetryLabel}`);
+    if (seed.year) bits.push(`Year: ${seed.year}`);
     if (seed.director) bits.push(`Director: ${seed.director}`);
     if (seed.composer) bits.push(`Composer: ${seed.composer}`);
-    if (seed.contentRating) bits.push(`Rating: ${seed.contentRating}`);
     if (seed.region) bits.push(`Origin: ${seed.region}`);
-    if (seed.tags?.length) bits.push(`Verified Tags/Keywords: ${seed.tags.slice(0, 10).join(', ')}`);
-    bits.push(`Measured Baseline 8-Axis DNA: ${JSON.stringify(measuredDna)}`);
+    if (seed.tags?.length) bits.push(`Tags: ${seed.tags.slice(0, 8).join(', ')}`);
     return bits.join(' | ');
 }
 
-async function runWorkersAiBridge(seed, measuredDna, lens, env, excludeTitles = []) {
+/**
+ * Compact, Fast Workers AI Cultural Sommelier (~650 output tokens -> 2–4 seconds!)
+ * Asks for holistic 8-axis `seedDna` + 2 deeply-matched, verified-worthy pairings per medium.
+ */
+async function runWorkersAiBridge(seed, lens, env, excludeTitles = []) {
     if (!env?.AI) return { result: null, status: 'not-bound' };
 
     const isArtistSeed = seed.entityKind === 'artist';
-    const telemetryBlock = formatTelemetryForAi(seed, measuredDna);
-
+    const telemetryLine = formatTelemetryForAi(seed);
     const seedDescriptor = isArtistSeed
-        ? `Artist/Creator Seed: "${seed.title}" (${seed.medium === 'music' ? 'musical artist/band' : 'visual artist'}). ${telemetryBlock}. Context: ${seed.essence || seed.subLabel || 'signature body of work'}.`
-        : `Work Seed: "${seed.title}" by ${seed.creator || 'Unknown'} (medium: ${seed.medium}, type: ${seed.entityKind || 'work'}). ${telemetryBlock}. Context: ${seed.essence || seed.subLabel || 'None'}.`;
+        ? `Artist Seed: "${seed.title}" (${seed.medium === 'music' ? 'musical artist' : 'visual artist'}). ${telemetryLine}. Summary: ${seed.essence || seed.subLabel || 'body of work'}.`
+        : `Seed: "${seed.title}"${isCleanCreatorName(seed.creator) ? ` by ${seed.creator}` : ''} (${seed.medium}). ${telemetryLine}. Summary: ${seed.essence || seed.subLabel || 'none'}.`;
 
     const lensInstruction = lens === 'counterpoint'
-        ? 'COUNTERPOINT LENS (Productive Tension): Keep Scale, Density, and Reality close to the seed, while deliberately INVERTING Luminosity, Warmth, and Friction to balance or answer the seed.'
+        ? 'COUNTERPOINT LENS: Keep Scale, Density, and Reality close to the seed, while intentionally INVERTING Luminosity, Warmth, and Friction to balance or answer the seed.'
         : (lens === 'lineage'
-            ? 'LINEAGE LENS (Roots & Ripples): Pick real historical influences that shaped the seed ("root") and real later works it inspired across mediums ("ripple").'
-            : 'ECHO LENS (Same Soul): Pick culturally specific works across all four mediums that share the seed’s exact acoustic/optical/structural DNA, subgenre texture, emotional world, and era/geographic spirit.');
+            ? 'LINEAGE LENS: Pick real historical influences ("root") that shaped the seed and real later works ("ripple") it inspired across mediums.'
+            : 'ECHO LENS: Pick culturally specific works across books, films, music, and fine art that genuinely share this exact work’s themes, emotional world, era/craft texture, and atmosphere.');
 
-    const avoidList = [...OVERUSED_CLICHES, ...(excludeTitles || []).slice(0, 14)].join('; ');
+    const avoidList = [...OVERUSED_CLICHES, ...(excludeTitles || []).slice(0, 10)].join('; ');
 
-    const prompt = `You are a sharp, well-traveled museum curator and cultural sommelier for "The Pairing Table".
-Analyze the seed and its VERIFIED TELEMETRY below, then recommend REAL, verifiable, culturally SPECIFIC works across all 4 mediums (book, film, music, art) that uniquely fit THIS exact work.
+    const prompt = `You are a sharp cultural sommelier for "The Pairing Table".
+Analyze THIS specific work and recommend REAL, well-known, verifiable pairings across all 4 mediums (book, film, music, art).
 ${seedDescriptor}
 
 ${lensInstruction}
 
-ANTI-CLICHÉ & PRECISION MANDATE:
-- Respect the Measured Baseline 8-Axis DNA above (you may refine it subtly based on cultural nuance, never flatten it to 50s).
-- Do NOT default to overused clichés (${avoidList}) unless there is a direct, undeniable historical citation.
-- Tailor every pick to this seed's measured tempo/energy/valence, optical lightness/palette, page/runtime scope, subgenre, era, and regional texture.
+STRICT RULES:
+1. Think deeply about what THIS specific work is actually about (themes, setting, artistry, era, emotional tone).
+2. Avoid generic clichés (${avoidList}) unless genuinely indispensable.
+3. For "book": pick real novels, memoirs, or poetry collections by real authors (NO academic textbooks or literary criticism).
+4. For "film": pick real feature films or prestige TV series with their real director/creator.
+5. For "music": pick exact real song titles + real artists (never repeat the seed artist).
+6. For "art": pick real individual paintings, photographs, prints, or sculptures with exact title + real artist name (NEVER generic art movements like "Western painting" or "Impressionism").
+7. Score "seedDna" accurately (integers 8–92 across all 8 axes; never flat 50s and never all 90s):
+   luminosity (0 Nocturnal..100 Sunlit), tempo (0 Meditative..100 Kinetic), warmth (0 Detached..100 Tender), density (0 Spare..100 Ornate), reality (0 Grounded..100 Dreamlike), friction (0 Restorative..100 Unsettling), texture (0 Organic..100 Synthetic), scale (0 Intimate..100 Sweeping).
 
-Score the seed AND every pairing on these 8 Aesthetic DNA axes (integers 5 to 95):
-- luminosity (0 Nocturnal .. 100 Sunlit)
-- tempo (0 Meditative .. 100 Kinetic)
-- warmth (0 Detached .. 100 Tender)
-- density (0 Spare .. 100 Ornate)
-- reality (0 Grounded .. 100 Dreamlike)
-- friction (0 Restorative .. 100 Unsettling)
-- texture (0 Organic .. 100 Synthetic)
-- scale (0 Intimate .. 100 Sweeping)
-
-Return STRICT VALID JSON ONLY:
+Return ONLY valid JSON matching this exact structure (2 items per array):
 {
-  "seedDna": { "luminosity": 72, "tempo": 64, "warmth": 81, "density": 43, "reality": 26, "friction": 29, "texture": 22, "scale": 38 },
-  "seedEssence": "One vivid, concrete 1-sentence curatorial summary of this seed.",
+  "seedDna": { "luminosity": 28, "tempo": 52, "warmth": 32, "density": 74, "reality": 54, "friction": 76, "texture": 26, "scale": 56 },
+  "seedEssence": "One vivid 1-sentence curatorial summary of the seed.",
   "pairings": {
-    "book": [
-      { "title": "Real Book Title", "creator": "Author Name", "year": 1998, "matchScore": 91, "lineageRel": "root", "rationale": "One sharp sentence referencing the specific sonic, optical, or thematic bridge.", "dna": { "luminosity": 68, "tempo": 58, "warmth": 79, "density": 46, "reality": 28, "friction": 31, "texture": 20, "scale": 40 } }
-    ],
-    "film": [ ],
-    "music": [ ],
-    "art": [ ]
+    "book": [ { "title": "Real Book", "creator": "Real Author", "year": 1890, "matchScore": 92, "lineageRel": "root", "rationale": "One specific sentence connecting this book's themes/craft to the seed." } ],
+    "film": [ { "title": "Real Film", "creator": "Real Director", "year": 2006, "matchScore": 90, "lineageRel": "ripple", "rationale": "One specific sentence connecting this film to the seed." } ],
+    "music": [ { "title": "Real Song Title", "creator": "Real Artist", "year": 2010, "matchScore": 89, "lineageRel": "ripple", "rationale": "One specific sentence connecting this track to the seed." } ],
+    "art": [ { "title": "Real Painting Title", "creator": "Real Painter", "year": 1875, "matchScore": 91, "lineageRel": "root", "rationale": "One specific sentence connecting this artwork to the seed." } ]
   }
-}
-Provide 3 real, culturally distinct candidates in EACH array ("book", "film", "music", "art"). For "music", give exact real song titles + artists (and never repeat the seed artist). For "art", pick real paintings, photographs, prints, or sculptures from diverse movements and museums worldwide.`;
-
-    let lastError = 'no-model-response';
+}`;
 
     const withTimeout = (promise, ms) => Promise.race([
         promise,
         new Promise((_, reject) => setTimeout(() => reject(new Error(`timeout:${ms}ms`)), ms))
     ]);
 
-    for (const modelSpec of AI_MODELS) {
-        const model = modelSpec.id;
-        try {
-            const opts = {
-                messages: [
-                    { role: 'system', content: 'Output strictly valid JSON only with zero markdown fences, zero placeholder 50s, and deeply specific non-cliché cultural pairings grounded in the supplied telemetry.' },
-                    { role: 'user', content: prompt }
-                ],
-                max_tokens: 1650,
-                temperature: 0.60,
-                response_format: { type: 'json_object' }
-            };
-            const response = await withTimeout(env.AI.run(model, opts), modelSpec.timeoutMs);
-            const parsed = extractJsonObject(response);
-            if (parsed && parsed.pairings && typeof parsed.pairings === 'object') {
-                const hasAnyPairing = ['book', 'film', 'music', 'art'].some(
-                    m => Array.isArray(parsed.pairings[m]) && parsed.pairings[m].length > 0
-                );
-                if (hasAnyPairing) {
-                    return { result: parsed, status: `ok:${model}` };
+    const errors = [];
+
+    for (const spec of AI_MODELS) {
+        const attempts = spec.useJsonMode ? [true, false] : [false];
+        for (const useJson of attempts) {
+            try {
+                const opts = {
+                    messages: [
+                        { role: 'system', content: 'Return strictly valid JSON only. No markdown fences, no commentary, no encyclopedia categories, only real named works and artists.' },
+                        { role: 'user', content: prompt }
+                    ],
+                    max_tokens: 1150,
+                    temperature: 0.55
+                };
+                if (useJson) opts.response_format = { type: 'json_object' };
+
+                const response = await withTimeout(env.AI.run(spec.id, opts), spec.timeoutMs);
+                const parsed = extractJsonObject(response);
+                if (parsed && parsed.pairings && typeof parsed.pairings === 'object') {
+                    const hasPairs = ['book', 'film', 'music', 'art'].some(
+                        m => Array.isArray(parsed.pairings[m]) && parsed.pairings[m].length > 0
+                    );
+                    if (hasPairs) {
+                        return { result: parsed, status: `ok:${spec.id}${useJson ? ':json' : ':text'}` };
+                    }
                 }
+                errors.push(`${spec.id.split('/').pop()}:empty`);
+                break;
+            } catch (err) {
+                errors.push(`${spec.id.split('/').pop()}:${String(err?.message || err).slice(0, 48)}`);
             }
-            lastError = `parse-empty:${model}`;
-        } catch (err) {
-            lastError = `${model}:${String(err?.message || err).slice(0, 60)}`;
         }
     }
 
-    return { result: null, status: `fallback:${lastError}` };
+    return { result: null, status: `err:${errors.join(' | ').slice(0, 140)}` };
 }
 
+/**
+ * Clean, Strictly Filtered Layer 3 Native Fallback (Only runs when Workers AI is unavailable)
+ * - Art ONLY queries real museums (Art Institute & The Met with strict attribution + CC0 filter) — NEVER Wikipedia styles!
+ * - Books strictly filter out Unknown Author, textbooks & theses!
+ * - Music strictly filters out SEO-spam compilation tracks!
+ */
 async function runNativeCatalogFallback(seed, measuredDna, lens, env, aiStatus = 'not-bound', excludeTitles = []) {
-    const seedDna = normalizeDna(measuredDna || estimateWorkDna(seed));
+    const seedDna = normalizeDna(measuredDna || estimateWorkDna(seed, { forceRecompute: true }));
     const targetDna = lens === 'counterpoint' ? buildCounterpointTargetServer(seedDna) : seedDna;
     const weights = lens === 'counterpoint'
         ? { luminosity: 1.35, warmth: 1.35, friction: 1.25, scale: 1.2, density: 1.0, reality: 1.0, tempo: 0.7, texture: 0.7 }
@@ -297,41 +293,38 @@ async function runNativeCatalogFallback(seed, measuredDna, lens, env, aiStatus =
     const artistKey = seed.deezerArtistId || (seed.entityKind === 'artist' ? seed.title : seed.creator);
     const excludeSet = new Set((excludeTitles || []).map(t => normalizeText(t)));
 
-    // Music Layer 3: ReccoBeats Audio-Feature-Steered Recommendations (for BOTH Echo & Counterpoint!)
-    // blended with Deezer Related Artist Graph + ListenBrainz backup
     const musicTask = (async () => {
         const pool = [];
         if (seed.audioFeatures?.reccoId) {
-            const rb = await getReccoBeatsSteeredMusic(seed.audioFeatures.reccoId, targetDna, 5, excludeTitles);
+            const rb = await getReccoBeatsSteeredMusic(seed.audioFeatures.reccoId, targetDna, 4, excludeTitles);
             pool.push(...rb);
         }
-        if (pool.length < 4 && seed.medium === 'music' && lens !== 'counterpoint' && artistKey && artistKey !== 'User-Entered Title') {
-            const dzRel = await getDeezerRelatedMusic(artistKey, 6, excludeTitles);
+        if (pool.length < 3 && seed.medium === 'music' && lens !== 'counterpoint' && isCleanCreatorName(artistKey)) {
+            const dzRel = await getDeezerRelatedMusic(artistKey, 5, excludeTitles);
             pool.push(...dzRel);
             if (pool.length < 3) {
-                const lb = await getListenBrainzSimilarMusic(seed.entityKind === 'artist' ? seed.title : seed.creator, 4);
+                const lb = await getListenBrainzSimilarMusic(seed.entityKind === 'artist' ? seed.title : seed.creator, 3);
                 pool.push(...lb);
             }
         }
-        if (pool.length < 4) {
-            const dzQ = await searchDeezerMusic(queries.musicQuery, 8, false);
+        if (pool.length < 3) {
+            const dzQ = await searchDeezerMusic(queries.musicQuery, 6, false, true);
             pool.push(...dzQ.filter(x => x.entityKind === 'song'));
         }
         return pool;
     })();
 
-    const [booksOl, booksGb, filmsPrimary, musicPrimary, artAic, artMet, artWiki] = await Promise.all([
-        searchOpenLibrary(queries.bookQuery, 7),
-        searchGoogleBooks(queries.bookQuery, 5),
+    const [booksOl, booksGb, filmsPrimary, musicPrimary, artAic, artMet] = await Promise.all([
+        searchOpenLibrary(queries.bookQuery, 6, true),
+        searchGoogleBooks(queries.bookQuery, 4, true),
         seed.tmdbId && lens === 'echo'
-            ? getTmdbRecommendations(seed.tmdbId, env, 6)
+            ? getTmdbRecommendations(seed.tmdbId, env, 5, seed.tmdbMediaType || (seed.entityKind === 'tv' ? 'tv' : 'movie'))
             : (env?.TMDB_API_KEY
-                ? searchTmdbFilms(queries.filmQuery, env, 7)
-                : searchItunesMoviesAndTv(queries.filmQuery, 7)),
+                ? searchTmdbFilms(queries.filmQuery, env, 5)
+                : searchItunesMoviesAndTv(queries.filmQuery, 5)),
         musicTask,
-        searchArtInstitute(queries.artQuery, 6),
-        searchMetMuseum(queries.artQuery, 3),
-        searchWikipediaCatalog(queries.artQuery, 'art', 4)
+        searchArtInstitute(queries.artQuery, 6, true),
+        searchMetMuseum(queries.artQuery, 3, true)
     ]);
 
     const seedNormTitle = normalizeText(seed.title || '');
@@ -349,17 +342,15 @@ async function runNativeCatalogFallback(seed, measuredDna, lens, env, aiStatus =
             if (seen.has(normT)) continue;
             seen.add(normT);
 
-            // Candidate gets scored using its OWN real measured fields (AIC HSL/dims, OL pages, iTunes runtime, etc.)!
-            const ownDna = estimateWorkDna({ ...item, medium: mediumKey });
+            const ownDna = estimateWorkDna({ ...item, medium: mediumKey }, { forceRecompute: true });
             const candDna = {};
             for (const k of DNA_KEYS) {
-                candDna[k] = clampAxis(Math.round(ownDna[k] * 0.80 + targetDna[k] * 0.20));
+                candDna[k] = clampAxis(Math.round(ownDna[k] * 0.82 + targetDna[k] * 0.18));
             }
 
             const matchScore = computeDnaSimilarityServer(targetDna, candDna, weights);
             const repeatPenalty = excludeSet.has(normT) ? 18 : 0;
-            const rankScore = matchScore - repeatPenalty + (item.imageUrl ? 3 : 0);
-
+            const rankScore = matchScore - repeatPenalty + (item.imageUrl ? 4 : 0);
             const lineageRel = lens === 'lineage'
                 ? (seed.year && item.year && item.year < seed.year ? 'ancestor' : 'descendant')
                 : null;
@@ -378,19 +369,18 @@ async function runNativeCatalogFallback(seed, measuredDna, lens, env, aiStatus =
 
         return scored
             .sort((a, b) => b._rankScore - a._rankScore)
-            .slice(0, 4)
+            .slice(0, 3)
             .map(({ _rankScore, ...rest }) => rest);
     };
 
     return {
         seed: { ...seed, dna: seedDna },
         aiStatus,
-        queries,
         quadrants: {
             book: scoreAndDecorate([...booksOl, ...booksGb], 'book'),
             film: scoreAndDecorate(filmsPrimary, 'film'),
             music: scoreAndDecorate(musicPrimary, 'music'),
-            art: scoreAndDecorate([...artAic, ...artMet, ...artWiki], 'art')
+            art: scoreAndDecorate([...artAic, ...artMet], 'art')
         }
     };
 }
@@ -398,25 +388,29 @@ async function runNativeCatalogFallback(seed, measuredDna, lens, env, aiStatus =
 export async function onRequestGet(context) {
     const url = new URL(context.request.url);
     if (url.searchParams.get('health') === '1') {
+        let aiLiveTest = null;
+        if (url.searchParams.get('testAi') === '1' && context.env?.AI) {
+            try {
+                const t0 = Date.now();
+                const r = await context.env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+                    messages: [{ role: 'user', content: 'Return JSON: {"ok":true}' }],
+                    max_tokens: 30
+                });
+                aiLiveTest = { ok: true, ms: Date.now() - t0, sample: String(r?.response || JSON.stringify(r)).slice(0, 80) };
+            } catch (err) {
+                aiLiveTest = { ok: false, error: String(err?.message || err).slice(0, 140) };
+            }
+        }
         return jsonResponse({
             ok: true,
             service: 'the-pairing-table',
-            version: '1.6',
+            version: '2.0',
             kvBound: Boolean(context.env?.PAIRING_KV),
             aiBound: Boolean(context.env?.AI),
             tmdbConfigured: Boolean(context.env?.TMDB_API_KEY),
             deezerEnabled: true,
             reccoBeatsEnabled: true,
-            listenBrainzEnabled: true,
-            deepTelemetry: [
-                'ReccoBeats DSP Audio Features',
-                'Deezer ISRC & Related Graph',
-                'AIC HSL Color & Dimensions',
-                'The Met Measurements',
-                'Open Library Works & Pages',
-                'TMDB Keywords & Credits',
-                'iTunes Runtime & Ratings'
-            ]
+            aiLiveTest
         });
     }
     return jsonResponse({ ok: false, error: 'Use POST /api/pairing-board with { seed, lens } or GET ?health=1' }, 400);
@@ -432,24 +426,23 @@ export async function onRequestPost(context) {
 
     const seed = body?.seed;
     const lens = ['echo', 'counterpoint', 'lineage'].includes(body?.lens) ? body.lens : 'echo';
-    const excludeTitles = Array.isArray(body?.excludeTitles) ? body.excludeTitles.slice(0, 20) : [];
+    const excludeTitles = Array.isArray(body?.excludeTitles) ? body.excludeTitles.slice(0, 16) : [];
 
     if (!seed || !seed.title) {
         return jsonResponse({ ok: false, error: 'Missing seed.title.' }, 400);
     }
 
-    // Step 0: Strip any stale inherited DNA/rationale carried over from a previous Rabbit-Hole pivot
+    // Step 1: Strip any stale inherited pivot DNA & enrich seed cleanly
     const cleanIncomingSeed = { ...seed };
     delete cleanIncomingSeed.dna;
     delete cleanIncomingSeed.rationale;
     delete cleanIncomingSeed.bridges;
     delete cleanIncomingSeed.matchScore;
     delete cleanIncomingSeed.lineageRel;
-    if (cleanIncomingSeed.essence && /Related sonic neighbor|Echoes .* through a shared|Holds .* sensibility|Acts as a /i.test(cleanIncomingSeed.essence)) {
+    if (cleanIncomingSeed.essence && /Related sonic neighbor|Echoes .* through|Pairs with .* through|Holds .* focus|Acts as an? /i.test(cleanIncomingSeed.essence)) {
         cleanIncomingSeed.essence = '';
     }
 
-    // Pull FULL 4-Source Deep Telemetry for this seed BEFORE scoring or calling AI
     let hydratedSeed = await enrichSeedContext(cleanIncomingSeed, context.env);
     if (hydratedSeed.medium === 'music' && hydratedSeed.entityKind === 'artist' && (!hydratedSeed.imageUrl || !hydratedSeed.previewUrl)) {
         const topTrack = await getDeezerArtistTopTrack(hydratedSeed.deezerArtistId || hydratedSeed.title);
@@ -459,7 +452,6 @@ export async function onRequestPost(context) {
         }
     }
 
-    // Compute Measured-Telemetry-First 8-Axis DNA baseline
     const measuredSeedDna = estimateWorkDna(hydratedSeed, { forceRecompute: true });
     if (!hydratedSeed.telemetryLabel) {
         const readout = buildSignalsReadout(hydratedSeed);
@@ -469,7 +461,7 @@ export async function onRequestPost(context) {
     const kv = context.env?.PAIRING_KV;
     const cacheKey = makeCacheKey(hydratedSeed, lens);
 
-    // LAYER 1: Cloudflare KV 30-Day Cache (0 Neurons · Instant; ignores flat-50 entries)
+    // LAYER 1: Cloudflare KV Cache (0 Neurons · Instant)
     if (kv) {
         try {
             const cachedRaw = await kv.get(cacheKey);
@@ -485,19 +477,19 @@ export async function onRequestPost(context) {
                     });
                 }
             }
-        } catch { /* fall through cleanly */ }
+        } catch { /* fall through */ }
     }
 
-    // LAYER 2: Cloudflare Workers AI (grounded in verified telemetry) + Live Verification
-    const aiAttempt = await runWorkersAiBridge(hydratedSeed, measuredSeedDna, lens, context.env, excludeTitles);
+    // LAYER 2: Fast, Compact Workers AI Cultural Sommelier + Step 3 Live Catalog Verification
+    const aiAttempt = await runWorkersAiBridge(hydratedSeed, lens, context.env, excludeTitles);
     if (aiAttempt.result) {
         const aiResult = aiAttempt.result;
-        // Blend AI nuance with measured telemetry so real DSP/HSL/page/runtime numbers always anchor the 8 bars!
+        // Trust AI's holistic understanding of the seed's DNA, anchored gently by real measured telemetry!
         let finalSeedDna = measuredSeedDna;
         if (!isFlatDefaultDna(aiResult.seedDna)) {
             const aiDna = normalizeDna(aiResult.seedDna);
-            const hasStrongTelemetry = Boolean(hydratedSeed.audioFeatures || hydratedSeed.artColorHsl || hydratedSeed.dimensionsCm || hydratedSeed.pageCount || hydratedSeed.runtimeMin);
-            const aiWeight = hasStrongTelemetry ? 0.45 : 0.72;
+            const hasHardDspOrOptical = Boolean(hydratedSeed.audioFeatures || hydratedSeed.artColorHsl);
+            const aiWeight = hasHardDspOrOptical ? 0.55 : 0.78;
             finalSeedDna = {};
             for (const k of DNA_KEYS) {
                 finalSeedDna[k] = clampAxis(Math.round(measuredSeedDna[k] * (1 - aiWeight) + aiDna[k] * aiWeight));
@@ -526,14 +518,6 @@ export async function onRequestPost(context) {
                 }));
         }));
 
-        const emptyMediums = ['book', 'film', 'music', 'art'].filter(m => hydratedQuadrants[m].length === 0);
-        if (emptyMediums.length > 0) {
-            const patchFallback = await runNativeCatalogFallback(enrichedSeed, finalSeedDna, lens, context.env, aiAttempt.status, excludeTitles);
-            for (const m of emptyMediums) {
-                hydratedQuadrants[m] = patchFallback.quadrants[m] || [];
-            }
-        }
-
         const payload = {
             ok: true,
             seed: enrichedSeed,
@@ -541,11 +525,13 @@ export async function onRequestPost(context) {
             quadrants: hydratedQuadrants,
             cached: false,
             aiStatus: aiAttempt.status,
-            engineLayer: 'Layer 2 · Deep Telemetry + Workers AI + Verified Catalogs',
+            engineLayer: 'Layer 2 · AI Sommelier + Verified Catalogs',
             engineLayerCode: 'layer2-ai'
         };
 
-        if (kv) {
+        // Only cache in KV when at least 3 of 4 quadrants have verified AI picks
+        const populatedCount = ['book', 'film', 'music', 'art'].filter(m => hydratedQuadrants[m].length > 0).length;
+        if (kv && populatedCount >= 3) {
             try {
                 await kv.put(cacheKey, JSON.stringify(payload), { expirationTtl: KV_TTL_SECONDS });
             } catch { /* ignore KV quota write failures */ }
@@ -554,11 +540,11 @@ export async function onRequestPost(context) {
         return jsonResponse(payload);
     }
 
-    // LAYER 3: Deep-Telemetry Native Engine (ReccoBeats DSP + Deezer Related + AIC HSL + OL + TMDB)
+    // LAYER 3: Clean Quality-Filtered Native Fallback (Zero Wikipedia style articles, zero academic theses)
     const fallback = await runNativeCatalogFallback(hydratedSeed, measuredSeedDna, lens, context.env, aiAttempt.status, excludeTitles);
     const layerLabel = aiAttempt.status === 'not-bound'
-        ? 'Layer 3 · Deep Telemetry Open-Catalog Engine (Bind Workers AI for Layer 2)'
-        : 'Layer 3 · Deep Telemetry Open-Catalog Engine (Live Fallback)';
+        ? 'Layer 3 · Open-Catalog Engine (Workers AI Not Bound)'
+        : `Layer 3 · Open-Catalog Fallback (${aiAttempt.status.slice(0, 42)})`;
 
     return jsonResponse({
         ok: true,

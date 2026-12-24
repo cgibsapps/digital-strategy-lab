@@ -33,8 +33,8 @@ export function renderMediaFrame(work, size = 'card') {
                 <div class="gallery-plaque">
                     <span class="plaque-eyebrow">${escapeHtml(plaqueTag)}</span>
                     <strong class="plaque-title">${escapeHtml(work.title)}</strong>
-                    <span class="plaque-creator">${escapeHtml(work.creator || 'Unknown')}${work.year ? ` · ${escapeHtml(work.year)}` : ''}</span>
-                    <span class="plaque-sub">${escapeHtml(subtitle)}</span>
+                    ${work.creator && !/^(Unknown|Feature Film|TV Series|Style of)/i.test(work.creator) ? `<span class="plaque-creator">${escapeHtml(work.creator)}${work.year ? ` · ${escapeHtml(work.year)}` : ''}</span>` : (work.year ? `<span class="plaque-creator">${escapeHtml(work.year)}</span>` : '')}
+                    ${subtitle && subtitle !== work.creator && subtitle !== work.title ? `<span class="plaque-sub">${escapeHtml(subtitle)}</span>` : ''}
                     ${work.plaqueNote ? `<span class="plaque-note">${escapeHtml(work.plaqueNote)}</span>` : ''}
                     ${catalogLink ? `<a class="plaque-link" href="${escapeHtml(catalogLink)}" target="_blank" rel="noopener noreferrer">View Official Catalog ↗</a>` : ''}
                 </div>
@@ -231,7 +231,7 @@ export function renderSeedSpotlight(container, boardState, customDna, isTunerOpe
             <div class="seed-meta-col">
                 <div class="seed-badges-row">
                     <span class="medium-pill medium-${seed.medium}">ACTIVE SEED · ${escapeHtml(seedKindLabel)}</span>
-                    <span class="layer-pill" title="Which architecture layer generated this pairing board">${escapeHtml(engineLayer)}</span>
+                    <span class="layer-pill" title="${escapeHtml(boardState.aiStatus ? `Engine diagnostic: ${boardState.aiStatus}` : 'Which architecture layer generated this pairing board')}">${escapeHtml(engineLayer)}</span>
                     
                     ${customDna ? '<span class="tuned-pill">CUSTOM ROOM DNA</span>' : ''}
                 </div>
@@ -386,9 +386,9 @@ export function renderQuadrantBoard(container, boardState, altOffsets, audioStat
                 <div class="card-body">
                     <div class="card-heading-block">
                         <h3 class="card-title">${escapeHtml(item.title)}</h3>
-                        <p class="card-creator">
-                            ${escapeHtml(item.creator || 'Unknown')}${item.year ? ` <span class="card-year">· ${escapeHtml(item.year)}</span>` : ''}
-                        </p>
+                        ${(item.creator && !/^(Unknown|Unknown Author|Feature Film|TV Series)/i.test(item.creator))
+                            ? `<p class="card-creator">${escapeHtml(item.creator)}${item.year ? ` <span class="card-year">· ${escapeHtml(item.year)}</span>` : ''}</p>`
+                            : (item.year ? `<p class="card-creator"><span class="card-year">${escapeHtml(item.year)}</span></p>` : '')}
                         ${item.subLabel ? `<p class="card-sublabel">${escapeHtml(item.subLabel)}</p>` : ''}
                     </div>
 

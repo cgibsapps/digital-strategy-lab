@@ -151,3 +151,15 @@ Open the **Deployments** tab, click `•••` on the latest deploy, and select
 * **Zero DNA Carryover on Pivots:** Clicking **“Make This the Seed →”** strips inherited `dna`, `rationale`, `bridges`, and `matchScore` from the previous board before running fresh 4-source telemetry enrichment and `{ forceRecompute: true }` DNA scoring—stopping dark seeds earlier in a trail from contaminating bright, high-tempo pivots like *Surfin’ Bird*.
 * **3x Faster Edge Response (Zero 16s Silent Timeouts):** Caps Workers AI to 2 fast timeout-guarded models (`9.5s` / `6s`), trims sequential enrichment timeouts, raises the client Edge timeout from `16s` → `26s`, and bumps KV cache keys to `pt:v6:`.
 * **Surf/Garage/Pop-Art/Cult Comedy Coverage (+12 Anchors → 92 Total):** Adds upbeat, frantic, surf-rock, garage, novelty, pop-art, and cult-comedy DNA rules and 12 curated anchors (*Whaam!*, *Campbell’s Soup Cans*, *Keith Haring*, *Pulp Fiction*, *Shaun of the Dead*, *Ferris Bueller*, *The Hitchhiker’s Guide*, *Fear and Loathing*, *Slaughterhouse-Five*, *Rock Lobster*, *Misirlou*, *Blitzkrieg Bop*).
+
+
+---
+
+## 10. What’s New in v2.0 (Complete Architecture Rework)
+* **Fast, Bulletproof Layer 2 (Workers AI Primary Brain):** Cuts AI output tokens in half (compact 2-per-medium JSON -> 2–4 seconds), uses a verified 3-model Cloudflare ladder (`llama-3.3-70b-instruct-fp8-fast` with JSON Mode → `mistral-small-3.1-24b-instruct` → `llama-3.1-8b-instruct` without unsupported `response_format` flags), adds a live diagnostic endpoint **`GET /api/pairing-board?health=1&testAi=1`**, and bumps KV cache keys to **`pt:v7:`**.
+* **Bounded Weighted-Average DNA (Zero 98/2 Saturation):** Replaces additive keyword stacking with bounded weighted target averaging + medium-scoped rules, and stops scanning casual book opening lines (`firstSentence`) so grief novels like *Looking for Alaska* never trigger surf-party rules and Victorian mysteries like *The Prestige* never saturate at 98.
+* **Strict Real-Work Quality Filters (Zero Garbage Cards):**
+  * **Visual Art:** Completely removes Wikipedia genre/movement articles (*"Western painting"*, *"American Impressionism"*, *"Style of painting"*) from recommendations; Layer 3 only queries real attributed CC0 artworks from the Art Institute of Chicago and The Met.
+  * **Books:** Strictly blocks *"Unknown Author"*, film-studies theses (*"The development of the tech-noir film"*), and academic literary criticism (*"Rediscovering magical realism..."*).
+  * **Music & Film:** Blocks SEO-spam compilation tracks (*"(UK Garage & Electronic Music)"*) and removes fake `"Feature Film (2015)"` creator placeholders.
+* **Balanced 120-Work Curated Library (30 per Medium):** Adds 28 missing cultural pillars spanning Victorian mystery/gothic, Old Hollywood glamour, coming-of-age grief, and modern hip-hop/literary realism so even offline fallback matches every mood accurately.

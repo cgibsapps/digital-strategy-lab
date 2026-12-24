@@ -704,10 +704,10 @@ async function init() {
             if (health.tmdbConfigured) parts.push('TMDB');
             parts.push('ReccoBeats DSP · Deezer · Open Library · AIC HSL · Met');
             const aiNote = health.aiBound ? '' : ' · Bind Workers AI for Layer 2';
-            els.backendStatusBadge.textContent = `3-Layer Cloud Engine v1.6 (${parts.join(' · ')}${aiNote})`;
+            els.backendStatusBadge.textContent = `3-Layer Cloud Engine v2.0 (${parts.join(' · ')}${aiNote})`;
             els.backendStatusBadge.classList.add('is-online');
         } else {
-            els.backendStatusBadge.textContent = 'Local Keyless Mode v1.6 (iTunes · MusicBrainz · Open Library · Google Books · AIC · Wikipedia)';
+            els.backendStatusBadge.textContent = 'Local Keyless Mode v2.0 (iTunes · MusicBrainz · Open Library · Google Books · AIC · Wikipedia)';
         }
     }
 }
