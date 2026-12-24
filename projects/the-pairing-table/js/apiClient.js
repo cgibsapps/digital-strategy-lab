@@ -12,7 +12,7 @@
  */
 
 import { ANCHOR_WORKS, ANCHOR_BY_ID } from '../data/anchor-graph.js';
-import { buildBoardFromPool, projectTextToDna, normalizeDna, isFlatDefaultDna, extractDnaBridges } from './dnaEngine.js';
+import { buildBoardFromPool, projectTextToDna, normalizeDna, isFlatDefaultDna, extractDnaBridges, buildSignalsReadout } from './dnaEngine.js';
 
 const HYDRATION_CACHE = new Map();
 const SEARCH_CACHE = new Map();
@@ -337,7 +337,7 @@ async function searchMusicBrainzClient(query, limit = 4) {
 }
 
 async function searchOpenLibraryClient(query, limit = 6) {
-    const url = `https://openlibrary.org/search.json?q=${encodeURIComponent(query)}&limit=${Math.max(10, limit * 2)}&fields=key,title,author_name,first_publish_year,cover_i,subject,isbn,edition_count`;
+    const url = `https://openlibrary.org/search.json?q=${encodeURIComponent(query)}&limit=${Math.max(10, limit * 2)}&fields=key,title,author_name,first_publish_year,cover_i,subject,subject_place,subject_time,subject_person,number_of_pages_median,first_sentence,isbn,edition_count`;
     const data = await fetchJsonWithTimeout(url, {}, 5200);
     if (!data?.docs?.length) return [];
 
@@ -413,6 +413,8 @@ async function searchItunesFilmsClient(query, focused = false) {
         if (!m?.trackName) continue;
         out.push({
             id: `it-film-${m.trackId}`,
+            runtimeMin: m.trackTimeMillis ? Math.round(Number(m.trackTimeMillis) / 60000) : null,
+            contentRating: m.contentAdvisoryRating || '',
             medium: 'film',
             entityKind: 'film',
             badgeLabel: 'FILM',
@@ -453,7 +455,7 @@ async function searchItunesFilmsClient(query, focused = false) {
 }
 
 async function searchArtInstituteClient(query, limit = 4) {
-    const fields = 'id,title,artist_title,date_end,date_display,image_id,is_public_domain,is_boosted,artwork_type_title,medium_display,style_title,classification_title,term_titles';
+    const fields = 'id,title,artist_title,date_end,date_display,image_id,is_public_domain,is_boosted,artwork_type_title,medium_display,style_title,style_titles,classification_title,term_titles,subject_titles,material_titles,technique_titles,color,colorfulness,dimensions_detail,description';
     const url = `https://api.artic.edu/api/v1/artworks/search?q=${encodeURIComponent(query)}&limit=${limit + 2}&fields=${fields}`;
     const data = await fetchJsonWithTimeout(url, {}, 5200);
     if (!data?.data?.length) return [];
@@ -478,6 +480,13 @@ async function searchArtInstituteClient(query, limit = 4) {
 
             return {
                 id: `aic-${a.id}`,
+                aicId: a.id,
+                artColorHsl: a.color && Number.isFinite(Number(a.color.l)) ? { h: Number(a.color.h), l: Number(a.color.l), s: Number(a.color.s) } : null,
+                colorfulness: Number.isFinite(Number(a.colorfulness)) ? Number(a.colorfulness) : null,
+                dimensionsCm: Array.isArray(a.dimensions_detail) && a.dimensions_detail[0] && (a.dimensions_detail[0].height_cm || a.dimensions_detail[0].width_cm)
+                    ? { heightCm: Math.round(Number(a.dimensions_detail[0].height_cm || 0)), widthCm: Math.round(Number(a.dimensions_detail[0].width_cm || 0)), maxCm: Math.max(Number(a.dimensions_detail[0].height_cm || 0), Number(a.dimensions_detail[0].width_cm || 0)) }
+                    : null,
+                materials: [...(a.material_titles || []), ...(a.technique_titles || []), a.medium_display].filter(Boolean).slice(0, 6).map(String),
                 medium: 'art',
                 entityKind: 'artwork',
                 badgeLabel: 'ART',
@@ -766,12 +775,12 @@ async function enrichSeedClientLocal(seed) {
 // ---------------------------------------------------------------------------
 // 3-Layer Board Fetcher (Layer 1 Anchor / KV → Layer 2 Workers AI → Layer 3 Fallback)
 // ---------------------------------------------------------------------------
-export async function fetchPairingBoard(seedWork, lens = 'echo', customDna = null) {
+export async function fetchPairingBoard(seedWork, lens = 'echo', customDna = null, excludeTitles = []) {
     const isCustomTuned = Boolean(customDna);
     const knownAnchor = ANCHOR_BY_ID.get(seedWork.id);
 
     if (isCustomTuned) {
-        const board = buildBoardFromPool(seedWork, lens, [], customDna);
+        const board = buildBoardFromPool(seedWork, lens, [], customDna, excludeTitles);
         return {
             ...board,
             engineLayer: 'Custom Room Tuning · 8-Axis DNA',
@@ -781,7 +790,7 @@ export async function fetchPairingBoard(seedWork, lens = 'echo', customDna = nul
     }
 
     if (knownAnchor && !seedWork.forceEdgeRefresh) {
-        const board = buildBoardFromPool(knownAnchor, lens, []);
+        const board = buildBoardFromPool(knownAnchor, lens, [], null, excludeTitles);
         return {
             ...board,
             engineLayer: edgeApiStatus === 'online'
@@ -796,7 +805,7 @@ export async function fetchPairingBoard(seedWork, lens = 'echo', customDna = nul
         const res = await fetchJsonWithTimeout('/api/pairing-board', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ seed: seedWork, lens })
+            body: JSON.stringify({ seed: seedWork, lens, excludeTitles })
         }, 16000);
 
         if (res && res.ok && res.quadrants) {
@@ -808,7 +817,7 @@ export async function fetchPairingBoard(seedWork, lens = 'echo', customDna = nul
                 : normalizeDna(rawSeed.dna);
             const cleanSeed = { ...rawSeed, dna: safeSeedDna };
 
-            const localBackup = buildBoardFromPool(cleanSeed, lens, []);
+            const localBackup = buildBoardFromPool(cleanSeed, lens, [], null, excludeTitles);
             const mergedQuadrants = {};
 
             for (const m of ['book', 'film', 'music', 'art']) {
@@ -842,11 +851,13 @@ export async function fetchPairingBoard(seedWork, lens = 'echo', customDna = nul
 
     // Local Keyless Mode: enrich seed via Wikipedia/MusicBrainz first so DNA is rich and genre-accurate
     const enrichedLocal = await enrichSeedClientLocal(seedWork);
+    const localReadout = buildSignalsReadout(enrichedLocal);
     const enrichedSeed = {
         ...enrichedLocal,
+        telemetryLabel: enrichedLocal.telemetryLabel || localReadout || '',
         dna: projectTextToDna(enrichedLocal)
     };
-    const board = buildBoardFromPool(enrichedSeed, lens, []);
+    const board = buildBoardFromPool(enrichedSeed, lens, [], null, excludeTitles);
     return {
         ...board,
         engineLayer: 'Layer 3 · Open Catalog DNA Projection (Local Keyless)',

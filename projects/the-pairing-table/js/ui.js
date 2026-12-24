@@ -6,7 +6,7 @@
  */
 
 import { DNA_AXES, MEDIUM_META } from '../data/anchor-graph.js';
-import { LENS_CONFIG, describeAxisPole } from './dnaEngine.js';
+import { LENS_CONFIG, describeAxisPole, buildSignalsReadout } from './dnaEngine.js';
 
 export function escapeHtml(str) {
     return String(str ?? '')
@@ -232,6 +232,7 @@ export function renderSeedSpotlight(container, boardState, customDna, isTunerOpe
                 <div class="seed-badges-row">
                     <span class="medium-pill medium-${seed.medium}">ACTIVE SEED · ${escapeHtml(seedKindLabel)}</span>
                     <span class="layer-pill" title="Which architecture layer generated this pairing board">${escapeHtml(engineLayer)}</span>
+                    
                     ${customDna ? '<span class="tuned-pill">CUSTOM ROOM DNA</span>' : ''}
                 </div>
                 <h2 class="seed-title">${escapeHtml(seed.title)}</h2>
@@ -240,6 +241,12 @@ export function renderSeedSpotlight(container, boardState, customDna, isTunerOpe
                     ${seed.year ? `<span>· ${escapeHtml(seed.year)}</span>` : ''}
                     ${seed.subLabel ? `<span>· ${escapeHtml(seed.subLabel)}</span>` : ''}
                 </p>
+                ${buildSignalsReadout(seed) ? `
+                    <div class="signals-read-strip" title="Real numeric, optical, acoustic &amp; structural data pulled from public APIs to anchor the 8 Aesthetic DNA axes">
+                        <span class="signals-read-label">Signals Read</span>
+                        <span class="signals-read-vals">${escapeHtml(buildSignalsReadout(seed))}</span>
+                    </div>
+                ` : ''}
                 ${seed.essence ? `<p class="seed-essence">${escapeHtml(seed.essence)}</p>` : ''}
                 ${seedAudioHtml}
                 <div class="seed-lens-callout">
@@ -295,7 +302,7 @@ export function renderSeedSpotlight(container, boardState, customDna, isTunerOpe
     `;
 }
 
-export function renderQuadrantBoard(container, boardState, altOffsets, audioState, isLoading) {
+export function renderQuadrantBoard(container, boardState, altOffsets, audioState, isLoading, animateReveal = false) {
     if (!container) return;
 
     if (isLoading) {
@@ -365,7 +372,7 @@ export function renderQuadrantBoard(container, boardState, altOffsets, audioStat
         `).join('');
 
         return `
-            <article class="pairing-card medium-${mediumKey}" data-card-medium="${mediumKey}">
+            <article class="pairing-card medium-${mediumKey}${animateReveal ? ' just-loaded' : ''}" data-card-medium="${mediumKey}">
                 <div class="card-top-bar">
                     <div class="card-top-left">
                         <span class="medium-tag">${escapeHtml(isCompanion ? med.companionLabel : med.label)}</span>

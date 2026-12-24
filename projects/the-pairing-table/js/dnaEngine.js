@@ -148,6 +148,50 @@ export function isFlatDefaultDna(dna) {
  * Rich genre/mood/movement-to-8-axis DNA estimator for unknown works.
  * Guaranteed never to return flat 50s across all 8 axes.
  */
+const SYNTH_ART_MAT_RE = /\b(acrylic|neon|screenprint|serigraph|digital|video|steel|aluminum|plastic|vinyl|chromogenic|c-print|fluorescent|fiberglass|synthetic|industrial|laser|led)\b/i;
+const ORGANIC_ART_MAT_RE = /\b(oil|canvas|woodblock|wood|marble|watercolor|gouache|charcoal|pastel|ink|paper|linen|tempera|fresco|bronze|clay|terracotta|chalk|graphite|etching|engraving|vellum)\b/i;
+const VAST_PLACES_RE = /\b(world|earth|ocean|sea|atlantic|pacific|desert|galaxy|planet|space|cosmos|empire|europe|asia|africa|america|continent|arctic|antarctica|mountain|wilderness)\b/i;
+const INTIMATE_PLACES_RE = /\b(room|bedroom|house|apartment|hotel|diner|cafe|kitchen|village|town|school|campus|boarding school|estate|island|cottage|family)\b/i;
+
+export function buildSignalsReadout(seed) {
+    if (!seed) return '';
+    if (seed.telemetryLabel) return seed.telemetryLabel;
+    const bits = [];
+    if (seed.medium === 'music') {
+        const af = seed.audioFeatures;
+        const bpm = Number(af?.tempo || seed.bpm || 0);
+        if (bpm >= 45) bits.push(`${Math.round(bpm)} BPM`);
+        if (Number.isFinite(af?.valence)) bits.push(`Valence ${af.valence.toFixed(2)}`);
+        if (Number.isFinite(af?.energy)) bits.push(`Energy ${Math.round(af.energy * 100)}%`);
+        if (Number.isFinite(af?.acousticness)) bits.push(`Acoustic ${Math.round(af.acousticness * 100)}%`);
+        if (af?.mode === 1) bits.push('Major');
+        else if (af?.mode === 0) bits.push('Minor');
+        if (seed.tags?.length) {
+            const g = seed.tags.find(t => t.length >= 3 && !['artist', 'song', 'album'].includes(t) && !normalizeText(seed.title || '').includes(normalizeText(t)));
+            if (g) bits.push(g.replace(/\b\w/g, c => c.toUpperCase()));
+        }
+    } else if (seed.medium === 'art') {
+        if (seed.artColorHsl) bits.push(`HSL ${Math.round(seed.artColorHsl.h)}° · L ${Math.round(seed.artColorHsl.l)}%`);
+        if (Number.isFinite(seed.colorfulness)) bits.push(`Colorfulness ${Math.round(seed.colorfulness)}`);
+        if (seed.dimensionsCm?.heightCm && seed.dimensionsCm?.widthCm) bits.push(`${seed.dimensionsCm.heightCm}×${seed.dimensionsCm.widthCm} cm`);
+        if (seed.materials?.[0]) bits.push(seed.materials[0].slice(0, 28));
+        if (seed.movement) bits.push(seed.movement);
+    } else if (seed.medium === 'book') {
+        if (seed.pageCount) bits.push(`${seed.pageCount} pp.`);
+        if (seed.year) bits.push(`First Pub. ${seed.year}`);
+        if (seed.subjectPlaces?.[0]) bits.push(seed.subjectPlaces[0]);
+        if (seed.subjectTimes?.[0]) bits.push(seed.subjectTimes[0]);
+        if (seed.maturityRating === 'MATURE') bits.push('Mature');
+    } else if (seed.medium === 'film') {
+        if (seed.runtimeMin) bits.push(`${seed.runtimeMin} min`);
+        if (seed.contentRating) bits.push(seed.contentRating);
+        if (seed.director) bits.push(`Dir. ${seed.director}`);
+        if (seed.composer) bits.push(`Score: ${seed.composer}`);
+        if (seed.budgetUsd >= 1000000) bits.push(`$${Math.round(seed.budgetUsd / 1000000)}M budget`);
+    }
+    return bits.slice(0, 5).join(' · ');
+}
+
 export function projectTextToDna(work) {
     if (work?.dna && !isFlatDefaultDna(work.dna)) {
         return normalizeDna(work.dna);
@@ -167,7 +211,15 @@ export function projectTextToDna(work) {
         work?.subLabel || '',
         work?.movement || '',
         work?.essence || '',
-        ...(work?.tags || [])
+        work?.tagline || '',
+        work?.firstSentence || '',
+        work?.director || '',
+        work?.composer || '',
+        ...(work?.tags || []),
+        ...(work?.materials || []),
+        ...(work?.subjectPlaces || []),
+        ...(work?.subjectTimes || []),
+        ...(work?.subjectPeople || [])
     ].join(' '));
 
     let matchedRules = 0;
@@ -192,13 +244,134 @@ export function projectTextToDna(work) {
         }
     }
 
+    let measuredCount = 0;
+    const af = work?.audioFeatures;
+    if (af && typeof af === 'object') {
+        if (Number.isFinite(af.valence)) {
+            measuredCount++;
+            const modeAdj = af.mode === 1 ? 8 : (af.mode === 0 ? -9 : 0);
+            dna.luminosity = Math.round(dna.luminosity * 0.25 + clampAxis(af.valence * 88 + 6 + modeAdj) * 0.75);
+            const ac = Number.isFinite(af.acousticness) ? af.acousticness : 0.45;
+            const inst = Number.isFinite(af.instrumentalness) ? af.instrumentalness : 0.1;
+            dna.warmth = Math.round(dna.warmth * 0.30 + clampAxis((af.valence * 0.55 + ac * 0.30 + (1 - inst) * 0.15) * 92 + 4 + modeAdj * 0.5) * 0.70);
+        }
+        if (Number.isFinite(af.energy) || Number.isFinite(af.danceability) || Number.isFinite(af.tempo)) {
+            measuredCount++;
+            const bpmVal = Number.isFinite(af.tempo) && af.tempo > 40 ? af.tempo : Number(work?.bpm || 0);
+            const bpmNorm = bpmVal >= 45 ? Math.max(0, Math.min(1, (bpmVal - 55) / 120)) : 0.5;
+            const en = Number.isFinite(af.energy) ? af.energy : bpmNorm;
+            const da = Number.isFinite(af.danceability) ? af.danceability : en;
+            dna.tempo = Math.round(dna.tempo * 0.22 + clampAxis((en * 0.42 + bpmNorm * 0.36 + da * 0.22) * 92 + 4) * 0.78);
+        }
+        if (Number.isFinite(af.acousticness)) {
+            measuredCount++;
+            dna.texture = Math.round(dna.texture * 0.20 + clampAxis((1 - af.acousticness) * 92 + 4) * 0.80);
+        }
+        if (Number.isFinite(af.energy) && Number.isFinite(af.valence)) {
+            measuredCount++;
+            const modeDark = af.mode === 0 ? 10 : -6;
+            const expAdj = work?.explicitLyrics ? 10 : 0;
+            dna.friction = Math.round(dna.friction * 0.28 + clampAxis((af.energy * (1 - af.valence * 0.85)) * 88 + 10 + modeDark + expAdj) * 0.72);
+        }
+        if (Number.isFinite(af.loudness) || Number.isFinite(af.speechiness)) {
+            measuredCount++;
+            const loudNorm = Number.isFinite(af.loudness) ? Math.max(0, Math.min(1, (af.loudness + 24) / 20)) : 0.55;
+            const sp = Number.isFinite(af.speechiness) ? Math.min(1, af.speechiness * 1.4) : 0.1;
+            const en = Number.isFinite(af.energy) ? af.energy : loudNorm;
+            dna.density = Math.round(dna.density * 0.35 + clampAxis((loudNorm * 0.50 + en * 0.32 + sp * 0.18) * 90 + 5) * 0.65);
+        }
+        if (Number.isFinite(af.instrumentalness) || Number.isFinite(af.liveness)) {
+            const inst = Number.isFinite(af.instrumentalness) ? af.instrumentalness : 0;
+            const live = Number.isFinite(af.liveness) ? af.liveness : 0.15;
+            dna.reality = clampAxis(dna.reality + Math.round(inst * 18 - (live > 0.5 ? 14 : 0)));
+        }
+    } else {
+        const bpm = Number(work?.bpm || 0);
+        if (bpm >= 45 && bpm <= 220) {
+            measuredCount++;
+            dna.tempo = Math.round(dna.tempo * 0.25 + clampAxis(Math.round(((bpm - 56) / 120) * 86 + 10)) * 0.75);
+        }
+        const gain = Number(work?.gain);
+        if (Number.isFinite(gain) && gain < 0 && gain > -30) {
+            measuredCount++;
+            const intensity = clampAxis(Math.round(((gain + 16) / 12) * 80 + 12));
+            dna.density = Math.round(dna.density * 0.68 + intensity * 0.32);
+            dna.friction = Math.round(dna.friction * 0.75 + intensity * 0.25);
+        }
+        if (work?.explicitLyrics === true) dna.friction = clampAxis(dna.friction + 12);
+    }
+
+    const durSec = Number(work?.durationSec || 0);
+    if (durSec >= 60) {
+        measuredCount++;
+        dna.scale = Math.round(dna.scale * 0.55 + clampAxis(Math.round(((durSec - 130) / 260) * 65 + 22)) * 0.45);
+    }
+
+    if (work?.artColorHsl && Number.isFinite(work.artColorHsl.l)) {
+        measuredCount += 2;
+        const { h, l, s } = work.artColorHsl;
+        dna.luminosity = Math.round(dna.luminosity * 0.28 + clampAxis(Math.round(l * 0.96 + 2)) * 0.72);
+        let hueWarmth = 50;
+        if (h <= 68 || h >= 315) hueWarmth = 78 + Math.min(14, s * 0.16);
+        else if (h >= 165 && h <= 265) hueWarmth = 24 - Math.min(12, s * 0.14);
+        else if (h > 68 && h < 165) hueWarmth = 56;
+        else hueWarmth = 42;
+        dna.warmth = Math.round(dna.warmth * 0.38 + clampAxis(hueWarmth) * 0.62);
+    }
+    if (Number.isFinite(work?.colorfulness)) {
+        measuredCount++;
+        dna.density = Math.round(dna.density * 0.55 + clampAxis(Math.round(Math.min(100, work.colorfulness * 1.45))) * 0.45);
+    }
+    if (work?.dimensionsCm && work.dimensionsCm.maxCm > 0) {
+        measuredCount++;
+        const physScale = clampAxis(Math.round((Math.log10(Math.max(12, work.dimensionsCm.maxCm)) - 1.15) * 62 + 16));
+        dna.scale = Math.round(dna.scale * 0.32 + physScale * 0.68);
+    }
+    if (Array.isArray(work?.materials) && work.materials.length) {
+        const matBlob = work.materials.join(' ');
+        if (SYNTH_ART_MAT_RE.test(matBlob)) dna.texture = clampAxis(Math.max(dna.texture, 68) + 8);
+        else if (ORGANIC_ART_MAT_RE.test(matBlob)) dna.texture = clampAxis(Math.min(dna.texture, 30) - 6);
+    }
+
+    const pages = Number(work?.pageCount || 0);
+    if (pages >= 40) {
+        measuredCount++;
+        const pageScore = clampAxis(Math.round(((pages - 110) / 520) * 76 + 14));
+        dna.density = Math.round(dna.density * 0.52 + pageScore * 0.48);
+        dna.scale = Math.round(dna.scale * 0.58 + pageScore * 0.42);
+    }
+    if (work?.maturityRating === 'MATURE') dna.friction = clampAxis(dna.friction + 14);
+    if (Array.isArray(work?.subjectPlaces) && work.subjectPlaces.length) {
+        const placeBlob = work.subjectPlaces.join(' ');
+        if (VAST_PLACES_RE.test(placeBlob)) dna.scale = clampAxis(dna.scale + 16);
+        else if (INTIMATE_PLACES_RE.test(placeBlob)) dna.scale = clampAxis(dna.scale - 14);
+    }
+
+    const runtime = Number(work?.runtimeMin || 0);
+    if (runtime >= 25) {
+        measuredCount++;
+        if (runtime >= 145) { dna.scale = clampAxis(dna.scale + 14); dna.density = clampAxis(dna.density + 10); dna.tempo = clampAxis(dna.tempo - 8); }
+        else if (runtime <= 96) { dna.density = clampAxis(dna.density - 8); dna.tempo = clampAxis(dna.tempo + 8); }
+    }
+    const budget = Number(work?.budgetUsd || 0);
+    if (budget > 0) {
+        measuredCount++;
+        if (budget >= 90000000) { dna.scale = clampAxis(dna.scale + 18); dna.texture = clampAxis(dna.texture + 14); }
+        else if (budget <= 8000000) { dna.scale = clampAxis(dna.scale - 14); dna.texture = clampAxis(dna.texture - 12); }
+    }
+    if (work?.contentRating) {
+        const cr = String(work.contentRating).toUpperCase();
+        if (cr === 'R' || cr === 'NC-17' || cr === 'TV-MA') dna.friction = clampAxis(dna.friction + 14);
+        else if (cr === 'G' || cr === 'TV-Y' || cr === 'TV-G') { dna.friction = clampAxis(dna.friction - 18); dna.luminosity = clampAxis(dna.luminosity + 12); dna.warmth = clampAxis(dna.warmth + 12); }
+    }
+
     const seedStr = `${work?.medium || ''}|${normalizeText(work?.title || '')}|${normalizeText(work?.creator || '')}`;
     let h = 2166136261;
     for (let i = 0; i < seedStr.length; i++) {
         h ^= seedStr.charCodeAt(i);
         h = Math.imul(h, 16777619);
     }
-    const amp = matchedRules === 0 ? 18 : 8;
+    const amp = measuredCount >= 3 ? 4 : (matchedRules === 0 ? 18 : 8);
     DNA_AXES.forEach((ax, idx) => {
         const nibble = ((h >>> ((idx * 4) % 28)) & 15) / 15;
         const offset = Math.round((nibble * 2 - 1) * amp);
@@ -353,7 +526,7 @@ export function buildEditorialRationale(seed, cand, lens, lineageRel = null) {
     return `Shares ${seed.title}’s ${traitA} atmosphere and ${traitB} pulse—translating the same emotional wavelength into ${medWord}.`;
 }
 
-export function buildBoardFromPool(seedWork, lens = 'echo', extraCandidates = [], customDnaOverride = null) {
+export function buildBoardFromPool(seedWork, lens = 'echo', extraCandidates = [], customDnaOverride = null, excludeTitles = []) {
     const seedDna = customDnaOverride
         ? normalizeDna(customDnaOverride)
         : projectTextToDna(seedWork);
@@ -395,6 +568,7 @@ export function buildBoardFromPool(seedWork, lens = 'echo', extraCandidates = []
     }
 
     const seedTags = new Set((seedClean.tags || []).map(t => normalizeText(t)));
+    const recentExcludeSet = new Set((excludeTitles || []).map(t => normalizeText(t)));
     const quadrants = { book: [], film: [], music: [], art: [] };
 
     for (const cand of pool) {
@@ -430,9 +604,11 @@ export function buildBoardFromPool(seedWork, lens = 'echo', extraCandidates = []
             }
         }
 
+        const repeatPenalty = recentExcludeSet.has(normalizeText(cand.title || '')) ? 14 : 0;
         quadrants[cand.medium].push({
             ...cand,
             matchScore,
+            _rankScore: matchScore - repeatPenalty,
             lineageRel,
             bridges: extractDnaBridges(seedDna, cand.dna, lens),
             rationale: buildEditorialRationale(seedClean, cand, lens, lineageRel)
@@ -440,8 +616,8 @@ export function buildBoardFromPool(seedWork, lens = 'echo', extraCandidates = []
     }
 
     for (const m of Object.keys(quadrants)) {
-        quadrants[m].sort((a, b) => b.matchScore - a.matchScore);
-        quadrants[m] = quadrants[m].slice(0, 4);
+        quadrants[m].sort((a, b) => (b._rankScore ?? b.matchScore) - (a._rankScore ?? a.matchScore));
+        quadrants[m] = quadrants[m].slice(0, 4).map(({ _rankScore, ...rest }) => rest);
     }
 
     return {

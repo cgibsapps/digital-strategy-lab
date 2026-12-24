@@ -5,7 +5,7 @@
         all: {
             label: 'All 86 Tools',
             order: ['clear-stories', 'money-odds', 'discovery-matchers', 'planners-utilities', 'teams-campaigns', 'web-email-checks', 'social-connection'],
-            summary: 'Showing the full archive: all 7 tracks (85 working tools).'
+            summary: 'Showing the full archive: all 7 tracks (86 working tools).'
         },
         stories: {
             label: 'Clear Stories & Explainers',
@@ -20,7 +20,7 @@
         discovery: {
             label: 'Smart Matchers & Discovery',
             order: ['discovery-matchers'],
-            summary: 'Showing Track 03: Smart Matchers & Discovery Guides (10 tools).'
+            summary: 'Showing Track 03: Smart Matchers & Discovery Guides (11 tools).'
         },
         planners: {
             label: 'Personal Planners & Utilities',
@@ -83,7 +83,7 @@
                 : 'Browse All 86 Tools (7 Tracks)';
         }
         if (!archiveOpen && statusEl) {
-            statusEl.textContent = 'Showing all 17 flagship workbenches & standalones above. Open the individual 86-module archive or pick a track below.';
+            statusEl.textContent = 'Showing all 18 flagship destinations above (5 standalones + 13 workbenches). Open the individual 86-module archive or pick a track below.';
             focusBtns.forEach(btn => btn.setAttribute('aria-pressed', 'false'));
         }
         if (archiveOpen && scrollIntoView && tracksContainer) {
@@ -359,6 +359,8 @@
     const suiteCards = Array.from(document.querySelectorAll('#suitesGrid .suite-card'));
 
     if (suiteFilterBtns.length && suiteCards.length) {
+        const suiteGroups = Array.from(document.querySelectorAll('#suitesGrid .suites-group'));
+
         function applySuiteFilter(filterVal) {
             suiteFilterBtns.forEach(btn => {
                 btn.setAttribute('aria-pressed', btn.dataset.suiteFilter === filterVal ? 'true' : 'false');
@@ -375,6 +377,19 @@
                     card.hidden = card.dataset.track !== targetTrack;
                 } else {
                     card.hidden = false;
+                }
+            });
+
+            // Auto-hide empty section headers and update visible count pills cleanly
+            suiteGroups.forEach(group => {
+                const visibleCards = Array.from(group.querySelectorAll('.suite-card')).filter(c => !c.hidden);
+                group.hidden = visibleCards.length === 0;
+                const pill = group.querySelector('.suites-group-count');
+                if (pill) {
+                    const noun = group.dataset.groupKind === 'standalone'
+                        ? (visibleCards.length === 1 ? 'Standalone' : 'Standalones')
+                        : (visibleCards.length === 1 ? 'Workbench' : 'Workbenches');
+                    pill.textContent = `${visibleCards.length} ${noun}`;
                 }
             });
         }
@@ -402,12 +417,14 @@
             });
         });
         (wbRegistry.standalones || []).forEach(st => {
+            const descText = st.desc || st.tagline || '';
+            const kwText = Array.isArray(st.keywords) ? st.keywords.join(' ') : '';
             searchIndex.push({
                 title: st.title,
-                subtitle: st.desc,
+                subtitle: descText,
                 suiteLabel: 'Standalone',
                 url: st.url,
-                haystack: `${st.title || ''} ${st.slug || ''} ${st.desc || ''} ${st.badge || ''}`.toLowerCase()
+                haystack: `${st.title || ''} ${st.slug || ''} ${descText} ${st.badge || ''} ${kwText}`.toLowerCase()
             });
         });
 

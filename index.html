@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Christian Gibson | Digital Strategy Lab</title>
-    <meta name="description" content="85 interactive web tools, live open-data utilities, and plain-English explainers built by Christian Gibson in Washington, DC.">
+    <meta name="description" content="86 interactive web tools organized into 13 multi-module workbenches and 5 flagship standalones—built by Christian Gibson in Washington, DC.">
     <link rel="canonical" href="https://cgibsonlab.com/">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23181715'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' font-weight='700' fill='%23fdba74' text-anchor='middle'>CG</text></svg>">
 
@@ -17,7 +17,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://cgibsonlab.com/">
     <meta property="og:title" content="Christian Gibson | Digital Strategy Lab">
-    <meta property="og:description" content="85 working web tools, live open-data utilities, and plain-English explainers built by Christian Gibson in Washington, DC.">
+    <meta property="og:description" content="86 working web tools, cross-media cultural matchers, live open-data utilities, and plain-English explainers built by Christian Gibson in Washington, DC.">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Christian Gibson | Digital Strategy Lab">
     <meta name="twitter:description" content="Interactive digital strategy, content operations, travel, music, and web utilities by Christian Gibson (Washington, DC).">
@@ -67,7 +67,7 @@
                 <p class="hero-eyebrow">Christian Gibson &bull; Washington, DC</p>
                 <h1>Digital Strategy Lab</h1>
                 <p class="subtitle">
-                    Small, working web tools built for real life and digital teams: live DNS and email checks, PDF-to-web converters, honest sports and music math, travel finders, and plain-English explainers.
+                    Working web apps and modular suites built for real life and digital teams: cross-media cultural discovery, travel &amp; group hosting, honest music and sports math, live DNS/email checks, and plain-English explainers.
                 </p>
                 <div class="hero-actions" aria-label="Profile and contact links">
                     <a href="https://www.linkedin.com/in/christiangibson1/" class="hero-link primary" target="_blank" rel="noopener">LinkedIn &#8599;</a>
@@ -134,290 +134,330 @@
                 <div class="job-pack-actions">
                     <a href="#" id="jobPackWorkbenchBtn" class="btn primary" hidden>Open Combined Workbench &rarr;</a>
                     <button type="button" id="copyPackUrlBtn" class="btn secondary">Copy Direct Pack Link</button>
-                    <button type="button" id="exitPackBtn" class="btn secondary">View Full Lab (17 Suites / 86 Modules)</button>
+                    <button type="button" id="exitPackBtn" class="btn secondary">View Full Lab (18 Destinations / 86 Modules)</button>
                 </div>
             </div>
             <div id="jobPackGrid" class="projects-grid"></div>
         </section>
 
-        <!-- Start Here: 17 Flagship Workbenches & Standalones (Housing All 86 Live Modules) -->
+        <!-- Start Here: 18 Flagship Destinations (5 Standalone Apps + 13 Multi-Module Workbenches) -->
         <section id="featuredSection" class="favorites-section suites-showcase" aria-labelledby="featuredHeading">
             <div class="section-heading-row suites-header-row">
                 <div>
-                    <span class="track-eyebrow">Modular Lab Architecture &bull; 13 Multi-Module Workbenches + 5 Standalones</span>
-                    <h2 id="featuredHeading">17 Flagship Workbenches &amp; Standalones</h2>
-                    <p class="track-desc">All 85 interactive lab tools organized into 13 cohesive multi-module workbenches (with shared workflow context and live tab switching) plus 4 distinct standalones. Click any module chip to jump straight into that tool.</p>
+                    <span class="track-eyebrow">Modular Lab Architecture &bull; 5 Flagship Standalones + 13 Multi-Module Workbenches</span>
+                    <h2 id="featuredHeading">18 Flagship Destinations</h2>
+                    <p class="track-desc">All 86 live tools organized cleanly into <strong>5 standalone flagship apps</strong> and <strong>13 cohesive multi-module workbenches</strong> (with shared workflow context and live tab switching). Filter by theme or search any module directly below.</p>
                 </div>
             </div>
 
             <div class="suites-controls">
                 <div class="suite-filter-pills" role="group" aria-label="Filter flagship destinations">
-                    <button type="button" class="suite-filter-btn" data-suite-filter="all" aria-pressed="true">All 17 Destinations</button>
+                    <button type="button" class="suite-filter-btn" data-suite-filter="all" aria-pressed="true">All 18 Destinations</button>
+                    <button type="button" class="suite-filter-btn" data-suite-filter="standalone" aria-pressed="false">Standalones (5)</button>
                     <button type="button" class="suite-filter-btn" data-suite-filter="workbench" aria-pressed="false">Workbenches (13)</button>
-                    <button type="button" class="suite-filter-btn" data-suite-filter="standalone" aria-pressed="false">Standalones (4)</button>
-                    <button type="button" class="suite-filter-btn" data-suite-filter="track:clear-stories" aria-pressed="false">Editorial &amp; Civic</button>
-                    <button type="button" class="suite-filter-btn" data-suite-filter="track:money-odds" aria-pressed="false">Money, Music &amp; Sports</button>
-                    <button type="button" class="suite-filter-btn" data-suite-filter="track:teams-campaigns" aria-pressed="false">Agency &amp; Ops</button>
-                    <button type="button" class="suite-filter-btn" data-suite-filter="track:web-email-checks" aria-pressed="false">Web &amp; Email</button>
+                    <button type="button" class="suite-filter-btn" data-suite-filter="track:discovery-matchers" aria-pressed="false">Discovery &amp; Culture</button>
                     <button type="button" class="suite-filter-btn" data-suite-filter="track:planners-utilities" aria-pressed="false">Travel &amp; Local</button>
                     <button type="button" class="suite-filter-btn" data-suite-filter="track:social-connection" aria-pressed="false">Human OS &amp; Social</button>
+                    <button type="button" class="suite-filter-btn" data-suite-filter="track:money-odds" aria-pressed="false">Money, Music &amp; Sports</button>
+                    <button type="button" class="suite-filter-btn" data-suite-filter="track:clear-stories" aria-pressed="false">Editorial &amp; Civic</button>
+                    <button type="button" class="suite-filter-btn" data-suite-filter="track:teams-campaigns" aria-pressed="false">Agency &amp; Ops</button>
+                    <button type="button" class="suite-filter-btn" data-suite-filter="track:web-email-checks" aria-pressed="false">Web &amp; Email</button>
                 </div>
 
                 <div class="module-jump-box">
-                    <label class="sr-only" for="moduleQuickJumpInput">Search and jump to any of the 85 lab modules</label>
-                    <input type="search" id="moduleQuickJumpInput" class="module-jump-input" placeholder="Quick-jump across all 85 modules (e.g., DNS, FOIA, Jet Lag, Praise)..." autocomplete="off">
+                    <label class="sr-only" for="moduleQuickJumpInput">Search and jump to any of the 86 lab modules</label>
+                    <input type="search" id="moduleQuickJumpInput" class="module-jump-input" placeholder="Quick-jump across all 86 modules (e.g., Pairing Table, Stampbook, DNS, FOIA, Praise)..." autocomplete="off">
                     <div id="moduleQuickJumpResults" class="module-jump-results" hidden></div>
                 </div>
             </div>
 
-            <div id="suitesGrid" class="projects-grid suites-grid">
-                <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="travel-command-suite" data-track="planners-utilities">
-                    <div>
-                        <div class="suite-card-top">
-                            <span class="card-tag">Track 04 • Planners &amp; Utilities</span>
-                            <span class="workbench-badge">9 Modules</span>
+            <div id="suitesGrid">
+                <!-- Group 1: 5 Flagship Standalone Apps (Newest Creations First) -->
+                <div class="suites-group" id="standalonesGroup" data-group-kind="standalone">
+                    <div class="suites-group-header">
+                        <div>
+                            <span class="suites-group-eyebrow">New &amp; Featured Builds</span>
+                            <h3 class="suites-group-title">Flagship Standalone Apps</h3>
                         </div>
-                        <h3>Rollcall &amp; Smart Travel Command Suite</h3>
-                        <p>Bucket lists, destination dupes, weather, deals, FX, transit, and group trip splits—all in one place.</p>
+                        <span class="suites-group-count" id="standalonesCountPill">5 Standalones</span>
                     </div>
-                    <div class="card-actions">
-                        <a href="/projects/travel-command-suite/" class="btn primary">Open Workbench &rarr;</a>
+
+                    <div class="projects-grid suites-grid" id="standalonesGrid">
+                        <article class="project-card suite-card standalone-card pairing-table-featured" data-suite-kind="standalone" data-project-slug="the-pairing-table" data-track="discovery-matchers">
+                            <div class="pairing-featured-copy">
+                                <div class="suite-card-top">
+                                    <span class="card-tag">Track 03 &bull; 4-Medium Cultural Sommelier</span>
+                                    <span class="badge-cluster">
+                                        <span class="new-pill">New</span>
+                                        <span class="workbench-badge is-standalone">Standalone Flagship</span>
+                                    </span>
+                                </div>
+                                <h3>The Pairing Table — Books, Film, Music &amp; Fine Art</h3>
+                                <p>Type any book, movie, song, musical artist, or artwork to decode its 8-axis Aesthetic DNA and curate a four-medium pairing salon across Echo, Counterpoint, and Lineage lenses—powered by real DSP audio features, museum HSL color &amp; canvas dimensions, book/film metadata, 30s audio previews, and a time-aware Day/Night gallery.</p>
+                            </div>
+                            <div class="card-actions pairing-featured-actions">
+                                <a href="/projects/the-pairing-table/" class="btn primary">Open Pairing Table &rarr;</a>
+                                <a href="https://github.com/cgibsapps/digital-strategy-lab/blob/main/docs/guides/the-pairing-table-guide.md" class="btn secondary" target="_blank" rel="noopener">Guide</a>
+                                <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/the-pairing-table" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                            </div>
+                        </article>
+
+                        <article class="project-card suite-card standalone-card" data-suite-kind="standalone" data-project-slug="rollcall-live" data-track="planners-utilities">
+                            <div>
+                                <div class="suite-card-top">
+                                    <span class="card-tag">Live Friends App &bull; Cloudflare D1 + PINs</span>
+                                    <span class="workbench-badge is-standalone">Standalone</span>
+                                </div>
+                                <h3>Rollcall Live (v2): Real-Friends Trip &amp; Hosting Hub</h3>
+                                <p>Live group-trip deployment kept cleanly isolated from the zero-PII lab sandbox: unguessable trip URLs, 6-digit Host PIN, 4-digit Guest PIN, bulk roster paste, actual cost tracking, and Pure App Mode (?app=true).</p>
+                            </div>
+                            <div class="card-actions">
+                                <a href="/projects/rollcall-live/" class="btn primary">Open Rollcall Live</a>
+                                <a href="/projects/rollcall-live/?app=true" class="btn secondary">Pure App Mode</a>
+                                <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/rollcall-live" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                            </div>
+                        </article>
+
+                        <article class="project-card mind-game-card mind-game-featured suite-card" data-suite-kind="standalone" data-project-slug="mind-game" data-track="discovery-matchers">
+                            <div class="mind-card-aurora" aria-hidden="true"></div>
+                            <div class="mind-card-content">
+                                <span class="card-tag mind-card-tag">Standalone Labyrinth &bull; Ender&#x27;s Game Inspired</span>
+                                <h3>The Mind Game — Surreal Starter Aptitude Labyrinth</h3>
+                                <p>Twelve surreal, conversational chambers synthesized from the top 10 free aptitude tests with zero Likert scales. Play in Pure Immersive mode or toggle the Battle School Observer Sidebar to decode every choice in real time.</p>
+                            </div>
+                            <div class="card-actions mind-card-actions">
+                                <a href="/projects/mind-game/" class="btn primary mind-btn-primary">Enter the Mind Game &rarr;</a>
+                                <a href="/projects/mind-game/?mode=observer" class="btn secondary mind-btn-secondary">Observer Sidebar</a>
+                                <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/mind-game" class="btn secondary mind-btn-secondary" target="_blank" rel="noopener">Source</a>
+                            </div>
+                        </article>
+
+                        <article class="project-card suite-card standalone-card" data-suite-kind="standalone" data-project-slug="survive-launch-friday" data-track="teams-campaigns">
+                            <div>
+                                <div class="suite-card-top">
+                                    <span class="card-tag">Standalone 2-Min Game &bull; Launch Humor</span>
+                                    <span class="workbench-badge is-standalone">Standalone</span>
+                                </div>
+                                <h3>&ldquo;Survive Launch Friday&rdquo; Text Adventure</h3>
+                                <p>It&#x27;s 3:45 PM on a Friday and the CEO just emailed a &ldquo;quick tweak&rdquo; to the live site. Make six calm calls to get through launch day with your sanity intact.</p>
+                            </div>
+                            <div class="card-actions">
+                                <a href="/projects/survive-launch-friday/" class="btn primary">Play Adventure</a>
+                                <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/survive-launch-friday" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                            </div>
+                        </article>
+
+                        <article class="project-card suite-card standalone-card" data-suite-kind="standalone" data-project-slug="anyone-but-cowboys" data-track="discovery-matchers">
+                            <div>
+                                <div class="suite-card-top">
+                                    <span class="card-tag">Standalone Novelty &bull; NFL Fandom Matcher</span>
+                                    <span class="workbench-badge is-standalone">Standalone</span>
+                                </div>
+                                <h3>&ldquo;Anyone But the Cowboys&rdquo; NFL Matcher</h3>
+                                <p>Need a new NFL team with zero bandwagon guilt? Answer a few quick personality questions to get paired with your ideal non-Cowboys franchise and instant trash-talk starter pack.</p>
+                            </div>
+                            <div class="card-actions">
+                                <a href="/projects/anyone-but-cowboys/" class="btn primary">Find Your Team</a>
+                                <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/anyone-but-cowboys" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                            </div>
+                        </article>
                     </div>
-                </article>
-                <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="human-os-workbench" data-track="social-connection">
-                    <div>
-                        <div class="suite-card-top">
-                            <span class="card-tag">Track 07 • Social &amp; Human Experiments</span>
-                            <span class="workbench-badge">8 Modules</span>
-                        </div>
-                        <h3>Human Operating System Workbench</h3>
-                        <p>Eight connected personal-growth and household exercises that feed one private weekly values notebook.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/human-os-workbench/" class="btn primary">Open Workbench &rarr;</a>
-                    </div>
-                </article>
-                <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="common-thread-studio" data-track="social-connection">
-                    <div>
-                        <div class="suite-card-top">
-                            <span class="card-tag">Track 07 • Social &amp; Human Experiments</span>
-                            <span class="workbench-badge">4 Modules</span>
-                        </div>
-                        <h3>Common Thread Studio — DC Social Connection</h3>
-                        <p>One DC social-connection concept across four lenses: consumer app, business model, matching math, and live host ops.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/common-thread-studio/" class="btn primary">Open Workbench &rarr;</a>
-                    </div>
-                </article>
-                <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="music-culture-lab" data-track="money-odds">
-                    <div>
-                        <div class="suite-card-top">
-                            <span class="card-tag">Track 02 • Honest Money, Odds &amp; Deals</span>
-                            <span class="workbench-badge">8 Modules</span>
-                        </div>
-                        <h3>Music Industry, Craft &amp; Live-Show Lab</h3>
-                        <p>Two connected wings: how music money and songwriting work, plus indie discovery and live-show planning.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/music-culture-lab/" class="btn primary">Open Workbench &rarr;</a>
-                    </div>
-                </article>
-                <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="email-lifecycle-studio" data-track="web-email-checks">
-                    <div>
-                        <div class="suite-card-top">
-                            <span class="card-tag">Track 06 • Website &amp; Email Checkers</span>
-                            <span class="workbench-badge">4 Modules</span>
-                        </div>
-                        <h3>Email &amp; Lifecycle Marketing Studio</h3>
-                        <p>A 4-stage CRM workflow in order: map the journey, set suppression rules, QA live HTML, and verify A/B tests.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/email-lifecycle-studio/" class="btn primary">Open Workbench &rarr;</a>
-                    </div>
-                </article>
-                <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="editorial-search-studio" data-track="clear-stories">
-                    <div>
-                        <div class="suite-card-top">
-                            <span class="card-tag">Track 01 • Clear Stories &amp; Explainers</span>
-                            <span class="workbench-badge">7 Modules</span>
-                        </div>
-                        <h3>Editorial, Plain-Language &amp; Search Intelligence Studio</h3>
-                        <p>Convert dense PDFs, sharpen voice, cut jargon, grade AI-search clarity, and triage aging web pages.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/editorial-search-studio/" class="btn primary">Open Workbench &rarr;</a>
-                    </div>
-                </article>
-                <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="growth-strategy-workbench" data-track="money-odds">
-                    <div>
-                        <div class="suite-card-top">
-                            <span class="card-tag">Track 02 • Honest Money, Odds &amp; Deals</span>
-                            <span class="workbench-badge">6 Modules</span>
-                        </div>
-                        <h3>B2B Growth &amp; Executive Strategy Workbench</h3>
-                        <p>Connect LTV:CAC unit math, 90-day roadmaps, demand campaigns, budget pivots, and CFO-ready QBRs.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/growth-strategy-workbench/" class="btn primary">Open Workbench &rarr;</a>
-                    </div>
-                </article>
-                <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="agency-ops-os" data-track="teams-campaigns">
-                    <div>
-                        <div class="suite-card-top">
-                            <span class="card-tag">Track 05 • Running Teams &amp; Campaigns</span>
-                            <span class="workbench-badge">12 Modules</span>
-                        </div>
-                        <h3>Agency Client Ops &amp; Delivery OS</h3>
-                        <p>Twelve agency and creative-ops tools organized into three wings: Account Health, Pod & Traffic, and Playbooks.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/agency-ops-os/" class="btn primary">Open Workbench &rarr;</a>
-                    </div>
-                </article>
-                <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="web-launch-care-suite" data-track="web-email-checks">
-                    <div>
-                        <div class="suite-card-top">
-                            <span class="card-tag">Track 06 • Website &amp; Email Checkers</span>
-                            <span class="workbench-badge">6 Modules</span>
-                        </div>
-                        <h3>Website Launch &amp; CMS Care Suite</h3>
-                        <p>Guide a site from CMS choice and dev handoff through live Cloudflare DNS checks, 301 redirects, and WordPress care.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/web-launch-care-suite/" class="btn primary">Open Workbench &rarr;</a>
-                    </div>
-                </article>
-                <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="advancement-mission-hub" data-track="teams-campaigns">
-                    <div>
-                        <div class="suite-card-top">
-                            <span class="card-tag">Track 05 • Running Teams &amp; Campaigns</span>
-                            <span class="workbench-badge">4 Modules</span>
-                        </div>
-                        <h3>Advancement &amp; Mission Digital Ops Hub</h3>
-                        <p>Four mission-sector web tools for higher-ed and nonprofits: giving campaigns, intake triage, web hygiene, and events.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/advancement-mission-hub/" class="btn primary">Open Workbench &rarr;</a>
-                    </div>
-                </article>
-                <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="civic-accountability-desk" data-track="clear-stories">
-                    <div>
-                        <div class="suite-card-top">
-                            <span class="card-tag">Track 01 • Clear Stories &amp; Explainers</span>
-                            <span class="workbench-badge">4 Modules</span>
-                        </div>
-                        <h3>Civic Transparency &amp; Accountability Desk</h3>
-                        <p>Decode campaign filings, track FOIA clocks, launch 60-minute rapid responses, and protect donor lists.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/civic-accountability-desk/" class="btn primary">Open Workbench &rarr;</a>
-                    </div>
-                </article>
-                <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="sports-reality-lab" data-track="money-odds">
-                    <div>
-                        <div class="suite-card-top">
-                            <span class="card-tag">Track 02 • Honest Money, Odds &amp; Deals</span>
-                            <span class="workbench-badge">5 Modules</span>
-                        </div>
-                        <h3>Sports Reality &amp; Probability Lab</h3>
-                        <p>Five interactive sports probability tools: live odds vig math, tanking tradeoffs, career variance, fluke luck, and fandom.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/sports-reality-lab/" class="btn primary">Open Workbench &rarr;</a>
-                    </div>
-                </article>
-                <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="dc-field-weekend-guide" data-track="discovery-matchers">
-                    <div>
-                        <div class="suite-card-top">
-                            <span class="card-tag">Track 03 • Smart Matchers &amp; Discovery</span>
-                            <span class="workbench-badge">4 Modules</span>
-                        </div>
-                        <h3>DC Field, Nature &amp; Weekend Guide</h3>
-                        <p>Four local Washington, DC guides: off-the-Mall neighborhood spins, quick outdoor resets, live wildlife, and native plants.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/dc-field-weekend-guide/" class="btn primary">Open Workbench &rarr;</a>
-                    </div>
-                </article>
-                <article class="project-card suite-card standalone-card" data-suite-kind="standalone" data-project-slug="rollcall-live" data-track="planners-utilities">
-                    <div>
-                        <div class="suite-card-top">
-                            <span class="card-tag">Standalone Live App • Cloudflare D1 + PINs</span>
-                            <span class="workbench-badge is-standalone">Standalone</span>
-                        </div>
-                        <h3>Rollcall Live (v2): Real-Friends Trip &amp; Hosting Hub</h3>
-                        <p>Live group-trip deployment kept cleanly isolated from the zero-PII lab sandbox: unguessable trip URLs, 6-digit Host PIN, 4-digit Guest PIN, bulk roster paste, actual cost tracking, and Pure App Mode (?app=true).</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/rollcall-live/" class="btn primary">Open Rollcall Live</a>
-                        <a href="/projects/rollcall-live/?app=true" class="btn secondary">Pure App Mode</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/rollcall-live" class="btn secondary" target="_blank" rel="noopener">Source</a>
-                    </div>
-                </article>
-                <article class="project-card mind-game-card mind-game-featured suite-card" data-suite-kind="standalone" data-project-slug="mind-game" data-track="discovery-matchers">
-                    <div class="mind-card-aurora" aria-hidden="true"></div>
-                    <div class="mind-card-content">
-                        <span class="card-tag mind-card-tag">Standalone Labyrinth • Ender&#x27;s Game Inspired</span>
-                        <h3>The Mind Game — Surreal Starter Aptitude Labyrinth</h3>
-                        <p>Twelve surreal, conversational chambers synthesized from the top 10 free aptitude tests with zero Likert scales. Play in Pure Immersive mode or toggle the Battle School Observer Sidebar to decode every choice in real time.</p>
-                    </div>
-                    <div class="card-actions mind-card-actions">
-                        <a href="/projects/mind-game/" class="btn primary mind-btn-primary">Enter the Mind Game →</a>
-                        <a href="/projects/mind-game/?mode=observer" class="btn secondary mind-btn-secondary">Observer Sidebar</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/mind-game" class="btn secondary mind-btn-secondary" target="_blank" rel="noopener">Source</a>
-                    </div>
-                </article>
-                <article class="project-card suite-card standalone-card" data-suite-kind="standalone" data-project-slug="survive-launch-friday" data-track="teams-campaigns">
-                    <div>
-                        <div class="suite-card-top">
-                            <span class="card-tag">Standalone 2-Min Game • Launch Humor</span>
-                            <span class="workbench-badge is-standalone">Standalone</span>
-                        </div>
-                        <h3>“Survive Launch Friday” Text Adventure</h3>
-                        <p>It&#x27;s 3:45 PM on a Friday and the CEO just emailed a “quick tweak” to the live site. Make six calm calls to get through launch day with your sanity intact.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/survive-launch-friday/" class="btn primary">Play Adventure</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/survive-launch-friday" class="btn secondary" target="_blank" rel="noopener">Source</a>
-                    </div>
-                </article>
-                <article class="project-card suite-card standalone-card" data-suite-kind="standalone" data-project-slug="anyone-but-cowboys" data-track="discovery-matchers">
-                    <div>
-                        <div class="suite-card-top">
-                            <span class="card-tag">Standalone Novelty • NFL Fandom Matcher</span>
-                            <span class="workbench-badge is-standalone">Standalone</span>
-                        </div>
-                        <h3>“Anyone But the Cowboys” NFL Matcher</h3>
-                        <p>Need a new NFL team with zero bandwagon guilt? Answer a few quick personality questions to get paired with your ideal non-Cowboys franchise and instant trash-talk starter pack.</p>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/projects/anyone-but-cowboys/" class="btn primary">Find Your Team</a>
-                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/anyone-but-cowboys" class="btn secondary" target="_blank" rel="noopener">Source</a>
-                    </div>
-                </article>
-            
-            <article class="suite-card" data-project-slug="the-pairing-table" data-track="discovery-matchers" data-focus-groups="all,discovery,fun">
-                <div class="suite-card-top">
-                    <span class="card-tag">Track 03 &bull; 4-Medium Cultural Sommelier</span>
-                    <span class="workbench-badge is-standalone">Standalone Flagship</span>
                 </div>
-                <h3>The Pairing Table</h3>
-                <p>Type any book, film, song, or work of visual art to decode its 8-axis Aesthetic DNA and steer a four-medium pairing board across Echo, Counterpoint, and Lineage lenses&mdash;with inline 30s audio previews, museum CC0 art, and a time-aware Day/Night gallery.</p>
-                <div class="card-actions">
-                    <a href="/projects/the-pairing-table/" class="btn primary">Launch Tool &#8599;</a>
-                    <a href="/docs/guides/the-pairing-table-guide.md" class="btn secondary">Guide</a>
+
+                <!-- Group 2: 13 Multi-Module Workbenches (Housing 81 Connected Tools) -->
+                <div class="suites-group" id="workbenchesGroup" data-group-kind="workbench">
+                    <div class="suites-group-header">
+                        <div>
+                            <span class="suites-group-eyebrow">Connected Multi-Tool Suites</span>
+                            <h3 class="suites-group-title">Multi-Module Workbenches</h3>
+                        </div>
+                        <span class="suites-group-count" id="workbenchesCountPill">13 Workbenches</span>
+                    </div>
+
+                    <div class="projects-grid suites-grid" id="workbenchesGrid">
+                        <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="travel-command-suite" data-track="planners-utilities">
+                            <div>
+                                <div class="suite-card-top">
+                                    <span class="card-tag">Track 04 &bull; Planners &amp; Utilities</span>
+                                    <span class="badge-cluster">
+                                        <span class="new-pill is-subtle">+Stampbook</span>
+                                        <span class="workbench-badge">9 Modules</span>
+                                    </span>
+                                </div>
+                                <h3>Rollcall &amp; Smart Travel Command Suite</h3>
+                                <p>Stampbook travel bucket lists, destination dupes, weather, deals, FX, transit, and group trip splits—all in one place.</p>
+                            </div>
+                            <div class="card-actions">
+                                <a href="/projects/travel-command-suite/" class="btn primary">Open Workbench &rarr;</a>
+                            </div>
+                        </article>
+                        <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="human-os-workbench" data-track="social-connection">
+                            <div>
+                                <div class="suite-card-top">
+                                    <span class="card-tag">Track 07 &bull; Social &amp; Human Experiments</span>
+                                    <span class="workbench-badge">8 Modules</span>
+                                </div>
+                                <h3>Human Operating System Workbench</h3>
+                                <p>Eight connected personal-growth and household exercises that feed one private weekly values notebook.</p>
+                            </div>
+                            <div class="card-actions">
+                                <a href="/projects/human-os-workbench/" class="btn primary">Open Workbench &rarr;</a>
+                            </div>
+                        </article>
+                        <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="common-thread-studio" data-track="social-connection">
+                            <div>
+                                <div class="suite-card-top">
+                                    <span class="card-tag">Track 07 &bull; Social &amp; Human Experiments</span>
+                                    <span class="workbench-badge">4 Modules</span>
+                                </div>
+                                <h3>Common Thread Studio — DC Social Connection</h3>
+                                <p>One DC social-connection concept across four lenses: consumer app, business model, matching math, and live host ops.</p>
+                            </div>
+                            <div class="card-actions">
+                                <a href="/projects/common-thread-studio/" class="btn primary">Open Workbench &rarr;</a>
+                            </div>
+                        </article>
+                        <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="music-culture-lab" data-track="money-odds">
+                            <div>
+                                <div class="suite-card-top">
+                                    <span class="card-tag">Track 02 &bull; Honest Money, Odds &amp; Deals</span>
+                                    <span class="workbench-badge">8 Modules</span>
+                                </div>
+                                <h3>Music Industry, Craft &amp; Live-Show Lab</h3>
+                                <p>Two connected wings: how music money and songwriting work, plus indie discovery and live-show planning.</p>
+                            </div>
+                            <div class="card-actions">
+                                <a href="/projects/music-culture-lab/" class="btn primary">Open Workbench &rarr;</a>
+                            </div>
+                        </article>
+                        <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="email-lifecycle-studio" data-track="web-email-checks">
+                            <div>
+                                <div class="suite-card-top">
+                                    <span class="card-tag">Track 06 &bull; Website &amp; Email Checkers</span>
+                                    <span class="workbench-badge">4 Modules</span>
+                                </div>
+                                <h3>Email &amp; Lifecycle Marketing Studio</h3>
+                                <p>A 4-stage CRM workflow in order: map the journey, set suppression rules, QA live HTML, and verify A/B tests.</p>
+                            </div>
+                            <div class="card-actions">
+                                <a href="/projects/email-lifecycle-studio/" class="btn primary">Open Workbench &rarr;</a>
+                            </div>
+                        </article>
+                        <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="editorial-search-studio" data-track="clear-stories">
+                            <div>
+                                <div class="suite-card-top">
+                                    <span class="card-tag">Track 01 &bull; Clear Stories &amp; Explainers</span>
+                                    <span class="workbench-badge">7 Modules</span>
+                                </div>
+                                <h3>Editorial, Plain-Language &amp; Search Intelligence Studio</h3>
+                                <p>Convert dense PDFs, sharpen voice, cut jargon, grade AI-search clarity, and triage aging web pages.</p>
+                            </div>
+                            <div class="card-actions">
+                                <a href="/projects/editorial-search-studio/" class="btn primary">Open Workbench &rarr;</a>
+                            </div>
+                        </article>
+                        <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="growth-strategy-workbench" data-track="money-odds">
+                            <div>
+                                <div class="suite-card-top">
+                                    <span class="card-tag">Track 02 &bull; Honest Money, Odds &amp; Deals</span>
+                                    <span class="workbench-badge">6 Modules</span>
+                                </div>
+                                <h3>B2B Growth &amp; Executive Strategy Workbench</h3>
+                                <p>Connect LTV:CAC unit math, 90-day roadmaps, demand campaigns, budget pivots, and CFO-ready QBRs.</p>
+                            </div>
+                            <div class="card-actions">
+                                <a href="/projects/growth-strategy-workbench/" class="btn primary">Open Workbench &rarr;</a>
+                            </div>
+                        </article>
+                        <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="agency-ops-os" data-track="teams-campaigns">
+                            <div>
+                                <div class="suite-card-top">
+                                    <span class="card-tag">Track 05 &bull; Running Teams &amp; Campaigns</span>
+                                    <span class="workbench-badge">12 Modules</span>
+                                </div>
+                                <h3>Agency Client Ops &amp; Delivery OS</h3>
+                                <p>Twelve agency and creative-ops tools organized into three wings: Account Health, Pod &amp; Traffic, and Playbooks.</p>
+                            </div>
+                            <div class="card-actions">
+                                <a href="/projects/agency-ops-os/" class="btn primary">Open Workbench &rarr;</a>
+                            </div>
+                        </article>
+                        <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="web-launch-care-suite" data-track="web-email-checks">
+                            <div>
+                                <div class="suite-card-top">
+                                    <span class="card-tag">Track 06 &bull; Website &amp; Email Checkers</span>
+                                    <span class="workbench-badge">6 Modules</span>
+                                </div>
+                                <h3>Website Launch &amp; CMS Care Suite</h3>
+                                <p>Guide a site from CMS choice and dev handoff through live Cloudflare DNS checks, 301 redirects, and WordPress care.</p>
+                            </div>
+                            <div class="card-actions">
+                                <a href="/projects/web-launch-care-suite/" class="btn primary">Open Workbench &rarr;</a>
+                            </div>
+                        </article>
+                        <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="advancement-mission-hub" data-track="teams-campaigns">
+                            <div>
+                                <div class="suite-card-top">
+                                    <span class="card-tag">Track 05 &bull; Running Teams &amp; Campaigns</span>
+                                    <span class="workbench-badge">4 Modules</span>
+                                </div>
+                                <h3>Advancement &amp; Mission Digital Ops Hub</h3>
+                                <p>Four mission-sector web tools for higher-ed and nonprofits: giving campaigns, intake triage, web hygiene, and events.</p>
+                            </div>
+                            <div class="card-actions">
+                                <a href="/projects/advancement-mission-hub/" class="btn primary">Open Workbench &rarr;</a>
+                            </div>
+                        </article>
+                        <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="civic-accountability-desk" data-track="clear-stories">
+                            <div>
+                                <div class="suite-card-top">
+                                    <span class="card-tag">Track 01 &bull; Clear Stories &amp; Explainers</span>
+                                    <span class="workbench-badge">4 Modules</span>
+                                </div>
+                                <h3>Civic Transparency &amp; Accountability Desk</h3>
+                                <p>Decode campaign filings, track FOIA clocks, launch 60-minute rapid responses, and protect donor lists.</p>
+                            </div>
+                            <div class="card-actions">
+                                <a href="/projects/civic-accountability-desk/" class="btn primary">Open Workbench &rarr;</a>
+                            </div>
+                        </article>
+                        <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="sports-reality-lab" data-track="money-odds">
+                            <div>
+                                <div class="suite-card-top">
+                                    <span class="card-tag">Track 02 &bull; Honest Money, Odds &amp; Deals</span>
+                                    <span class="workbench-badge">5 Modules</span>
+                                </div>
+                                <h3>Sports Reality &amp; Probability Lab</h3>
+                                <p>Five interactive sports probability tools: live odds vig math, tanking tradeoffs, career variance, fluke luck, and fandom.</p>
+                            </div>
+                            <div class="card-actions">
+                                <a href="/projects/sports-reality-lab/" class="btn primary">Open Workbench &rarr;</a>
+                            </div>
+                        </article>
+                        <article class="project-card suite-card" data-suite-kind="workbench" data-suite-id="dc-field-weekend-guide" data-track="discovery-matchers">
+                            <div>
+                                <div class="suite-card-top">
+                                    <span class="card-tag">Track 03 &bull; Smart Matchers &amp; Discovery</span>
+                                    <span class="workbench-badge">4 Modules</span>
+                                </div>
+                                <h3>DC Field, Nature &amp; Weekend Guide</h3>
+                                <p>Four local Washington, DC guides: off-the-Mall neighborhood spins, quick outdoor resets, live wildlife, and native plants.</p>
+                            </div>
+                            <div class="card-actions">
+                                <a href="/projects/dc-field-weekend-guide/" class="btn primary">Open Workbench &rarr;</a>
+                            </div>
+                        </article>
+                    </div>
                 </div>
-            </article>
-        </div>
+            </div>
         </section>
 
         <!-- Full 86-Tool Archive Controls -->
-        <section id="focusBarSection" class="focus-bar" aria-label="Browse all 85 tools by what they help you do">
+        <section id="focusBarSection" class="focus-bar" aria-label="Browse all 86 tools by what they help you do">
             <div class="focus-bar-top">
                 <div>
                     <span class="focus-label">Individual 86-Module Archive (Every Standalone URL Preserved)</span>
-                    <p id="focusStatusText" class="focus-note" aria-live="polite">Showing all 17 flagship workbenches & standalones above. Open the individual 86-module archive or pick a track below.</p>
+                    <p id="focusStatusText" class="focus-note" aria-live="polite">Showing all 18 flagship destinations above (5 standalones + 13 workbenches). Open the individual 86-module archive or pick a track below.</p>
                 </div>
                 <div class="archive-top-actions">
                     <button type="button" id="toggleArchiveBtn" class="btn primary" aria-expanded="false">Browse All 86 Tools (7 Tracks)</button>

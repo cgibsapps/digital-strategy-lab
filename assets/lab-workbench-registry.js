@@ -1,7 +1,3 @@
-/**
- * Digital Strategy Lab — Modular Workbench Registry (v1.0)
- * Single source of truth mapping 13 Flagship Workbenches (81 modules) + 4 Standalones = 85 live tools.
- */
 window.LAB_WORKBENCH_REGISTRY = {
   "version": "1.0.0",
   "generated": "2026-12-22",
@@ -1272,6 +1268,39 @@ window.LAB_WORKBENCH_REGISTRY = {
   ],
   "standalones": [
     {
+      "slug": "the-pairing-table",
+      "track": "discovery-matchers",
+      "badge": "Standalone Flagship • 4-Medium Cultural Sommelier",
+      "title": "The Pairing Table — Books, Film, Music & Fine Art",
+      "desc": "Type any book, movie, song, musical artist, or artwork to decode its 8-axis Aesthetic DNA and curate a four-medium pairing salon across Echo, Counterpoint, and Lineage lenses with real BPM telemetry, 30s audio previews, and museum CC0 art.",
+      "cta": "Open Pairing Table →",
+      "url": "/projects/the-pairing-table/",
+      "extraCta": {
+        "label": "Guide",
+        "url": "/docs/guides/the-pairing-table-guide.md"
+      },
+      "keywords": [
+        "books",
+        "movies",
+        "films",
+        "tv",
+        "music",
+        "artists",
+        "songs",
+        "art",
+        "museum",
+        "paintings",
+        "recommendations",
+        "aesthetic dna",
+        "echo",
+        "counterpoint",
+        "lineage",
+        "pairing table",
+        "sommelier",
+        "deezer"
+      ]
+    },
+    {
       "slug": "rollcall-live",
       "track": "planners-utilities",
       "badge": "Standalone Live App • Cloudflare D1 + PINs",
@@ -1315,30 +1344,6 @@ window.LAB_WORKBENCH_REGISTRY = {
       "desc": "Need a new NFL team with zero bandwagon guilt? Answer a few quick personality questions to get paired with your ideal non-Cowboys franchise and instant trash-talk starter pack.",
       "cta": "Find Your Team",
       "url": "/projects/anyone-but-cowboys/"
-    },
-    {
-      "slug": "the-pairing-table",
-      "title": "The Pairing Table",
-      "shortTitle": "The Pairing Table",
-      "track": "planners-utilities",
-      "trackKey": "discovery-matchers",
-      "url": "/projects/the-pairing-table/",
-      "tagline": "4-medium cultural sommelier matching books, films, music, and fine art via 8-axis Aesthetic DNA.",
-      "keywords": [
-        "books",
-        "movies",
-        "films",
-        "music",
-        "art",
-        "museum",
-        "paintings",
-        "recommendations",
-        "aesthetic dna",
-        "echo",
-        "counterpoint",
-        "lineage",
-        "pairing table"
-      ]
     }
   ]
 };

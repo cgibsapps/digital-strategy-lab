@@ -43,6 +43,10 @@
     <link rel="stylesheet" href="/projects/the-pairing-table/styles.css">
 </head>
 <body>
+    <!-- Top Fixed Progress Bar (visible while curating any search) -->
+    <div class="top-progress-bar" id="topProgressBar" hidden aria-hidden="true">
+        <div class="top-progress-fill"></div>
+    </div>
     <a class="skip-link" href="#salonMain">Skip to pairing board</a>
 
     <!-- Top Gallery Navigation Bar (hidden automatically in ?embed=true mode) -->
@@ -134,7 +138,7 @@
                         aria-autocomplete="list"
                         aria-controls="searchDropdown"
                     >
-                    <button type="submit" class="search-submit-btn">Set the Table</button>
+                    <button type="submit" class="search-submit-btn" id="searchSubmitBtn">Set the Table</button>
                 </form>
                 <div id="searchDropdown" class="search-dropdown" hidden></div>
             </div>
@@ -166,6 +170,30 @@
                 </button>
             </div>
         </section>
+
+        <!-- Live Loading Stage & Completion Banner (Unmistakable Search Status) -->
+        <section class="board-loading-stage" id="boardLoadingStage" hidden aria-live="assertive" role="status">
+            <div class="loading-stage-inner">
+                <div class="loading-plinth-spinner" aria-hidden="true">
+                    <span class="spinner-ring"></span>
+                    <span class="spinner-core"></span>
+                </div>
+                <div class="loading-stage-copy">
+                    <span class="loading-eyebrow">CURATING FOUR-MEDIUM SALON</span>
+                    <h2 class="loading-title" id="loadingStageTitle">Setting the table…</h2>
+                    <ol class="loading-steps-list" id="loadingStepsList">
+                        <li class="loading-step is-active" data-step="1">Pulling deep signals (ReccoBeats DSP audio, museum HSL &amp; dimensions, book length/settings, film keywords &amp; runtime)…</li>
+                        <li class="loading-step" data-step="2">Scoring 8-Axis Aesthetic DNA &amp; curating unique 4-medium pairings…</li>
+                        <li class="loading-step" data-step="3">Verifying book covers, film posters, museum art &amp; 30s audio previews…</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <div class="board-ready-banner" id="boardReadyBanner" hidden role="status" aria-live="polite">
+            <span class="ready-check" aria-hidden="true">✓</span>
+            <span id="boardReadyText">Table set.</span>
+        </div>
 
         <!-- Active Seed Spotlight + 8-Axis Aesthetic DNA + Tune the Room -->
         <section class="seed-spotlight-card" id="seedSpotlight" aria-live="polite"></section>
@@ -214,7 +242,7 @@
                 <strong>The Pairing Table</strong> · Part of <a href="/">cgibsonlab.com</a> · Zero logins, zero PII, $0/mo open-catalog &amp; Cloudflare Edge architecture.
             </p>
             <p class="footer-credits">
-                Open metadata &amp; CC0 museum art via Deezer, ListenBrainz/MusicBrainz, iTunes, Open Library, Google Books, TMDB, Art Institute of Chicago, The Met &amp; Wikipedia.
+                Deep telemetry &amp; CC0 museum art via ReccoBeats, Deezer, ListenBrainz/MusicBrainz, iTunes, Open Library, Google Books, TMDB, Art Institute of Chicago, The Met &amp; Wikipedia.
             </p>
         </div>
     </footer>

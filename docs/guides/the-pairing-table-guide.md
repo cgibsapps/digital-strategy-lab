@@ -34,6 +34,13 @@ To connect all four art forms honestly, The Pairing Table translates every work 
 
 *(Notice that release year is tracked separately rather than treated as a vibe axis—allowing a 1665 Vermeer portrait to score a 95% match with a 1972 acoustic folk song that shares its exact handcrafted stillness.)*
 
+### Powered by Real 4-Source Deep Telemetry (v1.5)
+Rather than guessing an 8-axis profile from a title alone, the engine pulls free, measured signals across all four art forms and displays them in a live **Signals Read** strip under the active seed:
+* **Music:** Deezer ISRC, BPM, gain, duration, and album genres fed into keyless **ReccoBeats DSP Audio Features** (`valence`, `energy`, `danceability`, `acousticness`, `instrumentalness`, `speechiness`, `liveness`, `loudness`, and Major/Minor `mode`), plus MusicBrainz subgenres and ReccoBeats target-steered recommendations.
+* **Visual Art:** Art Institute of Chicago measured **HSL dominant color** (Hue → Warmth, Lightness → Luminosity), `colorfulness`, physical **canvas dimensions in cm** (Scale), materials & techniques (Texture), plus The Met's physical measurements and curated tags.
+* **Books:** Open Library Work JSON descriptions, median **page counts**, `first_sentence`, `subject_places`, `subject_times`, and Google Books `maturityRating`.
+* **Film & TV:** TMDB `append_to_response=keywords,credits` (**runtime**, **budget**, thematic keywords, Director, Original Music Composer) plus keyless iTunes Movie/TV runtime and content advisory ratings.
+
 ### Honest Guardrails Built Into the Design
 * **Zero Hallucinated Cards:** Whenever Cloudflare Workers AI suggests pairings for an unfamiliar title, every candidate is cross-checked against live public catalogs (Open Library, TMDB, iTunes, Art Institute of Chicago, The Met, Wikipedia) before it can render. Unverified inventions are silently dropped.
 * **Respectful Fine Art Framing:** Public-domain (CC0) museum canvases render inside uniform archival museum mat frames so portrait book covers, square vinyl sleeves, and landscape paintings sit calmly side by side. Post-1930 copyrighted artworks (such as Basquiat, O’Keeffe, Alma Thomas, or Dalí) display as debossed **Archival Gallery Plaques** with direct links to the holding museum’s official catalog.

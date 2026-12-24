@@ -125,3 +125,21 @@ Open the **Deployments** tab, click `•••` on the latest deploy, and select
 * **Zero Flat-50 Aesthetic DNA:** Eliminates the bug where unknown/typed titles defaulted to `50` across all 8 axes. Both the server and client now enrich sparse seeds via **Wikipedia + MusicBrainz genre tags** and score them through a **100+ genre/movement Aesthetic DNA estimator**, with an automatic `isFlatDefaultDna()` guard that rejects flat 50s from any cache or fallback.
 * **No More Stuck Frank Ocean / Great Wave Pairings:** Layer 3 now translates each seed's 8-axis DNA into real medium-specific catalog queries (art movements for AIC/The Met/Wikipedia, musical moods for Deezer/ListenBrainz, literary themes for Open Library/Google Books, cinema moods for TMDB/Apple Film) instead of searching art museums for a musician's name and backfilling with the same center-50 anchors.
 * **Upgraded Layer 2 Cloudflare Workers AI:** Promotes `@cf/meta/llama-3.3-70b-instruct-fp8-fast` to first priority, enables structured JSON mode + trailing-comma JSON repair, removes placeholder `50`s from the prompt, proposes 3 verified works per medium, and bumps KV cache keys to `pt:v3:` so any stale all-50s cached boards refresh immediately.
+
+
+---
+
+## 7. What’s New in v1.4 (Real Song Telemetry, Anti-Repetition & Unmistakable Loading UX)
+* **Real Deezer Acoustic & Genre Telemetry:** Every music seed now pulls real **BPM**, **loudness gain**, **release year**, **official album genres**, and **16 Deezer related artists** automatically—anchoring Tempo, Friction, Density, and Genre DNA before pairing begins and displaying a crisp telemetry pill (`124 BPM · Electronic · 2016`).
+* **Anti-Cliché & Session Anti-Repeat Diversity:** Adds an explicit anti-cliché guardrail in Layer 2 Workers AI, expands Layer 3 into 24+ fine-grained cultural query pools per medium (fetching 8–12 candidates per medium), passes `excludeTitles` across consecutive searches so recommendations stay genuinely unique from song to song, and bumps KV cache keys to `pt:v4:`.
+* **High-Visibility Loading Screen & Completion Feedback:** Adds a fixed top sweep progress bar, a live 3-step **Active Loading Stage** showing the exact work being curated, a `Curating…` busy button state, staggered card reveal animations, and a timed green completion banner (`✓ Table ready for “…” in 1.4s`).
+
+
+---
+
+## 8. What’s New in v1.5 (Full 4-Source Deep Telemetry Into All 8 Locked Axes)
+* **Music (Deezer + ReccoBeats DSP + MusicBrainz):** Extracts track `isrc`, `bpm`, `gain`, `duration`, `explicit`, and album genres from Deezer, passes the ISRC(s) straight to keyless **ReccoBeats** for real `valence`, `energy`, `danceability`, `acousticness`, `instrumentalness`, `speechiness`, `liveness`, `loudness`, `tempo`, and `mode` (Major/Minor), and uses ReccoBeats target-steered `/v1/track/recommendation` for both Echo & Counterpoint music pairings.
+* **Visual Art (Art Institute of Chicago + The Met):** Pulls measured `color` (HSL Hue/Lightness/Saturation), `colorfulness`, physical `dimensions_detail` (`height_cm × width_cm`), `material_titles`, `technique_titles`, `subject_titles`, and Met physical `measurements`.
+* **Books (Open Library Works + Google Books):** Pulls `number_of_pages_median`, `first_sentence`, `subject_places`, `subject_times`, `subject_people`, `/works/{key}.json` full descriptions, and Google Books `pageCount` + `maturityRating`.
+* **Film & TV (TMDB `append_to_response=keywords,credits` + iTunes Movie/TV):** Pulls `runtime`, `budget`, `keywords`, `tagline`, Director, Original Music Composer, `production_countries`, and keyless iTunes `trackTimeMillis` runtime + `contentAdvisoryRating`.
+* **Transparent "Signals Read" UI Strip:** Displays the exact real measured signals pulled for the active seed right above its description, and feeds the complete verified telemetry packet into Layer 2 Workers AI (`pt:v5:` KV cache).

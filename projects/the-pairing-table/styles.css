@@ -1851,3 +1851,224 @@ body.is-embed .main-shell {
 .seed-audio-bar {
     margin-bottom: 12px;
 }
+
+
+/* ==========================================================================
+   v1.4 High-Visibility Loading Screen, Progress Bar, Completion Banner & Reveal
+   ========================================================================== */
+.top-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3.5px;
+    background: var(--bg-mat);
+    z-index: 200;
+    overflow: hidden;
+}
+
+.top-progress-fill {
+    height: 100%;
+    width: 42%;
+    background: linear-gradient(90deg, var(--accent-music), var(--accent-film), var(--accent-art));
+    border-radius: 999px;
+    animation: topBarSweep 1.25s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes topBarSweep {
+    0% { transform: translateX(-110%); }
+    100% { transform: translateX(260%); }
+}
+
+.search-submit-btn:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.board-loading-stage {
+    background: var(--bg-surface);
+    border: 1.5px solid var(--accent-music);
+    border-radius: var(--radius-lg);
+    padding: 24px 26px;
+    box-shadow: 0 14px 34px rgba(15, 107, 117, 0.14);
+}
+
+.loading-stage-inner {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.loading-plinth-spinner {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+
+.spinner-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3px solid var(--bg-mat);
+    border-top-color: var(--accent-music);
+    border-right-color: var(--accent-film);
+    animation: spinPlinth 0.85s linear infinite;
+}
+
+.spinner-core {
+    position: absolute;
+    inset: 14px;
+    border-radius: 50%;
+    background: var(--accent-music-soft);
+    border: 1px solid var(--accent-music);
+}
+
+@keyframes spinPlinth {
+    to { transform: rotate(360deg); }
+}
+
+.loading-stage-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.loading-eyebrow {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    color: var(--accent-music);
+    margin-bottom: 4px;
+}
+
+.loading-title {
+    margin: 0 0 10px;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 600;
+    line-height: 1.12;
+}
+
+.loading-steps-list {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 6px;
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+}
+
+.loading-step {
+    transition: color 200ms ease, opacity 200ms ease;
+    opacity: 0.55;
+}
+
+.loading-step.is-active {
+    color: var(--ink-primary);
+    font-weight: 600;
+    opacity: 1;
+}
+
+.loading-step.is-done {
+    color: var(--accent-art);
+    opacity: 0.92;
+}
+
+.board-ready-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border-radius: var(--radius-md);
+    background: var(--accent-art-soft);
+    border: 1px solid var(--accent-art);
+    color: var(--ink-primary);
+    font-size: 0.86rem;
+    font-weight: 600;
+    animation: bannerFadeIn 240ms ease;
+}
+
+.ready-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent-art);
+    color: #FCFBF8;
+    font-size: 0.78rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+@keyframes bannerFadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.telemetry-pill {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-music-soft);
+    color: var(--accent-music);
+    border: 1px solid rgba(73, 182, 194, 0.3);
+}
+
+.pairing-card.just-loaded {
+    animation: cardReveal 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pairing-card.just-loaded:nth-child(2) { animation-delay: 55ms; }
+.pairing-card.just-loaded:nth-child(3) { animation-delay: 110ms; }
+.pairing-card.just-loaded:nth-child(4) { animation-delay: 165ms; }
+
+@keyframes cardReveal {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.seed-spotlight-card.is-loading-dim {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    .loading-stage-inner {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+/* v1.5 Transparent "Signals Read" Telemetry Strip */
+.signals-read-strip {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    padding: 8px 11px;
+    margin: 0 0 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface-alt);
+    border: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+}
+
+.signals-read-label {
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    font-weight: 600;
+    color: var(--accent-music);
+    padding-right: 8px;
+    border-right: 1px solid var(--border-strong);
+}
+
+.signals-read-vals {
+    color: var(--ink-primary);
+}

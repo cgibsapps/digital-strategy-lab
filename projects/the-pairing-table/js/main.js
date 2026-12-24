@@ -41,6 +41,7 @@ const state = {
     trail: [],
     searchResults: [],
     isLoadingBoard: false,
+    recentTitles: [],
     savedMenus: []
 };
 
@@ -53,6 +54,13 @@ const els = {
     backendStatusBadge: document.getElementById('backendStatusBadge'),
     searchForm: document.getElementById('seedSearchForm'),
     searchInput: document.getElementById('seedSearchInput'),
+    searchSubmitBtn: document.getElementById('searchSubmitBtn'),
+    topProgressBar: document.getElementById('topProgressBar'),
+    boardLoadingStage: document.getElementById('boardLoadingStage'),
+    loadingStageTitle: document.getElementById('loadingStageTitle'),
+    loadingStepsList: document.getElementById('loadingStepsList'),
+    boardReadyBanner: document.getElementById('boardReadyBanner'),
+    boardReadyText: document.getElementById('boardReadyText'),
     searchDropdown: document.getElementById('searchDropdown'),
     mediumFilterGroup: document.getElementById('mediumFilterGroup'),
     featuredChips: document.getElementById('featuredChips'),
@@ -229,27 +237,104 @@ async function hydrateVisibleBoard(nonce) {
     }
 }
 
-async function loadBoard({ pushTrail = true } = {}) {
+let loadingStepTimers = [];
+let readyBannerTimer = null;
+
+function setLoadingUi(active, seedObj = null) {
+    loadingStepTimers.forEach(t => window.clearTimeout(t));
+    loadingStepTimers = [];
+
+    if (els.topProgressBar) els.topProgressBar.hidden = !active;
+    if (els.boardLoadingStage) els.boardLoadingStage.hidden = !active;
+    if (els.seedSpotlight) els.seedSpotlight.classList.toggle('is-loading-dim', active);
+    if (els.searchSubmitBtn) {
+        els.searchSubmitBtn.disabled = active;
+        els.searchSubmitBtn.textContent = active ? 'Curating…' : 'Set the Table';
+    }
+
+    if (active) {
+        if (els.boardReadyBanner) els.boardReadyBanner.hidden = true;
+        if (els.loadingStageTitle && seedObj) {
+            const by = seedObj.creator && !/User-Entered|Typed Work/i.test(seedObj.creator) ? ` — ${seedObj.creator}` : '';
+            els.loadingStageTitle.textContent = `Setting the table for “${seedObj.title}”${by}`;
+        }
+        const steps = Array.from(els.loadingStepsList?.querySelectorAll('.loading-step') || []);
+        steps.forEach((el, idx) => {
+            el.classList.toggle('is-active', idx === 0);
+            el.classList.remove('is-done');
+        });
+        loadingStepTimers.push(window.setTimeout(() => {
+            if (steps[0]) { steps[0].classList.remove('is-active'); steps[0].classList.add('is-done'); }
+            if (steps[1]) steps[1].classList.add('is-active');
+        }, 650));
+        loadingStepTimers.push(window.setTimeout(() => {
+            if (steps[1]) { steps[1].classList.remove('is-active'); steps[1].classList.add('is-done'); }
+            if (steps[2]) steps[2].classList.add('is-active');
+        }, 1900));
+    }
+}
+
+function showBoardReadyBanner(seedTitle, engineLayer, elapsedMs) {
+    if (!els.boardReadyBanner || !els.boardReadyText) return;
+    const secs = elapsedMs >= 150 ? ` in ${(elapsedMs / 1000).toFixed(1)}s` : '';
+    els.boardReadyText.textContent = `Table ready for “${seedTitle}”${secs} · ${engineLayer}`;
+    els.boardReadyBanner.hidden = false;
+    window.clearTimeout(readyBannerTimer);
+    readyBannerTimer = window.setTimeout(() => {
+        if (els.boardReadyBanner) els.boardReadyBanner.hidden = true;
+    }, 6500);
+}
+
+function recordShownRecommendations(board) {
+    if (!board?.quadrants) return;
+    const added = [];
+    for (const m of ['book', 'film', 'music', 'art']) {
+        const first = board.quadrants[m]?.[0];
+        if (first?.title) added.push(first.title);
+    }
+    const merged = [...added, ...state.recentTitles.filter(t => !added.includes(t))];
+    state.recentTitles = merged.slice(0, 18);
+}
+
+async function loadBoard({ pushTrail = true, isInitial = false } = {}) {
     const nonce = ++boardRequestNonce;
+    const startedAt = performance.now();
     state.isLoadingBoard = true;
     audioPlayer.stop();
     syncLensButtons();
     renderFeaturedRow();
+
+    if (!isInitial) {
+        setLoadingUi(true, state.seed);
+        if (els.boardLoadingStage) {
+            const rect = els.boardLoadingStage.getBoundingClientRect();
+            if (rect.top < 40 || rect.top > window.innerHeight * 0.55) {
+                els.boardLoadingStage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+    }
     renderQuadrantBoard(els.quadrantGrid, state.board, state.altOffsets, audioPlayer.getState(), true);
 
-    const board = await fetchPairingBoard(state.seed, state.lens, state.customDna);
+    const board = await fetchPairingBoard(state.seed, state.lens, state.customDna, state.recentTitles);
     if (nonce !== boardRequestNonce) return;
 
     state.board = board;
     state.seed = board.seed;
     state.isLoadingBoard = false;
+    setLoadingUi(false);
 
     if (pushTrail) pushToTrail(state.seed);
     else renderTrailBar(els.trailBar, state.trail, state.seed.id);
 
+    recordShownRecommendations(board);
     syncUrlSnapshot();
     renderSeedSpotlight(els.seedSpotlight, state.board, state.customDna, state.isTunerOpen, audioPlayer.getState());
-    renderQuadrantBoard(els.quadrantGrid, state.board, state.altOffsets, audioPlayer.getState(), false);
+    renderQuadrantBoard(els.quadrantGrid, state.board, state.altOffsets, audioPlayer.getState(), false, !isInitial);
+
+    if (!isInitial) {
+        const elapsed = performance.now() - startedAt;
+        showBoardReadyBanner(state.seed.title, board.engineLayer || 'Pairing Engine', elapsed);
+    }
 
     hydrateVisibleBoard(nonce);
 }
@@ -573,7 +658,7 @@ async function init() {
     hydrateInitialFromUrl();
 
     bindEvents();
-    loadBoard({ pushTrail: true });
+    loadBoard({ pushTrail: true, isInitial: true });
 
     const health = await checkEdgeBackend();
     if (els.backendStatusBadge) {
@@ -582,12 +667,12 @@ async function init() {
             if (health.kvBound) parts.push('KV');
             if (health.aiBound) parts.push('Workers AI');
             if (health.tmdbConfigured) parts.push('TMDB');
-            parts.push('Deezer · ListenBrainz · Open Library · AIC · Met');
+            parts.push('ReccoBeats DSP · Deezer · Open Library · AIC HSL · Met');
             const aiNote = health.aiBound ? '' : ' · Bind Workers AI for Layer 2';
-            els.backendStatusBadge.textContent = `3-Layer Cloud Engine v1.3 (${parts.join(' · ')}${aiNote})`;
+            els.backendStatusBadge.textContent = `3-Layer Cloud Engine v1.5 (${parts.join(' · ')}${aiNote})`;
             els.backendStatusBadge.classList.add('is-online');
         } else {
-            els.backendStatusBadge.textContent = 'Local Keyless Mode v1.3 (iTunes · MusicBrainz · Open Library · Google Books · AIC · Wikipedia)';
+            els.backendStatusBadge.textContent = 'Local Keyless Mode v1.5 (iTunes · MusicBrainz · Open Library · Google Books · AIC · Wikipedia)';
         }
     }
 }
