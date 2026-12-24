@@ -47,10 +47,8 @@ import {
 
 const KV_TTL_SECONDS = 60 * 60 * 24 * 30; // 30 days
 const AI_MODELS = [
-    '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
-    '@cf/meta/llama-3.1-8b-instruct-fp8',
-    '@cf/meta/llama-3.1-8b-instruct',
-    '@cf/meta/llama-3.2-3b-instruct'
+    { id: '@cf/meta/llama-3.3-70b-instruct-fp8-fast', timeoutMs: 9500 },
+    { id: '@cf/meta/llama-3.1-8b-instruct-fp8', timeoutMs: 6000 }
 ];
 
 const OVERUSED_CLICHES = [
@@ -70,7 +68,7 @@ function makeCacheKey(seed, lens) {
     const cleanCreator = normalizeText(seed.creator || '').replace(/\s+/g, '-').slice(0, 40);
     const med = String(seed.medium || 'any').toLowerCase();
     const kind = String(seed.entityKind || 'work').toLowerCase();
-    return `pt:v5:${lens}:${med}:${kind}:${cleanTitle}:${cleanCreator}`;
+    return `pt:v6:${lens}:${med}:${kind}:${cleanTitle}:${cleanCreator}`;
 }
 
 const AXIS_POLES = {
@@ -252,35 +250,36 @@ Provide 3 real, culturally distinct candidates in EACH array ("book", "film", "m
 
     let lastError = 'no-model-response';
 
-    for (const model of AI_MODELS) {
-        for (const useJsonFormat of [true, false]) {
-            try {
-                const opts = {
-                    messages: [
-                        { role: 'system', content: 'Output strictly valid JSON only with zero markdown fences, zero placeholder 50s, and deeply specific non-cliché cultural pairings grounded in the supplied telemetry.' },
-                        { role: 'user', content: prompt }
-                    ],
-                    max_tokens: 1900,
-                    temperature: 0.60
-                };
-                if (useJsonFormat) opts.response_format = { type: 'json_object' };
+    const withTimeout = (promise, ms) => Promise.race([
+        promise,
+        new Promise((_, reject) => setTimeout(() => reject(new Error(`timeout:${ms}ms`)), ms))
+    ]);
 
-                const response = await env.AI.run(model, opts);
-                const parsed = extractJsonObject(response);
-                if (parsed && parsed.pairings && typeof parsed.pairings === 'object') {
-                    const hasAnyPairing = ['book', 'film', 'music', 'art'].some(
-                        m => Array.isArray(parsed.pairings[m]) && parsed.pairings[m].length > 0
-                    );
-                    if (hasAnyPairing) {
-                        return { result: parsed, status: `ok:${model}` };
-                    }
+    for (const modelSpec of AI_MODELS) {
+        const model = modelSpec.id;
+        try {
+            const opts = {
+                messages: [
+                    { role: 'system', content: 'Output strictly valid JSON only with zero markdown fences, zero placeholder 50s, and deeply specific non-cliché cultural pairings grounded in the supplied telemetry.' },
+                    { role: 'user', content: prompt }
+                ],
+                max_tokens: 1650,
+                temperature: 0.60,
+                response_format: { type: 'json_object' }
+            };
+            const response = await withTimeout(env.AI.run(model, opts), modelSpec.timeoutMs);
+            const parsed = extractJsonObject(response);
+            if (parsed && parsed.pairings && typeof parsed.pairings === 'object') {
+                const hasAnyPairing = ['book', 'film', 'music', 'art'].some(
+                    m => Array.isArray(parsed.pairings[m]) && parsed.pairings[m].length > 0
+                );
+                if (hasAnyPairing) {
+                    return { result: parsed, status: `ok:${model}` };
                 }
-                lastError = `parse-empty:${model}`;
-                break;
-            } catch (err) {
-                lastError = `${model}:${String(err?.message || err).slice(0, 60)}`;
-                if (!useJsonFormat) break;
             }
+            lastError = `parse-empty:${model}`;
+        } catch (err) {
+            lastError = `${model}:${String(err?.message || err).slice(0, 60)}`;
         }
     }
 
@@ -402,7 +401,7 @@ export async function onRequestGet(context) {
         return jsonResponse({
             ok: true,
             service: 'the-pairing-table',
-            version: '1.5',
+            version: '1.6',
             kvBound: Boolean(context.env?.PAIRING_KV),
             aiBound: Boolean(context.env?.AI),
             tmdbConfigured: Boolean(context.env?.TMDB_API_KEY),
@@ -439,8 +438,19 @@ export async function onRequestPost(context) {
         return jsonResponse({ ok: false, error: 'Missing seed.title.' }, 400);
     }
 
-    // Step 0: Pull FULL 4-Source Deep Telemetry for the seed BEFORE scoring or calling AI
-    let hydratedSeed = await enrichSeedContext(seed, context.env);
+    // Step 0: Strip any stale inherited DNA/rationale carried over from a previous Rabbit-Hole pivot
+    const cleanIncomingSeed = { ...seed };
+    delete cleanIncomingSeed.dna;
+    delete cleanIncomingSeed.rationale;
+    delete cleanIncomingSeed.bridges;
+    delete cleanIncomingSeed.matchScore;
+    delete cleanIncomingSeed.lineageRel;
+    if (cleanIncomingSeed.essence && /Related sonic neighbor|Echoes .* through a shared|Holds .* sensibility|Acts as a /i.test(cleanIncomingSeed.essence)) {
+        cleanIncomingSeed.essence = '';
+    }
+
+    // Pull FULL 4-Source Deep Telemetry for this seed BEFORE scoring or calling AI
+    let hydratedSeed = await enrichSeedContext(cleanIncomingSeed, context.env);
     if (hydratedSeed.medium === 'music' && hydratedSeed.entityKind === 'artist' && (!hydratedSeed.imageUrl || !hydratedSeed.previewUrl)) {
         const topTrack = await getDeezerArtistTopTrack(hydratedSeed.deezerArtistId || hydratedSeed.title);
         if (topTrack) {
@@ -450,7 +460,7 @@ export async function onRequestPost(context) {
     }
 
     // Compute Measured-Telemetry-First 8-Axis DNA baseline
-    const measuredSeedDna = estimateWorkDna(hydratedSeed);
+    const measuredSeedDna = estimateWorkDna(hydratedSeed, { forceRecompute: true });
     if (!hydratedSeed.telemetryLabel) {
         const readout = buildSignalsReadout(hydratedSeed);
         if (readout) hydratedSeed.telemetryLabel = readout;

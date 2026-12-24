@@ -540,7 +540,42 @@ function bindEvents() {
             const idx = Number(btn.dataset.altIndex) || 0;
             const chosen = state.board.quadrants[med]?.[idx];
             if (chosen) {
-                selectSeed(chosen);
+                // Strip inherited DNA & rationale from the previous board so the pivoted seed is freshly scored!
+                const freshSeed = ANCHOR_BY_ID.has(chosen.id)
+                    ? ANCHOR_BY_ID.get(chosen.id)
+                    : {
+                        id: chosen.id,
+                        medium: chosen.medium,
+                        entityKind: chosen.entityKind || (chosen.medium === 'music' ? 'song' : chosen.medium),
+                        title: chosen.title,
+                        creator: chosen.creator,
+                        year: chosen.year || null,
+                        subLabel: chosen.subLabel || '',
+                        movement: chosen.movement || '',
+                        tags: Array.isArray(chosen.tags) ? [...chosen.tags] : [],
+                        imageUrl: chosen.imageUrl || '',
+                        previewUrl: chosen.previewUrl || '',
+                        externalUrl: chosen.externalUrl || '',
+                        museumUrl: chosen.museumUrl || '',
+                        plaqueOnly: Boolean(chosen.plaqueOnly),
+                        plaqueNote: chosen.plaqueNote || '',
+                        deezerTrackId: chosen.deezerTrackId || null,
+                        deezerAlbumId: chosen.deezerAlbumId || null,
+                        deezerArtistId: chosen.deezerArtistId || null,
+                        tmdbId: chosen.tmdbId || null,
+                        tmdbMediaType: chosen.tmdbMediaType || null,
+                        aicId: chosen.aicId || null,
+                        metId: chosen.metId || null,
+                        openLibraryKey: chosen.openLibraryKey || null,
+                        artColorHsl: chosen.artColorHsl || null,
+                        colorfulness: chosen.colorfulness ?? null,
+                        dimensionsCm: chosen.dimensionsCm || null,
+                        materials: chosen.materials || [],
+                        pageCount: chosen.pageCount || null,
+                        runtimeMin: chosen.runtimeMin || null,
+                        contentRating: chosen.contentRating || ''
+                    };
+                selectSeed(freshSeed);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         } else if (action === 'swap-alt') {
@@ -669,10 +704,10 @@ async function init() {
             if (health.tmdbConfigured) parts.push('TMDB');
             parts.push('ReccoBeats DSP · Deezer · Open Library · AIC HSL · Met');
             const aiNote = health.aiBound ? '' : ' · Bind Workers AI for Layer 2';
-            els.backendStatusBadge.textContent = `3-Layer Cloud Engine v1.5 (${parts.join(' · ')}${aiNote})`;
+            els.backendStatusBadge.textContent = `3-Layer Cloud Engine v1.6 (${parts.join(' · ')}${aiNote})`;
             els.backendStatusBadge.classList.add('is-online');
         } else {
-            els.backendStatusBadge.textContent = 'Local Keyless Mode v1.5 (iTunes · MusicBrainz · Open Library · Google Books · AIC · Wikipedia)';
+            els.backendStatusBadge.textContent = 'Local Keyless Mode v1.6 (iTunes · MusicBrainz · Open Library · Google Books · AIC · Wikipedia)';
         }
     }
 }

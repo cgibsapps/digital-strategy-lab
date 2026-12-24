@@ -143,3 +143,11 @@ Open the **Deployments** tab, click `•••` on the latest deploy, and select
 * **Books (Open Library Works + Google Books):** Pulls `number_of_pages_median`, `first_sentence`, `subject_places`, `subject_times`, `subject_people`, `/works/{key}.json` full descriptions, and Google Books `pageCount` + `maturityRating`.
 * **Film & TV (TMDB `append_to_response=keywords,credits` + iTunes Movie/TV):** Pulls `runtime`, `budget`, `keywords`, `tagline`, Director, Original Music Composer, `production_countries`, and keyless iTunes `trackTimeMillis` runtime + `contentAdvisoryRating`.
 * **Transparent "Signals Read" UI Strip:** Displays the exact real measured signals pulled for the active seed right above its description, and feeds the complete verified telemetry packet into Layer 2 Workers AI (`pt:v5:` KV cache).
+
+
+---
+
+## 9. What’s New in v1.6 (Rabbit-Hole Pivot DNA Contamination & Speed Fix)
+* **Zero DNA Carryover on Pivots:** Clicking **“Make This the Seed →”** strips inherited `dna`, `rationale`, `bridges`, and `matchScore` from the previous board before running fresh 4-source telemetry enrichment and `{ forceRecompute: true }` DNA scoring—stopping dark seeds earlier in a trail from contaminating bright, high-tempo pivots like *Surfin’ Bird*.
+* **3x Faster Edge Response (Zero 16s Silent Timeouts):** Caps Workers AI to 2 fast timeout-guarded models (`9.5s` / `6s`), trims sequential enrichment timeouts, raises the client Edge timeout from `16s` → `26s`, and bumps KV cache keys to `pt:v6:`.
+* **Surf/Garage/Pop-Art/Cult Comedy Coverage (+12 Anchors → 92 Total):** Adds upbeat, frantic, surf-rock, garage, novelty, pop-art, and cult-comedy DNA rules and 12 curated anchors (*Whaam!*, *Campbell’s Soup Cans*, *Keith Haring*, *Pulp Fiction*, *Shaun of the Dead*, *Ferris Bueller*, *The Hitchhiker’s Guide*, *Fear and Loathing*, *Slaughterhouse-Five*, *Rock Lobster*, *Misirlou*, *Blitzkrieg Bop*).

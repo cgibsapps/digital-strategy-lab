@@ -1628,6 +1628,234 @@ export const ANCHOR_WORKS = [
             ripples: ['book-station-eleven', 'film-stalker']
         }
     }
+// =========================================================================
+    // v1.6 HIGH-ENERGY, SURF/GARAGE, POP ART & CULT COMEDY ANCHORS (+12 -> 92)
+    // =========================================================================
+    ,{
+        id: 'art-lichtenstein-whaam',
+        medium: 'art',
+        title: 'Whaam!',
+        creator: 'Roy Lichtenstein',
+        year: 1963,
+        subLabel: 'Acrylic & oil on canvas · Tate Modern, London',
+        movement: 'Pop Art',
+        dna: { luminosity: 84, tempo: 92, warmth: 58, density: 64, reality: 54, friction: 52, texture: 62, scale: 82 },
+        tags: ['pop art', 'comic', '1960s', 'kinetic', 'bold', 'cartoon', 'explosive', 'primary colors', 'camp'],
+        essence: 'Giant comic-book Ben-Day dots and primary-color jet blasts frozen mid-explosion with cheeky 1960s Pop Art punch.',
+        imageUrl: '',
+        wikiTitle: 'Whaam!',
+        museumUrl: 'https://www.tate.org.uk/art/artworks/lichtenstein-whaam-t00897',
+        plaqueOnly: true,
+        plaqueNote: 'Copyrighted post-1930 artwork — displayed as an archival gallery plaque with direct Tate catalog link.',
+        lineage: {
+            roots: ['art-hockney-bigger-splash'],
+            ripples: ['film-pulp-fiction', 'music-rock-lobster', 'book-hitchhikers-guide']
+        }
+    },
+    {
+        id: 'art-keith-haring-radiant',
+        medium: 'art',
+        title: 'Untitled (Dancing Figures)',
+        creator: 'Keith Haring',
+        year: 1982,
+        subLabel: 'Vinyl paint on tarpaulin · Street Pop Art',
+        movement: 'Pop Art / Neo-Expressionism',
+        dna: { luminosity: 88, tempo: 94, warmth: 84, density: 62, reality: 58, friction: 24, texture: 58, scale: 68 },
+        tags: ['pop art', 'dancing', 'cartoon', 'party', 'joyful', 'kinetic', 'street', 'playful', 'bold'],
+        essence: 'Radiating cartoon silhouettes bouncing with kinetic 1980s club pulse, bold black outlines, and electric joy.',
+        imageUrl: '',
+        wikiTitle: 'Keith_Haring',
+        museumUrl: 'https://www.haring.com/',
+        plaqueOnly: true,
+        plaqueNote: 'Copyrighted contemporary artwork — displayed as an archival gallery plaque with direct artist archive link.',
+        lineage: {
+            roots: ['art-lichtenstein-whaam', 'art-basquiat-skull'],
+            ripples: ['music-rock-lobster', 'film-ferris-bueller']
+        }
+    },
+    {
+        id: 'art-warhol-soup-cans',
+        medium: 'art',
+        title: 'Campbell’s Soup Cans',
+        creator: 'Andy Warhol',
+        year: 1962,
+        subLabel: 'Synthetic polymer paint on 32 canvases · MoMA, New York',
+        movement: 'Pop Art',
+        dna: { luminosity: 82, tempo: 66, warmth: 52, density: 44, reality: 42, friction: 28, texture: 78, scale: 56 },
+        tags: ['pop art', '1960s', 'camp', 'ironic', 'repetition', 'americana', 'bold', 'commercial', 'deadpan'],
+        essence: 'Thirty-two crisp supermarket soup cans elevated into deadpan, candy-bright 1960s Pop Art irreverence.',
+        imageUrl: '',
+        wikiTitle: 'Campbell%27s_Soup_Cans',
+        museumUrl: 'https://www.moma.org/collection/works/79809',
+        plaqueOnly: true,
+        plaqueNote: 'Copyrighted post-1930 artwork — displayed as an archival gallery plaque with direct MoMA catalog link.',
+        lineage: {
+            roots: ['art-hockney-bigger-splash'],
+            ripples: ['art-lichtenstein-whaam', 'film-pulp-fiction']
+        }
+    },
+    {
+        id: 'book-hitchhikers-guide',
+        medium: 'book',
+        title: 'The Hitchhiker’s Guide to the Galaxy',
+        creator: 'Douglas Adams',
+        year: 1979,
+        subLabel: 'Comic Sci-Fi · 224 pp.',
+        movement: 'Absurdist Comic Sci-Fi',
+        dna: { luminosity: 80, tempo: 84, warmth: 76, density: 58, reality: 88, friction: 22, texture: 54, scale: 90 },
+        tags: ['comedy', 'absurd', 'goofy', 'satire', 'sci-fi', 'playful', 'witty', 'fast', 'cult'],
+        essence: 'Earth demolished for a hyperspace bypass, setting off a breathless, cheerfully absurd romp across the cosmos.',
+        openLibraryIsbn: '9780345391803',
+        wikiTitle: 'The_Hitchhiker%27s_Guide_to_the_Galaxy',
+        lineage: {
+            roots: ['art-lichtenstein-whaam'],
+            ripples: ['film-shaun-of-the-dead', 'music-rock-lobster']
+        }
+    },
+    {
+        id: 'book-fear-and-loathing',
+        medium: 'book',
+        title: 'Fear and Loathing in Las Vegas',
+        creator: 'Hunter S. Thompson',
+        year: 1971,
+        subLabel: 'Gonzo Satire · 204 pp.',
+        movement: 'Gonzo Journalism',
+        dna: { luminosity: 74, tempo: 94, warmth: 42, density: 78, reality: 76, friction: 68, texture: 46, scale: 62 },
+        tags: ['gonzo', 'manic', 'frantic', 'desert', 'road trip', 'chaotic', 'satire', '1970s', 'wild'],
+        essence: 'A red convertible tearing across the Mojave at full throttle in a delirious, manic explosion of American satire.',
+        openLibraryIsbn: '9780679785897',
+        wikiTitle: 'Fear_and_Loathing_in_Las_Vegas',
+        lineage: {
+            roots: ['art-warhol-soup-cans'],
+            ripples: ['film-pulp-fiction', 'book-kitchen-confidential', 'music-misirlou']
+        }
+    },
+    {
+        id: 'book-slaughterhouse-five',
+        medium: 'book',
+        title: 'Slaughterhouse-Five',
+        creator: 'Kurt Vonnegut',
+        year: 1969,
+        subLabel: 'Anti-War Satire · 275 pp.',
+        movement: 'Postmodern Dark Comedy',
+        dna: { luminosity: 58, tempo: 64, warmth: 58, density: 44, reality: 78, friction: 54, texture: 34, scale: 68 },
+        tags: ['satire', 'absurd', 'dark comedy', '1960s', 'time travel', 'witty', 'humanist', 'ironic'],
+        essence: 'Unstuck in time with deadpan humor, Tralfamadorians, and a sharp, disarmingly tender stare at human absurdity.',
+        openLibraryIsbn: '9780385333849',
+        wikiTitle: 'Slaughterhouse-Five',
+        lineage: {
+            roots: [],
+            ripples: ['book-hitchhikers-guide', 'film-shaun-of-the-dead']
+        }
+    },
+    {
+        id: 'film-pulp-fiction',
+        medium: 'film',
+        title: 'Pulp Fiction',
+        creator: 'Quentin Tarantino',
+        year: 1994,
+        subLabel: 'Cult Crime Comedy · 154 min',
+        movement: '90s Postmodern Indie',
+        dna: { luminosity: 68, tempo: 84, warmth: 48, density: 78, reality: 38, friction: 68, texture: 44, scale: 52 },
+        tags: ['surf', 'surf rock', 'cult', 'los angeles', 'diner', 'pop culture', 'kinetic', 'campy', 'witty', '1990s'],
+        essence: 'Sun-baked LA diners, surf-guitar needle drops, and rapid-fire pop-culture banter stitched into kinetic pulp cinema.',
+        wikiTitle: 'Pulp_Fiction',
+        tmdbQuery: 'Pulp Fiction',
+        lineage: {
+            roots: ['music-misirlou', 'art-lichtenstein-whaam', 'book-fear-and-loathing'],
+            ripples: ['film-shaun-of-the-dead']
+        }
+    },
+    {
+        id: 'film-shaun-of-the-dead',
+        medium: 'film',
+        title: 'Shaun of the Dead',
+        creator: 'Edgar Wright',
+        year: 2004,
+        subLabel: 'Kinetic Horror-Comedy · 99 min',
+        movement: 'British Cult Comedy',
+        dna: { luminosity: 74, tempo: 90, warmth: 78, density: 68, reality: 62, friction: 46, texture: 40, scale: 42 },
+        tags: ['comedy', 'fast', 'kinetic', 'playful', 'pub', 'cult', 'goofy', 'pop', 'whip-pan'],
+        essence: 'Snap-cut visual gags, pub loyalty, and vinyl records weaponized in a wildly joyful zombie rom-com.',
+        wikiTitle: 'Shaun_of_the_Dead',
+        tmdbQuery: 'Shaun of the Dead',
+        lineage: {
+            roots: ['book-hitchhikers-guide', 'film-pulp-fiction'],
+            ripples: ['film-ferris-bueller']
+        }
+    },
+    {
+        id: 'film-ferris-bueller',
+        medium: 'film',
+        title: 'Ferris Bueller’s Day Off',
+        creator: 'John Hughes',
+        year: 1986,
+        subLabel: 'Sunlit Teen Comedy · 103 min',
+        movement: '1980s American Comedy',
+        dna: { luminosity: 90, tempo: 84, warmth: 86, density: 52, reality: 28, friction: 14, texture: 42, scale: 44 },
+        tags: ['comedy', 'sunlit', 'chicago', 'parade', 'joyful', 'playful', 'upbeat', 'party', 'mischief'],
+        essence: 'Playing hooky across sunlit Chicago—from the Art Institute galleries to a full-blown downtown parade float.',
+        wikiTitle: 'Ferris_Bueller%27s_Day_Off',
+        tmdbQuery: 'Ferris Buellers Day Off',
+        lineage: {
+            roots: ['art-sunday-grande-jatte', 'art-keith-haring-radiant'],
+            ripples: ['film-chef', 'film-amelie']
+        }
+    },
+    {
+        id: 'music-rock-lobster',
+        medium: 'music',
+        title: 'Rock Lobster',
+        creator: 'The B-52’s',
+        year: 1978,
+        subLabel: 'New Wave / Surf Party · Warner Bros.',
+        movement: 'Athens New Wave / Surf Camp',
+        dna: { luminosity: 86, tempo: 88, warmth: 78, density: 60, reality: 72, friction: 26, texture: 46, scale: 44 },
+        tags: ['surf', 'surf rock', 'party', 'novelty', 'goofy', 'campy', 'beach', 'garage', 'new wave', 'manic'],
+        essence: 'Twangy surf-guitar riffs, beehive vocals, and gloriously unhinged beach-party nonsense that never stops grinning.',
+        itunesQuery: 'The B-52s Rock Lobster',
+        wikiTitle: 'Rock_Lobster',
+        lineage: {
+            roots: ['music-misirlou', 'art-lichtenstein-whaam'],
+            ripples: ['art-keith-haring-radiant', 'film-shaun-of-the-dead']
+        }
+    },
+    {
+        id: 'music-misirlou',
+        medium: 'music',
+        title: 'Misirlou',
+        creator: 'Dick Dale & His Del-Tones',
+        year: 1962,
+        subLabel: '1960s Surf Rock · Deltone',
+        movement: 'California Surf Rock',
+        dna: { luminosity: 82, tempo: 96, warmth: 56, density: 62, reality: 38, friction: 44, texture: 28, scale: 62 },
+        tags: ['surf', 'surf rock', '1960s', 'guitar', 'reverb', 'frantic', 'kinetic', 'beach', 'garage', 'retro'],
+        essence: 'Blistering tremolo-picked Fender reverb guitar barreling down a 1962 Pacific wave at breakneck speed.',
+        itunesQuery: 'Dick Dale Misirlou',
+        wikiTitle: 'Misirlou',
+        lineage: {
+            roots: ['art-great-wave'],
+            ripples: ['film-pulp-fiction', 'music-rock-lobster', 'book-fear-and-loathing']
+        }
+    },
+    {
+        id: 'music-blitzkrieg-bop',
+        medium: 'music',
+        title: 'Blitzkrieg Bop',
+        creator: 'Ramones',
+        year: 1976,
+        subLabel: 'Garage Punk Rock · Sire',
+        movement: '1970s New York Punk',
+        dna: { luminosity: 74, tempo: 95, warmth: 62, density: 42, reality: 22, friction: 52, texture: 28, scale: 34 },
+        tags: ['punk', 'garage', 'garage rock', 'fast', 'upbeat', 'rowdy', '1970s', 'frantic', 'party', 'rock and roll'],
+        essence: 'Two minutes of buzzsaw three-chord adrenaline, “Hey Ho, Let’s Go!” chants, and pure garage-rock velocity.',
+        itunesQuery: 'Ramones Blitzkrieg Bop',
+        wikiTitle: 'Blitzkrieg_Bop',
+        lineage: {
+            roots: ['music-misirlou'],
+            ripples: ['film-shaun-of-the-dead', 'music-rock-lobster']
+        }
+    }
 ];
 
 export const ANCHOR_BY_ID = new Map(ANCHOR_WORKS.map(w => [w.id, w]));

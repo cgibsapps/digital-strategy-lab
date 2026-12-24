@@ -802,11 +802,18 @@ export async function fetchPairingBoard(seedWork, lens = 'echo', customDna = nul
     }
 
     if (edgeApiStatus !== 'local-only') {
+        const sanitizedSeed = { ...seedWork };
+        delete sanitizedSeed.dna;
+        delete sanitizedSeed.rationale;
+        delete sanitizedSeed.bridges;
+        delete sanitizedSeed.matchScore;
+        delete sanitizedSeed.lineageRel;
+
         const res = await fetchJsonWithTimeout('/api/pairing-board', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ seed: seedWork, lens, excludeTitles })
-        }, 16000);
+            body: JSON.stringify({ seed: sanitizedSeed, lens, excludeTitles })
+        }, 26000);
 
         if (res && res.ok && res.quadrants) {
             edgeApiStatus = 'online';
@@ -849,13 +856,23 @@ export async function fetchPairingBoard(seedWork, lens = 'echo', customDna = nul
         }
     }
 
-    // Local Keyless Mode: enrich seed via Wikipedia/MusicBrainz first so DNA is rich and genre-accurate
-    const enrichedLocal = await enrichSeedClientLocal(seedWork);
+    // Local Keyless Mode (or Edge timeout fallback): strip any inherited pivot DNA & recompute fresh!
+    const cleanLocalSeed = { ...seedWork };
+    delete cleanLocalSeed.dna;
+    delete cleanLocalSeed.rationale;
+    delete cleanLocalSeed.bridges;
+    delete cleanLocalSeed.matchScore;
+    delete cleanLocalSeed.lineageRel;
+    if (cleanLocalSeed.essence && /Related sonic neighbor|Echoes .* through a shared|Holds .* sensibility|Acts as a /i.test(cleanLocalSeed.essence)) {
+        cleanLocalSeed.essence = '';
+    }
+
+    const enrichedLocal = await enrichSeedClientLocal(cleanLocalSeed);
     const localReadout = buildSignalsReadout(enrichedLocal);
     const enrichedSeed = {
         ...enrichedLocal,
         telemetryLabel: enrichedLocal.telemetryLabel || localReadout || '',
-        dna: projectTextToDna(enrichedLocal)
+        dna: projectTextToDna(enrichedLocal, { forceRecompute: true })
     };
     const board = buildBoardFromPool(enrichedSeed, lens, [], null, excludeTitles);
     return {

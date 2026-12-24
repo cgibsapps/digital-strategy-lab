@@ -29,6 +29,8 @@ export const LENS_CONFIG = {
 
 const KEYWORD_DNA_SIGNALS = [
     // Music Genres & Styles
+    { terms: ['surf', 'surf rock', 'garage rock', 'garage', 'novelty', 'rockabilly', 'rock and roll', 'classic rock', '60s', '1960s', 'frantic', 'manic', 'goofy', 'silly', 'campy', 'camp', 'party', 'beach', 'rowdy', 'upbeat', 'slapstick', 'cartoon', 'cult'],
+      delta: { luminosity: 30, tempo: 38, warmth: 18, density: 4, reality: 12, friction: -4, texture: -16, scale: -8 } },
     { terms: ['country', 'americana', 'bluegrass', 'nashville', 'folk rock', 'roots', 'alt-country', 'outlaw country', 'southern rock'],
       delta: { luminosity: 22, tempo: 6, warmth: 26, density: -10, reality: -26, friction: -12, texture: -32, scale: -8 } },
     { terms: ['hip hop', 'hip-hop', 'rap', 'trap', 'boom bap', 'drill', 'grime'],
@@ -192,8 +194,8 @@ export function buildSignalsReadout(seed) {
     return bits.slice(0, 5).join(' · ');
 }
 
-export function projectTextToDna(work) {
-    if (work?.dna && !isFlatDefaultDna(work.dna)) {
+export function projectTextToDna(work, { forceRecompute = false } = {}) {
+    if (!forceRecompute && work?.dna && !isFlatDefaultDna(work.dna)) {
         return normalizeDna(work.dna);
     }
 

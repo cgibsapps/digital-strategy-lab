@@ -20,7 +20,7 @@
  *           + Wikipedia Cinema
  */
 
-const USER_AGENT = 'ThePairingTable/1.5 (https://cgibsonlab.com/projects/the-pairing-table/)';
+const USER_AGENT = 'ThePairingTable/1.6 (https://cgibsonlab.com/projects/the-pairing-table/)';
 const LB_SIMILAR_ALGO = 'session_based_days_7500_session_300_contribution_5_threshold_10_limit_100_filter_True_skip_30';
 
 const BOOK_NOISE_RE = /\b(study guide|summary of|cliffsnotes|sparknotes|bookcaps|workbook|coloring book|trivia quiz|test prep|flashcards|lesson plans|supersummary|litcharts|reading guide)\b/i;
@@ -339,22 +339,22 @@ export async function fetchReccoBeatsAudioFeatures(isrcs = []) {
 
     // Step 1: Resolve ISRCs -> ReccoBeats Track UUIDs (supports batch CSV)
     const idsParam = cleanIsrcs.join(',');
-    const trackRes = await safeFetchJson(`https://api.reccobeats.com/v1/track?ids=${encodeURIComponent(idsParam)}`, 3600);
+    const trackRes = await safeFetchJson(`https://api.reccobeats.com/v1/track?ids=${encodeURIComponent(idsParam)}`, 2400);
     const resolvedTracks = extractList(trackRes);
     const reccoIds = resolvedTracks.map(t => t?.id).filter(Boolean);
 
     // Step 2: Fetch Audio Features (prefer resolved ReccoBeats UUIDs, fallback to direct ISRCs)
     let featList = [];
     if (reccoIds.length) {
-        const featRes = await safeFetchJson(`https://api.reccobeats.com/v1/audio-features?ids=${encodeURIComponent(reccoIds.join(','))}`, 3600);
+        const featRes = await safeFetchJson(`https://api.reccobeats.com/v1/audio-features?ids=${encodeURIComponent(reccoIds.join(','))}`, 2400);
         featList = extractList(featRes);
         if (!featList.length && reccoIds[0]) {
-            const singleRes = await safeFetchJson(`https://api.reccobeats.com/v1/track/${encodeURIComponent(reccoIds[0])}/audio-features`, 3400);
+            const singleRes = await safeFetchJson(`https://api.reccobeats.com/v1/track/${encodeURIComponent(reccoIds[0])}/audio-features`, 2200);
             featList = extractList(singleRes);
         }
     }
     if (!featList.length) {
-        const directRes = await safeFetchJson(`https://api.reccobeats.com/v1/audio-features?ids=${encodeURIComponent(idsParam)}`, 3400);
+        const directRes = await safeFetchJson(`https://api.reccobeats.com/v1/audio-features?ids=${encodeURIComponent(idsParam)}`, 2200);
         featList = extractList(directRes);
     }
 
@@ -1083,6 +1083,8 @@ export async function searchWikipediaCatalog(query, mediumHint = 'art', limit = 
 // ---------------------------------------------------------------------------
 const DNA_SIGNAL_RULES = [
     // Music Genres & Styles
+    { terms: ['surf', 'surf rock', 'garage rock', 'garage', 'novelty', 'rockabilly', 'rock and roll', 'classic rock', '60s', '1960s', 'frantic', 'manic', 'goofy', 'silly', 'campy', 'camp', 'party', 'beach', 'rowdy', 'upbeat', 'slapstick', 'cartoon', 'cult'],
+      delta: { luminosity: 30, tempo: 38, warmth: 18, density: 4, reality: 12, friction: -4, texture: -16, scale: -8 } },
     { terms: ['country', 'americana', 'bluegrass', 'nashville', 'folk rock', 'roots', 'alt-country', 'honky', 'outlaw country', 'southern rock'],
       delta: { luminosity: 22, tempo: 6, warmth: 26, density: -10, reality: -26, friction: -12, texture: -32, scale: -8 } },
     { terms: ['hip hop', 'hip-hop', 'rap', 'trap', 'boom bap', 'drill', 'grime', 'mc'],
@@ -1180,8 +1182,8 @@ export function isFlatDefaultDna(dna) {
  * page counts/places/times/maturity (Books), and runtime/budget/keywords/ratings (Film/TV)
  * before blending with rich keyword/movement signals.
  */
-export function estimateWorkDna(work) {
-    if (work?.dna && !isFlatDefaultDna(work.dna)) {
+export function estimateWorkDna(work, { forceRecompute = false } = {}) {
+    if (!forceRecompute && work?.dna && !isFlatDefaultDna(work.dna)) {
         return normalizeDna(work.dna);
     }
 
@@ -1537,7 +1539,7 @@ export async function enrichSeedContext(seed, env = null) {
             const isrcs = [];
 
             if (trackId) {
-                trackObj = await safeFetchJson(`https://api.deezer.com/track/${trackId}`, 4000);
+                trackObj = await safeFetchJson(`https://api.deezer.com/track/${trackId}`, 2800);
                 if (trackObj?.isrc) isrcs.push(trackObj.isrc);
             } else if (out.entityKind !== 'artist') {
                 const q = out.creator && !/User-Entered|Musical Artist/i.test(out.creator)
@@ -1576,7 +1578,7 @@ export async function enrichSeedContext(seed, env = null) {
             const albumId = trackObj.album?.id || out.deezerAlbumId;
 
             const [alb, recco] = await Promise.all([
-                albumId ? safeFetchJson(`https://api.deezer.com/album/${albumId}`, 3600) : Promise.resolve(null),
+                albumId ? safeFetchJson(`https://api.deezer.com/album/${albumId}`, 2500) : Promise.resolve(null),
                 isrcs.length ? fetchReccoBeatsAudioFeatures(isrcs) : Promise.resolve(null)
             ]);
 
@@ -1942,7 +1944,9 @@ export function buildDnaMediumQueries(targetDna, seed, lens = 'echo') {
     const isIntimate = d.scale <= 40;
 
     let artPool = ['modernist painting', 'contemporary landscape painting', 'american oil painting'];
-    if (isBright && isWarm && isOrganic) {
+    if (isBright && isFast && !isTense) {
+        artPool = ['roy lichtenstein pop art comic', 'keith haring dancing pop art', 'andy warhol colorful pop art', 'california surf pop art painting'];
+    } else if (isBright && isWarm && isOrganic) {
         artPool = isIntimate
             ? ['dutch sunlit interior painting', 'bonnard intimate domestic painting', 'mary cassatt warm portrait', 'post impressionist still life']
             : ['monet impressionist garden painting', 'sorolla sunlit beach painting', 'california impressionism landscape', 'renoir summer picnic painting'];
@@ -1969,7 +1973,9 @@ export function buildDnaMediumQueries(targetDna, seed, lens = 'echo') {
     }
 
     let musicPool = ['indie alternative soul', 'modern chamber jazz', 'atmospheric folk rock'];
-    if (isBright && isWarm && isOrganic) {
+    if (isBright && isFast && isOrganic) {
+        musicPool = ['1960s surf rock garage party', 'classic rockabilly upbeat guitar', 'garage punk fun dance'];
+    } else if (isBright && isWarm && isOrganic) {
         musicPool = isFast
             ? ['americana folk rock sunshine', 'roots country golden road', 'bluegrass indie acoustic']
             : ['acoustic folk singer songwriter', 'bossa nova sunlit guitar', 'warm chamber folk acoustic'];
@@ -2019,7 +2025,9 @@ export function buildDnaMediumQueries(targetDna, seed, lens = 'echo') {
     }
 
     let filmPool = ['independent character drama', 'international arthouse cinema', 'acclaimed prestige film'];
-    if (isBright && isWarm && isCalm) {
+    if (isBright && isFast && !isTense) {
+        filmPool = ['cult comedy surf rock film', 'edgar wright kinetic comedy', '1980s upbeat teen comedy', 'wes anderson colorful caper'];
+    } else if (isBright && isWarm && isCalm) {
         filmPool = ['sunlit french romantic comedy', 'feel good culinary travel film', 'gentle poetic slice of life'];
     } else if (isDark && isSynth) {
         filmPool = ['neon cyberpunk sci-fi film', 'synthwave midnight thriller', 'retro futuristic noir'];
