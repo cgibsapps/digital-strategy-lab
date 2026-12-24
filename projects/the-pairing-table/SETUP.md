@@ -56,13 +56,13 @@ Then attach these free bindings in **Cloudflare Dashboard → Workers & Pages �
    * **Variable name:** `PAIRING_KV`
    * **KV namespace:** `pairing-table-cache`
 
-### C. Free API Secrets (Powers Native Film Posters, TMDB Recommendations & Last.fm Similar Tracks)
+### C. Optional Free API Secret (Powers Native Film Posters & TMDB Recommendations)
 * **Settings → Variables and Secrets → Add (Secret):**
   * `TMDB_API_KEY` — free non-commercial v3 key from [themoviedb.org/settings/api](https://www.themoviedb.org/settings/api)
-  * `LASTFM_API_KEY` — reuse your existing Last.fm key (or grab a free key at [last.fm/api](https://www.last.fm/api))
+* **Zero Paid Music Keys Needed:** Last.fm put API keys behind a paid Pro subscription in December 2026, so The Pairing Table uses the 100% free, keyless **ListenBrainz Labs + MusicBrainz** artist-similarity graph paired with keyless **iTunes Search** (30-second audio previews).
 
 ### D. Activate Bindings
-Open the **Deployments** tab, click `•••` on the latest deploy, and select **Retry deployment** (~20 seconds). Refresh `https://cgibsonlab.com/projects/the-pairing-table/` and confirm the header pill reads **`3-Layer Cloud Engine Online (KV · Workers AI · TMDB · Last.fm · Open Library · AIC · Met · iTunes)`**.
+Open the **Deployments** tab, click `•••` on the latest deploy, and select **Retry deployment** (~20 seconds). Refresh `https://cgibsonlab.com/projects/the-pairing-table/` and confirm the header pill reads **`3-Layer Cloud Engine Online (KV · Workers AI · TMDB · ListenBrainz · Open Library · AIC · Met · iTunes)`**.
 
 ---
 

@@ -134,17 +134,17 @@
                 <div class="job-pack-actions">
                     <a href="#" id="jobPackWorkbenchBtn" class="btn primary" hidden>Open Combined Workbench &rarr;</a>
                     <button type="button" id="copyPackUrlBtn" class="btn secondary">Copy Direct Pack Link</button>
-                    <button type="button" id="exitPackBtn" class="btn secondary">View Full Lab (17 Suites / 85 Modules)</button>
+                    <button type="button" id="exitPackBtn" class="btn secondary">View Full Lab (17 Suites / 86 Modules)</button>
                 </div>
             </div>
             <div id="jobPackGrid" class="projects-grid"></div>
         </section>
 
-        <!-- Start Here: 17 Flagship Workbenches & Standalones (Housing All 85 Live Modules) -->
+        <!-- Start Here: 17 Flagship Workbenches & Standalones (Housing All 86 Live Modules) -->
         <section id="featuredSection" class="favorites-section suites-showcase" aria-labelledby="featuredHeading">
             <div class="section-heading-row suites-header-row">
                 <div>
-                    <span class="track-eyebrow">Modular Lab Architecture &bull; 13 Multi-Module Workbenches + 4 Standalones</span>
+                    <span class="track-eyebrow">Modular Lab Architecture &bull; 13 Multi-Module Workbenches + 5 Standalones</span>
                     <h2 id="featuredHeading">17 Flagship Workbenches &amp; Standalones</h2>
                     <p class="track-desc">All 85 interactive lab tools organized into 13 cohesive multi-module workbenches (with shared workflow context and live tab switching) plus 4 distinct standalones. Click any module chip to jump straight into that tool.</p>
                 </div>
@@ -396,26 +396,39 @@
                         <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/anyone-but-cowboys" class="btn secondary" target="_blank" rel="noopener">Source</a>
                     </div>
                 </article>
-            </div>
+            
+            <article class="suite-card" data-project-slug="the-pairing-table" data-track="discovery-matchers" data-focus-groups="all,discovery,fun">
+                <div class="suite-card-top">
+                    <span class="card-tag">Track 03 &bull; 4-Medium Cultural Sommelier</span>
+                    <span class="workbench-badge is-standalone">Standalone Flagship</span>
+                </div>
+                <h3>The Pairing Table</h3>
+                <p>Type any book, film, song, or work of visual art to decode its 8-axis Aesthetic DNA and steer a four-medium pairing board across Echo, Counterpoint, and Lineage lenses&mdash;with inline 30s audio previews, museum CC0 art, and a time-aware Day/Night gallery.</p>
+                <div class="card-actions">
+                    <a href="/projects/the-pairing-table/" class="btn primary">Launch Tool &#8599;</a>
+                    <a href="/docs/guides/the-pairing-table-guide.md" class="btn secondary">Guide</a>
+                </div>
+            </article>
+        </div>
         </section>
 
-        <!-- Full 85-Tool Archive Controls -->
+        <!-- Full 86-Tool Archive Controls -->
         <section id="focusBarSection" class="focus-bar" aria-label="Browse all 85 tools by what they help you do">
             <div class="focus-bar-top">
                 <div>
-                    <span class="focus-label">Individual 85-Module Archive (Every Standalone URL Preserved)</span>
-                    <p id="focusStatusText" class="focus-note" aria-live="polite">Showing all 17 flagship workbenches & standalones above. Open the individual 85-module archive or pick a track below.</p>
+                    <span class="focus-label">Individual 86-Module Archive (Every Standalone URL Preserved)</span>
+                    <p id="focusStatusText" class="focus-note" aria-live="polite">Showing all 17 flagship workbenches & standalones above. Open the individual 86-module archive or pick a track below.</p>
                 </div>
                 <div class="archive-top-actions">
-                    <button type="button" id="toggleArchiveBtn" class="btn primary" aria-expanded="false">Browse All 85 Tools (7 Tracks)</button>
+                    <button type="button" id="toggleArchiveBtn" class="btn primary" aria-expanded="false">Browse All 86 Tools (7 Tracks)</button>
                     <button type="button" id="copyFocusUrlBtn" class="btn-ghost">Copy Share Link</button>
                 </div>
             </div>
             <div class="focus-pills" role="group" aria-label="Filter full archive by category">
-                <button type="button" class="focus-btn" data-focus="all" aria-pressed="false">All 85 Tools</button>
+                <button type="button" class="focus-btn" data-focus="all" aria-pressed="false">All 86 Tools</button>
                 <button type="button" class="focus-btn" data-focus="stories" aria-pressed="false"><span class="track-dot" style="background:#c2410c;"></span>Clear Stories &amp; Explainers (13)</button>
                 <button type="button" class="focus-btn" data-focus="calculators" aria-pressed="false"><span class="track-dot" style="background:#1f5c43;"></span>Honest Money, Odds &amp; Deals (13)</button>
-                <button type="button" class="focus-btn" data-focus="discovery" aria-pressed="false"><span class="track-dot" style="background:#0f6b75;"></span>Smart Matchers &amp; Discovery (10)</button>
+                <button type="button" class="focus-btn" data-focus="discovery" aria-pressed="false"><span class="track-dot" style="background:#0f6b75;"></span>Smart Matchers &amp; Discovery (11)</button>
                 <button type="button" class="focus-btn" data-focus="planners" aria-pressed="false"><span class="track-dot" style="background:#b45309;"></span>Personal Planners &amp; Utilities (12)</button>
                 <button type="button" class="focus-btn" data-focus="teams" aria-pressed="false"><span class="track-dot" style="background:#374999;"></span>Running Teams &amp; Campaigns (13)</button>
                 <button type="button" class="focus-btn" data-focus="checks" aria-pressed="false"><span class="track-dot" style="background:#6d3b7d;"></span>Website &amp; Email Checkers (12)</button>
@@ -742,11 +755,11 @@
         </section>
 
         <!-- Track 03: Smart Matchers &amp; Discovery Guides -->
-        <section class="track-section" id="track-03" data-track-key="discovery-matchers" data-focus-groups="all,discovery" data-tool-count="10" aria-labelledby="track-03Heading">
+        <section class="track-section" id="track-03" data-track-key="discovery-matchers" data-focus-groups="all,discovery" data-tool-count="11" aria-labelledby="track-03Heading">
             <div class="track-header">
                 <div class="track-header-top">
                     <span class="track-eyebrow">Track 03</span>
-                    <span class="track-count">10 Tools</span>
+                    <span class="track-count">11 Tools</span>
                 </div>
                 <h2 id="track-03Heading">Smart Matchers &amp; Discovery Guides</h2>
                 <p class="track-desc">Finders for skipping overcrowded tourist hotspots, exploring DC beyond the monuments, spotting real indie music, discovering neighborhood wildlife, or picking a new team.</p>
@@ -863,6 +876,18 @@
                     <div class="card-actions">
                         <a href="/projects/anyone-but-cowboys/" class="btn primary">Launch Tool</a>
                         <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/anyone-but-cowboys" class="btn secondary" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+            
+                <article class="project-card" data-project-slug="the-pairing-table" data-track="discovery-matchers">
+                    <div>
+                        <span class="card-tag">4-Medium Cultural Sommelier &bull; 8-Axis Aesthetic DNA &bull; Day/Night Room</span>
+                        <h3>The Pairing Table</h3>
+                        <p>Type any book, film, song, or work of fine art to decode its 8-axis Aesthetic DNA and curate a four-medium pairing board across Echo, Counterpoint, and Lineage lenses&mdash;with 30-second audio previews, museum CC0 canvases, and a Rabbit-Hole Trail builder.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/projects/the-pairing-table/" class="btn primary">Launch Tool &#8599;</a>
+                        <a href="https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/the-pairing-table" target="_blank" rel="noopener" class="btn secondary">Source</a>
                     </div>
                 </article>
             </div>

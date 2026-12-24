@@ -82,6 +82,8 @@ Practical client-management utilities that prevent churn, keep multi-account tea
 | **15-Minute SME Interview & Review Nudge Kit** | [Live](https://cgibsonlab.com/projects/sme-interview-kit/) · [Source](/projects/sme-interview-kit/) | Pick the expert's role and article topic to generate five sharp questions built for a 15-minute call or voice memo, plus polite Day 3, Day 7, and Day 10+ follow-up scripts. |
 | **Zero-Drop Account Handoff Builder** | [Live](https://cgibsonlab.com/projects/account-handoff-builder/) · [Source](/projects/account-handoff-builder/) | Fill out a quick 2-minute intake and readiness checklist to generate both a 1-page internal briefing for the new lead and a warm, reassuring intro email for the client. |
 | **Diplomatic Scope & Trade-Off Script Generator** | [Live](https://cgibsonlab.com/projects/scope-tradeoff-scripts/) · [Source](/projects/scope-tradeoff-scripts/) | Pick the surprise request, remaining monthly hours, and client mood to generate three polite, ready-to-send replies: swap a planned task, schedule it next month, or offer a small add-on sprint. |
+| **The Pairing Table** | [Live](https://cgibsonlab.com/projects/the-pairing-table/) · [Source](/projects/the-pairing-table/) | Type any book, film, song, or work of fine art to decode its 8-axis Aesthetic DNA and steer a four-medium pairing board across Echo, Counterpoint, and Lineage lenses—with 30-second audio previews and museum CC0 art. |
+
 
 ### Track 04: Advancement, Fundraising & Higher-Ed Web Ops (6 Tools)
 Web strategy, governance, and media systems designed for university Advancement, Alumni Relations, and fundraising teams—turning quiet CMS weeks into lasting organizational tools.

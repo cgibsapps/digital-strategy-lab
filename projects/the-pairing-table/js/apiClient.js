@@ -43,7 +43,7 @@ export async function checkEdgeBackend() {
         aiBound: false,
         kvBound: false,
         tmdbConfigured: false,
-        lastfmConfigured: false
+        listenBrainzEnabled: true
     };
 }
 

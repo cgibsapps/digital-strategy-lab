@@ -577,8 +577,7 @@ async function init() {
             if (health.kvBound) parts.push('KV');
             if (health.aiBound) parts.push('Workers AI');
             if (health.tmdbConfigured) parts.push('TMDB');
-            if (health.lastfmConfigured) parts.push('Last.fm');
-            parts.push('Open Library · AIC · Met · iTunes');
+            parts.push('ListenBrainz · Open Library · AIC · Met · iTunes');
             els.backendStatusBadge.textContent = `3-Layer Cloud Engine Online (${parts.join(' · ')})`;
             els.backendStatusBadge.classList.add('is-online');
         } else {

@@ -148,3 +148,5 @@ Each flagship workbench unites related individual tools under one tabbed roof wi
 | 1 | **MACRO CATALYST ENGINE _** | [`macro-catalyst-engine-guide.md`](./macro-catalyst-engine-guide.md) | `/macro-catalyst-engine/` | Password-gated personal intelligence workbench. |
 | 2 | **UPSET PARLAY ENGINE _** | [`upset-parlay-engine-guide.md`](./upset-parlay-engine-guide.md) | `/upset-parlay-engine/` | Password-gated personal intelligence workbench. |
 - **[Stampbook: Travel Bucket-List Atlas](./stampbook-guide.md)** — Cross-List Ripple travel tracker (195 countries, 7 Natural/Ancient/New Wonders, 63 US National Parks, 50 US states, Australia, Seven Summits, Private & Public User-Created lists, and Where Next? trip recommender).
+
+- **[The Pairing Table — Plain-English User Manual & Architecture Guide](./the-pairing-table-guide.md)** *(Track 03 · 4-Medium Cultural Sommelier & 8-Axis Aesthetic DNA)*

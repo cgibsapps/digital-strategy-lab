@@ -1,11 +1,12 @@
 /**
  * Shared Durable Open-Catalog Providers, Anti-Hallucination Hydrators & Native Graph Fallbacks
- * Covers: Open Library, TMDB v3, iTunes Search, Last.fm, Art Institute of Chicago,
- *         The Met Collection API, Wikipedia REST Summary, and Wikidata Lineage.
- * Zero TasteDive dependency.
+ * Covers: Open Library, TMDB v3, iTunes Search, ListenBrainz + MusicBrainz (100% Keyless),
+ *         Art Institute of Chicago, The Met Collection API, and Wikipedia REST Summary.
+ * Zero TasteDive dependency. Zero Last.fm Pro subscription required.
  */
 
-const USER_AGENT = 'ThePairingTable/1.0 (https://cgibsonlab.com/projects/the-pairing-table/)';
+const USER_AGENT = 'ThePairingTable/1.1 (https://cgibsonlab.com/projects/the-pairing-table/)';
+const LB_SIMILAR_ALGO = 'session_based_days_7500_session_300_contribution_5_threshold_10_limit_100_filter_True_skip_30';
 
 export const DNA_KEYS = [
     'luminosity', 'tempo', 'warmth', 'density',
@@ -57,7 +58,7 @@ export function normalizeDna(raw = {}) {
 }
 
 // ---------------------------------------------------------------------------
-// 1. BOOKS — Open Library API (No key required)
+// 1. BOOKS — Open Library API (100% Free, No Key)
 // ---------------------------------------------------------------------------
 export async function searchOpenLibrary(query, limit = 4) {
     const url = `https://openlibrary.org/search.json?q=${encodeURIComponent(query)}&limit=${limit}&fields=key,title,author_name,first_publish_year,cover_i,subject,isbn`;
@@ -83,7 +84,7 @@ export async function searchOpenLibrary(query, limit = 4) {
 }
 
 // ---------------------------------------------------------------------------
-// 2. FILMS — TMDB v3 API (Free secret TMDB_API_KEY) + Wikipedia Fallback
+// 2. FILMS — TMDB v3 API (Optional Free Key) + Keyless Wikipedia Fallback
 // ---------------------------------------------------------------------------
 export async function searchTmdbFilms(query, env, limit = 4) {
     const apiKey = env?.TMDB_API_KEY;
@@ -132,7 +133,8 @@ export async function getTmdbRecommendations(tmdbId, env, limit = 3) {
 }
 
 // ---------------------------------------------------------------------------
-// 3. MUSIC — iTunes Search (No key, 30s audio previews) + Last.fm Native Graph
+// 3. MUSIC — iTunes Search (No Key, 30s Previews) +
+//            ListenBrainz Labs & MusicBrainz (100% Free, Keyless, Non-Profit)
 // ---------------------------------------------------------------------------
 export async function searchItunesMusic(query, limit = 4) {
     const url = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&entity=song&limit=${limit}`;
@@ -154,27 +156,53 @@ export async function searchItunesMusic(query, limit = 4) {
     }));
 }
 
-export async function getLastfmSimilarMusic(artist, track, env, limit = 3) {
-    const apiKey = env?.LASTFM_API_KEY;
-    if (!apiKey || !artist) return [];
-    const method = track ? 'track.getsimilar' : 'artist.getsimilar';
-    const q = track
-        ? `artist=${encodeURIComponent(artist)}&track=${encodeURIComponent(track)}`
-        : `artist=${encodeURIComponent(artist)}`;
-    const url = `https://ws.audioscrobbler.com/2.0/?method=${method}&${q}&api_key=${encodeURIComponent(apiKey)}&limit=${limit}&format=json`;
-    const data = await safeFetchJson(url, 5000);
+/**
+ * Keyless Music Similarity Graph:
+ * 1) Resolves artist MBID via MusicBrainz public search (no API key).
+ * 2) Queries ListenBrainz Labs Similar Artists JSON dataset (anonymous, no API key).
+ * 3) Hydrates top similar artists into playable tracks & sleeves via iTunes Search.
+ */
+export async function getListenBrainzSimilarMusic(artistName, limit = 3) {
+    const cleanArtist = String(artistName || '')
+        .replace(/\s*\([^)]*\)\s*/g, '')
+        .split(/\s+(?:feat\.|ft\.|&)\s+/i)[0]
+        .trim();
+    if (!cleanArtist) return [];
 
-    const rawTracks = data?.similartracks?.track || [];
-    const rawArtists = data?.similarartists?.artist || [];
-    const queries = rawTracks.length
-        ? rawTracks.slice(0, limit).map(t => `${t.artist?.name || ''} ${t.name}`)
-        : rawArtists.slice(0, limit).map(a => a.name);
+    // Step 1: MusicBrainz artist MBID resolution (keyless with descriptive User-Agent)
+    const mbUrl = `https://musicbrainz.org/ws/2/artist/?query=artist:${encodeURIComponent(cleanArtist)}&limit=1&fmt=json`;
+    const mbData = await safeFetchJson(mbUrl, 5000);
+    const mbid = mbData?.artists?.[0]?.id;
+    if (!mbid) {
+        return searchItunesMusic(cleanArtist, limit);
+    }
 
-    const hydrated = await Promise.all(queries.map(async qStr => {
-        const hits = await searchItunesMusic(qStr, 1);
-        return hits[0] ? { ...hits[0], sourceLabel: 'Last.fm + iTunes' } : null;
+    // Step 2: ListenBrainz Labs Similar Artists JSON endpoint (anonymous, no token required)
+    const lbUrl = `https://labs.api.listenbrainz.org/similar-artists/json?artist_mbids=${encodeURIComponent(mbid)}&algorithm=${encodeURIComponent(LB_SIMILAR_ALGO)}`;
+    const lbData = await safeFetchJson(lbUrl, 5500);
+
+    const similarNames = [];
+    if (Array.isArray(lbData)) {
+        for (const row of lbData) {
+            const name = row?.name || row?.artist_name;
+            if (name && name.toLowerCase() !== cleanArtist.toLowerCase() && !similarNames.includes(name)) {
+                similarNames.push(name);
+            }
+            if (similarNames.length >= limit + 1) break;
+        }
+    }
+
+    if (!similarNames.length) {
+        return searchItunesMusic(cleanArtist, limit);
+    }
+
+    // Step 3: Hydrate each similar artist into a playable track via iTunes Search
+    const hydrated = await Promise.all(similarNames.slice(0, limit).map(async name => {
+        const hits = await searchItunesMusic(name, 1);
+        return hits[0] ? { ...hits[0], sourceLabel: 'ListenBrainz + iTunes' } : null;
     }));
-    return hydrated.filter(Boolean);
+    const valid = hydrated.filter(Boolean);
+    return valid.length ? valid : searchItunesMusic(cleanArtist, limit);
 }
 
 // ---------------------------------------------------------------------------
@@ -275,8 +303,6 @@ export async function searchWikipediaCatalog(query, mediumHint = 'film', limit =
 
 // ---------------------------------------------------------------------------
 // 5. ANTI-HALLUCINATION VERIFIER & HYDRATOR (Step 3 of Waterfall)
-// Cross-checks an AI-proposed candidate against live catalogs so real covers,
-// posters, CC0 museum paintings, and 30s audio previews verify every card.
 // ---------------------------------------------------------------------------
 export async function verifyAndHydrateCandidate(candidate, env) {
     if (!candidate?.title || !candidate?.medium) return null;
@@ -301,10 +327,8 @@ export async function verifyAndHydrateCandidate(candidate, env) {
         match = aicHits[0] || metHits[0] || (await searchWikipediaCatalog(query, 'art', 1))[0] || null;
     }
 
-    // Strict hallucination guard: drop unverified non-art candidates if catalog returns nothing
     if (!match) {
         if (medium === 'art') {
-            // Contemporary fine art can safely render as an Archival Gallery Plaque with Wikipedia link
             return {
                 id: `plaque-${candidate.title.toLowerCase().replace(/[^a-z0-9]/g, '-').slice(0, 32)}`,
                 medium: 'art',

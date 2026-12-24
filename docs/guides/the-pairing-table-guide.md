@@ -63,7 +63,7 @@ projects/the-pairing-table/
     └── ui.js              # Mat frames, archival plaques, DNA bars, accessible table & Markdown export
 
 functions/api/
-├── _pairingCatalogs.js    # Shared Open Library, TMDB, iTunes, Last.fm, AIC, Met & Wikipedia helpers
+├── _pairingCatalogs.js    # Shared Open Library, TMDB, iTunes, ListenBrainz/MusicBrainz, AIC, Met & Wikipedia helpers
 ├── pairing-search.js      # GET /api/pairing-search — unified live type-ahead
 └── pairing-board.js       # POST /api/pairing-board — 3-Layer Waterfall + KV cache + live verification
 ```
@@ -71,7 +71,7 @@ functions/api/
 ### The Self-Healing 3-Layer Waterfall
 1. **Layer 1 — Curated Anchor Graph & Cloudflare KV Cache (Instant · 0 Neurons):** Hits for our 80 curated works or any title previously searched within the past 30 days return immediately without spending AI quota.
 2. **Layer 2 — Cloudflare Workers AI Semantic Bridge + Live Verification:** For any unfamiliar book, film, song, or artwork, Cloudflare Workers AI scores its 8 DNA axes and proposes cross-medium pairings and rationales for the active lens; Step 3 verifies and hydrates real covers, posters, CC0 museum art, and 30-second previews before caching in `PAIRING_KV`.
-3. **Layer 3 — Durable Native Catalog Fallback (Never-Fail Safety Net):** If Workers AI is unbound, offline, or hits its daily 10,000-Neuron free ceiling, the engine seamlessly uses native catalog endpoints (TMDB `/recommendations`, Last.fm `getSimilar`, Open Library subjects, Art Institute & Met collections) plus deterministic keyword-to-DNA projection.
+3. **Layer 3 — Durable Native Catalog Fallback (Never-Fail Safety Net):** If Workers AI is unbound, offline, or hits its daily 10,000-Neuron free ceiling, the engine seamlessly uses native catalog endpoints (TMDB `/recommendations`, keyless ListenBrainz + MusicBrainz similar-artists graph, Open Library subjects, Art Institute & Met collections) plus deterministic keyword-to-DNA projection.
 
 ### Privacy Boundaries
 * **Zero Accounts & Zero PII:** No logins, no tracking cookies, and no personal data sent to any server.

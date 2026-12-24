@@ -1,14 +1,15 @@
 /**
- * Cloudflare Pages Edge Function — The Pairing Table 3-Layer Waterfall Engine
+ * Cloudflare Pages Edge Function — The Pairing Table 3-Layer Waterfall Engine (v1.1)
  * Route:
  *   GET  /api/pairing-board?health=1
  *   POST /api/pairing-board   { seed: {...}, lens: 'echo' | 'counterpoint' | 'lineage' }
  *
- * Bindings (all optional — gracefully degrades layer-by-layer):
+ * Bindings (all $0/month; zero Last.fm Pro subscription required):
  *   env.PAIRING_KV      (Cloudflare KV Namespace — 30-day board cache)
  *   env.AI              (Cloudflare Workers AI binding — 10,000 free Neurons/day)
- *   env.TMDB_API_KEY    (Free TMDB v3 secret for film posters & native /recommendations)
- *   env.LASTFM_API_KEY  (Free Last.fm secret for native music getSimilar fallback)
+ *   env.TMDB_API_KEY    (Optional free TMDB v3 secret for film posters & /recommendations)
+ * Keyless native providers always active:
+ *   Open Library · ListenBrainz & MusicBrainz · iTunes Search · Art Institute · The Met · Wikipedia
  */
 
 import {
@@ -20,7 +21,7 @@ import {
     searchTmdbFilms,
     getTmdbRecommendations,
     searchItunesMusic,
-    getLastfmSimilarMusic,
+    getListenBrainzSimilarMusic,
     searchArtInstitute,
     searchMetMuseum,
     verifyAndHydrateCandidate
@@ -166,8 +167,8 @@ async function runNativeCatalogFallback(seed, lens, env) {
         seed.tmdbId
             ? getTmdbRecommendations(seed.tmdbId, env, 2)
             : searchTmdbFilms(queryStem || seed.title, env, 2),
-        seed.medium === 'music' && env?.LASTFM_API_KEY
-            ? getLastfmSimilarMusic(seed.creator, seed.title, env, 2)
+        seed.medium === 'music' && seed.creator
+            ? getListenBrainzSimilarMusic(seed.creator, 2)
             : searchItunesMusic(queryStem || seed.title, 2),
         searchArtInstitute(queryStem || seed.title, 2),
         searchMetMuseum(queryStem || seed.title, 1)
@@ -208,8 +209,8 @@ export async function onRequestGet(context) {
             kvBound: Boolean(context.env?.PAIRING_KV),
             aiBound: Boolean(context.env?.AI),
             tmdbConfigured: Boolean(context.env?.TMDB_API_KEY),
-            lastfmConfigured: Boolean(context.env?.LASTFM_API_KEY),
-            openCatalogs: ['Open Library', 'Art Institute of Chicago', 'The Met', 'iTunes Search', 'Wikipedia/Wikidata']
+            listenBrainzEnabled: true,
+            openCatalogs: ['Open Library', 'ListenBrainz', 'MusicBrainz', 'Art Institute of Chicago', 'The Met', 'iTunes Search', 'Wikipedia/Wikidata']
         });
     }
     return jsonResponse({ ok: false, error: 'Use POST /api/pairing-board with { seed, lens } or GET ?health=1' }, 400);
@@ -233,9 +234,7 @@ export async function onRequestPost(context) {
     const kv = context.env?.PAIRING_KV;
     const cacheKey = makeCacheKey(seed, lens);
 
-    // -----------------------------------------------------------------------
     // LAYER 1: Cloudflare KV 30-Day Cache (0 Neurons · Instant)
-    // -----------------------------------------------------------------------
     if (kv) {
         try {
             const cachedRaw = await kv.get(cacheKey);
@@ -252,9 +251,7 @@ export async function onRequestPost(context) {
         } catch { /* fall through cleanly */ }
     }
 
-    // -----------------------------------------------------------------------
     // LAYER 2: Cloudflare Workers AI Semantic Bridge + Step 3 Live Hydration
-    // -----------------------------------------------------------------------
     const aiResult = await runWorkersAiBridge(seed, lens, context.env);
     if (aiResult) {
         const seedDna = normalizeDna(aiResult.seedDna);
@@ -290,7 +287,6 @@ export async function onRequestPost(context) {
             engineLayerCode: 'layer2-ai'
         };
 
-        // Cache verified board in KV for 30 days
         if (kv) {
             try {
                 await kv.put(cacheKey, JSON.stringify(payload), { expirationTtl: KV_TTL_SECONDS });
@@ -300,9 +296,7 @@ export async function onRequestPost(context) {
         return jsonResponse(payload);
     }
 
-    // -----------------------------------------------------------------------
-    // LAYER 3: Durable Native Catalog Fallback (Zero-AI / Quota Safety Net)
-    // -----------------------------------------------------------------------
+    // LAYER 3: Durable Native Catalog Fallback (Keyless ListenBrainz + Open Catalogs)
     const fallback = await runNativeCatalogFallback(seed, lens, context.env);
     return jsonResponse({
         ok: true,

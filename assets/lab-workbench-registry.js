@@ -5,7 +5,7 @@
 window.LAB_WORKBENCH_REGISTRY = {
   "version": "1.0.0",
   "generated": "2026-12-22",
-  "totalModules": 85,
+  "totalModules": 86,
   "workbenches": [
     {
       "id": "travel-command-suite",
@@ -1315,6 +1315,30 @@ window.LAB_WORKBENCH_REGISTRY = {
       "desc": "Need a new NFL team with zero bandwagon guilt? Answer a few quick personality questions to get paired with your ideal non-Cowboys franchise and instant trash-talk starter pack.",
       "cta": "Find Your Team",
       "url": "/projects/anyone-but-cowboys/"
+    },
+    {
+      "slug": "the-pairing-table",
+      "title": "The Pairing Table",
+      "shortTitle": "The Pairing Table",
+      "track": "planners-utilities",
+      "trackKey": "discovery-matchers",
+      "url": "/projects/the-pairing-table/",
+      "tagline": "4-medium cultural sommelier matching books, films, music, and fine art via 8-axis Aesthetic DNA.",
+      "keywords": [
+        "books",
+        "movies",
+        "films",
+        "music",
+        "art",
+        "museum",
+        "paintings",
+        "recommendations",
+        "aesthetic dna",
+        "echo",
+        "counterpoint",
+        "lineage",
+        "pairing table"
+      ]
     }
   ]
 };
