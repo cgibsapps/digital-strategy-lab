@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Pairing Table — Cross-Media Cultural Sommelier | Digital Strategy Lab</title>
+    <meta name="description" content="Type any book, film, song, or artwork to decode its 8-axis Aesthetic DNA and curate a four-medium pairing board across Echo, Counterpoint, and Lineage lenses.">
+
+    <!-- Pre-paint Time-Aware Theme Resolver: Gallery Day (06:00–18:59) / Listening Night (19:00–05:59) -->
+    <script>
+        (function () {
+            try {
+                var now = new Date();
+                var h = now.getHours();
+                var isDay = h >= 6 && h < 19;
+                var d = new Date(h < 6 ? now.getTime() - 86400000 : now.getTime());
+                var stamp = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+                var winId = stamp + ':' + (isDay ? 'day' : 'night');
+                var theme = isDay ? 'day' : 'night';
+                var saved = localStorage.getItem('pairing_table_theme_pref_v1');
+                if (saved) {
+                    var parsed = JSON.parse(saved);
+                    if (parsed && parsed.windowId === winId && (parsed.theme === 'day' || parsed.theme === 'night')) {
+                        theme = parsed.theme;
+                    }
+                }
+                document.documentElement.setAttribute('data-theme', theme);
+                document.documentElement.style.colorScheme = theme === 'night' ? 'dark' : 'light';
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- Museum Monograph & Listening Room Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Shared Lab Jargon Tooltips (gracefully ignored if opened outside repo) -->
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+
+    <!-- Project Stylesheet (root-relative for Cloudflare Pages trailing-slash safety) -->
+    <link rel="stylesheet" href="/projects/the-pairing-table/styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#salonMain">Skip to pairing board</a>
+
+    <!-- Top Gallery Navigation Bar (hidden automatically in ?embed=true mode) -->
+    <header class="site-header" id="siteHeader">
+        <div class="container header-inner">
+            <div class="header-left">
+                <a href="/" class="back-link">← Digital Strategy Lab</a>
+                <span class="header-divider" aria-hidden="true">/</span>
+                <span class="track-crumb">Track 03 · Smart Matchers &amp; Discovery</span>
+            </div>
+            <div class="header-right">
+                <span class="backend-pill" id="backendStatusBadge">Initializing 3-Layer Engine…</span>
+                <div class="theme-control-group">
+                    <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-pressed="false" title="Switch between Gallery Day and Listening Night">
+                        <span class="theme-icon" id="themeIcon" aria-hidden="true">☀</span>
+                        <span class="theme-text">
+                            <strong id="themeLabel">Gallery Day</strong>
+                            <small id="themeSubLabel">Auto · Local Clock</small>
+                        </span>
+                    </button>
+                    <button type="button" class="theme-reset-btn" id="themeResetBtn" hidden title="Return to automatic local clock theme">Auto</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="salonMain" class="container main-shell">
+        <!-- Editorial Masthead -->
+        <section class="masthead">
+            <div class="masthead-top">
+                <span class="eyebrow">Museum Monograph &amp; Listening Room · 4-Medium Discovery Engine</span>
+                <h1 class="display-title">The Pairing Table</h1>
+                <p class="masthead-lead">
+                    Type any <strong>book, film, song, or work of visual art</strong>. The engine decodes its <strong>8-Axis Aesthetic DNA</strong> and sets a four-medium table you can steer by mood, productive tension, or creative ancestry.
+                </p>
+            </div>
+
+            <!-- Plain-English 30-Second Walkthrough & Director Framing Triad -->
+            <details class="walkthrough-drawer">
+                <summary class="walkthrough-summary">
+                    <span>How to Use This in 30 Seconds &amp; What’s Under the Hood</span>
+                    <span class="walkthrough-cue">Open Guide ▾</span>
+                </summary>
+                <div class="walkthrough-body">
+                    <div class="triad-grid">
+                        <div class="triad-card">
+                            <span class="triad-label">The Problem</span>
+                            <p>Book, movie, music, and museum databases don’t speak the same language. “Neo-noir” is a film tag, “hardboiled” is a book subject, and neither maps cleanly to an oil painting or jazz ballad.</p>
+                        </div>
+                        <div class="triad-card">
+                            <span class="triad-label">How It Works</span>
+                            <p>Every work is translated onto <strong>8 universal Aesthetic DNA axes</strong> (Luminosity, Tempo, Warmth, Density, Reality, Friction, Texture, and Scale). A 3-layer waterfall blends our 80-work curated graph, Cloudflare Workers AI, and live catalogs (Open Library, TMDB, iTunes, Last.fm, Art Institute of Chicago, The Met, and Wikidata) so real covers, CC0 paintings, and 30-second audio previews verify every card.</p>
+                        </div>
+                        <div class="triad-card">
+                            <span class="triad-label">Leadership Takeaway</span>
+                            <p>Proves <strong>explainable cross-domain taxonomy design</strong>: instead of a black-box “users also liked” list, visitors see <em>why</em> two works belong together and can actively steer the recommendation math.</p>
+                        </div>
+                    </div>
+                    <ol class="walkthrough-steps">
+                        <li><strong>Pick or type any work:</strong> Search the unified box below (filter by medium if you want) or tap one of the Opening Salon chips.</li>
+                        <li><strong>Switch the Pairing Lens:</strong> Choose <strong>Echo</strong> (same emotional soul), <strong>Counterpoint</strong> (balancing tension), or <strong>Lineage</strong> (creative roots &amp; later ripples).</li>
+                        <li><strong>Listen, swap, and follow the rabbit hole:</strong> Play 30-second music previews inline, tap <strong>Swap ↻</strong> to browse runner-up pairings, or click <strong>Make This the Seed →</strong> on any card to build a shareable Rabbit-Hole Trail.</li>
+                    </ol>
+                </div>
+            </details>
+        </section>
+
+        <!-- Unified Search & Opening Salon Deck -->
+        <section class="search-deck" aria-label="Search for any book, film, song, or artwork">
+            <div class="search-top-controls">
+                <div class="medium-filter-group" id="mediumFilterGroup" role="group" aria-label="Filter search by medium">
+                    <button type="button" class="filter-pill is-active" data-medium-filter="all" aria-pressed="true">All Mediums</button>
+                    <button type="button" class="filter-pill medium-book" data-medium-filter="book" aria-pressed="false">Books</button>
+                    <button type="button" class="filter-pill medium-film" data-medium-filter="film" aria-pressed="false">Films</button>
+                    <button type="button" class="filter-pill medium-music" data-medium-filter="music" aria-pressed="false">Music</button>
+                    <button type="button" class="filter-pill medium-art" data-medium-filter="art" aria-pressed="false">Visual Art</button>
+                </div>
+                <button type="button" class="btn-editorial btn-subtle" id="surpriseBtn">✦ Surprise Me</button>
+            </div>
+
+            <div class="search-shell">
+                <form id="seedSearchForm" class="search-form" autocomplete="off">
+                    <label for="seedSearchInput" class="sr-only">Type any book, film, song, or artwork</label>
+                    <input
+                        id="seedSearchInput"
+                        class="search-input"
+                        type="search"
+                        placeholder="Type any book, film, song, or artwork (e.g., Nighthawks, Blade Runner, Kindred, Frank Ocean, Vermeer)…"
+                        aria-autocomplete="list"
+                        aria-controls="searchDropdown"
+                    >
+                    <button type="submit" class="search-submit-btn">Set the Table</button>
+                </form>
+                <div id="searchDropdown" class="search-dropdown" hidden></div>
+            </div>
+
+            <div class="featured-row">
+                <span class="featured-label">Opening Salon:</span>
+                <div class="featured-chips" id="featuredChips"></div>
+            </div>
+        </section>
+
+        <!-- Pairing Lens Switcher (Echo / Counterpoint / Lineage) -->
+        <section class="lens-bar" aria-label="Choose how works are paired">
+            <div class="lens-bar-header">
+                <span class="lens-eyebrow">Pairing Lens</span>
+                <span class="lens-helper">Flip how the table responds to your seed</span>
+            </div>
+            <div class="lens-switcher" id="lensSwitcher" role="group" aria-label="Pairing lens options">
+                <button type="button" class="lens-btn is-active" data-lens="echo" aria-pressed="true">
+                    <strong>Echo</strong>
+                    <span>Same Soul · Matches all 8 DNA axes</span>
+                </button>
+                <button type="button" class="lens-btn" data-lens="counterpoint" aria-pressed="false">
+                    <strong>Counterpoint</strong>
+                    <span>Productive Tension · Flips light, warmth &amp; friction</span>
+                </button>
+                <button type="button" class="lens-btn" data-lens="lineage" aria-pressed="false">
+                    <strong>Lineage</strong>
+                    <span>Roots &amp; Ripples · Creative influences &amp; descendants</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Active Seed Spotlight + 8-Axis Aesthetic DNA + Tune the Room -->
+        <section class="seed-spotlight-card" id="seedSpotlight" aria-live="polite"></section>
+
+        <!-- 4-Quadrant Pairing Salon -->
+        <section class="salon-section" aria-label="Four-medium pairing board">
+            <div class="salon-section-head">
+                <div>
+                    <h2 class="section-heading">The Four-Medium Salon</h2>
+                    <p class="section-sub">Every artwork, cover, poster, and sleeve is verified against live public catalogs and framed in uniform archival mats.</p>
+                </div>
+                <div class="salon-utility-actions">
+                    <button type="button" class="btn-editorial btn-subtle" id="saveMenuBtn">Save Menu</button>
+                    <button type="button" class="btn-editorial btn-subtle" id="copyMenuBtn">Copy Weekend Menu</button>
+                    <button type="button" class="btn-editorial btn-primary" id="copyLinkBtn">Share Link</button>
+                </div>
+            </div>
+
+            <div class="quadrant-grid" id="quadrantGrid"></div>
+        </section>
+
+        <!-- Rabbit-Hole Trail & Saved Weekend Culture Menus -->
+        <section class="trail-section" id="trailSection" aria-label="Rabbit-Hole Trail">
+            <div class="trail-head">
+                <div>
+                    <span class="eyebrow">Rabbit-Hole Trail</span>
+                    <p class="trail-sub">Click “Make This the Seed →” on any card to wander across mediums, or click any past stop to step back.</p>
+                </div>
+                <button type="button" class="btn-editorial btn-ghost btn-xs" id="clearTrailBtn">Trim Trail</button>
+            </div>
+            <div class="trail-bar" id="trailBar"></div>
+        </section>
+
+        <details class="saved-menus-drawer" id="savedMenusDrawer">
+            <summary class="saved-menus-summary">
+                <span>Saved Weekend Culture Menus (<strong id="savedCountBadge">0</strong>)</span>
+                <span class="walkthrough-cue">Saved privately in your browser ▾</span>
+            </summary>
+            <div class="saved-menus-list" id="savedMenusList"></div>
+        </details>
+    </main>
+
+    <footer class="site-footer" id="siteFooter">
+        <div class="container footer-inner">
+            <p>
+                <strong>The Pairing Table</strong> · Part of <a href="/">cgibsonlab.com</a> · Zero logins, zero PII, $0/mo open-catalog &amp; Cloudflare Edge architecture.
+            </p>
+            <p class="footer-credits">
+                Open metadata &amp; CC0 museum art via Open Library, Art Institute of Chicago, The Met, iTunes Search, Wikipedia/Wikidata, TMDB &amp; Last.fm.
+            </p>
+        </div>
+    </footer>
+
+    <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/projects/the-pairing-table/js/main.js"></script>
+</body>
+</html>
