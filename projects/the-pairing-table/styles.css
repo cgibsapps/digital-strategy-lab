@@ -2072,3 +2072,18 @@ body.is-embed .main-shell {
 .signals-read-vals {
     color: var(--ink-primary);
 }
+
+/* v2.1 5-Color Hex Swatch Card */
+.pairing-card.medium-palette { border-top-color: var(--accent-art); }
+.pairing-card.medium-palette .medium-tag { color: var(--accent-art); }
+.palette-swatch-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); height: 156px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border-subtle); box-shadow: var(--shadow-art); }
+.palette-chip { border: none; padding: 8px 4px; display: flex; align-items: flex-end; justify-content: center; cursor: pointer; }
+.palette-chip:hover { filter: brightness(1.06); }
+.palette-chip-hex { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600; padding: 2px 5px; border-radius: 4px; background: rgba(17, 18, 21, 0.72); color: #FCFBF8; }
+.palette-hex-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.palette-row-btn { width: 100%; display: grid; grid-template-columns: 14px 72px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 6px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: var(--bg-surface-alt); color: var(--ink-primary); cursor: pointer; text-align: left; font-size: 0.8rem; }
+.palette-row-btn:hover { border-color: var(--border-strong); }
+.palette-mini-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.22); }
+.palette-hex-code { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; }
+.palette-hex-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.palette-hex-role { font-family: var(--font-mono); font-size: 0.68rem; color: var(--ink-muted); }

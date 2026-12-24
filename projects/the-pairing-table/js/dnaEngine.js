@@ -537,7 +537,7 @@ export function buildBoardFromPool(seedWork, lens = 'echo', extraCandidates = []
 
     const seedTags = new Set((seedClean.tags || []).map(t => normalizeText(t)));
     const recentExcludeSet = new Set((excludeTitles || []).map(t => normalizeText(t)));
-    const quadrants = { book: [], film: [], music: [], art: [] };
+    const quadrants = { book: [], film: [], music: [] };
 
     for (const cand of pool) {
         if (!quadrants[cand.medium]) continue;
@@ -594,4 +594,110 @@ export function buildBoardFromPool(seedWork, lens = 'echo', extraCandidates = []
         lens,
         quadrants
     };
+}
+
+
+function hslToHex(h, s, l) {
+    const hue = ((Number(h) % 360) + 360) % 360;
+    const sat = Math.max(0, Math.min(100, Number(s))) / 100;
+    const lig = Math.max(0, Math.min(100, Number(l))) / 100;
+    const c = (1 - Math.abs(2 * lig - 1)) * sat;
+    const x = c * (1 - Math.abs(((hue / 60) % 2) - 1));
+    const m = lig - c / 2;
+    let r = 0, g = 0, b = 0;
+    if (hue < 60) { r = c; g = x; }
+    else if (hue < 120) { r = x; g = c; }
+    else if (hue < 180) { g = c; b = x; }
+    else if (hue < 240) { g = x; b = c; }
+    else if (hue < 300) { r = x; b = c; }
+    else { r = c; b = x; }
+    const toHex = v => Math.round((v + m) * 255).toString(16).padStart(2, '0').toUpperCase();
+    return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+}
+
+function nameHexVibe(h, s, l) {
+    const hue = ((Number(h) % 360) + 360) % 360;
+    const tone = l < 24 ? 'Midnight ' : (l < 40 ? 'Deep ' : (l > 78 ? 'Pale ' : (l > 64 ? 'Sunlit ' : '')));
+    if (s < 14) return l < 30 ? 'Charcoal Slate' : (l > 72 ? 'Limestone Mist' : 'Warm Stone');
+    let base = 'Amber';
+    if (hue < 18 || hue >= 340) base = 'Crimson';
+    else if (hue < 38) base = 'Terracotta';
+    else if (hue < 56) base = 'Ochre';
+    else if (hue < 75) base = 'Chartreuse';
+    else if (hue < 155) base = 'Verdigris';
+    else if (hue < 195) base = 'Teal';
+    else if (hue < 235) base = 'Cobalt';
+    else if (hue < 275) base = 'Indigo';
+    else if (hue < 318) base = 'Plum';
+    else base = 'Rose';
+    return `${tone}${base}`.trim();
+}
+
+export function normalizePaletteSwatches(rawSwatches, seedDna = {}, lens = 'echo') {
+    const d = {
+        luminosity: Number(seedDna?.luminosity ?? 50),
+        tempo: Number(seedDna?.tempo ?? 50),
+        warmth: Number(seedDna?.warmth ?? 50),
+        density: Number(seedDna?.density ?? 50),
+        reality: Number(seedDna?.reality ?? 50),
+        friction: Number(seedDna?.friction ?? 50),
+        texture: Number(seedDna?.texture ?? 50),
+        scale: Number(seedDna?.scale ?? 50)
+    };
+
+    const hexRe = /^#[0-9A-Fa-f]{6}$/;
+    const clean = [];
+    if (Array.isArray(rawSwatches)) {
+        for (const item of rawSwatches) {
+            const hex = String(item?.hex || '').trim().toUpperCase();
+            if (!hexRe.test(hex)) continue;
+            clean.push({
+                hex,
+                name: String(item?.name || 'Tone').trim().slice(0, 28),
+                role: String(item?.role || '').trim().slice(0, 44)
+            });
+            if (clean.length === 5) break;
+        }
+    }
+    if (clean.length === 5) return clean;
+
+    const baseHue = d.warmth >= 55
+        ? (d.luminosity >= 55 ? 36 : 18)
+        : (d.luminosity >= 55 ? 196 : 224);
+
+    let offsets;
+    if (lens === 'counterpoint') {
+        const oppHue = (baseHue + 165) % 360;
+        offsets = [
+            { h: oppHue, s: 56, l: Math.min(86, Math.max(24, 100 - d.luminosity * 0.72)), role: 'Inverted light anchor' },
+            { h: (oppHue + 28) % 360, s: 64, l: 64, role: 'Warmth counter-note' },
+            { h: (baseHue + 180) % 360, s: 32, l: 48, role: 'Tension bridge' },
+            { h: (oppHue + 325) % 360, s: 52, l: 34, role: 'Shadow foil' },
+            { h: (oppHue + 12) % 360, s: 24, l: 86, role: 'Airy highlight' }
+        ];
+    } else if (lens === 'lineage') {
+        offsets = [
+            { h: (baseHue + 335) % 360, s: 36, l: 26, role: 'Archival root' },
+            { h: baseHue, s: 54, l: 44, role: 'Foundational tone' },
+            { h: (baseHue + 22) % 360, s: 62, l: 58, role: 'Mid-era shift' },
+            { h: (baseHue + 48) % 360, s: 48, l: 72, role: 'Modern ripple' },
+            { h: (baseHue + 12) % 360, s: 22, l: 88, role: 'Patina finish' }
+        ];
+    } else {
+        const satBase = Math.max(18, Math.min(76, Math.round(28 + d.density * 0.42)));
+        const lumBase = Math.max(22, Math.min(74, Math.round(22 + d.luminosity * 0.52)));
+        offsets = [
+            { h: baseHue, s: satBase, l: Math.max(14, lumBase - 16), role: 'Ground shadow' },
+            { h: baseHue, s: Math.min(84, satBase + 10), l: lumBase, role: 'Core mood' },
+            { h: (baseHue + 24) % 360, s: satBase, l: Math.min(82, lumBase + 14), role: 'Accent pulse' },
+            { h: (baseHue + 336) % 360, s: Math.max(14, satBase - 14), l: Math.min(88, lumBase + 24), role: 'Atmosphere lift' },
+            { h: (baseHue + 180) % 360, s: 24, l: 30, role: 'Subtle contrast' }
+        ];
+    }
+
+    return offsets.map(o => ({
+        hex: hslToHex(o.h, o.s, o.l),
+        name: nameHexVibe(o.h, o.s, o.l),
+        role: o.role
+    }));
 }

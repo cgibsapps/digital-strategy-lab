@@ -12,7 +12,7 @@
  */
 
 import { ANCHOR_WORKS, ANCHOR_BY_ID } from '../data/anchor-graph.js';
-import { buildBoardFromPool, projectTextToDna, normalizeDna, isFlatDefaultDna, extractDnaBridges, buildSignalsReadout } from './dnaEngine.js';
+import { buildBoardFromPool, projectTextToDna, normalizeDna, isFlatDefaultDna, extractDnaBridges, buildSignalsReadout, normalizePaletteSwatches } from './dnaEngine.js';
 
 const HYDRATION_CACHE = new Map();
 const SEARCH_CACHE = new Map();
@@ -784,7 +784,8 @@ export async function fetchPairingBoard(seedWork, lens = 'echo', customDna = nul
         const board = buildBoardFromPool(seedWork, lens, [], customDna, excludeTitles);
         return {
             ...board,
-            engineLayer: 'Custom Room Tuning · 8-Axis DNA',
+            palette: normalizePaletteSwatches(null, board.seed?.dna, lens),
+        engineLayer: 'Custom Room Tuning · 8-Axis DNA',
             engineLayerCode: 'custom',
             cached: false
         };
@@ -797,7 +798,8 @@ export async function fetchPairingBoard(seedWork, lens = 'echo', customDna = nul
             engineLayer: edgeApiStatus === 'online'
                 ? 'Layer 1 · Curated DNA Anchor Graph (0 Neurons)'
                 : 'Layer 1 · Curated DNA Anchor Graph (Local Mode)',
-            engineLayerCode: 'layer1-anchor',
+            palette: normalizePaletteSwatches(null, board.seed?.dna, lens),
+        engineLayerCode: 'layer1-anchor',
             cached: true
         };
     }
@@ -828,7 +830,7 @@ export async function fetchPairingBoard(seedWork, lens = 'echo', customDna = nul
             const localBackup = buildBoardFromPool(cleanSeed, lens, [], null, excludeTitles);
             const mergedQuadrants = {};
 
-            for (const m of ['book', 'film', 'music', 'art']) {
+            for (const m of ['book', 'film', 'music']) {
                 const edgeList = Array.isArray(res.quadrants[m]) ? res.quadrants[m] : [];
                 const cleanedEdge = edgeList.map(item => {
                     const itemDna = isFlatDefaultDna(item.dna) ? projectTextToDna(item) : normalizeDna(item.dna);
@@ -849,6 +851,7 @@ export async function fetchPairingBoard(seedWork, lens = 'echo', customDna = nul
                 seed: cleanSeed,
                 lens,
                 quadrants: mergedQuadrants,
+                palette: normalizePaletteSwatches(res.palette, cleanSeed.dna, lens),
                 aiStatus: res.aiStatus || '',
                 engineLayer: res.engineLayer || 'Layer 2 · Cloudflare Workers AI + Live Catalogs',
                 engineLayerCode: res.engineLayerCode || 'layer2-ai',
@@ -878,6 +881,7 @@ export async function fetchPairingBoard(seedWork, lens = 'echo', customDna = nul
     const board = buildBoardFromPool(enrichedSeed, lens, [], null, excludeTitles);
     return {
         ...board,
+        palette: normalizePaletteSwatches(null, enrichedSeed.dna, lens),
         engineLayer: 'Layer 3 · Open Catalog DNA Projection (Local Keyless)',
         engineLayerCode: 'layer3-local',
         cached: false

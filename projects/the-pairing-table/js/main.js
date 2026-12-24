@@ -205,7 +205,7 @@ async function hydrateVisibleBoard(nonce) {
     const targets = [
         { role: 'seed', work: state.board.seed }
     ];
-    for (const m of ['book', 'film', 'music', 'art']) {
+    for (const m of ['book', 'film', 'music']) {
         const list = state.board.quadrants[m] || [];
         const idx = list.length ? (state.altOffsets[m] || 0) % list.length : 0;
         if (list[idx]) targets.push({ role: m, idx, work: list[idx] });
@@ -288,7 +288,7 @@ function showBoardReadyBanner(seedTitle, engineLayer, elapsedMs) {
 function recordShownRecommendations(board) {
     if (!board?.quadrants) return;
     const added = [];
-    for (const m of ['book', 'film', 'music', 'art']) {
+    for (const m of ['book', 'film', 'music']) {
         const first = board.quadrants[m]?.[0];
         if (first?.title) added.push(first.title);
     }
@@ -592,6 +592,19 @@ function bindEvents() {
         }
     });
 
+    els.quadrantGrid?.addEventListener('click', async e => {
+        const hexBtn = e.target.closest('[data-copy-hex]');
+        if (!hexBtn) return;
+        const hex = hexBtn.dataset.copyHex;
+        if (!hex) return;
+        try {
+            await navigator.clipboard.writeText(hex);
+            showToast(`Copied ${hex} to clipboard.`);
+        } catch {
+            showToast(`Hex code: ${hex}`);
+        }
+    });
+
     // 7. Rabbit-Hole Trail clicks + Clear
     els.trailBar?.addEventListener('click', e => {
         const nodeBtn = e.target.closest('[data-trail-index]');
@@ -633,7 +646,7 @@ function bindEvents() {
 
     els.saveMenuBtn?.addEventListener('click', () => {
         if (!state.board) return;
-        const lineup = ['book', 'film', 'music', 'art'].map(m => {
+        const lineup = ['book', 'film', 'music'].map(m => {
             const list = state.board.quadrants[m] || [];
             const item = list[(state.altOffsets[m] || 0) % Math.max(1, list.length)];
             return item ? item.title : '';

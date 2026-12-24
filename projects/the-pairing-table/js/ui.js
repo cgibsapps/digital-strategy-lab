@@ -6,7 +6,7 @@
  */
 
 import { DNA_AXES, MEDIUM_META } from '../data/anchor-graph.js';
-import { LENS_CONFIG, describeAxisPole, buildSignalsReadout } from './dnaEngine.js';
+import { LENS_CONFIG, describeAxisPole, buildSignalsReadout, normalizePaletteSwatches } from './dnaEngine.js';
 
 export function escapeHtml(str) {
     return String(str ?? '')
@@ -306,12 +306,12 @@ export function renderQuadrantBoard(container, boardState, altOffsets, audioStat
     if (!container) return;
 
     if (isLoading) {
-        container.innerHTML = ['book', 'film', 'music', 'art'].map(m => {
-            const med = MEDIUM_META[m];
+        container.innerHTML = ['book', 'film', 'music', 'palette'].map(m => {
+            const label = m === 'palette' ? '5-Color Palette' : (MEDIUM_META[m]?.label || m);
             return `
                 <article class="pairing-card is-loading medium-${m}">
                     <div class="card-top-bar">
-                        <span class="medium-tag">${escapeHtml(med.label)}</span>
+                        <span class="medium-tag">${escapeHtml(label)}</span>
                         <span class="skeleton-pill">Curating…</span>
                     </div>
                     <div class="mat-frame mat-card skeleton-shimmer"></div>
@@ -329,7 +329,37 @@ export function renderQuadrantBoard(container, boardState, altOffsets, audioStat
     if (!boardState?.quadrants) return;
     const { seed, lens, quadrants } = boardState;
 
-    const order = ['book', 'film', 'music', 'art'];
+    const palette = normalizePaletteSwatches(boardState.palette, seed.dna, lens);
+    const lensMeta = LENS_CONFIG[lens] || LENS_CONFIG.echo;
+    const paletteCardHtml = `
+        <article class="pairing-card medium-palette${animateReveal ? ' just-loaded' : ''}" data-card-medium="palette">
+            <div class="card-top-bar">
+                <div class="card-top-left">
+                    <span class="medium-tag">5-Color Palette</span>
+                    <span class="lineage-tag">${escapeHtml(lensMeta.label)} Vibe</span>
+                </div>
+                <span class="match-badge" title="Hex color mood board">5 Hex Swatches</span>
+            </div>
+            <div class="palette-swatch-strip" role="group" aria-label="5 hex color swatches matching ${escapeHtml(seed.title)}">
+                ${palette.map(sw => `<button type="button" class="palette-chip" data-copy-hex="${escapeHtml(sw.hex)}" style="background:${escapeHtml(sw.hex)}" title="Click to copy ${escapeHtml(sw.hex)} — ${escapeHtml(sw.name)}"><span class="palette-chip-hex">${escapeHtml(sw.hex)}</span></button>`).join('')}
+            </div>
+            <div class="card-body">
+                <div class="card-heading-block">
+                    <h3 class="card-title">Color Mood Board</h3>
+                    <p class="card-creator">${escapeHtml(seed.title)} <span class="card-year">&middot; ${escapeHtml(lensMeta.subtitle)}</span></p>
+                </div>
+                <ul class="palette-hex-list">
+                    ${palette.map(sw => `<li class="palette-hex-row"><button type="button" class="palette-row-btn" data-copy-hex="${escapeHtml(sw.hex)}"><span class="palette-mini-dot" style="background:${escapeHtml(sw.hex)}"></span><code class="palette-hex-code">${escapeHtml(sw.hex)}</code><span class="palette-hex-name">${escapeHtml(sw.name)}</span>${sw.role ? `<span class="palette-hex-role">${escapeHtml(sw.role)}</span>` : ''}</button></li>`).join('')}
+                </ul>
+                <div class="rationale-box">
+                    <span class="rationale-label">Why This Palette Fits</span>
+                    <p class="rationale-text">Five hex tones calibrated to ${escapeHtml(seed.title)} under the <strong>${escapeHtml(lensMeta.label)}</strong> lens. Tap any swatch or hex code to copy.</p>
+                </div>
+            </div>
+        </article>
+    `;
+
+    const order = ['book', 'film', 'music'];
     container.innerHTML = order.map(mediumKey => {
         const list = quadrants[mediumKey] || [];
         const med = MEDIUM_META[mediumKey];
@@ -416,7 +446,7 @@ export function renderQuadrantBoard(container, boardState, altOffsets, audioStat
                 </div>
             </article>
         `;
-    }).join('');
+    }).join('') + paletteCardHtml;
 }
 
 export function renderTrailBar(container, trail, currentSeedId) {
@@ -473,7 +503,7 @@ export function buildCultureMenuMarkdown(boardState, altOffsets, trail) {
         '## The Four-Medium Salon'
     ];
 
-    for (const m of ['book', 'film', 'music', 'art']) {
+    for (const m of ['book', 'film', 'music']) {
         const list = quadrants[m] || [];
         const item = list[(altOffsets[m] || 0) % Math.max(1, list.length)];
         if (!item) continue;
@@ -481,6 +511,11 @@ export function buildCultureMenuMarkdown(boardState, altOffsets, trail) {
         const heading = seed.medium === m ? med.companionLabel : med.label;
         lines.push(`- **${heading}:** *${item.title}* — ${item.creator || 'Unknown'}${item.year ? ` (${item.year})` : ''} (${item.matchScore}% Match)`);
         lines.push(`  - *Why it belongs:* ${item.rationale}`);
+    }
+
+    const palette = normalizePaletteSwatches(boardState.palette, seed.dna, lens);
+    if (palette.length) {
+        lines.push(`- **5-Color Palette (${lensMeta.label}):** ${palette.map(s => `${s.hex} (${s.name})`).join(' · ')}`);
     }
 
     if (trail.length > 1) {
