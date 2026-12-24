@@ -28,7 +28,8 @@ import {
     getDeezerArtistTopTrack,
     getDeezerRelatedMusic,
     getReccoBeatsSteeredMusic,
-    getListenBrainzSimilarMusic
+    getListenBrainzSimilarMusic,
+    hydrateCandidateMusicTelemetry
 } from './_pairingCatalogs.js';
 
 import {
@@ -38,6 +39,8 @@ import {
     lexicalSimilarity,
     computeBayesianCrowdScore,
     computePopularityFit,
+    computeAudioFeatureSimilarity,
+    computeVibeMismatchPenalty,
     scoreMultiObjective,
     selectDiverseTopK,
     buildLensPalette
@@ -102,6 +105,17 @@ async function queryVectorizeByMedium(queryVector, env, topKPerMedium = 14) {
                     popularity: Number(m.metadata?.popularity || 55),
                     tmdbId: Number(m.metadata?.tmdbId || 0) || null,
                     deezerArtistId: Number(m.metadata?.deezerArtistId || 0) || null,
+                    bpm: Number(m.metadata?.bpm || 0) || null,
+                    audioFeatures: (Number.isFinite(Number(m.metadata?.energy)) && m.metadata?.energy !== undefined)
+                        ? {
+                            energy: Number(m.metadata.energy),
+                            valence: Number.isFinite(Number(m.metadata.valence)) ? Number(m.metadata.valence) : null,
+                            acousticness: Number.isFinite(Number(m.metadata.acousticness)) ? Number(m.metadata.acousticness) : null,
+                            danceability: Number.isFinite(Number(m.metadata.danceability)) ? Number(m.metadata.danceability) : null,
+                            tempo: Number(m.metadata.bpm || 0) || null,
+                            mode: (m.metadata.mode === 0 || m.metadata.mode === 1) ? Number(m.metadata.mode) : null
+                        }
+                        : null,
                     _vectorSim: Math.max(0, Math.min(1, Number(m.score || 0.5))),
                     _generator: 'Vectorize ANN',
                     sourceLabel: 'Vectorize 768d'
@@ -232,7 +246,7 @@ export async function onRequestGet(context) {
         return jsonResponse({
             ok: true,
             service: 'pairing-engine-v3',
-            version: '3.0',
+            version: '3.1',
             aiBound: Boolean(context.env?.AI),
             vectorizeBound: Boolean(context.env?.PAIRING_V3_INDEX),
             d1Bound: Boolean(context.env?.PAIRING_V3_DB),
@@ -284,7 +298,13 @@ export async function onRequestPost(context) {
     const seedDna = estimateWorkDna(seed, { forceRecompute: true });
     seed = { ...seed, dna: seedDna, telemetryLabel: seed.telemetryLabel || buildSignalsReadout(seed) };
     const targetDna = lens === 'counterpoint' ? buildCounterpointTargetServer(seedDna) : seedDna;
-    const seedDoc = buildTasteDocument(seed);
+    const pacingToneWords = [
+        seedDna.tempo <= 38 ? 'slow, meditative, unhurried pacing' : (seedDna.tempo >= 66 ? 'fast, kinetic, upbeat energy' : 'mid-tempo pacing'),
+        seedDna.luminosity <= 38 ? 'nocturnal, moody, intimate shadows' : (seedDna.luminosity >= 66 ? 'sunlit, bright, radiant atmosphere' : 'twilight atmosphere'),
+        seedDna.warmth >= 62 ? 'tender, emotional, heartfelt' : (seedDna.warmth <= 38 ? 'cool, detached, atmospheric' : 'balanced warmth'),
+        seedDna.texture <= 36 ? 'organic, acoustic, handcrafted' : (seedDna.texture >= 64 ? 'electronic, synthetic, shimmering' : 'hybrid texture')
+    ].join('; ');
+    const seedDoc = `${buildTasteDocument(seed)} Sonic & Mood Profile: ${pacingToneWords}.`.slice(0, 620);
     const seedKey = makeSeedKey(seed);
 
     // STAGE 1: MULTI-SOURCE PARALLEL RETRIEVAL
@@ -406,10 +426,12 @@ export async function onRequestPost(context) {
         preShortlist.push(...medItems);
     }
 
-    // STAGE 2: NEURAL CROSS-ENCODER + D1 CROWD + MULTI-OBJECTIVE RANKING
+    // STAGE 2: MENDER-STYLE CANDIDATE DSP HYDRATION + NEURAL CROSS-ENCODER + D1 CROWD
+    const musicShortlist = preShortlist.filter(c => c.medium === 'music');
     const [rerankRes, crowdRes] = await Promise.all([
         runCrossEncoderRerank(seedDoc, preShortlist, context.env),
-        fetchCrowdFeedbackMap(seedKey, lens, context.env)
+        fetchCrowdFeedbackMap(seedKey, lens, context.env),
+        hydrateCandidateMusicTelemetry(musicShortlist)
     ]);
 
     const rankedByMedium = { book: [], film: [], music: [] };
@@ -442,13 +464,21 @@ export async function onRequestPost(context) {
             }
         }
 
+        const freshDnaAlign = computeDnaSimilarityServer(targetDna, cand.dna, dnaWeights) / 100;
+        const audioDspSim = (seed.medium === 'music' && cand.medium === 'music')
+            ? computeAudioFeatureSimilarity(seed.audioFeatures, cand.audioFeatures, lens)
+            : null;
+        const vibePenalty = computeVibeMismatchPenalty(seed, cand, lens);
+
         const mo = scoreMultiObjective({
             rerankProb,
             vectorSim: Math.max(0.05, Math.min(0.99, cand._vectorSim + sessionNudge)),
             collabSignal: cand._collabSignal,
             popularityFit: popFit,
             crowdScore,
-            dnaAlign: cand._dnaAlign,
+            dnaAlign: freshDnaAlign,
+            audioDspSim,
+            vibePenalty,
             lens,
             eraBonus
         });
@@ -531,7 +561,7 @@ export async function onRequestPost(context) {
 
     return jsonResponse({
         ok: true,
-        version: '3.0',
+        version: '3.1',
         seed,
         seedKey,
         seedDoc,

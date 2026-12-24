@@ -684,15 +684,22 @@ function bindEvents() {
         }
     });
 
-    // 9. Audio progress updates (covers both Seed Spotlight & Quadrant Cards)
+    // 9. Surgical in-place audio progress updates (zero DOM rebuilds, zero card flashing!)
     audioPlayer.subscribe(snap => {
         if (snap.errorMsg) showToast(snap.errorMsg);
-        if (!state.isLoadingBoard && state.board) {
-            if (state.board.seed?.medium === 'music' && state.board.seed?.previewUrl) {
-                renderSeedSpotlight(els.seedSpotlight, state.board, state.customDna, state.isTunerOpen, snap);
-            }
-            renderQuadrantBoard(els.quadrantGrid, state.board, state.altOffsets, snap, false);
-        }
+        const pct = `${Math.round((snap.progress || 0) * 100)}%`;
+        document.querySelectorAll('.audio-preview-bar').forEach(bar => {
+            const btn = bar.querySelector('[data-action="toggle-audio"]');
+            if (!btn) return;
+            const isThis = snap.playing && snap.activeId === btn.dataset.trackId;
+            const isSeedBar = bar.classList.contains('seed-audio-bar');
+            bar.classList.toggle('is-playing', isThis);
+            btn.textContent = isThis
+                ? (isSeedBar ? '❚❚ Pause Seed 30s Preview' : '❚❚ Pause 30s Preview')
+                : (isSeedBar ? '▶ Listen to Seed · 30s Preview' : '▶ Listen · 30s Preview');
+            const fill = bar.querySelector('.audio-progress-fill');
+            if (fill) fill.style.width = isThis ? pct : '0%';
+        });
     });
 }
 

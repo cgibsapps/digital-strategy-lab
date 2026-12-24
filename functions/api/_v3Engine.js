@@ -129,6 +129,94 @@ export function computePopularityFit(candidatePop = 55, discoverySpectrum = 50) 
  * Multi-Objective Linear Ranker (Stage 2)
  * Combines 5 independent normalized [0..1] signals + returns an inspectable X-Ray breakdown!
  */
+
+const normalizeBpm01 = (bpm) => Math.max(0, Math.min(1, (Number(bpm) - 50) / 160));
+
+/**
+ * Mender-Inspired Weighted Euclidean Audio-Feature Matcher (0..1)
+ * Compares real ReccoBeats DSP features (energy, valence, tempo, acousticness, danceability)
+ * between the seed track and a candidate track—inverting valence/energy for Counterpoint!
+ */
+export function computeAudioFeatureSimilarity(seedAf, candAf, lens = 'echo') {
+    if (!seedAf || !candAf) return null;
+
+    const target = {
+        energy: Number.isFinite(seedAf.energy) ? (lens === 'counterpoint' ? 1 - seedAf.energy : seedAf.energy) : null,
+        valence: Number.isFinite(seedAf.valence) ? (lens === 'counterpoint' ? 1 - seedAf.valence : seedAf.valence) : null,
+        tempo: Number.isFinite(seedAf.tempo) && seedAf.tempo >= 45 ? seedAf.tempo : null,
+        acousticness: Number.isFinite(seedAf.acousticness) ? seedAf.acousticness : null,
+        danceability: Number.isFinite(seedAf.danceability) ? seedAf.danceability : null
+    };
+
+    const weights = {
+        energy: 2.3,
+        valence: 1.9,
+        tempo: 1.8,
+        acousticness: 1.5,
+        danceability: 1.2
+    };
+
+    let sqErr = 0;
+    let totalW = 0;
+
+    for (const [k, w] of Object.entries(weights)) {
+        const tRaw = target[k];
+        const cRaw = candAf[k];
+        if (!Number.isFinite(tRaw) || !Number.isFinite(cRaw)) continue;
+        if (k === 'tempo' && cRaw < 45) continue;
+
+        const tVal = k === 'tempo' ? normalizeBpm01(tRaw) : tRaw;
+        const cVal = k === 'tempo' ? normalizeBpm01(cRaw) : cRaw;
+        sqErr += w * Math.pow(cVal - tVal, 2);
+        totalW += w;
+    }
+
+    if (totalW === 0) return null;
+    const rmse = Math.sqrt(sqErr / totalW);
+    return Math.max(0.05, Math.min(0.99, 1 - rmse * 1.15));
+}
+
+/**
+ * Hard Echo Pacing & Energy Guardrail:
+ * Stops slow, intimate ballads (like Frank Ocean's "Self Control") from being paired
+ * with high-energy upbeat singles/films/books just because they share a text genre tag!
+ * Returns a penalty in [0 .. 0.42] to subtract from the final score.
+ */
+export function computeVibeMismatchPenalty(seed, cand, lens = 'echo') {
+    if (lens !== 'echo') return 0;
+    const sDna = normalizeDna(seed?.dna);
+    const cDna = normalizeDna(cand?.dna);
+
+    let penalty = 0;
+
+    // 1. Direct DSP Energy & Valence Guardrail (strongest check for music-to-music)
+    const sAf = seed?.audioFeatures;
+    const cAf = cand?.audioFeatures;
+    if (sAf && cAf && Number.isFinite(sAf.energy) && Number.isFinite(cAf.energy)) {
+        const energyGap = Math.abs(sAf.energy - cAf.energy);
+        if (energyGap > 0.28) penalty += (energyGap - 0.28) * 0.58;
+        // Extra guard: slow/low-energy song should NEVER get an upbeat high-energy track
+        if (sAf.energy <= 0.48 && cAf.energy >= 0.68) penalty += 0.16;
+        if (Number.isFinite(sAf.valence) && Number.isFinite(cAf.valence)) {
+            const valGap = Math.abs(sAf.valence - cAf.valence);
+            if (valGap > 0.36) penalty += (valGap - 0.36) * 0.35;
+        }
+    }
+
+    // 2. Cross-Media 8-Axis Tempo & Luminosity Guardrail (applies across Music, Film & Books!)
+    const tempoGap = Math.abs(sDna.tempo - cDna.tempo);
+    if (tempoGap > 28) penalty += ((tempoGap - 28) / 70) * 0.26;
+    if (sDna.tempo <= 42 && cDna.tempo >= 65) penalty += 0.14;
+
+    const lumGap = Math.abs(sDna.luminosity - cDna.luminosity);
+    if (lumGap > 38) penalty += ((lumGap - 38) / 70) * 0.14;
+
+    return Math.min(0.42, penalty);
+}
+
+/**
+ * Multi-Objective Linear Ranker (Stage 2 — v3.1 Mender DSP + Vibe Guardrail Edition)
+ */
 export function scoreMultiObjective({
     rerankProb,      // 0..1 from @cf/baai/bge-reranker-base (or null if skipped)
     vectorSim,       // 0..1 normalized cosine similarity
@@ -136,49 +224,65 @@ export function scoreMultiObjective({
     popularityFit,   // 0..1 alignment with user's Discovery Spectrum slider
     crowdScore,      // 0..1 Bayesian-smoothed D1 engagement rate
     dnaAlign,        // 0..1 8-axis Aesthetic DNA lens alignment
+    audioDspSim = null, // 0..1 Mender Weighted Euclidean DSP match (when both are music with ReccoBeats)
+    vibePenalty = 0, // 0..0.42 Echo tempo/energy mismatch penalty
     lens = 'echo',
     eraBonus = 0     // 0..0.15 Lineage era-spread boost
 }) {
     const hasRerank = Number.isFinite(rerankProb);
+    const hasAudioDsp = Number.isFinite(audioDspSim);
 
-    // Weights adapt slightly when Cross-Encoder is active vs offline
-    const w = hasRerank
-        ? { rerank: 0.36, vector: 0.22, collab: 0.16, dna: 0.12, pop: 0.08, crowd: 0.06 }
-        : { rerank: 0.00, vector: 0.32, collab: 0.22, dna: 0.26, pop: 0.12, crowd: 0.08 };
+    let w;
+    if (hasAudioDsp) {
+        // Music-to-Music with real DSP telemetry: Mender audio-feature alignment leads!
+        w = hasRerank
+            ? { rerank: 0.20, vector: 0.14, collab: 0.14, audioDsp: 0.28, dna: 0.12, pop: 0.07, crowd: 0.05 }
+            : { rerank: 0.00, vector: 0.18, collab: 0.18, audioDsp: 0.36, dna: 0.14, pop: 0.08, crowd: 0.06 };
+    } else {
+        // Cross-media (Book / Film / non-DSP): Strong balanced DNA mood + Cross-Encoder + Vector
+        w = hasRerank
+            ? { rerank: 0.28, vector: 0.20, collab: 0.12, audioDsp: 0.00, dna: 0.26, pop: 0.08, crowd: 0.06 }
+            : { rerank: 0.00, vector: 0.28, collab: 0.16, audioDsp: 0.00, dna: 0.38, pop: 0.10, crowd: 0.08 };
+    }
 
-    // Counterpoint places extra emphasis on DNA inversion alignment so the mood actually flips!
     if (lens === 'counterpoint') {
-        w.dna += 0.14;
-        w.collab = Math.max(0.06, w.collab - 0.08);
-        w.vector = Math.max(0.14, w.vector - 0.06);
+        w.dna += 0.12;
+        w.collab = Math.max(0.05, w.collab - 0.07);
+        w.vector = Math.max(0.10, w.vector - 0.05);
     }
 
     const rVal = hasRerank ? Math.max(0, Math.min(1, rerankProb)) : 0;
     const vVal = Math.max(0, Math.min(1, vectorSim ?? 0.5));
     const cVal = Math.max(0, Math.min(1, collabSignal ?? 0.25));
     const dVal = Math.max(0, Math.min(1, dnaAlign ?? 0.6));
+    const aVal = hasAudioDsp ? Math.max(0, Math.min(1, audioDspSim)) : 0;
     const pVal = Math.max(0, Math.min(1, popularityFit ?? 0.7));
     const kVal = Math.max(0, Math.min(1, crowdScore ?? 0.52));
 
-    const total = Math.min(0.99, Math.max(0.25,
+    const rawTotal =
         w.rerank * rVal +
         w.vector * vVal +
         w.collab * cVal +
+        w.audioDsp * aVal +
         w.dna * dVal +
         w.pop * pVal +
         w.crowd * kVal +
-        eraBonus
-    ));
+        eraBonus -
+        Math.max(0, Number(vibePenalty || 0));
+
+    const total = Math.min(0.99, Math.max(0.18, rawTotal));
 
     return {
         finalScore: Math.round(total * 100),
         xray: {
+            audioDsp: hasAudioDsp ? Math.round(aVal * 100) : null,
             neuralRerank: hasRerank ? Math.round(rVal * 100) : null,
             semanticVector: Math.round(vVal * 100),
             collabGraph: Math.round(cVal * 100),
             dnaLensFit: Math.round(dVal * 100),
             discoveryFit: Math.round(pVal * 100),
             crowdSignal: Math.round(kVal * 100),
+            vibePenaltyPts: Math.round(Math.max(0, Number(vibePenalty || 0)) * 100),
             weights: w
         }
     };

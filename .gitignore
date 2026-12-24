@@ -427,3 +427,5 @@ FodyWeavers.xsd
 .DS_Store
 .wrangler/
 .dev.vars
+# Generated Vectorize bulk NDJSON (re-creatable via scripts/seed-pairing-v3-vectorize.mjs)
+scripts/pairing-v3-vectors.ndjson

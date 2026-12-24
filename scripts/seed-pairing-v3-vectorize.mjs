@@ -48,7 +48,7 @@ const MUSIC_GENRE_QUERIES = [
     'indie rock', 'neo soul', 'modal jazz', 'hip hop classic', 'dream pop shoegaze',
     'americana folk', 'synthwave electronic', 'classic soul funk', 'post punk',
     'bossa nova', 'ambient piano', 'alt country', 'afrobeat', 'chamber folk',
-    'trip hop', 'french house', 'surf rock', 'reggae dub', 'classic rock', 'r&b'
+    'trip hop', 'french house', 'acoustic ballad', 'slow r&b', 'sad indie', 'quiet storm'
 ];
 
 async function fetchJson(url, options = {}) {
@@ -130,15 +130,18 @@ async function harvestFilms(targetCount) {
     const genreMap = new Map((genreRes?.genres || []).map(g => [g.id, g.name.toLowerCase()]));
 
     const pagesNeeded = Math.ceil(targetCount / 18) + 2;
-    const endpoints = ['movie/top_rated', 'movie/popular'];
+    const endpoints = ['movie/top_rated', 'discover/movie?sort_by=vote_count.desc&vote_count.gte=400'];
 
     for (const ep of endpoints) {
         for (let page = 1; page <= pagesNeeded && map.size < targetCount; page++) {
-            const url = `https://api.themoviedb.org/3/${ep}?api_key=${encodeURIComponent(TMDB_API_KEY)}&language=en-US&page=${page}`;
+            const sep = ep.includes('?') ? '&' : '?';
+            const todayIso = new Date().toISOString().slice(0, 10);
+            const url = `https://api.themoviedb.org/3/${ep}${sep}api_key=${encodeURIComponent(TMDB_API_KEY)}&language=en-US&release_date.lte=${todayIso}&page=${page}`;
             const data = await fetchJson(url);
             for (const m of (data?.results || [])) {
                 if (map.size >= targetCount) break;
-                if (!m.title || !m.poster_path || !m.overview) continue;
+                if (!m.title || !m.poster_path || !m.overview || Number(m.vote_count || 0) < 150) continue;
+                if (m.release_date && m.release_date > todayIso) continue;
                 const id = `v3-film-tmdb-${m.id}`;
                 if (map.has(id)) continue;
 
@@ -205,7 +208,49 @@ async function harvestMusic(targetCount) {
         }
         await new Promise(r => setTimeout(r, 140));
     }
-    return Array.from(map.values());
+    const list = Array.from(map.values());
+    console.log(`Enriching ${list.length} music tracks with Deezer ISRC/BPM + ReccoBeats DSP features...`);
+    for (let i = 0; i < list.length; i += 16) {
+        const batch = list.slice(i, i + 16);
+        const fulls = await Promise.all(batch.map(item => fetchJson(`https://api.deezer.com/track/${item.deezerTrackId}`)));
+        const isrcs = [];
+        const idByIsrc = new Map();
+        fulls.forEach((tr, idx) => {
+            if (!tr) return;
+            if (Number(tr.bpm || 0) >= 45) batch[idx].bpm = Math.round(Number(tr.bpm));
+            if (tr.isrc) { isrcs.push(tr.isrc); idByIsrc.set(tr.isrc, batch[idx]); }
+        });
+        if (isrcs.length) {
+            const rbTr = await fetchJson(`https://api.reccobeats.com/v1/track?ids=${encodeURIComponent(isrcs.join(','))}`);
+            const trArr = Array.isArray(rbTr?.content) ? rbTr.content : (Array.isArray(rbTr) ? rbTr : []);
+            const rbIdToItem = new Map();
+            const rbIds = [];
+            for (const r of trArr) {
+                if (r?.id && r?.isrc && idByIsrc.has(r.isrc)) {
+                    rbIdToItem.set(r.id, idByIsrc.get(r.isrc));
+                    rbIds.push(r.id);
+                }
+            }
+            if (rbIds.length) {
+                const afRes = await fetchJson(`https://api.reccobeats.com/v1/audio-features?ids=${encodeURIComponent(rbIds.join(','))}`);
+                const afArr = Array.isArray(afRes?.content) ? afRes.content : (Array.isArray(afRes) ? afRes : []);
+                for (const af of afArr) {
+                    const target = rbIdToItem.get(af?.id);
+                    if (!target) continue;
+                    if (Number.isFinite(Number(af.energy))) target.energy = Number(Number(af.energy).toFixed(3));
+                    if (Number.isFinite(Number(af.valence))) target.valence = Number(Number(af.valence).toFixed(3));
+                    if (Number.isFinite(Number(af.acousticness))) target.acousticness = Number(Number(af.acousticness).toFixed(3));
+                    if (Number.isFinite(Number(af.tempo)) && af.tempo >= 45) target.bpm = Math.round(Number(af.tempo));
+                    const paceWord = target.energy <= 0.42 ? 'slow, hushed, low-energy' : (target.energy >= 0.72 ? 'high-energy, upbeat, driving' : 'mid-tempo');
+                    const moodWord = target.valence <= 0.35 ? 'melancholic, nocturnal, introspective' : (target.valence >= 0.68 ? 'warm, sunlit, joyful' : 'bittersweet');
+                    const texWord = target.acousticness >= 0.55 ? 'organic acoustic' : 'produced electronic/studio';
+                    target.essence = `${paceWord}, ${moodWord}, ${texWord} ${target.movement} track by ${target.creator} (${target.bpm || 100} BPM).`;
+                }
+            }
+        }
+        await new Promise(r => setTimeout(r, 120));
+    }
+    return list;
 }
 
 async function embedBatch(texts) {
@@ -275,7 +320,11 @@ async function main() {
                     popularity: item.popularity || 50,
                     popularityTier: item.popularityTier || 'balanced',
                     tmdbId: item.tmdbId || 0,
-                    deezerArtistId: item.deezerArtistId || 0
+                    deezerArtistId: item.deezerArtistId || 0,
+                    bpm: item.bpm || 0,
+                    energy: item.energy ?? -1,
+                    valence: item.valence ?? -1,
+                    acousticness: item.acousticness ?? -1
                 }
             };
             outStream.write(JSON.stringify(record) + '\n');

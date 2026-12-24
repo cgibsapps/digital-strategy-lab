@@ -318,6 +318,7 @@ export function renderQuadrantBoard(container, boardState, altOffsets, audioStat
                             <span class="xray-cue">Inspect ▾</span>
                         </summary>
                         <div class="xray-body">
+                            ${renderXrayBar('Audio DSP Match (Mender)', xray.audioDsp, 'is-dsp')}
                             ${renderXrayBar('Neural Cross-Encoder', xray.neuralRerank, 'is-neural')}
                             ${renderXrayBar('Semantic Vector', xray.semanticVector, 'is-vec')}
                             ${renderXrayBar('Collaborative Graph', xray.collabGraph, 'is-collab')}
@@ -326,6 +327,7 @@ export function renderQuadrantBoard(container, boardState, altOffsets, audioStat
                             ${renderXrayBar('D1 Crowd Engagement', xray.crowdSignal, 'is-crowd')}
                             <div class="xray-meta-row">
                                 <span>Sources: <strong>${escapeHtml((xray.generators || [item.sourceLabel || 'Catalog']).join(' + '))}</strong></span>
+                                ${xray.vibePenaltyPts > 0 ? `<span>Pacing guard: −${escapeHtml(xray.vibePenaltyPts)} pts</span>` : ''}
                                 ${xray.crowdImpressions ? `<span>${escapeHtml(xray.crowdImpressions)} logged impressions</span>` : ''}
                             </div>
                         </div>

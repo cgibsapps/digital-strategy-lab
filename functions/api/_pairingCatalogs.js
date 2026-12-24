@@ -389,6 +389,133 @@ export async function fetchReccoBeatsAudioFeatures(isrcs = []) {
     };
 }
 
+
+/**
+ * Mender-Style Batch ReccoBeats Audio Features Lookup (Maps ISRC -> DSP Features Object)
+ * Fetches real valence, energy, danceability, acousticness, instrumentalness, loudness,
+ * tempo (BPM), and mode for up to 16 music candidates in 1 batched ReccoBeats call!
+ */
+export async function fetchBatchReccoBeatsByIsrcMap(isrcList = []) {
+    const clean = [...new Set((isrcList || []).map(x => String(x || '').trim()).filter(x => x.length >= 10))].slice(0, 18);
+    const byIsrc = new Map();
+    if (!clean.length) return byIsrc;
+
+    const extractList = (res) => {
+        if (!res) return [];
+        if (Array.isArray(res)) return res;
+        if (Array.isArray(res.content)) return res.content;
+        if (Array.isArray(res.data)) return res.data;
+        if (typeof res === 'object' && (res.valence !== undefined || res.id)) return [res];
+        return [];
+    };
+
+    const idsParam = clean.join(',');
+    const trackRes = await safeFetchJson(`https://api.reccobeats.com/v1/track?ids=${encodeURIComponent(idsParam)}`, 2800);
+    const resolved = extractList(trackRes);
+    const idToIsrc = new Map();
+    const reccoIds = [];
+
+    for (const t of resolved) {
+        if (t?.id && t?.isrc) {
+            idToIsrc.set(String(t.id), String(t.isrc));
+            reccoIds.push(String(t.id));
+        }
+    }
+
+    let featList = [];
+    if (reccoIds.length) {
+        const featRes = await safeFetchJson(`https://api.reccobeats.com/v1/audio-features?ids=${encodeURIComponent(reccoIds.join(','))}`, 2800);
+        featList = extractList(featRes);
+    }
+    if (!featList.length) {
+        const directRes = await safeFetchJson(`https://api.reccobeats.com/v1/audio-features?ids=${encodeURIComponent(idsParam)}`, 2600);
+        featList = extractList(directRes);
+    }
+
+    for (const f of featList) {
+        if (!f) continue;
+        const isrc = f.isrc || idToIsrc.get(String(f.id || ''));
+        if (!isrc) continue;
+        if (!Number.isFinite(Number(f.energy)) && !Number.isFinite(Number(f.valence)) && !Number.isFinite(Number(f.tempo))) continue;
+        byIsrc.set(String(isrc), {
+            reccoId: f.id || null,
+            valence: Number.isFinite(Number(f.valence)) ? Number(f.valence) : null,
+            energy: Number.isFinite(Number(f.energy)) ? Number(f.energy) : null,
+            danceability: Number.isFinite(Number(f.danceability)) ? Number(f.danceability) : null,
+            acousticness: Number.isFinite(Number(f.acousticness)) ? Number(f.acousticness) : null,
+            instrumentalness: Number.isFinite(Number(f.instrumentalness)) ? Number(f.instrumentalness) : null,
+            speechiness: Number.isFinite(Number(f.speechiness)) ? Number(f.speechiness) : null,
+            liveness: Number.isFinite(Number(f.liveness)) ? Number(f.liveness) : null,
+            loudness: Number.isFinite(Number(f.loudness)) ? Number(f.loudness) : null,
+            tempo: Number.isFinite(Number(f.tempo)) ? Number(f.tempo) : null,
+            mode: (Number(f.mode) === 0 || Number(f.mode) === 1) ? Number(f.mode) : null
+        });
+    }
+    return byIsrc;
+}
+
+/**
+ * Hydrates shortlisted music candidates with REAL Deezer track telemetry (ISRC, BPM, gain, duration)
+ * and batched ReccoBeats DSP audio features so Stage 2 ranks songs on true sonic energy & tempo!
+ */
+export async function hydrateCandidateMusicTelemetry(musicCandidates = []) {
+    if (!Array.isArray(musicCandidates) || !musicCandidates.length) return musicCandidates;
+
+    const toFetch = musicCandidates.slice(0, 12);
+    const dzResults = await Promise.all(toFetch.map(async cand => {
+        if (cand.audioFeatures && Number.isFinite(cand.audioFeatures.energy)) return { cand, track: null };
+        const tidMatch = String(cand.id || '').match(/^(?:dz-track-|v3-music-dz-)(\d+)$/);
+        const tid = cand.deezerTrackId || (tidMatch ? Number(tidMatch[1]) : null);
+        if (tid) {
+            const tr = await safeFetchJson(`https://api.deezer.com/track/${tid}`, 2200);
+            if (tr?.id) return { cand, track: tr };
+        }
+        // Fallback quick track search for starter corpus / non-Deezer tracks
+        const q = `${cand.title} ${cand.creator || ''}`.trim();
+        const sr = await safeFetchJson(`https://api.deezer.com/search/track?q=${encodeURIComponent(q)}&limit=1`, 2200);
+        const firstId = sr?.data?.[0]?.id;
+        if (firstId) {
+            const tr = await safeFetchJson(`https://api.deezer.com/track/${firstId}`, 2200);
+            if (tr?.id) return { cand, track: tr };
+        }
+        return { cand, track: null };
+    }));
+
+    const isrcs = [];
+    const candIsrcMap = new Map();
+    for (const { cand, track } of dzResults) {
+        if (!track) continue;
+        if (track.isrc) {
+            isrcs.push(track.isrc);
+            candIsrcMap.set(cand.id, track.isrc);
+        }
+        if (Number(track.bpm || 0) >= 45) cand.bpm = Number(track.bpm);
+        if (Number.isFinite(Number(track.gain))) cand.gain = Number(track.gain);
+        if (Number(track.duration || 0) >= 60) cand.durationSec = Number(track.duration);
+        if (!cand.previewUrl && track.preview) cand.previewUrl = track.preview;
+        if (!cand.imageUrl && (track.album?.cover_big || track.album?.cover_medium)) {
+            cand.imageUrl = track.album.cover_big || track.album.cover_medium;
+        }
+    }
+
+    const afByIsrc = await fetchBatchReccoBeatsByIsrcMap(isrcs);
+
+    for (const cand of toFetch) {
+        const isrc = candIsrcMap.get(cand.id);
+        const af = isrc ? afByIsrc.get(isrc) : null;
+        if (af) {
+            cand.audioFeatures = af;
+            if (!cand.bpm && af.tempo) cand.bpm = Math.round(af.tempo);
+        }
+        // Recompute candidate DNA using real measured DSP / BPM telemetry!
+        if (cand.audioFeatures || cand.bpm) {
+            cand.dna = estimateWorkDna(cand, { forceRecompute: true });
+        }
+    }
+
+    return musicCandidates;
+}
+
 export async function getReccoBeatsSteeredMusic(reccoSeedId, targetDna, limit = 4, excludeTitles = []) {
     if (!reccoSeedId) return [];
     const d = normalizeDna(targetDna);
@@ -537,15 +664,19 @@ export async function getDeezerRelatedMusic(artistIdOrName, limit = 5, excludeTi
     const relArtists = Array.isArray(relData?.data) ? relData.data : [];
     if (!relArtists.length) return [];
 
-    const chosen = relArtists.slice(0, Math.max(5, limit + 2));
-    const tracks = await Promise.all(chosen.map(async a => {
-        const topData = await safeFetchJson(`https://api.deezer.com/artist/${a.id}/top?limit=5`, 3400);
-        const list = Array.isArray(topData?.data) ? topData.data : [];
-        const pick = list.find(t => t?.title && !MUSIC_SPAM_RE.test(t.title) && !excludeSet.has(normalizeText(t.title_short || t.title)) && t.preview)
-            || list.find(t => t?.title && !MUSIC_SPAM_RE.test(t.title) && !excludeSet.has(normalizeText(t.title_short || t.title)))
-            || list[0];
-        if (!pick) return null;
-        return {
+    const chosen = relArtists.slice(0, Math.max(6, limit + 1));
+    const tracksNested = await Promise.all(chosen.map(async a => {
+        const topData = await safeFetchJson(`https://api.deezer.com/artist/${a.id}/top?limit=8`, 3200);
+        const list = (Array.isArray(topData?.data) ? topData.data : [])
+            .filter(t => t?.title && !MUSIC_SPAM_RE.test(t.title) && !excludeSet.has(normalizeText(t.title_short || t.title)));
+        if (!list.length) return [];
+        // Pick #1 signature track AND a deeper catalog cut (#4-#7) so slow/intimate seeds aren't trapped by upbeat radio hits!
+        const picks = [];
+        const first = list.find(t => t.preview) || list[0];
+        if (first) picks.push(first);
+        const deeper = list.slice(3).find(t => t.id !== first?.id && t.preview) || list.slice(2).find(t => t.id !== first?.id);
+        if (deeper) picks.push(deeper);
+        return picks.map(pick => ({
             id: `dz-track-${pick.id}`,
             deezerTrackId: pick.id,
             deezerAlbumId: pick.album?.id || null,
@@ -565,10 +696,10 @@ export async function getDeezerRelatedMusic(artistIdOrName, limit = 5, excludeTi
             previewUrl: pick.preview || '',
             externalUrl: pick.link || a.link || '',
             sourceLabel: 'Deezer Related Graph'
-        };
+        }));
     }));
 
-    return tracks.filter(Boolean).slice(0, limit);
+    return tracksNested.flat().slice(0, limit * 2);
 }
 
 export async function getListenBrainzSimilarMusic(artistName, limit = 3) {

@@ -354,3 +354,5 @@ body.embed-mode .main-shell { padding-top: 14px; }
     .search-form { flex-direction: column; }
     .search-submit-btn { padding: 12px; }
 }
+
+.xray-bar-fill.is-dsp { background: linear-gradient(90deg, #0F6B75, #3F6A52); }

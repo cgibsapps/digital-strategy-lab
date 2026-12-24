@@ -130,12 +130,33 @@ async function toggleAudio(trackId, previewUrl, candidateMeta = null) {
     }
 }
 
+/**
+ * Surgical in-place audio progress updater — updates ONLY play/pause buttons and
+ * progress bar widths so playing a 30s preview NEVER rebuilds the DOM, flashes cards,
+ * reloads artwork, or collapses open Algorithm X-Ray drawers!
+ */
+function syncAudioUi() {
+    const snap = getAudioState();
+    const pct = `${Math.round((snap.progress || 0) * 100)}%`;
+
+    document.querySelectorAll('.audio-preview-bar').forEach(bar => {
+        const btn = bar.querySelector('[data-action="toggle-audio"]');
+        if (!btn) return;
+        const isThis = snap.playing && snap.activeId === btn.dataset.trackId;
+        const isSeedBar = bar.classList.contains('seed-audio-bar');
+        bar.classList.toggle('is-playing', isThis);
+        btn.textContent = isThis
+            ? (isSeedBar ? '❚❚ Pause Seed 30s Preview' : '❚❚ Pause 30s Preview')
+            : (isSeedBar ? '▶ Listen to Seed · 30s Preview' : '▶ Listen · 30s Preview');
+        const fill = bar.querySelector('.audio-progress-fill');
+        if (fill) fill.style.width = isThis ? pct : '0%';
+    });
+}
+
 ['timeupdate', 'play', 'pause', 'ended'].forEach(evt => {
     audio.addEventListener(evt, () => {
         if (evt === 'ended') activeTrackId = null;
-        if (!state.isLoading && state.board) {
-            renderQuadrantBoard(els.quadrantGrid, state.board, state.altOffsets, getAudioState(), state.feedbackMap, false);
-        }
+        syncAudioUi();
     });
 });
 

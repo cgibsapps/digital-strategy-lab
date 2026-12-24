@@ -723,3 +723,24 @@ body.embed-mode .fullscreen-link {
     color: var(--accent);
     font-weight: 600;
 }
+
+
+/* Standalone & Workbench Embed Container Margin Safeguard */
+.tool-container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3.5rem;
+}
+
+body.embed-mode .tool-container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 1rem 1.35rem 2rem;
+}
+
+@media (max-width: 680px) {
+    .tool-container,
+    body.embed-mode .tool-container {
+        padding: 1rem 0.9rem 2rem;
+    }
+}

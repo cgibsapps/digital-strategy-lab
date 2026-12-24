@@ -320,7 +320,7 @@ STRICT RULES:
 2. Avoid generic clichés (${avoidList}) unless genuinely indispensable.
 3. For "book": pick real novels, memoirs, or poetry collections by real authors (NO academic textbooks or literary criticism).
 4. For "film": pick real feature films or prestige TV series with their real director/creator.
-5. For "music": pick exact real song titles + real artists (never repeat the seed artist).
+5. For "music": pick exact real song titles + real artists (never repeat the seed artist). CRITICAL PACING RULE: For Echo lens, strictly match the seed’s real tempo and energy (if the seed is a slow, intimate, or low-energy song/work, NEVER pick upbeat dance, pop, or high-BPM party songs—pick slow, hushed, emotionally aligned songs).
 6. For "palette": return 5 hex colors (#RRGGBB, short color name, and 3-5 word vibe role) that capture the seed’s mood under the selected lens (Echo = same soul, Counterpoint = intentional contrast, Lineage = historical roots/evolution).
 7. Score "seedDna" accurately (integers 8–92 across all 8 axes; never flat 50s and never all 90s):
    luminosity (0 Nocturnal..100 Sunlit), tempo (0 Meditative..100 Kinetic), warmth (0 Detached..100 Tender), density (0 Spare..100 Ornate), reality (0 Grounded..100 Dreamlike), friction (0 Restorative..100 Unsettling), texture (0 Organic..100 Synthetic), scale (0 Intimate..100 Sweeping).
