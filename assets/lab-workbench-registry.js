@@ -49,7 +49,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "4-stage Vectorize + Cross-Encoder + MMR + Rocchio ranker",
           "fullTitle": "Pairing Engine v3 — 4-Stage Neural Recommender",
           "tag": "4-Stage Ranker • Vectorize + Cross-Encoder + D1",
-          "desc": "Meta/Spotify-style 4-stage funnel: multi-source retrieval, neural Cross-Encoder reranking, MMR diversity, 5-color hex swatch palette, Discovery Spectrum slider, and live 👍/👎 Rocchio feedback."
+          "desc": "Meta/Spotify-style 4-stage funnel: multi-source retrieval, neural Cross-Encoder reranking, MMR diversity, 5-color hex swatch palette, Discovery Spectrum slider, and live 👍/👎 Rocchio feedback.",
+          "audience": "life",
+          "district": "listening-salon"
         },
         {
           "slug": "the-pairing-table",
@@ -58,7 +60,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Editorial 8-Axis DNA sommelier & 5-color swatch",
           "fullTitle": "The Pairing Table (v2.1) — Cultural Sommelier",
           "tag": "Editorial Matcher • 8-Axis DNA + Hex Swatch",
-          "desc": "Preserved v2.1 editorial cross-media matcher with 8-Axis Aesthetic DNA sliders, Echo/Counterpoint/Lineage lenses, 30s audio previews, and 5-color hex swatch mood board."
+          "desc": "Preserved v2.1 editorial cross-media matcher with 8-Axis Aesthetic DNA sliders, Echo/Counterpoint/Lineage lenses, 30s audio previews, and 5-color hex swatch mood board.",
+          "audience": "life",
+          "district": "listening-salon"
         },
         {
           "slug": "indie-signal",
@@ -67,7 +71,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Find verified indie bands via ListenBrainz data",
           "fullTitle": "Indie Signal — Verified Independent Band Scout",
           "tag": "Music Discovery • ListenBrainz + MusicBrainz",
-          "desc": "Surface genuinely independent musicians using ListenBrainz similarity graphs and MusicBrainz major-label ownership checks."
+          "desc": "Surface genuinely independent musicians using ListenBrainz similarity graphs and MusicBrainz major-label ownership checks.",
+          "audience": "life",
+          "district": "listening-salon"
         },
         {
           "slug": "indie-listening-room",
@@ -76,7 +82,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Audition & check label independence on artists",
           "fullTitle": "Indie Listening Room — Live Artist Audition Deck",
           "tag": "Audio Curation • 30s Previews + Label Check",
-          "desc": "Preview tracks inline, inspect release labels, and assemble independent listening sessions without major-label algorithm bias."
+          "desc": "Preview tracks inline, inspect release labels, and assemble independent listening sessions without major-label algorithm bias.",
+          "audience": "life",
+          "district": "listening-salon"
         },
         {
           "slug": "sample-dna-explainer",
@@ -85,7 +93,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Trace master vs. publishing sample clearance lineage",
           "fullTitle": "Sample DNA — Songwriting Lineage & Clearance Explainer",
           "tag": "Music Craft • Sample Lineage & Rights",
-          "desc": "Trace how iconic songs borrow, flip, and clear historical recordings across master and publishing rights."
+          "desc": "Trace how iconic songs borrow, flip, and clear historical recordings across master and publishing rights.",
+          "audience": "life",
+          "district": "listening-salon"
         },
         {
           "slug": "mender-studio",
@@ -94,9 +104,44 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Dial 8 audio sliders & popularity for a 10-song mix",
           "fullTitle": "Mender DSP Mixer — 10-Track Audio Feature Synthesizer",
           "tag": "Playlist Synthesizer • ReccoBeats DSP + Deezer",
-          "desc": "Blend up to 5 artist, track, and genre seeds, lock explicit Energy, Valence, Acousticness, and BPM sliders, steer the Popularity Spectrum, and synthesize a playable 10-song mix."
+          "desc": "Blend up to 5 artist, track, and genre seeds, lock explicit Energy, Valence, Acousticness, and BPM sliders, steer the Popularity Spectrum, and synthesize a playable 10-song mix.",
+          "audience": "life",
+          "district": "listening-salon"
         }
-      ]
+      ],
+      "audience": "life",
+      "district": "listening-salon",
+      "cardHook": "Pair books, films, music, and art via 4-stage neural ranking (Pairing Engine v3), dial 8 manual DSP playlist sliders in Mender, and scout real indie bands.",
+      "highlights": [
+        "Pairing Engine v3",
+        "Pairing Table v2.1",
+        "Mender DSP Mixer",
+        "Indie Signal"
+      ],
+      "problems": [
+        "Pair a book, movie, song, and painting that share the same mood or productive tension",
+        "Build a custom 10-song playlist by dialing exact BPM, Energy, Valence, and popularity sliders",
+        "Discover underground independent bands and check whether a label is secretly major-owned",
+        "Trace the sample lineage and music history behind iconic tracks"
+      ],
+      "vibes": [
+        "music",
+        "books",
+        "movies",
+        "art",
+        "culture",
+        "aesthetic",
+        "playlists",
+        "indie",
+        "curation",
+        "taste"
+      ],
+      "skills": [
+        "Recommendation ML (Vectorize + Cross-Encoder)",
+        "Cross-Media Taxonomy",
+        "Live Open-Data APIs"
+      ],
+      "wanderNote": "Enter the Listening Salon: feed in one song, novel, or painting and watch a 4-stage neural ranker curate a full cross-media menu."
     },
     {
       "id": "travel-command-suite",
@@ -142,7 +187,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Test 6 group trip modes & room-equity math",
           "fullTitle": "Rollcall Sandbox (v1): Adaptive Group Trip Planner",
           "tag": "Rollcall v1 • 6 Trip Modes • Zero-PII Demo",
-          "desc": "Test 6 adaptive group-trip modes with anonymized rosters (Person 1–24, Kid 1–5): weighted room equity, solo-fronted house payback, cancel-out risk buffer, greedy debt simplifier, and airport carpool pods."
+          "desc": "Test 6 adaptive group-trip modes with anonymized rosters (Person 1–24, Kid 1–5): weighted room equity, solo-fronted house payback, cancel-out risk buffer, greedy debt simplifier, and airport carpool pods.",
+          "audience": "life",
+          "district": "travel-dc"
         },
         {
           "slug": "stampbook",
@@ -151,7 +198,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Track 50 global bucket lists + custom lists",
           "fullTitle": "Stampbook: Travel Bucket-List Atlas & Milestone Engine",
           "tag": "Travel Atlas • 50 Pre-Loaded Lists • 6 Themes",
-          "desc": "Check off any of 855 destinations once and watch it ripple across 50 pre-loaded lists filterable by theme—Geography, Attractions (Wonders, Museums, Castles, Theme Parks), Nature (Parks, Ski Resorts, Hikes, Safaris), Sports (MLB, NFL, NBA, NHL & World Soccer), Culture, and Journeys—plus Private & Public (“User-Created”) lists."
+          "desc": "Check off any of 855 destinations once and watch it ripple across 50 pre-loaded lists filterable by theme—Geography, Attractions (Wonders, Museums, Castles, Theme Parks), Nature (Parks, Ski Resorts, Hikes, Safaris), Sports (MLB, NFL, NBA, NHL & World Soccer), Culture, and Journeys—plus Private & Public (“User-Created”) lists.",
+          "audience": "life",
+          "district": "travel-dc"
         },
         {
           "slug": "destination-dupe-matcher",
@@ -160,7 +209,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Find lower-crowd, better-value lookalike cities",
           "fullTitle": "“Skip the Overcrowded Classic” Dupe Matcher",
           "tag": "60 Global Niche Spots • 12 Vibes",
-          "desc": "Pick up to four travel vibes across 60 under-the-radar cities on all 6 livable continents that deliver the magic of famous tourist traps at 25–50% lower cost."
+          "desc": "Pick up to four travel vibes across 60 under-the-radar cities on all 6 livable continents that deliver the magic of famous tourist traps at 25–50% lower cost.",
+          "audience": "life",
+          "district": "travel-dc"
         },
         {
           "slug": "shoulder-season-finder",
@@ -169,7 +220,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Spot best-weather, off-peak months with real climate data",
           "fullTitle": "“Beat the Crowds” Travel Finder",
           "tag": "Any Place on Earth • Live Open-Meteo",
-          "desc": "Type any city or island on Earth (or browse 36 curated classics and niche gems across all 6 continents) to pull real 12-month climate history and spot the best off-peak months."
+          "desc": "Type any city or island on Earth (or browse 36 curated classics and niche gems across all 6 continents) to pull real 12-month climate history and spot the best off-peak months.",
+          "audience": "life",
+          "district": "travel-dc"
         },
         {
           "slug": "travel-deal-auditor",
@@ -178,7 +231,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Check if points or bundles actually save money",
           "fullTitle": "“Is That Travel Deal Actually a Deal?”",
           "tag": "Points CPP • Hidden Fees",
-          "desc": "Grade airline and hotel points redemptions in cents per point, or strip resort fees, parking, and carry-on charges off two listings to see which one is truly cheaper."
+          "desc": "Grade airline and hotel points redemptions in cents per point, or strip resort fees, parking, and carry-on charges off two listings to see which one is truly cheaper.",
+          "audience": "life",
+          "district": "travel-dc"
         },
         {
           "slug": "travel-money-decoder",
@@ -187,7 +242,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Decode foreign card fees, ATM markups & tipping",
           "fullTitle": "Travel Money & “Pay in USD?” Trap Decoder",
           "tag": "Live ECB Rates • Tipping Rules",
-          "desc": "Pulls live daily exchange rates across 20 currencies to show how much you lose clicking “Pay in USD” at foreign card readers, alongside clear local tipping and tax rules."
+          "desc": "Pulls live daily exchange rates across 20 currencies to show how much you lose clicking “Pay in USD” at foreign card readers, alongside clear local tipping and tax rules.",
+          "audience": "life",
+          "district": "travel-dc"
         },
         {
           "slug": "door-to-door-calc",
@@ -196,7 +253,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Compare true fly vs. drive time, cost & CO2e",
           "fullTitle": "Fly vs. Drive vs. Train Calculator",
           "tag": "Any Two Real Cities • EV/Gas/Diesel CO₂e",
-          "desc": "Type any two real cities on Earth to compare true door-to-door time, group cost, and carbon footprint (including EV vs. Gas/Diesel and local metro links), plus 2 cool road-trip stops when driving wins."
+          "desc": "Type any two real cities on Earth to compare true door-to-door time, group cost, and carbon footprint (including EV vs. Gas/Diesel and local metro links), plus 2 cool road-trip stops when driving wins.",
+          "audience": "life",
+          "district": "travel-dc"
         },
         {
           "slug": "layover-buffer-calc",
@@ -205,7 +264,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Stress-test connection risk & terminal walks",
           "fullTitle": "“Should I Leave the Airport?” Calculator",
           "tag": "Real Clock Cutoffs • 26 Hubs • .ics",
-          "desc": "Enter your real landing and departure times across 26 global hubs (or a custom airport) to get exact return-train cutoffs, a 1-stop city mission, and offline .ics alarms."
+          "desc": "Enter your real landing and departure times across 26 global hubs (or a custom airport) to get exact return-train cutoffs, a 1-stop city mission, and offline .ics alarms.",
+          "audience": "life",
+          "district": "travel-dc"
         },
         {
           "slug": "jet-lag-planner",
@@ -214,7 +275,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Build a 5-day sunlight & sleep shift calendar",
           "fullTitle": "Jet Lag & Sleep Shift Planner",
           "tag": "Circadian Math • Real .ics Export",
-          "desc": "Plug in your flight time zones, departure date, and bedtime to get a 5-day sunlight, caffeine, and sleep schedule, then download a real .ics file straight into your phone calendar."
+          "desc": "Plug in your flight time zones, departure date, and bedtime to get a 5-day sunlight, caffeine, and sleep schedule, then download a real .ics file straight into your phone calendar.",
+          "audience": "life",
+          "district": "travel-dc"
         }
       ],
       "shortTagline": "Bucket lists, destination dupes, weather, deals, FX, transit, and group trip splits in one place.",
@@ -223,7 +286,39 @@ window.LAB_WORKBENCH_REGISTRY = {
         "headline": "Nine travel tools built around a single trip.",
         "why": "Planning a trip usually means juggling weather charts, currency fees, flight buffers, and group spreadsheets across nine tabs. Every part in this workbench tackles one stage of the same journey—from picking where to go to splitting the house fairly.",
         "tip": "Everything here stays private in your browser. Ready to host a real friend trip with live PINs? Open Rollcall Live anytime from the ⋯ menu."
-      }
+      },
+      "audience": "life",
+      "district": "travel-dc",
+      "cardHook": "Track 50 global bucket lists in Stampbook Atlas, find cheaper lookalike cities, check real weather, audit deals & FX fees, and stress-test group trip splits.",
+      "highlights": [
+        "Stampbook Atlas",
+        "Rollcall Sandbox",
+        "Shoulder Season",
+        "Fly vs. Drive"
+      ],
+      "problems": [
+        "Track travel bucket lists like national parks, countries, wonders, and custom trips",
+        "Find cheaper, lower-crowd lookalike destination dupes and best off-peak weather months",
+        "Check if airline points, hotel bundles, or foreign card exchange rates are a ripoff",
+        "Compare true door-to-door fly vs. drive vs. train time, cost, and carbon footprint",
+        "Check airport layover risk, build a jet-lag sleep calendar, or split a big group beach house fairly"
+      ],
+      "vibes": [
+        "travel",
+        "vacation",
+        "flights",
+        "trips",
+        "bucket list",
+        "friends",
+        "road trip",
+        "abroad"
+      ],
+      "skills": [
+        "Multi-Module Shared-State UX",
+        "Live Climate & FX APIs",
+        "Consumer Utility Design"
+      ],
+      "wanderNote": "Nine travel tools under one roof—from 50 global bucket lists in Stampbook Atlas to live 12-month climate curves."
     },
     {
       "id": "human-os-workbench",
@@ -264,7 +359,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Design your ideal ordinary Tuesday 10 years out",
           "fullTitle": "The Ordinary Tuesday Architect",
           "tag": "Human OS • 1 of 8 • 10-Yr Life Audit",
-          "desc": "Score 8 life domains on a live radar chart to detect your single Lead Domino, script an aligned 2036 everyday Tuesday, run a Chaos Week 50% Rule stress test, and export a recurring Sunday Pivot .ics calendar block."
+          "desc": "Score 8 life domains on a live radar chart to detect your single Lead Domino, script an aligned 2036 everyday Tuesday, run a Chaos Week 50% Rule stress test, and export a recurring Sunday Pivot .ics calendar block.",
+          "audience": "life",
+          "district": "human-play"
         },
         {
           "slug": "upstairs-downstairs-sim",
@@ -273,7 +370,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Practice staying calm in heated moments",
           "fullTitle": "Upstairs / Downstairs Conflict Flight Simulator",
           "tag": "Human OS • 2 of 8 • Conflict Sandbox",
-          "desc": "Practice 12 high-heat parenting and couples moments beside an animated Hand Model nervous-system gauge—comparing Manager fixes against Connect & Redirect Consultant responses and building a printable Pocket Card."
+          "desc": "Practice 12 high-heat parenting and couples moments beside an animated Hand Model nervous-system gauge—comparing Manager fixes against Connect & Redirect Consultant responses and building a printable Pocket Card.",
+          "audience": "life",
+          "district": "human-play"
         },
         {
           "slug": "praise-monologue-xray",
@@ -282,7 +381,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Rewrite fixed praise into growth-minded language",
           "fullTitle": "The Praise & Monologue X-Ray",
           "tag": "Human OS • 3 of 8 • Growth Language",
-          "desc": "Decode hidden fixed-mindset traps inside 32 everyday compliments, critiques, and self-talk lines—or paste any custom sentence to X-ray it into Process Praise and build a household Scripting Sheet."
+          "desc": "Decode hidden fixed-mindset traps inside 32 everyday compliments, critiques, and self-talk lines—or paste any custom sentence to X-ray it into Process Praise and build a household Scripting Sheet.",
+          "audience": "life",
+          "district": "human-play"
         },
         {
           "slug": "stimulus-response-lab",
@@ -291,7 +392,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Build If-Then pause plans for everyday triggers",
           "fullTitle": "The Stimulus–Response Gap Lab",
           "tag": "Human OS • 4 of 8 • Stress & Agency",
-          "desc": "Click-sort stressful situations into Outside Control vs. Inside Agency trays, watch your Stress Gauge shift from Toxic Fog to Healthy Agency, run a 5-second pause timer, and export a Logotherapy If-Then card."
+          "desc": "Click-sort stressful situations into Outside Control vs. Inside Agency trays, watch your Stress Gauge shift from Toxic Fog to Healthy Agency, run a 5-second pause timer, and export a Logotherapy If-Then card.",
+          "audience": "life",
+          "district": "human-play"
         },
         {
           "slug": "gardener-carpenter-diagnostic",
@@ -300,7 +403,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Audit control vs. soil-building habits",
           "fullTitle": "The Gardener vs. Carpenter Diagnostic",
           "tag": "Human OS • 5 of 8 • Parenting & Ecology",
-          "desc": "Answer 12 balanced, anti-steering trade-offs to map your instincts across Soil Building vs. Outcome Control and Gift Economy vs. Nuclear Sanctuary, then build your Surrender List and Stewardship Ledger."
+          "desc": "Answer 12 balanced, anti-steering trade-offs to map your instincts across Soil Building vs. Outcome Control and Gift Economy vs. Nuclear Sanctuary, then build your Surrender List and Stewardship Ledger.",
+          "audience": "life",
+          "district": "human-play"
         },
         {
           "slug": "home-cue-studio",
@@ -309,7 +414,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Shape room cues & a household manifesto",
           "fullTitle": "Home Cue & Identity Studio",
           "tag": "Human OS • 6 of 8 • Habits & Culture",
-          "desc": "Audit 4 everyday home zones using James Clear’s Four Laws of Behavior Change, build Habit Stacks and seasonal traditions, and draft a framed 4-promise Truth Foundation Manifesto."
+          "desc": "Audit 4 everyday home zones using James Clear’s Four Laws of Behavior Change, build Habit Stacks and seasonal traditions, and draft a framed 4-promise Truth Foundation Manifesto.",
+          "audience": "life",
+          "district": "human-play"
         },
         {
           "slug": "anti-algorithm-learning-diet",
@@ -318,7 +425,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Swap doomscrolling for intentional learning inputs",
           "fullTitle": "The Anti-Algorithm Learning Diet Studio",
           "tag": "Human OS • 7 of 8 • 35-Category Study Plate",
-          "desc": "Balance 25 deep-growth domains with 10 active-rest pressure valves on a live Intellectual Nutrition Plate—launching 105 long-form YouTube queries in one click and saving theses to a local Action Archive."
+          "desc": "Balance 25 deep-growth domains with 10 active-rest pressure valves on a live Intellectual Nutrition Plate—launching 105 long-form YouTube queries in one click and saving theses to a local Action Archive.",
+          "audience": "life",
+          "district": "human-play"
         },
         {
           "slug": "monday-seminar-engine",
@@ -327,7 +436,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Run a 20-minute weekly values sync & notebook",
           "fullTitle": "The Monday Seminar & Values Playbook Engine",
           "tag": "Human OS • 8 of 8 • Couples Playbook",
-          "desc": "Run a guided 3-step weekly couple’s seminar across all 8 curriculum books (or any custom topic) with a pacing clock, Blind Debrief privacy notes, Hypothetical Test cards, and a printable Master Family Values Notebook."
+          "desc": "Run a guided 3-step weekly couple’s seminar across all 8 curriculum books (or any custom topic) with a pacing clock, Blind Debrief privacy notes, Hypothetical Test cards, and a printable Master Family Values Notebook.",
+          "audience": "life",
+          "district": "human-play"
         }
       ],
       "shortTagline": "Eight connected personal growth and household exercises that feed one private values notebook.",
@@ -336,7 +447,39 @@ window.LAB_WORKBENCH_REGISTRY = {
         "headline": "Eight exercises that build one shared household playbook.",
         "why": "Insights from great books fade fast when they live in scattered notes. These eight parts work together—from mapping your ideal week to staying calm under stress—so every saved exercise feeds into Part 08: your weekly Monday Seminar.",
         "tip": "All 8 tools save privately in your browser. Tap Notebook in the top bar anytime to track progress (0/8) or export a single JSON backup."
-      }
+      },
+      "audience": "life",
+      "district": "human-play",
+      "cardHook": "Eight private personal-growth and household exercises—from designing your ideal Tuesday to staying calm in heated moments—feeding one weekly seminar.",
+      "highlights": [
+        "Tuesday Architect",
+        "Conflict Sim",
+        "Praise X-Ray",
+        "Monday Seminar"
+      ],
+      "problems": [
+        "Design your ideal ordinary week 10 years from now and cut energy drains",
+        "Practice staying calm and grounded during heated family or parenting conflict",
+        "Rewrite fixed praise and harsh inner self-talk into growth-minded language",
+        "Build If-Then pause plans for stress triggers and design better home habit cues",
+        "Replace doomscrolling with an intentional learning diet and run a weekly family values sync"
+      ],
+      "vibes": [
+        "life",
+        "parenting",
+        "habits",
+        "calm",
+        "mindfulness",
+        "family",
+        "reflection",
+        "personal growth"
+      ],
+      "skills": [
+        "Behavioral Product Design",
+        "Local-First Privacy Architecture",
+        "Portable JSON State"
+      ],
+      "wanderNote": "A quiet, zero-cloud household notebook: practice staying calm in heated moments or sketch your ideal Tuesday ten years out."
     },
     {
       "id": "common-thread-studio",
@@ -377,7 +520,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Try the phone app prototype & 14-question quiz",
           "fullTitle": "Common Thread: Real-Feel Interactive Web App",
           "tag": "Common Thread • Part 4 of 4 • Interactive Web App",
-          "desc": "Send-to-a-friend consumer prototype in The Loom & Stitch and Golden Hour Patio themes: Thursday night planner, 14-question match quiz (with a visual art pick), live camera/photo vault, evening round cards, mystery clues, and working 72-hour match chat."
+          "desc": "Send-to-a-friend consumer prototype in The Loom & Stitch and Golden Hour Patio themes: Thursday night planner, 14-question match quiz (with a visual art pick), live camera/photo vault, evening round cards, mystery clues, and working 72-hour match chat.",
+          "audience": "life",
+          "district": "human-play"
         },
         {
           "slug": "common-thread-blueprint",
@@ -386,7 +531,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Inspect the market teardown, wireframe & DC P&L",
           "fullTitle": "Common Thread: Product & Economics Blueprint",
           "tag": "Common Thread • Part 1 of 4 • DC Event Math",
-          "desc": "Compare swipe apps, blind speed dating, and mystery dinner clubs side-by-side, step through a 5-stage phone wireframe and 4-layer human verification ladder, and stress-test real DC pilot profit math."
+          "desc": "Compare swipe apps, blind speed dating, and mystery dinner clubs side-by-side, step through a 5-stage phone wireframe and 4-layer human verification ladder, and stress-test real DC pilot profit math.",
+          "audience": "life",
+          "district": "human-play"
         },
         {
           "slug": "common-thread-simulator",
@@ -395,7 +542,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Compare soft-75% clustering vs. random rooms",
           "fullTitle": "Common Thread: Compatibility Pool Simulator",
           "tag": "Common Thread • Part 2 of 4 • Soft-75% Matching",
-          "desc": "Take a 10-question forced-choice quiz with zero “right” answers, preview the peer-blind verification vault, watch soft-75% clustering beat random rooms across 16 or 24 DC seats, and test live 3-point date cards."
+          "desc": "Take a 10-question forced-choice quiz with zero “right” answers, preview the peer-blind verification vault, watch soft-75% clustering beat random rooms across 16 or 24 DC seats, and test live 3-point date cards.",
+          "audience": "life",
+          "district": "human-play"
         },
         {
           "slug": "common-thread-pilot",
@@ -404,7 +553,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Run door check-in, seating rounds & morning reveals",
           "fullTitle": "Common Thread: Live DC Pilot Companion MVP",
           "tag": "Common Thread • Part 3 of 4 • Live Host MVP",
-          "desc": "A working browser run-of-show companion for a 16-person DC test night: attendee intake & vault check-in, zero-repeat round-robin seating, live timer with 3-point phone cards, mystery clues, and morning-after Spark/Friend matching."
+          "desc": "A working browser run-of-show companion for a 16-person DC test night: attendee intake & vault check-in, zero-repeat round-robin seating, live timer with 3-point phone cards, mystery clues, and morning-after Spark/Friend matching.",
+          "audience": "life",
+          "district": "human-play"
         }
       ],
       "shortTagline": "One DC social-connection concept explored through four lenses: app, business model, matching math, and live event ops.",
@@ -413,7 +564,36 @@ window.LAB_WORKBENCH_REGISTRY = {
         "headline": "See one product concept from consumer screen to live event.",
         "why": "Instead of splitting one product across four disconnected pages, this studio shows the whole system in one place: try the phone app first, then inspect the economics, test the matching math, and run the Thursday-night host desk.",
         "tip": "Flip between The Loom & Stitch and Golden Hour Patio right in the top bar—the visual theme stays synced across all 4 parts."
-      }
+      },
+      "audience": "life",
+      "district": "human-play",
+      "cardHook": "One Washington, DC photo-blind social connection concept seen from four angles: interactive phone app, business blueprint, matching simulator, and live host ops.",
+      "highlights": [
+        "Consumer App",
+        "Product & P&L",
+        "Pool Simulator",
+        "Host Run-of-Show"
+      ],
+      "problems": [
+        "Explore a warmer photo-blind alternative to dating apps and awkward speed dating in DC",
+        "Test how soft-75% compatibility clustering outperforms random social event rooms",
+        "Inspect end-to-end consumer product strategy, unit economics, and live event run-of-show"
+      ],
+      "vibes": [
+        "dating",
+        "social",
+        "community",
+        "washington dc",
+        "friends",
+        "events",
+        "product design"
+      ],
+      "skills": [
+        "0-to-1 Consumer Product Design",
+        "Matching Math & Simulation",
+        "Event Operations"
+      ],
+      "wanderNote": "Try a photo-blind DC speed-dating prototype—then flip behind the curtain to inspect the matching math and Thursday P&L."
     },
     {
       "id": "music-culture-lab",
@@ -454,7 +634,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Compare Pro-Rata vs. User-Centric streaming pools",
           "fullTitle": "“Where Does Your $11.99 Go?” Streaming Calc",
           "tag": "Music Economics • Chart.js",
-          "desc": "Compare Spotify, Apple Music, Tidal, and YouTube Music under Pro-Rata vs. User-Centric pools, and see how many thousand streams equal one $10 Bandcamp album or tour shirt."
+          "desc": "Compare Spotify, Apple Music, Tidal, and YouTube Music under Pro-Rata vs. User-Centric pools, and see how many thousand streams equal one $10 Bandcamp album or tour shirt.",
+          "audience": "life",
+          "district": "listening-salon"
         },
         {
           "slug": "indie-tour-economics",
@@ -463,7 +645,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Model van costs, venue splits & merch break-even",
           "fullTitle": "“Can This Band Afford to Tour?” Simulator",
           "tag": "12-City Tour P&L • Merch Cuts",
-          "desc": "Step into a tour manager’s shoes across band size, van vs. flights, hotels, guarantees, and 20% venue merch cuts to see why packed club tours still lose money."
+          "desc": "Step into a tour manager’s shoes across band size, van vs. flights, hotels, guarantees, and 20% venue merch cuts to see why packed club tours still lose money.",
+          "audience": "life",
+          "district": "listening-salon"
         },
         {
           "slug": "thirty-second-rule",
@@ -472,7 +656,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "See how streaming reshaped song intros & hooks",
           "fullTitle": "“The 30-Second Rule” Songwriting Chart",
           "tag": "1970s–2020s Music Data • Quiz",
-          "desc": "Ever notice how modern songs skip the intro and wrap up in under three minutes? Guess today’s numbers first, then see how streaming’s 30-second payout clock reshaped six decades of pop songwriting."
+          "desc": "Ever notice how modern songs skip the intro and wrap up in under three minutes? Guess today’s numbers first, then see how streaming’s 30-second payout clock reshaped six decades of pop songwriting.",
+          "audience": "life",
+          "district": "listening-salon"
         },
         {
           "slug": "sample-dna-explainer",
@@ -481,7 +667,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Trace master vs. publishing sample clearance math",
           "fullTitle": "Sample DNA & Missing Mixtapes",
           "tag": "Music History • Copyright Math",
-          "desc": "Trace famous breakbeats from 1969 soul B-sides to modern records, then compare Master Samples vs. Interpolations to see why clearing one loop keeps classic mixtapes off streaming."
+          "desc": "Trace famous breakbeats from 1969 soul B-sides to modern records, then compare Master Samples vs. Interpolations to see why clearing one loop keeps classic mixtapes off streaming.",
+          "audience": "life",
+          "district": "listening-salon"
         },
         {
           "slug": "indie-signal",
@@ -490,7 +678,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Find verified indie bands via ListenBrainz data",
           "fullTitle": "Indie Signal & Scout",
           "tag": "Live Edge APIs • 135+ Labels",
-          "desc": "Drop in your favorite artists to discover underground bands via ListenBrainz and MusicBrainz, complete with transparent major-label backing detection and 30-second previews."
+          "desc": "Drop in your favorite artists to discover underground bands via ListenBrainz and MusicBrainz, complete with transparent major-label backing detection and 30-second previews.",
+          "audience": "life",
+          "district": "listening-salon"
         },
         {
           "slug": "indie-listening-room",
@@ -499,7 +689,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Audition & check label independence on artists",
           "fullTitle": "The Indie Liner-Notes Listening Room",
           "tag": "Record Shop Energy • Live Previews",
-          "desc": "Browse hand-picked indie records with staff-pick liner notes, genre moods, and instant 30-second audio previews built to feel like flipping bins at a local record store."
+          "desc": "Browse hand-picked indie records with staff-pick liner notes, genre moods, and instant 30-second audio previews built to feel like flipping bins at a local record store.",
+          "audience": "life",
+          "district": "listening-salon"
         },
         {
           "slug": "festival-clash-planner",
@@ -508,7 +700,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Map overlapping sets, stage walks & .ics export",
           "fullTitle": "Festival Clash & Stamina Planner",
           "tag": "Paste Multi-Day Lineups • .ics Export",
-          "desc": "Paste any real 3-day festival schedule, click the sets you want to catch, flag overlapping clashes and long stage walks before you’re sprinting in crowds, and export an offline calendar."
+          "desc": "Paste any real 3-day festival schedule, click the sets you want to catch, flag overlapping clashes and long stage walks before you’re sprinting in crowds, and export an offline calendar.",
+          "audience": "life",
+          "district": "listening-salon"
         },
         {
           "slug": "concert-fee-auditor",
@@ -517,7 +711,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Expose junk fees & true Cost Per Must-See Act",
           "fullTitle": "Concert Fee & Festival Pass Auditor",
           "tag": "Fee Stripper • Paste Real Posters",
-          "desc": "Expose hidden ticketing and resale markups on single shows, or paste a real festival poster and check off only the bands you care about to get your honest Cost Per Act."
+          "desc": "Expose hidden ticketing and resale markups on single shows, or paste a real festival poster and check off only the bands you care about to get your honest Cost Per Act.",
+          "audience": "life",
+          "district": "listening-salon"
         }
       ],
       "shortTagline": "Two connected wings: how music money and songwriting work, plus indie discovery and live-show planning.",
@@ -526,7 +722,38 @@ window.LAB_WORKBENCH_REGISTRY = {
         "headline": "How the music business pays—and how to get more out of live shows.",
         "why": "Fans and indie artists constantly hit myths about streaming pennies, festival pricing, and what makes a band truly independent. This bench pairs two wings: Economics & Craft (how artists make and monetize music) and Live & Discovery (finding real indie acts and planning festivals).",
         "tip": "Use the two wing buttons at the top of the selector to flip cleanly between Economics & Craft and Live & Discovery."
-      }
+      },
+      "audience": "life",
+      "district": "listening-salon",
+      "cardHook": "Two connected wings: how streaming pools, indie tour P&L, and song hooks actually work—plus festival clash maps and concert ticket fee audits.",
+      "highlights": [
+        "Streaming Payouts",
+        "Tour P&L",
+        "Festival Clashes",
+        "Ticket Fee Auditor"
+      ],
+      "problems": [
+        "See how much Spotify or Apple Music actually pays artists per stream vs. Bandcamp or merch",
+        "Model indie band tour van costs, venue splits, and merch break-even math",
+        "Plan a 3-day music festival schedule to catch overlapping sets and export to calendar",
+        "Audit concert and festival junk fees to find your true cost per must-see act",
+        "Understand how the 30-second streaming rule reshaped modern song intros"
+      ],
+      "vibes": [
+        "music",
+        "concerts",
+        "festivals",
+        "indie",
+        "songwriting",
+        "tickets",
+        "economics"
+      ],
+      "skills": [
+        "Transparent Financial Modeling",
+        "Interactive Data Visualization",
+        "Consumer Math"
+      ],
+      "wanderNote": "Expose concert ticket junk fees, map 3-day festival stage walks, or see where your $11.99 streaming bill actually goes."
     },
     {
       "id": "email-lifecycle-studio",
@@ -572,7 +799,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Map triggers, delays & personalized message paths",
           "fullTitle": "Triggered Journey & Click Studio",
           "tag": "Braze / SFMC Logic • Liquid",
-          "desc": "Toggle website click events and weekly email caps to see automated lifecycle branches fire, Liquid dynamic blocks swap content, and fatigue guardrails kick in."
+          "desc": "Toggle website click events and weekly email caps to see automated lifecycle branches fire, Liquid dynamic blocks swap content, and fatigue guardrails kick in.",
+          "audience": "work",
+          "district": "strategy-revenue"
         },
         {
           "slug": "send-or-suppress",
@@ -581,7 +810,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Set send guardrails to prevent list fatigue",
           "fullTitle": "“Send or Suppress?” Deliverability Game",
           "tag": "2M-List Game • Deliverability",
-          "desc": "Six fast stakeholder scenarios protecting a 2-million-subscriber list from spam-folder traps, balancing inbox reputation, revenue, and unsubscribe risk."
+          "desc": "Six fast stakeholder scenarios protecting a 2-million-subscriber list from spam-folder traps, balancing inbox reputation, revenue, and unsubscribe risk.",
+          "audience": "work",
+          "district": "strategy-revenue"
         },
         {
           "slug": "email-preflight-qa",
@@ -590,7 +821,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Test real HTML emails in Dark Mode & add UTMs",
           "fullTitle": "Email Pre-Flight QA & Live HTML Sandbox",
           "tag": "Upload .HTML • 1-Click UTM Tagger",
-          "desc": "Upload your own .html email file, test Desktop, Mobile, and Dark Mode, auto-tag every link with clean UTMs in one click, pass eight QA gates, and download the cleaned file."
+          "desc": "Upload your own .html email file, test Desktop, Mobile, and Dark Mode, auto-tag every link with clean UTMs in one click, pass eight QA gates, and download the cleaned file.",
+          "audience": "work",
+          "district": "strategy-revenue"
         },
         {
           "slug": "multivariate-segment-lab",
@@ -599,7 +832,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Check sample size & A/B statistical significance",
           "fullTitle": "Multivariate & Segment Metrics Lab",
           "tag": "BYO A/B Calc • 95% Confidence • MPP",
-          "desc": "Drop in your own A/B test sends, clicks, and conversions for instant 95% z-test confidence and sample-size guidance, or test how Apple Mail Privacy Protection skews open rates."
+          "desc": "Drop in your own A/B test sends, clicks, and conversions for instant 95% z-test confidence and sample-size guidance, or test how Apple Mail Privacy Protection skews open rates.",
+          "audience": "work",
+          "district": "strategy-revenue"
         }
       ],
       "shortTagline": "A 4-stage CRM workflow in chronological order: map the journey, set suppression rules, QA HTML, and test results.",
@@ -608,7 +843,36 @@ window.LAB_WORKBENCH_REGISTRY = {
         "headline": "Run an entire email campaign from blueprint to A/B proof.",
         "why": "Email programs lose readers when strategy, suppression guardrails, HTML testing, and measurement happen in silos. Move left to right across these four connected stages to plan, protect your list, preflight creative, and verify results.",
         "tip": "Pin your campaign name and audience once in Notes (top bar) so your brief stays handy across all 4 stages."
-      }
+      },
+      "audience": "work",
+      "district": "strategy-revenue",
+      "cardHook": "Run a 4-stage CRM workflow in order: map triggered journeys, protect list health, QA real HTML emails in Dark Mode, and verify A/B tests.",
+      "highlights": [
+        "Journey Architect",
+        "Send or Suppress",
+        "HTML Preflight QA",
+        "A/B Segment Lab"
+      ],
+      "problems": [
+        "Upload and test real HTML email templates in dark mode and add UTM tags automatically",
+        "Decide whether to send an email or suppress fatigued subscribers to protect deliverability",
+        "Map automated lifecycle email journeys and Braze personalization logic",
+        "Check if an email A/B test has enough sample size for statistical significance"
+      ],
+      "vibes": [
+        "crm",
+        "email",
+        "newsletter",
+        "deliverability",
+        "testing",
+        "lifecycle"
+      ],
+      "skills": [
+        "Lifecycle CRM & Email Ops",
+        "HTML/Dark-Mode QA",
+        "Experimentation & Attribution"
+      ],
+      "wanderNote": "Upload any raw .html newsletter to inspect dark-mode breaks and auto-tag every UTM link in one click."
     },
     {
       "id": "editorial-search-studio",
@@ -649,7 +913,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Turn dense PDF reports into clean web briefings",
           "fullTitle": "“PDF-to-Story” Briefing Converter",
           "tag": "Local .PDF Reader • HTML/MD Export",
-          "desc": "Drop any real PDF right in your browser to see its actual pages next to a clean web briefing. Automatically skips broken fonts and Form 10-K boilerplate, pulls key stats into charts, and exports HTML or Markdown."
+          "desc": "Drop any real PDF right in your browser to see its actual pages next to a clean web briefing. Automatically skips broken fonts and Form 10-K boilerplate, pulls key stats into charts, and exports HTML or Markdown.",
+          "audience": "work",
+          "district": "editorial-civic"
         },
         {
           "slug": "big-tent-calibrator",
@@ -658,7 +924,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Balance insider authority with broad public clarity",
           "fullTitle": "“Big Tent” Audience Calibrator",
           "tag": "Audience Voice • Messaging",
-          "desc": "Keep web, email, social, and fundraising copy sounding like one human brand instead of four separate departments talking past each other."
+          "desc": "Keep web, email, social, and fundraising copy sounding like one human brand instead of four separate departments talking past each other.",
+          "audience": "work",
+          "district": "editorial-civic"
         },
         {
           "slug": "jargon-translator",
@@ -667,7 +935,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Rewrite corporate buzzwords into plain English",
           "fullTitle": "Corporate Jargon-to-Human Translator",
           "tag": "Plain English • Humor",
-          "desc": "Paste bloated corporate memos or LinkedIn buzzwords and dial the honesty slider to see what the paragraph actually means in plain English."
+          "desc": "Paste bloated corporate memos or LinkedIn buzzwords and dial the honesty slider to see what the paragraph actually means in plain English.",
+          "audience": "work",
+          "district": "editorial-civic"
         },
         {
           "slug": "aeo-grader",
@@ -676,7 +946,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Grade answer clarity, reading level & AI readiness",
           "fullTitle": "AEO/GEO & Plain-Language Grader",
           "tag": "AI Search • Readability • WCAG",
-          "desc": "Paste any draft to check reading grade, structure, AI answer readiness, and accessibility basics in seconds. Built to make pre-publish editorial QA fast and painless."
+          "desc": "Paste any draft to check reading grade, structure, AI answer readiness, and accessibility basics in seconds. Built to make pre-publish editorial QA fast and painless.",
+          "audience": "work",
+          "district": "editorial-civic"
         },
         {
           "slug": "share-of-serp",
@@ -685,7 +957,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Audit search-page layout & zero-click risk",
           "fullTitle": "Share of SERP & AI Surface Auditor",
           "tag": "Search Landscape • Briefs",
-          "desc": "See who actually owns page one across organic links, AI Overviews, and video boxes, then export a focused content brief for the gaps worth chasing."
+          "desc": "See who actually owns page one across organic links, AI Overviews, and video boxes, then export a focused content brief for the gaps worth chasing.",
+          "audience": "work",
+          "district": "editorial-civic"
         },
         {
           "slug": "low-volume-keyword-justifier",
@@ -694,7 +968,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Build the ROI case for niche high-intent queries",
           "fullTitle": "“Low-Volume Gold” Keyword Justifier",
           "tag": "SEO Strategy • Revenue Math",
-          "desc": "Show why a niche B2B search term with 40 monthly searches and high buying intent can beat a 10,000-search vanity keyword on actual pipeline."
+          "desc": "Show why a niche B2B search term with 40 monthly searches and high buying intent can beat a 10,000-search vanity keyword on actual pipeline.",
+          "audience": "work",
+          "district": "editorial-civic"
         },
         {
           "slug": "content-decay-triage",
@@ -703,7 +979,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Sort aging URLs into Refresh, Rewrite, Merge or Prune",
           "fullTitle": "Content Decay & Refresh Triage",
           "tag": "Drag-and-Drop .CSV • Sprint Export",
-          "desc": "Drop a Google Search Console or GA4 CSV export to sort aging pages into four clear buckets: Quick-Win Refresh, Rewrite, Merge & 301, or Leave Alone, then download your sprint CSV."
+          "desc": "Drop a Google Search Console or GA4 CSV export to sort aging pages into four clear buckets: Quick-Win Refresh, Rewrite, Merge & 301, or Leave Alone, then download your sprint CSV.",
+          "audience": "work",
+          "district": "editorial-civic"
         }
       ],
       "shortTagline": "One publishing command center: convert dense docs, sharpen voice, grade AI search clarity, and triage aging pages.",
@@ -712,7 +990,37 @@ window.LAB_WORKBENCH_REGISTRY = {
         "headline": "Seven editorial tools from raw draft to AI-search readiness.",
         "why": "Great digital publishing balances human clarity with search visibility. Every part in this studio handles one step of the content lifecycle—turning PDFs into readable stories, cutting jargon, checking AEO/SERP readiness, and deciding what to refresh or prune.",
         "tip": "Filter by stage (Draft & Clarify, Search & AI, Refresh) right in the selector bar to focus on the step you're working on."
-      }
+      },
+      "audience": "work",
+      "district": "editorial-civic",
+      "cardHook": "Convert dense PDFs into web briefings, sharpen voice, cut corporate jargon, grade AEO/AI-search clarity, and triage decaying pages.",
+      "highlights": [
+        "PDF-to-Story",
+        "Jargon Translator",
+        "AEO/GEO Grader",
+        "Decay Triage"
+      ],
+      "problems": [
+        "Convert a long dense PDF report into a readable web briefing with charts",
+        "Strip corporate buzzwords and stiff jargon into clear plain English",
+        "Grade an article for AI answer engines (AEO/GEO), reading level, and schema readiness",
+        "Justify low-volume high-intent niche SEO keywords and triage old decaying URLs"
+      ],
+      "vibes": [
+        "writing",
+        "editorial",
+        "seo",
+        "ai search",
+        "accessibility",
+        "plain english",
+        "publishing"
+      ],
+      "skills": [
+        "Editorial Systems & Plain Language",
+        "SEO / AEO / GEO Intelligence",
+        "Content Lifecycle Governance"
+      ],
+      "wanderNote": "Drop a dense PDF report in Part 01 or paste stiff corporate copy into Part 03 to translate it back into human English."
     },
     {
       "id": "growth-strategy-workbench",
@@ -753,7 +1061,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Model CAC payback, churn & lifetime margin",
           "fullTitle": "Content-to-Pipeline & LTV:CAC Modeler",
           "tag": "B2B Pipeline • Payback Charts",
-          "desc": "Connect monthly content budgets to qualified pipeline, payback windows, and customer lifetime value so marketing plans speak the same math as finance."
+          "desc": "Connect monthly content budgets to qualified pipeline, payback windows, and customer lifetime value so marketing plans speak the same math as finance.",
+          "audience": "work",
+          "district": "strategy-revenue"
         },
         {
           "slug": "project-phase-blueprint",
@@ -762,7 +1072,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Sequence discovery, quick wins & scale phases",
           "fullTitle": "90-Day Strategy Blueprint Builder",
           "tag": "90-Day Roadmap • Client Kickoff",
-          "desc": "Lay out realistic Month 1, 2, and 3 milestones for a new client or team initiative without overpromising week-one miracles."
+          "desc": "Lay out realistic Month 1, 2, and 3 milestones for a new client or team initiative without overpromising week-one miracles.",
+          "audience": "work",
+          "district": "strategy-revenue"
         },
         {
           "slug": "customer-gen-architect",
@@ -771,7 +1083,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Map full-funnel demand capture & conversion",
           "fullTitle": "Customer Generation Campaign Architect",
           "tag": "Buyer-Led Planning • Briefs",
-          "desc": "Build a focused campaign brief around real buyer questions instead of gated whitepapers nobody wants to fill out a form for."
+          "desc": "Build a focused campaign brief around real buyer questions instead of gated whitepapers nobody wants to fill out a form for.",
+          "audience": "work",
+          "district": "strategy-revenue"
         },
         {
           "slug": "cross-channel-multiplier",
@@ -780,7 +1094,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Repurpose 1 flagship asset cleanly across channels",
           "fullTitle": "Cross-Channel Campaign Multiplier",
           "tag": "Multi-Channel Repurposing",
-          "desc": "Take one strong piece of original research or storytelling and map how it cleanly adapts across web, newsletter, LinkedIn, video, and partner channels."
+          "desc": "Take one strong piece of original research or storytelling and map how it cleanly adapts across web, newsletter, LinkedIn, video, and partner channels.",
+          "audience": "work",
+          "district": "strategy-revenue"
         },
         {
           "slug": "strategy-pivot-simulator",
@@ -789,7 +1105,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Reallocate budget when a channel stalls mid-quarter",
           "fullTitle": "Living Strategy Pivot Simulator",
           "tag": "Mid-Year Reallocation",
-          "desc": "Rebalance team hours mid-quarter when priorities shift, showing clearly what speeds up and what pauses."
+          "desc": "Rebalance team hours mid-quarter when priorities shift, showing clearly what speeds up and what pauses.",
+          "audience": "work",
+          "district": "strategy-revenue"
         },
         {
           "slug": "qbr-translator",
@@ -798,7 +1116,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Turn raw channel metrics into an executive story",
           "fullTitle": "Vanity Metrics to QBR Story Translator",
           "tag": "Reporting • Charts • Slack",
-          "desc": "Skip the 40-slide traffic dump. Plug in quarterly campaign numbers to frame what worked, what stalled, and what changes next in plain language executives care about."
+          "desc": "Skip the 40-slide traffic dump. Plug in quarterly campaign numbers to frame what worked, what stalled, and what changes next in plain language executives care about.",
+          "audience": "work",
+          "district": "strategy-revenue"
         }
       ],
       "shortTagline": "Connect unit economics, 90-day roadmaps, demand campaigns, budget pivots, and CFO-ready QBRs in one sequence.",
@@ -807,7 +1127,37 @@ window.LAB_WORKBENCH_REGISTRY = {
         "headline": "Six tools connecting acquisition math to executive reporting.",
         "why": "Growth plans break down when channel budgets, campaign execution, and quarterly executive decks live in disconnected spreadsheets. Walk through parts 01 to 06 to align LTV:CAC payback, 90-day execution, mid-year pivots, and QBR storytelling.",
         "tip": "Pin your client or business unit in Notes (top bar) so your target payback and goal stay visible across all 6 parts."
-      }
+      },
+      "audience": "work",
+      "district": "strategy-revenue",
+      "cardHook": "Connect LTV:CAC payback math, 90-day roadmaps, demand campaigns, mid-year budget pivots, and CFO-ready QBRs.",
+      "highlights": [
+        "LTV:CAC Modeler",
+        "90-Day Blueprint",
+        "Pivot Simulator",
+        "QBR Translator"
+      ],
+      "problems": [
+        "Translate marketing metrics into CFO executive QBR slides",
+        "Calculate LTV to CAC payback window and churn impact",
+        "Reallocate marketing budget mid-quarter when a channel stalls",
+        "Plan a 90-day commercial growth roadmap and repurpose one asset across channels"
+      ],
+      "vibes": [
+        "executive",
+        "commercial",
+        "strategy",
+        "growth",
+        "b2b",
+        "leadership",
+        "budget"
+      ],
+      "skills": [
+        "Commercial Strategy & Unit Economics",
+        "Executive QBR Storytelling",
+        "Demand Generation"
+      ],
+      "wanderNote": "Step into Strategy Row: turn messy channel metrics into a calm, CFO-ready payback story in five minutes."
     },
     {
       "id": "agency-ops-os",
@@ -848,7 +1198,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Spot renewal risk & expansion signals early",
           "fullTitle": "Account Health & Expansion Radar",
           "tag": "Client Retention • Early Warning",
-          "desc": "Score key client relationships across communication, results, and stakeholder changes to spot quiet churn risks months before renewal."
+          "desc": "Score key client relationships across communication, results, and stakeholder changes to spot quiet churn risks months before renewal.",
+          "audience": "work",
+          "district": "agency-launch"
         },
         {
           "slug": "nsm-roadblock-diagnostic",
@@ -857,7 +1209,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Diagnose why a North Star metric stalled",
           "fullTitle": "North Star Roadblock Diagnostic",
           "tag": "Funnel Diagnostics • Briefs",
-          "desc": "Pinpoint whether a stalled metric is a traffic, messaging, conversion, or handoff bottleneck and draft a one-page leadership decision brief."
+          "desc": "Pinpoint whether a stalled metric is a traffic, messaging, conversion, or handoff bottleneck and draft a one-page leadership decision brief.",
+          "audience": "work",
+          "district": "agency-launch"
         },
         {
           "slug": "call-recap-formatter",
@@ -866,7 +1220,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Format crisp client recaps & action items",
           "fullTitle": "Call Prep, Recap & Asana Formatter",
           "tag": "Client Recaps • Asana Tasks",
-          "desc": "Turn rough meeting notes into a crisp client follow-up email with owners, due dates, and copy-pasteable Asana tasks in two minutes."
+          "desc": "Turn rough meeting notes into a crisp client follow-up email with owners, due dates, and copy-pasteable Asana tasks in two minutes.",
+          "audience": "work",
+          "district": "agency-launch"
         },
         {
           "slug": "sme-interview-kit",
@@ -875,7 +1231,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Pull clear stories from busy subject experts",
           "fullTitle": "15-Minute SME Interview & Nudge Kit",
           "tag": "15-Min Interviews • Follow-Ups",
-          "desc": "Get busy engineers, lawyers, or researchers to share great quotes in 15 minutes flat, plus polite review nudges that actually get replies."
+          "desc": "Get busy engineers, lawyers, or researchers to share great quotes in 15 minutes flat, plus polite review nudges that actually get replies.",
+          "audience": "work",
+          "district": "agency-launch"
         },
         {
           "slug": "ops-triage",
@@ -884,7 +1242,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Balance urgent asks against real team capacity",
           "fullTitle": "Content Ops Capacity & Triage Simulator",
           "tag": "Team Bandwidth • Intake",
-          "desc": "Visualize what happens when urgent requests pile onto a lean content team, and show clear trade-offs before burnout hits."
+          "desc": "Visualize what happens when urgent requests pile onto a lean content team, and show clear trade-offs before burnout hits.",
+          "audience": "work",
+          "district": "agency-launch"
         },
         {
           "slug": "digital-pod-planner",
@@ -893,7 +1253,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Allocate weekly hours across a 4-person pod",
           "fullTitle": "4-Person Digital Pod & Messaging Planner",
           "tag": "4-Role Team Math • Auto-Saved • CSV",
-          "desc": "Balance weekly hours across Design, Video, Social, and Fundraising, simulate breaking news spikes to make visible trade-offs, save locally, and copy a Senior Staff brief."
+          "desc": "Balance weekly hours across Design, Video, Social, and Fundraising, simulate breaking news spikes to make visible trade-offs, save locally, and copy a Senior Staff brief.",
+          "audience": "work",
+          "district": "agency-launch"
         },
         {
           "slug": "campaign-traffic-control",
@@ -902,7 +1264,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Track 10 concurrent launches & approval gates",
           "fullTitle": "“10-Campaign Traffic Control” Board",
           "tag": "Add Real Campaigns • Auto-Saved • CSV",
-          "desc": "Track your own live email queue (auto-saved locally in your browser) across five stages, catch audience-overlap send collisions early, export CSV, and copy a Teams/Jira standup."
+          "desc": "Track your own live email queue (auto-saved locally in your browser) across five stages, catch audience-overlap send collisions early, export CSV, and copy a Teams/Jira standup.",
+          "audience": "work",
+          "district": "agency-launch"
         },
         {
           "slug": "account-handoff-builder",
@@ -911,7 +1275,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Transition accounts with zero lost context",
           "fullTitle": "Zero-Drop Account Handoff Builder",
           "tag": "Team Transitions • Continuity",
-          "desc": "Package institutional knowledge, client quirks, logins, and active deadlines so team transitions feel effortless to the client."
+          "desc": "Package institutional knowledge, client quirks, logins, and active deadlines so team transitions feel effortless to the client.",
+          "audience": "work",
+          "district": "agency-launch"
         },
         {
           "slug": "scope-tradeoff-scripts",
@@ -920,7 +1286,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Turn out-of-scope asks into calm yes-if options",
           "fullTitle": "Diplomatic Scope & Trade-Off Scripts",
           "tag": "Diplomatic Boundaries",
-          "desc": "Clear, friendly wording for saying “yes, we can add that, here is what moves to next sprint” without sounding defensive."
+          "desc": "Clear, friendly wording for saying “yes, we can add that, here is what moves to next sprint” without sounding defensive.",
+          "audience": "work",
+          "district": "agency-launch"
         },
         {
           "slug": "agency-sop-builder",
@@ -929,7 +1297,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Draft repeatable delivery & offboarding SOPs",
           "fullTitle": "Agency SOP & Offboarding Builder",
           "tag": "Documentation • Offboarding",
-          "desc": "Generate clean client handover guides, Git notes, and repeatable team SOPs so nothing lives only inside one person’s head."
+          "desc": "Generate clean client handover guides, Git notes, and repeatable team SOPs so nothing lives only inside one person’s head.",
+          "audience": "work",
+          "district": "agency-launch"
         },
         {
           "slug": "agency-support-router",
@@ -938,7 +1308,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Turn vague client tickets into clean dev specs",
           "fullTitle": "Support Ticket Translator & Router",
           "tag": "Support Triage • Dev Alignment",
-          "desc": "Turn vague “the site looks weird” client emails into reproducible, developer-ready tickets routed to the right person."
+          "desc": "Turn vague “the site looks weird” client emails into reproducible, developer-ready tickets routed to the right person.",
+          "audience": "work",
+          "district": "agency-launch"
         },
         {
           "slug": "vendor-escalation-packager",
@@ -947,7 +1319,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Package crisp evidence for vendor accountability",
           "fullTitle": "Web Vendor Escalation Packager",
           "tag": "Web Vendors • Clean Escalations",
-          "desc": "Bundle URLs, reproduction steps, screenshots, and business impact into one crisp escalation note that gets outside dev vendors moving fast."
+          "desc": "Bundle URLs, reproduction steps, screenshots, and business impact into one crisp escalation note that gets outside dev vendors moving fast.",
+          "audience": "work",
+          "district": "agency-launch"
         }
       ],
       "shortTagline": "Three operational wings for agency and creative leaders: Account Health, Pod & Traffic, and Playbooks & Escalations.",
@@ -956,7 +1330,37 @@ window.LAB_WORKBENCH_REGISTRY = {
         "headline": "Twelve agency ops tools organized into three clean wings.",
         "why": "Account and operations leaders waste hours hunting for scattered trackers for client risk, team capacity, scope pushback, and escalations. This OS groups all twelve into three focused wings so you only see the 4 tools you need at any moment.",
         "tip": "Switch wings at the top of the selector (Account Health, Pod & Traffic, Playbooks) to keep the workspace clean and uncluttered."
-      }
+      },
+      "audience": "work",
+      "district": "agency-launch",
+      "cardHook": "Twelve battle-tested ops tools in three clean wings: Account Health, Pod & Traffic Control, and Scope & Escalation Playbooks.",
+      "highlights": [
+        "Account Health Radar",
+        "4-Person Pod Planner",
+        "Scope Tradeoff Scripts",
+        "Vendor Escalations"
+      ],
+      "problems": [
+        "Say no politely to out-of-scope client requests with calm yes-if tradeoff scripts",
+        "Spot client churn and renewal risk early across agency accounts",
+        "Balance weekly hours across a 4-person digital pod and track 10 concurrent launches",
+        "Turn vague client support tickets into clean developer specs and hold outside vendors accountable",
+        "Write crisp client call recaps, SOPs, and zero-drop account handoffs"
+      ],
+      "vibes": [
+        "agency",
+        "management",
+        "operations",
+        "client services",
+        "team lead",
+        "workflows"
+      ],
+      "skills": [
+        "Agency & Client Delivery Ops",
+        "Capacity Planning",
+        "Stakeholder & Vendor Governance"
+      ],
+      "wanderNote": "Twelve battle-tested agency ops playbooks—including calm 'yes-if' scripts for Friday scope creep."
     },
     {
       "id": "web-launch-care-suite",
@@ -997,7 +1401,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Match team governance needs to the right CMS",
           "fullTitle": "CMS & Build-Path Selector",
           "tag": "WordPress vs. Squarespace vs. Static",
-          "desc": "Answer six plain-English questions about budget, editors, and custom features to pick the right website platform without over-engineering."
+          "desc": "Answer six plain-English questions about budget, editors, and custom features to pick the right website platform without over-engineering.",
+          "audience": "work",
+          "district": "agency-launch"
         },
         {
           "slug": "cms-editor-sandbox",
@@ -1006,7 +1412,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Test brand-safe editing guardrails for writers",
           "fullTitle": "CMS Editor Training & Brand Sandbox",
           "tag": "Editor Training • WCAG",
-          "desc": "Safe practice space where non-technical editors learn heading hierarchy, alt text, and link hygiene before touching a live university or nonprofit website."
+          "desc": "Safe practice space where non-technical editors learn heading hierarchy, alt text, and link hygiene before touching a live university or nonprofit website.",
+          "audience": "work",
+          "district": "agency-launch"
         },
         {
           "slug": "creative-dev-handoff",
@@ -1015,7 +1423,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Catch missing states & specs before dev starts",
           "fullTitle": "Creative-to-Dev Handoff Validator",
           "tag": "Design-to-Dev • Mobile QA",
-          "desc": "Catch missing mobile breakpoints, giant uncompressed assets, and contrast issues before Figma files hit developer build."
+          "desc": "Catch missing mobile breakpoints, giant uncompressed assets, and contrast issues before Figma files hit developer build.",
+          "audience": "work",
+          "district": "agency-launch"
         },
         {
           "slug": "dns-launch-preflight",
@@ -1024,7 +1434,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Inspect live A/CNAME/MX/SPF/DMARC DNS records",
           "fullTitle": "Zero-Downtime DNS & Launch Preflight",
           "tag": "Live Cloudflare DoH • Email-Safe DNS",
-          "desc": "Type any real domain to inspect live A, CNAME, MX, SPF, and DMARC records with actual TTLs, separate web cutover edits from protected email records, and copy a client launch notice."
+          "desc": "Type any real domain to inspect live A, CNAME, MX, SPF, and DMARC records with actual TTLs, separate web cutover edits from protected email records, and copy a client launch notice.",
+          "audience": "work",
+          "district": "agency-launch"
         },
         {
           "slug": "seo-redirect-preflight",
@@ -1033,7 +1445,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Validate 301 redirect maps & stop 404 drops",
           "fullTitle": "Pre-Publish SEO & Redirect Preflight",
           "tag": "CSV Upload • _redirects / .htaccess",
-          "desc": "Check Google desktop/mobile snippet length, or drop a real redirect CSV to catch loops and chains, auto-flatten them, and download deployable Cloudflare, Apache, or Nginx files."
+          "desc": "Check Google desktop/mobile snippet length, or drop a real redirect CSV to catch loops and chains, auto-flatten them, and download deployable Cloudflare, Apache, or Nginx files.",
+          "audience": "work",
+          "district": "agency-launch"
         },
         {
           "slug": "wp-care-plan-monitor",
@@ -1042,7 +1456,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Audit WordPress plugin risk, backups & care cadence",
           "fullTitle": "30-Site WordPress Care Plan Monitor",
           "tag": "Multi-Site WP • Security",
-          "desc": "Track plugin updates, PHP versions, backups, and security checks across a multi-site agency portfolio in one calm dashboard."
+          "desc": "Track plugin updates, PHP versions, backups, and security checks across a multi-site agency portfolio in one calm dashboard.",
+          "audience": "work",
+          "district": "agency-launch"
         }
       ],
       "shortTagline": "Follow a website from CMS selection and editor training through live DNS checks, 301 redirects, and WordPress care.",
@@ -1051,7 +1467,37 @@ window.LAB_WORKBENCH_REGISTRY = {
         "headline": "Every critical checkpoint from choosing a CMS to post-launch care.",
         "why": "Website launches rarely fail on aesthetics—they break on wrong platform picks, missing dev specs, wiped email DNS records, or dropped 301 redirects. Follow parts 01 through 06 in order to launch cleanly and maintain calmly.",
         "tip": "Stage 04 runs real live Cloudflare DNS lookups so you can check A, MX, SPF, and DMARC records before cutover."
-      }
+      },
+      "audience": "work",
+      "district": "agency-launch",
+      "cardHook": "Guide a website from CMS selection and editor guardrails through live Cloudflare DNS checks, 301 redirects, and WordPress care.",
+      "highlights": [
+        "CMS Selector",
+        "Dev Handoff",
+        "Live DNS Preflight",
+        "301 Redirects"
+      ],
+      "problems": [
+        "Check live A, CNAME, MX, SPF, and DMARC DNS records before launching a website so email doesn't break",
+        "Validate a 301 SEO redirect map before domain cutover to prevent 404 traffic drops",
+        "Choose between WordPress, Drupal, Webflow, or headless CMS for a content team",
+        "Catch missing Figma responsive states before developers start coding and audit WordPress plugins"
+      ],
+      "vibes": [
+        "web",
+        "launch",
+        "dns",
+        "wordpress",
+        "cms",
+        "engineering",
+        "technical"
+      ],
+      "skills": [
+        "Web Architecture & DNS Preflight",
+        "CMS Governance (WordPress/Drupal)",
+        "Creative-to-Dev Handoff"
+      ],
+      "wanderNote": "Type any live domain on Earth into Stage 04 to inspect real Cloudflare DNS records and protect MX email routing."
     },
     {
       "id": "advancement-mission-hub",
@@ -1092,7 +1538,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Sequence donor countdowns, matches & channels",
           "fullTitle": "Flagship Giving Campaign Blueprint",
           "tag": "Nonprofit Fundraising • Donor UX",
-          "desc": "Map out a full fundraising campaign across email, landing pages, social, and donor follow-ups so development and comms teams launch on the same page."
+          "desc": "Map out a full fundraising campaign across email, landing pages, social, and donor follow-ups so development and comms teams launch on the same page.",
+          "audience": "work",
+          "district": "editorial-civic"
         },
         {
           "slug": "advancement-intake-triage",
@@ -1101,7 +1549,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Score campus web asks by donor impact & effort",
           "fullTitle": "Advancement Web Request Triage",
           "tag": "Web Intake • Deadlines",
-          "desc": "Help campus and nonprofit partners submit complete web requests up front and see realistic turnaround timelines automatically."
+          "desc": "Help campus and nonprofit partners submit complete web requests up front and see realistic turnaround timelines automatically.",
+          "audience": "work",
+          "district": "editorial-civic"
         },
         {
           "slug": "advancement-freshness-auditor",
@@ -1110,7 +1560,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Catch stale giving forms & expired deadlines",
           "fullTitle": "Content Freshness & Donor-Funnel Auditor",
           "tag": "Site Hygiene • Donor Funnels",
-          "desc": "Spot stale event dates, broken giving links, and outdated staff pages across large nonprofit and university sites."
+          "desc": "Spot stale event dates, broken giving links, and outdated staff pages across large nonprofit and university sites.",
+          "audience": "work",
+          "district": "editorial-civic"
         },
         {
           "slug": "event-media-studio",
@@ -1119,7 +1571,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Prep accessible photo/video specs & captions",
           "fullTitle": "Event Photo Prep & Contrast Studio",
           "tag": "HTML5 Canvas • Under-200KB Prep",
-          "desc": "Crop and compress real photos under 200KB right in your browser, test WCAG overlay text contrast, and write clean alt text without opening Photoshop."
+          "desc": "Crop and compress real photos under 200KB right in your browser, test WCAG overlay text contrast, and write clean alt text without opening Photoshop.",
+          "audience": "work",
+          "district": "editorial-civic"
         }
       ],
       "shortTagline": "Four mission-sector digital tools for higher-ed and nonprofit teams: giving campaigns, intake triage, web hygiene, and events.",
@@ -1128,7 +1582,36 @@ window.LAB_WORKBENCH_REGISTRY = {
         "headline": "Four tools built for university advancement and nonprofit teams.",
         "why": "Mission-driven web teams juggle high-stakes giving days alongside constant stakeholder page requests and aging donor forms. This hub unites campaign planning, intake prioritization, freshness audits, and accessible event media in one workflow.",
         "tip": "Pin your institution and fiscal-year campaign in Notes (top bar) so every part shares the same context."
-      }
+      },
+      "audience": "work",
+      "district": "editorial-civic",
+      "cardHook": "Mission-sector web operations for universities and nonprofits: annual giving blueprints, campus intake triage, freshness audits, and accessible event media.",
+      "highlights": [
+        "Giving Blueprint",
+        "Request Triage",
+        "Freshness Audit",
+        "Event Media Kit"
+      ],
+      "problems": [
+        "Plan a university or nonprofit giving day campaign with matching-gift countdowns",
+        "Prioritize and triage constant campus and stakeholder web requests fairly",
+        "Audit stale donor-funnel pages, expired deadlines, and broken fundraising forms",
+        "Prepare WCAG-accessible photo, video, and caption kits for live mission events"
+      ],
+      "vibes": [
+        "higher ed",
+        "university",
+        "nonprofit",
+        "fundraising",
+        "donors",
+        "accessibility"
+      ],
+      "skills": [
+        "Higher-Ed & Nonprofit Digital Ops",
+        "Intake Governance",
+        "WCAG Accessible Media"
+      ],
+      "wanderNote": "Built for mission-driven web teams juggling high-stakes giving days alongside constant stakeholder requests."
     },
     {
       "id": "civic-accountability-desk",
@@ -1169,7 +1652,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Decode PACs, Super PACs, 501(c)(4)s & FARA",
           "fullTitle": "“Follow the Money” Filing Decoder",
           "tag": "Campaign Finance • Visual Explainer",
-          "desc": "Plain-English breakdown of Corporate PACs, Super PACs, Dark Money 501(c)(4)s, and foreign lobbying (FARA). Shows what voters can see, what stays hidden, and the red flags investigators watch."
+          "desc": "Plain-English breakdown of Corporate PACs, Super PACs, Dark Money 501(c)(4)s, and foreign lobbying (FARA). Shows what voters can see, what stays hidden, and the red flags investigators watch.",
+          "audience": "work",
+          "district": "editorial-civic"
         },
         {
           "slug": "foia-oversight-tracker",
@@ -1178,7 +1663,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Track statutory FOIA clocks, appeals & releases",
           "fullTitle": "FOIA & Oversight Deadline Tracker",
           "tag": "20-Day FOIA Clock • .ics Alerts",
-          "desc": "Log your own public-records requests to calculate the federal 20-business-day statutory deadline (skipping U.S. holidays) with calendar reminders, or browse an embeddable watchdog docket."
+          "desc": "Log your own public-records requests to calculate the federal 20-business-day statutory deadline (skipping U.S. holidays) with calendar reminders, or browse an embeddable watchdog docket.",
+          "audience": "work",
+          "district": "editorial-civic"
         },
         {
           "slug": "rapid-response-kit",
@@ -1187,7 +1674,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Coordinate web, email, social & press in 60 min",
           "fullTitle": "Rapid-Response Launch Kit",
           "tag": "4-Channel Sync • Fact-First Tone",
-          "desc": "Enter one verified research finding and primary receipt to draft a web explainer, 60-second video script, social thread, and donor email at once, with an automatic check for charged language."
+          "desc": "Enter one verified research finding and primary receipt to draft a web explainer, 60-second video script, social thread, and donor email at once, with an automatic check for charged language.",
+          "audience": "work",
+          "district": "editorial-civic"
         },
         {
           "slug": "grassroots-fundraising-sim",
@@ -1196,7 +1685,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Balance donation spikes against email list burnout",
           "fullTitle": "Grassroots Fundraising vs. Donor Fatigue",
           "tag": "90-Day Donor Math • Agency Guardrails",
-          "desc": "Test how weekly email volume and tone (fact-first vs. urgent clickbait) affect 90-day small-dollar revenue, unsubscribes, and supporter trust when managing a fundraising firm."
+          "desc": "Test how weekly email volume and tone (fact-first vs. urgent clickbait) affect 90-day small-dollar revenue, unsubscribes, and supporter trust when managing a fundraising firm.",
+          "audience": "work",
+          "district": "editorial-civic"
         }
       ],
       "shortTagline": "Four public-interest newsroom tools: decode campaign filings, track FOIA clocks, launch rapid responses, and protect donor lists.",
@@ -1205,7 +1696,37 @@ window.LAB_WORKBENCH_REGISTRY = {
         "headline": "Four watchdog tools from legal research to rapid public launch.",
         "why": "Civic and oversight teams have to turn dense filings and FOIA records into clear public stories fast—without burning out supporters' inboxes. Move across research decoding, FOIA tracking, 60-minute launch prep, and fundraising health.",
         "tip": "Pin your investigation or bill name in Notes (top bar) to keep your matter details handy across all 4 desks."
-      }
+      },
+      "audience": "work",
+      "district": "editorial-civic",
+      "cardHook": "Public-interest newsroom tools: decode campaign-finance filings, track FOIA statutory clocks, launch 60-minute rapid responses, and protect donor lists.",
+      "highlights": [
+        "Follow the Money",
+        "FOIA Tracker",
+        "Rapid Response Kit",
+        "Grassroots Sim"
+      ],
+      "problems": [
+        "Explain Super PACs, 501(c)(4) dark money, and FARA foreign lobbying filings in plain English",
+        "Track FOIA public-records request statutory deadlines and administrative appeals",
+        "Coordinate a 60-minute rapid-response launch across web, email, social, and press",
+        "Balance short-term grassroots fundraising spikes against donor email list burnout"
+      ],
+      "vibes": [
+        "politics",
+        "civic",
+        "democracy",
+        "watchdog",
+        "nonprofit",
+        "journalism",
+        "ethics"
+      ],
+      "skills": [
+        "Civic & Public-Interest Strategy",
+        "Rapid-Response Publishing",
+        "Fundraising Stewardship"
+      ],
+      "wanderNote": "A Washington, DC watchdog newsroom desk—from decoding dark-money filings to orchestrating a 60-minute launch."
     },
     {
       "id": "sports-reality-lab",
@@ -1241,7 +1762,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Strip hidden house cuts & simulate 100 parlays",
           "fullTitle": "Sports Odds-to-Reality & Parlay Lab",
           "tag": "Live FanDuel Feed • 100-Ticket Sim",
-          "desc": "Decode American betting lines (-2000 to +2000), strip the house cut off live games, stack up to 25 parlay legs, and run 100 simulated tickets to see how fast longshot parlays hit lottery odds."
+          "desc": "Decode American betting lines (-2000 to +2000), strip the house cut off live games, stack up to 25 parlay legs, and run 100 simulated tickets to see how fast longshot parlays hit lottery odds.",
+          "audience": "life",
+          "district": "human-play"
         },
         {
           "slug": "playoff-tank-calculator",
@@ -1250,7 +1773,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Compare draft lottery odds vs. a first-round exit",
           "fullTitle": "Playoff Path & Tank-a-Thon Calculator",
           "tag": "7 Pro Leagues • Live ESPN API",
-          "desc": "Pulls live standings across NFL, NBA, NHL, MLB, WNBA, MLS, and NWSL to test whether your team should push for a wild card or start eyeing draft lottery odds."
+          "desc": "Pulls live standings across NFL, NBA, NHL, MLB, WNBA, MLS, and NWSL to test whether your team should push for a wild card or start eyeing draft lottery odds.",
+          "audience": "life",
+          "district": "human-play"
         },
         {
           "slug": "pro-athlete-simulator",
@@ -1259,7 +1784,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Simulate career earnings, injury risk & draft odds",
           "fullTitle": "Pro Athlete Odds & Sacrifice Simulator",
           "tag": "7 Sports • Real Odds Math",
-          "desc": "Compare the real funnel from youth travel leagues to a pro roster across seven sports, factoring in family costs, injury risk, and career length."
+          "desc": "Compare the real funnel from youth travel leagues to a pro roster across seven sports, factoring in family costs, injury risk, and career length.",
+          "audience": "life",
+          "district": "human-play"
         },
         {
           "slug": "refs-rain-hamstrings",
@@ -1268,7 +1795,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Separate true skill from weather, refs & fumble luck",
           "fullTitle": "“Refs, Rain & Hamstrings” Visualizer",
           "tag": "Sports Myths • Chart.js",
-          "desc": "We all blame the refs and the weather when our team loses. Guess how much each factor swings real game outcomes, then compare your gut instinct against the actual numbers."
+          "desc": "We all blame the refs and the weather when our team loses. Guess how much each factor swings real game outcomes, then compare your gut instinct against the actual numbers.",
+          "audience": "life",
+          "district": "human-play"
         },
         {
           "slug": "global-sports-matcher",
@@ -1277,7 +1806,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Match your sports personality to a global league",
           "fullTitle": "Global Sports History & Non-Fan Matcher",
           "tag": "20 Global Sports • Quick Quiz",
-          "desc": "Not sure which sport fits your attention span or sense of drama? Answer four quick questions to match with a global sport and learn its backstory in 60 seconds."
+          "desc": "Not sure which sport fits your attention span or sense of drama? Answer four quick questions to match with a global sport and learn its backstory in 60 seconds.",
+          "audience": "life",
+          "district": "human-play"
         }
       ],
       "shortTagline": "Five plain-English sports probability explainers: live odds vig math, tanking tradeoffs, career variance, fluke luck, and global fandom.",
@@ -1286,7 +1817,38 @@ window.LAB_WORKBENCH_REGISTRY = {
         "headline": "Five interactive tools that separate real odds from sports hot takes.",
         "why": "Sports media loves bold narratives and flashy parlay promos that hide basic probability and sample-size noise. Each part in this lab tests a different sports myth with fast, interactive math you can play with in 30 seconds.",
         "tip": "Every tool runs publicly right in your browser—try Part 01 to strip the hidden sportsbook house cut off real odds."
-      }
+      },
+      "audience": "life",
+      "district": "human-play",
+      "cardHook": "Five plain-English sports probability explainers: strip hidden house cuts off live betting odds, test tanking vs. playoffs, model athlete careers, and dissect flukes.",
+      "highlights": [
+        "Odds & Parlay Lab",
+        "Playoff vs. Tank",
+        "Pro Athlete Sim",
+        "Fluke Explainer"
+      ],
+      "problems": [
+        "Understand American betting odds, strip sportsbook house cut vig, and simulate 100 parlay tickets",
+        "Calculate whether a sports team should tank for draft lottery odds or chase a playoff spot",
+        "Simulate pro athlete career earnings, injury variance, and draft survival odds",
+        "Separate real team skill from weather, referee calls, and fumble luck—or pick a new global sport"
+      ],
+      "vibes": [
+        "sports",
+        "betting",
+        "odds",
+        "probability",
+        "analytics",
+        "games",
+        "fandom",
+        "math"
+      ],
+      "skills": [
+        "Probability & Monte Carlo Simulation",
+        "Honest Math Explainers",
+        "Live Sports Feeds"
+      ],
+      "wanderNote": "Run 100 simulated parlay tickets on real odds to watch how fast sportsbook vig turns hot takes into lottery math."
     },
     {
       "id": "dc-field-weekend-guide",
@@ -1322,7 +1884,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Spin an opinionated off-the-Mall DC itinerary",
           "fullTitle": "“Skip the National Mall” DC Roulette",
           "tag": "Washington, DC • Local Picks",
-          "desc": "Pick a vibe, budget, and Metro line to spin up an opinionated Washington, DC neighborhood itinerary built around local parks, cafes, record shops, and good food."
+          "desc": "Pick a vibe, budget, and Metro line to spin up an opinionated Washington, DC neighborhood itinerary built around local parks, cafes, record shops, and good food.",
+          "audience": "life",
+          "district": "travel-dc"
         },
         {
           "slug": "touch-grass",
@@ -1331,7 +1895,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Get a realistic, low-friction outdoor break plan",
           "fullTitle": "“Touch Grass” 20-Minute Side-Quest",
           "tag": "Offline Timer • Anti-Burnout",
-          "desc": "Need a real reset away from Slack and tabs? Generates a quick 20-minute screen-free walk or neighborhood mini-mission with a calm countdown timer."
+          "desc": "Need a real reset away from Slack and tabs? Generates a quick 20-minute screen-free walk or neighborhood mini-mission with a calm countdown timer.",
+          "audience": "life",
+          "district": "travel-dc"
         },
         {
           "slug": "local-wild",
@@ -1340,7 +1906,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Check real nearby wildlife sightings via open APIs",
           "fullTitle": "“Local Wild” Citizen-Science Story Starter",
           "tag": "Live iNaturalist API • ZIP Lookup",
-          "desc": "Enter any U.S. ZIP code to pull recent real wildlife sightings around your neighborhood from iNaturalist and spin up a clean local nature story."
+          "desc": "Enter any U.S. ZIP code to pull recent real wildlife sightings around your neighborhood from iNaturalist and spin up a clean local nature story.",
+          "audience": "life",
+          "district": "travel-dc"
         },
         {
           "slug": "native-field-guide",
@@ -1349,7 +1917,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Identify native DC plants, pollinators & habitats",
           "fullTitle": "Native vs. Invasive Field Guide",
           "tag": "ZIP Lookup • 6 U.S. Ecoregions",
-          "desc": "Type your ZIP code to spot sneaky invasive ornamentals in your region and build a 3-plant native swap plan tailored to a sunny yard or shaded balcony."
+          "desc": "Type your ZIP code to spot sneaky invasive ornamentals in your region and build a 3-plant native swap plan tailored to a sunny yard or shaded balcony.",
+          "audience": "life",
+          "district": "travel-dc"
         }
       ],
       "shortTagline": "Four local Washington, DC companions: off-the-Mall neighborhood spins, quick outdoor resets, live wildlife sightings, and native plants.",
@@ -1358,7 +1928,38 @@ window.LAB_WORKBENCH_REGISTRY = {
         "headline": "Four local-first guides to break out of your usual DC routine.",
         "why": "Even longtime DC residents end up repeating the same three blocks. Start with an off-the-Mall neighborhood spin or a quick outdoor break, then explore live nearby wildlife sightings and native plants right outside.",
         "tip": "Pin your neighborhood or Metro line in Notes (top bar) to tailor your weekend loop."
-      }
+      },
+      "audience": "life",
+      "district": "travel-dc",
+      "cardHook": "Four local Washington, DC companions: off-the-Mall neighborhood roulette, realistic outdoor breaks, live nearby wildlife sightings, and native plants.",
+      "highlights": [
+        "DC Roulette",
+        "Touch Grass",
+        "Local Wild",
+        "Native Field Guide"
+      ],
+      "problems": [
+        "Find something fun to do in Washington DC this weekend away from tourist traps",
+        "Take a realistic low-friction outdoor break when feeling burnt out or stuck indoors",
+        "See real wildlife, birds, and animals recently spotted nearby using open biodiversity APIs",
+        "Identify native plants, pollinators, and local habitats around the Mid-Atlantic"
+      ],
+      "vibes": [
+        "washington dc",
+        "weekend",
+        "outdoors",
+        "nature",
+        "wildlife",
+        "plants",
+        "local",
+        "parks"
+      ],
+      "skills": [
+        "Local-First Consumer Taste",
+        "Open Ecological APIs",
+        "Calm Utility UX"
+      ],
+      "wanderNote": "Skip the National Mall: spin an opinionated DC neighborhood itinerary or check live wildlife sightings near Rock Creek."
     }
   ],
   "standalones": [
@@ -1393,7 +1994,37 @@ window.LAB_WORKBENCH_REGISTRY = {
         "pairing table",
         "sommelier",
         "deezer"
-      ]
+      ],
+      "audience": "life",
+      "district": "listening-salon",
+      "kindLabel": "Standalone Salon • Day/Night",
+      "cardHook": "Museum-catalog cultural sommelier: enter any book, film, song, or artwork for a 4-medium pairing board with auto Day/Night lighting and audio previews.",
+      "highlights": [
+        "8-Axis Aesthetic DNA",
+        "Echo / Counterpoint / Lineage",
+        "Auto Day & Night Mode"
+      ],
+      "problems": [
+        "Find a book, movie, song, and fine art painting that match a specific vibe or contrast it",
+        "Explore cross-media art pairings in a quiet museum-catalog gallery view"
+      ],
+      "vibes": [
+        "art",
+        "museum",
+        "books",
+        "cinema",
+        "music",
+        "aesthetic",
+        "mood",
+        "night",
+        "culture"
+      ],
+      "skills": [
+        "Editorial UX Craft",
+        "Cross-Media Taxonomy",
+        "Museum & Audio APIs"
+      ],
+      "wanderNote": "Pull up a chair at The Pairing Table: automatic daylight-to-screening-room lighting for pairing books, film, records, and art."
     },
     {
       "slug": "rollcall-live",
@@ -1406,7 +2037,35 @@ window.LAB_WORKBENCH_REGISTRY = {
       "extraCta": {
         "label": "Pure App Mode",
         "url": "/projects/rollcall-live/?app=true"
-      }
+      },
+      "audience": "life",
+      "district": "travel-dc",
+      "kindLabel": "Live Cloudflare D1 App",
+      "cardHook": "Host a real friend trip with zero logins: unguessable trip URL, 6-digit Host PIN, 4-digit Guest PIN, bulk roster paste, actual costs, and shared voting.",
+      "highlights": [
+        "Zero-Login PIN Sync",
+        "Shared Groceries & Votes",
+        "Pure App Mode"
+      ],
+      "problems": [
+        "Coordinate a real group vacation or beach house trip with friends without making anyone create an account",
+        "Share a live trip dashboard with room splits, grocery claims, cost tracking, and activity voting"
+      ],
+      "vibes": [
+        "friends",
+        "group trip",
+        "hosting",
+        "beach house",
+        "vacation",
+        "planning",
+        "live"
+      ],
+      "skills": [
+        "Full-Stack Cloudflare D1",
+        "Zero-Login Auth Design",
+        "Real-World Hosting UX"
+      ],
+      "wanderNote": "Spin up a real friend trip in 30 seconds with a private URL and 4-digit Guest PIN—zero account sign-ups required."
     },
     {
       "slug": "mind-game",
@@ -1420,7 +2079,37 @@ window.LAB_WORKBENCH_REGISTRY = {
         "label": "Observer Sidebar",
         "url": "/projects/mind-game/?mode=observer"
       },
-      "isMindGame": true
+      "isMindGame": true,
+      "audience": "life",
+      "district": "human-play",
+      "kindLabel": "Surreal Labyrinth • Imagination",
+      "cardHook": "Twelve surreal, Ender's Game-inspired conversational chambers distilled from the top 10 aptitude tests—zero Likert scales, optional Observer Sidebar.",
+      "highlights": [
+        "12 Surreal Chambers",
+        "Zero Likert Scales",
+        "Observer Sidebar Mode"
+      ],
+      "problems": [
+        "Discover your thinking style and hidden aptitudes through a surreal story game instead of boring personality quizzes",
+        "Explore something weird, imaginative, and deeply creative in the lab"
+      ],
+      "vibes": [
+        "imagination",
+        "surreal",
+        "personality",
+        "aptitude",
+        "labyrinth",
+        "sci-fi",
+        "creative",
+        "weird",
+        "play"
+      ],
+      "skills": [
+        "Psychometric Interaction Design",
+        "Atmospheric Creative Direction",
+        "Narrative UX"
+      ],
+      "wanderNote": "Turn down the quietest alley in the lab: twelve surreal chambers that read how your mind works without a single checkbox."
     },
     {
       "slug": "survive-launch-friday",
@@ -1429,7 +2118,35 @@ window.LAB_WORKBENCH_REGISTRY = {
       "title": "“Survive Launch Friday” Text Adventure",
       "desc": "It's 3:45 PM on a Friday and the CEO just emailed a “quick tweak” to the live site. Make six calm calls to get through launch day with your sanity intact.",
       "cta": "Play Adventure",
-      "url": "/projects/survive-launch-friday/"
+      "url": "/projects/survive-launch-friday/",
+      "audience": "work",
+      "district": "agency-launch",
+      "kindLabel": "Playable 2-Min Game",
+      "cardHook": "It's 3:45 PM on Friday and the CEO just emailed a 'quick tweak' to the live site. Make six calm calls to survive launch day.",
+      "highlights": [
+        "6 Launch Scenarios",
+        "Interactive Humor",
+        "Zero Logins"
+      ],
+      "problems": [
+        "Take a funny 2-minute break about chaotic Friday website launches and last-minute CEO requests",
+        "Play a quick interactive digital-agency humor game"
+      ],
+      "vibes": [
+        "funny",
+        "game",
+        "humor",
+        "friday",
+        "launch",
+        "workplace",
+        "break",
+        "play"
+      ],
+      "skills": [
+        "Interactive Storytelling",
+        "Workplace Empathy"
+      ],
+      "wanderNote": "Side-street break: it's 3:45 PM on launch Friday and the CEO just sent an 'urgent tiny tweak.' Can you keep your cool?"
     },
     {
       "slug": "anyone-but-cowboys",
@@ -1438,7 +2155,344 @@ window.LAB_WORKBENCH_REGISTRY = {
       "title": "“Anyone But the Cowboys” NFL Matcher",
       "desc": "Need a new NFL team with zero bandwagon guilt? Answer a few quick personality questions to get paired with your ideal non-Cowboys franchise and instant trash-talk starter pack.",
       "cta": "Find Your Team",
-      "url": "/projects/anyone-but-cowboys/"
+      "url": "/projects/anyone-but-cowboys/",
+      "audience": "life",
+      "district": "human-play",
+      "kindLabel": "Quick Fandom Matcher",
+      "cardHook": "Need a new NFL team with zero bandwagon guilt? Answer a few personality prompts to get matched with a non-Cowboys franchise and trash-talk starter pack.",
+      "highlights": [
+        "31 Eligible Teams",
+        "Zero Bandwagon Guilt",
+        "Trash-Talk Kit"
+      ],
+      "problems": [
+        "Pick a new NFL football team to root for that is not the Dallas Cowboys",
+        "Take a lighthearted 60-second sports personality matcher"
+      ],
+      "vibes": [
+        "nfl",
+        "football",
+        "funny",
+        "sports",
+        "quiz",
+        "play",
+        "quick"
+      ],
+      "skills": [
+        "Playful Consumer UX",
+        "Editorial Voice"
+      ],
+      "wanderNote": "A 60-second DC sports detour: find a new NFL franchise with zero bandwagon guilt and an instant trash-talk kit."
     }
-  ]
+  ],
+  "cityGuide": {
+    "doors": [
+      {
+        "id": "work",
+        "eyebrow": "Door 01 • Downtown",
+        "title": "For Workplaces & Teams",
+        "subtitle": "Strategy, agency delivery, editorial & AI search, CRM email, web launches, and civic/mission ops.",
+        "stats": "7 Workbenches • 1 Game • 44 Tools"
+      },
+      {
+        "id": "life",
+        "eyebrow": "Door 02 • The Cultural Quarter",
+        "title": "For Life, Vibes & Curiosity",
+        "subtitle": "Cross-media curation, music & sports math, smart travel, DC weekends, household habits, and surreal play.",
+        "stats": "7 Workbenches • 4 Originals • 44 Tools"
+      }
+    ],
+    "districts": [
+      {
+        "id": "strategy-revenue",
+        "num": "01",
+        "audience": "work",
+        "name": "Strategy & Lifecycle Row",
+        "streetNote": "Unit math, commercial roadmaps, executive QBRs, and end-to-end CRM email systems.",
+        "accent": "#1f5c43",
+        "items": [
+          {
+            "kind": "workbench",
+            "id": "growth-strategy-workbench"
+          },
+          {
+            "kind": "workbench",
+            "id": "email-lifecycle-studio"
+          }
+        ]
+      },
+      {
+        "id": "agency-launch",
+        "num": "02",
+        "audience": "work",
+        "name": "Agency & Launch District",
+        "streetNote": "Client delivery governance, pod capacity, live DNS cutover checks, and launch-day survival.",
+        "accent": "#374999",
+        "items": [
+          {
+            "kind": "workbench",
+            "id": "agency-ops-os"
+          },
+          {
+            "kind": "workbench",
+            "id": "web-launch-care-suite"
+          },
+          {
+            "kind": "standalone",
+            "id": "survive-launch-friday"
+          }
+        ]
+      },
+      {
+        "id": "editorial-civic",
+        "num": "03",
+        "audience": "work",
+        "name": "Editorial, Civic & Mission Square",
+        "streetNote": "Plain-language publishing, AEO/AI-search readiness, FOIA watchdogs, and higher-ed donor ops.",
+        "accent": "#c2410c",
+        "items": [
+          {
+            "kind": "workbench",
+            "id": "editorial-search-studio"
+          },
+          {
+            "kind": "workbench",
+            "id": "civic-accountability-desk"
+          },
+          {
+            "kind": "workbench",
+            "id": "advancement-mission-hub"
+          }
+        ]
+      },
+      {
+        "id": "listening-salon",
+        "num": "04",
+        "audience": "life",
+        "name": "The Listening Room & Salon",
+        "streetNote": "Cross-media pairing across books, film, records, and fine art—plus honest music-industry math.",
+        "accent": "#0f6b75",
+        "items": [
+          {
+            "kind": "workbench",
+            "id": "audio-culture-studio"
+          },
+          {
+            "kind": "workbench",
+            "id": "music-culture-lab"
+          },
+          {
+            "kind": "standalone",
+            "id": "the-pairing-table"
+          }
+        ]
+      },
+      {
+        "id": "travel-dc",
+        "num": "05",
+        "audience": "life",
+        "name": "Travel & DC Streets",
+        "streetNote": "Bucket-list atlases, off-peak climate math, PIN-synced friend trips, and off-the-Mall Washington, DC.",
+        "accent": "#b45309",
+        "items": [
+          {
+            "kind": "workbench",
+            "id": "travel-command-suite"
+          },
+          {
+            "kind": "standalone",
+            "id": "rollcall-live"
+          },
+          {
+            "kind": "workbench",
+            "id": "dc-field-weekend-guide"
+          }
+        ]
+      },
+      {
+        "id": "human-play",
+        "num": "06",
+        "audience": "life",
+        "name": "Human OS, Sports Math & Mind Games",
+        "streetNote": "Household values notebooks, DC social connection, honest sports probability, and surreal imagination.",
+        "accent": "#263b5e",
+        "items": [
+          {
+            "kind": "workbench",
+            "id": "human-os-workbench"
+          },
+          {
+            "kind": "workbench",
+            "id": "common-thread-studio"
+          },
+          {
+            "kind": "workbench",
+            "id": "sports-reality-lab"
+          },
+          {
+            "kind": "standalone",
+            "id": "mind-game"
+          },
+          {
+            "kind": "standalone",
+            "id": "anyone-but-cowboys"
+          }
+        ]
+      }
+    ],
+    "skillsMatrix": [
+      {
+        "id": "editorial-aeo",
+        "domain": "Editorial Systems, Plain Language & AI Search",
+        "proof": "Turning dense reports into accessible web briefings, grading AEO/GEO readiness, and governing aging content libraries.",
+        "stack": "PDF.js • Schema/AEO Scoring • WCAG Readability",
+        "links": [
+          {
+            "label": "Editorial & Search Studio (7)",
+            "url": "/projects/editorial-search-studio/"
+          },
+          {
+            "label": "PDF-to-Story",
+            "url": "/projects/editorial-search-studio/?module=pdf-to-story"
+          },
+          {
+            "label": "AEO/GEO Grader",
+            "url": "/projects/editorial-search-studio/?module=aeo-grader"
+          }
+        ]
+      },
+      {
+        "id": "agency-delivery",
+        "domain": "Agency Ops, Capacity & Executive Strategy",
+        "proof": "15 years of client delivery codified into account-health radars, 4-person pod balancing, scope scripts, and CFO-ready QBR translators.",
+        "stack": "Capacity Models • LTV:CAC Math • Ops Playbooks",
+        "links": [
+          {
+            "label": "Agency Client Ops OS (12)",
+            "url": "/projects/agency-ops-os/"
+          },
+          {
+            "label": "B2B Growth Workbench (6)",
+            "url": "/projects/growth-strategy-workbench/"
+          },
+          {
+            "label": "Scope Scripts",
+            "url": "/projects/agency-ops-os/?module=scope-tradeoff-scripts"
+          }
+        ]
+      },
+      {
+        "id": "crm-lifecycle",
+        "domain": "Email, CRM & Lifecycle Marketing",
+        "proof": "End-to-end CRM rigor: triggered journey design, fatigue suppression guardrails, live HTML/Dark-Mode preflight QA with 1-click UTM tagging, and A/B test math.",
+        "stack": "Live HTML Sandbox • Auto-UTM • Z-Test Rigor",
+        "links": [
+          {
+            "label": "Email & Lifecycle Studio (4)",
+            "url": "/projects/email-lifecycle-studio/"
+          },
+          {
+            "label": "HTML Preflight QA",
+            "url": "/projects/email-lifecycle-studio/?module=email-preflight-qa"
+          },
+          {
+            "label": "Nat Geo CRM Pack",
+            "url": "/?pack=nat-geo"
+          }
+        ]
+      },
+      {
+        "id": "web-dns",
+        "domain": "Web Publishing, CMS Governance & DNS Engineering",
+        "proof": "Bridging creative, editorial, and DevOps: CMS selection, editor sandboxes, live Cloudflare DoH DNS record audits, 301 redirect validation, and WordPress care.",
+        "stack": "Cloudflare DoH • WordPress/Drupal • 301 Preflight",
+        "links": [
+          {
+            "label": "Web Launch & CMS Suite (6)",
+            "url": "/projects/web-launch-care-suite/"
+          },
+          {
+            "label": "Live DNS Check",
+            "url": "/projects/web-launch-care-suite/?module=dns-launch-preflight"
+          },
+          {
+            "label": "Survive Launch Friday",
+            "url": "/projects/survive-launch-friday/"
+          }
+        ]
+      },
+      {
+        "id": "product-ml",
+        "domain": "0-to-1 Product Strategy, ML Ranking & Full-Stack Edge",
+        "proof": "Shipping real full-stack products for $0 on Cloudflare Pages: 4-stage neural recommendation funnels (Vectorize + Cross-Encoder + MMR), D1 live friend hosting, and matching simulators.",
+        "stack": "Cloudflare Pages + Workers AI + Vectorize + D1 + KV",
+        "links": [
+          {
+            "label": "Audio & Culture Studio (6)",
+            "url": "/projects/audio-culture-studio/"
+          },
+          {
+            "label": "Common Thread Studio (4)",
+            "url": "/projects/common-thread-studio/"
+          },
+          {
+            "label": "Rollcall Live (D1)",
+            "url": "/projects/rollcall-live/"
+          }
+        ]
+      },
+      {
+        "id": "civic-mission",
+        "domain": "Civic Watchdog, Higher-Ed & Nonprofit Digital Ops",
+        "proof": "Balancing speed, legal accuracy, and donor stewardship across FOIA tracking, rapid-response kits, campus intake triage, and accessible event media.",
+        "stack": "Rapid Response • Donor Stewardship • Civic Explainers",
+        "links": [
+          {
+            "label": "Civic Accountability Desk (4)",
+            "url": "/projects/civic-accountability-desk/"
+          },
+          {
+            "label": "Advancement Ops Hub (4)",
+            "url": "/projects/advancement-mission-hub/"
+          },
+          {
+            "label": "Politics & Civic Pack",
+            "url": "/?pack=politics"
+          }
+        ]
+      }
+    ],
+    "conciergePrompts": [
+      "I need to tell a client no on out-of-scope work politely",
+      "Pair a moody novel with an album, a film, and a painting",
+      "Check if launching my new website DNS will break company email",
+      "Plan a 12-person beach trip without messy room-split spreadsheets",
+      "I'm bored in Washington, DC this Saturday and want to skip tourist traps",
+      "Turn a dense 40-page PDF report into a clean web briefing",
+      "Build a 10-song late-night playlist with exact BPM and energy sliders",
+      "Show me tools proving email QA, CRM journeys, and deliverability skills"
+    ],
+    "quickChips": [
+      {
+        "label": "Push back on scope creep",
+        "query": "I need to tell a client no on out-of-scope work politely"
+      },
+      {
+        "label": "Pair a book, film & album",
+        "query": "Pair a moody novel with an album, a film, and a painting"
+      },
+      {
+        "label": "Check DNS before launch",
+        "query": "Check if launching my new website DNS will break company email"
+      },
+      {
+        "label": "Plan a trip or DC weekend",
+        "query": "Plan a cheaper off-peak trip or a DC neighborhood weekend"
+      },
+      {
+        "label": "Stay calm in tough moments",
+        "query": "Practice staying calm in heated family moments and build better habits"
+      }
+    ]
+  }
 };

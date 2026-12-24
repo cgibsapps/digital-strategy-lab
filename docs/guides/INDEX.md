@@ -8,6 +8,8 @@ Every single project in your lab (all **74 public prototypes** across Tracks 01�
 
 - **[Flagship Workbench Shell v2.0 System Guide](workbench-ux-system-guide.md)** — How the unified part selector, auto-open skippable tutorial, compact top bar, and mobile bottom-sheet/jump-pill system work across all 13 workbenches.
 
+- **[Lab Homepage "City Guide & Two Doors" UX Guide](lab-city-guide-ux-guide.md)** — How the Workplace vs. Life & Culture Two-Door layout, 6 Districts, 2-layer Semantic Concierge (`/api/lab-concierge`), Skills Matrix Drawer, and Wander Postcard system work.
+
 ## Flagship Multi-Module Workbenches (13 Consolidated Suites • 80 Modules)
 
 Each flagship workbench unites related individual tools under one tabbed roof with `?module=` deep-linking, keep-alive tab state, and a shared workflow context bar (while keeping every original standalone URL working).
