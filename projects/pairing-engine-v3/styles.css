@@ -68,6 +68,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { margin: 0; background: var(--bg-page); color: var(--ink-primary); font-family: var(--font-sans); line-height: 1.55; }
 a { color: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
@@ -356,3 +357,5 @@ body.embed-mode .main-shell { padding-top: 14px; }
 }
 
 .xray-bar-fill.is-dsp { background: linear-gradient(90deg, #0F6B75, #3F6A52); }
+
+.card-essence { margin: 0; font-size: 0.82rem; line-height: 1.45; color: var(--ink-secondary); }

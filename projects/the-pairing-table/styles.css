@@ -76,6 +76,8 @@
     --plaque-border: rgba(237, 232, 223, 0.16);
 }
 
+[hidden] { display: none !important; }
+
 *, *::before, *::after {
     box-sizing: border-box;
 }

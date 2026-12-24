@@ -27,8 +27,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const CF_ACCOUNT_ID = process.env.CF_ACCOUNT_ID || '';
-const CF_API_TOKEN = process.env.CF_API_TOKEN || '';
+const CF_ACCOUNT_ID = process.env.CLOUDFLARE_ACCOUNT_ID || process.env.CF_ACCOUNT_ID || '';
+const CF_API_TOKEN = process.env.CLOUDFLARE_API_TOKEN || process.env.CF_API_TOKEN || '';
 const TMDB_API_KEY = process.env.TMDB_API_KEY || '';
 
 const targetArg = process.argv.find(a => a.startsWith('--target='));
@@ -97,7 +97,7 @@ async function harvestBooks(targetCount) {
 
             const editions = Number(w.edition_count || 5);
             const popScore = Math.min(98, Math.max(12, Math.round(Math.log10(editions + 1) * 34)));
-            const subjects = (w.subject || [subj.replace(/_/g, ' ')]).slice(0, 8).map(s => String(s).toLowerCase());
+            const subjects = (w.subject || [subj.replace(/_/g, ' ')]).map(s => String(s).replace(/\([^)]*\)/g, '').trim().toLowerCase()).filter(s => s.length >= 3 && !/^(fiction|novels|literature|general|english|american|british)$/.test(s)).slice(0, 8);
 
             map.set(id, {
                 id,
@@ -140,7 +140,7 @@ async function harvestFilms(targetCount) {
             const data = await fetchJson(url);
             for (const m of (data?.results || [])) {
                 if (map.size >= targetCount) break;
-                if (!m.title || !m.poster_path || !m.overview || Number(m.vote_count || 0) < 150) continue;
+                if (!m.title || !m.poster_path || !m.overview || Number(m.vote_count || 0) < 400) continue;
                 if (m.release_date && m.release_date > todayIso) continue;
                 const id = `v3-film-tmdb-${m.id}`;
                 if (map.has(id)) continue;
@@ -183,6 +183,7 @@ async function harvestMusic(targetCount) {
         for (const t of (data?.data || [])) {
             if (map.size >= targetCount) break;
             if (!t.title || !t.artist?.name || !t.album?.cover_medium) continue;
+            if (/(retrowave music|synthwave:|chill, futuristic|lofi beats|study beats|sleep music|relaxing music|audiopanda|karaoke|tribute to|sped up|slowed|8-bit|nightcore|royalty free)/i.test(`${t.title} ${t.artist.name} ${t.album?.title || ''}`)) continue;
             const id = `v3-music-dz-${t.id}`;
             if (map.has(id)) continue;
 

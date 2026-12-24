@@ -120,9 +120,14 @@ export function computeBayesianCrowdScore(stats) {
 export function computePopularityFit(candidatePop = 55, discoverySpectrum = 50) {
     const pop = Math.max(5, Math.min(98, Number(candidatePop ?? 55)));
     const target = Math.max(0, Math.min(100, Number(discoverySpectrum ?? 50)));
-    // Closer the item's popularity is to the user's chosen spectrum slider, higher the fit (0..1)
+    // Smooth bell curve: Balanced (40-65) doesn't harshly punish iconic classics (pop 80-90),
+    // while Deep Cuts (0-25) genuinely favors underground/indie items and Mainstream (80-100) favors icons!
+    if (target >= 40 && target <= 65) {
+        const dist = Math.max(0, Math.abs(pop - 68) - 18) / 80;
+        return Math.max(0.45, Math.min(1.0, 1 - dist * 0.6));
+    }
     const dist = Math.abs(pop - target) / 100;
-    return Math.max(0.15, Math.min(1.0, 1 - dist * 0.85));
+    return Math.max(0.18, Math.min(1.0, 1 - dist * 0.82));
 }
 
 /**
@@ -259,21 +264,28 @@ export function scoreMultiObjective({
     const pVal = Math.max(0, Math.min(1, popularityFit ?? 0.7));
     const kVal = Math.max(0, Math.min(1, crowdScore ?? 0.52));
 
+    // Relevance gate: Discovery Spectrum & Crowd can refine good matches, NEVER rescue irrelevant ones!
+    const coreRel = hasAudioDsp
+        ? (0.40 * aVal + 0.25 * (hasRerank ? rVal : vVal) + 0.20 * dVal + 0.15 * cVal)
+        : (0.40 * (hasRerank ? rVal : vVal) + 0.30 * dVal + 0.30 * Math.max(vVal, cVal));
+    const relevanceGate = Math.max(0.25, Math.min(1.0, (coreRel - 0.18) / 0.52));
+
     const rawTotal =
         w.rerank * rVal +
         w.vector * vVal +
         w.collab * cVal +
         w.audioDsp * aVal +
         w.dna * dVal +
-        w.pop * pVal +
-        w.crowd * kVal +
+        (w.pop * pVal * relevanceGate) +
+        (w.crowd * kVal * relevanceGate) +
         eraBonus -
         Math.max(0, Number(vibePenalty || 0));
 
-    const total = Math.min(0.99, Math.max(0.18, rawTotal));
+    // Calibrate into clear editorial rank confidence (great multi-signal winners land 82-96%, weak <62%)
+    const calibrated = Math.min(0.97, Math.max(0.24, rawTotal * 1.08 + 0.04));
 
     return {
-        finalScore: Math.round(total * 100),
+        finalScore: Math.round(calibrated * 100),
         xray: {
             audioDsp: hasAudioDsp ? Math.round(aVal * 100) : null,
             neuralRerank: hasRerank ? Math.round(rVal * 100) : null,
@@ -438,4 +450,122 @@ export function buildLensPalette(rawSwatches, seedDna = {}, lens = 'echo') {
         name: nameHexVibe(o.h, o.s, o.l),
         role: o.role
     }));
+}
+
+
+/**
+ * Calibrates raw BGE-base cosine similarities (which naturally cluster in [0.46 .. 0.80])
+ * into an expressive [0.08 .. 0.98] semantic similarity score.
+ */
+export function calibrateBgeCosine(rawCos) {
+    if (!Number.isFinite(Number(rawCos))) return 0.45;
+    const c = Number(rawCos);
+    return Math.max(0.08, Math.min(0.98, (c - 0.44) / 0.36));
+}
+
+/**
+ * Cleans catalog synopses (strips Open Library Library-of-Congress tag dumps and
+ * generic SEO boilerplate so every card's "About" line reads like an editorial note).
+ */
+export function cleanSynopsisText(rawText = '', item = {}) {
+    let txt = String(rawText || '').replace(/\s+/g, ' ').trim();
+    if (!txt) return '';
+    // Strip ugly Open Library boilerplate: "Book by X exploring fiction, modern & contemporary fiction (post c 1945)..."
+    if (/^Book by .+ exploring /i.test(txt)) {
+        const after = txt.replace(/^Book by .+ exploring /i, '').replace(/\.$/, '');
+        const cleanTags = after
+            .split(',')
+            .map(s => s.replace(/\([^)]*\)/g, '').trim())
+            .filter(s => s.length >= 3 && !/^(fiction|novels|general|literature|books|english|american|british|modern & contemporary fiction|stories)$/i.test(s))
+            .slice(0, 4);
+        if (cleanTags.length) {
+            return `${item.movement ? `${item.movement.replace(/\b\w/g, m => m.toUpperCase())} exploring ` : 'Explores '}${cleanTags.join(', ')}.`;
+        }
+        return '';
+    }
+    if (/^(Related sonic neighbor via|Verified in |Paired directly from|Resolved live)/i.test(txt)) {
+        return '';
+    }
+    if (/track by .+ from /i.test(txt) && txt.length < 110) {
+        return txt.charAt(0).toUpperCase() + txt.slice(1);
+    }
+    return txt.length > 210 ? `${txt.slice(0, 207).replace(/\s+\S*$/, '')}…` : txt;
+}
+
+const AXIS_ADJECTIVES = {
+    luminosity: { low: 'nocturnal, shadowed', high: 'sunlit, radiant' },
+    tempo:      { low: 'unhurried, meditative', high: 'kinetic, driving' },
+    warmth:     { low: 'cool, razor-edged', high: 'tender, intimate' },
+    density:    { low: 'spare, minimalist', high: 'ornate, intricately layered' },
+    reality:    { low: 'grounded, realistic', high: 'dreamlike, speculative' },
+    friction:   { low: 'restorative, calm', high: 'tense, unsettling' },
+    texture:    { low: 'organic, handcrafted', high: 'electric, synthetic' },
+    scale:      { low: 'interior, close-up', high: 'sweeping, panoramic' }
+};
+
+/**
+ * Generates a concrete, human-readable 1-sentence thematic/sonic explanation
+ * whenever the LLM polish isn't available (or for Swap #3-#4 cards) — NEVER prints raw math strings!
+ */
+export function buildSmartFallbackRationale(seed, cand, lens = 'echo') {
+    const sDna = normalizeDna(seed?.dna);
+    const cDna = normalizeDna(cand?.dna);
+    const sTitle = seed?.title || 'your seed';
+
+    // Find top 2 aligned (or inverted for Counterpoint) non-neutral axes
+    const axisPhrases = [];
+    const rankedAxes = Object.keys(AXIS_ADJECTIVES).map(k => {
+        const sVal = sDna[k];
+        const cVal = cDna[k];
+        const target = (lens === 'counterpoint' && (k === 'luminosity' || k === 'warmth' || k === 'friction'))
+            ? (100 - sVal)
+            : sVal;
+        const closeness = 100 - Math.abs(target - cVal);
+        const expressiveness = Math.abs(cVal - 50);
+        return { k, cVal, score: closeness + expressiveness * 0.65 };
+    }).sort((a, b) => b.score - a.score);
+
+    for (const ax of rankedAxes.slice(0, 2)) {
+        const pole = ax.cVal >= 50 ? AXIS_ADJECTIVES[ax.k].high : AXIS_ADJECTIVES[ax.k].low;
+        axisPhrases.push(pole);
+    }
+
+    const moodPhrase = axisPhrases.length >= 2
+        ? `${axisPhrases[0]} atmosphere with a ${axisPhrases[1]} pulse`
+        : (axisPhrases[0] || 'shared aesthetic tension');
+
+    // Music-to-music DSP detail if available
+    if (seed?.medium === 'music' && cand?.medium === 'music' && cand?.bpm) {
+        const paceNote = cand.audioFeatures?.energy <= 0.45
+            ? `low-energy, hushed dynamics around ${Math.round(cand.bpm)} BPM`
+            : `matching sonic pacing around ${Math.round(cand.bpm)} BPM`;
+        if (lens === 'counterpoint') {
+            return `Answers ${sTitle} from the opposite emotional pole, shifting into a ${moodPhrase} while keeping compatible musical weight (${Math.round(cand.bpm)} BPM).`;
+        }
+        return `Mirrors ${sTitle}'s emotional gravity with ${paceNote} and a ${moodPhrase}.`;
+    }
+
+    // Clean overlapping tags
+    const sTags = new Set((seed?.tags || []).map(t => normalizeText(t)).filter(t => t.length >= 4));
+    const sharedTags = (cand?.tags || [])
+        .map(t => String(t).replace(/\([^)]*\)/g, '').trim())
+        .filter(t => t.length >= 4 && sTags.has(normalizeText(t)) && !/^(fiction|cinema|film|music|book|novel|drama)$/i.test(t))
+        .slice(0, 2);
+
+    if (lens === 'counterpoint') {
+        return `Acts as a deliberate foil to ${sTitle}—inverting its light and tension into a ${moodPhrase} while preserving comparable narrative scale.`;
+    }
+    if (lens === 'lineage' && seed?.year && cand?.year && Math.abs(seed.year - cand.year) >= 8) {
+        const rel = cand.year < seed.year
+            ? `An earlier (${cand.year}) creative precursor`
+            : `A later (${cand.year}) artistic ripple`;
+        return `${rel} sharing ${sTitle}'s ${moodPhrase}${sharedTags.length ? ` and fascination with ${sharedTags.join(' and ')}` : ''}.`;
+    }
+    if (sharedTags.length) {
+        return `Echoes ${sTitle}'s preoccupation with ${sharedTags.join(' and ')}, channeling a ${moodPhrase}.`;
+    }
+    if (cand?.movement && !/^(feature film|cinema|music)$/i.test(cand.movement)) {
+        return `Pairs with ${sTitle} through its ${cand.movement.toLowerCase()} craft and ${moodPhrase}.`;
+    }
+    return `Resonates with ${sTitle} through a closely matched ${moodPhrase}.`;
 }

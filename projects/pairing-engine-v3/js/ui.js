@@ -123,9 +123,10 @@ export function renderSearchDropdown(container, results, query, isLoading, mediu
 
 export function renderPipelineTelemetry(container, stats) {
     if (!container || !stats) return;
+    const aiCountTag = stats.aiVerifiedHits ? ` + ${stats.aiVerifiedHits} AI Verified` : '';
     const s1Label = stats.vectorizeActive
-        ? `Stage 1 · Retrieval: ${stats.retrievedCandidates} works (${stats.vectorizeHits} Vectorize ANN + Collab)`
-        : `Stage 1 · Retrieval: ${stats.retrievedCandidates} works (Collab Graphs + Corpus)`;
+        ? `Stage 1 · Retrieval: ${stats.retrievedCandidates} works (${stats.vectorizeHits} Vectorize${aiCountTag} + Collab)`
+        : `Stage 1 · Retrieval: ${stats.retrievedCandidates} works (Collab${aiCountTag} + Corpus)`;
     const s2Label = stats.neuralRerankerUsed
         ? `Stage 2 · Cross-Encoder: bge-reranker-base (${stats.shortlistedForRerank} scored)`
         : `Stage 2 · Multi-Objective Ranker (${stats.shortlistedForRerank} scored)`;
@@ -304,10 +305,12 @@ export function renderQuadrantBoard(container, boardState, altOffsets, audioStat
                         ${item.subLabel ? `<p class="card-sublabel">${escapeHtml(item.subLabel)}</p>` : ''}
                     </div>
 
+                    ${item.essence && item.essence !== item.rationale ? `<p class="card-essence">${escapeHtml(item.essence)}</p>` : ''}
+
                     ${audioHtml}
 
                     <div class="rationale-box">
-                        <span class="rationale-label">Why Ranked #${idx + 1}</span>
+                        <span class="rationale-label">Why It Was Chosen (#${idx + 1})</span>
                         <p class="rationale-text">${escapeHtml(item.rationale || item.essence || '')}</p>
                     </div>
 

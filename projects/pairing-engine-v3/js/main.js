@@ -327,7 +327,7 @@ async function runRanker({ pushToTrail = true, isInitial = false } = {}) {
     if (!isInitial && els.readyBanner && els.readyText) {
         const secs = ((performance.now() - t0) / 1000).toFixed(1);
         const st = res.pipelineStats || {};
-        els.readyText.textContent = `Ranked ${st.retrievedCandidates || 90} candidates → ${st.shortlistedForRerank || 36} scored in ${secs}s${st.neuralRerankerUsed ? ' (Neural Cross-Encoder Active)' : ''}`;
+        els.readyText.textContent = st.fromKvCache ? `Loaded cached 4-stage salon (${st.retrievedCandidates || 90} candidates) in ${secs}s · 0 Neurons` : `Ranked ${st.retrievedCandidates || 90} candidates → ${st.shortlistedForRerank || 36} scored in ${secs}s${st.neuralRerankerUsed ? ' (Neural Cross-Encoder Active)' : ''}`;
         els.readyBanner.hidden = false;
         window.clearTimeout(runRanker._bt);
         runRanker._bt = window.setTimeout(() => { if (els.readyBanner) els.readyBanner.hidden = true; }, 6500);

@@ -21,7 +21,33 @@ const LB_SIMILAR_ALGO = 'session_based_days_7500_session_300_contribution_5_thre
 
 // Strict quality-control reject filters
 const BOOK_NOISE_RE = /\b(study guide|summary of|cliffsnotes|sparknotes|bookcaps|workbook|coloring book|trivia quiz|test prep|flashcards|lesson plans|supersummary|litcharts|reading guide|development of the|rediscovering|handbook of|companion to|critical essays|literary criticism|history of .* film|introduction to|perspectives on|theory of|analysis of|encyclopedia of|dictionary of|bibliography|proceedings of|dissertation|textbook|curriculum)\b/i;
-const MUSIC_SPAM_RE = /(uk garage\s*&|&\s*electronic music|workout mix|karaoke|tribute to|lofi beats|study beats|sleep music|relaxing music|instrumental version|8-bit|nightcore|sped up|slowed \+ reverb|backing track|ringtone|sound effect)/i;
+export const MUSIC_SPAM_RE = /(uk garage\s*&|&\s*electronic music|workout mix|karaoke|tribute to|lofi beats|lo-fi beats|study beats|sleep music|relaxing music|relaxation music|instrumental version|8-bit|nightcore|sped up|slowed \+ reverb|backing track|ringtone|sound effect|retrowave music|synthwave:|chill, futuristic|analog electronic|chillout music|background music|music for studying|music for sleeping|spa music|yoga music|meditation music|focus music|deep focus|royalty free|stock music|audiopanda|lofi girl|chillhop beats|ambient sleep)/i;
+
+export function isMusicSpam(item) {
+    if (!item) return false;
+    const blob = `${item.title || ''} ${item.creator || ''} ${item.subLabel || ''} ${item.essence || ''}`;
+    if (MUSIC_SPAM_RE.test(blob)) return true;
+    // Catch generic SEO compilation album names like "80S Synthwave: Chill, Futuristic..."
+    if (/:\s*(chill|relaxing|futuristic|best of|top \d+|ultimate|essential|ambient|study)/i.test(blob)) return true;
+    return false;
+}
+
+export async function fetchTmdbDirector(tmdbId, mediaType, env) {
+    const apiKey = env?.TMDB_API_KEY;
+    if (!apiKey || !tmdbId) return '';
+    const type = mediaType === 'tv' ? 'tv' : 'movie';
+    const data = await safeFetchJson(
+        `https://api.themoviedb.org/3/${type}/${encodeURIComponent(tmdbId)}?api_key=${encodeURIComponent(apiKey)}&append_to_response=credits&language=en-US`,
+        2200
+    );
+    if (!data) return '';
+    if (type === 'tv') {
+        const cr = (data.created_by || []).map(c => c.name).filter(Boolean).slice(0, 2).join(', ');
+        if (cr) return cr;
+    }
+    const dir = (data.credits?.crew || []).find(c => c.job === 'Director')?.name || '';
+    return dir;
+}
 const FINE_ART_TYPES_RE = /\b(painting|print|drawing|watercolor|photograph|sculpture|mural|fresco|etching|woodblock|lithograph|collage|pastel|mixed media|installation)\b/i;
 const DECORATIVE_NOISE_RE = /\b(fragment|sherd|coin|snuff bottle|teapot|saucer|spoon|button|textile sample|costume|furniture|armor|weapon|bowl|jar|vase|ewer|plate|cup|dish)\b/i;
 const WIKI_ART_CATEGORY_REJECT_RE = /\b(style of|art movement|painting produced in|western painting|eastern painting|history of|list of|genre of|type of|form of|visual arts|painting in|art of|school of painting|movement in|artistic movement|period in art|technique of|medium of)\b/i;
@@ -985,8 +1011,16 @@ export async function getTmdbRecommendations(tmdbId, env, limit = 4, mediaType =
     const url = `https://api.themoviedb.org/3/${type}/${encodeURIComponent(tmdbId)}/recommendations?api_key=${encodeURIComponent(apiKey)}&language=en-US&page=1`;
     const data = await safeFetchJson(url, 4000);
     if (!data?.results?.length) return [];
-    return data.results.slice(0, limit).map(m => {
+    const todayIso = new Date().toISOString().slice(0, 10);
+    const filtered = data.results.filter(m => {
+        const d = m.release_date || m.first_air_date || '';
+        if (d && d > todayIso) return false;
+        return Boolean((m.title || m.name) && m.poster_path && Number(m.vote_count || 0) >= 60);
+    });
+    return (filtered.length ? filtered : data.results).slice(0, limit).map(m => {
         const dateStr = m.release_date || m.first_air_date || '';
+        const votes = Number(m.vote_count || 120);
+        const pop = Math.min(96, Math.max(24, Math.round(Math.log10(votes + 10) * 23)));
         return {
             id: `tmdb-${type === 'tv' ? 'tv' : 'm'}-${m.id}`,
             tmdbId: m.id,
@@ -997,8 +1031,9 @@ export async function getTmdbRecommendations(tmdbId, env, limit = 4, mediaType =
             title: m.title || m.name,
             creator: '',
             year: dateStr ? Number(dateStr.slice(0, 4)) : null,
-            subLabel: type === 'tv' ? 'TV Series · TMDB Recommendations' : 'Feature Film · TMDB Recommendations',
-            tags: [],
+            subLabel: type === 'tv' ? 'TV Series · TMDB Graph' : 'Feature Film · TMDB Graph',
+            tags: ['cinema'],
+            popularity: pop,
             essence: m.overview ? String(m.overview).split(/(?<=[.!?])\s+/).slice(0, 2).join(' ') : '',
             imageUrl: m.poster_path ? `https://image.tmdb.org/t/p/w500${m.poster_path}` : '',
             externalUrl: `https://www.themoviedb.org/${type}/${m.id}`,
