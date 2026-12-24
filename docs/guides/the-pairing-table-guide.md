@@ -88,7 +88,7 @@ functions/api/
    * Expand this top collapsible panel for a quick plain-English refresher on the problem, architecture, and three-step workflow.
 3. **Unified Search Deck & Medium Filters:**
    * Use the **All Mediums / Books / Films / Music / Visual Art** pills to narrow live search results—or leave it on **All Mediums** to search everywhere at once.
-   * Type at least 2 characters into the search bar to see live type-ahead results tagged by source (`Curated Anchor`, `Open Library`, `TMDB`, `iTunes`, `Art Institute`, `The Met`). Click any result—or press **Set the Table** to analyze an exact typed title even if it isn’t in the dropdown.
+   * Type at least 2 characters (book title, author, film, TV show, director, musical artist, song, album, painting, or visual artist) to see thumbnail-equipped live results balanced across all four mediums (`Curated Anchor`, `Deezer Artist`, `MusicBrainz`, `Open Library`, `Google Books`, `TMDB`, `Apple Film`, `Art Institute`, `The Met`, `Global Art Archive`). If an obscure title isn’t listed, use the **“Not listed? Pair directly as…”** bar at the bottom of the dropdown to pick its exact medium and send it straight to the 3-Layer Engine.
    * Tap any **Opening Salon** chip for an instant showcase, or click **✦ Surprise Me** to draw a random anchor work.
 4. **Pairing Lens Switcher (`Echo` · `Counterpoint` · `Lineage`):**
    * Click **Echo** to find kindred works that match all 8 DNA axes closely.

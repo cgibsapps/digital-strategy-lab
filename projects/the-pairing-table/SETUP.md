@@ -107,3 +107,13 @@ Open the **Deployments** tab, click `•••` on the latest deploy, and select
   }
 }
 ```
+
+
+---
+
+## 5. What’s New in v1.2 (Universal Cross-Medium Search Upgrade)
+* **Music Artists, Songs & Albums:** Uses keyless **Deezer Public API** (never blocked on Cloudflare shared IPs) + **MusicBrainz Artists** + browser **iTunes JSONP** so typing any band or artist surfaces them immediately with portraits and 30-second audio previews.
+* **Books & Authors:** Ranks **Open Library** by `edition_count`, filters out CliffsNotes/SparkNotes/study-guide noise, and pairs with keyless **Google Books**.
+* **Movies, TV Shows & Directors:** Upgrades TMDB to `/search/multi` (covering films, TV series, and directors’ `known_for` works) and adds keyless **iTunes Movie/TV Search** + validated Wikipedia Cinema.
+* **Global Fine Art & Modern Artists:** Boosts iconic paintings/prints/sculptures in **Art Institute of Chicago** & **The Met** (`isHighlight=true` first), and always includes **Global Wikipedia Fine Art** so non-AIC/non-Met masterpieces (*Mona Lisa*, *Guernica*, *The Scream*, *Frida Kahlo*, *Basquiat*, *Yayoi Kusama*) always surface.
+* **Balanced Multi-Medium Slots & 4-Medium Escape Hatch:** Guarantees reserved slots per medium in `All Mediums` mode plus a persistent bottom bar to send *any* typed title or artist straight to the 3-Layer Engine.

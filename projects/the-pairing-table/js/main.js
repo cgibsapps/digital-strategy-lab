@@ -1,5 +1,5 @@
 /**
- * The Pairing Table — Main Application Orchestrator
+ * The Pairing Table — Main Application Orchestrator (v1.2)
  */
 
 import { ANCHOR_WORKS, ANCHOR_BY_ID, FEATURED_SEEDS, DNA_AXES } from '../data/anchor-graph.js';
@@ -74,6 +74,7 @@ const els = {
 
 let searchDebounceTimer = null;
 let boardRequestNonce = 0;
+let searchRequestNonce = 0;
 
 function showToast(msg) {
     if (!els.toastRegion) return;
@@ -193,7 +194,6 @@ function pushToTrail(work) {
 async function hydrateVisibleBoard(nonce) {
     if (!state.board) return;
 
-    // Hydrate active seed + currently visible card in each of the 4 quadrants concurrently
     const targets = [
         { role: 'seed', work: state.board.seed }
     ];
@@ -210,7 +210,7 @@ async function hydrateVisibleBoard(nonce) {
     hydratedList.forEach((hw, i) => {
         const t = targets[i];
         if (t.role === 'seed') {
-            if (hw.imageUrl !== state.board.seed.imageUrl || hw.externalUrl !== state.board.seed.externalUrl) {
+            if (hw.imageUrl !== state.board.seed.imageUrl || hw.previewUrl !== state.board.seed.previewUrl || hw.externalUrl !== state.board.seed.externalUrl) {
                 state.board.seed = { ...state.board.seed, ...hw };
                 changed = true;
             }
@@ -224,7 +224,7 @@ async function hydrateVisibleBoard(nonce) {
     });
 
     if (changed) {
-        renderSeedSpotlight(els.seedSpotlight, state.board, state.customDna, state.isTunerOpen);
+        renderSeedSpotlight(els.seedSpotlight, state.board, state.customDna, state.isTunerOpen, audioPlayer.getState());
         renderQuadrantBoard(els.quadrantGrid, state.board, state.altOffsets, audioPlayer.getState(), false);
     }
 }
@@ -248,10 +248,9 @@ async function loadBoard({ pushTrail = true } = {}) {
     else renderTrailBar(els.trailBar, state.trail, state.seed.id);
 
     syncUrlSnapshot();
-    renderSeedSpotlight(els.seedSpotlight, state.board, state.customDna, state.isTunerOpen);
+    renderSeedSpotlight(els.seedSpotlight, state.board, state.customDna, state.isTunerOpen, audioPlayer.getState());
     renderQuadrantBoard(els.quadrantGrid, state.board, state.altOffsets, audioPlayer.getState(), false);
 
-    // Progressive background hydration of live covers, posters & 30s audio previews
     hydrateVisibleBoard(nonce);
 }
 
@@ -266,31 +265,38 @@ async function selectSeed(work, { resetCustom = true, pushTrail = true } = {}) {
 
 async function runLiveSearch(query) {
     const trimmed = query.trim();
+    const mySeq = ++searchRequestNonce;
+
     if (trimmed.length < 2) {
         state.searchResults = [];
-        renderSearchDropdown(els.searchDropdown, [], '', false);
+        renderSearchDropdown(els.searchDropdown, [], '', false, state.mediumFilter);
         return;
     }
 
-    renderSearchDropdown(els.searchDropdown, [], trimmed, true);
+    renderSearchDropdown(els.searchDropdown, [], trimmed, true, state.mediumFilter);
     const results = await searchWorks(trimmed, state.mediumFilter);
-    // Ignore stale response if user cleared or changed input substantially
+    if (mySeq !== searchRequestNonce) return;
     if (els.searchInput && els.searchInput.value.trim() !== trimmed) return;
+
     state.searchResults = results;
-    renderSearchDropdown(els.searchDropdown, results, trimmed, false);
+    renderSearchDropdown(els.searchDropdown, results, trimmed, false, state.mediumFilter);
 }
 
-function handleCustomTypedSeed(rawQuery) {
+function handleCustomTypedSeed(rawQuery, explicitMedium = null) {
     const clean = rawQuery.trim();
     if (!clean) return;
-    const med = state.mediumFilter === 'all' ? 'book' : state.mediumFilter;
+    const med = ['book', 'film', 'music', 'art'].includes(explicitMedium)
+        ? explicitMedium
+        : (state.mediumFilter === 'all' ? 'music' : state.mediumFilter);
+    const isLikelyArtist = med === 'music' && !clean.includes(' - ');
     const customWork = {
-        id: `typed-${Date.now().toString(36)}`,
+        id: `typed-${med}-${Date.now().toString(36)}`,
         medium: med,
+        entityKind: isLikelyArtist ? 'artist' : med,
         title: clean,
-        creator: 'User-Entered Title',
+        creator: isLikelyArtist ? 'Musical Artist' : 'User-Entered Title',
         subLabel: `${med.toUpperCase()} · Live 3-Layer Analysis`,
-        essence: `Paired directly from your typed title using the 3-Layer Aesthetic DNA engine.`
+        essence: `Paired directly from your typed ${isLikelyArtist ? 'artist' : 'title'} using the 3-Layer Aesthetic DNA engine.`
     };
     selectSeed(customWork);
 }
@@ -307,11 +313,11 @@ function bindEvents() {
         showToast(`Returned to Auto (${auto.theme === 'night' ? 'Listening Night' : 'Gallery Day'} by local clock).`);
     });
 
-    // 2. Unified Search + Medium Filter
+    // 2. Unified Search + Medium Filter (320ms debounce protects MusicBrainz/Open Library)
     els.searchInput?.addEventListener('input', e => {
         const val = e.target.value;
         window.clearTimeout(searchDebounceTimer);
-        searchDebounceTimer = window.setTimeout(() => runLiveSearch(val), 240);
+        searchDebounceTimer = window.setTimeout(() => runLiveSearch(val), 320);
     });
 
     els.searchForm?.addEventListener('submit', e => {
@@ -334,7 +340,7 @@ function bindEvents() {
         }
         const customBtn = e.target.closest('[data-action="custom-seed"]');
         if (customBtn && els.searchInput) {
-            handleCustomTypedSeed(els.searchInput.value);
+            handleCustomTypedSeed(els.searchInput.value, customBtn.dataset.customMedium || null);
         }
     });
 
@@ -394,7 +400,7 @@ function bindEvents() {
         loadBoard({ pushTrail: false });
     });
 
-    // 5. Seed Spotlight (Room Equalizer toggle, live DNA sliders, Reset)
+    // 5. Seed Spotlight (Room Equalizer toggle, live DNA sliders, Reset, Seed 30s audio)
     els.seedSpotlight?.addEventListener('click', e => {
         const actionEl = e.target.closest('[data-action]');
         if (!actionEl) return;
@@ -402,12 +408,14 @@ function bindEvents() {
 
         if (action === 'toggle-tuner') {
             state.isTunerOpen = !state.isTunerOpen;
-            renderSeedSpotlight(els.seedSpotlight, state.board, state.customDna, state.isTunerOpen);
+            renderSeedSpotlight(els.seedSpotlight, state.board, state.customDna, state.isTunerOpen, audioPlayer.getState());
         } else if (action === 'reset-dna') {
             state.customDna = null;
             state.altOffsets = { book: 0, film: 0, music: 0, art: 0 };
             loadBoard({ pushTrail: false });
             showToast('Restored original Seed Aesthetic DNA.');
+        } else if (action === 'toggle-audio') {
+            audioPlayer.toggle(actionEl.dataset.trackId, actionEl.dataset.previewUrl);
         }
     });
 
@@ -422,7 +430,6 @@ function bindEvents() {
         }
         state.customDna[axisKey] = val;
 
-        // Update readout live without tearing down slider focus
         const readout = els.seedSpotlight.querySelector(`[data-tuner-val="${axisKey}"]`);
         if (readout) {
             const ax = DNA_AXES.find(a => a.key === axisKey);
@@ -430,7 +437,6 @@ function bindEvents() {
             readout.textContent = `${val} · ${pole}`;
         }
 
-        // Re-pair board smoothly against tuned DNA
         fetchPairingBoard(state.seed, state.lens, state.customDna).then(board => {
             state.board = board;
             renderQuadrantBoard(els.quadrantGrid, state.board, state.altOffsets, audioPlayer.getState(), false);
@@ -545,31 +551,30 @@ function bindEvents() {
         }
     });
 
-    // 9. Audio progress updates
+    // 9. Audio progress updates (covers both Seed Spotlight & Quadrant Cards)
     audioPlayer.subscribe(snap => {
         if (snap.errorMsg) showToast(snap.errorMsg);
         if (!state.isLoadingBoard && state.board) {
+            if (state.board.seed?.medium === 'music' && state.board.seed?.previewUrl) {
+                renderSeedSpotlight(els.seedSpotlight, state.board, state.customDna, state.isTunerOpen, snap);
+            }
             renderQuadrantBoard(els.quadrantGrid, state.board, state.altOffsets, snap, false);
         }
     });
 }
 
 async function init() {
-    // 1. Apply time-aware Day/Night theme & sync toggle state
     const themeState = resolveThemeState();
     applyTheme(themeState);
     syncThemeControls(themeState);
 
-    // 2. Load saved menus & URL deep-link state
     state.savedMenus = loadSavedMenus();
     persistSavedMenus();
     hydrateInitialFromUrl();
 
-    // 3. Bind UI listeners and render initial board immediately (0ms Layer 1)
     bindEvents();
     loadBoard({ pushTrail: true });
 
-    // 4. Probe Cloudflare Edge backend status quietly in the background
     const health = await checkEdgeBackend();
     if (els.backendStatusBadge) {
         if (health.ok) {
@@ -577,11 +582,11 @@ async function init() {
             if (health.kvBound) parts.push('KV');
             if (health.aiBound) parts.push('Workers AI');
             if (health.tmdbConfigured) parts.push('TMDB');
-            parts.push('ListenBrainz · Open Library · AIC · Met · iTunes');
-            els.backendStatusBadge.textContent = `3-Layer Cloud Engine Online (${parts.join(' · ')})`;
+            parts.push('Deezer · ListenBrainz · Open Library · AIC · Met');
+            els.backendStatusBadge.textContent = `3-Layer Cloud Engine v1.2 (${parts.join(' · ')})`;
             els.backendStatusBadge.classList.add('is-online');
         } else {
-            els.backendStatusBadge.textContent = 'Local Keyless Mode (80 Anchors + Open Library · AIC · iTunes · Wikipedia)';
+            els.backendStatusBadge.textContent = 'Local Keyless Mode v1.2 (iTunes · MusicBrainz · Open Library · Google Books · AIC · Wikipedia)';
         }
     }
 }

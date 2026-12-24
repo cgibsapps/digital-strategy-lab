@@ -1,8 +1,8 @@
 /**
- * UI Renderers for The Pairing Table
- * Renders the Seed Spotlight, 8-Axis Aesthetic DNA Meter (+ WCAG Table),
- * 4-Quadrant Pairing Salon, Archival Gallery Plaques, Inline 30s Audio Preview,
- * Rabbit-Hole Trail, and Weekend Culture Menu Exporter.
+ * UI Renderers for The Pairing Table (v1.2)
+ * Renders the Search Dropdown (with thumbnails, entity badges & 4-medium escape hatch),
+ * Seed Spotlight, 8-Axis Aesthetic DNA Meter (+ WCAG Table), 4-Quadrant Pairing Salon,
+ * Archival Gallery Plaques, Inline 30s Audio Preview, Rabbit-Hole Trail & Culture Menu Exporter.
  */
 
 import { DNA_AXES, MEDIUM_META } from '../data/anchor-graph.js';
@@ -23,7 +23,9 @@ export function renderMediaFrame(work, size = 'card') {
     const frameClass = `mat-frame mat-${size} mat-medium-${work.medium}`;
 
     if (isPlaque) {
-        const plaqueTag = work.medium === 'art' ? 'ARCHIVAL GALLERY PLAQUE' : `${med.icon} CATALOG RECORD`;
+        const plaqueTag = work.entityKind === 'artist'
+            ? `${med.label.toUpperCase()} ARTIST DOSSIER`
+            : (work.medium === 'art' ? 'ARCHIVAL GALLERY PLAQUE' : `${med.icon} CATALOG RECORD`);
         const subtitle = work.movement || work.subLabel || med.label;
         const catalogLink = work.museumUrl || work.externalUrl || '';
         return `
@@ -72,14 +74,42 @@ export function renderFeaturedChips(container, works, activeSeedId) {
     }).join('');
 }
 
-export function renderSearchDropdown(container, results, query, isLoading) {
+function renderCustomSeedFooter(query, mediumFilter = 'all') {
+    const clean = query.trim();
+    if (clean.length < 2) return '';
+
+    const options = [
+        { key: 'book', label: 'Book' },
+        { key: 'film', label: 'Film / TV' },
+        { key: 'music', label: 'Music Artist / Song' },
+        { key: 'art', label: 'Visual Art' }
+    ];
+
+    const buttons = (mediumFilter !== 'all'
+        ? options.filter(o => o.key === mediumFilter)
+        : options
+    ).map(o => `
+        <button type="button" class="btn-custom-med medium-${o.key}" data-action="custom-seed" data-custom-medium="${o.key}">
+            ${escapeHtml(o.label)} →
+        </button>
+    `).join('');
+
+    return `
+        <div class="search-custom-footer">
+            <span class="custom-footer-label">Not listed? Pair <strong>“${escapeHtml(clean)}”</strong> directly as:</span>
+            <div class="custom-medium-btns">${buttons}</div>
+        </div>
+    `;
+}
+
+export function renderSearchDropdown(container, results, query, isLoading, mediumFilter = 'all') {
     if (!container) return;
     if (isLoading) {
         container.hidden = false;
         container.innerHTML = `
             <div class="search-status">
                 <span class="pulse-dot" aria-hidden="true"></span>
-                Searching books, films, music &amp; museum catalogs for “${escapeHtml(query)}”…
+                Searching books, films, TV, musical artists, songs &amp; museum archives for “${escapeHtml(query)}”…
             </div>
         `;
         return;
@@ -91,10 +121,8 @@ export function renderSearchDropdown(container, results, query, isLoading) {
             container.innerHTML = `
                 <div class="search-empty">
                     <p>No exact catalog hit for <strong>“${escapeHtml(query)}”</strong>.</p>
-                    <button type="button" class="btn-inline-custom" data-action="custom-seed">
-                        Analyze “${escapeHtml(query)}” anyway with the 3-Layer Engine →
-                    </button>
                 </div>
+                ${renderCustomSeedFooter(query, mediumFilter)}
             `;
         } else {
             container.hidden = true;
@@ -108,9 +136,14 @@ export function renderSearchDropdown(container, results, query, isLoading) {
         <ul class="search-results-list" role="listbox">
             ${results.map((item, idx) => {
                 const med = MEDIUM_META[item.medium] || MEDIUM_META.art;
+                const badgeText = item.badgeLabel || med.icon;
+                const thumbHtml = item.imageUrl
+                    ? `<img class="result-thumb ${item.entityKind === 'artist' ? 'is-round' : ''}" src="${escapeHtml(item.imageUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">`
+                    : `<span class="result-thumb-fallback medium-${item.medium}" aria-hidden="true">${escapeHtml(badgeText.slice(0, 3))}</span>`;
                 return `
                     <li role="option" class="search-result-item" data-result-index="${idx}" tabindex="0">
-                        <span class="result-badge medium-${item.medium}">${escapeHtml(med.icon)}</span>
+                        ${thumbHtml}
+                        <span class="result-badge medium-${item.medium}">${escapeHtml(badgeText)}</span>
                         <div class="result-copy">
                             <span class="result-title">${escapeHtml(item.title)}</span>
                             <span class="result-meta">${escapeHtml(item.creator || '')}${item.year ? ` · ${escapeHtml(item.year)}` : ''}</span>
@@ -120,16 +153,36 @@ export function renderSearchDropdown(container, results, query, isLoading) {
                 `;
             }).join('')}
         </ul>
+        ${renderCustomSeedFooter(query, mediumFilter)}
     `;
 }
 
-export function renderSeedSpotlight(container, boardState, customDna, isTunerOpen) {
+export function renderSeedSpotlight(container, boardState, customDna, isTunerOpen, audioState = null) {
     if (!container || !boardState?.seed) return;
     const { seed, lens, engineLayer } = boardState;
     const med = MEDIUM_META[seed.medium] || MEDIUM_META.art;
     const activeDna = customDna || seed.dna;
     const lensMeta = LENS_CONFIG[lens] || LENS_CONFIG.echo;
     const externalUrl = seed.museumUrl || seed.externalUrl || '';
+
+    const seedKindLabel = seed.entityKind === 'artist'
+        ? `${med.label.toUpperCase()} ARTIST`
+        : (seed.entityKind === 'tv' ? 'TV SERIES' : med.label.toUpperCase());
+
+    const isPlayingSeed = audioState?.playing && audioState.activeId === seed.id;
+    const seedAudioPct = isPlayingSeed ? Math.round((audioState.progress || 0) * 100) : 0;
+    const seedAudioHtml = seed.medium === 'music' && seed.previewUrl
+        ? `
+            <div class="audio-preview-bar seed-audio-bar ${isPlayingSeed ? 'is-playing' : ''}">
+                <button type="button" class="btn-audio-play" data-action="toggle-audio" data-track-id="${escapeHtml(seed.id)}" data-preview-url="${escapeHtml(seed.previewUrl)}">
+                    ${isPlayingSeed ? '❚❚ Pause Seed 30s Preview' : '▶ Listen to Seed · 30s Preview'}
+                </button>
+                <div class="audio-progress-rail" aria-hidden="true">
+                    <div class="audio-progress-fill" style="width:${seedAudioPct}%"></div>
+                </div>
+            </div>
+        `
+        : '';
 
     const dnaBarsHtml = DNA_AXES.map(ax => {
         const val = activeDna[ax.key] ?? 50;
@@ -177,7 +230,7 @@ export function renderSeedSpotlight(container, boardState, customDna, isTunerOpe
             </div>
             <div class="seed-meta-col">
                 <div class="seed-badges-row">
-                    <span class="medium-pill medium-${seed.medium}">ACTIVE SEED · ${escapeHtml(med.label.toUpperCase())}</span>
+                    <span class="medium-pill medium-${seed.medium}">ACTIVE SEED · ${escapeHtml(seedKindLabel)}</span>
                     <span class="layer-pill" title="Which architecture layer generated this pairing board">${escapeHtml(engineLayer)}</span>
                     ${customDna ? '<span class="tuned-pill">CUSTOM ROOM DNA</span>' : ''}
                 </div>
@@ -188,6 +241,7 @@ export function renderSeedSpotlight(container, boardState, customDna, isTunerOpe
                     ${seed.subLabel ? `<span>· ${escapeHtml(seed.subLabel)}</span>` : ''}
                 </p>
                 ${seed.essence ? `<p class="seed-essence">${escapeHtml(seed.essence)}</p>` : ''}
+                ${seedAudioHtml}
                 <div class="seed-lens-callout">
                     <span class="lens-callout-label">${escapeHtml(lensMeta.label)} Lens (${escapeHtml(lensMeta.subtitle)}):</span>
                     <span>${escapeHtml(lensMeta.plainDesc)}</span>
@@ -304,7 +358,7 @@ export function renderQuadrantBoard(container, boardState, altOffsets, audioStat
                     </div>
                 </div>
             `
-            : (item.medium === 'music' ? `<div class="audio-preview-muted">Searching iTunes for 30s audio preview…</div>` : '');
+            : (item.medium === 'music' ? `<div class="audio-preview-muted">Checking Deezer &amp; iTunes for 30s audio preview…</div>` : '');
 
         const bridgesHtml = (item.bridges || []).map(b => `
             <span class="bridge-pill ${b.kind === 'flip' ? 'is-flip' : ''}">${escapeHtml(b.label)}</span>

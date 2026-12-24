@@ -1,18 +1,28 @@
 /**
- * Cloudflare Pages Edge Function — Unified Cross-Media Type-Ahead Search
- * Route: GET /api/pairing-search?q=Nighthawks&medium=all
- * Merges Open Library, TMDB v3 (or Wikipedia), iTunes Search, Art Institute of Chicago & The Met.
+ * Cloudflare Pages Edge Function — Unified Cross-Media Type-Ahead Search (v1.2)
+ * Route: GET /api/pairing-search?q=Khruangbin&medium=all
+ *
+ * Queries all 4 mediums in parallel with dedicated artist/author/director support,
+ * relevance scoring, balanced per-medium slot reservations, and optional 10-min KV caching.
  */
 
 import {
     jsonResponse,
+    normalizeText,
+    rankAndBalanceResults,
     searchOpenLibrary,
+    searchGoogleBooks,
     searchTmdbFilms,
+    searchItunesMoviesAndTv,
+    searchDeezerMusic,
+    searchMusicBrainzArtists,
     searchItunesMusic,
     searchArtInstitute,
     searchMetMuseum,
     searchWikipediaCatalog
 } from './_pairingCatalogs.js';
+
+const SEARCH_KV_TTL_SEC = 60 * 15; // 15 minutes
 
 export async function onRequestGet(context) {
     const url = new URL(context.request.url);
@@ -23,34 +33,73 @@ export async function onRequestGet(context) {
         return jsonResponse({ ok: true, results: [] });
     }
 
+    const kv = context.env?.PAIRING_KV;
+    const normQ = normalizeText(q);
+    const kvKey = `pt:search:v2:${medium}:${normQ.slice(0, 64)}`;
+
+    if (kv && normQ.length >= 2) {
+        try {
+            const cached = await kv.get(kvKey);
+            if (cached) {
+                return jsonResponse(JSON.parse(cached), 200, {
+                    'Cache-Control': 'public, max-age=300'
+                });
+            }
+        } catch { /* ignore KV read errors */ }
+    }
+
+    const isFocused = medium !== 'all';
     const tasks = [];
-    if (medium === 'all' || medium === 'book') tasks.push(searchOpenLibrary(q, medium === 'book' ? 6 : 3));
-    if (medium === 'all' || medium === 'film') tasks.push(searchTmdbFilms(q, context.env, medium === 'film' ? 6 : 3));
-    if (medium === 'all' || medium === 'music') tasks.push(searchItunesMusic(q, medium === 'music' ? 6 : 3));
+
+    // MUSIC: Deezer Artists + Songs (+ Albums when focused) + MusicBrainz Artists + iTunes backup
+    if (medium === 'all' || medium === 'music') {
+        tasks.push(searchDeezerMusic(q, isFocused ? 6 : 4, isFocused));
+        tasks.push(searchMusicBrainzArtists(q, isFocused ? 5 : 3));
+        if (isFocused) tasks.push(searchItunesMusic(q, 4));
+    }
+
+    // BOOKS: Open Library (edition-ranked & noise-filtered) + Google Books
+    if (medium === 'all' || medium === 'book') {
+        tasks.push(searchOpenLibrary(q, isFocused ? 8 : 4));
+        tasks.push(searchGoogleBooks(q, isFocused ? 5 : 3));
+    }
+
+    // FILMS & TV: TMDB /search/multi (if key bound) + keyless iTunes Movie/TV + Wikipedia Cinema
+    if (medium === 'all' || medium === 'film') {
+        if (context.env?.TMDB_API_KEY) {
+            tasks.push(searchTmdbFilms(q, context.env, isFocused ? 8 : 4));
+        }
+        tasks.push(searchItunesMoviesAndTv(q, isFocused ? 6 : 3));
+        if (!context.env?.TMDB_API_KEY || isFocused) {
+            tasks.push(searchWikipediaCatalog(q, 'film', isFocused ? 4 : 2));
+        }
+    }
+
+    // VISUAL & FINE ART: AIC + The Met (Highlights first) + Global Wikipedia Art & Visual Artists
     if (medium === 'all' || medium === 'art') {
-        tasks.push(searchArtInstitute(q, medium === 'art' ? 4 : 2));
-        tasks.push(searchMetMuseum(q, medium === 'art' ? 3 : 1));
-        if (medium === 'art') tasks.push(searchWikipediaCatalog(q, 'art', 2));
+        tasks.push(searchArtInstitute(q, isFocused ? 5 : 3));
+        tasks.push(searchMetMuseum(q, isFocused ? 3 : 2));
+        tasks.push(searchWikipediaCatalog(q, 'art', isFocused ? 5 : 3));
     }
 
     const settled = await Promise.all(tasks);
-    const merged = [];
-    const seen = new Set();
+    const flat = settled.flat();
+    const results = rankAndBalanceResults(flat, q, medium, isFocused ? 12 : 14);
 
-    for (const item of settled.flat()) {
-        if (!item?.title) continue;
-        const key = `${item.medium}::${item.title.toLowerCase().replace(/[^a-z0-9]/g, '')}`;
-        if (seen.has(key)) continue;
-        seen.add(key);
-        merged.push(item);
-    }
-
-    return jsonResponse({
+    const payload = {
         ok: true,
         query: q,
         medium,
-        results: merged.slice(0, 12)
-    }, 200, {
+        results
+    };
+
+    if (kv && results.length > 0) {
+        try {
+            await kv.put(kvKey, JSON.stringify(payload), { expirationTtl: SEARCH_KV_TTL_SEC });
+        } catch { /* ignore KV write errors */ }
+    }
+
+    return jsonResponse(payload, 200, {
         'Cache-Control': 'public, max-age=300'
     });
 }

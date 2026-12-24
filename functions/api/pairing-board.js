@@ -1,15 +1,15 @@
 /**
- * Cloudflare Pages Edge Function — The Pairing Table 3-Layer Waterfall Engine (v1.1)
+ * Cloudflare Pages Edge Function — The Pairing Table 3-Layer Waterfall Engine (v1.2)
  * Route:
  *   GET  /api/pairing-board?health=1
  *   POST /api/pairing-board   { seed: {...}, lens: 'echo' | 'counterpoint' | 'lineage' }
  *
- * Bindings (all $0/month; zero Last.fm Pro subscription required):
+ * Bindings (all $0/month; zero paid music keys required):
  *   env.PAIRING_KV      (Cloudflare KV Namespace — 30-day board cache)
  *   env.AI              (Cloudflare Workers AI binding — 10,000 free Neurons/day)
- *   env.TMDB_API_KEY    (Optional free TMDB v3 secret for film posters & /recommendations)
+ *   env.TMDB_API_KEY    (Optional free TMDB v3 secret for film/TV posters & /recommendations)
  * Keyless native providers always active:
- *   Open Library · ListenBrainz & MusicBrainz · iTunes Search · Art Institute · The Met · Wikipedia
+ *   Deezer · ListenBrainz · MusicBrainz · Open Library · Google Books · Art Institute · The Met · iTunes · Wikipedia
  */
 
 import {
@@ -20,10 +20,13 @@ import {
     searchOpenLibrary,
     searchTmdbFilms,
     getTmdbRecommendations,
-    searchItunesMusic,
+    searchItunesMoviesAndTv,
+    searchDeezerMusic,
+    getDeezerArtistTopTrack,
     getListenBrainzSimilarMusic,
     searchArtInstitute,
     searchMetMuseum,
+    searchWikipediaCatalog,
     verifyAndHydrateCandidate
 } from './_pairingCatalogs.js';
 
@@ -37,7 +40,8 @@ function makeCacheKey(seed, lens) {
     const cleanTitle = String(seed.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60);
     const cleanCreator = String(seed.creator || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40);
     const med = String(seed.medium || 'any').toLowerCase();
-    return `pt:v1:${lens}:${med}:${cleanTitle}:${cleanCreator}`;
+    const kind = String(seed.entityKind || 'work').toLowerCase();
+    return `pt:v2:${lens}:${med}:${kind}:${cleanTitle}:${cleanCreator}`;
 }
 
 function buildDnaBridgesServer(seedDna, candDna, lens) {
@@ -100,6 +104,11 @@ function extractJsonObject(rawText) {
 async function runWorkersAiBridge(seed, lens, env) {
     if (!env?.AI) return null;
 
+    const isArtistSeed = seed.entityKind === 'artist';
+    const seedDescriptor = isArtistSeed
+        ? `Artist/Creator Seed: "${seed.title}" (${seed.medium === 'music' ? 'musical artist/band' : 'visual artist'}, context: ${seed.subLabel || seed.essence || 'signature body of work'})`
+        : `Work Seed: "${seed.title}" by ${seed.creator || 'Unknown'} (${seed.year || 'unknown year'}, medium: ${seed.medium}, type: ${seed.entityKind || 'work'}). Context: ${seed.essence || seed.subLabel || 'None'}.`;
+
     const lensInstruction = lens === 'counterpoint'
         ? 'COUNTERPOINT LENS (Productive Tension): Keep Scale, Density, and Reality close to the seed, while deliberately INVERTING Luminosity, Warmth, and Friction to balance or answer the seed.'
         : (lens === 'lineage'
@@ -107,9 +116,8 @@ async function runWorkersAiBridge(seed, lens, env) {
             : 'ECHO LENS (Same Soul): Pick real works across all four mediums that share the seed’s exact emotional atmosphere, pacing, color/sonic texture, and aesthetic DNA.');
 
     const prompt = `You are a museum curator and cultural sommelier for "The Pairing Table".
-Analyze the seed work below and recommend REAL, verifiable, well-known works across all 4 mediums (book, film, music, art) that pair with it.
-Seed: "${seed.title}" by ${seed.creator || 'Unknown'} (${seed.year || 'unknown year'}, medium: ${seed.medium}).
-Context: ${seed.essence || seed.subLabel || 'None'}.
+Analyze the seed below and recommend REAL, verifiable, well-known works across all 4 mediums (book, film, music, art) that pair with it.
+${seedDescriptor}
 
 ${lensInstruction}
 
@@ -129,9 +137,9 @@ Return STRICT JSON ONLY (no markdown fences, no commentary) matching this exact 
   "seedEssence": "One vivid, concrete 1-sentence curatorial summary of the seed.",
   "pairings": {
     "book": [ { "title": "Real Book Title", "creator": "Author Name", "year": 1990, "matchScore": 92, "lineageRel": "root", "rationale": "One sharp sentence explaining why they belong together.", "dna": { "luminosity": 50, "tempo": 50, "warmth": 50, "density": 50, "reality": 50, "friction": 50, "texture": 50, "scale": 50 } } ],
-    "film": [ ... 2 real films ... ],
-    "music": [ ... 2 real songs with exact song title & artist ... ],
-    "art": [ ... 2 real paintings/artworks ideally in public museum collections like Art Institute of Chicago, The Met, MoMA, or Louvre ... ]
+    "film": [ ... 2 real films or prestige TV series ... ],
+    "music": [ ... 2 real songs with exact song title & artist (never repeat the seed artist if seed is a music artist) ... ],
+    "art": [ ... 2 real paintings/artworks in major museum collections ... ]
   }
 }
 Provide exactly 2 verified candidates per medium (book, film, music, art). Never repeat the seed title itself.`;
@@ -162,16 +170,21 @@ async function runNativeCatalogFallback(seed, lens, env) {
         ? seed.tags.slice(0, 2).join(' ')
         : String(seed.movement || seed.title || '').split(/\s+/).slice(0, 2).join(' ');
 
-    const [books, films, music, artAic, artMet] = await Promise.all([
-        searchOpenLibrary(queryStem || seed.title, 2),
+    const artistQuery = seed.entityKind === 'artist' ? seed.title : seed.creator;
+
+    const [books, films, music, artAic, artMet, artWiki] = await Promise.all([
+        searchOpenLibrary(queryStem || seed.title, 3),
         seed.tmdbId
             ? getTmdbRecommendations(seed.tmdbId, env, 2)
-            : searchTmdbFilms(queryStem || seed.title, env, 2),
-        seed.medium === 'music' && seed.creator
-            ? getListenBrainzSimilarMusic(seed.creator, 2)
-            : searchItunesMusic(queryStem || seed.title, 2),
+            : (env?.TMDB_API_KEY
+                ? searchTmdbFilms(queryStem || seed.title, env, 3)
+                : searchItunesMoviesAndTv(queryStem || seed.title, 3)),
+        seed.medium === 'music' && artistQuery
+            ? getListenBrainzSimilarMusic(artistQuery, 3)
+            : searchDeezerMusic(queryStem || seed.title, 3, false).then(list => list.filter(x => x.entityKind === 'song')),
         searchArtInstitute(queryStem || seed.title, 2),
-        searchMetMuseum(queryStem || seed.title, 1)
+        searchMetMuseum(queryStem || seed.title, 1),
+        searchWikipediaCatalog(queryStem || seed.title, 'art', 2)
     ]);
 
     const seedDna = normalizeDna(seed.dna);
@@ -195,7 +208,7 @@ async function runNativeCatalogFallback(seed, lens, env) {
             book: decorate(books),
             film: decorate(films),
             music: decorate(music),
-            art: decorate([...artAic, ...artMet])
+            art: decorate([...artAic, ...artMet, ...artWiki])
         }
     };
 }
@@ -206,11 +219,13 @@ export async function onRequestGet(context) {
         return jsonResponse({
             ok: true,
             service: 'the-pairing-table',
+            version: '1.2',
             kvBound: Boolean(context.env?.PAIRING_KV),
             aiBound: Boolean(context.env?.AI),
             tmdbConfigured: Boolean(context.env?.TMDB_API_KEY),
+            deezerEnabled: true,
             listenBrainzEnabled: true,
-            openCatalogs: ['Open Library', 'ListenBrainz', 'MusicBrainz', 'Art Institute of Chicago', 'The Met', 'iTunes Search', 'Wikipedia/Wikidata']
+            openCatalogs: ['Deezer', 'ListenBrainz', 'MusicBrainz', 'Open Library', 'Google Books', 'Art Institute of Chicago', 'The Met', 'iTunes', 'Wikipedia']
         });
     }
     return jsonResponse({ ok: false, error: 'Use POST /api/pairing-board with { seed, lens } or GET ?health=1' }, 400);
@@ -231,8 +246,18 @@ export async function onRequestPost(context) {
         return jsonResponse({ ok: false, error: 'Missing seed.title.' }, 400);
     }
 
+    // If a Music Artist seed lacks a preview/portrait, opportunistically hydrate from Deezer
+    let hydratedSeed = { ...seed };
+    if (seed.medium === 'music' && seed.entityKind === 'artist' && (!seed.imageUrl || !seed.previewUrl)) {
+        const topTrack = await getDeezerArtistTopTrack(seed.deezerArtistId || seed.title);
+        if (topTrack) {
+            if (!hydratedSeed.imageUrl && topTrack.imageUrl) hydratedSeed.imageUrl = topTrack.imageUrl;
+            if (!hydratedSeed.previewUrl && topTrack.previewUrl) hydratedSeed.previewUrl = topTrack.previewUrl;
+        }
+    }
+
     const kv = context.env?.PAIRING_KV;
-    const cacheKey = makeCacheKey(seed, lens);
+    const cacheKey = makeCacheKey(hydratedSeed, lens);
 
     // LAYER 1: Cloudflare KV 30-Day Cache (0 Neurons · Instant)
     if (kv) {
@@ -251,14 +276,14 @@ export async function onRequestPost(context) {
         } catch { /* fall through cleanly */ }
     }
 
-    // LAYER 2: Cloudflare Workers AI Semantic Bridge + Step 3 Live Hydration
-    const aiResult = await runWorkersAiBridge(seed, lens, context.env);
+    // LAYER 2: Cloudflare Workers AI Semantic Bridge + Step 3 Live Multi-Provider Hydration
+    const aiResult = await runWorkersAiBridge(hydratedSeed, lens, context.env);
     if (aiResult) {
         const seedDna = normalizeDna(aiResult.seedDna);
         const enrichedSeed = {
-            ...seed,
+            ...hydratedSeed,
             dna: seedDna,
-            essence: seed.essence || aiResult.seedEssence || ''
+            essence: hydratedSeed.essence || aiResult.seedEssence || ''
         };
 
         const hydratedQuadrants = { book: [], film: [], music: [], art: [] };
@@ -296,8 +321,8 @@ export async function onRequestPost(context) {
         return jsonResponse(payload);
     }
 
-    // LAYER 3: Durable Native Catalog Fallback (Keyless ListenBrainz + Open Catalogs)
-    const fallback = await runNativeCatalogFallback(seed, lens, context.env);
+    // LAYER 3: Durable Native Catalog Fallback (Deezer + ListenBrainz + Open Catalogs)
+    const fallback = await runNativeCatalogFallback(hydratedSeed, lens, context.env);
     return jsonResponse({
         ok: true,
         seed: fallback.seed,
