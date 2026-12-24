@@ -1,8 +1,94 @@
 window.LAB_WORKBENCH_REGISTRY = {
   "version": "1.0.0",
   "generated": "2026-12-22",
-  "totalModules": 86,
+  "totalModules": 87,
   "workbenches": [
+    {
+      "id": "audio-culture-studio",
+      "vanity": "/curation-studio",
+      "title": "Audio & Culture Curation Studio",
+      "shortTitle": "Audio & Culture Studio",
+      "track": "discovery-matchers",
+      "trackLabel": "Track 03 • Smart Matchers & Discovery",
+      "eyebrow": "5-Module Audio Discovery & Cross-Media Curation Workbench",
+      "tagline": "Discover verified independent artists, trace sample lineage, and compare two generations of cross-media recommenders—Pairing Table v2.1 alongside Pairing Engine v3's 4-stage neural ranker.",
+      "shortTagline": "Five audio & cultural curation tools: verified indie discovery, sample lineage, Pairing Table v2.1, and Pairing Engine v3's 4-stage ranker.",
+      "problem": "Streaming algorithms trap listeners inside shallow genre loops and opaque feeds, while book, film, and music discovery live in disconnected silos.",
+      "howItWorks": "Unites five curation tools across two wings: Cross-Media Pairing Engines (Pairing Engine v3's Retrieval → Cross-Encoder → MMR → Rocchio funnel beside Pairing Table v2.1) and Audio Discovery & Lineage (Indie Signal, Listening Room, and Sample DNA).",
+      "takeaway": "Showcases side-by-side recommendation systems engineering—comparing transparent editorial matching (v2.1) against a multi-stage neural retrieval, re-ranking, and closed-loop feedback stack (v3).",
+      "specialMode": null,
+      "contextTitle": "Shared Curation Scratchpad",
+      "contextFields": [
+        {
+          "key": "seed",
+          "label": "Seed Work or Artist",
+          "placeholder": "e.g., Khruangbin, The Secret History, or Blade Runner"
+        },
+        {
+          "key": "lens",
+          "label": "Target Vibe / Lens",
+          "placeholder": "e.g., Echo, Counterpoint, or Deep Cuts"
+        },
+        {
+          "key": "notes",
+          "label": "Curation Notes",
+          "placeholder": "e.g., Friday night listening & reading menu"
+        }
+      ],
+      "tour": {
+        "themeLabel": "Audio Discovery & Cross-Media Curation",
+        "headline": "Five connected curation tools—including two generations of cross-media recommenders.",
+        "why": "Great curation combines human taste with transparent algorithms. Compare our 4-stage neural recommender (Pairing Engine v3) side-by-side with the editorial Pairing Table v2.1, then verify independent artists and trace sample DNA without leaving one studio.",
+        "tip": "Start on Part 01 (Pairing Engine v3) to test live 👍/👎 Rocchio feedback and Algorithm X-Ray, or jump straight to Part 02 for the preserved v2.1 Pairing Table."
+      },
+      "modules": [
+        {
+          "slug": "pairing-engine-v3",
+          "tab": "01 Pairing Engine v3",
+          "group": "Cross-Media Pairing",
+          "hint": "4-stage Vectorize + Cross-Encoder + MMR + Rocchio ranker",
+          "fullTitle": "Pairing Engine v3 — 4-Stage Neural Recommender",
+          "tag": "4-Stage Ranker • Vectorize + Cross-Encoder + D1",
+          "desc": "Meta/Spotify-style 4-stage funnel: multi-source retrieval, neural Cross-Encoder reranking, MMR diversity, 5-color hex swatch palette, Discovery Spectrum slider, and live 👍/👎 Rocchio feedback."
+        },
+        {
+          "slug": "the-pairing-table",
+          "tab": "02 Pairing Table v2.1",
+          "group": "Cross-Media Pairing",
+          "hint": "Editorial 8-Axis DNA sommelier & 5-color swatch",
+          "fullTitle": "The Pairing Table (v2.1) — Cultural Sommelier",
+          "tag": "Editorial Matcher • 8-Axis DNA + Hex Swatch",
+          "desc": "Preserved v2.1 editorial cross-media matcher with 8-Axis Aesthetic DNA sliders, Echo/Counterpoint/Lineage lenses, 30s audio previews, and 5-color hex swatch mood board."
+        },
+        {
+          "slug": "indie-signal",
+          "tab": "03 Indie Signal",
+          "group": "Audio Discovery & Lineage",
+          "hint": "Find verified indie bands via ListenBrainz data",
+          "fullTitle": "Indie Signal — Verified Independent Band Scout",
+          "tag": "Music Discovery • ListenBrainz + MusicBrainz",
+          "desc": "Surface genuinely independent musicians using ListenBrainz similarity graphs and MusicBrainz major-label ownership checks."
+        },
+        {
+          "slug": "indie-listening-room",
+          "tab": "04 Listening Room",
+          "group": "Audio Discovery & Lineage",
+          "hint": "Audition & check label independence on artists",
+          "fullTitle": "Indie Listening Room — Live Artist Audition Deck",
+          "tag": "Audio Curation • 30s Previews + Label Check",
+          "desc": "Preview tracks inline, inspect release labels, and assemble independent listening sessions without major-label algorithm bias."
+        },
+        {
+          "slug": "sample-dna-explainer",
+          "tab": "05 Sample DNA",
+          "group": "Audio Discovery & Lineage",
+          "hint": "Trace master vs. publishing sample clearance lineage",
+          "fullTitle": "Sample DNA — Songwriting Lineage & Clearance Explainer",
+          "tag": "Music Craft • Sample Lineage & Rights",
+          "desc": "Trace how iconic songs borrow, flip, and clear historical recordings across master and publishing rights."
+        }
+      ]
+    },
     {
       "id": "travel-command-suite",
       "vanity": "/travel-suite",

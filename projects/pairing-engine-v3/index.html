@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pairing Engine v3 — 4-Stage Neural Recommender | Digital Strategy Lab</title>
+    <meta name="description" content="A Meta and Spotify-inspired 4-stage recommendation engine combining Two-Tower Vector Retrieval, Neural Cross-Encoder Reranking, MMR Diversity, 5-Color Hex Swatches, and live Rocchio feedback.">
+
+    <script>
+        (function () {
+            try {
+                var h = new Date().getHours();
+                var clockTheme = (h >= 6 && h < 19) ? 'day' : 'night';
+                var saved = localStorage.getItem('pairing_v3_theme_pref_v1');
+                var t = (saved === 'day' || saved === 'night') ? saved : clockTheme;
+                document.documentElement.setAttribute('data-theme', t);
+                document.documentElement.style.colorScheme = t === 'night' ? 'dark' : 'light';
+            } catch (e) {}
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <link rel="stylesheet" href="/projects/pairing-engine-v3/styles.css">
+</head>
+<body>
+    <div class="top-progress-bar" id="topProgressBar" hidden aria-hidden="true"><div class="top-progress-fill"></div></div>
+    <a class="skip-link" href="#v3Main">Skip to recommendations</a>
+
+    <header class="site-header" id="siteHeader">
+        <div class="container header-inner">
+            <div class="header-left">
+                <a href="/projects/audio-culture-studio/" class="back-link">← Audio &amp; Culture Curation Studio</a>
+                <span class="header-divider" aria-hidden="true">/</span>
+                <a href="/" class="back-sub">Lab Home</a>
+            </div>
+            <div class="header-right">
+                <span class="backend-pill" id="backendPill">Checking 4-Stage Pipeline…</span>
+                <div class="theme-control-group">
+                    <button type="button" class="theme-toggle-btn" id="themeToggleBtn">
+                        <span id="themeIcon" aria-hidden="true">☀</span>
+                        <strong id="themeLabel">Gallery Day</strong>
+                    </button>
+                    <button type="button" class="theme-reset-btn" id="themeResetBtn" hidden>Auto</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="v3Main" class="container main-shell">
+        <section class="masthead">
+            <span class="eyebrow">Audio &amp; Culture Curation Studio · Module 05 · 4-Stage Recommender Architecture</span>
+            <h1 class="display-title">Pairing Engine v3</h1>
+            <p class="masthead-lead">
+                Built like a real streaming &amp; discovery stack: <strong>Two-Tower Retrieval</strong> pulls verified candidates across books, films, and music, a <strong>Cross-Encoder</strong> neural model scores each pair, <strong>MMR</strong> enforces diversity alongside a <strong>5-color hex palette</strong>, and clicking <strong>👍 / 👎</strong> live-shifts your session vector with a <strong>Rocchio Update</strong>.
+            </p>
+
+            <details class="walkthrough-drawer">
+                <summary class="walkthrough-summary">
+                    <span>How This 4-Stage Recommender Works (Plain-English Architecture Guide)</span>
+                    <span class="walkthrough-cue">Open Guide ▾</span>
+                </summary>
+                <div class="walkthrough-body">
+                    <div class="triad-grid">
+                        <div class="triad-card">
+                            <span class="triad-label">Stage 1 · Retrieval</span>
+                            <p>Combines <strong>Cloudflare Vectorize</strong> 768-dim semantic nearest neighbors with live collaborative graphs (TMDB, Deezer Related, ReccoBeats DSP, ListenBrainz, Open Library) to assemble 60–100 verified candidates.</p>
+                        </div>
+                        <div class="triad-card">
+                            <span class="triad-label">Stage 2 · Neural Ranking</span>
+                            <p>Runs Cloudflare Workers AI’s <strong>Cross-Encoder</strong> (<code>bge-reranker-base</code>) and blends 5 transparent signals—Neural Rerank, Semantic Vector, Collab Graph, Discovery Spectrum fit, and Bayesian-smoothed D1 crowd clicks.</p>
+                        </div>
+                        <div class="triad-card">
+                            <span class="triad-label">Stage 3 &amp; 4 · MMR + Feedback</span>
+                            <p><strong>MMR</strong> prevents repetitive creators and generates fresh Swap options. Clicking <strong>👍 Spot On</strong> or <strong>👎 Not This Vibe</strong> applies a live <strong>Rocchio Update</strong> to steer your session and logs anonymous feedback to D1.</p>
+                        </div>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <!-- Unified Search Deck -->
+        <section class="search-deck" aria-label="Search for any book, film, or music seed">
+            <div class="search-top-controls">
+                <div class="medium-filter-group" id="mediumFilterGroup" role="group" aria-label="Filter search by medium">
+                    <button type="button" class="filter-pill is-active" data-medium-filter="all" aria-pressed="true">All</button>
+                    <button type="button" class="filter-pill medium-book" data-medium-filter="book" aria-pressed="false">Books</button>
+                    <button type="button" class="filter-pill medium-film" data-medium-filter="film" aria-pressed="false">Films &amp; TV</button>
+                    <button type="button" class="filter-pill medium-music" data-medium-filter="music" aria-pressed="false">Music</button>
+                </div>
+                <button type="button" class="btn-editorial btn-subtle" id="surpriseBtn">✦ Surprise Seed</button>
+            </div>
+
+            <div class="search-shell">
+                <form id="seedSearchForm" class="search-form" autocomplete="off">
+                    <label for="seedSearchInput" class="sr-only">Type any book, film, TV show, song, or musical artist</label>
+                    <input id="seedSearchInput" class="search-input" type="search" placeholder="Type any book, movie, TV show, song, or musical artist (e.g., The Secret History, Blade Runner, Khruangbin, Dune)…">
+                    <button type="submit" class="search-submit-btn" id="searchSubmitBtn">Run 4-Stage Ranker</button>
+                </form>
+                <div id="searchDropdown" class="search-dropdown" hidden></div>
+            </div>
+
+            <div class="featured-row">
+                <span class="featured-label">Quick Seeds:</span>
+                <div class="featured-chips" id="featuredChips"></div>
+            </div>
+        </section>
+
+        <!-- Steering Controls: Pairing Lens + Discovery Spectrum Slider -->
+        <section class="steering-grid" aria-label="Steer the recommendation ranker">
+            <div class="lens-switcher" id="lensSwitcher" role="group" aria-label="Pairing lens">
+                <button type="button" class="lens-btn is-active" data-lens="echo" aria-pressed="true">
+                    <strong>Echo</strong>
+                    <span>Same Soul · Max semantic &amp; graph fit</span>
+                </button>
+                <button type="button" class="lens-btn" data-lens="counterpoint" aria-pressed="false">
+                    <strong>Counterpoint</strong>
+                    <span>Productive Tension · Flips light, warmth &amp; friction</span>
+                </button>
+                <button type="button" class="lens-btn" data-lens="lineage" aria-pressed="false">
+                    <strong>Lineage</strong>
+                    <span>Roots &amp; Ripples · Era-spanning ancestry</span>
+                </button>
+            </div>
+
+            <div class="spectrum-card">
+                <div class="spectrum-head">
+                    <label for="discoverySlider"><strong>Discovery Spectrum</strong></label>
+                    <span class="spectrum-readout" id="discoveryReadout">50 · Balanced</span>
+                </div>
+                <div class="spectrum-track-wrap">
+                    <span class="spectrum-end">Deep Cuts</span>
+                    <input type="range" id="discoverySlider" min="0" max="100" step="5" value="50">
+                    <span class="spectrum-end is-right">Mainstream Icons</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Active Session Rocchio Feedback Banner -->
+        <div class="rocchio-bar" id="rocchioBar" hidden role="status">
+            <span id="rocchioText">Session Rocchio Vector Active</span>
+            <button type="button" class="btn-editorial btn-ghost btn-xs" id="resetRocchioBtn">Reset Session Taste</button>
+        </div>
+
+        <!-- Prominent Loading Stage & Completion Banner -->
+        <section class="board-loading-stage" id="loadingStage" hidden role="status" aria-live="assertive">
+            <div class="loading-stage-inner">
+                <div class="loading-spinner" aria-hidden="true"></div>
+                <div>
+                    <span class="loading-eyebrow">4-STAGE RECOMMENDER RUNNING</span>
+                    <h2 class="loading-title" id="loadingTitle">Running 4-Stage Funnel…</h2>
+                    <p class="loading-sub">Retrieving Vectorize + Collaborative candidates → Neural Cross-Encoder scoring → MMR Diversity re-ranking → 5-Color Swatch…</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="board-ready-banner" id="readyBanner" hidden role="status" aria-live="polite">
+            <span class="ready-check" aria-hidden="true">✓</span>
+            <span id="readyText">Ranking complete.</span>
+        </div>
+
+        <!-- Live 4-Stage Pipeline Telemetry Strip -->
+        <div class="pipeline-bar" id="pipelineBar" aria-label="4-Stage Pipeline Status"></div>
+
+        <!-- Active Seed Spotlight -->
+        <section class="seed-spotlight-card" id="seedSpotlight" aria-live="polite"></section>
+
+        <!-- 4-Card Output Salon (Book · Film · Music · 5-Color Hex Palette) -->
+        <section class="salon-section">
+            <div class="salon-head">
+                <div>
+                    <h2 class="section-heading">Ranked Pairing Salon</h2>
+                    <p class="section-sub">Open <strong>Algorithm X-Ray</strong> on any card to inspect all 5 ranking signals, or click <strong>👍 / 👎</strong> to live-adapt the session vector.</p>
+                </div>
+                <div class="salon-actions">
+                    <button type="button" class="btn-editorial btn-subtle" id="copyMenuBtn">Copy Menu (MD)</button>
+                    <button type="button" class="btn-editorial btn-primary" id="copyLinkBtn">Share Link</button>
+                </div>
+            </div>
+            <div class="quadrant-grid" id="quadrantGrid"></div>
+        </section>
+
+        <!-- Rabbit-Hole Trail -->
+        <section class="trail-section" id="trailSection" hidden>
+            <div class="trail-head">
+                <span class="eyebrow">Rabbit-Hole Trail</span>
+                <button type="button" class="btn-editorial btn-ghost btn-xs" id="clearTrailBtn">Trim Trail</button>
+            </div>
+            <div class="trail-bar" id="trailBar"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="siteFooter">
+        <div class="container">
+            <p><strong>Pairing Engine v3</strong> · Part of <a href="/projects/audio-culture-studio/">Audio &amp; Culture Curation Studio</a> on <a href="/">cgibsonlab.com</a> · Zero logins, zero PII, $0/mo Cloudflare Vectorize + Workers AI + D1 architecture.</p>
+        </div>
+    </footer>
+
+    <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
+    <script type="module" src="/projects/pairing-engine-v3/js/main.js"></script>
+</body>
+</html>

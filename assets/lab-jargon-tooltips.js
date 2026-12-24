@@ -837,6 +837,36 @@
         "title": "Archival Gallery Plaque",
         "plain": "A debossed museum wall-label card used when a post-1930 modern artwork is still protected by copyright.",
         "why": "Preserves full artist, year, movement, and museum catalog links respectfully instead of showing broken images or unlicensed thumbnails."
+    },
+    "Two-Tower Retrieval": {
+        "title": "Two-Tower Retrieval (Candidate Generation)",
+        "plain": "A fast first-stage search method that turns a user’s seed and every catalog item into matching numeric vectors so thousands of works can be narrowed to ~60 strong candidates in milliseconds.",
+        "why": "Used by Meta, Spotify, and YouTube to search massive libraries instantly before running slower, smarter ranking models."
+    },
+    "Cross-Encoder": {
+        "title": "Neural Cross-Encoder Reranker",
+        "plain": "A specialized AI model that reads the seed work and each shortlisted candidate side-by-side in one pass to score how genuinely well they match.",
+        "why": "Far more accurate than simple keyword overlap or single-vector cosine distance, while staying fast because it only scores the top shortlist."
+    },
+    "MMR": {
+        "title": "MMR (Maximal Marginal Relevance)",
+        "plain": "A diversity re-ranking rule that picks high-scoring recommendations while penalizing items that are too similar to ones already chosen.",
+        "why": "Stops recommendation feeds from showing three works by the same creator or repeating identical tropes."
+    },
+    "Rocchio Update": {
+        "title": "Rocchio Session Vector Update",
+        "plain": "A classic information-retrieval formula that nudges your active search vector closer to items you thumbs-up and further away from items you thumbs-down.",
+        "why": "Lets recommendations adapt to your taste immediately in a single session with zero account login."
+    },
+    "Bayesian Smoothing": {
+        "title": "Bayesian Smoothing (Crowd CTR Prior)",
+        "plain": "Blending real user engagement counts with a modest neutral prior so an item with 1 lucky click does not outrank a proven favorite with 50 clicks.",
+        "why": "Keeps crowd-learning rankings stable and honest when traffic is still growing."
+    },
+    "Cloudflare Vectorize": {
+        "title": "Cloudflare Vectorize (Edge Vector Database)",
+        "plain": "Cloudflare’s serverless vector index that stores semantic embeddings and runs millisecond nearest-neighbor searches directly at the edge.",
+        "why": "Unlocks real semantic catalog retrieval across thousands of books, films, and songs inside Cloudflare’s $0/month free tier."
     }
 };
 

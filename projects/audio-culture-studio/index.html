@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio &amp; Culture Curation Studio | Digital Strategy Lab</title>
+    <meta name="description" content="A 5-module audio discovery and cross-media curation workbench combining Indie Signal, Listening Room, Sample DNA, The Pairing Table (v2.1), and Pairing Engine v3 (4-Stage Neural Ranker).">
+    <link rel="canonical" href="https://cgibsonlab.com/projects/audio-culture-studio/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23181715'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' font-weight='700' fill='%23fdba74' text-anchor='middle'>CG</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/editorial-theme.css">
+    <link rel="stylesheet" href="/assets/lab-workbench.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <script src="/assets/lab-workbench-registry.js" defer></script>
+    <script src="/assets/lab-workbench.js" defer></script>
+</head>
+<body class="workbench-page" data-track="discovery-matchers" data-suite="audio-culture-studio">
+    <nav class="wb-nav" aria-label="Workbench navigation">
+        <div class="wb-nav-inner">
+            <a href="/" class="wb-back-link">&larr; Back to Digital Strategy Lab</a>
+            <div class="wb-nav-right">
+                <span class="wb-nav-pill">Track 03 • Smart Matchers &amp; Discovery &bull; 5 Modules</span>
+                <a href="https://github.com/cgibsapps/digital-strategy-lab/blob/main/docs/guides/audio-culture-studio-guide.md" target="_blank" rel="noopener" class="wb-nav-btn">Read Guide &#8599;</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="wb-container">
+        <header class="wb-header">
+            <div class="wb-header-copy">
+                <p class="wb-eyebrow">5-Module Audio Discovery &amp; Cross-Media Curation Workbench</p>
+                <h1>Audio &amp; Culture Curation Studio</h1>
+                <p class="wb-subtitle">Discover verified independent artists, trace songwriting sample lineage, compare two generations of cross-media recommenders (Pairing Table v2.1 vs. Pairing Engine v3’s 4-stage neural ranker), and keep shared curation notes across every tab.</p>
+            </div>
+            <div class="wb-header-actions">
+                <button type="button" id="wbCopyModuleLinkBtn" class="wb-btn">Copy Module Link</button>
+                <a href="/projects/pairing-engine-v3/" id="wbOpenStandaloneLink" target="_blank" rel="noopener" class="wb-btn primary">Open Active Standalone &#8599;</a>
+            </div>
+        </header>
+
+        <details class="tool-notes-drawer">
+            <summary>How This 5-Module Curation Studio Fits Together (Plain-English Guide)</summary>
+            <div class="tool-notes-body">
+                <div class="wb-triad-grid">
+                    <div class="wb-triad-card">
+                        <h3>The Problem</h3>
+                        <p>Streaming algorithms trap listeners inside shallow genre loops and black-box feeds, while book, film, and music discovery live in completely disconnected apps.</p>
+                    </div>
+                    <div class="wb-triad-card">
+                        <h3>How It Works</h3>
+                        <p>Two complementary wings inside one studio: <strong>Audio Discovery &amp; Lineage</strong> (Indie Signal, Listening Room, Sample DNA) and <strong>Cross-Media Pairing Engines</strong> (The Pairing Table v2.1 alongside Pairing Engine v3’s 4-stage Retrieval → Cross-Encoder → MMR → Rocchio funnel).</p>
+                    </div>
+                    <div class="wb-triad-card">
+                        <h3>Leadership Takeaway</h3>
+                        <p>Demonstrates side-by-side recommendation system evolution—comparing transparent editorial curation (v2.1) against production-grade multi-stage neural ranking and closed-loop feedback (v3).</p>
+                    </div>
+                </div>
+                <ol class="wb-guide-steps">
+                    <li><strong>Pairing Engine v3 (4-Stage Ranker)</strong> — Meta/Spotify-style Retrieval → Cross-Encoder → MMR Diversity → live 👍/👎 Rocchio feedback &amp; 5-color swatch.</li>
+                    <li><strong>The Pairing Table (v2.1)</strong> — Editorial cultural sommelier with 8-Axis DNA, Room Equalizer, and 5-color hex palette (preserved untouched).</li>
+                    <li><strong>Indie Signal</strong> — Discover verified independent artists via ListenBrainz + MusicBrainz major-label detection.</li>
+                    <li><strong>Listening Room</strong> — Audition independent acts with inline previews and label checks.</li>
+                    <li><strong>Sample DNA</strong> — Trace classic samples and master vs. publishing clearance lineage.</li>
+                </ol>
+            </div>
+        </details>
+
+        <div id="wbSpecialMount"></div>
+        <div id="wbContextMount"></div>
+
+        <section aria-label="Interactive module workbench">
+            <div class="wb-module-nav-wrap" id="wbModuleNav"></div>
+
+            <div class="wb-active-bar">
+                <div class="wb-active-meta">
+                    <h2 class="wb-active-title" id="wbActiveTitle">Pairing Engine v3 — 4-Stage Neural Recommender</h2>
+                    <p class="wb-active-desc" id="wbActiveDesc">Retrieval (Vectorize + Collab Graphs) → Neural Cross-Encoder → MMR Diversity + 5-Color Swatch → live 👍/👎 Rocchio session steering &amp; D1 crowd learning.</p>
+                </div>
+                <div class="wb-active-actions">
+                    <span class="wb-step-indicator" id="wbStepIndicator">Module 1 of 5</span>
+                </div>
+            </div>
+
+            <div class="wb-stage" id="wbStage">
+                <div class="wb-loading" id="wbLoading">
+                    <span class="wb-spinner" aria-hidden="true"></span>
+                    <span>Loading module&hellip;</span>
+                </div>
+            </div>
+
+            <div class="wb-workflow-footer">
+                <button type="button" id="wbPrevBtn" class="wb-btn">&larr; Start of Studio</button>
+                <span class="wb-step-indicator">All 5 curation modules stay live in memory while you switch tabs.</span>
+                <button type="button" id="wbNextBtn" class="wb-btn primary">Next Module &rarr;</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="wb-footer">
+        <span>&copy; 2026 Christian Gibson &bull; Digital Strategy Lab (Washington, DC) &bull; Zero-Login Browser Workbench</span>
+        <span>Clean URL: <a href="/curation-studio">cgibsonlab.com/curation-studio</a></span>
+    </footer>
+</body>
+</html>

@@ -6,12 +6,13 @@ Every prototype runs live on zero-cost static hosting or Cloudflare Pages Edge F
 
 ---
 
-## Modular Lab Architecture — 13 Flagship Workbenches + 5 Standalones (86 Modules)
+## Modular Lab Architecture — 14 Flagship Workbenches + 5 Standalones (87 Modules)
 
-All 86 tools remain live at their original `/projects/<slug>/` URLs and are now unified into **13 Flagship Multi-Module Workbenches** (with shared workflow context, keep-alive tabs, and `?module=` deep-linking) plus **5 Standalones** (`the-pairing-table`, `rollcall-live`, `mind-game`, `survive-launch-friday`, `anyone-but-cowboys`):
+All 87 tools remain live at their original `/projects/<slug>/` URLs and are now unified into **14 Flagship Multi-Module Workbenches** (with shared workflow context, keep-alive tabs, and `?module=` deep-linking) plus **5 Standalones** (`the-pairing-table`, `rollcall-live`, `mind-game`, `survive-launch-friday`, `anyone-but-cowboys`):
 
 | Flagship Workbench | Live Route & Guide | Scope | What It Unifies |
 | :--- | :--- | :--- | :--- |
+| **Audio & Culture Curation Studio** | [/curation-studio](https://cgibsonlab.com/projects/audio-culture-studio/) · [Guide](/docs/guides/audio-culture-studio-guide.md) | 5 modules | Verified indie artist discovery, listening room, sample DNA lineage, Pairing Table v2.1, and Pairing Engine v3's 4-stage Vectorize + Cross-Encoder + MMR + Rocchio recommender. |
 | **Rollcall & Smart Travel Command Suite** | [/travel-suite](https://cgibsonlab.com/projects/travel-command-suite/) · [Guide](/docs/guides/travel-command-suite-guide.md) | 8 modules | Plan where to go, audit whether a deal is real, compare fly vs. drive, decode foreign fees, map layovers & jet lag, and stress-test a full group trip in one place. |
 | **Human Operating System Workbench** | [/human-os-workbench](https://cgibsonlab.com/projects/human-os-workbench/) · [Guide](/docs/guides/human-os-workbench-guide.md) | 8 modules | Audit your decade, practice staying calm in heated moments, rewire fixed self-talk, design identity-affirming home habits, curate a clickbait-free learning diet, and run a weekly family seminar. |
 | **Common Thread Studio — DC Social Connection** | [/common-thread-studio](https://cgibsonlab.com/projects/common-thread-studio/) · [Guide](/docs/guides/common-thread-studio-guide.md) | 4 modules | Explore the entire Washington, DC speed-dating & social connection concept in one studio: consumer phone prototype, unit-economics blueprint, soft-75% pool simulator, and live Thursday-night host run-of-show. |
@@ -29,7 +30,7 @@ All 86 tools remain live at their original `/projects/<slug>/` URLs and are now 
 ---
 
 ## Tailored Shareable Views (`?focus=` Deep-Links)
-* **Full 86-Tool Catalog:** [https://cgibsonlab.com/](https://cgibsonlab.com/)
+* **Full 87-Tool Catalog:** [https://cgibsonlab.com/](https://cgibsonlab.com/)
 * **B2B & Agency Strategy View:** [https://cgibsonlab.com/?focus=agency](https://cgibsonlab.com/?focus=agency)
 * **Editorial, SEO & Governance View:** [https://cgibsonlab.com/?focus=editorial](https://cgibsonlab.com/?focus=editorial)
 * **Higher Ed, Fundraising & Civic View:** [https://cgibsonlab.com/?focus=mission](https://cgibsonlab.com/?focus=mission)
@@ -44,7 +45,7 @@ All 86 tools remain live at their original `/projects/<slug>/` URLs and are now 
 
 ---
 
-## Complete 7-Track Catalog (86 Live Prototypes)
+## Complete 7-Track Catalog (87 Live Prototypes)
 
 ### Track 01: Editorial Strategy, Search & Content Governance (6 Tools)
 Everyday editorial systems that help writers and strategists publish clearer copy, show up in Google and AI search results, keep old articles fresh, and protect team bandwidth.

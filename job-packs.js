@@ -45,7 +45,8 @@ window.LAB_JOB_PACKS = {
             'festival-clash-planner',
             'indie-signal',
             'indie-listening-room',
-            'the-pairing-table'
+            'the-pairing-table',
+            'pairing-engine-v3'
         ]
     },
     'politics': {
