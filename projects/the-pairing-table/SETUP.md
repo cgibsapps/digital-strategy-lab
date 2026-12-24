@@ -117,3 +117,11 @@ Open the **Deployments** tab, click `•••` on the latest deploy, and select
 * **Movies, TV Shows & Directors:** Upgrades TMDB to `/search/multi` (covering films, TV series, and directors’ `known_for` works) and adds keyless **iTunes Movie/TV Search** + validated Wikipedia Cinema.
 * **Global Fine Art & Modern Artists:** Boosts iconic paintings/prints/sculptures in **Art Institute of Chicago** & **The Met** (`isHighlight=true` first), and always includes **Global Wikipedia Fine Art** so non-AIC/non-Met masterpieces (*Mona Lisa*, *Guernica*, *The Scream*, *Frida Kahlo*, *Basquiat*, *Yayoi Kusama*) always surface.
 * **Balanced Multi-Medium Slots & 4-Medium Escape Hatch:** Guarantees reserved slots per medium in `All Mediums` mode plus a persistent bottom bar to send *any* typed title or artist straight to the 3-Layer Engine.
+
+
+---
+
+## 6. What’s New in v1.3 (Aesthetic DNA & Anti-Repetition Curation Fix)
+* **Zero Flat-50 Aesthetic DNA:** Eliminates the bug where unknown/typed titles defaulted to `50` across all 8 axes. Both the server and client now enrich sparse seeds via **Wikipedia + MusicBrainz genre tags** and score them through a **100+ genre/movement Aesthetic DNA estimator**, with an automatic `isFlatDefaultDna()` guard that rejects flat 50s from any cache or fallback.
+* **No More Stuck Frank Ocean / Great Wave Pairings:** Layer 3 now translates each seed's 8-axis DNA into real medium-specific catalog queries (art movements for AIC/The Met/Wikipedia, musical moods for Deezer/ListenBrainz, literary themes for Open Library/Google Books, cinema moods for TMDB/Apple Film) instead of searching art museums for a musician's name and backfilling with the same center-50 anchors.
+* **Upgraded Layer 2 Cloudflare Workers AI:** Promotes `@cf/meta/llama-3.3-70b-instruct-fp8-fast` to first priority, enables structured JSON mode + trailing-comma JSON repair, removes placeholder `50`s from the prompt, proposes 3 verified works per medium, and bumps KV cache keys to `pt:v3:` so any stale all-50s cached boards refresh immediately.

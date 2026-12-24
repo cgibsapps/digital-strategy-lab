@@ -1,5 +1,5 @@
 /**
- * Aesthetic DNA Math & Cross-Media Pairing Engine
+ * Aesthetic DNA Math & Cross-Media Pairing Engine (v1.3)
  * Shared by Layer 1 (Curated Anchor Graph), Layer 3 (Open Catalog Fallback),
  * and the interactive "Tune the Room" 8-axis equalizer.
  */
@@ -28,31 +28,96 @@ export const LENS_CONFIG = {
 };
 
 const KEYWORD_DNA_SIGNALS = [
-    // Luminosity
-    { terms: ['noir', 'night', 'midnight', 'dark', 'shadow', 'gothic', 'horror', 'vampire', 'chiaroscuro', 'dystopia', 'black', 'eclipse'], delta: { luminosity: -34, friction: 16 } },
-    { terms: ['sun', 'sunlit', 'summer', 'bright', 'pastel', 'garden', 'morning', 'golden', 'beach', 'california', 'solarpunk', 'joy', 'comedy'], delta: { luminosity: 32, warmth: 16, friction: -18 } },
-    // Tempo
-    { terms: ['ambient', 'quiet', 'slow', 'still', 'meditative', 'minimal', 'calm', 'sleep', 'silence', 'lullaby', 'pastoral', 'contemplative'], delta: { tempo: -32, friction: -14 } },
-    { terms: ['action', 'chase', 'punk', 'thriller', 'kinetic', 'fast', 'rock', 'hip-hop', 'rap', 'heist', 'war', 'dance', 'house', 'drum', 'metal', 'adventure'], delta: { tempo: 32, friction: 10 } },
-    // Warmth
-    { terms: ['romance', 'love', 'tender', 'family', 'friendship', 'heart', 'cozy', 'soul', 'warm', 'kindness', 'folk', 'intimate', 'gentle', 'holiday'], delta: { warmth: 30, friction: -14 } },
-    { terms: ['cold', 'detached', 'cynical', 'alienation', 'clinical', 'satire', 'ironic', 'bleak', 'brutal', 'crime', 'killer', 'paranoia'], delta: { warmth: -30, friction: 24 } },
-    // Density
-    { terms: ['minimal', 'spare', 'haiku', 'solo', 'acoustic', 'monochrome', 'simple', 'clean', 'zen', 'line'], delta: { density: -30 } },
-    { terms: ['baroque', 'ornate', 'epic', 'symphony', 'opera', 'mosaic', 'fantasy', 'lush', 'maximalist', 'tapestry', 'psychedelic', 'complex', 'jazz'], delta: { density: 28 } },
-    // Reality
-    { terms: ['sci-fi', 'science fiction', 'fantasy', 'surreal', 'dream', 'magic', 'magical', 'myth', 'ghost', 'space', 'alien', 'spirit', 'fable', 'cyberpunk', 'anime', 'animation'], delta: { reality: 34 } },
-    { terms: ['documentary', 'memoir', 'biography', 'history', 'historical', 'realism', 'journalism', 'true', 'slice-of-life', 'everyday', 'essay'], delta: { reality: -28 } },
-    // Friction
-    { terms: ['thriller', 'horror', 'tragedy', 'dread', 'war', 'apocalypse', 'mystery', 'murder', 'suspense', 'grief', 'rebellion', 'protest', 'crime'], delta: { friction: 32 } },
-    { terms: ['healing', 'restorative', 'peace', 'comfort', 'serene', 'whimsical', 'feel-good', 'tea', 'nature', 'botanical', 'spa'], delta: { friction: -30, warmth: 14 } },
-    // Texture
-    { terms: ['synth', 'electronic', 'cyberpunk', 'neon', 'digital', 'pop', 'chrome', 'robot', 'disco', 'techno', 'house', 'industrial', 'futuristic'], delta: { texture: 36 } },
-    { terms: ['oil', 'woodblock', 'acoustic', 'wood', 'folk', 'classical', 'piano', 'violin', 'hand', 'watercolor', 'marble', 'forest', 'ocean', 'ceramic', 'linen'], delta: { texture: -28 } },
-    // Scale
-    { terms: ['epic', 'empire', 'galaxy', 'cosmos', 'ocean', 'mountain', 'planet', 'saga', 'symphony', 'world', 'odyssey', 'century', 'apocalyptic'], delta: { scale: 36 } },
-    { terms: ['portrait', 'diary', 'bedroom', 'chamber', 'cafe', 'diner', 'letter', 'conversation', 'apartment', 'interior', 'small'], delta: { scale: -30 } }
+    // Music Genres & Styles
+    { terms: ['country', 'americana', 'bluegrass', 'nashville', 'folk rock', 'roots', 'alt-country', 'outlaw country', 'southern rock'],
+      delta: { luminosity: 22, tempo: 6, warmth: 26, density: -10, reality: -26, friction: -12, texture: -32, scale: -8 } },
+    { terms: ['hip hop', 'hip-hop', 'rap', 'trap', 'boom bap', 'drill', 'grime'],
+      delta: { luminosity: -10, tempo: 24, warmth: 4, density: 18, reality: -16, friction: 22, texture: 24, scale: 14 } },
+    { terms: ['r&b', 'rnb', 'neo-soul', 'neo soul', 'quiet storm', 'contemporary r&b', 'smooth soul'],
+      delta: { luminosity: -18, tempo: -14, warmth: 26, density: 4, reality: 4, friction: -14, texture: 10, scale: -22 } },
+    { terms: ['soul', 'motown', 'gospel', 'funk', 'disco', 'boogie', 'groove'],
+      delta: { luminosity: 24, tempo: 18, warmth: 32, density: 14, reality: -12, friction: -22, texture: -12, scale: 6 } },
+    { terms: ['jazz', 'bebop', 'hard bop', 'modal jazz', 'cool jazz', 'bossa nova', 'swing', 'saxophone', 'trumpet'],
+      delta: { luminosity: -16, tempo: -12, warmth: 14, density: 14, reality: 8, friction: -10, texture: -30, scale: -18 } },
+    { terms: ['metal', 'heavy metal', 'thrash', 'death metal', 'black metal', 'doom metal', 'hardcore', 'nu metal'],
+      delta: { luminosity: -36, tempo: 36, warmth: -28, density: 30, reality: 16, friction: 42, texture: 22, scale: 28 } },
+    { terms: ['punk', 'post-punk', 'emo', 'grunge', 'garage rock', 'noise rock', 'ska'],
+      delta: { luminosity: -14, tempo: 34, warmth: -8, density: 6, reality: -16, friction: 34, texture: 8, scale: -10 } },
+    { terms: ['shoegaze', 'dream pop', 'ethereal', 'slowcore', 'ambient pop', 'chillwave', 'bedroom pop'],
+      delta: { luminosity: -8, tempo: -24, warmth: 12, density: 18, reality: 34, friction: -8, texture: 26, scale: -8 } },
+    { terms: ['psychedelic', 'psych rock', 'krautrock', 'space rock', 'stoner rock'],
+      delta: { luminosity: 8, tempo: 6, warmth: 10, density: 26, reality: 38, friction: 6, texture: 16, scale: 26 } },
+    { terms: ['indie rock', 'indie pop', 'alternative rock', 'britpop', 'indie'],
+      delta: { luminosity: 10, tempo: 12, warmth: 12, density: 4, reality: 4, friction: 6, texture: -6, scale: -10 } },
+    { terms: ['electronic', 'synthwave', 'synth-pop', 'synthpop', 'techno', 'house', 'edm', 'club', 'hyperpop', 'electro', 'trance', 'dubstep', 'drum and bass', 'idm'],
+      delta: { luminosity: -6, tempo: 30, warmth: -8, density: 16, reality: 22, friction: 10, texture: 42, scale: 14 } },
+    { terms: ['ambient', 'drone', 'new age', 'minimalism', 'soundscape', 'meditation', 'chillout', 'lo-fi', 'lofi'],
+      delta: { luminosity: 6, tempo: -38, warmth: 8, density: -28, reality: 28, friction: -28, texture: 14, scale: 18 } },
+    { terms: ['classical', 'orchestral', 'symphony', 'baroque', 'chamber', 'concerto', 'opera', 'sonata', 'piano'],
+      delta: { luminosity: 8, tempo: -16, warmth: 12, density: 22, reality: 10, friction: -8, texture: -36, scale: 26 } },
+    { terms: ['folk', 'acoustic', 'singer-songwriter', 'celtic', 'ballad', 'chamber folk'],
+      delta: { luminosity: 10, tempo: -20, warmth: 24, density: -24, reality: -10, friction: -14, texture: -38, scale: -26 } },
+    { terms: ['blues', 'delta blues', 'chicago blues'],
+      delta: { luminosity: -18, tempo: -8, warmth: 16, density: -14, reality: -22, friction: 16, texture: -30, scale: -22 } },
+    { terms: ['reggae', 'dub', 'afrobeat', 'afropop', 'highlife', 'dancehall', 'tropical'],
+      delta: { luminosity: 30, tempo: 14, warmth: 28, density: 10, reality: 4, friction: -16, texture: -14, scale: 8 } },
+    { terms: ['reggaeton', 'latin pop', 'salsa', 'bachata', 'cumbia', 'corrido', 'urbano', 'flamenco', 'tango', 'latin'],
+      delta: { luminosity: 24, tempo: 26, warmth: 26, density: 16, reality: -8, friction: 4, texture: 12, scale: 8 } },
+    { terms: ['pop', 'dance pop', 'k-pop', 'kpop', 'j-pop', 'disco pop'],
+      delta: { luminosity: 28, tempo: 26, warmth: 20, density: 14, reality: 6, friction: -16, texture: 32, scale: 12 } },
+
+    // Film, TV & Literary Genres
+    { terms: ['noir', 'neo-noir', 'detective', 'hardboiled', 'crime', 'gangster', 'mafia', 'heist', 'spy'],
+      delta: { luminosity: -34, tempo: 8, warmth: -22, density: 8, reality: -18, friction: 28, texture: 6, scale: -6 } },
+    { terms: ['horror', 'gothic', 'slasher', 'supernatural', 'occult', 'vampire', 'zombie', 'macabre', 'haunting', 'ghost'],
+      delta: { luminosity: -38, tempo: 12, warmth: -32, density: 12, reality: 26, friction: 44, texture: -4, scale: 4 } },
+    { terms: ['thriller', 'suspense', 'psychological', 'conspiracy', 'mystery', 'murder', 'dystopia', 'dystopian', 'paranoid'],
+      delta: { luminosity: -24, tempo: 18, warmth: -24, density: 10, reality: 4, friction: 36, texture: 14, scale: 6 } },
+    { terms: ['comedy', 'rom-com', 'romantic comedy', 'sitcom', 'whimsical', 'feel-good', 'lighthearted', 'humor'],
+      delta: { luminosity: 32, tempo: 20, warmth: 28, density: 4, reality: -4, friction: -28, texture: 4, scale: -16 } },
+    { terms: ['satire', 'dark comedy', 'black comedy', 'absurdist', 'ironic', 'cynical'],
+      delta: { luminosity: 4, tempo: 16, warmth: -22, density: 14, reality: 16, friction: 24, texture: 14, scale: 0 } },
+    { terms: ['romance', 'love story', 'melodrama', 'heartbreak', 'longing', 'tender', 'intimate', 'family drama', 'coming of age'],
+      delta: { luminosity: 6, tempo: -14, warmth: 32, density: -4, reality: -12, friction: -4, texture: -18, scale: -26 } },
+    { terms: ['sci-fi', 'science fiction', 'cyberpunk', 'space opera', 'futuristic', 'alien', 'time travel', 'robot', 'speculative'],
+      delta: { luminosity: -10, tempo: 12, warmth: -12, density: 20, reality: 38, friction: 16, texture: 38, scale: 34 } },
+    { terms: ['fantasy', 'magical realism', 'fairy tale', 'fable', 'myth', 'mythology', 'anime', 'ghibli', 'animated'],
+      delta: { luminosity: 14, tempo: 10, warmth: 18, density: 26, reality: 42, friction: -2, texture: -12, scale: 28 } },
+    { terms: ['action', 'adventure', 'superhero', 'martial arts', 'war', 'battle', 'western', 'chase', 'survival'],
+      delta: { luminosity: 8, tempo: 36, warmth: -6, density: 18, reality: 4, friction: 28, texture: 12, scale: 34 } },
+    { terms: ['documentary', 'memoir', 'biography', 'history', 'historical', 'journalism', 'nonfiction', 'essay', 'realism', 'slice of life'],
+      delta: { luminosity: 4, tempo: -10, warmth: 8, density: 4, reality: -34, friction: 4, texture: -20, scale: 4 } },
+    { terms: ['poetry', 'poems', 'pastoral', 'nature', 'botanical', 'garden', 'solarpunk', 'cozy', 'healing', 'restorative', 'tea', 'morning'],
+      delta: { luminosity: 30, tempo: -26, warmth: 30, density: -18, reality: 4, friction: -32, texture: -32, scale: -16 } },
+    { terms: ['epic', 'saga', 'empire', 'ocean', 'desert', 'cosmos', 'galaxy', 'century', 'generations', 'odyssey'],
+      delta: { luminosity: 4, tempo: 4, warmth: 0, density: 22, reality: 14, friction: 12, texture: -8, scale: 40 } },
+
+    // Visual & Fine Art Movements
+    { terms: ['impressionism', 'impressionist', 'post-impressionism', 'pastel', 'sunlit', 'plein air', 'landscape'],
+      delta: { luminosity: 32, tempo: -18, warmth: 24, density: 12, reality: 12, friction: -28, texture: -32, scale: 14 } },
+    { terms: ['surrealism', 'surrealist', 'dada', 'dreamlike', 'metaphysical', 'symbolism'],
+      delta: { luminosity: -4, tempo: -12, warmth: -10, density: 16, reality: 44, friction: 16, texture: 4, scale: 12 } },
+    { terms: ['pop art', 'contemporary', 'graffiti', 'street art', 'neo-expressionism', 'screenprint', 'acrylic', 'neon'],
+      delta: { luminosity: 24, tempo: 26, warmth: 4, density: 14, reality: 14, friction: 16, texture: 34, scale: 6 } },
+    { terms: ['minimalism', 'minimalist', 'color field', 'monochrome', 'geometric abstraction', 'zen', 'spare'],
+      delta: { luminosity: 6, tempo: -34, warmth: -8, density: -38, reality: 20, friction: -14, texture: -4, scale: 16 } },
+    { terms: ['baroque', 'chiaroscuro', 'tenebrism', 'renaissance', 'oil on canvas', 'fresco'],
+      delta: { luminosity: -22, tempo: -6, warmth: 4, density: 26, reality: -10, friction: 16, texture: -32, scale: 16 } },
+    { terms: ['ukiyo-e', 'woodblock', 'cubism', 'futurism', 'expressionism', 'abstract expressionism'],
+      delta: { luminosity: 4, tempo: 24, warmth: -4, density: 24, reality: 24, friction: 22, texture: -14, scale: 20 } },
+    { terms: ['portrait', 'still life', 'interior', 'bedroom', 'cafe', 'diner', 'solitude', 'quiet', 'night', 'midnight', 'rain', 'shadow'],
+      delta: { luminosity: -22, tempo: -20, warmth: -4, density: -12, reality: -12, friction: 8, texture: -10, scale: -28 } }
 ];
+
+function normalizeText(str = '') {
+    return String(str)
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
 
 export function clampAxis(val) {
     const n = Number(val);
@@ -68,59 +133,79 @@ export function normalizeDna(dnaObj = {}) {
     return out;
 }
 
+export function isFlatDefaultDna(dna) {
+    if (!dna || typeof dna !== 'object') return true;
+    const vals = DNA_AXES.map(ax => Number(dna[ax.key]));
+    if (vals.some(v => !Number.isFinite(v))) return true;
+    const mean = vals.reduce((s, v) => s + v, 0) / vals.length;
+    const variance = vals.reduce((s, v) => s + (v - mean) ** 2, 0) / vals.length;
+    const stdDev = Math.sqrt(variance);
+    const allNear50 = vals.every(v => Math.abs(v - 50) <= 4);
+    return allNear50 || stdDev < 4.5;
+}
+
 /**
- * Deterministic keyword-to-8-axis DNA estimator for unknown works when running
- * offline or in Layer 3 fallback mode.
+ * Rich genre/mood/movement-to-8-axis DNA estimator for unknown works.
+ * Guaranteed never to return flat 50s across all 8 axes.
  */
 export function projectTextToDna(work) {
-    if (work.dna && typeof work.dna.luminosity === 'number') {
+    if (work?.dna && !isFlatDefaultDna(work.dna)) {
         return normalizeDna(work.dna);
     }
 
-    // Medium baseline priors so a painting vs synth record starts with sane defaults
     const base = {
-        book:  { luminosity: 50, tempo: 44, warmth: 54, density: 58, reality: 42, friction: 44, texture: 24, scale: 50 },
-        film:  { luminosity: 46, tempo: 54, warmth: 50, density: 56, reality: 46, friction: 48, texture: 46, scale: 54 },
-        music: { luminosity: 50, tempo: 54, warmth: 56, density: 48, reality: 46, friction: 36, texture: 46, scale: 42 },
-        art:   { luminosity: 56, tempo: 32, warmth: 52, density: 54, reality: 44, friction: 34, texture: 20, scale: 52 }
-    }[work.medium] || { luminosity: 50, tempo: 50, warmth: 50, density: 50, reality: 50, friction: 50, texture: 40, scale: 50 };
+        book:  { luminosity: 48, tempo: 42, warmth: 54, density: 56, reality: 42, friction: 44, texture: 24, scale: 48 },
+        film:  { luminosity: 44, tempo: 52, warmth: 48, density: 54, reality: 44, friction: 48, texture: 46, scale: 54 },
+        music: { luminosity: 48, tempo: 54, warmth: 56, density: 48, reality: 42, friction: 38, texture: 46, scale: 42 },
+        art:   { luminosity: 54, tempo: 30, warmth: 50, density: 52, reality: 44, friction: 36, texture: 20, scale: 52 }
+    }[work?.medium] || { luminosity: 48, tempo: 48, warmth: 50, density: 50, reality: 44, friction: 42, texture: 36, scale: 48 };
 
     const dna = { ...base };
-    const blob = [
-        work.title || '',
-        work.creator || '',
-        work.subLabel || '',
-        work.movement || '',
-        work.essence || '',
-        ...(work.tags || [])
-    ].join(' ').toLowerCase();
+    const blob = normalizeText([
+        work?.title || '',
+        work?.creator || '',
+        work?.subLabel || '',
+        work?.movement || '',
+        work?.essence || '',
+        ...(work?.tags || [])
+    ].join(' '));
 
+    let matchedRules = 0;
     for (const sig of KEYWORD_DNA_SIGNALS) {
         let hits = 0;
         for (const t of sig.terms) {
-            if (blob.includes(t)) hits++;
+            const normT = normalizeText(t);
+            if (!normT) continue;
+            if (normT.length <= 4) {
+                const re = new RegExp(`(?:^| )${normT}(?: |$)`);
+                if (re.test(blob)) hits++;
+            } else if (blob.includes(normT)) {
+                hits++;
+            }
         }
         if (hits > 0) {
-            const mult = Math.min(1.5, 0.75 + hits * 0.35);
+            matchedRules++;
+            const mult = Math.min(1.45, 0.78 + hits * 0.32);
             for (const [k, d] of Object.entries(sig.delta)) {
                 dna[k] = (dna[k] ?? 50) + d * mult;
             }
         }
     }
 
-    // Slight deterministic hash jitter (+/- 6) so two generic works never produce identical flat 50s
-    const seedStr = `${work.title || ''}|${work.creator || ''}|${work.year || ''}`;
+    const seedStr = `${work?.medium || ''}|${normalizeText(work?.title || '')}|${normalizeText(work?.creator || '')}`;
     let h = 2166136261;
     for (let i = 0; i < seedStr.length; i++) {
         h ^= seedStr.charCodeAt(i);
         h = Math.imul(h, 16777619);
     }
+    const amp = matchedRules === 0 ? 18 : 8;
     DNA_AXES.forEach((ax, idx) => {
-        const jitter = (((h >>> (idx * 3)) & 15) - 7);
-        dna[ax.key] = clampAxis(dna[ax.key] + jitter);
+        const nibble = ((h >>> ((idx * 4) % 28)) & 15) / 15;
+        const offset = Math.round((nibble * 2 - 1) * amp);
+        dna[ax.key] = clampAxis(dna[ax.key] + offset);
     });
 
-    return dna;
+    return normalizeDna(dna);
 }
 
 /**
@@ -143,7 +228,9 @@ export function buildCounterpointTarget(seedDna) {
 }
 
 /**
- * Weighted Euclidean + Cosine blend returning 0..100 match percentage.
+ * Weighted Euclidean + Cosine blend returning 42..99 match percentage.
+ * Emphasizes the seed's distinctive non-50 axes so neutral middle-of-the-road anchors
+ * don't unfairly dominate every unrelated query.
  */
 export function computeDnaSimilarity(dnaA, dnaB, weights = null) {
     let distSq = 0;
@@ -153,14 +240,16 @@ export function computeDnaSimilarity(dnaA, dnaB, weights = null) {
     let magB = 0;
 
     for (const ax of DNA_AXES) {
-        const w = weights?.[ax.key] ?? 1.0;
         const a = clampAxis(dnaA[ax.key]);
         const b = clampAxis(dnaB[ax.key]);
+        // Give extra weight to the axes where the seed has a strong signature (far from 50)
+        const signatureWeight = 0.8 + (Math.abs(a - 50) / 50) * 0.7;
+        const w = (weights?.[ax.key] ?? 1.0) * signatureWeight;
+
         const diff = a - b;
         distSq += w * diff * diff;
         maxDistSq += w * 100 * 100;
 
-        // Center around 50 for directional cosine alignment
         const ca = a - 50;
         const cb = b - 50;
         dot += w * ca * cb;
@@ -169,23 +258,19 @@ export function computeDnaSimilarity(dnaA, dnaB, weights = null) {
     }
 
     const euclidSim = 1 - Math.sqrt(distSq / Math.max(1, maxDistSq));
-    const cosSim = (magA > 1 && magB > 1) ? ((dot / (Math.sqrt(magA) * Math.sqrt(magB))) + 1) / 2 : 0.5;
-    const blended = 0.72 * euclidSim + 0.28 * cosSim;
+    const cosSim = (magA > 4 && magB > 4) ? ((dot / (Math.sqrt(magA) * Math.sqrt(magB))) + 1) / 2 : 0.5;
+    const blended = 0.66 * euclidSim + 0.34 * cosSim;
     return Math.max(42, Math.min(99, Math.round(blended * 100)));
 }
 
 export function describeAxisPole(axisKey, value) {
     const ax = DNA_AXES.find(a => a.key === axisKey);
     if (!ax) return '';
-    if (value <= 34) return ax.low;
-    if (value >= 66) return ax.high;
+    if (value <= 36) return ax.low;
+    if (value >= 64) return ax.high;
     return `Balanced ${ax.label}`;
 }
 
-/**
- * Finds the 3 strongest DNA bridges (or intentional inversions for Counterpoint)
- * between a seed and a paired candidate.
- */
 export function extractDnaBridges(seedDna, candDna, lens = 'echo') {
     const s = normalizeDna(seedDna);
     const c = normalizeDna(candDna);
@@ -219,7 +304,7 @@ export function extractDnaBridges(seedDna, candDna, lens = 'echo') {
     return DNA_AXES.map(ax => {
         const diff = Math.abs(s[ax.key] - c[ax.key]);
         const avg = (s[ax.key] + c[ax.key]) / 2;
-        const extremity = Math.abs(avg - 50) / 50; // Prefer distinctive shared traits over bland 50/50s
+        const extremity = Math.abs(avg - 50) / 50;
         const matchPct = Math.max(50, Math.round(100 - diff));
         const rank = matchPct + extremity * 18;
         return {
@@ -234,10 +319,6 @@ export function extractDnaBridges(seedDna, candDna, lens = 'echo') {
     .slice(0, 3);
 }
 
-/**
- * Generates an editorial, plain-English 1-sentence "Why They Belong Together"
- * pairing note when no pre-authored AI rationale is attached.
- */
 export function buildEditorialRationale(seed, cand, lens, lineageRel = null) {
     if (cand.rationale) return cand.rationale;
 
@@ -272,12 +353,10 @@ export function buildEditorialRationale(seed, cand, lens, lineageRel = null) {
     return `Shares ${seed.title}’s ${traitA} atmosphere and ${traitB} pulse—translating the same emotional wavelength into ${medWord}.`;
 }
 
-/**
- * Scores and selects ranked candidate pairings across all 4 mediums from a pool
- * (Layer 1 Anchor Graph + any Layer 3 dynamically fetched catalog works).
- */
 export function buildBoardFromPool(seedWork, lens = 'echo', extraCandidates = [], customDnaOverride = null) {
-    const seedDna = normalizeDna(customDnaOverride || projectTextToDna(seedWork));
+    const seedDna = customDnaOverride
+        ? normalizeDna(customDnaOverride)
+        : projectTextToDna(seedWork);
     const seedClean = { ...seedWork, dna: seedDna };
 
     const targetDna = lens === 'counterpoint' ? buildCounterpointTarget(seedDna) : seedDna;
@@ -285,14 +364,12 @@ export function buildBoardFromPool(seedWork, lens = 'echo', extraCandidates = []
         ? { luminosity: 1.35, warmth: 1.35, friction: 1.25, scale: 1.2, density: 1.0, reality: 1.0, tempo: 0.7, texture: 0.7 }
         : null;
 
-    // Gather lineage sets if seed is in the curated graph (or matches by title)
     const graphNode = ANCHOR_BY_ID.get(seedClean.id) ||
-        ANCHOR_WORKS.find(w => w.title.toLowerCase() === (seedClean.title || '').toLowerCase());
+        ANCHOR_WORKS.find(w => normalizeText(w.title) === normalizeText(seedClean.title || ''));
 
     const rootSet = new Set(graphNode?.lineage?.roots || []);
     const rippleSet = new Set(graphNode?.lineage?.ripples || []);
 
-    // Also inspect reverse edges across the curated graph so lineage is always bidirectional
     if (graphNode) {
         for (const w of ANCHOR_WORKS) {
             if (w.lineage?.roots?.includes(graphNode.id)) rippleSet.add(w.id);
@@ -300,19 +377,24 @@ export function buildBoardFromPool(seedWork, lens = 'echo', extraCandidates = []
         }
     }
 
-    // Deduplicate combined pool (extraCandidates take precedence for freshness, anchored by curated works)
     const seenKeys = new Set();
     const pool = [];
-    const seedTitleKey = `${seedClean.medium}::${(seedClean.title || '').toLowerCase().trim()}`;
+    const seedTitleNorm = normalizeText(seedClean.title || '');
+    const seedCreatorNorm = normalizeText(seedClean.entityKind === 'artist' ? seedClean.title : (seedClean.creator || ''));
 
     for (const raw of [...extraCandidates, ...ANCHOR_WORKS]) {
-        const key = `${raw.medium}::${(raw.title || '').toLowerCase().trim()}`;
-        if (!raw.title || key === seedTitleKey || raw.id === seedClean.id || seenKeys.has(key)) continue;
+        const normT = normalizeText(raw.title || '');
+        const key = `${raw.medium}::${normT}`;
+        if (!raw.title || normT === seedTitleNorm || raw.id === seedClean.id || seenKeys.has(key)) continue;
+        // Don't recommend the exact same musical artist back to themselves
+        if (raw.medium === 'music' && seedClean.medium === 'music' && seedCreatorNorm && normalizeText(raw.creator || '').includes(seedCreatorNorm)) {
+            continue;
+        }
         seenKeys.add(key);
-        pool.push({ ...raw, dna: normalizeDna(projectTextToDna(raw)) });
+        pool.push({ ...raw, dna: projectTextToDna(raw) });
     }
 
-    const seedTags = new Set((seedClean.tags || []).map(t => t.toLowerCase()));
+    const seedTags = new Set((seedClean.tags || []).map(t => normalizeText(t)));
     const quadrants = { book: [], film: [], music: [], art: [] };
 
     for (const cand of pool) {
@@ -321,16 +403,14 @@ export function buildBoardFromPool(seedWork, lens = 'echo', extraCandidates = []
         let matchScore = computeDnaSimilarity(targetDna, cand.dna, weights);
         let lineageRel = null;
 
-        // Subtle thematic tag overlap bonus for Echo
         if (lens === 'echo' && seedTags.size > 0 && cand.tags?.length) {
             let sharedTags = 0;
             for (const t of cand.tags) {
-                if (seedTags.has(t.toLowerCase())) sharedTags++;
+                if (seedTags.has(normalizeText(t))) sharedTags++;
             }
-            matchScore = Math.min(99, matchScore + Math.min(6, sharedTags * 2));
+            matchScore = Math.min(99, matchScore + Math.min(7, sharedTags * 2));
         }
 
-        // Lineage boosts verified roots/ripples and era spread
         if (lens === 'lineage') {
             if (rootSet.has(cand.id)) {
                 matchScore = Math.min(99, Math.max(matchScore, 91) + 5);
@@ -361,7 +441,7 @@ export function buildBoardFromPool(seedWork, lens = 'echo', extraCandidates = []
 
     for (const m of Object.keys(quadrants)) {
         quadrants[m].sort((a, b) => b.matchScore - a.matchScore);
-        quadrants[m] = quadrants[m].slice(0, 4); // Primary + 3 instant swap alternatives
+        quadrants[m] = quadrants[m].slice(0, 4);
     }
 
     return {

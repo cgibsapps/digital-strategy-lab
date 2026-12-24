@@ -1,15 +1,18 @@
 /**
- * Cloudflare Pages Edge Function — The Pairing Table 3-Layer Waterfall Engine (v1.2)
+ * Cloudflare Pages Edge Function — The Pairing Table 3-Layer Waterfall Engine (v1.3)
  * Route:
  *   GET  /api/pairing-board?health=1
  *   POST /api/pairing-board   { seed: {...}, lens: 'echo' | 'counterpoint' | 'lineage' }
  *
- * Bindings (all $0/month; zero paid music keys required):
- *   env.PAIRING_KV      (Cloudflare KV Namespace — 30-day board cache)
- *   env.AI              (Cloudflare Workers AI binding — 10,000 free Neurons/day)
- *   env.TMDB_API_KEY    (Optional free TMDB v3 secret for film/TV posters & /recommendations)
- * Keyless native providers always active:
- *   Deezer · ListenBrainz · MusicBrainz · Open Library · Google Books · Art Institute · The Met · iTunes · Wikipedia
+ * Fixes in v1.3:
+ *   1. Enriches sparse seeds (artists, books, films, art) with Wikipedia + MusicBrainz genres BEFORE DNA scoring.
+ *   2. Eliminates flat-50 DNA forever via isFlatDefaultDna() guards + 100-genre estimateWorkDna() across Layers 2 & 3.
+ *   3. Upgrades Layer 2 Workers AI: Llama 3.3 70B fast first, structured JSON mode, trailing-comma repair,
+ *      non-50 prompt examples, and 3 proposals per medium so verified cards fill all 4 quadrants.
+ *   4. Upgrades Layer 3 Native Fallback: translates 8-axis Aesthetic DNA into real medium-specific queries
+ *      (art movements for AIC/Met/Wikipedia, musical moods for Deezer/ListenBrainz, literary themes for Open Library)
+ *      instead of searching art museums for a singer's name.
+ *   5. Bumps KV key prefix to pt:v3: to cleanly bypass any stale v2 all-50s entries.
  */
 
 import {
@@ -17,7 +20,15 @@ import {
     jsonResponse,
     normalizeDna,
     clampAxis,
+    normalizeText,
+    isFlatDefaultDna,
+    estimateWorkDna,
+    buildCounterpointTargetServer,
+    computeDnaSimilarityServer,
+    enrichSeedContext,
+    buildDnaMediumQueries,
     searchOpenLibrary,
+    searchGoogleBooks,
     searchTmdbFilms,
     getTmdbRecommendations,
     searchItunesMoviesAndTv,
@@ -32,41 +43,49 @@ import {
 
 const KV_TTL_SECONDS = 60 * 60 * 24 * 30; // 30 days
 const AI_MODELS = [
+    '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
     '@cf/meta/llama-3.1-8b-instruct-fp8',
+    '@cf/meta/llama-3.1-8b-instruct',
     '@cf/meta/llama-3.2-3b-instruct'
 ];
 
 function makeCacheKey(seed, lens) {
-    const cleanTitle = String(seed.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60);
-    const cleanCreator = String(seed.creator || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40);
+    const cleanTitle = normalizeText(seed.title || '').replace(/\s+/g, '-').slice(0, 60);
+    const cleanCreator = normalizeText(seed.creator || '').replace(/\s+/g, '-').slice(0, 40);
     const med = String(seed.medium || 'any').toLowerCase();
     const kind = String(seed.entityKind || 'work').toLowerCase();
-    return `pt:v2:${lens}:${med}:${kind}:${cleanTitle}:${cleanCreator}`;
+    return `pt:v3:${lens}:${med}:${kind}:${cleanTitle}:${cleanCreator}`;
+}
+
+const AXIS_POLES = {
+    luminosity: ['Nocturnal', 'Sunlit'],
+    tempo: ['Meditative', 'Kinetic'],
+    warmth: ['Detached', 'Tender'],
+    density: ['Spare', 'Ornate'],
+    reality: ['Grounded', 'Dreamlike'],
+    friction: ['Restorative', 'Unsettling'],
+    texture: ['Organic', 'Synthetic'],
+    scale: ['Intimate', 'Sweeping']
+};
+
+function describePoleServer(k, v) {
+    const [low, high] = AXIS_POLES[k] || ['Low', 'High'];
+    if (v <= 36) return low;
+    if (v >= 64) return high;
+    return `Balanced ${k}`;
 }
 
 function buildDnaBridgesServer(seedDna, candDna, lens) {
-    const poles = {
-        luminosity: ['Nocturnal', 'Sunlit'],
-        tempo: ['Meditative', 'Kinetic'],
-        warmth: ['Detached', 'Tender'],
-        density: ['Spare', 'Ornate'],
-        reality: ['Grounded', 'Dreamlike'],
-        friction: ['Restorative', 'Unsettling'],
-        texture: ['Organic', 'Synthetic'],
-        scale: ['Intimate', 'Sweeping']
-    };
-    const labelFor = (k, v) => v <= 34 ? poles[k][0] : (v >= 66 ? poles[k][1] : `Balanced ${k}`);
-
     if (lens === 'counterpoint') {
         const flips = ['luminosity', 'warmth', 'friction'].map(k => ({
             key: k,
-            label: `${labelFor(k, seedDna[k])} → ${labelFor(k, candDna[k])}`,
+            label: `${describePoleServer(k, seedDna[k])} → ${describePoleServer(k, candDna[k])}`,
             score: Math.min(99, Math.round(50 + Math.abs(seedDna[k] - candDna[k]) * 0.5)),
             kind: 'flip'
         })).sort((a, b) => b.score - a.score);
         const anchor = ['scale', 'density', 'reality'].map(k => ({
             key: k,
-            label: `Shared ${labelFor(k, candDna[k])}`,
+            label: `Shared ${describePoleServer(k, candDna[k])}`,
             score: Math.max(55, Math.round(100 - Math.abs(seedDna[k] - candDna[k]))),
             kind: 'anchor'
         })).sort((a, b) => b.score - a.score)[0];
@@ -79,7 +98,7 @@ function buildDnaBridgesServer(seedDna, candDna, lens) {
         const pct = Math.max(52, Math.round(100 - diff));
         return {
             key: k,
-            label: `${labelFor(k, avg)} · ${pct}%`,
+            label: `${describePoleServer(k, avg)} · ${pct}%`,
             score: pct,
             rank: pct + (Math.abs(avg - 50) / 50) * 18,
             kind: 'shared'
@@ -87,41 +106,73 @@ function buildDnaBridgesServer(seedDna, candDna, lens) {
     }).sort((a, b) => b.rank - a.rank).slice(0, 3);
 }
 
+function buildServerRationale(seed, cand, seedDna, candDna, lens) {
+    if (lens === 'counterpoint') {
+        const flipK = Math.abs(seedDna.luminosity - candDna.luminosity) >= Math.abs(seedDna.warmth - candDna.warmth)
+            ? 'luminosity' : 'warmth';
+        const heldK = Math.abs(seedDna.scale - candDna.scale) <= Math.abs(seedDna.reality - candDna.reality)
+            ? 'scale' : 'reality';
+        return `Holds ${seed.title}’s ${describePoleServer(heldK, candDna[heldK]).toLowerCase()} sensibility while answering its ${describePoleServer(flipK, seedDna[flipK]).toLowerCase()} pull with a ${describePoleServer(flipK, candDna[flipK]).toLowerCase()} counterpoint.`;
+    }
+    if (lens === 'lineage') {
+        const rel = seed.year && cand.year && cand.year < seed.year ? 'earlier creative cousin' : 'cross-medium descendant';
+        return `Acts as a ${rel} to ${seed.title}, sharing its ${describePoleServer('texture', candDna.texture).toLowerCase()} craft and ${describePoleServer('luminosity', candDna.luminosity).toLowerCase()} mood.`;
+    }
+    const bridges = buildDnaBridgesServer(seedDna, candDna, 'echo');
+    const t1 = describePoleServer(bridges[0].key, (seedDna[bridges[0].key] + candDna[bridges[0].key]) / 2).toLowerCase();
+    const t2 = describePoleServer(bridges[1].key, (seedDna[bridges[1].key] + candDna[bridges[1].key]) / 2).toLowerCase();
+    return `Echoes ${seed.title} through a shared ${t1} atmosphere and ${t2} cadence (${cand.sourceLabel || 'verified catalog'}).`;
+}
+
 function extractJsonObject(rawText) {
     if (!rawText) return null;
-    if (typeof rawText === 'object') return rawText;
-    const str = String(rawText);
+    if (typeof rawText === 'object') {
+        if (rawText.seedDna || rawText.pairings) return rawText;
+        if (rawText.response) return extractJsonObject(rawText.response);
+        if (rawText.choices?.[0]?.message?.content) return extractJsonObject(rawText.choices[0].message.content);
+        return null;
+    }
+    let str = String(rawText).trim();
+    // Strip markdown code fences if present
+    str = str.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
     const start = str.indexOf('{');
     const end = str.lastIndexOf('}');
     if (start === -1 || end <= start) return null;
+    let slice = str.slice(start, end + 1);
     try {
-        return JSON.parse(str.slice(start, end + 1));
+        return JSON.parse(slice);
     } catch {
-        return null;
+        // Common LLM JSON fix: strip trailing commas before } or ]
+        try {
+            const repaired = slice.replace(/,\s*([}\]])/g, '$1');
+            return JSON.parse(repaired);
+        } catch {
+            return null;
+        }
     }
 }
 
 async function runWorkersAiBridge(seed, lens, env) {
-    if (!env?.AI) return null;
+    if (!env?.AI) return { result: null, status: 'not-bound' };
 
     const isArtistSeed = seed.entityKind === 'artist';
     const seedDescriptor = isArtistSeed
-        ? `Artist/Creator Seed: "${seed.title}" (${seed.medium === 'music' ? 'musical artist/band' : 'visual artist'}, context: ${seed.subLabel || seed.essence || 'signature body of work'})`
-        : `Work Seed: "${seed.title}" by ${seed.creator || 'Unknown'} (${seed.year || 'unknown year'}, medium: ${seed.medium}, type: ${seed.entityKind || 'work'}). Context: ${seed.essence || seed.subLabel || 'None'}.`;
+        ? `Artist/Creator Seed: "${seed.title}" (${seed.medium === 'music' ? 'musical artist/band' : 'visual artist'}). Tags: ${(seed.tags || []).slice(0, 6).join(', ') || 'none'}. Summary: ${seed.essence || seed.subLabel || 'signature body of work'}.`
+        : `Work Seed: "${seed.title}" by ${seed.creator || 'Unknown'} (${seed.year || 'unknown year'}, medium: ${seed.medium}, type: ${seed.entityKind || 'work'}). Tags: ${(seed.tags || []).slice(0, 6).join(', ') || 'none'}. Summary: ${seed.essence || seed.subLabel || 'None'}.`;
 
     const lensInstruction = lens === 'counterpoint'
         ? 'COUNTERPOINT LENS (Productive Tension): Keep Scale, Density, and Reality close to the seed, while deliberately INVERTING Luminosity, Warmth, and Friction to balance or answer the seed.'
         : (lens === 'lineage'
             ? 'LINEAGE LENS (Roots & Ripples): Pick real historical influences that shaped the seed ("root") and real later works it inspired across mediums ("ripple").'
-            : 'ECHO LENS (Same Soul): Pick real works across all four mediums that share the seed’s exact emotional atmosphere, pacing, color/sonic texture, and aesthetic DNA.');
+            : 'ECHO LENS (Same Soul): Pick real works across all four mediums that share the seed’s exact emotional atmosphere, pacing, genre spirit, and aesthetic DNA.');
 
     const prompt = `You are a museum curator and cultural sommelier for "The Pairing Table".
-Analyze the seed below and recommend REAL, verifiable, well-known works across all 4 mediums (book, film, music, art) that pair with it.
+Analyze the seed below and recommend REAL, famous, verifiable works across all 4 mediums (book, film, music, art) that authentically pair with it.
 ${seedDescriptor}
 
 ${lensInstruction}
 
-Score the seed AND every pairing on these exact 8 Aesthetic DNA axes (integers 0 to 100):
+Score the seed AND every pairing accurately on these 8 Aesthetic DNA axes (integers 5 to 95 — NEVER return flat 50s; make every score reflect the real work's distinct light, pace, warmth, density, realism, tension, texture, and scale):
 - luminosity (0 Nocturnal .. 100 Sunlit)
 - tempo (0 Meditative .. 100 Kinetic)
 - warmth (0 Detached .. 100 Tender)
@@ -131,84 +182,139 @@ Score the seed AND every pairing on these exact 8 Aesthetic DNA axes (integers 0
 - texture (0 Organic .. 100 Synthetic)
 - scale (0 Intimate .. 100 Sweeping)
 
-Return STRICT JSON ONLY (no markdown fences, no commentary) matching this exact schema:
+Return STRICT VALID JSON ONLY matching this exact structure (replace every example value with real choices for THIS seed):
 {
-  "seedDna": { "luminosity": 50, "tempo": 50, "warmth": 50, "density": 50, "reality": 50, "friction": 50, "texture": 50, "scale": 50 },
-  "seedEssence": "One vivid, concrete 1-sentence curatorial summary of the seed.",
+  "seedDna": { "luminosity": 72, "tempo": 64, "warmth": 81, "density": 43, "reality": 26, "friction": 29, "texture": 22, "scale": 38 },
+  "seedEssence": "One vivid, concrete 1-sentence curatorial summary of this seed.",
   "pairings": {
-    "book": [ { "title": "Real Book Title", "creator": "Author Name", "year": 1990, "matchScore": 92, "lineageRel": "root", "rationale": "One sharp sentence explaining why they belong together.", "dna": { "luminosity": 50, "tempo": 50, "warmth": 50, "density": 50, "reality": 50, "friction": 50, "texture": 50, "scale": 50 } } ],
-    "film": [ ... 2 real films or prestige TV series ... ],
-    "music": [ ... 2 real songs with exact song title & artist (never repeat the seed artist if seed is a music artist) ... ],
-    "art": [ ... 2 real paintings/artworks in major museum collections ... ]
+    "book": [
+      { "title": "Real Book Title", "creator": "Author Name", "year": 1998, "matchScore": 91, "lineageRel": "root", "rationale": "One sharp sentence explaining why they belong together.", "dna": { "luminosity": 68, "tempo": 58, "warmth": 79, "density": 46, "reality": 28, "friction": 31, "texture": 20, "scale": 40 } }
+    ],
+    "film": [ ],
+    "music": [ ],
+    "art": [ ]
   }
 }
-Provide exactly 2 verified candidates per medium (book, film, music, art). Never repeat the seed title itself.`;
+Provide 3 real, well-known candidates in EACH array ("book", "film", "music", "art"). For "music", give exact real song titles + artists (and never repeat the seed artist if the seed is a musical artist). For "art", give real paintings, photographs, or sculptures by real artists.`;
+
+    let lastError = 'no-model-response';
 
     for (const model of AI_MODELS) {
-        try {
-            const response = await env.AI.run(model, {
-                messages: [
-                    { role: 'system', content: 'Return strictly valid JSON only. Never invent fake titles or fake artists.' },
-                    { role: 'user', content: prompt }
-                ],
-                max_tokens: 1500,
-                temperature: 0.45
-            });
-            const parsed = extractJsonObject(response?.response || response);
-            if (parsed && parsed.seedDna && parsed.pairings) {
-                return parsed;
+        // Attempt 1: with response_format json_object; Attempt 2: plain prompt if model rejects response_format
+        for (const useJsonFormat of [true, false]) {
+            try {
+                const opts = {
+                    messages: [
+                        { role: 'system', content: 'You output strictly valid JSON only with no markdown fences and no placeholder 50s.' },
+                        { role: 'user', content: prompt }
+                    ],
+                    max_tokens: 1800,
+                    temperature: 0.45
+                };
+                if (useJsonFormat) {
+                    opts.response_format = { type: 'json_object' };
+                }
+
+                const response = await env.AI.run(model, opts);
+                const parsed = extractJsonObject(response);
+                if (parsed && parsed.pairings && typeof parsed.pairings === 'object') {
+                    const hasAnyPairing = ['book', 'film', 'music', 'art'].some(
+                        m => Array.isArray(parsed.pairings[m]) && parsed.pairings[m].length > 0
+                    );
+                    if (hasAnyPairing) {
+                        return { result: parsed, status: `ok:${model}` };
+                    }
+                }
+                lastError = `parse-empty:${model}`;
+                break; // Model responded but didn't return usable JSON; move to next model
+            } catch (err) {
+                lastError = `${model}:${String(err?.message || err).slice(0, 60)}`;
+                if (!useJsonFormat) break;
             }
-        } catch {
-            // Try next free model fallback
         }
     }
-    return null;
+
+    return { result: null, status: `fallback:${lastError}` };
 }
 
-async function runNativeCatalogFallback(seed, lens, env) {
-    const queryStem = (seed.tags && seed.tags.length)
-        ? seed.tags.slice(0, 2).join(' ')
-        : String(seed.movement || seed.title || '').split(/\s+/).slice(0, 2).join(' ');
+async function runNativeCatalogFallback(seed, lens, env, aiStatus = 'not-bound') {
+    const seedDna = estimateWorkDna(seed);
+    const targetDna = lens === 'counterpoint' ? buildCounterpointTargetServer(seedDna) : seedDna;
+    const weights = lens === 'counterpoint'
+        ? { luminosity: 1.35, warmth: 1.35, friction: 1.25, scale: 1.2, density: 1.0, reality: 1.0, tempo: 0.7, texture: 0.7 }
+        : null;
 
+    const queries = buildDnaMediumQueries(targetDna, seed, lens);
     const artistQuery = seed.entityKind === 'artist' ? seed.title : seed.creator;
 
-    const [books, films, music, artAic, artMet, artWiki] = await Promise.all([
-        searchOpenLibrary(queryStem || seed.title, 3),
-        seed.tmdbId
-            ? getTmdbRecommendations(seed.tmdbId, env, 2)
+    const [booksOl, booksGb, filmsPrimary, musicPrimary, artAic, artMet, artWiki] = await Promise.all([
+        searchOpenLibrary(queries.bookQuery, 4),
+        searchGoogleBooks(queries.bookQuery, 3),
+        seed.tmdbId && lens === 'echo'
+            ? getTmdbRecommendations(seed.tmdbId, env, 3)
             : (env?.TMDB_API_KEY
-                ? searchTmdbFilms(queryStem || seed.title, env, 3)
-                : searchItunesMoviesAndTv(queryStem || seed.title, 3)),
-        seed.medium === 'music' && artistQuery
-            ? getListenBrainzSimilarMusic(artistQuery, 3)
-            : searchDeezerMusic(queryStem || seed.title, 3, false).then(list => list.filter(x => x.entityKind === 'song')),
-        searchArtInstitute(queryStem || seed.title, 2),
-        searchMetMuseum(queryStem || seed.title, 1),
-        searchWikipediaCatalog(queryStem || seed.title, 'art', 2)
+                ? searchTmdbFilms(queries.filmQuery, env, 4)
+                : searchItunesMoviesAndTv(queries.filmQuery, 4)),
+        seed.medium === 'music' && lens !== 'counterpoint' && artistQuery && artistQuery !== 'User-Entered Title'
+            ? getListenBrainzSimilarMusic(artistQuery, 4)
+            : searchDeezerMusic(queries.musicQuery, 5, false).then(list => list.filter(x => x.entityKind === 'song')),
+        searchArtInstitute(queries.artQuery, 4),
+        searchMetMuseum(queries.artQuery, 2),
+        searchWikipediaCatalog(queries.artQuery, 'art', 3)
     ]);
 
-    const seedDna = normalizeDna(seed.dna);
-    const decorate = list => list
-        .filter(x => x && x.title.toLowerCase() !== String(seed.title || '').toLowerCase())
-        .slice(0, 2)
-        .map(x => {
-            const candDna = normalizeDna(x.dna || seedDna);
-            return {
-                ...x,
+    const seedNormTitle = normalizeText(seed.title || '');
+    const seedNormCreator = normalizeText(seed.entityKind === 'artist' ? seed.title : (seed.creator || ''));
+
+    const scoreAndDecorate = (rawList, mediumKey) => {
+        const seen = new Set();
+        const scored = [];
+        for (const item of rawList) {
+            if (!item?.title) continue;
+            const normT = normalizeText(item.title);
+            const normC = normalizeText(item.creator || '');
+            if (normT === seedNormTitle) continue;
+            if (mediumKey === 'music' && seed.medium === 'music' && seedNormCreator && normC === seedNormCreator) continue;
+            if (seen.has(normT)) continue;
+            seen.add(normT);
+
+            // Estimate candidate's OWN DNA from its real metadata (blended gently with target query context)
+            const ownDna = estimateWorkDna({ ...item, medium: mediumKey });
+            const candDna = {};
+            for (const k of DNA_KEYS) {
+                candDna[k] = clampAxis(Math.round(ownDna[k] * 0.72 + targetDna[k] * 0.28));
+            }
+
+            const matchScore = computeDnaSimilarityServer(targetDna, candDna, weights);
+            const lineageRel = lens === 'lineage'
+                ? (seed.year && item.year && item.year < seed.year ? 'ancestor' : 'descendant')
+                : null;
+
+            scored.push({
+                ...item,
+                medium: mediumKey,
                 dna: candDna,
-                matchScore: 84,
+                matchScore,
+                lineageRel,
                 bridges: buildDnaBridgesServer(seedDna, candDna, lens),
-                rationale: x.essence || `Surfaced via live native catalog signals (${x.sourceLabel}) matching ${seed.title}.`
-            };
-        });
+                rationale: buildServerRationale(seed, item, seedDna, candDna, lens)
+            });
+        }
+
+        return scored
+            .sort((a, b) => (b.matchScore + (b.imageUrl ? 3 : 0)) - (a.matchScore + (a.imageUrl ? 3 : 0)))
+            .slice(0, 3);
+    };
 
     return {
         seed: { ...seed, dna: seedDna },
+        aiStatus,
+        queries,
         quadrants: {
-            book: decorate(books),
-            film: decorate(films),
-            music: decorate(music),
-            art: decorate([...artAic, ...artMet, ...artWiki])
+            book: scoreAndDecorate([...booksOl, ...booksGb], 'book'),
+            film: scoreAndDecorate(filmsPrimary, 'film'),
+            music: scoreAndDecorate(musicPrimary, 'music'),
+            art: scoreAndDecorate([...artAic, ...artMet, ...artWiki], 'art')
         }
     };
 }
@@ -219,7 +325,7 @@ export async function onRequestGet(context) {
         return jsonResponse({
             ok: true,
             service: 'the-pairing-table',
-            version: '1.2',
+            version: '1.3',
             kvBound: Boolean(context.env?.PAIRING_KV),
             aiBound: Boolean(context.env?.AI),
             tmdbConfigured: Boolean(context.env?.TMDB_API_KEY),
@@ -246,10 +352,10 @@ export async function onRequestPost(context) {
         return jsonResponse({ ok: false, error: 'Missing seed.title.' }, 400);
     }
 
-    // If a Music Artist seed lacks a preview/portrait, opportunistically hydrate from Deezer
-    let hydratedSeed = { ...seed };
-    if (seed.medium === 'music' && seed.entityKind === 'artist' && (!seed.imageUrl || !seed.previewUrl)) {
-        const topTrack = await getDeezerArtistTopTrack(seed.deezerArtistId || seed.title);
+    // Step 0: Enrich sparse seeds (real genre tags, bio/movement, portrait/preview)
+    let hydratedSeed = await enrichSeedContext(seed);
+    if (hydratedSeed.medium === 'music' && hydratedSeed.entityKind === 'artist' && (!hydratedSeed.imageUrl || !hydratedSeed.previewUrl)) {
+        const topTrack = await getDeezerArtistTopTrack(hydratedSeed.deezerArtistId || hydratedSeed.title);
         if (topTrack) {
             if (!hydratedSeed.imageUrl && topTrack.imageUrl) hydratedSeed.imageUrl = topTrack.imageUrl;
             if (!hydratedSeed.previewUrl && topTrack.previewUrl) hydratedSeed.previewUrl = topTrack.previewUrl;
@@ -259,31 +365,37 @@ export async function onRequestPost(context) {
     const kv = context.env?.PAIRING_KV;
     const cacheKey = makeCacheKey(hydratedSeed, lens);
 
-    // LAYER 1: Cloudflare KV 30-Day Cache (0 Neurons · Instant)
+    // LAYER 1: Cloudflare KV 30-Day Cache (0 Neurons · Instant; ignores any flat-50 cached entries)
     if (kv) {
         try {
             const cachedRaw = await kv.get(cacheKey);
             if (cachedRaw) {
                 const cached = JSON.parse(cachedRaw);
-                return jsonResponse({
-                    ...cached,
-                    ok: true,
-                    cached: true,
-                    engineLayer: 'Layer 1 · Cloudflare KV Cache (0 Neurons)',
-                    engineLayerCode: 'layer1-kv'
-                });
+                if (cached?.seed && !isFlatDefaultDna(cached.seed.dna)) {
+                    return jsonResponse({
+                        ...cached,
+                        ok: true,
+                        cached: true,
+                        engineLayer: 'Layer 1 · Cloudflare KV Cache (0 Neurons)',
+                        engineLayerCode: 'layer1-kv'
+                    });
+                }
             }
         } catch { /* fall through cleanly */ }
     }
 
-    // LAYER 2: Cloudflare Workers AI Semantic Bridge + Step 3 Live Multi-Provider Hydration
-    const aiResult = await runWorkersAiBridge(hydratedSeed, lens, context.env);
-    if (aiResult) {
-        const seedDna = normalizeDna(aiResult.seedDna);
+    // LAYER 2: Cloudflare Workers AI Semantic Bridge + Step 3 Live Multi-Provider Verification
+    const aiAttempt = await runWorkersAiBridge(hydratedSeed, lens, context.env);
+    if (aiAttempt.result) {
+        const aiResult = aiAttempt.result;
+        const seedDna = isFlatDefaultDna(aiResult.seedDna)
+            ? estimateWorkDna(hydratedSeed)
+            : normalizeDna(aiResult.seedDna);
+
         const enrichedSeed = {
             ...hydratedSeed,
             dna: seedDna,
-            essence: hydratedSeed.essence || aiResult.seedEssence || ''
+            essence: aiResult.seedEssence || hydratedSeed.essence || ''
         };
 
         const hydratedQuadrants = { book: [], film: [], music: [], art: [] };
@@ -297,10 +409,19 @@ export async function onRequestPost(context) {
                 .filter(Boolean)
                 .map(item => ({
                     ...item,
-                    matchScore: clampAxis(item.matchScore ?? 90),
+                    matchScore: clampAxis(item.matchScore ?? computeDnaSimilarityServer(seedDna, item.dna)),
                     bridges: buildDnaBridgesServer(seedDna, item.dna, lens)
                 }));
         }));
+
+        // If any single quadrant still came back empty after verification, fill ONLY that quadrant from DNA-driven Layer 3
+        const emptyMediums = ['book', 'film', 'music', 'art'].filter(m => hydratedQuadrants[m].length === 0);
+        if (emptyMediums.length > 0) {
+            const patchFallback = await runNativeCatalogFallback(enrichedSeed, lens, context.env, aiAttempt.status);
+            for (const m of emptyMediums) {
+                hydratedQuadrants[m] = patchFallback.quadrants[m] || [];
+            }
+        }
 
         const payload = {
             ok: true,
@@ -308,6 +429,7 @@ export async function onRequestPost(context) {
             lens,
             quadrants: hydratedQuadrants,
             cached: false,
+            aiStatus: aiAttempt.status,
             engineLayer: 'Layer 2 · Workers AI + Live Verified Catalogs',
             engineLayerCode: 'layer2-ai'
         };
@@ -321,15 +443,20 @@ export async function onRequestPost(context) {
         return jsonResponse(payload);
     }
 
-    // LAYER 3: Durable Native Catalog Fallback (Deezer + ListenBrainz + Open Catalogs)
-    const fallback = await runNativeCatalogFallback(hydratedSeed, lens, context.env);
+    // LAYER 3: DNA-Driven Native Open-Catalog Fallback (Zero flat 50s, zero Frank Ocean/Hokusai lock-in)
+    const fallback = await runNativeCatalogFallback(hydratedSeed, lens, context.env, aiAttempt.status);
+    const layerLabel = aiAttempt.status === 'not-bound'
+        ? 'Layer 3 · DNA Open-Catalog Engine (Bind Workers AI for Layer 2)'
+        : 'Layer 3 · DNA Open-Catalog Engine (Live Fallback)';
+
     return jsonResponse({
         ok: true,
         seed: fallback.seed,
         lens,
         quadrants: fallback.quadrants,
         cached: false,
-        engineLayer: 'Layer 3 · Native Open-Catalog Graph Fallback',
+        aiStatus: aiAttempt.status,
+        engineLayer: layerLabel,
         engineLayerCode: 'layer3-native'
     });
 }

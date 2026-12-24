@@ -12,7 +12,7 @@
  */
 
 import { ANCHOR_WORKS, ANCHOR_BY_ID } from '../data/anchor-graph.js';
-import { buildBoardFromPool, projectTextToDna, normalizeDna } from './dnaEngine.js';
+import { buildBoardFromPool, projectTextToDna, normalizeDna, isFlatDefaultDna, extractDnaBridges } from './dnaEngine.js';
 
 const HYDRATION_CACHE = new Map();
 const SEARCH_CACHE = new Map();
@@ -697,6 +697,73 @@ export async function hydrateWorkMedia(work) {
 }
 
 // ---------------------------------------------------------------------------
+// Local Keyless Seed Enrichment (when running offline without Cloudflare Edge)
+// ---------------------------------------------------------------------------
+async function enrichSeedClientLocal(seed) {
+    if (!seed?.title) return seed;
+    const out = { ...seed, tags: Array.isArray(seed.tags) ? [...seed.tags] : [] };
+    const hasRichText = out.essence && out.essence.length > 90 && !/Explore the sonic world|Paired directly from|Resolved live/i.test(out.essence);
+    if (hasRichText && out.tags.length >= 3) return out;
+
+    const tasks = [];
+    if (out.medium === 'music') {
+        const artistQ = out.entityKind === 'artist' ? out.title : (out.creator && out.creator !== 'User-Entered Title' ? out.creator : out.title);
+        tasks.push(
+            fetchJsonWithTimeout(`https://musicbrainz.org/ws/2/artist/?query=artist:${encodeURIComponent(artistQ)}&limit=1&fmt=json`, {}, 3600)
+                .then(d => {
+                    const a = d?.artists?.[0];
+                    if (!a) return null;
+                    const tags = (a.tags || []).sort((x, y) => Number(y.count || 0) - Number(x.count || 0)).slice(0, 6).map(t => String(t.name || '').toLowerCase()).filter(Boolean);
+                    return { kind: 'mb', tags };
+                })
+        );
+    }
+
+    const wikiQ = out.medium === 'music' && out.entityKind === 'artist'
+        ? `${out.title} musician`
+        : `${out.title} ${out.medium === 'film' ? 'film' : (out.medium === 'book' ? 'novel' : '')}`.trim();
+
+    tasks.push(
+        fetchJsonWithTimeout(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(wikiQ)}&srlimit=1&format=json&origin=*`, {}, 3600)
+            .then(async sr => {
+                const hit = sr?.query?.search?.[0];
+                if (!hit?.title) return null;
+                const sum = await fetchJsonWithTimeout(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(hit.title.replace(/ /g, '_'))}`, {}, 3600);
+                if (!sum || sum.type === 'disambiguation') return null;
+                return {
+                    kind: 'wiki',
+                    desc: String(sum.description || ''),
+                    extract: String(sum.extract || ''),
+                    thumb: sum.thumbnail?.source || ''
+                };
+            })
+    );
+
+    const settled = await Promise.all(tasks);
+    for (const r of settled) {
+        if (!r) continue;
+        if (r.kind === 'mb') {
+            for (const t of r.tags) {
+                if (!out.tags.includes(t)) out.tags.push(t);
+            }
+            if (r.tags.length && /Artist Catalog|Deezer|Live 3-Layer/i.test(out.subLabel || '')) {
+                out.subLabel = `${r.tags.slice(0, 3).join(' · ')} Artist`;
+            }
+        }
+        if (r.kind === 'wiki') {
+            const summary = r.extract ? r.extract.split(/(?<=[.!?])\s+/).slice(0, 2).join(' ') : '';
+            if (summary && !hasRichText) out.essence = summary.slice(0, 260);
+            if (r.desc && !out.movement) out.movement = r.desc;
+            if (!out.imageUrl && r.thumb && !out.plaqueOnly) out.imageUrl = r.thumb;
+            for (const w of r.desc.toLowerCase().split(/[\s,\/]+/).filter(x => x.length > 3).slice(0, 5)) {
+                if (!out.tags.includes(w)) out.tags.push(w);
+            }
+        }
+    }
+    return out;
+}
+
+// ---------------------------------------------------------------------------
 // 3-Layer Board Fetcher (Layer 1 Anchor / KV → Layer 2 Workers AI → Layer 3 Fallback)
 // ---------------------------------------------------------------------------
 export async function fetchPairingBoard(seedWork, lens = 'echo', customDna = null) {
@@ -730,22 +797,42 @@ export async function fetchPairingBoard(seedWork, lens = 'echo', customDna = nul
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ seed: seedWork, lens })
-        }, 14000);
+        }, 16000);
 
         if (res && res.ok && res.quadrants) {
             edgeApiStatus = 'online';
-            const localBackup = buildBoardFromPool(res.seed || seedWork, lens, []);
+            const rawSeed = res.seed || seedWork;
+            // Guard against any flat-50 DNA slipping through from an older cache or fallback
+            const safeSeedDna = isFlatDefaultDna(rawSeed.dna)
+                ? projectTextToDna(rawSeed)
+                : normalizeDna(rawSeed.dna);
+            const cleanSeed = { ...rawSeed, dna: safeSeedDna };
+
+            const localBackup = buildBoardFromPool(cleanSeed, lens, []);
             const mergedQuadrants = {};
+
             for (const m of ['book', 'film', 'music', 'art']) {
                 const edgeList = Array.isArray(res.quadrants[m]) ? res.quadrants[m] : [];
-                const seen = new Set(edgeList.map(x => normalizeText(x.title || '')));
+                const cleanedEdge = edgeList.map(item => {
+                    const itemDna = isFlatDefaultDna(item.dna) ? projectTextToDna(item) : normalizeDna(item.dna);
+                    return {
+                        ...item,
+                        dna: itemDna,
+                        bridges: Array.isArray(item.bridges) && item.bridges.length
+                            ? item.bridges
+                            : extractDnaBridges(safeSeedDna, itemDna, lens)
+                    };
+                });
+                const seen = new Set(cleanedEdge.map(x => normalizeText(x.title || '')));
                 const extras = (localBackup.quadrants[m] || []).filter(x => !seen.has(normalizeText(x.title || '')));
-                mergedQuadrants[m] = [...edgeList, ...extras].slice(0, 4);
+                mergedQuadrants[m] = [...cleanedEdge, ...extras].slice(0, 4);
             }
+
             return {
-                seed: { ...(res.seed || seedWork), dna: normalizeDna((res.seed || seedWork).dna) },
+                seed: cleanSeed,
                 lens,
                 quadrants: mergedQuadrants,
+                aiStatus: res.aiStatus || '',
                 engineLayer: res.engineLayer || 'Layer 2 · Cloudflare Workers AI + Live Catalogs',
                 engineLayerCode: res.engineLayerCode || 'layer2-ai',
                 cached: Boolean(res.cached)
@@ -753,9 +840,11 @@ export async function fetchPairingBoard(seedWork, lens = 'echo', customDna = nul
         }
     }
 
+    // Local Keyless Mode: enrich seed via Wikipedia/MusicBrainz first so DNA is rich and genre-accurate
+    const enrichedLocal = await enrichSeedClientLocal(seedWork);
     const enrichedSeed = {
-        ...seedWork,
-        dna: normalizeDna(projectTextToDna(seedWork))
+        ...enrichedLocal,
+        dna: projectTextToDna(enrichedLocal)
     };
     const board = buildBoardFromPool(enrichedSeed, lens, []);
     return {

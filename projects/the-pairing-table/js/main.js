@@ -583,10 +583,11 @@ async function init() {
             if (health.aiBound) parts.push('Workers AI');
             if (health.tmdbConfigured) parts.push('TMDB');
             parts.push('Deezer · ListenBrainz · Open Library · AIC · Met');
-            els.backendStatusBadge.textContent = `3-Layer Cloud Engine v1.2 (${parts.join(' · ')})`;
+            const aiNote = health.aiBound ? '' : ' · Bind Workers AI for Layer 2';
+            els.backendStatusBadge.textContent = `3-Layer Cloud Engine v1.3 (${parts.join(' · ')}${aiNote})`;
             els.backendStatusBadge.classList.add('is-online');
         } else {
-            els.backendStatusBadge.textContent = 'Local Keyless Mode v1.2 (iTunes · MusicBrainz · Open Library · Google Books · AIC · Wikipedia)';
+            els.backendStatusBadge.textContent = 'Local Keyless Mode v1.3 (iTunes · MusicBrainz · Open Library · Google Books · AIC · Wikipedia)';
         }
     }
 }
