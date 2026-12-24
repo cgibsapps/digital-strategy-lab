@@ -44,7 +44,8 @@ window.LAB_JOB_PACKS = {
             'sample-dna-explainer',
             'festival-clash-planner',
             'indie-signal',
-            'indie-listening-room'
+            'indie-listening-room',
+            'the-pairing-table'
         ]
     },
     'politics': {
@@ -106,7 +107,8 @@ window.LAB_JOB_PACKS = {
             'native-field-guide',
             'shoulder-season-finder',
             'destination-dupe-matcher',
-            'stampbook'
+            'stampbook',
+            'the-pairing-table'
         ]
     },
     'common-thread': {

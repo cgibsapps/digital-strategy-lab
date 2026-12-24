@@ -6,9 +6,9 @@ Every prototype runs live on zero-cost static hosting or Cloudflare Pages Edge F
 
 ---
 
-## Modular Lab Architecture — 13 Flagship Workbenches + 4 Standalones (84 Modules)
+## Modular Lab Architecture — 13 Flagship Workbenches + 5 Standalones (85 Modules)
 
-All 84 tools remain live at their original `/projects/<slug>/` URLs and are now unified into **13 Flagship Multi-Module Workbenches** (with shared workflow context, keep-alive tabs, and `?module=` deep-linking) plus **4 Standalones** (`rollcall-live`, `mind-game`, `survive-launch-friday`, `anyone-but-cowboys`):
+All 85 tools remain live at their original `/projects/<slug>/` URLs and are now unified into **13 Flagship Multi-Module Workbenches** (with shared workflow context, keep-alive tabs, and `?module=` deep-linking) plus **5 Standalones** (`rollcall-live`, `mind-game`, `survive-launch-friday`, `anyone-but-cowboys`):
 
 | Flagship Workbench | Live Route & Guide | Scope | What It Unifies |
 | :--- | :--- | :--- | :--- |
@@ -29,7 +29,7 @@ All 84 tools remain live at their original `/projects/<slug>/` URLs and are now 
 ---
 
 ## Tailored Shareable Views (`?focus=` Deep-Links)
-* **Full 84-Tool Catalog:** [https://cgibsonlab.com/](https://cgibsonlab.com/)
+* **Full 85-Tool Catalog:** [https://cgibsonlab.com/](https://cgibsonlab.com/)
 * **B2B & Agency Strategy View:** [https://cgibsonlab.com/?focus=agency](https://cgibsonlab.com/?focus=agency)
 * **Editorial, SEO & Governance View:** [https://cgibsonlab.com/?focus=editorial](https://cgibsonlab.com/?focus=editorial)
 * **Higher Ed, Fundraising & Civic View:** [https://cgibsonlab.com/?focus=mission](https://cgibsonlab.com/?focus=mission)
@@ -44,7 +44,7 @@ All 84 tools remain live at their original `/projects/<slug>/` URLs and are now 
 
 ---
 
-## Complete 7-Track Catalog (84 Live Prototypes)
+## Complete 7-Track Catalog (85 Live Prototypes)
 
 ### Track 01: Editorial Strategy, Search & Content Governance (6 Tools)
 Everyday editorial systems that help writers and strategists publish clearer copy, show up in Google and AI search results, keep old articles fresh, and protect team bandwidth.

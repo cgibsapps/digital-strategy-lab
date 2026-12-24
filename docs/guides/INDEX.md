@@ -1,4 +1,4 @@
-# Digital Strategy Lab (cgibsonlab.com) — Master Directory of All 99 Project & Workbench Guides (13 Workbenches + 84 Modules + 2 Private)
+# Digital Strategy Lab (cgibsonlab.com) — Master Directory of All 99 Project & Workbench Guides (13 Workbenches + 85 Modules + 2 Private)
 
 Every single project in your lab (all **74 public prototypes** across Tracks 01–07 + both **2 private password-gated workbenches**) now has:
 1. A dedicated, plain-English **Detailed Project Guide & Step-by-Step User Manual** (`docs/guides/<slug>-guide.md`).
