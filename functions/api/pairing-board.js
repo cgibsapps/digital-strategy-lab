@@ -48,8 +48,7 @@ const KV_TTL_SECONDS = 60 * 60 * 24 * 30; // 30 days
 // Verified late-2026 Cloudflare Workers AI model ladder (exact supported params per model!)
 const AI_MODELS = [
     { id: '@cf/meta/llama-3.3-70b-instruct-fp8-fast', useJsonMode: true,  timeoutMs: 13000 },
-    { id: '@cf/mistralai/mistral-small-3.1-24b-instruct', useJsonMode: false, timeoutMs: 11000 },
-    { id: '@cf/meta/llama-3.1-8b-instruct', useJsonMode: false, timeoutMs: 8500 }
+    { id: '@cf/mistralai/mistral-small-3.1-24b-instruct', useJsonMode: false, timeoutMs: 11000 }
 ];
 
 const OVERUSED_CLICHES = [
@@ -392,7 +391,7 @@ export async function onRequestGet(context) {
         if (url.searchParams.get('testAi') === '1' && context.env?.AI) {
             try {
                 const t0 = Date.now();
-                const r = await context.env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+                const r = await context.env.AI.run('@cf/meta/llama-3.3-70b-instruct-fp8-fast', {
                     messages: [{ role: 'user', content: 'Return JSON: {"ok":true}' }],
                     max_tokens: 30
                 });
