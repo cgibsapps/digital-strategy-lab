@@ -182,7 +182,9 @@
 
         const notesLabel = suite.specialMode === 'human-os'
             ? 'Notebook <span id="wbTopHoCount">0/8</span>'
-            : (suite.specialMode === 'travel-rollcall' ? 'Trip Notes' : 'Notes');
+            : (suite.specialMode === 'workplace-os'
+                ? 'Team Context <span id="wbTopWposCount">0/12</span>'
+                : (suite.specialMode === 'travel-rollcall' ? 'Trip Notes' : 'Notes'));
 
         navInner.innerHTML = `
             <div class="wb-nav-left">
@@ -235,6 +237,87 @@
 
         const ctx = loadContext();
         let specialHtml = '';
+        if (suite.specialMode === 'workplace-os') {
+            const WPOS_CTX_KEY = 'workplace_os_context_v1';
+            const WPOS_EXP_KEY = 'wp_os_explored_v1';
+            const loadWposCtx = () => {
+                try { return Object.assign({ teamSize: 15, workMode: 'hybrid', budgetMode: 'lean', roleLens: 'manager', avgSalary: 82000 }, JSON.parse(localStorage.getItem(WPOS_CTX_KEY) || '{}')); }
+                catch { return { teamSize: 15, workMode: 'hybrid', budgetMode: 'lean', roleLens: 'manager', avgSalary: 82000 }; }
+            };
+            const updateWposProgress = () => {
+                let count = 0;
+                try {
+                    const list = JSON.parse(localStorage.getItem(WPOS_EXP_KEY) || '[]');
+                    if (Array.isArray(list)) count = Math.min(12, list.length);
+                } catch { /* ignore */ }
+                const topEl = document.getElementById('wbTopWposCount');
+                const cntEl = document.getElementById('wbWposCount');
+                const fillEl = document.getElementById('wbWposFill');
+                if (topEl) topEl.textContent = `${count}/12`;
+                if (cntEl) cntEl.textContent = `${count} of 12 Simulators Explored`;
+                if (fillEl) fillEl.style.width = `${Math.round((count / 12) * 100)}%`;
+            };
+            const syncWposControls = () => {
+                const c = loadWposCtx();
+                const sEl = document.getElementById('wbWposSize');
+                const bEl = document.getElementById('wbWposBudget');
+                if (sEl) sEl.value = String(c.teamSize);
+                if (bEl) bEl.value = c.budgetMode;
+            };
+            const broadcastWposCtx = (partial) => {
+                const next = Object.assign(loadWposCtx(), partial);
+                try { localStorage.setItem(WPOS_CTX_KEY, JSON.stringify(next)); } catch { /* ignore */ }
+                framesBySlug.forEach(iframe => {
+                    try { iframe.contentWindow.postMessage({ type: 'wpos-context-update', ctx: next }, window.location.origin); }
+                    catch { /* ignore */ }
+                });
+            };
+            document.getElementById('wbWposSize')?.addEventListener('change', (e) => broadcastWposCtx({ teamSize: Number(e.target.value) }));
+            document.getElementById('wbWposBudget')?.addEventListener('change', (e) => broadcastWposCtx({ budgetMode: e.target.value }));
+            document.getElementById('wbExportWposBtn')?.addEventListener('click', () => {
+                const c = loadWposCtx();
+                const notes = loadContext();
+                const md = [
+                    '# Healthy Workplace OS — Executive Operating Playbook',
+                    `Generated: ${new Date().toISOString().slice(0, 10)}`,
+                    `Team Size: ${c.teamSize} | Work Mode: ${c.workMode} | Budget Mode: ${c.budgetMode} | Perspective: ${c.roleLens}`,
+                    notes.orgNote ? `Department: ${notes.orgNote}` : '',
+                    notes.topChallenge ? `Top Bottleneck: ${notes.topChallenge}` : '',
+                    notes.nextHabit ? `First Habit to Install: ${notes.nextHabit}` : '',
+                    '',
+                    '## Core Operating Habits Across All 12 Workplace Challenges',
+                    '1. Signal Loss: Monday 5-Bullet Context Relay + Team Capability Ledger + Visible Front Door + 3-Line Decision Receipts.',
+                    '2. Rumor Vacuum: 4-Lane Decision Window (What Changed / Why Now / Fixed vs. Open Input / Exact Next Update Date).',
+                    '3. Leadership Handover: Day-7 Keep / Pause / Evolve Ledger + Internal-First Promotion Audit before hiring middle management.',
+                    '4. Invisible Work Ledger: Permanent Before/After Impact Receipts + Mic Access & Real Trust (even at $0 extra payroll).',
+                    '5. Glass Box Ladder: Annual COLA Floor + Published Level Milestones + 5-Day SLA on unconventional staff pitches.',
+                    '6. Motivation Equalizer: Clear the Fair Pay & Respect floor first, then run 1:1 discovery instead of blanket perks.',
+                    '7. Flexibility Stress Test: Task-Matched Presence (in-person for physical anchors; anywhere for deep craft & virtual syncs).',
+                    '8. Culture Drift: Manage noise without policing morale; replace "try harder" guilt with honest constraints and impartial standards.',
+                    '9. Tolerance Tax: Independent speak-up channel + swift accountability regardless of title + active 30/60/90 anti-retaliation checks.',
+                    '10. Stack Friction Tax: 5-Question Before-You-Buy Gate + Locked-Keys Advocacy OR formal Strategy & Stack-Owner Pivot.',
+                    '11. Ownership Fog: Single-Threaded Owner (DRI) + Visible Front-Door Intake + Weekly Risk Flags before issues hit clients.',
+                    '12. Day One Without a Map: Pre-Day-1 Keys & Gatekeeper Map + Cultural Peer Buddy + Co-Authored 30-60-90 Charter for solo specialists.'
+                ].filter(Boolean).join('\n');
+                const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `healthy-workplace-playbook-${new Date().toISOString().slice(0, 10)}.md`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+            });
+            window.addEventListener('message', (e) => {
+                if (e.origin !== window.location.origin || !e.data) return;
+                if (e.data.type === 'wpos-module-explored') updateWposProgress();
+                if (e.data.type === 'wpos-context-changed') syncWposControls();
+            });
+            syncWposControls();
+            updateWposProgress();
+        }
+
         if (suite.specialMode === 'human-os') {
             specialHtml = `
                 <div class="wb-drawer-special">
@@ -247,6 +330,29 @@
                         <button type="button" class="wb-btn primary" id="wbExportHumanOsBtn">Export Backup (.json)</button>
                         <button type="button" class="wb-btn" id="wbImportHumanOsBtn">Import Backup</button>
                         <input type="file" id="wbImportHumanOsFile" accept="application/json,.json" hidden>
+                    </div>
+                </div>
+            `;
+        } else if (suite.specialMode === 'workplace-os') {
+            specialHtml = `
+                <div class="wb-drawer-special">
+                    <div class="wb-drawer-special-meta">
+                        <strong>Healthy Workplace OS &bull; Live Team Context</strong>
+                        <span id="wbWposCount">0 of 12 Simulators Explored</span>
+                        <div class="wb-progress-track" aria-hidden="true"><div class="wb-progress-fill" id="wbWposFill"></div></div>
+                    </div>
+                    <div class="wb-drawer-special-actions">
+                        <select id="wbWposSize" class="wb-btn" aria-label="Team Size">
+                            <option value="8">8-Person Team</option>
+                            <option value="15" selected>15-Person Dept</option>
+                            <option value="35">35-Person Division</option>
+                            <option value="120">120-Person Org</option>
+                        </select>
+                        <select id="wbWposBudget" class="wb-btn" aria-label="Budget Reality">
+                            <option value="lean">Lean / Tight Budget</option>
+                            <option value="funded">Funded Org</option>
+                        </select>
+                        <button type="button" class="wb-btn primary" id="wbExportWposBtn">Export Playbook (.md)</button>
                     </div>
                 </div>
             `;

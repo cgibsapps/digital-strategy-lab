@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Culture Drift — Floorplan & Survival Clique Diagnostic | The Healthy Workplace OS</title>
+    <meta name="description" content="An interactive office floorplan separating genuine peer conflict from defensive survival cliques—showing how petty joy-policing and “try harder” deflections fracture teams from the top down.">
+    <link rel="canonical" href="https://cgibsonlab.com/projects/culture-drift/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23181715'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' font-weight='700' fill='%23fdba74' text-anchor='middle'>CG</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/assets/workplace-os-shared.css">
+    <link rel="stylesheet" href="/editorial-theme.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <style>
+.cd-trigger-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:0.55rem; margin-bottom:0.9rem; }
+.cd-trig-btn {
+    text-align:left;
+    background: var(--wp-bg);
+    border: 1.5px solid var(--wp-border);
+    border-radius: 11px;
+    padding: 0.68rem 0.8rem;
+    cursor:pointer;
+    font-family:var(--wp-sans);
+}
+.cd-trig-btn.is-fired { border-color:#fca5a5; background:#fff5f5; }
+.cd-trig-btn.is-healed { border-color:#86efac; background:var(--wp-good-soft); }
+.cd-trig-btn strong { display:block; font-size:0.84rem; }
+.cd-trig-btn span { display:block; font-size:0.74rem; color:var(--wp-muted); margin-top:0.15rem; }
+    </style>
+    <script src="/assets/workplace-os-shared.js" defer></script>
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <script src="/projects/culture-drift/js/main.js" defer></script>
+</head>
+<body class="wp-tool-page" data-track="teams-campaigns" data-module-slug="culture-drift">
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>Culture Drift — Floorplan & Survival Clique Diagnostic</strong> &bull; The Healthy Workplace OS</span>
+        <a href="/projects/culture-drift/" target="_blank" rel="noopener">Open Standalone &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Digital Strategy Lab</a>
+            <div class="nav-links-right">
+                <a href="/projects/workplace-culture-os/?module=culture-drift" class="nav-badge is-link">Open Inside Healthy Workplace OS &rarr;</a>
+                <span class="nav-badge">Wing 03 · Culture, Safety & Boundaries</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Challenge 05 · Unhealthy Team Dynamics</p>
+            <h1>Culture Drift — Floorplan & Survival Clique Diagnostic</h1>
+            <p class="tool-subtitle">An interactive office floorplan separating genuine peer conflict from defensive survival cliques—showing how petty joy-policing and “try harder” deflections fracture teams from the top down.</p>
+        </header>
+
+        <details class="tool-notes-drawer">
+            <summary>Why This Tool Exists &amp; Leadership Takeaway</summary>
+            <div class="tool-notes-body">
+                <section class="framing-grid" aria-label="Strategic framing">
+                    <div class="framing-card">
+                        <h2>The Real Breakdown</h2>
+                        <p>Leadership often blames staff for cliques and cynicism when coworkers are actually huddling together to survive joy-policing, mission hypocrisy, and condescending deflections from the corner office.</p>
+                    </div>
+                    <div class="framing-card">
+                        <h2>How It Works</h2>
+                        <p>Toggle the executive office door, fire 4 real culture triggers, click Connect Two Cliques for the reality check, and flip 4 Adult Leadership Standards to watch trust recover.</p>
+                    </div>
+                    <div class="framing-card">
+                        <h2>Leadership Takeaway</h2>
+                        <p>Proves high-EQ culture diagnosis: distinguishing top-down neglect from true peer toxicity and enforcing calm, impartial standards.</p>
+                    </div>
+                </section>
+            </div>
+        </details>
+
+        <div id="wpContextMount"></div>
+
+        
+        <div class="wp-grid-2 is-stage-first">
+            <section class="wp-panel">
+                <div class="wp-panel-head">
+                    <div>
+                        <p class="wp-panel-eyebrow">Interactive Office Floorplan &amp; Clique Network</p>
+                        <h2>Why “Survival Cliques” Usually Start Upstairs</h2>
+                    </div>
+                    <div class="wp-btn-row">
+                        <button type="button" class="wp-btn primary" id="cdConnectBtn">Connect Two Cliques &#8596;</button>
+                        <button type="button" class="wp-btn" id="cdDoorBtn">Exec Door: Open</button>
+                    </div>
+                </div>
+
+                <div class="wp-svg-stage" id="cdFloorSvg"></div>
+
+                <div id="cdCliqueReveal" class="wp-callout is-warn" style="margin-top:0.85rem;"></div>
+
+                <p class="wp-panel-eyebrow" style="margin:1rem 0 0.45rem;">Click Triggers to Inspect Top-Down Petty Leadership vs. Adult Standards</p>
+                <div class="cd-trigger-grid" id="cdTriggerGrid"></div>
+            </section>
+
+            <section class="wp-panel results-panel" id="results">
+                <div class="wp-panel-head">
+                    <div>
+                        <p class="wp-panel-eyebrow">Live Culture Diagnostics</p>
+                        <h2>Root Cause vs. Symptom</h2>
+                    </div>
+                    <span class="wp-pill" id="cdStatusPill">Survival Cliques</span>
+                </div>
+
+                <div class="wp-kpi-grid" id="cdKpis"></div>
+
+                <p class="wp-muted" style="margin:0 0 0.65rem;">Flip the 4 Adult Leadership Standards below to watch defensive pods open back into cross-team trust:</p>
+                <div class="wp-switch-list" id="cdStandards"></div>
+            </section>
+        </div>
+
+
+        <div id="habitDrawerMount"></div>
+    </main>
+
+    <footer class="wp-footer">
+        <span>Part of <a href="/projects/workplace-culture-os/">The Healthy Workplace OS</a> &bull; Christian Gibson (Washington, DC)</span>
+        <span>Zero logins &bull; 100% browser-only</span>
+    </footer>
+</body>
+</html>

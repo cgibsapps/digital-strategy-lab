@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day One Without a Map — Onboarding a “Party of One” | The Healthy Workplace OS</title>
+    <meta name="description" content="Solve the hardest onboarding challenge nobody talks about: bringing a niche specialist into an org where nobody shares their craft—by separating Craft (theirs) from the Org Map (yours).">
+    <link rel="canonical" href="https://cgibsonlab.com/projects/day-one-without-map/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23181715'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' font-weight='700' fill='%23fdba74' text-anchor='middle'>CG</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/assets/workplace-os-shared.css">
+    <link rel="stylesheet" href="/editorial-theme.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <style>
+.dm-split { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-bottom:0.95rem; }
+.dm-col { border-radius:11px; padding:0.8rem 0.9rem; border:1.5px solid var(--wp-border); }
+.dm-col.is-craft { background:var(--wp-subtle); }
+.dm-col.is-map   { background:var(--wp-accent-soft); border-color:#c7d2fe; }
+.dm-col ul { margin:0.45rem 0 0; padding-left:1.1rem; font-size:0.8rem; }
+.dm-day-list { display:flex; flex-direction:column; gap:0.55rem; }
+.dm-day-card {
+    padding:0.72rem 0.85rem;
+    border-radius:11px;
+    border:1.5px solid var(--wp-border);
+    background:var(--wp-bg);
+}
+.dm-day-card.is-trap { border-left:4px solid var(--wp-bad); }
+.dm-day-card.is-mapped { border-left:4px solid var(--wp-good); background:var(--wp-good-soft); }
+@media (max-width:680px) { .dm-split { grid-template-columns:1fr; } }
+    </style>
+    <script src="/assets/workplace-os-shared.js" defer></script>
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <script src="/projects/day-one-without-map/js/main.js" defer></script>
+</head>
+<body class="wp-tool-page" data-track="teams-campaigns" data-module-slug="day-one-without-map">
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>Day One Without a Map — Onboarding a “Party of One”</strong> &bull; The Healthy Workplace OS</span>
+        <a href="/projects/day-one-without-map/" target="_blank" rel="noopener">Open Standalone &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Digital Strategy Lab</a>
+            <div class="nav-links-right">
+                <a href="/projects/workplace-culture-os/?module=day-one-without-map" class="nav-badge is-link">Open Inside Healthy Workplace OS &rarr;</a>
+                <span class="nav-badge">Wing 04 · Systems, Tooling & Ramp</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Challenge 11 · New Employees & Onboarding</p>
+            <h1>Day One Without a Map — Onboarding a “Party of One”</h1>
+            <p class="tool-subtitle">Solve the hardest onboarding challenge nobody talks about: bringing a niche specialist into an org where nobody shares their craft—by separating Craft (theirs) from the Org Map (yours).</p>
+        </header>
+
+        <details class="tool-notes-drawer">
+            <summary>Why This Tool Exists &amp; Leadership Takeaway</summary>
+            <div class="tool-notes-body">
+                <section class="framing-grid" aria-label="Strategic framing">
+                    <div class="framing-card">
+                        <h2>The Real Breakdown</h2>
+                        <p>Non-technical managers often abandon onboarding for solo specialists because they don’t know how to do the technical job—leaving new hires stranded without admin keys, political context, or belonging.</p>
+                    </div>
+                    <div class="framing-card">
+                        <h2>How It Works</h2>
+                        <p>Pick a solo niche role, inspect the Craft vs. Org Map split, walk through 5 Week-1 tripwires, and toggle 4 manager onboarding structures plus a co-authored 30-60-90 charter.</p>
+                    </div>
+                    <div class="framing-card">
+                        <h2>Leadership Takeaway</h2>
+                        <p>Proves rare cross-disciplinary leadership: unlocking specialists whose craft differs from your own from Day 1.</p>
+                    </div>
+                </section>
+            </div>
+        </details>
+
+        <div id="wpContextMount"></div>
+
+        
+        <div class="wp-case-bar" id="dmRoleBar" role="group" aria-label="Select solo niche hire profile"></div>
+
+        <section class="wp-panel" style="margin-bottom:1.1rem;">
+            <p class="wp-panel-eyebrow">The Core Myth That Breaks Niche Onboarding</p>
+            <h2 style="margin-bottom:0.6rem;">Nobody Needs to Know Your Craft to Hand You the Map</h2>
+            <div class="dm-split" id="dmSplitBox"></div>
+        </section>
+
+        <div class="wp-grid-2 is-stage-first">
+            <section class="wp-panel">
+                <div class="wp-panel-head">
+                    <div>
+                        <p class="wp-panel-eyebrow">Playable Week-1 Walk (Newcomer POV)</p>
+                        <h2>Five Unwritten Tripwires of a “Party of One”</h2>
+                    </div>
+                    <button type="button" class="wp-btn primary" id="dmActivateAllBtn">Hand Over the Map ✓</button>
+                </div>
+                <div class="dm-day-list" id="dmDayList"></div>
+            </section>
+
+            <section class="wp-panel results-panel" id="results">
+                <div class="wp-panel-head">
+                    <div>
+                        <p class="wp-panel-eyebrow">Onboarding Ramp &amp; Belonging</p>
+                        <h2>Non-Technical Manager Blueprint</h2>
+                    </div>
+                    <span class="wp-pill" id="dmStatusPill">Sink or Swim</span>
+                </div>
+
+                <div class="wp-kpi-grid" id="dmKpis"></div>
+
+                <p class="wp-muted" style="margin:0 0 0.65rem;">Even if you’ve never written a line of code or built a dashboard in your life, these 4 structures make a niche specialist thrive on Day 1:</p>
+                <div class="wp-switch-list" id="dmSwitches"></div>
+            </section>
+        </div>
+
+
+        <div id="habitDrawerMount"></div>
+    </main>
+
+    <footer class="wp-footer">
+        <span>Part of <a href="/projects/workplace-culture-os/">The Healthy Workplace OS</a> &bull; Christian Gibson (Washington, DC)</span>
+        <span>Zero logins &bull; 100% browser-only</span>
+    </footer>
+</body>
+</html>

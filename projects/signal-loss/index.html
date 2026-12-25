@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signal Loss — Communication Breakdown Autopsy | The Healthy Workplace OS</title>
+    <meta name="description" content="Run four real-world communication meltdowns across a 4-floor org cutaway, pull the X-Ray Lens on what was said vs. heard, and flip lightweight leadership circuit breakers.">
+    <link rel="canonical" href="https://cgibsonlab.com/projects/signal-loss/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23181715'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' font-weight='700' fill='%23fdba74' text-anchor='middle'>CG</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/assets/workplace-os-shared.css">
+    <link rel="stylesheet" href="/editorial-theme.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <style>
+.sl-stage-top { display:flex; align-items:center; justify-content:space-between; gap:0.65rem; flex-wrap:wrap; margin-bottom:0.85rem; }
+.sl-bubble-feed { display:flex; flex-direction:column; gap:0.6rem; margin-top:0.85rem; }
+.sl-bubble {
+    background: var(--wp-bg);
+    border: 1.5px solid var(--wp-border);
+    border-radius: 12px;
+    padding: 0.72rem 0.9rem;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+}
+.sl-bubble:hover { border-color: var(--wp-accent); }
+.sl-bubble.is-broken { border-left: 4px solid var(--wp-bad); }
+.sl-bubble.is-fixed { border-left: 4px solid var(--wp-good); background: #f4fbf7; }
+.sl-bubble-who { font-family: var(--wp-mono); font-size:0.68rem; font-weight:600; text-transform:uppercase; color:var(--wp-muted); display:flex; justify-content:space-between; }
+.sl-bubble-quote { font-size:0.9rem; font-weight:700; margin:0.2rem 0 0; color:var(--wp-ink); }
+.sl-xray-box {
+    margin-top: 0.55rem;
+    padding-top: 0.55rem;
+    border-top: 1px dashed var(--wp-border-strong);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    font-size: 0.8rem;
+}
+.sl-xray-box strong { font-size:0.72rem; font-family:var(--wp-mono); text-transform:uppercase; display:block; margin-bottom:0.15rem; }
+@media (max-width:640px) { .sl-xray-box { grid-template-columns: 1fr; } }
+    </style>
+    <script src="/assets/workplace-os-shared.js" defer></script>
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <script src="/projects/signal-loss/js/main.js" defer></script>
+</head>
+<body class="wp-tool-page" data-track="teams-campaigns" data-module-slug="signal-loss">
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>Signal Loss — Communication Breakdown Autopsy</strong> &bull; The Healthy Workplace OS</span>
+        <a href="/projects/signal-loss/" target="_blank" rel="noopener">Open Standalone &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Digital Strategy Lab</a>
+            <div class="nav-links-right">
+                <a href="/projects/workplace-culture-os/?module=signal-loss" class="nav-badge is-link">Open Inside Healthy Workplace OS &rarr;</a>
+                <span class="nav-badge">Wing 01 · Clarity & Transitions</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Challenge 01 · Communication Architecture</p>
+            <h1>Signal Loss — Communication Breakdown Autopsy</h1>
+            <p class="tool-subtitle">Run four real-world communication meltdowns across a 4-floor org cutaway, pull the X-Ray Lens on what was said vs. heard, and flip lightweight leadership circuit breakers.</p>
+        </header>
+
+        <details class="tool-notes-drawer">
+            <summary>Why This Tool Exists &amp; Leadership Takeaway</summary>
+            <div class="tool-notes-body">
+                <section class="framing-grid" aria-label="Strategic framing">
+                    <div class="framing-card">
+                        <h2>The Real Breakdown</h2>
+                        <p>Communication rarely fails because people can’t type—it fails because context dies in middle layers, staff skills stay invisible, intake has no front door, and verbal meeting calls evaporate.</p>
+                    </div>
+                    <div class="framing-card">
+                        <h2>How It Works</h2>
+                        <p>Pick any of the 4 real breakdowns, click bubbles to activate the X-Ray Lens, and flip the 4 leadership switches to watch avoidable outsourcing, rework, and trust loss drop in real time.</p>
+                    </div>
+                    <div class="framing-card">
+                        <h2>Leadership Takeaway</h2>
+                        <p>Shows executive systems thinking: installing low-drama structural habits (Context Relay, Capability Ledger, Visible Front Door, Decision Receipts) instead of blaming individuals.</p>
+                    </div>
+                </section>
+            </div>
+        </details>
+
+        <div id="wpContextMount"></div>
+
+        
+        <div class="wp-case-bar" id="slCaseBar" role="group" aria-label="Select a communication breakdown case"></div>
+
+        <div class="wp-grid-2 is-stage-first">
+            <section class="wp-panel" aria-labelledby="slStageTitle">
+                <div class="sl-stage-top">
+                    <div>
+                        <p class="wp-panel-eyebrow">Live Org Cutaway</p>
+                        <h2 id="slStageTitle">Signal Flow Across Four Floors</h2>
+                    </div>
+                    <div class="wp-btn-row">
+                        <button type="button" class="wp-btn primary" id="slRunBtn">Run Week &#9654;</button>
+                        <button type="button" class="wp-btn" id="slXrayToggle" aria-pressed="false">X-Ray Lens: Off</button>
+                    </div>
+                </div>
+
+                <div class="wp-svg-stage" id="slSvgStage"></div>
+
+                <div class="sl-bubble-feed" id="slBubbleFeed"></div>
+            </section>
+
+            <div class="wp-stack results-panel" id="results">
+                <section class="wp-panel">
+                    <div class="wp-panel-head">
+                        <div>
+                            <p class="wp-panel-eyebrow">Weekly Fallout Ticker</p>
+                            <h2>Impact of This Communication Path</h2>
+                        </div>
+                        <span class="wp-pill" id="slVerdictPill">Broken Path</span>
+                    </div>
+                    <div class="wp-kpi-grid" id="slKpis"></div>
+                    <div id="slVerdictBox" class="wp-callout"></div>
+                </section>
+
+                <section class="wp-panel">
+                    <div class="wp-panel-head">
+                        <div>
+                            <p class="wp-panel-eyebrow">Leadership Circuit Breakers</p>
+                            <h2>Flip Switches &amp; Re-Run Week</h2>
+                        </div>
+                        <button type="button" class="wp-btn" id="slResetSwitches">Reset All Off</button>
+                    </div>
+                    <p class="wp-muted" style="margin:0 0 0.75rem;">Toggle individual habits on or off to see what fixes the leak—and what still breaks if you only patch half the system.</p>
+                    <div class="wp-switch-list" id="slSwitchList"></div>
+                </section>
+            </div>
+        </div>
+
+
+        <div id="habitDrawerMount"></div>
+    </main>
+
+    <footer class="wp-footer">
+        <span>Part of <a href="/projects/workplace-culture-os/">The Healthy Workplace OS</a> &bull; Christian Gibson (Washington, DC)</span>
+        <span>Zero logins &bull; 100% browser-only</span>
+    </footer>
+</body>
+</html>

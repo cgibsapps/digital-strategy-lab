@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Motivation Equalizer — 6-Channel Team Console | The Healthy Workplace OS</title>
+    <meta name="description" content="A tactile 6-fader mixing console for 5 team profiles showing why one-size-fits-all morale perks distort the room—and why fair baseline respect plus asking beats guessing.">
+    <link rel="canonical" href="https://cgibsonlab.com/projects/motivation-equalizer/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23181715'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' font-weight='700' fill='%23fdba74' text-anchor='middle'>CG</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/assets/workplace-os-shared.css">
+    <link rel="stylesheet" href="/editorial-theme.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <style>
+.me-console {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.55rem;
+    background: #1d1b18;
+    color: #f5f0e8;
+    border-radius: 13px;
+    padding: 0.95rem 0.75rem;
+    margin: 0.85rem 0;
+}
+.me-ch {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 0.65rem 0.45rem;
+    text-align: center;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:0.45rem;
+}
+.me-ch-lbl { font-family:var(--wp-mono); font-size:0.64rem; text-transform:uppercase; letter-spacing:0.05em; color:#e7e1d7; min-height:2.1em; display:flex; align-items:center; }
+.me-ch-val { font-family:var(--wp-mono); font-size:0.8rem; font-weight:600; color:#fdba74; }
+.me-ch input[type="range"] { width:100%; accent-color:#fdba74; cursor:pointer; }
+.me-target-dot { font-family:var(--wp-mono); font-size:0.65rem; color:#86efac; }
+@media (max-width:780px) { .me-console { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    </style>
+    <script src="/assets/workplace-os-shared.js" defer></script>
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <script src="/projects/motivation-equalizer/js/main.js" defer></script>
+</head>
+<body class="wp-tool-page" data-track="teams-campaigns" data-module-slug="motivation-equalizer">
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>The Motivation Equalizer — 6-Channel Team Console</strong> &bull; The Healthy Workplace OS</span>
+        <a href="/projects/motivation-equalizer/" target="_blank" rel="noopener">Open Standalone &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Digital Strategy Lab</a>
+            <div class="nav-links-right">
+                <a href="/projects/workplace-culture-os/?module=motivation-equalizer" class="nav-badge is-link">Open Inside Healthy Workplace OS &rarr;</a>
+                <span class="nav-badge">Wing 02 · Value, Growth & Motivation</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Challenge 08 · Low Engagement & Lack of Motivation</p>
+            <h1>The Motivation Equalizer — 6-Channel Team Console</h1>
+            <p class="tool-subtitle">A tactile 6-fader mixing console for 5 team profiles showing why one-size-fits-all morale perks distort the room—and why fair baseline respect plus asking beats guessing.</p>
+        </header>
+
+        <details class="tool-notes-drawer">
+            <summary>Why This Tool Exists &amp; Leadership Takeaway</summary>
+            <div class="tool-notes-body">
+                <section class="framing-grid" aria-label="Strategic framing">
+                    <div class="framing-card">
+                        <h2>The Real Breakdown</h2>
+                        <p>Leaders often mislabel structural drains as “coasting” or “negativity,” then fire tone-deaf blanket perks (pizza, mandatory fun, blunt pep talks) instead of asking what drives each person.</p>
+                    </div>
+                    <div class="framing-card">
+                        <h2>How It Works</h2>
+                        <p>Select each teammate, test blanket perks, trigger the Baseline Fairness Gate, then click Ask, Don’t Guess to reveal and match their real 6-channel motivation curve.</p>
+                    </div>
+                    <div class="framing-card">
+                        <h2>Leadership Takeaway</h2>
+                        <p>Demonstrates individualized human-centered leadership grounded in fairness, active listening, and giving teams something real to look forward to.</p>
+                    </div>
+                </section>
+            </div>
+        </details>
+
+        <div id="wpContextMount"></div>
+
+        
+        <div class="wp-case-bar" id="mePersonBar" role="group" aria-label="Select teammate channel"></div>
+
+        <div class="wp-grid-2 is-stage-first">
+            <section class="wp-panel">
+                <div class="wp-panel-head">
+                    <div>
+                        <p class="wp-panel-eyebrow">6-Channel Studio Mixing Console</p>
+                        <h2 id="meActiveName">Channel 01 · The Capped Builder</h2>
+                    </div>
+                    <div class="wp-btn-row">
+                        <button type="button" class="wp-btn primary" id="meAskBtn">Ask, Don&rsquo;t Guess (Run 1:1)</button>
+                        <button type="button" class="wp-btn" id="meMatchBtn">Auto-Dial Match</button>
+                    </div>
+                </div>
+
+                <div id="meLabelCompare" class="wp-callout" style="margin-bottom:0.8rem;"></div>
+
+                <div class="wp-svg-stage" id="meWaveStage"></div>
+
+                <div class="me-console" id="meConsole"></div>
+
+                <div class="wp-btn-row">
+                    <span class="wp-muted" style="font-size:0.78rem;font-weight:700;">Test Blanket Morale Boosters:</span>
+                    <button type="button" class="wp-btn danger" data-perk="pizza">Pizza Friday</button>
+                    <button type="button" class="wp-btn danger" data-perk="fun">Mandatory Fun</button>
+                    <button type="button" class="wp-btn danger" data-perk="peptalk">“Try Harder &amp; Hit $X” Pep Talk</button>
+                </div>
+            </section>
+
+            <section class="wp-panel results-panel" id="results">
+                <div class="wp-panel-head">
+                    <div>
+                        <p class="wp-panel-eyebrow">Live Engagement Readout</p>
+                        <h2>Resonance vs. Distortion</h2>
+                    </div>
+                    <span class="wp-pill" id="meStatusPill">Obligation Mode</span>
+                </div>
+                <div class="wp-kpi-grid" id="meKpis"></div>
+                <div id="meGateCallout" class="wp-callout"></div>
+                <div id="mePerkFeedback" class="wp-callout is-warn" style="margin-top:0.75rem;" hidden></div>
+            </section>
+        </div>
+
+
+        <div id="habitDrawerMount"></div>
+    </main>
+
+    <footer class="wp-footer">
+        <span>Part of <a href="/projects/workplace-culture-os/">The Healthy Workplace OS</a> &bull; Christian Gibson (Washington, DC)</span>
+        <span>Zero logins &bull; 100% browser-only</span>
+    </footer>
+</body>
+</html>

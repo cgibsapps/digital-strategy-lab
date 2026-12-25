@@ -6,12 +6,13 @@ Every prototype runs live on zero-cost static hosting or Cloudflare Pages Edge F
 
 ---
 
-## Modular Lab Architecture — 14 Flagship Workbenches + 5 Standalones (88 Modules)
+## Modular Lab Architecture — 15 Flagship Workbenches + 5 Standalones (100 Live Modules)
 
-All 88 tools remain live at their original `/projects/<slug>/` URLs and are now unified into **14 Flagship Multi-Module Workbenches** (with shared workflow context, keep-alive tabs, and `?module=` deep-linking) plus **5 Standalones** (`the-pairing-table`, `rollcall-live`, `mind-game`, `survive-launch-friday`, `anyone-but-cowboys`):
+All 100 tools remain live at their original `/projects/<slug>/` URLs and are now unified into **15 Flagship Multi-Module Workbenches** (with shared workflow context, keep-alive tabs, and `?module=` deep-linking) plus **5 Standalones** (`the-pairing-table`, `rollcall-live`, `mind-game`, `survive-launch-friday`, `anyone-but-cowboys`):
 
 | Flagship Workbench | Live Route & Guide | Scope | What It Unifies |
 | :--- | :--- | :--- | :--- |
+| **The Healthy Workplace OS** | [/workplace-os](https://cgibsonlab.com/projects/workplace-culture-os/) · [Guide](/docs/guides/workplace-culture-os-guide.md) | 12 modules | Twelve playable workplace autopsies across 4 leadership wings: Signal Loss, Rumor Vacuum, Leadership Handover, Invisible Work Ledger, Glass Box Ladder, Motivation Equalizer, Flexibility Stress Test, Culture Drift, Tolerance Tax, Stack Friction Tax, Ownership Fog, and Day One Without a Map. |
 | **Audio & Culture Curation Studio** | [/curation-studio](https://cgibsonlab.com/projects/audio-culture-studio/) · [Guide](/docs/guides/audio-culture-studio-guide.md) | 6 modules | Verified indie artist discovery, listening room, sample DNA lineage, Mender's 8-slider DSP playlist synthesizer, Pairing Table v2.1, and Pairing Engine v3's 4-stage Vectorize + Cross-Encoder + MMR + Rocchio recommender. |
 | **Rollcall & Smart Travel Command Suite** | [/travel-suite](https://cgibsonlab.com/projects/travel-command-suite/) · [Guide](/docs/guides/travel-command-suite-guide.md) | 8 modules | Plan where to go, audit whether a deal is real, compare fly vs. drive, decode foreign fees, map layovers & jet lag, and stress-test a full group trip in one place. |
 | **Human Operating System Workbench** | [/human-os-workbench](https://cgibsonlab.com/projects/human-os-workbench/) · [Guide](/docs/guides/human-os-workbench-guide.md) | 8 modules | Audit your decade, practice staying calm in heated moments, rewire fixed self-talk, design identity-affirming home habits, curate a clickbait-free learning diet, and run a weekly family seminar. |

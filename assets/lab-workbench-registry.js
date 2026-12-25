@@ -1,7 +1,7 @@
 window.LAB_WORKBENCH_REGISTRY = {
   "version": "1.0.0",
-  "generated": "2026-12-22",
-  "totalModules": 88,
+  "generated": "2026-12-24",
+  "totalModules": 100,
   "workbenches": [
     {
       "id": "audio-culture-studio",
@@ -1363,6 +1363,217 @@ window.LAB_WORKBENCH_REGISTRY = {
       "wanderNote": "Twelve battle-tested agency ops playbooks—including calm 'yes-if' scripts for Friday scope creep."
     },
     {
+      "id": "workplace-culture-os",
+      "vanity": "/workplace-os",
+      "title": "The Healthy Workplace OS",
+      "shortTitle": "Healthy Workplace OS",
+      "track": "teams-campaigns",
+      "trackLabel": "Track 05 • People & Team Leadership",
+      "eyebrow": "12-Module People Leadership, Culture & Organizational Systems Workbench",
+      "tagline": "Twelve playable workplace autopsies organized across four leadership wings: trace communication leaks, invisible work, interim paralysis, performative seat-time, survival cliques, six-figure shelfware waste, and solo-specialist onboarding—and steal the operating habits that fix them.",
+      "shortTagline": "Twelve interactive workplace simulators across four leadership wings covering communication, appreciation, transitions, flexibility, culture, tooling, and onboarding.",
+      "problem": "Most workplace advice stops at vague slogans (“communicate better,” “boost morale”) while ignoring real structural breakdowns: gatekept context, invisible judgment, interim drift, locked permissions, and flat-pay erosion.",
+      "howItWorks": "Unites twelve interactive leadership tools across four balanced 3-part wings (Clarity & Transitions, Value & Growth, Culture & Safety, Systems & Ramp) sharing one synced Team Context drawer and copyable operating habits.",
+      "takeaway": "Proves high-EQ executive systems thinking—diagnosing structural root causes of team friction and installing calm, human, zero-drama operating habits.",
+      "specialMode": "workplace-os",
+      "contextTitle": "Shared Team Context (Synced Across All 12 Simulators)",
+      "contextFields": [
+        {
+          "key": "orgNote",
+          "label": "Team / Department Name",
+          "placeholder": "e.g., Digital & Web Strategy (15 FTE)"
+        },
+        {
+          "key": "topChallenge",
+          "label": "Primary Workplace Bottleneck",
+          "placeholder": "e.g., Siloed context + locked CMS keys"
+        },
+        {
+          "key": "nextHabit",
+          "label": "First Habit to Install This Month",
+          "placeholder": "e.g., Monday Context Relay + 3-Line Decision Receipts"
+        }
+      ],
+      "tour": {
+        "themeLabel": "People & Culture Operating System",
+        "headline": "Twelve real workplace breakdowns—built to test, break, and fix.",
+        "why": "Every simulator here comes from real organizational friction: gatekept info, unrecognized redesigns, stalled leadership handovers, $100K shelfware budgets, survival cliques, and onboarding a niche “Party of One.” Flip the leadership switches to see what actually works.",
+        "tip": "Use the four Wing tabs (Clarity, Value & Growth, Culture & Safety, Systems & Ramp) to browse 3 tools at a time, and open Team Context in the top bar to scale numbers to your org size and budget reality."
+      },
+      "audience": "work",
+      "district": "agency-launch",
+      "cardHook": "Twelve playable workplace simulators across four leadership wings—diagnosing communication leaks, invisible work, transitions, flexibility, culture, tech waste, and solo onboarding.",
+      "highlights": [
+        "Signal Loss Autopsy",
+        "Invisible Work Ledger",
+        "Stack Friction Tax",
+        "Day One Without a Map"
+      ],
+      "problems": [
+        "Fix workplace communication leaks when managers withhold leadership context or decisions get forgotten",
+        "Recognize invisible work and retain high performers even on a lean or zero-raise budget",
+        "Navigate leadership turnover and interim paralysis without hiring unnecessary middle management",
+        "Replace arbitrary in-office mandates and performative seat-time with task-matched hybrid flexibility",
+        "Diagnose survival cliques, joy-policing, and toxic behavior with zero-tolerance speak-up safety",
+        "Audit $100K of unused shelfware software and solve locked CMS or Drupal admin permissions",
+        "Onboard a niche specialist or Party of One when nobody on staff shares their technical craft",
+        "Calculate the inflation-adjusted silent pay cut of 2.5 years with no raises or COLA and build fair career ladders"
+      ],
+      "vibes": [
+        "leadership",
+        "management",
+        "workplace",
+        "culture",
+        "hr",
+        "people ops",
+        "retention",
+        "onboarding",
+        "hybrid work",
+        "director"
+      ],
+      "skills": [
+        "People & Culture Leadership",
+        "Organizational Systems Design",
+        "Change Management & Retention",
+        "Martech & Fiscal Governance"
+      ],
+      "wanderNote": "Twelve candid workplace autopsies—from a 4-floor communication leak simulator to onboarding a solo specialist nobody knows how to manage.",
+      "modules": [
+        {
+          "slug": "signal-loss",
+          "tab": "Signal Loss",
+          "group": "Clarity & Transitions",
+          "hint": "Trace 4 org communication leaks & flip circuit-breaker fixes",
+          "fullTitle": "Signal Loss — Communication Breakdown Autopsy",
+          "tag": "Challenge 01 • Communication Architecture",
+          "desc": "Run four real workplace communication meltdowns (Quiet Gatekeeper, Invisible Bench, Hallway Ambush, Decision Amnesia) across a 4-floor org cutaway, pull the X-Ray Lens, and flip lightweight leadership switches.",
+          "audience": "work",
+          "district": "agency-launch"
+        },
+        {
+          "slug": "rumor-vacuum",
+          "tab": "Rumor Vacuum",
+          "group": "Clarity & Transitions",
+          "hint": "Scrub 72 hours of silence & replace spin with human candor",
+          "fullTitle": "The Rumor Vacuum — Transparency & Trust Simulator",
+          "tag": "Challenge 12 • Transparency & Trust",
+          "desc": "Drag a 72-hour silence clock to watch vague executive spin spawn worse rumors than bad news, then open four honest Decision Window lanes to rebuild trust.",
+          "audience": "work",
+          "district": "agency-launch"
+        },
+        {
+          "slug": "leadership-handover",
+          "tab": "Leadership Handover",
+          "group": "Clarity & Transitions",
+          "hint": "Steer a 90-day transition without paralysis or extra layers",
+          "fullTitle": "The Leadership Handover — 90-Day Transition Board",
+          "tag": "Challenge 03 • Leadership Change",
+          "desc": "Compare Interim Drift, Day-One Bulldozer, and Steward Handover choices across six checkpoints—including the middle-management layering trap and Managing-Up Tax.",
+          "audience": "work",
+          "district": "agency-launch"
+        },
+        {
+          "slug": "invisible-work-ledger",
+          "tab": "Invisible Work",
+          "group": "Value & Growth",
+          "hint": "Peel the competence penalty & mix real appreciation on $0",
+          "fullTitle": "The Invisible Work Ledger — Craft X-Ray & Recognition Mixer",
+          "tag": "Challenge 02 • Employee Appreciation",
+          "desc": "Scrub beneath surface deliverables to reveal hidden judgment, track 12-month institutional amnesia, and mix structural appreciation currencies—even on a $0 payroll budget.",
+          "audience": "work",
+          "district": "agency-launch"
+        },
+        {
+          "slug": "glass-box-ladder",
+          "tab": "Glass Box Ladder",
+          "group": "Value & Growth",
+          "hint": "Price the silent pay cut & fix pigeonholing of staff ideas",
+          "fullTitle": "The Glass Box Ladder — Career Advancement & Silent Pay Cut",
+          "tag": "Challenge 07 • Career Advancement",
+          "desc": "Graph real purchasing power loss across 2.5+ years with zero raises or COLA against replacement-hire costs, then test unconventional staff pitches under Black Box vs. Glass Box rules.",
+          "audience": "work",
+          "district": "agency-launch"
+        },
+        {
+          "slug": "motivation-equalizer",
+          "tab": "Motivation EQ",
+          "group": "Value & Growth",
+          "hint": "Dial a 6-fader team console & test why blanket perks fail",
+          "fullTitle": "The Motivation Equalizer — 6-Channel Team Console",
+          "tag": "Challenge 08 • Engagement & Motivation",
+          "desc": "Mix 6 real motivation drivers across 5 mislabeled team profiles, hit the Baseline Fairness Gate, test blanket perks failing, and unlock tailored curves with Ask, Don’t Guess.",
+          "audience": "work",
+          "district": "agency-launch"
+        },
+        {
+          "slug": "flexibility-stress-test",
+          "tab": "Flexibility Test",
+          "group": "Culture & Safety",
+          "hint": "Compare arbitrary seat time against task-matched flexibility",
+          "fullTitle": "The Flexibility Stress Test — Presence vs. Output Simulator",
+          "tag": "Challenge 04 • Work-Life Balance",
+          "desc": "Allocate a 5-day workweek across Physical Anchors, Deep Craft, and Virtual Syncs to expose low-vision seat-time theater, commute taxes, and the Closer-Job Flight Risk line.",
+          "audience": "work",
+          "district": "agency-launch"
+        },
+        {
+          "slug": "culture-drift",
+          "tab": "Culture Drift",
+          "group": "Culture & Safety",
+          "hint": "Separate top-down survival cliques from real peer conflict",
+          "fullTitle": "Culture Drift — Floorplan & Survival Clique Diagnostic",
+          "tag": "Challenge 05 • Team Dynamics",
+          "desc": "Explore an interactive floorplan contrasting joy-policing, “try harder” deflections, and mission hypocrisy against Adult Leadership Standards—plus the Connect Two Cliques reality check.",
+          "audience": "work",
+          "district": "agency-launch"
+        },
+        {
+          "slug": "tolerance-tax",
+          "tab": "Tolerance Tax",
+          "group": "Culture & Safety",
+          "hint": "Price 12 months of excused toxicity & test speak-up safety",
+          "fullTitle": "The Tolerance Tax — Mistreatment Cost & Speak-Up Safety Check",
+          "tag": "Challenge 10 • Toxic Behavior",
+          "desc": "Weigh short-term avoidance against the real 12-month financial and attrition tax of toxic leaders or protected producers, and audit Performative vs. Real Zero-Tolerance reporting.",
+          "audience": "work",
+          "district": "agency-launch"
+        },
+        {
+          "slug": "stack-friction-tax",
+          "tab": "Stack Friction",
+          "group": "Systems & Ramp",
+          "hint": "Audit $100K shelfware waste & solve locked Drupal keys",
+          "fullTitle": "The Stack Friction Tax — Shelfware, Contractors & Locked Keys",
+          "tag": "Challenge 06 • Technology & Governance",
+          "desc": "Compare $140K of unused software and redundant contractor spend against denied 4% team raises, and navigate the Locked-Keys Drupal trap via permission advocacy or a strategy pivot.",
+          "audience": "work",
+          "district": "agency-launch"
+        },
+        {
+          "slug": "ownership-fog",
+          "tab": "Ownership Fog",
+          "group": "Systems & Ramp",
+          "hint": "Fix 4-lane project relays with single-threaded ownership",
+          "fullTitle": "Ownership Fog — Cross-Functional Project Relay",
+          "tag": "Challenge 09 • Project Management",
+          "desc": "Trace ad-hoc ambushes, competing Excel trackers, and mid-stream contractor collisions across four lanes, then activate DRI, Front-Door Intake, Weekly Risk Boards, and Decision Receipts.",
+          "audience": "work",
+          "district": "agency-launch"
+        },
+        {
+          "slug": "day-one-without-map",
+          "tab": "Day One Map",
+          "group": "Systems & Ramp",
+          "hint": "Onboard a solo niche specialist when you don’t know their craft",
+          "fullTitle": "Day One Without a Map — Onboarding a “Party of One”",
+          "tag": "Challenge 11 • New Employees & Onboarding",
+          "desc": "Separate Craft (what you hired them for) from the Org Map (keys, politics, intake, norms), walk five Week-1 tripwires, and install a non-technical manager onboarding blueprint.",
+          "audience": "work",
+          "district": "agency-launch"
+        }
+      ]
+    },
+    {
       "id": "web-launch-care-suite",
       "vanity": "/web-launch",
       "title": "Website Launch & CMS Care Suite",
@@ -2191,8 +2402,8 @@ window.LAB_WORKBENCH_REGISTRY = {
         "id": "work",
         "eyebrow": "Door 01 • Downtown",
         "title": "For Workplaces & Teams",
-        "subtitle": "Strategy, agency delivery, editorial & AI search, CRM email, web launches, and civic/mission ops.",
-        "stats": "7 Workbenches • 1 Game • 44 Tools"
+        "subtitle": "People & workplace culture leadership, agency delivery, strategy, editorial & AI search, CRM email, web launches, and civic/mission ops.",
+        "stats": "8 Workbenches • 1 Game • 56 Tools"
       },
       {
         "id": "life",
@@ -2225,10 +2436,14 @@ window.LAB_WORKBENCH_REGISTRY = {
         "id": "agency-launch",
         "num": "02",
         "audience": "work",
-        "name": "Agency & Launch District",
-        "streetNote": "Client delivery governance, pod capacity, live DNS cutover checks, and launch-day survival.",
+        "name": "Agency, People & Launch District",
+        "streetNote": "People & culture leadership, client delivery governance, pod capacity, live DNS cutover checks, and launch-day survival.",
         "accent": "#374999",
         "items": [
+          {
+            "kind": "workbench",
+            "id": "workplace-culture-os"
+          },
           {
             "kind": "workbench",
             "id": "agency-ops-os"
@@ -2362,6 +2577,30 @@ window.LAB_WORKBENCH_REGISTRY = {
         ]
       },
       {
+        "id": "people-culture",
+        "domain": "People Leadership, Workplace Culture & Org Systems",
+        "proof": "Turning messy organizational realities—communication leaks, invisible craft, interim transitions, hybrid flexibility, shelfware waste, and solo-role onboarding—into durable human operating habits.",
+        "stack": "12 Interactive Simulators • Change & Retention Models • Zero-Drama Playbooks",
+        "links": [
+          {
+            "label": "Healthy Workplace OS (12)",
+            "url": "/projects/workplace-culture-os/"
+          },
+          {
+            "label": "Signal Loss",
+            "url": "/projects/workplace-culture-os/?module=signal-loss"
+          },
+          {
+            "label": "Stack Friction Tax",
+            "url": "/projects/workplace-culture-os/?module=stack-friction-tax"
+          },
+          {
+            "label": "Day One Without a Map",
+            "url": "/projects/workplace-culture-os/?module=day-one-without-map"
+          }
+        ]
+      },
+      {
         "id": "agency-delivery",
         "domain": "Agency Ops, Capacity & Executive Strategy",
         "proof": "15 years of client delivery codified into account-health radars, 4-person pod balancing, scope scripts, and CFO-ready QBR translators.",
@@ -2464,6 +2703,7 @@ window.LAB_WORKBENCH_REGISTRY = {
     ],
     "conciergePrompts": [
       "I need to tell a client no on out-of-scope work politely",
+      "My team feels unappreciated while leadership buys $100K of unused software",
       "Pair a moody novel with an album, a film, and a painting",
       "Check if launching my new website DNS will break company email",
       "Plan a 12-person beach trip without messy room-split spreadsheets",
@@ -2476,6 +2716,10 @@ window.LAB_WORKBENCH_REGISTRY = {
       {
         "label": "Push back on scope creep",
         "query": "I need to tell a client no on out-of-scope work politely"
+      },
+      {
+        "label": "Fix workplace friction & trust",
+        "query": "Fix communication leaks, invisible work, hybrid mandates, and solo onboarding"
       },
       {
         "label": "Pair a book, film & album",

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Flexibility Stress Test — Presence vs. Output Simulator | The Healthy Workplace OS</title>
+    <meta name="description" content="Model why rigid office mandates cluster inside low-vision orgs—turning long commutes into Zoom-from-a-cubicle theater—and compare against logical Task-Matched Flexibility.">
+    <link rel="canonical" href="https://cgibsonlab.com/projects/flexibility-stress-test/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23181715'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' font-weight='700' fill='%23fdba74' text-anchor='middle'>CG</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/assets/workplace-os-shared.css">
+    <link rel="stylesheet" href="/editorial-theme.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <style>
+.fl-week-grid { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:0.55rem; margin:0.85rem 0; }
+.fl-day-card {
+    background: var(--wp-bg);
+    border: 1.5px solid var(--wp-border);
+    border-radius: 11px;
+    padding: 0.65rem 0.55rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+}
+.fl-day-card:hover { border-color: var(--wp-accent); }
+.fl-day-card.is-physical { background: #fef3c7; border-color: #f59e0b; }
+.fl-day-card.is-craft    { background: #e8f4ee; border-color: #34d399; }
+.fl-day-card.is-virtual  { background: #eef1fb; border-color: #818cf8; }
+.fl-day-name { font-family:var(--wp-mono); font-size:0.7rem; font-weight:700; display:block; color:var(--wp-muted); }
+.fl-day-type { font-weight:800; font-size:0.82rem; display:block; margin:0.25rem 0; }
+.fl-day-loc  { font-family:var(--wp-mono); font-size:0.66rem; text-transform:uppercase; display:inline-block; padding:0.15rem 0.45rem; border-radius:999px; background:rgba(255,255,255,0.75); border:1px solid rgba(0,0,0,0.08); }
+@media (max-width:740px) { .fl-week-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+    </style>
+    <script src="/assets/workplace-os-shared.js" defer></script>
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <script src="/projects/flexibility-stress-test/js/main.js" defer></script>
+</head>
+<body class="wp-tool-page" data-track="teams-campaigns" data-module-slug="flexibility-stress-test">
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>The Flexibility Stress Test — Presence vs. Output Simulator</strong> &bull; The Healthy Workplace OS</span>
+        <a href="/projects/flexibility-stress-test/" target="_blank" rel="noopener">Open Standalone &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Digital Strategy Lab</a>
+            <div class="nav-links-right">
+                <a href="/projects/workplace-culture-os/?module=flexibility-stress-test" class="nav-badge is-link">Open Inside Healthy Workplace OS &rarr;</a>
+                <span class="nav-badge">Wing 03 · Culture, Safety & Boundaries</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Challenge 04 · Poor Work-Life Balance</p>
+            <h1>The Flexibility Stress Test — Presence vs. Output Simulator</h1>
+            <p class="tool-subtitle">Model why rigid office mandates cluster inside low-vision orgs—turning long commutes into Zoom-from-a-cubicle theater—and compare against logical Task-Matched Flexibility.</p>
+        </header>
+
+        <details class="tool-notes-drawer">
+            <summary>Why This Tool Exists &amp; Leadership Takeaway</summary>
+            <div class="tool-notes-body">
+                <section class="framing-grid" aria-label="Strategic framing">
+                    <div class="framing-card">
+                        <h2>The Real Breakdown</h2>
+                        <p>Arbitrary in-office mandates often exist where leadership lacks clear vision, forcing commuters to sit through virtual meetings in a tense room until 5:00 PM instead of matching location to the actual work.</p>
+                    </div>
+                    <div class="framing-card">
+                        <h2>How It Works</h2>
+                        <p>Test 3 realistic presets (including the Camp & Code Split), click any weekday to cycle Physical Anchor vs. Deep Craft vs. Virtual Sync, and adjust commute length and 5:00 PM clock-hold rules.</p>
+                    </div>
+                    <div class="framing-card">
+                        <h2>Leadership Takeaway</h2>
+                        <p>Proves pragmatic hybrid operations: respecting commutes and uninterrupted deep focus while showing up fully in person when physical presence actually matters.</p>
+                    </div>
+                </section>
+            </div>
+        </details>
+
+        <div id="wpContextMount"></div>
+
+        
+        <div class="wp-case-bar" id="flPresetBar" role="group" aria-label="Select workweek preset"></div>
+
+        <div class="wp-grid-2 is-stage-first">
+            <section class="wp-panel">
+                <div class="wp-panel-head">
+                    <div>
+                        <p class="wp-panel-eyebrow">5-Day Workweek Allocation Board</p>
+                        <h2>Click Any Day to Cycle Work Type</h2>
+                    </div>
+                    <span class="wp-pill is-accent">Tap Days to Customize</span>
+                </div>
+                <p class="wp-muted" style="margin:0;">Every day holds a different kind of work: <strong>Physical Anchor</strong> (in-person camps, workshops, live events), <strong>Deep Craft</strong> (code, architecture, writing), or <strong>Virtual Sync</strong> (Zoom meetings on headphones).</p>
+
+                <div class="fl-week-grid" id="flWeekGrid"></div>
+
+                <div class="wp-grid-2 is-balanced" style="margin-top:0.85rem;">
+                    <div>
+                        <p class="wp-panel-eyebrow" style="margin-bottom:0.35rem;">Workload &amp; Vision Clarity</p>
+                        <div class="wp-seg-group" id="flClaritySeg">
+                            <button type="button" class="wp-seg-btn" data-clarity="fuzzy" aria-pressed="true">Fuzzy Vision / Light Load</button>
+                            <button type="button" class="wp-seg-btn" data-clarity="clear" aria-pressed="false">Clear Deliverables</button>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="wp-panel-eyebrow" style="margin-bottom:0.35rem;">Presence Policy</p>
+                        <div class="wp-seg-group" id="flPolicySeg">
+                            <button type="button" class="wp-seg-btn" data-policy="mandate" aria-pressed="true">Arbitrary Seat-Time</button>
+                            <button type="button" class="wp-seg-btn" data-policy="matched" aria-pressed="false">Task-Matched Flexibility</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top:1rem;">
+                    <div class="wp-range-block">
+                        <div class="wp-range-head">
+                            <label for="flCommuteSlider">Employee One-Way Commute</label>
+                            <span class="wp-range-val" id="flCommuteVal">55 min each way</span>
+                        </div>
+                        <input type="range" id="flCommuteSlider" class="wp-range" min="10" max="90" step="5" value="55">
+                    </div>
+
+                    <button type="button" class="wp-switch-card" id="flClockHoldSwitch" aria-pressed="true">
+                        <span class="wp-switch-copy">
+                            <strong>5:00 PM Clock-Hold Friction</strong>
+                            <span>Force commuters to sit at their desk until 5:00 PM even after deliverables are complete.</span>
+                        </span>
+                        <span class="wp-toggle-pill" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="wp-panel results-panel" id="results">
+                <div class="wp-panel-head">
+                    <div>
+                        <p class="wp-panel-eyebrow">Quarterly Sustainability Readout</p>
+                        <h2>Output vs. Performative Theater</h2>
+                    </div>
+                    <span class="wp-pill" id="flVerdictPill">High Theater</span>
+                </div>
+
+                <div class="wp-kpi-grid" id="flKpis"></div>
+
+                <div id="flMeters"></div>
+
+                <div id="flVerdictCallout" class="wp-callout" style="margin-top:0.85rem;"></div>
+            </section>
+        </div>
+
+
+        <div id="habitDrawerMount"></div>
+    </main>
+
+    <footer class="wp-footer">
+        <span>Part of <a href="/projects/workplace-culture-os/">The Healthy Workplace OS</a> &bull; Christian Gibson (Washington, DC)</span>
+        <span>Zero logins &bull; 100% browser-only</span>
+    </footer>
+</body>
+</html>

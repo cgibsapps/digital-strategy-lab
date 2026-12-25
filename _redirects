@@ -61,3 +61,11 @@
 /mender/ /projects/mender-studio/ 302
 /mender-studio /projects/mender-studio/ 302
 /mender-studio/ /projects/mender-studio/ 302
+
+# The Healthy Workplace OS (12-Module People & Culture Leadership Workbench)
+/workplace-os /projects/workplace-culture-os/ 302
+/workplace-os/ /projects/workplace-culture-os/ 302
+/workplace-culture-os /projects/workplace-culture-os/ 302
+/workplace-culture-os/ /projects/workplace-culture-os/ 302
+/healthy-workplace /?pack=workplace-os 302
+/healthy-workplace/ /?pack=workplace-os 302

@@ -248,10 +248,9 @@
         "why": "A sharp 15-minute SME interview beats hours of generic internet research."
     },
     "RACI": {
-        "caseSensitive": true,
-        "title": "RACI Matrix",
-        "plain": "A quick role chart naming who is Responsible (does the work), Accountable (final sign-off), Consulted (gives input), and Informed (kept in the loop).",
-        "why": "Stops 'I thought YOU were handling that!' moments before launch."
+        "title": "RACI Matrix (Responsible, Accountable, Consulted, Informed)",
+        "plain": "A simple 4-role map showing who does the work (R), who holds final sign-off (A), who gives input (C), and who just stays updated (I).",
+        "why": "Stops five stakeholders from giving conflicting approvals or letting key handoffs fall through the cracks."
     },
     "scope creep": {
         "title": "Scope Creep",
@@ -892,6 +891,71 @@
         "title": "Popularity Spectrum",
         "plain": "A continuous dial that weights each candidate song's relative mainstream rank inside your seed pool from Deep Cuts (0%) to Mainstream (100%).",
         "why": "Gives you explicit control over whether a mix surfaces familiar staples or obscure B-sides."
+    },
+    "DRI": {
+        "title": "DRI (Directly Responsible Individual)",
+        "plain": "The single named person who owns the final decision and follow-through on a project—even when a whole team collaborates on it.",
+        "why": "Kills 'everyone owns it so nobody does' diffusion and stops last-minute finger-pointing."
+    },
+    "COLA": {
+        "title": "COLA (Cost-of-Living Adjustment)",
+        "plain": "An annual baseline pay adjustment tied to inflation so your paycheck keeps the same real-world buying power from year to year.",
+        "why": "Without at least a COLA floor, staying 2.5+ years with flat pay is mathematically an automatic pay cut."
+    },
+    "Shelfware": {
+        "title": "Shelfware (Paid Unused Software)",
+        "plain": "Expensive enterprise software licenses an organization keeps paying for every year even though nobody was trained, assigned, or given permissions to actually use them.",
+        "why": "Organizations frequently spend $100K+ on shelfware while telling employees there is no budget for raises."
+    },
+    "Psychological Safety": {
+        "title": "Psychological Safety",
+        "plain": "The shared confidence that you can ask an honest question, flag a broken process, or admit an early mistake without being mocked, scolded, or quietly punished.",
+        "why": "Teams without psychological safety hide problems until they explode publicly—and lose their strongest thinkers first."
+    },
+    "Competence Penalty": {
+        "title": "The Competence Penalty",
+        "plain": "When an experienced builder solves a hard problem so cleanly and quickly that leadership assumes the task must have been easy 'button-pushing.'",
+        "why": "Rewards high craft with invisibility unless leaders understand the constraints and judgment behind fast execution."
+    },
+    "Institutional Amnesia": {
+        "title": "Institutional Amnesia",
+        "plain": "The tendency for an organization to absorb a major proactive improvement into the wallpaper within a year—forgetting what was broken before and who fixed it.",
+        "why": "Permanent Before/After Impact Receipts ensure major contributions stay credited during reviews and promotions."
+    },
+    "Decision Receipt": {
+        "title": "3-Line Decision Receipt",
+        "plain": "A tiny written summary posted right after a meeting: what was decided, who owns the next step, and what condition would ever reopen it.",
+        "why": "Eliminates 'Decision Amnesia' when leaders forget verbal approvals two weeks later and trigger expensive rework."
+    },
+    "Managing-Up Tax": {
+        "title": "The Managing-Up Tax",
+        "plain": "The hidden weekly hours experienced staff lose training and steering newly hired outside middle managers who do not understand the underlying craft.",
+        "why": "Layering new managers over overlooked veterans drains productivity and drives your most capable people to leave."
+    },
+    "Last-Mile Credit Capture": {
+        "title": "Last-Mile Credit Capture",
+        "plain": "When whoever forwards the final link or holds the microphone at an event absorbs executive applause for thinking and craft built by someone else.",
+        "why": "Putting the actual builder in the room and on the mic costs $0 and dramatically strengthens trust and retention."
+    },
+    "Survival Cliques": {
+        "title": "Survival Cliques",
+        "plain": "Tight coworker pods formed not out of malice, but as a rational shelter inside an unappreciative or petty leadership culture.",
+        "why": "Blaming staff for 'cliques' misses the root cause; fixing top-down fairness dissolves defensive silos naturally."
+    },
+    "Tolerance Tax": {
+        "title": "The Tolerance Tax",
+        "plain": "The real financial and cultural price an organization pays—in silenced rooms, defensive busywork, and veteran resignations—every month it excuses toxic behavior.",
+        "why": "Even when an offender is senior or high-producing, the hidden collateral damage quickly dwarfs their solo output."
+    },
+    "Task-Matched Flexibility": {
+        "title": "Task-Matched Flexibility",
+        "plain": "Matching physical location to the actual nature of the work—in person when hands-on presence matters, and remote when deep uninterrupted focus wins.",
+        "why": "Eliminates performative seat-time and commute resentment while keeping real in-person collaboration strong."
+    },
+    "Party of One": {
+        "title": "Party of One (Solo Niche Specialist)",
+        "plain": "A specialist hired into a department where nobody else shares their technical craft—meaning their manager cannot teach the skill, but MUST hand over the organizational map.",
+        "why": "Providing admin keys, stakeholder intros, intake clarity, and a co-authored 30-60-90 charter unlocks solo hires in weeks instead of months."
     }
 };
 

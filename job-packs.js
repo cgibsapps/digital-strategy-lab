@@ -10,6 +10,29 @@
  * 4. Share https://cgibsonlab.com/spotify-ops (or https://cgibsonlab.com/?pack=spotify-ops)!
  */
 window.LAB_JOB_PACKS = {
+    'workplace-os': {
+        workbenchUrl: '/projects/workplace-culture-os/',
+        workbenchLabel: 'Open Combined Healthy Workplace OS →',
+
+        eyebrow: 'Track 05 • People Leadership, Culture & Organizational Systems Suite',
+        title: 'The Healthy Workplace OS (12 Simulators)',
+        subtitle: 'Twelve interactive workplace autopsies built from real organizational breakdowns: communication leaks, invisible work, interim leadership transitions, hybrid flexibility, survival cliques, zero-tolerance safety, $100K shelfware audits, cross-functional ownership, and solo-specialist onboarding.',
+        projects: [
+            'signal-loss',
+            'rumor-vacuum',
+            'leadership-handover',
+            'invisible-work-ledger',
+            'glass-box-ladder',
+            'motivation-equalizer',
+            'flexibility-stress-test',
+            'culture-drift',
+            'tolerance-tax',
+            'stack-friction-tax',
+            'ownership-fog',
+            'day-one-without-map'
+        ]
+    },
+
     'human-os': {
         workbenchUrl: '/projects/human-os-workbench/',
         workbenchLabel: 'Open Combined Human OS Workbench →',

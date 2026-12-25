@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Rumor Vacuum — Transparency & Trust Simulator | The Healthy Workplace OS</title>
+    <meta name="description" content="Scrub a 72-hour silence clock to see how closed-door decisions and cancelled updates breed worse rumors than hard truth—then open four human candor lanes.">
+    <link rel="canonical" href="https://cgibsonlab.com/projects/rumor-vacuum/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23181715'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' font-weight='700' fill='%23fdba74' text-anchor='middle'>CG</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/assets/workplace-os-shared.css">
+    <link rel="stylesheet" href="/editorial-theme.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <style>
+.rv-rumor-grid { display:grid; grid-template-columns:1fr; gap:0.55rem; margin-top:0.85rem; }
+.rv-rumor-card {
+    border-radius: 10px;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid #fca5a5;
+    background: #fff5f5;
+    font-size: 0.85rem;
+    transition: opacity 0.2s, transform 0.2s;
+}
+.rv-rumor-card.is-cleared { border-color:#86efac; background:var(--wp-good-soft); }
+.rv-rumor-time { font-family:var(--wp-mono); font-size:0.68rem; font-weight:600; color:var(--wp-bad); text-transform:uppercase; }
+.rv-rumor-card.is-cleared .rv-rumor-time { color:var(--wp-good); }
+.rv-preview-split { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-top:0.75rem; }
+.rv-memo-box { background:var(--wp-bg); border:1px solid var(--wp-border); border-radius:10px; padding:0.8rem; font-size:0.82rem; }
+.rv-memo-box pre { margin:0.4rem 0 0; font-family:var(--wp-sans); white-space:pre-wrap; line-height:1.5; }
+@media (max-width:720px) { .rv-preview-split { grid-template-columns:1fr; } }
+    </style>
+    <script src="/assets/workplace-os-shared.js" defer></script>
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <script src="/projects/rumor-vacuum/js/main.js" defer></script>
+</head>
+<body class="wp-tool-page" data-track="teams-campaigns" data-module-slug="rumor-vacuum">
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>The Rumor Vacuum — Transparency & Trust Simulator</strong> &bull; The Healthy Workplace OS</span>
+        <a href="/projects/rumor-vacuum/" target="_blank" rel="noopener">Open Standalone &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Digital Strategy Lab</a>
+            <div class="nav-links-right">
+                <a href="/projects/workplace-culture-os/?module=rumor-vacuum" class="nav-badge is-link">Open Inside Healthy Workplace OS &rarr;</a>
+                <span class="nav-badge">Wing 01 · Clarity & Transitions</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Challenge 12 · Transparency & Trust</p>
+            <h1>The Rumor Vacuum — Transparency & Trust Simulator</h1>
+            <p class="tool-subtitle">Scrub a 72-hour silence clock to see how closed-door decisions and cancelled updates breed worse rumors than hard truth—then open four human candor lanes.</p>
+        </header>
+
+        <details class="tool-notes-drawer">
+            <summary>Why This Tool Exists &amp; Leadership Takeaway</summary>
+            <div class="tool-notes-body">
+                <section class="framing-grid" aria-label="Strategic framing">
+                    <div class="framing-card">
+                        <h2>The Real Breakdown</h2>
+                        <p>When leaders stay silent or hide behind corporate spin during freezes, vendor hires, or reorgs, employees fill the gap with worst-case assumptions and burn hours speculating.</p>
+                    </div>
+                    <div class="framing-card">
+                        <h2>How It Works</h2>
+                        <p>Pick a shift, drag the silence slider from Hour 1 to Hour 72, and toggle the 4 Decision Window lanes to collapse the rumor mill and generate a copyable plain-English update.</p>
+                    </div>
+                    <div class="framing-card">
+                        <h2>Leadership Takeaway</h2>
+                        <p>Proves executive candor: teams can handle hard constraints and unfinished answers far better than secrecy and spin.</p>
+                    </div>
+                </section>
+            </div>
+        </details>
+
+        <div id="wpContextMount"></div>
+
+        
+        <div class="wp-case-bar" id="rvCaseBar" role="group" aria-label="Select an organizational shift"></div>
+
+        <div class="wp-grid-2">
+            <section class="wp-panel">
+                <p class="wp-panel-eyebrow">Step 1 · Scrub the Silence Clock</p>
+                <h2>What Happens When Leadership Goes Quiet</h2>
+                <p class="wp-muted" style="margin:0.25rem 0 0.9rem;">Drag the clock from Hour 1 to Hour 72 to watch how vague spin or cancelled updates let hallway rumors fill the vacuum.</p>
+
+                <div class="wp-range-block">
+                    <div class="wp-range-head">
+                        <label for="rvHourSlider">Hours Since Shift Without Plain-English Explanation</label>
+                        <span class="wp-range-val" id="rvHourVal">48 Hours</span>
+                    </div>
+                    <input type="range" id="rvHourSlider" class="wp-range" min="1" max="72" value="48">
+                </div>
+
+                <div class="wp-kpi-grid" id="rvKpis"></div>
+
+                <div class="rv-rumor-grid" id="rvRumorGrid"></div>
+            </section>
+
+            <section class="wp-panel results-panel" id="results">
+                <div class="wp-panel-head">
+                    <div>
+                        <p class="wp-panel-eyebrow">Step 2 · Open the Decision Window</p>
+                        <h2>Replace Secrecy With Human Candor</h2>
+                    </div>
+                    <span class="wp-pill" id="rvWindowPill">0/4 Open</span>
+                </div>
+                <p class="wp-muted" style="margin:0 0 0.8rem;">Even when news is incomplete or budget-constrained, opening these four honest lanes collapses the rumor mill.</p>
+
+                <div class="wp-switch-list" id="rvLaneSwitches"></div>
+
+                <div class="rv-preview-split">
+                    <div class="rv-memo-box" style="border-left:3px solid var(--wp-bad);">
+                        <span class="wp-pill is-bad">Typical Corporate Spin</span>
+                        <pre id="rvSpinPreview"></pre>
+                    </div>
+                    <div class="rv-memo-box" style="border-left:3px solid var(--wp-good);">
+                        <span class="wp-pill is-good">Live Human Update Draft</span>
+                        <pre id="rvCandorPreview"></pre>
+                    </div>
+                </div>
+
+                <div class="wp-btn-row" style="margin-top:0.8rem;">
+                    <button type="button" class="wp-btn primary" id="rvCopyMemoBtn">Copy Human Update Memo</button>
+                    <button type="button" class="wp-btn" id="rvOpenAllBtn">Open All 4 Lanes</button>
+                </div>
+            </section>
+        </div>
+
+
+        <div id="habitDrawerMount"></div>
+    </main>
+
+    <footer class="wp-footer">
+        <span>Part of <a href="/projects/workplace-culture-os/">The Healthy Workplace OS</a> &bull; Christian Gibson (Washington, DC)</span>
+        <span>Zero logins &bull; 100% browser-only</span>
+    </footer>
+</body>
+</html>

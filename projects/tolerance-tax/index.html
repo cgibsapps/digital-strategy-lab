@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Tolerance Tax — Mistreatment Cost & Speak-Up Safety Check | The Healthy Workplace OS</title>
+    <meta name="description" content="Price the real 12-month cost of excusing toxic behavior—whether from an entrenched leadership clique or a protected high-producer—and stress-test whether speak-up policies actually protect reporters.">
+    <link rel="canonical" href="https://cgibsonlab.com/projects/tolerance-tax/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23181715'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' font-weight='700' fill='%23fdba74' text-anchor='middle'>CG</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/assets/workplace-os-shared.css">
+    <link rel="stylesheet" href="/editorial-theme.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <style>
+.tt-scale-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin:0.85rem 0; }
+.tt-scale-box { border-radius:11px; padding:0.85rem; border:1.5px solid var(--wp-border); }
+.tt-scale-box.is-avoid { background:var(--wp-subtle); }
+.tt-scale-box.is-tax { background:#fff5f5; border-color:#fca5a5; }
+.tt-path-step {
+    padding:0.65rem 0.8rem;
+    border-radius:10px;
+    border:1px solid var(--wp-border);
+    background:var(--wp-bg);
+    margin-bottom:0.5rem;
+    font-size:0.83rem;
+}
+.tt-path-step.is-bad { border-left:4px solid var(--wp-bad); background:#fff5f5; }
+.tt-path-step.is-good { border-left:4px solid var(--wp-good); background:var(--wp-good-soft); }
+@media (max-width:680px) { .tt-scale-grid { grid-template-columns:1fr; } }
+    </style>
+    <script src="/assets/workplace-os-shared.js" defer></script>
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <script src="/projects/tolerance-tax/js/main.js" defer></script>
+</head>
+<body class="wp-tool-page" data-track="teams-campaigns" data-module-slug="tolerance-tax">
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>The Tolerance Tax — Mistreatment Cost & Speak-Up Safety Check</strong> &bull; The Healthy Workplace OS</span>
+        <a href="/projects/tolerance-tax/" target="_blank" rel="noopener">Open Standalone &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Digital Strategy Lab</a>
+            <div class="nav-links-right">
+                <a href="/projects/workplace-culture-os/?module=tolerance-tax" class="nav-badge is-link">Open Inside Healthy Workplace OS &rarr;</a>
+                <span class="nav-badge">Wing 03 · Culture, Safety & Boundaries</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Challenge 10 · Toxic Employee Behavior</p>
+            <h1>The Tolerance Tax — Mistreatment Cost & Speak-Up Safety Check</h1>
+            <p class="tool-subtitle">Price the real 12-month cost of excusing toxic behavior—whether from an entrenched leadership clique or a protected high-producer—and stress-test whether speak-up policies actually protect reporters.</p>
+        </header>
+
+        <details class="tool-notes-drawer">
+            <summary>Why This Tool Exists &amp; Leadership Takeaway</summary>
+            <div class="tool-notes-body">
+                <section class="framing-grid" aria-label="Strategic framing">
+                    <div class="framing-card">
+                        <h2>The Real Breakdown</h2>
+                        <p>Organizations routinely trade team dignity for short-term avoidance, letting toxic leaders or loud producers silence rooms and drive out top veterans while reporting channels retaliate against whistleblowers.</p>
+                    </div>
+                    <div class="framing-card">
+                        <h2>How It Works</h2>
+                        <p>Pick from 4 mistreatment cases, scrub 1–12 months of tolerance to weigh convenience against real financial/attrition tax, and compare Performative Policy against Real Zero-Tolerance governance.</p>
+                    </div>
+                    <div class="framing-card">
+                        <h2>Leadership Takeaway</h2>
+                        <p>Demonstrates courageous leadership governance and non-negotiable standards for workplace safety and anti-retaliation.</p>
+                    </div>
+                </section>
+            </div>
+        </details>
+
+        <div id="wpContextMount"></div>
+
+        
+        <div class="wp-case-bar" id="ttCaseBar" role="group" aria-label="Select mistreatment scenario"></div>
+
+        <div class="wp-grid-2">
+            <section class="wp-panel">
+                <p class="wp-panel-eyebrow">Part 1 · 12-Month Tolerance Tax Calculator</p>
+                <h2>What Excusing Toxic Behavior Actually Costs</h2>
+
+                <div class="wp-range-block" style="margin-top:0.7rem;">
+                    <div class="wp-range-head">
+                        <label for="ttMonthsSlider">Months Behavior Is Tolerated / Excused</label>
+                        <span class="wp-range-val" id="ttMonthsVal">9 Months</span>
+                    </div>
+                    <input type="range" id="ttMonthsSlider" class="wp-range" min="1" max="12" value="9">
+                </div>
+
+                <div class="tt-scale-grid" id="ttScaleGrid"></div>
+                <div class="wp-kpi-grid" id="ttKpis"></div>
+                <div id="ttTaxCallout" class="wp-callout"></div>
+            </section>
+
+            <section class="wp-panel results-panel" id="results">
+                <div class="wp-panel-head">
+                    <div>
+                        <p class="wp-panel-eyebrow">Part 2 · Speak-Up Safety Check</p>
+                        <h2>What Happens When Someone Reports It?</h2>
+                    </div>
+                    <div class="wp-seg-group" id="ttGovSeg">
+                        <button type="button" class="wp-seg-btn" data-gov="performative" aria-pressed="true">Performative Policy</button>
+                        <button type="button" class="wp-seg-btn" data-gov="zero" aria-pressed="false">Real Zero-Tolerance</button>
+                    </div>
+                </div>
+
+                <p class="wp-muted" style="margin:0 0 0.75rem;">A zero-tolerance policy on paper is worthless if reporting mistreatment triggers subtle retaliation or routes back to the offender’s inner circle.</p>
+                <div id="ttSpeakUpFlow"></div>
+            </section>
+        </div>
+
+
+        <div id="habitDrawerMount"></div>
+    </main>
+
+    <footer class="wp-footer">
+        <span>Part of <a href="/projects/workplace-culture-os/">The Healthy Workplace OS</a> &bull; Christian Gibson (Washington, DC)</span>
+        <span>Zero logins &bull; 100% browser-only</span>
+    </footer>
+</body>
+</html>

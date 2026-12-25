@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Leadership Handover — 90-Day Transition Board | The Healthy Workplace OS</title>
+    <meta name="description" content="Step into the morning after a departing executive leaves behind a funded growth plan. Compare Interim Drift, Bulldozer resets, and Steward Handovers—including the middle-management layering trap.">
+    <link rel="canonical" href="https://cgibsonlab.com/projects/leadership-handover/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23181715'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' font-weight='700' fill='%23fdba74' text-anchor='middle'>CG</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/assets/workplace-os-shared.css">
+    <link rel="stylesheet" href="/editorial-theme.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <style>
+.lh-roster { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:0.6rem; margin-bottom:0.95rem; }
+.lh-person {
+    background: var(--wp-bg);
+    border: 1.5px solid var(--wp-border);
+    border-radius: 11px;
+    padding: 0.65rem 0.75rem;
+    transition: border-color 0.2s, background 0.2s;
+}
+.lh-person.is-invested { border-color:#86efac; background:var(--wp-good-soft); }
+.lh-person.is-cautious { border-color:#fcd34d; background:var(--wp-warn-soft); }
+.lh-person.is-flight   { border-color:#fca5a5; background:var(--wp-bad-soft); }
+.lh-person strong { display:block; font-size:0.84rem; }
+.lh-person .lh-role { display:block; font-size:0.72rem; color:var(--wp-muted); margin-bottom:0.35rem; }
+.lh-person .lh-state { font-family:var(--wp-mono); font-size:0.66rem; font-weight:700; text-transform:uppercase; }
+.lh-cp-list { display:flex; flex-direction:column; gap:0.7rem; }
+.lh-cp-card {
+    background: var(--wp-bg);
+    border: 1px solid var(--wp-border);
+    border-radius: 12px;
+    padding: 0.8rem 0.9rem;
+}
+.lh-cp-head { display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem; }
+.lh-cp-opts { display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; }
+.lh-opt-btn {
+    text-align:left;
+    padding:0.58rem 0.72rem;
+    border-radius:9px;
+    border:1.5px solid var(--wp-border);
+    background:var(--wp-card);
+    cursor:pointer;
+    font-family:var(--wp-sans);
+    font-size:0.79rem;
+    line-height:1.38;
+}
+.lh-opt-btn.is-picked-bad { border-color:var(--wp-bad); background:var(--wp-bad-soft); font-weight:700; }
+.lh-opt-btn.is-picked-good { border-color:var(--wp-good); background:var(--wp-good-soft); font-weight:700; }
+.lh-heard { margin-top:0.45rem; font-size:0.78rem; color:var(--wp-muted); }
+@media (max-width:640px) { .lh-cp-opts { grid-template-columns:1fr; } }
+    </style>
+    <script src="/assets/workplace-os-shared.js" defer></script>
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <script src="/projects/leadership-handover/js/main.js" defer></script>
+</head>
+<body class="wp-tool-page" data-track="teams-campaigns" data-module-slug="leadership-handover">
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>The Leadership Handover — 90-Day Transition Board</strong> &bull; The Healthy Workplace OS</span>
+        <a href="/projects/leadership-handover/" target="_blank" rel="noopener">Open Standalone &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Digital Strategy Lab</a>
+            <div class="nav-links-right">
+                <a href="/projects/workplace-culture-os/?module=leadership-handover" class="nav-badge is-link">Open Inside Healthy Workplace OS &rarr;</a>
+                <span class="nav-badge">Wing 01 · Clarity & Transitions</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Challenge 03 · Dealing With Changes in Leadership</p>
+            <h1>The Leadership Handover — 90-Day Transition Board</h1>
+            <p class="tool-subtitle">Step into the morning after a departing executive leaves behind a funded growth plan. Compare Interim Drift, Bulldozer resets, and Steward Handovers—including the middle-management layering trap.</p>
+        </header>
+
+        <details class="tool-notes-drawer">
+            <summary>Why This Tool Exists &amp; Leadership Takeaway</summary>
+            <div class="tool-notes-body">
+                <section class="framing-grid" aria-label="Strategic framing">
+                    <div class="framing-card">
+                        <h2>The Real Breakdown</h2>
+                        <p>Leadership transitions often stall not from dramatic reorgs, but from quiet interim paralysis: freezing funded plans, cutting basic rituals, talking down to staff, and hiring outside middle managers over proven veterans.</p>
+                    </div>
+                    <div class="framing-card">
+                        <h2>How It Works</h2>
+                        <p>Test 3 archetypes or toggle all 6 transition checkpoints individually to watch retention risk, the Managing-Up Tax, and replacement costs respond across a 6-person roster.</p>
+                    </div>
+                    <div class="framing-card">
+                        <h2>Leadership Takeaway</h2>
+                        <p>Demonstrates calm change-management maturity—protecting working momentum, hospitality, and internal bench equity during executive turnover.</p>
+                    </div>
+                </section>
+            </div>
+        </details>
+
+        <div id="wpContextMount"></div>
+
+        
+        <section class="wp-panel" style="margin-bottom:1.1rem;">
+            <div class="wp-panel-head">
+                <div>
+                    <p class="wp-panel-eyebrow">Scenario: The Morning After the Department President Departs</p>
+                    <h2>Compare Three 90-Day Transition Archetypes</h2>
+                </div>
+                <div class="wp-seg-group" id="lhPresetGroup" role="group" aria-label="Transition presets">
+                    <button type="button" class="wp-seg-btn" data-preset="interim-drift" aria-pressed="true">Interim Drift (Paralysis)</button>
+                    <button type="button" class="wp-seg-btn" data-preset="bulldozer" aria-pressed="false">Day-One Bulldozer</button>
+                    <button type="button" class="wp-seg-btn" data-preset="steward" aria-pressed="false">Steward Handover</button>
+                </div>
+            </div>
+            <p class="wp-muted" style="margin:0;">A funded hiring and resource plan was already underway when the department leader left for a new role. Toggle all 6 checkpoints below—including the middle-management layering trap—to watch how the 6-person roster responds.</p>
+        </section>
+
+        <div class="wp-grid-2 is-stage-first">
+            <section class="wp-panel">
+                <p class="wp-panel-eyebrow">6 Critical Transition Checkpoints (Days 3–75)</p>
+                <h2 style="margin-bottom:0.8rem;">Choose What Leadership Does Next</h2>
+                <div class="lh-cp-list" id="lhCheckpoints"></div>
+            </section>
+
+            <div class="wp-stack results-panel" id="results">
+                <section class="wp-panel">
+                    <div class="wp-panel-head">
+                        <div>
+                            <p class="wp-panel-eyebrow">Live 90-Day Department Pulse</p>
+                            <h2>Roster Retention &amp; Managing-Up Tax</h2>
+                        </div>
+                        <span class="wp-pill" id="lhStatusPill">High Attrition</span>
+                    </div>
+                    <div class="wp-kpi-grid" id="lhKpis"></div>
+                    <div class="lh-roster" id="lhRoster"></div>
+                    <div id="lhSummaryCallout" class="wp-callout"></div>
+                </section>
+            </div>
+        </div>
+
+
+        <div id="habitDrawerMount"></div>
+    </main>
+
+    <footer class="wp-footer">
+        <span>Part of <a href="/projects/workplace-culture-os/">The Healthy Workplace OS</a> &bull; Christian Gibson (Washington, DC)</span>
+        <span>Zero logins &bull; 100% browser-only</span>
+    </footer>
+</body>
+</html>

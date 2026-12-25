@@ -7,7 +7,7 @@
  *  3. Quiet "For Hiring Managers" Skills Matrix Drawer + Curated Job Pack Launcher
  *  4. "Meet Christian" Drawer + Corporate Buzzwords Toggle + Live Spotify Now Playing
  *  5. Always-Available "Wander 🎲" Postcard Micro-Loop (non-repeating mood shuffle)
- *  6. Registry-Driven Full 88-Tool Street Index + Backwards-Compatible ?pack= / ?focus= / ?side= Routing
+ *  6. Registry-Driven Full 100-Tool Street Index + Backwards-Compatible ?pack= / ?focus= / ?side= Routing
  */
 (function () {
     'use strict';
@@ -52,7 +52,7 @@
     }
 
     // ------------------------------------------------------------------------
-    // 1. Build Unified Searchable Catalog (14 Workbenches + 5 Standalones + 88 Unique Tools)
+    // 1. Build Unified Searchable Catalog (15 Workbenches + 5 Standalones + 100 Unique Tools)
     // ------------------------------------------------------------------------
     const uniqueTools = [];
     const toolBySlug = new Map();
@@ -119,7 +119,7 @@
         uniqueTools.push(entry);
     });
 
-    // Searchable Corpus includes both the 88 granular tools AND the 14 flagship workbenches
+    // Searchable Corpus includes both the 100 granular tools AND the 15 flagship workbenches
     const conciergeCorpus = [];
     registry.workbenches.forEach(wb => {
         const dist = districtsById.get(wb.district);
@@ -532,11 +532,11 @@
 
         if (!shouldCallNeural) return;
 
-        // Build diverse candidate pool (top 22 lexical + all 14 flagship workbenches, deduped up to 34)
+        // Build diverse candidate pool (top 22 lexical + all 15 flagship workbenches, deduped up to 36)
         const poolMap = new Map();
         l1.slice(0, 22).forEach(e => poolMap.set(e.item.id, e));
         conciergeCorpus.filter(c => c.kind === 'workbench' || c.kind === 'standalone').forEach(c => {
-            if (!poolMap.has(c.id) && poolMap.size < 34) {
+            if (!poolMap.has(c.id) && poolMap.size < 36) {
                 poolMap.set(c.id, { item: c, score: 0.25 });
             }
         });
@@ -812,7 +812,7 @@
     });
 
     // ------------------------------------------------------------------------
-    // 6. Full 88-Tool Street Index (Registry-Driven) & Curated Job Packs
+    // 6. Full 100-Tool Street Index (Registry-Driven) & Curated Job Packs
     // ------------------------------------------------------------------------
     const indexBody = document.getElementById('indexBody');
     const indexGrid = document.getElementById('indexGrid');
@@ -862,7 +862,7 @@
 
         indexGrid.innerHTML = filtered.length
             ? filtered.map(renderToolIndexCard).join('')
-            : '<p class="index-note">No tools match that filter. Try clearing the search box or switching back to All 88.</p>';
+            : '<p class="index-note">No tools match that filter. Try clearing the search box or switching back to All 100.</p>';
 
         if (indexStatusText) {
             indexStatusText.textContent = `Showing ${filtered.length} of ${uniqueTools.length} tools in the complete street index.`;

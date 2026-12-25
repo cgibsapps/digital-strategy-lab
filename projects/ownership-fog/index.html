@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ownership Fog — Cross-Functional Project Relay | The Healthy Workplace OS</title>
+    <meta name="description" content="Trace how unmarked intake doors, competing Excel tabs, and mid-stream contractor hires drop the baton across four lanes—and clear the fog with single-threaded ownership.">
+    <link rel="canonical" href="https://cgibsonlab.com/projects/ownership-fog/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23181715'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' font-weight='700' fill='%23fdba74' text-anchor='middle'>CG</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/assets/workplace-os-shared.css">
+    <link rel="stylesheet" href="/editorial-theme.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <style>
+.of-lane-list { display:flex; flex-direction:column; gap:0.55rem; margin-top:0.85rem; }
+.of-lane-card {
+    padding:0.7rem 0.85rem;
+    border-radius:10px;
+    border:1.5px solid var(--wp-border);
+    background:var(--wp-bg);
+    font-size:0.84rem;
+}
+.of-lane-card.is-fog { border-left:4px solid var(--wp-bad); }
+.of-lane-card.is-clear { border-left:4px solid var(--wp-good); background:var(--wp-good-soft); }
+    </style>
+    <script src="/assets/workplace-os-shared.js" defer></script>
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <script src="/projects/ownership-fog/js/main.js" defer></script>
+</head>
+<body class="wp-tool-page" data-track="teams-campaigns" data-module-slug="ownership-fog">
+    <div class="embed-bar" aria-label="Embedded mode navigation">
+        <span><strong>Ownership Fog — Cross-Functional Project Relay</strong> &bull; The Healthy Workplace OS</span>
+        <a href="/projects/ownership-fog/" target="_blank" rel="noopener">Open Standalone &#8599;</a>
+    </div>
+
+    <nav class="lab-nav" aria-label="Portfolio navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Digital Strategy Lab</a>
+            <div class="nav-links-right">
+                <a href="/projects/workplace-culture-os/?module=ownership-fog" class="nav-badge is-link">Open Inside Healthy Workplace OS &rarr;</a>
+                <span class="nav-badge">Wing 04 · Systems, Tooling & Ramp</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="tool-container">
+        <header class="tool-header">
+            <p class="tool-eyebrow">Challenge 09 · Poor Project Management</p>
+            <h1>Ownership Fog — Cross-Functional Project Relay</h1>
+            <p class="tool-subtitle">Trace how unmarked intake doors, competing Excel tabs, and mid-stream contractor hires drop the baton across four lanes—and clear the fog with single-threaded ownership.</p>
+        </header>
+
+        <details class="tool-notes-drawer">
+            <summary>Why This Tool Exists &amp; Leadership Takeaway</summary>
+            <div class="tool-notes-body">
+                <section class="framing-grid" aria-label="Strategic framing">
+                    <div class="framing-card">
+                        <h2>The Real Breakdown</h2>
+                        <p>When “everyone owns it,” nobody owns it: ad-hoc DMs vanish, verbal changes never hit spreadsheets, and missed handoffs turn into client-facing emergencies and unwarranted blame.</p>
+                    </div>
+                    <div class="framing-card">
+                        <h2>How It Works</h2>
+                        <p>Switch between 3 cross-functional chaos relays and toggle 4 lightweight ops switches (DRI, Front-Door Intake, Weekly Risk Board, Decision Receipt) to watch rework and blame drop.</p>
+                    </div>
+                    <div class="framing-card">
+                        <h2>Leadership Takeaway</h2>
+                        <p>Shows calm operational execution—bringing visible accountability and early risk flags without heavyweight bureaucracy.</p>
+                    </div>
+                </section>
+            </div>
+        </details>
+
+        <div id="wpContextMount"></div>
+
+        
+        <div class="wp-case-bar" id="ofCaseBar" role="group" aria-label="Select project chaos scenario"></div>
+
+        <div class="wp-grid-2 is-stage-first">
+            <section class="wp-panel">
+                <div class="wp-panel-head">
+                    <div>
+                        <p class="wp-panel-eyebrow">4-Lane Cross-Functional Relay</p>
+                        <h2>Where the Baton Drops Before Launch</h2>
+                    </div>
+                    <button type="button" class="wp-btn primary" id="ofToggleAllBtn">Clear All Fog ✓</button>
+                </div>
+
+                <div class="wp-svg-stage" id="ofRelaySvg"></div>
+                <div class="of-lane-list" id="ofLaneList"></div>
+            </section>
+
+            <section class="wp-panel results-panel" id="results">
+                <div class="wp-panel-head">
+                    <div>
+                        <p class="wp-panel-eyebrow">Execution Clarity Readout</p>
+                        <h2>Delays, Rework &amp; Unwarranted Blame</h2>
+                    </div>
+                    <span class="wp-pill" id="ofStatusPill">Fog Mode</span>
+                </div>
+
+                <div class="wp-kpi-grid" id="ofKpis"></div>
+
+                <p class="wp-muted" style="margin:0 0 0.65rem;">Turn on lightweight ownership systems below (zero heavyweight bureaucracy) to catch blockers on Tuesday instead of panicking on launch day:</p>
+                <div class="wp-switch-list" id="ofSwitches"></div>
+            </section>
+        </div>
+
+
+        <div id="habitDrawerMount"></div>
+    </main>
+
+    <footer class="wp-footer">
+        <span>Part of <a href="/projects/workplace-culture-os/">The Healthy Workplace OS</a> &bull; Christian Gibson (Washington, DC)</span>
+        <span>Zero logins &bull; 100% browser-only</span>
+    </footer>
+</body>
+</html>

@@ -1,4 +1,4 @@
-# Digital Strategy Lab (cgibsonlab.com) — Master Directory of All 99 Project & Workbench Guides (13 Workbenches + 85 Modules + 2 Private)
+# Digital Strategy Lab (cgibsonlab.com) — Master Directory of All 100 Public Tools, 15 Workbenches & 2 Private Engines
 
 Every single project in your lab (all **74 public prototypes** across Tracks 01–07 + both **2 private password-gated workbenches**) now has:
 1. A dedicated, plain-English **Detailed Project Guide & Step-by-Step User Manual** (`docs/guides/<slug>-guide.md`).
@@ -10,12 +10,13 @@ Every single project in your lab (all **74 public prototypes** across Tracks 01�
 
 - **[Lab Homepage "City Guide & Two Doors" UX Guide](lab-city-guide-ux-guide.md)** — How the Workplace vs. Life & Culture Two-Door layout, 6 Districts, 2-layer Semantic Concierge (`/api/lab-concierge`), Skills Matrix Drawer, and Wander Postcard system work.
 
-## Flagship Multi-Module Workbenches (13 Consolidated Suites • 80 Modules)
+## Flagship Multi-Module Workbenches (15 Consolidated Suites • 100 Live Lab Tools)
 
 Each flagship workbench unites related individual tools under one tabbed roof with `?module=` deep-linking, keep-alive tab state, and a shared workflow context bar (while keeping every original standalone URL working).
 
 | # | Flagship Workbench | Manual | Route | Plain-English Summary |
 | :--- | :--- | :--- | :--- | :--- |
+| 15 | **The Healthy Workplace OS** (12 modules) | [`workplace-culture-os-guide.md`](./workplace-culture-os-guide.md) | `/projects/workplace-culture-os/` (`/workplace-os`) | Twelve interactive workplace simulators across four leadership wings—turning communication leaks, invisible work, leadership transitions, hybrid rigidity, survival cliques, shelfware waste, and solo-role onboarding into practical operating habits. |
 | 1 | **Rollcall & Smart Travel Command Suite** (8 modules) | [`travel-command-suite-guide.md`](./travel-command-suite-guide.md) | `/projects/travel-command-suite/` (`/travel-suite`) | Plan where to go, audit whether a deal is real, compare fly vs. drive, decode foreign fees, map layovers & jet lag, and stress-test a full group trip in one place. |
 | 2 | **Human Operating System Workbench** (8 modules) | [`human-os-workbench-guide.md`](./human-os-workbench-guide.md) | `/projects/human-os-workbench/` (`/human-os-workbench`) | Audit your decade, practice staying calm in heated moments, rewire fixed self-talk, design identity-affirming home habits, curate a clickbait-free learning diet, and run a weekly family seminar. |
 | 3 | **Common Thread Studio — DC Social Connection** (4 modules) | [`common-thread-studio-guide.md`](./common-thread-studio-guide.md) | `/projects/common-thread-studio/` (`/common-thread-studio`) | Explore the entire Washington, DC speed-dating & social connection concept in one studio: consumer phone prototype, unit-economics blueprint, soft-75% pool simulator, and live Thursday-night host run-of-show. |
