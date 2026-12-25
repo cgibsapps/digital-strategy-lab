@@ -205,6 +205,7 @@
                 <button type="button" class="wb-nav-btn" id="wbNotesToggleBtn" aria-expanded="false" aria-controls="wbCollapsibleDrawer">
                     ${notesLabel}<span class="wb-dot-indicator" id="wbNotesDot" hidden></span>
                 </button>
+                <button type="button" class="wb-nav-btn wb-blueprint-btn" id="wbBlueprintBtn" aria-label="How this module is built and Element X-Ray">How It's Built</button>
                 <button type="button" class="wb-nav-btn accent" id="wbTourTriggerBtn" aria-label="Open workbench tour">? Tour</button>
                 <div class="wb-more-wrap">
                     <button type="button" class="wb-nav-btn wb-more-btn" id="wbMoreBtn" aria-haspopup="menu" aria-expanded="false" aria-label="More workbench actions">&ctdot;</button>
@@ -222,6 +223,8 @@
                             <a href="/projects/common-thread-app/?app=true&theme=${activeCtTheme}" target="_blank" rel="noopener" class="wb-more-item is-accent" role="menuitem" id="wbMenuPureAppOpen">Open Pure Consumer App &#8599;</a>
                         ` : ''}
                         <div class="wb-more-divider"></div>
+                        <button type="button" class="wb-more-item is-accent" role="menuitem" id="wbMenuBlueprint">How This Part Is Built (Blueprint)</button>
+                        <button type="button" class="wb-more-item" role="menuitem" id="wbMenuXray">Inspect Elements (Live X-Ray)</button>
                         <a href="${escapeHtml(guideUrl)}" target="_blank" rel="noopener" class="wb-more-item" role="menuitem">Read Full Written Guide &#8599;</a>
                         <button type="button" class="wb-more-item" role="menuitem" id="wbMenuReplayTour">Replay Workbench Tour</button>
                     </div>
@@ -539,6 +542,29 @@
             const url = `https://cgibsonlab.com/projects/common-thread-app/?app=true&theme=${activeCtTheme}`;
             copyToClipboard(url, e.currentTarget, 'Copied App Link ✓');
         });
+        const bpMenuBtn = document.getElementById('wbMenuBlueprint');
+        if (bpMenuBtn) {
+            bpMenuBtn.dataset.bpWired = '1';
+            bpMenuBtn.addEventListener('click', () => {
+                closeMoreMenu();
+                window.CGIBSONLAB_BLUEPRINT?.open('overview');
+            });
+        }
+        const xrayMenuBtn = document.getElementById('wbMenuXray');
+        if (xrayMenuBtn) {
+            xrayMenuBtn.dataset.bpWired = '1';
+            xrayMenuBtn.addEventListener('click', () => {
+                closeMoreMenu();
+                window.CGIBSONLAB_BLUEPRINT?.startXray();
+            });
+        }
+        const topBpBtn = document.getElementById('wbBlueprintBtn');
+        if (topBpBtn) {
+            topBpBtn.dataset.bpWired = '1';
+            topBpBtn.addEventListener('click', () => {
+                window.CGIBSONLAB_BLUEPRINT?.open('overview');
+            });
+        }
         document.getElementById('wbMenuReplayTour')?.addEventListener('click', () => {
             toggleMore(false);
             openTour(0);
@@ -1265,12 +1291,29 @@
 
         refreshHumanOsStatus();
         updateMobileJumpPill();
+        notifyModuleChange(activeSlug);
     }
 
     window.addEventListener('resize', () => {
         const curFrame = framesBySlug.get(activeSlug);
         if (curFrame) measureAndResizeFrame(curFrame);
     });
+
+    // Blueprint Drawer & Live X-Ray Bridge API
+    const moduleChangeListeners = new Set();
+    function notifyModuleChange(slug) {
+        moduleChangeListeners.forEach(fn => {
+            try { fn(slug); } catch { /* ignore */ }
+        });
+    }
+    window.LAB_WORKBENCH_API = {
+        getSuite: () => suite,
+        getActiveSlug: () => activeSlug,
+        getActiveFrame: () => framesBySlug.get(activeSlug) || null,
+        onModuleChange: (fn) => {
+            if (typeof fn === 'function') moduleChangeListeners.add(fn);
+        }
+    };
 
     // Boot
     buildTopBarAndDrawer();

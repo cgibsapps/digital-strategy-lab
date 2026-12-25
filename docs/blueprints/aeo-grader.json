@@ -1,0 +1,101 @@
+{
+  "slug": "aeo-grader",
+  "title": "AEO/GEO & Plain-Language Grader",
+  "kind": "module",
+  "parentWorkbench": "editorial-search-studio",
+  "parentTitle": "Editorial, Plain-Language & Search Intelligence Studio",
+  "track": "Track 01 • Clear Stories & Explainers",
+  "oneLiner": "Paste any draft to check reading grade, structure, AI answer readiness, and accessibility basics in seconds. Built to make pre-publish editorial QA fast and painless.",
+  "problem": "Organic discovery is shifting toward AI-generated answers, yet mission-driven teams still publish dense, jargon-heavy copy that fails both human readers and search crawlers.",
+  "analogy": "Think of AEO/GEO Grader like a pre-flight spellchecker for clarity—checking whether both a busy human reader and an AI answer engine can grab your core point in the first 10 seconds.",
+  "ingredients": {
+    "staticData": "Built-in scenarios and options baked right into the script (including: Strong Q&A heading structure detected, Anchor claims with concrete data or dates, Descriptive link text verified, Avoid ALL-CAPS sentences or headings) so you can click and explore immediately.",
+    "liveFeeds": "None — runs 100% offline inside your browser using zero external servers or API keys.",
+    "storagePrivacy": "100% private in browser memory: nothing is sent to a server or stored in an account. Refreshing gives you a clean slate."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Load built-in defaults & listen for your choices",
+      "detail": "When AEO/GEO & Plain-Language Grader opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
+    },
+    {
+      "title": "Step 2: Translate your inputs through plain-English rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like analyzeContent) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+    },
+    {
+      "title": "Step 3: Check thresholds & build verdicts",
+      "detail": "The engine compares your calculated outputs against clear thresholds (like Green / Yellow / Red health cutoffs, break-even lines, or top-match scores) so the takeaway is obvious at a glance."
+    },
+    {
+      "title": "Step 4: Repaint the screen & prepare 1-click exports",
+      "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
+    }
+  ],
+  "workedExample": "Paste a 300-word article with 35-word sentences and zero headings: the tool splits sentences on punctuation, estimates syllables per word for Flesch-Kincaid reading grade (e.g., Grade 15), flags missing H2 headings and buried answers, and raises your score live as you shorten sentences and add a direct opening takeaway.",
+  "keyFormulas": [],
+  "elements": [
+    {
+      "selector": "#contentInput",
+      "name": "Content to audit (supports plain text or Markdown headings, ",
+      "kind": "Text Box",
+      "whatItDoes": "Lets you type or paste your own custom value into \"Content to audit (supports plain text or Markdown headings, \" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #contentInput.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <textarea id=\"contentInput\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#contentInput) → wired in js/main.js"
+    },
+    {
+      "selector": "#clearBtn",
+      "name": "Clear",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"Clear\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #clearBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"clearBtn\">Clear</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#clearBtn) → wired in js/main.js"
+    },
+    {
+      "selector": "#analyzeBtn",
+      "name": "Run Editorial Audit",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"Run Editorial Audit\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #analyzeBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"analyzeBtn\">Run Editorial Audit</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#analyzeBtn) → wired in js/main.js"
+    },
+    {
+      "selector": "#copyReportBtn",
+      "name": "Copy QA Summary",
+      "kind": "Button",
+      "whatItDoes": "Packages your live results via \"Copy QA Summary\" so you can paste or save them in one click.",
+      "behindTheScenes": "Gathers the current state object into a clean plain-English summary (or CSV text) and calls navigator.clipboard.writeText() or triggers a browser Blob download.",
+      "howToBuild": "Create <button id=\"copyReportBtn\">Copy QA Summary</button> and attach a click listener calling navigator.clipboard.writeText(summaryText).",
+      "whereItLives": "index.html (#copyReportBtn) → wired in js/main.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/aeo-grader/app.js",
+      "role": "The Traffic Cop (Controller)",
+      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
+    },
+    {
+      "path": "projects/aeo-grader/index.html",
+      "role": "The Skeleton (HTML)",
+      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+    },
+    {
+      "path": "projects/aeo-grader/styles.css",
+      "role": "Paint & Layout (CSS)",
+      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+    }
+  ],
+  "buildRecipe": [
+    "Create a new folder named aeo-grader/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
+    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
+    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table so changing words or weights never risks breaking code.",
+    "Write one clean calculation function modeled after analyzeContent() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
+    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+  ],
+  "spreadsheetEquivalent": "In a spreadsheet, paste your text metrics (word count, sentence count, checklist ticks) into Column B and use simple =IF() and =AVERAGE() formulas in Column C to turn raw checks into a Green/Yellow/Red score.",
+  "guidePath": "/docs/guides/aeo-grader-guide.md"
+}

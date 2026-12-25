@@ -1,0 +1,94 @@
+{
+  "slug": "call-recap-formatter",
+  "title": "Call Prep, Recap & Asana Formatter",
+  "kind": "module",
+  "parentWorkbench": "agency-ops-os",
+  "parentTitle": "Agency Client Ops & Delivery OS",
+  "track": "Track 05 • Running Teams & Campaigns",
+  "oneLiner": "Turn rough meeting notes into a crisp client follow-up email with owners, due dates, and copy-pasteable Asana tasks in two minutes.",
+  "problem": "Managing 6 to 10 client accounts eats hours every week rewriting rough meeting notes into Slack updates, follow-up emails, and project tasks.",
+  "analogy": "Think of it like an airline pilot's pre-flight checklist and dashboard—turning messy team handoffs, client health signals, or workplace communication traps into clear, calm next steps.",
+  "ingredients": {
+    "staticData": "Separate data file(s) (js/data/presets.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
+    "liveFeeds": "None — runs 100% offline inside your browser using zero external servers or API keys.",
+    "storagePrivacy": "100% private in browser memory: nothing is sent to a server or stored in an account. Refreshing gives you a clean slate."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Load built-in defaults & listen for your choices",
+      "detail": "When Call Prep, Recap & Asana Formatter opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
+    },
+    {
+      "title": "Step 2: Translate your inputs through plain-English rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like buildSlackRecap, buildEmailRecap, buildAsanaExport, buildAllFormatsBundle) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+    },
+    {
+      "title": "Step 3: Check thresholds & build verdicts",
+      "detail": "The engine compares your calculated outputs against clear thresholds (like Green / Yellow / Red health cutoffs, break-even lines, or top-match scores) so the takeaway is obvious at a glance."
+    },
+    {
+      "title": "Step 4: Repaint the screen & prepare 1-click exports",
+      "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
+    }
+  ],
+  "workedExample": "Walkthrough in action: Managing 6 to 10 client accounts eats hours every week rewriting rough meeting notes into Slack updates, follow-up emails, and project tasks. Enter quick bullet notes and action items once (or load a sample call) to instantly create a friendly Slack recap, an executive email, and copy-paste Asana task cards with clear owners and dates.",
+  "keyFormulas": [],
+  "elements": [
+    {
+      "selector": "main",
+      "name": "Interactive Workspace & Presets",
+      "kind": "Workspace",
+      "whatItDoes": "Holds the dynamically rendered presets, sliders, toggles, and live results for Call Prep, Recap & Asana Formatter.",
+      "behindTheScenes": "Because this module renders its interactive controls dynamically via JavaScript, turn on Live Element X-Ray above to automatically place numbered inspection badges on every button, slider, and chart currently visible on screen.",
+      "howToBuild": "Keep an empty <main id=\"app\"> shell in HTML, write a render(state) function that builds interactive controls from your data array, and attach event listeners to re-render on every change.",
+      "whereItLives": "projects/call-recap-formatter/index.html + js/main.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/call-recap-formatter/index.html",
+      "role": "The Skeleton (HTML)",
+      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+    },
+    {
+      "path": "projects/call-recap-formatter/js/components/formattedOutput.js",
+      "role": "Screen Painter (UI Component)",
+      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+    },
+    {
+      "path": "projects/call-recap-formatter/js/components/notesEditor.js",
+      "role": "Screen Painter (UI Component)",
+      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+    },
+    {
+      "path": "projects/call-recap-formatter/js/data/presets.js",
+      "role": "Built-In Fact Sheet (Data)",
+      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
+    },
+    {
+      "path": "projects/call-recap-formatter/js/main.js",
+      "role": "The Traffic Cop (Controller)",
+      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
+    },
+    {
+      "path": "projects/call-recap-formatter/js/utils/helpers.js",
+      "role": "The Calculator Brain (Logic)",
+      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: escapeHtml, splitLines, buildSlackRecap, buildEmailRecap, buildAsanaExport, buildAllFormatsBundle."
+    },
+    {
+      "path": "projects/call-recap-formatter/styles.css",
+      "role": "Paint & Layout (CSS)",
+      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+    }
+  ],
+  "buildRecipe": [
+    "Create a new folder named call-recap-formatter/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
+    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
+    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/presets.js) so changing words or weights never risks breaking code.",
+    "Write one clean calculation function modeled after buildSlackRecap() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
+    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+  ],
+  "spreadsheetEquivalent": "Build a table with one row per account, project, or risk factor, assign 1–5 ratings in columns, multiply by importance weights, and trigger Red/Yellow/Green conditional formatting when thresholds cross.",
+  "guidePath": "/docs/guides/call-recap-formatter-guide.md"
+}

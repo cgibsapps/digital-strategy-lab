@@ -1,0 +1,121 @@
+{
+  "slug": "rollcall-live",
+  "title": "Rollcall Live (v2): Real-Friends Trip & Hosting Hub",
+  "kind": "standalone",
+  "parentWorkbench": null,
+  "parentTitle": "Standalone Lab Tool",
+  "track": "Digital Strategy Lab",
+  "oneLiner": "Live group-trip deployment kept cleanly isolated from the zero-PII lab sandbox: unguessable trip URLs, 6-digit Host PIN, 4-digit Guest PIN, bulk roster paste, actual cost tracking, and Pure App Mode (?app=true).",
+  "problem": "Turns a messy, hard-to-visualize decision into clear, interactive numbers you can test in seconds inside Rollcall Live (v2): Real-Friends Trip & Hosting Hub.",
+  "analogy": "Think of it like a smart travel notebook and pocket calculator fused together—doing the annoying time-zone, weather, currency, or group-split math automatically so you can focus on the trip.",
+  "ingredients": {
+    "staticData": "Separate data file(s) (js/data/presets.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
+    "liveFeeds": "Pulls live data from: Cloudflare Edge Function (/api/rollcall-auth) — verifies 6-digit Host and 4-digit Guest PINs securely server-side; Cloudflare Edge Function (/api/rollcall-trips) — syncs live friend-group trips across phones using Cloudflare D1 SQLite.",
+    "storagePrivacy": "Works locally in your browser via localStorage and optionally syncs shared records to free Cloudflare D1 (SQLite) through a clean storage adapter."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Load built-in defaults & listen for your choices",
+      "detail": "When Rollcall Live (v2): Real-Friends Trip & Hosting Hub opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
+    },
+    {
+      "title": "Step 2: Fetch fresh public data with an offline safety net",
+      "detail": "Pulls live data from: Cloudflare Edge Function (/api/rollcall-auth) — verifies 6-digit Host and 4-digit Guest PINs securely server-side; Cloudflare Edge Function (/api/rollcall-trips) — syncs live friend-group trips across phones using Cloudflare D1 SQLite. If a live feed is ever slow or offline, the app falls back gracefully so it never breaks."
+    },
+    {
+      "title": "Step 3: Translate your inputs through plain-English rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like buildGenericRoster, computeActualTotals, computeRoomShares, simplifyDebts, buildArrivalPods) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+    },
+    {
+      "title": "Step 4: Check thresholds & build verdicts",
+      "detail": "The engine compares your calculated outputs against clear thresholds (like Green / Yellow / Red health cutoffs, break-even lines, or top-match scores) so the takeaway is obvious at a glance."
+    },
+    {
+      "title": "Step 5: Repaint the screen & prepare 1-click exports",
+      "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
+    }
+  ],
+  "workedExample": "Walkthrough in action: 5-Step On-Load Tutorial: First-time visitors walk through the 5 quick screens—or click Skip Tutorial anytime (replay via the top Tutorial button). Pick 1 of 10 Trip Suggestions OR Build Custom: Click any starter blueprint (e.g., *Beach trip with 24 adults & 5 kids*, *International trip with 12 family members*, *Bachelor/Bachelorette for 12*) or scroll to Build Your Own Trip From Scratch and check which features apply to auto-wire your dashboard modules.",
+  "keyFormulas": [],
+  "elements": [
+    {
+      "selector": "#replayTutorialBtn",
+      "name": "Tutorial",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"Tutorial\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #replayTutorialBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"replayTutorialBtn\">Tutorial</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#replayTutorialBtn) → wired in js/main.js"
+    },
+    {
+      "selector": "#goLauncherBtn",
+      "name": "New / Switch Trip",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"New / Switch Trip\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #goLauncherBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"goLauncherBtn\">New / Switch Trip</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#goLauncherBtn) → wired in js/main.js"
+    },
+    {
+      "selector": "#skipTutorialBtn",
+      "name": "Skip Tutorial",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"Skip Tutorial\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #skipTutorialBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"skipTutorialBtn\">Skip Tutorial</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#skipTutorialBtn) → wired in js/main.js"
+    },
+    {
+      "selector": "#prevTutorialBtn",
+      "name": "Back",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"Back\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #prevTutorialBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"prevTutorialBtn\">Back</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#prevTutorialBtn) → wired in js/main.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/rollcall-live/index.html",
+      "role": "The Skeleton (HTML)",
+      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+    },
+    {
+      "path": "projects/rollcall-live/js/data/presets.js",
+      "role": "Built-In Fact Sheet (Data)",
+      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
+    },
+    {
+      "path": "projects/rollcall-live/js/main.js",
+      "role": "The Traffic Cop (Controller)",
+      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
+    },
+    {
+      "path": "projects/rollcall-live/js/services/storageAdapter.js",
+      "role": "Data & Sync Bridge (Service)",
+      "plain": "Handles talking to browser localStorage or free public APIs/Edge Functions—with graceful offline fallbacks."
+    },
+    {
+      "path": "projects/rollcall-live/js/utils/tripMath.js",
+      "role": "The Calculator Brain (Logic)",
+      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: escapeHtml, formatMoney, formatMoneyExact, generateUnguessableTripId, hashPin, computeActualTotals."
+    },
+    {
+      "path": "projects/rollcall-live/styles.css",
+      "role": "Paint & Layout (CSS)",
+      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+    }
+  ],
+  "buildRecipe": [
+    "Create a new folder named rollcall-live/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
+    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
+    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/presets.js) so changing words or weights never risks breaking code.",
+    "Write one clean calculation function modeled after buildGenericRoster() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Add an async fetch() helper to pull the live JSON feed, wrapped in a try/catch block that falls back to your built-in sample data if offline.",
+    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
+    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+  ],
+  "spreadsheetEquivalent": "Use one Inputs tab for dates, people, and budgets, a Reference tab for destinations or weights, and a Summary tab using SUM, weighted shares, and simple IF flags.",
+  "guidePath": "/docs/guides/rollcall-live-guide.md"
+}

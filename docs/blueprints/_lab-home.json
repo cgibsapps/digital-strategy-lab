@@ -1,0 +1,94 @@
+{
+  "slug": "_lab-home",
+  "title": "Digital Strategy Lab (cgibsonlab.com) — Homepage & City Map",
+  "kind": "homepage",
+  "track": "Lab Architecture Overview",
+  "oneLiner": "The front door to 100 interactive web tools organized into 15 Flagship Workbenches and 5 Standalones—split cleanly between Workplaces & Teams and Life, Culture & Curiosity, powered by a natural-language Lab Concierge search.",
+  "problem": "With 100+ prototypes across strategy, travel, music, sports, email, and workplace culture, visitors need a calm way to wander like exploring a city—or type any plain-English question and land straight on the right tool.",
+  "analogy": "Think of cgibsonlab.com like a well-mapped museum with two clear wings (Workplaces vs. Culture & Life), an information desk concierge that understands plain sentences, and zero admission gates.",
+  "ingredients": {
+    "staticData": "assets/lab-workbench-registry.js holds the structured master catalog of all 15 workbenches and 100 modules; job-packs.js holds curated shareable collections (like /music, /politics, /nat-geo).",
+    "liveFeeds": "Optional Cloudflare Edge Functions power /api/lab-concierge (plain-English problem matcher) and /api/now-playing (Christian's live Spotify track widget).",
+    "storagePrivacy": "100% zero-login static site hosted on Cloudflare Pages for $0/month. Every public tool runs privately in your own browser."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: One registry drives the entire catalog",
+      "detail": "Instead of hand-editing HTML in five places every time a tool is added, assets/lab-workbench-registry.js acts as the single source of truth read by hub.js and every workbench."
+    },
+    {
+      "title": "Step 2: Plain-English Concierge Search matches your intent",
+      "detail": "Typing a sentence like 'check if my DNS launch will break email' searches module tags, descriptions, and the /api/lab-concierge matcher to rank the closest tools instantly."
+    },
+    {
+      "title": "Step 3: Clean URL redirects & curated packs",
+      "detail": "The _redirects file turns friendly short links (like /travel-suite, /workplace-os, /music) into deep-linked views without needing a database."
+    },
+    {
+      "title": "Step 4: Universal Tooltips & How It's Built Drawer everywhere",
+      "detail": "Every single page loads assets/lab-jargon-tooltips.js (265 high-school-level terms) and assets/lab-blueprint-drawer.js so visitors can click any tool, inspect every element with X-Ray, and learn how to build it themselves."
+    }
+  ],
+  "workedExample": "Type 'split a beach house fairly with 20 friends' into the search bar: the concierge scores keyword & intent overlap across all 100 modules and surfaces Rollcall Sandbox + Travel Command Suite at the top with a 1-click deep-link.",
+  "elements": [
+    {
+      "selector": "input[type='search'], #conciergeInput, #quickJumpInput",
+      "name": "Plain-English Lab Search / Concierge",
+      "kind": "Input",
+      "whatItDoes": "Lets you type any everyday problem or topic in plain English and immediately surfaces the closest matching tool or workbench.",
+      "behindTheScenes": "Debounces your keystrokes, scores every entry in LAB_WORKBENCH_REGISTRY (and optionally calls /api/lab-concierge), and renders ranked deep-links.",
+      "howToBuild": "Put a search <input> in HTML, filter an array of project objects by matching words against title + description + tags, and render clickable cards.",
+      "whereItLives": "index.html + hub.js"
+    },
+    {
+      "selector": "#buzzwordToggleBtn",
+      "name": "Corporate Buzzword Translator Toggle",
+      "kind": "Button",
+      "whatItDoes": "Playfully flips Christian's plain-English bio into over-the-top corporate buzzwords—and right back to human speech.",
+      "behindTheScenes": "Toggles a boolean aria-pressed state and swaps the paragraph's textContent between data-human-bio and a satirical buzzword string.",
+      "howToBuild": "Store two text strings in JavaScript and swap paragraph.textContent = isBuzz ? buzzText : humanText on button click.",
+      "whereItLives": "index.html (#buzzwordToggleBtn) + hub.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "index.html",
+      "role": "Homepage Skeleton (HTML)",
+      "plain": "Defines the masthead, concierge search, two-wing navigation, and archive containers."
+    },
+    {
+      "path": "hub.js",
+      "role": "Homepage Controller (JavaScript)",
+      "plain": "Powers search, filters, job packs (?pack=), focus views (?focus=), and live card rendering."
+    },
+    {
+      "path": "assets/lab-workbench-registry.js",
+      "role": "Master Lab Catalog (Data)",
+      "plain": "Single structured catalog of all 15 workbenches, 100 modules, and 5 standalones."
+    },
+    {
+      "path": "assets/lab-jargon-tooltips.js",
+      "role": "High-School Jargon Engine (JavaScript)",
+      "plain": "Automatically adds hover/tap plain-English definitions across the entire site."
+    },
+    {
+      "path": "assets/lab-blueprint-drawer.js",
+      "role": "How It's Built & X-Ray Engine",
+      "plain": "Renders the 5-tab build blueprint drawer and live Element X-Ray highlighter everywhere."
+    },
+    {
+      "path": "_redirects",
+      "role": "Friendly URL Map",
+      "plain": "Cloudflare Pages routing file turning short paths like /travel-suite into full workbench routes."
+    }
+  ],
+  "buildRecipe": [
+    "Start with a static site hosted free on GitHub + Cloudflare Pages.",
+    "Keep every experiment in its own clean /projects/<slug>/ folder with index.html, styles.css, and js/main.js.",
+    "Create one central registry file listing every project's slug, title, plain-English summary, and category.",
+    "Build a homepage that reads that registry to power instant search and category filters instead of hardcoding duplicate HTML.",
+    "Drop in shared assets (tooltips, workbench shell, and blueprint drawer) so upgrading 1 shared file upgrades 100 projects at once."
+  ],
+  "spreadsheetEquivalent": "Think of the homepage as an interactive directory sheet where Tab 1 is the Master Inventory of all 100 projects and Tab 2 is a Search & Filter dashboard pointing at Tab 1.",
+  "guidePath": "/docs/guides/how-its-built-xray-system-guide.md"
+}

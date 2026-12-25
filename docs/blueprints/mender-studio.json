@@ -1,0 +1,142 @@
+{
+  "slug": "mender-studio",
+  "title": "Mender DSP Mixer — 10-Track Audio Feature Synthesizer",
+  "kind": "module",
+  "parentWorkbench": "audio-culture-studio",
+  "parentTitle": "Audio & Culture Curation Studio",
+  "track": "Track 03 • Smart Matchers & Discovery",
+  "oneLiner": "Blend up to 5 artist, track, and genre seeds, lock explicit Energy, Valence, Acousticness, and BPM sliders, steer the Popularity Spectrum, and synthesize a playable 10-song mix.",
+  "problem": "Turns a messy, hard-to-visualize decision into clear, interactive numbers you can test in seconds inside Mender DSP Mixer — 10-Track Audio Feature Synthesizer.",
+  "analogy": "Think of Mender DSP Mixer like an old-school 8-slider stereo equalizer, except instead of Bass and Treble, you slide Energy, Mood, Tempo (BPM), Acoustic Warmth, and Era to blend a custom 10-track playlist you can actually audition.",
+  "ingredients": {
+    "staticData": "Built-in scenarios and options baked right into the script (including: Energy, Danceability, Valence, Acousticness) so you can click and explore immediately.",
+    "liveFeeds": "Pulls live data from: Cloudflare Edge Function (/api/mender-synth) — searches tracks and blends 8 audio-feature sliders into playlists; Apple iTunes Search API (free 30-second song previews and album artwork).",
+    "storagePrivacy": "100% private in your browser: saves your inputs locally using localStorage (pairing_v3_theme_pref_v1)—zero accounts, zero tracking, zero servers."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Load built-in defaults & listen for your choices",
+      "detail": "When Mender DSP Mixer — 10-Track Audio Feature Synthesizer opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
+    },
+    {
+      "title": "Step 2: Fetch fresh public data with an offline safety net",
+      "detail": "Pulls live data from: Cloudflare Edge Function (/api/mender-synth) — searches tracks and blends 8 audio-feature sliders into playlists; Apple iTunes Search API (free 30-second song previews and album artwork). If a live feed is ever slow or offline, the app falls back gracefully so it never breaks."
+    },
+    {
+      "title": "Step 3: Translate your inputs through plain-English rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+    },
+    {
+      "title": "Step 4: Check thresholds & build verdicts",
+      "detail": "The engine compares your calculated outputs against clear thresholds (like Green / Yellow / Red health cutoffs, break-even lines, or top-match scores) so the takeaway is obvious at a glance."
+    },
+    {
+      "title": "Step 5: Repaint the screen & prepare 1-click exports",
+      "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
+    }
+  ],
+  "workedExample": "Set Energy = 0.75, Mood = 0.40, Acoustic = 0.25, Tempo = 122 BPM: Mender normalizes all 8 dials onto a 0–1 scale, measures the straight-line Euclidean distance between your target settings and every track in the pool, and ranks the 10 closest tracks with playable 30-second iTunes previews.",
+  "keyFormulas": [],
+  "elements": [
+    {
+      "selector": "#msPopSlider",
+      "name": "Popularity Spectrum",
+      "kind": "Slider",
+      "whatItDoes": "Lets you adjust \"Popularity Spectrum\" (from 0 to 100) smoothly so you can test different what-if scenarios immediately.",
+      "behindTheScenes": "Every drag fires an \"input\" event listener on #msPopSlider, saves the new number into app state, re-runs the calculator engine, and repaints every linked score and chart.",
+      "howToBuild": "Put <input type=\"range\" id=\"msPopSlider\"> in index.html, then attach addEventListener(\"input\", recalculate) in JavaScript. Spreadsheet twin: one input cell that every formula references.",
+      "whereItLives": "index.html (#msPopSlider) → wired in js/main.js"
+    },
+    {
+      "selector": "#msArtistInput",
+      "name": "Seed Artist",
+      "kind": "Input",
+      "whatItDoes": "Lets you type or paste your own custom value into \"Seed Artist\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #msArtistInput.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <input id=\"msArtistInput\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#msArtistInput) → wired in js/main.js"
+    },
+    {
+      "selector": "#msTrackInput",
+      "name": "Reference Song",
+      "kind": "Input",
+      "whatItDoes": "Lets you type or paste your own custom value into \"Reference Song\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #msTrackInput.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <input id=\"msTrackInput\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#msTrackInput) → wired in js/main.js"
+    },
+    {
+      "selector": "#msGenreInput",
+      "name": "Genre or Vibe Tag",
+      "kind": "Input",
+      "whatItDoes": "Lets you type or paste your own custom value into \"Genre or Vibe Tag\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #msGenreInput.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <input id=\"msGenreInput\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#msGenreInput) → wired in js/main.js"
+    },
+    {
+      "selector": "#msThemeBtn",
+      "name": "Switch Theme",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"Switch Theme\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #msThemeBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"msThemeBtn\">Switch Theme</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#msThemeBtn) → wired in js/main.js"
+    },
+    {
+      "selector": "#msGenerateBtn",
+      "name": "Generate 10-Song Mix",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"Generate 10-Song Mix\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #msGenerateBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"msGenerateBtn\">Generate 10-Song Mix</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#msGenerateBtn) → wired in js/main.js"
+    },
+    {
+      "selector": "#msAddGenreBtn",
+      "name": "Add",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"Add\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #msAddGenreBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"msAddGenreBtn\">Add</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#msAddGenreBtn) → wired in js/main.js"
+    },
+    {
+      "selector": "#msResetSlidersBtn",
+      "name": "Reset Defaults",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"Reset Defaults\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #msResetSlidersBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"msResetSlidersBtn\">Reset Defaults</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#msResetSlidersBtn) → wired in js/main.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/mender-studio/index.html",
+      "role": "The Skeleton (HTML)",
+      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+    },
+    {
+      "path": "projects/mender-studio/js/main.js",
+      "role": "The Traffic Cop (Controller)",
+      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
+    },
+    {
+      "path": "projects/mender-studio/styles.css",
+      "role": "Paint & Layout (CSS)",
+      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+    }
+  ],
+  "buildRecipe": [
+    "Create a new folder named mender-studio/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
+    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
+    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table so changing words or weights never risks breaking code.",
+    "Write one clean calculation function that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Add an async fetch() helper to pull the live JSON feed, wrapped in a try/catch block that falls back to your built-in sample data if offline.",
+    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
+    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+  ],
+  "spreadsheetEquivalent": "Keep a master catalog table (one item per row, trait scores 0–10 in Columns C–J), type your desired vibe in Row 2, and score every row by how small the gap is between your sliders and that item's traits.",
+  "guidePath": "/docs/guides/mender-studio-guide.md"
+}

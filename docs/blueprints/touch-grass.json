@@ -1,0 +1,94 @@
+{
+  "slug": "touch-grass",
+  "title": "“Touch Grass” 20-Minute Side-Quest",
+  "kind": "module",
+  "parentWorkbench": "dc-field-weekend-guide",
+  "parentTitle": "DC Field, Nature & Weekend Guide",
+  "track": "Track 03 • Smart Matchers & Discovery",
+  "oneLiner": "Need a real reset away from Slack and tabs? Generates a quick 20-minute screen-free walk or neighborhood mini-mission with a calm countdown timer.",
+  "problem": "When you finally get a 20-minute break between meetings, decision fatigue makes it far too easy to stay glued to your laptop or scroll your phone instead of actually resetting your brain.",
+  "analogy": "Think of it like a knowledgeable local librarian or record-store clerk who listens to the exact mood you want and pulls three unexpectedly great matches off the shelf.",
+  "ingredients": {
+    "staticData": "Separate data file(s) (js/data/questsData.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
+    "liveFeeds": "None — runs 100% offline inside your browser using zero external servers or API keys.",
+    "storagePrivacy": "100% private in browser memory: nothing is sent to a server or stored in an account. Refreshing gives you a clean slate."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Load built-in defaults & listen for your choices",
+      "detail": "When “Touch Grass” 20-Minute Side-Quest opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
+    },
+    {
+      "title": "Step 2: Translate your inputs through plain-English rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like scoreQuest, buildQuestExport) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+    },
+    {
+      "title": "Step 3: Check thresholds & build verdicts",
+      "detail": "The engine compares your calculated outputs against clear thresholds (like Green / Yellow / Red health cutoffs, break-even lines, or top-match scores) so the takeaway is obvious at a glance."
+    },
+    {
+      "title": "Step 4: Repaint the screen & prepare 1-click exports",
+      "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
+    }
+  ],
+  "workedExample": "Walkthrough in action: When you finally get a 20-minute break between meetings, decision fatigue makes it far too easy to stay glued to your laptop or scroll your phone instead of actually resetting your brain. Choose how many minutes you have (10, 20, or 45), the weather outside, and your current energy level to generate a concrete screen-free side quest with a built-in countdown timer and copyable card.",
+  "keyFormulas": [],
+  "elements": [
+    {
+      "selector": "main",
+      "name": "Interactive Workspace & Presets",
+      "kind": "Workspace",
+      "whatItDoes": "Holds the dynamically rendered presets, sliders, toggles, and live results for “Touch Grass” 20-Minute Side-Quest.",
+      "behindTheScenes": "Because this module renders its interactive controls dynamically via JavaScript, turn on Live Element X-Ray above to automatically place numbered inspection badges on every button, slider, and chart currently visible on screen.",
+      "howToBuild": "Keep an empty <main id=\"app\"> shell in HTML, write a render(state) function that builds interactive controls from your data array, and attach event listeners to re-render on every change.",
+      "whereItLives": "projects/touch-grass/index.html + js/main.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/touch-grass/index.html",
+      "role": "The Skeleton (HTML)",
+      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+    },
+    {
+      "path": "projects/touch-grass/js/components/grassControls.js",
+      "role": "Screen Painter (UI Component)",
+      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+    },
+    {
+      "path": "projects/touch-grass/js/components/questCard.js",
+      "role": "Screen Painter (UI Component)",
+      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+    },
+    {
+      "path": "projects/touch-grass/js/data/questsData.js",
+      "role": "Built-In Fact Sheet (Data)",
+      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
+    },
+    {
+      "path": "projects/touch-grass/js/main.js",
+      "role": "The Traffic Cop (Controller)",
+      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
+    },
+    {
+      "path": "projects/touch-grass/js/utils/helpers.js",
+      "role": "The Calculator Brain (Logic)",
+      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: escapeHtml, formatSeconds, buildQuestExport, copyToClipboard."
+    },
+    {
+      "path": "projects/touch-grass/styles.css",
+      "role": "Paint & Layout (CSS)",
+      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+    }
+  ],
+  "buildRecipe": [
+    "Create a new folder named touch-grass/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
+    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
+    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/questsData.js) so changing words or weights never risks breaking code.",
+    "Write one clean calculation function modeled after scoreQuest() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
+    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+  ],
+  "spreadsheetEquivalent": "Keep a master catalog table (one item per row, trait scores 0–10 in Columns C–J), type your desired vibe in Row 2, and score every row by how small the gap is between your sliders and that item's traits.",
+  "guidePath": "/docs/guides/touch-grass-guide.md"
+}

@@ -6,6 +6,7 @@ Every single project in your lab (all **74 public prototypes** across Tracks 01�
 
 ---
 
+- **["How It's Built" Blueprint Drawer, Live Element X-Ray & High-School Jargon Tooltips (v2.0)](./how-its-built-xray-system-guide.md)** — Universal 5-tab plain-English build blueprints (`docs/blueprints/*.json`, 118 files), clickable Live Element X-Ray mode, and 265 high-school-level hover/tap tooltips across every module.
 - **[Flagship Workbench Shell v2.0 System Guide](workbench-ux-system-guide.md)** — How the unified part selector, auto-open skippable tutorial, compact top bar, and mobile bottom-sheet/jump-pill system work across all 13 workbenches.
 
 - **[Lab Homepage "City Guide & Two Doors" UX Guide](lab-city-guide-ux-guide.md)** — How the Workplace vs. Life & Culture Two-Door layout, 6 Districts, 2-layer Semantic Concierge (`/api/lab-concierge`), Skills Matrix Drawer, and Wander Postcard system work.
@@ -156,3 +157,23 @@ Each flagship workbench unites related individual tools under one tabbed roof wi
 - **[Audio & Culture Curation Studio — 6-Module Workbench Guide](./audio-culture-studio-guide.md)** *(Track 03 · Audio Discovery & Cross-Media Curation)*
 - **[Pairing Engine v3 — 4-Stage Neural Recommender Manual](./pairing-engine-v3-guide.md)** *(Track 03 · Two-Tower Vectorize, Cross-Encoder, MMR & Rocchio)*
 - **[Mender DSP Mixer — 10-Track Audio Feature Synthesizer Manual](./mender-studio-guide.md)** *(Track 03 · 8-Slider ReccoBeats DSP, Multi-Seed & Popularity Spectrum)*
+
+---
+
+## The Healthy Workplace OS — Individual Simulator Guides (12 Modules)
+
+| # | Simulator | Manual | Route | Plain-English Summary |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | **Culture Drift — Floorplan & Survival Clique Diagnostic** | [`culture-drift-guide.md`](./culture-drift-guide.md) | `/projects/culture-drift/` | Explore an interactive floorplan contrasting joy-policing, “try harder” deflections, and mission hypocrisy against Adult Leadership Standard |
+| 2 | **Day One Without a Map — Onboarding a “Party of One”** | [`day-one-without-map-guide.md`](./day-one-without-map-guide.md) | `/projects/day-one-without-map/` | Separate Craft (what you hired them for) from the Org Map (keys, politics, intake, norms), walk five Week-1 tripwires, and install a non-tec |
+| 3 | **The Flexibility Stress Test — Presence vs. Output Simulator** | [`flexibility-stress-test-guide.md`](./flexibility-stress-test-guide.md) | `/projects/flexibility-stress-test/` | Allocate a 5-day workweek across Physical Anchors, Deep Craft, and Virtual Syncs to expose low-vision seat-time theater, commute taxes, and  |
+| 4 | **The Glass Box Ladder — Career Advancement & Silent Pay Cut** | [`glass-box-ladder-guide.md`](./glass-box-ladder-guide.md) | `/projects/glass-box-ladder/` | Graph real purchasing power loss across 2.5+ years with zero raises or COLA against replacement-hire costs, then test unconventional staff p |
+| 5 | **The Invisible Work Ledger — Craft X-Ray & Recognition Mixer** | [`invisible-work-ledger-guide.md`](./invisible-work-ledger-guide.md) | `/projects/invisible-work-ledger/` | Scrub beneath surface deliverables to reveal hidden judgment, track 12-month institutional amnesia, and mix structural appreciation currenci |
+| 6 | **The Leadership Handover — 90-Day Transition Board** | [`leadership-handover-guide.md`](./leadership-handover-guide.md) | `/projects/leadership-handover/` | Compare Interim Drift, Day-One Bulldozer, and Steward Handover choices across six checkpoints—including the middle-management layering trap  |
+| 7 | **The Motivation Equalizer — 6-Channel Team Console** | [`motivation-equalizer-guide.md`](./motivation-equalizer-guide.md) | `/projects/motivation-equalizer/` | Mix 6 real motivation drivers across 5 mislabeled team profiles, hit the Baseline Fairness Gate, test blanket perks failing, and unlock tail |
+| 8 | **Ownership Fog — Cross-Functional Project Relay** | [`ownership-fog-guide.md`](./ownership-fog-guide.md) | `/projects/ownership-fog/` | Trace ad-hoc ambushes, competing Excel trackers, and mid-stream contractor collisions across four lanes, then activate DRI, Front-Door Intak |
+| 9 | **The Rumor Vacuum — Transparency & Trust Simulator** | [`rumor-vacuum-guide.md`](./rumor-vacuum-guide.md) | `/projects/rumor-vacuum/` | Drag a 72-hour silence clock to watch vague executive spin spawn worse rumors than bad news, then open four honest Decision Window lanes to  |
+| 10 | **Signal Loss — Communication Breakdown Autopsy** | [`signal-loss-guide.md`](./signal-loss-guide.md) | `/projects/signal-loss/` | Run four real workplace communication meltdowns (Quiet Gatekeeper, Invisible Bench, Hallway Ambush, Decision Amnesia) across a 4-floor org c |
+| 11 | **The Stack Friction Tax — Shelfware, Contractors & Locked Keys** | [`stack-friction-tax-guide.md`](./stack-friction-tax-guide.md) | `/projects/stack-friction-tax/` | Compare $140K of unused software and redundant contractor spend against denied 4% team raises, and navigate the Locked-Keys Drupal trap via  |
+| 12 | **The Tolerance Tax — Mistreatment Cost & Speak-Up Safety Check** | [`tolerance-tax-guide.md`](./tolerance-tax-guide.md) | `/projects/tolerance-tax/` | Weigh short-term avoidance against the real 12-month financial and attrition tax of toxic leaders or protected producers, and audit Performa |
+

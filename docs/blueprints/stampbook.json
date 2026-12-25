@@ -1,0 +1,217 @@
+{
+  "slug": "stampbook",
+  "title": "Stampbook: Travel Bucket-List Atlas & Milestone Engine",
+  "kind": "module",
+  "parentWorkbench": "travel-command-suite",
+  "parentTitle": "Rollcall & Smart Travel Command Suite",
+  "track": "Track 04 • Planners & Utilities",
+  "oneLiner": "Check off any of 855 destinations once and watch it ripple across 50 pre-loaded lists filterable by theme—Geography, Attractions (Wonders, Museums, Castles, Theme Parks), Nature (Parks, Ski Resorts, Hikes, Safaris), Sports (MLB, NFL, NBA, NHL & World Soccer), Culture, and Journeys—plus Private & Public (“User-Created”) lists.",
+  "problem": "Turns a messy, hard-to-visualize decision into clear, interactive numbers you can test in seconds inside Stampbook: Travel Bucket-List Atlas & Milestone Engine.",
+  "analogy": "Think of Stampbook like a passport crossed with a connected family tree of places—stamping 'Zion National Park' automatically checks off Utah, the United States, North America, and the U.S. National Parks list at the exact same time.",
+  "ingredients": {
+    "staticData": "Separate data file(s) (js/data/communityLists.js, js/data/curatedLists.js, js/data/placesData.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
+    "liveFeeds": "Pulls live data from: Cloudflare Edge Function (/api/stampbook-lists) — optional Stage 2 Cloudflare D1 sync for bucket lists.",
+    "storagePrivacy": "Works locally in your browser via localStorage and optionally syncs shared records to free Cloudflare D1 (SQLite) through a clean storage adapter."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Load built-in defaults & listen for your choices",
+      "detail": "When Stampbook: Travel Bucket-List Atlas & Milestone Engine opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
+    },
+    {
+      "title": "Step 2: Fetch fresh public data with an offline safety net",
+      "detail": "Pulls live data from: Cloudflare Edge Function (/api/stampbook-lists) — optional Stage 2 Cloudflare D1 sync for bucket lists. If a live feed is ever slow or offline, the app falls back gracefully so it never breaks."
+    },
+    {
+      "title": "Step 3: Translate your inputs through plain-English rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like resolveListItems, computeListProgress, computeRegionStats, computeNextTripRecommendations, computePassportSnapshot) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+    },
+    {
+      "title": "Step 4: Check thresholds & build verdicts",
+      "detail": "The engine compares your calculated outputs against clear thresholds (like Green / Yellow / Red health cutoffs, break-even lines, or top-match scores) so the takeaway is obvious at a glance."
+    },
+    {
+      "title": "Step 5: Repaint the screen & prepare 1-click exports",
+      "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
+    }
+  ],
+  "workedExample": "Check off Machu Picchu once: Stampbook follows its Place Graph links upward (Machu Picchu → Peru → South America) and adds +1 to your Wonders of the World progress bar, +1 to Countries Visited, and +1 to Continents—zero double-entry.",
+  "keyFormulas": [
+    {
+      "name": "Place Graph Roll-Up",
+      "plain": "Every landmark stores parent IDs (state, country, continent). Marking one node visited automatically marks its parent chain via a fast Set lookup."
+    },
+    {
+      "name": "Milestone Percentage",
+      "plain": "(Visited Items in List ÷ Total Items in List) × 100, clamped cleanly between 0% and 100%."
+    }
+  ],
+  "elements": [
+    {
+      "selector": "#autoRippleToggle",
+      "name": "Auto Ripple Toggle",
+      "kind": "Toggle",
+      "whatItDoes": "Switches \"Auto Ripple Toggle\" ON or OFF (a true/false boolean) to compare how that rule changes the outcome.",
+      "behindTheScenes": "Reads #autoRippleToggle.checked inside an if/else branch—turning that modifier, guardrail, or filter on or off and redrawing results.",
+      "howToBuild": "Use <input type=\"checkbox\" id=\"autoRippleToggle\"> in HTML and check if (el.checked) in JavaScript. Spreadsheet twin: a checkbox paired with =IF(A1=TRUE, ..., ...).",
+      "whereItLives": "index.html (#autoRippleToggle) → wired in js/main.js"
+    },
+    {
+      "selector": "#quickWinOnlyToggle",
+      "name": "Quick Win Only Toggle",
+      "kind": "Toggle",
+      "whatItDoes": "Switches \"Quick Win Only Toggle\" ON or OFF (a true/false boolean) to compare how that rule changes the outcome.",
+      "behindTheScenes": "Reads #quickWinOnlyToggle.checked inside an if/else branch—turning that modifier, guardrail, or filter on or off and redrawing results.",
+      "howToBuild": "Use <input type=\"checkbox\" id=\"quickWinOnlyToggle\"> in HTML and check if (el.checked) in JavaScript. Spreadsheet twin: a checkbox paired with =IF(A1=TRUE, ..., ...).",
+      "whereItLives": "index.html (#quickWinOnlyToggle) → wired in js/main.js"
+    },
+    {
+      "selector": "#listTitleSearchInput",
+      "name": "Find a list (e.g. NFL, Ski, Museums, Capitals, Japan)...",
+      "kind": "Input",
+      "whatItDoes": "Lets you type or paste your own custom value into \"Find a list (e.g. NFL, Ski, Museums, Capitals, Japan)...\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #listTitleSearchInput.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <input id=\"listTitleSearchInput\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#listTitleSearchInput) → wired in js/main.js"
+    },
+    {
+      "selector": "#placeSearchInput",
+      "name": "Search places in this list (e.g. Fenway, Louvre, Peru, Zion)",
+      "kind": "Input",
+      "whatItDoes": "Lets you type or paste your own custom value into \"Search places in this list (e.g. Fenway, Louvre, Peru, Zion)\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #placeSearchInput.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <input id=\"placeSearchInput\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#placeSearchInput) → wired in js/main.js"
+    },
+    {
+      "selector": "#customTitleInput",
+      "name": "List Title",
+      "kind": "Input",
+      "whatItDoes": "Lets you type or paste your own custom value into \"List Title\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #customTitleInput.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <input id=\"customTitleInput\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#customTitleInput) → wired in js/main.js"
+    },
+    {
+      "selector": "#customCreatorInput",
+      "name": "Creator Handle (shown on Public lists)",
+      "kind": "Input",
+      "whatItDoes": "Lets you type or paste your own custom value into \"Creator Handle (shown on Public lists)\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #customCreatorInput.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <input id=\"customCreatorInput\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#customCreatorInput) → wired in js/main.js"
+    },
+    {
+      "selector": "#nextRegionSelect",
+      "name": "Filter recommendations by continent",
+      "kind": "Dropdown",
+      "whatItDoes": "Lets you pick one preset category or option for \"Filter recommendations by continent\" from a curated list.",
+      "behindTheScenes": "Changing #nextRegionSelect fires a \"change\" event listener that looks up the matching record in the project's data list and updates all dependent outputs.",
+      "howToBuild": "Create a <select id=\"nextRegionSelect\"> with <option> items in HTML, then listen for \"change\" in JavaScript. Spreadsheet twin: a Data Validation dropdown paired with XLOOKUP.",
+      "whereItLives": "index.html (#nextRegionSelect) → wired in js/main.js"
+    },
+    {
+      "selector": "#customCategorySelect",
+      "name": "Theme",
+      "kind": "Dropdown",
+      "whatItDoes": "Lets you pick one preset category or option for \"Theme\" from a curated list.",
+      "behindTheScenes": "Changing #customCategorySelect fires a \"change\" event listener that looks up the matching record in the project's data list and updates all dependent outputs.",
+      "howToBuild": "Create a <select id=\"customCategorySelect\"> with <option> items in HTML, then listen for \"change\" in JavaScript. Spreadsheet twin: a Data Validation dropdown paired with XLOOKUP.",
+      "whereItLives": "index.html (#customCategorySelect) → wired in js/main.js"
+    },
+    {
+      "selector": "#customIconSelect",
+      "name": "Stamp Emblem",
+      "kind": "Dropdown",
+      "whatItDoes": "Lets you pick one preset category or option for \"Stamp Emblem\" from a curated list.",
+      "behindTheScenes": "Changing #customIconSelect fires a \"change\" event listener that looks up the matching record in the project's data list and updates all dependent outputs.",
+      "howToBuild": "Create a <select id=\"customIconSelect\"> with <option> items in HTML, then listen for \"change\" in JavaScript. Spreadsheet twin: a Data Validation dropdown paired with XLOOKUP.",
+      "whereItLives": "index.html (#customIconSelect) → wired in js/main.js"
+    },
+    {
+      "selector": "#freeTextRegionSelect",
+      "name": "Region for custom stop",
+      "kind": "Dropdown",
+      "whatItDoes": "Lets you pick one preset category or option for \"Region for custom stop\" from a curated list.",
+      "behindTheScenes": "Changing #freeTextRegionSelect fires a \"change\" event listener that looks up the matching record in the project's data list and updates all dependent outputs.",
+      "howToBuild": "Create a <select id=\"freeTextRegionSelect\"> with <option> items in HTML, then listen for \"change\" in JavaScript. Spreadsheet twin: a Data Validation dropdown paired with XLOOKUP.",
+      "whereItLives": "index.html (#freeTextRegionSelect) → wired in js/main.js"
+    },
+    {
+      "selector": "#customDescInput",
+      "name": "Short Pitch (Why should someone do this list?)",
+      "kind": "Text Box",
+      "whatItDoes": "Lets you type or paste your own custom value into \"Short Pitch (Why should someone do this list?)\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #customDescInput.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <textarea id=\"customDescInput\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#customDescInput) → wired in js/main.js"
+    },
+    {
+      "selector": "#noteTextInput",
+      "name": "Favorite Memory / Tip (optional)",
+      "kind": "Text Box",
+      "whatItDoes": "Lets you type or paste your own custom value into \"Favorite Memory / Tip (optional)\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #noteTextInput.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <textarea id=\"noteTextInput\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#noteTextInput) → wired in js/main.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/stampbook/index.html",
+      "role": "The Skeleton (HTML)",
+      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+    },
+    {
+      "path": "projects/stampbook/js/components/worldAtlasSvg.js",
+      "role": "Screen Painter (UI Component)",
+      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+    },
+    {
+      "path": "projects/stampbook/js/data/communityLists.js",
+      "role": "Built-In Fact Sheet (Data)",
+      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
+    },
+    {
+      "path": "projects/stampbook/js/data/curatedLists.js",
+      "role": "Built-In Fact Sheet (Data)",
+      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
+    },
+    {
+      "path": "projects/stampbook/js/data/placesData.js",
+      "role": "Built-In Fact Sheet (Data)",
+      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
+    },
+    {
+      "path": "projects/stampbook/js/engine/atlasEngine.js",
+      "role": "The Calculator Brain (Logic)",
+      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: resolveListItems, getAllCuratedDecorated, getAllTrackedLists, getAllInspectableLists, computeListProgress, togglePlaceStamp."
+    },
+    {
+      "path": "projects/stampbook/js/main.js",
+      "role": "The Traffic Cop (Controller)",
+      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
+    },
+    {
+      "path": "projects/stampbook/js/services/storageAdapter.js",
+      "role": "Data & Sync Bridge (Service)",
+      "plain": "Handles talking to browser localStorage or free public APIs/Edge Functions—with graceful offline fallbacks."
+    },
+    {
+      "path": "projects/stampbook/styles.css",
+      "role": "Paint & Layout (CSS)",
+      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+    }
+  ],
+  "buildRecipe": [
+    "Create a new folder named stampbook/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
+    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
+    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/communityLists.js) so changing words or weights never risks breaking code.",
+    "Write one clean calculation function modeled after resolveListItems() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Add an async fetch() helper to pull the live JSON feed, wrapped in a try/catch block that falls back to your built-in sample data if offline.",
+    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
+    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+  ],
+  "spreadsheetEquivalent": "Use one Inputs tab for dates, people, and budgets, a Reference tab for destinations or weights, and a Summary tab using SUM, weighted shares, and simple IF flags.",
+  "guidePath": "/docs/guides/stampbook-guide.md"
+}

@@ -1,0 +1,119 @@
+{
+  "slug": "common-thread-pilot",
+  "title": "Common Thread: Live DC Pilot Companion MVP",
+  "kind": "module",
+  "parentWorkbench": "common-thread-studio",
+  "parentTitle": "Common Thread Studio — DC Social Connection",
+  "track": "Track 07 • Social & Human Experiments",
+  "oneLiner": "A working browser run-of-show companion for a 16-person DC test night: attendee intake & vault check-in, zero-repeat round-robin seating, live timer with 3-point phone cards, mystery clues, and morning-after Spark/Friend matching.",
+  "problem": "Even great in-person dating ideas fall apart on event night when hosts are stuck juggling clipboards, spreadsheets, phone timers, stand-in guests, and clunky post-event forms.",
+  "analogy": "Think of it like a calm flight simulator for everyday human life—letting you practice tough conversations, fairer group gatherings, or better daily habits in a zero-stakes sandbox before real life happens.",
+  "ingredients": {
+    "staticData": "Separate data file(s) (js/data/pilotSeedData.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
+    "liveFeeds": "None — runs 100% offline inside your browser using zero external servers or API keys.",
+    "storagePrivacy": "100% private in browser memory: nothing is sent to a server or stored in an account. Refreshing gives you a clean slate."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Load built-in defaults & listen for your choices",
+      "detail": "When Common Thread: Live DC Pilot Companion MVP opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
+    },
+    {
+      "title": "Step 2: Translate your inputs through plain-English rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like renderMatchEnginePanel, computePairScore, buildBondingPoints, buildRoundRobinSchedule, computeMutualMatches) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+    },
+    {
+      "title": "Step 3: Check thresholds & build verdicts",
+      "detail": "The engine compares your calculated outputs against clear thresholds (like Green / Yellow / Red health cutoffs, break-even lines, or top-match scores) so the takeaway is obvious at a glance."
+    },
+    {
+      "title": "Step 4: Repaint the screen & prepare 1-click exports",
+      "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
+    }
+  ],
+  "workedExample": "Walkthrough in action: Open `https://cgibsonlab.com/projects/common-thread-pilot/`—everything loads instantly in your browser with sample data pre-filled so you can see how the tool behaves right away. Hover or tap any dotted-underline term anywhere on the page if you ever want a quick plain-English refresher on industry jargon.",
+  "keyFormulas": [],
+  "elements": [
+    {
+      "selector": "main",
+      "name": "Interactive Workspace & Presets",
+      "kind": "Workspace",
+      "whatItDoes": "Holds the dynamically rendered presets, sliders, toggles, and live results for Common Thread: Live DC Pilot Companion MVP.",
+      "behindTheScenes": "Because this module renders its interactive controls dynamically via JavaScript, turn on Live Element X-Ray above to automatically place numbered inspection badges on every button, slider, and chart currently visible on screen.",
+      "howToBuild": "Keep an empty <main id=\"app\"> shell in HTML, write a render(state) function that builds interactive controls from your data array, and attach event listeners to re-render on every change.",
+      "whereItLives": "projects/common-thread-pilot/index.html + js/main.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/common-thread-pilot/index.html",
+      "role": "The Skeleton (HTML)",
+      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+    },
+    {
+      "path": "projects/common-thread-pilot/js/components/hostControl.js",
+      "role": "Screen Painter (UI Component)",
+      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+    },
+    {
+      "path": "projects/common-thread-pilot/js/components/intakePanel.js",
+      "role": "Screen Painter (UI Component)",
+      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+    },
+    {
+      "path": "projects/common-thread-pilot/js/components/liveNightDeck.js",
+      "role": "Screen Painter (UI Component)",
+      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+    },
+    {
+      "path": "projects/common-thread-pilot/js/components/matchEnginePanel.js",
+      "role": "The Calculator Brain (Logic)",
+      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: renderMatchEnginePanel."
+    },
+    {
+      "path": "projects/common-thread-pilot/js/data/pilotSeedData.js",
+      "role": "Built-In Fact Sheet (Data)",
+      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
+    },
+    {
+      "path": "projects/common-thread-pilot/js/main.js",
+      "role": "The Traffic Cop (Controller)",
+      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
+    },
+    {
+      "path": "projects/common-thread-pilot/js/services/pilotStore.js",
+      "role": "Data & Sync Bridge (Service)",
+      "plain": "Handles talking to browser localStorage or free public APIs/Edge Functions—with graceful offline fallbacks."
+    },
+    {
+      "path": "projects/common-thread-pilot/js/services/roundRobinEngine.js",
+      "role": "The Calculator Brain (Logic)",
+      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: computePairScore, buildBondingPoints, pickDcDateSpot, buildRoundRobinSchedule, computeMutualMatches, simulateRealisticVotes."
+    },
+    {
+      "path": "projects/common-thread-pilot/js/utils/helpers.js",
+      "role": "The Calculator Brain (Logic)",
+      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: escapeHtml, formatClock, playSoftChime, copyToClipboard, downloadJson."
+    },
+    {
+      "path": "projects/common-thread-pilot/js/utils/themeSync.js",
+      "role": "The Calculator Brain (Logic)",
+      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: getInitialTheme, applySharedTheme, initThemeToggle."
+    },
+    {
+      "path": "projects/common-thread-pilot/styles.css",
+      "role": "Paint & Layout (CSS)",
+      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+    }
+  ],
+  "buildRecipe": [
+    "Create a new folder named common-thread-pilot/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
+    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
+    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/pilotSeedData.js) so changing words or weights never risks breaking code.",
+    "Write one clean calculation function modeled after renderMatchEnginePanel() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
+    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+  ],
+  "spreadsheetEquivalent": "List your habits, scenarios, or guests in rows, score alignment or friction rules in columns, and summarize the best next script or schedule on a clean Dashboard tab.",
+  "guidePath": "/docs/guides/common-thread-pilot-guide.md"
+}

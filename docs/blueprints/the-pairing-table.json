@@ -1,0 +1,150 @@
+{
+  "slug": "the-pairing-table",
+  "title": "The Pairing Table (v2.1) — Cultural Sommelier",
+  "kind": "module",
+  "parentWorkbench": "audio-culture-studio",
+  "parentTitle": "Audio & Culture Curation Studio",
+  "track": "Track 03 • Smart Matchers & Discovery",
+  "oneLiner": "Preserved v2.1 editorial cross-media matcher with 8-Axis Aesthetic DNA sliders, Echo/Counterpoint/Lineage lenses, 30s audio previews, and 5-color hex swatch mood board.",
+  "problem": "Turns a messy, hard-to-visualize decision into clear, interactive numbers you can test in seconds inside The Pairing Table (v2.1) — Cultural Sommelier.",
+  "analogy": "Think of it like a knowledgeable local librarian or record-store clerk who listens to the exact mood you want and pulls three unexpectedly great matches off the shelf.",
+  "ingredients": {
+    "staticData": "Separate data file(s) (data/anchor-graph.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
+    "liveFeeds": "Pulls live data from: Cloudflare Edge Function (/api/pairing-board) — syncs shared cross-media pairings to Cloudflare D1; Cloudflare Edge Function (/api/pairing-search) — searches books, films, albums, and art across free catalogs; Art Institute of Chicago Open Collection API (free high-resolution public-domain paintings & museum metadata); Apple iTunes Search API (free 30-second song previews and album artwork).",
+    "storagePrivacy": "Works locally in your browser via localStorage and optionally syncs shared records to free Cloudflare D1 (SQLite) through a clean storage adapter."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Load built-in defaults & listen for your choices",
+      "detail": "When The Pairing Table (v2.1) — Cultural Sommelier opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
+    },
+    {
+      "title": "Step 2: Fetch fresh public data with an offline safety net",
+      "detail": "Pulls live data from: Cloudflare Edge Function (/api/pairing-board) — syncs shared cross-media pairings to Cloudflare D1; Cloudflare Edge Function (/api/pairing-search) — searches books, films, albums, and art across free catalogs; Art Institute of Chicago Open Collection API (free high-resolution public-domain paintings & museum metadata); Apple iTunes Search API (free 30-second song previews and album artwork). If a live feed is ever slow or offline, the app falls back gracefully so it never breaks."
+    },
+    {
+      "title": "Step 3: Translate your inputs through plain-English rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like scoreSearchRelevance, buildSignalsReadout, buildCounterpointTarget, computeDnaSimilarity, buildEditorialRationale) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+    },
+    {
+      "title": "Step 4: Check thresholds & build verdicts",
+      "detail": "The engine compares your calculated outputs against clear thresholds (like Green / Yellow / Red health cutoffs, break-even lines, or top-match scores) so the takeaway is obvious at a glance."
+    },
+    {
+      "title": "Step 5: Repaint the screen & prepare 1-click exports",
+      "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
+    }
+  ],
+  "workedExample": "Walkthrough in action: Top Gallery Bar & Day/Night Toggle: How to Use This in 30 Seconds Drawer:",
+  "keyFormulas": [],
+  "elements": [
+    {
+      "selector": "#seedSearchInput",
+      "name": "Type any book, film, song, or artwork",
+      "kind": "Input",
+      "whatItDoes": "Lets you type or paste your own custom value into \"Type any book, film, song, or artwork\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #seedSearchInput.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <input id=\"seedSearchInput\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#seedSearchInput) → wired in js/main.js"
+    },
+    {
+      "selector": "#themeToggleBtn",
+      "name": "☀ Gallery Day Auto · Local Clock",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"☀ Gallery Day Auto · Local Clock\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #themeToggleBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"themeToggleBtn\">☀ Gallery Day Auto · Local Clock</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#themeToggleBtn) → wired in js/main.js"
+    },
+    {
+      "selector": "#themeResetBtn",
+      "name": "Auto",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"Auto\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #themeResetBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"themeResetBtn\">Auto</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#themeResetBtn) → wired in js/main.js"
+    },
+    {
+      "selector": "#surpriseBtn",
+      "name": "✦ Surprise Me",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"✦ Surprise Me\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #surpriseBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"surpriseBtn\">✦ Surprise Me</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#surpriseBtn) → wired in js/main.js"
+    },
+    {
+      "selector": "#searchSubmitBtn",
+      "name": "Set the Table",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"Set the Table\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #searchSubmitBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"searchSubmitBtn\">Set the Table</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#searchSubmitBtn) → wired in js/main.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/the-pairing-table/SETUP.md",
+      "role": "Setup & Notes (Docs)",
+      "plain": "Plain-text instructions explaining configuration and usage."
+    },
+    {
+      "path": "projects/the-pairing-table/data/anchor-graph.js",
+      "role": "Built-In Fact Sheet (Data)",
+      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
+    },
+    {
+      "path": "projects/the-pairing-table/index.html",
+      "role": "The Skeleton (HTML)",
+      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+    },
+    {
+      "path": "projects/the-pairing-table/js/apiClient.js",
+      "role": "Data & Sync Bridge (Service)",
+      "plain": "Handles talking to browser localStorage or free public APIs/Edge Functions—with graceful offline fallbacks."
+    },
+    {
+      "path": "projects/the-pairing-table/js/audioPlayer.js",
+      "role": "Supporting Module",
+      "plain": "Helper file supporting this project's interactive workflow."
+    },
+    {
+      "path": "projects/the-pairing-table/js/dnaEngine.js",
+      "role": "The Calculator Brain (Logic)",
+      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: normalizeText, clampAxis, normalizeDna, isFlatDefaultDna, buildSignalsReadout, projectTextToDna."
+    },
+    {
+      "path": "projects/the-pairing-table/js/main.js",
+      "role": "The Traffic Cop (Controller)",
+      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
+    },
+    {
+      "path": "projects/the-pairing-table/js/themeEngine.js",
+      "role": "The Calculator Brain (Logic)",
+      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: getClockWindow, resolveThemeState, applyTheme, toggleManualTheme, resetToAutoTheme, formatThemeButtonMeta."
+    },
+    {
+      "path": "projects/the-pairing-table/js/ui.js",
+      "role": "Supporting Module",
+      "plain": "Helper file supporting this project's interactive workflow."
+    },
+    {
+      "path": "projects/the-pairing-table/styles.css",
+      "role": "Paint & Layout (CSS)",
+      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+    }
+  ],
+  "buildRecipe": [
+    "Create a new folder named the-pairing-table/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
+    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
+    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like data/anchor-graph.js) so changing words or weights never risks breaking code.",
+    "Write one clean calculation function modeled after scoreSearchRelevance() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Add an async fetch() helper to pull the live JSON feed, wrapped in a try/catch block that falls back to your built-in sample data if offline.",
+    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
+    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+  ],
+  "spreadsheetEquivalent": "Keep a master catalog table (one item per row, trait scores 0–10 in Columns C–J), type your desired vibe in Row 2, and score every row by how small the gap is between your sliders and that item's traits.",
+  "guidePath": "/docs/guides/the-pairing-table-guide.md"
+}

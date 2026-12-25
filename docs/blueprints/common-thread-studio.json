@@ -1,0 +1,129 @@
+{
+  "slug": "common-thread-studio",
+  "title": "Common Thread Studio — DC Social Connection",
+  "kind": "workbench",
+  "track": "Track 07 • Social & Human Experiments",
+  "oneLiner": "Explore the entire Washington, DC speed-dating & social connection concept in one studio: consumer phone prototype, unit-economics blueprint, soft-75% pool simulator, and live Thursday-night host run-of-show.",
+  "problem": "Showing four separate cards for one product concept makes portfolio visitors wonder where to click first—and disconnects the business model from the live user experience.",
+  "analogy": "Think of Common Thread Studio — DC Social Connection like a Swiss Army knife where 4 focused tools share one sturdy handle—you can flip between parts without opening 4 browser tabs or losing your pinned context.",
+  "ingredients": {
+    "staticData": "Configured centrally in assets/lab-workbench-registry.js, listing all 4 module tabs, wings, tour slides, and optional pinned context fields.",
+    "liveFeeds": "The workbench shell itself runs 100% client-side with zero external calls (individual modules inside may call free public APIs—switch scope to Active Module to inspect each part).",
+    "storagePrivacy": "Remembers your optional pinned notes in browser localStorage (key: cgibsonlab_suite_ctx_common-thread-studio_v1) and your last open tab in sessionStorage—everything stays privately on your device."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: One shared shell reads the master registry",
+      "detail": "When you open /projects/common-thread-studio/, assets/lab-workbench.js reads data-suite=\"common-thread-studio\" from the page body and pulls its 4-module blueprint from assets/lab-workbench-registry.js."
+    },
+    {
+      "title": "Step 2: Switching tabs mounts keep-alive iframes",
+      "detail": "Clicking any module tab loads /projects/<module-slug>/?embed=true inside a same-origin iframe and hides—never destroys—previously opened tabs so your sliders and notes stay alive when you flip back."
+    },
+    {
+      "title": "Step 3: Automatic height fitting & clean embedding",
+      "detail": "A ResizeObserver and MutationObserver watch the active module's content height and expand the frame smoothly so you never fight awkward double scrollbars."
+    },
+    {
+      "title": "Step 4: Shareable ?module= deep-linking",
+      "detail": "Each tab switch updates the address bar (?module=<slug>) via history.replaceState so copying the URL takes someone straight to that exact part."
+    }
+  ],
+  "workedExample": "Click any tab in the Common Thread Studio — DC Social Connection switcher rail—for example, Common Thread: Real-Feel Interactive Web App. Notice the URL updates to ?module=common-thread-app, the active module loads inside the stage, and when you click Part 2 and return to Part 1, every slider you moved is still right where you left it.",
+  "modulesOverview": [
+    {
+      "slug": "common-thread-app",
+      "title": "Common Thread: Real-Feel Interactive Web App",
+      "desc": "Send-to-a-friend consumer prototype in The Loom & Stitch and Golden Hour Patio themes: Thursday night planner, 14-question match quiz (with a visual art pick), live camera/photo vault, evening round cards, mystery clues, and working 72-hour match chat."
+    },
+    {
+      "slug": "common-thread-blueprint",
+      "title": "Common Thread: Product & Economics Blueprint",
+      "desc": "Compare swipe apps, blind speed dating, and mystery dinner clubs side-by-side, step through a 5-stage phone wireframe and 4-layer human verification ladder, and stress-test real DC pilot profit math."
+    },
+    {
+      "slug": "common-thread-simulator",
+      "title": "Common Thread: Compatibility Pool Simulator",
+      "desc": "Take a 10-question forced-choice quiz with zero “right” answers, preview the peer-blind verification vault, watch soft-75% clustering beat random rooms across 16 or 24 DC seats, and test live 3-point date cards."
+    },
+    {
+      "slug": "common-thread-pilot",
+      "title": "Common Thread: Live DC Pilot Companion MVP",
+      "desc": "A working browser run-of-show companion for a 16-person DC test night: attendee intake & vault check-in, zero-repeat round-robin seating, live timer with 3-point phone cards, mystery clues, and morning-after Spark/Friend matching."
+    }
+  ],
+  "elements": [
+    {
+      "selector": "#wbModuleNav",
+      "name": "Module Switcher Rail",
+      "kind": "Navigation",
+      "whatItDoes": "Lets you jump instantly between all 4 tools inside Common Thread Studio — DC Social Connection without leaving the page.",
+      "behindTheScenes": "Clicking a tab calls activateModule(slug), which hides other mounted iframes, mounts or reveals the chosen iframe, and syncs the URL parameter (?module=...).",
+      "howToBuild": "Render one <button> per item in your modules array, store iframes in a JavaScript Map keyed by slug, and toggle iframe.hidden = (slug !== activeSlug).",
+      "whereItLives": "assets/lab-workbench.js (#wbModuleNav)"
+    },
+    {
+      "selector": "#wbNotesToggleBtn",
+      "name": "Shared Notes / Context Drawer",
+      "kind": "Button",
+      "whatItDoes": "Opens a collapsible strip where you can pin details (like team size, trip name, or client name) that stay handy across every module in this suite.",
+      "behindTheScenes": "Saves each keystroke to browser localStorage as a small JSON object so your notes persist even if you refresh.",
+      "howToBuild": "Attach an input event listener that calls localStorage.setItem(KEY, JSON.stringify(values)) and reloads it on page boot.",
+      "whereItLives": "assets/lab-workbench.js (#wbNotesToggleBtn)"
+    },
+    {
+      "selector": "#wbTourTriggerBtn",
+      "name": "3-Slide Quick Tour (? Tour)",
+      "kind": "Button",
+      "whatItDoes": "Opens a quick, skippable 3-slide welcome guide explaining what the workbench does and where to start.",
+      "behindTheScenes": "Checks a localStorage seen-flag on first visit and renders a lightweight accessible modal dialog with Next/Back/Skip buttons.",
+      "howToBuild": "Keep an array of 3 slide strings, track slideIndex = 0..2, and store 'seen=1' in localStorage when dismissed.",
+      "whereItLives": "assets/lab-workbench.js (#wbTourTriggerBtn)"
+    },
+    {
+      "selector": "#wbStage",
+      "name": "Live Module Stage (Keep-Alive Iframes)",
+      "kind": "Stage",
+      "whatItDoes": "Displays the currently selected interactive tool seamlessly inside the workbench frame.",
+      "behindTheScenes": "Injects #wb-embed-normalize CSS into each same-origin iframe to hide duplicate navbars and auto-fits the frame height using ResizeObserver.",
+      "howToBuild": "Create an <iframe src='/projects/slug/?embed=true'>, wait for its load event, measure contentDocument.body.scrollHeight, and set iframe.style.height.",
+      "whereItLives": "assets/lab-workbench.js (#wbStage)"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/common-thread-studio/index.html",
+      "role": "Workbench Shell (HTML)",
+      "plain": "Lightweight wrapper page tagging data-suite=\"common-thread-studio\" and loading the shared workbench runtime."
+    },
+    {
+      "path": "assets/lab-workbench-registry.js",
+      "role": "Master Catalog (Data)",
+      "plain": "Single JSON-like registry defining every workbench's title, tabs, groups, and hints."
+    },
+    {
+      "path": "assets/lab-workbench.js",
+      "role": "Workbench Engine (JavaScript)",
+      "plain": "Builds the top bar, module switcher, 3-slide tour, notes drawer, and keep-alive iframe stage centrally for all 15 suites."
+    },
+    {
+      "path": "assets/lab-workbench.css",
+      "role": "Workbench Styling (CSS)",
+      "plain": "Provides the crisp editorial frame, sticky mobile switcher, and responsive layout."
+    },
+    {
+      "path": "assets/lab-blueprint-drawer.js",
+      "role": "How It's Built & X-Ray Engine",
+      "plain": "Powers this slide-over plain-English guide and live Element X-Ray inspector across every module."
+    }
+  ],
+  "buildRecipe": [
+    "Build each individual tool first as a clean standalone folder (/projects/<slug>/) that supports a ?embed=true query parameter to hide its outer header.",
+    "Create one shared registry file (lab-workbench-registry.js) listing each workbench ID and its ordered array of module slugs and descriptions.",
+    "Create a thin workbench index.html containing a mount point for tabs (#wbModuleNav) and an empty stage box (#wbStage).",
+    "Write a controller script that creates one <iframe> per clicked module, stores it in a Map so state stays alive when switching tabs, and syncs ?module=<slug> in the address bar.",
+    "Add a ResizeObserver inside each same-origin iframe load handler so the embedded tool always stretches to its natural height."
+  ],
+  "spreadsheetEquivalent": "Think of a multi-tab Excel or Google Sheets workbook where a Table of Contents tab lets you jump cleanly between specialized calculator tabs while sharing one pinned Assumptions box.",
+  "guidePath": "/docs/guides/common-thread-studio-guide.md"
+}

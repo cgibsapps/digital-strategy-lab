@@ -1,0 +1,84 @@
+{
+  "slug": "festival-clash-planner",
+  "title": "Festival Clash & Stamina Planner",
+  "kind": "module",
+  "parentWorkbench": "music-culture-lab",
+  "parentTitle": "Music Industry, Craft & Live-Show Lab",
+  "track": "Track 02 • Honest Money, Odds & Deals",
+  "oneLiner": "Paste any real 3-day festival schedule, click the sets you want to catch, flag overlapping clashes and long stage walks before you’re sprinting in crowds, and export an offline calendar.",
+  "problem": "Festivalgoers circle 15 bands on a multi-day poster without realizing headliners overlap, cross-grounds walks take 15 minutes in crowds, and 7 straight hours without water or shade ruins the night.",
+  "analogy": "Think of it like a transparent kitchen scale for money and probability—stripping away marketing hype, hidden fees, and house markups so you see what a deal or wager is actually worth.",
+  "ingredients": {
+    "staticData": "Separate data file(s) (js/data/festivalData.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
+    "liveFeeds": "None — runs 100% offline inside your browser using zero external servers or API keys.",
+    "storagePrivacy": "100% private in browser memory: nothing is sent to a server or stored in an account. Refreshing gives you a clean slate."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Load built-in defaults & listen for your choices",
+      "detail": "When Festival Clash & Stamina Planner opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
+    },
+    {
+      "title": "Step 2: Translate your inputs through plain-English rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like analyzeDay, renderPlan) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+    },
+    {
+      "title": "Step 3: Check thresholds & build verdicts",
+      "detail": "The engine compares your calculated outputs against clear thresholds (like Green / Yellow / Red health cutoffs, break-even lines, or top-match scores) so the takeaway is obvious at a glance."
+    },
+    {
+      "title": "Step 4: Repaint the screen & prepare 1-click exports",
+      "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
+    }
+  ],
+  "workedExample": "Walkthrough in action: Festivalgoers circle 15 bands on a multi-day poster without realizing headliners overlap, cross-grounds walks take 15 minutes in crowds, and 7 straight hours without water or shade ruins the night. Paste a full 1-to-3 day festival set-time list directly into the importer (or add custom acts), switch between auto-detected day tabs, search and click artists across dynamic stage columns, and download a real .ics schedule.",
+  "keyFormulas": [],
+  "elements": [
+    {
+      "selector": "main",
+      "name": "Interactive Workspace & Presets",
+      "kind": "Workspace",
+      "whatItDoes": "Holds the dynamically rendered presets, sliders, toggles, and live results for Festival Clash & Stamina Planner.",
+      "behindTheScenes": "Because this module renders its interactive controls dynamically via JavaScript, turn on Live Element X-Ray above to automatically place numbered inspection badges on every button, slider, and chart currently visible on screen.",
+      "howToBuild": "Keep an empty <main id=\"app\"> shell in HTML, write a render(state) function that builds interactive controls from your data array, and attach event listeners to re-render on every change.",
+      "whereItLives": "projects/festival-clash-planner/index.html + js/main.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/festival-clash-planner/index.html",
+      "role": "The Skeleton (HTML)",
+      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+    },
+    {
+      "path": "projects/festival-clash-planner/js/data/festivalData.js",
+      "role": "Built-In Fact Sheet (Data)",
+      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
+    },
+    {
+      "path": "projects/festival-clash-planner/js/main.js",
+      "role": "The Traffic Cop (Controller)",
+      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
+    },
+    {
+      "path": "projects/festival-clash-planner/js/utils/lineupParser.js",
+      "role": "The Calculator Brain (Logic)",
+      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: slugify, parseDateHeader, parseSingleClock, parseTimeToken, parseSetLine, addDaysIso."
+    },
+    {
+      "path": "projects/festival-clash-planner/styles.css",
+      "role": "Paint & Layout (CSS)",
+      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+    }
+  ],
+  "buildRecipe": [
+    "Create a new folder named festival-clash-planner/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
+    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
+    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/festivalData.js) so changing words or weights never risks breaking code.",
+    "Write one clean calculation function modeled after analyzeDay() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
+    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+  ],
+  "spreadsheetEquivalent": "Put your inputs (price, fees, win chance, volume) in cells B2:B8, write your unit-economics or expected-value math in B10:B14, and add a small two-column sensitivity table to see what happens when assumptions move.",
+  "guidePath": "/docs/guides/festival-clash-planner-guide.md"
+}

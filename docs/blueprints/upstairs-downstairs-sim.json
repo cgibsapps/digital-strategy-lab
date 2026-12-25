@@ -1,0 +1,120 @@
+{
+  "slug": "upstairs-downstairs-sim",
+  "title": "Upstairs / Downstairs Conflict Flight Simulator",
+  "kind": "module",
+  "parentWorkbench": "human-os-workbench",
+  "parentTitle": "Human Operating System Workbench",
+  "track": "Track 07 • Social & Human Experiments",
+  "oneLiner": "Practice 12 high-heat parenting and couples moments beside an animated Hand Model nervous-system gauge—comparing Manager fixes against Connect & Redirect Consultant responses and building a printable Pocket Card.",
+  "problem": "Turns a messy, hard-to-visualize decision into clear, interactive numbers you can test in seconds inside Upstairs / Downstairs Conflict Flight Simulator.",
+  "analogy": "Think of it like a calm flight simulator for everyday human life—letting you practice tough conversations, fairer group gatherings, or better daily habits in a zero-stakes sandbox before real life happens.",
+  "ingredients": {
+    "staticData": "Separate data file(s) (js/data/scenariosData.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
+    "liveFeeds": "None — runs 100% offline inside your browser using zero external servers or API keys.",
+    "storagePrivacy": "100% private in browser memory: nothing is sent to a server or stored in an account. Refreshing gives you a clean slate."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Load built-in defaults & listen for your choices",
+      "detail": "When Upstairs / Downstairs Conflict Flight Simulator opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
+    },
+    {
+      "title": "Step 2: Translate your inputs through plain-English rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+    },
+    {
+      "title": "Step 3: Check thresholds & build verdicts",
+      "detail": "The engine compares your calculated outputs against clear thresholds (like Green / Yellow / Red health cutoffs, break-even lines, or top-match scores) so the takeaway is obvious at a glance."
+    },
+    {
+      "title": "Step 4: Repaint the screen & prepare 1-click exports",
+      "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
+    }
+  ],
+  "workedExample": "Walkthrough in action: Filter Tabs: Switch between *All 12 Scenarios*, *Parenting (6)*, *Couples & Partners (6)*, or your *Consultant's Pocket Card*. Live Pressure Scenario Panel: Read the scenario setup and click one of the 3 response cards to test a Manager, Fix/Avoid, or Connect & Redirect Consultant line.",
+  "keyFormulas": [],
+  "elements": [
+    {
+      "selector": "#newScriptInput",
+      "name": "Add Your Own Phrase",
+      "kind": "Input",
+      "whatItDoes": "Lets you type or paste your own custom value into \"Add Your Own Phrase\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #newScriptInput.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <input id=\"newScriptInput\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#newScriptInput) → wired in js/main.js"
+    },
+    {
+      "selector": "#suiteSwitcher",
+      "name": "Jump to another Human OS Suite tool",
+      "kind": "Dropdown",
+      "whatItDoes": "Lets you pick one preset category or option for \"Jump to another Human OS Suite tool\" from a curated list.",
+      "behindTheScenes": "Changing #suiteSwitcher fires a \"change\" event listener that looks up the matching record in the project's data list and updates all dependent outputs.",
+      "howToBuild": "Create a <select id=\"suiteSwitcher\"> with <option> items in HTML, then listen for \"change\" in JavaScript. Spreadsheet twin: a Data Validation dropdown paired with XLOOKUP.",
+      "whereItLives": "index.html (#suiteSwitcher) → wired in js/main.js"
+    },
+    {
+      "selector": "#addScriptBtn",
+      "name": "Add Phrase",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"Add Phrase\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #addScriptBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"addScriptBtn\">Add Phrase</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#addScriptBtn) → wired in js/main.js"
+    },
+    {
+      "selector": "#copyScriptsBtn",
+      "name": "Copy Pocket Card",
+      "kind": "Button",
+      "whatItDoes": "Packages your live results via \"Copy Pocket Card\" so you can paste or save them in one click.",
+      "behindTheScenes": "Gathers the current state object into a clean plain-English summary (or CSV text) and calls navigator.clipboard.writeText() or triggers a browser Blob download.",
+      "howToBuild": "Create <button id=\"copyScriptsBtn\">Copy Pocket Card</button> and attach a click listener calling navigator.clipboard.writeText(summaryText).",
+      "whereItLives": "index.html (#copyScriptsBtn) → wired in js/main.js"
+    },
+    {
+      "selector": "#printScriptsBtn",
+      "name": "Print Fridge Card",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"Print Fridge Card\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #printScriptsBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"printScriptsBtn\">Print Fridge Card</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#printScriptsBtn) → wired in js/main.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/upstairs-downstairs-sim/index.html",
+      "role": "The Skeleton (HTML)",
+      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+    },
+    {
+      "path": "projects/upstairs-downstairs-sim/js/data/scenariosData.js",
+      "role": "Built-In Fact Sheet (Data)",
+      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
+    },
+    {
+      "path": "projects/upstairs-downstairs-sim/js/main.js",
+      "role": "The Traffic Cop (Controller)",
+      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
+    },
+    {
+      "path": "projects/upstairs-downstairs-sim/js/utils/labShell.js",
+      "role": "The Calculator Brain (Logic)",
+      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: escapeHtml, showToast, copyText, downloadFile, initLabShell, openTip."
+    },
+    {
+      "path": "projects/upstairs-downstairs-sim/styles.css",
+      "role": "Paint & Layout (CSS)",
+      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+    }
+  ],
+  "buildRecipe": [
+    "Create a new folder named upstairs-downstairs-sim/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
+    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
+    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/scenariosData.js) so changing words or weights never risks breaking code.",
+    "Write one clean calculation function that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
+    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+  ],
+  "spreadsheetEquivalent": "List your habits, scenarios, or guests in rows, score alignment or friction rules in columns, and summarize the best next script or schedule on a clean Dashboard tab.",
+  "guidePath": "/docs/guides/upstairs-downstairs-sim-guide.md"
+}

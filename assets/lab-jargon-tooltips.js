@@ -1,13 +1,13 @@
 /**
- * CGIBSONLAB UNIVERSAL PLAIN-ENGLISH JARGON TOOLTIP ENGINE v1.0
+ * CGIBSONLAB UNIVERSAL PLAIN-ENGLISH JARGON TOOLTIP ENGINE v2.0
  * Automatically scans static & dynamically rendered text across cgibsonlab.com
- * tools and turns technical/industry jargon into accessible hover & tap
- * plain-English tooltips (with automatic light/dark theme detection).
+ * tools (including the in-app "How It's Built" Blueprint Drawer & Element X-Ray)
+ * and turns technical, math, science, and industry jargon into accessible
+ * hover & tap plain-English tooltips written for a smart high schooler.
  *
- * Safe DOM guardrails:
- *  - Never touches scripts, styles, code, inputs, selects, buttons, links, or SVGs
- *  - Annotates only the FIRST occurrence of each term per text block (clean, uncluttered)
- *  - Watches dynamic JS renders via a lightweight debounced MutationObserver
+ * Also auto-mounts the lightweight "How It's Built & Element X-Ray" drawer
+ * across every standalone project, private engine, and the lab homepage
+ * (skipping ?embed=true workbench iframes and ?app=true consumer pure-app links).
  */
 (function initCgibsonLabJargonTooltips() {
     if (window.__CGIBSONLAB_JARGON_LOADED__) return;
@@ -72,7 +72,8 @@
         "caseSensitive": true,
         "title": "WCAG (Web Content Accessibility Guidelines)",
         "plain": "The international rulebook for making websites usable by everyone—including people using screen readers, keyboards, or needing strong color contrast.",
-        "why": "Accessible pages aren’t just the right thing to build; they are cleaner, faster, and easier for everyone to read."
+        "why": "Accessible pages aren’t just the right thing to build; they are cleaner, faster, and easier for everyone to read.",
+        "analogy": "Think of WCAG like curb cuts on sidewalks—built for wheelchairs, helpful for strollers, bikes, and luggage too."
     },
     "content decay": {
         "title": "Content Decay",
@@ -212,7 +213,8 @@
     "churn": {
         "title": "Churn (Customer Churn Rate)",
         "plain": "The percentage of customers or subscribers who cancel or stop renewing over a month or year.",
-        "why": "High churn is like trying to fill a leaky bucket—fixing retention multiplies every growth effort."
+        "why": "High churn is like trying to fill a leaky bucket—fixing retention multiplies every growth effort.",
+        "analogy": "Think of a gym where 10 out of 100 members cancel every month—that's 10% monthly churn."
     },
     "pipeline": {
         "title": "Sales Pipeline",
@@ -381,13 +383,15 @@
         "caseSensitive": true,
         "title": "API (Application Programming Interface)",
         "plain": "A structured digital waiter that lets one app safely request live data (like weather, sports scores, or stock quotes) from another server.",
-        "why": "Lets lightweight static web tools pull live real-world data without maintaining giant databases."
+        "why": "Lets lightweight static web tools pull live real-world data without maintaining giant databases.",
+        "analogy": "Think of an API like a waiter at a restaurant: you don't walk into the kitchen; you hand the waiter a structured order and they bring back the dish."
     },
     "CSV": {
         "caseSensitive": true,
         "title": "CSV (Comma-Separated Values)",
         "plain": "A universal plain-text spreadsheet format that opens cleanly in Excel, Google Sheets, and web tools everywhere.",
-        "why": "Makes moving data into and out of lab tools effortless with zero vendor lock-in."
+        "why": "Makes moving data into and out of lab tools effortless with zero vendor lock-in.",
+        "analogy": "Think of CSV like a stripped-down spreadsheet saved as simple text so every computer program on Earth can open it."
     },
     "PHP": {
         "caseSensitive": true,
@@ -409,7 +413,8 @@
     "localStorage": {
         "title": "Browser localStorage",
         "plain": "A small private storage locker built right inside your own web browser so a tool remembers your notes or progress without sending personal data to any server.",
-        "why": "Gives you instant saving with zero logins and zero privacy leakage."
+        "why": "Gives you instant saving with zero logins and zero privacy leakage.",
+        "analogy": "Think of localStorage like a sticky note taped inside your own desk drawer—only you can see it, and it stays put until you clear it."
     },
     "OUC": {
         "caseSensitive": true,
@@ -498,7 +503,8 @@
     "circadian rhythm": {
         "title": "Circadian Rhythm",
         "plain": "Your body’s built-in 24-hour internal sleep-wake clock, reset primarily by the exact timing of bright sunlight hitting your eyes—not just when you get into bed.",
-        "why": "Timing sunlight and darkness correctly cuts jet lag recovery time in half."
+        "why": "Timing sunlight and darkness correctly cuts jet lag recovery time in half.",
+        "analogy": "Think of it like an orchestra conductor keeping every organ in your body playing on the same tempo."
     },
     "native plant": {
         "title": "Native Plant",
@@ -956,213 +962,720 @@
         "title": "Party of One (Solo Niche Specialist)",
         "plain": "A specialist hired into a department where nobody else shares their technical craft—meaning their manager cannot teach the skill, but MUST hand over the organizational map.",
         "why": "Providing admin keys, stakeholder intros, intake clarity, and a co-authored 30-60-90 charter unlocks solo hires in weeks instead of months."
+    },
+    "HTML": {
+        "caseSensitive": true,
+        "title": "HTML (HyperText Markup Language)",
+        "plain": "The skeleton of every web page. It defines what things ARE on the screen—headings, paragraphs, buttons, sliders, tables, and images—before any colors or math are added.",
+        "why": "Every project in this lab starts with an index.html file that sets up the page structure so both humans and screen readers can navigate it.",
+        "analogy": "Think of HTML like the wooden framing and walls of a house before you paint them or wire the electricity."
+    },
+    "CSS": {
+        "caseSensitive": true,
+        "title": "CSS (Cascading Style Sheets)",
+        "plain": "The visual design language that controls colors, fonts, spacing, borders, dark mode, and how a page rearranges itself on a phone versus a laptop.",
+        "why": "Keeping visual rules in separate .css files lets you redesign the entire look of a tool without touching any of its math or logic.",
+        "analogy": "Think of CSS like the paint, lighting, furniture layout, and clothing of a web page."
+    },
+    "JavaScript": {
+        "title": "JavaScript (The Interactive Brain)",
+        "plain": "The programming language built into every web browser that listens for clicks and slider drags, runs calculations, and updates the screen instantly without reloading the page.",
+        "why": "Because JavaScript runs right inside your browser, almost every lab tool works instantaneously with zero logins and zero server bills.",
+        "analogy": "Think of JavaScript like the wiring, switches, and smart thermostat that make the house actually respond when you flip a switch."
+    },
+    "DOM": {
+        "caseSensitive": true,
+        "title": "DOM (Document Object Model)",
+        "plain": "The live, clickable family tree of every heading, box, slider, and button currently displayed in your browser tab.",
+        "why": "When JavaScript updates a score or highlights an element in X-Ray mode, it is reading and editing the DOM in real time.",
+        "analogy": "Think of the DOM like a live LEGO blueprint where JavaScript can swap a red brick for a green brick while you watch."
+    },
+    "JSON": {
+        "caseSensitive": true,
+        "title": "JSON (JavaScript Object Notation)",
+        "plain": "A clean, human-readable text format for storing structured lists and labeled facts using curly braces { } and square brackets [ ].",
+        "why": "Web apps, APIs, and every How It's Built blueprint in this lab use JSON because both humans and code can read it easily.",
+        "analogy": "Think of JSON like a super-organized index card box where every card has neat labeled fields like 'name:' and 'score:'."
+    },
+    "sessionStorage": {
+        "title": "sessionStorage (Temporary Tab Memory)",
+        "plain": "A short-term scratchpad inside your browser that remembers where you were while a tab is open, then wipes itself clean when you close the tab.",
+        "why": "Used by workbenches to remember which module tab you last clicked during a visit without cluttering long-term storage.",
+        "analogy": "Think of sessionStorage like a whiteboard you wipe clean at the end of a single class period."
+    },
+    "iframe": {
+        "title": "iframe (Page-Inside-a-Page Frame)",
+        "plain": "An HTML window that embeds one complete web page neatly inside another web page while keeping its code isolated.",
+        "why": "Every flagship workbench uses iframes so you can switch between 4 to 12 tools inside one unified header without losing your place.",
+        "analogy": "Think of an iframe like a picture-in-picture TV window showing a second channel inside the main screen."
+    },
+    "URL parameter": {
+        "title": "URL Parameter (Address-Bar Setting)",
+        "plain": "Extra instructions added to the end of a web link after a question mark—like ?module=stampbook or ?embed=true—that tell a page how to open.",
+        "why": "Lets you share a direct link to a specific tab, theme, or pre-filled view without needing a database.",
+        "analogy": "Think of a URL parameter like adding 'Apt 4B, Ring Bell Twice' to a mailing address."
+    },
+    "query string": {
+        "title": "Query String",
+        "plain": "The section of a web address starting with '?' that carries one or more key=value settings separated by '&'.",
+        "why": "Powers shareable deep links across the entire lab so friends or teammates land on the exact module you sent.",
+        "analogy": "Think of it like a set of checkboxes pre-ticked right inside the web link."
+    },
+    "client-side": {
+        "title": "Client-Side (Runs on Your Device)",
+        "plain": "Code that runs directly inside your own web browser on your laptop or phone, without sending your inputs to a remote company server.",
+        "why": "Makes tools super fast, free to host, and private by default because your numbers never leave your screen.",
+        "analogy": "Think of client-side like using a pocket calculator on your desk instead of phoning an accountant for every sum."
+    },
+    "server-side": {
+        "title": "Server-Side (Runs on a Remote Computer)",
+        "plain": "Code that runs on a remote computer on the internet—used when an app needs to hide secret API keys, check passwords, or share saved data across multiple people's phones.",
+        "why": "Powers shared features like Rollcall Live group trips or password-protected engines without exposing secrets in your browser.",
+        "analogy": "Think of server-side like a bank vault behind the counter—your browser asks for what it is allowed to see, while the sensitive machinery stays locked in back."
+    },
+    "static hosting": {
+        "title": "Static Hosting",
+        "plain": "Serving ready-made HTML, CSS, JavaScript, and JSON files straight from fast global servers with no always-on backend machine to maintain.",
+        "why": "Keeps cgibsonlab.com fast worldwide and $0/month to run.",
+        "analogy": "Think of static hosting like handing out pre-printed flyers from a kiosk instead of printing a custom book for every single visitor."
+    },
+    "Cloudflare Pages": {
+        "title": "Cloudflare Pages",
+        "plain": "A free web hosting platform that publishes your GitHub repository globally across hundreds of fast edge servers every time you push an update.",
+        "why": "Hosts the entire cgibsonlab.com site and automatically pairs static pages with serverless Edge Functions.",
+        "analogy": "Think of Cloudflare Pages like a global chain of copy shops that instantly stocks your latest revision the moment you save it."
+    },
+    "Edge Function": {
+        "title": "Edge Function (Serverless Mini-Backend)",
+        "plain": "A tiny piece of server-side JavaScript in the /functions/ folder that wakes up for a fraction of a second near the user to fetch live data or talk to a database, then shuts off.",
+        "why": "Lets a static website pull live sports odds, verify passwords, or sync group trips without paying for a 24/7 server.",
+        "analogy": "Think of an Edge Function like a motion-sensor light—it only turns on for the exact moment someone walks by."
+    },
+    "KV": {
+        "caseSensitive": true,
+        "title": "KV (Key-Value Cloud Storage)",
+        "plain": "A super-fast cloud dictionary where each piece of data is stored under a unique label (the key) so it can be fetched in milliseconds.",
+        "why": "Used in private lab engines to cache daily data once per morning so free API quotas never get burned out.",
+        "analogy": "Think of KV like a coat check counter: hand over ticket #42 (the key) and you immediately get back jacket #42 (the value)."
+    },
+    "SQLite": {
+        "title": "SQLite (Lightweight Table Database)",
+        "plain": "A compact, reliable database that stores structured records in spreadsheet-like tables and lets apps search or update specific rows safely.",
+        "why": "Powers Cloudflare D1 behind multi-user tools like Rollcall Live and Stampbook without complex database setup.",
+        "analogy": "Think of SQLite like a rugged filing cabinet with indexed folders that never loses a sheet even when several people check it at once."
+    },
+    "cache": {
+        "title": "Cache (Saved Short-Term Copy)",
+        "plain": "Temporarily saving the result of a slow lookup or calculation so the next request gets the answer instantly without repeating the work.",
+        "why": "Prevents hitting external API rate limits and makes pages feel snappy.",
+        "analogy": "Think of a cache like keeping your most-used textbook open on your desk instead of walking back to the library every five minutes."
+    },
+    "event listener": {
+        "title": "Event Listener",
+        "plain": "A line of JavaScript that waits quietly for a specific user action—like clicking a button, dragging a slider, or pressing Enter—and immediately runs a response function.",
+        "why": "Event listeners are the glue connecting every visual control on screen to the calculator brain behind it.",
+        "analogy": "Think of an event listener like a doorbell chime waiting for someone to press the button."
+    },
+    "MutationObserver": {
+        "title": "MutationObserver (Live Page Watcher)",
+        "plain": "A built-in browser tool that automatically notices whenever JavaScript adds or changes elements on a page.",
+        "why": "Lets the Lab Jargon Tooltip engine automatically add plain-English definitions to brand-new results the instant they appear.",
+        "analogy": "Think of a MutationObserver like a stagehand who watches the set and immediately puts a label on any new prop carried onstage."
+    },
+    "ResizeObserver": {
+        "title": "ResizeObserver",
+        "plain": "A browser watcher that detects when an element grows or shrinks in height or width.",
+        "why": "Workbenches use it to automatically adjust the iframe height so embedded modules never get cut off or stuck with awkward double scrollbars.",
+        "analogy": "Think of it like a tailor measuring a box every time you add something inside so the wrapper always fits snugly."
+    },
+    "responsive design": {
+        "title": "Responsive Design",
+        "plain": "Building layouts that automatically adapt their columns, font sizes, and buttons to look great on a narrow smartphone as well as a wide desktop monitor.",
+        "why": "Ensures every lab tool stays usable on the subway on a phone, not just at a desk.",
+        "analogy": "Think of responsive design like water pouring into a tall glass versus a wide bowl—it reshapes cleanly to fit whatever container holds it."
+    },
+    "SVG": {
+        "caseSensitive": true,
+        "title": "SVG (Scalable Vector Graphics)",
+        "plain": "Images, charts, maps, and icons drawn with math shapes (lines, circles, paths) instead of fixed pixels—so they stay razor-sharp at any zoom level.",
+        "why": "Powers crisp charts, world maps, and diagrams in the lab with tiny file sizes and interactive hover states.",
+        "analogy": "Think of SVG like instructions saying 'draw a circle from A to B' rather than a blurry photo of a circle."
+    },
+    "Canvas": {
+        "title": "HTML Canvas (Programmable Drawing Board)",
+        "plain": "A blank rectangular drawing area in HTML where JavaScript can paint pixels, animations, charts, or falling Matrix rain 60 times a second.",
+        "why": "Great for fast animations and dense data graphics that would be too heavy for standard HTML boxes.",
+        "analogy": "Think of Canvas like a digital Etch A Sketch controlled directly by JavaScript."
+    },
+    "regex": {
+        "title": "Regex (Regular Expression)",
+        "plain": "A compact pattern-matching formula used to find, check, or replace specific shapes of text—like email addresses, dates, or jargon words.",
+        "why": "Used in graders, CSV parsers, and the tooltip engine to spot exact words without false matches inside other words.",
+        "analogy": "Think of regex like a super-powered Ctrl+F that can search for 'any 5-digit ZIP code' instead of one fixed word."
+    },
+    "debounce": {
+        "title": "Debounce (Wait-Until-You-Pause Timer)",
+        "plain": "A tiny delay trick that waits a fraction of a second after you stop typing or resizing before running a heavy calculation.",
+        "why": "Keeps search boxes and live graders buttery smooth instead of recalculating 10 times mid-word.",
+        "analogy": "Think of debounce like an elevator waiting two seconds after the last person steps in before closing the doors."
+    },
+    "state": {
+        "title": "App State (Current Snapshot)",
+        "plain": "The complete bundle of live values an app is holding right now—which tab is open, where every slider sits, and what items are checked.",
+        "why": "Good apps keep all state in one tidy JavaScript object so changing one slider cleanly redraws every dependent chart and total.",
+        "analogy": "Think of state like the scoreboard and piece positions of a chess game at one exact second."
+    },
+    "array": {
+        "title": "Array (Ordered List)",
+        "plain": "A numbered list of items in code—like a list of 60 destinations, 10 songs, or 5 checklist steps—enclosed in square brackets [ ].",
+        "why": "Lets a program loop through, filter, sort, or count dozens of items using the exact same few lines of code.",
+        "analogy": "Think of an array like a numbered grocery list where item 0 is at the top and you can sort or cross items off."
+    },
+    "boolean": {
+        "title": "Boolean (True / False Switch)",
+        "plain": "A value that can only ever be one of two states: true (ON) or false (OFF).",
+        "why": "Every checkbox, toggle switch, dark-mode flag, and pass/fail badge in a web app is powered by a boolean.",
+        "analogy": "Think of a boolean like a simple light switch—it is either up (true) or down (false), with no in-between."
+    },
+    "ES Module": {
+        "title": "ES Module (Modular JavaScript File)",
+        "plain": "A standard way to split JavaScript into clean, reusable files using 'export' and 'import' so data, math, and screen drawing stay separate.",
+        "why": "Makes lab projects easy for beginners to read and edit without wading through one giant 3,000-line file.",
+        "analogy": "Think of ES Modules like kitchen stations—prep, grill, and plating each do one clear job and pass finished plates along."
+    },
+    "CORS": {
+        "caseSensitive": true,
+        "title": "CORS (Cross-Origin Resource Sharing)",
+        "plain": "A browser security rule that blocks a website from directly reading data off another website unless that other server explicitly permits it.",
+        "why": "When a public data source doesn't allow direct browser calls, lab tools route the request safely through a tiny /functions/api/ proxy.",
+        "analogy": "Think of CORS like a bouncer checking whether a guest from another building has permission to read files off your desk."
+    },
+    "deep-link": {
+        "title": "Deep-Link (Direct-to-Spot URL)",
+        "plain": "A web address that drops someone directly onto a specific module, tab, or filtered view instead of making them click through the homepage first.",
+        "why": "Lets you send a coworker straight to ?module=dns-launch-preflight or ?focus=travel in one click.",
+        "analogy": "Think of a deep-link like handing someone a book opened straight to page 142 with a highlighter on paragraph 3."
+    },
+    "Markdown": {
+        "title": "Markdown (Lightweight Formatted Text)",
+        "plain": "A simple plain-text writing syntax where # makes headings, **bold** makes bold text, and - makes bullet lists.",
+        "why": "Used for every written guide in docs/guides/ and copy-paste briefs so documentation stays readable anywhere.",
+        "analogy": "Think of Markdown like plain notepad text with a handful of keyboard shortcuts for clean formatting."
+    },
+    "same-origin": {
+        "title": "Same-Origin (Same Website Address)",
+        "plain": "Two pages that share the exact same domain and protocol (like cgibsonlab.com), which allows the browser to let them talk safely to each other.",
+        "why": "Lets the Workbench shell resize module iframes and power live Element X-Ray beacons across every tool on the site.",
+        "analogy": "Think of same-origin like two rooms inside the same house sharing one hallway key."
+    },
+    "selector": {
+        "title": "CSS Selector (Element Address)",
+        "plain": "A short address pattern—like #budgetSlider or .result-card—that tells CSS or JavaScript exactly which piece of the page to style or inspect.",
+        "why": "Powers both styling and the live Element X-Ray highlighter so the drawer can point directly at a specific button or slider.",
+        "analogy": "Think of a selector like a street address ('#house42') or a group name ('.blue-doors') on a map."
+    },
+    "GitHub": {
+        "title": "GitHub (Code Library & Version History)",
+        "plain": "A cloud workspace that stores every file in a project along with a complete time-machine history of every change ever made.",
+        "why": "Every edit pushed to GitHub automatically deploys live to cgibsonlab.com through Cloudflare Pages.",
+        "analogy": "Think of GitHub like Google Docs Version History built specifically for entire folders of website files."
+    },
+    "algorithm": {
+        "title": "Algorithm (Step-by-Step Recipe)",
+        "plain": "A clear, finite set of step-by-step rules a computer follows to turn inputs into an answer—nothing magical, just ordered instructions.",
+        "why": "Once you read an algorithm in plain English, you can usually recreate it yourself in a spreadsheet or simple script.",
+        "analogy": "Think of an algorithm like a baking recipe: follow the exact steps in order with the ingredients and you get the same cake every time."
+    },
+    "heuristic": {
+        "title": "Heuristic (Smart Rule of Thumb)",
+        "plain": "A practical, fast scoring shortcut based on real-world experience when an exact mathematical proof isn't possible or needed.",
+        "why": "Tools like the AEO Grader or Email Preflight QA use transparent heuristics to catch 90% of real mistakes in under a second.",
+        "analogy": "Think of a heuristic like checking if an avocado gives slightly when pressed instead of lab-testing its ripeness."
+    },
+    "weighted average": {
+        "title": "Weighted Average",
+        "plain": "An average where more important items count more toward the final score than less important items.",
+        "why": "Used across scorecards, room-equity splits, and rankers so a big factor (like safety or core cost) isn't drowned out by tiny details.",
+        "analogy": "Think of a class grade where the final exam counts for 50% and weekly quizzes count for 10%—they don't pull equally."
+    },
+    "percentile": {
+        "title": "Percentile (Rank Out of 100)",
+        "plain": "Shows what share of a group falls below a given value. Being in the 90th percentile means scoring higher than 90% of the comparison pool.",
+        "why": "Turns raw, confusing numbers into an instant sense of whether something is unusually high, typical, or unusually low.",
+        "analogy": "Think of lining up 100 people by height—the 75th percentile person is taller than 75 of them."
+    },
+    "expected value": {
+        "title": "Expected Value (EV — Long-Run Average)",
+        "plain": "The average amount you would win or lose per try if you repeated the exact same bet or decision thousands of times: (Chance of Winning × Payout) minus Cost.",
+        "why": "Separates genuinely smart long-term decisions from flashy outcomes that quietly drain money over time.",
+        "analogy": "Think of a coin-flip game that pays $3 on heads and costs $1 to play: half the time you get $3, so your average value is $1.50 per $1 spent (+$0.50 EV)."
+    },
+    "probability": {
+        "title": "Probability (Chance of Happening)",
+        "plain": "A number from 0% (impossible) to 100% (certain)—often written as 0.0 to 1.0 in code—measuring how likely an outcome is.",
+        "why": "Multiplying probabilities explains why stacking 5 unlikely events into one parlay or tight flight connection drops your odds dramatically.",
+        "analogy": "Think of probability like the fraction of slices on a spinner wheel painted your winning color."
+    },
+    "implied probability": {
+        "title": "Implied Probability",
+        "plain": "The hidden win percentage baked into a posted betting line or price before removing the house's built-in fee.",
+        "why": "Converting odds like +200 or -150 into plain percentages (33.3% vs 60%) immediately reveals what a bookmaker expects to happen.",
+        "analogy": "Think of it like translating a foreign price tag back into dollars so you can tell if it's actually a fair deal."
+    },
+    "Monte Carlo": {
+        "title": "Monte Carlo Simulation (Replay 1,000+ Times)",
+        "plain": "Testing an uncertain plan by having the computer roll virtual dice and replay the scenario thousands of times to see the full range of realistic outcomes.",
+        "why": "Instead of guessing one 'average' future, it shows how often you win, break even, or get unlucky.",
+        "analogy": "Think of it like shuffling a deck and dealing 5,000 practice hands in one second to see how strong your strategy really is."
+    },
+    "greedy algorithm": {
+        "title": "Greedy Algorithm (Best Immediate Move)",
+        "plain": "A fast step-by-step method that always picks the largest or best immediate step available right now until the job is finished.",
+        "why": "Rollcall uses a greedy debt simplifier to match the biggest borrower with the biggest lender first, cutting group IOUs down to the fewest Venmo transfers.",
+        "analogy": "Think of making change at a cash register by always grabbing the biggest bill or coin that fits first."
+    },
+    "cosine similarity": {
+        "title": "Cosine Similarity (Vibe-Direction Match)",
+        "plain": "A clean geometry score from 0 to 1 measuring whether two items point in the same direction across many traits—even if one is louder or larger overall.",
+        "why": "Powers recommendation engines like Pairing Engine v3 to match a moody novel with an album and film sharing the exact same emotional coordinates.",
+        "analogy": "Think of two arrows on a compass: if both point Northeast, their cosine similarity is near 100%, even if one arrow is longer than the other."
+    },
+    "vector": {
+        "title": "Vector (List of Trait Coordinates)",
+        "plain": "Simply an ordered list of numbers describing something across several traits—for example, [mood=0.8, energy=0.3, pace=0.6].",
+        "why": "Turning books, songs, or travel cities into number lists lets math compare 'vibes' and distances accurately.",
+        "analogy": "Think of a vector like GPS coordinates, except instead of North/East it measures traits like Cozy/Bold/Fast."
+    },
+    "embedding": {
+        "title": "Embedding (Meaning-as-Numbers)",
+        "plain": "A dense vector generated by an AI model that converts words, summaries, or moods into coordinates where similar meanings sit physically close together.",
+        "why": "Lets search and pairing tools find works that FEEL alike even if they never share a single identical keyword.",
+        "analogy": "Think of an embedding like organizing a library by emotional mood and theme rather than alphabetically by author."
+    },
+    "Euclidean distance": {
+        "title": "Euclidean Distance (Straight-Line Gap)",
+        "plain": "The good old Pythagorean theorem extended to multiple sliders—measuring the straight-line gap between what you asked for and what an item actually is.",
+        "why": "Used in Mender DSP Mixer and Destination Dupe Matcher to rank whichever songs or cities land closest to your target sliders.",
+        "analogy": "Think of measuring 'as the crow flies' with a ruler between two pins on a map."
+    },
+    "correlation": {
+        "title": "Correlation (Moving Together)",
+        "plain": "A measure of how strongly two things tend to rise or fall together—from -1 (exact opposites) to 0 (unrelated) to +1 (move in lockstep).",
+        "why": "Reminds us that two things moving together don't automatically mean one caused the other, and warns when portfolio risks overlap.",
+        "analogy": "Think of ice cream sales and sunglasses sales rising together in July—they correlate strongly because summer drives both."
+    },
+    "standard deviation": {
+        "title": "Standard Deviation (Typical Spread)",
+        "plain": "A single number measuring how wildly values bounce around the average. Small means consistent; large means roller-coaster swings.",
+        "why": "Two investments or cities can have the exact same average temperature or return while one is calm and the other is extreme.",
+        "analogy": "Think of two archers averaging the bullseye: one clusters tightly near the center (low spread), the other hits far left and far right (high spread)."
+    },
+    "median": {
+        "title": "Median (True Middle Value)",
+        "plain": "The exact middle number when you line up all values from smallest to largest—half are above it and half are below it.",
+        "why": "Often much more honest than a plain average because one billionaire walking into a room distorts the average income but barely budges the median.",
+        "analogy": "Think of picking the middle-height person in a lineup so one 7-foot basketball player doesn't skew everyone's estimate."
+    },
+    "normalization": {
+        "title": "Normalization (Putting Everything on a 0–100 Scale)",
+        "plain": "Rescaling different measurements (like dollars, minutes, and BPM) onto one shared 0-to-1 or 0-to-100 scale so they can be compared fairly.",
+        "why": "Without normalization, a big number like Tempo (140 BPM) would completely overpower a tiny decimal like Energy (0.7).",
+        "analogy": "Think of converting test scores out of 25, 40, and 150 into percentages so you can average them fairly."
+    },
+    "clamping": {
+        "title": "Clamping (Safety Guardrails)",
+        "plain": "Forcing a calculated number to stay inside a safe minimum and maximum boundary—like never letting a score drop below 0 or jump above 100.",
+        "why": "Stops extreme edge-case slider combinations from breaking charts or displaying nonsensical negative percentages.",
+        "analogy": "Think of bowling alley bumper rails keeping the ball inside the lane."
+    },
+    "harmonic mean": {
+        "title": "Harmonic Mean (Weakest-Link Average)",
+        "plain": "A strict kind of average that heavily penalizes imbalance—you only get a high score when BOTH numbers are reasonably strong.",
+        "why": "Used in sweet-spot rankers so a tiny 0.01% chance paired with a huge payout doesn't fool the calculator into calling it a 'good' average.",
+        "analogy": "Think of a two-person relay where one sprinter is lightning fast and the other walks—harmonic mean reflects how much the slow leg drags the team down."
+    },
+    "compound": {
+        "title": "Compounding (Growth on Top of Growth)",
+        "plain": "When each step multiplies the result of the previous step rather than simply adding a flat amount.",
+        "why": "Explains both why long-term savings accelerate and why stacking multiple small risks or fees multiplies fast.",
+        "analogy": "Think of a snowball rolling downhill—every turn picks up snow across a bigger surface than the turn before."
+    },
+    "break-even": {
+        "title": "Break-Even Point",
+        "plain": "The exact spot where total money coming in equals total money going out—zero profit and zero loss.",
+        "why": "Tells event hosts, indie bands on tour, and marketers exactly how many tickets or customers they need before making their first dollar of profit.",
+        "analogy": "Think of a lemonade stand that spent $20 on lemons and cups: at $2 a cup, cup #10 is your break-even point."
+    },
+    "combinatorics": {
+        "title": "Combinatorics (Counting Combinations)",
+        "plain": "The branch of math that counts how many distinct groups, seating pairings, or multi-leg tickets can be built from a pool of choices.",
+        "why": "Powers round-robin seating charts in Common Thread and multi-leg ticket builders without accidentally creating duplicate matchups.",
+        "analogy": "Think of figuring out how many unique 3-topping pizzas you can build from 10 toppings without repeating the same pizza twice."
+    },
+    "round-robin": {
+        "title": "Round-Robin Scheduling",
+        "plain": "A rotation method where participants or picks cycle through pairings cleanly so everyone meets new people (or covers combinations) with minimal repeats.",
+        "why": "Used in both speed-dating seating charts and hedged sports ticket bundles.",
+        "analogy": "Think of a classroom circle where the outer ring shifts one seat clockwise every 5 minutes so nobody talks to the same partner twice."
+    },
+    "deterministic": {
+        "title": "Deterministic (Same Input = Same Output)",
+        "plain": "A calculation with zero randomness: give it the exact same inputs tomorrow and it will always produce the exact same result.",
+        "why": "Makes diagnostic calculators trustworthy, testable, and easy to double-check by hand.",
+        "analogy": "Think of a vending machine—pressing B4 always drops the exact same snack, unlike a mystery grab bag."
+    },
+    "A/B test": {
+        "title": "A/B Test (Head-to-Head Experiment)",
+        "plain": "Splitting an audience randomly into two groups—showing Version A to half and Version B to the other half—to measure which actually performs better.",
+        "why": "Replaces opinionated debates in marketing and product design with real behavioral evidence.",
+        "analogy": "Think of putting two different lemonade signs on opposite corners of the same street to see which brings more buyers."
+    },
+    "sample size": {
+        "title": "Sample Size (How Many People You Measured)",
+        "plain": "The total number of observations, emails, or votes included in a test. Too small a sample makes luck look like a pattern.",
+        "why": "Prevents declaring a winner after 12 clicks when a tiny coin-flip swing could easily reverse the result.",
+        "analogy": "Think of flipping a coin 4 times and getting 3 heads—you wouldn't claim the coin is rigged until you flipped it hundreds of times."
+    },
+    "statistical significance": {
+        "title": "Statistical Significance (Real Signal vs. Luck)",
+        "plain": "A math check showing how unlikely it is that a test's winning difference happened purely by random chance (commonly requiring 95% confidence).",
+        "why": "Stops teams from overhauling a campaign based on random Tuesday noise.",
+        "analogy": "Think of it as a referee checking whether a lead is big enough to trust or just early-game luck."
+    },
+    "confidence interval": {
+        "title": "Confidence Interval (Honest Margin Range)",
+        "plain": "A high-to-low range around an estimate showing where the true number almost certainly lives—for example, '42% give or take 4%'.",
+        "why": "Honest forecasts show a realistic range rather than pretending one single number is guaranteed.",
+        "analogy": "Think of a weather forecast saying 'between 1 and 3 inches of snow' instead of pretending it will be exactly 2.14 inches."
+    },
+    "logarithm": {
+        "title": "Logarithm (Scale Compressor)",
+        "plain": "A math function that shrinks huge jumps (10 → 100 → 1,000 → 10,000) into even, manageable steps (1 → 2 → 3 → 4).",
+        "why": "Used in audio loudness, odds bands, and popularity scores so mega-stars with 50 million streams don't flatten every indie band into zero.",
+        "analogy": "Think of the Richter earthquake scale, where each single step up means a 10× jump in strength."
+    },
+    "matrix": {
+        "title": "Matrix (Row-and-Column Grid)",
+        "plain": "A 2D grid where rows represent one dimension (like impact or team) and columns represent another (like effort or opponent) so trade-offs jump off the page.",
+        "why": "Turns a messy list of 20 items into an immediate visual map of priorities or overlaps.",
+        "analogy": "Think of a Battleship board or multiplication chart where every cell sits at the crossing of one row and one column."
+    },
+    "threshold": {
+        "title": "Threshold (Cutoff Line)",
+        "plain": "A preset boundary line that triggers a warning, badge, or category switch the moment a number crosses it.",
+        "why": "Turns raw metrics into plain-English verdicts like Green / Yellow / Red so users know immediately when to act.",
+        "analogy": "Think of a thermostat set to 72°F—crossing that exact line tells the AC to click on."
+    },
+    "melatonin": {
+        "title": "Melatonin (Darkness Signal Hormone)",
+        "plain": "A natural hormone your brain releases a couple of hours before bedtime when lights dim, telling your body 'nighttime has started.'",
+        "why": "Taking tiny doses at the right clock hour—or blocking bright blue light—helps nudge your body clock earlier or later after long flights.",
+        "analogy": "Think of melatonin less like a sleeping pill and more like the starter pistol announcing that sleep window is opening."
+    },
+    "CO2e": {
+        "caseSensitive": true,
+        "title": "CO2e (Carbon Dioxide Equivalent)",
+        "plain": "A universal unit measuring total greenhouse gas impact—combining carbon dioxide and other warming gases into one comparable weight (usually kilograms).",
+        "why": "Lets the Fly vs. Drive calculator compare a short jet flight's real climate footprint fairly against driving a gas or electric car.",
+        "analogy": "Think of CO2e like converting euros, yen, and pesos all into US dollars so you can add them up cleanly."
+    },
+    "cognitive load": {
+        "title": "Cognitive Load (Mental RAM)",
+        "plain": "The total amount of working memory and attention a screen, form, or workday demands from your brain at one time.",
+        "why": "Great design strips away clutter and jargon so your mental energy goes to making the decision, not decoding the interface.",
+        "analogy": "Think of cognitive load like having 30 browser tabs open in your head—past a certain point everything slows down."
+    },
+    "choice architecture": {
+        "title": "Choice Architecture",
+        "plain": "How options are grouped, ordered, labeled, and defaulted—which quietly shapes what people pick without forcing anyone.",
+        "why": "Explains why smart presets, visible checklists, and frictionless home cues work better than sheer willpower.",
+        "analogy": "Think of placing fresh fruit at eye level in a cafeteria instead of hiding it behind a counter."
+    },
+    "feedback loop": {
+        "title": "Feedback Loop",
+        "plain": "A cycle where the output of an action loops back to influence the next round—either amplifying a problem (runaway loop) or keeping things steady (balancing loop).",
+        "why": "Explains how workplace rumor vacuums snowball, or how quick post-launch checks keep a website healthy.",
+        "analogy": "Think of a microphone held too close to a speaker—a tiny sound feeds back and turns into a loud screech."
+    },
+    "bottleneck": {
+        "title": "Bottleneck (Tightest Choke Point)",
+        "plain": "The single slowest step in a chain that caps how fast the entire system can move, no matter how fast every other step gets.",
+        "why": "Pinpointing the real bottleneck saves teams from wasting weeks speeding up steps that weren't slowing anyone down.",
+        "analogy": "Think of a 6-lane highway narrowing to 1 tollbooth—paving 2 extra lanes before the booth won't clear the traffic jam."
+    },
+    "signal-to-noise": {
+        "title": "Signal-to-Noise Ratio",
+        "plain": "How much genuinely useful information ('signal') is getting through compared to distracting clutter, fluff, or random chatter ('noise').",
+        "why": "Core principle behind plain-language graders, QBR translators, and workplace communication autopsies.",
+        "analogy": "Think of trying to hear a friend's directions over loud static on a walkie-talkie."
+    },
+    "readability grade": {
+        "title": "Readability Grade Level",
+        "plain": "An estimate of what school grade (like 8th grade or college) someone needs to read a passage comfortably on the first pass, based on sentence length and word syllables.",
+        "why": "Even PhDs prefer clear Grade 8–10 prose on the web because nobody wants to re-read a tangled 45-word sentence.",
+        "analogy": "Think of it like a trail difficulty rating—easy trails let everyone reach the summit faster without stumbling."
+    },
+    "Flesch-Kincaid": {
+        "title": "Flesch-Kincaid Grade Formula",
+        "plain": "A classic 1970s formula that counts average words per sentence and syllables per word to score how easy a draft is to read.",
+        "why": "Gives writers an instant, objective check when sentences get too long and bloated.",
+        "analogy": "Think of it like a speedometer for sentence density."
+    },
+    "DSP": {
+        "caseSensitive": true,
+        "title": "DSP (Digital Signal Processing)",
+        "plain": "Using math to measure, filter, or shape audio traits—like tempo, energy, acoustic warmth, and brightness—from digital sound waves.",
+        "why": "Powers audio tools like Mender DSP Mixer to sort songs by how they actually sound rather than vague genre labels.",
+        "analogy": "Think of DSP like the treble, bass, and tempo dials on a studio mixing board turned into software."
+    },
+    "BPM": {
+        "caseSensitive": true,
+        "title": "BPM (Beats Per Minute)",
+        "plain": "The speed of a song's pulse—60 BPM is one beat per second (like a slow ballad), while 120–130 BPM is brisk walking or dance-pop speed.",
+        "why": "Helps match songs smoothly in playlists without jarring tempo whiplash.",
+        "analogy": "Think of BPM like a runner's footsteps per minute."
+    },
+    "zero-PII": {
+        "title": "Zero-PII (No Personal Info Stored)",
+        "plain": "Designed so zero Personally Identifiable Information—no real names, emails, phone numbers, or addresses—is collected or sent to any server.",
+        "why": "Lets public sandboxes like Rollcall Sandbox demonstrate full real-world group math safely with placeholder names (Person 1–24).",
+        "analogy": "Think of test-driving a model house staged with cardboard books instead of anyone's private mail."
+    },
+    "unit economics": {
+        "title": "Unit Economics (Profit Per Single Customer or Ticket)",
+        "plain": "Zooming in on the revenue and direct costs of ONE single unit—one subscriber, one concert ticket, or one dinner seat—before worrying about company-wide scale.",
+        "why": "If you lose $5 on every single unit you sell, selling a million of them only makes you lose money faster.",
+        "analogy": "Think of checking whether a single cup of coffee brings in more than the beans, cup, and milk cost before opening 10 cafes."
+    },
+    "gross margin": {
+        "title": "Gross Margin (What's Left After Direct Costs)",
+        "plain": "The percentage of sales revenue left over after paying the direct costs required to make or deliver the product, before rent and overhead.",
+        "why": "A 75% software margin behaves completely differently from a 20% concert or retail margin.",
+        "analogy": "Think of selling a $10 T-shirt that cost $4 to print—your $6 leftover is a 60% gross margin."
+    },
+    "conversion rate": {
+        "title": "Conversion Rate",
+        "plain": "The percentage of people who see an offer, email, or page and actually take the desired next step (like signing up, donating, or buying).",
+        "why": "Doubling your conversion rate from 2% to 4% doubles results without spending an extra cent on ads.",
+        "analogy": "Think of a shop where 100 people walk in and 8 buy something—that's an 8% conversion rate."
+    },
+    "retention": {
+        "title": "Retention (Staying Power)",
+        "plain": "The flip side of churn: the percentage of customers, donors, or team members who stick around over time.",
+        "why": "Keeping existing happy people almost always costs far less than constantly replacing them.",
+        "analogy": "Think of how many regulars from last year still come back to their favorite neighborhood diner."
+    },
+    "opportunity cost": {
+        "title": "Opportunity Cost (What You Gave Up)",
+        "plain": "The value of the next-best alternative you couldn't do because you spent your time, money, or team hours on this choice instead.",
+        "why": "Helps leaders spot hidden costs—like spending 40 hours polishing a low-impact deck instead of fixing a broken signup flow.",
+        "analogy": "Think of spending Saturday afternoon mowing a huge lawn—the opportunity cost is the beach trip or paid shift you skipped."
+    },
+    "exchange rate": {
+        "title": "Exchange Rate (FX Rate)",
+        "plain": "The current market price to swap one country's currency for another (for example, how many Euros or Yen one US Dollar buys today).",
+        "why": "Knowing the real mid-market exchange rate immediately exposes sneaky 5%–12% markups hidden at airport kiosks and ATMs.",
+        "analogy": "Think of it like the official trade-in value of arcade tokens before a middleman skims a cut."
+    },
+    "triage": {
+        "title": "Triage (Sort by Urgency & Impact)",
+        "plain": "Quickly sorting an incoming flood of requests, alerts, or aging web pages into clear action buckets (Fix Now / Schedule / Ignore) instead of reacting in random order.",
+        "why": "Stops small teams from burning out on the loudest request instead of the most important one.",
+        "analogy": "Think of an ER intake desk treating a broken bone before a scraped knee, no matter who walked through the door first."
+    },
+    "taxonomy": {
+        "title": "Taxonomy (Organized Category System)",
+        "plain": "A clear, consistent tree of categories and tags so every article, project, or destination has one predictable home.",
+        "why": "Makes search, filtering, and cross-linking work smoothly as a library grows from 10 items to 100+.",
+        "analogy": "Think of supermarket aisle signs—pasta sauce is always in Aisle 4, never randomly tucked next to laundry soap."
+    },
+    "governance": {
+        "title": "Governance (Clear Rules of the Road)",
+        "plain": "Simple, agreed-upon ownership rules covering who approves changes, how quality gets checked, and how old pages get retired.",
+        "why": "Without lightweight governance, websites and teams slowly accumulate broken links, stale facts, and conflicting copies.",
+        "analogy": "Think of traffic lights and lane markings—a few clear rules let thousands of drivers move faster without crashing."
+    },
+    "playbook": {
+        "title": "Playbook (Ready-to-Run Action Plan)",
+        "plain": "A pre-written checklist of exact next moves, scripts, and owners to pull off the shelf the moment a predictable situation happens.",
+        "why": "Prevents panicked improvising during client escalations, DNS launches, or crisis responses.",
+        "analogy": "Think of a sports coach's laminated call sheet—the team practices the response before game-day pressure hits."
+    },
+    "ARIA": {
+        "caseSensitive": true,
+        "title": "ARIA (Accessible Rich Internet Attributes)",
+        "plain": "Invisible HTML labels (like aria-label or aria-expanded) that tell screen readers what interactive buttons, tabs, and pop-up drawers are doing.",
+        "why": "Ensures interactive JavaScript widgets announce themselves clearly to blind and keyboard-only visitors.",
+        "analogy": "Think of ARIA like Braille plaques beside elevator buttons."
     }
 };
 
     const KEYS = Object.keys(GLOSSARY).sort((a, b) => b.length - a.length);
-    const KEY_LOWER_MAP = new Map();
-    const CASE_SENSITIVE_MAP = new Map();
-
-    for (const k of KEYS) {
-        if (GLOSSARY[k].caseSensitive) {
-            CASE_SENSITIVE_MAP.set(k, k);
-        } else {
-            KEY_LOWER_MAP.set(k.toLowerCase(), k);
-        }
-    }
+    const LOWER_MAP = new Map();
+    for (const k of KEYS) LOWER_MAP.set(k.toLowerCase(), k);
 
     function escapeRegex(s) {
         return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     }
 
-    const MASTER_REGEX = new RegExp(
-        '(?<![A-Za-z0-9_\\-])(' + KEYS.map(escapeRegex).join('|') + ')(?![A-Za-z0-9_\\-])',
+    const MASTER_RE = new RegExp(
+        '(?<![A-Za-z0-9_])(' + KEYS.map(escapeRegex).join('|') + ')(?![A-Za-z0-9_])',
         'gi'
     );
 
     const SKIP_TAGS = new Set([
-        'SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE', 'CODE', 'PRE', 'KBD', 'SAMP',
-        'INPUT', 'TEXTAREA', 'SELECT', 'OPTION', 'OPTGROUP', 'BUTTON', 'A',
-        'SVG', 'CANVAS', 'VIDEO', 'AUDIO', 'IFRAME', 'OBJECT', 'TITLE', 'HEAD'
+        'SCRIPT', 'STYLE', 'NOSCRIPT', 'CODE', 'PRE', 'KBD', 'SAMP',
+        'INPUT', 'TEXTAREA', 'SELECT', 'OPTION', 'BUTTON', 'A',
+        'SVG', 'CANVAS', 'VIDEO', 'AUDIO', 'IFRAME', 'TITLE', 'HEAD'
     ]);
 
-    const BLOCK_TAGS = new Set([
-        'P', 'LI', 'TD', 'TH', 'DIV', 'SECTION', 'ARTICLE', 'HEADER', 'ASIDE',
-        'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'DD', 'DT', 'BLOCKQUOTE', 'FIGCAPTION', 'SUMMARY'
-    ]);
-
-    let popoverEl = null;
-    let activeTrigger = null;
-    let hideTimer = null;
-    let isDarkTheme = false;
-
-    function detectDarkTheme() {
-        try {
-            const bg = window.getComputedStyle(document.body).backgroundColor || '';
-            const m = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
-            if (!m) return false;
-            const r = Number(m[1]), g = Number(m[2]), b = Number(m[3]);
-            const lum = (0.299 * r + 0.587 * g + 0.114 * b);
-            return lum < 115;
-        } catch {
-            return false;
-        }
+    function isDarkPage() {
+        const body = document.body;
+        if (!body) return false;
+        const bg = window.getComputedStyle(body).backgroundColor || '';
+        const m = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+        if (!m) return false;
+        const r = Number(m[1]), g = Number(m[2]), b = Number(m[3]);
+        const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+        return lum < 0.35;
     }
 
     function syncThemeClass() {
-        isDarkTheme = detectDarkTheme();
-        document.documentElement.classList.toggle('lab-jargon-dark', isDarkTheme);
-        if (popoverEl) {
-            popoverEl.classList.toggle('is-dark-pop', isDarkTheme);
-        }
+        const dark = isDarkPage();
+        document.documentElement.classList.toggle('lab-jargon-dark', dark);
+        if (popoverEl) popoverEl.classList.toggle('is-dark-pop', dark);
     }
 
-    function resolveMatchKey(rawMatch) {
-        if (CASE_SENSITIVE_MAP.has(rawMatch)) return CASE_SENSITIVE_MAP.get(rawMatch);
-        const low = rawMatch.toLowerCase();
-        if (KEY_LOWER_MAP.has(low)) return KEY_LOWER_MAP.get(low);
-        return null;
-    }
-
-    function findBlockContainer(node) {
-        let el = node.parentElement;
-        while (el && el !== document.body) {
-            if (BLOCK_TAGS.has(el.tagName)) return el;
-            el = el.parentElement;
-        }
-        return document.body;
-    }
-
-    function isNodeSkipped(node) {
-        let el = node.parentElement;
-        while (el) {
-            if (SKIP_TAGS.has(el.tagName)) return true;
-            if (el.classList && (
-                el.classList.contains('lab-jargon-tip') ||
-                el.classList.contains('jargon-tip') ||
-                el.classList.contains('lab-jargon-popover') ||
-                el.classList.contains('jargon-popover')
+    function shouldSkipNode(node) {
+        let cur = node.parentElement;
+        while (cur) {
+            if (SKIP_TAGS.has(cur.tagName)) return true;
+            if (cur.classList && (
+                cur.classList.contains('lab-jargon-tip') ||
+                cur.classList.contains('lab-jargon-popover') ||
+                cur.classList.contains('lab-xray-beacon') ||
+                cur.classList.contains('no-jargon-tips')
             )) return true;
-            if (el.hasAttribute && (el.hasAttribute('data-no-jargon') || el.isContentEditable)) return true;
-            el = el.parentElement;
+            if (cur.getAttribute && cur.getAttribute('contenteditable') === 'true') return true;
+            cur = cur.parentElement;
         }
         return false;
     }
 
-    function annotateRoot(rootNode) {
-        if (!rootNode || !document.body) return;
-        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, null);
+    function getBlockAncestor(el) {
+        let cur = el;
+        while (cur && cur !== document.body) {
+            const tag = cur.tagName;
+            if (tag === 'P' || tag === 'LI' || tag === 'TD' || tag === 'TH' ||
+                tag === 'DIV' || tag === 'SECTION' || tag === 'ARTICLE' ||
+                tag === 'BLOCKQUOTE' || tag === 'DD' || tag === 'DT' ||
+                tag === 'H1' || tag === 'H2' || tag === 'H3' || tag === 'H4') {
+                return cur;
+            }
+            cur = cur.parentElement;
+        }
+        return document.body;
+    }
+
+    function annotateRoot(root) {
+        if (!root || !document.body) return;
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
         const textNodes = [];
-        let cur;
-        while ((cur = walker.nextNode())) {
-            if (!cur.nodeValue || cur.nodeValue.trim().length < 2) continue;
-            if (isNodeSkipped(cur)) continue;
-            textNodes.push(cur);
+        let node;
+        while ((node = walker.nextNode())) {
+            if (!node.nodeValue || node.nodeValue.trim().length < 2) continue;
+            if (shouldSkipNode(node)) continue;
+            textNodes.push(node);
         }
 
         const seenPerBlock = new WeakMap();
 
-        for (const textNode of textNodes) {
-            const text = textNode.nodeValue;
-            MASTER_REGEX.lastIndex = 0;
-            if (!MASTER_REGEX.test(text)) continue;
+        for (const tNode of textNodes) {
+            const text = tNode.nodeValue;
+            MASTER_RE.lastIndex = 0;
+            if (!MASTER_RE.test(text)) continue;
 
-            const block = findBlockContainer(textNode);
+            const block = getBlockAncestor(tNode.parentElement);
             let seen = seenPerBlock.get(block);
             if (!seen) {
                 seen = new Set();
-                // Pre-populate with any jargon already wrapped in this block
-                if (block.querySelectorAll) {
-                    block.querySelectorAll('.lab-jargon-tip[data-lab-jargon]').forEach(el => {
-                        seen.add(el.getAttribute('data-lab-jargon'));
-                    });
-                }
                 seenPerBlock.set(block, seen);
             }
 
-            MASTER_REGEX.lastIndex = 0;
-            let match;
-            let lastIdx = 0;
-            let changed = false;
+            MASTER_RE.lastIndex = 0;
             const frag = document.createDocumentFragment();
+            let lastIdx = 0;
+            let matchedAny = false;
+            let m;
 
-            while ((match = MASTER_REGEX.exec(text)) !== null) {
-                const raw = match[0];
-                const resolvedKey = resolveMatchKey(raw);
-                if (!resolvedKey || seen.has(resolvedKey)) continue;
+            while ((m = MASTER_RE.exec(text)) !== null) {
+                const raw = m[1];
+                const canonical = LOWER_MAP.get(raw.toLowerCase());
+                if (!canonical) continue;
+                const entry = GLOSSARY[canonical];
+                if (!entry) continue;
+                if (entry.caseSensitive && raw !== canonical) continue;
+                if (seen.has(canonical)) continue;
 
-                // Prevent false positives like "9 AM" or "5 PM"
-                if ((resolvedKey === 'AM' || resolvedKey === 'PM') && /\d\s*$/.test(text.slice(0, match.index))) {
-                    continue;
-                }
+                seen.add(canonical);
+                matchedAny = true;
 
-                seen.add(resolvedKey);
-                changed = true;
-
-                if (match.index > lastIdx) {
-                    frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+                if (m.index > lastIdx) {
+                    frag.appendChild(document.createTextNode(text.slice(lastIdx, m.index)));
                 }
 
                 const span = document.createElement('span');
                 span.className = 'lab-jargon-tip';
-                span.setAttribute('tabindex', '0');
+                span.tabIndex = 0;
                 span.setAttribute('role', 'button');
-                span.setAttribute('data-lab-jargon', resolvedKey);
-                span.setAttribute('aria-label', 'Plain-English definition of ' + GLOSSARY[resolvedKey].title);
+                span.setAttribute('aria-label', entry.title + ': ' + entry.plain);
+                span.dataset.labJargon = canonical;
                 span.textContent = raw;
                 frag.appendChild(span);
 
-                lastIdx = match.index + raw.length;
+                lastIdx = m.index + raw.length;
             }
 
-            if (changed) {
+            if (matchedAny) {
                 if (lastIdx < text.length) {
                     frag.appendChild(document.createTextNode(text.slice(lastIdx)));
                 }
-                textNode.parentNode?.replaceChild(frag, textNode);
+                if (tNode.parentNode) {
+                    tNode.parentNode.replaceChild(frag, tNode);
+                }
             }
         }
     }
 
-    function ensurePopover() {
-        if (popoverEl) return popoverEl;
-        popoverEl = document.createElement('div');
-        popoverEl.className = 'lab-jargon-popover' + (isDarkTheme ? ' is-dark-pop' : '');
-        popoverEl.setAttribute('role', 'tooltip');
-        popoverEl.hidden = true;
-        document.body.appendChild(popoverEl);
-
-        popoverEl.addEventListener('mouseenter', () => {
-            if (hideTimer) clearTimeout(hideTimer);
-        });
-        popoverEl.addEventListener('mouseleave', () => {
-            scheduleHide(140);
-        });
-        return popoverEl;
-    }
-
-    function positionPopover(triggerEl) {
-        const pop = ensurePopover();
-        const rect = triggerEl.getBoundingClientRect();
-        const pad = 12;
-
-        pop.style.left = '0px';
-        pop.style.top = '0px';
-        pop.hidden = false;
-
-        const popRect = pop.getBoundingClientRect();
-        let left = rect.left + (rect.width / 2) - (popRect.width / 2);
-        left = Math.max(pad, Math.min(window.innerWidth - popRect.width - pad, left));
-
-        let top = rect.bottom + 8;
-        if (top + popRect.height > window.innerHeight - pad) {
-            top = rect.top - popRect.height - 8;
+    function getTermsInText(text, maxTerms = 24) {
+        if (!text) return [];
+        const found = [];
+        const seen = new Set();
+        MASTER_RE.lastIndex = 0;
+        let m;
+        while ((m = MASTER_RE.exec(text)) !== null) {
+            const raw = m[1];
+            const canonical = LOWER_MAP.get(raw.toLowerCase());
+            if (!canonical || seen.has(canonical)) continue;
+            const entry = GLOSSARY[canonical];
+            if (!entry) continue;
+            if (entry.caseSensitive && raw !== canonical) continue;
+            seen.add(canonical);
+            found.push({ key: canonical, ...entry });
+            if (found.length >= maxTerms) break;
         }
-        if (top < pad) top = pad;
-
-        pop.style.left = Math.round(left) + 'px';
-        pop.style.top = Math.round(top) + 'px';
+        return found;
     }
+
+    function lookup(term) {
+        if (!term) return null;
+        const k = LOWER_MAP.get(String(term).trim().toLowerCase());
+        return k ? { key: k, ...GLOSSARY[k] } : null;
+    }
+
+    let popoverEl = null;
+    let activeTrigger = null;
+    let hideTimer = null;
 
     function esc(s) {
         return String(s || '')
@@ -1172,21 +1685,66 @@
             .replace(/"/g, '&quot;');
     }
 
+    function ensurePopover() {
+        if (popoverEl) return popoverEl;
+        popoverEl = document.createElement('div');
+        popoverEl.className = 'lab-jargon-popover';
+        popoverEl.setAttribute('role', 'tooltip');
+        popoverEl.hidden = true;
+        if (isDarkPage()) popoverEl.classList.add('is-dark-pop');
+        popoverEl.addEventListener('mouseenter', () => {
+            if (hideTimer) clearTimeout(hideTimer);
+        });
+        popoverEl.addEventListener('mouseleave', () => scheduleHide(160));
+        document.body.appendChild(popoverEl);
+        return popoverEl;
+    }
+
+    function positionPopover(triggerEl) {
+        const pop = ensurePopover();
+        pop.hidden = false;
+        pop.style.visibility = 'hidden';
+        pop.style.top = '0px';
+        pop.style.left = '0px';
+
+        const rect = triggerEl.getBoundingClientRect();
+        const popRect = pop.getBoundingClientRect();
+        const pad = 12;
+
+        let top = rect.top - popRect.height - 10;
+        if (top < pad) {
+            top = rect.bottom + 10;
+        }
+        if (top + popRect.height > window.innerHeight - pad) {
+            top = Math.max(pad, window.innerHeight - popRect.height - pad);
+        }
+
+        let left = rect.left + (rect.width / 2) - (popRect.width / 2);
+        left = Math.max(pad, Math.min(window.innerWidth - popRect.width - pad, left));
+
+        pop.style.top = Math.round(top) + 'px';
+        pop.style.left = Math.round(left) + 'px';
+        pop.style.visibility = 'visible';
+    }
+
     function showForTrigger(triggerEl) {
-        if (hideTimer) clearTimeout(hideTimer);
-        const key = triggerEl.getAttribute('data-lab-jargon');
+        const key = triggerEl.dataset.labJargon;
         const entry = GLOSSARY[key];
         if (!entry) return;
-
-        syncThemeClass();
+        if (hideTimer) clearTimeout(hideTimer);
         activeTrigger = triggerEl;
         const pop = ensurePopover();
+        pop.classList.toggle('is-dark-pop', isDarkPage());
+        const analogyHtml = entry.analogy
+            ? '<p class="lab-jp-analogy"><strong>Think of it like:</strong> ' + esc(entry.analogy) + '</p>'
+            : '';
         pop.innerHTML =
             '<div class="lab-jp-head">' +
-                '<span class="lab-jp-tag">PLAIN ENGLISH</span>' +
-                '<strong class="lab-jp-title">' + esc(entry.title) + '</strong>' +
+                '<span class="lab-jp-tag">Plain-English Definition</span>' +
+                '<span class="lab-jp-title">' + esc(entry.title) + '</span>' +
             '</div>' +
             '<p class="lab-jp-plain">' + esc(entry.plain) + '</p>' +
+            analogyHtml +
             '<p class="lab-jp-why"><strong>Why it matters:</strong> ' + esc(entry.why) + '</p>';
         positionPopover(triggerEl);
     }
@@ -1241,6 +1799,29 @@
         }, { passive: true });
     }
 
+    function maybeLoadBlueprintDrawer() {
+        try {
+            const params = new URLSearchParams(window.location.search);
+            // Never mount floating drawer inside embedded workbench iframes or clean friend-share Pure App Mode
+            if (params.get('embed') === 'true' || params.get('app') === 'true') return;
+            if (window.self !== window.top && document.body.classList.contains('embed-mode')) return;
+            if (window.__CGIBSONLAB_BLUEPRINT_LOADED__ || document.getElementById('lab-blueprint-script')) return;
+
+            if (!document.getElementById('lab-blueprint-css')) {
+                const link = document.createElement('link');
+                link.id = 'lab-blueprint-css';
+                link.rel = 'stylesheet';
+                link.href = '/assets/lab-blueprint-drawer.css';
+                document.head.appendChild(link);
+            }
+            const script = document.createElement('script');
+            script.id = 'lab-blueprint-script';
+            script.src = '/assets/lab-blueprint-drawer.js';
+            script.defer = true;
+            document.head.appendChild(script);
+        } catch { /* ignore */ }
+    }
+
     function boot() {
         syncThemeClass();
         ensurePopover();
@@ -1253,7 +1834,10 @@
             for (const m of mutations) {
                 if (m.type === 'childList' && m.addedNodes.length) {
                     for (const n of m.addedNodes) {
-                        if (n.nodeType === 1 && !n.classList?.contains('lab-jargon-popover') && !n.classList?.contains('lab-jargon-tip')) {
+                        if (n.nodeType === 1 &&
+                            !n.classList?.contains('lab-jargon-popover') &&
+                            !n.classList?.contains('lab-jargon-tip') &&
+                            !n.classList?.contains('lab-xray-beacon')) {
                             pendingRoots.add(n);
                         }
                     }
@@ -1275,7 +1859,17 @@
 
         annotateRoot(document.body);
         observer.observe(document.body, { childList: true, subtree: true });
+        maybeLoadBlueprintDrawer();
     }
+
+    window.CGIBSONLAB_JARGON = {
+        version: '2.0.0',
+        count: KEYS.length,
+        glossary: GLOSSARY,
+        annotate: annotateRoot,
+        lookup,
+        getTermsInText
+    };
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', boot);

@@ -1,0 +1,99 @@
+{
+  "slug": "door-to-door-calc",
+  "title": "Fly vs. Drive vs. Train Calculator",
+  "kind": "module",
+  "parentWorkbench": "travel-command-suite",
+  "parentTitle": "Rollcall & Smart Travel Command Suite",
+  "track": "Track 04 • Planners & Utilities",
+  "oneLiner": "Type any two real cities on Earth to compare true door-to-door time, group cost, and carbon footprint (including EV vs. Gas/Diesel and local metro links), plus 2 cool road-trip stops when driving wins.",
+  "problem": "Airlines advertise a “1-hour flight” while hiding 3.5+ extra hours of airport transit and TSA lines, group bag fees, and how sharply per-person carbon emissions differ across flying, trains, and EV vs. gas/diesel road trips.",
+  "analogy": "Think of it like a smart travel notebook and pocket calculator fused together—doing the annoying time-zone, weather, currency, or group-split math automatically so you can focus on the trip.",
+  "ingredients": {
+    "staticData": "Separate data file(s) (js/data/corridorsData.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
+    "liveFeeds": "None — runs 100% offline inside your browser using zero external servers or API keys.",
+    "storagePrivacy": "100% private in browser memory: nothing is sent to a server or stored in an account. Refreshing gives you a clean slate."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Load built-in defaults & listen for your choices",
+      "detail": "When Fly vs. Drive vs. Train Calculator opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
+    },
+    {
+      "title": "Step 2: Translate your inputs through plain-English rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like buildLiveCityCorridor, calculateCorridorComparison, buildCorridorExport) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+    },
+    {
+      "title": "Step 3: Check thresholds & build verdicts",
+      "detail": "The engine compares your calculated outputs against clear thresholds (like Green / Yellow / Red health cutoffs, break-even lines, or top-match scores) so the takeaway is obvious at a glance."
+    },
+    {
+      "title": "Step 4: Repaint the screen & prepare 1-click exports",
+      "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
+    }
+  ],
+  "workedExample": "Walkthrough in action: Airlines advertise a “1-hour flight” while hiding 3.5+ extra hours of airport transit and TSA lines, group bag fees, and how sharply per-person carbon emissions differ across flying, trains, and EV vs. gas/diesel road trips. Type any real starting city and destination (geocoded live via the free Open-Meteo API) or pick a preset corridor, choose 1–4 travelers and EV/Gas/Diesel driving, and compare true door-to-door time, cost, and group CO₂e.",
+  "keyFormulas": [],
+  "elements": [
+    {
+      "selector": "main",
+      "name": "Interactive Workspace & Presets",
+      "kind": "Workspace",
+      "whatItDoes": "Holds the dynamically rendered presets, sliders, toggles, and live results for Fly vs. Drive vs. Train Calculator.",
+      "behindTheScenes": "Because this module renders its interactive controls dynamically via JavaScript, turn on Live Element X-Ray above to automatically place numbered inspection badges on every button, slider, and chart currently visible on screen.",
+      "howToBuild": "Keep an empty <main id=\"app\"> shell in HTML, write a render(state) function that builds interactive controls from your data array, and attach event listeners to re-render on every change.",
+      "whereItLives": "projects/door-to-door-calc/index.html + js/main.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/door-to-door-calc/index.html",
+      "role": "The Skeleton (HTML)",
+      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+    },
+    {
+      "path": "projects/door-to-door-calc/js/components/corridorControls.js",
+      "role": "Screen Painter (UI Component)",
+      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+    },
+    {
+      "path": "projects/door-to-door-calc/js/components/corridorOutput.js",
+      "role": "Screen Painter (UI Component)",
+      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+    },
+    {
+      "path": "projects/door-to-door-calc/js/data/corridorsData.js",
+      "role": "Built-In Fact Sheet (Data)",
+      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
+    },
+    {
+      "path": "projects/door-to-door-calc/js/main.js",
+      "role": "The Traffic Cop (Controller)",
+      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
+    },
+    {
+      "path": "projects/door-to-door-calc/js/services/routeGeoService.js",
+      "role": "Data & Sync Bridge (Service)",
+      "plain": "Handles talking to browser localStorage or free public APIs/Edge Functions—with graceful offline fallbacks."
+    },
+    {
+      "path": "projects/door-to-door-calc/js/utils/corridorMath.js",
+      "role": "The Calculator Brain (Logic)",
+      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: escapeHtml, miToKm, kgToLbs, formatHrs, calculateCorridorComparison, buildCorridorExport."
+    },
+    {
+      "path": "projects/door-to-door-calc/styles.css",
+      "role": "Paint & Layout (CSS)",
+      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+    }
+  ],
+  "buildRecipe": [
+    "Create a new folder named door-to-door-calc/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
+    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
+    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/corridorsData.js) so changing words or weights never risks breaking code.",
+    "Write one clean calculation function modeled after buildLiveCityCorridor() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
+    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+  ],
+  "spreadsheetEquivalent": "Use one Inputs tab for dates, people, and budgets, a Reference tab for destinations or weights, and a Summary tab using SUM, weighted shares, and simple IF flags.",
+  "guidePath": "/docs/guides/door-to-door-calc-guide.md"
+}

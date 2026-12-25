@@ -1,0 +1,139 @@
+{
+  "slug": "web-launch-care-suite",
+  "title": "Website Launch & CMS Care Suite",
+  "kind": "workbench",
+  "track": "Track 06 • Website & Email Checkers",
+  "oneLiner": "Guide a website from platform selection through editor training, creative-to-dev handoff, live Cloudflare DoH DNS checks, 301 redirect preflight, and ongoing WordPress care monitoring.",
+  "problem": "Website launches break in predictable places: wrong CMS choice, messy Figma-to-dev specs, accidentally wiping MX email records at DNS cutover, or dropping legacy SEO redirects.",
+  "analogy": "Think of Website Launch & CMS Care Suite like a Swiss Army knife where 6 focused tools share one sturdy handle—you can flip between parts without opening 6 browser tabs or losing your pinned context.",
+  "ingredients": {
+    "staticData": "Configured centrally in assets/lab-workbench-registry.js, listing all 6 module tabs, wings, tour slides, and optional pinned context fields.",
+    "liveFeeds": "The workbench shell itself runs 100% client-side with zero external calls (individual modules inside may call free public APIs—switch scope to Active Module to inspect each part).",
+    "storagePrivacy": "Remembers your optional pinned notes in browser localStorage (key: cgibsonlab_suite_ctx_web-launch-care-suite_v1) and your last open tab in sessionStorage—everything stays privately on your device."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: One shared shell reads the master registry",
+      "detail": "When you open /projects/web-launch-care-suite/, assets/lab-workbench.js reads data-suite=\"web-launch-care-suite\" from the page body and pulls its 6-module blueprint from assets/lab-workbench-registry.js."
+    },
+    {
+      "title": "Step 2: Switching tabs mounts keep-alive iframes",
+      "detail": "Clicking any module tab loads /projects/<module-slug>/?embed=true inside a same-origin iframe and hides—never destroys—previously opened tabs so your sliders and notes stay alive when you flip back."
+    },
+    {
+      "title": "Step 3: Automatic height fitting & clean embedding",
+      "detail": "A ResizeObserver and MutationObserver watch the active module's content height and expand the frame smoothly so you never fight awkward double scrollbars."
+    },
+    {
+      "title": "Step 4: Shareable ?module= deep-linking",
+      "detail": "Each tab switch updates the address bar (?module=<slug>) via history.replaceState so copying the URL takes someone straight to that exact part."
+    }
+  ],
+  "workedExample": "Click any tab in the Website Launch & CMS Care Suite switcher rail—for example, CMS & Build-Path Selector. Notice the URL updates to ?module=cms-platform-selector, the active module loads inside the stage, and when you click Part 2 and return to Part 1, every slider you moved is still right where you left it.",
+  "modulesOverview": [
+    {
+      "slug": "cms-platform-selector",
+      "title": "CMS & Build-Path Selector",
+      "desc": "Answer six plain-English questions about budget, editors, and custom features to pick the right website platform without over-engineering."
+    },
+    {
+      "slug": "cms-editor-sandbox",
+      "title": "CMS Editor Training & Brand Sandbox",
+      "desc": "Safe practice space where non-technical editors learn heading hierarchy, alt text, and link hygiene before touching a live university or nonprofit website."
+    },
+    {
+      "slug": "creative-dev-handoff",
+      "title": "Creative-to-Dev Handoff Validator",
+      "desc": "Catch missing mobile breakpoints, giant uncompressed assets, and contrast issues before Figma files hit developer build."
+    },
+    {
+      "slug": "dns-launch-preflight",
+      "title": "Zero-Downtime DNS & Launch Preflight",
+      "desc": "Type any real domain to inspect live A, CNAME, MX, SPF, and DMARC records with actual TTLs, separate web cutover edits from protected email records, and copy a client launch notice."
+    },
+    {
+      "slug": "seo-redirect-preflight",
+      "title": "Pre-Publish SEO & Redirect Preflight",
+      "desc": "Check Google desktop/mobile snippet length, or drop a real redirect CSV to catch loops and chains, auto-flatten them, and download deployable Cloudflare, Apache, or Nginx files."
+    },
+    {
+      "slug": "wp-care-plan-monitor",
+      "title": "30-Site WordPress Care Plan Monitor",
+      "desc": "Track plugin updates, PHP versions, backups, and security checks across a multi-site agency portfolio in one calm dashboard."
+    }
+  ],
+  "elements": [
+    {
+      "selector": "#wbModuleNav",
+      "name": "Module Switcher Rail",
+      "kind": "Navigation",
+      "whatItDoes": "Lets you jump instantly between all 6 tools inside Website Launch & CMS Care Suite without leaving the page.",
+      "behindTheScenes": "Clicking a tab calls activateModule(slug), which hides other mounted iframes, mounts or reveals the chosen iframe, and syncs the URL parameter (?module=...).",
+      "howToBuild": "Render one <button> per item in your modules array, store iframes in a JavaScript Map keyed by slug, and toggle iframe.hidden = (slug !== activeSlug).",
+      "whereItLives": "assets/lab-workbench.js (#wbModuleNav)"
+    },
+    {
+      "selector": "#wbNotesToggleBtn",
+      "name": "Shared Notes / Context Drawer",
+      "kind": "Button",
+      "whatItDoes": "Opens a collapsible strip where you can pin details (like team size, trip name, or client name) that stay handy across every module in this suite.",
+      "behindTheScenes": "Saves each keystroke to browser localStorage as a small JSON object so your notes persist even if you refresh.",
+      "howToBuild": "Attach an input event listener that calls localStorage.setItem(KEY, JSON.stringify(values)) and reloads it on page boot.",
+      "whereItLives": "assets/lab-workbench.js (#wbNotesToggleBtn)"
+    },
+    {
+      "selector": "#wbTourTriggerBtn",
+      "name": "3-Slide Quick Tour (? Tour)",
+      "kind": "Button",
+      "whatItDoes": "Opens a quick, skippable 3-slide welcome guide explaining what the workbench does and where to start.",
+      "behindTheScenes": "Checks a localStorage seen-flag on first visit and renders a lightweight accessible modal dialog with Next/Back/Skip buttons.",
+      "howToBuild": "Keep an array of 3 slide strings, track slideIndex = 0..2, and store 'seen=1' in localStorage when dismissed.",
+      "whereItLives": "assets/lab-workbench.js (#wbTourTriggerBtn)"
+    },
+    {
+      "selector": "#wbStage",
+      "name": "Live Module Stage (Keep-Alive Iframes)",
+      "kind": "Stage",
+      "whatItDoes": "Displays the currently selected interactive tool seamlessly inside the workbench frame.",
+      "behindTheScenes": "Injects #wb-embed-normalize CSS into each same-origin iframe to hide duplicate navbars and auto-fits the frame height using ResizeObserver.",
+      "howToBuild": "Create an <iframe src='/projects/slug/?embed=true'>, wait for its load event, measure contentDocument.body.scrollHeight, and set iframe.style.height.",
+      "whereItLives": "assets/lab-workbench.js (#wbStage)"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/web-launch-care-suite/index.html",
+      "role": "Workbench Shell (HTML)",
+      "plain": "Lightweight wrapper page tagging data-suite=\"web-launch-care-suite\" and loading the shared workbench runtime."
+    },
+    {
+      "path": "assets/lab-workbench-registry.js",
+      "role": "Master Catalog (Data)",
+      "plain": "Single JSON-like registry defining every workbench's title, tabs, groups, and hints."
+    },
+    {
+      "path": "assets/lab-workbench.js",
+      "role": "Workbench Engine (JavaScript)",
+      "plain": "Builds the top bar, module switcher, 3-slide tour, notes drawer, and keep-alive iframe stage centrally for all 15 suites."
+    },
+    {
+      "path": "assets/lab-workbench.css",
+      "role": "Workbench Styling (CSS)",
+      "plain": "Provides the crisp editorial frame, sticky mobile switcher, and responsive layout."
+    },
+    {
+      "path": "assets/lab-blueprint-drawer.js",
+      "role": "How It's Built & X-Ray Engine",
+      "plain": "Powers this slide-over plain-English guide and live Element X-Ray inspector across every module."
+    }
+  ],
+  "buildRecipe": [
+    "Build each individual tool first as a clean standalone folder (/projects/<slug>/) that supports a ?embed=true query parameter to hide its outer header.",
+    "Create one shared registry file (lab-workbench-registry.js) listing each workbench ID and its ordered array of module slugs and descriptions.",
+    "Create a thin workbench index.html containing a mount point for tabs (#wbModuleNav) and an empty stage box (#wbStage).",
+    "Write a controller script that creates one <iframe> per clicked module, stores it in a Map so state stays alive when switching tabs, and syncs ?module=<slug> in the address bar.",
+    "Add a ResizeObserver inside each same-origin iframe load handler so the embedded tool always stretches to its natural height."
+  ],
+  "spreadsheetEquivalent": "Think of a multi-tab Excel or Google Sheets workbook where a Table of Contents tab lets you jump cleanly between specialized calculator tabs while sharing one pinned Assumptions box.",
+  "guidePath": "/docs/guides/web-launch-care-suite-guide.md"
+}

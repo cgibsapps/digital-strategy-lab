@@ -1,0 +1,84 @@
+{
+  "slug": "foia-oversight-tracker",
+  "title": "FOIA & Oversight Deadline Tracker",
+  "kind": "module",
+  "parentWorkbench": "civic-accountability-desk",
+  "parentTitle": "Civic Transparency & Accountability Desk",
+  "track": "Track 01 • Clear Stories & Explainers",
+  "oneLiner": "Log your own public-records requests to calculate the federal 20-business-day statutory deadline (skipping U.S. holidays) with calendar reminders, or browse an embeddable watchdog docket.",
+  "problem": "FOIA requests take months and agencies routinely miss the 20-business-day legal deadline—leaving reporters and citizens guessing when to follow up, file an appeal, or publish an update.",
+  "analogy": "Think of it like a friendly copy editor sitting beside you with a highlighter—spotting tangled sentences, missing answers, or buried facts before anyone else reads your draft.",
+  "ingredients": {
+    "staticData": "Separate data file(s) (js/data/casesData.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
+    "liveFeeds": "None — runs 100% offline inside your browser using zero external servers or API keys.",
+    "storagePrivacy": "100% private in browser memory: nothing is sent to a server or stored in an account. Refreshing gives you a clean slate."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Load built-in defaults & listen for your choices",
+      "detail": "When FOIA & Oversight Deadline Tracker opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
+    },
+    {
+      "title": "Step 2: Translate your inputs through plain-English rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like computeFoiaDeadlines) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+    },
+    {
+      "title": "Step 3: Check thresholds & build verdicts",
+      "detail": "The engine compares your calculated outputs against clear thresholds (like Green / Yellow / Red health cutoffs, break-even lines, or top-match scores) so the takeaway is obvious at a glance."
+    },
+    {
+      "title": "Step 4: Repaint the screen & prepare 1-click exports",
+      "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
+    }
+  ],
+  "workedExample": "Walkthrough in action: FOIA requests take months and agencies routinely miss the 20-business-day legal deadline—leaving reporters and citizens guessing when to follow up, file an appeal, or publish an update. Switch to Track My Own FOIA Requests to log real filings (auto-saved in browser localStorage ), calculate exact 20-business-day statutory deadlines excluding federal holidays, download .ics reminder alarms, or explore the 8-case public docket.",
+  "keyFormulas": [],
+  "elements": [
+    {
+      "selector": "main",
+      "name": "Interactive Workspace & Presets",
+      "kind": "Workspace",
+      "whatItDoes": "Holds the dynamically rendered presets, sliders, toggles, and live results for FOIA & Oversight Deadline Tracker.",
+      "behindTheScenes": "Because this module renders its interactive controls dynamically via JavaScript, turn on Live Element X-Ray above to automatically place numbered inspection badges on every button, slider, and chart currently visible on screen.",
+      "howToBuild": "Keep an empty <main id=\"app\"> shell in HTML, write a render(state) function that builds interactive controls from your data array, and attach event listeners to re-render on every change.",
+      "whereItLives": "projects/foia-oversight-tracker/index.html + js/main.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/foia-oversight-tracker/index.html",
+      "role": "The Skeleton (HTML)",
+      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+    },
+    {
+      "path": "projects/foia-oversight-tracker/js/data/casesData.js",
+      "role": "Built-In Fact Sheet (Data)",
+      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
+    },
+    {
+      "path": "projects/foia-oversight-tracker/js/main.js",
+      "role": "The Traffic Cop (Controller)",
+      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
+    },
+    {
+      "path": "projects/foia-oversight-tracker/js/utils/foiaClock.js",
+      "role": "The Calculator Brain (Logic)",
+      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: toIso, addBusinessDays, computeFoiaDeadlines, generateFoiaIcs."
+    },
+    {
+      "path": "projects/foia-oversight-tracker/styles.css",
+      "role": "Paint & Layout (CSS)",
+      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+    }
+  ],
+  "buildRecipe": [
+    "Create a new folder named foia-oversight-tracker/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
+    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
+    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/casesData.js) so changing words or weights never risks breaking code.",
+    "Write one clean calculation function modeled after computeFoiaDeadlines() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
+    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+  ],
+  "spreadsheetEquivalent": "In a spreadsheet, paste your text metrics (word count, sentence count, checklist ticks) into Column B and use simple =IF() and =AVERAGE() formulas in Column C to turn raw checks into a Green/Yellow/Red score.",
+  "guidePath": "/docs/guides/foia-oversight-tracker-guide.md"
+}

@@ -1,0 +1,174 @@
+{
+  "slug": "monday-seminar-engine",
+  "title": "The Monday Seminar & Values Playbook Engine",
+  "kind": "module",
+  "parentWorkbench": "human-os-workbench",
+  "parentTitle": "Human Operating System Workbench",
+  "track": "Track 07 • Social & Human Experiments",
+  "oneLiner": "Run a guided 3-step weekly couple’s seminar across all 8 curriculum books (or any custom topic) with a pacing clock, Blind Debrief privacy notes, Hypothetical Test cards, and a printable Master Family Values Notebook.",
+  "problem": "Turns a messy, hard-to-visualize decision into clear, interactive numbers you can test in seconds inside The Monday Seminar & Values Playbook Engine.",
+  "analogy": "Think of it like a calm flight simulator for everyday human life—letting you practice tough conversations, fairer group gatherings, or better daily habits in a zero-stakes sandbox before real life happens.",
+  "ingredients": {
+    "staticData": "Separate data file(s) (js/data/curriculumData.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
+    "liveFeeds": "None — runs 100% offline inside your browser using zero external servers or API keys.",
+    "storagePrivacy": "100% private in browser memory: nothing is sent to a server or stored in an account. Refreshing gives you a clean slate."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Load built-in defaults & listen for your choices",
+      "detail": "When The Monday Seminar & Values Playbook Engine opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
+    },
+    {
+      "title": "Step 2: Translate your inputs through plain-English rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like buildNotebookMd) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+    },
+    {
+      "title": "Step 3: Check thresholds & build verdicts",
+      "detail": "The engine compares your calculated outputs against clear thresholds (like Green / Yellow / Red health cutoffs, break-even lines, or top-match scores) so the takeaway is obvious at a glance."
+    },
+    {
+      "title": "Step 4: Repaint the screen & prepare 1-click exports",
+      "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
+    }
+  ],
+  "workedExample": "Walkthrough in action: Select Module & Pacing Clock: Pick any of the 8 curriculum books (Frankl through Coates/Hudson) or *Custom Topic*, then click a pacing preset (5m Debrief, 15m Hypothetical, 10m Action & Log) and hit *Start Clock*. Step 1 — Blind 5-Minute Debrief: Partner A types their takeaway and clicks *Hide Note*, passes the device to Partner B to type theirs, then click *Reveal Both Notes Together*.",
+  "keyFormulas": [],
+  "elements": [
+    {
+      "selector": "#customTopic",
+      "name": "Custom Book, Podcast, or Life Topic",
+      "kind": "Input",
+      "whatItDoes": "Lets you type or paste your own custom value into \"Custom Book, Podcast, or Life Topic\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #customTopic.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <input id=\"customTopic\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#customTopic) → wired in js/main.js"
+    },
+    {
+      "selector": "#suiteSwitcher",
+      "name": "Jump to another Human OS Suite tool",
+      "kind": "Dropdown",
+      "whatItDoes": "Lets you pick one preset category or option for \"Jump to another Human OS Suite tool\" from a curated list.",
+      "behindTheScenes": "Changing #suiteSwitcher fires a \"change\" event listener that looks up the matching record in the project's data list and updates all dependent outputs.",
+      "howToBuild": "Create a <select id=\"suiteSwitcher\"> with <option> items in HTML, then listen for \"change\" in JavaScript. Spreadsheet twin: a Data Validation dropdown paired with XLOOKUP.",
+      "whereItLives": "index.html (#suiteSwitcher) → wired in js/main.js"
+    },
+    {
+      "selector": "#bookSelect",
+      "name": "Choose Curriculum Module (All 8 Books + Custom Mode)",
+      "kind": "Dropdown",
+      "whatItDoes": "Lets you pick one preset category or option for \"Choose Curriculum Module (All 8 Books + Custom Mode)\" from a curated list.",
+      "behindTheScenes": "Changing #bookSelect fires a \"change\" event listener that looks up the matching record in the project's data list and updates all dependent outputs.",
+      "howToBuild": "Create a <select id=\"bookSelect\"> with <option> items in HTML, then listen for \"change\" in JavaScript. Spreadsheet twin: a Data Validation dropdown paired with XLOOKUP.",
+      "whereItLives": "index.html (#bookSelect) → wired in js/main.js"
+    },
+    {
+      "selector": "#noteA",
+      "name": "One idea from this week that shifted your perspective on you",
+      "kind": "Text Box",
+      "whatItDoes": "Lets you type or paste your own custom value into \"One idea from this week that shifted your perspective on you\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #noteA.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <textarea id=\"noteA\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#noteA) → wired in js/main.js"
+    },
+    {
+      "selector": "#noteB",
+      "name": "One idea from this week that landed hardest for you...",
+      "kind": "Text Box",
+      "whatItDoes": "Lets you type or paste your own custom value into \"One idea from this week that landed hardest for you...\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #noteB.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <textarea id=\"noteB\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#noteB) → wired in js/main.js"
+    },
+    {
+      "selector": "#agreedScript",
+      "name": "Shared Principle or Script We Agreed On Tonight",
+      "kind": "Text Box",
+      "whatItDoes": "Lets you type or paste your own custom value into \"Shared Principle or Script We Agreed On Tonight\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #agreedScript.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <textarea id=\"agreedScript\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#agreedScript) → wired in js/main.js"
+    },
+    {
+      "selector": "#weeklyAction",
+      "name": "Concrete Action Step for This Week",
+      "kind": "Text Box",
+      "whatItDoes": "Lets you type or paste your own custom value into \"Concrete Action Step for This Week\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #weeklyAction.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <textarea id=\"weeklyAction\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#weeklyAction) → wired in js/main.js"
+    },
+    {
+      "selector": "#nbCount",
+      "name": "2. Master Family Values Notebook ( 0 )",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"2. Master Family Values Notebook ( 0 )\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #nbCount updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"nbCount\">2. Master Family Values Notebook ( 0 )</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#nbCount) → wired in js/main.js"
+    },
+    {
+      "selector": "#toggleClockBtn",
+      "name": "Start Clock",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"Start Clock\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #toggleClockBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"toggleClockBtn\">Start Clock</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#toggleClockBtn) → wired in js/main.js"
+    },
+    {
+      "selector": "#hideABtn",
+      "name": "Hide Note",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"Hide Note\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #hideABtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"hideABtn\">Hide Note</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#hideABtn) → wired in js/main.js"
+    },
+    {
+      "selector": "#hideBBtn",
+      "name": "Hide Note",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"Hide Note\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #hideBBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"hideBBtn\">Hide Note</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#hideBBtn) → wired in js/main.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/monday-seminar-engine/index.html",
+      "role": "The Skeleton (HTML)",
+      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+    },
+    {
+      "path": "projects/monday-seminar-engine/js/data/curriculumData.js",
+      "role": "Built-In Fact Sheet (Data)",
+      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
+    },
+    {
+      "path": "projects/monday-seminar-engine/js/main.js",
+      "role": "The Traffic Cop (Controller)",
+      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
+    },
+    {
+      "path": "projects/monday-seminar-engine/js/utils/labShell.js",
+      "role": "The Calculator Brain (Logic)",
+      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: escapeHtml, showToast, copyText, downloadFile, initLabShell, openTip."
+    },
+    {
+      "path": "projects/monday-seminar-engine/styles.css",
+      "role": "Paint & Layout (CSS)",
+      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+    }
+  ],
+  "buildRecipe": [
+    "Create a new folder named monday-seminar-engine/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
+    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
+    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/curriculumData.js) so changing words or weights never risks breaking code.",
+    "Write one clean calculation function modeled after buildNotebookMd() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
+    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+  ],
+  "spreadsheetEquivalent": "List your habits, scenarios, or guests in rows, score alignment or friction rules in columns, and summarize the best next script or schedule on a clean Dashboard tab.",
+  "guidePath": "/docs/guides/monday-seminar-engine-guide.md"
+}

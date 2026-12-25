@@ -1,0 +1,183 @@
+{
+  "slug": "home-cue-studio",
+  "title": "Home Cue & Identity Studio",
+  "kind": "module",
+  "parentWorkbench": "human-os-workbench",
+  "parentTitle": "Human Operating System Workbench",
+  "track": "Track 07 • Social & Human Experiments",
+  "oneLiner": "Audit 4 everyday home zones using James Clear’s Four Laws of Behavior Change, build Habit Stacks and seasonal traditions, and draft a framed 4-promise Truth Foundation Manifesto.",
+  "problem": "Turns a messy, hard-to-visualize decision into clear, interactive numbers you can test in seconds inside Home Cue & Identity Studio.",
+  "analogy": "Think of it like a calm flight simulator for everyday human life—letting you practice tough conversations, fairer group gatherings, or better daily habits in a zero-stakes sandbox before real life happens.",
+  "ingredients": {
+    "staticData": "Separate data file(s) (js/data/homeCueData.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
+    "liveFeeds": "None — runs 100% offline inside your browser using zero external servers or API keys.",
+    "storagePrivacy": "100% private in browser memory: nothing is sent to a server or stored in an account. Refreshing gives you a clean slate."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Load built-in defaults & listen for your choices",
+      "detail": "When Home Cue & Identity Studio opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
+    },
+    {
+      "title": "Step 2: Translate your inputs through plain-English rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like buildMd) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+    },
+    {
+      "title": "Step 3: Check thresholds & build verdicts",
+      "detail": "The engine compares your calculated outputs against clear thresholds (like Green / Yellow / Red health cutoffs, break-even lines, or top-match scores) so the takeaway is obvious at a glance."
+    },
+    {
+      "title": "Step 4: Repaint the screen & prepare 1-click exports",
+      "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
+    }
+  ],
+  "workedExample": "Walkthrough in action: Tab 1 — 4-Zone Home Cue Auditor: Click each home zone (*Bookshelf & Wall Art, Kitchen & Dinner Table, Screens/Media, Community & Calendar*) and toggle on any of the Four Laws switches you want active. Tab 2 — Habit Stacks & Traditions: Pair new 2-minute identity rituals onto existing daily anchors, and lock exact When/What Implementation Intentions for seasonal traditions.",
+  "keyFormulas": [],
+  "elements": [
+    {
+      "selector": "#stackAnchor",
+      "name": "Existing Daily Anchor:",
+      "kind": "Input",
+      "whatItDoes": "Lets you type or paste your own custom value into \"Existing Daily Anchor:\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #stackAnchor.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <input id=\"stackAnchor\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#stackAnchor) → wired in js/main.js"
+    },
+    {
+      "selector": "#stackHabit",
+      "name": "New Identity-Affirming Ritual:",
+      "kind": "Input",
+      "whatItDoes": "Lets you type or paste your own custom value into \"New Identity-Affirming Ritual:\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #stackHabit.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <input id=\"stackHabit\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#stackHabit) → wired in js/main.js"
+    },
+    {
+      "selector": "#tradWhen",
+      "name": "When (Day / Season):",
+      "kind": "Input",
+      "whatItDoes": "Lets you type or paste your own custom value into \"When (Day / Season):\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #tradWhen.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <input id=\"tradWhen\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#tradWhen) → wired in js/main.js"
+    },
+    {
+      "selector": "#tradWhat",
+      "name": "Tradition & Place:",
+      "kind": "Input",
+      "whatItDoes": "Lets you type or paste your own custom value into \"Tradition & Place:\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #tradWhat.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <input id=\"tradWhat\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#tradWhat) → wired in js/main.js"
+    },
+    {
+      "selector": "#suiteSwitcher",
+      "name": "Jump to another Human OS Suite tool",
+      "kind": "Dropdown",
+      "whatItDoes": "Lets you pick one preset category or option for \"Jump to another Human OS Suite tool\" from a curated list.",
+      "behindTheScenes": "Changing #suiteSwitcher fires a \"change\" event listener that looks up the matching record in the project's data list and updates all dependent outputs.",
+      "howToBuild": "Create a <select id=\"suiteSwitcher\"> with <option> items in HTML, then listen for \"change\" in JavaScript. Spreadsheet twin: a Data Validation dropdown paired with XLOOKUP.",
+      "whereItLives": "index.html (#suiteSwitcher) → wired in js/main.js"
+    },
+    {
+      "selector": "#mHonesty",
+      "name": "1. Promise of Absolute Honesty (Age-appropriate truth):",
+      "kind": "Text Box",
+      "whatItDoes": "Lets you type or paste your own custom value into \"1. Promise of Absolute Honesty (Age-appropriate truth):\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #mHonesty.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <textarea id=\"mHonesty\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#mHonesty) → wired in js/main.js"
+    },
+    {
+      "selector": "#mSafety",
+      "name": "2. Promise of Sanctuary & Safety (Bringing any hard question",
+      "kind": "Text Box",
+      "whatItDoes": "Lets you type or paste your own custom value into \"2. Promise of Sanctuary & Safety (Bringing any hard question\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #mSafety.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <textarea id=\"mSafety\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#mSafety) → wired in js/main.js"
+    },
+    {
+      "selector": "#mPride",
+      "name": "3. Promise of Identity & Heritage Pride:",
+      "kind": "Text Box",
+      "whatItDoes": "Lets you type or paste your own custom value into \"3. Promise of Identity & Heritage Pride:\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #mPride.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <textarea id=\"mPride\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#mPride) → wired in js/main.js"
+    },
+    {
+      "selector": "#mJoy",
+      "name": "4. Promise of Fierce Warmth, Joy & Ambition:",
+      "kind": "Text Box",
+      "whatItDoes": "Lets you type or paste your own custom value into \"4. Promise of Fierce Warmth, Joy & Ambition:\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #mJoy.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <textarea id=\"mJoy\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#mJoy) → wired in js/main.js"
+    },
+    {
+      "selector": "#addStackBtn",
+      "name": "+ Lock Habit Stack",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"+ Lock Habit Stack\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #addStackBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"addStackBtn\">+ Lock Habit Stack</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#addStackBtn) → wired in js/main.js"
+    },
+    {
+      "selector": "#addTradBtn",
+      "name": "+ Add Tradition",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"+ Add Tradition\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #addTradBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"addTradBtn\">+ Add Tradition</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#addTradBtn) → wired in js/main.js"
+    },
+    {
+      "selector": "#copyHomeBtn",
+      "name": "Copy Full Checklist & Manifesto",
+      "kind": "Button",
+      "whatItDoes": "Packages your live results via \"Copy Full Checklist & Manifesto\" so you can paste or save them in one click.",
+      "behindTheScenes": "Gathers the current state object into a clean plain-English summary (or CSV text) and calls navigator.clipboard.writeText() or triggers a browser Blob download.",
+      "howToBuild": "Create <button id=\"copyHomeBtn\">Copy Full Checklist & Manifesto</button> and attach a click listener calling navigator.clipboard.writeText(summaryText).",
+      "whereItLives": "index.html (#copyHomeBtn) → wired in js/main.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/home-cue-studio/index.html",
+      "role": "The Skeleton (HTML)",
+      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+    },
+    {
+      "path": "projects/home-cue-studio/js/data/homeCueData.js",
+      "role": "Built-In Fact Sheet (Data)",
+      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
+    },
+    {
+      "path": "projects/home-cue-studio/js/main.js",
+      "role": "The Traffic Cop (Controller)",
+      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
+    },
+    {
+      "path": "projects/home-cue-studio/js/utils/labShell.js",
+      "role": "The Calculator Brain (Logic)",
+      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: escapeHtml, showToast, copyText, downloadFile, initLabShell, openTip."
+    },
+    {
+      "path": "projects/home-cue-studio/styles.css",
+      "role": "Paint & Layout (CSS)",
+      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+    }
+  ],
+  "buildRecipe": [
+    "Create a new folder named home-cue-studio/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
+    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
+    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/homeCueData.js) so changing words or weights never risks breaking code.",
+    "Write one clean calculation function modeled after buildMd() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
+    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+  ],
+  "spreadsheetEquivalent": "List your habits, scenarios, or guests in rows, score alignment or friction rules in columns, and summarize the best next script or schedule on a clean Dashboard tab.",
+  "guidePath": "/docs/guides/home-cue-studio-guide.md"
+}

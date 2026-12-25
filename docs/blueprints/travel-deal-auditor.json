@@ -1,0 +1,84 @@
+{
+  "slug": "travel-deal-auditor",
+  "title": "“Is That Travel Deal Actually a Deal?”",
+  "kind": "module",
+  "parentWorkbench": "travel-command-suite",
+  "parentTitle": "Rollcall & Smart Travel Command Suite",
+  "track": "Track 04 • Planners & Utilities",
+  "oneLiner": "Grade airline and hotel points redemptions in cents per point, or strip resort fees, parking, and carry-on charges off two listings to see which one is truly cheaper.",
+  "problem": "Loyalty programs make 85,000 points sound like a bargain when it is barely 0.7¢ per point, while “cheap” $129 hotels and $89 flights quietly double once resort fees, parking, and carry-on bags hit checkout.",
+  "analogy": "Think of it like a smart travel notebook and pocket calculator fused together—doing the annoying time-zone, weather, currency, or group-split math automatically so you can focus on the trip.",
+  "ingredients": {
+    "staticData": "Built-in scenarios and options baked right into the script (including: Option A (, Option B (Transparent All-In Listing), Hyatt Sweet Spot ($380 / 15k pts), Solid Europe Flight ($740 / 45k pts)) so you can click and explore immediately.",
+    "liveFeeds": "None — runs 100% offline inside your browser using zero external servers or API keys.",
+    "storagePrivacy": "100% private in browser memory: nothing is sent to a server or stored in an account. Refreshing gives you a clean slate."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Load built-in defaults & listen for your choices",
+      "detail": "When “Is That Travel Deal Actually a Deal?” opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
+    },
+    {
+      "title": "Step 2: Translate your inputs through plain-English rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like renderAuditorBody, evaluatePointsDeal, calculateHiddenFees, buildDealAuditExport) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+    },
+    {
+      "title": "Step 3: Check thresholds & build verdicts",
+      "detail": "The engine compares your calculated outputs against clear thresholds (like Green / Yellow / Red health cutoffs, break-even lines, or top-match scores) so the takeaway is obvious at a glance."
+    },
+    {
+      "title": "Step 4: Repaint the screen & prepare 1-click exports",
+      "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
+    }
+  ],
+  "workedExample": "Walkthrough in action: Loyalty programs make 85,000 points sound like a bargain when it is barely 0.7¢ per point, while “cheap” $129 hotels and $89 flights quietly double once resort fees, parking, and carry-on bags hit checkout. Switch between Mode 1 (Points vs. Cash Cents-Per-Point Grader with program benchmarks) and Mode 2 (Side-by-Side Hidden-Fee Stripper for hotels or flights) to uncover the real all-in winner in 15 seconds.",
+  "keyFormulas": [],
+  "elements": [
+    {
+      "selector": "main",
+      "name": "Interactive Workspace & Presets",
+      "kind": "Workspace",
+      "whatItDoes": "Holds the dynamically rendered presets, sliders, toggles, and live results for “Is That Travel Deal Actually a Deal?”.",
+      "behindTheScenes": "Because this module renders its interactive controls dynamically via JavaScript, turn on Live Element X-Ray above to automatically place numbered inspection badges on every button, slider, and chart currently visible on screen.",
+      "howToBuild": "Keep an empty <main id=\"app\"> shell in HTML, write a render(state) function that builds interactive controls from your data array, and attach event listeners to re-render on every change.",
+      "whereItLives": "projects/travel-deal-auditor/index.html + js/main.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/travel-deal-auditor/index.html",
+      "role": "The Skeleton (HTML)",
+      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+    },
+    {
+      "path": "projects/travel-deal-auditor/js/components/auditorView.js",
+      "role": "Screen Painter (UI Component)",
+      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+    },
+    {
+      "path": "projects/travel-deal-auditor/js/main.js",
+      "role": "The Traffic Cop (Controller)",
+      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
+    },
+    {
+      "path": "projects/travel-deal-auditor/js/utils/dealMath.js",
+      "role": "The Calculator Brain (Logic)",
+      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: escapeHtml, evaluatePointsDeal, calculateHiddenFees, buildDealAuditExport, copyToClipboard."
+    },
+    {
+      "path": "projects/travel-deal-auditor/styles.css",
+      "role": "Paint & Layout (CSS)",
+      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+    }
+  ],
+  "buildRecipe": [
+    "Create a new folder named travel-deal-auditor/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
+    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
+    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table so changing words or weights never risks breaking code.",
+    "Write one clean calculation function modeled after renderAuditorBody() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
+    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+  ],
+  "spreadsheetEquivalent": "Use one Inputs tab for dates, people, and budgets, a Reference tab for destinations or weights, and a Summary tab using SUM, weighted shares, and simple IF flags.",
+  "guidePath": "/docs/guides/travel-deal-auditor-guide.md"
+}

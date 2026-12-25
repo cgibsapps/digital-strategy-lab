@@ -1,0 +1,132 @@
+{
+  "slug": "native-field-guide",
+  "title": "Native vs. Invasive Field Guide",
+  "kind": "module",
+  "parentWorkbench": "dc-field-weekend-guide",
+  "parentTitle": "DC Field, Nature & Weekend Guide",
+  "track": "Track 03 • Smart Matchers & Discovery",
+  "oneLiner": "Type your ZIP code to spot sneaky invasive ornamentals in your region and build a 3-plant native swap plan tailored to a sunny yard or shaded balcony.",
+  "problem": "Everyday nature lovers want to plant for wildlife, but invasive ornamentals look nearly identical to native species—and generic plant lists ignore whether someone has a sunny yard or a shaded apartment balcony.",
+  "analogy": "Think of it like a knowledgeable local librarian or record-store clerk who listens to the exact mood you want and pulls three unexpectedly great matches off the shelf.",
+  "ingredients": {
+    "staticData": "Separate data file(s) (js/data/regions.js, js/data/strategyBlueprint.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
+    "liveFeeds": "Pulls live data from: iNaturalist Open Biodiversity API (free community wildlife & native plant sightings near your ZIP code); Zippopotam.us (free ZIP-code-to-latitude/longitude lookup).",
+    "storagePrivacy": "100% private in browser memory: nothing is sent to a server or stored in an account. Refreshing gives you a clean slate."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Load built-in defaults & listen for your choices",
+      "detail": "When Native vs. Invasive Field Guide opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
+    },
+    {
+      "title": "Step 2: Fetch fresh public data with an offline safety net",
+      "detail": "Pulls live data from: iNaturalist Open Biodiversity API (free community wildlife & native plant sightings near your ZIP code); Zippopotam.us (free ZIP-code-to-latitude/longitude lookup). If a live feed is ever slow or offline, the app falls back gracefully so it never breaks."
+    },
+    {
+      "title": "Step 3: Translate your inputs through plain-English rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like renderSwapBuilder, buildMacroFunnel, buildLookalikeStrategy, buildSpaceStrategy, resolveLocationByZip) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+    },
+    {
+      "title": "Step 4: Check thresholds & build verdicts",
+      "detail": "The engine compares your calculated outputs against clear thresholds (like Green / Yellow / Red health cutoffs, break-even lines, or top-match scores) so the takeaway is obvious at a glance."
+    },
+    {
+      "title": "Step 5: Repaint the screen & prepare 1-click exports",
+      "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
+    }
+  ],
+  "workedExample": "Walkthrough in action: Everyday nature lovers want to plant for wildlife, but invasive ornamentals look nearly identical to native species—and generic plant lists ignore whether someone has a sunny yard or a shaded apartment balcony. Enter any 5-digit U.S. ZIP code to load regional invasive lookalikes with side-by-side ID cues, pick 3 space-matched native swaps, and toggle Strategist Mode to inspect the full supporter funnel.",
+  "keyFormulas": [],
+  "elements": [
+    {
+      "selector": "#zipInput",
+      "name": "Enter Any U.S. ZIP Code",
+      "kind": "Input",
+      "whatItDoes": "Lets you type or paste your own custom value into \"Enter Any U.S. ZIP Code\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #zipInput.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <input id=\"zipInput\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#zipInput) → wired in js/main.js"
+    },
+    {
+      "selector": "#lookupBtn",
+      "name": "Load Local Guide",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"Load Local Guide\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #lookupBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"lookupBtn\">Load Local Guide</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#lookupBtn) → wired in js/main.js"
+    },
+    {
+      "selector": "#strategistToggleBtn",
+      "name": "Strategist Mode: OFF",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"Strategist Mode: OFF\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #strategistToggleBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"strategistToggleBtn\">Strategist Mode: OFF</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#strategistToggleBtn) → wired in js/main.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/native-field-guide/index.html",
+      "role": "The Skeleton (HTML)",
+      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+    },
+    {
+      "path": "projects/native-field-guide/js/components/lookalikeDeck.js",
+      "role": "Screen Painter (UI Component)",
+      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+    },
+    {
+      "path": "projects/native-field-guide/js/components/strategistOverlay.js",
+      "role": "Screen Painter (UI Component)",
+      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+    },
+    {
+      "path": "projects/native-field-guide/js/components/swapBuilder.js",
+      "role": "Screen Painter (UI Component)",
+      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+    },
+    {
+      "path": "projects/native-field-guide/js/data/regions.js",
+      "role": "Built-In Fact Sheet (Data)",
+      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
+    },
+    {
+      "path": "projects/native-field-guide/js/data/strategyBlueprint.js",
+      "role": "Built-In Fact Sheet (Data)",
+      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
+    },
+    {
+      "path": "projects/native-field-guide/js/main.js",
+      "role": "The Traffic Cop (Controller)",
+      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
+    },
+    {
+      "path": "projects/native-field-guide/js/services/geoPhotoApi.js",
+      "role": "Data & Sync Bridge (Service)",
+      "plain": "Handles talking to browser localStorage or free public APIs/Edge Functions—with graceful offline fallbacks."
+    },
+    {
+      "path": "projects/native-field-guide/js/utils/helpers.js",
+      "role": "The Calculator Brain (Logic)",
+      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: escapeHtml, copyToClipboard, getBotanicalSvg, buildExportPlanText."
+    },
+    {
+      "path": "projects/native-field-guide/styles.css",
+      "role": "Paint & Layout (CSS)",
+      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+    }
+  ],
+  "buildRecipe": [
+    "Create a new folder named native-field-guide/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
+    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
+    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/regions.js) so changing words or weights never risks breaking code.",
+    "Write one clean calculation function modeled after renderSwapBuilder() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Add an async fetch() helper to pull the live JSON feed, wrapped in a try/catch block that falls back to your built-in sample data if offline.",
+    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
+    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+  ],
+  "spreadsheetEquivalent": "Keep a master catalog table (one item per row, trait scores 0–10 in Columns C–J), type your desired vibe in Row 2, and score every row by how small the gap is between your sliders and that item's traits.",
+  "guidePath": "/docs/guides/native-field-guide-guide.md"
+}

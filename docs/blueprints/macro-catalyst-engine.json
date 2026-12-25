@@ -1,0 +1,170 @@
+{
+  "slug": "macro-catalyst-engine",
+  "title": "MACRO_CATALYST_ENGINE // DAYLIGHT CONSTRUCT v1.4",
+  "kind": "private-engine",
+  "parentWorkbench": null,
+  "parentTitle": null,
+  "track": "Private Password-Gated Lab Engine",
+  "oneLiner": "Most everyday investors read markets backwards: they hear about a hot sector after it hits the front page, buy when prices are stretched, and panic-sell on the first 15% dip—or they fall in love with a futuristic 2040 technology that runs out of cash in 2028.",
+  "problem": "Turns a messy, hard-to-visualize decision into clear, interactive numbers you can test in seconds inside MACRO_CATALYST_ENGINE // DAYLIGHT CONSTRUCT v1.4.",
+  "analogy": "Think of the Macro Catalyst Engine like a domino map for world headlines—linking a policy shift, tariff, or interest-rate move to the 1st-order industries hit today and the 2nd-order pick-and-shovel suppliers affected next quarter.",
+  "ingredients": {
+    "staticData": "Separate data file(s) (data/environmentScoreEngine.js, data/industryCausalEngine.js, data/jargonGlossary.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
+    "liveFeeds": "Pulls live data from: Private Cloudflare Edge Functions (/api/macro-*) — checks password, caches morning market slates in Cloudflare KV, and tracks scorecards.",
+    "storagePrivacy": "Protected behind a server-side password gate (Cloudflare Pages Middleware). Daily cached slates live in Cloudflare KV; personal preferences save locally in your browser."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Load built-in defaults & listen for your choices",
+      "detail": "When MACRO_CATALYST_ENGINE // DAYLIGHT CONSTRUCT v1.4 opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
+    },
+    {
+      "title": "Step 2: Fetch fresh public data with an offline safety net",
+      "detail": "Pulls live data from: Private Cloudflare Edge Functions (/api/macro-*) — checks password, caches morning market slates in Cloudflare KV, and tracks scorecards. If a live feed is ever slow or offline, the app falls back gracefully so it never breaks."
+    },
+    {
+      "title": "Step 3: Translate your inputs through plain-English rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like getEnvironmentGrade, computeEnvironmentScore, resolveIndustryCausalBlueprint, renderScorecardView, resolveInitialStrategy) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+    },
+    {
+      "title": "Step 4: Check thresholds & build verdicts",
+      "detail": "The engine compares your calculated outputs against clear thresholds (like Green / Yellow / Red health cutoffs, break-even lines, or top-match scores) so the takeaway is obvious at a glance."
+    },
+    {
+      "title": "Step 5: Repaint the screen & prepare 1-click exports",
+      "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
+    }
+  ],
+  "workedExample": "Pick a macro catalyst (e.g., grid-power demand surge): the causal engine scores environment tailwinds (0–100), traverses the ticker influence graph to surface direct beneficiaries and supply-chain bottlenecks, caches the daily slate once in Cloudflare KV, and tracks historical scorecard accuracy over time.",
+  "keyFormulas": [],
+  "elements": [
+    {
+      "selector": "#togglePasskeyBtn",
+      "name": "[SHOW]",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"[SHOW]\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #togglePasskeyBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"togglePasskeyBtn\">[SHOW]</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#togglePasskeyBtn) → wired in js/main.js"
+    },
+    {
+      "selector": "#authSubmitBtn",
+      "name": "[ENTER WORKBENCH]",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"[ENTER WORKBENCH]\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #authSubmitBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"authSubmitBtn\">[ENTER WORKBENCH]</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#authSubmitBtn) → wired in js/main.js"
+    },
+    {
+      "selector": "#env75ToggleBtn",
+      "name": "[🛡️ >75 ENV: OFF]",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"[🛡️ >75 ENV: OFF]\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #env75ToggleBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"env75ToggleBtn\">[🛡️ >75 ENV: OFF]</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#env75ToggleBtn) → wired in js/main.js"
+    },
+    {
+      "selector": "#topRunChainBtn",
+      "name": "[⚡ 5-STEP REPORT]",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"[⚡ 5-STEP REPORT]\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #topRunChainBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"topRunChainBtn\">[⚡ 5-STEP REPORT]</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#topRunChainBtn) → wired in js/main.js"
+    },
+    {
+      "selector": "#matrixRainCanvas",
+      "name": "Matrix Rain Canvas",
+      "kind": "Visual / Chart",
+      "whatItDoes": "Draws the live visual graphic for \"Matrix Rain Canvas\" so patterns jump off the screen without reading a spreadsheet.",
+      "behindTheScenes": "JavaScript converts your calculated scores into X/Y pixel coordinates and paints bars, lines, or animations directly onto #matrixRainCanvas.",
+      "howToBuild": "Place <canvas id=\"matrixRainCanvas\"></canvas> in HTML, grab ctx = el.getContext('2d'), and draw shapes scaled to your calculated percentages.",
+      "whereItLives": "index.html (#matrixRainCanvas) → drawn in JavaScript"
+    }
+  ],
+  "files": [
+    {
+      "path": "macro-catalyst-engine/SETUP.md",
+      "role": "Setup & Notes (Docs)",
+      "plain": "Plain-text instructions explaining configuration and usage."
+    },
+    {
+      "path": "macro-catalyst-engine/data/environmentScoreEngine.js",
+      "role": "Built-In Fact Sheet (Data)",
+      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
+    },
+    {
+      "path": "macro-catalyst-engine/data/industryCausalEngine.js",
+      "role": "Built-In Fact Sheet (Data)",
+      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
+    },
+    {
+      "path": "macro-catalyst-engine/data/jargonGlossary.js",
+      "role": "Built-In Fact Sheet (Data)",
+      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
+    },
+    {
+      "path": "macro-catalyst-engine/data/sectorsAndTickers.js",
+      "role": "Built-In Fact Sheet (Data)",
+      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
+    },
+    {
+      "path": "macro-catalyst-engine/data/strategiesAndPrinciples.js",
+      "role": "Built-In Fact Sheet (Data)",
+      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
+    },
+    {
+      "path": "macro-catalyst-engine/data/tickerInfluenceGraph.js",
+      "role": "Built-In Fact Sheet (Data)",
+      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
+    },
+    {
+      "path": "macro-catalyst-engine/index.html",
+      "role": "The Skeleton (HTML)",
+      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+    },
+    {
+      "path": "macro-catalyst-engine/js/components/academyView.js",
+      "role": "Screen Painter (UI Component)",
+      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+    },
+    {
+      "path": "macro-catalyst-engine/js/components/authGate.js",
+      "role": "Screen Painter (UI Component)",
+      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+    },
+    {
+      "path": "macro-catalyst-engine/js/components/chainReportView.js",
+      "role": "Screen Painter (UI Component)",
+      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+    },
+    {
+      "path": "macro-catalyst-engine/js/components/dailyBoardView.js",
+      "role": "Screen Painter (UI Component)",
+      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+    },
+    {
+      "path": "macro-catalyst-engine/js/components/nextWaveView.js",
+      "role": "Screen Painter (UI Component)",
+      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+    },
+    {
+      "path": "macro-catalyst-engine/js/components/scorecardView.js",
+      "role": "The Calculator Brain (Logic)",
+      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: renderScorecardView."
+    }
+  ],
+  "buildRecipe": [
+    "Create a new folder named macro-catalyst-engine/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
+    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
+    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like data/environmentScoreEngine.js) so changing words or weights never risks breaking code.",
+    "Write one clean calculation function modeled after getEnvironmentGrade() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Add an async fetch() helper to pull the live JSON feed, wrapped in a try/catch block that falls back to your built-in sample data if offline.",
+    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
+    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+  ],
+  "spreadsheetEquivalent": "Put your inputs (price, fees, win chance, volume) in cells B2:B8, write your unit-economics or expected-value math in B10:B14, and add a small two-column sensitivity table to see what happens when assumptions move.",
+  "guidePath": "/docs/guides/macro-catalyst-engine-guide.md"
+}

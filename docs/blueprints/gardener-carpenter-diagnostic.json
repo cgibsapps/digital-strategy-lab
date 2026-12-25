@@ -1,0 +1,156 @@
+{
+  "slug": "gardener-carpenter-diagnostic",
+  "title": "The Gardener vs. Carpenter Diagnostic",
+  "kind": "module",
+  "parentWorkbench": "human-os-workbench",
+  "parentTitle": "Human Operating System Workbench",
+  "track": "Track 07 • Social & Human Experiments",
+  "oneLiner": "Answer 12 balanced, anti-steering trade-offs to map your instincts across Soil Building vs. Outcome Control and Gift Economy vs. Nuclear Sanctuary, then build your Surrender List and Stewardship Ledger.",
+  "problem": "Turns a messy, hard-to-visualize decision into clear, interactive numbers you can test in seconds inside The Gardener vs. Carpenter Diagnostic.",
+  "analogy": "Think of it like a calm flight simulator for everyday human life—letting you practice tough conversations, fairer group gatherings, or better daily habits in a zero-stakes sandbox before real life happens.",
+  "ingredients": {
+    "staticData": "Separate data file(s) (js/data/diagnosticData.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
+    "liveFeeds": "None — runs 100% offline inside your browser using zero external servers or API keys.",
+    "storagePrivacy": "100% private in browser memory: nothing is sent to a server or stored in an account. Refreshing gives you a clean slate."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Load built-in defaults & listen for your choices",
+      "detail": "When The Gardener vs. Carpenter Diagnostic opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
+    },
+    {
+      "title": "Step 2: Translate your inputs through plain-English rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like computeScores) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+    },
+    {
+      "title": "Step 3: Check thresholds & build verdicts",
+      "detail": "The engine compares your calculated outputs against clear thresholds (like Green / Yellow / Red health cutoffs, break-even lines, or top-match scores) so the takeaway is obvious at a glance."
+    },
+    {
+      "title": "Step 4: Repaint the screen & prepare 1-click exports",
+      "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
+    }
+  ],
+  "workedExample": "Walkthrough in action: Tab 1 — 12 Anti-Steering Trade-Offs: Pick the option that genuinely feels closer to your real instinct on each scenario (or click *Fill Demo Answers* for a quick tour). Tab 2 — Your Archetype Matrix: Inspect where your coral dot lands across the 4 quadrants (*Reciprocal Gardener, Sanctuary Gardener, Civic Carpenter, High-Craft Carpenter*) and expand the Accessible Axis Breakdown Table.",
+  "keyFormulas": [],
+  "elements": [
+    {
+      "selector": "#surrControl",
+      "name": "Outcome I'm tempted to control:",
+      "kind": "Input",
+      "whatItDoes": "Lets you type or paste your own custom value into \"Outcome I'm tempted to control:\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #surrControl.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <input id=\"surrControl\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#surrControl) → wired in js/main.js"
+    },
+    {
+      "selector": "#surrSoil",
+      "name": "How I'll Garden the soil instead:",
+      "kind": "Input",
+      "whatItDoes": "Lets you type or paste your own custom value into \"How I'll Garden the soil instead:\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #surrSoil.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <input id=\"surrSoil\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#surrSoil) → wired in js/main.js"
+    },
+    {
+      "selector": "#stewHabit",
+      "name": "Reciprocity Habit:",
+      "kind": "Input",
+      "whatItDoes": "Lets you type or paste your own custom value into \"Reciprocity Habit:\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #stewHabit.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <input id=\"stewHabit\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#stewHabit) → wired in js/main.js"
+    },
+    {
+      "selector": "#stewRhythm",
+      "name": "Rhythm / Cadence:",
+      "kind": "Input",
+      "whatItDoes": "Lets you type or paste your own custom value into \"Rhythm / Cadence:\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #stewRhythm.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <input id=\"stewRhythm\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#stewRhythm) → wired in js/main.js"
+    },
+    {
+      "selector": "#suiteSwitcher",
+      "name": "Jump to another Human OS Suite tool",
+      "kind": "Dropdown",
+      "whatItDoes": "Lets you pick one preset category or option for \"Jump to another Human OS Suite tool\" from a curated list.",
+      "behindTheScenes": "Changing #suiteSwitcher fires a \"change\" event listener that looks up the matching record in the project's data list and updates all dependent outputs.",
+      "howToBuild": "Create a <select id=\"suiteSwitcher\"> with <option> items in HTML, then listen for \"change\" in JavaScript. Spreadsheet twin: a Data Validation dropdown paired with XLOOKUP.",
+      "whereItLives": "index.html (#suiteSwitcher) → wired in js/main.js"
+    },
+    {
+      "selector": "#prevQBtn",
+      "name": "← Previous",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"← Previous\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #prevQBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"prevQBtn\">← Previous</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#prevQBtn) → wired in js/main.js"
+    },
+    {
+      "selector": "#nextQBtn",
+      "name": "Next →",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"Next →\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #nextQBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"nextQBtn\">Next →</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#nextQBtn) → wired in js/main.js"
+    },
+    {
+      "selector": "#demoQuizBtn",
+      "name": "Fill Demo Answers",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"Fill Demo Answers\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #demoQuizBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"demoQuizBtn\">Fill Demo Answers</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#demoQuizBtn) → wired in js/main.js"
+    },
+    {
+      "selector": "#addSurrenderBtn",
+      "name": "+ Add to Surrender List",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"+ Add to Surrender List\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #addSurrenderBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"addSurrenderBtn\">+ Add to Surrender List</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#addSurrenderBtn) → wired in js/main.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/gardener-carpenter-diagnostic/index.html",
+      "role": "The Skeleton (HTML)",
+      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+    },
+    {
+      "path": "projects/gardener-carpenter-diagnostic/js/data/diagnosticData.js",
+      "role": "Built-In Fact Sheet (Data)",
+      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
+    },
+    {
+      "path": "projects/gardener-carpenter-diagnostic/js/main.js",
+      "role": "The Traffic Cop (Controller)",
+      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
+    },
+    {
+      "path": "projects/gardener-carpenter-diagnostic/js/utils/labShell.js",
+      "role": "The Calculator Brain (Logic)",
+      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: escapeHtml, showToast, copyText, downloadFile, initLabShell, openTip."
+    },
+    {
+      "path": "projects/gardener-carpenter-diagnostic/styles.css",
+      "role": "Paint & Layout (CSS)",
+      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+    }
+  ],
+  "buildRecipe": [
+    "Create a new folder named gardener-carpenter-diagnostic/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
+    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
+    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/diagnosticData.js) so changing words or weights never risks breaking code.",
+    "Write one clean calculation function modeled after computeScores() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
+    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+  ],
+  "spreadsheetEquivalent": "List your habits, scenarios, or guests in rows, score alignment or friction rules in columns, and summarize the best next script or schedule on a clean Dashboard tab.",
+  "guidePath": "/docs/guides/gardener-carpenter-diagnostic-guide.md"
+}

@@ -1,0 +1,78 @@
+{
+  "slug": "ownership-fog",
+  "title": "Ownership Fog — Cross-Functional Project Relay",
+  "kind": "module",
+  "parentWorkbench": "workplace-culture-os",
+  "parentTitle": "The Healthy Workplace OS",
+  "track": "Track 05 • The Healthy Workplace OS",
+  "oneLiner": "Trace ad-hoc ambushes, competing Excel trackers, and mid-stream contractor collisions across four lanes, then activate DRI, Front-Door Intake, Weekly Risk Boards, and Decision Receipts.",
+  "problem": "Turns a messy, hard-to-visualize decision into clear, interactive numbers you can test in seconds inside Ownership Fog — Cross-Functional Project Relay.",
+  "analogy": "Think of it like an MRI machine for everyday office friction—letting leaders and teammates toggle realistic workplace habits ON or OFF and watch morale, wasted hours, and hidden dollar costs respond live.",
+  "ingredients": {
+    "staticData": "Built-in scenarios and options baked right into the script (including: The Ad-Hoc Ambush, The Spreadsheet Mirage, The Contractor Collision, Single-Threaded Owner (DRI)) so you can click and explore immediately.",
+    "liveFeeds": "None — runs 100% offline inside your browser using zero external servers or API keys.",
+    "storagePrivacy": "100% private in browser memory: nothing is sent to a server or stored in an account. Refreshing gives you a clean slate."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Load built-in defaults & listen for your choices",
+      "detail": "When Ownership Fog — Cross-Functional Project Relay opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
+    },
+    {
+      "title": "Step 2: Translate your inputs through plain-English rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+    },
+    {
+      "title": "Step 3: Check thresholds & build verdicts",
+      "detail": "The engine compares your calculated outputs against clear thresholds (like Green / Yellow / Red health cutoffs, break-even lines, or top-match scores) so the takeaway is obvious at a glance."
+    },
+    {
+      "title": "Step 4: Repaint the screen & prepare 1-click exports",
+      "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
+    }
+  ],
+  "workedExample": "Start with the default scenario in Ownership Fog — Cross-Functional Project Relay, change just ONE slider or toggle switch, and watch how the main KPI cards and verdict badge recalculate immediately—that exact cause-and-effect link is the core rule powering the tool.",
+  "keyFormulas": [],
+  "elements": [
+    {
+      "selector": "#ofToggleAllBtn",
+      "name": "Clear All Fog ✓",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"Clear All Fog ✓\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #ofToggleAllBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"ofToggleAllBtn\">Clear All Fog ✓</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#ofToggleAllBtn) → wired in js/main.js"
+    },
+    {
+      "selector": "main",
+      "name": "Interactive Workspace & Presets",
+      "kind": "Workspace",
+      "whatItDoes": "Holds the dynamically rendered presets, sliders, toggles, and live results for Ownership Fog — Cross-Functional Project Relay.",
+      "behindTheScenes": "Because this module renders its interactive controls dynamically via JavaScript, turn on Live Element X-Ray above to automatically place numbered inspection badges on every button, slider, and chart currently visible on screen.",
+      "howToBuild": "Keep an empty <main id=\"app\"> shell in HTML, write a render(state) function that builds interactive controls from your data array, and attach event listeners to re-render on every change.",
+      "whereItLives": "projects/ownership-fog/index.html + js/main.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/ownership-fog/index.html",
+      "role": "The Skeleton (HTML)",
+      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+    },
+    {
+      "path": "projects/ownership-fog/js/main.js",
+      "role": "The Traffic Cop (Controller)",
+      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
+    }
+  ],
+  "buildRecipe": [
+    "Create a new folder named ownership-fog/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
+    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
+    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table so changing words or weights never risks breaking code.",
+    "Write one clean calculation function that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
+    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+  ],
+  "spreadsheetEquivalent": "Place team size, average salary, and four ON/OFF habit checkboxes at the top of a sheet, then multiply wasted hours per week × hourly rate × 52 weeks to show the annual dollar cost of friction vs. healthy habits.",
+  "guidePath": "/docs/guides/ownership-fog-guide.md"
+}

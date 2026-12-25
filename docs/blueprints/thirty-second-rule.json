@@ -1,0 +1,74 @@
+{
+  "slug": "thirty-second-rule",
+  "title": "“The 30-Second Rule” Songwriting Chart",
+  "kind": "module",
+  "parentWorkbench": "music-culture-lab",
+  "parentTitle": "Music Industry, Craft & Live-Show Lab",
+  "track": "Track 02 • Honest Money, Odds & Deals",
+  "oneLiner": "Ever notice how modern songs skip the intro and wrap up in under three minutes? Guess today’s numbers first, then see how streaming’s 30-second payout clock reshaped six decades of pop songwriting.",
+  "problem": "Most listeners feel like songs got shorter and faster recently without knowing the exact economic rule behind it: streaming platforms only count a paid stream once you listen past 30 seconds.",
+  "analogy": "Think of it like a transparent kitchen scale for money and probability—stripping away marketing hype, hidden fees, and house markups so you see what a deal or wager is actually worth.",
+  "ingredients": {
+    "staticData": "Built-in scenarios and options baked right into the script (including: Intro Before Vocals (sec), Average Hit Length (sec), Avg Major-Album Tracks, Your 2020s Guess) so you can click and explore immediately.",
+    "liveFeeds": "None — runs 100% offline inside your browser using zero external servers or API keys.",
+    "storagePrivacy": "100% private in browser memory: nothing is sent to a server or stored in an account. Refreshing gives you a clean slate."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Load built-in defaults & listen for your choices",
+      "detail": "When “The 30-Second Rule” Songwriting Chart opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
+    },
+    {
+      "title": "Step 2: Translate your inputs through plain-English rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+    },
+    {
+      "title": "Step 3: Check thresholds & build verdicts",
+      "detail": "The engine compares your calculated outputs against clear thresholds (like Green / Yellow / Red health cutoffs, break-even lines, or top-match scores) so the takeaway is obvious at a glance."
+    },
+    {
+      "title": "Step 4: Repaint the screen & prepare 1-click exports",
+      "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
+    }
+  ],
+  "workedExample": "Walkthrough in action: Most listeners feel like songs got shorter and faster recently without knowing the exact economic rule behind it: streaming platforms only count a paid stream once you listen past 30 seconds. Log your gut guess for 2020s intro length, average song length, and typical album track count, then click Reveal the Data to inspect 6 decades of Chart.js songwriting trends and accessible tables.",
+  "keyFormulas": [],
+  "elements": [
+    {
+      "selector": "main",
+      "name": "Interactive Workspace & Presets",
+      "kind": "Workspace",
+      "whatItDoes": "Holds the dynamically rendered presets, sliders, toggles, and live results for “The 30-Second Rule” Songwriting Chart.",
+      "behindTheScenes": "Because this module renders its interactive controls dynamically via JavaScript, turn on Live Element X-Ray above to automatically place numbered inspection badges on every button, slider, and chart currently visible on screen.",
+      "howToBuild": "Keep an empty <main id=\"app\"> shell in HTML, write a render(state) function that builds interactive controls from your data array, and attach event listeners to re-render on every change.",
+      "whereItLives": "projects/thirty-second-rule/index.html + js/main.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/thirty-second-rule/index.html",
+      "role": "The Skeleton (HTML)",
+      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+    },
+    {
+      "path": "projects/thirty-second-rule/js/main.js",
+      "role": "The Traffic Cop (Controller)",
+      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
+    },
+    {
+      "path": "projects/thirty-second-rule/styles.css",
+      "role": "Paint & Layout (CSS)",
+      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+    }
+  ],
+  "buildRecipe": [
+    "Create a new folder named thirty-second-rule/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
+    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
+    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table so changing words or weights never risks breaking code.",
+    "Write one clean calculation function that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
+    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+  ],
+  "spreadsheetEquivalent": "Put your inputs (price, fees, win chance, volume) in cells B2:B8, write your unit-economics or expected-value math in B10:B14, and add a small two-column sensitivity table to see what happens when assumptions move.",
+  "guidePath": "/docs/guides/thirty-second-rule-guide.md"
+}

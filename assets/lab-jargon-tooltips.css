@@ -127,3 +127,19 @@ body.lab-jargon-dark .lab-jargon-tip:focus {
         padding: 0 !important;
     }
 }
+
+.lab-jp-analogy {
+    margin: 0 0 0.45rem;
+    font-size: 0.80rem;
+    color: #0f4c5c;
+    background: #eff6ff;
+    border-left: 3px solid #0284c7;
+    padding: 0.42rem 0.58rem;
+    border-radius: 0 6px 6px 0;
+}
+
+.lab-jargon-popover.is-dark-pop .lab-jp-analogy {
+    color: #bae6fd;
+    background: rgba(14, 165, 233, 0.14);
+    border-left-color: #38bdf8;
+}

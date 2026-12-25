@@ -1,0 +1,165 @@
+{
+  "slug": "ordinary-tuesday-architect",
+  "title": "The Ordinary Tuesday Architect",
+  "kind": "module",
+  "parentWorkbench": "human-os-workbench",
+  "parentTitle": "Human Operating System Workbench",
+  "track": "Track 07 • Social & Human Experiments",
+  "oneLiner": "Score 8 life domains on a live radar chart to detect your single Lead Domino, script an aligned 2036 everyday Tuesday, run a Chaos Week 50% Rule stress test, and export a recurring Sunday Pivot .ics calendar block.",
+  "problem": "Turns a messy, hard-to-visualize decision into clear, interactive numbers you can test in seconds inside The Ordinary Tuesday Architect.",
+  "analogy": "Think of it like a calm flight simulator for everyday human life—letting you practice tough conversations, fairer group gatherings, or better daily habits in a zero-stakes sandbox before real life happens.",
+  "ingredients": {
+    "staticData": "Separate data file(s) (js/data/blueprintData.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
+    "liveFeeds": "None — runs 100% offline inside your browser using zero external servers or API keys.",
+    "storagePrivacy": "100% private in browser memory: nothing is sent to a server or stored in an account. Refreshing gives you a clean slate."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Load built-in defaults & listen for your choices",
+      "detail": "When The Ordinary Tuesday Architect opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
+    },
+    {
+      "title": "Step 2: Translate your inputs through plain-English rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like renderAudit, buildMarkdown, buildSundayPivotIcs) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+    },
+    {
+      "title": "Step 3: Check thresholds & build verdicts",
+      "detail": "The engine compares your calculated outputs against clear thresholds (like Green / Yellow / Red health cutoffs, break-even lines, or top-match scores) so the takeaway is obvious at a glance."
+    },
+    {
+      "title": "Step 4: Repaint the screen & prepare 1-click exports",
+      "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
+    }
+  ],
+  "workedExample": "Walkthrough in action: Tab 1 — 360° Life Audit & Lead Domino: Drag each of the 8 sliders (Health, Finance, Relationships, Purpose, Passion, Career, Learning, Time Mastery) on gut instinct—or click *Load Realistic Sample Profile*. Watch the live SVG radar update and read the dark Lead Domino box identifying which single domain creates the biggest ripple lift. Tab 2 — 2036 Ordinary Tuesday: Write your Deep Why, Morning/Mid-Day/Evening weekday rhythm, and Legacy note in the present tense (Identity Shift phrasing).",
+  "keyFormulas": [],
+  "elements": [
+    {
+      "selector": "#yearTheme",
+      "name": "Current Year Theme Name (A compass, not a brittle resolution",
+      "kind": "Input",
+      "whatItDoes": "Lets you type or paste your own custom value into \"Current Year Theme Name (A compass, not a brittle resolution\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #yearTheme.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <input id=\"yearTheme\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#yearTheme) → wired in js/main.js"
+    },
+    {
+      "selector": "#suiteSwitcher",
+      "name": "Jump to another Human OS Suite tool",
+      "kind": "Dropdown",
+      "whatItDoes": "Lets you pick one preset category or option for \"Jump to another Human OS Suite tool\" from a curated list.",
+      "behindTheScenes": "Changing #suiteSwitcher fires a \"change\" event listener that looks up the matching record in the project's data list and updates all dependent outputs.",
+      "howToBuild": "Create a <select id=\"suiteSwitcher\"> with <option> items in HTML, then listen for \"change\" in JavaScript. Spreadsheet twin: a Data Validation dropdown paired with XLOOKUP.",
+      "whereItLives": "index.html (#suiteSwitcher) → wired in js/main.js"
+    },
+    {
+      "selector": "#deepWhy",
+      "name": "Your Deep \"Why\" (Who relies on you in 2036, and what legacy ",
+      "kind": "Text Box",
+      "whatItDoes": "Lets you type or paste your own custom value into \"Your Deep \"Why\" (Who relies on you in 2036, and what legacy \" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #deepWhy.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <textarea id=\"deepWhy\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#deepWhy) → wired in js/main.js"
+    },
+    {
+      "selector": "#tueMorning",
+      "name": "Morning (Energy & Mindset)",
+      "kind": "Text Box",
+      "whatItDoes": "Lets you type or paste your own custom value into \"Morning (Energy & Mindset)\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #tueMorning.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <textarea id=\"tueMorning\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#tueMorning) → wired in js/main.js"
+    },
+    {
+      "selector": "#tueMidday",
+      "name": "Mid-Day (Contribution & Deep Focus)",
+      "kind": "Text Box",
+      "whatItDoes": "Lets you type or paste your own custom value into \"Mid-Day (Contribution & Deep Focus)\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #tueMidday.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <textarea id=\"tueMidday\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#tueMidday) → wired in js/main.js"
+    },
+    {
+      "selector": "#tueEvening",
+      "name": "Evening (Connection & Recovery)",
+      "kind": "Text Box",
+      "whatItDoes": "Lets you type or paste your own custom value into \"Evening (Connection & Recovery)\" so the tool evaluates your real situation.",
+      "behindTheScenes": "Reads #tueEvening.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "howToBuild": "Use <textarea id=\"tueEvening\"> in HTML and read .value inside an input or click event listener.",
+      "whereItLives": "index.html (#tueEvening) → wired in js/main.js"
+    },
+    {
+      "selector": "#loadSampleBtn",
+      "name": "Load Realistic Sample Profile",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"Load Realistic Sample Profile\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #loadSampleBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"loadSampleBtn\">Load Realistic Sample Profile</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#loadSampleBtn) → wired in js/main.js"
+    },
+    {
+      "selector": "#resetAuditBtn",
+      "name": "Reset All",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"Reset All\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #resetAuditBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"resetAuditBtn\">Reset All</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#resetAuditBtn) → wired in js/main.js"
+    },
+    {
+      "selector": "#toggleChaosBtn",
+      "name": "Simulate a Chaos Week (Run Stress Test)",
+      "kind": "Button",
+      "whatItDoes": "Triggers \"Simulate a Chaos Week (Run Stress Test)\"—loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking #toggleChaosBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
+      "howToBuild": "Create <button type=\"button\" id=\"toggleChaosBtn\">Simulate a Chaos Week (Run Stress Test)</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
+      "whereItLives": "index.html (#toggleChaosBtn) → wired in js/main.js"
+    },
+    {
+      "selector": "#downloadIcsBtn",
+      "name": "Download Sunday Pivot Calendar (.ics)",
+      "kind": "Button",
+      "whatItDoes": "Packages your live results via \"Download Sunday Pivot Calendar (.ics)\" so you can paste or save them in one click.",
+      "behindTheScenes": "Gathers the current state object into a clean plain-English summary (or CSV text) and calls navigator.clipboard.writeText() or triggers a browser Blob download.",
+      "howToBuild": "Create <button id=\"downloadIcsBtn\">Download Sunday Pivot Calendar (.ics)</button> and attach a click listener calling navigator.clipboard.writeText(summaryText).",
+      "whereItLives": "index.html (#downloadIcsBtn) → wired in js/main.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/ordinary-tuesday-architect/index.html",
+      "role": "The Skeleton (HTML)",
+      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+    },
+    {
+      "path": "projects/ordinary-tuesday-architect/js/data/blueprintData.js",
+      "role": "Built-In Fact Sheet (Data)",
+      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
+    },
+    {
+      "path": "projects/ordinary-tuesday-architect/js/main.js",
+      "role": "The Traffic Cop (Controller)",
+      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
+    },
+    {
+      "path": "projects/ordinary-tuesday-architect/js/utils/labShell.js",
+      "role": "The Calculator Brain (Logic)",
+      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: escapeHtml, showToast, copyText, downloadFile, initLabShell, openTip."
+    },
+    {
+      "path": "projects/ordinary-tuesday-architect/styles.css",
+      "role": "Paint & Layout (CSS)",
+      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+    }
+  ],
+  "buildRecipe": [
+    "Create a new folder named ordinary-tuesday-architect/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
+    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
+    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/blueprintData.js) so changing words or weights never risks breaking code.",
+    "Write one clean calculation function modeled after renderAudit() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
+    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+  ],
+  "spreadsheetEquivalent": "List your habits, scenarios, or guests in rows, score alignment or friction rules in columns, and summarize the best next script or schedule on a clean Dashboard tab.",
+  "guidePath": "/docs/guides/ordinary-tuesday-architect-guide.md"
+}

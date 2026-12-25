@@ -1,0 +1,169 @@
+{
+  "slug": "workplace-culture-os",
+  "title": "The Healthy Workplace OS",
+  "kind": "workbench",
+  "track": "Track 05 • People & Team Leadership",
+  "oneLiner": "Twelve playable workplace autopsies organized across four leadership wings: trace communication leaks, invisible work, interim paralysis, performative seat-time, survival cliques, six-figure shelfware waste, and solo-specialist onboarding—and steal the operating habits that fix them.",
+  "problem": "Most workplace advice stops at vague slogans (“communicate better,” “boost morale”) while ignoring real structural breakdowns: gatekept context, invisible judgment, interim drift, locked permissions, and flat-pay erosion.",
+  "analogy": "Think of The Healthy Workplace OS like a Swiss Army knife where 12 focused tools share one sturdy handle—you can flip between parts without opening 12 browser tabs or losing your pinned context.",
+  "ingredients": {
+    "staticData": "Configured centrally in assets/lab-workbench-registry.js, listing all 12 module tabs, wings, tour slides, and optional pinned context fields.",
+    "liveFeeds": "The workbench shell itself runs 100% client-side with zero external calls (individual modules inside may call free public APIs—switch scope to Active Module to inspect each part).",
+    "storagePrivacy": "Remembers your optional pinned notes in browser localStorage (key: cgibsonlab_suite_ctx_workplace-culture-os_v1) and your last open tab in sessionStorage—everything stays privately on your device."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: One shared shell reads the master registry",
+      "detail": "When you open /projects/workplace-culture-os/, assets/lab-workbench.js reads data-suite=\"workplace-culture-os\" from the page body and pulls its 12-module blueprint from assets/lab-workbench-registry.js."
+    },
+    {
+      "title": "Step 2: Switching tabs mounts keep-alive iframes",
+      "detail": "Clicking any module tab loads /projects/<module-slug>/?embed=true inside a same-origin iframe and hides—never destroys—previously opened tabs so your sliders and notes stay alive when you flip back."
+    },
+    {
+      "title": "Step 3: Automatic height fitting & clean embedding",
+      "detail": "A ResizeObserver and MutationObserver watch the active module's content height and expand the frame smoothly so you never fight awkward double scrollbars."
+    },
+    {
+      "title": "Step 4: Shareable ?module= deep-linking",
+      "detail": "Each tab switch updates the address bar (?module=<slug>) via history.replaceState so copying the URL takes someone straight to that exact part."
+    }
+  ],
+  "workedExample": "Click any tab in the The Healthy Workplace OS switcher rail—for example, Signal Loss — Communication Breakdown Autopsy. Notice the URL updates to ?module=signal-loss, the active module loads inside the stage, and when you click Part 2 and return to Part 1, every slider you moved is still right where you left it.",
+  "modulesOverview": [
+    {
+      "slug": "signal-loss",
+      "title": "Signal Loss — Communication Breakdown Autopsy",
+      "desc": "Run four real workplace communication meltdowns (Quiet Gatekeeper, Invisible Bench, Hallway Ambush, Decision Amnesia) across a 4-floor org cutaway, pull the X-Ray Lens, and flip lightweight leadership switches."
+    },
+    {
+      "slug": "rumor-vacuum",
+      "title": "The Rumor Vacuum — Transparency & Trust Simulator",
+      "desc": "Drag a 72-hour silence clock to watch vague executive spin spawn worse rumors than bad news, then open four honest Decision Window lanes to rebuild trust."
+    },
+    {
+      "slug": "leadership-handover",
+      "title": "The Leadership Handover — 90-Day Transition Board",
+      "desc": "Compare Interim Drift, Day-One Bulldozer, and Steward Handover choices across six checkpoints—including the middle-management layering trap and Managing-Up Tax."
+    },
+    {
+      "slug": "invisible-work-ledger",
+      "title": "The Invisible Work Ledger — Craft X-Ray & Recognition Mixer",
+      "desc": "Scrub beneath surface deliverables to reveal hidden judgment, track 12-month institutional amnesia, and mix structural appreciation currencies—even on a $0 payroll budget."
+    },
+    {
+      "slug": "glass-box-ladder",
+      "title": "The Glass Box Ladder — Career Advancement & Silent Pay Cut",
+      "desc": "Graph real purchasing power loss across 2.5+ years with zero raises or COLA against replacement-hire costs, then test unconventional staff pitches under Black Box vs. Glass Box rules."
+    },
+    {
+      "slug": "motivation-equalizer",
+      "title": "The Motivation Equalizer — 6-Channel Team Console",
+      "desc": "Mix 6 real motivation drivers across 5 mislabeled team profiles, hit the Baseline Fairness Gate, test blanket perks failing, and unlock tailored curves with Ask, Don’t Guess."
+    },
+    {
+      "slug": "flexibility-stress-test",
+      "title": "The Flexibility Stress Test — Presence vs. Output Simulator",
+      "desc": "Allocate a 5-day workweek across Physical Anchors, Deep Craft, and Virtual Syncs to expose low-vision seat-time theater, commute taxes, and the Closer-Job Flight Risk line."
+    },
+    {
+      "slug": "culture-drift",
+      "title": "Culture Drift — Floorplan & Survival Clique Diagnostic",
+      "desc": "Explore an interactive floorplan contrasting joy-policing, “try harder” deflections, and mission hypocrisy against Adult Leadership Standards—plus the Connect Two Cliques reality check."
+    },
+    {
+      "slug": "tolerance-tax",
+      "title": "The Tolerance Tax — Mistreatment Cost & Speak-Up Safety Check",
+      "desc": "Weigh short-term avoidance against the real 12-month financial and attrition tax of toxic leaders or protected producers, and audit Performative vs. Real Zero-Tolerance reporting."
+    },
+    {
+      "slug": "stack-friction-tax",
+      "title": "The Stack Friction Tax — Shelfware, Contractors & Locked Keys",
+      "desc": "Compare $140K of unused software and redundant contractor spend against denied 4% team raises, and navigate the Locked-Keys Drupal trap via permission advocacy or a strategy pivot."
+    },
+    {
+      "slug": "ownership-fog",
+      "title": "Ownership Fog — Cross-Functional Project Relay",
+      "desc": "Trace ad-hoc ambushes, competing Excel trackers, and mid-stream contractor collisions across four lanes, then activate DRI, Front-Door Intake, Weekly Risk Boards, and Decision Receipts."
+    },
+    {
+      "slug": "day-one-without-map",
+      "title": "Day One Without a Map — Onboarding a “Party of One”",
+      "desc": "Separate Craft (what you hired them for) from the Org Map (keys, politics, intake, norms), walk five Week-1 tripwires, and install a non-technical manager onboarding blueprint."
+    }
+  ],
+  "elements": [
+    {
+      "selector": "#wbModuleNav",
+      "name": "Module Switcher Rail",
+      "kind": "Navigation",
+      "whatItDoes": "Lets you jump instantly between all 12 tools inside The Healthy Workplace OS without leaving the page.",
+      "behindTheScenes": "Clicking a tab calls activateModule(slug), which hides other mounted iframes, mounts or reveals the chosen iframe, and syncs the URL parameter (?module=...).",
+      "howToBuild": "Render one <button> per item in your modules array, store iframes in a JavaScript Map keyed by slug, and toggle iframe.hidden = (slug !== activeSlug).",
+      "whereItLives": "assets/lab-workbench.js (#wbModuleNav)"
+    },
+    {
+      "selector": "#wbNotesToggleBtn",
+      "name": "Shared Notes / Context Drawer",
+      "kind": "Button",
+      "whatItDoes": "Opens a collapsible strip where you can pin details (like team size, trip name, or client name) that stay handy across every module in this suite.",
+      "behindTheScenes": "Saves each keystroke to browser localStorage as a small JSON object so your notes persist even if you refresh.",
+      "howToBuild": "Attach an input event listener that calls localStorage.setItem(KEY, JSON.stringify(values)) and reloads it on page boot.",
+      "whereItLives": "assets/lab-workbench.js (#wbNotesToggleBtn)"
+    },
+    {
+      "selector": "#wbTourTriggerBtn",
+      "name": "3-Slide Quick Tour (? Tour)",
+      "kind": "Button",
+      "whatItDoes": "Opens a quick, skippable 3-slide welcome guide explaining what the workbench does and where to start.",
+      "behindTheScenes": "Checks a localStorage seen-flag on first visit and renders a lightweight accessible modal dialog with Next/Back/Skip buttons.",
+      "howToBuild": "Keep an array of 3 slide strings, track slideIndex = 0..2, and store 'seen=1' in localStorage when dismissed.",
+      "whereItLives": "assets/lab-workbench.js (#wbTourTriggerBtn)"
+    },
+    {
+      "selector": "#wbStage",
+      "name": "Live Module Stage (Keep-Alive Iframes)",
+      "kind": "Stage",
+      "whatItDoes": "Displays the currently selected interactive tool seamlessly inside the workbench frame.",
+      "behindTheScenes": "Injects #wb-embed-normalize CSS into each same-origin iframe to hide duplicate navbars and auto-fits the frame height using ResizeObserver.",
+      "howToBuild": "Create an <iframe src='/projects/slug/?embed=true'>, wait for its load event, measure contentDocument.body.scrollHeight, and set iframe.style.height.",
+      "whereItLives": "assets/lab-workbench.js (#wbStage)"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/workplace-culture-os/index.html",
+      "role": "Workbench Shell (HTML)",
+      "plain": "Lightweight wrapper page tagging data-suite=\"workplace-culture-os\" and loading the shared workbench runtime."
+    },
+    {
+      "path": "assets/lab-workbench-registry.js",
+      "role": "Master Catalog (Data)",
+      "plain": "Single JSON-like registry defining every workbench's title, tabs, groups, and hints."
+    },
+    {
+      "path": "assets/lab-workbench.js",
+      "role": "Workbench Engine (JavaScript)",
+      "plain": "Builds the top bar, module switcher, 3-slide tour, notes drawer, and keep-alive iframe stage centrally for all 15 suites."
+    },
+    {
+      "path": "assets/lab-workbench.css",
+      "role": "Workbench Styling (CSS)",
+      "plain": "Provides the crisp editorial frame, sticky mobile switcher, and responsive layout."
+    },
+    {
+      "path": "assets/lab-blueprint-drawer.js",
+      "role": "How It's Built & X-Ray Engine",
+      "plain": "Powers this slide-over plain-English guide and live Element X-Ray inspector across every module."
+    }
+  ],
+  "buildRecipe": [
+    "Build each individual tool first as a clean standalone folder (/projects/<slug>/) that supports a ?embed=true query parameter to hide its outer header.",
+    "Create one shared registry file (lab-workbench-registry.js) listing each workbench ID and its ordered array of module slugs and descriptions.",
+    "Create a thin workbench index.html containing a mount point for tabs (#wbModuleNav) and an empty stage box (#wbStage).",
+    "Write a controller script that creates one <iframe> per clicked module, stores it in a Map so state stays alive when switching tabs, and syncs ?module=<slug> in the address bar.",
+    "Add a ResizeObserver inside each same-origin iframe load handler so the embedded tool always stretches to its natural height."
+  ],
+  "spreadsheetEquivalent": "Think of a multi-tab Excel or Google Sheets workbook where a Table of Contents tab lets you jump cleanly between specialized calculator tabs while sharing one pinned Assumptions box.",
+  "guidePath": "/docs/guides/workplace-culture-os-guide.md"
+}

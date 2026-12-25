@@ -1,0 +1,104 @@
+{
+  "slug": "travel-money-decoder",
+  "title": "Travel Money & “Pay in USD?” Trap Decoder",
+  "kind": "module",
+  "parentWorkbench": "travel-command-suite",
+  "parentTitle": "Rollcall & Smart Travel Command Suite",
+  "track": "Track 04 • Planners & Utilities",
+  "oneLiner": "Pulls live daily exchange rates across 20 currencies to show how much you lose clicking “Pay in USD” at foreign card readers, alongside clear local tipping and tax rules.",
+  "problem": "Foreign card terminals and ATMs often ask “Pay in USD?” as a friendly favor—quietly tacking on a 6–9% hidden markup while travelers also guess awkwardly at local tipping norms.",
+  "analogy": "Think of it like a smart travel notebook and pocket calculator fused together—doing the annoying time-zone, weather, currency, or group-split math automatically so you can focus on the trip.",
+  "ingredients": {
+    "staticData": "Separate data file(s) (js/data/currenciesData.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
+    "liveFeeds": "Pulls live data from: Frankfurter / European Central Bank (free daily mid-market foreign currency exchange rates).",
+    "storagePrivacy": "100% private in browser memory: nothing is sent to a server or stored in an account. Refreshing gives you a clean slate."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Load built-in defaults & listen for your choices",
+      "detail": "When Travel Money & “Pay in USD?” Trap Decoder opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
+    },
+    {
+      "title": "Step 2: Fetch fresh public data with an offline safety net",
+      "detail": "Pulls live data from: Frankfurter / European Central Bank (free daily mid-market foreign currency exchange rates). If a live feed is ever slow or offline, the app falls back gracefully so it never breaks."
+    },
+    {
+      "title": "Step 3: Translate your inputs through plain-English rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like calculateMoneyBreakdown, buildMoneyCheatSheet) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+    },
+    {
+      "title": "Step 4: Check thresholds & build verdicts",
+      "detail": "The engine compares your calculated outputs against clear thresholds (like Green / Yellow / Red health cutoffs, break-even lines, or top-match scores) so the takeaway is obvious at a glance."
+    },
+    {
+      "title": "Step 5: Repaint the screen & prepare 1-click exports",
+      "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
+    }
+  ],
+  "workedExample": "Walkthrough in action: Foreign card terminals and ATMs often ask “Pay in USD?” as a friendly favor—quietly tacking on a 6–9% hidden markup while travelers also guess awkwardly at local tipping norms. Pulls live daily exchange rates from the free Frankfurter (ECB) API, compares No-FX Local Currency vs. 3% FX Card vs. the “Pay in USD” DCC trap side-by-side, and pairs each country with plain-English tipping and VAT etiquette.",
+  "keyFormulas": [],
+  "elements": [
+    {
+      "selector": "main",
+      "name": "Interactive Workspace & Presets",
+      "kind": "Workspace",
+      "whatItDoes": "Holds the dynamically rendered presets, sliders, toggles, and live results for Travel Money & “Pay in USD?” Trap Decoder.",
+      "behindTheScenes": "Because this module renders its interactive controls dynamically via JavaScript, turn on Live Element X-Ray above to automatically place numbered inspection badges on every button, slider, and chart currently visible on screen.",
+      "howToBuild": "Keep an empty <main id=\"app\"> shell in HTML, write a render(state) function that builds interactive controls from your data array, and attach event listeners to re-render on every change.",
+      "whereItLives": "projects/travel-money-decoder/index.html + js/main.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/travel-money-decoder/index.html",
+      "role": "The Skeleton (HTML)",
+      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+    },
+    {
+      "path": "projects/travel-money-decoder/js/components/moneyInput.js",
+      "role": "Screen Painter (UI Component)",
+      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+    },
+    {
+      "path": "projects/travel-money-decoder/js/components/moneyOutput.js",
+      "role": "Screen Painter (UI Component)",
+      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+    },
+    {
+      "path": "projects/travel-money-decoder/js/data/currenciesData.js",
+      "role": "Built-In Fact Sheet (Data)",
+      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
+    },
+    {
+      "path": "projects/travel-money-decoder/js/main.js",
+      "role": "The Traffic Cop (Controller)",
+      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
+    },
+    {
+      "path": "projects/travel-money-decoder/js/services/fxService.js",
+      "role": "Data & Sync Bridge (Service)",
+      "plain": "Handles talking to browser localStorage or free public APIs/Edge Functions—with graceful offline fallbacks."
+    },
+    {
+      "path": "projects/travel-money-decoder/js/utils/moneyMath.js",
+      "role": "The Calculator Brain (Logic)",
+      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: escapeHtml, calculateMoneyBreakdown, buildMoneyCheatSheet, copyToClipboard."
+    },
+    {
+      "path": "projects/travel-money-decoder/styles.css",
+      "role": "Paint & Layout (CSS)",
+      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+    }
+  ],
+  "buildRecipe": [
+    "Create a new folder named travel-money-decoder/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
+    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
+    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/currenciesData.js) so changing words or weights never risks breaking code.",
+    "Write one clean calculation function modeled after calculateMoneyBreakdown() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Add an async fetch() helper to pull the live JSON feed, wrapped in a try/catch block that falls back to your built-in sample data if offline.",
+    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
+    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+  ],
+  "spreadsheetEquivalent": "Use one Inputs tab for dates, people, and budgets, a Reference tab for destinations or weights, and a Summary tab using SUM, weighted shares, and simple IF flags.",
+  "guidePath": "/docs/guides/travel-money-decoder-guide.md"
+}
