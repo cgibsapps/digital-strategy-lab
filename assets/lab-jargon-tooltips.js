@@ -2324,6 +2324,42 @@
     "plain": "Separating the price of an apartment from the price of a garage spot so only residents who actually own a car pay for parking.",
     "why": "Stops car-free renters from silently subsidizing $175\u2013$325/month of concrete garage construction they never use.",
     "analogy": "Like letting airline passengers pay only for checked bags they actually bring instead of baking two suitcases into every ticket."
+  },
+  "True Effective Wage": {
+    "title": "True Effective Hourly Wage",
+    "plain": "Your real hourly take-home pay once you add unpaid commuting hours to your workweek and subtract the cash you spend just getting to work and running errands.",
+    "why": "A $5,000 raise or $250 cheaper rent that forces an extra hour of daily highway driving often leaves you earning less per actual hour of life.",
+    "analogy": "Like bragging about a $25/hour side gig while forgetting you spent 2 unpaid hours driving there and $15 in gas."
+  },
+  "Dead-Time Tax": {
+    "title": "Windshield Dead-Time Tax",
+    "plain": "The share of travel time where your hands, eyes, and attention are locked onto traffic\u2014unlike walking (which counts as exercise) or riding rail (where you can read or decompress).",
+    "why": "Forty minutes behind a steering wheel in stop-and-go traffic drains vastly more waking energy than a 35-minute train ride or 20-minute walk.",
+    "analogy": "Like sitting in a waiting room with no phone or book versus reading a novel in a sunny caf\u00e9."
+  },
+  "Moving Friction": {
+    "title": "Relocation & Transaction Friction",
+    "plain": "All the one-time cash burned just to change zip codes: movers, double rent or home-selling commissions, security deposits, furniture swaps, and buying a car if moving to a car-dependent town.",
+    "why": "Even a move that saves $350/month can take 2 to 4 years just to earn back $10,000\u2013$35,000 in upfront switching costs.",
+    "analogy": "Like switching cell carriers to save $15/month while paying a $400 early-termination fee."
+  },
+  "State Tax Mirage": {
+    "title": "The No-Income-Tax State Mirage",
+    "plain": "The surprise gap between a state's headline 0% income tax rate and its higher property taxes, sales taxes, toll roads, and home/auto insurance bills.",
+    "why": "Moving from a 5%\u20137% income tax city to a 0% income tax suburb rarely saves the full headline tax percentage once total local overhead hits.",
+    "analogy": "Like a 'no cover charge' bar where every drink costs $6 more."
+  },
+  "Career Optionality": {
+    "title": "Career-Switching Optionality",
+    "plain": "How many strong employers in your field sit within a realistic commute\u2014so if a boss changes or layoffs hit, you can switch jobs without selling your house or uprooting your life again.",
+    "why": "Dense metros act as quiet career insurance; moving to a low-employer town for one remote job creates high risk if return-to-office rules change.",
+    "analogy": "Like living near 12 grocery stores instead of relying on one corner shop that might close next spring."
+  },
+  "Social Rebuild Lag": {
+    "title": "Social Rebuild Lag (12\u201324 Months)",
+    "plain": "The realistic time and effort it takes after moving to a new city to go from polite acquaintances back to close friends who'd pick you up from the airport.",
+    "why": "Spreadsheet relocation calculators count $0 for starting over socially\u2014even though loneliness in Year 1 is the #1 reason people regret a 'cheaper' move.",
+    "analogy": "Like replanting a mature shade tree: the new sapling will grow, but you won't sit under its shade this summer."
   }
 };
 

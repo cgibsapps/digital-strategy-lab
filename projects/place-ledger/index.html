@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Place Ledger — Housing, Urbanism &amp; Physical Space Workbench | cgibsonlab.com</title>
-  <meta name="description" content="8-module Housing, Urbanism &amp; Physical Space Workbench: Big City Worth-It Grader, Rent vs. Buy vs. Invest, Car vs. Transit Decoder, 15-Minute Block Sandbox, Screens vs. Sidewalks, City as Your Living Room, Third-Place Orbit Diagnostic, and Hidden Parking Tax X-Ray.">
+  <title>The Place Ledger — 10-Module Housing, Urbanism &amp; Physical Space Workbench | cgibsonlab.com</title>
+  <meta name="description" content="Complete 10-module, 3-wing Housing, Urbanism &amp; Physical Space Workbench: Big City Worth-It Grader, Rent vs. Buy vs. Invest, Car vs. Transit Decoder, 15-Minute Block Sandbox, Screens vs. Sidewalks, City as Your Living Room, Third-Place Orbit Diagnostic, Hidden Parking Tax X-Ray, Commute Time Thief, and Relocation Reality Simulator.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +25,7 @@
           <div class="pl-breadcrumb">
             <a href="/" class="pl-back-link">&larr; Digital Strategy Lab</a>
             <span aria-hidden="true">/</span>
-            <span class="pl-eyebrow-tag">Housing, Urbanism &amp; Physical Space &bull; 2 Wings &bull; 8 Modules</span>
+            <span class="pl-eyebrow-tag">Housing, Urbanism &amp; Physical Space &bull; 3 Wings &bull; 10 Modules</span>
           </div>
           <h1 class="pl-title">The Place Ledger</h1>
           <p class="pl-subtitle">
@@ -35,7 +35,7 @@
 
         <div class="pl-header-actions">
           <span class="pl-method-pill" title="100% browser-side educational model using late-2026 U.S. benchmarks">
-            Late-2026 Baselines &bull; Zero Logins
+            Complete 10-Module Suite &bull; Zero Logins
           </span>
           <div class="pl-action-row">
             <button type="button" id="openTourBtn" class="pl-btn pl-btn-ghost">? Quick Tour</button>
@@ -67,7 +67,7 @@
           </div>
 
           <div class="pl-drawer-section">
-            <div class="pl-drawer-label">2. Or Tune Your Own Shared Baseline (Syncs Across All 8 Modules)</div>
+            <div class="pl-drawer-label">2. Or Tune Your Own Shared Baseline (Syncs Across All 10 Modules)</div>
             <div class="pl-drawer-inputs">
               <label class="pl-field">
                 <span>Annual Household Income <strong id="profIncomeVal" class="pl-mono">$105k</strong></span>
@@ -98,17 +98,21 @@
       </div>
     </section>
 
-    <!-- 2-Tier Workbench Switcher: Wing Switcher + Active Wing Module Rail -->
+    <!-- 3-Wing Switcher + Active Wing Module Rail -->
     <nav class="pl-tab-nav" aria-label="The Place Ledger wings and modules">
       <div class="pl-container">
-        <div class="pl-wing-bar" role="group" aria-label="Switch workbench wing">
-          <button type="button" class="pl-wing-btn" data-wing-btn="wing-1" aria-pressed="false">
-            <span class="pl-wing-tag">Wing 01 &bull; 3 Modules</span>
+        <div class="pl-wing-bar pl-wing-bar-3" role="group" aria-label="Switch workbench wing">
+          <button type="button" class="pl-wing-btn is-active" data-wing-btn="wing-1" aria-pressed="true">
+            <span class="pl-wing-tag">Wing 01 &bull; 01&ndash;03</span>
             <strong>Money, Cars &amp; City Math</strong>
           </button>
-          <button type="button" class="pl-wing-btn is-active" data-wing-btn="wing-2" aria-pressed="true">
-            <span class="pl-wing-tag">Wing 02 &bull; 5 Modules &bull; NEW</span>
+          <button type="button" class="pl-wing-btn" data-wing-btn="wing-2" aria-pressed="false">
+            <span class="pl-wing-tag">Wing 02 &bull; 04&ndash;08</span>
             <strong>Space, Blocks &amp; Belonging</strong>
+          </button>
+          <button type="button" class="pl-wing-btn" data-wing-btn="wing-3" aria-pressed="false">
+            <span class="pl-wing-tag">Wing 03 &bull; 09&ndash;10</span>
+            <strong>Time &amp; Relocation Capstones</strong>
           </button>
         </div>
 
@@ -116,49 +120,35 @@
       </div>
     </nav>
 
-    <!-- Keep-Alive Module Stage (8 Modules Across 2 Wings) -->
+    <!-- Keep-Alive Module Stage (All 10 Modules Across 3 Wings) -->
     <main class="pl-container pl-stage">
-      <!-- Wing 01 Panels -->
-      <section id="panel-worth-it-grader" role="tabpanel" class="pl-panel" hidden></section>
+      <!-- Wing 01 Panels (01–03) -->
+      <section id="panel-worth-it-grader" role="tabpanel" class="pl-panel"></section>
       <section id="panel-rent-buy-invest" role="tabpanel" class="pl-panel" hidden></section>
       <section id="panel-car-vs-transit" role="tabpanel" class="pl-panel" hidden></section>
 
-      <!-- Wing 02 Panels -->
-      <section id="panel-spatial-sandbox" role="tabpanel" class="pl-panel"></section>
+      <!-- Wing 02 Panels (04–08) -->
+      <section id="panel-spatial-sandbox" role="tabpanel" class="pl-panel" hidden></section>
       <section id="panel-screens-vs-sidewalks" role="tabpanel" class="pl-panel" hidden></section>
       <section id="panel-city-living-room" role="tabpanel" class="pl-panel" hidden></section>
       <section id="panel-orbit-diagnostic" role="tabpanel" class="pl-panel" hidden></section>
       <section id="panel-parking-tax-xray" role="tabpanel" class="pl-panel" hidden></section>
 
+      <!-- Wing 03 Capstone Panels (09–10) -->
+      <section id="panel-commute-time-thief" role="tabpanel" class="pl-panel" hidden></section>
+      <section id="panel-relocation-simulator" role="tabpanel" class="pl-panel" hidden></section>
+
       <!-- Sequential Workflow Footer -->
       <div class="pl-workflow-bar">
         <button type="button" id="prevModuleBtn" class="pl-btn pl-btn-ghost">&larr; Previous</button>
-        <span class="pl-workflow-note">Hover or tap any dotted term for a plain-English definition &bull; Saved privately in browser localStorage</span>
+        <span class="pl-workflow-note">Hover or tap any dotted term for a plain-English definition &bull; All 10 modules saved privately in browser localStorage</span>
         <button type="button" id="nextModuleBtn" class="pl-btn pl-btn-secondary">Next &rarr;</button>
       </div>
-
-      <!-- Optional Sprint 3 Capstone Preview -->
-      <details class="pl-roadmap-strip">
-        <summary>
-          <span><strong>Optional Capstone Add-Ons (Future):</strong> 2 Final Modules to Reach 10/10</span>
-          <span class="pl-pill-muted">Preview</span>
-        </summary>
-        <div class="pl-roadmap-grid">
-          <div class="pl-roadmap-item">
-            <strong>09 &middot; Commute &amp; Errand Time Thief</strong>
-            <p>Converts weekly driving into full 16-hour waking days lost per year and recalculates your true effective hourly wage.</p>
-          </div>
-          <div class="pl-roadmap-item">
-            <strong>10 &middot; Relocation Reality Simulator ("Should I Actually Move?")</strong>
-            <p>5-year Stay vs. Move capstone factoring state/local tax shifts, career optionality, moving friction &amp; social rebuild lag.</p>
-          </div>
-        </div>
-      </details>
     </main>
 
     <footer class="pl-footer">
       <div class="pl-container pl-footer-inner">
-        <span><strong>The Place Ledger</strong> &bull; Built for <a href="/">cgibsonlab.com</a> &bull; Educational urbanism &amp; life-math model (not financial advice).</span>
+        <span><strong>The Place Ledger</strong> (10-Module Flagship Suite) &bull; Built for <a href="/">cgibsonlab.com</a> &bull; Educational urbanism &amp; life-math model (not financial advice).</span>
         <span>Zero servers &bull; Zero tracking &bull; 100% client-side</span>
       </div>
     </footer>
@@ -168,7 +158,7 @@
   <div id="plTourModal" class="pl-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tourTitle" hidden>
     <div class="pl-modal-card">
       <div id="tourStep" class="pl-kicker">Quick Tour &middot; 1 of 3</div>
-      <h3 id="tourTitle">Two Connected Wings, One Honest Place Ledger</h3>
+      <h3 id="tourTitle">Three Wings, Ten Honest Urbanism &amp; Life-Math Tools</h3>
       <p id="tourBody" class="pl-modal-body"></p>
       <div class="pl-modal-actions">
         <button type="button" id="tourSkipBtn" class="pl-btn pl-btn-ghost">Skip Tour</button>

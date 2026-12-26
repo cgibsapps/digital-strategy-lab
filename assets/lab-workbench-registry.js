@@ -2838,8 +2838,8 @@ window.LAB_WORKBENCH_REGISTRY = {
       "track": "planners-utilities",
       "trackLabel": "Track 04 \u2022 Planners & Everyday Utilities",
       "audience": "life",
-      "eyebrow": "2-Wing, 8-Module Housing, Urbanism & Physical Space Workbench",
-      "tagline": "2-wing, 8-module workbench comparing walkable cities vs. car-dependent towns across true H+T cash, Rent vs. Buy, AAA car costs, a 6x6 15-minute sandbox, virtual vs. urban friends, functional living-room space, 7-day orbits, and the hidden parking tax.",
+      "eyebrow": "3-Wing, 10-Module Housing, Urbanism & Physical Space Workbench",
+      "tagline": "Complete 3-wing, 10-module workbench comparing walkable cities vs. car-dependent towns across true H+T cash, Rent vs. Buy, AAA car costs, a 6x6 15-minute sandbox, virtual vs. urban friends, functional living-room space, 7-day orbits, the hidden parking tax, commute time theft, and a 5-year Stay vs. Move relocation simulator.",
       "problems": [
         "is living in a big expensive city actually worth the higher rent",
         "should I rent and invest or buy a home in a high cost city",

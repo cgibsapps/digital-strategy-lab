@@ -1,11 +1,11 @@
 {
   "slug": "place-ledger",
-  "title": "The Place Ledger \u2014 2-Wing Housing, Urbanism & Physical Space Workbench (8 Modules)",
+  "title": "The Place Ledger \u2014 Complete 10-Module Housing, Urbanism & Physical Space Workbench",
   "kind": "standalone",
   "parentWorkbench": null,
   "parentTitle": "Flagship Housing & Urbanism Workbench",
   "track": "planners-utilities",
-  "oneLiner": "An 8-module, 2-wing workbench comparing walkable cities vs. car-dependent towns across true H+T cash, Rent vs. Buy vs. Invest, AAA 2026 car costs, a 6x6 15-minute block sandbox, virtual vs. urban belonging, functional living-room space, 7-day orbit porosity, and the hidden parking tax.",
+  "oneLiner": "A complete 3-wing, 10-module workbench comparing walkable cities vs. car-dependent towns across true H+T cash, Rent vs. Buy vs. Invest, AAA 2026 car costs, a 6x6 15-minute block sandbox, virtual vs. urban belonging, functional living-room space, 7-day orbit porosity, the hidden parking tax, waking days lost to commuting, and a 5-year Stay vs. Move relocation simulator.",
   "problem": "Most cost-of-living and housing calculators only look at sticker rent or mortgage payments\u2014hiding $1,072/mo car ownership costs, unpaid highway hours, unrecoverable homeownership phantom costs, and the physical trade-offs of walkable vs. car-dependent blocks.",
   "analogy": "Think of it like reading the full nutritional label on two restaurants instead of just comparing the appetizer price\u2014putting money, waking time, space, and real-world community on one honest receipt.",
   "ingredients": {
@@ -57,6 +57,16 @@
       "name": "Hidden Car-Free Renter Parking Tax",
       "formula": "Unbundled ? 0 : RequiredSpacesPerUnit * (CostPerSpace * 0.0082 + LandOpportunityShare)",
       "plain": "Estimates how much extra rent a car-free tenant silently pays every month when zoning laws force landlords to bundle parking spaces into apartment leases."
+    },
+    {
+      "name": "True Effective Hourly Wage",
+      "formula": "(AfterTaxAnnualIncome - AnnualTransportSpend) / (1920PaidHours + DeadTravelHoursPerYear)",
+      "plain": "Divides the money you actually keep after paying for your commute by all the hours you spend working plus trapped in unpaid dead travel time."
+    },
+    {
+      "name": "5-Year Cumulative Relocation Cash Delta",
+      "formula": "-UpfrontMovingAndCarFriction + Sum(Year 1..N: NetAfterTaxSalaryShift + StateTaxShift + H+TAnnualSavings)",
+      "plain": "Starts negative in Month 0 from moving, home-selling, or car-buying friction and tracks exactly which month your recurring savings cross back into positive territory."
     }
   ],
   "elements": [
@@ -122,36 +132,50 @@
       "kind": "Explorable Visual",
       "whatItDoes": "Visually morphs apartments, storefronts, trees, and asphalt parking bays as you drag parking-mandate sliders.",
       "behindTheScenes": "Solves exact residential and retail footprints remaining inside 139,392 buildable sq ft after mandatory parking stalls are carved out."
+    },
+    {
+      "selector": "#cmCalendarCard",
+      "name": "365-Day Waking-Year Calendar Wall",
+      "kind": "Explorable Visual",
+      "whatItDoes": "Highlights exact full 16-hour waking days lost to traffic/car errands versus reclaimed readable/active transit days.",
+      "behindTheScenes": "Converts annual work commute + errand hours into 16-hour waking blocks and paints 365 SVG day squares live."
+    },
+    {
+      "selector": "#relChartCard",
+      "name": "5-Year Stay vs. Move Break-Even Trajectory",
+      "kind": "Synthesis Chart",
+      "whatItDoes": "Plots pure cash/tax break-even alongside full life-adjusted value including commute time, career optionality, and Social Rebuild Lag.",
+      "behindTheScenes": "Runs computeRelocationSimulation() across 2\u201310 years, subtracting Year-0 switching friction and Year-1/2 social rebuild lag."
     }
   ],
   "files": [
     {
       "path": "projects/place-ledger/index.html",
-      "role": "The Skeleton \u2014 2-Wing shell, Shared Profile bar, 8 keep-alive panels & ? Tour"
+      "role": "The Skeleton \u2014 3-Wing shell, Shared Profile bar, 10 keep-alive panels & ? Tour"
     },
     {
       "path": "projects/place-ledger/styles.css",
-      "role": "Paint & Layout \u2014 Architectural field-ledger theme, floor-plan styles & mobile compaction"
+      "role": "Paint & Layout \u2014 Architectural field-ledger theme, floor-plan & calendar styles"
     },
     {
       "path": "projects/place-ledger/data/placeBenchmarks.js",
-      "role": "Fact Sheets \u2014 20 U.S. city/suburb benchmarks, 4 presets & late-2026 anchors"
+      "role": "Fact Sheets \u2014 20 U.S. city/suburb benchmarks (housing, cars, state taxes, employer density) & 4 presets"
     },
     {
       "path": "projects/place-ledger/data/jargonAdditions.json",
-      "role": "Plain-English Glossary \u2014 24 urbanism, housing & belonging tooltips"
+      "role": "Plain-English Glossary \u2014 30 urbanism, finance, mobility & relocation tooltips"
     },
     {
       "path": "projects/place-ledger/js/utils/*.js",
-      "role": "8 Pure Math Engines \u2014 Worth-It, Rent vs. Buy, Car vs. Transit, Sandbox, Screens vs. Sidewalks, Living Room, Orbit & Parking Tax"
+      "role": "10 Pure Math Engines \u2014 Worth-It, Rent vs. Buy, Car vs. Transit, Sandbox, Screens vs. Sidewalks, Living Room, Orbit, Parking Tax, Commute Time Thief & Relocation Simulator"
     },
     {
       "path": "projects/place-ledger/js/modules/*.js",
-      "role": "8 Screen Painters \u2014 Interactive controls + inline SVGs (Quadrant, Net Worth, Break-Even, 6x6 Grid, Constellation, Floor Plan, Orbit Radar & 4-Acre District)"
+      "role": "10 Screen Painters \u2014 Interactive controls + inline SVGs across all 3 wings"
     },
     {
       "path": "projects/place-ledger/js/main.js",
-      "role": "Traffic Cop \u2014 2-Wing routing, ?wing=/?module=/?embed=true, localStorage sync & Tour"
+      "role": "Traffic Cop \u2014 3-Wing routing, ?wing=1|2|3, ?module=, ?embed=true, localStorage sync & Tour"
     }
   ],
   "buildRecipe": [

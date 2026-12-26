@@ -21,6 +21,8 @@ export const BENCHMARK_META = {
 export const WALKABLE_CITIES = [
   {
     id: "dc",
+    effectiveIncomeTaxPct: 6.8,
+    careerOptionality: 93,
     name: "Washington, DC",
     neighborhoodExample: "Adams Morgan / Dupont / Capitol Hill",
     tier: "Walkable High-COL",
@@ -43,6 +45,8 @@ export const WALKABLE_CITIES = [
   },
   {
     id: "nyc",
+    effectiveIncomeTaxPct: 9.4,
+    careerOptionality: 99,
     name: "New York City",
     neighborhoodExample: "Brooklyn / Astoria / Upper West Side",
     tier: "Walkable High-COL",
@@ -65,6 +69,8 @@ export const WALKABLE_CITIES = [
   },
   {
     id: "sf",
+    effectiveIncomeTaxPct: 7.9,
+    careerOptionality: 96,
     name: "San Francisco",
     neighborhoodExample: "Mission / Hayes Valley / NoPa",
     tier: "Walkable High-COL",
@@ -87,6 +93,8 @@ export const WALKABLE_CITIES = [
   },
   {
     id: "boston",
+    effectiveIncomeTaxPct: 5.0,
+    careerOptionality: 92,
     name: "Boston / Cambridge",
     neighborhoodExample: "Somerville / South End / Back Bay",
     tier: "Walkable High-COL",
@@ -109,6 +117,8 @@ export const WALKABLE_CITIES = [
   },
   {
     id: "chicago",
+    effectiveIncomeTaxPct: 4.95,
+    careerOptionality: 89,
     name: "Chicago",
     neighborhoodExample: "Lincoln Park / Logan Square / Wicker Park",
     tier: "Transit-Rich Mid-COL",
@@ -131,6 +141,8 @@ export const WALKABLE_CITIES = [
   },
   {
     id: "philly",
+    effectiveIncomeTaxPct: 6.8,
+    careerOptionality: 83,
     name: "Philadelphia",
     neighborhoodExample: "Fishtown / Center City / Fairmount",
     tier: "Transit-Rich Mid-COL",
@@ -153,6 +165,8 @@ export const WALKABLE_CITIES = [
   },
   {
     id: "seattle",
+    effectiveIncomeTaxPct: 0.0,
+    careerOptionality: 91,
     name: "Seattle",
     neighborhoodExample: "Capitol Hill / Ballard / Fremont",
     tier: "Walkable High-COL",
@@ -175,6 +189,8 @@ export const WALKABLE_CITIES = [
   },
   {
     id: "minneapolis",
+    effectiveIncomeTaxPct: 6.4,
+    careerOptionality: 81,
     name: "Minneapolis",
     neighborhoodExample: "North Loop / Uptown / Northeast",
     tier: "Transit-Rich Mid-COL",
@@ -197,6 +213,8 @@ export const WALKABLE_CITIES = [
   },
   {
     id: "pittsburgh",
+    effectiveIncomeTaxPct: 6.0,
+    careerOptionality: 74,
     name: "Pittsburgh",
     neighborhoodExample: "Lawrenceville / Shadyside / Squirrel Hill",
     tier: "Walkable Mid-COL",
@@ -219,6 +237,8 @@ export const WALKABLE_CITIES = [
   },
   {
     id: "portland",
+    effectiveIncomeTaxPct: 8.6,
+    careerOptionality: 75,
     name: "Portland, OR",
     neighborhoodExample: "Hawthorne / Pearl District / Alberta",
     tier: "Walkable Mid-COL",
@@ -241,6 +261,8 @@ export const WALKABLE_CITIES = [
   },
   {
     id: "denver",
+    effectiveIncomeTaxPct: 4.4,
+    careerOptionality: 83,
     name: "Denver (Urban Core)",
     neighborhoodExample: "Capitol Hill / RiNo / LoHi",
     tier: "Walkable Mid-COL",
@@ -263,6 +285,8 @@ export const WALKABLE_CITIES = [
   },
   {
     id: "austin_core",
+    effectiveIncomeTaxPct: 0.0,
+    careerOptionality: 86,
     name: "Austin (Urban Core)",
     neighborhoodExample: "East Austin / South Congress",
     tier: "Hybrid Mid-COL",
@@ -288,6 +312,8 @@ export const WALKABLE_CITIES = [
 export const CAR_DEPENDENT_CITIES = [
   {
     id: "dallas_exurb",
+    effectiveIncomeTaxPct: 0.0,
+    careerOptionality: 82,
     name: "North Dallas / Frisco Exurb",
     neighborhoodExample: "Frisco / Prosper / FM 1385 Corridor",
     tier: "Car-Dependent Sunbelt Suburb",
@@ -311,6 +337,8 @@ export const CAR_DEPENDENT_CITIES = [
   },
   {
     id: "raleigh_suburb",
+    effectiveIncomeTaxPct: 4.25,
+    careerOptionality: 79,
     name: "Raleigh-Durham Suburb",
     neighborhoodExample: "Cary / Apex / Wake Forest",
     tier: "Car-Dependent Sunbelt Suburb",
@@ -334,6 +362,8 @@ export const CAR_DEPENDENT_CITIES = [
   },
   {
     id: "charlotte_suburb",
+    effectiveIncomeTaxPct: 4.25,
+    careerOptionality: 78,
     name: "Charlotte Outer Suburb",
     neighborhoodExample: "Ballantyne / Huntersville / Matthews",
     tier: "Car-Dependent Sunbelt Suburb",
@@ -357,6 +387,8 @@ export const CAR_DEPENDENT_CITIES = [
   },
   {
     id: "phoenix_suburb",
+    effectiveIncomeTaxPct: 2.5,
+    careerOptionality: 75,
     name: "Phoenix / Gilbert Suburb",
     neighborhoodExample: "Gilbert / Chandler / North Scottsdale",
     tier: "Car-Dependent Sunbelt Suburb",
@@ -380,6 +412,8 @@ export const CAR_DEPENDENT_CITIES = [
   },
   {
     id: "houston_suburb",
+    effectiveIncomeTaxPct: 0.0,
+    careerOptionality: 81,
     name: "Houston Outer Ring",
     neighborhoodExample: "Katy / Sugar Land / The Woodlands",
     tier: "Car-Dependent Sunbelt Suburb",
@@ -403,6 +437,8 @@ export const CAR_DEPENDENT_CITIES = [
   },
   {
     id: "nashville_suburb",
+    effectiveIncomeTaxPct: 0.0,
+    careerOptionality: 72,
     name: "Nashville Outer Suburb",
     neighborhoodExample: "Franklin / Murfreesboro / Hendersonville",
     tier: "Car-Dependent Mid-South",
@@ -426,6 +462,8 @@ export const CAR_DEPENDENT_CITIES = [
   },
   {
     id: "columbus_suburb",
+    effectiveIncomeTaxPct: 4.6,
+    careerOptionality: 73,
     name: "Columbus / Midwest Suburb",
     neighborhoodExample: "Dublin / Westerville / Grove City",
     tier: "Low-COL Midwest Suburb",
@@ -449,6 +487,8 @@ export const CAR_DEPENDENT_CITIES = [
   },
   {
     id: "small_town_remote",
+    effectiveIncomeTaxPct: 4.4,
+    careerOptionality: 30,
     name: "Quiet Small Town / Rural",
     neighborhoodExample: "Blue Ridge Foothills / Small College Town",
     tier: "Low-COL Remote Haven",
@@ -561,4 +601,13 @@ export function getWalkableCity(id) {
 
 export function getCarDependentCity(id) {
   return CAR_DEPENDENT_CITIES.find(c => c.id === id) || CAR_DEPENDENT_CITIES[0];
+}
+
+
+export function getAllPlaces() {
+  return [...WALKABLE_CITIES, ...CAR_DEPENDENT_CITIES];
+}
+
+export function getPlaceById(id) {
+  return getAllPlaces().find(c => c.id === id) || WALKABLE_CITIES[0];
 }

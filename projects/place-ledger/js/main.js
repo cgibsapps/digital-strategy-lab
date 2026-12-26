@@ -1,6 +1,6 @@
 /**
- * The Place Ledger — 2-Wing, 8-Module Workbench Shell Controller
- * Handles ?wing=1|2, ?module=<slug>, ?embed=true, Shared Place Profile drawer, ? Tour, and keep-alive modules.
+ * The Place Ledger — 3-Wing, 10-Module Workbench Shell Controller
+ * Handles ?wing=1|2|3, ?module=<slug>, ?embed=true, Shared Place Profile drawer, ? Tour, and keep-alive modules.
  */
 
 import {
@@ -28,23 +28,25 @@ import { mountScreensVsSidewalks } from "./modules/screensVsSidewalks.js";
 import { mountCityLivingRoom } from "./modules/cityLivingRoom.js";
 import { mountOrbitDiagnostic } from "./modules/orbitDiagnostic.js";
 import { mountParkingTaxXray } from "./modules/parkingTaxXray.js";
+import { mountCommuteTimeThief } from "./modules/commuteTimeThief.js";
+import { mountRelocationSimulator } from "./modules/relocationSimulator.js";
 import { initTooltipFallback } from "./components/tooltipFallback.js";
 
 const TOUR_SLIDES = [
   {
     step: "1 of 3",
-    title: "Two Connected Wings, One Honest Place Ledger",
-    body: "Wing 01 (3 modules) audits the wallet—sticker rent vs. hidden car & commute math, Rent vs. Buy vs. Invest, and AAA 2026 car costs. Wing 02 (5 modules) explores physical space, walkable blocks, virtual vs. real-world friends, weekly orbits, and the hidden parking tax."
+    title: "Three Wings, Ten Honest Urbanism & Life-Math Tools",
+    body: "Wing 01 audits housing & car cash (01–03). Wing 02 explores 15-minute blocks, virtual vs. urban friends, functional living-room space, 7-day orbits & parking taxes (04–08). Wing 03 finishes with the Commute Time Thief (09) and 5-Year Relocation Reality Simulator (10)."
   },
   {
     step: "2 of 3",
-    title: "One Shared Profile Drives All 8 Tools",
+    title: "One Shared Profile Drives All 10 Tools",
     body: "Expand the Place Profile bar at the top to pick a preset (like DC Urban Pro, Growing Family, or Quiet Remote Homebody) or enter your own income and cities. Every module syncs instantly—and stays 100% private in your browser."
   },
   {
     step: "3 of 3",
     title: "Honest Trade-Offs, Zero Urbanist Preaching",
-    body: "Every tool includes built-in counter-cases where suburbs, larger houses, cars, or online communities genuinely win—so you can test your own real life rather than read a lecture."
+    body: "Every tool includes built-in counter-cases where suburbs, larger houses, paid-off cars, remote towns, or online communities genuinely win—so you can stress-test your real life."
   }
 ];
 
@@ -138,6 +140,12 @@ function mountIfNeeded(modId) {
     case "parking-tax-xray":
       mountedModules[modId] = mountParkingTaxXray(panel, getState, updateState);
       break;
+    case "commute-time-thief":
+      mountedModules[modId] = mountCommuteTimeThief(panel, getState, updateState);
+      break;
+    case "relocation-simulator":
+      mountedModules[modId] = mountRelocationSimulator(panel, getState, updateState);
+      break;
     default:
       break;
   }
@@ -147,8 +155,9 @@ function renderWingTabs(wingId, activeModId) {
   const rail = document.getElementById("plTabRail");
   if (!rail) return;
   const mods = MODULE_LIST.filter(m => m.wing === wingId);
-  rail.classList.toggle("is-5-col", mods.length === 5);
+  rail.classList.toggle("is-2-col", mods.length === 2);
   rail.classList.toggle("is-3-col", mods.length === 3);
+  rail.classList.toggle("is-5-col", mods.length === 5);
 
   rail.innerHTML = mods.map(m => {
     const isAct = m.id === activeModId;
@@ -176,7 +185,6 @@ function setActiveModule(modId, { updateUrl = true } = {}) {
 
   mountIfNeeded(meta.id);
 
-  // Sync wing buttons
   document.querySelectorAll("[data-wing-btn]").forEach(btn => {
     const isAct = btn.dataset.wingBtn === meta.wing;
     btn.classList.toggle("is-active", isAct);
@@ -190,7 +198,6 @@ function setActiveModule(modId, { updateUrl = true } = {}) {
     if (panel) panel.hidden = m.id !== meta.id;
   });
 
-  // Update Prev / Next workflow buttons across all 8 modules
   const idx = MODULE_LIST.findIndex(m => m.id === meta.id);
   const prevBtn = document.getElementById("prevModuleBtn");
   const nextBtn = document.getElementById("nextModuleBtn");
@@ -200,7 +207,7 @@ function setActiveModule(modId, { updateUrl = true } = {}) {
   }
   if (nextBtn) {
     nextBtn.disabled = idx >= MODULE_LIST.length - 1;
-    nextBtn.textContent = idx < MODULE_LIST.length - 1 ? `${MODULE_LIST[idx + 1].num} ${MODULE_LIST[idx + 1].tabLabel} →` : "All 8 Complete";
+    nextBtn.textContent = idx < MODULE_LIST.length - 1 ? `${MODULE_LIST[idx + 1].num} ${MODULE_LIST[idx + 1].tabLabel} →` : "All 10 Complete";
   }
 
   if (updateUrl) {
@@ -271,7 +278,7 @@ function bootstrap() {
     });
   });
 
-  // Populate Profile Drawer City Selects & Presets
+  // Profile Drawer Presets & Inputs
   const presetWrap = document.getElementById("profPresets");
   if (presetWrap) {
     presetWrap.innerHTML = HOUSEHOLD_PRESETS.map(p => `
@@ -355,7 +362,7 @@ function bootstrap() {
     toggleProfBtn.setAttribute("aria-expanded", String(!isOpen));
   });
 
-  // Prev / Next buttons
+  // Prev / Next buttons across all 10 modules
   document.getElementById("prevModuleBtn")?.addEventListener("click", () => {
     const idx = MODULE_LIST.findIndex(m => m.id === state.activeModule);
     if (idx > 0) setActiveModule(MODULE_LIST[idx - 1].id);
@@ -379,7 +386,7 @@ function bootstrap() {
     renderProfileSummaryPill();
     hydrateProfileDrawerControls();
     syncAllMountedModules();
-    showToast("Reset all 8 modules to default 2026 baselines");
+    showToast("Reset all 10 modules to default 2026 baselines");
   });
 
   initTour();
@@ -396,6 +403,8 @@ function bootstrap() {
     startMod = "worth-it-grader";
   } else if (urlWing === "2" || urlWing === "wing-2") {
     startMod = "spatial-sandbox";
+  } else if (urlWing === "3" || urlWing === "wing-3") {
+    startMod = "commute-time-thief";
   }
   setActiveModule(startMod, { updateUrl: Boolean(urlMod || urlWing) });
 }

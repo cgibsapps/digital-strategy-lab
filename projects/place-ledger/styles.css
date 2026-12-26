@@ -1820,3 +1820,28 @@ input[type="range"] {
     gap: 0.25rem;
   }
 }
+
+
+/* ==========================================================================
+   Wing 03 & 3-Wing Switcher Additions (Complete 10-Module Suite)
+   ========================================================================== */
+
+.pl-wing-bar-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pl-tab-rail.is-2-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 860px) {
+  .pl-wing-bar-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .pl-tab-rail.is-2-col {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,6 +1,6 @@
 /**
- * Shared Workbench State & Persistence (Sprint 2 — 2 Wings, 8 Modules)
- * Backwards-compatible with Sprint 1 localStorage key: cgibsonlab_suite_ctx_place-ledger_v1
+ * Shared Workbench State & Persistence (v3.0 — Complete 3-Wing, 10-Module Suite)
+ * Backwards-compatible with Sprint 1 & Sprint 2 localStorage key: cgibsonlab_suite_ctx_place-ledger_v1
  */
 
 import { HOUSEHOLD_PRESETS, getWalkableCity, getCarDependentCity } from "../data/placeBenchmarks.js";
@@ -19,11 +19,17 @@ export const WINGS = [
     num: "Wing 02",
     label: "Space, Blocks & Belonging",
     subtitle: "5 Modules · 15-min grid, friends, living room, orbit & parking tax"
+  },
+  {
+    id: "wing-3",
+    num: "Wing 03",
+    label: "Time & Relocation Capstones",
+    subtitle: "2 Modules · Commute time thief & 5-year Stay vs. Move brief"
   }
 ];
 
 export const MODULE_LIST = [
-  // Wing 01 — Money, Cars & City Math (3 Modules)
+  // Wing 01 — Money, Cars & City Math (01–03)
   {
     id: "worth-it-grader",
     wing: "wing-1",
@@ -48,7 +54,7 @@ export const MODULE_LIST = [
     tabLabel: "Car vs. Transit",
     tagline: "AAA 2026 & mobility wallet"
   },
-  // Wing 02 — Space, Blocks & Belonging (5 Modules)
+  // Wing 02 — Space, Blocks & Belonging (04–08)
   {
     id: "spatial-sandbox",
     wing: "wing-2",
@@ -88,6 +94,23 @@ export const MODULE_LIST = [
     shortLabel: "Hidden Parking Tax X-Ray",
     tabLabel: "Parking Tax X-Ray",
     tagline: "How 'free' parking eats blocks"
+  },
+  // Wing 03 — Time & Decision Capstones (09–10)
+  {
+    id: "commute-time-thief",
+    wing: "wing-3",
+    num: "09",
+    shortLabel: "Commute & Errand Time Thief",
+    tabLabel: "Commute Time Thief",
+    tagline: "Waking days lost & true wage"
+  },
+  {
+    id: "relocation-simulator",
+    wing: "wing-3",
+    num: "10",
+    shortLabel: "Relocation Reality Simulator",
+    tabLabel: "Relocation Simulator",
+    tagline: "5-yr Stay vs. Move capstone"
   }
 ];
 
@@ -101,8 +124,8 @@ export function buildDefaultState() {
   const cityB = getCarDependentCity(defaultPreset.profile.carDependentCityId);
 
   return {
-    activeWing: "wing-2",
-    activeModule: "spatial-sandbox",
+    activeWing: "wing-1",
+    activeModule: "worth-it-grader",
     activePresetId: defaultPreset.id,
     tourSeen: false,
     profile: {
@@ -195,6 +218,28 @@ export function buildDefaultState() {
       structureType: "surface",
       unbundled: false,
       baseRent: cityA.rent1BR
+    },
+    commuteThief: {
+      presetId: "suburban-driver",
+      oneWayMins: 42,
+      officeDaysWk: 5,
+      mode: "drive",
+      errandHrsWk: 4.0,
+      monthlyTransportCost: 820,
+      reclaimablePct: 10
+    },
+    relocation: {
+      scenarioId: "dc-to-dallas",
+      originId: cityA.id,
+      targetId: cityB.id,
+      years: 5,
+      salaryChangePct: -5,
+      workPortability: "hybrid",
+      moveType: "renter",
+      needBuyCarOnMove: true,
+      originRootsScore: 75,
+      targetRootsScore: 15,
+      socialWeight: 4
     }
   };
 }
@@ -223,7 +268,9 @@ export function loadState() {
       screensSidewalks: { ...fallback.screensSidewalks, ...(parsed.screensSidewalks || {}) },
       livingRoom: { ...fallback.livingRoom, ...(parsed.livingRoom || {}) },
       orbit: { ...fallback.orbit, ...(parsed.orbit || {}) },
-      parkingXray: { ...fallback.parkingXray, ...(parsed.parkingXray || {}) }
+      parkingXray: { ...fallback.parkingXray, ...(parsed.parkingXray || {}) },
+      commuteThief: { ...fallback.commuteThief, ...(parsed.commuteThief || {}) },
+      relocation: { ...fallback.relocation, ...(parsed.relocation || {}) }
     };
     const modMeta = getModuleMeta(merged.activeModule);
     merged.activeModule = modMeta.id;
@@ -274,19 +321,30 @@ export function applyHouseholdPreset(state, presetId) {
   state.carTransit.parkingMonthly = cityA.parkingMonthly;
   state.carTransit.carCount = preset.profile.suburbCars.startsWith("two") ? 2 : 1;
 
-  // Sync Wing 02 baselines cleanly
+  // Sync Wing 02
   state.livingRoom.aptMonthlyCost = use2BR ? cityA.rent2BR : cityA.rent1BR;
   state.livingRoom.aptSqft = use2BR ? 1080 : 760;
   state.livingRoom.suburbMonthlyCost = Math.round(cityB.rent2BR * 1.25);
   state.parkingXray.baseRent = use2BR ? cityA.rent2BR : cityA.rent1BR;
 
+  // Sync Wing 03 (Capstones)
+  state.relocation.originId = cityA.id;
+  state.relocation.targetId = cityB.id;
+  state.relocation.scenarioId = "custom";
+  state.relocation.needBuyCarOnMove = preset.profile.cityCars === "none" && preset.profile.suburbCars !== "none";
+
   if (preset.id === "midcol-family") {
     state.livingRoom.suburbUsedIds = ["kitchen", "living", "primary", "office", "formal", "guest", "garage"];
+    state.relocation.targetRootsScore = 70;
+    state.relocation.workPortability = "remote";
   } else if (preset.id === "quiet-remote") {
     state.screensSidewalks.workMode = "remote";
     state.screensSidewalks.thirdPlaceVisitsWk = 1.5;
     state.screensSidewalks.driveMinToFriend = 26;
     state.screensSidewalks.onlineCommunityHrsWk = 10;
+    state.commuteThief.officeDaysWk = 0;
+    state.commuteThief.oneWayMins = 0;
+    state.relocation.workPortability = "remote";
   } else {
     state.livingRoom.suburbUsedIds = ["kitchen", "living", "primary", "office"];
   }
@@ -320,4 +378,7 @@ export function syncCitiesFromProfile(state) {
   state.livingRoom.aptMonthlyCost = use2BR ? cityA.rent2BR : cityA.rent1BR;
   state.livingRoom.aptSqft = use2BR ? 1080 : 760;
   state.parkingXray.baseRent = use2BR ? cityA.rent2BR : cityA.rent1BR;
+
+  state.relocation.originId = cityA.id;
+  state.relocation.targetId = cityB.id;
 }

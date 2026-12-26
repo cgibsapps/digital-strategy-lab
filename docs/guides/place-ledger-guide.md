@@ -1,109 +1,103 @@
-# The Place Ledger — Detailed Project Guide & Step-by-Step User Manual (v2 · 2 Wings, 8 Modules)
+# The Place Ledger — Detailed Project Guide & Step-by-Step User Manual (v3.0 · Complete 3-Wing, 10-Module Suite)
 
 **Live Workbench URL:** `https://cgibsonlab.com/projects/place-ledger/` (Clean shortcuts: `https://cgibsonlab.com/places` · `https://cgibsonlab.com/place-ledger`)  
-**Domain:** Housing, Urbanism & Physical Space | **Architecture:** 2-Wing Workbench (8 Live Modules)
+**Domain:** Housing, Urbanism & Physical Space | **Architecture:** 3-Wing Flagship Workbench (10 Live Modules)
 
 ---
 
 ## 1. What The Place Ledger Is (Plain-English Overview)
-**The Place Ledger** is a 100% browser-side Housing, Urbanism & Physical Space Workbench that replaces single-number sticker illusions with an honest four-currency balance sheet:
-1. **Total Cash (H+T):** Housing plus real vehicle ownership (depreciation, insurance, fuel, repairs, parking) or transit/rideshare costs.
-2. **Waking Life-Hours:** Unpaid highway commuting, car errands, and weekend house/yard chores contrasted with walkable routines.
-3. **Actually Used Physical Space:** Separating rooms you live in every day from dusty idle overhead—and counting walkable parks, cafes, libraries, and patios as your shared neighborhood living room.
-4. **Real-World Belonging & Urban Physics:** Contrasting online niche precision against physical third places, mapping your 7-day orbit porosity, designing a 15-minute block tile by tile, and exposing how "free" parking secretly taxes non-drivers.
-
-### The Core "Aha" Moments
-- **Wing 01 (Money, Cars & City Math — 3 Modules):** Flip **Sticker Rent Only** to **Reveal Hidden Costs** in Module 01 to watch AAA's late-2026 vehicle cost ($1,072/mo new car) reshape a "cheaper" move, test your real **Renter Discipline Rate** in Module 02, and build a **Car-Free Mobility Allowance Wallet** in Module 03.
-- **Wing 02 (Space, Blocks & Belonging — 5 Modules):** Paint a 6×6 city block in Module 04, watch 12 months of **Screens vs. Sidewalks** weak-tie compounding in Module 05, click individual rooms on a 2,455 sq ft NAHB late-2026 floor plan in Module 06, simulate 3 low-friction weekly routine swaps on a 7-day **Orbit Radar** in Module 07, and drag **Parking Minimums** down to zero in Module 08 to watch asphalt turn back into walkable storefronts and lower rent.
+**The Place Ledger** is a 100% browser-side Housing, Urbanism & Physical Space Workbench that strips away sticker-price illusions when deciding where and how to live. Instead of looking only at rent or home prices, it compares places across four honest currencies:
+1. **Total Cash (H+T + Taxes):** Housing, true vehicle ownership (depreciation, insurance, fuel, repairs, parking), transit/rideshare, state/local tax shifts, and upfront moving friction.
+2. **Waking Life-Hours:** Unpaid highway commuting, car errands, and weekend house/yard chores converted into full 16-hour waking days and your **True Effective Hourly Wage**.
+3. **Usable Physical Space:** Separating daily lived-in rooms from dusty idle overhead—and counting walkable parks, cafes, libraries, and patios as your shared neighborhood living room.
+4. **Real-World Belonging & Urban Physics:** Testing 15-minute block geometry, contrasting online niche precision against physical third places, mapping your 7-day orbit porosity, exposing the hidden parking tax, and sizing the 12–24 month **Social Rebuild Lag** when relocating.
 
 ---
 
-## 2. Why It Works
-- **Real-World Benchmarks (Late 2026):** Anchored in AAA's $12,863/yr ($1,072/mo) new-car cost, late-2026 ~7.15% mortgage rates, NAHB/Census Q3 2026 average new single-family home size (2,455 sq ft), Parking Reform Network & 2026 100-City parking-mandate data (~$39k structured garage space; Dallas & Denver 2025 minimum eliminations), and 2026 U.S. social-connection survey benchmarks (nearly 70% gather <=1–2x/mo; 43.9% say virtual chats do not equal in-person presence).
-- **Honest Counter-Cases Everywhere (Zero Urbanist Dogma):**
-  - *Growing Family* & *Quiet Remote Homebody* presets let lower-COL towns win an **A** in Module 01.
-  - *Renter Discipline Slider* proves when buying's forced savings beats renting in Module 02.
-  - *Paid-Off Used Car Break-Even Curve* pinpoints the exact weekly miles where owning a car wins in Module 03.
-  - *Rural Niche Hobbyist* shows when virtual friends are an irreplaceable lifeline in Module 05.
-  - *Family of 4 + Workshop* proves when 88% daily utilization makes a 2,455 sq ft house a true bargain in Module 06.
+## 2. Why It Works (Honest Counter-Cases Everywhere)
+Most housing and city calculators either preach urbanism or ignore cars and human connection. Every wing of **The Place Ledger** bakes in candid counter-cases so you can trust the verdict:
+- **Wing 01 (01–03):** *Growing Family* and *Quiet Remote Homebody* presets let lower-COL towns earn an **A**; the **Renter Discipline Rate** shows when buying's forced savings wins; the **Break-Even Mileage Curve** shows the exact weekly miles where a paid-off used car beats rideshare.
+- **Wing 02 (04–08):** The **15-Minute Sandbox** flags tight street parking on walkable blocks; **Screens vs. Sidewalks** includes a *Rural Niche Hobbyist* counter-case where online communities are a genuine lifeline; **City as Your Living Room** awards a suburban house the win when a family actually uses 85%+ of its rooms daily; **Hidden Parking Tax** shows how unbundling lets drivers pay transparently without subsidizing car storage through everyone's rent.
+- **Wing 03 Capstones (09–10):** **Commute & Errand Time Thief** shows how 100% remote work largely defeats the commute tax even in a suburb; **Relocation Reality Simulator** contrasts a *DC → Dallas* tax mirage against a *DC → Raleigh (Remote + Family Roots)* scenario where moving clearly wins.
 
 ---
 
 ## 3. How It Works Under the Hood
-### Complete File Architecture
+### Complete File Architecture (10 Modules, Zero Servers)
 ```text
 projects/place-ledger/
-├── index.html                           # 2-Wing Workbench Shell, Shared Place Profile drawer, ? Tour
-├── styles.css                           # Editorial Architectural Field-Ledger theme + Wing 02 interactive styles
+├── index.html                           # 3-Wing Workbench Shell, Shared Place Profile drawer, 10 keep-alive panels, ? Tour
+├── styles.css                           # Editorial Architectural Field-Ledger theme + responsive mobile compaction
 ├── data/
-│   ├── placeBenchmarks.js               # 12 walkable cities, 8 car-dependent areas, 4 presets, 2026 constants
-│   └── jargonAdditions.json             # 24 plain-English urbanism, finance & belonging tooltips
+│   ├── placeBenchmarks.js               # 20 U.S. walkable & car-dependent cities (rent, home, taxes, career density), 4 presets
+│   └── jargonAdditions.json             # 30 plain-English housing, finance, mobility & urbanism tooltips
 └── js/
-    ├── main.js                          # 2-Wing switcher, ?wing= / ?module= / ?embed=true routing, Shared Profile sync
-    ├── state.js                         # Backwards-compatible localStorage state across all 8 modules
+    ├── main.js                          # 3-Wing switcher, ?wing=1|2|3, ?module=, ?embed=true, Shared Profile sync
+    ├── state.js                         # Backwards-compatible localStorage state across all 10 modules
     ├── components/
-    │   └── tooltipFallback.js           # Standalone jargon popover fallback if site tooltip script is absent
+    │   └── tooltipFallback.js           # Standalone jargon popover fallback if global lab script is absent
     ├── utils/
     │   ├── formatters.js                # Currency/percent formatters, after-tax hourly wage, clipboard toast
     │   ├── worthItMath.js               # 01: H+T cash, commute valuation, weighted fit score & quadrant grade
     │   ├── rentBuyMath.js               # 02: 30-yr amortization, Phantom Costs, 3-curve net worth & tipping point
-    │   ├── carTransitMath.js            # 03: AAA 2026 buckets, Mobility Wallet & analytical break-even miles
+    │   ├── carTransitMath.js            # 03: AAA 2026 car buckets, Mobility Wallet & analytical break-even miles
     │   ├── sandboxMath.js               # 04: 6x6 Manhattan-distance walkability, tax yield & urban physics alerts
     │   ├── screensSidewalksMath.js      # 05: 12-month weak ties, inner-circle depth, Filter Precision & Unplug Fragility
     │   ├── livingRoomMath.js            # 06: 2,455 sq ft room-utilization audit, shared living room & chore hours
-    │   ├── orbitMath.js                 # 07: 7-day orbit porosity scoring & low-friction swap simulation
-    │   └── parkingTaxMath.js            # 08: 4-acre land-split math, bundled rent surcharge, walk gap & heat spike
+    │   ├── orbitMath.js                 # 07: 7-day orbit porosity scoring & 3 low-friction swap simulations
+    │   ├── parkingTaxMath.js            # 08: 4-acre land-split math, bundled rent surcharge, walk gap & heat spike
+    │   ├── commuteTimeMath.js           # 09: 16-hr waking days stolen, dead vs. reclaimed time & True Effective Wage
+    │   └── relocationMath.js            # 10: 5-yr cash/tax shift, moving/car friction, career optionality & social rebuild lag
     └── modules/
         ├── worthItGrader.js             # 01 UI + SVG Worth-It Quadrant
         ├── rentBuyInvest.js             # 02 UI + SVG 3-Line Net Worth Chart + Phantom Cost X-Ray
         ├── carVsTransit.js              # 03 UI + Mobility Wallet Bar + SVG Break-Even Curve
         ├── spatialSandbox.js            # 04 UI + Direct-Manipulation 6x6 Block Grid
         ├── screensVsSidewalks.js        # 05 UI + SVG 12-Month Trajectory + Social Constellation Rings
-        ├── cityLivingRoom.js            # 06 UI + Clickable SVG Floor Plan + Shared City Room Toggles
+        ├── cityLivingRoom.js            # 06 UI + Clickable 2,455 sq ft House Blueprint + Shared City Room Toggles
         ├── orbitDiagnostic.js           # 07 UI + 7-Day Selector + SVG Concentric Orbit Radar + 3 Swap Cards
-        └── parkingTaxXray.js            # 08 UI + Live Morphing 2D 4-Acre Overhead District Map SVG
+        ├── parkingTaxXray.js            # 08 UI + Live Morphing 2D 4-Acre Overhead District Map SVG
+        ├── commuteTimeThief.js          # 09 UI + 365-Day Waking-Year Calendar Wall + Effective Wage Waterfall
+        └── relocationSimulator.js       # 10 UI + 5-Yr Break-Even Trajectory SVG + 4-Pillar Stay-vs-Move Scorecard
 ```
 
-### Storage & Privacy Boundary
-- Runs **100% client-side** with zero servers, zero logins, and zero API bills.
-- Saves privately in browser `localStorage` under `cgibsonlab_suite_ctx_place-ledger_v1`. Click **Reset** in the header to restore default 2026 baselines.
+### Privacy & Persistence
+- Runs **100% locally in your browser** with zero APIs, zero servers, and zero logins.
+- All edits persist privately under `localStorage` key `cgibsonlab_suite_ctx_place-ledger_v1`. Click **Reset** in the header anytime to restore factory late-2026 defaults.
 
 ---
 
-## 4. Step-by-Step Instructions for Every Wing & Module
+## 4. Step-by-Step Instructions for All 3 Wings & 10 Modules
 
-### Top Shell & 2-Wing Switcher
-1. **Shared Place Profile (`Edit Profile & Presets ▾`):** Choose one of 4 household presets (*DC Urban Pro*, *Growing Family*, *Quiet Remote Homebody*, *Two-Car Suburb Illusion*) or tune income, adults, cities, and planning horizon. Every module updates immediately.
-2. **Wing Switcher (`Wing 01` vs. `Wing 02`):** Switch between **Wing 01: Money, Cars & City Math (Modules 01–03)** and **Wing 02: Space, Blocks & Belonging (Modules 04–08)**—or deep-link directly via `?wing=1`, `?wing=2`, or `?module=<slug>`.
+### Shared Shell Controls
+1. **Shared Place Profile (`Edit Profile & Presets ▾`):** Pick one of 4 household presets (*DC Urban Pro*, *Growing Family*, *Quiet Remote Homebody*, *Two-Car Suburb Illusion*) or set your own income, adults, cities, and horizon. Every module updates immediately.
+2. **3-Wing Switcher:** Switch seamlessly between **Wing 01 (01–03)**, **Wing 02 (04–08)**, and **Wing 03 Capstones (09–10)**, step sequentially with **Previous / Next**, or share any direct `?module=<slug>` link via **Copy Module Link**.
 
-### Wing 01 · Money, Cars & City Math
-- **01 · Big City Worth-It Grader (`?module=worth-it-grader`):** Toggle **Sticker Rent Only** vs. **Reveal Hidden Costs (H+T + Time)**, adjust Place A/B rents, car counts, commute hours, time valuation (`0%–100%`), and 10 lifestyle priority sliders to see your **A+ to C** grade and SVG Quadrant pin.
-- **02 · Rent vs. Buy vs. Invest (`?module=rent-buy-invest`):** Pick a city chip, slide your **Renter Discipline Rate (0%–100%)**, and inspect the 3-curve net worth chart, Year-1 Phantom Cost X-Ray, and Discipline Tipping Point.
-- **03 · Car vs. Transit Decoder (`?module=car-vs-transit`):** Choose a vehicle archetype, inspect where every dollar goes (Loan/Depreciation vs. Insurance vs. Fuel), configure your **Mobility Allowance Wallet**, and check the exact **Paid-Off Used Car Break-Even Mileage**.
+### Wing 01 · Money, Cars & City Math (01–03)
+- **01 · Big City Worth-It Grader (`?module=worth-it-grader`):** Flip **Sticker Rent Only** vs. **Reveal Hidden Costs (H+T + Time)**, tune rents, car counts, commute hours, time valuation (`0%–100%`), and 10 priority sliders to see your **A+ to C** grade and SVG Quadrant pin.
+- **02 · Rent vs. Buy vs. Invest (`?module=rent-buy-invest`):** Pick a city chip, slide your **Renter Discipline Rate (`0%–100%`)**, and compare the 3-curve net worth chart, Year-1 Phantom Cost X-Ray, and Discipline Tipping Point.
+- **03 · Car vs. Transit Decoder (`?module=car-vs-transit`):** Choose a vehicle archetype, audit loan/depreciation vs. insurance/gas/parking, configure your **Mobility Allowance Wallet**, and check the **Paid-Off Used Car Break-Even Mileage**.
 
-### Wing 02 · Space, Blocks & Belonging
-- **04 · 15-Minute Block Sandbox (`?module=spatial-sandbox`):**
-  1. Pick a starter neighborhood preset (*Adams Morgan / Streetcar Block*, *Auto-Centric Sunbelt Suburb*, *Balanced Missing-Middle*, or *Clean Slate*).
-  2. Select any of the 8 architectural brushes and click or drag across the 6×6 block around **Your Front Door**.
-  3. Watch Walkable Errands %, Avg Errand Minutes, Private Space, Vitality, Quiet, Parking Ease, City Tax Productivity, and honest urban-physics warnings update live.
-- **05 · Screens vs. Sidewalks (`?module=screens-vs-sidewalks`):**
-  1. Load one of 4 social presets (*Virtual-First*, *Walkable Urban Presence*, *Hybrid Bridge*, or *Rural Niche Hobbyist*).
-  2. Adjust Weekly Third-Place Visits, Travel Time to Nearest Friend, Online Community Hours, Spontaneity Rate, Local Niche Peer Density, and Work Mode.
-  3. Inspect **Tuesday-Night Hang Odds**, **Unplug Fragility**, the **12-Month Trajectory Curve**, and your **Social Constellation Rings**.
-- **06 · City as Your Living Room (`?module=city-living-room`):**
-  1. Pick a preset (*Urban Solo/Couple*, *Family of 4 + Workshop*, or *Tiny 520 sq ft Studio*).
-  2. **Click rooms directly on the SVG 2,455 sq ft house blueprint** to toggle them between *USED* (teal) and *IDLE* (hatched), and adjust monthly cost and weekly lawn/chore hours.
-  3. On the right, tune your urban apartment size/cost and toggle up to 5 walkable **Shared Neighborhood Rooms** (Park, Corner Café, Library, Patio, Gym) to compare **Cost per Actually Used Sq Ft** and annual chore hours saved.
-- **07 · Third-Place & Orbit Diagnostic (`?module=orbit-diagnostic`):**
-  1. Load a preset (*Closed Windshield Loop*, *Remote Home Capsule*, or *Porous Walkable Orbit*) or pick each day's routine from Monday through Sunday.
-  2. Read your **Porosity Score (0–100)**, Windshield Hours, and Casual Touchpoints on the **Concentric Orbit Radar SVG**.
-  3. Click any of the **3 Low-Friction Routine Swaps** (*Tuesday Anchor*, *Thursday Zero-Key Hang*, *Saturday Foot Loop*) to watch your radar expand outward live.
-- **08 · Hidden Parking Tax & Sprawl X-Ray (`?module=parking-tax-xray`):**
-  1. Tap a policy chip (*Reform-Leading Walkable 0.0 Min*, *Moderate Urban 1.0*, *Traditional Sunbelt 2.0*, or *Big-Box Asphalt Sea*) or click **Apply 2026 Reform**.
-  2. Drag **Required Spaces / Apt** and **Required Retail / 1k SF**, swap **Parking Construction Type** (*Surface* vs. *Structured Garage* vs. *Underground*), and toggle **Unbundle Parking from Rent**.
-  3. Watch the **2D 4-Acre Overhead District Map** physically shrink or expand storefronts vs. asphalt parking bays while tracking Hidden Car-Free Renter Tax, Homes Lost to Parking, Storefront Walk Gap, Tax Yield per Acre, and Summer Heat-Island Spike.
+### Wing 02 · Space, Blocks & Belonging (04–08)
+- **04 · 15-Minute Block Sandbox (`?module=spatial-sandbox`):** Pick a starter preset, choose one of 8 architectural brushes, and click or drag across the 6×6 block around **Your Front Door** to watch walkability, yards, quiet, parking ease, tax yield, and urban-physics warnings shift live.
+- **05 · Screens vs. Sidewalks (`?module=screens-vs-sidewalks`):** Load one of 4 social presets, adjust weekly third-place visits, friend distance, online hours, and spontaneity, and inspect **Tuesday-Night Hang Odds**, **Unplug Fragility**, the **12-Month Trajectory Curve**, and **Social Constellation Rings**.
+- **06 · City as Your Living Room (`?module=city-living-room`):** Click individual rooms on the **2,455 sq ft house floor plan** to mark daily used vs. idle space, toggle up to 5 walkable **Shared Neighborhood Rooms**, and compare **Cost per Actually Used Sq Ft** plus annual chore hours saved.
+- **07 · Third-Place Orbit Diagnostic (`?module=orbit-diagnostic`):** Map your Monday–Sunday routine to measure **Orbit Porosity (0–100)** on the Concentric Orbit Radar, then toggle 3 low-friction weekly routine swaps to watch your orbit expand live.
+- **08 · Hidden Parking Tax X-Ray (`?module=parking-tax-xray`):** Drag **Required Spaces / Apt** and **Retail / 1k SF**, swap parking construction type, or click **Apply 2026 Reform** and **Unbundle Parking** to watch a 4-acre district morph between asphalt and walkable storefronts.
+
+### Wing 03 · Time & Relocation Capstones (09–10)
+- **09 · Commute & Errand Time Thief (`?module=commute-time-thief`):**
+  1. Tap a preset (*Suburban Car Commuter*, *Hybrid Metro / Walkable*, *100% Remote*, or *Super-Commuter Trap*) or dial your one-way commute minutes, in-office days, weekly car errands, monthly transport spend, travel mode, and reclaimable reading/exercise %.
+  2. Inspect your **365-Day Waking Year Wall** (each terracotta square = one full 16-hour waking day stolen by traffic/car errands; each teal square = reclaimed reading/exercise time).
+  3. Read the **Effective Hourly Wage Waterfall** to see how unpaid travel hours and transport bills compress your nominal after-tax hourly pay—plus the exact monthly rent premium that would break even.
+  4. Click **Copy Audit** to copy your waking-day and wage summary.
+- **10 · Relocation Reality Simulator (`?module=relocation-simulator`):**
+  1. Pick one of 4 real-world test moves (*DC → North Dallas*, *NYC → Chicago*, *DC → Raleigh Family + Roots*, or *Sunbelt Suburb → DC Career Leap*)—or click **Sync Top Profile** to pull your exact Place A & Place B cities from the Shared Profile.
+  2. Set any Origin City → Target City across all 20 curated U.S. benchmarks (each carrying real late-2026 state/local effective income tax rates and employer-density scores), expected salary change (`-20%` to `+30%`), horizon (`2–10 years`), remote portability, renter vs. home-sale move type, car-buying friction, and existing local roots (`0–100`).
+  3. Read the **Stay vs. Move Break-Even Trajectory SVG** comparing Pure Cash & Tax Delta against Full Life-Adjusted Delta (factoring commute hours, career optionality, and the 12–24 month **Social Rebuild Lag**), alongside the **4-Pillar Executive Scorecard**.
+  4. Click **Copy Executive Stay-vs-Move Brief** to export your full decision memo.
 
 ---
 
-## 5. Key Jargon Decoded (24 Live Tooltips)
-Hover or tap any dotted-underline term inside the workbench for a plain-English flashcard covering: **H+T Index**, **Phantom Costs**, **Opportunity Cost**, **Depreciation**, **15-Minute City**, **Third Place**, **Weak Ties**, **Missing Middle**, **Renter Discipline**, **Amortization**, **Closing Friction**, **Tax Productivity**, **Serendipity Dividend**, **Break-Even Mileage**, **Surface Parking Tax**, **Effective Hourly Rate**, **Filter Precision**, **Unplug Fragility**, **Ambient Presence**, **Cost per Used Sq Ft**, **Shared Living Room**, **Orbit Porosity**, **Parking Minimums**, and **Unbundled Parking**.
+## 5. Key Jargon Decoded (30 Live Tooltips)
+Hover or tap any dotted-underline term inside the workbench for a plain-English flashcard covering all 30 built-in terms: **H+T Index**, **Phantom Costs**, **Opportunity Cost**, **Depreciation**, **15-Minute City**, **Third Place**, **Weak Ties**, **Missing Middle**, **Renter Discipline**, **Amortization**, **Closing Friction**, **Tax Productivity**, **Serendipity Dividend**, **Break-Even Mileage**, **Surface Parking Tax**, **Effective Hourly Rate**, **Filter Precision**, **Unplug Fragility**, **Ambient Presence**, **Cost per Used Sq Ft**, **Shared Living Room**, **Orbit Porosity**, **Parking Minimums**, **Unbundled Parking**, **True Effective Wage**, **Dead-Time Tax**, **Moving Friction**, **State Tax Mirage**, **Career Optionality**, and **Social Rebuild Lag**.
