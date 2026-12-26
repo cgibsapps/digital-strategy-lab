@@ -1,11 +1,11 @@
 {
   "slug": "place-ledger",
-  "title": "The Place Ledger \u2014 Housing, Urbanism & Physical Space Workbench",
+  "title": "The Place Ledger \u2014 2-Wing Housing, Urbanism & Physical Space Workbench (8 Modules)",
   "kind": "standalone",
   "parentWorkbench": null,
   "parentTitle": "Flagship Housing & Urbanism Workbench",
   "track": "planners-utilities",
-  "oneLiner": "Compare big-city life vs. lower-COL car-dependent towns across four honest currencies: H+T cash, waking commute hours, Rent vs. Buy vs. Invest math, AAA 2026 car costs, and a direct-manipulation 15-minute neighborhood sandbox.",
+  "oneLiner": "An 8-module, 2-wing workbench comparing walkable cities vs. car-dependent towns across true H+T cash, Rent vs. Buy vs. Invest, AAA 2026 car costs, a 6x6 15-minute block sandbox, virtual vs. urban belonging, functional living-room space, 7-day orbit porosity, and the hidden parking tax.",
   "problem": "Most cost-of-living and housing calculators only look at sticker rent or mortgage payments\u2014hiding $1,072/mo car ownership costs, unpaid highway hours, unrecoverable homeownership phantom costs, and the physical trade-offs of walkable vs. car-dependent blocks.",
   "analogy": "Think of it like reading the full nutritional label on two restaurants instead of just comparing the appetizer price\u2014putting money, waking time, space, and real-world community on one honest receipt.",
   "ingredients": {
@@ -47,6 +47,16 @@
       "name": "Used-Car Break-Even Weekly Miles",
       "formula": "(UsedCarFixedMonthly - TransitBaseMonthly) / (4.333 * (TransitVarPerMile - UsedCarVarPerMile))",
       "plain": "The exact weekly driving distance where owning a paid-off used car stops costing more than transit, rideshare, and weekend rentals."
+    },
+    {
+      "name": "Cost per Functional City Sq Ft",
+      "formula": "(ApartmentRent + SharedThirdPlaceSpend) / (ApartmentUsedSqFt + WalkableSharedEquivSqFt)",
+      "plain": "Divides your monthly urban living cost by both your lived-in private apartment and the walkable parks, libraries, and cafes you actually use every week."
+    },
+    {
+      "name": "Hidden Car-Free Renter Parking Tax",
+      "formula": "Unbundled ? 0 : RequiredSpacesPerUnit * (CostPerSpace * 0.0082 + LandOpportunityShare)",
+      "plain": "Estimates how much extra rent a car-free tenant silently pays every month when zoning laws force landlords to bundle parking spaces into apartment leases."
     }
   ],
   "elements": [
@@ -84,32 +94,64 @@
       "kind": "Direct-Manipulation Canvas",
       "whatItDoes": "Click or drag architectural tiles around Your Front Door to reshape walkability, yards, parking, and city tax yield live.",
       "behindTheScenes": "Writes the active tile brush into state.sandbox.grid[idx] and evaluates proximity-weighted urban physics via evaluateSandboxGrid()."
+    },
+    {
+      "selector": ".pl-wing-bar",
+      "name": "2-Wing Workbench Switcher",
+      "kind": "Navigation Switch",
+      "whatItDoes": "Splits the 8 modules cleanly into Wing 01 (Money, Cars & City Math) and Wing 02 (Space, Blocks & Belonging).",
+      "behindTheScenes": "Updates state.activeWing, re-renders the active wing's tab rail, and mounts panels lazily on demand."
+    },
+    {
+      "selector": "#lrFloorplanWrap",
+      "name": "Clickable 2,455 sq ft House Floor Plan",
+      "kind": "Interactive SVG",
+      "whatItDoes": "Click any room in a typical suburban home to toggle it between Daily Used and Idle Overhead.",
+      "behindTheScenes": "Updates state.livingRoom.suburbUsedIds and recalculates Cost per Actually Used Sq Ft via computeLivingRoomAudit()."
+    },
+    {
+      "selector": "#orbSwapsList",
+      "name": "3 Low-Friction Routine Swap Simulators",
+      "kind": "Behavioral Toggles",
+      "whatItDoes": "Simulates swapping 1\u20133 weekly car/WFH habits into recurring third-place anchors directly on the 7-day Concentric Orbit Radar.",
+      "behindTheScenes": "Applies active swap overrides inside evaluateOrbit() and morphs the 7-vertex radar polygon live."
+    },
+    {
+      "selector": "#pkDistrictCard",
+      "name": "2D Overhead 4-Acre District X-Ray",
+      "kind": "Explorable Visual",
+      "whatItDoes": "Visually morphs apartments, storefronts, trees, and asphalt parking bays as you drag parking-mandate sliders.",
+      "behindTheScenes": "Solves exact residential and retail footprints remaining inside 139,392 buildable sq ft after mandatory parking stalls are carved out."
     }
   ],
   "files": [
     {
       "path": "projects/place-ledger/index.html",
-      "role": "The Skeleton \u2014 Workbench shell, Shared Profile bar, 4-tab rail, and Tour modal"
+      "role": "The Skeleton \u2014 2-Wing shell, Shared Profile bar, 8 keep-alive panels & ? Tour"
     },
     {
       "path": "projects/place-ledger/styles.css",
-      "role": "Paint & Layout \u2014 Architectural field-ledger design system and responsive compaction"
+      "role": "Paint & Layout \u2014 Architectural field-ledger theme, floor-plan styles & mobile compaction"
     },
     {
       "path": "projects/place-ledger/data/placeBenchmarks.js",
-      "role": "Fact Sheets \u2014 20 U.S. metro/suburb benchmarks, 4 presets & late-2026 baselines"
+      "role": "Fact Sheets \u2014 20 U.S. city/suburb benchmarks, 4 presets & late-2026 anchors"
+    },
+    {
+      "path": "projects/place-ledger/data/jargonAdditions.json",
+      "role": "Plain-English Glossary \u2014 24 urbanism, housing & belonging tooltips"
     },
     {
       "path": "projects/place-ledger/js/utils/*.js",
-      "role": "Calculator Brains \u2014 Pure math engines for Worth-It, Rent vs. Buy, Car vs. Transit & Spatial Sandbox"
+      "role": "8 Pure Math Engines \u2014 Worth-It, Rent vs. Buy, Car vs. Transit, Sandbox, Screens vs. Sidewalks, Living Room, Orbit & Parking Tax"
     },
     {
       "path": "projects/place-ledger/js/modules/*.js",
-      "role": "Screen Painters \u2014 Interactive UI modules and inline SVG data visualizations"
+      "role": "8 Screen Painters \u2014 Interactive controls + inline SVGs (Quadrant, Net Worth, Break-Even, 6x6 Grid, Constellation, Floor Plan, Orbit Radar & 4-Acre District)"
     },
     {
       "path": "projects/place-ledger/js/main.js",
-      "role": "Traffic Cop \u2014 URL deep-linking, localStorage sync, presets & Tour controller"
+      "role": "Traffic Cop \u2014 2-Wing routing, ?wing=/?module=/?embed=true, localStorage sync & Tour"
     }
   ],
   "buildRecipe": [

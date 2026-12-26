@@ -2276,6 +2276,54 @@
     "plain": "Your take-home pay divided by the hours you actually spend working\u2014used to put an honest dollar value on unpaid weekly commuting.",
     "why": "Saving $200/month in rent by adding 8 unpaid hours of highway traffic every week means you're effectively working a second job for $6/hour.",
     "analogy": "Like checking whether a 'free' 2-hour rebate errand is actually worth your Saturday morning."
+  },
+  "Filter Precision": {
+    "title": "Online Filter Precision",
+    "plain": "How fast the internet lets you find people who share a super-specific hobby, background, or quirk without living near them.",
+    "why": "Virtual communities shine when you want 40 people who love an obscure synth genre or niche book\u2014something a small town rarely offers locally.",
+    "analogy": "Like searching a giant digital library by exact keyword instead of browsing one neighborhood shelf."
+  },
+  "Unplug Fragility": {
+    "title": "Unplug Fragility",
+    "plain": "How quickly a social network goes quiet if you log off an app, stop posting, or need real-world help like an airport ride or soup when you're sick.",
+    "why": "Purely online friendships can feel lively on screen yet vanish the moment you close Discord or need someone physically in the room.",
+    "analogy": "Like a bright neon sign that looks warm from across the street\u2014until someone pulls the plug."
+  },
+  "Ambient Presence": {
+    "title": "Ambient Social Presence",
+    "plain": "The calm sense of belonging you absorb just by sharing sidewalks, parks, and neighborhood cafes with familiar faces\u2014even without scheduling a hangout.",
+    "why": "Low-pressure repeated run-ins turn strangers into casual acquaintances and acquaintances into close friends with almost zero calendar friction.",
+    "analogy": "Like background warmth from a fireplace versus having to strike a match every single time you want heat."
+  },
+  "Cost per Used Sq Ft": {
+    "title": "Cost per Actually Used Square Foot",
+    "plain": "Your monthly housing cost divided only by the rooms you genuinely use every day\u2014stripping out dusty formal dining rooms, extra hallways, and storage garages.",
+    "why": "A cheaper per-square-foot suburban house can actually cost just as much per *lived-in* square foot once you ignore rooms that sit empty 95% of the year.",
+    "analogy": "Like paying less per ounce for a giant warehouse club tub of spinach when half of it wilts in the back of the fridge."
+  },
+  "Shared Living Room": {
+    "title": "The City as Your Shared Living Room",
+    "plain": "All the walkable neighborhood amenities\u2014parks, patios, corner cafes, libraries, gyms\u2014that expand your usable daily life beyond your apartment walls.",
+    "why": "You don't need to buy, heat, or clean a 200-square-foot private library or backyard if a sunlit neighborhood park and cafe sit three minutes away.",
+    "analogy": "Like sharing a commercial espresso machine with your block instead of buying, descaling, and storing one on your own counter."
+  },
+  "Orbit Porosity": {
+    "title": "Weekly Orbit Porosity",
+    "plain": "How open your everyday Monday-through-Sunday routine is to unplanned human run-ins, neighborhood stops, and spontaneous walks.",
+    "why": "A 'closed windshield loop' (garage to highway to desk to couch) filters out accidental connection\u2014even if you technically live in a busy metro area.",
+    "analogy": "Like a screen porch that lets the breeze in versus a sealed glass capsule."
+  },
+  "Parking Minimums": {
+    "title": "Mandatory Parking Minimums",
+    "plain": "City zoning laws forcing apartments, restaurants, and shops to build a fixed number of parking spaces\u2014even when neighbors walk, bike, or take transit.",
+    "why": "Mandatory minimums eat up to half of a commercial district in asphalt, push buildings farther apart, and quietly inflate rents for everyone.",
+    "analogy": "Like a law forcing every restaurant to include a mandatory side of steak on every plate\u2014and charging vegetarians for it too."
+  },
+  "Unbundled Parking": {
+    "title": "Unbundled Parking",
+    "plain": "Separating the price of an apartment from the price of a garage spot so only residents who actually own a car pay for parking.",
+    "why": "Stops car-free renters from silently subsidizing $175\u2013$325/month of concrete garage construction they never use.",
+    "analogy": "Like letting airline passengers pay only for checked bags they actually bring instead of baking two suitcases into every ticket."
   }
 };
 

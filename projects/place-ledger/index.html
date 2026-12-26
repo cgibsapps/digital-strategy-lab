@@ -4,9 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Place Ledger — Housing, Urbanism &amp; Physical Space Workbench | cgibsonlab.com</title>
-  <meta name="description" content="Compare big-city life vs. lower-COL car-dependent towns across true H+T cash, commute hours, Rent vs. Buy vs. Invest math, AAA car costs, and a 15-minute neighborhood block sandbox.">
+  <meta name="description" content="8-module Housing, Urbanism &amp; Physical Space Workbench: Big City Worth-It Grader, Rent vs. Buy vs. Invest, Car vs. Transit Decoder, 15-Minute Block Sandbox, Screens vs. Sidewalks, City as Your Living Room, Third-Place Orbit Diagnostic, and Hidden Parking Tax X-Ray.">
 
-  <!-- Editorial Lab Fonts & Native Lab Theme (graceful fallback if previewed standalone) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -26,11 +25,11 @@
           <div class="pl-breadcrumb">
             <a href="/" class="pl-back-link">&larr; Digital Strategy Lab</a>
             <span aria-hidden="true">/</span>
-            <span class="pl-eyebrow-tag">Housing, Urbanism &amp; Physical Space &bull; Sprint 1 (Wing 01)</span>
+            <span class="pl-eyebrow-tag">Housing, Urbanism &amp; Physical Space &bull; 2 Wings &bull; 8 Modules</span>
           </div>
           <h1 class="pl-title">The Place Ledger</h1>
           <p class="pl-subtitle">
-            Strip away sticker-price illusions to compare where and how you live across four honest currencies: total cash (housing + cars), waking life-hours, physical space, and real-world social serendipity.
+            Strip away sticker-price illusions to compare where and how you live across four honest currencies: total cash (housing + cars), waking life-hours, usable physical space, and real-world belonging.
           </p>
         </div>
 
@@ -68,7 +67,7 @@
           </div>
 
           <div class="pl-drawer-section">
-            <div class="pl-drawer-label">2. Or Tune Your Own Shared Baseline (Syncs Across All 4 Modules)</div>
+            <div class="pl-drawer-label">2. Or Tune Your Own Shared Baseline (Syncs Across All 8 Modules)</div>
             <div class="pl-drawer-inputs">
               <label class="pl-field">
                 <span>Annual Household Income <strong id="profIncomeVal" class="pl-mono">$105k</strong></span>
@@ -99,84 +98,59 @@
       </div>
     </section>
 
-    <!-- 4-Module Numbered Tab Rail -->
-    <nav class="pl-tab-nav" aria-label="The Place Ledger modules">
-      <div class="pl-container pl-tab-rail" role="tablist">
-        <button type="button" role="tab" class="pl-tab is-active" data-module-tab="worth-it-grader" aria-selected="true" aria-controls="panel-worth-it-grader">
-          <span class="pl-tab-num">01</span>
-          <span class="pl-tab-text">
-            <strong>Worth-It Grader</strong>
-            <small>Big city vs. low-COL ROI</small>
-          </span>
-        </button>
-        <button type="button" role="tab" class="pl-tab" data-module-tab="rent-buy-invest" aria-selected="false" aria-controls="panel-rent-buy-invest">
-          <span class="pl-tab-num">02</span>
-          <span class="pl-tab-text">
-            <strong>Rent vs. Buy vs. Invest</strong>
-            <small>Phantom costs &amp; discipline</small>
-          </span>
-        </button>
-        <button type="button" role="tab" class="pl-tab" data-module-tab="car-vs-transit" aria-selected="false" aria-controls="panel-car-vs-transit">
-          <span class="pl-tab-num">03</span>
-          <span class="pl-tab-text">
-            <strong>Car vs. Transit Decoder</strong>
-            <small>AAA 2026 &amp; mobility wallet</small>
-          </span>
-        </button>
-        <button type="button" role="tab" class="pl-tab" data-module-tab="spatial-sandbox" aria-selected="false" aria-controls="panel-spatial-sandbox">
-          <span class="pl-tab-num">04</span>
-          <span class="pl-tab-text">
-            <strong>15-Minute Sandbox</strong>
-            <small>Build a 6&times;6 city block</small>
-          </span>
-        </button>
+    <!-- 2-Tier Workbench Switcher: Wing Switcher + Active Wing Module Rail -->
+    <nav class="pl-tab-nav" aria-label="The Place Ledger wings and modules">
+      <div class="pl-container">
+        <div class="pl-wing-bar" role="group" aria-label="Switch workbench wing">
+          <button type="button" class="pl-wing-btn" data-wing-btn="wing-1" aria-pressed="false">
+            <span class="pl-wing-tag">Wing 01 &bull; 3 Modules</span>
+            <strong>Money, Cars &amp; City Math</strong>
+          </button>
+          <button type="button" class="pl-wing-btn is-active" data-wing-btn="wing-2" aria-pressed="true">
+            <span class="pl-wing-tag">Wing 02 &bull; 5 Modules &bull; NEW</span>
+            <strong>Space, Blocks &amp; Belonging</strong>
+          </button>
+        </div>
+
+        <div id="plTabRail" class="pl-tab-rail" role="tablist" aria-label="Modules in active wing"></div>
       </div>
     </nav>
 
-    <!-- Keep-Alive Module Stage -->
+    <!-- Keep-Alive Module Stage (8 Modules Across 2 Wings) -->
     <main class="pl-container pl-stage">
-      <section id="panel-worth-it-grader" role="tabpanel" class="pl-panel"></section>
+      <!-- Wing 01 Panels -->
+      <section id="panel-worth-it-grader" role="tabpanel" class="pl-panel" hidden></section>
       <section id="panel-rent-buy-invest" role="tabpanel" class="pl-panel" hidden></section>
       <section id="panel-car-vs-transit" role="tabpanel" class="pl-panel" hidden></section>
-      <section id="panel-spatial-sandbox" role="tabpanel" class="pl-panel" hidden></section>
+
+      <!-- Wing 02 Panels -->
+      <section id="panel-spatial-sandbox" role="tabpanel" class="pl-panel"></section>
+      <section id="panel-screens-vs-sidewalks" role="tabpanel" class="pl-panel" hidden></section>
+      <section id="panel-city-living-room" role="tabpanel" class="pl-panel" hidden></section>
+      <section id="panel-orbit-diagnostic" role="tabpanel" class="pl-panel" hidden></section>
+      <section id="panel-parking-tax-xray" role="tabpanel" class="pl-panel" hidden></section>
 
       <!-- Sequential Workflow Footer -->
       <div class="pl-workflow-bar">
-        <button type="button" id="prevModuleBtn" class="pl-btn pl-btn-ghost" disabled>&larr; Start</button>
+        <button type="button" id="prevModuleBtn" class="pl-btn pl-btn-ghost">&larr; Previous</button>
         <span class="pl-workflow-note">Hover or tap any dotted term for a plain-English definition &bull; Saved privately in browser localStorage</span>
-        <button type="button" id="nextModuleBtn" class="pl-btn pl-btn-secondary">02 Rent vs. Buy &rarr;</button>
+        <button type="button" id="nextModuleBtn" class="pl-btn pl-btn-secondary">Next &rarr;</button>
       </div>
 
-      <!-- Sprint 2 / Wing 02 Roadmap Preview -->
+      <!-- Optional Sprint 3 Capstone Preview -->
       <details class="pl-roadmap-strip">
         <summary>
-          <span><strong>Queued for Sprint 2 (Wing 02):</strong> 6 Companion Modules on Space, Time &amp; Belonging</span>
+          <span><strong>Optional Capstone Add-Ons (Future):</strong> 2 Final Modules to Reach 10/10</span>
           <span class="pl-pill-muted">Preview</span>
         </summary>
         <div class="pl-roadmap-grid">
           <div class="pl-roadmap-item">
-            <strong>05 &middot; Screens vs. Sidewalks</strong>
-            <p>1-year friendship &amp; serendipity simulator contrasting virtual niche communities against walkable urban third places.</p>
+            <strong>09 &middot; Commute &amp; Errand Time Thief</strong>
+            <p>Converts weekly driving into full 16-hour waking days lost per year and recalculates your true effective hourly wage.</p>
           </div>
           <div class="pl-roadmap-item">
-            <strong>06 &middot; Commute &amp; Errand Time Thief</strong>
-            <p>Converts weekly driving into full 16-hour waking days lost per year and recalculates your true effective wage.</p>
-          </div>
-          <div class="pl-roadmap-item">
-            <strong>07 &middot; City as Your Living Room</strong>
-            <p>Floor-plan audit comparing Cost per <em>Actually Used</em> Square Foot across a 2,400 sq ft house vs. a walkable apartment + park.</p>
-          </div>
-          <div class="pl-roadmap-item">
-            <strong>08 &middot; Third-Place &amp; Orbit Diagnostic</strong>
-            <p>Maps your 7-day routine to spot "Closed Windshield Loops" vs. porous walkable orbits with 3 low-friction swaps.</p>
-          </div>
-          <div class="pl-roadmap-item">
-            <strong>09 &middot; Hidden Parking Tax X-Ray</strong>
-            <p>Visual 2D district inspector showing how mandatory "free" parking adds invisible rent, walk distance &amp; heat.</p>
-          </div>
-          <div class="pl-roadmap-item">
-            <strong>10 &middot; Relocation Reality Simulator</strong>
-            <p>5-year Stay vs. Move capstone factoring tax shifts, career optionality, moving friction &amp; social rebuild lag.</p>
+            <strong>10 &middot; Relocation Reality Simulator ("Should I Actually Move?")</strong>
+            <p>5-year Stay vs. Move capstone factoring state/local tax shifts, career optionality, moving friction &amp; social rebuild lag.</p>
           </div>
         </div>
       </details>
@@ -194,7 +168,7 @@
   <div id="plTourModal" class="pl-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tourTitle" hidden>
     <div class="pl-modal-card">
       <div id="tourStep" class="pl-kicker">Quick Tour &middot; 1 of 3</div>
-      <h3 id="tourTitle">Strip Away the Sticker-Price Illusion</h3>
+      <h3 id="tourTitle">Two Connected Wings, One Honest Place Ledger</h3>
       <p id="tourBody" class="pl-modal-body"></p>
       <div class="pl-modal-actions">
         <button type="button" id="tourSkipBtn" class="pl-btn pl-btn-ghost">Skip Tour</button>

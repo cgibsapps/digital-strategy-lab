@@ -1,6 +1,6 @@
 /**
- * The Place Ledger — Workbench Shell Controller
- * Handles ?module= routing, ?embed=true, Shared Place Profile drawer, 3-slide ? Tour, and keep-alive modules.
+ * The Place Ledger — 2-Wing, 8-Module Workbench Shell Controller
+ * Handles ?wing=1|2, ?module=<slug>, ?embed=true, Shared Place Profile drawer, ? Tour, and keep-alive modules.
  */
 
 import {
@@ -12,6 +12,7 @@ import {
 } from "../data/placeBenchmarks.js";
 import {
   MODULE_LIST,
+  getModuleMeta,
   buildDefaultState,
   loadState,
   saveState,
@@ -23,23 +24,27 @@ import { mountWorthItGrader } from "./modules/worthItGrader.js";
 import { mountRentBuyInvest } from "./modules/rentBuyInvest.js";
 import { mountCarVsTransit } from "./modules/carVsTransit.js";
 import { mountSpatialSandbox } from "./modules/spatialSandbox.js";
+import { mountScreensVsSidewalks } from "./modules/screensVsSidewalks.js";
+import { mountCityLivingRoom } from "./modules/cityLivingRoom.js";
+import { mountOrbitDiagnostic } from "./modules/orbitDiagnostic.js";
+import { mountParkingTaxXray } from "./modules/parkingTaxXray.js";
 import { initTooltipFallback } from "./components/tooltipFallback.js";
 
 const TOUR_SLIDES = [
   {
     step: "1 of 3",
-    title: "Strip Away the Sticker-Price Illusion",
-    body: "Start in Module 01 (Worth-It Grader). Toggle between 'Sticker Rent Only' and 'Reveal Hidden Costs' to see how AAA's $1,072/mo average car cost and unpaid driving hours reshape a 'cheaper' move."
+    title: "Two Connected Wings, One Honest Place Ledger",
+    body: "Wing 01 (3 modules) audits the wallet—sticker rent vs. hidden car & commute math, Rent vs. Buy vs. Invest, and AAA 2026 car costs. Wing 02 (5 modules) explores physical space, walkable blocks, virtual vs. real-world friends, weekly orbits, and the hidden parking tax."
   },
   {
     step: "2 of 3",
-    title: "One Shared Profile Drives All 4 Tools",
-    body: "Expand the Place Profile bar at the top to pick a preset (like DC Urban Pro or Growing Family) or enter your own income and cities. Every module recalculates instantly—and stays 100% private in your browser."
+    title: "One Shared Profile Drives All 8 Tools",
+    body: "Expand the Place Profile bar at the top to pick a preset (like DC Urban Pro, Growing Family, or Quiet Remote Homebody) or enter your own income and cities. Every module syncs instantly—and stays 100% private in your browser."
   },
   {
     step: "3 of 3",
-    title: "Honest Math, Zero Urbanist Preaching",
-    body: "Try the 'Growing Family' or 'Quiet Remote Homebody' presets to see when a lower-COL town genuinely wins—or paint blocks in the 15-Minute Sandbox to see why every urban choice has a real physical trade-off."
+    title: "Honest Trade-Offs, Zero Urbanist Preaching",
+    body: "Every tool includes built-in counter-cases where suburbs, larger houses, cars, or online communities genuinely win—so you can test your own real life rather than read a lecture."
   }
 ];
 
@@ -108,37 +113,85 @@ function mountIfNeeded(modId) {
     syncAllMountedModules();
   };
 
-  if (modId === "worth-it-grader") {
-    mountedModules[modId] = mountWorthItGrader(panel, getState, updateState, onProfileCityChange);
-  } else if (modId === "rent-buy-invest") {
-    mountedModules[modId] = mountRentBuyInvest(panel, getState, updateState);
-  } else if (modId === "car-vs-transit") {
-    mountedModules[modId] = mountCarVsTransit(panel, getState, updateState);
-  } else if (modId === "spatial-sandbox") {
-    mountedModules[modId] = mountSpatialSandbox(panel, getState, updateState);
+  switch (modId) {
+    case "worth-it-grader":
+      mountedModules[modId] = mountWorthItGrader(panel, getState, updateState, onProfileCityChange);
+      break;
+    case "rent-buy-invest":
+      mountedModules[modId] = mountRentBuyInvest(panel, getState, updateState);
+      break;
+    case "car-vs-transit":
+      mountedModules[modId] = mountCarVsTransit(panel, getState, updateState);
+      break;
+    case "spatial-sandbox":
+      mountedModules[modId] = mountSpatialSandbox(panel, getState, updateState);
+      break;
+    case "screens-vs-sidewalks":
+      mountedModules[modId] = mountScreensVsSidewalks(panel, getState, updateState);
+      break;
+    case "city-living-room":
+      mountedModules[modId] = mountCityLivingRoom(panel, getState, updateState);
+      break;
+    case "orbit-diagnostic":
+      mountedModules[modId] = mountOrbitDiagnostic(panel, getState, updateState);
+      break;
+    case "parking-tax-xray":
+      mountedModules[modId] = mountParkingTaxXray(panel, getState, updateState);
+      break;
+    default:
+      break;
   }
 }
 
+function renderWingTabs(wingId, activeModId) {
+  const rail = document.getElementById("plTabRail");
+  if (!rail) return;
+  const mods = MODULE_LIST.filter(m => m.wing === wingId);
+  rail.classList.toggle("is-5-col", mods.length === 5);
+  rail.classList.toggle("is-3-col", mods.length === 3);
+
+  rail.innerHTML = mods.map(m => {
+    const isAct = m.id === activeModId;
+    return `
+      <button type="button" role="tab" class="pl-tab ${isAct ? "is-active" : ""}" data-module-tab="${m.id}" aria-selected="${isAct}" aria-controls="panel-${m.id}">
+        <span class="pl-tab-num">${m.num}</span>
+        <span class="pl-tab-text">
+          <strong>${escapeHtml(m.tabLabel)}</strong>
+          <small>${escapeHtml(m.tagline)}</small>
+        </span>
+      </button>
+    `;
+  }).join("");
+
+  rail.querySelectorAll("[data-module-tab]").forEach(btn => {
+    btn.addEventListener("click", () => setActiveModule(btn.dataset.moduleTab));
+  });
+}
+
 function setActiveModule(modId, { updateUrl = true } = {}) {
-  const valid = MODULE_LIST.some(m => m.id === modId) ? modId : MODULE_LIST[0].id;
-  state.activeModule = valid;
+  const meta = getModuleMeta(modId);
+  state.activeModule = meta.id;
+  state.activeWing = meta.wing;
   saveState(state);
 
-  mountIfNeeded(valid);
+  mountIfNeeded(meta.id);
 
-  document.querySelectorAll("[data-module-tab]").forEach(btn => {
-    const isAct = btn.dataset.moduleTab === valid;
+  // Sync wing buttons
+  document.querySelectorAll("[data-wing-btn]").forEach(btn => {
+    const isAct = btn.dataset.wingBtn === meta.wing;
     btn.classList.toggle("is-active", isAct);
-    btn.setAttribute("aria-selected", String(isAct));
+    btn.setAttribute("aria-pressed", String(isAct));
   });
+
+  renderWingTabs(meta.wing, meta.id);
 
   MODULE_LIST.forEach(m => {
     const panel = document.getElementById(`panel-${m.id}`);
-    if (panel) panel.hidden = m.id !== valid;
+    if (panel) panel.hidden = m.id !== meta.id;
   });
 
-  // Update Prev / Next workflow footer buttons
-  const idx = MODULE_LIST.findIndex(m => m.id === valid);
+  // Update Prev / Next workflow buttons across all 8 modules
+  const idx = MODULE_LIST.findIndex(m => m.id === meta.id);
   const prevBtn = document.getElementById("prevModuleBtn");
   const nextBtn = document.getElementById("nextModuleBtn");
   if (prevBtn) {
@@ -147,12 +200,13 @@ function setActiveModule(modId, { updateUrl = true } = {}) {
   }
   if (nextBtn) {
     nextBtn.disabled = idx >= MODULE_LIST.length - 1;
-    nextBtn.textContent = idx < MODULE_LIST.length - 1 ? `${MODULE_LIST[idx + 1].num} ${MODULE_LIST[idx + 1].tabLabel} →` : "Wing 01 Complete";
+    nextBtn.textContent = idx < MODULE_LIST.length - 1 ? `${MODULE_LIST[idx + 1].num} ${MODULE_LIST[idx + 1].tabLabel} →` : "All 8 Complete";
   }
 
   if (updateUrl) {
     const url = new URL(window.location.href);
-    url.searchParams.set("module", valid);
+    url.searchParams.set("module", meta.id);
+    url.searchParams.delete("wing");
     window.history.replaceState({}, "", url.toString());
   }
 }
@@ -206,6 +260,16 @@ function bootstrap() {
   if (params.get("embed") === "true" || params.get("app") === "true") {
     document.body.classList.add("is-embed");
   }
+
+  // Wing Switcher clicks
+  document.querySelectorAll("[data-wing-btn]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const targetWing = btn.dataset.wingBtn;
+      if (state.activeWing === targetWing) return;
+      const firstMod = MODULE_LIST.find(m => m.wing === targetWing);
+      if (firstMod) setActiveModule(firstMod.id);
+    });
+  });
 
   // Populate Profile Drawer City Selects & Presets
   const presetWrap = document.getElementById("profPresets");
@@ -291,11 +355,6 @@ function bootstrap() {
     toggleProfBtn.setAttribute("aria-expanded", String(!isOpen));
   });
 
-  // Module tabs
-  document.querySelectorAll("[data-module-tab]").forEach(btn => {
-    btn.addEventListener("click", () => setActiveModule(btn.dataset.moduleTab));
-  });
-
   // Prev / Next buttons
   document.getElementById("prevModuleBtn")?.addEventListener("click", () => {
     const idx = MODULE_LIST.findIndex(m => m.id === state.activeModule);
@@ -320,7 +379,7 @@ function bootstrap() {
     renderProfileSummaryPill();
     hydrateProfileDrawerControls();
     syncAllMountedModules();
-    showToast("Reset all modules to default 2026 baselines");
+    showToast("Reset all 8 modules to default 2026 baselines");
   });
 
   initTour();
@@ -329,8 +388,16 @@ function bootstrap() {
   hydrateProfileDrawerControls();
 
   const urlMod = params.get("module");
-  const startMod = urlMod && MODULE_LIST.some(m => m.id === urlMod) ? urlMod : state.activeModule;
-  setActiveModule(startMod, { updateUrl: Boolean(urlMod) });
+  const urlWing = params.get("wing");
+  let startMod = state.activeModule;
+  if (urlMod && MODULE_LIST.some(m => m.id === urlMod)) {
+    startMod = urlMod;
+  } else if (urlWing === "1" || urlWing === "wing-1") {
+    startMod = "worth-it-grader";
+  } else if (urlWing === "2" || urlWing === "wing-2") {
+    startMod = "spatial-sandbox";
+  }
+  setActiveModule(startMod, { updateUrl: Boolean(urlMod || urlWing) });
 }
 
 document.addEventListener("DOMContentLoaded", bootstrap);
