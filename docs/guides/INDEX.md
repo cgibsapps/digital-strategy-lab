@@ -1,4 +1,4 @@
-# Digital Strategy Lab (cgibsonlab.com) — Master Directory of All 100 Public Tools, 15 Workbenches & 2 Private Engines
+# Digital Strategy Lab (cgibsonlab.com) — Master Directory of All 101 Public Tools, 15 Workbenches & 2 Private Engines
 
 Every single project in your lab (all **74 public prototypes** across Tracks 01–07 + both **2 private password-gated workbenches**) now has:
 1. A dedicated, plain-English **Detailed Project Guide & Step-by-Step User Manual** (`docs/guides/<slug>-guide.md`).
@@ -11,7 +11,7 @@ Every single project in your lab (all **74 public prototypes** across Tracks 01�
 
 - **[Lab Homepage "City Guide & Two Doors" UX Guide](lab-city-guide-ux-guide.md)** — How the Workplace vs. Life & Culture Two-Door layout, 6 Districts, 2-layer Semantic Concierge (`/api/lab-concierge`), Skills Matrix Drawer, and Wander Postcard system work.
 
-## Flagship Multi-Module Workbenches (15 Consolidated Suites • 100 Live Lab Tools)
+## Flagship Multi-Module Workbenches (15 Consolidated Suites • 101 Live Lab Tools)
 
 Each flagship workbench unites related individual tools under one tabbed roof with `?module=` deep-linking, keep-alive tab state, and a shared workflow context bar (while keeping every original standalone URL working).
 
@@ -70,7 +70,7 @@ Each flagship workbench unites related individual tools under one tabbed roof wi
 | 12 | **“Low-Volume Gold” Keyword Justifier** | [`low-volume-keyword-justifier-guide.md`](./low-volume-keyword-justifier-guide.md) | `/projects/low-volume-keyword-justifier/` | Show why a niche B2B search term with 40 monthly searches and high buying intent can beat a 10,000-search vanity keyword on actual pipe... |
 | 13 | **“Where Does Your $11.99 Go?” Streaming Calc** | [`streaming-payout-calc-guide.md`](./streaming-payout-calc-guide.md) | `/projects/streaming-payout-calc/` | Compare Spotify, Apple Music, Tidal, and YouTube Music under Pro-Rata vs. User-Centric pools, and see how many thousand streams equal o... |
 
-## Track 03: Smart Matchers & Discovery Guides (10 Projects)
+## Track 03: Smart Matchers & Discovery Guides (11 Projects)
 
 | # | Project | Manual | Route | Plain-English Summary |
 | :--- | :--- | :--- | :--- | :--- |
@@ -84,6 +84,7 @@ Each flagship workbench unites related individual tools under one tabbed roof wi
 | 8 | **“Local Wild” Citizen-Science Story Starter** | [`local-wild-guide.md`](./local-wild-guide.md) | `/projects/local-wild/` | Enter any U.S. ZIP code to pull recent real wildlife sightings around your neighborhood from iNaturalist and spin up a clean local natu... |
 | 9 | **“Skip the National Mall” DC Roulette** | [`dc-weekend-roulette-guide.md`](./dc-weekend-roulette-guide.md) | `/projects/dc-weekend-roulette/` | Pick a vibe, budget, and Metro line to spin up an opinionated Washington, DC neighborhood itinerary built around local parks, cafes, re... |
 | 10 | **“Skip the Overcrowded Classic” Dupe Matcher** | [`destination-dupe-matcher-guide.md`](./destination-dupe-matcher-guide.md) | `/projects/destination-dupe-matcher/` | Pick up to four travel vibes across 60 under-the-radar cities on all 6 livable continents that deliver the magic of famous tourist trap... |
+| 11 | **The Analog Button — Put Your Phone Down** *(Standalone Original)* | [`analog-button-guide.md`](./analog-button-guide.md) | `/projects/analog-button/` (`/analog`) | One-tap real-world activity engine pre-loaded with 1,292 screen-free missions across 21 'This vs. That' qualifiers, instant exact-now calendar blocking (`.ics` & Google Calendar), and a non-vulgar 21-marker community pool. |
 
 ## Track 04: Personal Planners & Everyday Utilities (11 Projects)
 

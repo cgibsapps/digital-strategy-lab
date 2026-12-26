@@ -1,0 +1,181 @@
+{
+  "slug": "analog-button",
+  "title": "The Analog Button — Put Your Phone Down",
+  "kind": "standalone",
+  "parentWorkbench": null,
+  "parentTitle": "Standalone Lab Tool",
+  "track": "Track 03 • Smart Matchers & Discovery",
+  "oneLiner": "One-tap real-world activity engine pre-loaded with 1,292 screen-free missions across 21 'This vs. That' qualifiers, instant exact-now calendar blocking (.ics & Google Calendar), and a moderated community pool.",
+  "problem": "Most boredom generators spit out generic clichés ('go for a walk', 'read a book') and die on the phone screen—leaving people still doomscrolling with zero memory of how they spent their afternoon.",
+  "analogy": "Think of The Analog Button like a giant tabletop box of 1,292 color-coded adventure index cards paired with an ink date-stamper: pull a card matched to your exact mood, stamp it straight onto today's planner page, and leave your phone in another room.",
+  "ingredients": {
+    "staticData": "Separate data modules (data/qualifiers.js for the 21 'This vs. That' axes and mismatch weights, data/activities-catalog.js for 1,292 compact 21-char mission tuples, and data/blocklist.js for normalized safety & anti-spam rules).",
+    "liveFeeds": "Zero external APIs required in Stage 1 (runs 100% offline in your browser). Optional Stage 2 automatically connects to /api/analog-pool (Cloudflare Pages Function + D1 database) for live global User-Created missions.",
+    "storagePrivacy": "100% private in browser localStorage: your zero-repeat seen deck (cgibsonlab_analog_seen_v1), Offline Memory Shelf (cgibsonlab_analog_log_v1), and local submissions stay on your device with zero logins."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Unpack 1,292 missions & merge the community pool",
+      "detail": "On load, js/main.js unpacks compact 6-field tuples from data/activities-catalog.js and merges them with approved User-Created missions loaded via js/poolAdapter.js (LocalStorage locally or Cloudflare D1 in production)."
+    },
+    {
+      "title": "Step 2: Filter 21 'This vs. That' axes without repeats",
+      "detail": "js/matchEngine.js skips every card ID already stored in your browser's seenIds list, then compares active filter pills against each card's 21-character code (treating Wildcard (*) as an automatic match)."
+    },
+    {
+      "title": "Step 3: Deal via Fisher-Yates or flex via Weighted Hamming Distance",
+      "detail": "When exact unseen matches exist, a Fisher-Yates Shuffle deals one unbiased card. If a strict 10-filter combo hits 0 exact hits, Weighted Hamming Distance protects hard constraints (Inside/Outside, Budget, Distance) and serves the closest match while naming which 1–2 markers flexed."
+    },
+    {
+      "title": "Step 4: Stamp exact-now calendar block & log your memory",
+      "detail": "Tapping Block Calendar Now captures the exact current minute, computes End = Start + durationMins, formats UTC Timestamp values into an RFC 5545 .ics file or Google Calendar link, and saves a receipt in your Offline Memory Shelf."
+    }
+  ],
+  "workedExample": "Walkthrough: Suppose you pick Outside (pos 1 = 1), Free (pos 2 = 0), and Lowkey (pos 5 = 0) at 4:38 PM. The engine skips all IDs in your seenIds notebook, scans the remaining 1,292+ cards on positions 1, 2, and 5 (passing wildcards '*' automatically), shuffles exact hits with Fisher-Yates, and deals a 35-minute Neighborhood Botany Walk. Tapping Block Calendar Now stamps DTSTART = 4:38 PM and DTEND = 5:13 PM in UTC, hands the .ics slip to Apple Calendar or opens Google Calendar in one tap, and adds a 1-line reflection slot to your Memory Log.",
+  "keyFormulas": [
+    {
+      "name": "Weighted Hamming Distance (Zero Dead-End Fallback)",
+      "formula": "Penalty = sum(weight_i) for every active qualifier i where card[i] != filter[i] and card[i] != '*'",
+      "plain": "Core logistics (Setting, Budget, Distance) carry 3.0x penalty weight so strict searches flex soft vibes before breaking where you are or what you can spend."
+    },
+    {
+      "name": "Exact-Now Calendar Window",
+      "formula": "DTSTART = roundToMinute(now); DTEND = DTSTART + (durationMins × 60,000 ms)",
+      "plain": "Stamps the event to the exact minute you tap the button and converts both boundaries to UTC Timestamp format so time zones never drift."
+    },
+    {
+      "name": "Jaccard Title Similarity (Duplicate Guard)",
+      "formula": "Similarity = |Words(A) ∩ Words(B)| ÷ |Words(A) ∪ Words(B)| (rejected if > 0.72)",
+      "plain": "Blocks near-duplicate community submissions after running Leetspeak Normalization and PII/URL checks."
+    }
+  ],
+  "elements": [
+    {
+      "selector": "#bigAnalogBtn",
+      "name": "Give Me Something Offline (Big Tactile Button)",
+      "kind": "Primary Action",
+      "whatItDoes": "Deals one unseen phone-free mission matched to your active qualifiers and logs its ID so it never repeats.",
+      "behindTheScenes": "Click triggers dealNextActivity() in js/matchEngine.js using Fisher-Yates Shuffle over unseen matches, persists the ID in localStorage, and animates the card into #activeCardSlot.",
+      "howToBuild": "Style a <button> with a tactile 3D bottom shadow (box-shadow: 0 6px 0) that translates down 4px on :active and connect a single click listener in js/main.js.",
+      "whereItLives": "projects/analog-button/index.html (#bigAnalogBtn) → js/main.js"
+    },
+    {
+      "selector": "#core5Grid",
+      "name": "Core 5 'This vs. That' Dial Board",
+      "kind": "Filter Controls",
+      "whatItDoes": "Always-visible tap pills for Setting, Budget, Distance, Conventionality, and Vibe / Energy.",
+      "behindTheScenes": "Event delegation reads data-q-idx and data-q-val, updates state.activeFilters, and re-runs analyzePool() to refresh the live unseen count immediately.",
+      "howToBuild": "Render pill buttons from data/qualifiers.js and listen on the parent container for clicks; toggling an active pill resets that axis to Any.",
+      "whereItLives": "projects/analog-button/index.html (#core5Grid) → js/ui.js & js/matchEngine.js"
+    },
+    {
+      "selector": "#toggle16Btn",
+      "name": "Tune 16 More Qualifiers Drawer",
+      "kind": "Progressive Disclosure",
+      "whatItDoes": "Slides open the remaining 16 qualifiers grouped into Logistics & Time, Body & Mind, and Social & Texture without crowding mobile screens.",
+      "behindTheScenes": "Flips state.extraDrawerOpen, toggles the HTML hidden attribute on #extra16Drawer, and shows a live badge counting how many of the 16 extra dials are active.",
+      "howToBuild": "Pair an accessible button (aria-expanded + aria-controls) with a collapsible container rendered from QUALIFIER_GROUPS.slice(1).",
+      "whereItLives": "projects/analog-button/index.html (#toggle16Btn) → js/main.js"
+    },
+    {
+      "selector": "#calendarBlockerPanel",
+      "name": "Exact-Now Calendar Memory Stamper",
+      "kind": "Calendar Export",
+      "whatItDoes": "Lets you tap a duration pill (15m–2h) and instantly block off right now via .ics download or a pre-filled Google Calendar tab.",
+      "behindTheScenes": "calendarExport.js computes Start = exact current minute and End = Start + durationMins, builds an RFC 5545 VCALENDAR Blob or Google Calendar template URL, and logs a receipt to localStorage.",
+      "howToBuild": "Format UTC timestamps in pure JavaScript, wrap the VEVENT string in new Blob([ics], { type: 'text/calendar' }), and trigger download via an off-screen <a download>.",
+      "whereItLives": "projects/analog-button/js/calendarExport.js → rendered inside #activeCardSlot"
+    },
+    {
+      "selector": "#openSubmitBtn",
+      "name": "Add to the Pool (3-Step Community Studio)",
+      "kind": "User-Created Pool",
+      "whatItDoes": "Lets visitors submit a non-vulgar, screen-free mission—unlocking Publish only once all 21 'This vs. That' markers are tagged.",
+      "behindTheScenes": "Runs Leetspeak Normalization, blocklist/URL/PII/screen-activity checks, and Jaccard Similarity duplicate detection in js/moderation.js before saving via js/poolAdapter.js.",
+      "howToBuild": "Build a 4-panel modal wizard that keeps Publish disabled until Object.keys(draft.markers).length === 21, backed by a Storage Adapter (localStorage → Cloudflare D1).",
+      "whereItLives": "projects/analog-button/js/moderation.js & js/poolAdapter.js"
+    },
+    {
+      "selector": "#openMemoryBtn",
+      "name": "Offline Memory Shelf",
+      "kind": "Local Journal",
+      "whatItDoes": "Lists every calendar-blocked offline activity with an inline 'What actually happened?' note box and 1-click Markdown journal export.",
+      "behindTheScenes": "Reads and updates cgibsonlab_analog_log_v1 in localStorage on every keystroke and builds a downloadable .md file on click.",
+      "howToBuild": "Store stamped receipts in a JSON array in localStorage, bind input events to save notes live, and serialize the array into Markdown via Blob.",
+      "whereItLives": "projects/analog-button/js/calendarExport.js & js/ui.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/analog-button/index.html",
+      "role": "The Skeleton (HTML)",
+      "plain": "Defines the tactile Big Button, Core 5 bar, collapsible 16-qualifier drawer, active card slot, Offline Memory Shelf, 3-step Submission Studio, and 3-slide Tour."
+    },
+    {
+      "path": "projects/analog-button/styles.css",
+      "role": "Paint & Layout (CSS)",
+      "plain": "Warm editorial theme matching /editorial-theme.css with 3D button press feedback, mobile compaction, and ?embed=true support."
+    },
+    {
+      "path": "projects/analog-button/data/qualifiers.js",
+      "role": "Built-In Fact Sheet (Taxonomy)",
+      "plain": "Defines all 21 'This vs. That' qualifiers, choice labels, 4 groups, and Weighted Hamming Distance penalties."
+    },
+    {
+      "path": "projects/analog-button/data/activities-catalog.js",
+      "role": "Built-In Fact Sheet (1,292 Missions)",
+      "plain": "Stores 1,292 curated phone-free missions as compact 6-item tuples with 21-character marker vectors so the entire catalog loads fast."
+    },
+    {
+      "path": "projects/analog-button/data/blocklist.js",
+      "role": "Safety Guard (Patterns)",
+      "plain": "Holds normalized profanity, safety, screen-activity, URL, email, and phone-number patterns checked before any community idea publishes."
+    },
+    {
+      "path": "projects/analog-button/js/matchEngine.js",
+      "role": "The Calculator Brain (Matcher)",
+      "plain": "Tracks zero-repeat seenIds in localStorage, evaluates 21-axis vectors with wildcards, shuffles via Fisher-Yates, and falls back to Weighted Hamming Distance."
+    },
+    {
+      "path": "projects/analog-button/js/calendarExport.js",
+      "role": "Calendar Stamper & Journal",
+      "plain": "Generates exact-now RFC 5545 .ics files and Google Calendar deep-links, plus manages the localStorage Offline Memory Shelf and Markdown export."
+    },
+    {
+      "path": "projects/analog-button/js/moderation.js",
+      "role": "Cleanliness Gate (Moderation)",
+      "plain": "Runs Unicode stripping, Leetspeak Normalization, zero-PII/URL blocking, screen-free verification, and Jaccard Similarity duplicate detection."
+    },
+    {
+      "path": "projects/analog-button/js/poolAdapter.js",
+      "role": "Data & Sync Bridge (Storage Adapter)",
+      "plain": "Uses browser localStorage + URL Hash (#card=...) share links locally, and auto-switches to /api/analog-pool (Cloudflare D1) in production."
+    },
+    {
+      "path": "projects/analog-button/js/ui.js",
+      "role": "Screen Painter (UI Renderer)",
+      "plain": "Renders the Core 5 pills, 16-more drawer, mission card with flex badges, Memory Shelf rows, and the 3-screen 21-marker submission wizard."
+    },
+    {
+      "path": "projects/analog-button/js/main.js",
+      "role": "The Traffic Cop (Controller)",
+      "plain": "Holds live app state, wires every click and modal step, loads shared #card= URL hashes, and coordinates the engine and painters."
+    },
+    {
+      "path": "functions/api/analog-pool.js",
+      "role": "Stage 2 Edge API (Cloudflare Pages Function)",
+      "plain": "Serverless GET/POST endpoint backed by Cloudflare D1 with server-side 21-marker validation, blocklist + optional Workers AI check, and 5/hr hashed-IP rate limiting."
+    }
+  ],
+  "buildRecipe": [
+    "Define all 21 'This vs. That' qualifiers (Core 5 + 3 extra groups) with weights in data/qualifiers.js.",
+    "Pack 1,000+ curated phone-free missions as compact tuples [id, title, prompt, durationMins, markers21, category] in data/activities-catalog.js and validate every 21-char vector.",
+    "Write js/matchEngine.js with localStorage seenIds tracking, Fisher-Yates Shuffle, and Weighted Hamming Distance fallback so strict filter combos never return empty.",
+    "Write js/calendarExport.js to stamp exact-now UTC timestamps into RFC 5545 .ics Blobs, Google Calendar URLs, and a localStorage Memory Shelf.",
+    "Write js/moderation.js and js/poolAdapter.js requiring all 21 markers, blocking vulgar/PII/URL/duplicate text, and supporting URL Hash sharing plus Stage 2 Cloudflare D1.",
+    "Wire index.html, styles.css, js/ui.js, and js/main.js with /editorial-theme.css and /assets/lab-jargon-tooltips.js (which automatically activates this Blueprint Drawer & X-Ray).",
+    "Register the standalone entry in assets/lab-workbench-registry.js, add /analog to _redirects, and optionally bind ANALOG_POOL_DB in Cloudflare Pages for a global $0/mo community pool."
+  ],
+  "spreadsheetEquivalent": "Put 1,292 activities in Sheet 1 with 21 dropdown columns (Inside/Outside, Free/Cheap/Pricey, etc.), add 21 selector cells in Sheet 2 feeding a FILTER() formula, pick a random matching row with INDEX(..., RANDBETWEEN()), and assemble a Google Calendar link using HYPERLINK() with NOW().",
+  "guidePath": "/docs/guides/analog-button-guide.md"
+}

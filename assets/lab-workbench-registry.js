@@ -1,7 +1,7 @@
 window.LAB_WORKBENCH_REGISTRY = {
   "version": "1.0.0",
-  "generated": "2026-12-24",
-  "totalModules": 100,
+  "generated": "2026-12-25",
+  "totalModules": 101,
   "workbenches": [
     {
       "id": "audio-culture-studio",
@@ -2394,6 +2394,56 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Editorial Voice"
       ],
       "wanderNote": "A 60-second DC sports detour: find a new NFL franchise with zero bandwagon guilt and an instant trash-talk kit."
+    },
+    {
+      "slug": "analog-button",
+      "track": "discovery-matchers",
+      "badge": "Standalone Original • 1,292 Offline Missions",
+      "title": "The Analog Button — Put Your Phone Down",
+      "desc": "One-tap real-world activity engine pre-loaded with 1,292 screen-free missions across 21 'This vs. That' qualifiers, exact-now calendar blocking (.ics & Google Calendar), and a moderated community pool.",
+      "cta": "Go Offline",
+      "url": "/projects/analog-button/",
+      "audience": "life",
+      "district": "human-play",
+      "kindLabel": "Offline Activity Engine",
+      "cardHook": "Tap once to trade doomscrolling for one of 1,292 concrete screen-free missions across 21 'This vs. That' qualifiers—and stamp it onto your calendar right now.",
+      "highlights": [
+        "1,292 Zero-Repeat Missions",
+        "21 'This vs. That' Dials",
+        "Exact-Now Calendar Block"
+      ],
+      "problems": [
+        "I'm doomscrolling and bored on my phone and want something real to do offline right now",
+        "Find a concrete screen-free activity filtered by inside vs. outside, budget, distance, and vibe",
+        "Block off my calendar at this exact minute so I remember what I actually did offline later",
+        "Suggest clean, non-vulgar offline activity ideas tagged across 21 qualifiers for a shared pool"
+      ],
+      "vibes": [
+        "doomscrolling",
+        "bored",
+        "offline",
+        "screen-free",
+        "phone-free",
+        "analog",
+        "spontaneous",
+        "activities",
+        "calendar",
+        "weekend",
+        "solo",
+        "group",
+        "creative",
+        "play",
+        "outdoors",
+        "indoors"
+      ],
+      "skills": [
+        "Information Architecture",
+        "Faceted Search UX",
+        "Behavioral Choice Design",
+        "RFC 5545 Calendar Export",
+        "Stage 1 to Cloudflare D1 Adapters"
+      ],
+      "wanderNote": "Put the phone down: one tap deals a concrete screen-free mission from 1,292 unseen cards and blocks your calendar starting this exact minute."
     }
   ],
   "cityGuide": {
@@ -2410,7 +2460,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "eyebrow": "Door 02 • The Cultural Quarter",
         "title": "For Life, Vibes & Curiosity",
         "subtitle": "Cross-media curation, music & sports math, smart travel, DC weekends, household habits, and surreal play.",
-        "stats": "7 Workbenches • 4 Originals • 44 Tools"
+        "stats": "7 Workbenches • 5 Originals • 45 Tools"
       }
     ],
     "districts": [
@@ -2551,6 +2601,10 @@ window.LAB_WORKBENCH_REGISTRY = {
           {
             "kind": "standalone",
             "id": "anyone-but-cowboys"
+          },
+          {
+            "kind": "standalone",
+            "id": "analog-button"
           }
         ]
       }
@@ -2710,7 +2764,8 @@ window.LAB_WORKBENCH_REGISTRY = {
       "I'm bored in Washington, DC this Saturday and want to skip tourist traps",
       "Turn a dense 40-page PDF report into a clean web briefing",
       "Build a 10-song late-night playlist with exact BPM and energy sliders",
-      "Show me tools proving email QA, CRM journeys, and deliverability skills"
+      "Show me tools proving email QA, CRM journeys, and deliverability skills",
+      "I'm doomscrolling and bored — give me something phone-free to do right now"
     ],
     "quickChips": [
       {

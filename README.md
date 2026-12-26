@@ -6,9 +6,9 @@ Every prototype runs live on zero-cost static hosting or Cloudflare Pages Edge F
 
 ---
 
-## Modular Lab Architecture — 15 Flagship Workbenches + 5 Standalones (100 Live Modules)
+## Modular Lab Architecture — 15 Flagship Workbenches + 6 Standalones (101 Live Modules)
 
-All 100 tools remain live at their original `/projects/<slug>/` URLs and are now unified into **15 Flagship Multi-Module Workbenches** (with shared workflow context, keep-alive tabs, and `?module=` deep-linking) plus **5 Standalones** (`the-pairing-table`, `rollcall-live`, `mind-game`, `survive-launch-friday`, `anyone-but-cowboys`):
+All 101 tools remain live at their original `/projects/<slug>/` URLs and are now unified into **15 Flagship Multi-Module Workbenches** (with shared workflow context, keep-alive tabs, and `?module=` deep-linking) plus **6 Standalones** (`the-pairing-table`, `rollcall-live`, `mind-game`, `survive-launch-friday`, `anyone-but-cowboys`, `analog-button`):
 
 | Flagship Workbench | Live Route & Guide | Scope | What It Unifies |
 | :--- | :--- | :--- | :--- |
@@ -213,6 +213,11 @@ An intentionally distinct, surreal interactive prototype exploring non-leading w
 | Tool | Links | What It Does |
 | :--- | :--- | :--- |
 | **The Mind Game — Starter Aptitude Labyrinth** | [Live](https://cgibsonlab.com/projects/mind-game/) · [Observer Mode](https://cgibsonlab.com/projects/mind-game/?mode=observer) · [Source](/projects/mind-game/) | Twelve surreal, conversational chambers inspired by *Ender's Game* with shuffled choices, zero Likert steering, a live right-hand Observer Sidebar that decodes every instinct immediately, a 6-axis luminous radar chart (with WCAG table parity), and a predicted crosswalk across the Top 10 free aptitude tests. |
+
+### Standalone Offline Activity Engine (Track 03 Original)
+| Tool | Links | What It Does |
+| :--- | :--- | :--- |
+| **The Analog Button — Put Your Phone Down** | [Live](https://cgibsonlab.com/projects/analog-button/) · [/analog](https://cgibsonlab.com/analog) · [Guide](/docs/guides/analog-button-guide.md) · [Source](/projects/analog-button/) | One-tap real-world activity engine pre-loaded with 1,292 zero-repeat screen-free missions across 21 'This vs. That' qualifiers (Core 5 visible + 16 in a collapsible drawer with Weighted Hamming Distance nearest-match fallback), instant exact-now calendar blocking (RFC 5545 `.ics` + Google Calendar + Offline Memory Shelf), and a profanity-checked community pool requiring all 21 markers (Stage 1 `localStorage` + `#card=` share links, Stage 2 Cloudflare D1). |
 
 ### Track 07 — Social Connection & Human-Centered Experiments (4 Tools)
 

@@ -1507,6 +1507,66 @@
         "plain": "Invisible HTML labels (like aria-label or aria-expanded) that tell screen readers what interactive buttons, tabs, and pop-up drawers are doing.",
         "why": "Ensures interactive JavaScript widgets announce themselves clearly to blind and keyboard-only visitors.",
         "analogy": "Think of ARIA like Braille plaques beside elevator buttons."
+    },
+    ".ics": {
+        "title": ".ics (iCalendar File)",
+        "plain": "A small universal calendar slip format that Apple Calendar, Outlook, and Google Calendar can all open and save in one tap.",
+        "why": "Lets a zero-login web tool block off time on your real calendar without ever asking for your password or account permissions.",
+        "analogy": "Think of it like a printed appointment card that your phone calendar automatically reads and files away."
+    },
+    "UTC Timestamp": {
+        "title": "UTC Timestamp (Coordinated Universal Time)",
+        "plain": "A single shared global clock format (like 20261225T235000Z) that never shifts for local time zones or daylight saving time.",
+        "why": "Using UTC inside calendar files ensures your event lands on the exact right local minute whether you are in DC, London, or Tokyo.",
+        "analogy": "Think of it like aviation Zulu time—every airport speaks one clock, and your watch translates it to your doorstep."
+    },
+    "Fisher-Yates Shuffle": {
+        "title": "Fisher-Yates Shuffle",
+        "plain": "A fast, mathematically fair way for a computer to shuffle a deck by swapping each item once from the back of the list to the front.",
+        "why": "Guarantees that every unseen activity in the 1,290+ deck has the exact same chance of being dealt next with zero hidden bias.",
+        "analogy": "Think of it like pulling one card at random out of a hat, setting it aside, and repeating until every card is placed."
+    },
+    "Wildcard (*)": {
+        "title": "Wildcard (*)",
+        "plain": "A flexible placeholder symbol inside an activity's 21-character code meaning it naturally fits either side of that qualifier.",
+        "why": "Stops great flexible ideas (like indoor sketching, which works in Daylight or After Dark) from getting hidden by strict filters.",
+        "analogy": "Think of it like a blank tile in Scrabble that can stand in for whichever letter you need."
+    },
+    "Weighted Hamming Distance": {
+        "title": "Weighted Hamming Distance",
+        "plain": "A mismatch score that counts how many selected filters an option misses, while giving bigger penalties to deal-breakers like Inside/Outside or Free.",
+        "why": "Prevents frustrating '0 results found' dead ends by surfacing the closest matching activity and showing exactly which 1–2 markers flexed.",
+        "analogy": "Think of it like a friend picking a restaurant when nothing matches all 10 cravings—they protect 'cheap and nearby' before flexing 'quiet.'"
+    },
+    "Hamming Distance": {
+        "title": "Hamming Distance",
+        "plain": "The count of positions where two equal-length codes differ—like comparing your selected filter picks against a card's 21-character marker string.",
+        "why": "Gives a super-fast way to measure how close two items are when exact matches run out.",
+        "analogy": "Think of it like grading a 21-question multiple-choice quiz by counting how many answers didn't match the key."
+    },
+    "Leetspeak Normalization": {
+        "title": "Leetspeak Normalization",
+        "plain": "Translating look-alike numbers and symbols (like 3 to e, $ to s, and @ to a) back into plain letters before scanning text.",
+        "why": "Stops people from sneaking vulgar words past a community moderation filter using simple spelling disguises.",
+        "analogy": "Think of it like a bouncer recognizing someone wearing a fake mustache at the door."
+    },
+    "Jaccard Similarity": {
+        "title": "Jaccard Similarity",
+        "plain": "A simple word-overlap score calculated by dividing the number of shared words by the total number of unique words across two titles.",
+        "why": "Catches near-duplicate community submissions (like 'Sketch a Window' vs. 'Window Sketching') before they clutter the pool.",
+        "analogy": "Think of it like comparing two grocery lists to see what percentage of items appear on both."
+    },
+    "Storage Adapter": {
+        "title": "Storage Adapter (Stage 1 -> Stage 2 Seam)",
+        "plain": "A plug-in layer separating the app's screen logic from where data is saved (browser localStorage locally vs. Cloudflare D1 in production).",
+        "why": "Lets a prototype launch immediately with zero server cost and upgrade to a shared global database later without rewriting the UI.",
+        "analogy": "Think of it like a travel power plug—your laptop works identically whether you plug into a home outlet or an adapter abroad."
+    },
+    "URL Hash": {
+        "title": "URL Hash (#...)",
+        "plain": "Everything after the '#' symbol in a web address, which your browser reads locally without ever sending it to a server.",
+        "why": "Lets you pack a custom User-Created activity card right inside a shareable link so friends can open and save it with zero database required.",
+        "analogy": "Think of it like folding a recipe card inside the envelope along with the street address."
     }
 };
 

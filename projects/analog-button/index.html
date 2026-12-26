@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Analog Button — Put Your Phone Down | cgibsonlab.com</title>
+  <meta name="description" content="One-tap real-world activity generator with 1,290+ phone-free missions, 21 This-vs-That qualifiers, instant calendar blocking, and a moderated community pool." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Shared cgibsonlab.com editorial theme & high-school jargon tooltips -->
+  <link rel="stylesheet" href="/editorial-theme.css" />
+  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css" />
+  <link rel="stylesheet" href="/projects/analog-button/styles.css" />
+  <script src="/assets/lab-jargon-tooltips.js" defer></script>
+</head>
+<body>
+  <div class="analog-shell">
+    <!-- Top Editorial Masthead -->
+    <header class="analog-header">
+      <div class="header-left">
+        <a href="/" class="lab-crumb">cgibsonlab.com / Track 03</a>
+        <div class="title-row">
+          <h1>The Analog Button</h1>
+          <span class="eyebrow-tag">1,290+ Screen-Free Missions</span>
+        </div>
+        <p class="subtitle">Tap once to trade doomscrolling for a real-world mission, tune up to 21 "This vs. That" markers, and stamp it straight onto your calendar right now.</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-utility" id="openMemoryBtn">
+          Memory Log <span class="count-pill" id="memoryCountBadge">0</span>
+        </button>
+        <button type="button" class="btn-utility is-accent" id="openSubmitBtn">+ Add to the Pool</button>
+        <button type="button" class="btn-utility" id="openTourBtn" aria-label="Open quick tour">? Tour</button>
+      </div>
+    </header>
+
+    <!-- Primary Stage: Big Button + Active Mission Card (Above the fold on mobile) -->
+    <main class="analog-main">
+      <section class="hero-stage" aria-label="Offline Activity Generator">
+        <div class="big-button-wrap">
+          <button type="button" id="bigAnalogBtn" class="big-analog-btn">
+            <span class="big-btn-kicker">PUT THE PHONE DOWN</span>
+            <span class="big-btn-label">Give Me Something Offline</span>
+            <span class="big-btn-sub" id="bigBtnSub">Loading 1,290+ phone-free missions...</span>
+          </button>
+        </div>
+
+        <div id="poolSummaryBar" class="pool-summary-bar" aria-live="polite"></div>
+
+        <!-- Dealt Activity Card + Instant Calendar Blocker -->
+        <section id="activeCardSlot" class="active-card-slot" aria-live="polite"></section>
+      </section>
+
+      <!-- 21-Axis "This vs. That" Dial Board (Progressive Disclosure) -->
+      <section class="qualifier-board" id="qualifierBoard" aria-label="21 This vs. That Qualifiers">
+        <div class="board-header">
+          <div>
+            <h2>Tune Your Vibe <span class="board-sub-pill">21 "This vs. That" Qualifiers</span></h2>
+            <p>Leave everything on <strong>Any</strong> for pure surprise, or dial in your exact mood. Strict combinations automatically flex to the nearest match so you never hit a dead end.</p>
+          </div>
+          <div class="board-controls">
+            <button type="button" class="btn-small" id="clearFiltersBtn" disabled>Clear Filters</button>
+            <button type="button" class="btn-small" id="resetSeenBtn" title="Clears your localStorage zero-repeat history">Reset Seen Deck</button>
+          </div>
+        </div>
+
+        <!-- Core 5 Always Visible -->
+        <div class="core5-grid" id="core5Grid"></div>
+
+        <!-- Progressive Disclosure Toggle for the other 16 -->
+        <div class="drawer-toggle-bar">
+          <button type="button" id="toggle16Btn" class="btn-drawer-toggle" aria-expanded="false" aria-controls="extra16Drawer">
+            Tune 16 More Qualifiers
+          </button>
+        </div>
+
+        <!-- Collapsible 3-Group Drawer (Logistics & Time, Body & Mind, Social & Texture) -->
+        <div id="extra16Drawer" class="extra16-drawer" hidden>
+          <div id="extra16Grid" class="extra16-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Slide-Down / Collapsible Offline Memory Shelf -->
+    <aside id="memoryDrawer" class="memory-drawer" hidden aria-label="Offline Memory Log">
+      <div class="memory-drawer-inner">
+        <header class="drawer-head">
+          <div>
+            <h2>Offline Memory Shelf</h2>
+            <p>Every activity you stamp to your calendar saves privately in your browser's localStorage so you can jot what happened and export your log.</p>
+          </div>
+          <div class="drawer-head-actions">
+            <button type="button" class="btn-small" id="exportJournalBtn">Export Journal (.md)</button>
+            <button type="button" class="btn-close" id="closeMemoryBtn" aria-label="Close memory log">×</button>
+          </div>
+        </header>
+        <div id="memoryList" class="memory-list"></div>
+      </div>
+    </aside>
+
+    <!-- 3-Step Community Submission Modal ("Add to the Pool") -->
+    <div id="submitModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+      <div class="modal-sheet">
+        <header class="modal-head">
+          <div>
+            <span class="modal-eyebrow">USER-CREATED POOL</span>
+            <h2 id="submitModalTitle">Add a Screen-Free Activity to the Pool</h2>
+          </div>
+          <button type="button" class="btn-close" id="closeSubmitBtn" aria-label="Close submission studio">×</button>
+        </header>
+
+        <div class="submit-progress-bar">
+          <div class="progress-track"><div class="progress-fill" id="submitProgressFill" style="width:0%"></div></div>
+          <span class="progress-label" id="submitProgressText">0 / 21 markers tagged</span>
+        </div>
+
+        <div id="submitErrorBox" class="submit-error-box" hidden role="alert"></div>
+
+        <!-- Step 1: The Concrete Idea -->
+        <div id="submitStep0" class="submit-step0">
+          <label class="field-group">
+            <span>Activity Title <small>(5–70 chars · specific beats vague)</small></span>
+            <input type="text" id="submitTitle" maxlength="70" placeholder="e.g., Sketch a Neighbor's Tree Using Only Red Ink" />
+          </label>
+          <label class="field-group">
+            <span>Concrete Action Prompt <small>(15–200 chars · strictly phone-free, non-vulgar)</small></span>
+            <textarea id="submitPrompt" rows="3" maxlength="200" placeholder="Give someone an exact first step they can start immediately without a screen..."></textarea>
+          </label>
+          <div class="field-row-2">
+            <label class="field-group">
+              <span>Estimated Duration: <strong id="submitDurationVal">30 min</strong></span>
+              <input type="range" id="submitDuration" min="10" max="240" step="5" value="30" />
+            </label>
+            <label class="field-group">
+              <span>Category</span>
+              <select id="submitCategory"></select>
+            </label>
+          </div>
+          <label class="field-group">
+            <span>Creator Nickname <small>(optional · no emails or handles with links)</small></span>
+            <input type="text" id="submitAuthor" maxlength="32" placeholder="Community Builder" />
+          </label>
+          <p class="moderation-note">All submissions pass an automatic cleanliness, screen-free, and duplicate check—and require all 21 "This vs. That" markers so they fit seamlessly alongside the curated catalog.</p>
+        </div>
+
+        <!-- Steps 2A/2B/2C: Mandatory 21 Markers -->
+        <div id="submitMarkersHost" class="submit-markers-host" hidden></div>
+
+        <footer class="modal-footer">
+          <button type="button" class="btn-small" id="submitPrevBtn" hidden>← Back</button>
+          <div class="modal-footer-right">
+            <button type="button" class="btn-primary-sm" id="submitNextBtn">Next: Tag 21 Qualifiers →</button>
+            <button type="button" class="btn-publish" id="submitPublishBtn" hidden disabled>Add to the Pool</button>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Skippable 3-Slide Tour Modal -->
+    <div id="tourModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <div class="modal-sheet modal-compact">
+        <header class="modal-head">
+          <h2 id="tourTitle">How The Analog Button Works</h2>
+          <button type="button" class="btn-close" id="closeTourBtn" aria-label="Close tour">×</button>
+        </header>
+        <div class="tour-body">
+          <div class="tour-slide">
+            <span class="tour-step">01 / ZERO REPEATS</span>
+            <h3>1,290+ Concrete Offline Missions</h3>
+            <p>Every tap deals an unseen screen-free idea tracked privately in your browser's localStorage using a Fisher-Yates shuffle—so you never get the same card twice unless you reset.</p>
+          </div>
+          <div class="tour-slide" hidden>
+            <span class="tour-step">02 / 21 THIS-VS-THAT QUALIFIERS</span>
+            <h3>Filter Deeply Without Dead Ends</h3>
+            <p>Use the Core 5 pills (Inside/Outside, Budget, Distance, Typical/Out There, Lowkey/Highkey) or open 16 extra qualifiers. If a super-strict combo has 0 exact hits, Weighted Hamming Distance serves the closest match and tells you exactly what flexed.</p>
+          </div>
+          <div class="tour-slide" hidden>
+            <span class="tour-step">03 / CALENDAR MEMORY STAMP + COMMUNITY POOL</span>
+            <h3>Lock It Into Right Now</h3>
+            <p>Tap <strong>Block Calendar Now</strong> to stamp an exact-minute <code>.ics</code> file or Google Calendar event for the length of the activity—then come back later to remember real life instead of blank afternoons. You can also submit your own clean, 21-tagged ideas to the pool.</p>
+          </div>
+        </div>
+        <footer class="modal-footer">
+          <div class="tour-dots" id="tourDots"></div>
+          <div class="modal-footer-right">
+            <button type="button" class="btn-small" id="tourPrevBtn">Back</button>
+            <button type="button" class="btn-primary-sm" id="tourNextBtn">Next →</button>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Toast Host -->
+    <div id="toastHost" class="toast-host" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="/projects/analog-button/js/main.js"></script>
+</body>
+</html>

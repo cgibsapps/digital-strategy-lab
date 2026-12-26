@@ -7,7 +7,7 @@
  *  3. Quiet "For Hiring Managers" Skills Matrix Drawer + Curated Job Pack Launcher
  *  4. "Meet Christian" Drawer + Corporate Buzzwords Toggle + Live Spotify Now Playing
  *  5. Always-Available "Wander 🎲" Postcard Micro-Loop (non-repeating mood shuffle)
- *  6. Registry-Driven Full 100-Tool Street Index + Backwards-Compatible ?pack= / ?focus= / ?side= Routing
+ *  6. Registry-Driven Full 101-Tool Street Index + Backwards-Compatible ?pack= / ?focus= / ?side= Routing
  */
 (function () {
     'use strict';
@@ -52,7 +52,7 @@
     }
 
     // ------------------------------------------------------------------------
-    // 1. Build Unified Searchable Catalog (15 Workbenches + 5 Standalones + 100 Unique Tools)
+    // 1. Build Unified Searchable Catalog (15 Workbenches + 6 Standalones + 101 Unique Tools)
     // ------------------------------------------------------------------------
     const uniqueTools = [];
     const toolBySlug = new Map();
@@ -812,7 +812,7 @@
     });
 
     // ------------------------------------------------------------------------
-    // 6. Full 100-Tool Street Index (Registry-Driven) & Curated Job Packs
+    // 6. Full 101-Tool Street Index (Registry-Driven) & Curated Job Packs
     // ------------------------------------------------------------------------
     const indexBody = document.getElementById('indexBody');
     const indexGrid = document.getElementById('indexGrid');
@@ -862,7 +862,7 @@
 
         indexGrid.innerHTML = filtered.length
             ? filtered.map(renderToolIndexCard).join('')
-            : '<p class="index-note">No tools match that filter. Try clearing the search box or switching back to All 100.</p>';
+            : '<p class="index-note">No tools match that filter. Try clearing the search box or switching back to All 101.</p>';
 
         if (indexStatusText) {
             indexStatusText.textContent = `Showing ${filtered.length} of ${uniqueTools.length} tools in the complete street index.`;
