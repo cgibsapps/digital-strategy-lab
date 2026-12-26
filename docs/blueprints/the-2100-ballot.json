@@ -1,0 +1,42 @@
+{
+  "slug": "the-2100-ballot",
+  "title": "The 2100 Ballot",
+  "subtitle": "Objective Global Election-to-Climate & 6-Domain Systems Simulator (2026\u20132100)",
+  "version": "1.0.0",
+  "category": "Civic & Systems Simulators",
+  "architecture": "100% Client-Side ES Modules + Calibrated Physics Engine + Inline SVG Atlas",
+  "privacy": "Zero accounts, zero analytics, zero server calls; ballot state stored locally and encoded in optional 12-char URL hash.",
+  "calibrationSources": [
+    "EDGAR 2026 Global GHG Emissions Report (JRC)",
+    "UNEP Emissions Gap Report 2026 (The Point of Return, Oct 2026)",
+    "Climate Action Tracker Warming Projections Global Update (Nov 2026, COP31)",
+    "NGFS Phase V Central-Bank Climate Scenarios"
+  ],
+  "elements": [
+    {
+      "id": "presetStrip",
+      "name": "4 Benchmark Scenario Presets",
+      "purpose": "Lets visitors immediately contrast 2026 Current Trajectory (~2.77\u00b0C), Global Rollback (~3.3\u00b0C), Pledges Kept (~2.0\u00b0C), and The Turnaround Window (peak ~1.72\u00b0C \u2192 <1.5\u00b0C)."
+    },
+    {
+      "id": "electionConsoleMount",
+      "name": "4-Era \u00d7 6-Country Election Console",
+      "purpose": "Non-partisan governing archetypes with country-specific context, honest upsides/trade-offs, Rest-of-World spillover monitor, and Voter Backlash Reality Check."
+    },
+    {
+      "id": "warmingChartMount",
+      "name": "Interactive SVG Warming & Emissions Chart + Cost of Waiting Scrubber",
+      "purpose": "Visualizes active curve, \u00b111.5% uncertainty range, 2026 ghost baseline, optional +5/+10/+15yr delay curve, and Pinned Timeline A comparison."
+    },
+    {
+      "id": "cascadeBoardMount",
+      "name": "Beyond Weather 6-Domain Systems Cascade Board",
+      "purpose": "Projects warming into Earth Tipping Points, Finance/Insurance, Food/Trade, Health/Society, Geopolitics, and 8 Market Sectors across 2035, 2050, and 2100."
+    },
+    {
+      "id": "explainerMount",
+      "name": "Objective Methodology Primer & Plain-English Glossary",
+      "purpose": "Documents climate physics, grounded reasons for hope, source citations, and 10 plain-English jargon definitions."
+    }
+  ]
+}

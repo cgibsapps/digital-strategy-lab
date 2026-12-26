@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The 2100 Ballot — Global Climate &amp; Leadership Simulator | cgibsonlab.com</title>
+    <meta name="description" content="Choose political leadership philosophies across 6 major world powers over 4 decisive decades (2026–2060) and watch climate projections ripple through weather, insurance, food, health, geopolitics, and market sectors.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/editorial-theme.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <link rel="stylesheet" href="/projects/the-2100-ballot/styles.css">
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <script type="module" src="/projects/the-2100-ballot/js/main.js"></script>
+</head>
+<body>
+    <nav class="lab-nav" aria-label="Digital Strategy Lab navigation">
+        <div class="lab-nav-inner">
+            <a href="/" class="back-link">&larr; Back to cgibsonlab.com</a>
+            <span class="nav-badge">Climate Systems Atlas &bull; Late-2026 Calibrated</span>
+        </div>
+    </nav>
+
+    <div class="embed-bar" aria-label="Embedded tool bar">
+        <span><strong>The 2100 Ballot</strong> &middot; Climate &amp; Policy Systems Simulator</span>
+        <a href="/projects/the-2100-ballot/" target="_blank" rel="noopener">Open Fullscreen &#8599;</a>
+    </div>
+
+    <main class="tool-container ballot-shell">
+        <header class="tool-header ballot-hero">
+            <p class="tool-eyebrow">Objective Climate &amp; Systems Simulator &bull; 2026–2100</p>
+            <h1>The 2100 Ballot</h1>
+            <p class="tool-subtitle">
+                Climate change is not a weather forecast—and it is not a single cliff. Pick governing policy philosophies across <strong>6 major world powers</strong> over 4 decisive decades to see what happens if today’s stalled trajectory continues, what a credible turnaround achieves, and how warming ripples through <strong>insurance, food prices, health, geopolitics, and market sectors</strong>.
+            </p>
+        </header>
+
+        <section class="framing-grid" aria-label="How to read this simulator">
+            <article class="framing-card">
+                <h2>The Honest Baseline</h2>
+                <p>Calibrated to late-2026 UNEP, Climate Action Tracker, and EDGAR data: temporarily crossing 1.5°C around 2030 is locked in, and current policies point to <strong>+2.7°C–2.8°C</strong> by 2100.</p>
+            </article>
+            <article class="framing-card">
+                <h2>Why Choices Still Matter</h2>
+                <p>Warming is a dimmer switch, not an on/off switch. When just 2–3 major powers scale clean tech, <span class="jargon-term" data-jargon="Wright's Law">Wright’s Law</span> crashes solar and battery prices worldwide—and every 0.1°C saved avoids trillions in damage.</p>
+            </article>
+            <article class="framing-card">
+                <h2>Non-Partisan Trade-Offs</h2>
+                <p>Every policy philosophy carries real near-term pros and cons—from grid capex and voter backlash to long-term <span class="jargon-term" data-jargon="Physical Risk">physical vs. transition risk</span>—so you see the full board objectively.</p>
+            </article>
+        </section>
+
+        <section class="presets-section" aria-label="Real-world benchmark scenarios">
+            <div class="presets-head">
+                <span class="section-eyebrow">Quick-Start Scenarios (Click Any Benchmark, Then Customize Below)</span>
+            </div>
+            <div id="presetStrip" class="preset-grid"></div>
+        </section>
+
+        <section id="outcomeScoreboard" class="scoreboard-section" aria-live="polite"></section>
+
+        <section class="workspace-grid" aria-label="Interactive climate simulator workspace">
+            <div class="workspace-left">
+                <div id="electionConsoleMount" class="panel-surface"></div>
+            </div>
+
+            <div class="workspace-right">
+                <div id="warmingChartMount" class="panel-surface chart-panel"></div>
+                <div id="cascadeBoardMount" class="panel-surface cascade-surface"></div>
+            </div>
+        </section>
+
+        <section id="explainerMount" class="explainer-section" aria-label="Methodology and glossary"></section>
+    </main>
+
+    <footer class="ballot-footer">
+        <div class="ballot-footer-inner">
+            <p><strong>The 2100 Ballot</strong> &middot; Built for <a href="/">cgibsonlab.com</a>. Educational systems model calibrated to EDGAR 2026, UNEP Emissions Gap Report 2026, Climate Action Tracker (Nov 2026), and NGFS Phase V. Runs 100% locally in your browser with zero tracking.</p>
+        </div>
+    </footer>
+
+    <div id="ballotToast" class="ballot-toast" role="status" aria-live="polite"></div>
+</body>
+</html>
