@@ -2148,6 +2148,56 @@
         "plain": "The 'rest, digest, and repair' branch of your autonomic nervous system that lowers heart rate and restores energy.",
         "why": "Counterbalances your fight-or-flight stress response so recovery, digestion, and deep sleep can actually run.",
         "analogy": "Think of it as the night-shift maintenance crew that repairs the building once the rush-hour alarms turn off."
+    },
+    "Glycemic Swing": {
+        "title": "Glycemic Swing (Blood-Sugar Wave)",
+        "plain": "How steeply your blood glucose climbs after a meal and how sharply it drops back down over the next 2–3 hours.",
+        "why": "Large, fast swings trigger exaggerated insulin responses that can leave you foggy and hungry right in the middle of the afternoon.",
+        "analogy": "Think of a roller coaster: the steeper the first climb, the heavier the drop on the other side."
+    },
+    "GLUT4": {
+        "caseSensitive": true,
+        "title": "GLUT4 (Muscle Glucose Transporters)",
+        "plain": "Tiny microscopic doorways on your muscle cells that open up when you walk or contract your legs, pulling sugar out of your bloodstream without needing extra insulin.",
+        "why": "Explains why a simple 10–15 minute walk after lunch flattens afternoon energy crashes better than sitting still.",
+        "analogy": "Think of GLUT4 like opening express checkout lanes at a grocery store the moment a lunch rush hits."
+    },
+    "Postprandial Somnolence": {
+        "title": "Postprandial Somnolence (The 'Food Coma')",
+        "plain": "The wave of drowsiness and slowed thinking that hits 1 to 2.5 hours after a heavy or high-refined-carb meal.",
+        "why": "Happens strongest when a steep post-lunch glucose drop collides directly with your natural 2:30 PM circadian trough.",
+        "analogy": "Think of two gentle waves combining into one bigger dip right when you sit back down at your desk."
+    },
+    "HPA Axis": {
+        "caseSensitive": true,
+        "title": "HPA Axis (Stress-Hormone Command Loop)",
+        "plain": "The communication loop linking your brain (hypothalamus and pituitary) to your adrenal glands to release cortisol and adrenaline under pressure.",
+        "why": "Because work stress, short sleep, and intense workouts all pull the same HPA lever, they draw from one shared daily stress bucket.",
+        "analogy": "Think of one central dispatch switchboard answering every alarm in the building—whether it's a gym sprint or a tense email."
+    },
+    "Sleep Architecture": {
+        "title": "Sleep Architecture",
+        "plain": "The repeating ~90-minute pattern of sleep stages (Light, Deep Slow-Wave N3, and REM) your brain cycles through across the night.",
+        "why": "Eight hours in bed feels completely different depending on whether your Deep N3 and late-night REM cycles stayed intact or got fragmented.",
+        "analogy": "Think of sleep like a multi-course repair shift: Deep sleep fixes muscles and tissue early on, while REM organizes memories and mood before dawn."
+    },
+    "Hypnogram": {
+        "title": "Hypnogram (Sleep Stage Timeline)",
+        "plain": "A stepped chart that traces which sleep stage—Awake, REM, Light, or Deep N3—your brain occupies every few minutes from lights-out to wake-up.",
+        "why": "Makes invisible nighttime disruptions (like 3:30 AM alcohol rebound or an overheated bedroom) immediately obvious at a glance.",
+        "analogy": "Think of a hypnogram like a flight altitude map showing when you cruised in deep sleep versus bumped through turbulence."
+    },
+    "REM Sleep": {
+        "title": "REM Sleep (Rapid Eye Movement)",
+        "plain": "The vivid dreaming stage concentrated mostly in the second half of the night when your brain consolidates memories, creativity, and emotional steadiness.",
+        "why": "Alcohol and short sleep cut into the final 2–3 hours of the night first—disproportionately robbing REM sleep.",
+        "analogy": "Think of REM sleep like overnight file-sorting and emotional therapy running while your body stays still."
+    },
+    "Warm Bath Effect": {
+        "title": "The Warm Bath Effect (Core-Temp Drop)",
+        "plain": "The counterintuitive drop in internal core body temperature that happens after taking a warm shower or bath ~90 minutes before bed.",
+        "why": "Warm water pulls blood to your hands, feet, and skin surface so heat radiates out rapidly once you step into a cool bedroom—helping you fall asleep faster and reach deeper N3 sleep.",
+        "analogy": "Think of opening a radiator valve so the engine dumps heat quickly once you pull into the garage."
     }
 };
 

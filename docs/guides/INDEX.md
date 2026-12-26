@@ -63,4 +63,4 @@ Each flagship workbench unites related individual tools under one tabbed roof wi
 - **04 · Before the Skip:** `/projects/before-the-skip/` ([Guide](docs/guides/before-the-skip-guide.md))
 - **05 · Anatomy of a $28 Plate:** `/projects/anatomy-of-a-28-plate/` ([Guide](docs/guides/anatomy-of-a-28-plate-guide.md))
 
-- **[Our Human Batteries — 5-Module Physiology & Energy Workbench Guide](./our-human-batteries-guide.md)** *(Track 04 · Caffeine Half-Life, Circadian Light & Focus, Zone 2 Training Load, 90/20 Ultradian Waves, Breath & Vagal Brake Pacer)*
+- **[Our Human Batteries — 8-Module Two-Wing Physiology & Energy Workbench Guide](./our-human-batteries-guide.md)** *(Track 04 · Wing 01: Caffeine Half-Life, Circadian Light & Focus, 90/20 Ultradian Waves, Post-Meal Crash Lab · Wing 02: Zone 2 Training Load, Allostatic Stress Bucket, Breath & Vagal Pacer, Nightcap & Sleep Hypnogram)*

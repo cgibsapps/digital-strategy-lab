@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post-Meal Energy &amp; Crash Curve Lab | Our Human Batteries</title>
+    <meta name="description" content="Pure meal-composition energy physics with zero calorie dieting: test lunch archetypes, fiber-first sequencing, and a 12-minute post-meal walk to flatten the 3:15 PM brain-fog cliff.">
+    <link rel="canonical" href="https://cgibsonlab.com/projects/post-meal-energy-lab/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231C2228'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' font-weight='700' fill='%2384D2BE' text-anchor='middle'>CG</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/editorial-theme.css">
+    <link rel="stylesheet" href="/assets/human-batteries-shared.css">
+    <link rel="stylesheet" href="/projects/post-meal-energy-lab/styles.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <link rel="stylesheet" href="/assets/lab-blueprint-drawer.css">
+</head>
+<body class="hb-page">
+    <nav class="hb-top-nav" aria-label="Module navigation">
+        <div class="hb-top-nav-inner">
+            <div class="hb-nav-crumbs">
+                <a href="/">&larr; Lab</a>
+                <span class="hb-nav-sep">/</span>
+                <a href="/projects/our-human-batteries/">Our Human Batteries</a>
+                <span class="hb-nav-sep">/</span>
+                <span>04 Post-Meal Energy</span>
+            </div>
+            <span class="hb-nav-pill">Module 04 of 08</span>
+        </div>
+    </nav>
+
+    <main class="hb-wrap">
+        <header class="hb-module-head">
+            <div>
+                <p class="hb-kicker">Part 04 &bull; Wing 01 &middot; Glycemic Physics &amp; Afternoon Clarity</p>
+                <h1>Post-Meal Energy &amp; Crash Curve Lab</h1>
+                <p class="hb-subtitle">Zero calorie counting or food guilt—just post-lunch energy physics. Pick a lunch archetype, then toggle <strong>Fiber &amp; Protein First</strong> or add a <strong>12-Minute Walk</strong> to watch the 3:15 PM brain-fog cliff flatten live.</p>
+            </div>
+            <div class="hb-guardrail-pill" role="note">Educational Systems Model &middot; Individual biology varies; not medical advice</div>
+        </header>
+
+        <div id="hbProfileMount"></div>
+
+        <section class="hb-grid-main" aria-label="Post-meal energy simulator">
+            <aside class="hb-card">
+                <div class="hb-card-head">
+                    <h2 class="hb-card-title">Lunch Archetype</h2>
+                    <span class="hb-card-eyebrow">4-Hour Window</span>
+                </div>
+
+                <div class="hb-preset-row" id="pmPresetRow" style="margin-bottom:0.65rem;">
+                    <button type="button" class="hb-btn sm amber" data-meal="pastry">Pastry + Latte</button>
+                    <button type="button" class="hb-btn sm subtle" data-meal="refinedBowl">Refined Carb Bowl</button>
+                    <button type="button" class="hb-btn sm subtle" data-meal="heavyFried">Heavy Fried</button>
+                    <button type="button" class="hb-btn sm subtle" data-meal="balanced">Balanced Plate</button>
+                </div>
+                <p class="hb-help" id="pmMealNote" style="margin-bottom:0.8rem;"></p>
+
+                <div class="hb-field">
+                    <label for="pmMealTime">Lunch Start Time</label>
+                    <input type="time" id="pmMealTime" value="12:30">
+                </div>
+
+                <div class="pm-lever-card">
+                    <div class="pm-toggle-row">
+                        <div>
+                            <label for="pmFiberToggle" class="hb-label" style="display:block;">Eat Fiber &amp; Protein First</label>
+                            <span class="hb-help" style="margin:0;">Veggies/salad or protein before starches (~22% peak trim)</span>
+                        </div>
+                        <input type="checkbox" id="pmFiberToggle" class="pm-switch">
+                    </div>
+                </div>
+
+                <div class="pm-lever-card">
+                    <div class="hb-label-row">
+                        <label for="pmWalkSlider">Post-Meal Walk (Within 30m)</label>
+                        <span class="hb-val-badge" id="pmWalkVal">0 min</span>
+                    </div>
+                    <input type="range" id="pmWalkSlider" min="0" max="25" step="2" value="0">
+                    <div class="hb-action-row" style="margin-top:0.35rem;">
+                        <button type="button" class="hb-btn sm subtle" id="pmQuickWalkBtn">Test 12-Min Walk</button>
+                    </div>
+                </div>
+
+                <details class="hb-details" style="margin-top:0.5rem;">
+                    <summary>Fine-Tune Plate Composition</summary>
+                    <div class="pm-macro-grid">
+                        <div class="hb-field">
+                            <div class="hb-label-row"><label for="pmCarbSl">Refined Carbs</label><span class="hb-val-badge" id="pmCarbVal">88</span></div>
+                            <input type="range" id="pmCarbSl" min="0" max="100" step="2" value="88">
+                        </div>
+                        <div class="hb-field">
+                            <div class="hb-label-row"><label for="pmFiberSl">Fiber / Greens</label><span class="hb-val-badge" id="pmFiberVal">8</span></div>
+                            <input type="range" id="pmFiberSl" min="0" max="100" step="2" value="8">
+                        </div>
+                        <div class="hb-field">
+                            <div class="hb-label-row"><label for="pmProtSl">Protein</label><span class="hb-val-badge" id="pmProtVal">12</span></div>
+                            <input type="range" id="pmProtSl" min="0" max="100" step="2" value="12">
+                        </div>
+                        <div class="hb-field">
+                            <div class="hb-label-row"><label for="pmFatSl">Total Fat / Oil</label><span class="hb-val-badge" id="pmFatVal">30</span></div>
+                            <input type="range" id="pmFatSl" min="0" max="100" step="2" value="30">
+                        </div>
+                    </div>
+                </details>
+            </aside>
+
+            <div class="hb-card" id="pmResultsPanel">
+                <div class="hb-kpi-grid" id="pmKpiGrid"></div>
+
+                <div class="hb-chart-box">
+                    <svg id="pmChartSvg" class="hb-chart-svg" viewBox="0 0 760 295" role="img" aria-label="4-hour post-meal energy and glycemic response curve"></svg>
+                    <div class="hb-legend">
+                        <span class="hb-legend-item"><span class="hb-swatch" style="background:#2F6F5E;"></span>Modified Clarity Curve (With Sequencing / Walk)</span>
+                        <span class="hb-legend-item"><span class="hb-swatch" style="background:#B84A39;"></span>Unmodified Baseline Clarity (Crash Curve)</span>
+                        <span class="hb-legend-item"><span class="hb-swatch" style="background:#C27D28;"></span>Relative Glycemic Surge</span>
+                        <span class="hb-legend-item"><span class="hb-swatch" style="background:rgba(51,78,104,0.12);"></span>Your Circadian Post-Lunch Dip</span>
+                    </div>
+                </div>
+
+                <div class="hb-verdict" id="pmVerdictBox"></div>
+
+                <div class="hb-action-row" style="margin-top:0.85rem;">
+                    <button type="button" class="hb-btn primary" id="pmExportIcsBtn">Download 12-Min Post-Lunch Walk (.ics)</button>
+                    <button type="button" class="hb-btn" id="pmCopyBtn">Copy Afternoon Energy Fix</button>
+                </div>
+
+                <details class="hb-details">
+                    <summary>Why Food Order &amp; a 12-Minute Walk Flatten the Crash</summary>
+                    <div class="hb-details-body">
+                        Soluble fiber and protein eaten first form a physical gel mesh that slows gastric emptying, trimming the initial Glycemic Swing. Walking for just 10&ndash;15 minutes right after eating activates GLUT4 transporters in leg muscles, pulling glucose out of your bloodstream directly for movement—reducing the insulin overshoot that triggers Postprandial Somnolence (the 3:15 PM brain-fog cliff).
+                    </div>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer class="hb-standalone-footer">
+        <span>Part of <a href="/projects/our-human-batteries/">Our Human Batteries Workbench</a></span>
+        <span>Zero accounts &middot; 100% browser-local physics model</span>
+    </footer>
+
+    <script src="/assets/human-batteries-shared.js"></script>
+    <script src="/projects/post-meal-energy-lab/js/data/mealPresets.js"></script>
+    <script src="/projects/post-meal-energy-lab/js/utils/postMealMath.js"></script>
+    <script src="/projects/post-meal-energy-lab/js/main.js"></script>
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <script src="/assets/lab-blueprint-drawer.js" defer></script>
+</body>
+</html>

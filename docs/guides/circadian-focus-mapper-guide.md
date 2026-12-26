@@ -1,6 +1,6 @@
 # Circadian Light & Focus Window Mapper — Plain-English Guide & Step-by-Step User Manual
 
-**Parent Workbench:** [Our Human Batteries](./our-human-batteries-guide.md) (Part 02 of 5)  
+**Parent Workbench:** [Our Human Batteries](./our-human-batteries-guide.md) (Part 02 of 8 · Wing 01)  
 **Live Tool:** `https://cgibsonlab.com/projects/circadian-focus-mapper/`  
 **Plain-English Tooltips:** Enabled automatically via `/assets/lab-jargon-tooltips.js`.
 

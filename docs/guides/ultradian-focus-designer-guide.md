@@ -1,6 +1,6 @@
 # Ultradian Focus & 'Fake Rest' Designer — Plain-English Guide & Step-by-Step User Manual
 
-**Parent Workbench:** [Our Human Batteries](./our-human-batteries-guide.md) (Part 04 of 5)  
+**Parent Workbench:** [Our Human Batteries](./our-human-batteries-guide.md) (Part 03 of 8 · Wing 01)  
 **Live Tool:** `https://cgibsonlab.com/projects/ultradian-focus-designer/`  
 **Plain-English Tooltips:** Enabled automatically via `/assets/lab-jargon-tooltips.js`.
 

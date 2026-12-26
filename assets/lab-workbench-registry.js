@@ -1,7 +1,7 @@
 window.LAB_WORKBENCH_REGISTRY = {
   "version": "1.0.0",
   "generated": "2026-12-25",
-  "totalModules": 118,
+  "totalModules": 121,
   "workbenches": [
     {
       "id": "audio-culture-studio",
@@ -2275,28 +2275,31 @@ window.LAB_WORKBENCH_REGISTRY = {
       "shortTitle": "Our Human Batteries",
       "track": "planners-utilities",
       "trackLabel": "Track 04 • Everyday Life & Culture",
-      "eyebrow": "5-Module Everyday Physiology & Energy Mechanics Workbench",
-      "tagline": "Treat daily energy like transparent physics: simulate caffeine half-life & sleep debt, map circadian light & focus windows, plan Zone 2 vs. burnout training load, design 90/20 ultradian focus waves, and run a live breath & vagal brake pacer.",
-      "shortTagline": "Five connected physiology tools: caffeine half-life & sleep debt, circadian focus windows, Zone 2 training load, 90/20 ultradian waves, and a live vagal breath pacer.",
-      "problem": "Most wellness advice is vague and fragmented, hiding how your afternoon latte, evening screens, workout intensity, and phone-scroll breaks all draw from the same biological battery.",
-      "howItWorks": "All five modules share one private Energy Profile (wake time, bedtime, chronotype, caffeine metabolism speed, and life stress) so tweaking your baseline updates every live curve, friction score, and calendar export across the workbench.",
-      "takeaway": "Turns everyday pharmacokinetics, circadian biology, and autonomic recovery into tactile, zero-login visual models you can test in 30 seconds.",
+      "eyebrow": "8-Module Two-Wing Everyday Physiology & Energy Mechanics Workbench",
+      "tagline": "Treat daily energy like transparent physics across two wings: Clocks, Fuel & Focus (caffeine half-life, circadian light, 90/20 ultradian waves, post-meal crash curves) and Load, Stress & Sleep Architecture (Zone 2 training load, allostatic stress bucket, vagal breath pacer, nightcap & thermal sleep hypnogram).",
+      "shortTagline": "Eight physiology simulators across two wings: caffeine curfews, circadian focus, 90/20 waves, post-meal crashes, Zone 2 load, stress bucket, vagal breath pacer, and sleep hypnograms.",
+      "problem": "Most wellness advice is vague and fragmented, hiding how afternoon coffee, evening screens, lunch spikes, hard workouts, daily stress, and nightcaps draw from one shared biological battery.",
+      "howItWorks": "Two balanced 4-module wings under one shared Energy Profile (wake time, bedtime, chronotype, caffeine metabolism, and life stress) so tweaking your baseline recalculates every live curve, friction score, bucket fill, and sleep hypnogram.",
+      "takeaway": "Turns everyday pharmacokinetics, circadian biology, glycemic physics, and autonomic recovery into tactile, zero-login visual models you can test in 30 seconds.",
       "specialMode": null,
       "audience": "life",
       "district": "human-play",
-      "kindLabel": "5-Part Physiology Workbench",
-      "cardHook": "Treat daily energy like transparent physics: drag coffee curfews, map circadian focus peaks, dodge Zone-2 burnout, expose 'fake rest,' and test a 60-second vagal breath pacer.",
+      "kindLabel": "8-Part Physiology Workbench",
+      "cardHook": "Treat daily energy like transparent physics across 2 wings: drag coffee curfews, flatten lunch crashes, balance Zone 2 vs. burnout, drain your stress bucket, and X-ray nightcap sleep.",
       "highlights": [
-        "5 Synced Modules",
+        "2 Wings • 8 Modules",
         "Draggable Curves & .ics",
         "Zero Logins"
       ],
       "problems": [
         "Figure out why my afternoon coffee wrecks my sleep and calculate my exact caffeine curfew",
         "Match my workday calendar to my circadian focus peak and avoid the 2:30 PM slump",
-        "Build a sustainable Zone 2 workout week without burning out by Week 5",
         "Compare 90/20 ultradian focus waves against 25/5 Pomodoro and phone-scroll fake rest",
-        "Do a science-backed 60-second breathing reset with a live vagal heart-rate wave"
+        "Flatten my 3:15 PM post-lunch brain fog with meal ordering and a 12-minute walk",
+        "Build a sustainable Zone 2 workout week without burning out by Week 5",
+        "Understand why one tiny 5:30 PM email breaks me when my allostatic stress bucket is full",
+        "Do a science-backed 60-second breathing reset with a live vagal heart-rate wave",
+        "See how a 2-drink nightcap, bedroom temperature, or warm shower changes my REM and Deep sleep"
       ],
       "vibes": [
         "energy",
@@ -2305,14 +2308,20 @@ window.LAB_WORKBENCH_REGISTRY = {
         "coffee",
         "circadian",
         "focus",
+        "lunch",
+        "glucose",
         "zone 2",
         "training",
         "burnout",
         "ultradian",
         "pomodoro",
+        "stress",
+        "bucket",
         "breath",
         "vagal",
-        "stress",
+        "alcohol",
+        "nightcap",
+        "rem",
         "physiology",
         "health"
       ],
@@ -2321,7 +2330,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Systems Modeling",
         "Behavioral Product UX"
       ],
-      "wanderNote": "Why your 2:45 PM iced latte still lingers at midnight, why phone breaks aren't real rest, and a 60-second vagal breath pacer.",
+      "wanderNote": "Why your 2:45 PM iced latte lingers at midnight, why a 12-minute lunch walk flattens 3 PM fog, and how a 2-drink nightcap shreds second-half REM.",
       "contextTitle": "Shared Energy Profile Notes",
       "contextFields": [
         {
@@ -2342,9 +2351,9 @@ window.LAB_WORKBENCH_REGISTRY = {
       ],
       "tour": {
         "themeLabel": "Everyday Physiology & Energy Mechanics",
-        "headline": "Five interactive tools wired to one shared human battery.",
-        "why": "Afternoon caffeine, evening light, training stress, and phone-scroll breaks all draw from one biological recovery budget. Instead of vague wellness tips, these five visual models let you drag drinks, calendar blocks, workouts, and breath ratios to see the physics immediately.",
-        "tip": "Click 'Tune Baseline' at the top of any part to set your wake time, bedtime, chronotype, and stress level once—all 5 modules stay synced privately in your browser."
+        "headline": "Eight interactive physiology tools across two wings—wired to one human battery.",
+        "why": "Afternoon caffeine, lunch spikes, evening light, training stress, daily cortisol, and nightcaps all draw from one biological recovery account. Wing 01 tunes daytime Clocks, Fuel & Focus; Wing 02 protects Load, Stress & Sleep Architecture.",
+        "tip": "Use the 2-wing toggle above the tabs to switch between Clocks/Fuel and Load/Sleep, and click 'Tune Baseline' at the top of any part to keep all 8 models synced privately in your browser."
       },
       "modules": [
         {
@@ -2366,17 +2375,8 @@ window.LAB_WORKBENCH_REGISTRY = {
           "desc": "Tune morning outdoor light and evening screen brightness to see your analytical peak, post-lunch trough, and melatonin onset—then drag calendar blocks to cut friction."
         },
         {
-          "slug": "sustainable-training-planner",
-          "tab": "03 Training & Burnout",
-          "group": "Load & Autonomic Recovery",
-          "hint": "Simulate 12-week Zone 2 vs. burnout load & auto-downshift bad weeks",
-          "fullTitle": "Sustainable Training Load (Zone 2 vs. Burnout) Planner",
-          "tag": "Fitness–Fatigue • ACWR",
-          "desc": "Build a 7-day session board, expose the moderate-hard Gray Zone trap, adjust for life stress, and test 1-click Bad Week Auto-Downshift."
-        },
-        {
           "slug": "ultradian-focus-designer",
-          "tab": "04 Ultradian & Rest",
+          "tab": "03 Ultradian & Rest",
           "group": "Clocks, Fuel & Focus",
           "hint": "Compare 90/20 waves vs. Pomodoro & measure phone-scroll 'Fake Rest'",
           "fullTitle": "Ultradian Focus & “Fake Rest” Designer",
@@ -2384,13 +2384,49 @@ window.LAB_WORKBENCH_REGISTRY = {
           "desc": "Simulate a 6-hour work block comparing True Offline Rest against phone-scrolling 'Fake Rest' to quantify deep output earned and end-of-day brain battery."
         },
         {
+          "slug": "post-meal-energy-lab",
+          "tab": "04 Post-Meal Energy",
+          "group": "Clocks, Fuel & Focus",
+          "hint": "Flatten the 3:15 PM lunch crash with meal order & a 12-min walk",
+          "fullTitle": "Post-Meal Energy & Crash Curve Lab",
+          "tag": "Glycemic Physics • .ics Walk",
+          "desc": "Pure meal-composition energy physics with zero calorie dieting: compare lunch archetypes, fiber-first ordering, and a 12-minute post-meal walk overlaid on your circadian dip."
+        },
+        {
+          "slug": "sustainable-training-planner",
+          "tab": "05 Training & Burnout",
+          "group": "Load, Stress & Sleep Architecture",
+          "hint": "Simulate 12-week Zone 2 vs. burnout load & auto-downshift bad weeks",
+          "fullTitle": "Sustainable Training Load (Zone 2 vs. Burnout) Planner",
+          "tag": "Fitness–Fatigue • ACWR",
+          "desc": "Build a 7-day session board, expose the moderate-hard Gray Zone trap, adjust for life stress, and test 1-click Bad Week Auto-Downshift."
+        },
+        {
+          "slug": "allostatic-stress-bucket",
+          "tab": "06 Stress Bucket",
+          "group": "Load, Stress & Sleep Architecture",
+          "hint": "Stack daily loads in one vessel & test which recovery valves drain fastest",
+          "fullTitle": "The Allostatic Stress Bucket",
+          "tag": "Allostatic Load • Layered Vessel",
+          "desc": "Proves your body uses one shared stress account: stack short sleep, calls, workouts, and drinks, drop one tiny 5:30 PM email, and open recovery valves to drain below overflow."
+        },
+        {
           "slug": "breath-vagal-pacer",
-          "tab": "05 Breath & Vagal",
-          "group": "Load & Autonomic Recovery",
+          "tab": "07 Breath & Vagal",
+          "group": "Load, Stress & Sleep Architecture",
           "hint": "Run a 60s kinetic pacer coupled to a live vagal heart-rate wave",
           "fullTitle": "Breath Mechanics & Vagal Brake Pacer",
           "tag": "Kinetic Pacer • RSA Coupling",
           "desc": "Zero woo-woo: breathe with a 60-second animated diaphragm ring paired with a live Respiratory Sinus Arrhythmia heart-rate wave showing why longer exhales calm your nervous system."
+        },
+        {
+          "slug": "sleep-architecture-xray",
+          "tab": "08 Nightcap & Sleep X-Ray",
+          "group": "Load, Stress & Sleep Architecture",
+          "hint": "X-ray an 8h hypnogram for alcohol, room temp & warm-shower cooling",
+          "fullTitle": "Nightcap, Room Temp & Sleep Architecture X-Ray",
+          "tag": "8-Hr Hypnogram • Thermal Physics",
+          "desc": "Dial evening drinks, bedroom temperature, late meals, and a pre-bed warm shower to see why nightcaps speed sedation onset while shredding second-half REM sleep."
         }
       ]
     }
@@ -3157,7 +3193,7 @@ window.LAB_WORKBENCH_REGISTRY = {
       },
       {
         "label": "Fix my daily energy & sleep",
-        "query": "Find my caffeine curfew, map my circadian focus peak, or run a 60-second breath reset"
+        "query": "Find my caffeine curfew, flatten my 3 PM lunch crash, drain my stress bucket, or X-ray nightcap sleep"
       }
     ]
   }

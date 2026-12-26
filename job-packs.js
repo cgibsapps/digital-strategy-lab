@@ -181,16 +181,19 @@ window.LAB_JOB_PACKS = {
         ]
     },
     'batteries': {
-        eyebrow: 'Everyday Physiology & Energy Mechanics',
-        title: 'Our Human Batteries (5 Connected Modules)',
-        subtitle: 'Treat human energy like transparent physics: caffeine half-life & sleep debt, circadian light & focus windows, Zone 2 vs. burnout training load, 90/20 ultradian waves, and a live vagal breath pacer.',
+        eyebrow: 'Everyday Physiology & Energy Mechanics (2 Wings)',
+        title: 'Our Human Batteries (8 Connected Modules)',
+        subtitle: 'Treat human energy like transparent physics across two wings: Clocks, Fuel & Focus (caffeine half-life, circadian light, 90/20 waves, post-meal crash curves) and Load, Stress & Sleep Architecture (Zone 2 training load, stress bucket, vagal breath pacer, nightcap & thermal sleep hypnogram).',
         workbenchUrl: '/projects/our-human-batteries/',
         projects: [
             'caffeine-sleep-curve',
             'circadian-focus-mapper',
-            'sustainable-training-planner',
             'ultradian-focus-designer',
-            'breath-vagal-pacer'
+            'post-meal-energy-lab',
+            'sustainable-training-planner',
+            'allostatic-stress-bucket',
+            'breath-vagal-pacer',
+            'sleep-architecture-xray'
         ]
     },
 };

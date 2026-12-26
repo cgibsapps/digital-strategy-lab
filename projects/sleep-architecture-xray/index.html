@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nightcap, Room Temp &amp; Sleep Architecture X-Ray | Our Human Batteries</title>
+    <meta name="description" content="Explore a live 8-hour Sleep Stage Hypnogram comparing evening alcohol, bedroom temperature, late heavy meals, and the counterintuitive warm-shower core-temperature drop.">
+    <link rel="canonical" href="https://cgibsonlab.com/projects/sleep-architecture-xray/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231C2228'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' font-weight='700' fill='%2384D2BE' text-anchor='middle'>CG</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/editorial-theme.css">
+    <link rel="stylesheet" href="/assets/human-batteries-shared.css">
+    <link rel="stylesheet" href="/projects/sleep-architecture-xray/styles.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <link rel="stylesheet" href="/assets/lab-blueprint-drawer.css">
+</head>
+<body class="hb-page">
+    <nav class="hb-top-nav" aria-label="Module navigation">
+        <div class="hb-top-nav-inner">
+            <div class="hb-nav-crumbs">
+                <a href="/">&larr; Lab</a>
+                <span class="hb-nav-sep">/</span>
+                <a href="/projects/our-human-batteries/">Our Human Batteries</a>
+                <span class="hb-nav-sep">/</span>
+                <span>08 Nightcap &amp; Sleep X-Ray</span>
+            </div>
+            <span class="hb-nav-pill">Module 08 of 08</span>
+        </div>
+    </nav>
+
+    <main class="hb-wrap">
+        <header class="hb-module-head">
+            <div>
+                <p class="hb-kicker">Part 08 &bull; Wing 02 &middot; Sleep Architecture &amp; Thermal Physics</p>
+                <h1>Nightcap, Room Temp &amp; Sleep Architecture X-Ray</h1>
+                <p class="hb-subtitle">See why an evening drink helps you nod off 9 minutes faster while shredding second-half REM sleep—and test how bedroom temperature and a counterintuitive warm shower 90 minutes pre-bed rebuild deep recovery.</p>
+            </div>
+            <div class="hb-guardrail-pill" role="note">Educational Systems Model &middot; Individual biology varies; not medical advice</div>
+        </header>
+
+        <div id="hbProfileMount"></div>
+
+        <section class="hb-grid-main" aria-label="Sleep architecture hypnogram simulator">
+            <aside class="hb-card">
+                <div class="hb-card-head">
+                    <h2 class="hb-card-title">Tonight's Conditions</h2>
+                    <span class="hb-card-eyebrow">8-Hr Hypnogram</span>
+                </div>
+
+                <div class="hb-preset-row" id="sxPresetBar" style="margin-bottom:0.75rem;">
+                    <button type="button" class="hb-btn sm amber" data-preset="nightcap">2-Drink Nightcap</button>
+                    <button type="button" class="hb-btn sm subtle" data-preset="warmDinner">Warm + Late Dinner</button>
+                    <button type="button" class="hb-btn sm subtle" data-preset="sanctuary">Cool Sanctuary</button>
+                </div>
+
+                <div class="hb-field">
+                    <div class="hb-label-row">
+                        <label for="sxDrinksSlider">Evening Alcohol (Standard Drinks)</label>
+                        <span class="hb-val-badge" id="sxDrinksVal">2 drinks</span>
+                    </div>
+                    <input type="range" id="sxDrinksSlider" min="0" max="4" step="1" value="2">
+                </div>
+
+                <div class="hb-field">
+                    <div class="hb-label-row">
+                        <label for="sxTimingSlider">Last Drink Finished Before Bed</label>
+                        <span class="hb-val-badge" id="sxTimingVal">1.5 hrs</span>
+                    </div>
+                    <input type="range" id="sxTimingSlider" min="0.5" max="5.0" step="0.5" value="1.5">
+                </div>
+
+                <div class="hb-field">
+                    <div class="hb-label-row">
+                        <label for="sxTempSlider">Bedroom Temperature</label>
+                        <span class="hb-val-badge" id="sxTempVal">70&deg;F</span>
+                    </div>
+                    <input type="range" id="sxTempSlider" min="60" max="78" step="1" value="70">
+                    <p class="hb-help">Sweet spot for most adults: <strong>65&deg;F&ndash;68&deg;F</strong> so core body temp drops ~2&deg;F.</p>
+                </div>
+
+                <div class="sx-toggle-card">
+                    <div>
+                        <label for="sxShowerToggle" class="hb-label" style="display:block;">Warm Shower / Bath (90m Pre-Bed)</label>
+                        <span class="hb-help" style="margin:0;">Dilates skin vessels so core heat dumps faster</span>
+                    </div>
+                    <input type="checkbox" id="sxShowerToggle" class="sx-switch">
+                </div>
+
+                <div class="sx-toggle-card">
+                    <div>
+                        <label for="sxLateMealToggle" class="hb-label" style="display:block;">Heavy Meal Within 2 Hrs of Bed</label>
+                        <span class="hb-help" style="margin:0;">Digestive heat blunts early Deep N3 sleep</span>
+                    </div>
+                    <input type="checkbox" id="sxLateMealToggle" class="sx-switch">
+                </div>
+            </aside>
+
+            <div class="hb-card" id="sxResultsPanel">
+                <div class="hb-kpi-grid" id="sxKpiGrid"></div>
+
+                <div>
+                    <div class="hb-label-row">
+                        <span class="hb-label">8-Hour Sleep Stage Composition</span>
+                        <span class="hb-val-badge" id="sxCompBadge">Deep · REM · Light · Awake</span>
+                    </div>
+                    <div class="sx-stage-bar" id="sxStageBar"></div>
+                </div>
+
+                <div class="hb-chart-box">
+                    <svg id="sxHypnoSvg" class="hb-chart-svg" viewBox="0 0 760 270" role="img" aria-label="8-hour stepped sleep architecture hypnogram"></svg>
+                    <div class="hb-legend">
+                        <span class="hb-legend-item"><span class="hb-swatch" style="background:#B84A39;"></span>Awake / Micro-Wake</span>
+                        <span class="hb-legend-item"><span class="hb-swatch" style="background:#C27D28;"></span>REM Sleep (Memory &amp; Emotion)</span>
+                        <span class="hb-legend-item"><span class="hb-swatch" style="background:#8DA2B5;"></span>Light Sleep (N1 / N2)</span>
+                        <span class="hb-legend-item"><span class="hb-swatch" style="background:#334E68;"></span>Deep Slow-Wave (N3 Physical Repair)</span>
+                    </div>
+                </div>
+
+                <div class="hb-verdict" id="sxVerdictBox"></div>
+
+                <div class="hb-action-row" style="margin-top:0.85rem;">
+                    <button type="button" class="hb-btn primary" id="sxCopyBtn">Copy Tonight's Sleep Setup</button>
+                </div>
+
+                <details class="hb-details">
+                    <summary>Why a Warm Shower Cools You Down &amp; Why Alcohol Fragments 3:30 AM</summary>
+                    <div class="hb-details-body">
+                        <strong>The Warm Bath Effect:</strong> Warm water pulls blood toward your hands, feet, and skin surface. The moment you step out into a cool room, that surface blood radiates heat rapidly—dropping your internal core temperature and signaling Sleep Architecture onset. <strong>The Nightcap Trap:</strong> Alcohol mimics sedative GABA early on, but as your liver clears it 3&ndash;4 hours later, rebound excitation fractures late-night REM Sleep.
+                    </div>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer class="hb-standalone-footer">
+        <span>Part of <a href="/projects/our-human-batteries/">Our Human Batteries Workbench</a></span>
+        <span>Zero accounts &middot; 100% browser-local physics model</span>
+    </footer>
+
+    <script src="/assets/human-batteries-shared.js"></script>
+    <script src="/projects/sleep-architecture-xray/js/data/sleepXrayPresets.js"></script>
+    <script src="/projects/sleep-architecture-xray/js/utils/sleepXrayMath.js"></script>
+    <script src="/projects/sleep-architecture-xray/js/main.js"></script>
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <script src="/assets/lab-blueprint-drawer.js" defer></script>
+</body>
+</html>

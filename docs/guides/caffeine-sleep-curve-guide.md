@@ -1,6 +1,6 @@
 # Caffeine Half-Life & Sleep-Debt Curve Simulator — Plain-English Guide & Step-by-Step User Manual
 
-**Parent Workbench:** [Our Human Batteries](./our-human-batteries-guide.md) (Part 01 of 5)  
+**Parent Workbench:** [Our Human Batteries](./our-human-batteries-guide.md) (Part 01 of 8 · Wing 01)  
 **Live Tool:** `https://cgibsonlab.com/projects/caffeine-sleep-curve/`  
 **Plain-English Tooltips:** Enabled automatically via `/assets/lab-jargon-tooltips.js`.
 

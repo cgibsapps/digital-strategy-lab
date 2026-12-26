@@ -1,0 +1,55 @@
+.pm-lever-card {
+    background: var(--hb-paper);
+    border: 1px solid var(--hb-border);
+    border-left: 3px solid var(--hb-eucalyptus);
+    border-radius: 10px;
+    padding: 0.72rem 0.85rem;
+    margin-bottom: 0.75rem;
+}
+
+.pm-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+}
+
+.pm-switch {
+    appearance: none;
+    width: 44px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--hb-border);
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.16s ease;
+}
+
+.pm-switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    transition: transform 0.16s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+}
+
+.pm-switch:checked {
+    background: var(--hb-eucalyptus);
+}
+
+.pm-switch:checked::after {
+    transform: translateX(20px);
+}
+
+.pm-macro-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem 0.75rem;
+    margin-top: 0.45rem;
+}

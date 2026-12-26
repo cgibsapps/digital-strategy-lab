@@ -1,7 +1,7 @@
 /**
  * Our Human Batteries — Shared EnergyProfile State, Calendar (.ics) Exporter & Utilities
  * Synchronizes Wake Time, Bedtime, Chronotype, Caffeine Metabolism, and Life Stress
- * across all 5 modules privately via browser localStorage.
+ * across all 8 modules privately via browser localStorage.
  */
 (function initHumanBatteriesShared() {
     'use strict';
@@ -222,7 +222,7 @@
                             <option value="high"${p0.lifeStressLevel === 'high' ? ' selected' : ''}>Brutal Deadline / Short Sleep</option>
                         </select>
                     </div>
-                    <p class="hb-profile-note">Changes save privately in your browser and sync live across all 5 modules of Our Human Batteries.</p>
+                    <p class="hb-profile-note">Changes save privately in your browser and sync live across all 8 modules of Our Human Batteries.</p>
                 </div>
             </div>
         `;

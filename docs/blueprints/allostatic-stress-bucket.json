@@ -1,0 +1,109 @@
+{
+  "slug": "allostatic-stress-bucket",
+  "title": "The Allostatic Stress Bucket",
+  "kind": "module",
+  "parentWorkbench": "our-human-batteries",
+  "parentTitle": "Our Human Batteries",
+  "track": "Track 04 • Everyday Life & Culture",
+  "oneLiner": "Stack daily sleep loss, calls, hard workouts, commutes, and drinks into one shared physiological vessel to see why one tiny 5:30 PM email breaks you—and test which recovery valves drain fastest.",
+  "problem": "People treat work stress, gym intensity, and poor sleep as separate budgets, getting blindsided when a tiny late-day annoyance sparks an outsized meltdown.",
+  "analogy": "Think of your nervous system like a single 100-point bucket: if short sleep, traffic, and heavy squats already fill it to 93%, one 8-point email spills it over the rim.",
+  "ingredients": {
+    "staticData": "js/data/stressBucketData.js lists 9 everyday load bricks (+9 to +22 pts), 6 recovery valves (−8 to −24 pts), and 3 day presets.",
+    "liveFeeds": "None — 100% client-side interactive SVG vessel.",
+    "storagePrivacy": "Can sync your calculated stress tier (calm/normal/high) directly to your browser's shared EnergyProfile so Part 05 (Training Load) updates automatically."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Sum every active load brick into one vessel",
+      "detail": "Adds sleep, cognitive, physical, relational, and lifestyle stressors into Gross Load."
+    },
+    {
+      "title": "Step 2: Subtract open recovery valves",
+      "detail": "Applies active recovery drains (outdoor walk, 60s physiological sigh, 8h sleep, declining 1 meeting) to calculate Net Fill % and Margin Before Overflow."
+    },
+    {
+      "title": "Step 3: Test the 5:30 PM Straw & sync across the workbench",
+      "detail": "Dropping one +8 snarky email visibly triggers overflow animation above 100%, and 1-click sync pushes your stress tier into the Shared Energy Profile."
+    }
+  ],
+  "workedExample": "Thursday Crunch loads 6h sleep (+22), calls (+17), heavy gym (+18), commute (+12), 2 drinks (+14), and 3:30 PM coffee (+10) = 93% fill. Dropping the +8 5:30 PM email pushes it to 101% Overflow—while opening just a 20m Outdoor Walk (−14) and 60s Physiological Sigh (−8) restores a healthy 21-point emotional cushion.",
+  "keyFormulas": [
+    {
+      "name": "Net Allostatic Fill",
+      "formula": "Net Fill % = max(0, Gross Stressors + TinyTrigger − Active Recovery Drains)"
+    },
+    {
+      "name": "Emotional Cushion",
+      "formula": "Margin = max(0, 100 − Net Fill %)"
+    }
+  ],
+  "elements": [
+    {
+      "selector": "#sbLoadList",
+      "name": "Daily Load Input Chips",
+      "kind": "Toggle List",
+      "whatItDoes": "Toggles everyday stressors across sleep, work, gym, and lifestyle into your shared bucket.",
+      "behindTheScenes": "Adds/removes IDs in selectedStressors Set and redraws proportional colored layers inside the SVG bucket.",
+      "howToBuild": "Buttons toggling membership in a JS Set and re-calling renderAll().",
+      "whereItLives": "projects/allostatic-stress-bucket/index.html"
+    },
+    {
+      "selector": "#sbVesselSvg",
+      "name": "Layered Allostatic Bucket SVG",
+      "kind": "Interactive SVG",
+      "whatItDoes": "Visualizes stacked stress layers rising toward the 100% Overflow Line plus an active bottom drain spout.",
+      "behindTheScenes": "Stacks <rect> bands from bottomY upward clipped to the vessel silhouette and draws spill arcs above 100%.",
+      "howToBuild": "Iterate active stressors accumulating Y height inside an SVG <clipPath>.",
+      "whereItLives": "projects/allostatic-stress-bucket/js/main.js"
+    },
+    {
+      "selector": "#sbDrainList",
+      "name": "Recovery Valve Switches",
+      "kind": "Toggle List",
+      "whatItDoes": "Opens specific evidence-backed drains (walk, breath reset, 8h sleep, boundary) to empty the bucket.",
+      "behindTheScenes": "Subtracts active valve drain totals from Gross Load and scales layer heights downward.",
+      "howToBuild": "Buttons toggling IDs in selectedDrains Set.",
+      "whereItLives": "projects/allostatic-stress-bucket/index.html"
+    },
+    {
+      "selector": "#sbTinyEmailBtn",
+      "name": "5:30 PM Straw Test Button",
+      "kind": "Action Button",
+      "whatItDoes": "Drops one +8 point snarky email to expose how pre-fill—not the email itself—causes overflow.",
+      "behindTheScenes": "Flips tinyEmail boolean and triggers the contextual overflow verdict.",
+      "howToBuild": "Boolean toggle adding 8 points to Gross Load.",
+      "whereItLives": "projects/allostatic-stress-bucket/js/main.js"
+    }
+  ],
+  "fileMap": [
+    {
+      "path": "projects/allostatic-stress-bucket/index.html",
+      "role": "Inputs, Vessel Stage & Sync Controls"
+    },
+    {
+      "path": "projects/allostatic-stress-bucket/js/data/stressBucketData.js",
+      "role": "Stressor Bricks & Recovery Valves"
+    },
+    {
+      "path": "projects/allostatic-stress-bucket/js/utils/stressBucketMath.js",
+      "role": "Fill, Overflow & Sync Tier Engine"
+    },
+    {
+      "path": "projects/allostatic-stress-bucket/js/main.js",
+      "role": "Layered Vessel SVG Renderer"
+    }
+  ],
+  "buildSteps": [
+    "Assign point weights to common daily stressors and recovery habits.",
+    "Sum active loads minus drains to get Net Fill % and Margin.",
+    "Render proportional colored bands inside a clipped SVG bucket with an overflow line at 100%."
+  ],
+  "spreadsheetEquivalent": "A checklist with SUMIF for active stressors minus SUMIF for active drains feeding a 0–100% stacked column chart.",
+  "jargonTerms": [
+    "Allostatic Load",
+    "HPA Axis",
+    "Physiological Sigh",
+    "Zone 2"
+  ]
+}

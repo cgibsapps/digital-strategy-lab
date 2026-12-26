@@ -1,0 +1,110 @@
+{
+  "slug": "post-meal-energy-lab",
+  "title": "Post-Meal Energy & Crash Curve Lab",
+  "kind": "module",
+  "parentWorkbench": "our-human-batteries",
+  "parentTitle": "Our Human Batteries",
+  "track": "Track 04 • Everyday Life & Culture",
+  "oneLiner": "Pure meal-composition energy physics (zero calorie dieting): test lunch archetypes, fiber-first sequencing, and a 12-minute post-meal walk to flatten the 3:15 PM brain-fog cliff.",
+  "problem": "People blame willpower for the 3:00 PM slump without seeing how naked refined carbs inside their circadian afternoon dip trigger a double energy crash.",
+  "analogy": "Think of blood sugar after lunch like pouring water into a funnel: refined carbs alone splash through all at once, while fiber/protein first acts like a strainer and a 12-minute walk opens a steady muscle drain.",
+  "ingredients": {
+    "staticData": "js/data/mealPresets.js defines 4 lunch archetypes (Pastry + Latte, Refined Carb Bowl, Heavy Fried, Balanced Plate) with relative macro/fiber vectors.",
+    "liveFeeds": "None — 100% client-side 4-hour post-meal energy simulation.",
+    "storagePrivacy": "Reads shared Wake Time and Chronotype from browser localStorage to shade your personal circadian afternoon dip onto the chart."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Score the meal's glycemic impulse & fat drag",
+      "detail": "Combines refined carb load buffered by fiber, protein, and moderate fats—while modeling prolonged digestive sluggishness for heavy fried meals."
+    },
+    {
+      "title": "Step 2: Apply Sequencing & GLUT4 Walking buffers",
+      "detail": "Toggling Fiber & Protein First trims initial glycemic peak by ~22%; adding a 12-minute post-meal walk models muscle uptake reducing both the spike and reactive crash."
+    },
+    {
+      "title": "Step 3: Overlay your personal Circadian Post-Lunch Dip",
+      "detail": "Pulls wake time + chronotype from shared EnergyProfile to show when a meal crash stacks directly on top of your biological trough."
+    }
+  ],
+  "workedExample": "Eating a Pastry + Sweet Coffee at 12:30 PM drops afternoon clarity to ~42/100 around 2:30 PM. Toggling 'Fiber & Protein First' and sliding a 12-minute walk shaves ~40% off the glycemic swing and lifts your afternoon clarity floor by +18 points.",
+  "keyFormulas": [
+    {
+      "name": "Effective Glycemic Impulse",
+      "formula": "Spike = RawCarbLoad × (0.78 if FiberFirst) × (1 − min(0.36, WalkMin × 0.022))"
+    },
+    {
+      "name": "Afternoon Clarity Curve",
+      "formula": "Clarity(t) = 78 + MildLift − InsulinRebound(t) − HeavyFatDrag(t) − CircadianDip(t)"
+    }
+  ],
+  "elements": [
+    {
+      "selector": "#pmPresetRow",
+      "name": "Lunch Archetype Presets",
+      "kind": "Preset Bar",
+      "whatItDoes": "Loads 4 everyday lunches (Pastry + Latte, Refined Carb Bowl, Heavy Fried, Balanced Plate) instantly.",
+      "behindTheScenes": "Copies preset macro weights into meal state and re-runs both unmodified and modified 4-hour curves.",
+      "howToBuild": "Buttons with data-meal keys reading from MEAL_PRESETS.archetypes.",
+      "whereItLives": "projects/post-meal-energy-lab/index.html"
+    },
+    {
+      "selector": "#pmFiberToggle",
+      "name": "Fiber & Protein First Switch",
+      "kind": "Toggle Switch",
+      "whatItDoes": "Simulates eating greens or protein before starches without changing a single ingredient on the plate.",
+      "behindTheScenes": "Applies a 0.78x gastric-emptying peak multiplier and shifts peak timing +14 minutes.",
+      "howToBuild": "Styled checkbox listening to change events and re-rendering the SVG.",
+      "whereItLives": "projects/post-meal-energy-lab/index.html"
+    },
+    {
+      "selector": "#pmWalkSlider",
+      "name": "Post-Meal Walk Slider",
+      "kind": "Range Slider",
+      "whatItDoes": "Tests 0–25 minutes of light walking within 30 minutes of lunch.",
+      "behindTheScenes": "Models GLUT4 insulin-independent glucose uptake trimming both peak amplitude and rebound trough.",
+      "howToBuild": "HTML range input (0..25) feeding PostMealMath.simulateCurve().",
+      "whereItLives": "projects/post-meal-energy-lab/js/main.js"
+    },
+    {
+      "selector": "#pmChartSvg",
+      "name": "4-Hour Crash vs. Flattened SVG Chart",
+      "kind": "SVG Chart",
+      "whatItDoes": "Overlays your modified clarity curve against the unmodified crash baseline and your circadian dip.",
+      "behindTheScenes": "Plots 49 5-minute points for baseline clarity, modified clarity, and glycemic surge.",
+      "howToBuild": "Run computePass() twice (baseline vs. modified) and draw both SVG paths.",
+      "whereItLives": "projects/post-meal-energy-lab/js/main.js"
+    }
+  ],
+  "fileMap": [
+    {
+      "path": "projects/post-meal-energy-lab/index.html",
+      "role": "Controls, Toggles & 4-Hr Chart"
+    },
+    {
+      "path": "projects/post-meal-energy-lab/js/data/mealPresets.js",
+      "role": "Lunch Archetypes"
+    },
+    {
+      "path": "projects/post-meal-energy-lab/js/utils/postMealMath.js",
+      "role": "Glycemic & Circadian Overlap Engine"
+    },
+    {
+      "path": "projects/post-meal-energy-lab/js/main.js",
+      "role": "Interactive SVG Renderer & .ics Export"
+    }
+  ],
+  "buildSteps": [
+    "Define 4 lunch profiles with refined carbs, fiber, protein, and fat scores.",
+    "Compute baseline vs. sequenced/walking clarity across 240 minutes in 5-minute steps.",
+    "Shade the user's circadian dip window and wire a 1-click 12-min walk .ics reminder."
+  ],
+  "spreadsheetEquivalent": "A 49-row table (0 to 240 min post-lunch) calculating Gaussian spike and rebound curves before and after applying 0.78x fiber and walk multipliers.",
+  "jargonTerms": [
+    "Glycemic Swing",
+    "GLUT4",
+    "Postprandial Somnolence",
+    "Circadian Rhythm",
+    ".ics"
+  ]
+}

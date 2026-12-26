@@ -5,29 +5,29 @@
   "parentWorkbench": null,
   "parentTitle": "Flagship Workbench",
   "track": "Track 04 • Everyday Life & Culture",
-  "oneLiner": "Five interactive physiology and energy mechanics simulators under one shared Energy Profile: caffeine half-life & sleep debt, circadian light & focus windows, Zone 2 vs. burnout training load, ultradian 90/20 focus waves, and a live breath & vagal brake pacer.",
-  "problem": "Most wellness advice is vague ('drink less coffee, sleep more, breathe deeply') and disconnected from how your clock, caffeine clearance, workout intensity, and work breaks interact inside one biological battery.",
-  "analogy": "Think of Our Human Batteries like a transparent dashboard for your body's electrical system—letting you drag one coffee cup or swap one workout day and watch the downstream ripple across sleep, focus, and recovery.",
+  "oneLiner": "Eight interactive physiology and energy mechanics simulators across two wings (4 + 4): Clocks, Fuel & Focus and Load, Stress & Sleep Architecture—all synced to one shared Energy Profile.",
+  "problem": "Most wellness advice is vague and fragmented, hiding how afternoon coffee, evening screens, lunch spikes, hard workouts, daily stress, and nightcaps draw from one biological battery.",
+  "analogy": "Think of Our Human Batteries like a transparent electrical schematic for your body—split cleanly into two wings (Daytime Clocks & Fuel vs. Load, Stress & Sleep) so you can drag one lever and watch the physics ripple across your day.",
   "ingredients": {
-    "staticData": "Configured centrally in assets/lab-workbench-registry.js, with shared Clinical Field Notebook styles in assets/human-batteries-shared.css and synced EnergyProfile state in assets/human-batteries-shared.js.",
+    "staticData": "Configured centrally in assets/lab-workbench-registry.js across two balanced 4-module wings, with shared Clinical Field Notebook CSS (assets/human-batteries-shared.css) and synced EnergyProfile state (assets/human-batteries-shared.js).",
     "liveFeeds": "None — runs 100% offline inside your browser using transparent mathematical equations and zero external servers or wearable logins.",
     "storagePrivacy": "Saves your optional Shared Energy Profile (wake time, bedtime, chronotype, caffeine half-life, life stress) privately in browser localStorage (our_human_batteries_profile_v1 and cgibsonlab_suite_ctx_our-human-batteries_v1)."
   },
   "howItWorksSteps": [
     {
-      "title": "Step 1: One Workbench v2.0 shell mounts all 5 modules",
-      "detail": "projects/our-human-batteries/index.html loads assets/lab-workbench.js, which reads the registry entry, renders the numbered SWITCH PART rail (01–05), and keeps all 5 module iframes alive in memory."
+      "title": "Step 1: Balanced 4+4 Wings unlock the 2-tier switcher automatically",
+      "detail": "With 8 modules split 4+4 across 'Clocks, Fuel & Focus' and 'Load, Stress & Sleep Architecture', assets/lab-workbench.js automatically renders a clean Wing Switcher above 4 numbered tabs at a time."
     },
     {
-      "title": "Step 2: One shared EnergyProfile syncs every module",
-      "detail": "Changing your wake time, bedtime, chronotype, metabolism speed, or life stress in any module writes to localStorage and fires a browser storage event so all sibling modules recalculate automatically."
+      "title": "Step 2: One shared EnergyProfile syncs all 8 modules",
+      "detail": "Changing your wake time, bedtime, chronotype, caffeine half-life, or life stress in any module writes to localStorage and broadcasts a storage event so sibling modules recalculate live."
     },
     {
-      "title": "Step 3: Direct-manipulation SVGs turn formulas into intuition",
-      "detail": "Every module plots clean SVG curves or live requestAnimationFrame animations so dragging a drink chip, calendar block, or workout tile gives immediate visual feedback."
+      "title": "Step 3: Direct-manipulation SVGs & hypnograms make invisible biology tangible",
+      "detail": "Drag coffee chips, workday blocks, lunch walks, stress bricks, workout tiles, and sleep conditions to see transparent math respond in real time."
     }
   ],
-  "workedExample": "Set wake time to 7:00 AM, bedtime to 11:00 PM, and Average (5.0h) caffeine metabolism. In Part 01, dragging a 2:45 PM iced latte to 12:15 PM drops bedtime residual caffeine from ~68 mg down to ~27 mg. Switch to Part 02 and your exact 7:00 AM wake baseline already anchors your 10:00 AM analytical peak and 9:30 PM melatonin onset.",
+  "workedExample": "Set your baseline to 7:00 AM wake, 11:00 PM bed, Average (5h) half-life. Wing 01 maps your caffeine curfew, circadian focus peak, 90/20 ultradian waves, and 12-minute post-lunch walk. Flip to Wing 02 to stack today's Allostatic Stress Bucket, sync high stress to auto-downshift Training Load, run a 60-second Vagal Breath reset, and inspect how a 2-drink nightcap fragments second-half REM on your 11 PM–7 AM hypnogram.",
   "keyFormulas": [
     {
       "name": "Exponential Caffeine Decay",
@@ -36,32 +36,36 @@
     {
       "name": "Acute:Chronic Workload Ratio (ACWR)",
       "formula": "ACWR = This Week's Load / (4-Week Chronic Base × Stress Capacity)"
+    },
+    {
+      "name": "Allostatic Bucket Net Fill",
+      "formula": "Net Fill % = max(0, Σ Stressor Points − Σ Recovery Valve Drains)"
     }
   ],
   "elements": [
     {
       "selector": "#wbModuleNav",
-      "name": "Switch Part Rail",
+      "name": "2-Tier Wing & Switch Part Rail",
       "kind": "Navigation",
-      "whatItDoes": "Switches cleanly between all 5 physiology modules without losing your inputs.",
-      "behindTheScenes": "Clicking a numbered tab toggles iframe visibility in #wbStage and updates ?module= in the URL.",
-      "howToBuild": "Use role='tablist' buttons mapped to keep-alive iframe elements.",
+      "whatItDoes": "Switches cleanly between Wing 01 (Clocks, Fuel & Focus) and Wing 02 (Load, Stress & Sleep Architecture) with 4 numbered tabs per wing.",
+      "behindTheScenes": "assets/lab-workbench.js detects 8 modules across 2 balanced 4-module groups and enables the 2-tier switcher automatically.",
+      "howToBuild": "Group modules in lab-workbench-registry.js into two balanced 4-item groups.",
       "whereItLives": "projects/our-human-batteries/index.html"
     },
     {
       "selector": "#wbStage",
       "name": "Keep-Alive Module Stage",
       "kind": "Container",
-      "whatItDoes": "Displays the live interactive simulator for the selected module.",
+      "whatItDoes": "Displays the live interactive simulator while keeping all visited modules alive in memory.",
       "behindTheScenes": "Loads /projects/<slug>/?embed=true and auto-resizes height with ResizeObserver.",
-      "howToBuild": "Mount same-origin iframes and toggle the HTML hidden attribute.",
+      "howToBuild": "Mount same-origin iframes and toggle hidden attributes.",
       "whereItLives": "assets/lab-workbench.js"
     }
   ],
   "fileMap": [
     {
       "path": "projects/our-human-batteries/index.html",
-      "role": "Workbench v2.0 Shell"
+      "role": "8-Module Two-Wing Workbench Shell"
     },
     {
       "path": "assets/human-batteries-shared.css",
@@ -73,23 +77,23 @@
     }
   ],
   "buildSteps": [
-    "Register our-human-batteries with all 5 modules in assets/lab-workbench-registry.js.",
-    "Create the lightweight shell page projects/our-human-batteries/index.html with data-suite='our-human-batteries'.",
-    "Share wake/bed/chronotype/stress settings across modules via assets/human-batteries-shared.js."
+    "Register all 8 modules split 4+4 into two groups inside assets/lab-workbench-registry.js.",
+    "Share wake/bed/chronotype/metabolism/stress settings via assets/human-batteries-shared.js.",
+    "Link each module's blueprint JSON and high-school jargon definitions."
   ],
-  "spreadsheetEquivalent": "A 5-tab Google Sheet where Tab 0 holds your wake time, bedtime, and metabolism speed, and Tabs 1–5 reference those cells to draw live energy curves.",
+  "spreadsheetEquivalent": "An 8-tab workbook organized into 2 chapters (Daytime Clocks & Fuel + Load, Stress & Sleep) all linked to one master Baseline Profile tab.",
   "jargonTerms": [
     "Half-Life",
     "Adenosine",
-    "Circadian Rhythm",
-    "Chronotype",
     "DLMO",
-    "Zone 2",
-    "ACWR",
     "Ultradian Rhythm",
-    "Attention Residue",
-    "Vagal Tone",
+    "Glycemic Swing",
+    "GLUT4",
+    "ACWR",
+    "Allostatic Load",
     "Respiratory Sinus Arrhythmia",
-    "localStorage"
+    "Sleep Architecture",
+    "Hypnogram",
+    "Warm Bath Effect"
   ]
 }

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Allostatic Stress Bucket | Our Human Batteries</title>
+    <meta name="description" content="Stack sleep loss, calls, hard workouts, commutes, and alcohol into one shared physiological stress bucket to see why one tiny 5:30 PM email triggers overflow—and test which recovery valves drain fastest.">
+    <link rel="canonical" href="https://cgibsonlab.com/projects/allostatic-stress-bucket/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231C2228'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' font-weight='700' fill='%2384D2BE' text-anchor='middle'>CG</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/editorial-theme.css">
+    <link rel="stylesheet" href="/assets/human-batteries-shared.css">
+    <link rel="stylesheet" href="/projects/allostatic-stress-bucket/styles.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <link rel="stylesheet" href="/assets/lab-blueprint-drawer.css">
+</head>
+<body class="hb-page">
+    <nav class="hb-top-nav" aria-label="Module navigation">
+        <div class="hb-top-nav-inner">
+            <div class="hb-nav-crumbs">
+                <a href="/">&larr; Lab</a>
+                <span class="hb-nav-sep">/</span>
+                <a href="/projects/our-human-batteries/">Our Human Batteries</a>
+                <span class="hb-nav-sep">/</span>
+                <span>06 Stress Bucket</span>
+            </div>
+            <span class="hb-nav-pill">Module 06 of 08</span>
+        </div>
+    </nav>
+
+    <main class="hb-wrap">
+        <header class="hb-module-head">
+            <div>
+                <p class="hb-kicker">Part 06 &bull; Wing 02 &middot; Allostatic Load &amp; Recovery Valves</p>
+                <h1>The Allostatic Stress Bucket</h1>
+                <p class="hb-subtitle">Your nervous system doesn't separate work stress, short sleep, and heavy workouts into different accounts—they pour into one shared vessel. Stack today's loads, drop one tiny 5:30 PM email, and open recovery valves to drain below overflow.</p>
+            </div>
+            <div class="hb-guardrail-pill" role="note">Educational Systems Model &middot; Individual biology varies; not medical advice</div>
+        </header>
+
+        <div id="hbProfileMount"></div>
+
+        <div class="hb-card" style="margin-bottom:1rem;">
+            <div class="hb-card-head" style="margin-bottom:0;">
+                <span class="hb-card-eyebrow">Load Scenario Presets</span>
+                <div class="hb-preset-row" id="sbPresetBar">
+                    <button type="button" class="hb-btn sm amber" data-preset="crunch">Thursday Crunch (93%)</button>
+                    <button type="button" class="hb-btn sm subtle" data-preset="balanced">Protected High-Output</button>
+                    <button type="button" class="hb-btn sm subtle" data-preset="burnout">Full Overflow Week</button>
+                </div>
+            </div>
+        </div>
+
+        <section class="hb-grid-main" aria-label="Allostatic stress bucket simulator">
+            <aside class="hb-card">
+                <div class="hb-card-head">
+                    <h2 class="hb-card-title">Daily Load Inputs (+)</h2>
+                    <span class="hb-card-eyebrow" id="sbGrossBadge">+93 pts</span>
+                </div>
+                <div class="sb-chip-grid" id="sbLoadList"></div>
+            </aside>
+
+            <div class="hb-card" id="sbResultsPanel">
+                <div class="hb-kpi-grid" id="sbKpiGrid"></div>
+
+                <div class="sb-stage-split">
+                    <div class="sb-vessel-box">
+                        <svg id="sbVesselSvg" class="hb-chart-svg" viewBox="0 0 260 310" role="img" aria-label="Animated layered allostatic stress bucket vessel"></svg>
+                    </div>
+
+                    <div>
+                        <div class="hb-card-head">
+                            <h2 class="hb-card-title">Open Recovery Valves (&minus;)</h2>
+                            <span class="hb-card-eyebrow" id="sbDrainBadge">&minus;0 pts drained</span>
+                        </div>
+                        <div class="sb-chip-grid" id="sbDrainList"></div>
+
+                        <div class="sb-trigger-box">
+                            <span style="font-size:0.8rem;"><strong>The Straw Test:</strong> See why a tiny late-day friction sparks an outsized snap.</span>
+                            <button type="button" class="hb-btn sm amber" id="sbTinyEmailBtn" aria-pressed="false">Drop 5:30 PM Snarky Email (+8)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hb-verdict" id="sbVerdictBox"></div>
+
+                <div class="hb-action-row" style="margin-top:0.85rem;">
+                    <button type="button" class="hb-btn primary" id="sbSyncProfileBtn">Sync Stress Level to Shared Energy Profile</button>
+                    <button type="button" class="hb-btn" id="sbCopyBtn">Copy Stress Load Audit</button>
+                </div>
+
+                <details class="hb-details">
+                    <summary>Why One Shared Bucket Explains Burnout &amp; Training Stalls</summary>
+                    <div class="hb-details-body">
+                        In physiology, Allostatic Load measures the cumulative stress placed on your HPA axis (cortisol and adrenaline) across every domain simultaneously. Your brain does not care whether cortisol came from a 6-hour night, heavy squats, traffic, or a tense meeting—it sums them into one vessel. Syncing this state to your Shared Energy Profile automatically scales your safe training ceiling in Part 05 (Training &amp; Burnout).
+                    </div>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer class="hb-standalone-footer">
+        <span>Part of <a href="/projects/our-human-batteries/">Our Human Batteries Workbench</a></span>
+        <span>Zero accounts &middot; 100% browser-local physics model</span>
+    </footer>
+
+    <script src="/assets/human-batteries-shared.js"></script>
+    <script src="/projects/allostatic-stress-bucket/js/data/stressBucketData.js"></script>
+    <script src="/projects/allostatic-stress-bucket/js/utils/stressBucketMath.js"></script>
+    <script src="/projects/allostatic-stress-bucket/js/main.js"></script>
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <script src="/assets/lab-blueprint-drawer.js" defer></script>
+</body>
+</html>

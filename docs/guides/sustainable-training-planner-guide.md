@@ -1,6 +1,6 @@
 # Sustainable Training Load (Zone 2 vs. Burnout) Planner — Plain-English Guide & Step-by-Step User Manual
 
-**Parent Workbench:** [Our Human Batteries](./our-human-batteries-guide.md) (Part 03 of 5)  
+**Parent Workbench:** [Our Human Batteries](./our-human-batteries-guide.md) (Part 05 of 8 · Wing 02)  
 **Live Tool:** `https://cgibsonlab.com/projects/sustainable-training-planner/`  
 **Plain-English Tooltips:** Enabled automatically via `/assets/lab-jargon-tooltips.js`.
 
