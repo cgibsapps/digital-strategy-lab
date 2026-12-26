@@ -1,0 +1,61 @@
+.ult-timer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    background: var(--hb-paper);
+    border: 1px solid var(--hb-border);
+    border-left: 4px solid var(--hb-indigo);
+    border-radius: 10px;
+    padding: 0.65rem 0.85rem;
+    margin-top: 0.85rem;
+}
+
+.ult-timer-readout {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+}
+
+.ult-timer-clock {
+    font-family: var(--font-mono);
+    font-size: 1.35rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--hb-ink);
+}
+
+.ult-timer-phase {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--hb-eucalyptus);
+}
+
+.ult-analog-bridge {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 0.85rem;
+    padding: 0.62rem 0.85rem;
+    background: var(--hb-eucalyptus-soft);
+    border: 1px solid rgba(47, 111, 94, 0.28);
+    border-radius: 10px;
+    font-size: 0.82rem;
+}
+
+.ult-analog-bridge a {
+    color: var(--hb-eucalyptus-dark);
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.ult-analog-bridge a:hover {
+    text-decoration: underline;
+}

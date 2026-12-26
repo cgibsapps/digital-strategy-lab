@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circadian Light &amp; Focus Window Mapper | Our Human Batteries</title>
+    <meta name="description" content="Map your biological alertness wave from chronotype, morning outdoor light, and evening screens, then drag workday calendar blocks to eliminate cognitive friction.">
+    <link rel="canonical" href="https://cgibsonlab.com/projects/circadian-focus-mapper/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231C2228'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' font-weight='700' fill='%2384D2BE' text-anchor='middle'>CG</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/editorial-theme.css">
+    <link rel="stylesheet" href="/assets/human-batteries-shared.css">
+    <link rel="stylesheet" href="/projects/circadian-focus-mapper/styles.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <link rel="stylesheet" href="/assets/lab-blueprint-drawer.css">
+</head>
+<body class="hb-page">
+    <nav class="hb-top-nav" aria-label="Module navigation">
+        <div class="hb-top-nav-inner">
+            <div class="hb-nav-crumbs">
+                <a href="/">&larr; Lab</a>
+                <span class="hb-nav-sep">/</span>
+                <a href="/projects/our-human-batteries/">Our Human Batteries</a>
+                <span class="hb-nav-sep">/</span>
+                <span>02 Circadian &amp; Focus</span>
+            </div>
+            <span class="hb-nav-pill">Module 02 of 05</span>
+        </div>
+    </nav>
+
+    <main class="hb-wrap">
+        <header class="hb-module-head">
+            <div>
+                <p class="hb-kicker">Part 02 &bull; Two-Process Circadian Rhythm &amp; Calendar Fit</p>
+                <h1>Circadian Light &amp; Focus Window Mapper</h1>
+                <p class="hb-subtitle">Stop putting your hardest strategy work inside your biological 2:30 PM dip. Tune your morning outdoor light and evening screen exposure, then drag your four daily blocks onto the curve.</p>
+            </div>
+            <div class="hb-guardrail-pill" role="note">Educational Systems Model &middot; Individual biology varies; not medical advice</div>
+        </header>
+
+        <div id="hbProfileMount"></div>
+
+        <section class="hb-grid-main" aria-label="Circadian mapper workbench">
+            <aside class="hb-card">
+                <div class="hb-card-head">
+                    <h2 class="hb-card-title">Light &amp; Clock Inputs</h2>
+                    <div class="hb-preset-row">
+                        <button type="button" class="hb-btn sm subtle" id="circMisalignedBtn">Misaligned Day</button>
+                        <button type="button" class="hb-btn sm primary" id="circOptimizeBtn">Optimize My Day</button>
+                    </div>
+                </div>
+
+                <div class="hb-field">
+                    <label>Chronotype</label>
+                    <div class="hb-seg" id="circChronoSeg" role="group" aria-label="Chronotype">
+                        <button type="button" class="hb-seg-btn" data-chrono="early" aria-pressed="false">Early Bird</button>
+                        <button type="button" class="hb-seg-btn" data-chrono="intermediate" aria-pressed="true">Intermediate</button>
+                        <button type="button" class="hb-seg-btn" data-chrono="late" aria-pressed="false">Night Owl</button>
+                    </div>
+                </div>
+
+                <div class="hb-field">
+                    <div class="hb-label-row">
+                        <label for="circMorningLux">Morning Outdoor Light (within 60m of wake)</label>
+                        <span class="hb-val-badge" id="circMorningLuxVal">5 min</span>
+                    </div>
+                    <input type="range" id="circMorningLux" min="0" max="45" step="5" value="5">
+                    <p class="hb-help">Even an overcast sky delivers 10&ndash;20&times; more lux than indoor bulbs, anchoring daytime focus and nighttime Melatonin timing.</p>
+                </div>
+
+                <div class="hb-field">
+                    <label>Evening Overhead &amp; Screen Brightness (After 9 PM)</label>
+                    <div class="hb-seg" id="circEveSeg" role="group" aria-label="Evening light level">
+                        <button type="button" class="hb-seg-btn" data-eve="low" aria-pressed="false">Dim / Warm</button>
+                        <button type="button" class="hb-seg-btn" data-eve="medium" aria-pressed="false">Moderate</button>
+                        <button type="button" class="hb-seg-btn" data-eve="high" aria-pressed="true">Bright LEDs</button>
+                    </div>
+                </div>
+
+                <hr style="border:0;border-top:1px solid var(--hb-grid);margin:0.85rem 0;">
+
+                <div class="hb-card-head">
+                    <h2 class="hb-card-title">Workday Blocks</h2>
+                    <span class="hb-card-eyebrow">Nudge or Drag</span>
+                </div>
+                <div class="circ-block-list" id="circBlockList"></div>
+            </aside>
+
+            <div class="hb-card" id="circResultsPanel">
+                <div class="hb-kpi-grid" id="circKpiGrid"></div>
+
+                <p class="hb-help" style="margin-bottom:0.5rem;"><strong>Direct manipulation:</strong> Drag any colored calendar bar horizontally across the timeline below the alertness wave to lower your Calendar Friction Score.</p>
+
+                <div class="hb-chart-box">
+                    <svg id="circChartSvg" class="hb-chart-svg" viewBox="0 0 760 340" role="img" aria-label="24-hour circadian alertness wave and draggable calendar blocks"></svg>
+                    <div class="hb-legend">
+                        <span class="hb-legend-item"><span class="hb-swatch" style="background:rgba(47,111,94,0.16);"></span>Analytical Peak</span>
+                        <span class="hb-legend-item"><span class="hb-swatch" style="background:rgba(184,74,57,0.14);"></span>Post-Lunch Trough</span>
+                        <span class="hb-legend-item"><span class="hb-swatch" style="background:rgba(194,125,40,0.15);"></span>Divergent / Physical Window</span>
+                        <span class="hb-legend-item"><span class="hb-swatch" style="background:#334E68;"></span>DLMO (Melatonin Onset)</span>
+                    </div>
+                </div>
+
+                <div class="hb-verdict" id="circVerdictBox"></div>
+
+                <div class="hb-action-row" style="margin-top:0.85rem;">
+                    <button type="button" class="hb-btn primary" id="circExportIcsBtn">Download Ideal Day Blocks (.ics)</button>
+                    <button type="button" class="hb-btn" id="circCopyBtn">Copy Rhythm Blueprint</button>
+                </div>
+
+                <details class="hb-details">
+                    <summary>How the Two-Process Model Calculates Your Windows</summary>
+                    <div class="hb-details-body">
+                        Your daytime alertness combines two opposing forces: your internal Circadian Rhythm drive (Process C, shifted by Chronotype and light timing) minus rising Homeostatic Sleep Pressure (Process S). Bright evening light delays Dim-Light Melatonin Onset (DLMO) by 28&ndash;62 minutes, pushing sleep onset later even when you feel tired.
+                    </div>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer class="hb-standalone-footer">
+        <span>Part of <a href="/projects/our-human-batteries/">Our Human Batteries Workbench</a></span>
+        <span>Zero accounts &middot; 100% browser-local physics model</span>
+    </footer>
+
+    <script src="/assets/human-batteries-shared.js"></script>
+    <script src="/projects/circadian-focus-mapper/js/data/circadianPresets.js"></script>
+    <script src="/projects/circadian-focus-mapper/js/utils/circadianMath.js"></script>
+    <script src="/projects/circadian-focus-mapper/js/main.js"></script>
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <script src="/assets/lab-blueprint-drawer.js" defer></script>
+</body>
+</html>

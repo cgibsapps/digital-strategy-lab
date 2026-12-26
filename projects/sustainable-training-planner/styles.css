@@ -1,0 +1,102 @@
+.tr-week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.42rem;
+    margin-bottom: 0.85rem;
+}
+
+.tr-day-card {
+    background: var(--hb-paper);
+    border: 1px solid var(--hb-border);
+    border-radius: 10px;
+    padding: 0.45rem 0.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    align-items: stretch;
+}
+
+.tr-day-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--hb-muted);
+}
+
+.tr-type-btn {
+    appearance: none;
+    border: none;
+    border-radius: 7px;
+    padding: 0.38rem 0.3rem;
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.1s ease;
+}
+
+.tr-type-btn:hover {
+    transform: translateY(-1px);
+}
+
+.tr-day-min {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+}
+
+.tr-day-min input {
+    width: 100%;
+    padding: 0.22rem 0.28rem;
+    border-radius: 6px;
+    border: 1px solid var(--hb-border);
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    text-align: center;
+    background: var(--hb-card);
+}
+
+.tr-zone-bar {
+    height: 12px;
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+    background: var(--hb-surface);
+    border: 1px solid var(--hb-grid);
+    margin: 0.45rem 0 0.35rem;
+}
+
+.tr-ramp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+    margin-top: 0.65rem;
+}
+
+.tr-ramp-table th,
+.tr-ramp-table td {
+    padding: 0.42rem 0.55rem;
+    border-bottom: 1px solid var(--hb-grid);
+    text-align: left;
+}
+
+.tr-ramp-table th {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    color: var(--hb-muted);
+    background: var(--hb-paper);
+}
+
+@media (max-width: 780px) {
+    .tr-week-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

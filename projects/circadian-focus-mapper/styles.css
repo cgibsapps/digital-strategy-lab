@@ -1,0 +1,42 @@
+.circ-block-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.circ-block-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    background: var(--hb-paper);
+    border: 1px solid var(--hb-grid);
+    border-radius: 9px;
+    padding: 0.48rem 0.65rem;
+}
+
+.circ-block-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    min-width: 0;
+}
+
+.circ-block-info strong {
+    font-size: 0.82rem;
+    color: var(--hb-ink);
+}
+
+.circ-block-info span {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--hb-muted);
+}
+
+.circ-drag-block {
+    cursor: grab;
+}
+
+.circ-drag-block:active {
+    cursor: grabbing;
+}

@@ -1,0 +1,109 @@
+{
+  "slug": "ultradian-focus-designer",
+  "title": "Ultradian Focus & 'Fake Rest' Designer",
+  "kind": "module",
+  "parentWorkbench": "our-human-batteries",
+  "parentTitle": "Our Human Batteries",
+  "track": "Track 04 • Everyday Life & Culture",
+  "oneLiner": "Compare 4-hour nonstop grinds, 25/5 Pomodoro, and 90/20 Ultradian waves—and expose how phone-scroll 'Fake Rest' drains afternoon brain battery.",
+  "problem": "Workers take breaks by scrolling social feeds or checking Slack, wondering why they return to their desk feeling just as mentally fried as before.",
+  "analogy": "Think of phone-scrolling on a break like trying to recharge your phone while streaming 4K video at max brightness—the charger is plugged in, but the battery barely moves.",
+  "ingredients": {
+    "staticData": "js/data/ultradianPresets.js defines the 3 cadence presets and 3 break restoration efficiencies (Offline 80%, Mixed 48%, Fake Rest 19%).",
+    "liveFeeds": "None — 100% client-side 6-hour attention-reserve simulation plus live wave timer.",
+    "storagePrivacy": "Uses shared Wake Time from localStorage to schedule .ics focus waves."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Step through a 6-hour (360-minute) block",
+      "detail": "Every 5 minutes, ultradianMath.js tracks remaining attention reserve, work-wave elapsed time, and warm-up ramp."
+    },
+    {
+      "title": "Step 2: Apply Ultradian fatigue & Attention Residue",
+      "detail": "Deep tasks need ~18 minutes to reach peak focus after each break; pushing a wave past ~85 minutes accelerates cognitive depletion."
+    },
+    {
+      "title": "Step 3: Compare True Offline Rest vs. Fake Rest side-by-side",
+      "detail": "Runs both curves simultaneously so you always see the exact hours of deep output lost to phone scrolling."
+    }
+  ],
+  "workedExample": "Running 90/20 Ultradian waves on Deep Strategy with True Offline Rest yields ~4.2 hrs of real deep output and finishes Hour 6 with ~68% brain battery. Switching breaks to Phone 'Fake Rest' drops end-of-day battery below 35% and costs nearly a full hour of usable focus.",
+  "keyFormulas": [
+    {
+      "name": "Break Recovery Gain",
+      "formula": "Recovered Reserve = (94 − CurrentReserve) × BreakEfficiency − ResidueTax"
+    },
+    {
+      "name": "Deep Output Earned",
+      "formula": "Deep Output = Σ (StepMinutes × EffectiveFocus / 100)"
+    }
+  ],
+  "elements": [
+    {
+      "selector": "#ultCadenceBtns",
+      "name": "Focus Cadence Presets",
+      "kind": "Preset Bar",
+      "whatItDoes": "Instantly switches between 4-Hr Nonstop Grind, 25/5 Pomodoro, and 90/20 Ultradian.",
+      "behindTheScenes": "Sets workMin and breakMin and re-runs the 360-minute simulation.",
+      "howToBuild": "Preset buttons mapping data-cadence keys to work/break numbers.",
+      "whereItLives": "projects/ultradian-focus-designer/index.html"
+    },
+    {
+      "selector": "#ultBreakSeg",
+      "name": "True Rest vs. Fake Rest Toggle",
+      "kind": "Segmented Control",
+      "whatItDoes": "Toggles break quality between Offline Rest, Quick Check, and Phone/Inbox 'Fake Rest'.",
+      "behindTheScenes": "Swaps break recovery efficiency (80% vs 48% vs 19%) and residue penalty.",
+      "howToBuild": "Three segmented buttons updating breakQuality state.",
+      "whereItLives": "projects/ultradian-focus-designer/js/main.js"
+    },
+    {
+      "selector": "#ultChartSvg",
+      "name": "6-Hour Attention-Reserve Overlay Chart",
+      "kind": "SVG Chart",
+      "whatItDoes": "Overlays the True Offline Rest curve (eucalyptus) directly against Phone Fake Rest (terracotta).",
+      "behindTheScenes": "Runs both simulations in UltradianMath.simulateDay() and renders both SVG paths.",
+      "howToBuild": "Run the loop twice with different recovery constants and plot both curves.",
+      "whereItLives": "projects/ultradian-focus-designer/js/main.js"
+    },
+    {
+      "selector": "#ultTimerBar",
+      "name": "Built-In Wave & Demo Timer",
+      "kind": "Live Timer",
+      "whatItDoes": "Counts down your next focus wave + break in real time—or at 60x Demo Speed.",
+      "behindTheScenes": "setInterval decrements seconds by 1 (or 60 in demo mode) and flips wave/break phases.",
+      "howToBuild": "Track remaining seconds in state with a 1000ms interval.",
+      "whereItLives": "projects/ultradian-focus-designer/js/main.js"
+    }
+  ],
+  "fileMap": [
+    {
+      "path": "projects/ultradian-focus-designer/index.html",
+      "role": "Controls, Chart & Timer Bar"
+    },
+    {
+      "path": "projects/ultradian-focus-designer/js/data/ultradianPresets.js",
+      "role": "Cadences & Break Efficiencies"
+    },
+    {
+      "path": "projects/ultradian-focus-designer/js/utils/ultradianMath.js",
+      "role": "6-Hour Reserve & Residue Engine"
+    },
+    {
+      "path": "projects/ultradian-focus-designer/js/main.js",
+      "role": "Overlay Renderer & Wave Timer"
+    }
+  ],
+  "buildSteps": [
+    "Model 5-minute steps over 360 minutes tracking focus drain and break recharge.",
+    "Add a deep-task ramp-up penalty so short 25/5 cycles honestly show switching tax.",
+    "Overlay True Rest vs. Fake Rest on one SVG chart and wire the live countdown timer."
+  ],
+  "spreadsheetEquivalent": "A 72-row table (5-minute increments over 6 hours) with two columns calculating Focus Reserve under 80% vs. 19% break recovery.",
+  "jargonTerms": [
+    "Ultradian Rhythm",
+    "Attention Residue",
+    "Cognitive Load",
+    ".ics"
+  ]
+}

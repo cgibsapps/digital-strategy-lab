@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caffeine Half-Life &amp; Sleep-Debt Curve Simulator | Our Human Batteries</title>
+    <meta name="description" content="Drag your daily coffees along a 48-hour pharmacokinetic curve to see how much caffeine lingers at bedtime, find your clean-sleep curfew, and expose the 7-day sleep-debt illusion.">
+    <link rel="canonical" href="https://cgibsonlab.com/projects/caffeine-sleep-curve/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231C2228'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' font-weight='700' fill='%2384D2BE' text-anchor='middle'>CG</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/editorial-theme.css">
+    <link rel="stylesheet" href="/assets/human-batteries-shared.css">
+    <link rel="stylesheet" href="/projects/caffeine-sleep-curve/styles.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <link rel="stylesheet" href="/assets/lab-blueprint-drawer.css">
+</head>
+<body class="hb-page">
+    <nav class="hb-top-nav" aria-label="Module navigation">
+        <div class="hb-top-nav-inner">
+            <div class="hb-nav-crumbs">
+                <a href="/">&larr; Lab</a>
+                <span class="hb-nav-sep">/</span>
+                <a href="/projects/our-human-batteries/">Our Human Batteries</a>
+                <span class="hb-nav-sep">/</span>
+                <span>01 Caffeine &amp; Debt</span>
+            </div>
+            <span class="hb-nav-pill">Module 01 of 05</span>
+        </div>
+    </nav>
+
+    <main class="hb-wrap">
+        <header class="hb-module-head">
+            <div>
+                <p class="hb-kicker">Part 01 &bull; Pharmacokinetics &amp; Sleep Pressure</p>
+                <h1>Caffeine Half-Life &amp; Sleep-Debt Curve Simulator</h1>
+                <p class="hb-subtitle">Drag your afternoon drink earlier on the timeline to watch residual bedtime caffeine drop below the clean-sleep line—or flip to the 7-day view to see why Sunday catch-up sleep rarely erases five short nights.</p>
+            </div>
+            <div class="hb-guardrail-pill" role="note">Educational Systems Model &middot; Individual biology varies; not medical advice</div>
+        </header>
+
+        <div id="hbProfileMount"></div>
+
+        <div class="hb-card" style="margin-bottom: 1rem;">
+            <div class="hb-card-head" style="margin-bottom: 0;">
+                <div class="hb-seg" id="cafModeToggle" role="group" aria-label="Simulator view mode">
+                    <button type="button" class="hb-seg-btn" data-mode="curve48" aria-pressed="true">48-Hour Caffeine &amp; Adenosine Curve</button>
+                    <button type="button" class="hb-seg-btn" data-mode="debt7" aria-pressed="false">7-Day Sleep-Debt Illusion</button>
+                </div>
+                <div class="hb-preset-row" id="cafPresetBar">
+                    <button type="button" class="hb-btn sm subtle" data-preset="tuesday">Ordinary Tuesday</button>
+                    <button type="button" class="hb-btn sm subtle" data-preset="coldbrew">Double Cold Brew</button>
+                    <button type="button" class="hb-btn sm subtle" data-preset="clean">Clean Curfew</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 1: 48-HOUR CAFFEINE & ADENOSINE CURVE -->
+        <section id="cafView48" class="hb-grid-main" aria-label="48-hour caffeine curve simulator">
+            <aside class="hb-card">
+                <div class="hb-card-head">
+                    <h2 class="hb-card-title">Today's Drinks</h2>
+                    <span class="hb-card-eyebrow" id="cafTotalMgBadge">290 mg total</span>
+                </div>
+
+                <div class="hb-field">
+                    <label>Metabolism Speed (Half-Life)</label>
+                    <div class="hb-seg" id="cafMetabSeg" role="group" aria-label="Caffeine half-life">
+                        <button type="button" class="hb-seg-btn" data-hl="3.5" aria-pressed="false">Fast 3.5h</button>
+                        <button type="button" class="hb-seg-btn" data-hl="5" aria-pressed="true">Avg 5.0h</button>
+                        <button type="button" class="hb-seg-btn" data-hl="7.5" aria-pressed="false">Slow 7.5h</button>
+                    </div>
+                    <p class="hb-help">CYP1A2 genetics, age, and liver clearance shift how fast half of your dose leaves your bloodstream.</p>
+                </div>
+
+                <div class="caf-drink-list" id="cafDrinkList"></div>
+
+                <div class="hb-field">
+                    <label>Add a Drink</label>
+                    <div class="caf-add-grid" id="cafAddGrid"></div>
+                </div>
+            </aside>
+
+            <div class="hb-card" id="cafResultsPanel">
+                <div class="hb-kpi-grid" id="cafKpiGrid"></div>
+
+                <p class="caf-drag-hint"><strong>Direct manipulation:</strong> Grab any amber drink handle on the chart rail and drag left/right—or tap the <code>&minus;15m / +15m</code> buttons on the left.</p>
+
+                <div class="hb-chart-box">
+                    <svg id="cafChartSvg" class="hb-chart-svg" viewBox="0 0 760 320" role="img" aria-label="48-hour caffeine and adenosine sleep pressure curve"></svg>
+                    <div class="hb-legend">
+                        <span class="hb-legend-item"><span class="hb-swatch" style="background:#C27D28;"></span>Bloodstream Caffeine (mg)</span>
+                        <span class="hb-legend-item"><span class="hb-swatch" style="background:#334E68;"></span>Adenosine Sleep Pressure</span>
+                        <span class="hb-legend-item"><span class="hb-swatch" style="background:rgba(184,74,57,0.22);border:1px dashed #B84A39;"></span>35 mg Clean-Sleep Ceiling</span>
+                        <span class="hb-legend-item"><span class="hb-swatch" style="background:rgba(51,78,104,0.12);"></span>Sleep Window</span>
+                    </div>
+                </div>
+
+                <div class="hb-verdict" id="cafVerdictBox"></div>
+
+                <div class="hb-action-row" style="margin-top: 0.85rem;">
+                    <button type="button" class="hb-btn primary" id="cafExportIcsBtn">Download Curfew Reminder (.ics)</button>
+                    <button type="button" class="hb-btn" id="cafCopyBriefBtn">Copy Caffeine Protocol</button>
+                </div>
+
+                <details class="hb-details">
+                    <summary>How the Half-Life &amp; Adenosine Math Works</summary>
+                    <div class="hb-details-body">
+                        Each drink ramps into your bloodstream over ~45 minutes (<code>1 &minus; e<sup>&minus;t/15</sup></code>) and decays exponentially by your Half-Life (<code>Dose &times; 0.5<sup>t / halfLife</sup></code>), including overnight carryover from the previous day. Because caffeine temporarily parks in Adenosine receptors without removing the underlying molecule, letting high caffeine fade late in the afternoon while Homeostatic Sleep Pressure is climbing triggers a steeper perceived crash.
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- VIEW 2: 7-DAY SLEEP-DEBT ILLUSION -->
+        <section id="cafViewDebt" class="hb-grid-main" hidden aria-label="7-day sleep debt simulator">
+            <aside class="hb-card">
+                <div class="hb-card-head">
+                    <h2 class="hb-card-title">Weekly Sleep Pattern</h2>
+                    <span class="hb-card-eyebrow">Mon&ndash;Sun Simulation</span>
+                </div>
+
+                <div class="hb-field">
+                    <div class="hb-label-row">
+                        <label for="debtNeedSlider">Personal Sleep Need</label>
+                        <span class="hb-val-badge" id="debtNeedVal">7.8 hrs</span>
+                    </div>
+                    <input type="range" id="debtNeedSlider" min="6.5" max="9.0" step="0.1" value="7.8">
+                </div>
+
+                <div class="hb-field">
+                    <div class="hb-label-row">
+                        <label for="debtWeekdaySlider">Weekday Sleep (Mon&ndash;Fri)</label>
+                        <span class="hb-val-badge" id="debtWeekdayVal">6.2 hrs</span>
+                    </div>
+                    <input type="range" id="debtWeekdaySlider" min="5.0" max="8.5" step="0.1" value="6.2">
+                </div>
+
+                <div class="hb-field">
+                    <div class="hb-label-row">
+                        <label for="debtWeekendSlider">Weekend Catch-Up (Sat&ndash;Sun)</label>
+                        <span class="hb-val-badge" id="debtWeekendVal">9.2 hrs</span>
+                    </div>
+                    <input type="range" id="debtWeekendSlider" min="6.5" max="10.5" step="0.1" value="9.2">
+                </div>
+
+                <p class="hb-help">Why people swear "I function fine on 6 hours": subjective sleepiness adapts after ~3 nights, while objective reaction speed and executive judgment keep sliding.</p>
+            </aside>
+
+            <div class="hb-card">
+                <div class="hb-kpi-grid" id="debtKpiGrid"></div>
+                <div class="hb-chart-box">
+                    <svg id="debtChartSvg" class="hb-chart-svg" viewBox="0 0 760 280" role="img" aria-label="7-day objective impairment vs subjective tiredness"></svg>
+                    <div class="hb-legend">
+                        <span class="hb-legend-item"><span class="hb-swatch" style="background:#B84A39;"></span>Objective Focus &amp; Reaction Impairment</span>
+                        <span class="hb-legend-item"><span class="hb-swatch" style="background:#334E68;"></span>Subjective "How Tired I Feel" (Plateaus)</span>
+                    </div>
+                </div>
+                <div class="hb-verdict" id="debtVerdictBox"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="hb-standalone-footer">
+        <span>Part of <a href="/projects/our-human-batteries/">Our Human Batteries Workbench</a></span>
+        <span>Zero accounts &middot; 100% browser-local physics model</span>
+    </footer>
+
+    <script src="/assets/human-batteries-shared.js"></script>
+    <script src="/projects/caffeine-sleep-curve/js/data/caffeinePresets.js"></script>
+    <script src="/projects/caffeine-sleep-curve/js/utils/caffeineMath.js"></script>
+    <script src="/projects/caffeine-sleep-curve/js/main.js"></script>
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <script src="/assets/lab-blueprint-drawer.js" defer></script>
+</body>
+</html>

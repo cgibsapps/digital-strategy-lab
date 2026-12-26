@@ -179,5 +179,18 @@ window.LAB_JOB_PACKS = {
             'before-the-skip',
             'anatomy-of-a-28-plate'
         ]
-    }
+    },
+    'batteries': {
+        eyebrow: 'Everyday Physiology & Energy Mechanics',
+        title: 'Our Human Batteries (5 Connected Modules)',
+        subtitle: 'Treat human energy like transparent physics: caffeine half-life & sleep debt, circadian light & focus windows, Zone 2 vs. burnout training load, 90/20 ultradian waves, and a live vagal breath pacer.',
+        workbenchUrl: '/projects/our-human-batteries/',
+        projects: [
+            'caffeine-sleep-curve',
+            'circadian-focus-mapper',
+            'sustainable-training-planner',
+            'ultradian-focus-designer',
+            'breath-vagal-pacer'
+        ]
+    },
 };

@@ -62,3 +62,5 @@ Each flagship workbench unites related individual tools under one tabbed roof wi
 - **03 · What They Want to Hear:** `/projects/what-they-want-to-hear/` ([Guide](docs/guides/what-they-want-to-hear-guide.md))
 - **04 · Before the Skip:** `/projects/before-the-skip/` ([Guide](docs/guides/before-the-skip-guide.md))
 - **05 · Anatomy of a $28 Plate:** `/projects/anatomy-of-a-28-plate/` ([Guide](docs/guides/anatomy-of-a-28-plate-guide.md))
+
+- **[Our Human Batteries — 5-Module Physiology & Energy Workbench Guide](./our-human-batteries-guide.md)** *(Track 04 · Caffeine Half-Life, Circadian Light & Focus, Zone 2 Training Load, 90/20 Ultradian Waves, Breath & Vagal Brake Pacer)*

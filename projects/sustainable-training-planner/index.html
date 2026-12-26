@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sustainable Training Load (Zone 2 vs. Burnout) Planner | Our Human Batteries</title>
+    <meta name="description" content="Simulate a 12-week fitness vs. fatigue trajectory, expose the Gray-Zone moderate-hard trap, adjust for life stress, and test an instant Bad-Week Auto-Downshift.">
+    <link rel="canonical" href="https://cgibsonlab.com/projects/sustainable-training-planner/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231C2228'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' font-weight='700' fill='%2384D2BE' text-anchor='middle'>CG</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/editorial-theme.css">
+    <link rel="stylesheet" href="/assets/human-batteries-shared.css">
+    <link rel="stylesheet" href="/projects/sustainable-training-planner/styles.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <link rel="stylesheet" href="/assets/lab-blueprint-drawer.css">
+</head>
+<body class="hb-page">
+    <nav class="hb-top-nav" aria-label="Module navigation">
+        <div class="hb-top-nav-inner">
+            <div class="hb-nav-crumbs">
+                <a href="/">&larr; Lab</a>
+                <span class="hb-nav-sep">/</span>
+                <a href="/projects/our-human-batteries/">Our Human Batteries</a>
+                <span class="hb-nav-sep">/</span>
+                <span>03 Training &amp; Burnout</span>
+            </div>
+            <span class="hb-nav-pill">Module 03 of 05</span>
+        </div>
+    </nav>
+
+    <main class="hb-wrap">
+        <header class="hb-module-head">
+            <div>
+                <p class="hb-kicker">Part 03 &bull; Aerobic Base, ACWR &amp; Recovery Guardrails</p>
+                <h1>Sustainable Training Load (Zone 2 vs. Burnout) Planner</h1>
+                <p class="hb-subtitle">Click any day tile to cycle workout intensity and watch your 12-week Fitness vs. Fatigue curve respond—then hit <strong>Bad Week Auto-Downshift</strong> to see why protecting recovery beats grinding through burnout.</p>
+            </div>
+            <div class="hb-guardrail-pill" role="note">Educational Systems Model &middot; Individual biology varies; not medical advice</div>
+        </header>
+
+        <div id="hbProfileMount"></div>
+
+        <section class="hb-card" style="margin-bottom: 1rem;" aria-label="Weekly training session board">
+            <div class="hb-card-head">
+                <div>
+                    <h2 class="hb-card-title">7-Day Session Board</h2>
+                    <span class="hb-card-eyebrow">Tap any colored tile to cycle: Rest &rarr; Walk &rarr; Zone 2 &rarr; Strength &rarr; Gray Zone &rarr; HIIT</span>
+                </div>
+                <div class="hb-preset-row" id="trPresetBar">
+                    <button type="button" class="hb-btn sm subtle" data-preset="burnout">All-Out Burnout</button>
+                    <button type="button" class="hb-btn sm subtle" data-preset="polarized">80/20 Polarized</button>
+                    <button type="button" class="hb-btn sm subtle" data-preset="med">Busy-Week Min Dose</button>
+                    <button type="button" class="hb-btn sm amber" id="trDownshiftBtn">Bad Week Auto-Downshift</button>
+                </div>
+            </div>
+
+            <div class="tr-week-grid" id="trWeekGrid"></div>
+
+            <div class="hb-grid-2" style="margin-top:0.7rem;">
+                <div>
+                    <div class="hb-field">
+                        <div class="hb-label-row">
+                            <label for="trBaseSlider">Starting Chronic Base (4-Wk Avg Load)</label>
+                            <span class="hb-val-badge" id="trBaseVal">240 units</span>
+                        </div>
+                        <input type="range" id="trBaseSlider" min="100" max="600" step="20" value="240">
+                    </div>
+                    <div class="hb-field">
+                        <div class="hb-label-row">
+                            <label for="trRampSlider">Planned Weekly Progression Ramp</label>
+                            <span class="hb-val-badge" id="trRampVal">+12% / wk</span>
+                        </div>
+                        <input type="range" id="trRampSlider" min="0" max="20" step="1" value="12">
+                    </div>
+                </div>
+                <div>
+                    <div class="hb-field">
+                        <label>Life Stress &amp; Sleep Capacity Modifier</label>
+                        <div class="hb-seg" id="trStressSeg" role="group" aria-label="Life stress modifier">
+                            <button type="button" class="hb-seg-btn" data-stress="calm" aria-pressed="false">Calm (+12% cap)</button>
+                            <button type="button" class="hb-seg-btn" data-stress="normal" aria-pressed="true">Normal</button>
+                            <button type="button" class="hb-seg-btn" data-stress="high" aria-pressed="false">Deadline (&minus;22% cap)</button>
+                        </div>
+                        <p class="hb-help">Your nervous system uses one recovery account—poor sleep and work stress shrink how much training load you can absorb.</p>
+                    </div>
+                    <div>
+                        <div class="hb-label-row">
+                            <span class="hb-label">Cardio Intensity Mix (Target: ~80% Easy / &le;20% Hard)</span>
+                            <span class="hb-val-badge" id="trMixBadge">0% Easy</span>
+                        </div>
+                        <div class="tr-zone-bar" id="trZoneBar"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="hb-card" id="trResultsPanel" aria-label="12-week training load projection">
+            <div class="hb-kpi-grid" id="trKpiGrid"></div>
+
+            <div class="hb-chart-box">
+                <svg id="trChartSvg" class="hb-chart-svg" viewBox="0 0 760 285" role="img" aria-label="12-week fitness versus fatigue projection chart"></svg>
+                <div class="hb-legend">
+                    <span class="hb-legend-item"><span class="hb-swatch" style="background:#2F6F5E;"></span>Chronic Fitness (Slow Build)</span>
+                    <span class="hb-legend-item"><span class="hb-swatch" style="background:#C27D28;"></span>Acute Fatigue (Fast Spike)</span>
+                    <span class="hb-legend-item"><span class="hb-swatch" style="background:rgba(184,74,57,0.16);border:1px dashed #B84A39;"></span>Burnout / Overload Zone (ACWR &gt; 1.30x)</span>
+                </div>
+            </div>
+
+            <div class="hb-verdict" id="trVerdictBox"></div>
+
+            <table class="tr-ramp-table" id="trRampTable">
+                <thead>
+                    <tr>
+                        <th>4-Week Snapshot</th>
+                        <th>Weekly Load</th>
+                        <th>Chronic Fitness</th>
+                        <th>ACWR Ratio</th>
+                        <th>Guardrail Zone</th>
+                    </tr>
+                </thead>
+                <tbody id="trRampBody"></tbody>
+            </table>
+
+            <div class="hb-action-row" style="margin-top:0.85rem;">
+                <button type="button" class="hb-btn primary" id="trCopyPlanBtn">Copy 4-Week Ramp Schedule</button>
+            </div>
+
+            <details class="hb-details">
+                <summary>How Session Load, Polarized Training &amp; ACWR Work</summary>
+                <div class="hb-details-body">
+                    Each session scores Load Units = <code>Minutes &times; Intensity Weight</code> (Walk 0.5, Zone 2 1.0, Strength 1.3, Gray-Zone 1.7, HIIT 2.3). The Acute:Chronic Workload Ratio (ACWR) compares this week's load against your 4-week rolling base adjusted for life stress. Staying between <code>0.80x&ndash;1.25x</code> builds durable aerobic capacity while dodging the Week-5 crash common in moderate-hard "Gray Zone" routines.
+                </div>
+            </details>
+        </section>
+    </main>
+
+    <footer class="hb-standalone-footer">
+        <span>Part of <a href="/projects/our-human-batteries/">Our Human Batteries Workbench</a></span>
+        <span>Zero accounts &middot; 100% browser-local physics model</span>
+    </footer>
+
+    <script src="/assets/human-batteries-shared.js"></script>
+    <script src="/projects/sustainable-training-planner/js/data/trainingPresets.js"></script>
+    <script src="/projects/sustainable-training-planner/js/utils/trainingLoadMath.js"></script>
+    <script src="/projects/sustainable-training-planner/js/main.js"></script>
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <script src="/assets/lab-blueprint-drawer.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breath Mechanics &amp; Vagal Brake Pacer | Our Human Batteries</title>
+    <meta name="description" content="A zero-woo-woo 60-second animated breathing pacer paired with a live Respiratory Sinus Arrhythmia heart-rate wave showing physically why longer exhales calm your nervous system.">
+    <link rel="canonical" href="https://cgibsonlab.com/projects/breath-vagal-pacer/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231C2228'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' font-weight='700' fill='%2384D2BE' text-anchor='middle'>CG</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/editorial-theme.css">
+    <link rel="stylesheet" href="/assets/human-batteries-shared.css">
+    <link rel="stylesheet" href="/projects/breath-vagal-pacer/styles.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <link rel="stylesheet" href="/assets/lab-blueprint-drawer.css">
+</head>
+<body class="hb-page">
+    <nav class="hb-top-nav" aria-label="Module navigation">
+        <div class="hb-top-nav-inner">
+            <div class="hb-nav-crumbs">
+                <a href="/">&larr; Lab</a>
+                <span class="hb-nav-sep">/</span>
+                <a href="/projects/our-human-batteries/">Our Human Batteries</a>
+                <span class="hb-nav-sep">/</span>
+                <span>05 Breath &amp; Vagal</span>
+            </div>
+            <span class="hb-nav-pill">Module 05 of 05</span>
+        </div>
+    </nav>
+
+    <main class="hb-wrap">
+        <header class="hb-module-head">
+            <div>
+                <p class="hb-kicker">Part 05 &bull; Autonomic Mechanics &amp; Respiratory Sinus Arrhythmia</p>
+                <h1>Breath Mechanics &amp; Vagal Brake Pacer</h1>
+                <p class="hb-subtitle">Zero woo-woo: press Start for a 60-second nervous-system reset and watch the synchronized heart-rate wave prove why extending your exhale physically engages the parasympathetic vagal brake.</p>
+            </div>
+            <div class="hb-guardrail-pill" role="note">Educational Systems Model &middot; Stop if dizzy; not medical advice</div>
+        </header>
+
+        <div id="hbProfileMount"></div>
+
+        <section class="hb-card" style="margin-bottom:1rem;" aria-label="Breath cadence controls">
+            <div class="hb-card-head" style="margin-bottom:0.55rem;">
+                <div class="hb-seg" id="brPatternSeg" role="group" aria-label="Breathing cadence">
+                    <button type="button" class="hb-seg-btn" data-pat="sigh" aria-pressed="true">Physiological Sigh</button>
+                    <button type="button" class="hb-seg-btn" data-pat="coherent" aria-pressed="false">Coherent 5.5s</button>
+                    <button type="button" class="hb-seg-btn" data-pat="box" aria-pressed="false">Box 4-4-4-4</button>
+                    <button type="button" class="hb-seg-btn" data-pat="sleep478" aria-pressed="false">4-7-8 Downshift</button>
+                    <button type="button" class="hb-seg-btn" data-pat="custom" aria-pressed="false">Custom Ratio Lab</button>
+                </div>
+                <div class="hb-action-row">
+                    <div class="hb-seg" id="brDurSeg" role="group" aria-label="Session length">
+                        <button type="button" class="hb-seg-btn" data-dur="60" aria-pressed="true">60s</button>
+                        <button type="button" class="hb-seg-btn" data-dur="120" aria-pressed="false">2m</button>
+                        <button type="button" class="hb-seg-btn" data-dur="180" aria-pressed="false">3m</button>
+                    </div>
+                    <button type="button" class="hb-btn sm subtle" id="brChimeToggle" aria-pressed="false">Chime: Off</button>
+                    <button type="button" class="hb-btn primary" id="brStartBtn">Start 60-Second Reset</button>
+                </div>
+            </div>
+
+            <p class="hb-help" id="brPatternUseCase" style="margin:0;"></p>
+
+            <div class="br-custom-grid" id="brCustomGrid" hidden>
+                <div class="hb-field">
+                    <div class="hb-label-row">
+                        <label for="brCustIn">Inhale Duration</label>
+                        <span class="hb-val-badge" id="brCustInVal">4.0s</span>
+                    </div>
+                    <input type="range" id="brCustIn" min="2" max="8" step="0.5" value="4">
+                </div>
+                <div class="hb-field">
+                    <div class="hb-label-row">
+                        <label for="brCustEx">Exhale Duration</label>
+                        <span class="hb-val-badge" id="brCustExVal">6.0s</span>
+                    </div>
+                    <input type="range" id="brCustEx" min="2" max="10" step="0.5" value="6">
+                </div>
+                <div class="hb-field">
+                    <div class="hb-label-row">
+                        <label for="brCustH1">Top Hold</label>
+                        <span class="hb-val-badge" id="brCustH1Val">0.0s</span>
+                    </div>
+                    <input type="range" id="brCustH1" min="0" max="7" step="0.5" value="0">
+                </div>
+                <div class="hb-field">
+                    <div class="hb-label-row">
+                        <label for="brCustH2">Bottom Hold</label>
+                        <span class="hb-val-badge" id="brCustH2Val">0.0s</span>
+                    </div>
+                    <input type="range" id="brCustH2" min="0" max="6" step="0.5" value="0">
+                </div>
+            </div>
+        </section>
+
+        <section class="hb-card" id="brResultsPanel" aria-label="Live breathing pacer and vagal wave">
+            <div class="hb-kpi-grid" id="brKpiGrid"></div>
+
+            <div class="br-stage-grid">
+                <div class="br-orb-wrap">
+                    <svg id="brOrbSvg" class="br-orb-svg" viewBox="0 0 240 240" role="img" aria-label="Animated breathing pacer ring">
+                        <circle cx="120" cy="120" r="100" fill="none" stroke="#E6E0D4" stroke-width="2" stroke-dasharray="4,4" />
+                        <circle id="brOuterRing" cx="120" cy="120" r="56" fill="rgba(47,111,94,0.14)" stroke="#2F6F5E" stroke-width="2.5" />
+                        <circle id="brInnerCore" cx="120" cy="120" r="34" fill="#2F6F5E" opacity="0.9" />
+                        <text id="brOrbTimerText" x="120" y="126" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="22" font-weight="600" fill="#FFFFFF">60s</text>
+                    </svg>
+                    <div class="br-phase-label" id="brPhaseLabel">Ready to Pace</div>
+                    <p class="br-phase-sub" id="brPhaseSub">Tap Start 60-Second Reset above</p>
+                </div>
+
+                <div>
+                    <div class="hb-chart-box">
+                        <div class="hb-card-head" style="margin-bottom:0.35rem;">
+                            <span class="hb-card-eyebrow">Live Modeled Heart-Rate Coupling (RSA Wave)</span>
+                            <span class="hb-pill good" id="brVagalStatePill">Vagal Brake: Standby</span>
+                        </div>
+                        <svg id="brWaveSvg" class="hb-chart-svg" viewBox="0 0 520 205" role="img" aria-label="Scrolling modeled heart-rate wave coupled to breath phase"></svg>
+                        <div class="hb-legend">
+                            <span class="hb-legend-item"><span class="hb-swatch" style="background:#334E68;"></span>Modeled Instantaneous BPM (Rises on Inhale, Drops on Exhale)</span>
+                            <span class="hb-legend-item"><span class="hb-swatch" style="background:rgba(47,111,94,0.18);"></span>Exhale Vagal-Brake Windows</span>
+                        </div>
+                    </div>
+
+                    <div class="br-mechanics-strip">
+                        <div class="br-mech-box">
+                            <strong>Inhale = Gas Pedal (Brief Lift)</strong>
+                            <p>Your diaphragm drops, chest cavity expands, heart expands slightly, blood moves more slowly for a beat, and your brain briefly lifts the vagal brake—speeding heart rate slightly.</p>
+                        </div>
+                        <div class="br-mech-box">
+                            <strong>Long Exhale = Vagal Brake (Calm)</strong>
+                            <p>As your chest compresses on exhale, pressure sensors signal the Vagus Nerve to release acetylcholine onto the heart's pacemaker—slowing heart rate via Respiratory Sinus Arrhythmia.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hb-action-row" style="margin-top:0.85rem;">
+                <button type="button" class="hb-btn" id="brCopyCardBtn">Copy Pocket Reset Card</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="hb-standalone-footer">
+        <span>Part of <a href="/projects/our-human-batteries/">Our Human Batteries Workbench</a></span>
+        <span>Zero accounts &middot; 100% browser-local kinetic model</span>
+    </footer>
+
+    <script src="/assets/human-batteries-shared.js"></script>
+    <script src="/projects/breath-vagal-pacer/js/data/breathPatterns.js"></script>
+    <script src="/projects/breath-vagal-pacer/js/utils/breathMath.js"></script>
+    <script src="/projects/breath-vagal-pacer/js/main.js"></script>
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <script src="/assets/lab-blueprint-drawer.js" defer></script>
+</body>
+</html>

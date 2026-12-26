@@ -1,7 +1,7 @@
 window.LAB_WORKBENCH_REGISTRY = {
   "version": "1.0.0",
   "generated": "2026-12-25",
-  "totalModules": 113,
+  "totalModules": 118,
   "workbenches": [
     {
       "id": "audio-culture-studio",
@@ -2267,6 +2267,132 @@ window.LAB_WORKBENCH_REGISTRY = {
           "desc": "Scroll 2,800 proportional pixels (100px = $1.00) down an 18th St pasta plate, trace the 14-hour kitchen clock, and uncover the Cocktail Subsidy Trap."
         }
       ]
+    },
+    {
+      "id": "our-human-batteries",
+      "vanity": "/batteries",
+      "title": "Our Human Batteries — Everyday Physiology & Energy Mechanics",
+      "shortTitle": "Our Human Batteries",
+      "track": "planners-utilities",
+      "trackLabel": "Track 04 • Everyday Life & Culture",
+      "eyebrow": "5-Module Everyday Physiology & Energy Mechanics Workbench",
+      "tagline": "Treat daily energy like transparent physics: simulate caffeine half-life & sleep debt, map circadian light & focus windows, plan Zone 2 vs. burnout training load, design 90/20 ultradian focus waves, and run a live breath & vagal brake pacer.",
+      "shortTagline": "Five connected physiology tools: caffeine half-life & sleep debt, circadian focus windows, Zone 2 training load, 90/20 ultradian waves, and a live vagal breath pacer.",
+      "problem": "Most wellness advice is vague and fragmented, hiding how your afternoon latte, evening screens, workout intensity, and phone-scroll breaks all draw from the same biological battery.",
+      "howItWorks": "All five modules share one private Energy Profile (wake time, bedtime, chronotype, caffeine metabolism speed, and life stress) so tweaking your baseline updates every live curve, friction score, and calendar export across the workbench.",
+      "takeaway": "Turns everyday pharmacokinetics, circadian biology, and autonomic recovery into tactile, zero-login visual models you can test in 30 seconds.",
+      "specialMode": null,
+      "audience": "life",
+      "district": "human-play",
+      "kindLabel": "5-Part Physiology Workbench",
+      "cardHook": "Treat daily energy like transparent physics: drag coffee curfews, map circadian focus peaks, dodge Zone-2 burnout, expose 'fake rest,' and test a 60-second vagal breath pacer.",
+      "highlights": [
+        "5 Synced Modules",
+        "Draggable Curves & .ics",
+        "Zero Logins"
+      ],
+      "problems": [
+        "Figure out why my afternoon coffee wrecks my sleep and calculate my exact caffeine curfew",
+        "Match my workday calendar to my circadian focus peak and avoid the 2:30 PM slump",
+        "Build a sustainable Zone 2 workout week without burning out by Week 5",
+        "Compare 90/20 ultradian focus waves against 25/5 Pomodoro and phone-scroll fake rest",
+        "Do a science-backed 60-second breathing reset with a live vagal heart-rate wave"
+      ],
+      "vibes": [
+        "energy",
+        "sleep",
+        "caffeine",
+        "coffee",
+        "circadian",
+        "focus",
+        "zone 2",
+        "training",
+        "burnout",
+        "ultradian",
+        "pomodoro",
+        "breath",
+        "vagal",
+        "stress",
+        "physiology",
+        "health"
+      ],
+      "skills": [
+        "Interactive Data Visualization",
+        "Systems Modeling",
+        "Behavioral Product UX"
+      ],
+      "wanderNote": "Why your 2:45 PM iced latte still lingers at midnight, why phone breaks aren't real rest, and a 60-second vagal breath pacer.",
+      "contextTitle": "Shared Energy Profile Notes",
+      "contextFields": [
+        {
+          "key": "schedule",
+          "label": "Wake / Bed Schedule",
+          "placeholder": "e.g., 7:00 AM wake / 11:00 PM bed"
+        },
+        {
+          "key": "chronotype",
+          "label": "Chronotype",
+          "placeholder": "e.g., Intermediate or Night Owl"
+        },
+        {
+          "key": "caffeine",
+          "label": "Caffeine Metabolism",
+          "placeholder": "e.g., Average (5h half-life)"
+        }
+      ],
+      "tour": {
+        "themeLabel": "Everyday Physiology & Energy Mechanics",
+        "headline": "Five interactive tools wired to one shared human battery.",
+        "why": "Afternoon caffeine, evening light, training stress, and phone-scroll breaks all draw from one biological recovery budget. Instead of vague wellness tips, these five visual models let you drag drinks, calendar blocks, workouts, and breath ratios to see the physics immediately.",
+        "tip": "Click 'Tune Baseline' at the top of any part to set your wake time, bedtime, chronotype, and stress level once—all 5 modules stay synced privately in your browser."
+      },
+      "modules": [
+        {
+          "slug": "caffeine-sleep-curve",
+          "tab": "01 Caffeine & Debt",
+          "group": "Clocks, Fuel & Focus",
+          "hint": "Drag coffees on a 48h curve & expose the 7-day sleep-debt illusion",
+          "fullTitle": "Caffeine Half-Life & Sleep-Debt Curve Simulator",
+          "tag": "Pharmacokinetics • Draggable SVG",
+          "desc": "Drag daily drinks along a 48-hour curve to see residual bedtime caffeine, find your clean-sleep curfew, and compare objective impairment vs. felt tiredness."
+        },
+        {
+          "slug": "circadian-focus-mapper",
+          "tab": "02 Circadian & Focus",
+          "group": "Clocks, Fuel & Focus",
+          "hint": "Map light, DLMO & drag workday blocks onto your alertness wave",
+          "fullTitle": "Circadian Light & Focus Window Mapper",
+          "tag": "Two-Process Clock • .ics Export",
+          "desc": "Tune morning outdoor light and evening screen brightness to see your analytical peak, post-lunch trough, and melatonin onset—then drag calendar blocks to cut friction."
+        },
+        {
+          "slug": "sustainable-training-planner",
+          "tab": "03 Training & Burnout",
+          "group": "Load & Autonomic Recovery",
+          "hint": "Simulate 12-week Zone 2 vs. burnout load & auto-downshift bad weeks",
+          "fullTitle": "Sustainable Training Load (Zone 2 vs. Burnout) Planner",
+          "tag": "Fitness–Fatigue • ACWR",
+          "desc": "Build a 7-day session board, expose the moderate-hard Gray Zone trap, adjust for life stress, and test 1-click Bad Week Auto-Downshift."
+        },
+        {
+          "slug": "ultradian-focus-designer",
+          "tab": "04 Ultradian & Rest",
+          "group": "Clocks, Fuel & Focus",
+          "hint": "Compare 90/20 waves vs. Pomodoro & measure phone-scroll 'Fake Rest'",
+          "fullTitle": "Ultradian Focus & “Fake Rest” Designer",
+          "tag": "Focus Waves • Live Timer",
+          "desc": "Simulate a 6-hour work block comparing True Offline Rest against phone-scrolling 'Fake Rest' to quantify deep output earned and end-of-day brain battery."
+        },
+        {
+          "slug": "breath-vagal-pacer",
+          "tab": "05 Breath & Vagal",
+          "group": "Load & Autonomic Recovery",
+          "hint": "Run a 60s kinetic pacer coupled to a live vagal heart-rate wave",
+          "fullTitle": "Breath Mechanics & Vagal Brake Pacer",
+          "tag": "Kinetic Pacer • RSA Coupling",
+          "desc": "Zero woo-woo: breathe with a 60-second animated diaphragm ring paired with a live Respiratory Sinus Arrhythmia heart-rate wave showing why longer exhales calm your nervous system."
+        }
+      ]
     }
   ],
   "standalones": [
@@ -2818,6 +2944,10 @@ window.LAB_WORKBENCH_REGISTRY = {
           },
           {
             "kind": "workbench",
+            "id": "our-human-batteries"
+          },
+          {
+            "kind": "workbench",
             "id": "common-thread-studio"
           },
           {
@@ -3024,6 +3154,10 @@ window.LAB_WORKBENCH_REGISTRY = {
       {
         "label": "Stay calm in tough moments",
         "query": "Practice staying calm in heated family moments and build better habits"
+      },
+      {
+        "label": "Fix my daily energy & sleep",
+        "query": "Find my caffeine curfew, map my circadian focus peak, or run a 60-second breath reset"
       }
     ]
   }

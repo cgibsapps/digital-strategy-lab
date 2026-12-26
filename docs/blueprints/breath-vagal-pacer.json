@@ -1,0 +1,110 @@
+{
+  "slug": "breath-vagal-pacer",
+  "title": "Breath Mechanics & Vagal Brake Pacer",
+  "kind": "module",
+  "parentWorkbench": "our-human-batteries",
+  "parentTitle": "Our Human Batteries",
+  "track": "Track 04 • Everyday Life & Culture",
+  "oneLiner": "A zero-woo-woo 60-second animated breathing pacer paired with a live Respiratory Sinus Arrhythmia heart-rate wave showing why longer exhales calm your nervous system.",
+  "problem": "People roll their eyes at 'just take a deep breath' because nobody explains the actual chest-pressure physics linking exhalation to heart-rate deceleration.",
+  "analogy": "Think of your Vagus Nerve like a bicycle handbrake for your heart: inhaling briefly lets go of the lever, while a long slow exhale squeezes the brake smoothly.",
+  "ingredients": {
+    "staticData": "js/data/breathPatterns.js stores phase timings for Physiological Sigh, Coherent 5.5s, Box 4-4-4-4, 4-7-8, and Custom Ratio Lab.",
+    "liveFeeds": "None — runs locally via requestAnimationFrame and optional Web Audio API sine chimes (zero audio files).",
+    "storagePrivacy": "100% browser-local with zero recordings, camera feeds, or telemetry."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Resolve active breath phases & Exhale:Inhale ratio",
+      "detail": "Sums phase durations to calculate Breaths/Min and whether the cadence tilts toward Vagal Downshift, Resonance, or Alerting."
+    },
+    {
+      "title": "Step 2: Animate smooth diaphragm expansion at 60 fps",
+      "detail": "Uses cosine easing (0.5 − 0.5 cos(π·t)) inside requestAnimationFrame to expand and contract the SVG pacer ring organically."
+    },
+    {
+      "title": "Step 3: Couple a live Respiratory Sinus Arrhythmia wave",
+      "detail": "Shifts a rolling 110-point heart-rate buffer upward on inhale (vagal brake lifted) and downward on extended exhale (vagal brake engaged)."
+    }
+  ],
+  "workedExample": "Physiological Sigh runs 2.5s inhale + 1.0s top-off inhale (3.5s total in) followed by a 6.5s exhale—an Exhale:Inhale ratio of 1.86:1 at 6.0 breaths/min. In Custom Ratio Lab, flipping inhale to 6s and exhale to 3s shows the autonomic tilt flip to 'Alerting' immediately.",
+  "keyFormulas": [
+    {
+      "name": "Breaths Per Minute",
+      "formula": "BPM_breath = 60 / (Inhale + Hold1 + Exhale + Hold2)"
+    },
+    {
+      "name": "Exhale-to-Inhale Ratio",
+      "formula": "Ratio = Total Exhale Seconds / Total Inhale Seconds"
+    }
+  ],
+  "elements": [
+    {
+      "selector": "#brPatternSeg",
+      "name": "Cadence Pattern Selector",
+      "kind": "Segmented Control",
+      "whatItDoes": "Switches between Physiological Sigh, Coherent 5.5s, Box, 4-7-8, and Custom Ratio Lab.",
+      "behindTheScenes": "Loads phase timings from BREATH_PATTERNS and recomputes breaths/min and ratio.",
+      "howToBuild": "Buttons mapping data-pat keys to pattern definitions.",
+      "whereItLives": "projects/breath-vagal-pacer/index.html"
+    },
+    {
+      "selector": "#brStartBtn",
+      "name": "Start 60-Second Reset Button",
+      "kind": "Primary Trigger",
+      "whatItDoes": "Launches the live synchronized breathing ring and scrolling heart-rate wave.",
+      "behindTheScenes": "Starts a requestAnimationFrame loop tracking elapsed milliseconds from performance.now().",
+      "howToBuild": "Toggle running boolean and schedule/cancel requestAnimationFrame(tick).",
+      "whereItLives": "projects/breath-vagal-pacer/js/main.js"
+    },
+    {
+      "selector": "#brOrbSvg",
+      "name": "Animated Diaphragm Ring",
+      "kind": "Kinetic SVG",
+      "whatItDoes": "Visually guides your inhale, hold, and long exhale with zero guesswork.",
+      "behindTheScenes": "Sets SVG <circle> radius attributes smoothly between 38px and 96px each frame.",
+      "howToBuild": "Update circle.setAttribute('r', value) using cosine easing.",
+      "whereItLives": "projects/breath-vagal-pacer/js/main.js"
+    },
+    {
+      "selector": "#brWaveSvg",
+      "name": "Scrolling RSA Heart-Rate Wave",
+      "kind": "Live SVG Chart",
+      "whatItDoes": "Shows modeled heart rate rising slightly on inhale and dropping cleanly during exhale windows.",
+      "behindTheScenes": "Shifts a 110-item ring buffer every 140ms and redraws the polyline + eucalyptus exhale bands.",
+      "howToBuild": "Maintain a fixed-length array, shift/push new values, and join into an SVG M/L path.",
+      "whereItLives": "projects/breath-vagal-pacer/js/main.js"
+    }
+  ],
+  "fileMap": [
+    {
+      "path": "projects/breath-vagal-pacer/index.html",
+      "role": "Controls, Orb & RSA Wave Stage"
+    },
+    {
+      "path": "projects/breath-vagal-pacer/js/data/breathPatterns.js",
+      "role": "5 Cadence Profiles"
+    },
+    {
+      "path": "projects/breath-vagal-pacer/js/utils/breathMath.js",
+      "role": "Phase Sampler & RSA Heart-Rate Coupling"
+    },
+    {
+      "path": "projects/breath-vagal-pacer/js/main.js",
+      "role": "60fps Animation Loop & Web Audio Chimes"
+    }
+  ],
+  "buildSteps": [
+    "Define each breath pattern as an ordered list of {label, dur, dir} phases.",
+    "Write a pure sampler function returning smooth lung expansion and modeled BPM at any elapsed second.",
+    "Drive both the SVG breathing circle and scrolling heart-rate wave inside requestAnimationFrame."
+  ],
+  "spreadsheetEquivalent": "A time-series table evaluating phase direction every 0.5 seconds and plotting a sine-coupled heart-rate wave against breath cycles.",
+  "jargonTerms": [
+    "Vagal Tone",
+    "Respiratory Sinus Arrhythmia",
+    "Physiological Sigh",
+    "Baroreflex Resonance",
+    "Parasympathetic Nervous System"
+  ]
+}

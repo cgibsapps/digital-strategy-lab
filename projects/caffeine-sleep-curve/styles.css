@@ -1,0 +1,91 @@
+.caf-drink-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin-bottom: 0.75rem;
+}
+
+.caf-drink-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+    background: var(--hb-paper);
+    border: 1px solid var(--hb-grid);
+    border-left: 3px solid var(--hb-amber);
+    border-radius: 9px;
+    padding: 0.45rem 0.6rem;
+}
+
+.caf-drink-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.caf-drink-meta strong {
+    font-size: 0.82rem;
+    color: var(--hb-ink);
+}
+
+.caf-drink-meta span {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--hb-muted);
+}
+
+.caf-drink-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex-shrink: 0;
+}
+
+.caf-add-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem;
+}
+
+.caf-add-btn {
+    appearance: none;
+    background: var(--hb-paper);
+    border: 1px dashed var(--hb-border);
+    border-radius: 8px;
+    padding: 0.38rem 0.5rem;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.75rem;
+    color: var(--hb-ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.caf-add-btn:hover {
+    border-color: var(--hb-amber);
+    background: var(--hb-amber-soft);
+}
+
+.caf-add-btn span {
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    color: var(--hb-amber);
+    font-weight: 600;
+}
+
+.caf-drag-hint {
+    font-size: 0.75rem;
+    color: var(--hb-muted);
+    margin: 0 0 0.45rem;
+}
+
+.caf-chip-draggable {
+    cursor: grab;
+}
+
+.caf-chip-draggable:active {
+    cursor: grabbing;
+}
