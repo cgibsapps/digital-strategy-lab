@@ -52,7 +52,7 @@ Each flagship workbench unites related individual tools under one tabbed roof wi
 | 12 | **“Refs, Rain & Hamstrings” Visualizer** | [`refs-rain-hamstrings-guide.md`](./refs-rain-hamstrings-guide.md) | `/projects/refs-rain-hamstrings/` | We all blame the refs and the weather when our team loses. Guess how much each factor swings real game outcomes, then compare your gut ... |
 | 13 | **“The 30-Second Rule” Songwriting Chart** | [`thirty-second-rule-guide.md`](./thirty-second-rule-guide.md) | `/projects/thirty-second-rule/` | Ever notice how modern songs skip the intro and wrap up in under three minutes? Guess today’s numbers first, then see how streaming’s 3... |
 
-## Track 02: Honest Money, Odds & Deal Calculators (13 Projects)
+## Track 02: Honest Money, Odds & Deal Calculators (14 Projects)
 
 | # | Project | Manual | Route | Plain-English Summary |
 | :--- | :--- | :--- | :--- | :--- |
@@ -69,6 +69,7 @@ Each flagship workbench unites related individual tools under one tabbed roof wi
 | 11 | **“Is That Travel Deal Actually a Deal?”** | [`travel-deal-auditor-guide.md`](./travel-deal-auditor-guide.md) | `/projects/travel-deal-auditor/` | Grade airline and hotel points redemptions in cents per point, or strip resort fees, parking, and carry-on charges off two listings to ... |
 | 12 | **“Low-Volume Gold” Keyword Justifier** | [`low-volume-keyword-justifier-guide.md`](./low-volume-keyword-justifier-guide.md) | `/projects/low-volume-keyword-justifier/` | Show why a niche B2B search term with 40 monthly searches and high buying intent can beat a 10,000-search vanity keyword on actual pipe... |
 | 13 | **“Where Does Your $11.99 Go?” Streaming Calc** | [`streaming-payout-calc-guide.md`](./streaming-payout-calc-guide.md) | `/projects/streaming-payout-calc/` | Compare Spotify, Apple Music, Tidal, and YouTube Music under Pro-Rata vs. User-Centric pools, and see how many thousand streams equal o... |
+| 14 | **How Money Moves — 4-Wing Finance Masterclass** *(Standalone)* | [`how-money-moves-guide.md`](./how-money-moves-guide.md) | `/projects/how-money-moves/` (`/finance`) | 12-module interactive finance flight simulator across 4 Wings (Personal, Wall Street, Corporate Boardroom, Macro & Global) with a 3-tier Everyday/Under-the-Hood/Boardroom depth dial. |
 
 ## Track 03: Smart Matchers & Discovery Guides (11 Projects)
 

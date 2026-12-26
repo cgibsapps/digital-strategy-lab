@@ -1,140 +1,190 @@
 {
   "slug": "how-money-moves",
-  "title": "How Money Moves \u2014 4-Wing Interactive Finance Masterclass",
-  "category": "Money, Odds & Deals",
-  "bigPicture": {
-    "problem": "Finance education splits awkwardly between overly simplistic personal budgeting tips and intimidating Wall Street/MBA jargon, leaving beginners unable to connect their checking account to markets, corporate earnings, tax codes, or Federal Reserve headlines.",
-    "analogy": "Think of it like a flight simulator for the entire economy with an altitude dial \u2014 starting at street level in your checking account (Wing 1) and climbing cleanly to 40,000 feet where central banks and global currencies move (Wing 4).",
-    "ingredients": {
-      "staticFacts": "4-Wing / 12-Module curriculum config, 52-term plain-English finance glossary, stylized US/OECD tax benchmarks, and historical-style crisis timelines.",
-      "liveFeeds": "None \u2014 works 100% offline in the browser with optional outbound deep-dive video links.",
-      "whereWorkLives": "Saved exclusively in your browser's localStorage under key 'hmm_masterclass_state_v1' (zero servers, logins, or tracking)."
+  "title": "How Money Moves — 4-Wing Interactive Finance Masterclass",
+  "kind": "standalone",
+  "parentWorkbench": null,
+  "parentTitle": "Standalone 4-Wing Masterclass Suite",
+  "track": "Track 02 • Honest Money, Odds & Deals",
+  "oneLiner": "An all-in-one 12-module interactive flight simulator across 4 Wings—taking complete beginners from checking accounts and debt gravity through Wall Street order books, hedge funds, corporate balance sheets, billionaire tax rules, central banks, and global currency flows.",
+  "problem": "Finance education usually splits into overly simplistic budgeting tips or intimidating Wall Street and MBA jargon, leaving people unable to connect their own checking account to stock markets, corporate earnings, tax codes, or Federal Reserve decisions.",
+  "analogy": "Think of How Money Moves like a flight simulator for the entire economy with an altitude dial—starting at street level in your checking account (Wing 1) and climbing cleanly to 40,000 feet where tax codes, central banks, and global currencies move (Wing 4).",
+  "ingredients": {
+    "staticData": "Separated data modules (data/curriculum.js for all 4 Wings, 12 Modules, 3-tier Lens copy, curated deep-dive video lessons, BS Detectors, and Instinct Checks; data/jargonGlossary.js for 52 plain-English financial definitions).",
+    "liveFeeds": "Zero external APIs required—runs 100% offline in your browser with optional outbound links to curated free deep-dive lessons (Khan Academy, Yale Open Courses, Aswath Damodaran, Ray Dalio, MRU, The Plain Bagel, Patrick Boyle).",
+    "storagePrivacy": "100% private in browser localStorage under key 'hmm_masterclass_state_v1' (baseline profile numbers, 12-module mastery checkmarks, and quiz selections stay strictly on your device with zero accounts or tracking)."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Set your shared baseline & choose your Lens",
+      "detail": "js/main.js loads your Annual Income, Starting Cash, Monthly Savings, and Time Horizon from localStorage (plus any ?wing=&module=&lens= deep link) and configures the 3-tier Lens (Everyday, Under the Hood, or Boardroom)."
+    },
+    {
+      "title": "Step 2: Run deterministic math inside any of 12 live simulators",
+      "detail": "Each Wing file (wing1Personal.js through wing4Macro.js) mounts live controls backed by js/utils/financeMath.js—computing compounding, inflation deflation, loan amortization, order-book slippage, bond duration, DCF valuation, bankruptcy waterfalls, tax brackets, Fed lag cycles, and FX ripples."
+    },
+    {
+      "title": "Step 3: Pair external videos with 1-Click Scenario Presets",
+      "detail": "Every simulator registers an onRegisterScenario(key) callback so clicking any 'Load Video Scenario' button inside the Watch -> Test -> Debrief panel instantly sets the simulator sliders to reproduce the exact case study."
+    },
+    {
+      "title": "Step 4: Decode jargon live & export your Markdown study sheet",
+      "detail": "js/utils/tooltips.js annotates 52 financial terms with dotted-underline hover/tap cards (and syncs with /assets/lab-jargon-tooltips.js), while Export Cheat Sheet downloads a personalized .md summary of every formula and BS Detector."
     }
-  },
-  "howBrainWorks": {
-    "steps": [
-      "Load learner baseline (income, cash, monthly savings, horizon) and active wing/module/lens from URL params or localStorage.",
-      "Mount the active module's deterministic math engine (compounding, amortization, order-book matching, DCF discounting, waterfall allocation, tax brackets, Fed policy lag, or FX macro ripples).",
-      "Render responsive inline SVG charts and KPI cards immediately on every slider input event.",
-      "Pair external video links with a registered scenario callback so 1 click configures the live simulator to match the video's exact case study.",
-      "Run a DOM text-node pass to attach live hover/tap jargon tooltips to 52 finance terms."
-    ],
-    "workedExample": "In Module 01, $10,000 + $500/mo over 30 years at 8.8% nominal (0.03% fee, 3% inflation) grows to ~$660k in today's purchasing power, while the exact same cash in 0.05% checking shrinks to ~$117k of real buying power despite $190k contributed."
-  },
-  "fileMap": [
+  ],
+  "workedExample": "Walkthrough: In Wing 1 Module 01, enter $10,000 starting cash + $500/month over 30 years at 3.0% inflation. Checking (0.05%) ends with ~$117k of real buying power even though you put $190k in; a 0.03% S&P 500 Index Fund ends around ~$660k real; and a 2-and-20 Hedge Fund earning 2.4%/yr MORE before fees still gives away hundreds of thousands in compounded fees.",
+  "keyFormulas": [
     {
-      "path": "projects/how-money-moves/index.html",
-      "role": "The Skeleton \u2014 layout chrome, 3-tier Lens bar, 4-Wing navigation & modals"
+      "name": "Real Purchasing-Power Growth",
+      "formula": "Real Value = Nominal Balance ÷ (1 + Inflation)^Years",
+      "plain": "Shows what your future balance can actually buy in today's grocery and rent dollars—exposing the silent leak of idle checking cash."
     },
     {
-      "path": "projects/how-money-moves/styles.css",
-      "role": "Paint & Layout \u2014 editorial newsprint design + dynamic 4-wing color themes"
+      "name": "Bond Duration Sensitivity",
+      "formula": "Price Change ≈ −Modified Duration × Δ Market Interest Rate",
+      "plain": "Explains why a 'safe' 30-year government bond loses ~25%–35% of market value overnight if market rates jump sharply."
     },
     {
-      "path": "projects/how-money-moves/data/curriculum.js",
-      "role": "Curriculum Fact Sheet \u2014 all 12 modules, 3-tier copy, external lessons & quizzes"
+      "name": "Discounted Cash Flow (DCF) & WACC",
+      "formula": "Enterprise Value = Σ [FCF_t ÷ (1 + WACC)^t] + PV(Terminal Value)",
+      "plain": "Proves mathematically why rising interest rates hit high-growth companies whose profits lie 10 years away much harder than cash-rich utilities."
     },
     {
-      "path": "projects/how-money-moves/data/jargonGlossary.js",
-      "role": "Plain-English Dictionary \u2014 52 finance terms with everyday analogies"
-    },
-    {
-      "path": "projects/how-money-moves/js/utils/financeMath.js",
-      "role": "Calculator Brain \u2014 compounding, amortization, bond pricing, taxes & SVG charts"
-    },
-    {
-      "path": "projects/how-money-moves/js/modules/wing1Personal.js",
-      "role": "Wing 1 Simulators (Modules 01\u201303)"
-    },
-    {
-      "path": "projects/how-money-moves/js/modules/wing2Markets.js",
-      "role": "Wing 2 Simulators (Modules 04\u201306)"
-    },
-    {
-      "path": "projects/how-money-moves/js/modules/wing3Corporate.js",
-      "role": "Wing 3 Simulators (Modules 07\u201309)"
-    },
-    {
-      "path": "projects/how-money-moves/js/modules/wing4Macro.js",
-      "role": "Wing 4 Simulators (Modules 10\u201312)"
-    },
-    {
-      "path": "projects/how-money-moves/js/main.js",
-      "role": "Traffic Cop \u2014 routing, state persistence, scenario presets & Markdown export"
+      "name": "Real Central Bank Policy Rate",
+      "formula": "Real Policy Rate = Federal Funds Rate − Inflation",
+      "plain": "Only when policy rates rise above inflation (positive real rates) does credit growth meaningfully cool overheating prices."
     }
   ],
   "elements": [
     {
       "selector": ".ftm-depth-control",
       "name": "3-Tier Depth Lens Switcher (Everyday / Under the Hood / Boardroom)",
+      "kind": "Progressive Disclosure",
       "whatItDoes": "Changes explanation depth, unlocks Grade-9 formulas, and reveals executive sensitivity tables and Boardroom stress-test questions across all 12 modules.",
-      "behindTheScenes": "Clicking a lens updates appState.depth, writes to localStorage ('hmm_masterclass_state_v1'), syncs the ?lens= URL parameter, and re-renders the active module's header, simulator extras, and Boardroom card.",
-      "howToBuild": "Three buttons with data-depth attributes toggling document.body.dataset.depth and reading lens-specific copy objects from data/curriculum.js.",
-      "file": "projects/how-money-moves/js/main.js"
+      "behindTheScenes": "Updates appState.depth, saves to localStorage ('hmm_masterclass_state_v1'), syncs the ?lens= URL param, and re-renders the active module.",
+      "howToBuild": "Three segmented buttons with data-depth attributes reading lens-specific copy from data/curriculum.js.",
+      "whereItLives": "projects/how-money-moves/index.html → js/main.js"
     },
     {
       "selector": "#profileToggleBtn",
       "name": "Shared Baseline Profile Drawer",
-      "whatItDoes": "Lets you enter your own Annual Income, Starting Cash, Monthly Savings, and Time Horizon once so every personal, market, and tax simulator uses realistic numbers.",
-      "behindTheScenes": "Saves your 4 numbers to localStorage and passes appState.profile into each Wing's mount function when modules render.",
-      "howToBuild": "A collapsible drawer with 4 number inputs persisted as a JSON object in localStorage.",
-      "file": "projects/how-money-moves/index.html"
+      "kind": "Shared Context",
+      "whatItDoes": "Stores your Annual Income, Starting Cash, Monthly Savings, and Time Horizon once so every personal, market, and tax simulator adapts automatically.",
+      "behindTheScenes": "Persists 4 baseline numbers in localStorage and injects appState.profile into each module's mounter.",
+      "howToBuild": "A collapsible top-bar drawer with 4 number inputs feeding a shared state object.",
+      "whereItLives": "projects/how-money-moves/index.html → js/main.js"
     },
     {
       "selector": "#wingTabsRow",
       "name": "4-Wing Altitude Navigation Bar",
-      "whatItDoes": "Switches across the 4 financial altitudes (Wing 1: Your Money & Time, Wing 2: Wall Street Plumbing, Wing 3: The Boardroom Engine, Wing 4: Nations & Global Flows) with live X/3 mastery badges.",
-      "behindTheScenes": "Sets document.body.dataset.wing (changing the wing's accent theme in styles.css) and loads the 3 modules belonging to that wing.",
-      "howToBuild": "A role='tablist' grid driven by the WINGS array in data/curriculum.js.",
-      "file": "projects/how-money-moves/js/main.js"
-    },
-    {
-      "selector": "#moduleTabsRow",
-      "name": "3-Module Sub-Navigation Strip",
-      "whatItDoes": "Jumps between the 3 live interactive simulators inside the active Wing and shows a green checkmark once you pass each module's Instinct Check.",
-      "behindTheScenes": "Updates appState.activeModuleId, syncs ?wing=&module= in the URL via history.replaceState, and mounts the module's JS function into #simMountRoot.",
-      "howToBuild": "A 3-column tab strip mapping module slugs to mount functions in MODULE_MOUNTERS.",
-      "file": "projects/how-money-moves/js/main.js"
+      "kind": "Navigation",
+      "whatItDoes": "Switches across Wing 1 (Personal), Wing 2 (Wall Street), Wing 3 (Corporate Boardroom), and Wing 4 (Taxes, Fed & Global) with live X/3 mastery counts.",
+      "behindTheScenes": "Sets document.body.dataset.wing (switching per-wing color themes in styles.css) and renders the Wing's 3 modules.",
+      "howToBuild": "A 4-column role='tablist' grid driven by the WINGS array in data/curriculum.js.",
+      "whereItLives": "projects/how-money-moves/js/main.js"
     },
     {
       "selector": "#simMountRoot",
       "name": "Live Interactive Financial Simulator Stage",
-      "whatItDoes": "Runs real deterministic financial math (compounding, amortization, order books, bond duration, DCF valuation, exit waterfalls, tax brackets, Fed rate lags, and FX ripples) with instant SVG charts.",
-      "behindTheScenes": "Each slider fires an input listener that updates local state, recalculates outputs via js/utils/financeMath.js, and redraws KPI cards and inline SVG charts.",
-      "howToBuild": "Pure JavaScript math modules (wing1Personal.js through wing4Macro.js) returning deterministic numbers rendered into semantic HTML and lightweight SVG paths.",
-      "file": "projects/how-money-moves/js/utils/financeMath.js"
+      "kind": "Simulation Engine",
+      "whatItDoes": "Runs deterministic financial math and renders responsive inline SVG charts, order books, statements, waterfalls, and macro dashboards in real time.",
+      "behindTheScenes": "Mounts the active module's JS controller from MODULE_MOUNTERS and recalculates outputs via js/utils/financeMath.js on every slider change.",
+      "howToBuild": "Pure vanilla ES modules (wing1Personal.js–wing4Macro.js) paired with a lightweight inline SVG line-chart helper.",
+      "whereItLives": "projects/how-money-moves/js/modules/ & js/utils/financeMath.js"
     },
     {
       "selector": ".ftm-watch-card",
-      "name": "Watch -> Test -> Debrief Lesson Wrapper",
-      "whatItDoes": "Pairs curated deep-dive external videos with a 'Before You Watch' puzzle, a 1-click 'Load Video Scenario' button that configures the simulator above, and a 10-Second BS Detector rule.",
-      "behindTheScenes": "Each simulator registers an onRegisterScenario(key) callback so clicking any scenario button immediately applies the exact video preset and scrolls smoothly to the simulator.",
-      "howToBuild": "A callback hook registered during module mount plus structured watchLessons metadata in data/curriculum.js.",
-      "file": "projects/how-money-moves/data/curriculum.js"
+      "name": "Watch -> Test -> Debrief Lesson Lab",
+      "kind": "Guided Learning",
+      "whatItDoes": "Pairs curated deep-dive videos with a pre-watch puzzle, a 1-click 'Load Scenario' preset button, and a candid 10-Second BS Detector.",
+      "behindTheScenes": "Invokes the simulator's registered onRegisterScenario(key) callback and smoothly scrolls the configured simulator into view.",
+      "howToBuild": "A callback hook registered per module plus structured watchLessons arrays in data/curriculum.js.",
+      "whereItLives": "projects/how-money-moves/data/curriculum.js → js/main.js"
     },
     {
       "selector": ".ftm-check-card",
-      "name": "Applied Instinct Check & Mastery Tracker",
-      "whatItDoes": "Tests your intuition with a realistic 3-option financial decision and marks the module Mastered (X / 12) when you spot the right move.",
-      "behindTheScenes": "Stores your chosen option index in appState.answeredChecks and adds the module ID to appState.masteredIds in localStorage.",
-      "howToBuild": "Three accessible buttons wired to a single correct-index check and plain-English debrief card.",
-      "file": "projects/how-money-moves/js/main.js"
+      "name": "Applied Instinct Check & 12-Module Mastery Map",
+      "kind": "Mastery Tracking",
+      "whatItDoes": "Tests your financial judgment on a real-world scenario and awards module mastery checkmarks tracked in the top-right Atlas modal.",
+      "behindTheScenes": "Writes selected option indexes and masteredIds to localStorage and updates the X / 12 badge and Wing tabs.",
+      "howToBuild": "Three accessible option buttons comparing the click index against mod.instinctCheck.correct.",
+      "whereItLives": "projects/how-money-moves/js/main.js"
     },
     {
       "selector": "#exportCheatSheetBtn",
       "name": "1-Click Markdown Cheat Sheet Exporter",
-      "whatItDoes": "Downloads a clean, personalized .md study sheet containing your baseline profile, completion checklist, formulas, and all 12 BS Detector rules.",
-      "behindTheScenes": "Builds a Markdown string from WINGS and MODULES, wraps it in a browser Blob, and triggers a client-side download ('how-money-moves-cheat-sheet.md').",
-      "howToBuild": "JavaScript Blob + URL.createObjectURL + temporary anchor click \u2014 zero backend needed.",
-      "file": "projects/how-money-moves/js/main.js"
+      "kind": "Export",
+      "whatItDoes": "Downloads a clean personalized .md study sheet summarizing your baseline, completion status, formulas, and all 12 BS Detector rules.",
+      "behindTheScenes": "Serializes WINGS and MODULES into Markdown, wraps in a Blob, and downloads how-money-moves-cheat-sheet.md entirely client-side.",
+      "howToBuild": "JavaScript Blob + URL.createObjectURL + temporary anchor click.",
+      "whereItLives": "projects/how-money-moves/js/main.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/how-money-moves/index.html",
+      "role": "The Skeleton (HTML)",
+      "plain": "Sticky header, 3-tier Lens switcher, collapsible Baseline Profile, 4-Wing + 3-Module navigation, Mastery Atlas & 30-Second Tour modals."
+    },
+    {
+      "path": "projects/how-money-moves/styles.css",
+      "role": "Paint & Layout (CSS)",
+      "plain": "Editorial financial-atlas design with Fraunces/DM Sans/JetBrains Mono typography and 4 dynamic Wing accent themes."
+    },
+    {
+      "path": "projects/how-money-moves/data/curriculum.js",
+      "role": "Curriculum Fact Sheet",
+      "plain": "Single source of truth for all 4 Wings, 12 Modules, 3-tier copy, formulas, Boardroom questions, video lessons, BS Detectors, and quizzes."
+    },
+    {
+      "path": "projects/how-money-moves/data/jargonGlossary.js",
+      "role": "Plain-English Dictionary",
+      "plain": "52 financial terms with plain-English explanations, why-it-matters notes, and everyday analogies."
+    },
+    {
+      "path": "projects/how-money-moves/js/utils/financeMath.js",
+      "role": "Calculator Brain & SVG Charts",
+      "plain": "Deterministic compounding, amortization, semi-annual bond pricing/duration, progressive tax brackets, and inline SVG line charts."
+    },
+    {
+      "path": "projects/how-money-moves/js/utils/tooltips.js",
+      "role": "Live Jargon Popover Engine",
+      "plain": "Automatically wraps known finance terms in dotted-underline hover/tap tooltips and hooks into /assets/lab-jargon-tooltips.js."
+    },
+    {
+      "path": "projects/how-money-moves/js/modules/wing1Personal.js",
+      "role": "Wing 1 Simulators (Modules 01–03)",
+      "plain": "The Idle Cash Leak, Debt & Credit Gravity, and The Panic Simulator (20-year interactive crash replay)."
+    },
+    {
+      "path": "projects/how-money-moves/js/modules/wing2Markets.js",
+      "role": "Wing 2 Simulators (Modules 04–06)",
+      "plain": "Inside the Stock Market (live order book), The Wall Street Zoo (2-and-20 + Short Squeeze), and Bonds, Options & Leverage."
+    },
+    {
+      "path": "projects/how-money-moves/js/modules/wing3Corporate.js",
+      "role": "Wing 3 Simulators (Modules 07–09)",
+      "plain": "The Three-Statement X-Ray (RoastCraft Coffee), What Is Anything Worth? (DCF + Sensitivity Matrix), and Who Gets Paid First? (Exit Waterfall)."
+    },
+    {
+      "path": "projects/how-money-moves/js/modules/wing4Macro.js",
+      "role": "Wing 4 Simulators (Modules 10–12)",
+      "plain": "The Tax Engine & Social Contract, The Central Bank Cockpit (8-quarter Fed sim), and The Global Money Web (FX, Tariffs & Carry Trades)."
+    },
+    {
+      "path": "projects/how-money-moves/js/main.js",
+      "role": "The Traffic Cop (Controller)",
+      "plain": "Manages localStorage persistence, URL deep links (?wing=&module=&lens=), 1-click video scenarios, mastery tracking, and Markdown export."
     }
   ],
   "buildRecipe": [
-    "Create projects/how-money-moves/ with index.html (header, 3-tier lens switcher, profile drawer, 4-wing + 3-module tabs, modals) and styles.css (warm editorial palette + 4 wing accent themes).",
-    "Create data/curriculum.js defining all 4 Wings and 12 Modules (Everyday/Mechanics/Boardroom copy, formulas, external videos, scenario keys, BS Detectors, and Instinct Checks).",
-    "Create data/jargonGlossary.js with 52 plain-English financial definitions using the shared title/plain/why/analogy schema and connect js/utils/tooltips.js.",
-    "Build js/utils/financeMath.js for pure deterministic calculations (compounding, amortization, bond duration, progressive tax brackets) and inline SVG line charts.",
-    "Build the 4 wing simulator files (wing1Personal.js, wing2Markets.js, wing3Corporate.js, wing4Macro.js), registering a scenario callback in each module.",
-    "Wire js/main.js to manage localStorage persistence, URL deep-linking (?wing=&module=&lens=), 1-click video scenario loading, mastery progress, and Markdown cheat-sheet export."
-  ]
+    "Build projects/how-money-moves/index.html and styles.css with a 4-Wing + 3-Module tab bar, 3-tier Lens switcher, and collapsible shared Baseline Profile drawer.",
+    "Author data/curriculum.js containing all 4 Wings and 12 Modules with Everyday/Mechanics/Boardroom copy, formulas, video presets, BS Detectors, and Instinct Checks.",
+    "Author data/jargonGlossary.js with 52 plain-English definitions using the shared title/plain/why/analogy schema and wire js/utils/tooltips.js.",
+    "Build js/utils/financeMath.js for pure deterministic finance formulas and zero-dependency responsive SVG charts.",
+    "Implement wing1Personal.js, wing2Markets.js, wing3Corporate.js, and wing4Macro.js—each registering a scenario callback for its Watch -> Test -> Debrief presets.",
+    "Connect js/main.js for localStorage persistence, URL deep-linking, Mastery Atlas modal, and 1-click Markdown cheat-sheet export.",
+    "Run site-updates/patch-how-money-moves.py to wire How Money Moves cleanly into _redirects, assets/lab-workbench-registry.js, assets/lab-jargon-tooltips.js, index.html, hub.js, docs/guides/INDEX.md, and README.md."
+  ],
+  "spreadsheetEquivalent": "Build a 12-tab financial workbook (Compounding, Amortization, Historical Returns, Order Book, 2-and-20 Fee Waterfall, Bond PV/Duration, 3-Statement Linked Model, 10-Yr DCF + Data Table, Exit Waterfall MIN/MAX cascade, Progressive Tax SUMPRODUCT, Macro Lag Model, and FX Sensitivity) linked to one shared Assumptions tab.",
+  "guidePath": "/docs/guides/how-money-moves-guide.md"
 }

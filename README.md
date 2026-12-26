@@ -8,7 +8,7 @@ Every prototype runs live on zero-cost static hosting or Cloudflare Pages Edge F
 
 ## Modular Lab Architecture — 15 Flagship Workbenches + 6 Standalones (101 Live Modules)
 
-All 101 tools remain live at their original `/projects/<slug>/` URLs and are now unified into **15 Flagship Multi-Module Workbenches** (with shared workflow context, keep-alive tabs, and `?module=` deep-linking) plus **6 Standalones** (`the-pairing-table`, `rollcall-live`, `mind-game`, `survive-launch-friday`, `anyone-but-cowboys`, `analog-button`):
+All 101 tools remain live at their original `/projects/<slug>/` URLs and are now unified into **15 Flagship Multi-Module Workbenches** (with shared workflow context, keep-alive tabs, and `?module=` deep-linking) plus **6 Standalones** (`the-pairing-table`, `rollcall-live`, `mind-game`, `survive-launch-friday`, `anyone-but-cowboys`, `analog-button`, `how-money-moves`):
 
 | Flagship Workbench | Live Route & Guide | Scope | What It Unifies |
 | :--- | :--- | :--- | :--- |
@@ -273,3 +273,7 @@ Then open [http://localhost:8000/](http://localhost:8000/) in Chrome or Safari. 
 ### Standalone Party Game — Red-Handed
 
 - **[Red-Handed: Emergent Murder Mystery Maker](/projects/red-handed/)** (`/red-handed`) — 4–20 player pass-and-play murder mystery generator across 20 themes where nobody starts as the killer until one player's choices turn crimson, ending with scannable 24-hour Cloudflare KV private dossiers and a live Investigation Board. ([Plain-English Guide](docs/guides/red-handed-guide.md))
+
+### Standalone Finance Masterclass — How Money Moves
+
+- **[How Money Moves: 4-Wing Interactive Finance Masterclass](/projects/how-money-moves/)** (`/how-money-moves` · `/finance`) — All-in-one 12-module interactive finance flight simulator spanning **Wing 1 (Personal Money & Time)**, **Wing 2 (Wall Street Plumbing)**, **Wing 3 (Corporate Boardroom & Valuation)**, and **Wing 4 (Taxes, Central Banks & Global Flows)**, with a 3-tier **Everyday → Under the Hood → Boardroom** depth dial and 1-click video scenario presets. ([Plain-English Guide](docs/guides/how-money-moves-guide.md))

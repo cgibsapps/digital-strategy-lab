@@ -1,7 +1,7 @@
 window.LAB_WORKBENCH_REGISTRY = {
   "version": "1.0.0",
   "generated": "2026-12-25",
-  "totalModules": 106,
+  "totalModules": 107,
   "workbenches": [
     {
       "id": "audio-culture-studio",
@@ -2482,6 +2482,51 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Social Game UX"
       ],
       "wanderNote": "Game-night twist: pass one phone around 4–20 friends—nobody starts as the killer until one person's screen quietly turns crimson."
+    },
+    {
+      "slug": "how-money-moves",
+      "track": "calculators-decoders",
+      "badge": "Standalone Masterclass • 4 Wings • 12 Modules",
+      "title": "How Money Moves: Interactive Finance Masterclass",
+      "desc": "An all-in-one 12-module interactive flight simulator across 4 Wings—taking complete beginners from checking accounts and debt gravity through stock exchanges, hedge funds, corporate balance sheets, billionaire tax rules, central banks, and global currency flows.",
+      "cta": "Open Masterclass",
+      "url": "/projects/how-money-moves/",
+      "audience": "life",
+      "district": "listening-salon",
+      "kindLabel": "4-Wing Finance Masterclass",
+      "cardHook": "Follow a single dollar across 4 Wings and 12 live simulators—from checking accounts and credit cards to hedge funds, DCF valuation, billionaire tax codes, and central banks.",
+      "highlights": [
+        "4 Wings & 12 Live Simulators",
+        "Everyday → Under the Hood → Boardroom Lens",
+        "Watch → Test → Debrief Video Scenarios"
+      ],
+      "problems": [
+        "Learn how personal finance, the stock market, hedge funds, taxes, and central banks actually work from scratch",
+        "Compare leaving money in checking vs. high-yield savings vs. index funds vs. 2-and-20 hedge funds",
+        "Understand corporate financial statements, business valuation (DCF), Buy-Borrow-Die tax rules, and global trade"
+      ],
+      "vibes": [
+        "finance",
+        "money",
+        "investing",
+        "stocks",
+        "hedge funds",
+        "taxes",
+        "macro",
+        "economics",
+        "cfo",
+        "valuation",
+        "fed",
+        "masterclass",
+        "learn"
+      ],
+      "skills": [
+        "Instructional Systems Design",
+        "Financial Modeling & Corporate Strategy",
+        "Progressive-Disclosure UX",
+        "Macroeconomic Systems Thinking"
+      ],
+      "wanderNote": "Interactive 4-Wing finance flight simulator: start with $10,000 in checking and quietly build boardroom fluency across Wall Street, balance sheets, taxes, and central banks."
     }
   ],
   "cityGuide": {
@@ -2498,7 +2543,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "eyebrow": "Door 02 • The Cultural Quarter",
         "title": "For Life, Vibes & Curiosity",
         "subtitle": "Cross-media curation, music & sports math, smart travel, DC weekends, household habits, and surreal play.",
-        "stats": "7 Workbenches • 5 Originals • 45 Tools"
+        "stats": "7 Workbenches • 6 Originals • 46 Tools"
       }
     ],
     "districts": [
@@ -2587,6 +2632,10 @@ window.LAB_WORKBENCH_REGISTRY = {
           {
             "kind": "standalone",
             "id": "the-pairing-table"
+          },
+          {
+            "kind": "standalone",
+            "id": "how-money-moves"
           }
         ]
       },
@@ -2803,7 +2852,8 @@ window.LAB_WORKBENCH_REGISTRY = {
       "Turn a dense 40-page PDF report into a clean web briefing",
       "Build a 10-song late-night playlist with exact BPM and energy sliders",
       "Show me tools proving email QA, CRM journeys, and deliverability skills",
-      "I'm doomscrolling and bored — give me something phone-free to do right now"
+      "I'm doomscrolling and bored — give me something phone-free to do right now",
+      "Teach me how finance actually works — from checking accounts and stocks to hedge funds, taxes, and the Fed"
     ],
     "quickChips": [
       {
