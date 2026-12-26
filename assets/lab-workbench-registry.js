@@ -1,7 +1,7 @@
 window.LAB_WORKBENCH_REGISTRY = {
   "version": "1.0.0",
   "generated": "2026-12-25",
-  "totalModules": 101,
+  "totalModules": 106,
   "workbenches": [
     {
       "id": "audio-culture-studio",
@@ -2444,6 +2444,44 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Stage 1 to Cloudflare D1 Adapters"
       ],
       "wanderNote": "Put the phone down: one tap deals a concrete screen-free mission from 1,292 unseen cards and blocks your calendar starting this exact minute."
+    },
+    {
+      "slug": "red-handed",
+      "track": "discovery-matchers",
+      "badge": "Standalone Party Game • 4–20 Players",
+      "title": "Red-Handed: Emergent Murder Mystery Maker",
+      "desc": "Pass one device across 4–20 players and 20 themes. Nobody starts as the killer—until one player's harmless choices turn crimson, unlocking cover-ups, framing moves, and instant private QR dossiers for the live room debate.",
+      "cta": "Play Red-Handed",
+      "url": "/projects/red-handed/",
+      "audience": "life",
+      "district": "human-play",
+      "kindLabel": "Emergent Party Mystery",
+      "cardHook": "Pass one phone across 4–20 players and 20 themes. Nobody starts as the killer—until someone's screen quietly turns crimson.",
+      "highlights": [
+        "20 Themes & 4–20 Players",
+        "Emergent Red-Turn Twist",
+        "Instant Private QR Dossiers"
+      ],
+      "problems": [
+        "Play a zero-prep murder mystery party game with 4 to 20 friends on one device",
+        "Generate a unique choose-your-own-adventure whodunit for game night with private links"
+      ],
+      "vibes": [
+        "party",
+        "game",
+        "mystery",
+        "murder",
+        "friends",
+        "group",
+        "story",
+        "play",
+        "social"
+      ],
+      "skills": [
+        "Procedural Narrative Systems",
+        "Social Game UX"
+      ],
+      "wanderNote": "Game-night twist: pass one phone around 4–20 friends—nobody starts as the killer until one person's screen quietly turns crimson."
     }
   ],
   "cityGuide": {

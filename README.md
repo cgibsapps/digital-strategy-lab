@@ -269,3 +269,7 @@ python3 -m http.server 8000
 
 Then open [http://localhost:8000/](http://localhost:8000/) in Chrome or Safari. *(To test Cloudflare Edge Functions for `indie-signal`, run `npx wrangler pages dev .`)*
 - **[Stampbook: Travel Bucket-List Atlas](/projects/stampbook/)** *(Travel Command Suite — Inspiration & Bucket Lists)* — Cross-List Ripple atlas tracking 15 curated global lists, Private & Public ("User-Created") lists, URL-hash sharing, Where Next? high-leverage trip recommender, and a D1-ready `StorageAdapter`. ([User Guide](docs/guides/stampbook-guide.md))
+
+### Standalone Party Game — Red-Handed
+
+- **[Red-Handed: Emergent Murder Mystery Maker](/projects/red-handed/)** (`/red-handed`) — 4–20 player pass-and-play murder mystery generator across 20 themes where nobody starts as the killer until one player's choices turn crimson, ending with scannable 24-hour Cloudflare KV private dossiers and a live Investigation Board. ([Plain-English Guide](docs/guides/red-handed-guide.md))
