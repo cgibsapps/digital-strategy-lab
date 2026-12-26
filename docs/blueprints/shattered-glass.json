@@ -1,0 +1,45 @@
+{
+  "slug": "shattered-glass",
+  "title": "Shattered Glass Will Glitter \u2014 The Editing Rhythm of a Goodbye Letter",
+  "track": "clear-stories",
+  "elements": [
+    {
+      "selector": "#handwrittenSheet",
+      "name": "Progressive Handwritten Letter Stage",
+      "whatItDoes": "Illuminates Jenny's goodbye letter line by line under a warm desk lamp as you scroll.",
+      "behindTheScenes": "`onBeatChange` toggles `.is-written` and `.is-focus` across 16 letter lines and dims the page during the Beat 03 flashback ambush.",
+      "howToBuild": "A sticky centered paper container styled with CSS repeating-linear-gradient notebook rules.",
+      "file": "projects/shattered-glass/js/main.js"
+    },
+    {
+      "selector": "#flashbackBurst",
+      "name": "Diegetic Memory Ambush Overlay",
+      "whatItDoes": "Interrupts the quiet voiceover letter mid-scroll with loud, handheld laughter and chaotic dialogue.",
+      "behindTheScenes": "Activates inside `onScroll` when Beat 03's local `beatProgress` sits between 0.08 and 0.92 while spiking the bottom Sound Mix HUD.",
+      "howToBuild": "An absolutely positioned full-frame overlay triggered by normalized scroll progress.",
+      "file": "projects/shattered-glass/js/main.js"
+    },
+    {
+      "selector": "#glassSvg",
+      "name": "Scroll-Fracturing & Sunlit Glass Pane SVG",
+      "whatItDoes": "Draws geometric fracture cracks outward on Beats 04\u201305, then floods the exact same shards with golden-hour light and sparkles on Beat 06.",
+      "behindTheScenes": "Animates `stroke-dashoffset` along 10 SVG crack paths using `getTotalLength()`, then toggles `.is-glittering` and rotates `#sunbeamSweep`.",
+      "howToBuild": "A layered inline SVG with `<polygon>` shards, `<path>` fracture lines, and twinkling star paths.",
+      "file": "projects/shattered-glass/js/main.js"
+    },
+    {
+      "selector": "#payoff-letter-bay",
+      "name": "The Edit & Light Bay (Final Payoff)",
+      "whatItDoes": "Lets visitors compare the film's diegetic flashback ambush against uninterrupted voiceover and flip the light angle on the shattered glass.",
+      "behindTheScenes": "Loops a 4-beat sequence from `js/data.js`, toggles sunlit CSS styling, and updates the live Craft Readout + Copy Craft Note button.",
+      "howToBuild": "Two pill toggle groups controlling a lightweight state machine and preview card.",
+      "file": "projects/shattered-glass/js/main.js"
+    }
+  ],
+  "buildRecipe": [
+    "Build a sticky full-viewport stage holding a handwritten notebook sheet, a diegetic flashback card, and a full-bleed SVG glass fracture layer.",
+    "Sync `ScrollCore` beat changes to progressive line highlighting, aspect framing, and bottom Sound Mix HUD bars.",
+    "Animate SVG crack paths via `stroke-dashoffset` across Beats 04\u201305, then sweep a conic-gradient golden sunbeam across the exact same shards in Beat 06.",
+    "Unlock the Edit & Light Bay on the final screen to compare cut structure and lighting live."
+  ]
+}

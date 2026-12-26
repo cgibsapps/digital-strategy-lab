@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anatomy of a $28 Plate — Why Packed Restaurants Still Close | Scroll Editions</title>
+    <meta name="description" content="Scroll 2,800 proportional pixels (100px = $1.00) down an 18th Street NW pasta plate to feel how $28 shrinks to a 140px sliver—and discover the Cocktail Subsidy Trap.">
+    <link rel="canonical" href="https://cgibsonlab.com/projects/anatomy-of-a-28-plate/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23181715'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' font-weight='700' fill='%23fdba74' text-anchor='middle'>CG</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/assets/scroll-editions/scroll-core.css">
+    <link rel="stylesheet" href="/projects/anatomy-of-a-28-plate/styles.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+</head>
+<body>
+    <div class="se-progress-track" aria-hidden="true"><div id="seProgressBar" class="se-progress-bar"></div></div>
+
+    <header class="se-topbar">
+        <div class="se-topbar-left">
+            <a href="/" class="se-nav-link">&larr; Lab</a>
+            <span class="se-nav-sep se-hide-sm">/</span>
+            <a href="/projects/scroll-editions/" class="se-nav-link se-hide-sm">Scroll Editions</a>
+            <span class="se-nav-sep se-hide-sm">/</span>
+            <span class="se-hide-sm" style="opacity:0.7;">05 &middot; Anatomy of a $28 Plate</span>
+        </div>
+        <div class="se-topbar-right">
+            <span class="se-beat-pill"><span class="se-beat-dot"></span><span id="seBeatLabel">01 / 05 · 100px = $1.00</span></span>
+        </div>
+    </header>
+
+    <section class="plate-hero" aria-labelledby="essayTitle">
+        <div class="plate-hero-inner">
+            <p class="plate-kicker">Scroll Edition 05 &bull; Proportional Scale &amp; Restaurant Survival</p>
+            <h1 id="essayTitle">Anatomy of a $28 Plate</h1>
+            <p class="plate-deck">
+                Every diner wonders how a neighborhood restaurant on 18th Street NW charges $28 for rigatoni—and then wonders six months later why a place that was packed every Friday suddenly locked its doors. Scroll down <strong>2,800 proportional pixels</strong> to feel the real answer.
+            </p>
+            <div class="scale-legend-pill">
+                <span>VERTICAL SCALE: 100 PIXELS = $1.00</span>
+                <span>&bull;</span>
+                <span>TOTAL TOWER: 2,800 PX</span>
+            </div>
+            <div class="se-scroll-cue">
+                <span>Scroll down through all $28</span>
+                <span class="se-scroll-arrow" aria-hidden="true">&darr;</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sticky Proportional Dollar Counter -->
+    <div class="dollar-hud-bar" aria-live="polite">
+        <div class="dollar-hud-inner">
+            <div>
+                <span style="opacity:0.7;margin-right:8px;">REMAINING FROM $28:</span>
+                <span id="hudRemaining" class="hud-remaining">$28.00</span>
+            </div>
+            <div class="hud-bar-track" aria-hidden="true"><div id="hudBarFill" class="hud-bar-fill"></div></div>
+            <span id="hudActiveLayer" style="opacity:0.85;">Ingredients (−$8.10)</span>
+        </div>
+    </div>
+
+    <!-- True Proportional Physical Tower (2,800px) -->
+    <main class="tower-wrap">
+        <div id="proportionalTower" class="proportional-tower" data-scroll-track>
+            <!-- SLAB 1: 810px ($8.10) -->
+            <section class="cost-slab slab-food" data-beat="0" data-beat-title="Ingredients (−$8.10)">
+                <div class="slab-top-row">
+                    <span class="slab-tag">Slab 01 &bull; 810 Pixels Tall &bull; 28.9% of Your Check</span>
+                    <span class="slab-price-badge">&minus;$8.10</span>
+                </div>
+                <div class="slab-body">
+                    <h2>First to go: real ingredients and 8% perishable waste.</h2>
+                    <p>Dry store-brand noodles are $2. Wholesale burrata, San Marzano tomatoes, fresh pasta, cream, butter, basil, aged Parmigiano—plus the unavoidable trim and unsold stock that spoils before service—eat the first 810 pixels of the plate.</p>
+                </div>
+                <span class="slab-ruler-note">Remaining after Ingredients: $19.90</span>
+            </section>
+
+            <!-- SLAB 2: 925px ($9.25) -->
+            <section class="cost-slab slab-labor" data-beat="1" data-beat-title="14-Hour Kitchen Clock (−$9.25)">
+                <div class="slab-top-row">
+                    <span class="slab-tag">Slab 02 &bull; 925 Pixels Tall &bull; 33.0% of Your Check</span>
+                    <span class="slab-price-badge">&minus;$9.25</span>
+                </div>
+                <div class="slab-body">
+                    <h2>The biggest slice isn't food. It is a 14-hour human relay.</h2>
+                    <p>Before your fork touches a single noodle, four shifts of humans have already put in hours over open flame and dish sinks—plus employer payroll taxes and workers’ compensation.</p>
+                    <div class="shift-clock">
+                        <div class="shift-stop"><strong>10:30 AM · Prep</strong><span>Sauce simmers, dough is portioned, fresh herbs trimmed.</span></div>
+                        <div class="shift-stop"><strong>04:00 PM · Setup</strong><span>500°F line fires up; 140 wine glasses polished.</span></div>
+                        <div class="shift-stop"><strong>08:15 PM · Rush</strong><span>45 tickets hanging at once; zero margin for error.</span></div>
+                        <div class="shift-stop"><strong>12:15 AM · Close</strong><span>Dishwasher scrubs the final pan after you’re asleep.</span></div>
+                    </div>
+                </div>
+                <span class="slab-ruler-note">Remaining after Labor &amp; Payroll Tax: $10.65</span>
+            </section>
+
+            <!-- SLAB 3: 580px ($5.80) -->
+            <section class="cost-slab slab-rent" data-beat="2" data-beat-title="18th St Lease & Utilities (−$5.80)">
+                <div class="slab-top-row">
+                    <span class="slab-tag">Slab 03 &bull; 580 Pixels Tall &bull; 20.7% of Your Check</span>
+                    <span class="slab-price-badge">&minus;$5.80</span>
+                </div>
+                <div class="slab-body">
+                    <h2>You are also renting a walkable neighborhood dining room.</h2>
+                    <p>Commercial lease on 18th Street NW, exhaust hood inspections, commercial gas lines, walk-in refrigerators running 24/7, and liability insurance bill on the first of every month—whether it is sunny or pouring rain.</p>
+                </div>
+                <span class="slab-ruler-note">Remaining after Lease &amp; Utilities: $4.85</span>
+            </section>
+
+            <!-- SLAB 4: 345px ($3.45) -->
+            <section class="cost-slab slab-friction" data-beat="3" data-beat-title="Swipe Fees & Overhead (−$3.45)">
+                <div class="slab-top-row">
+                    <span class="slab-tag">Slab 04 &bull; 345 Pixels Tall &bull; 12.3% of Your Check</span>
+                    <span class="slab-price-badge">&minus;$3.45</span>
+                </div>
+                <div class="slab-body">
+                    <h2>Death by a dozen quiet cuts.</h2>
+                    <p>Every tap of a rewards credit card skims ~3% right off the top. Add linen laundry, POS software subscriptions, reservation fees, chemicals, and replaced glassware.</p>
+                </div>
+                <span class="slab-ruler-note">Remaining after Overhead: $1.40</span>
+            </section>
+
+            <!-- SLAB 5: 140px ($1.40) -->
+            <section class="cost-slab slab-profit" data-beat="4" data-beat-title="$1.40 Profit Sliver (5.0%)">
+                <div class="slab-top-row">
+                    <div>
+                        <span class="slab-tag">Slab 05 &bull; Just 140 Pixels Tall &bull; 5.0% Net</span>
+                        <h2 style="font-family:var(--se-font-serif);font-size:clamp(1.25rem,2.4vw,1.65rem);margin:4px 0 0;">This tiny strip is the entire profit on your $28 pasta.</h2>
+                    </div>
+                    <span class="slab-price-badge">+$1.40</span>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- THE HARD-HITTING PLOT TWIST -->
+    <section class="twist-section" aria-labelledby="twistHeading">
+        <div class="twist-inner">
+            <p class="plate-kicker" style="color:#ff988d;">The Plot Twist Nobody Talks About</p>
+            <h2 id="twistHeading">Why Packed Restaurants Still Close: The Cocktail Subsidy Trap</h2>
+            <p class="twist-lead">
+                You just scrolled past 2,660 pixels of costs to reach a $1.40 strip. Here is the uncomfortable secret of American dining: <strong>almost no independent restaurant actually survives on food.</strong> Your $28 pasta only stays on the menu because the bar subsidizes the kitchen.
+            </p>
+
+            <div class="subsidy-grid">
+                <div class="subsidy-card is-kitchen">
+                    <span style="font-family:var(--se-font-mono);font-size:0.74rem;color:#ff988d;">THE KITCHEN (2 PASTA PLATES · $56)</span>
+                    <div class="subsidy-num" style="color:#ff988d;">~$2.80 Net</div>
+                    <div class="subsidy-bar-visual"><div class="subsidy-bar-fill" style="width:8%;background:#E06B58;"></div></div>
+                    <p style="margin:0;font-size:0.92rem;opacity:0.86;">Requires 14 hours of prep, hot burners, perishable inventory, and dishwashers—and leaves razor-thin pennies behind.</p>
+                </div>
+
+                <div class="subsidy-card is-bar">
+                    <span style="font-family:var(--se-font-mono);font-size:0.74rem;color:#7ed4b4;">THE BAR (2 COCKTAILS / WINE · $34)</span>
+                    <div class="subsidy-num" style="color:#7ed4b4;">~$18+ Contribution</div>
+                    <div class="subsidy-bar-visual"><div class="subsidy-bar-fill" style="width:72%;background:#7ed4b4;"></div></div>
+                    <p style="margin:0;font-size:0.92rem;opacity:0.86;">Takes 90 seconds to pour, rarely spoils, and runs 70%+ gross margin. When younger diners drink less—or order pasta on a 25% delivery app—the subsidy evaporates overnight.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Earned Final Screen Payoff -->
+    <section id="payoff-plate-switches" class="stress-payoff" aria-labelledby="stressHeading">
+        <div class="stress-inner">
+            <p class="plate-kicker">Final Screen Unlocked &bull; Earned Interaction</p>
+            <h2 id="stressHeading" style="font-family:var(--se-font-serif);font-size:clamp(1.9rem,4vw,2.85rem);margin:0 0 10px;">Break the Two-Person Table</h2>
+            <p style="max-width:670px;color:#3d3f3c;margin:0;">
+                Start with a healthy Friday night two-top (two $28 pasta plates + two $17 cocktails). Flip any single real-world shock below and watch how fast a "packed" restaurant goes underwater.
+            </p>
+
+            <div class="stress-grid">
+                <div class="stress-switches">
+                    <button type="button" class="stress-btn" data-stress="noDrinks" aria-pressed="false">
+                        <div>
+                            <strong>1. Table Skips Alcohol (Lose Cocktail Subsidy)</strong>
+                            <div style="font-size:0.82rem;opacity:0.78;">Two sparkling waters instead of two $17 cocktails.</div>
+                        </div>
+                        <span class="stress-tag">OFF</span>
+                    </button>
+
+                    <button type="button" class="stress-btn" data-stress="delivery" aria-pressed="false">
+                        <div>
+                            <strong>2. Ordered on a Delivery App (&minus;25% Fee)</strong>
+                            <div style="font-size:0.82rem;opacity:0.78;">Zero bar drinks + platform skims $14.00 off the $56 order.</div>
+                        </div>
+                        <span class="stress-tag">OFF</span>
+                    </button>
+
+                    <button type="button" class="stress-btn" data-stress="dairy" aria-pressed="false">
+                        <div>
+                            <strong>3. Dairy, Egg &amp; Olive Oil Spike (+15%)</strong>
+                            <div style="font-size:0.82rem;opacity:0.78;">Wholesale prices jump before menus can be reprinted.</div>
+                        </div>
+                        <span class="stress-tag">OFF</span>
+                    </button>
+
+                    <button type="button" class="stress-btn" data-stress="leaseReset" aria-pressed="false">
+                        <div>
+                            <strong>4. Landlord Lease Renewal (+20% Rent)</strong>
+                            <div style="font-size:0.82rem;opacity:0.78;">Fixed monthly lease steps up on a popular neighborhood block.</div>
+                        </div>
+                        <span class="stress-tag">OFF</span>
+                    </button>
+                </div>
+
+                <div class="live-margin-receipt" aria-live="polite">
+                    <div style="font-size:0.72rem;opacity:0.68;">NET PROFIT ON THIS TWO-PERSON TABLE</div>
+                    <div id="stressMarginHero" class="margin-hero-num is-positive">+$14.63</div>
+                    <div id="stressMarginSub" style="font-size:0.8rem;margin-bottom:14px;"></div>
+                    <div id="stressReceiptLines" style="font-size:0.78rem;border-top:1px dashed rgba(255,255,255,0.22);padding-top:10px;"></div>
+                    <div id="stressVerdict" class="stress-verdict"></div>
+                    <button type="button" id="copyPlateBtn" class="se-btn se-btn-primary">Copy Table Math</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="seSeriesFooter"></footer>
+
+    <script src="/assets/scroll-editions/scroll-core.js"></script>
+    <script src="/projects/anatomy-of-a-28-plate/js/data.js"></script>
+    <script src="/projects/anatomy-of-a-28-plate/js/main.js"></script>
+</body>
+</html>

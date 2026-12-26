@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scroll Editions — 5 Visual Essays | Digital Strategy Lab</title>
+    <meta name="description" content="Five scroll-driven visual essays in the spirit of The Pudding, Neal.fun, and NYT Visual Investigations—where scrolling drives the argument with zero form inputs.">
+    <link rel="canonical" href="https://cgibsonlab.com/projects/scroll-editions/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23181715'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' font-weight='700' fill='%23fdba74' text-anchor='middle'>CG</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/assets/scroll-editions/scroll-core.css">
+    <link rel="stylesheet" href="/projects/scroll-editions/styles.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+</head>
+<body>
+    <header class="se-topbar">
+        <div class="se-topbar-left">
+            <a href="/" class="se-nav-link">&larr; Back to Digital Strategy Lab</a>
+        </div>
+        <div class="se-topbar-right">
+            <span class="se-beat-pill"><span class="se-beat-dot"></span><span>5 Scroll-Driven Visual Essays</span></span>
+        </div>
+    </header>
+
+    <section class="shelf-hero">
+        <p class="shelf-eyebrow">Digital Strategy Lab &bull; Editorial Storytelling &amp; Art Direction</p>
+        <h1>Scroll Editions</h1>
+        <p class="shelf-lead">
+            Most projects in this lab are operated with sliders, tabs, and inputs. These five are built differently: <strong>scrolling itself drives the edit rhythm, physical scale, waveform, and visual argument</strong>—then unlocks one earned interactive payoff on the final screen.
+        </p>
+        <div class="shelf-rules">
+            <span class="rule-pill">Zero Form Inputs During the Story</span>
+            <span class="rule-pill">3 Distinct Scroll Grammars</span>
+            <span class="rule-pill">Shared Lightweight Engine (scrollCore.js)</span>
+            <span class="rule-pill">$0 Static HTML/CSS/JS</span>
+        </div>
+    </section>
+
+    <main class="editions-wrap">
+        <!-- 01 Flagship: Shattered Glass Will Glitter -->
+        <a href="/projects/shattered-glass/" class="edition-card is-flagship" style="--ed-accent:#C7882A;">
+            <div class="edition-art" style="background:#121016;">
+                <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                        <radialGradient id="sunGlow" cx="38%" cy="32%" r="65%">
+                            <stop offset="0%" stop-color="#FFE6AE" stop-opacity="0.45"/>
+                            <stop offset="55%" stop-color="#F0B65B" stop-opacity="0.16"/>
+                            <stop offset="100%" stop-color="#121016" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+                    <rect width="600" height="320" fill="#121016"/>
+                    <rect width="600" height="320" fill="url(#sunGlow)"/>
+                    <rect x="0" y="0" width="600" height="28" fill="#070709"/>
+                    <rect x="0" y="292" width="600" height="28" fill="#070709"/>
+                    <!-- Handwritten letter card behind fractured sunlit glass -->
+                    <rect x="175" y="68" width="250" height="184" rx="8" fill="#F2EADE" opacity="0.92"/>
+                    <line x1="202" y1="106" x2="394" y2="106" stroke="#8a745c" stroke-width="2" opacity="0.45"/>
+                    <line x1="202" y1="132" x2="372" y2="132" stroke="#8a745c" stroke-width="2" opacity="0.45"/>
+                    <line x1="202" y1="158" x2="396" y2="158" stroke="#8a745c" stroke-width="2" opacity="0.45"/>
+                    <line x1="202" y1="184" x2="348" y2="184" stroke="#8a745c" stroke-width="2" opacity="0.45"/>
+                    <line x1="202" y1="210" x2="310" y2="210" stroke="#C7882A" stroke-width="2.5" opacity="0.8"/>
+                    <!-- Golden shattered glass facets -->
+                    <polygon points="300,160 140,56 310,32" fill="#F0B65B" opacity="0.22"/>
+                    <polygon points="300,160 470,74 560,185" fill="#FFE6AE" opacity="0.18"/>
+                    <polygon points="300,160 420,276 220,272" fill="#F0B65B" opacity="0.16"/>
+                    <g stroke="#FFE7B3" stroke-width="1.6" opacity="0.88">
+                        <line x1="300" y1="160" x2="110" y2="42"/>
+                        <line x1="300" y1="160" x2="310" y2="28"/>
+                        <line x1="300" y1="160" x2="495" y2="56"/>
+                        <line x1="300" y1="160" x2="575" y2="185"/>
+                        <line x1="300" y1="160" x2="450" y2="292"/>
+                        <line x1="300" y1="160" x2="210" y2="290"/>
+                        <line x1="300" y1="160" x2="45" y2="195"/>
+                    </g>
+                    <!-- Prism sparkles -->
+                    <path d="M300 146 L304 156 L314 160 L304 164 L300 174 L296 164 L286 160 L296 156 Z" fill="#FFF9E6"/>
+                    <path d="M415 92 L418 100 L426 103 L418 106 L415 114 L412 106 L404 103 L412 100 Z" fill="#FFE29A"/>
+                    <path d="M210 202 L212 208 L218 210 L212 212 L210 218 L208 212 L202 210 L208 208 Z" fill="#FFF4D1"/>
+                </svg>
+            </div>
+            <div class="edition-body">
+                <div>
+                    <div class="edition-meta"><span>Edition 01 &bull; Flagship</span><span>NYT Visual Investigation</span></div>
+                    <h2>Shattered Glass Will Glitter</h2>
+                    <p>How Jenny’s goodbye letter in <em>Someone Great</em> uses quiet voiceover bargaining, one loud diegetic flashback ambush, and golden-hour light on fractured glass to turn heartbreak into gratitude.</p>
+                </div>
+                <div class="edition-footer">
+                    <span>Payoff: The Edit &amp; Light Bay</span>
+                    <span class="edition-cta">Read Essay (3 min) &rarr;</span>
+                </div>
+            </div>
+        </a>
+
+        <!-- 02 -->
+        <a href="/projects/two-intersections/" class="edition-card" style="--ed-accent:#B84A39;">
+            <div class="edition-art" style="background:#181C22;">
+                <svg viewBox="0 0 420 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="210" height="210" fill="#EFE7D8"/>
+                    <rect x="210" width="210" height="210" fill="#1C2129"/>
+                    <rect x="80" y="0" width="50" height="210" fill="#5A616A"/>
+                    <circle cx="62" cy="48" r="14" fill="#2E5E4E"/><circle cx="148" cy="108" r="14" fill="#2E5E4E"/><circle cx="62" cy="162" r="14" fill="#2E5E4E"/>
+                    <rect x="14" y="20" width="36" height="44" rx="4" fill="#B84A39"/>
+                    <rect x="14" y="84" width="36" height="44" rx="4" fill="#C98A5B"/>
+                    <rect x="242" y="0" width="146" height="210" fill="#29303B"/>
+                    <rect x="262" y="34" width="22" height="36" rx="5" fill="#4E5B6E"/><rect x="265" y="65" width="16" height="4" fill="#E03E2D"/>
+                    <rect x="262" y="96" width="22" height="36" rx="5" fill="#4E5B6E"/><rect x="265" y="127" width="16" height="4" fill="#E03E2D"/>
+                    <rect x="336" y="54" width="22" height="36" rx="5" fill="#4E5B6E"/><rect x="339" y="85" width="16" height="4" fill="#E03E2D"/>
+                </svg>
+            </div>
+            <div class="edition-body">
+                <div>
+                    <div class="edition-meta"><span>Edition 02</span><span>Neal.fun Physical Scale</span></div>
+                    <h2>Two Intersections</h2>
+                    <p>Walk from FM 1385 &amp; Winn Ridge Blvd toward Hashtag India vs. Calvert St &rarr; 18th St NW (Adams Morgan, DC)—then zoom out to the ~2-hour grocery store gap.</p>
+                </div>
+                <div class="edition-footer">
+                    <span>Payoff: Adams Morgan Directory + 3 Trips</span>
+                    <span class="edition-cta">Walk Both Streets &rarr;</span>
+                </div>
+            </div>
+        </a>
+
+        <!-- 03 -->
+        <a href="/projects/what-they-want-to-hear/" class="edition-card" style="--ed-accent:#C93B2B;">
+            <div class="edition-art" style="background:#FAF8F3;">
+                <svg viewBox="0 0 420 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="210" height="210" fill="#FAF8F3"/>
+                    <rect x="210" width="210" height="210" fill="#EDF3FC"/>
+                    <rect x="24" y="42" width="154" height="10" rx="5" fill="#16181D"/>
+                    <rect x="24" y="64" width="126" height="10" rx="5" fill="#C93B2B"/>
+                    <rect x="24" y="86" width="142" height="10" rx="5" fill="#16181D" opacity="0.65"/>
+                    <text x="24" y="164" font-family="IBM Plex Mono, monospace" font-size="13" fill="#2A7B56" font-weight="700">SIGNAL: 94%</text>
+                    <rect x="234" y="42" width="150" height="10" rx="5" fill="#94A3B8"/>
+                    <rect x="234" y="64" width="160" height="10" rx="5" fill="#3B82F6" opacity="0.55"/>
+                    <rect x="234" y="86" width="136" height="10" rx="5" fill="#94A3B8"/>
+                    <text x="234" y="164" font-family="IBM Plex Mono, monospace" font-size="13" fill="#2563EB" font-weight="700">SIGNAL: 16%</text>
+                </svg>
+            </div>
+            <div class="edition-body">
+                <div>
+                    <div class="edition-meta"><span>Edition 03 &bull; Workplace &amp; AI</span><span>The Pudding Sticky Stage</span></div>
+                    <h2>What They Want to Hear</h2>
+                    <p>Using AI can be completely fine when you are genuinely represented in what you create. Watch a real draft erode when prompts try to guess what the room wants to hear.</p>
+                </div>
+                <div class="edition-footer">
+                    <span>Payoff: Put Yourself Back in the Draft</span>
+                    <span class="edition-cta">Read Essay (3 min) &rarr;</span>
+                </div>
+            </div>
+        </a>
+
+        <!-- 04 -->
+        <a href="/projects/before-the-skip/" class="edition-card" style="--ed-accent:#D4882A;">
+            <div class="edition-art" style="background:#1B1F26;">
+                <svg viewBox="0 0 420 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="420" height="210" fill="#1B1F26"/>
+                    <rect x="0" y="0" width="210" height="210" fill="#D63D2F" opacity="0.12"/>
+                    <line x1="210" y1="0" x2="210" y2="210" stroke="#D63D2F" stroke-width="2" stroke-dasharray="5 4"/>
+                    <text x="218" y="26" font-family="IBM Plex Mono, monospace" font-size="11" fill="#FF867A">0:30 CLIFF</text>
+                    <g fill="#E6A043">
+                        <rect x="30" y="96" width="8" height="18" rx="3"/><rect x="46" y="90" width="8" height="30" rx="3"/>
+                        <rect x="62" y="84" width="8" height="42" rx="3"/><rect x="78" y="76" width="8" height="58" rx="3"/>
+                        <rect x="94" y="88" width="8" height="34" rx="3"/><rect x="110" y="70" width="8" height="70" rx="3"/>
+                        <rect x="126" y="64" width="8" height="82" rx="3"/><rect x="142" y="78" width="8" height="54" rx="3"/>
+                        <rect x="158" y="56" width="8" height="98" rx="3"/><rect x="174" y="68" width="8" height="74" rx="3"/>
+                        <rect x="226" y="44" width="8" height="122" rx="3"/><rect x="242" y="54" width="8" height="102" rx="3"/>
+                        <rect x="258" y="36" width="8" height="138" rx="3"/><rect x="274" y="52" width="8" height="106" rx="3"/>
+                        <rect x="290" y="42" width="8" height="126" rx="3"/><rect x="306" y="60" width="8" height="90" rx="3"/>
+                        <rect x="322" y="48" width="8" height="114" rx="3"/><rect x="338" y="72" width="8" height="66" rx="3"/>
+                    </g>
+                </svg>
+            </div>
+            <div class="edition-body">
+                <div>
+                    <div class="edition-meta"><span>Edition 04</span><span>Pudding Stage + Web Audio</span></div>
+                    <h2>Before the Skip</h2>
+                    <p>Press play on Mike Posner’s <em>“Perfect”</em> and scroll along as the live playhead crosses the 0:30 streaming payout cliff.</p>
+                </div>
+                <div class="edition-footer">
+                    <span>Payoff: Synced Audio + 30s Pacing Test</span>
+                    <span class="edition-cta">Scrub Waveform &rarr;</span>
+                </div>
+            </div>
+        </a>
+
+        <!-- 05 -->
+        <a href="/projects/anatomy-of-a-28-plate/" class="edition-card" style="--ed-accent:#2A7B56;">
+            <div class="edition-art" style="background:#F4EFE3;">
+                <svg viewBox="0 0 420 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="420" height="210" fill="#F4EFE3"/>
+                    <circle cx="210" cy="105" r="78" fill="#FFFDF8" stroke="#D5CCB8" stroke-width="3"/>
+                    <circle cx="210" cy="105" r="56" fill="#D46646" opacity="0.24"/>
+                    <path d="M210 105 L210 49 A56 56 0 0 1 228 52 Z" fill="#2A7B56"/>
+                    <text x="296" y="88" font-family="IBM Plex Mono, monospace" font-size="13" fill="#1A1A1A" font-weight="700">$28.00</text>
+                    <text x="296" y="108" font-family="IBM Plex Mono, monospace" font-size="12" fill="#2A7B56" font-weight="700">&rarr; $1.40</text>
+                    <text x="296" y="126" font-family="IBM Plex Mono, monospace" font-size="10" fill="#666">(5.0% NET)</text>
+                </svg>
+            </div>
+            <div class="edition-body">
+                <div>
+                    <div class="edition-meta"><span>Edition 05</span><span>Neal.fun Vertical Descent</span></div>
+                    <h2>Anatomy of a $28 Plate</h2>
+                    <p>Scroll 2,800 proportional pixels (100px = $1.00) down a $28 pasta dish, trace the 14-hour kitchen clock, and uncover why packed restaurants still close.</p>
+                </div>
+                <div class="edition-footer">
+                    <span>Payoff: Break the Two-Person Table</span>
+                    <span class="edition-cta">Scroll 2,800 px &rarr;</span>
+                </div>
+            </div>
+        </a>
+    </main>
+
+    <section class="shelf-note">
+        <div class="shelf-note-box">
+            <div>
+                <p class="shelf-eyebrow" style="color:#f7c97e;">Under the Hood</p>
+                <h2 style="font-family:var(--se-font-serif);margin:0 0 8px;">Built on One Lightweight Client-Side Scroll Engine</h2>
+                <p style="margin:0;opacity:0.82;font-size:0.95rem;">
+                    Every edition shares <code>/assets/scroll-editions/scroll-core.js</code>—zero paid animation libraries, automatic <code>prefers-reduced-motion</code> fallbacks, clean <code>?embed=true</code> framing, and automatic lab jargon tooltips.
+                </p>
+            </div>
+            <a href="/" class="se-btn se-btn-primary">Return to Full Lab &rarr;</a>
+        </div>
+    </section>
+
+    <script src="/assets/scroll-editions/scroll-core.js"></script>
+    <script src="/projects/scroll-editions/js/main.js"></script>
+</body>
+</html>

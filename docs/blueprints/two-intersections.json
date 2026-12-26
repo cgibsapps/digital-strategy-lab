@@ -1,0 +1,36 @@
+{
+  "slug": "two-intersections",
+  "title": "Two Intersections \u2014 Can You Walk to Dinner or Groceries?",
+  "track": "clear-stories",
+  "elements": [
+    {
+      "selector": ".corridor-split",
+      "name": "Synchronized Nearest-Restaurant Walk",
+      "whatItDoes": "Compares walking from FM 1385 & Winn Ridge Blvd toward Hashtag India against Calvert St -> 18th St NW in Adams Morgan.",
+      "behindTheScenes": "Pans two procedural 2,460px overhead SVG street maps proportionally with scroll progress.",
+      "howToBuild": "Two overflow-hidden panels translated via `translateY` inside `ScrollCore`'s `onScroll` callback.",
+      "file": "projects/two-intersections/js/main.js"
+    },
+    {
+      "selector": "#zoomoutStage",
+      "name": "Grocery-Store Scale Zoom-Out Climax",
+      "whatItDoes": "Zooms the map out to contrast Harris Teeter (~5 min walk) against a ~2-hour walk with barely any sidewalks from Winn Ridge Blvd.",
+      "behindTheScenes": "Toggles `.is-visible` once trackProgress passes 0.78 or Beat 05 becomes active.",
+      "howToBuild": "An overlaid two-column SVG zoom diagram transitioning scale and opacity.",
+      "file": "projects/two-intersections/js/main.js"
+    },
+    {
+      "selector": "#payoff-errand-receipt",
+      "name": "Adams Morgan Directory & 3-Trip Receipt",
+      "whatItDoes": "Lists real walkable Adams Morgan spots and compares Nearest Restaurant, Weekly Groceries, and Coffee+Bookshop+Dinner trips.",
+      "behindTheScenes": "Renders structured directory & trip receipt arrays from `js/data.js`.",
+      "howToBuild": "A responsive directory grid plus three pill buttons driving deterministic HTML rendering.",
+      "file": "projects/two-intersections/js/data.js"
+    }
+  ],
+  "buildRecipe": [
+    "Map real Adams Morgan destinations (Harris Teeter, Lapis, The Diner, Tsehay, Retrobottega, Tryst, Lost City Books, Jack Rose, Madam's Organ) against FM 1385 & Winn Ridge Blvd -> Hashtag India.",
+    "Pan both overhead SVG corridors smoothly until Beat 05, then trigger the grocery-store scale zoom-out map.",
+    "Render the full walkable Adams Morgan directory and 3-trip comparison receipt on the final screen."
+  ]
+}

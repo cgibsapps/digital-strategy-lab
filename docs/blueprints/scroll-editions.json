@@ -1,0 +1,28 @@
+{
+  "slug": "scroll-editions",
+  "title": "Scroll Editions \u2014 5 Scroll-Driven Visual Essays",
+  "track": "clear-stories",
+  "elements": [
+    {
+      "selector": ".edition-card.is-flagship",
+      "name": "Flagship Visual Essay Card",
+      "whatItDoes": "Spotlights Edition 01 (Shattered Glass Will Glitter) with custom sunlit fractured-glass SVG art.",
+      "behindTheScenes": "CSS Grid full-width span collapsing cleanly on phones.",
+      "howToBuild": "An anchor card wrapping inline SVG cover art and metadata.",
+      "file": "projects/scroll-editions/index.html"
+    },
+    {
+      "selector": ".editions-wrap",
+      "name": "5-Edition Reading Shelf",
+      "whatItDoes": "Routes readers across all 5 visual essays and their distinct scroll grammars.",
+      "behindTheScenes": "Auto-fit CSS Grid using per-card `--ed-accent` variables.",
+      "howToBuild": "Five semantic anchor cards linking to standalone `/projects/<slug>/` routes.",
+      "file": "projects/scroll-editions/styles.css"
+    }
+  ],
+  "buildRecipe": [
+    "Build `assets/scroll-editions/scroll-core.js` and `scroll-core.css` for shared 60fps scroll progress, beat tracking, reduced motion, `?embed=true`, and series footer.",
+    "Pair each of the 5 essays with its natural scroll grammar (NYT Investigation, Neal.fun Physical Scale, The Pudding Sticky Stage, Proportional Pixel Descent).",
+    "Keep the narrative scroll 100% input-free and unlock one focused interactive payoff on each final screen."
+  ]
+}

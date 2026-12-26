@@ -1,7 +1,7 @@
 window.LAB_WORKBENCH_REGISTRY = {
   "version": "1.0.0",
   "generated": "2026-12-25",
-  "totalModules": 108,
+  "totalModules": 113,
   "workbenches": [
     {
       "id": "audio-culture-studio",
@@ -2171,6 +2171,102 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Calm Utility UX"
       ],
       "wanderNote": "Skip the National Mall: spin an opinionated DC neighborhood itinerary or check live wildlife sightings near Rock Creek."
+    },
+    {
+      "id": "scroll-editions",
+      "vanity": "/scroll-editions",
+      "title": "Scroll Editions — 5 Visual Essays",
+      "shortTitle": "Scroll Editions",
+      "track": "clear-stories",
+      "trackLabel": "Track 01 • Clear Stories & Explainers",
+      "eyebrow": "5 Scroll-Driven Visual Essays (Zero Form Inputs)",
+      "tagline": "Five scrollytelling essays in the spirit of The Pudding, Neal.fun, and NYT Visual Investigations—where scrolling drives editing rhythm, real geography, live waveforms, and proportional cost breakdowns.",
+      "problem": "Most web portfolios prove utility dashboards and forms, leaving editorial art direction, pacing, and visual storytelling unseen.",
+      "howItWorks": "Each edition runs on one shared client-side scroll engine with zero form inputs during the narrative, then unlocks a single earned interactive payoff on the final screen.",
+      "takeaway": "Proves editorial storytelling, motion choreography, and point-of-view art direction across film craft, real walkability geography, AI judgment, synced music economics, and restaurant survival math.",
+      "audience": "both",
+      "district": "editorial-civic",
+      "kindLabel": "5-Part Visual Essay Series",
+      "cardHook": "Zero forms during the story—scrolling drives Jenny's goodbye letter, a real DC vs. Winn Ridge grocery walk, AI voice erosion, synced Mike Posner audio, and a 2,800px $28 pasta breakdown.",
+      "highlights": [
+        "5 Complete Visual Essays",
+        "Zero Form Inputs",
+        "1 Earned Payoff Each"
+      ],
+      "problems": [
+        "Read scroll-driven visual essays with editorial art direction instead of dashboards",
+        "Explore film editing rhythm, walkability geography, AI voice judgment, synced streaming math, and restaurant margins"
+      ],
+      "vibes": [
+        "scrollytelling",
+        "visual essay",
+        "editorial",
+        "art direction",
+        "film",
+        "urbanism",
+        "dc",
+        "ai",
+        "music",
+        "food",
+        "pudding",
+        "neal"
+      ],
+      "skills": [
+        "Editorial Art Direction",
+        "Visual Storytelling",
+        "Motion Choreography",
+        "AI Judgment"
+      ],
+      "wanderNote": "Step off the dashboard grid: five zero-input visual essays where scrolling drives the whole argument.",
+      "url": "/projects/scroll-editions/",
+      "cta": "Open Scroll Editions",
+      "modules": [
+        {
+          "slug": "shattered-glass",
+          "tab": "01 · Shattered Glass",
+          "group": "Culture & Craft",
+          "hint": "How Jenny's goodbye letter turns bargaining into golden-hour light",
+          "fullTitle": "Shattered Glass Will Glitter — The Editing Rhythm of a Goodbye Letter",
+          "tag": "NYT Visual Investigation • Film Craft",
+          "desc": "How Jenny's goodbye letter in Someone Great uses voiceover bargaining, a loud diegetic flashback ambush, and golden-hour light on fractured glass to turn heartbreak into gratitude."
+        },
+        {
+          "slug": "two-intersections",
+          "tab": "02 · Two Intersections",
+          "group": "Cities & Systems",
+          "hint": "Adams Morgan DC vs. FM 1385 & Winn Ridge (Hashtag India + grocery zoom-out)",
+          "fullTitle": "Two Intersections — Can You Walk to Dinner or Groceries?",
+          "tag": "Neal.fun Physical Scale • Real Geography",
+          "desc": "Compare walking from FM 1385 & Winn Ridge Blvd toward Hashtag India against Calvert St -> 18th St NW in Adams Morgan—then zoom out to grocery-store scale."
+        },
+        {
+          "slug": "what-they-want-to-hear",
+          "tab": "03 · Voice Erosion",
+          "group": "Workplace & AI",
+          "hint": "Using AI can be fine when you stay represented in the draft",
+          "fullTitle": "What They Want to Hear — Editorial Voice & AI",
+          "tag": "The Pudding Sticky Stage • AI Judgment",
+          "desc": "Using AI can be completely fine when you are genuinely represented in what you create. Watch a real draft dissolve when prompts try to guess what the room wants to hear."
+        },
+        {
+          "slug": "before-the-skip",
+          "tab": "04 · Before the Skip",
+          "group": "Culture & Craft",
+          "hint": "Press play on Mike Posner's 'Perfect' & scroll across the 0:30 cliff",
+          "fullTitle": "Before the Skip — The 30-Second Cliff",
+          "tag": "Pudding Stage + Synced Audio • Music",
+          "desc": "Press play on Mike Posner's 'Perfect' and scroll as the live playhead crosses streaming's 0:30 payout wall—showing why patience still hits harder."
+        },
+        {
+          "slug": "anatomy-of-a-28-plate",
+          "tab": "05 · $28 Plate",
+          "group": "Cities & Systems",
+          "hint": "Scroll 2,800 proportional pixels + the Cocktail Subsidy Trap",
+          "fullTitle": "Anatomy of a $28 Plate — Why Packed Restaurants Still Close",
+          "tag": "Neal.fun Proportional Descent • Hospitality Math",
+          "desc": "Scroll 2,800 proportional pixels (100px = $1.00) down an 18th St pasta plate, trace the 14-hour kitchen clock, and uncover the Cocktail Subsidy Trap."
+        }
+      ]
     }
   ],
   "standalones": [
@@ -2901,7 +2997,8 @@ window.LAB_WORKBENCH_REGISTRY = {
       "Show me tools proving email QA, CRM journeys, and deliverability skills",
       "I'm doomscrolling and bored — give me something phone-free to do right now",
       "Teach me how finance actually works — from checking accounts and stocks to hedge funds, taxes, and the Fed",
-      "What happens to global warming, homeowners insurance, and food prices if major countries elect different climate leaders?"
+      "What happens to global warming, homeowners insurance, and food prices if major countries elect different climate leaders?",
+      "Show me scroll-driven visual essays with editorial art direction and zero form inputs"
     ],
     "quickChips": [
       {

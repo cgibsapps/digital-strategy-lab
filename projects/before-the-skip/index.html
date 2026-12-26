@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Before the Skip — The 30-Second Cliff | Scroll Editions</title>
+    <meta name="description" content="Press play on Mike Posner's 'Perfect' and scroll along as streaming's 30-second payout cliff reshapes fifty years of song intros.">
+    <link rel="canonical" href="https://cgibsonlab.com/projects/before-the-skip/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23181715'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' font-weight='700' fill='%23fdba74' text-anchor='middle'>CG</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/assets/scroll-editions/scroll-core.css">
+    <link rel="stylesheet" href="/projects/before-the-skip/styles.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+</head>
+<body>
+    <div class="se-progress-track" aria-hidden="true"><div id="seProgressBar" class="se-progress-bar"></div></div>
+
+    <header class="se-topbar">
+        <div class="se-topbar-left">
+            <a href="/" class="se-nav-link">&larr; Lab</a>
+            <span class="se-nav-sep se-hide-sm">/</span>
+            <a href="/projects/scroll-editions/" class="se-nav-link se-hide-sm">Scroll Editions</a>
+            <span class="se-nav-sep se-hide-sm">/</span>
+            <span class="se-hide-sm" style="opacity:0.7;">04 &middot; Before the Skip</span>
+        </div>
+        <div class="se-topbar-right">
+            <span class="se-beat-pill"><span class="se-beat-dot"></span><span id="seBeatLabel">01 / 05 · The 30-Second Wall</span></span>
+        </div>
+    </header>
+
+    <section class="skip-hero" aria-labelledby="essayTitle">
+        <div class="skip-hero-inner">
+            <p class="skip-kicker">Scroll Edition 04 &bull; Music, Attention &amp; Streaming Math</p>
+            <h1 id="essayTitle">Before the Skip</h1>
+            <p class="skip-deck">
+                On streaming platforms, a song skipped at 0:29 pays zero cents. Press play on Mike Posner’s <em>“Perfect”</em> below and scroll along as the live playhead crosses the 30-second payout wall—showing why patience still hits harder than an algorithm edit.
+            </p>
+            <div class="hero-play-cta">
+                <button type="button" id="heroPlaySongBtn" class="se-btn se-btn-primary">Play “Perfect” &amp; Start Scrolling</button>
+                <a href="#waveTrack" class="se-btn">Read Silently &darr;</a>
+            </div>
+            <div class="se-scroll-cue">
+                <span>Browsers require one click for sound—then scroll naturally</span>
+            </div>
+        </div>
+    </section>
+
+    <main id="waveTrack" class="wave-layout" data-scroll-track>
+        <div class="wave-sticky-col">
+            <div class="studio-deck" aria-live="polite">
+                <!-- Synced Official Audio Companion Dock -->
+                <div class="perfect-dock">
+                    <div class="perfect-dock-info">
+                        <strong>Now Synced: Mike Posner — “Perfect”</strong>
+                        <span id="dockStatus">Click Play to sync the live waveform playhead to the song</span>
+                    </div>
+                    <div class="perfect-dock-actions">
+                        <button type="button" id="dockPlaySongBtn" class="dock-btn is-primary">Play “Perfect” &amp; Scroll</button>
+                        <button type="button" id="dockRestartBtn" class="dock-btn" title="Restart from 0:00">0:00</button>
+                        <a href="https://www.youtube.com/watch?v=QtcrAzpNvNw" target="_blank" rel="noopener" class="dock-btn se-hide-sm">YouTube &#8599;</a>
+                    </div>
+                </div>
+
+                <div id="ytFrameShell" class="yt-frame-shell">
+                    <div id="ytPerfectPlayer"></div>
+                </div>
+
+                <div class="studio-top">
+                    <span id="studioEra" class="studio-era">STREAMING PAYOUT RULE · 0:30 THRESHOLD</span>
+                    <span id="syncBadge" class="sync-badge">SCROLL PLAYHEAD</span>
+                </div>
+                <h3 id="studioTitle" class="studio-title">Skip at 0:29 = $0.00</h3>
+
+                <div class="wave-canvas-wrap">
+                    <canvas id="waveCanvas" aria-label="Animated song waveform showing intro length relative to the 30-second streaming payout cliff"></canvas>
+                </div>
+
+                <div class="studio-metrics">
+                    <div class="studio-stat"><span>INTRO LENGTH</span><strong id="statIntro">12s</strong></div>
+                    <div class="studio-stat"><span>PLAYHEAD</span><strong id="statPlayhead">0:29</strong></div>
+                    <div class="studio-stat"><span>DYNAMIC BREATH</span><strong id="statRange">55%</strong></div>
+                </div>
+
+                <p id="studioCaption" class="studio-caption"></p>
+            </div>
+        </div>
+
+        <div class="wave-beats">
+            <article class="wave-beat" data-beat="0" data-beat-title="The 30-Second Wall">
+                <div class="wave-beat-card">
+                    <p class="skip-kicker" style="margin-bottom:6px;">Beat 01 &bull; The Rule Nobody Hears</p>
+                    <h2>A single business rule quietly rewrote songwriting.</h2>
+                    <p>Streaming services don't count a listen until the playhead crosses <strong>0:30</strong>. If a listener gets impatient at 0:28 and taps next, the royalty counter stays dead at zero.</p>
+                    <p>When you attach money to survival in the first half-minute, record labels stop rewarding atmosphere and start rewarding panic.</p>
+                </div>
+            </article>
+
+            <article class="wave-beat" data-beat="1" data-beat-title="1975–2008 · Room to Walk In">
+                <div class="wave-beat-card">
+                    <p class="skip-kicker" style="margin-bottom:6px;color:#2E5E4E;">Beat 02 &bull; The Album Era</p>
+                    <h2>Songs used to have a front porch.</h2>
+                    <p>Across the late 1970s through the 2000s, average hit song intros hovered past <strong>20 seconds</strong>. Guitars tuned the room. Drums walked in one piece at a time. By the time the singer opened their mouth, you were already inside the world.</p>
+                </div>
+            </article>
+
+            <article class="wave-beat" data-beat="2" data-beat-title="2016–2026 · Gravity of 0:30">
+                <div class="wave-beat-card">
+                    <p class="skip-kicker" style="margin-bottom:6px;">Beat 03 &bull; The Algorithm Tax</p>
+                    <h2>Now the chorus kicks the door down at second two.</h2>
+                    <p>Watch the waveform flatten into a crimson wall. Modern streaming-era intros routinely shrink under <strong>5 seconds</strong>—or vanish completely, starting cold on the hook to trap thumbs before the skip reflex fires.</p>
+                    <p>Every song sounds like an elevator pitch fighting for survival in a noisy feed.</p>
+                </div>
+            </article>
+
+            <article class="wave-beat" data-beat="3" data-beat-title="Mike Posner · Perfect (6:24)">
+                <div class="wave-beat-card">
+                    <p class="skip-kicker" style="margin-bottom:6px;color:#B45309;">Beat 04 &bull; Listen to the Counter-Exhibit</p>
+                    <h2>Why the intro of Mike Posner’s “Perfect” hits like a deep breath.</h2>
+                    <p><em>A Real Good Kid</em> literally opens by asking listeners to put their phones down and listen straight through. Then <strong>“Perfect”</strong> stretches across 6 minutes and 24 seconds with an unhurried, vulnerable opening that refuses to rush.</p>
+                    <p>If you hit play above, watch the live green playhead cross the 0:30 line right as the track lets space and honesty do the work instead of begging for attention in three seconds.</p>
+                </div>
+            </article>
+
+            <article class="wave-beat" data-beat="4" data-beat-title="Space Creates Impact">
+                <div class="wave-beat-card">
+                    <p class="skip-kicker" style="margin-bottom:6px;">Beat 05 &bull; Hear the Contrast</p>
+                    <h2>If a song never gets quiet, it can never truly lift off.</h2>
+                    <p>Attention economics optimizes for preventing skips, not creating memories. Scroll down to run a 30-second side-by-side pacing contrast &darr;</p>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <!-- Earned Final Screen Payoff -->
+    <section id="payoff-patience-toggle" class="audio-payoff" aria-labelledby="remixHeading">
+        <div class="audio-payoff-inner">
+            <p class="skip-kicker" style="color:#f3b562;">Final Screen Unlocked &bull; Earned Interaction</p>
+            <h2 id="remixHeading" style="font-family:var(--se-font-serif);font-size:clamp(1.9rem,4vw,2.8rem);margin:0 0 10px;">The 30-Second Pacing Contrast</h2>
+            <p style="max-width:650px;opacity:0.84;margin:0;">
+                Toggle between a patient album intro and a compressed 2026 algorithm edit to compare skip rates, dynamic contrast, and an instant 30-second browser synth demo.
+            </p>
+
+            <div class="remix-console">
+                <div class="remix-controls">
+                    <button type="button" class="remix-pill" data-remix-mode="patient" aria-pressed="true">Patient Album Intro</button>
+                    <button type="button" class="remix-pill" data-remix-mode="algo" aria-pressed="false">2026 Algorithm Edit</button>
+                    <button type="button" id="playDemoBtn" class="se-btn se-btn-primary">Play 30s Synth Contrast</button>
+                    <span id="demoClock" style="font-family:var(--se-font-mono);font-size:0.8rem;margin-left:auto;opacity:0.8;">0:00 / 0:30</span>
+                </div>
+
+                <div class="demo-timeline" aria-hidden="true">
+                    <div id="demoFill" class="demo-fill"></div>
+                    <div class="demo-cliff-mark" title="0:20 patience mark"></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-family:var(--se-font-mono);font-size:0.7rem;opacity:0.65;">
+                    <span>0:00 START</span>
+                    <span>0:20 DROP ZONE</span>
+                    <span>0:30 PAYOUT LINE</span>
+                </div>
+
+                <div class="remix-readout-grid">
+                    <div class="remix-box">
+                        <strong>Skip &amp; Save Trade-Off</strong>
+                        <span id="remixSkipText"></span>
+                    </div>
+                    <div class="remix-box">
+                        <strong>Dynamic Contrast</strong>
+                        <span id="remixContrastText"></span>
+                    </div>
+                </div>
+
+                <button type="button" id="copyMusicBtn" class="se-btn">Copy Music Economics Note</button>
+            </div>
+        </div>
+    </section>
+
+    <footer id="seSeriesFooter"></footer>
+
+    <script src="/assets/scroll-editions/scroll-core.js"></script>
+    <script src="/projects/before-the-skip/js/data.js"></script>
+    <script src="/projects/before-the-skip/js/main.js"></script>
+</body>
+</html>

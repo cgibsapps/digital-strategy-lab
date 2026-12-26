@@ -1,0 +1,36 @@
+{
+  "slug": "anatomy-of-a-28-plate",
+  "title": "Anatomy of a $28 Plate \u2014 Why Packed Restaurants Still Close",
+  "track": "money-odds",
+  "elements": [
+    {
+      "selector": "#proportionalTower",
+      "name": "2,800-Pixel Proportional Cost Tower (100px = $1)",
+      "whatItDoes": "Turns every dollar of a $28 pasta plate into 100 vertical pixels so you physically scroll past $26.60 of costs to reach a tiny 140px profit strip.",
+      "behindTheScenes": "Computes exact vertical scroll depth inside `#proportionalTower` to tick the floating dollar HUD from $28.00 down to $1.40.",
+      "howToBuild": "Five stacked `<section>` slabs sized to exact pixel heights (810, 925, 580, 345, 140) with a sticky top dollar bar.",
+      "file": "projects/anatomy-of-a-28-plate/styles.css"
+    },
+    {
+      "selector": ".twist-section",
+      "name": "The Cocktail Subsidy Trap Explainer",
+      "whatItDoes": "Reveals why a restaurant packed every Friday can still close: high-margin bar drinks quietly subsidize razor-thin kitchen profits.",
+      "behindTheScenes": "Contrasts 2 pasta plates (~$2.80 net) against 2 cocktails (~$18+ contribution) side by side.",
+      "howToBuild": "A two-column dark-mode comparison section directly beneath the 140px profit strip.",
+      "file": "projects/anatomy-of-a-28-plate/index.html"
+    },
+    {
+      "selector": "#payoff-plate-switches",
+      "name": "Break the Two-Person Table Simulator",
+      "whatItDoes": "Lets visitors toggle losing alcohol sales, delivery app fees, dairy spikes, and rent resets to see table profit turn negative.",
+      "behindTheScenes": "Recalculates two-person table revenue and costs live from 4 boolean stress switches.",
+      "howToBuild": "Four toggle buttons updating a thermal-style table P&L receipt and plain-English verdict.",
+      "file": "projects/anatomy-of-a-28-plate/js/main.js"
+    }
+  ],
+  "buildRecipe": [
+    "Size five proportional cost slabs at 100px per dollar (810px food, 925px 14-hour kitchen labor, 580px lease/utilities, 345px swipe/overhead, 140px profit).",
+    "Add a sticky top HUD bar that ticks down live from $28.00 to $1.40 as the user scrolls down the tower.",
+    "Deliver the Cocktail Subsidy Trap twist right after the 140px green strip, then unlock the 4-switch Two-Person Table stress tester."
+  ]
+}

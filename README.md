@@ -281,3 +281,11 @@ Then open [http://localhost:8000/](http://localhost:8000/) in Chrome or Safari. 
 ### The 2100 Ballot — Global Climate & Leadership Simulator
 - **Live:** [`/projects/the-2100-ballot/`](/projects/the-2100-ballot/) · **Vanity:** `/2100-ballot` · `/climate-ballot` · **Guide:** [`docs/guides/the-2100-ballot-guide.md`](docs/guides/the-2100-ballot-guide.md)
 - **What it is:** Objective, late-2026 calibrated 2026–2100 election-to-climate simulator across 6 major world powers + reactive Rest of World, showing how policy leadership ripples beyond weather into tipping points, homeowners insurance, food inflation, health, geopolitics, and 8 market sectors.
+
+### Scroll Editions — 5 Scroll-Driven Visual Essays
+- **Series Reading Shelf:** `/projects/scroll-editions/` ([Guide](docs/guides/scroll-editions-guide.md))
+- **01 · Shattered Glass Will Glitter:** `/projects/shattered-glass/` ([Guide](docs/guides/shattered-glass-guide.md))
+- **02 · Two Intersections:** `/projects/two-intersections/` ([Guide](docs/guides/two-intersections-guide.md))
+- **03 · What They Want to Hear:** `/projects/what-they-want-to-hear/` ([Guide](docs/guides/what-they-want-to-hear-guide.md))
+- **04 · Before the Skip:** `/projects/before-the-skip/` ([Guide](docs/guides/before-the-skip-guide.md))
+- **05 · Anatomy of a $28 Plate:** `/projects/anatomy-of-a-28-plate/` ([Guide](docs/guides/anatomy-of-a-28-plate-guide.md))

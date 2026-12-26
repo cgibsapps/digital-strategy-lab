@@ -1942,7 +1942,103 @@
     "plain": "Physical risk is direct damage from heatwaves, floods, droughts, and rising seas; transition risk is the near-term economic friction of shifting grids, jobs, and laws.",
     "why": "Every political choice balances these two: dodging near-term transition effort simply pushes much steeper physical bills onto the next 20–50 years.",
     "analogy": "Paying for routine brake maintenance today (transition risk) versus risking a highway crash next winter (physical risk)."
-  }
+  },
+    "Scrollytelling": {
+        "title": "Scrollytelling (Scroll-Driven Visual Essay)",
+        "plain": "An interactive story format where scrolling down the page directly advances animations, camera framing, charts, or timelines—without forms or sliders.",
+        "why": "Lets the pace of reading physically control the visual argument so complex ideas land intuitively.",
+        "analogy": "Think of it like flipping a flipbook at your own speed instead of pressing buttons on a remote."
+    },
+    "Aspect Ratio": {
+        "title": "Aspect Ratio (Frame Shape)",
+        "plain": "The proportion between a film frame's width and height—such as wide 2.39:1 cinema scope versus boxy 1.33:1.",
+        "why": "Directors narrow the frame to make a scene feel trapped and claustrophobic, or widen it to emphasize isolation and open air.",
+        "analogy": "Think of it like looking through a wide windshield versus peering through a narrow mail slot."
+    },
+    "Color Temperature": {
+        "title": "Color Temperature (Kelvin Lighting)",
+        "plain": "A measure of how cool/blue (5600K fluorescent) or warm/amber (2700K tungsten) the light in a scene appears.",
+        "why": "Switching between icy transit lighting and warm golden memories lets viewers feel emotional whiplash before a single word is spoken.",
+        "analogy": "Think of the instant mood shift between a fluorescent hospital hallway and a lamp-lit kitchen."
+    },
+    "Mixed-Use Zoning": {
+        "title": "Mixed-Use Zoning",
+        "plain": "City rules that allow apartments and homes to sit directly above coffee shops, restaurants, grocers, and offices on the same street.",
+        "why": "Putting homes next to daily destinations lets people walk to errands instead of driving onto congested highways for every trip.",
+        "analogy": "Think of a traditional main street where the baker lives upstairs instead of driving five miles from a separate subdivision."
+    },
+    "Right-of-Way": {
+        "title": "Right-of-Way (Street Width)",
+        "plain": "The entire public strip between building fronts on opposite sides of a street—divided among sidewalks, trees, bike lanes, and car lanes.",
+        "why": "How a city slices that width decides whether a street belongs to people on foot or becomes a high-speed car funnel.",
+        "analogy": "Think of it like a household budget: every extra foot given to turning lanes comes straight out of sidewalks and shade."
+    },
+    "Induced Congestion": {
+        "title": "Induced Demand / Congestion",
+        "plain": "The traffic pattern where widening a car-only road temporarily eases delays, which encourages more housing and driving until the wider lanes clog right back up.",
+        "why": "Explains why suburban arterial corridors stay jammed even after expensive multi-lane expansions.",
+        "analogy": "Think of loosening your belt to cure overeating—it buys relief for a minute, then fills right back in."
+    },
+    "Human Signal": {
+        "title": "Human Signal (Editorial Voice)",
+        "plain": "The unmistakable trace of a real author's lived experience, specific references, and genuine point of view in a piece of writing.",
+        "why": "AI tools amplify strong human signal when you inject your own details, but erase it when prompted to guess safe crowd-pleasing phrasing.",
+        "analogy": "Think of the difference between a handwritten postcard from a friend and a pre-printed greeting card."
+    },
+    "30-Second Payout Threshold": {
+        "title": "30-Second Streaming Payout Threshold",
+        "plain": "The industry rule where major music streaming services only count and pay for a stream once a listener stays past 0:30.",
+        "why": "Pushed songwriters and labels to shrink song intros from 20+ seconds to under 5 seconds so listeners don't skip before the royalty triggers.",
+        "analogy": "Think of a restaurant that only gets paid if you stay seated past the appetizer—so every waiter sprints out with dessert first."
+    },
+    "Dynamic Range": {
+        "title": "Dynamic Range (Quiet vs. Loud Contrast)",
+        "plain": "The gap between the softest moments and the loudest peaks inside a song.",
+        "why": "Quiet verses and patient intros give the chorus somewhere to climb; when a track is maxed out from second one, nothing feels like a payoff.",
+        "analogy": "Think of fireworks: they only dazzle because the night sky behind them is dark."
+    },
+    "Web Audio API": {
+        "title": "Web Audio API",
+        "plain": "A built-in browser sound engine that generates notes, chords, and audio effects directly in code with zero MP3 files required.",
+        "why": "Lets static web pages offer instant, crisp interactive sound demos at $0 bandwidth cost.",
+        "analogy": "Think of a pocket synthesizer already tucked inside every modern web browser."
+    },
+    "Net Profit Margin": {
+        "title": "Net Profit Margin",
+        "plain": "The exact share of a sale left over as true profit after ingredients, payroll, rent, utilities, taxes, and swipe fees are all paid.",
+        "why": "Independent restaurants typically average just 3%–7% net margin—meaning a $28 pasta dish clears about $1.40 on a good night.",
+        "analogy": "Think of pouring a full pitcher of water through four sponges and measuring the small splash left in the cup."
+    },
+    "Delivery Commission": {
+        "title": "Delivery App Commission",
+        "plain": "The 20%–30% fee third-party food delivery apps deduct from a restaurant's order total in exchange for listing and dispatch.",
+        "why": "Because that fee is often four to five times bigger than a restaurant's net profit margin, a single delivery order can lose money on every dish.",
+        "analogy": "Think of paying a $7 toll to hand someone a $28 plate that only had $1.40 of profit inside it."
+    },
+    "Diegetic Sound": {
+        "title": "Diegetic Sound (In-Scene Audio)",
+        "plain": "Any sound that actually happens inside the characters' world—laughter, wind, shouting, clinking glasses—as opposed to calm narration or background score.",
+        "why": "Cutting suddenly from quiet voiceover into loud diegetic sound makes a memory feel alive and physical instead of nostalgic.",
+        "analogy": "Think of the difference between reading a story about a roller coaster and suddenly hearing the wind roar in your ears."
+    },
+    "Volta": {
+        "title": "Volta (The Emotional Turn)",
+        "plain": "The sharp pivot point in a speech, poem, or film scene where the speaker stops bargaining or reminiscing and faces the real truth.",
+        "why": "Every memorable monologue earns its ending by pivoting cleanly—like jumping from wild laughter straight into 'But that's not real, is it?'",
+        "analogy": "Think of a hinge on a door: everything before it opens one room, and everything after it steps into another."
+    },
+    "YouTube IFrame API": {
+        "title": "YouTube IFrame Player API",
+        "plain": "YouTube's official browser interface that lets a web page play an embedded track and read its exact live playback clock in JavaScript.",
+        "why": "Allows a visual essay's animated waveform playhead to stay locked in real time to the actual song you're listening to.",
+        "analogy": "Think of plugging a studio stopwatch directly into a record player so the needle and graphic move in lockstep."
+    },
+    "Cocktail Subsidy": {
+        "title": "The Cocktail Subsidy Trap",
+        "plain": "The restaurant economic reality where high-margin bar drinks (~70% gross margin) quietly pay for a kitchen whose food dishes barely break even.",
+        "why": "Explains why a restaurant packed every Friday night can still abruptly close when diners drink less or switch to delivery apps.",
+        "analogy": "Think of a movie theater that barely breaks even on tickets and survives almost entirely on popcorn and soda."
+    }
 };
 
     const KEYS = Object.keys(GLOSSARY).sort((a, b) => b.length - a.length);

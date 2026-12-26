@@ -1,0 +1,28 @@
+{
+  "slug": "what-they-want-to-hear",
+  "title": "What They Want to Hear \u2014 Editorial Voice Essay",
+  "track": "clear-stories",
+  "elements": [
+    {
+      "selector": "#artifactSheet",
+      "name": "Sticky Live Document & Signal Gauges",
+      "whatItDoes": "Shows a real human draft eroding into corporate AI fog as approval-seeking prompts strip out personal voice.",
+      "behindTheScenes": "`onBeatChange` swaps stage prose, toggles sterile corporate-blue styling, and animates Human Signal from 94% down to 16%.",
+      "howToBuild": "A sticky left-hand document card synced to tall narrative beat cards on the right.",
+      "file": "projects/what-they-want-to-hear/js/main.js"
+    },
+    {
+      "selector": "#payoff-voice-switchboard",
+      "name": "Put Yourself Back in the Draft Switchboard",
+      "whatItDoes": "Lets visitors flip 3 personal-voice switches (Real Detail, Actual Stand, Cut Hedges) to rescue a bland AI paragraph.",
+      "behindTheScenes": "Rebuilds the preview paragraph cleanly from boolean switch states and recalculates Human Signal.",
+      "howToBuild": "Three `aria-pressed` switch buttons plus a 1-click checklist copy helper.",
+      "file": "projects/what-they-want-to-hear/js/main.js"
+    }
+  ],
+  "buildRecipe": [
+    "Keep the intro and all human drafts completely free of hyphens and decorative dashes so em-dashes stand out sharply as an AI rewrite tell.",
+    "Pin the live document card and diagnostic gauges while scrolling beats narrate Pass 1, Pass 2, and the Tool-vs-Replacement fork.",
+    "Unlock the Put Yourself Back in the Draft switchboard on the final screen."
+  ]
+}

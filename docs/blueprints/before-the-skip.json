@@ -1,0 +1,28 @@
+{
+  "slug": "before-the-skip",
+  "title": "Before the Skip \u2014 The 30-Second Cliff (Synced Audio)",
+  "track": "discovery-matchers",
+  "elements": [
+    {
+      "selector": ".perfect-dock",
+      "name": "Synced 'Perfect' YouTube Audio Dock",
+      "whatItDoes": "Plays Mike Posner & Matthew Schuler's official audio for 'Perfect' and locks the waveform playhead to real elapsed song time.",
+      "behindTheScenes": "Loads YouTube IFrame API (`QtcrAzpNvNw`) on click and polls `player.getCurrentTime()` inside `requestAnimationFrame`.",
+      "howToBuild": "A compact play/restart bar controlling a collapsible YouTube IFrame container.",
+      "file": "projects/before-the-skip/js/main.js"
+    },
+    {
+      "selector": "#waveCanvas",
+      "name": "Live 0:30 Cliff Waveform Canvas",
+      "whatItDoes": "Visualizes intro length compression across eras and tracks the live playhead crossing the crimson 0:30 payout wall.",
+      "behindTheScenes": "Redraws 92 dynamic amplitude bars on a HiDPI HTML5 Canvas every scroll tick or audio poll frame.",
+      "howToBuild": "An HTML5 `<canvas>` driven by era data and live playhead seconds.",
+      "file": "projects/before-the-skip/js/main.js"
+    }
+  ],
+  "buildRecipe": [
+    "Add a 1-click Play 'Perfect' & Scroll dock in the hero and sticky studio deck to respect browser autoplay rules.",
+    "Load the YouTube IFrame Player API lazily on click and sync `getCurrentTime()` directly to the Canvas waveform playhead.",
+    "Keep the optional 30-second Web Audio synth pacing contrast on the final screen as an instant zero-network comparison."
+  ]
+}

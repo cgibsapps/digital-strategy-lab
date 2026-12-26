@@ -166,5 +166,18 @@ window.LAB_JOB_PACKS = {
             'layover-buffer-calc',
             'jet-lag-planner'
         ]
+    },
+    'scroll-editions': {
+        eyebrow: 'Visual Storytelling & Art Direction Pack',
+        title: 'Scroll Editions — 5 Visual Essays',
+        subtitle: 'Zero-form scroll-driven visual essays proving editorial pacing, art direction, motion craft, and human-centered AI judgment.',
+        slugs: [
+            'scroll-editions',
+            'shattered-glass',
+            'two-intersections',
+            'what-they-want-to-hear',
+            'before-the-skip',
+            'anatomy-of-a-28-plate'
+        ]
     }
 };

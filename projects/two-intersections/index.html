@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Two Intersections — Can You Walk to Dinner or Groceries? | Scroll Editions</title>
+    <meta name="description" content="Walk from FM 1385 &amp; Winn Ridge Blvd toward Hashtag India vs. Calvert St turning onto 18th St NW in Adams Morgan, DC—then zoom out to grocery-store scale.">
+    <link rel="canonical" href="https://cgibsonlab.com/projects/two-intersections/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23181715'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' font-weight='700' fill='%23fdba74' text-anchor='middle'>CG</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/assets/scroll-editions/scroll-core.css">
+    <link rel="stylesheet" href="/projects/two-intersections/styles.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+</head>
+<body>
+    <div class="se-progress-track" aria-hidden="true"><div id="seProgressBar" class="se-progress-bar"></div></div>
+
+    <header class="se-topbar">
+        <div class="se-topbar-left">
+            <a href="/" class="se-nav-link">&larr; Lab</a>
+            <span class="se-nav-sep se-hide-sm">/</span>
+            <a href="/projects/scroll-editions/" class="se-nav-link se-hide-sm">Scroll Editions</a>
+            <span class="se-nav-sep se-hide-sm">/</span>
+            <span class="se-hide-sm" style="opacity:0.7;">02 &middot; Two Intersections</span>
+        </div>
+        <div class="se-topbar-right">
+            <span class="se-beat-pill"><span class="se-beat-dot"></span><span id="seBeatLabel">01 / 06 · Walk to the Nearest Restaurant</span></span>
+        </div>
+    </header>
+
+    <section class="split-hero" aria-labelledby="essayTitle">
+        <div class="split-hero-card">
+            <p class="hero-kicker">Scroll Edition 02 &bull; Real Geography &amp; Physical Scale</p>
+            <h1 id="essayTitle">Two Intersections</h1>
+            <p class="split-hero-deck">
+                Forget abstract debates about sprawl. Ask one simple real-world question at two real residential corners: <strong>can you safely walk to the nearest restaurant—and how far is the closest grocery store?</strong>
+            </p>
+            <div class="hero-places-row">
+                <div class="place-badge is-dc">
+                    <strong>Calvert St &rarr; 18th St NW (Adams Morgan, DC)</strong>
+                    <span>Residential blocks flowing straight into Lapis, The Diner, Lost City Books, Tryst &amp; Harris Teeter</span>
+                </div>
+                <div class="vs-pill">VS</div>
+                <div class="place-badge is-tx">
+                    <strong>FM 1385 &amp; Winn Ridge Blvd (North Dallas, TX)</strong>
+                    <span>Heading toward Hashtag India (nearest restaurant)—with no sidewalk to get there and groceries ~2 hours away on foot</span>
+                </div>
+            </div>
+            <div class="se-scroll-cue" style="color:#181b20;">
+                <span>Scroll to test both walks</span>
+                <span class="se-scroll-arrow" aria-hidden="true">&darr;</span>
+            </div>
+        </div>
+    </section>
+
+    <main id="corridorTrack" class="scale-corridor" data-scroll-track>
+        <div class="scale-sticky-stage">
+            <div class="odometer-bar" aria-live="polite">
+                <div class="odo-side">
+                    <div class="odo-stat dc-accent"><span>Adams Morgan Access</span><strong id="dcSpotsCount">3+ spots</strong></div>
+                    <div class="odo-stat dc-accent"><span>Harris Teeter</span><strong id="dcGroceryStatus">0.3 mi ahead</strong></div>
+                </div>
+                <div class="odo-center">
+                    <span id="odoFeet" class="odo-feet">0 ft</span>
+                    <span id="odoSub" class="odo-sub">Nearest Restaurant Walk</span>
+                </div>
+                <div class="odo-side is-tx">
+                    <div class="odo-stat tx-accent"><span>FM 1385 Sidewalk</span><strong id="txSidewalkStatus">Missing</strong></div>
+                    <div class="odo-stat tx-accent"><span>Nearest Grocery</span><strong id="txGroceryStatus">Miles away</strong></div>
+                </div>
+            </div>
+
+            <div class="corridor-split">
+                <div class="lane-panel is-dc">
+                    <span class="lane-header-tag">Adams Morgan, DC &middot; Calvert &rarr; 18th St NW</span>
+                    <div id="dcMapStrip" class="map-strip" aria-hidden="true"></div>
+                </div>
+
+                <div class="lane-panel is-tx">
+                    <span class="lane-header-tag">North Dallas, TX &middot; FM 1385 &amp; Winn Ridge &rarr; Hashtag India</span>
+                    <div id="txMapStrip" class="map-strip" aria-hidden="true"></div>
+                </div>
+
+                <div id="centerRuler" class="center-ruler" aria-hidden="true">0ft</div>
+
+                <!-- CLIMAX: Grocery-Store Zoom-Out Map -->
+                <div id="zoomoutStage" class="zoomout-stage">
+                    <div style="text-align:center;margin-bottom:18px;">
+                        <p class="hero-kicker" style="color:#f7c97e;">Map Zoomed Out &bull; The Grocery Store Test</p>
+                        <h2 style="font-family:var(--se-font-serif);font-size:clamp(1.55rem,3.2vw,2.35rem);margin:0;">Now Zoom Out Until Both Sides Reach a Full Grocery Store</h2>
+                    </div>
+                    <div class="zoomout-grid">
+                        <div class="zoom-card is-dc">
+                            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+                                <h3 style="font-family:var(--se-font-serif);margin:0;color:#7ed4b4;">Adams Morgan, DC</h3>
+                                <span style="font-family:var(--se-font-mono);font-size:0.78rem;color:#7ed4b4;">~5 MIN WALK (0.25 MI)</span>
+                            </div>
+                            <svg class="zoom-map-svg" viewBox="0 0 420 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <rect width="420" height="180" fill="#13221c"/>
+                                <!-- Tight 5-minute walkable orbit -->
+                                <circle cx="210" cy="90" r="64" fill="rgba(126,212,180,0.16)" stroke="#7ed4b4" stroke-width="2" stroke-dasharray="4 4"/>
+                                <line x1="168" y1="90" x2="252" y2="90" stroke="#7ed4b4" stroke-width="3"/>
+                                <circle cx="168" cy="90" r="7" fill="#FAF7F1"/>
+                                <text x="168" y="114" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#FAF7F1">HOME (CALVERT)</text>
+                                <circle cx="252" cy="90" r="8" fill="#7ed4b4"/>
+                                <text x="252" y="114" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#7ed4b4" font-weight="700">HARRIS TEETER</text>
+                                <!-- Dots for 18th St restaurants & shops right inside circle -->
+                                <circle cx="195" cy="70" r="4" fill="#F7C97E"/>
+                                <circle cx="215" cy="64" r="4" fill="#F7C97E"/>
+                                <circle cx="232" cy="74" r="4" fill="#F7C97E"/>
+                                <circle cx="204" cy="108" r="4" fill="#F7C97E"/>
+                                <circle cx="228" cy="106" r="4" fill="#F7C97E"/>
+                                <text x="210" y="20" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#c9f2e1">100% CONTINUOUS SIDEWALKS &bull; 30+ SHOPS &amp; DINING INSIDE ORBIT</text>
+                            </svg>
+                            <div class="zoom-pill-row">
+                                <span class="zoom-spot-pill">Harris Teeter</span>
+                                <span class="zoom-spot-pill">Lapis</span>
+                                <span class="zoom-spot-pill">The Diner</span>
+                                <span class="zoom-spot-pill">Tsehay</span>
+                                <span class="zoom-spot-pill">Retrobottega</span>
+                                <span class="zoom-spot-pill">Tryst</span>
+                                <span class="zoom-spot-pill">Lost City Books</span>
+                                <span class="zoom-spot-pill">Jack Rose</span>
+                            </div>
+                        </div>
+
+                        <div class="zoom-card is-tx">
+                            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+                                <h3 style="font-family:var(--se-font-serif);margin:0;color:#ff877a;">Winn Ridge &amp; FM 1385</h3>
+                                <span style="font-family:var(--se-font-mono);font-size:0.78rem;color:#ff877a;">~2 HR WALK (~5+ MI)</span>
+                            </div>
+                            <svg class="zoom-map-svg" viewBox="0 0 420 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <rect width="420" height="180" fill="#1a1516"/>
+                                <!-- Long arterial stretch out to US-380 grocery corridor -->
+                                <path d="M36 90 L376 90" stroke="#E03E2D" stroke-width="3" stroke-dasharray="7 6"/>
+                                <circle cx="36" cy="90" r="7" fill="#FAF7F1"/>
+                                <text x="58" y="114" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#FAF7F1">WINN RIDGE</text>
+                                <circle cx="104" cy="90" r="5" fill="#F0A23B"/>
+                                <text x="108" y="72" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#F0A23B">HASHTAG INDIA</text>
+                                <circle cx="376" cy="90" r="8" fill="#E03E2D"/>
+                                <text x="348" y="114" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#ff9a8f" font-weight="700">CLOSEST GROCERY</text>
+                                <text x="210" y="20" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#ffc5be">BARELY ANY SIDEWALKS &bull; HIGH-SPEED FM 1385 &rarr; US-380</text>
+                                <text x="240" y="148" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="rgba(255,255,255,0.68)">2 HOURS ON FOOT JUST TO BUY MILK &amp; EGGS</text>
+                            </svg>
+                            <div class="zoom-pill-row">
+                                <span class="zoom-spot-pill is-warn">No sidewalk to Hashtag India</span>
+                                <span class="zoom-spot-pill is-warn">~2 hr walk to full grocery</span>
+                                <span class="zoom-spot-pill is-warn">Car required for basic errands</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6 Narrative Beats -->
+        <div class="scale-beats">
+            <article class="scale-beat" data-beat="0" data-beat-title="Walk to the Nearest Restaurant">
+                <div class="scale-beat-card">
+                    <p class="scale-beat-meta">Beat 01 &bull; The Fair Test</p>
+                    <h2>Forget highway strawmen. Just try walking to the closest restaurant.</h2>
+                    <p>Start at <strong>FM 1385 &amp; Winn Ridge Blvd</strong> in North Dallas and head toward <strong>Hashtag India</strong>—literally the nearest restaurant down the road. Meanwhile, start at <strong>Calvert St turning onto 18th St NW</strong> in Adams Morgan, DC.</p>
+                </div>
+            </article>
+
+            <article class="scale-beat" data-beat="1" data-beat-title="Missing Sidewalks on FM 1385">
+                <div class="scale-beat-card is-dark">
+                    <p class="scale-beat-meta">Beat 02 &bull; The First 300 Feet</p>
+                    <h2>You can see the restaurant corridor—and still can't walk there.</h2>
+                    <p>Heading down FM 1385 from Winn Ridge Blvd toward Hashtag India, there aren't continuous sidewalks linking the residential turn-off to the storefronts. Walking means stepping onto unpaved grass shoulders and drainage culverts beside 55 mph traffic.</p>
+                    <p>Over on 18th St NW, you've already passed <strong>Tryst</strong> and <strong>The Diner</strong> on wide, continuous sidewalks.</p>
+                </div>
+            </article>
+
+            <article class="scale-beat" data-beat="2" data-beat-title="Adams Morgan's Living Strip">
+                <div class="scale-beat-card">
+                    <p class="scale-beat-meta">Beat 03 &bull; 400 to 900 Feet</p>
+                    <h2>What real mixed-use access actually looks like on foot.</h2>
+                    <p>In the same stretch where FM 1385 offers zero pedestrian path, one walk down 18th St NW passes <strong>Lost City Books</strong>, <strong>Lapis</strong>, <strong>Tsehay Ethiopian</strong>, <strong>Retrobottega</strong>, <strong>The Grill From Ipanema</strong>, <strong>Garlic Girl Vintage</strong>, <strong>Roofers Union</strong>, <strong>Jack Rose</strong>, and <strong>Madam’s Organ</strong>.</p>
+                    <p>Residential apartments sit right above and behind those storefronts—so grabbing dinner, coffee, or a book requires zero keys.</p>
+                </div>
+            </article>
+
+            <article class="scale-beat" data-beat="3" data-beat-title="Arriving at Hashtag India">
+                <div class="scale-beat-card is-dark">
+                    <p class="scale-beat-meta">Beat 04 &bull; Nearest Restaurant Reached</p>
+                    <h2>When the nearest restaurant requires a car, everyone becomes traffic.</h2>
+                    <p>Hashtag India is a real neighborhood spot people want to visit—yet because FM 1385 was built without sidewalks or safe pedestrian crossings, even neighbors living minutes away have to pull onto a congested arterial road just to pick up takeout.</p>
+                </div>
+            </article>
+
+            <article class="scale-beat" data-beat="4" data-beat-title="Zoom Out · The Grocery Store Test">
+                <div class="scale-beat-card">
+                    <p class="scale-beat-meta">Beat 05 &bull; Zoom Out to Grocery Scale</p>
+                    <h2>Now zoom out until both corners reach a full grocery store.</h2>
+                    <p>Look at the zoomed-out map behind this card. In Adams Morgan, <strong>Harris Teeter on Kalorama Rd</strong> sits roughly <strong>5 minutes away on foot</strong>—tucked right inside the same walkable loop as dozens of restaurants and shops.</p>
+                    <p>From FM 1385 &amp; Winn Ridge Blvd, the closest full grocery store is roughly a <strong>two-hour walk away with barely any sidewalks</strong>. A missing carton of eggs isn't a quick stroll—it's a mandatory highway errand.</p>
+                </div>
+            </article>
+
+            <article class="scale-beat" data-beat="5" data-beat-title="Test Your Own Errand">
+                <div class="scale-beat-card is-dark">
+                    <p class="scale-beat-meta">Beat 06 &bull; Final Screen Unlocked</p>
+                    <h2>Street design decides how much of your weekend belongs to a windshield.</h2>
+                    <p>Scroll down to inspect the walkable Adams Morgan directory and test three everyday errands side by side &darr;</p>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <!-- Earned Final Screen Payoff -->
+    <section id="payoff-errand-receipt" class="errand-payoff" aria-labelledby="errandHeading">
+        <div class="errand-inner">
+            <div class="dc-directory-box">
+                <p class="hero-kicker" style="margin-bottom:6px;color:#2E5E4E;">Inside One 10-Minute Walk &bull; Adams Morgan, DC</p>
+                <h3 style="font-family:var(--se-font-serif);font-size:1.5rem;margin:0 0 6px;">Everything Reachable on Foot From Calvert St &rarr; 18th St NW</h3>
+                <p style="margin:0;font-size:0.92rem;color:#3d424b;">Groceries, coffee, independent books, vintage shopping, Afghan/Ethiopian/Italian/Brazilian dining, and live music—all connected by continuous sidewalks.</p>
+                <div id="dcDirectoryGrid" class="dc-directory-grid"></div>
+            </div>
+
+            <p class="hero-kicker">Final Screen Unlocked &bull; Earned Interaction</p>
+            <h2 id="errandHeading" style="font-family:var(--se-font-serif);font-size:clamp(1.9rem,4vw,2.8rem);margin:0 0 10px;">Test Three Everyday Trips</h2>
+            <p style="max-width:650px;color:#3d424b;margin:0;">
+                Pick a real errand below to compare how Calvert St &rarr; 18th St NW and FM 1385 &amp; Winn Ridge Blvd turn the same everyday need into two completely different realities.
+            </p>
+
+            <div class="errand-pills" role="group" aria-label="Choose an errand">
+                <button type="button" class="errand-pill" data-errand="restaurant" aria-pressed="true">Nearest Restaurant</button>
+                <button type="button" class="errand-pill" data-errand="groceries" aria-pressed="false">Weekly Groceries</button>
+                <button type="button" class="errand-pill" data-errand="afternoon" aria-pressed="false">Coffee + Bookshop + Dinner</button>
+            </div>
+
+            <div class="receipt-compare">
+                <div class="receipt-card is-dc">
+                    <h3>Calvert St &rarr; 18th St NW (DC)</h3>
+                    <div id="dcReceiptBody"></div>
+                </div>
+                <div class="receipt-card is-tx">
+                    <h3>FM 1385 &amp; Winn Ridge Blvd (TX)</h3>
+                    <div id="txReceiptBody"></div>
+                </div>
+            </div>
+
+            <button type="button" id="copyErrandBtn" class="se-btn se-btn-primary">Copy Comparison Receipt</button>
+        </div>
+    </section>
+
+    <footer id="seSeriesFooter"></footer>
+
+    <script src="/assets/scroll-editions/scroll-core.js"></script>
+    <script src="/projects/two-intersections/js/data.js"></script>
+    <script src="/projects/two-intersections/js/main.js"></script>
+</body>
+</html>
