@@ -1,0 +1,98 @@
+{
+  "H+T Index": {
+    "title": "H+T Index (Housing + Transportation)",
+    "plain": "A combined measure of what it actually costs to live somewhere: your rent or mortgage plus everything you spend getting around.",
+    "why": "A town with $900 cheaper rent stops being a bargain the moment you need two cars and burn $1,500 a month in payments, insurance, and gas.",
+    "analogy": "Like comparing two flight tickets by looking at the base fare while ignoring a $400 mandatory baggage fee."
+  },
+  "Phantom Costs": {
+    "title": "Phantom Costs (Unrecoverable Ownership Costs)",
+    "plain": "The monthly expenses of owning a home that never build your equity: mortgage interest, property tax, HOA fees, insurance, maintenance, and selling fees.",
+    "why": "People say renting is 'throwing money away,' but homeowners also pay large unrecoverable costs every month that never come back at resale.",
+    "analogy": "Like paying a monthly gym membership fee on top of buying your own treadmill."
+  },
+  "Opportunity Cost": {
+    "title": "Opportunity Cost",
+    "plain": "What your money or time could have earned if you had put it in your second-best option instead.",
+    "why": "Locking $120,000 into a home down payment means that cash is not compounding in a diversified index fund over the next 10 years.",
+    "analogy": "If you spend Saturday driving 3 hours to save $25 on bulk groceries, your opportunity cost is the afternoon you lost."
+  },
+  "Depreciation": {
+    "title": "Vehicle Depreciation",
+    "plain": "The silent drop in your car's resale value every year simply from age and miles driven.",
+    "why": "Depreciation is usually the single biggest cost of owning a newer car\u2014often larger than gas and maintenance combined\u2014even though you never get a monthly bill for it.",
+    "analogy": "Like buying a $40,000 phone that quietly loses $4,400 in trade-in value every year it sits in your pocket."
+  },
+  "15-Minute City": {
+    "title": "15-Minute Neighborhood",
+    "plain": "A neighborhood where daily essentials\u2014groceries, coffee, parks, transit, and friends\u2014sit within a 15-minute walk or bike ride of your front door.",
+    "why": "Cutting mandatory car trips gives back hours every week and multiplies casual, unplanned run-ins with neighbors.",
+    "analogy": "Like a college campus where everything you need is a short walk away instead of a 20-minute highway merge."
+  },
+  "Third Place": {
+    "title": "Third Place",
+    "plain": "A welcoming neighborhood hangout that isn't home (first place) or work (second place)\u2014like a corner caf\u00e9, library, park bench, or local pub.",
+    "why": "Third places make friendships effortless because you bump into people naturally instead of scheduling calendar invites three weeks out.",
+    "analogy": "Like the living room you share with your neighborhood."
+  },
+  "Weak Ties": {
+    "title": "Weak Ties",
+    "plain": "Friendly everyday acquaintances\u2014the barista, the dog-walker on your block, a friend-of-a-friend you see at trivia.",
+    "why": "Sociology research shows weak ties drive both daily happiness and surprising job or life breakthroughs far more than people realize.",
+    "analogy": "Like loose bridges connecting your close friend group to the rest of the city."
+  },
+  "Missing Middle": {
+    "title": "Missing Middle Housing",
+    "plain": "Human-scale homes that sit between a big suburban house and a glass high-rise\u2014like rowhouses, duplexes, triplexes, and small courtyard apartments.",
+    "why": "They add enough neighbors to keep corner shops and buses alive without turning a street into a towering canyon.",
+    "analogy": "Like the medium-sized clothes on a rack when a store only stocks XS and XXL."
+  },
+  "Renter Discipline": {
+    "title": "Renter Discipline Rate",
+    "plain": "The share of your monthly savings (when renting costs less than owning) that you actually invest instead of spending on lifestyle upgrades.",
+    "why": "Renting beats buying on a spreadsheet only if you invest the difference; buying acts like a forced savings account for people who tend to spend extra cash.",
+    "analogy": "Like canceling a $100 subscription\u2014it only grows your savings if you move that $100 into investments instead of ordering extra takeout."
+  },
+  "Amortization": {
+    "title": "Mortgage Amortization",
+    "plain": "The schedule that splits each fixed monthly mortgage payment between bank interest and paying down your actual loan balance.",
+    "why": "In the first 7\u201310 years of a 7% mortgage, roughly 75\u201385% of every payment goes straight to bank interest rather than building equity.",
+    "analogy": "Like a snowball rolling uphill at first\u2014very little equity sticks in Year 1, and it only speeds up in the final decade."
+  },
+  "Closing Friction": {
+    "title": "Round-Trip Transaction Friction",
+    "plain": "The upfront closing fees when you buy a home (typically 2%\u20134%) plus agent commissions and taxes when you sell it (typically 6%\u20138%).",
+    "why": "Losing ~9%\u201311% of a home's price on entry and exit is why buying rarely pays off if you might move within 3\u20135 years.",
+    "analogy": "Like paying a 10% cover charge every time you switch tables at a restaurant."
+  },
+  "Tax Productivity": {
+    "title": "Neighborhood Tax Productivity (Value per Acre)",
+    "plain": "How much local property and sales tax revenue a block generates per acre compared to the cost of its pipes, roads, and streetlights.",
+    "why": "Dense mixed-use blocks generate far more city tax per acre than sprawling parking lots, funding better parks, libraries, and transit.",
+    "analogy": "Like a busy caf\u00e9 earning $500 per square foot versus a giant empty warehouse paying pennies."
+  },
+  "Serendipity Dividend": {
+    "title": "Urban Serendipity Dividend",
+    "plain": "The extra concerts, spontaneous dinners, career run-ins, and new friendships that happen simply because thousands of interesting people live within 20 minutes of you.",
+    "why": "Cost-of-living calculators only count rent and groceries\u2014they assign $0 to the experiences and opportunities that actually make a city worth paying for.",
+    "analogy": "Like paying slightly more for a festival pass where 40 great bands are a 5-minute walk apart."
+  },
+  "Break-Even Mileage": {
+    "title": "Car vs. Rideshare Break-Even Mileage",
+    "plain": "The exact weekly driving distance where owning a modest used car becomes cheaper than paying for transit passes, Uber/Lyft, and weekend rentals.",
+    "why": "Shows honestly when a car is wasteful (under ~85 miles/week in a transit city) and when owning a paid-off car actually wins mathematically.",
+    "analogy": "Like knowing how many times a month you have to visit a museum before an annual membership beats buying single tickets."
+  },
+  "Surface Parking Tax": {
+    "title": "Hidden Surface Parking Cost",
+    "plain": "The invisible extra rent, longer walking distances, and summer heat caused when neighborhoods devote huge lots to 'free' car storage.",
+    "why": "Parking isn't free\u2014businesses and landlords fold the cost of concrete and wasted land into your rent and grocery bill even if you don't own a car.",
+    "analogy": "Like a restaurant adding a mandatory $8 valet fee onto every salad whether you drove or walked."
+  },
+  "Effective Hourly Rate": {
+    "title": "After-Tax Effective Hourly Wage",
+    "plain": "Your take-home pay divided by the hours you actually spend working\u2014used to put an honest dollar value on unpaid weekly commuting.",
+    "why": "Saving $200/month in rent by adding 8 unpaid hours of highway traffic every week means you're effectively working a second job for $6/hour.",
+    "analogy": "Like checking whether a 'free' 2-hour rebate errand is actually worth your Saturday morning."
+  }
+}

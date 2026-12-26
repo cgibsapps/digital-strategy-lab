@@ -1,0 +1,125 @@
+{
+  "slug": "place-ledger",
+  "title": "The Place Ledger \u2014 Housing, Urbanism & Physical Space Workbench",
+  "kind": "standalone",
+  "parentWorkbench": null,
+  "parentTitle": "Flagship Housing & Urbanism Workbench",
+  "track": "planners-utilities",
+  "oneLiner": "Compare big-city life vs. lower-COL car-dependent towns across four honest currencies: H+T cash, waking commute hours, Rent vs. Buy vs. Invest math, AAA 2026 car costs, and a direct-manipulation 15-minute neighborhood sandbox.",
+  "problem": "Most cost-of-living and housing calculators only look at sticker rent or mortgage payments\u2014hiding $1,072/mo car ownership costs, unpaid highway hours, unrecoverable homeownership phantom costs, and the physical trade-offs of walkable vs. car-dependent blocks.",
+  "analogy": "Think of it like reading the full nutritional label on two restaurants instead of just comparing the appetizer price\u2014putting money, waking time, space, and real-world community on one honest receipt.",
+  "ingredients": {
+    "staticData": "projects/place-ledger/data/placeBenchmarks.js stores 12 walkable cities, 8 car-dependent benchmarks, 4 household presets (including honest suburb/remote counter-cases), and late-2026 AAA car and 7.15% mortgage baselines.",
+    "liveFeeds": "None \u2014 runs 100% offline inside your browser with zero external API keys, zero server costs, and instant response.",
+    "storagePrivacy": "100% private in browser localStorage under key cgibsonlab_suite_ctx_place-ledger_v1. Zero logins, zero tracking, 1-click Reset."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Load Shared Place Profile & Household Presets",
+      "detail": "On load, js/main.js hydrates your saved PlaceProfile (income, adults, walkable city, car-dependent area, planning horizon) from localStorage and checks the URL for ?module= or ?embed=true."
+    },
+    {
+      "title": "Step 2: Run Pure Math Engines Across All 4 Modules",
+      "detail": "Moving any slider or painting any 6x6 block tile calls pure helper functions (computeWorthItAnalysis, computeRentBuySimulation, computeCarVsTransit, evaluateSandboxGrid) with zero mystery weights."
+    },
+    {
+      "title": "Step 3: Check Honest Guardrails & Tipping Points",
+      "detail": "Each engine tests candid counter-cases: computing the Renter Discipline tipping point, the paid-off used-car break-even weekly mileage, and neighborhood foot-traffic viability alerts."
+    },
+    {
+      "title": "Step 4: Repaint Crisp Inline SVGs & Enable 1-Click Brief Exports",
+      "detail": "Every chart (Worth-It Quadrant, 3-Line Net Worth Curve, Break-Even Mileage Curve, and 36-tile Spatial Grid) renders in lightweight inline SVG with zero external chart libraries and instant clipboard exports."
+    }
+  ],
+  "workedExample": "Default DC Urban Pro ($105k income): Washington, DC 1BR ($2,550/mo, 0 cars, $260/mo transit+Uber) vs. North Dallas Exurb 2BR ($1,960/mo, 1 new car @ ~$1,115/mo adjusted). On sticker rent, the exurb looks $590/mo cheaper. Flipping 'Reveal Hidden Costs' adds the car, driving hours, and event friction\u2014flipping DC into a net savings while delivering ~110 more walkable social/cultural touchpoints a year (Grade: A+ Urban Bargain).",
+  "keyFormulas": [
+    {
+      "name": "True Monthly Place Cost (H+T + Time)",
+      "formula": "Housing + (CarBase * InsMultiplier + Parking) + Transit + (CommuteHrsWk * 4.33 * AfterTaxHourly * TimePct) + Friction",
+      "plain": "Combines real cash spent on housing and getting around with your chosen valuation of weekly commuting hours."
+    },
+    {
+      "name": "Year-1 Owner Phantom Cost",
+      "formula": "MortgageInterest + PropertyTax + HOA + HomeInsurance + Maintenance + PMI + (UpfrontCash * IndexReturn / 12)",
+      "plain": "Every dollar of homeownership cost that never becomes home equity, plus what your down payment could have earned invested."
+    },
+    {
+      "name": "Used-Car Break-Even Weekly Miles",
+      "formula": "(UsedCarFixedMonthly - TransitBaseMonthly) / (4.333 * (TransitVarPerMile - UsedCarVarPerMile))",
+      "plain": "The exact weekly driving distance where owning a paid-off used car stops costing more than transit, rideshare, and weekend rentals."
+    }
+  ],
+  "elements": [
+    {
+      "selector": "#toggleProfileBtn",
+      "name": "Shared Place Profile Drawer",
+      "kind": "Context Bar",
+      "whatItDoes": "Expands 4 household presets and shared income, city, and horizon sliders that stay synced across all 4 modules.",
+      "behindTheScenes": "Updates state.profile in localStorage and invokes syncAllMountedModules() so every mounted tab recalculates immediately."
+    },
+    {
+      "selector": ".pl-segmented",
+      "name": "Sticker Rent vs. Reveal Hidden Costs Switch",
+      "kind": "Hero Toggle",
+      "whatItDoes": "Toggles Module 01 between sticker housing price alone and the full Housing + Transportation + Commute Time ledger.",
+      "behindTheScenes": "Flips state.worthIt.revealHiddenCosts and repaints the KPI strip and stacked comparison bars in place."
+    },
+    {
+      "selector": "#wiHeroStage",
+      "name": "Worth-It Verdict & SVG Quadrant",
+      "kind": "Visual / Chart",
+      "whatItDoes": "Grades your city-vs-suburb fit from A+ to C and plots your exact pin across Cost Delta vs. Personal Life-Fit.",
+      "behindTheScenes": "Maps trueNetDelta (-$900..+$1,400) to X and fitAdvantageCity (-40..+40) to Y inside a 380x250 responsive SVG."
+    },
+    {
+      "selector": "#rbDiscipline",
+      "name": "Renter Discipline Rate Slider",
+      "kind": "Behavioral Input",
+      "whatItDoes": "Tests what happens if you only invest a realistic percentage (e.g., 25%\u201375%) of monthly rent savings instead of 100%.",
+      "behindTheScenes": "Re-runs computeRentBuySimulation() and binary-searches the exact percentage needed to tie buying."
+    },
+    {
+      "selector": "#sbGrid",
+      "name": "6x6 15-Minute Neighborhood Grid",
+      "kind": "Direct-Manipulation Canvas",
+      "whatItDoes": "Click or drag architectural tiles around Your Front Door to reshape walkability, yards, parking, and city tax yield live.",
+      "behindTheScenes": "Writes the active tile brush into state.sandbox.grid[idx] and evaluates proximity-weighted urban physics via evaluateSandboxGrid()."
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/place-ledger/index.html",
+      "role": "The Skeleton \u2014 Workbench shell, Shared Profile bar, 4-tab rail, and Tour modal"
+    },
+    {
+      "path": "projects/place-ledger/styles.css",
+      "role": "Paint & Layout \u2014 Architectural field-ledger design system and responsive compaction"
+    },
+    {
+      "path": "projects/place-ledger/data/placeBenchmarks.js",
+      "role": "Fact Sheets \u2014 20 U.S. metro/suburb benchmarks, 4 presets & late-2026 baselines"
+    },
+    {
+      "path": "projects/place-ledger/js/utils/*.js",
+      "role": "Calculator Brains \u2014 Pure math engines for Worth-It, Rent vs. Buy, Car vs. Transit & Spatial Sandbox"
+    },
+    {
+      "path": "projects/place-ledger/js/modules/*.js",
+      "role": "Screen Painters \u2014 Interactive UI modules and inline SVG data visualizations"
+    },
+    {
+      "path": "projects/place-ledger/js/main.js",
+      "role": "Traffic Cop \u2014 URL deep-linking, localStorage sync, presets & Tour controller"
+    }
+  ],
+  "buildRecipe": [
+    "Create data/placeBenchmarks.js with realistic U.S. walkable and car-dependent metro baselines plus AAA 2026 car costs.",
+    "Build four pure calculation engines in js/utils/ (worthItMath, rentBuyMath, carTransitMath, sandboxMath) with zero DOM dependencies.",
+    "Build persistent state.js wired to localStorage so one Shared Place Profile feeds all four modules.",
+    "Render each module's controls once on mount and repaint only output panels + inline SVGs on input events for 60fps slider dragging.",
+    "Wire the 6x6 spatial grid with pointerdown/pointerenter drag painting and Manhattan-distance walkability scoring.",
+    "Connect /assets/lab-jargon-tooltips.js (plus tooltipFallback.js) and package docs/guides/place-ledger-guide.md."
+  ],
+  "spreadsheetEquivalent": "Four linked tabs in a master workbook (H+T Audit, 30-Yr Amortization & Index Portfolio, Vehicle TCO & Mileage Table, and a 6x6 Land-Use Matrix) all pulling income and city lookups from a single Profile tab.",
+  "guidePath": "/docs/guides/place-ledger-guide.md"
+}

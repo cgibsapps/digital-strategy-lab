@@ -290,3 +290,6 @@ Then open [http://localhost:8000/](http://localhost:8000/) in Chrome or Safari. 
 - **03 · What They Want to Hear:** `/projects/what-they-want-to-hear/` ([Guide](docs/guides/what-they-want-to-hear-guide.md))
 - **04 · Before the Skip:** `/projects/before-the-skip/` ([Guide](docs/guides/before-the-skip-guide.md))
 - **05 · Anatomy of a $28 Plate:** `/projects/anatomy-of-a-28-plate/` ([Guide](docs/guides/anatomy-of-a-28-plate-guide.md))
+
+### The Place Ledger — Housing, Urbanism & Physical Space Workbench (Sprint 1 · 4 Modules)
+* **[The Place Ledger](/projects/place-ledger/)** (`/places`) · [User Guide](/docs/guides/place-ledger-guide.md) — Interactive 4-module workbench featuring the Big City Worth-It Grader (H+T + Commute Time + Experiential Quadrant), Rent vs. Buy vs. Invest Reality Engine (with Phantom Costs & Renter Discipline slider), True Car vs. Transit/Rideshare Decoder (AAA 2026 costs & Mobility Allowance Wallet), and the direct-manipulation 15-Minute Block Sandbox.
