@@ -92,7 +92,8 @@ window.LAB_JOB_PACKS = {
             'giving-campaign-blueprint',
             'email-preflight-qa',
             'vendor-escalation-packager',
-            'ops-triage'
+            'ops-triage',
+            'the-2100-ballot'
         ]
     },
     'crew': {

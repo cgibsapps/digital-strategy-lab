@@ -1,42 +1,149 @@
 {
   "slug": "the-2100-ballot",
-  "title": "The 2100 Ballot",
-  "subtitle": "Objective Global Election-to-Climate & 6-Domain Systems Simulator (2026\u20132100)",
-  "version": "1.0.0",
-  "category": "Civic & Systems Simulators",
-  "architecture": "100% Client-Side ES Modules + Calibrated Physics Engine + Inline SVG Atlas",
-  "privacy": "Zero accounts, zero analytics, zero server calls; ballot state stored locally and encoded in optional 12-char URL hash.",
-  "calibrationSources": [
-    "EDGAR 2026 Global GHG Emissions Report (JRC)",
-    "UNEP Emissions Gap Report 2026 (The Point of Return, Oct 2026)",
-    "Climate Action Tracker Warming Projections Global Update (Nov 2026, COP31)",
-    "NGFS Phase V Central-Bank Climate Scenarios"
+  "title": "The 2100 Ballot — Global Climate & Leadership Simulator",
+  "kind": "standalone",
+  "parentWorkbench": null,
+  "parentTitle": "Standalone Lab Tool",
+  "track": "Clear Stories & Everyday Explainers",
+  "oneLiner": "Choose non-partisan governing philosophies across 6 major world powers over 4 decisive decades (2026–2060) and watch global warming trajectories ripple beyond weather into insurance, food prices, health, geopolitics, and 8 market sectors.",
+  "problem": "Most climate explainers either trigger partisan reflexes or flatten warming into an all-or-nothing doom cliff. The 2100 Ballot turns late-2026 climate science and policy trade-offs into an objective, hands-on systems simulator where every tenth of a degree and every 5-year delay becomes visible.",
+  "analogy": "Think of global climate policy like steering six massive cargo ships through a shared harbor: each captain picks speed vs. short-term friction, their wake pulls 189 smaller boats along behind them, and the difference between turning now or waiting 10 years shows up decades down the channel.",
+  "ingredients": {
+    "staticData": "Four clean JavaScript data modules (data/countriesAndCandidates.js, data/climateCalibration.js, data/cascadeImpacts.js, data/explainerAndPresets.js) hold late-2026 EDGAR emissions shares (55.0 GtCO2e), 4 non-partisan governing archetypes, UNEP/CAT/NGFS calibration parameters, and 4 real-world presets.",
+    "liveFeeds": "None — runs 100% offline in your browser with zero external API keys, zero server costs, and instant sub-millisecond recalculation on every click.",
+    "storagePrivacy": "100% private in browser localStorage plus an optional 12-character hex URL parameter (?b=...&d=...) so you can share an exact 24-choice timeline without accounts or tracking."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Load 2026 baseline & decode any shared timeline URL",
+      "detail": "On load, js/main.js checks for ?b= (12-char hex ballot) or ?preset= in the URL, or restores your last saved ballot from localStorage, defaulting to the late-2026 Current Trajectory (+2.77°C by 2100)."
+    },
+    {
+      "title": "Step 2: Simulate 75 annual steps (2026–2100) across 6 powers + Rest of World",
+      "detail": "Each click runs runClimateSimulation() in js/climateEngine.js: it applies each country's governing archetype per era, calculates cross-border Wright's Law clean-tech cost spillovers and CBAM trade leverage, updates the reactive 189-nation Rest of World bloc, and subtracts forest sinks and post-2036 carbon removal (CDR)."
+    },
+    {
+      "title": "Step 3: Convert cumulative net emissions into warming (°C) & uncertainty range",
+      "detail": "Cumulative net GtCO2e maps linearly to temperature via the TCRE climate response constant plus near-term committed thermal inertia and a translucent ±11.5% climate-sensitivity cone."
+    },
+    {
+      "title": "Step 4: Project warming & transition pace into 6 Beyond-Weather domains",
+      "detail": "computeCascadeReport() translates your scenario at 2035, 2050, or 2100 into Earth tipping-point gauges, NGFS Phase V GDP drag, homeowners-insurance stress, crop-yield volatility, outdoor labor loss, geopolitical friction, and 8 market sectors."
+    }
+  ],
+  "workedExample": "Starting from the 2026 Current Trajectory (+2.77°C by 2100), flipping just the United States and China to Industrial Clean-Tech Hawk across all four eras triggers Wright's Law solar/battery cost drops that also pull Rest-of-World emissions down—cutting roughly 0.57°C off 2100 warming (+2.20°C) even before other nations act. Switching the full board to The Turnaround Window holds peak overshoot to +1.72°C (2048) and bends temperatures back to +1.51°C by 2100—while testing +10yr Delay reveals why waiting adds ~+0.15°C to peak warming yet still avoids catastrophic 2.7°C+ damage.",
+  "keyFormulas": [
+    {
+      "name": "Cumulative Emissions to Warming (TCRE Approximation)",
+      "formula": "Temp(t) = 1.38°C + 0.25 × (1 - e^(-(t-2026)/14)) + (CumulativeNetGt / 1000) × 0.360 - MethaneBonus",
+      "plainEnglish": "Adds late-2026 warming, locked-in near-term thermal momentum, and proportional warming per 1,000 GtCO2e emitted, minus extra cooling from rapid methane cuts."
+    },
+    {
+      "name": "Wright's Law Global Spillover",
+      "formula": "ExcessTech = max(0, sum(TechBoost_i × TechWeight_i) - 0.25) -> accelerates global & Rest-of-World decline",
+      "plainEnglish": "Once major manufacturing economies scale clean tech past incrementalism, cheaper solar and batteries pull emissions down across the rest of the planet automatically."
+    },
+    {
+      "name": "Compact 12-Hex Ballot Encoding",
+      "formula": "24 choices (6 countries × 4 eras, 2 bits each) = 48 bits = 12 hexadecimal characters (?b=...)",
+      "plainEnglish": "Packs your entire 4-decade global election history into a tiny 12-character shareable URL code with zero database required."
+    }
   ],
   "elements": [
     {
-      "id": "presetStrip",
+      "selector": "#presetStrip",
       "name": "4 Benchmark Scenario Presets",
-      "purpose": "Lets visitors immediately contrast 2026 Current Trajectory (~2.77\u00b0C), Global Rollback (~3.3\u00b0C), Pledges Kept (~2.0\u00b0C), and The Turnaround Window (peak ~1.72\u00b0C \u2192 <1.5\u00b0C)."
+      "kind": "Preset Selector",
+      "whereItLives": "projects/the-2100-ballot/js/main.js & data/explainerAndPresets.js",
+      "whatItDoes": "Loads four calibrated real-world reference worlds in one click: 2026 Current Trajectory, Global Fossil Rollback, Pledges Kept, and The Turnaround Window.",
+      "behindTheScenes": "Clicking a card clones its 6×4 archetype matrix into state.ballot, resets delayYears to 0, syncs the URL hash, and re-runs the 75-year engine."
     },
     {
-      "id": "electionConsoleMount",
-      "name": "4-Era \u00d7 6-Country Election Console",
-      "purpose": "Non-partisan governing archetypes with country-specific context, honest upsides/trade-offs, Rest-of-World spillover monitor, and Voter Backlash Reality Check."
+      "selector": "#outcomeScoreboard",
+      "name": "Live Outcome Scoreboard & Timeline Actions",
+      "kind": "Summary Banner & KPI Strip",
+      "whereItLives": "projects/the-2100-ballot/js/main.js",
+      "whatItDoes": "Displays your 2100 warming median + scientific range, peak overshoot year, degrees saved vs. 2026 baseline, and buttons to Pin Timeline A, Share URL, or Copy Markdown Brief.",
+      "behindTheScenes": "Compares your active simulation against the immutable 2026 baselineSim and writes a 12-char ?b= link or structured Markdown report to your clipboard."
     },
     {
-      "id": "warmingChartMount",
-      "name": "Interactive SVG Warming & Emissions Chart + Cost of Waiting Scrubber",
-      "purpose": "Visualizes active curve, \u00b111.5% uncertainty range, 2026 ghost baseline, optional +5/+10/+15yr delay curve, and Pinned Timeline A comparison."
+      "selector": "#electionConsoleMount",
+      "name": "4-Era × 6-Country Leadership Console",
+      "kind": "Interactive Controls",
+      "whereItLives": "projects/the-2100-ballot/js/components/electionConsole.js",
+      "whatItDoes": "Lets you choose among 4 non-partisan governing philosophies per country across 2026–29, 2030–34, 2035–39, and 2040–60—showing honest upsides, trade-offs, Rest-of-World spillovers, and Voter Friction.",
+      "behindTheScenes": "Updates state.ballot[countryId][eraIndex] (or copies across eras) and triggers an immediate recalculation of emissions, warming, and backlash risk."
     },
     {
-      "id": "cascadeBoardMount",
-      "name": "Beyond Weather 6-Domain Systems Cascade Board",
-      "purpose": "Projects warming into Earth Tipping Points, Finance/Insurance, Food/Trade, Health/Society, Geopolitics, and 8 Market Sectors across 2035, 2050, and 2100."
+      "selector": "#warmingChartMount",
+      "name": "2026–2100 SVG Projection Chart & Cost-of-Waiting Scrubber",
+      "kind": "Visual / Chart",
+      "whereItLives": "projects/the-2100-ballot/js/components/warmingChart.js",
+      "whatItDoes": "Plots your solid timeline + ±11.5% uncertainty cone over the faint 2026 Status Quo ghost line, lets you switch °C vs. GtCO2e, scrub any year, and overlay +5/+10/+15yr Delay or Pinned Timeline A.",
+      "behindTheScenes": "Maps 75 yearly data points into SVG <path> strings and overlays a second runClimateSimulation(ballot, { delayYears }) curve whenever a delay pill is active."
     },
     {
-      "id": "explainerMount",
-      "name": "Objective Methodology Primer & Plain-English Glossary",
-      "purpose": "Documents climate physics, grounded reasons for hope, source citations, and 10 plain-English jargon definitions."
+      "selector": "#cascadeBoardMount",
+      "name": "6-Domain Beyond-Weather Cascade Board",
+      "kind": "Multi-Tab Dashboard",
+      "whereItLives": "projects/the-2100-ballot/js/components/cascadeBoard.js & data/cascadeImpacts.js",
+      "whatItDoes": "Translates your temperature curve at 2035, 2050, or 2100 into Earth tipping points, GDP/insurance stress, food inflation, human health, geopolitics, and 8 market sectors with Status-Quo delta chips.",
+      "behindTheScenes": "Calls computeCascadeReport(sim, horizonYear) and diffs key metrics against computeCascadeReport(baselineSim, horizonYear) so every click updates real-world consequences live."
+    },
+    {
+      "selector": "#explainerMount",
+      "name": "Objective Methodology Primer & Climate Glossary",
+      "kind": "Collapsible Explainer Drawer",
+      "whereItLives": "projects/the-2100-ballot/js/components/explainerDrawer.js",
+      "whatItDoes": "Explains how climate models work, why overshoot is a dimmer switch rather than surrender, late-2026 calibration benchmarks, and 10 plain-English climate/market definitions.",
+      "behindTheScenes": "Renders static reference sections and attaches a lightweight local hover/tap fallback popover for [data-jargon] terms alongside the lab-wide tooltip engine."
     }
-  ]
+  ],
+  "files": [
+    {
+      "path": "projects/the-2100-ballot/index.html",
+      "role": "The Skeleton — semantic split workspace, framing triad, and live mounts"
+    },
+    {
+      "path": "projects/the-2100-ballot/styles.css",
+      "role": "Paint & Layout — editorial climate-atlas theme, responsive grids, and ?embed=true mode"
+    },
+    {
+      "path": "projects/the-2100-ballot/data/countriesAndCandidates.js",
+      "role": "Fact Sheet 1 — 6 major players, 4 eras, and 4 non-partisan governing archetypes"
+    },
+    {
+      "path": "projects/the-2100-ballot/data/climateCalibration.js",
+      "role": "Fact Sheet 2 — late-2026 EDGAR, UNEP, CAT, and TCRE physics constants"
+    },
+    {
+      "path": "projects/the-2100-ballot/data/cascadeImpacts.js",
+      "role": "Impact Brain — 6 Beyond-Weather domains, 5 tipping-point gauges, and 8 market sectors"
+    },
+    {
+      "path": "projects/the-2100-ballot/data/explainerAndPresets.js",
+      "role": "Fact Sheet 3 — 4 benchmark presets, methodology notes, and 10-term glossary"
+    },
+    {
+      "path": "projects/the-2100-ballot/js/climateEngine.js",
+      "role": "Calculator Brain — 2026–2100 annual loop, Wright's Law spillovers, and 12-hex URL codec"
+    },
+    {
+      "path": "projects/the-2100-ballot/js/components/",
+      "role": "Screen Painters — electionConsole.js, warmingChart.js, cascadeBoard.js, explainerDrawer.js"
+    },
+    {
+      "path": "projects/the-2100-ballot/js/main.js",
+      "role": "Traffic Cop — coordinates state, presets, Pin Timeline A, URL sharing, and Markdown export"
+    }
+  ],
+  "buildRecipe": [
+    "1. Create a 6-country × 4-era matrix where each cell stores an integer 0..3 for the 4 governing philosophies.",
+    "2. Write a 75-year loop (2026..2100) that updates each country's annual emissions from its policy rate plus a shared Wright's Law spillover term, then adds a reactive Rest-of-World bloc.",
+    "3. Sum cumulative net emissions (gross + land sink - CDR) and multiply by ~0.36°C per 1,000 GtCO2e plus thermal inertia to get Temp(t) and a ±11.5% band.",
+    "4. Render the active curve and 2026 baseline ghost curve inside a clean inline SVG, then pass Temp(t) into lookup formulas for tipping points, GDP drag, insurance, food, health, geopolitics, and sectors.",
+    "5. Pack the 24 two-bit choices into a 12-character hex URL parameter (?b=...) so every custom future is instantly shareable with zero backend."
+  ],
+  "spreadsheetEquivalent": "Set up 75 rows (years 2026–2100) with 6 country columns plus Rest of World, a lookup table mapping archetype codes 0–3 to annual % rates, a cumulative sum column multiplied by 0.00036°C/Gt, and a summary tab plotting the active vs. baseline curves alongside threshold formulas for tipping points and GDP drag.",
+  "guidePath": "/docs/guides/the-2100-ballot-guide.md"
 }

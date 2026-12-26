@@ -1882,6 +1882,66 @@
     "plain": "Money borrowed by a national government through selling Treasury bills and bonds to domestic and foreign investors.",
     "why": "Nations that borrow in their own currency rarely default outright — instead, excessive debt creates inflation or currency weakness risk.",
     "analogy": "A nation's credit line backed by its future tax base and economic output."
+  },
+  "GtCO₂e": {
+    "title": "GtCO₂e (Gigatonnes of CO₂ Equivalent)",
+    "plain": "One billion metric tons of greenhouse gases combined into a single yardstick so carbon dioxide, methane, and nitrous oxide can be added together.",
+    "why": "Humanity emits roughly 55 GtCO₂e per year—watching whether that curve bends down or stays flat reveals where warming is headed.",
+    "analogy": "Converting dollars, euros, and yen into one shared currency so you can read the total bill at a glance."
+  },
+  "Wright's Law": {
+    "title": "Wright's Law (Clean-Tech Learning Curve)",
+    "plain": "Every time factories double cumulative production of a modular technology like solar panels or batteries, unit costs drop by a predictable percentage (often 18–25%).",
+    "why": "It explains why two or three major economies scaling clean manufacturing make clean energy cheaper for the entire planet automatically.",
+    "analogy": "How flat-screen TVs went from $10,000 luxury items to $250 everyday appliances simply because factories learned to stamp out millions of them."
+  },
+  "CBAM": {
+    "title": "CBAM (Carbon Border Adjustment Mechanism)",
+    "plain": "A border tariff charged on imported steel, cement, or aluminum made with high-carbon power so domestic clean producers are not undercut.",
+    "why": "It lets a large trading bloc like the EU nudge factories in other countries to cut emissions even without a global climate treaty.",
+    "analogy": "An airport baggage fee that charges extra if a suitcase skips the rules everyone else paid to follow."
+  },
+  "Overshoot": {
+    "title": "Temperature Overshoot",
+    "plain": "Temporarily rising above the 1.5°C Paris benchmark around 2030 before deep emissions cuts and carbon removal bend global temperatures back down later in the century.",
+    "why": "Crossing 1.5°C is not an all-or-nothing cliff—keeping the peak lower (1.72°C vs. 2.77°C) and shorter dramatically limits permanent damage.",
+    "analogy": "Briefly running a fever before medicine brings it down—the peak temperature and how long it lasts matter hugely."
+  },
+  "Tipping Point": {
+    "title": "Earth System Tipping Point",
+    "plain": "A threshold where warming triggers a self-reinforcing shift—such as thawing permafrost releasing trapped methane or Amazon forest drying into savanna.",
+    "why": "Tipping points are why +2.8°C is far more disruptive than simply being a little warmer than +1.7°C.",
+    "analogy": "Leaning back in a dining chair: it tilts smoothly until one tiny extra inch tips the whole chair over."
+  },
+  "LULUCF": {
+    "title": "LULUCF (Land Use, Land-Use Change & Forestry)",
+    "plain": "The net carbon released by clearing forests and draining peatlands minus the carbon absorbed by regrowing trees and healthy soils.",
+    "why": "Halting deforestation in Brazil and Indonesia is one of the fastest, lowest-cost levers to slow global warming immediately.",
+    "analogy": "Earth's living sponge—cutting down rainforests squeezes stored carbon out, while restoring them soaks it back in."
+  },
+  "CDR": {
+    "title": "CDR (Carbon Dioxide Removal)",
+    "plain": "Nature-based and engineered methods—from reforestation and enhanced rock weathering to direct air capture—that actively pull CO₂ back out of the atmosphere.",
+    "why": "CDR cannot replace cutting fossil fuels, but it is essential for offsetting hard-to-abate farming/aviation emissions and cooling temperatures back below 1.5°C.",
+    "analogy": "Bailing water out of a boat with a bucket—it only works if you also plug the leak."
+  },
+  "NGFS Phase V": {
+    "title": "NGFS Phase V Climate Scenarios",
+    "plain": "Standard economic stress-test models created by global central banks (Network for Greening the Financial System) to measure how warming and energy transitions affect GDP.",
+    "why": "They show that unmitigated physical climate shocks drag down global wealth far more over time than investing early in clean grids.",
+    "analogy": "A bank stress test for the planet—checking whether fixing a leaky roof now costs less than replacing a flooded house later."
+  },
+  "Stranded Asset": {
+    "title": "Stranded Fossil Asset",
+    "plain": "A coal plant, oil field, or pipeline that loses financial value before the end of its expected life because cleaner alternatives become cheaper or rules tighten.",
+    "why": "Understanding stranded assets explains why legacy energy regions resist sudden mandates—and why durable policy funds local transition plans.",
+    "analogy": "Building a brand-new DVD factory the year streaming takes off."
+  },
+  "Physical Risk": {
+    "title": "Physical vs. Transition Risk",
+    "plain": "Physical risk is direct damage from heatwaves, floods, droughts, and rising seas; transition risk is the near-term economic friction of shifting grids, jobs, and laws.",
+    "why": "Every political choice balances these two: dodging near-term transition effort simply pushes much steeper physical bills onto the next 20–50 years.",
+    "analogy": "Paying for routine brake maintenance today (transition risk) versus risking a highway crash next winter (physical risk)."
   }
 };
 

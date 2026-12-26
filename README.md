@@ -277,3 +277,7 @@ Then open [http://localhost:8000/](http://localhost:8000/) in Chrome or Safari. 
 ### Standalone Finance Masterclass — How Money Moves
 
 - **[How Money Moves: 4-Wing Interactive Finance Masterclass](/projects/how-money-moves/)** (`/how-money-moves` · `/finance`) — All-in-one 12-module interactive finance flight simulator spanning **Wing 1 (Personal Money & Time)**, **Wing 2 (Wall Street Plumbing)**, **Wing 3 (Corporate Boardroom & Valuation)**, and **Wing 4 (Taxes, Central Banks & Global Flows)**, with a 3-tier **Everyday → Under the Hood → Boardroom** depth dial and 1-click video scenario presets. ([Plain-English Guide](docs/guides/how-money-moves-guide.md))
+
+### The 2100 Ballot — Global Climate & Leadership Simulator
+- **Live:** [`/projects/the-2100-ballot/`](/projects/the-2100-ballot/) · **Vanity:** `/2100-ballot` · `/climate-ballot` · **Guide:** [`docs/guides/the-2100-ballot-guide.md`](docs/guides/the-2100-ballot-guide.md)
+- **What it is:** Objective, late-2026 calibrated 2026–2100 election-to-climate simulator across 6 major world powers + reactive Rest of World, showing how policy leadership ripples beyond weather into tipping points, homeowners insurance, food inflation, health, geopolitics, and 8 market sectors.

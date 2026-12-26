@@ -1,7 +1,7 @@
 window.LAB_WORKBENCH_REGISTRY = {
   "version": "1.0.0",
   "generated": "2026-12-25",
-  "totalModules": 107,
+  "totalModules": 108,
   "workbenches": [
     {
       "id": "audio-culture-studio",
@@ -2527,6 +2527,49 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Macroeconomic Systems Thinking"
       ],
       "wanderNote": "Interactive 4-Wing finance flight simulator: start with $10,000 in checking and quietly build boardroom fluency across Wall Street, balance sheets, taxes, and central banks."
+    },
+    {
+      "slug": "the-2100-ballot",
+      "track": "clear-stories",
+      "badge": "Standalone Simulator • Climate & Policy Atlas",
+      "title": "The 2100 Ballot — Global Climate & Leadership Simulator",
+      "desc": "Pick non-partisan governing philosophies across 6 major world powers over 4 decisive decades (2026–2060) and watch global warming trajectories ripple beyond weather into tipping points, homeowners insurance, food prices, health, geopolitics, and 8 market sectors.",
+      "cta": "Launch Simulator",
+      "url": "/projects/the-2100-ballot/",
+      "audience": "work",
+      "district": "editorial-civic",
+      "kindLabel": "Interactive Systems Simulator",
+      "cardHook": "Choose global policy leadership from 2026 to 2060 and watch every tenth of a degree ripple beyond weather into insurance, food, geopolitics, and markets.",
+      "highlights": [
+        "Late-2026 Calibrated Model",
+        "6-Domain Beyond-Weather Board",
+        "Cost-of-Waiting Scrubber"
+      ],
+      "problems": [
+        "See how electing different political leadership philosophies in major countries changes global warming by 2100",
+        "Understand how climate change affects homeowners insurance, GDP, grocery prices, geopolitics, and market sectors beyond weather",
+        "Compare the cost of waiting 5 to 15 years versus acting now with realistic political trade-offs"
+      ],
+      "vibes": [
+        "climate",
+        "policy",
+        "politics",
+        "elections",
+        "simulator",
+        "markets",
+        "geopolitics",
+        "economics",
+        "insurance",
+        "systems",
+        "objective",
+        "hope"
+      ],
+      "skills": [
+        "Systems Architecture",
+        "Data Storytelling",
+        "Civic Product Strategy"
+      ],
+      "wanderNote": "Steer global energy leadership across four decades and watch every tenth of a degree ripple through tipping points, insurance, food, and markets."
     }
   ],
   "cityGuide": {
@@ -2536,7 +2579,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "eyebrow": "Door 01 • Downtown",
         "title": "For Workplaces & Teams",
         "subtitle": "People & workplace culture leadership, agency delivery, strategy, editorial & AI search, CRM email, web launches, and civic/mission ops.",
-        "stats": "8 Workbenches • 1 Game • 56 Tools"
+        "stats": "8 Workbenches • 2 Originals • 57 Tools"
       },
       {
         "id": "life",
@@ -2610,6 +2653,10 @@ window.LAB_WORKBENCH_REGISTRY = {
           {
             "kind": "workbench",
             "id": "advancement-mission-hub"
+          },
+          {
+            "kind": "standalone",
+            "id": "the-2100-ballot"
           }
         ]
       },
@@ -2853,7 +2900,8 @@ window.LAB_WORKBENCH_REGISTRY = {
       "Build a 10-song late-night playlist with exact BPM and energy sliders",
       "Show me tools proving email QA, CRM journeys, and deliverability skills",
       "I'm doomscrolling and bored — give me something phone-free to do right now",
-      "Teach me how finance actually works — from checking accounts and stocks to hedge funds, taxes, and the Fed"
+      "Teach me how finance actually works — from checking accounts and stocks to hedge funds, taxes, and the Fed",
+      "What happens to global warming, homeowners insurance, and food prices if major countries elect different climate leaders?"
     ],
     "quickChips": [
       {
