@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Money Moves — Interactive Finance Masterclass | Digital Strategy Lab</title>
+    <meta name="description" content="An all-in-one interactive 12-module finance masterclass across 4 wings: personal money, Wall Street markets, corporate boardrooms, and global macro policy.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <link rel="stylesheet" href="/projects/how-money-moves/styles.css">
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <script type="module" src="/projects/how-money-moves/js/main.js"></script>
+</head>
+<body data-wing="1" data-depth="everyday">
+    <!-- Top Utility Bar -->
+    <header class="ftm-topbar">
+        <div class="ftm-topbar-inner">
+            <div class="ftm-brand-group">
+                <a href="/" class="ftm-back-link" title="Back to Digital Strategy Lab">&larr; Lab</a>
+                <span class="ftm-sep" aria-hidden="true">/</span>
+                <div class="ftm-brand-title">
+                    <span class="ftm-monogram" aria-hidden="true">$</span>
+                    <div>
+                        <h1 class="ftm-site-name">How Money Moves</h1>
+                        <p class="ftm-site-sub">From Checking Accounts to Central Banks &bull; 4 Wings &bull; 12 Live Simulators</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ftm-topbar-actions">
+                <div class="ftm-depth-control" role="group" aria-label="Explanation depth level">
+                    <span class="ftm-depth-label">Lens:</span>
+                    <button type="button" class="ftm-depth-btn is-active" data-depth="everyday" title="Plain English, household analogies, clear dollar outcomes">Everyday</button>
+                    <button type="button" class="ftm-depth-btn" data-depth="mechanics" title="Grade-9 math breakdowns, edge cases, and real historical presets">Under the Hood</button>
+                    <button type="button" class="ftm-depth-btn" data-depth="boardroom" title="Executive ratios, sensitivity tables, and decision-maker stress tests">Boardroom</button>
+                </div>
+
+                <button type="button" id="masteryMapBtn" class="ftm-pill-btn" aria-haspopup="dialog">
+                    <span class="ftm-progress-dot" aria-hidden="true"></span>
+                    <span id="masteryCountText">0 / 12 Mastered</span>
+                </button>
+                <button type="button" id="tourOpenBtn" class="ftm-pill-btn is-ghost" title="Quick 30-second tour">? Tour</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Collapsible Shared Learner Baseline Profile -->
+    <section class="ftm-profile-strip" aria-label="Shared baseline profile">
+        <div class="ftm-container">
+            <div class="ftm-profile-bar">
+                <button type="button" id="profileToggleBtn" class="ftm-profile-trigger" aria-expanded="false" aria-controls="profileDrawer">
+                    <span class="ftm-profile-pill-tag">Your Baseline</span>
+                    <span id="profileSummaryText">$75,000 Income &middot; $10,000 Starting Cash &middot; $500/mo Saved &middot; 20-Yr Horizon</span>
+                    <span class="ftm-caret" aria-hidden="true">&#9662;</span>
+                </button>
+                <div class="ftm-profile-quick-actions">
+                    <button type="button" id="exportCheatSheetBtn" class="ftm-text-btn">Export Cheat Sheet (.md)</button>
+                    <button type="button" id="copyDeepLinkBtn" class="ftm-text-btn">Copy Module Link</button>
+                </div>
+            </div>
+
+            <div id="profileDrawer" class="ftm-profile-drawer" hidden>
+                <p class="ftm-profile-note">
+                    Set these once and they feed realistic starting numbers into personal, market, and tax simulators across all 4 wings. Saved only in your browser (<code>localStorage</code>) — zero servers or accounts.
+                </p>
+                <div class="ftm-profile-grid">
+                    <label class="ftm-field">
+                        <span>Annual Income ($)</span>
+                        <input type="number" id="profIncome" min="15000" max="2000000" step="5000" value="75000">
+                    </label>
+                    <label class="ftm-field">
+                        <span>Starting Cash ($)</span>
+                        <input type="number" id="profCash" min="500" max="1000000" step="500" value="10000">
+                    </label>
+                    <label class="ftm-field">
+                        <span>Monthly Savings ($)</span>
+                        <input type="number" id="profMonthly" min="0" max="25000" step="50" value="500">
+                    </label>
+                    <label class="ftm-field">
+                        <span>Time Horizon (Years)</span>
+                        <input type="number" id="profHorizon" min="3" max="45" step="1" value="20">
+                    </label>
+                    <div class="ftm-profile-btn-wrap">
+                        <button type="button" id="applyProfileBtn" class="ftm-btn is-primary">Apply Across Wings</button>
+                        <button type="button" id="resetProfileBtn" class="ftm-btn is-ghost">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2-Tier Attached Wing + Module Navigation -->
+    <nav class="ftm-wing-nav" aria-label="4-Wing Curriculum Navigation">
+        <div class="ftm-container">
+            <div id="wingTabsRow" class="ftm-wings-row" role="tablist" aria-label="Finance Wings"></div>
+            <div id="moduleTabsRow" class="ftm-modules-row" role="tablist" aria-label="Wing Modules"></div>
+        </div>
+    </nav>
+
+    <!-- Depth Mode Context Banner -->
+    <div class="ftm-depth-banner">
+        <div class="ftm-container ftm-depth-banner-inner">
+            <span id="depthBannerBadge" class="ftm-depth-badge">EVERYDAY LENS</span>
+            <p id="depthBannerCopy">Plain-English analogies, real dollar outcomes, and zero unexplained acronyms. Hover or tap any dotted word to decode it.</p>
+        </div>
+    </div>
+
+    <!-- Main Active Module Stage -->
+    <main class="ftm-main">
+        <div class="ftm-container">
+            <article id="moduleStage" class="ftm-module-stage" aria-live="polite"></article>
+
+            <!-- Bottom Sequential Progression Bar -->
+            <div class="ftm-footer-nav">
+                <button type="button" id="prevModuleBtn" class="ftm-btn is-ghost">&larr; Previous Module</button>
+                <div class="ftm-footer-center">
+                    <span id="footerPositionText">Wing 1 &middot; Module 01 of 12</span>
+                </div>
+                <button type="button" id="nextModuleBtn" class="ftm-btn is-primary">Next Module &rarr;</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="ftm-site-footer">
+        <div class="ftm-container ftm-site-footer-inner">
+            <span><strong>How Money Moves</strong> &bull; Digital Strategy Lab (cgibsonlab.com) &bull; 100% Client-Side Interactive Masterclass</span>
+            <span>Educational simulator for financial literacy &amp; systems intuition &mdash; not personalized investment, legal, or tax advice.</span>
+        </div>
+    </footer>
+
+    <!-- Modal: Full 12-Module Mastery Map -->
+    <div id="masteryModal" class="ftm-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="masteryModalTitle">
+        <div class="ftm-modal-card is-wide">
+            <div class="ftm-modal-header">
+                <div>
+                    <p class="ftm-eyebrow">COMPLETE 4-WING ATLAS</p>
+                    <h2 id="masteryModalTitle">Your Journey Through the Money System</h2>
+                </div>
+                <button type="button" class="ftm-icon-close" data-close-modal="masteryModal" aria-label="Close">&times;</button>
+            </div>
+            <div id="masteryModalBody" class="ftm-modal-body"></div>
+            <div class="ftm-modal-footer">
+                <button type="button" id="resetProgressBtn" class="ftm-btn is-danger-ghost">Reset All Progress</button>
+                <button type="button" class="ftm-btn is-primary" data-close-modal="masteryModal">Keep Exploring</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Quick 3-Slide Tour -->
+    <div id="tourModal" class="ftm-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="tourModalTitle">
+        <div class="ftm-modal-card">
+            <div class="ftm-modal-header">
+                <div>
+                    <p class="ftm-eyebrow">30-SECOND ORIENTATION</p>
+                    <h2 id="tourModalTitle">How How Money Moves Works</h2>
+                </div>
+                <button type="button" class="ftm-icon-close" data-close-modal="tourModal" aria-label="Close">&times;</button>
+            </div>
+            <div class="ftm-modal-body">
+                <div class="ftm-tour-steps">
+                    <div class="ftm-tour-step">
+                        <span class="ftm-tour-num">1</span>
+                        <div>
+                            <h3>Start Anywhere — Climb Four Altitudes</h3>
+                            <p>Every dollar connects the whole economy. Move from <strong>Wing 1 (Your Money)</strong> to <strong>Wing 2 (Wall Street)</strong>, <strong>Wing 3 (Inside Companies)</strong>, and <strong>Wing 4 (Taxes, Central Banks &amp; Global Trade)</strong>.</p>
+                        </div>
+                    </div>
+                    <div class="ftm-tour-step">
+                        <span class="ftm-tour-num">2</span>
+                        <div>
+                            <h3>Turn Up the Lens Whenever You're Ready</h3>
+                            <p>The top-right <strong>Everyday &rarr; Under the Hood &rarr; Boardroom</strong> switch changes the depth of the exact same live simulator—quietly taking you from zero background to executive fluency at your own pace.</p>
+                        </div>
+                    </div>
+                    <div class="ftm-tour-step">
+                        <span class="ftm-tour-num">3</span>
+                        <div>
+                            <h3>Watch, Test, Debrief — No Passive Reading</h3>
+                            <p>Every module pairs a hands-on simulator with curated deep-dive videos that include a <strong>1-Click "Load Video Scenario"</strong> button, live jargon tooltips on dotted words, and a quick instinct check.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ftm-modal-footer">
+                <span class="ftm-muted-sm">Tip: Hover or tap any <span class="ftm-jargon-demo">dotted word</span> for a plain-English explanation.</span>
+                <button type="button" class="ftm-btn is-primary" data-close-modal="tourModal">Start Exploring &rarr;</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Floating Jargon Tooltip Popover -->
+    <div id="ftmTooltipPopover" class="ftm-tooltip-popover" hidden role="tooltip"></div>
+    <!-- Subtle Toast Notification -->
+    <div id="ftmToast" class="ftm-toast" hidden role="status" aria-live="polite"></div>
+</body>
+</html>
