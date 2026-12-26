@@ -1,0 +1,46 @@
+{
+  "slug": "red-handed",
+  "title": "Red-Handed \u2014 Emergent Murder Mystery Maker",
+  "oneLiner": "A 4-to-20 player pass-and-play murder mystery engine across 20 themes where nobody starts as the killer\u2014until one player's choices turn crimson.",
+  "builtFor": "Game nights, living rooms, road trips, and parties that want zero-prep social deduction where every game writes itself from the room's real choices.",
+  "howItWorksSteps": [
+    "Pick 4\u201320 players, 1 of 20 themes, a story timer, and optional custom names, places, and quirks.",
+    "Pass one device around the room behind a neutral Privacy Shield. Every A/B/C/D choice updates a shared Room & Event Timeline.",
+    "Around the midpoint, the engine promotes the highest-catalyst player into the Emergent Killer\u2014turning their interface dark crimson and unlocking Cover-Up, Framing, and Alibi moves.",
+    "Other players receive live cross-player Witness Observations guaranteed by a Clue Trail Floor (2\u20135 real killer clues balanced by innocent red herrings).",
+    "When time expires, isolated 24-hour Cloudflare KV links (or offline compressed URL hashes) and scannable SVG QR codes deliver each player a murder-free narrative recap for the live debate."
+  ],
+  "dataAndMath": [
+    "Seeded PRNG (mulberry32) combines 20 themes \u00d7 8 rooms \u00d7 8 props \u00d7 6 victims \u00d7 4^N player branches into tens of thousands of airtight timelines.",
+    "Turn Pace Target scales Act I / Act II / Act III thresholds automatically across 4-player and 20-player rooms.",
+    "Zero-spoiler security: individual KV keys (rh:d:<code>) never store an isKiller boolean, and the Hold-to-View Private Notes button looks identical for innocents and the killer."
+  ],
+  "stack": [
+    "Pure ES Modules (HTML/CSS/JS) with zero external JS libraries",
+    "Built-in standards-compliant Byte-mode SVG QR Code encoder (Reed-Solomon GF(256))",
+    "Cloudflare Pages Functions: /api/red-handed-dossier (RED_HANDED_KV, 24h TTL) & /api/red-handed-prose (Workers AI stylist)",
+    "Automatic offline fallback via native CompressionStream('deflate-raw') URL hashes"
+  ],
+  "xrayElements": [
+    {
+      "selector": "#setupPlayersCard",
+      "label": "Roster & Host Mode Engine",
+      "plain": "Scales turn pacing from 4 to 20 players and switches between zero-spoiler Playing Host and confirmed Non-Playing Game Master modes."
+    },
+    {
+      "selector": "#setupThemeCard",
+      "label": "20-Theme Modular Blueprint Grid",
+      "plain": "Each theme swaps in 8 rooms, 8 props, 6 victims, motives, and chaotic triggers\u2014and seamlessly splices in custom places you type."
+    },
+    {
+      "selector": "#setupRulesCard",
+      "label": "Auto-Pacing, Murder Tone & Stealth Red",
+      "plain": "Calculates round pacing from your timer, selects Theme-Dependent vs. Opportunistic Noir kills, and protects the killer in dim rooms."
+    },
+    {
+      "selector": "#launchGameBtn",
+      "label": "Story-Graph Seed Initializer",
+      "plain": "Generates a unique match seed, locks the hidden victim/room/prop graph, and enters the Privacy Handoff Shield."
+    }
+  ]
+}

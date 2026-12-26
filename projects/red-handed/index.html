@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red-Handed — Emergent Murder Mystery Maker | cgibsonlab.com</title>
+    <meta name="description" content="A pass-and-play emergent murder mystery generator for 4 to 20 players across 20 themes. Nobody starts as the killer—until one player's choices turn crimson.">
+    <link rel="canonical" href="https://cgibsonlab.com/projects/red-handed/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23101114'/><rect x='8' y='8' width='84' height='84' rx='14' fill='none' stroke='%23B8253A' stroke-width='5'/><text x='50' y='67' font-family='Georgia,serif' font-size='48' font-weight='700' fill='%23F2EFE9' text-anchor='middle'>RH</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <link rel="stylesheet" href="/projects/red-handed/styles.css">
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <script type="module" src="/projects/red-handed/js/main.js"></script>
+</head>
+<body>
+    <header class="lab-nav-bar" id="labTopNav">
+        <div class="lab-nav-inner">
+            <a href="/" class="lab-back-link">&larr; cgibsonlab.com</a>
+            <div class="lab-nav-actions">
+                <button type="button" class="rh-btn is-ghost is-xs" data-action="open-tour">? How It Works</button>
+                <a href="/docs/guides/red-handed-guide.md" class="rh-btn is-ghost is-xs" target="_blank" rel="noopener">Guide</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="appRoot" class="rh-shell" aria-live="polite"></main>
+    <div id="modalRoot"></div>
+    <div id="rhToast" class="rh-toast" role="status" aria-live="polite"></div>
+
+    <footer class="rh-footer">
+        <span>Red-Handed &middot; Emergent Murder Mystery Maker &middot; Part of <a href="/">cgibsonlab.com</a></span>
+        <span>Zero accounts &middot; 24-hour auto-expiring links &middot; Built for living rooms</span>
+    </footer>
+</body>
+</html>
