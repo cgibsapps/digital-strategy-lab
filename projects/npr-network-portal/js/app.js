@@ -1,11 +1,14 @@
 /* ==========================================================================
-   NPR Station Fundraising Portal — Dual-View Interactive Controller (v3)
-   Supports:
-     ?view=team     -> NPR Team View (Senior Manager & team back-office view)
-     ?view=station  -> Local Station View (simple self-serve view for stations)
-     ?module=readiness | resources | onboarding | tours | consent | council
-   Both views share live state so updates made by a station manager appear
-   right away when you switch back to the NPR Team View!
+   NPR Station Fundraising Portal — Selective Dual-View Controller (v4)
+   - Only shows "NPR Team View | Local Station View" on tabs where BOTH apply:
+       01 benefits    -> Station Page only (no fake Team toggle)
+       02 readiness   -> Both Views (help-call button flips NPR side live!)
+       03 resources   -> Both Views (50% Month-1 goal + 3 entry paths + FY27 diff)
+       04 onboarding  -> Both Views (empathetic Station View + "What you'll get")
+       05 tours       -> Both Views
+       06 consent     -> Both Views
+       07 inbox       -> NPR Team Only (hidden from Local Station View)
+       08 council     -> NPR Team Only (hidden from Local Station View)
    ========================================================================== */
 
 (function () {
@@ -15,11 +18,13 @@
   const ENGINE = window.NPR_PORTAL_ENGINE;
   if (!DATA || !ENGINE) return;
 
-  const TOUR_KEY = 'wb_tour_seen_npr-network-portal_v3';
+  const TOUR_KEY = 'wb_tour_seen_npr-network-portal_v4';
 
   const DEFAULT_STATE = {
-    viewMode: 'team', // 'team' | 'station'
+    preferredView: 'team', // 'team' | 'station'
     activeStationViewId: 'wblu',
+    benefitsTierPreview: 'Collaboration',
+    lastEntryPath: '',
 
     stations: DATA.stations,
     selectedStationId: DATA.stations[0].id,
@@ -70,22 +75,22 @@
   const TOUR_SLIDES = [
     {
       kicker: 'Step 1 of 3 · Welcome',
-      title: 'Two connected views: NPR Team View and Local Station View',
-      body: 'I work in advancement today, and before this role I worked with 30+ nonprofit clients. I know I still have a lot to learn about how NPR works day to day, so I built this set of 6 simple tools to show how I might help busy local stations.'
+      title: 'Two views — only where both sides actually need one',
+      body: 'I work in advancement today, and before this role I worked with 30+ nonprofit clients. I know I still have a lot to learn about how NPR works day to day, so I built this set of simple tools to show how I might help busy local stations.'
     },
     {
-      kicker: 'Step 2 of 3 · Why There Are Two Views',
-      title: 'One view for the NPR team, and a calmer view for local stations',
+      kicker: 'Step 2 of 3 · How the 8 Tabs Split Up',
+      title: 'Clear boundaries so neither side sees clutter',
       bullets: [
-        'NPR Team View (My Role) — Track deadlines across all stations, answer common emails, keep NPR promo teams on time, score HQ tours fairly, lock donor outreach until stations say "yes", and plan Advisory Council meetings.',
-        'Local Station View (What Stations See) — Pick any example station to see a clean, plain-English page with only their own checklist, up-to-date guides, training dates, HQ tour form, donor permission lock, and feedback box.',
-        'Try both together — Anything a station submits in Local Station View shows up immediately when you switch back to NPR Team View.'
+        '01 Tier Benefits — Made for local stations (Collaboration, Music, Membership) to see what comes with their tier and how to claim it.',
+        '02 to 06 (Shared Tools) — Show an NPR Team View | Local Station View switcher at the top. Try asking for a 10-min help call or opening a guide as a station, then switch back to NPR Team View to see it update live.',
+        '07 Shared Inbox & Replies + 08 Council & Station Notes — NPR Team Only. These stay completely hidden in Local Station View because stations do not need them.'
       ]
     },
     {
-      kicker: 'Step 3 of 3 · Try Anything Out',
-      title: 'Every button works and all station names are made-up examples',
-      body: 'Switch between views at the top bar anytime, check off boxes, submit a tour request as a station, or copy a 1-page Director summary. Everything saves right in your browser, and you can click "Reset Examples" anytime.'
+      kicker: 'Step 3 of 3 · Try Two Quick Flows',
+      title: 'Made-up examples, live browser updates',
+      body: 'In Local Station View, click "Ask NPR for a 10-Min Help Call" in Tool 02 and watch it flip to "Call This Station Today" on the NPR side. Or pick KSND-FM in Tool 03 and read a guide to push the Month-1 Shared Resource Library goal from 38% to 50%.'
     }
   ];
 
@@ -98,20 +103,39 @@
       .replace(/'/g, '&#39;');
   }
 
+  function getMod(modId) {
+    return DATA.modules.find(m => m.id === modId) || DATA.modules[0];
+  }
+
+  function getEffectiveView(mod) {
+    if (mod.viewScope === 'station-only') return 'station';
+    if (mod.viewScope === 'team-only') return 'team';
+    return state.preferredView === 'station' ? 'station' : 'team';
+  }
+
+  function getVisibleModules() {
+    if (state.preferredView === 'station') {
+      return DATA.modules.filter(m => m.viewScope !== 'team-only');
+    }
+    return DATA.modules;
+  }
+
+  function getActiveStation() {
+    return state.stations.find(s => s.id === state.activeStationViewId) || state.stations[0];
+  }
+
   function showToast(msg) {
     const el = document.getElementById('portalToast');
     if (!el) return;
     el.textContent = msg;
     el.classList.add('is-visible');
     clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => el.classList.remove('is-visible'), 2800);
+    showToast._t = setTimeout(() => el.classList.remove('is-visible'), 3000);
   }
 
   function copyText(text, successMsg) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => {
-        showToast(successMsg || 'Copied!');
-      }).catch(() => fallbackCopy(text, successMsg));
+      navigator.clipboard.writeText(text).then(() => showToast(successMsg || 'Copied!')).catch(() => fallbackCopy(text, successMsg));
     } else {
       fallbackCopy(text, successMsg);
     }
@@ -146,16 +170,14 @@
     return `<span class="badge badge-neutral">Membership</span>`;
   }
 
-  function getActiveStation() {
-    return state.stations.find(s => s.id === state.activeStationViewId) || state.stations[0];
-  }
-
   function syncUrl() {
     if (window.history && window.history.replaceState) {
+      const mod = getMod(activeModuleId);
+      const eff = getEffectiveView(mod);
       const url = new URL(window.location.href);
-      url.searchParams.set('view', state.viewMode);
       url.searchParams.set('module', activeModuleId);
-      if (state.viewMode === 'station') {
+      url.searchParams.set('view', eff);
+      if (eff === 'station') {
         url.searchParams.set('station', state.activeStationViewId);
       } else {
         url.searchParams.delete('station');
@@ -164,88 +186,155 @@
     }
   }
 
-  function setViewMode(mode) {
-    state.viewMode = mode === 'station' ? 'station' : 'team';
+  function setPreferredView(mode) {
+    state.preferredView = mode === 'station' ? 'station' : 'team';
+    // If switching to station view while on a team-only tab, gently jump to Shared Resource Library
+    const curMod = getMod(activeModuleId);
+    if (state.preferredView === 'station' && curMod.viewScope === 'team-only') {
+      activeModuleId = 'resources';
+    }
     persist();
     syncUrl();
+    renderAll();
+  }
+
+  function setActiveModule(modId, shouldSync) {
+    const mod = DATA.modules.find(m => m.id === modId) || DATA.modules[0];
+    if (state.preferredView === 'station' && mod.viewScope === 'team-only') {
+      activeModuleId = 'resources';
+    } else {
+      activeModuleId = mod.id;
+    }
+    if (shouldSync !== false) syncUrl();
+    renderAll();
+  }
+
+  function renderAll() {
     renderViewSwitcher();
     renderTabs();
     renderOrientation();
     renderStage();
   }
 
-  function setActiveModule(modId, shouldSync) {
-    if (!DATA.modules.some(m => m.id === modId)) modId = 'readiness';
-    activeModuleId = modId;
-    if (shouldSync !== false) syncUrl();
-    renderTabs();
-    renderOrientation();
-    renderStage();
-  }
-
+  // ---------- Context-Aware Top Bar (Only Shows Toggle When Both Views Apply) ----------
   function renderViewSwitcher() {
     const bar = document.getElementById('viewSwitcherBar');
     if (!bar) return;
-    const isStation = state.viewMode === 'station';
+    const mod = getMod(activeModuleId);
     const curStation = getActiveStation();
 
-    bar.classList.toggle('is-station-mode', isStation);
-    bar.innerHTML = `
-      <div class="view-toggle-group" role="group" aria-label="Switch between NPR Team View and Local Station View">
-        <button type="button" class="view-toggle-btn ${!isStation ? 'is-active' : ''}" data-view="team">
-          NPR Team View (My Role)
-        </button>
-        <button type="button" class="view-toggle-btn ${isStation ? 'is-active' : ''}" data-view="station">
-          Local Station View (What Stations See)
-        </button>
-      </div>
-      <div class="view-context-note">
-        ${isStation
-          ? `<strong>Viewing as a local station manager:</strong> Simple, private view showing only <strong>${esc(curStation.callLetters)}</strong>—zero internal NPR notes or other stations’ data. Changes you make here show up live in NPR Team View.`
-          : `<strong>Viewing as NPR Network Philanthropy (Senior Manager &amp; team):</strong> Full network controls across all stations, inbox replies, internal team deadlines, HQ tour scoring, permission locks, and Director summaries.`
-        }
-      </div>
-      ${isStation ? `
-        <label class="station-picker-pill">
-          <span>Preview station:</span>
-          <select id="stationViewSelect" aria-label="Choose example station to preview">
-            ${state.stations.map(s => `<option value="${s.id}" ${s.id === curStation.id ? 'selected' : ''}>${esc(s.callLetters)} (${esc(s.tier)})</option>`).join('')}
-          </select>
-        </label>
-      ` : ''}
-    `;
+    bar.classList.remove('is-station-mode', 'is-team-only', 'is-station-only');
+
+    if (mod.viewScope === 'station-only') {
+      bar.classList.add('is-station-only');
+      bar.innerHTML = `
+        <div class="view-context-note">
+          <span class="badge badge-blue" style="margin-right:0.45rem;">Station Page</span>
+          <strong>Made for local stations</strong> to see what comes with their tier — no separate internal view needed. Any NPR staffer can open this same page to double-check a tier rule.
+        </div>
+        <div style="display:flex; gap:0.55rem; align-items:center; flex-wrap:wrap;">
+          <label class="station-picker-pill">
+            <span>Preview as station:</span>
+            <select id="stationViewSelect" aria-label="Choose example station">
+              ${state.stations.map(s => `<option value="${s.id}" ${s.id === curStation.id ? 'selected' : ''}>${esc(s.callLetters)} (${esc(s.tier)})</option>`).join('')}
+            </select>
+          </label>
+          <button type="button" class="btn btn-sm btn-dark" id="switchBackTeamBtn" ${state.preferredView === 'team' ? 'hidden' : ''}>Switch to NPR Team View</button>
+        </div>
+      `;
+    } else if (mod.viewScope === 'team-only') {
+      bar.classList.add('is-team-only');
+      bar.innerHTML = `
+        <div class="view-context-note">
+          <span class="badge badge-black" style="margin-right:0.45rem;">NPR Team Only</span>
+          <strong>Internal tool (hidden from local stations).</strong> Stations do not need an inbox reply queue, Advisory Council agenda builder, or internal Salesforce notes — they send questions and ideas from <strong>Shared Resource Library</strong>.
+        </div>
+        <button type="button" class="btn btn-sm btn-npr-blue" id="jumpStationViewFromTeamOnly">See What Stations See Instead &rarr;</button>
+      `;
+    } else {
+      const isStation = getEffectiveView(mod) === 'station';
+      if (isStation) bar.classList.add('is-station-mode');
+      bar.innerHTML = `
+        <div class="view-toggle-group" role="group" aria-label="Switch between NPR Team View and Local Station View">
+          <button type="button" class="view-toggle-btn ${!isStation ? 'is-active' : ''}" data-view="team">
+            NPR Team View (My Role)
+          </button>
+          <button type="button" class="view-toggle-btn ${isStation ? 'is-active' : ''}" data-view="station">
+            Local Station View (What Stations See)
+          </button>
+        </div>
+        <div class="view-context-note">
+          ${isStation
+            ? `<strong>Viewing as ${esc(curStation.callLetters)}:</strong> Simple, private view for this station only — zero internal NPR notes. Updates here sync straight to NPR Team View.`
+            : `<strong>Viewing as NPR Network Philanthropy:</strong> Full internal view across all stations. Tabs 07 &amp; 08 stay hidden from stations.`
+          }
+        </div>
+        ${isStation ? `
+          <label class="station-picker-pill">
+            <span>Preview station:</span>
+            <select id="stationViewSelect" aria-label="Choose example station to preview">
+              ${state.stations.map(s => `<option value="${s.id}" ${s.id === curStation.id ? 'selected' : ''}>${esc(s.callLetters)} (${esc(s.tier)})</option>`).join('')}
+            </select>
+          </label>
+        ` : ''}
+      `;
+    }
 
     bar.querySelectorAll('[data-view]').forEach(btn => {
-      btn.addEventListener('click', () => setViewMode(btn.dataset.view));
+      btn.addEventListener('click', () => setPreferredView(btn.dataset.view));
     });
 
     const stSel = document.getElementById('stationViewSelect');
     if (stSel) {
       stSel.addEventListener('change', () => {
         state.activeStationViewId = stSel.value;
+        const chosen = getActiveStation();
+        state.benefitsTierPreview = chosen.tier;
         persist();
         syncUrl();
-        renderViewSwitcher();
-        renderStage();
+        renderAll();
       });
     }
+
+    const backTeamBtn = document.getElementById('switchBackTeamBtn');
+    if (backTeamBtn) backTeamBtn.addEventListener('click', () => setPreferredView('team'));
+
+    const jumpStBtn = document.getElementById('jumpStationViewFromTeamOnly');
+    if (jumpStBtn) jumpStBtn.addEventListener('click', () => {
+      state.preferredView = 'station';
+      activeModuleId = 'resources';
+      persist();
+      syncUrl();
+      renderAll();
+    });
   }
 
   function renderTabs() {
     const list = document.getElementById('moduleTabList');
     const counter = document.getElementById('tabRailCounter');
     if (!list) return;
-    const isStation = state.viewMode === 'station';
-    const idx = DATA.modules.findIndex(m => m.id === activeModuleId);
+    const isStationMode = state.preferredView === 'station';
+    const visible = getVisibleModules();
+    const idx = visible.findIndex(m => m.id === activeModuleId);
     if (counter) {
-      counter.textContent = `${isStation ? 'STATION VIEW' : 'NPR TEAM VIEW'} · TOOL ${idx + 1} OF ${DATA.modules.length}`;
+      counter.textContent = isStationMode
+        ? `LOCAL STATION VIEW · ${idx + 1} OF ${visible.length} STATION TABS`
+        : `NPR TEAM VIEW · ${idx + 1} OF ${visible.length} TOOLS (TABS 07–08 HIDDEN FROM STATIONS)`;
     }
-    list.innerHTML = DATA.modules.map(m => {
+    list.innerHTML = visible.map((m, i) => {
       const selected = m.id === activeModuleId;
-      const label = isStation ? m.stationTitle : m.teamTitle;
-      return `<button type="button" class="tab-btn" role="tab" aria-selected="${selected ? 'true' : 'false'}" style="--tab-accent:${isStation ? '#237BBD' : m.accent}" data-mod="${m.id}">
-        <span class="tab-num">${m.number}</span>
+      const label = isStationMode ? (m.stationTitle || m.teamTitle) : m.teamTitle;
+      const numLabel = isStationMode ? String(i + 1).padStart(2, '0') : m.number;
+      let scopeChip = '';
+      if (!isStationMode && m.viewScope === 'station-only') {
+        scopeChip = '<span class="tab-scope-dot tab-scope-station">Station</span>';
+      } else if (!isStationMode && m.viewScope === 'team-only') {
+        scopeChip = '<span class="tab-scope-dot tab-scope-team">Team Only</span>';
+      }
+      return `<button type="button" class="tab-btn" role="tab" aria-selected="${selected ? 'true' : 'false'}" style="--tab-accent:${isStationMode ? '#237BBD' : m.accent}" data-mod="${m.id}">
+        <span class="tab-num">${numLabel}</span>
         <span>${esc(label)}</span>
+        ${scopeChip}
       </button>`;
     }).join('');
 
@@ -255,69 +344,256 @@
   }
 
   function renderOrientation() {
-    const mod = DATA.modules.find(m => m.id === activeModuleId);
+    const mod = getMod(activeModuleId);
     const titleEl = document.getElementById('stageTitle');
     const ruleEl = document.getElementById('stageTechRule');
     const prevBtn = document.getElementById('prevModuleBtn');
     const nextBtn = document.getElementById('nextModuleBtn');
-    if (!mod) return;
-    const isStation = state.viewMode === 'station';
-    if (titleEl) titleEl.textContent = `${mod.number} · ${isStation ? mod.stationTitle : mod.teamTitle}`;
+    const visible = getVisibleModules();
+    const idx = visible.findIndex(m => m.id === activeModuleId);
+    const eff = getEffectiveView(mod);
+    const numLabel = state.preferredView === 'station' ? String(idx + 1).padStart(2, '0') : mod.number;
+    if (titleEl) titleEl.textContent = `${numLabel} · ${eff === 'station' ? (mod.stationTitle || mod.teamTitle) : mod.teamTitle}`;
     if (ruleEl) {
-      ruleEl.textContent = isStation
+      ruleEl.textContent = eff === 'station'
         ? mod.stationSummary
-        : `When to use email vs. a phone call: ${mod.whenToCall}`;
+        : `How we decide: ${mod.whenToCall}`;
     }
-    const idx = DATA.modules.findIndex(m => m.id === activeModuleId);
     if (prevBtn) prevBtn.disabled = idx <= 0;
-    if (nextBtn) nextBtn.disabled = idx >= DATA.modules.length - 1;
+    if (nextBtn) nextBtn.disabled = idx >= visible.length - 1;
   }
 
   function renderStage() {
     const stage = document.getElementById('portalStage');
     if (!stage) return;
-    if (state.viewMode === 'station') {
-      switch (activeModuleId) {
-        case 'readiness': renderStationChecklistView(stage); break;
-        case 'resources': renderStationGuidesView(stage); break;
-        case 'onboarding': renderStationTrainingView(stage); break;
-        case 'tours': renderStationTourRequestView(stage); break;
-        case 'consent': renderStationPermissionsView(stage); break;
-        case 'council': renderStationFeedbackView(stage); break;
-        default: renderStationChecklistView(stage);
-      }
-      return;
-    }
+    const mod = getMod(activeModuleId);
+    const eff = getEffectiveView(mod);
 
-    switch (activeModuleId) {
-      case 'readiness': renderReadinessModule(stage); break;
-      case 'resources': renderResourcesModule(stage); break;
-      case 'onboarding': renderOnboardingModule(stage); break;
-      case 'tours': renderToursModule(stage); break;
-      case 'consent': renderConsentModule(stage); break;
-      case 'council': renderCouncilModule(stage); break;
-      default: renderReadinessModule(stage);
+    if (mod.id === 'benefits') { renderBenefitsPage(stage); return; }
+    if (mod.id === 'inbox') { renderInboxModule(stage); return; }
+    if (mod.id === 'council') { renderCouncilModule(stage); return; }
+
+    if (eff === 'station') {
+      if (mod.id === 'readiness') renderStationChecklistView(stage);
+      else if (mod.id === 'resources') renderStationLibraryView(stage);
+      else if (mod.id === 'onboarding') renderStationTrainingView(stage);
+      else if (mod.id === 'tours') renderStationTourRequestView(stage);
+      else if (mod.id === 'consent') renderStationPermissionsView(stage);
+    } else {
+      if (mod.id === 'readiness') renderTeamReadinessView(stage);
+      else if (mod.id === 'resources') renderTeamLibraryView(stage);
+      else if (mod.id === 'onboarding') renderTeamTrainingView(stage);
+      else if (mod.id === 'tours') renderTeamToursView(stage);
+      else if (mod.id === 'consent') renderTeamConsentView(stage);
     }
   }
 
-  // =========================================================================
-  // LOCAL STATION VIEW (WHAT A STATION MANAGER SEES — ALL 6 TOOLS)
-  // =========================================================================
+  // ---------- Reusable Guide Reader Modal (with FY27 Collaborative Guidelines Diff!) ----------
+  function openGuideModal(doc, stationAccessNote) {
+    const modal = document.getElementById('guideModal');
+    const title = document.getElementById('guideModalTitle');
+    const body = document.getElementById('guideModalBody');
+    const meta = document.getElementById('guideModalMeta');
+    if (!modal || !title || !body) return;
+    if (meta) meta.textContent = `${doc.verifiedDate} · ${doc.readTime || '2-min read'}`;
+    title.textContent = doc.title;
 
-  // Station 01: My Funding Checklist
+    let html = '';
+    if (stationAccessNote) {
+      html += `<div class="gate-banner gate-unlocked" style="margin-bottom:0.85rem;"><span>${esc(stationAccessNote)}</span></div>`;
+    }
+    html += `<p style="font-size:0.93rem; color:var(--ink); margin-top:0;">${esc(doc.summary)}</p>`;
+
+    if (doc.isGuidelines && DATA.collaborativeGuidelinesDiff) {
+      const diff = DATA.collaborativeGuidelinesDiff;
+      html += `
+        <div class="card card-muted" style="margin:0.85rem 0;">
+          <h4 style="margin-bottom:0.25rem;">What Changed in ${esc(diff.version)} (Before vs. After)</h4>
+          <p style="font-size:0.85rem; color:var(--ink-muted); margin-top:0;">${esc(diff.summary)}</p>
+          ${diff.changes.map(ch => `
+            <div style="margin-top:0.7rem;">
+              <strong style="font-size:0.86rem; color:var(--npr-black);">${esc(ch.topic)}</strong>
+              <div class="diff-grid">
+                <div class="diff-old"><strong style="display:block; color:var(--npr-red-dark); font-size:0.72rem; text-transform:uppercase; margin-bottom:0.2rem;">Old Dense Wording</strong>${esc(ch.before)}</div>
+                <div class="diff-new"><strong style="display:block; color:var(--green); font-size:0.72rem; text-transform:uppercase; margin-bottom:0.2rem;">FY27 Plain-English Update</strong>${esc(ch.after)}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    if (Array.isArray(doc.fullPreview) && doc.fullPreview.length) {
+      html += `<h4 style="margin:0.85rem 0 0.45rem;">Inside This Guide</h4><ul style="margin:0; padding-left:1.2rem; display:grid; gap:0.45rem; font-size:0.9rem;">${doc.fullPreview.map(p => `<li>${esc(p)}</li>`).join('')}</ul>`;
+    }
+
+    body.innerHTML = html;
+    modal.hidden = false;
+  }
+
+  function closeGuideModal() {
+    const modal = document.getElementById('guideModal');
+    if (modal) modal.hidden = true;
+  }
+
+  function markStationRepoAccessed(stationObj, viaLabel) {
+    const wasNew = !stationObj.repoAccessedMonth1;
+    stationObj.repoAccessedMonth1 = true;
+    stationObj.repoAccessVia = viaLabel || stationObj.repoAccessVia || 'Direct Library link';
+    state.lastEntryPath = viaLabel || '';
+    persist();
+    return wasNew;
+  }
+
+  // =========================================================================
+  // TAB 01: TIER BENEFITS PAGE (STATION PAGE — NO TEAM VS. STATION TOGGLE)
+  // =========================================================================
+  function renderBenefitsPage(stage) {
+    const curStation = getActiveStation();
+    const activeTier = DATA.tierDetails[state.benefitsTierPreview] ? state.benefitsTierPreview : curStation.tier;
+    const t = DATA.tierDetails[activeTier];
+    const stationMatchesTier = curStation.tier === activeTier;
+
+    stage.innerHTML = `
+      <div class="howto-strip">
+        <strong>How to use this page:</strong> Pick a membership tier below to see everything included, what is required if your station wants FY27 Q3 NPR Network funding, what is optional, and exactly where to click to use each benefit.
+      </div>
+
+      <div class="filter-bar" style="justify-content:space-between;">
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          ${['Collaboration', 'Music', 'Membership'].map(tierName => `
+            <button type="button" class="pill-toggle ${activeTier === tierName ? 'is-active' : ''}" data-pick-tier="${tierName}">
+              ${esc(tierName)} Tier ${curStation.tier === tierName ? '· ' + esc(curStation.callLetters) : ''}
+            </button>
+          `).join('')}
+        </div>
+        ${stationMatchesTier ? `
+          <button type="button" class="btn btn-sm ${curStation.checklist.tierBriefed ? 'btn-npr-blue' : 'btn-npr-red'}" id="confirmTierUnderstoodBtn">
+            ${curStation.checklist.tierBriefed ? '✓ Marked Understood for ' + esc(curStation.callLetters) : 'I Understand My Tier Benefits (' + esc(curStation.callLetters) + ')'}
+          </button>
+        ` : ''}
+      </div>
+
+      <div class="benefits-tier-card" style="--tier-color:${t.accent};">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.8rem; flex-wrap:wrap;">
+          <div>
+            <span class="badge ${activeTier === 'Music' ? 'badge-red' : activeTier === 'Collaboration' ? 'badge-blue' : 'badge-black'}">${esc(t.name)}</span>
+            <h3 style="margin-top:0.45rem; font-size:1.3rem;">What Comes With ${esc(t.name)}</h3>
+            <p style="margin:0.2rem 0 0; font-size:0.93rem; color:var(--ink-muted); max-width:68ch;">${esc(t.tagline)}</p>
+          </div>
+          <span class="badge ${t.fundingRequired ? 'badge-amber' : 'badge-green'}">
+            ${t.fundingRequired ? 'NPR+ & Streamline Required for FY27 Q3 Funding' : 'No Required Tech Programs for Funding'}
+          </span>
+        </div>
+
+        <div class="note-callout" style="margin-top:0.9rem; border-left-color:${t.accent}; background:${t.fundingRequired ? 'var(--amber-soft)' : 'var(--green-soft)'}; border-color:var(--border);">
+          <strong style="color:${t.fundingRequired ? 'var(--amber)' : 'var(--green)'};">Funding Rule in Plain English</strong>
+          ${esc(t.fundingRule)}
+        </div>
+
+        <h4 style="margin:1rem 0 0.55rem;">Included Right Away (How to Claim Each Benefit)</h4>
+        ${t.includedNow.map(b => `
+          <div class="claim-row">
+            <div style="flex:1; min-width:220px;">
+              <strong style="font-size:0.92rem;">${esc(b.item)}</strong>
+              <div style="font-size:0.84rem; color:var(--ink-muted); margin-top:0.15rem;">${esc(b.howToClaim)}</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-npr-blue" data-jump-benefit="${esc(b.moduleId)}">${esc(b.cta)} &rarr;</button>
+          </div>
+        `).join('')}
+
+        <div class="grid-2" style="margin-top:1rem;">
+          <div class="card card-muted">
+            <h4>${t.requiredForFunding.length ? 'Required for FY27 Q3 Funding' : 'Required Tech Setup'}</h4>
+            ${t.requiredForFunding.length ? `
+              <ul style="margin:0.4rem 0 0; padding-left:1.15rem; font-size:0.88rem; display:grid; gap:0.4rem;">
+                ${t.requiredForFunding.map(r => `<li><strong>${esc(r.item)}:</strong> ${esc(r.note)}</li>`).join('')}
+              </ul>
+            ` : `<p style="font-size:0.88rem; color:var(--green); margin:0.35rem 0 0;"><strong>None!</strong> Membership Tier stations do not have to turn on NPR+ or Streamline to keep their membership benefits.</p>`}
+          </div>
+
+          <div class="card card-muted">
+            <h4>Optional Extra Help (Never Required)</h4>
+            <ul style="margin:0.4rem 0 0; padding-left:1.15rem; font-size:0.88rem; display:grid; gap:0.4rem;">
+              ${t.optionalPrograms.map(o => `<li><strong>${esc(o.item)}:</strong> ${esc(o.note)}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <p style="font-size:0.84rem; color:var(--ink-muted); margin:0.9rem 0 0;"><strong>What if a deadline slips?</strong> ${esc(t.missedDeadlineNote)}</p>
+      </div>
+
+      <div class="card">
+        <h3>Side-by-Side Comparison: All 3 Tiers</h3>
+        <div class="table-wrap" style="margin-top:0.6rem;">
+          <table>
+            <thead>
+              <tr><th>Benefit or Rule</th><th>Collaboration</th><th>Music</th><th>Membership</th></tr>
+            </thead>
+            <tbody>
+              ${DATA.tierComparisonRows.map(row => `
+                <tr>
+                  <td><strong>${esc(row.feature)}</strong></td>
+                  <td>${esc(row.col)}</td>
+                  <td>${esc(row.mus)}</td>
+                  <td>${esc(row.mem)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+
+    stage.querySelectorAll('[data-pick-tier]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.benefitsTierPreview = btn.dataset.pickTier;
+        persist();
+        renderBenefitsPage(stage);
+      });
+    });
+
+    stage.querySelectorAll('[data-jump-benefit]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.preferredView = 'station';
+        setActiveModule(btn.dataset.jumpBenefit, true);
+      });
+    });
+
+    const confirmBtn = document.getElementById('confirmTierUnderstoodBtn');
+    if (confirmBtn) confirmBtn.addEventListener('click', () => {
+      curStation.checklist.tierBriefed = true;
+      state.crmLogs.unshift({
+        date: new Date().toISOString().slice(0, 10),
+        station: curStation.callLetters,
+        tier: curStation.tier,
+        channel: 'Tier Benefits Page',
+        mode: 'Self-Service',
+        summary: `${curStation.devLead} confirmed they understand ${curStation.tier} Tier benefits.`,
+        owner: 'Station Self-Serve'
+      });
+      persist();
+      renderBenefitsPage(stage);
+      showToast(`Saved! ${curStation.callLetters} is marked as briefed on the NPR Team Tracker.`);
+    });
+  }
+
+  // =========================================================================
+  // TAB 02: STATION DEADLINE TRACKER (TEAM) / MY FUNDING CHECKLIST (STATION)
+  // =========================================================================
   function renderStationChecklistView(stage) {
     const st = getActiveStation();
     const ev = ENGINE.evaluateStation(st);
-    const benefits = DATA.tierBenefitsSummary[st.tier] || [];
+    const benefits = (DATA.tierDetails[st.tier] && DATA.tierDetails[st.tier].requiredForFunding) || [];
     const needsFundingSteps = st.tier === 'Collaboration' || st.tier === 'Music';
 
     stage.innerHTML = `
       <div class="howto-strip">
-        <strong>Welcome, ${esc(st.devLead)} (${esc(st.callLetters)}):</strong> Everything below is just for your station. Check off steps as your team finishes them, read what your tier includes, or ask NPR for a quick 10-minute help call if anything is blocking you.
+        <strong>Welcome, ${esc(st.devLead)} (${esc(st.callLetters)}):</strong> Everything here is private to your station. Check off steps as you finish them. If you get stuck, click <strong>Ask NPR for a 10-Min Help Call</strong> below — it immediately flips your station to <strong>"Call This Station Today"</strong> on the NPR team’s tracker.
       </div>
 
-      <div class="gate-banner ${ev.revEligible ? 'gate-unlocked' : 'gate-locked'}">
-        <span>${ev.revEligible ? 'ALL SET FOR FY27 FUNDING' : 'ACTION NEEDED BEFORE DEADLINE'}</span>
+      <div class="gate-banner ${st.helpCallRequested ? 'gate-locked' : ev.revEligible ? 'gate-unlocked' : 'gate-locked'}">
+        <span>${st.helpCallRequested ? 'HELP CALL REQUESTED' : ev.revEligible ? 'ALL SET FOR FY27 FUNDING' : 'ACTION NEEDED BEFORE DEADLINE'}</span>
         <span style="font-size:0.84rem; font-weight:600;">${esc(ev.stationFriendlyStatus)}</span>
       </div>
 
@@ -345,20 +621,45 @@
             </label>
           `).join('')}
 
-          <div style="margin-top:1rem; display:flex; gap:0.6rem; flex-wrap:wrap;">
-            <button type="button" class="btn btn-npr-red btn-sm" id="requestHelpCallBtn">Ask NPR for a 10-Min Help Call</button>
-            <button type="button" class="btn btn-sm" id="jumpStationGuidesBtn">Open 1-Page Setup Guides &rarr;</button>
+          <div style="margin-top:1rem; padding-top:0.85rem; border-top:1px solid var(--border);">
+            ${st.helpCallRequested ? `
+              <div class="note-callout" style="margin:0 0 0.65rem;">
+                <strong>Call Request Sent (${esc(st.helpCallRequestedAt || 'Today')})</strong>
+                NPR Team View now flags <strong>${esc(st.callLetters)}</strong> as <strong>"Call This Station Today."</strong>
+                ${st.helpCallNote ? `<div style="margin-top:0.25rem;">Your note: "${esc(st.helpCallNote)}"</div>` : ''}
+              </div>
+              <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-dark" id="jumpTeamCheckBtn">Switch to NPR Team View to See It &rarr;</button>
+                <button type="button" class="btn btn-sm" id="cancelHelpCallBtn">Cancel Call Request</button>
+              </div>
+            ` : `
+              <div class="field-group" style="margin-bottom:0.65rem;">
+                <label for="helpCallNoteInput">Optional short note (what are you stuck on?)</label>
+                <input id="helpCallNoteInput" class="input" placeholder="Example: Waiting on our finance office to sign the Streamline form">
+              </div>
+              <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+                <button type="button" class="btn btn-npr-red btn-sm" id="requestHelpCallBtn">Ask NPR for a 10-Min Help Call</button>
+                <button type="button" class="btn btn-sm" id="jumpStationBenefitsBtn">Review My Tier Benefits &rarr;</button>
+              </div>
+            `}
           </div>
         </div>
 
         <div class="card">
-          <h3>What Your ${esc(st.tier)} Tier Includes</h3>
-          <ul style="margin:0.5rem 0 0.9rem; padding-left:1.15rem; display:grid; gap:0.5rem; font-size:0.9rem;">
-            ${benefits.map(b => `<li>${esc(b)}</li>`).join('')}
-          </ul>
-          <div class="note-callout" style="margin:0;">
-            <strong>Good to Know</strong>
-            Updating any checkbox here automatically updates the NPR team’s checklist too, so nobody sends you reminders for steps you already finished.
+          <h3>Quick Reminder: ${esc(st.tier)} Tier Funding Rules</h3>
+          ${needsFundingSteps ? `
+            <ul style="margin:0.5rem 0 0.9rem; padding-left:1.15rem; display:grid; gap:0.5rem; font-size:0.9rem;">
+              ${benefits.map(b => `<li><strong>${esc(b.item)}:</strong> ${esc(b.note)}</li>`).join('')}
+              <li><strong>Basic Donor Data Matching:</strong> Optional, never required for funding.</li>
+            </ul>
+          ` : `
+            <p style="font-size:0.9rem; color:var(--ink-muted); margin:0.4rem 0 0.9rem;">
+              NPR+, Streamline, and Basic Donor Data Matching are all <strong>optional</strong> for Membership Tier stations. Check off what helps your team and skip the rest.
+            </p>
+          `}
+          <div class="note-callout" style="margin:0; border-left-color:var(--npr-blue); background:var(--npr-blue-soft); border-color:rgba(35,123,189,0.28);">
+            <strong style="color:var(--npr-blue-dark);">Connected to the NPR Team</strong>
+            Checking any box or requesting a call updates the NPR Team View right away — so nobody reminds you about a step you already finished.
           </div>
         </div>
       </div>
@@ -369,438 +670,62 @@
         st.checklist[cb.dataset.stCheck] = cb.checked;
         persist();
         renderStationChecklistView(stage);
-        showToast(`Saved for ${st.callLetters}! (Synced with NPR Team View)`);
+        showToast(`Saved for ${st.callLetters}! Synced with NPR Team View.`);
       });
     });
 
     const callBtn = document.getElementById('requestHelpCallBtn');
     if (callBtn) callBtn.addEventListener('click', () => {
+      const noteEl = document.getElementById('helpCallNoteInput');
+      const note = noteEl ? noteEl.value.trim() : '';
+      const today = new Date().toISOString().slice(0, 10);
+      st.helpCallRequested = true;
+      st.helpCallRequestedAt = today;
+      st.helpCallNote = note;
+      state.selectedStationId = st.id;
       state.crmLogs.unshift({
-        date: new Date().toISOString().slice(0, 10),
+        date: today,
         station: st.callLetters,
         tier: st.tier,
-        channel: 'Station Request',
-        mode: '1-on-1 Call',
-        summary: `${st.devLead} asked for a quick 10-minute help call from Local Station View.`,
+        channel: 'Station Help Request',
+        mode: 'Call This Station Today',
+        summary: note
+          ? `${st.devLead} asked for a 10-min help call: "${note}"`
+          : `${st.devLead} clicked "Ask NPR for a 10-Min Help Call" in Local Station View.`,
         owner: 'Sr. Manager'
       });
       persist();
-      showToast(`Help call requested! Switch to NPR Team View -> Tool 06 to see it logged.`);
+      renderStationChecklistView(stage);
+      showToast(`${st.callLetters} flipped to "Call This Station Today" on NPR Team View!`);
     });
 
-    const guideBtn = document.getElementById('jumpStationGuidesBtn');
-    if (guideBtn) guideBtn.addEventListener('click', () => setActiveModule('resources', true));
-  }
-
-  // Station 02: Guides & Get Help
-  function renderStationGuidesView(stage) {
-    const st = getActiveStation();
-    const filteredDocs = state.repoTaskFilter === 'all'
-      ? DATA.repositoryItems
-      : DATA.repositoryItems.filter(d => d.taskGroup === state.repoTaskFilter);
-
-    stage.innerHTML = `
-      <div class="howto-strip">
-        <strong>All guides in one place:</strong> Every guide below has a clear date showing it was checked for FY27. Need an answer right now? Send a quick message on the right.
-      </div>
-
-      <div class="split-layout">
-        <div>
-          <div class="filter-bar">
-            ${[
-              ['all', 'All Guides'],
-              ['claim', 'My Benefits'],
-              ['setup', 'NPR+ & Streamline'],
-              ['overlap', 'Shared Donor Rules'],
-              ['broken', 'Fix a Problem']
-            ].map(([k, lbl]) => `
-              <button type="button" class="pill-toggle ${state.repoTaskFilter === k ? 'is-active' : ''}" data-repo-filter="${k}">${lbl}</button>
-            `).join('')}
-          </div>
-
-          <div style="display:flex; flex-direction:column; gap:0.85rem;">
-            ${filteredDocs.map(doc => `
-              <div class="card">
-                <div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-bottom:0.4rem;">
-                  <span class="badge ${doc.status === 'current' ? 'badge-green' : 'badge-amber'}">${esc(doc.verifiedDate)}</span>
-                  <span class="badge badge-neutral">${esc(doc.taskLabel)}</span>
-                </div>
-                <h4>${esc(doc.title)}</h4>
-                <p style="font-size:0.89rem; color:var(--ink-muted); margin:0.35rem 0 0.55rem;">${esc(doc.summary)}</p>
-                <div style="font-size:0.85rem; background:var(--surface-tint); border:1px solid var(--border); padding:0.55rem 0.75rem; border-radius:6px;">
-                  <strong>Short Answer:</strong> ${esc(doc.keyTakeaway)}
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-
-        <div class="card card-accent" style="--card-accent:var(--npr-blue);">
-          <span class="eyebrow-pill eyebrow-blue">Ask NPR Support</span>
-          <h3 style="margin-top:0.45rem;">Send a Quick Question</h3>
-          <p style="font-size:0.86rem; color:var(--ink-muted); margin-top:0;">Not sure where to start or something broke? Send a short note to the Network Philanthropy inbox.</p>
-          <form id="stationHelpForm">
-            <div class="field-group">
-              <label for="stHelpTopic">What do you need help with?</label>
-              <select id="stHelpTopic" class="select">
-                <option value="mac-optional-match">Question about optional Basic Donor Data Matching</option>
-                <option value="mac-missing-assets">Looking for audio promos or digital fundraising files</option>
-                <option value="mac-new-lead">I am new and need help catching up on setup</option>
-                <option value="mac-donor-overlap">Urgent question about a shared major donor</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label for="stHelpText">Short note (optional)</label>
-              <textarea id="stHelpText" class="textarea" placeholder="Tell us what happened in 1 or 2 plain sentences..."></textarea>
-            </div>
-            <button type="submit" class="btn btn-npr-blue" style="width:100%;">Send to NPR Support Inbox</button>
-          </form>
-
-          ${state.stationHelpMessages.length ? `
-            <div style="margin-top:1rem;">
-              <h4>Your Sent Questions</h4>
-              ${state.stationHelpMessages.slice(0, 3).map(m => `
-                <div style="border:1px solid var(--border); border-radius:6px; padding:0.6rem 0.75rem; margin-bottom:0.45rem; font-size:0.84rem; background:var(--surface-tint);">
-                  <strong>${esc(m.station)}</strong> · ${esc(m.date)}<br>${esc(m.note)}
-                </div>
-              `).join('')}
-            </div>
-          ` : ''}
-        </div>
-      </div>
-    `;
-
-    stage.querySelectorAll('[data-repo-filter]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.repoTaskFilter = btn.dataset.repoFilter;
-        persist();
-        renderStationGuidesView(stage);
-      });
-    });
-
-    const form = document.getElementById('stationHelpForm');
-    if (form) form.addEventListener('submit', e => {
-      e.preventDefault();
-      const macroId = document.getElementById('stHelpTopic').value;
-      const note = document.getElementById('stHelpText').value.trim() || 'Requested help via station portal.';
-      state.macroCounts[macroId] = (state.macroCounts[macroId] || 1) + 1;
-      state.selectedMacroId = macroId;
-      state.macroStation = st.callLetters;
-      state.macroLead = st.devLead.split(' ')[0];
-      state.stationHelpMessages.unshift({
-        date: new Date().toISOString().slice(0, 10),
-        station: st.callLetters,
-        note
-      });
+    const cancelBtn = document.getElementById('cancelHelpCallBtn');
+    if (cancelBtn) cancelBtn.addEventListener('click', () => {
+      st.helpCallRequested = false;
+      st.helpCallNote = '';
+      st.helpCallRequestedAt = '';
       persist();
-      renderStationGuidesView(stage);
-      showToast('Sent! Switch to NPR Team View -> Tool 02 to see the inbox counter & reply.');
+      renderStationChecklistView(stage);
+      showToast('Help call request canceled.');
+    });
+
+    const jumpTeamBtn = document.getElementById('jumpTeamCheckBtn');
+    if (jumpTeamBtn) jumpTeamBtn.addEventListener('click', () => {
+      state.selectedStationId = st.id;
+      setPreferredView('team');
+    });
+
+    const benBtn = document.getElementById('jumpStationBenefitsBtn');
+    if (benBtn) benBtn.addEventListener('click', () => {
+      state.benefitsTierPreview = st.tier;
+      setActiveModule('benefits', true);
     });
   }
 
-  // Station 03: Training & Calendar
-  function renderStationTrainingView(stage) {
-    const st = getActiveStation();
-    const defaultKey = st.tier.toLowerCase();
-    const trackKey = state.activeTrackKey || defaultKey;
-    const track = DATA.onboardingTracks[trackKey] || DATA.onboardingTracks.collaboration;
-    const total = track.steps.length;
-    const done = track.steps.filter((_, i) => state.completedSteps[`${trackKey}_${i}`]).length;
-    const pct = Math.round((done / total) * 100);
-
-    stage.innerHTML = `
-      <div class="howto-strip">
-        <strong>Learn at your own pace:</strong> Pick your station’s tier (or choose <strong>New Lead Catch-Up</strong> if you are brand new) and see upcoming monthly Q&amp;A sessions and promo file drop dates.
-      </div>
-
-      <div class="split-layout">
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.7rem;">
-            <h3 style="margin:0;">My 90-Day Training Checklist</h3>
-            <strong style="font-family:var(--font-mono); color:var(--npr-blue);">${done} of ${total} (${pct}%)</strong>
-          </div>
-
-          <div class="filter-bar">
-            ${Object.entries(DATA.onboardingTracks).map(([k, t]) => `
-              <button type="button" class="pill-toggle ${trackKey === k ? 'is-active' : ''}" data-track-key="${k}">${esc(t.label)}</button>
-            `).join('')}
-          </div>
-
-          <p style="font-size:0.88rem; color:var(--ink-muted); margin-top:0;">${esc(track.audience)}</p>
-          <div class="progress-track" style="margin-bottom:0.9rem;"><div class="progress-fill" style="width:${pct}%"></div></div>
-
-          ${track.steps.map((step, idx) => {
-            const key = `${trackKey}_${idx}`;
-            const checked = Boolean(state.completedSteps[key]);
-            return `
-              <label class="check-row">
-                <input type="checkbox" data-step-key="${key}" ${checked ? 'checked' : ''}>
-                <div style="flex:1;">
-                  <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
-                    <strong style="font-size:0.8rem; color:var(--npr-blue);">${esc(step.phase)}</strong>
-                    <span class="badge badge-neutral">${esc(step.channel)}</span>
-                  </div>
-                  <div style="font-size:0.88rem; margin-top:0.15rem; ${checked ? 'text-decoration:line-through; color:var(--ink-soft);' : ''}">${esc(step.task)}</div>
-                </div>
-              </label>
-            `;
-          }).join('')}
-        </div>
-
-        <div class="card">
-          <h3>Upcoming Office Hours, Webinars &amp; Promo Dates</h3>
-          <p style="font-size:0.85rem; color:var(--ink-muted); margin-top:0;">Drop into any live Q&amp;A session—you can always ask questions anonymously if you prefer.</p>
-          <div style="display:flex; flex-direction:column; gap:0.65rem;">
-            ${state.cadenceEvents.map(ev => `
-              <div style="border:1px solid var(--border); border-radius:7px; padding:0.7rem 0.85rem; background:var(--surface-tint);">
-                <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
-                  <strong style="font-size:0.82rem; color:var(--npr-red);">${esc(ev.month)}</strong>
-                  <span class="badge badge-blue">${esc(ev.type)}</span>
-                </div>
-                <div style="font-weight:700; font-size:0.92rem; margin:0.2rem 0;">${esc(ev.title)}</div>
-                <div style="font-size:0.84rem; color:var(--ink-muted);">${esc(ev.focus)}</div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      </div>
-    `;
-
-    stage.querySelectorAll('[data-track-key]').forEach(btn => {
-      btn.addEventListener('click', () => { state.activeTrackKey = btn.dataset.trackKey; persist(); renderStationTrainingView(stage); });
-    });
-    stage.querySelectorAll('[data-step-key]').forEach(cb => {
-      cb.addEventListener('change', () => { state.completedSteps[cb.dataset.stepKey] = cb.checked; persist(); renderStationTrainingView(stage); });
-    });
-  }
-
-  // Station 04: Request an HQ Tour
-  function renderStationTourRequestView(stage) {
-    const st = getActiveStation();
-    const myTours = state.tours.filter(t => t.stationId === st.id || t.station.includes(st.callLetters));
-
-    stage.innerHTML = `
-      <div class="howto-strip">
-        <strong>Request an NPR Headquarters donor visit:</strong> Please submit requests 4 to 6 weeks before your donor’s trip. Private staff-hosted tours go first to active joint major-gift visits, and we always offer public tour welcomes or live Zoom Q&amp;As with producers when studio calendars are full.
-      </div>
-
-      <div class="split-layout">
-        <div class="card card-accent" style="--card-accent:var(--npr-blue);">
-          <h3>Submit a Tour Request for ${esc(st.callLetters)}</h3>
-          <form id="stationTourSubmitForm">
-            <div class="field-group">
-              <label for="stTourVisitor">Donor or Visitor Name</label>
-              <input id="stTourVisitor" class="input" placeholder="Example: Pat &amp; Jordan Rivera" required>
-            </div>
-            <div class="grid-2">
-              <div class="field-group">
-                <label for="stTourGift">Expected Joint Gift Goal ($ — 0 if thank-you visit)</label>
-                <input id="stTourGift" type="number" min="0" step="1000" class="input" value="25000">
-              </div>
-              <div class="field-group">
-                <label for="stTourStage">Type of Visit</label>
-                <select id="stTourStage" class="select">
-                  <option value="Ready to Ask Soon">Ready to Ask Soon (Joint Major Gift)</option>
-                  <option value="Active Joint Cultivation" selected>Active Joint Cultivation</option>
-                  <option value="Early Conversations">Early Conversations</option>
-                  <option value="Thank-You Visit Only">Thank-You Visit Only</option>
-                </select>
-              </div>
-            </div>
-            <div class="field-group">
-              <label for="stTourWhy">Short Note (Favorite shows, trip dates, or fundraising goal)</label>
-              <textarea id="stTourWhy" class="textarea" placeholder="Example: Donors visiting DC in May. Huge Tiny Desk fans and interested in supporting local music coverage." required></textarea>
-            </div>
-            <button type="submit" class="btn btn-npr-red">Send Request to NPR Team</button>
-          </form>
-        </div>
-
-        <div class="card">
-          <h3>Your Station’s Tour Requests</h3>
-          ${myTours.length ? myTours.map(t => `
-            <div style="border:1px solid var(--border); border-radius:7px; padding:0.75rem 0.9rem; margin-bottom:0.65rem; background:var(--surface-tint);">
-              <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
-                <strong>${esc(t.prospectName)}</strong>
-                <span class="badge ${t.score >= 78 ? 'badge-green' : t.score >= 56 ? 'badge-blue' : 'badge-neutral'}">${esc(t.decision)}</span>
-              </div>
-              <div style="font-size:0.84rem; color:var(--ink-muted); margin-top:0.3rem;">${esc(t.loggedOutcome)}</div>
-            </div>
-          `).join('') : `<p style="font-size:0.9rem; color:var(--ink-muted);">No tour requests saved for ${esc(st.callLetters)} yet. Submit one on the left and switch to <strong>NPR Team View</strong> to see it scored automatically!</p>`}
-        </div>
-      </div>
-    `;
-
-    const form = document.getElementById('stationTourSubmitForm');
-    if (form) form.addEventListener('submit', e => {
-      e.preventDefault();
-      const visitor = document.getElementById('stTourVisitor').value.trim();
-      const val = Number(document.getElementById('stTourGift').value) || 0;
-      const stageVal = document.getElementById('stTourStage').value;
-      const why = document.getElementById('stTourWhy').value.trim();
-      const reqObj = {
-        station: `${st.callLetters} (${st.name.replace(' (Example)', '')})`,
-        tier: st.tier,
-        prospectName: visitor,
-        prospectValue: val,
-        stage: stageVal,
-        hostAvailability: 'Available',
-        rationale: why
-      };
-      const scored = ENGINE.scoreHqTour(reqObj);
-      state.tours.unshift({
-        id: 'tour-' + Date.now(),
-        stationId: st.id,
-        ...reqObj,
-        score: scored.total,
-        decision: scored.decision,
-        loggedOutcome: 'Received from Local Station View — ready for NPR team scheduling.'
-      });
-      state.tourForm = reqObj;
-      persist();
-      renderStationTourRequestView(stage);
-      showToast('Tour request sent! Switch to NPR Team View -> Tool 04 to review it.');
-    });
-  }
-
-  // Station 05: My Donor Permissions
-  function renderStationPermissionsView(stage) {
-    const st = getActiveStation();
-    const myCases = state.cases.filter(c => (c.stationIds || []).includes(st.id) || c.stationsInvolved.includes(st.callLetters));
-
-    stage.innerHTML = `
-      <div class="howto-strip">
-        <strong>Our promise to ${esc(st.callLetters)}:</strong> NPR never reaches out to one of your matched major donors without a clear written "yes" from your station first. Below are any shared donor matches connected to your station.
-      </div>
-
-      ${myCases.length ? myCases.map(c => {
-        const gate = ENGINE.evaluateConsentGate(c.consentChecks);
-        return `
-          <div class="card card-accent" style="--card-accent:${gate.unlocked ? 'var(--green)' : 'var(--npr-red)'}; margin-bottom:1rem;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.55rem;">
-              <div>
-                <h3 style="margin:0;">${esc(c.title)}</h3>
-                <div style="font-size:0.84rem; color:var(--ink-muted); margin-top:0.2rem;">${esc(c.donorLabel)}</div>
-              </div>
-              <span class="badge ${gate.unlocked ? 'badge-green' : 'badge-red'}">${gate.unlocked ? 'You Approved Joint Plan' : 'Locked — Waiting on Your Yes'}</span>
-            </div>
-            <p style="font-size:0.88rem; margin:0.4rem 0;"><strong>Giving history:</strong> ${esc(c.givingHistory)}</p>
-            <p style="font-size:0.88rem; margin:0.4rem 0 0.85rem;"><strong>Current note:</strong> ${esc(c.stationPosition)}</p>
-            <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
-              <button type="button" class="btn btn-npr-blue btn-sm" data-st-approve="${c.id}">Say "Yes" — OK to Plan Together</button>
-              <button type="button" class="btn btn-npr-red btn-sm" data-st-pause="${c.id}">Pause — Please Call Us First</button>
-            </div>
-          </div>
-        `;
-      }).join('') : `
-        <div class="card">
-          <h3>No Pending Shared-Donor Requests for ${esc(st.callLetters)}</h3>
-          <p style="font-size:0.9rem; color:var(--ink-muted); margin-bottom:0;">Whenever a mid-level or major donor matches both ${esc(st.callLetters)} and NPR, it appears right here—and NPR outreach stays locked until you say yes. Try switching the preview station at the top to <strong>WBLU-FM</strong>, <strong>WGRD-FM</strong>, or <strong>WBAY-FM</strong> to test a live match.</p>
-        </div>
-      `}
-    `;
-
-    stage.querySelectorAll('[data-st-approve]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = state.cases.find(c => c.id === btn.dataset.stApprove);
-        if (target) {
-          target.consentChecks.relationshipConfirmed = true;
-          target.consentChecks.affirmativeConsent = true;
-          target.consentChecks.multiStationAligned = true;
-          target.consentChecks.jointCreditLogged = true;
-          state.selectedCaseId = target.id;
-          persist();
-          renderStationPermissionsView(stage);
-          showToast('Saved your "Yes"! NPR Team View -> Tool 05 is now unlocked.');
-        }
-      });
-    });
-
-    stage.querySelectorAll('[data-st-pause]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = state.cases.find(c => c.id === btn.dataset.stPause);
-        if (target) {
-          target.consentChecks.affirmativeConsent = false;
-          target.isContested = true;
-          state.selectedCaseId = target.id;
-          persist();
-          renderStationPermissionsView(stage);
-          showToast('Outreach stays locked. Flagged for a phone call in NPR Team View.');
-        }
-      });
-    });
-  }
-
-  // Station 06: Share Station Feedback
-  function renderStationFeedbackView(stage) {
-    const st = getActiveStation();
-
-    stage.innerHTML = `
-      <div class="howto-strip">
-        <strong>Your station’s voice matters:</strong> You do not need to sit on a committee or travel to Washington to be heard. Suggest any topic below and it goes straight into the NPR team’s Advisory Council &amp; Office Hours list.
-      </div>
-
-      <div class="split-layout">
-        <div class="card card-accent" style="--card-accent:var(--npr-blue);">
-          <h3>Suggest a Topic From ${esc(st.callLetters)}</h3>
-          <form id="stationFeedbackForm">
-            <div class="field-group">
-              <label for="stFbTitle">What should NPR fix or talk about next?</label>
-              <input id="stFbTitle" class="input" placeholder="Example: Shorter pledge scripts for bilingual listeners" required>
-            </div>
-            <div class="field-group">
-              <label for="stFbDetail">Why does this help your station?</label>
-              <textarea id="stFbDetail" class="textarea" placeholder="1 or 2 plain sentences..." required></textarea>
-            </div>
-            <button type="submit" class="btn btn-npr-blue">Send to Advisory Council List</button>
-          </form>
-        </div>
-
-        <div class="card">
-          <h3>Topics Other Stations Have Flagged Recently</h3>
-          <div style="display:flex; flex-direction:column; gap:0.65rem; margin-top:0.5rem;">
-            ${state.councilThemes.map(t => `
-              <div style="border:1px solid var(--border); border-radius:7px; padding:0.7rem 0.85rem; background:var(--surface-tint);">
-                <div style="font-weight:700; font-size:0.9rem;">${esc(t.theme)}</div>
-                <div style="font-size:0.83rem; color:var(--ink-muted); margin-top:0.2rem;">${esc(t.actionProposal)}</div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      </div>
-    `;
-
-    const form = document.getElementById('stationFeedbackForm');
-    if (form) form.addEventListener('submit', e => {
-      e.preventDefault();
-      const title = document.getElementById('stFbTitle').value.trim();
-      const detail = document.getElementById('stFbDetail').value.trim();
-      if (!title) return;
-      const newId = 'th-' + Date.now();
-      state.councilThemes.unshift({
-        id: newId,
-        theme: `${title} (from ${st.callLetters})`,
-        councilMentions: 0,
-        quietInboxMentions: 1,
-        blindSpot: true,
-        affectedTiers: [st.tier],
-        summary: detail,
-        actionProposal: `Review ${st.callLetters}’s suggestion with co-chairs and address in next month’s Office Hours.`
-      });
-      state.selectedThemeIds.push(newId);
-      persist();
-      renderStationFeedbackView(stage);
-      showToast('Thank you! Switch to NPR Team View -> Tool 06 to see it on the Council Agenda.');
-    });
-  }
-
-  // =========================================================================
-  // NPR TEAM VIEW (MY ROLE — ALL 6 TOOLS)
-  // =========================================================================
-
-  // Team 01: Station Deadline Tracker
-  function renderReadinessModule(stage) {
+  function renderTeamReadinessView(stage) {
     const evaluated = state.stations.map(s => ({ station: s, eval: ENGINE.evaluateStation(s) }));
     const humanCalls = evaluated.filter(x => x.eval.risk === 'human-call');
+    const requestedCalls = evaluated.filter(x => x.station.helpCallRequested);
     const revAtRiskTotal = evaluated
       .filter(x => !x.eval.revEligible)
       .reduce((sum, x) => sum + (x.station.revenueAtStake || 0), 0);
@@ -825,29 +750,29 @@
 
     stage.innerHTML = `
       <div class="howto-strip">
-        <strong>How to use this page (NPR Team View):</strong> 1) Click any station row on the left to see its status. 2) Check or uncheck the 4 boxes on the right to see if the station still needs a phone call. 3) Click <strong>Copy Email</strong> to grab a ready-to-send note.
+        <strong>How to use this page (NPR Team View):</strong> Click any station row to inspect it. If a station clicks <strong>"Ask NPR for a 10-Min Help Call"</strong> in Local Station View, they jump straight into <strong>Call This Station Today</strong> with a red flag below.
       </div>
 
       <div class="grid-4" style="margin-bottom:1.15rem;">
         <div class="kpi-tile">
-          <div class="kpi-label">Needs a Phone Call Today</div>
+          <div class="kpi-label">Call This Station Today</div>
           <div class="kpi-value" style="color:var(--npr-red);">${humanCalls.length}</div>
-          <div class="kpi-sub">Less than 21 days left or 2 missed emails</div>
+          <div class="kpi-sub">${requestedCalls.length} asked for a call directly</div>
         </div>
         <div class="kpi-tile">
           <div class="kpi-label">OK With Email or Newsletter</div>
           <div class="kpi-value" style="color:var(--npr-blue);">${state.stations.length - humanCalls.length}</div>
-          <div class="kpi-sub">No urgent phone call needed right now</div>
+          <div class="kpi-sub">No urgent phone call needed</div>
         </div>
         <div class="kpi-tile">
           <div class="kpi-label">Station Funding at Risk</div>
           <div class="kpi-value">$${revAtRiskTotal.toLocaleString()}</div>
-          <div class="kpi-sub">Total for stations missing NPR+ or Streamline</div>
+          <div class="kpi-sub">Missing NPR+ or Streamline</div>
         </div>
         <div class="kpi-tile">
           <div class="kpi-label">Joined Optional Matching</div>
           <div class="kpi-value">${matchingAdopted} of ${state.stations.length}</div>
-          <div class="kpi-sub">Basic Donor Data Matching (not required)</div>
+          <div class="kpi-sub">Optional, not required</div>
         </div>
       </div>
 
@@ -855,13 +780,13 @@
         ${['All', 'Collaboration', 'Music', 'Membership'].map(t => `
           <button type="button" class="pill-toggle ${state.stationTierFilter === t ? 'is-active' : ''}" data-tier-filter="${t}">${t === 'All' ? 'All Tiers' : t}</button>
         `).join('')}
-        <select id="riskFilterSelect" class="select" style="width:auto; min-width:205px;">
+        <select id="riskFilterSelect" class="select" style="width:auto; min-width:215px;">
           <option value="All" ${state.stationRiskFilter === 'All' ? 'selected' : ''}>Show All Stations</option>
-          <option value="human-call" ${state.stationRiskFilter === 'human-call' ? 'selected' : ''}>Call Today Only</option>
+          <option value="human-call" ${state.stationRiskFilter === 'human-call' ? 'selected' : ''}>Call This Station Today Only</option>
           <option value="auto-nudge" ${state.stationRiskFilter === 'auto-nudge' ? 'selected' : ''}>Send Email Reminder Only</option>
           <option value="on-track" ${state.stationRiskFilter === 'on-track' ? 'selected' : ''}>All Set Only</option>
         </select>
-        <input id="stationSearchInput" type="search" class="input" style="max-width:240px;" placeholder="Search station or name..." value="${esc(state.stationSearch)}">
+        <input id="stationSearchInput" type="search" class="input" style="max-width:230px;" placeholder="Search station or name..." value="${esc(state.stationSearch)}">
       </div>
 
       <div class="split-layout">
@@ -869,12 +794,7 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr>
-                  <th>Station (Example)</th>
-                  <th>Tier</th>
-                  <th>Done</th>
-                  <th>What To Do Next</th>
-                </tr>
+                <tr><th>Station (Example)</th><th>Tier</th><th>Done</th><th>What To Do Next</th></tr>
               </thead>
               <tbody>
                 ${filtered.length ? filtered.map(({ station: s, eval: ev }) => `
@@ -882,12 +802,10 @@
                     <td>
                       <strong>${esc(s.callLetters)}</strong> · ${esc(s.name.replace(' (Example)', ''))}<br>
                       <span style="font-size:0.79rem; color:var(--ink-muted);">${esc(s.devLead)} · ${esc(s.staffSize)}</span>
+                      ${s.helpCallRequested ? `<br><span class="call-flag-pill">Requested 10-Min Call</span>` : ''}
                     </td>
                     <td>${tierBadgeHtml(s.tier)}</td>
-                    <td>
-                      <strong>${ev.score}%</strong><br>
-                      <span style="font-size:0.77rem; color:var(--ink-soft);">${s.daysToDeadline} days left</span>
-                    </td>
+                    <td><strong>${ev.score}%</strong><br><span style="font-size:0.77rem; color:var(--ink-soft);">${s.daysToDeadline}d left</span></td>
                     <td>${routeBadgeHtml(ev.route, ev.routeLabel)}</td>
                   </tr>
                 `).join('') : `<tr><td colspan="4" style="text-align:center; color:var(--ink-muted); padding:1.4rem;">No stations match that filter.</td></tr>`}
@@ -896,8 +814,8 @@
           </div>
 
           <div class="card card-muted" style="margin-top:1.15rem;">
-            <h4>Optional Basic Donor Data Matching — Simple Estimator</h4>
-            <p style="font-size:0.86rem; color:var(--ink-muted); margin-top:0;">Move the sliders to show a station roughly how many shared major donors they might find if they choose to try matching.</p>
+            <h4>Optional Basic Donor Data Matching — Rough Estimator</h4>
+            <p style="font-size:0.86rem; color:var(--ink-muted); margin-top:0;">Move the sliders to show a station roughly how many shared supporters they might discover. Numbers are illustrative estimates.</p>
             <div class="grid-3">
               <div class="field-group">
                 <label for="liftDonorsInput">Station Donors: <strong>${state.liftDonors.toLocaleString()}</strong></label>
@@ -915,21 +833,9 @@
               </div>
             </div>
             <div class="grid-3" style="margin-top:0.5rem;">
-              <div class="kpi-tile">
-                <div class="kpi-label">Likely Shared Donors</div>
-                <div class="kpi-value">${lift.matchedMidMajor}</div>
-                <div class="kpi-sub">Give to both station and NPR</div>
-              </div>
-              <div class="kpi-tile">
-                <div class="kpi-label">Good Joint-Gift Matches</div>
-                <div class="kpi-value">${lift.collaborativePool}</div>
-                <div class="kpi-sub">Only contacted with station "yes"</div>
-              </div>
-              <div class="kpi-tile">
-                <div class="kpi-label">Rough Extra Giving</div>
-                <div class="kpi-value" style="color:var(--green);">$${lift.conservativeLift.toLocaleString()}</div>
-                <div class="kpi-sub">Example estimate only</div>
-              </div>
+              <div class="kpi-tile"><div class="kpi-label">Likely Shared Donors</div><div class="kpi-value">${lift.matchedMidMajor}</div><div class="kpi-sub">Give to both station and NPR</div></div>
+              <div class="kpi-tile"><div class="kpi-label">Good Joint Matches</div><div class="kpi-value">${lift.collaborativePool}</div><div class="kpi-sub">Only contacted with station "yes"</div></div>
+              <div class="kpi-tile"><div class="kpi-label">Rough Extra Giving</div><div class="kpi-value" style="color:var(--green);">~$${lift.conservativeLift.toLocaleString()}</div><div class="kpi-sub">Illustrative range</div></div>
             </div>
           </div>
         </div>
@@ -944,6 +850,18 @@
             ${routeBadgeHtml(selEval.route, selEval.routeLabel)}
           </div>
 
+          ${sel.helpCallRequested ? `
+            <div class="gate-banner gate-locked" style="margin:0.85rem 0;">
+              <div>
+                <strong>Station Requested a 10-Min Help Call</strong>
+                <div style="font-size:0.82rem; font-weight:600; margin-top:0.15rem;">
+                  ${sel.helpCallNote ? `Note: "${esc(sel.helpCallNote)}"` : 'Sent from Local Station View.'}
+                </div>
+              </div>
+              <button type="button" class="btn btn-sm btn-dark" id="markCallDoneBtn">Mark Call Done</button>
+            </div>
+          ` : ''}
+
           <div class="note-callout">
             <strong>What Is Really Happening at This Station</strong>
             ${esc(sel.realSituation)}
@@ -952,7 +870,7 @@
           <p style="font-size:0.88rem; margin:0.6rem 0 0.85rem;"><strong>Next Step:</strong> ${esc(selEval.recommendation)}</p>
 
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem; flex-wrap:wrap;">
-            <h4 style="margin:0;">Station Checklist (Click Any Box)</h4>
+            <h4 style="margin:0;">Station Checklist</h4>
             <button type="button" class="btn btn-sm" id="previewAsThisStationBtn">See What ${esc(sel.callLetters)} Sees &rarr;</button>
           </div>
           ${[
@@ -979,95 +897,133 @@
     `;
 
     stage.querySelectorAll('[data-tier-filter]').forEach(btn => {
-      btn.addEventListener('click', () => { state.stationTierFilter = btn.dataset.tierFilter; persist(); renderReadinessModule(stage); });
+      btn.addEventListener('click', () => { state.stationTierFilter = btn.dataset.tierFilter; persist(); renderTeamReadinessView(stage); });
     });
-
     const riskSel = document.getElementById('riskFilterSelect');
-    if (riskSel) riskSel.addEventListener('change', () => { state.stationRiskFilter = riskSel.value; persist(); renderReadinessModule(stage); });
-
+    if (riskSel) riskSel.addEventListener('change', () => { state.stationRiskFilter = riskSel.value; persist(); renderTeamReadinessView(stage); });
     const searchIn = document.getElementById('stationSearchInput');
     if (searchIn) searchIn.addEventListener('input', () => {
       state.stationSearch = searchIn.value;
-      renderReadinessModule(stage);
+      renderTeamReadinessView(stage);
       const ref = document.getElementById('stationSearchInput');
       if (ref) { ref.focus(); ref.setSelectionRange(ref.value.length, ref.value.length); }
     });
-
     stage.querySelectorAll('[data-select-station]').forEach(row => {
-      row.addEventListener('click', () => { state.selectedStationId = row.dataset.selectStation; persist(); renderReadinessModule(stage); });
+      row.addEventListener('click', () => { state.selectedStationId = row.dataset.selectStation; persist(); renderTeamReadinessView(stage); });
     });
-
     stage.querySelectorAll('[data-toggle-check]').forEach(cb => {
       cb.addEventListener('change', () => {
         const target = state.stations.find(s => s.id === sel.id);
-        if (target) {
-          target.checklist[cb.dataset.toggleCheck] = cb.checked;
-          persist();
-          renderReadinessModule(stage);
-          showToast(`Updated ${target.callLetters}`);
-        }
+        if (target) { target.checklist[cb.dataset.toggleCheck] = cb.checked; persist(); renderTeamReadinessView(stage); showToast(`Updated ${target.callLetters}`); }
       });
     });
 
-    const prevStBtn = document.getElementById('previewAsThisStationBtn');
-    if (prevStBtn) prevStBtn.addEventListener('click', () => {
-      state.activeStationViewId = sel.id;
-      setViewMode('station');
+    const markDone = document.getElementById('markCallDoneBtn');
+    if (markDone) markDone.addEventListener('click', () => {
+      sel.helpCallRequested = false;
+      sel.helpCallNote = '';
+      sel.helpCallRequestedAt = '';
+      state.crmLogs.unshift({
+        date: new Date().toISOString().slice(0, 10),
+        station: sel.callLetters,
+        tier: sel.tier,
+        channel: 'Help Call Complete',
+        mode: '1-on-1 Call',
+        summary: `Completed requested 10-min help call with ${sel.devLead}.`,
+        owner: 'Sr. Manager'
+      });
+      persist();
+      renderTeamReadinessView(stage);
+      showToast(`Marked ${sel.callLetters} help call complete & logged in Tool 08.`);
     });
 
+    const prevStBtn = document.getElementById('previewAsThisStationBtn');
+    if (prevStBtn) prevStBtn.addEventListener('click', () => { state.activeStationViewId = sel.id; setPreferredView('station'); });
     const copyBtn = document.getElementById('copyStationDraftBtn');
     if (copyBtn) copyBtn.addEventListener('click', () => copyText(`Subject: ${draft.subject}\n\n${draft.body}`, 'Email copied!'));
-
     const ldIn = document.getElementById('liftDonorsInput');
     const lgIn = document.getElementById('liftGiftInput');
     const ltIn = document.getElementById('liftTierSelect');
-    if (ldIn) ldIn.addEventListener('input', () => { state.liftDonors = Number(ldIn.value); persist(); renderReadinessModule(stage); });
-    if (lgIn) lgIn.addEventListener('input', () => { state.liftAvgGift = Number(lgIn.value); persist(); renderReadinessModule(stage); });
-    if (ltIn) ltIn.addEventListener('change', () => { state.liftTier = ltIn.value; persist(); renderReadinessModule(stage); });
+    if (ldIn) ldIn.addEventListener('input', () => { state.liftDonors = Number(ldIn.value); persist(); renderTeamReadinessView(stage); });
+    if (lgIn) lgIn.addEventListener('input', () => { state.liftAvgGift = Number(lgIn.value); persist(); renderTeamReadinessView(stage); });
+    if (ltIn) ltIn.addEventListener('change', () => { state.liftTier = ltIn.value; persist(); renderTeamReadinessView(stage); });
   }
 
-  // Team 02: Guides & Email Replies
-  function renderResourcesModule(stage) {
-    const avgAdoption = Math.round(
-      DATA.repositoryItems.reduce((acc, r) => acc + r.stationAdoptionPct, 0) / DATA.repositoryItems.length
-    );
+  // =========================================================================
+  // TAB 03: SHARED RESOURCE LIBRARY (50% MONTH-1 GOAL + 3 ACCESS PATHS + DIFF)
+  // =========================================================================
+  function renderAccessPathsBlock(isStation) {
+    const st = getActiveStation();
+    return `
+      <div class="card card-muted" style="margin-bottom:1.15rem;">
+        <h3 style="margin-bottom:0.25rem;">How Stations Actually Access the Shared Resource Library (Zero Logins)</h3>
+        <p style="font-size:0.86rem; color:var(--ink-muted); margin:0;">To hit the <strong>50% first-month goal</strong>, stations should not have to hunt for a buried intranet folder. Click any of the 3 real entry paths below to see how a station lands straight on the right guide:</p>
+
+        <div class="access-paths-grid">
+          <div class="access-path-card" style="--path-accent:var(--npr-red);">
+            <div>
+              <span class="badge badge-red" style="margin-bottom:0.4rem;">Path 1 · Biggest Reach</span>
+              <h4>Monthly Newsletter Link</h4>
+              <div class="newsletter-preview-card" style="margin-top:0.45rem;">
+                <div class="newsletter-preview-head">
+                  <span>Monthly Station Update</span>
+                  <span style="color:var(--npr-red);">FY27 Q2</span>
+                </div>
+                <div style="font-size:0.81rem;">Top 3 links this month (no password needed):<br>
+                  &bull; <strong>Updated Collaborative Guidelines</strong> (3-min read)<br>
+                  &bull; Small-Shop Streamline Setup Kit
+                </div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-npr-red" data-sim-entry="Monthly newsletter link">Simulate Opening From Email</button>
+          </div>
+
+          <div class="access-path-card" style="--path-accent:var(--npr-blue);">
+            <div>
+              <span class="badge badge-blue" style="margin-bottom:0.4rem;">Path 2 · One Saved Link</span>
+              <h4>NPR Studio Bookmark</h4>
+              <p>Saved once inside NPR Studio and pinned in onboarding emails so busy leads stop downloading outdated PDFs to their desktops.</p>
+              <div style="margin-top:0.5rem; font-family:var(--font-mono); font-size:0.74rem; background:var(--surface-alt); padding:0.4rem 0.55rem; border-radius:5px; word-break:break-all;">
+                /projects/npr-network-portal/?view=station&amp;module=resources
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-npr-blue" data-sim-entry="NPR Studio bookmark">Simulate Opening Bookmark</button>
+          </div>
+
+          <div class="access-path-card" style="--path-accent:var(--npr-black);">
+            <div>
+              <span class="badge badge-black" style="margin-bottom:0.4rem;">Path 3 · Live Answers</span>
+              <h4>Support Reply Link</h4>
+              <p>Every saved reply from the Network Philanthropy inbox links directly to the live FY27 guide instead of attaching a static PDF that goes stale.</p>
+              <p style="margin-top:0.4rem; font-size:0.8rem;"><em>"Here is the live guide — always kept up to date for FY27..."</em></p>
+            </div>
+            <button type="button" class="btn btn-sm btn-dark" data-sim-entry="Support reply link">Simulate Opening Reply Link</button>
+          </div>
+        </div>
+        ${isStation ? `<p style="font-size:0.8rem; color:var(--ink-muted); margin:0;">Clicking any button above opens the updated <strong>Collaborative Fundraising Guidelines</strong> and logs <strong>${esc(st.callLetters)}</strong> as having accessed the library this month.</p>` : `<p style="font-size:0.8rem; color:var(--ink-muted); margin:0;">Try switching to <strong>Local Station View</strong> as a station that has not visited yet (like <strong>KSND-FM</strong> or <strong>KPLN-FM</strong>) and clicking any guide or path above — then switch back to watch the 50% Month-1 counter update live.</p>`}
+      </div>
+    `;
+  }
+
+  function renderStationLibraryView(stage) {
+    const st = getActiveStation();
     const filteredDocs = state.repoTaskFilter === 'all'
       ? DATA.repositoryItems
       : DATA.repositoryItems.filter(d => d.taskGroup === state.repoTaskFilter);
 
-    const activeMacro = DATA.inboxMacros.find(m => m.id === state.selectedMacroId) || DATA.inboxMacros[0];
-    const rendered = ENGINE.renderMacro(activeMacro, state.macroStation, state.macroLead);
-    const activeCount = state.macroCounts[activeMacro.id] || activeMacro.repeatCount;
-
     stage.innerHTML = `
       <div class="howto-strip">
-        <strong>How to use this page (NPR Team View):</strong> On the left, check which guides are up to date and how many stations opened them. On the right, pick a common station email, type the station name, and click <strong>Copy Reply</strong>.
+        <strong>All up-to-date guides in one place (${esc(st.callLetters)}):</strong> Every guide has a clear FY27 date stamp so you never rely on an outdated file. Click <strong>Open &amp; Read</strong> on any guide — especially the newly updated <strong>Collaborative Fundraising Guidelines</strong>.
       </div>
 
-      <div class="grid-3" style="margin-bottom:1.15rem;">
-        <div class="kpi-tile">
-          <div class="kpi-label">Stations Opening Guides (Month 1)</div>
-          <div class="kpi-value" style="color:var(--green);">${avgAdoption}%</div>
-          <div class="kpi-sub">Goal: 50% of stations using the library in Month 1</div>
-        </div>
-        <div class="kpi-tile">
-          <div class="kpi-label">Guides Checked for FY27</div>
-          <div class="kpi-value">${DATA.repositoryItems.filter(d => d.status === 'current').length} of ${DATA.repositoryItems.length}</div>
-          <div class="kpi-sub">Clear dates so nobody uses an old PDF</div>
-        </div>
-        <div class="kpi-tile">
-          <div class="kpi-label">Most Common Email Question</div>
-          <div class="kpi-value">${Math.max(...Object.values(state.macroCounts))} times</div>
-          <div class="kpi-sub">Helps pick topics for next month’s webinar</div>
-        </div>
-      </div>
+      ${renderAccessPathsBlock(true)}
 
       <div class="split-layout">
         <div>
           <div class="filter-bar">
             ${[
               ['all', 'All Guides'],
-              ['claim', 'Check Your Benefits'],
+              ['claim', 'My Benefits'],
               ['setup', 'NPR+ & Streamline'],
               ['overlap', 'Shared Donor Rules'],
               ['broken', 'Fix a Problem']
@@ -1078,95 +1034,351 @@
 
           <div style="display:flex; flex-direction:column; gap:0.85rem;">
             ${filteredDocs.map(doc => `
-              <div class="card">
-                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.6rem; flex-wrap:wrap;">
-                  <div>
+              <div class="card ${doc.isGuidelines ? 'card-accent' : ''}" style="${doc.isGuidelines ? '--card-accent:var(--npr-red);' : ''}">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.4rem;">
+                  <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
                     <span class="badge ${doc.status === 'current' ? 'badge-green' : 'badge-amber'}">${esc(doc.verifiedDate)}</span>
                     <span class="badge badge-neutral">${esc(doc.taskLabel)}</span>
-                    <h4 style="margin-top:0.45rem;">${esc(doc.title)}</h4>
+                    ${doc.isGuidelines ? '<span class="badge badge-red">Before vs. After Included</span>' : ''}
                   </div>
-                  <div style="text-align:right; font-size:0.8rem; color:var(--ink-muted);">
-                    <strong>${doc.stationAdoptionPct}%</strong> stations opened<br>${doc.monthlyOpens} opens this month
-                  </div>
+                  <span style="font-size:0.78rem; color:var(--ink-soft);">${esc(doc.readTime || '2-min read')}</span>
                 </div>
-                <p style="font-size:0.88rem; color:var(--ink-muted); margin:0.4rem 0 0.55rem;">${esc(doc.summary)}</p>
-                <div style="font-size:0.84rem; background:var(--surface-tint); border:1px solid var(--border); padding:0.55rem 0.75rem; border-radius:6px;">
-                  <strong>Key Point:</strong> ${esc(doc.keyTakeaway)}
+                <h4>${esc(doc.title)}</h4>
+                <p style="font-size:0.88rem; color:var(--ink-muted); margin:0.35rem 0 0.55rem;">${esc(doc.summary)}</p>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+                  <div style="font-size:0.83rem; flex:1; min-width:190px;"><strong>Short answer:</strong> ${esc(doc.keyTakeaway)}</div>
+                  <button type="button" class="btn btn-sm ${doc.isGuidelines ? 'btn-npr-red' : 'btn-npr-blue'}" data-open-guide="${doc.id}">Open &amp; Read &rarr;</button>
                 </div>
               </div>
             `).join('')}
           </div>
         </div>
 
-        <div class="card card-accent" style="--card-accent:var(--npr-blue);">
-          <span class="eyebrow-pill eyebrow-blue">Shared Email Inbox</span>
-          <h3 style="margin-top:0.45rem;">Quick Reply Builder</h3>
-          <p style="font-size:0.86rem; color:var(--ink-muted); margin-top:0;">Pick a question from the list to see if it should get a saved reply or a real phone call.</p>
-
-          <div class="field-group">
-            <label for="macroSelect">Question from a Station</label>
-            <select id="macroSelect" class="select">
-              ${DATA.inboxMacros.map(m => `<option value="${m.id}" ${m.id === activeMacro.id ? 'selected' : ''}>${esc(m.title)} (${state.macroCounts[m.id] || m.repeatCount}x)</option>`).join('')}
-            </select>
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="card card-accent" style="--card-accent:var(--npr-blue);">
+            <span class="eyebrow-pill eyebrow-blue">Ask NPR Support</span>
+            <h3 style="margin-top:0.45rem;">Send a Quick Question</h3>
+            <p style="font-size:0.85rem; color:var(--ink-muted); margin-top:0;">Sent straight to the NPR team’s inbox (Tab 07 in NPR Team View). Stations never have to manage a ticket system.</p>
+            <form id="stationHelpForm">
+              <div class="field-group">
+                <label for="stHelpTopic">Topic</label>
+                <select id="stHelpTopic" class="select">
+                  <option value="mac-optional-match">Optional Basic Donor Data Matching</option>
+                  <option value="mac-missing-assets">Audio promos or digital fundraising files</option>
+                  <option value="mac-new-lead">New staff catch-up help</option>
+                  <option value="mac-donor-overlap">Question about a shared major donor</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="stHelpText">Short note</label>
+                <textarea id="stHelpText" class="textarea" placeholder="1 or 2 plain sentences..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-npr-blue" style="width:100%;">Send Question to NPR</button>
+            </form>
+            ${state.stationHelpMessages.length ? `
+              <div style="margin-top:0.85rem;">
+                <h4>Recently Sent</h4>
+                ${state.stationHelpMessages.slice(0, 2).map(m => `
+                  <div style="border:1px solid var(--border); border-radius:6px; padding:0.55rem 0.7rem; margin-bottom:0.4rem; font-size:0.82rem; background:var(--surface-tint);">
+                    <strong>${esc(m.station)}</strong> · ${esc(m.date)}<br>${esc(m.note)}
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
           </div>
 
-          <div class="grid-2">
-            <div class="field-group">
-              <label for="macroStationIn">Station Name</label>
-              <input id="macroStationIn" class="input" value="${esc(state.macroStation)}">
-            </div>
-            <div class="field-group">
-              <label for="macroLeadIn">Person’s First Name</label>
-              <input id="macroLeadIn" class="input" value="${esc(state.macroLead)}">
-            </div>
+          <div class="card card-accent" style="--card-accent:var(--npr-black);">
+            <span class="eyebrow-pill eyebrow-black">No Committee Seat Needed</span>
+            <h3 style="margin-top:0.45rem;">Suggest an Advisory Council Topic</h3>
+            <p style="font-size:0.84rem; color:var(--ink-muted); margin-top:0;">Even 2-person stations deserve a voice. Your idea goes straight onto the NPR team’s Council Agenda list (Tab 08).</p>
+            <form id="stationFeedbackForm">
+              <div class="field-group">
+                <label for="stFbTitle">Topic idea</label>
+                <input id="stFbTitle" class="input" placeholder="Example: Shorter pledge scripts for bilingual listeners" required>
+              </div>
+              <button type="submit" class="btn btn-dark btn-sm" style="width:100%;">Send Topic Idea</button>
+            </form>
           </div>
-
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.75rem; flex-wrap:wrap;">
-            ${routeBadgeHtml(activeMacro.route, activeMacro.routeLabel)}
-            <span style="font-size:0.8rem; color:var(--ink-muted);">Asked <strong>${activeCount} times</strong> this quarter</span>
-          </div>
-
-          <div class="code-preview" style="max-height:270px;">Subject: ${esc(rendered.subject)}\n\n${esc(rendered.body)}</div>
-
-          <div style="display:flex; gap:0.5rem; margin-top:0.85rem; flex-wrap:wrap;">
-            <button type="button" class="btn btn-npr-blue btn-sm" id="copyMacroBtn">Copy Reply</button>
-            <button type="button" class="btn btn-sm" id="logMacroHitBtn">+ Count Another Email</button>
-          </div>
-          ${activeCount >= 15 ? `
-            <div class="note-callout" style="margin-top:0.85rem;">
-              <strong>Heads Up (Asked 15+ Times)</strong>
-              Too many stations are emailing about this one question. Put "${esc(activeMacro.docRef)}" at the top of next month’s newsletter and talk about it on Office Hours.
-            </div>
-          ` : ''}
         </div>
       </div>
     `;
 
     stage.querySelectorAll('[data-repo-filter]').forEach(btn => {
-      btn.addEventListener('click', () => { state.repoTaskFilter = btn.dataset.repoFilter; persist(); renderResourcesModule(stage); });
+      btn.addEventListener('click', () => { state.repoTaskFilter = btn.dataset.repoFilter; persist(); renderStationLibraryView(stage); });
     });
 
-    const mSel = document.getElementById('macroSelect');
-    const mSt = document.getElementById('macroStationIn');
-    const mLd = document.getElementById('macroLeadIn');
-    if (mSel) mSel.addEventListener('change', () => { state.selectedMacroId = mSel.value; persist(); renderResourcesModule(stage); });
-    if (mSt) mSt.addEventListener('input', () => { state.macroStation = mSt.value; persist(); renderResourcesModule(stage); const r = document.getElementById('macroStationIn'); if (r) { r.focus(); r.setSelectionRange(r.value.length, r.value.length); } });
-    if (mLd) mLd.addEventListener('input', () => { state.macroLead = mLd.value; persist(); renderResourcesModule(stage); const r = document.getElementById('macroLeadIn'); if (r) { r.focus(); r.setSelectionRange(r.value.length, r.value.length); } });
+    stage.querySelectorAll('[data-sim-entry]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const via = btn.dataset.simEntry;
+        const wasNew = markStationRepoAccessed(st, via);
+        const guideDoc = DATA.repositoryItems.find(d => d.isGuidelines) || DATA.repositoryItems[0];
+        const goal = ENGINE.evaluateRepoGoal(state.stations);
+        openGuideModal(
+          guideDoc,
+          wasNew
+            ? `Opened via ${via}! ${st.callLetters} now counts toward the Month-1 goal (${goal.accessed} of ${goal.total} = ${goal.pct}%${goal.goalMet ? ' — 50% Goal Met!' : ''}).`
+            : `Opened via ${via} as ${st.callLetters} (Month-1 library access: ${goal.accessed} of ${goal.total} = ${goal.pct}%).`
+        );
+        renderStationLibraryView(stage);
+      });
+    });
 
-    const copyBtn = document.getElementById('copyMacroBtn');
-    if (copyBtn) copyBtn.addEventListener('click', () => copyText(`Subject: ${rendered.subject}\n\n${rendered.body}`, 'Reply copied!'));
+    stage.querySelectorAll('[data-open-guide]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const doc = DATA.repositoryItems.find(d => d.id === btn.dataset.openGuide);
+        if (!doc) return;
+        const wasNew = markStationRepoAccessed(st, `Direct open: ${doc.title}`);
+        const goal = ENGINE.evaluateRepoGoal(state.stations);
+        openGuideModal(
+          doc,
+          wasNew
+            ? `${st.callLetters} logged in Month-1 access (${goal.accessed} of ${goal.total} = ${goal.pct}%${goal.goalMet ? ' — 50% Goal Met!' : ''}).`
+            : ''
+        );
+        renderStationLibraryView(stage);
+      });
+    });
 
-    const logBtn = document.getElementById('logMacroHitBtn');
-    if (logBtn) logBtn.addEventListener('click', () => {
-      state.macroCounts[activeMacro.id] = (state.macroCounts[activeMacro.id] || activeMacro.repeatCount) + 1;
+    const helpForm = document.getElementById('stationHelpForm');
+    if (helpForm) helpForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const macroId = document.getElementById('stHelpTopic').value;
+      const note = document.getElementById('stHelpText').value.trim() || 'Sent a question from Shared Resource Library.';
+      state.macroCounts[macroId] = (state.macroCounts[macroId] || 1) + 1;
+      state.selectedMacroId = macroId;
+      state.macroStation = st.callLetters;
+      state.macroLead = st.devLead.split(' ')[0];
+      state.stationHelpMessages.unshift({ date: new Date().toISOString().slice(0, 10), station: st.callLetters, note });
       persist();
-      renderResourcesModule(stage);
-      showToast('Counted! Question total updated.');
+      renderStationLibraryView(stage);
+      showToast('Question sent! NPR Team sees it in Tab 07 (Shared Inbox & Replies).');
+    });
+
+    const fbForm = document.getElementById('stationFeedbackForm');
+    if (fbForm) fbForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const title = document.getElementById('stFbTitle').value.trim();
+      if (!title) return;
+      const newId = 'th-' + Date.now();
+      state.councilThemes.unshift({
+        id: newId,
+        theme: `${title} (from ${st.callLetters})`,
+        councilMentions: 0,
+        quietInboxMentions: 1,
+        blindSpot: true,
+        affectedTiers: [st.tier],
+        summary: `Submitted directly by ${st.devLead} via Shared Resource Library.`,
+        actionProposal: `Review ${st.callLetters}’s suggestion with co-chairs and address in Office Hours.`
+      });
+      state.selectedThemeIds.push(newId);
+      persist();
+      renderStationLibraryView(stage);
+      showToast('Topic sent! NPR Team sees it in Tab 08 (Council & Station Notes).');
     });
   }
 
-  // Team 03: New Staff Training & Schedule
-  function renderOnboardingModule(stage) {
+  function renderTeamLibraryView(stage) {
+    const goal = ENGINE.evaluateRepoGoal(state.stations);
+    const filteredDocs = state.repoTaskFilter === 'all'
+      ? DATA.repositoryItems
+      : DATA.repositoryItems.filter(d => d.taskGroup === state.repoTaskFilter);
+
+    stage.innerHTML = `
+      <div class="howto-strip">
+        <strong>How to use this page (NPR Team View):</strong> Tracks the job description milestone: <em>"Shared resource repository live and in active use with 50% of stations accessing it in the first month, including updates to the Collaborative Fundraising Guidelines."</em> (Scaled to 8 example stations so 4 of 8 = 50%.)
+      </div>
+
+      <div class="grid-3" style="margin-bottom:1.15rem;">
+        <div class="kpi-tile">
+          <div class="kpi-label">Month-1 Station Access Goal (Target: 50%)</div>
+          <div class="kpi-value" style="color:${goal.goalMet ? 'var(--green)' : 'var(--amber)'};">${goal.accessed} of ${goal.total} (${goal.pct}%)</div>
+          <div class="progress-track" style="margin:0.4rem 0;"><div class="progress-fill" style="width:${goal.pct}%; background:${goal.goalMet ? 'var(--green)' : 'var(--npr-red)'};"></div></div>
+          <div class="kpi-sub">${goal.goalMet ? '50% first-month goal met!' : `Needs ${goal.needed} more station${goal.needed === 1 ? '' : 's'} to hit 50%`}</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-label">Guides Checked for FY27</div>
+          <div class="kpi-value">${DATA.repositoryItems.filter(d => d.status === 'current').length} of ${DATA.repositoryItems.length}</div>
+          <div class="kpi-sub">Clear FY27 stamps stop old PDF drift</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-label">Collaborative Guidelines Status</div>
+          <div class="kpi-value" style="color:var(--green); font-size:1.3rem;">FY27 Updated</div>
+          <div class="kpi-sub"><button type="button" class="btn btn-sm btn-npr-red" id="openGuidelinesDiffBtn" style="margin-top:0.25rem;">View Before vs. After</button></div>
+        </div>
+      </div>
+
+      ${renderAccessPathsBlock(false)}
+
+      <div class="split-layout">
+        <div>
+          <div class="filter-bar">
+            ${[
+              ['all', 'All Guides'],
+              ['claim', 'Benefits'],
+              ['setup', 'NPR+ & Streamline'],
+              ['overlap', 'Shared Donor Rules'],
+              ['broken', 'Fix a Problem']
+            ].map(([k, lbl]) => `
+              <button type="button" class="pill-toggle ${state.repoTaskFilter === k ? 'is-active' : ''}" data-repo-filter="${k}">${lbl}</button>
+            `).join('')}
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:0.8rem;">
+            ${filteredDocs.map(doc => `
+              <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.6rem; flex-wrap:wrap;">
+                  <div>
+                    <span class="badge ${doc.status === 'current' ? 'badge-green' : 'badge-amber'}">${esc(doc.verifiedDate)}</span>
+                    <span class="badge badge-neutral">${esc(doc.taskLabel)}</span>
+                    <h4 style="margin-top:0.4rem;">${esc(doc.title)}</h4>
+                  </div>
+                  <div style="text-align:right; font-size:0.8rem; color:var(--ink-muted);">
+                    <strong>${doc.stationAdoptionPct}%</strong> sample reach<br>
+                    <button type="button" class="btn btn-sm" data-team-preview-guide="${doc.id}" style="margin-top:0.25rem;">Preview Guide</button>
+                  </div>
+                </div>
+                <p style="font-size:0.86rem; color:var(--ink-muted); margin:0.35rem 0 0;">${esc(doc.summary)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="card card-accent" style="--card-accent:var(--npr-blue);">
+          <h3>Month-1 Access by Station</h3>
+          <p style="font-size:0.84rem; color:var(--ink-muted); margin-top:0;">Shows which example stations have opened the library and how they arrived. Click a station row’s button to preview their view.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Station</th><th>Month-1 Status</th><th>How They Got Here</th></tr></thead>
+              <tbody>
+                ${state.stations.map(s => `
+                  <tr>
+                    <td><strong>${esc(s.callLetters)}</strong><br>${tierBadgeHtml(s.tier)}</td>
+                    <td>${s.repoAccessedMonth1 ? '<span class="badge badge-green">Accessed</span>' : '<span class="badge badge-neutral">Not Yet</span>'}</td>
+                    <td style="font-size:0.81rem;">
+                      ${s.repoAccessedMonth1 ? esc(s.repoAccessVia || 'Direct link') : `<button type="button" class="btn btn-sm" data-open-as-station="${s.id}">Open as ${esc(s.callLetters)}</button>`}
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+
+    stage.querySelectorAll('[data-repo-filter]').forEach(btn => {
+      btn.addEventListener('click', () => { state.repoTaskFilter = btn.dataset.repoFilter; persist(); renderTeamLibraryView(stage); });
+    });
+    const diffBtn = document.getElementById('openGuidelinesDiffBtn');
+    if (diffBtn) diffBtn.addEventListener('click', () => {
+      const g = DATA.repositoryItems.find(d => d.isGuidelines) || DATA.repositoryItems[0];
+      openGuideModal(g, '');
+    });
+    stage.querySelectorAll('[data-team-preview-guide]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const doc = DATA.repositoryItems.find(d => d.id === btn.dataset.teamPreviewGuide);
+        if (doc) openGuideModal(doc, '');
+      });
+    });
+    stage.querySelectorAll('[data-sim-entry]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const firstUnvisited = state.stations.find(s => !s.repoAccessedMonth1) || getActiveStation();
+        const via = btn.dataset.simEntry;
+        markStationRepoAccessed(firstUnvisited, via);
+        const goalNow = ENGINE.evaluateRepoGoal(state.stations);
+        const g = DATA.repositoryItems.find(d => d.isGuidelines) || DATA.repositoryItems[0];
+        openGuideModal(g, `Simulated ${firstUnvisited.callLetters} arriving via ${via}! Month-1 access is now ${goalNow.accessed} of ${goalNow.total} (${goalNow.pct}%${goalNow.goalMet ? ' — 50% Goal Met!' : ''}).`);
+        renderTeamLibraryView(stage);
+      });
+    });
+    stage.querySelectorAll('[data-open-as-station]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeStationViewId = btn.dataset.openAsStation;
+        setPreferredView('station');
+      });
+    });
+  }
+
+  // =========================================================================
+  // TAB 04: TRAINING & CALENDAR (EMPATHETIC STATION VIEW + "WHAT YOU'LL GET")
+  // =========================================================================
+  function renderStationTrainingView(stage) {
+    const st = getActiveStation();
+    const trackKey = state.activeTrackKey || st.tier.toLowerCase();
+    const track = DATA.onboardingTracks[trackKey] || DATA.onboardingTracks.collaboration;
+    const total = track.steps.length;
+    const done = track.steps.filter((_, i) => state.completedSteps[`${trackKey}_${i}`]).length;
+    const pct = Math.round((done / total) * 100);
+
+    stage.innerHTML = `
+      <div class="empathy-banner">
+        <strong>We know how busy your team is — no rush on any of this.</strong>
+        Between pledge drives, local shows, donor thank-yous, and wearing five hats at once, long training lists are the last thing you need. Skip around, take 10 minutes when you have a breather, and use the green note under each task to see <strong>what you will actually get out of doing it</strong> before you spend the time.
+      </div>
+
+      <div class="split-layout">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.7rem;">
+            <h3 style="margin:0;">Your Go-At-Your-Own-Pace Guide</h3>
+            <strong style="font-family:var(--font-mono); color:var(--npr-blue);">${done} of ${total} (${pct}%)</strong>
+          </div>
+
+          <div class="filter-bar">
+            ${Object.entries(DATA.onboardingTracks).map(([k, t]) => `
+              <button type="button" class="pill-toggle ${trackKey === k ? 'is-active' : ''}" data-track-key="${k}">${esc(t.label)}</button>
+            `).join('')}
+          </div>
+
+          <p style="font-size:0.88rem; color:var(--ink-muted); margin-top:0;">${esc(track.audience)}</p>
+          <div class="progress-track" style="margin-bottom:0.9rem;"><div class="progress-fill" style="width:${pct}%"></div></div>
+
+          ${track.steps.map((step, idx) => {
+            const key = `${trackKey}_${idx}`;
+            const checked = Boolean(state.completedSteps[key]);
+            return `
+              <label class="check-row">
+                <input type="checkbox" data-step-key="${key}" ${checked ? 'checked' : ''}>
+                <div style="flex:1;">
+                  <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                    <strong style="font-size:0.8rem; color:var(--npr-blue);">${esc(step.phase)} &middot; ${esc(step.timeEst || '')}</strong>
+                    <span class="badge badge-neutral">${esc(step.channel)}</span>
+                  </div>
+                  <div style="font-size:0.9rem; font-weight:700; margin-top:0.15rem; ${checked ? 'text-decoration:line-through; color:var(--ink-soft);' : ''}">${esc(step.task)}</div>
+                  <div class="benefit-payoff"><strong>What you’ll get out of this:</strong> ${esc(step.benefit || '')}</div>
+                </div>
+              </label>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="card">
+          <h3>Upcoming Office Hours &amp; Peer Chats</h3>
+          <p style="font-size:0.86rem; color:var(--ink-muted); margin-top:0;">Join only when a topic helps you right now — recordings stay available, and anonymous questions are always welcome.</p>
+          <div style="display:flex; flex-direction:column; gap:0.65rem;">
+            ${state.cadenceEvents.map(ev => `
+              <div style="border:1px solid var(--border); border-radius:7px; padding:0.7rem 0.85rem; background:var(--surface-tint);">
+                <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
+                  <strong style="font-size:0.82rem; color:var(--npr-red);">${esc(ev.month)}</strong>
+                  <span class="badge badge-blue">${esc(ev.type)}</span>
+                </div>
+                <div style="font-weight:700; font-size:0.92rem; margin:0.2rem 0;">${esc(ev.title)}</div>
+                <div style="font-size:0.84rem; color:var(--ink-muted);">${esc(ev.focus)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+
+    stage.querySelectorAll('[data-track-key]').forEach(btn => {
+      btn.addEventListener('click', () => { state.activeTrackKey = btn.dataset.trackKey; persist(); renderStationTrainingView(stage); });
+    });
+    stage.querySelectorAll('[data-step-key]').forEach(cb => {
+      cb.addEventListener('change', () => { state.completedSteps[cb.dataset.stepKey] = cb.checked; persist(); renderStationTrainingView(stage); });
+    });
+  }
+
+  function renderTeamTrainingView(stage) {
     const track = DATA.onboardingTracks[state.activeTrackKey] || DATA.onboardingTracks.collaboration;
     const totalSteps = track.steps.length;
     const doneSteps = track.steps.filter((_, i) => state.completedSteps[`${state.activeTrackKey}_${i}`]).length;
@@ -1174,7 +1386,7 @@
 
     stage.innerHTML = `
       <div class="howto-strip">
-        <strong>How to use this page (NPR Team View):</strong> On the left, manage the 90-day group training checklists for new station staff. On the right, manage the monthly webinar schedule and click any NPR team status button to update it or copy a friendly reminder.
+        <strong>How to use this page (NPR Team View):</strong> Manage the 90-day group training checklists (each step explains time + payoff to respect busy station staff), keep the monthly Q&amp;A calendar steady, and track internal NPR promo deadlines on the right.
       </div>
 
       <div class="split-layout">
@@ -1182,7 +1394,7 @@
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.75rem;">
             <div>
               <span class="eyebrow-pill eyebrow-black">Group Training &amp; NPR Studio</span>
-              <h3 style="margin-top:0.4rem;">90-Day Checklist for New Station Staff</h3>
+              <h3 style="margin-top:0.4rem;">90-Day Checklists (With Time &amp; Payoff)</h3>
             </div>
             <strong style="font-family:var(--font-mono); font-size:0.88rem; color:var(--npr-blue);">${doneSteps} of ${totalSteps} (${pct}%)</strong>
           </div>
@@ -1204,10 +1416,11 @@
                 <input type="checkbox" data-step-key="${key}" ${checked ? 'checked' : ''}>
                 <div style="flex:1;">
                   <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
-                    <strong style="font-size:0.8rem; color:var(--npr-blue);">${esc(st.phase)}</strong>
+                    <strong style="font-size:0.8rem; color:var(--npr-blue);">${esc(st.phase)} &middot; ${esc(st.timeEst || '')}</strong>
                     <span class="badge ${st.channel.includes('1-on-1') ? 'badge-red' : st.channel.includes('Group') ? 'badge-blue' : 'badge-neutral'}">${esc(st.channel)}</span>
                   </div>
-                  <div style="font-size:0.88rem; margin-top:0.15rem; ${checked ? 'text-decoration:line-through; color:var(--ink-soft);' : ''}">${esc(st.task)}</div>
+                  <div style="font-size:0.88rem; font-weight:700; margin-top:0.15rem;">${esc(st.task)}</div>
+                  <div style="font-size:0.8rem; color:var(--ink-muted); margin-top:0.15rem;">Payoff shown to station: ${esc(st.benefit || '')}</div>
                 </div>
               </label>
             `;
@@ -1220,8 +1433,7 @@
               <h3 style="margin:0;">Monthly Webinar &amp; Newsletter Schedule</h3>
               <button type="button" class="btn btn-sm" id="addInboxTopicBtn">+ Add Top Email Topic</button>
             </div>
-            <p style="font-size:0.85rem; color:var(--ink-muted); margin:0.35rem 0 0.75rem;">Running on the same simple schedule every month helps small teams plan ahead.</p>
-            <div style="display:flex; flex-direction:column; gap:0.65rem;">
+            <div style="display:flex; flex-direction:column; gap:0.65rem; margin-top:0.65rem;">
               ${state.cadenceEvents.map(ev => `
                 <div style="border:1px solid var(--border); border-radius:7px; padding:0.7rem 0.85rem; background:var(--surface-tint);">
                   <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
@@ -1237,12 +1449,10 @@
 
           <div class="card card-accent" style="--card-accent:var(--npr-red);">
             <h3>Keeping Internal NPR Teams on Time</h3>
-            <p style="font-size:0.85rem; color:var(--ink-muted); margin-top:0;">Internal-only tracker (hidden from Local Station View). Click a status button to change it, or click <strong>Copy Reminder</strong>.</p>
+            <p style="font-size:0.84rem; color:var(--ink-muted); margin-top:0;">Internal-only tracker (hidden from Local Station View). Click any status button to update it, or click <strong>Copy Reminder</strong>.</p>
             <div class="table-wrap">
               <table>
-                <thead>
-                  <tr><th>NPR Team &amp; File</th><th>Early Window</th><th>Status</th><th>Action</th></tr>
-                </thead>
+                <thead><tr><th>NPR Team &amp; File</th><th>Early Window</th><th>Status</th><th>Action</th></tr></thead>
                 <tbody>
                   ${DATA.internalSlas.map(sla => {
                     const st = state.slaStatuses[sla.id] || sla.status;
@@ -1266,111 +1476,149 @@
     `;
 
     stage.querySelectorAll('[data-track-key]').forEach(btn => {
-      btn.addEventListener('click', () => { state.activeTrackKey = btn.dataset.trackKey; persist(); renderOnboardingModule(stage); });
+      btn.addEventListener('click', () => { state.activeTrackKey = btn.dataset.trackKey; persist(); renderTeamTrainingView(stage); });
     });
     stage.querySelectorAll('[data-step-key]').forEach(cb => {
-      cb.addEventListener('change', () => { state.completedSteps[cb.dataset.stepKey] = cb.checked; persist(); renderOnboardingModule(stage); });
+      cb.addEventListener('change', () => { state.completedSteps[cb.dataset.stepKey] = cb.checked; persist(); renderTeamTrainingView(stage); });
     });
-
     const addTopicBtn = document.getElementById('addInboxTopicBtn');
     if (addTopicBtn) addTopicBtn.addEventListener('click', () => {
-      if (state.cadenceEvents.some(e => e.id === 'cad-inbox-auto')) {
-        showToast('That topic is already on the schedule');
-        return;
-      }
+      if (state.cadenceEvents.some(e => e.id === 'cad-inbox-auto')) { showToast('Already on the schedule'); return; }
       state.cadenceEvents.push({
         id: 'cad-inbox-auto',
         month: 'FY27 Q2 · Extra Help Desk',
         type: 'Office Hours',
         title: 'Live Q&A: Answering Local Board Questions About Donor Matching',
-        owner: 'Sr. Manager (Added from 19+ station emails)',
-        focus: 'Walk through the simple 2-page board handout and how station permission works.'
+        owner: 'Sr. Manager (Added from 19+ emails)',
+        focus: 'Walk through the simple 2-page board handout and how written station permission works.'
       });
       persist();
-      renderOnboardingModule(stage);
+      renderTeamTrainingView(stage);
       showToast('Added top email topic to the schedule!');
     });
-
     stage.querySelectorAll('[data-cycle-sla]').forEach(btn => {
       btn.addEventListener('click', () => {
         const order = ['on-track', 'needs-nudge', 'at-risk'];
         const cur = state.slaStatuses[btn.dataset.cycleSla] || 'on-track';
         state.slaStatuses[btn.dataset.cycleSla] = order[(order.indexOf(cur) + 1) % order.length];
         persist();
-        renderOnboardingModule(stage);
+        renderTeamTrainingView(stage);
       });
     });
-
     stage.querySelectorAll('[data-nudge-sla]').forEach(btn => {
       btn.addEventListener('click', () => {
         const sla = DATA.internalSlas.find(x => x.id === btn.dataset.nudgeSla);
         if (!sla) return;
-        const msg = `Hi ${sla.owner} — quick check-in on "${sla.asset}" (${sla.dueDate}). Smaller Collaboration and Music stations really need that ${sla.cushion} so their local staff can get everything scheduled in time. Are we still looking good, or can I help clear anything up today?`;
-        copyText(msg, `Friendly reminder copied for ${sla.team}!`);
+        copyText(`Hi ${sla.owner} — quick check-in on "${sla.asset}" (${sla.dueDate}). Smaller Collaboration and Music stations really need that ${sla.cushion} so their local staff can schedule everything in time. Are we still looking good, or can I help clear anything up today?`, `Reminder copied for ${sla.team}!`);
       });
     });
   }
 
-  // Team 04: NPR HQ Tour Requests
-  function renderToursModule(stage) {
+  // =========================================================================
+  // TAB 05: NPR HQ TOUR REQUESTS (BOTH VIEWS)
+  // =========================================================================
+  function renderStationTourRequestView(stage) {
+    const st = getActiveStation();
+    const myTours = state.tours.filter(t => t.stationId === st.id || t.station.includes(st.callLetters));
+
+    stage.innerHTML = `
+      <div class="howto-strip">
+        <strong>Request an NPR HQ donor visit:</strong> Send requests 4 to 6 weeks before your donor’s DC trip. Private staff-hosted slots go first to active joint major-gift visits, and we offer public tour welcomes or live producer Zoom Q&amp;As when studio calendars fill up.
+      </div>
+
+      <div class="split-layout">
+        <div class="card card-accent" style="--card-accent:var(--npr-blue);">
+          <h3>Submit a Tour Request for ${esc(st.callLetters)}</h3>
+          <form id="stationTourSubmitForm">
+            <div class="field-group">
+              <label for="stTourVisitor">Donor or Visitor Name</label>
+              <input id="stTourVisitor" class="input" placeholder="Example: Pat &amp; Jordan Rivera" required>
+            </div>
+            <div class="grid-2">
+              <div class="field-group">
+                <label for="stTourGift">Expected Joint Gift Goal ($ — 0 if thank-you visit)</label>
+                <input id="stTourGift" type="number" min="0" step="1000" class="input" value="25000">
+              </div>
+              <div class="field-group">
+                <label for="stTourStage">Type of Visit</label>
+                <select id="stTourStage" class="select">
+                  <option value="Ready to Ask Soon">Ready to Ask Soon (Joint Major Gift)</option>
+                  <option value="Active Joint Cultivation" selected>Active Joint Cultivation</option>
+                  <option value="Early Conversations">Early Conversations</option>
+                  <option value="Thank-You Visit Only">Thank-You Visit Only</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="stTourWhy">Short note (favorite shows, trip dates, or goal)</label>
+              <textarea id="stTourWhy" class="textarea" placeholder="Example: Donors visiting DC in May..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-npr-red">Send Request to NPR Team</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Your Station’s Tour Requests</h3>
+          ${myTours.length ? myTours.map(t => `
+            <div style="border:1px solid var(--border); border-radius:7px; padding:0.75rem 0.9rem; margin-bottom:0.65rem; background:var(--surface-tint);">
+              <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
+                <strong>${esc(t.prospectName)}</strong>
+                <span class="badge ${t.score >= 78 ? 'badge-green' : t.score >= 56 ? 'badge-blue' : 'badge-neutral'}">${esc(t.decision)}</span>
+              </div>
+              <div style="font-size:0.84rem; color:var(--ink-muted); margin-top:0.3rem;">${esc(t.loggedOutcome)}</div>
+            </div>
+          `).join('') : `<p style="font-size:0.9rem; color:var(--ink-muted);">No tour requests saved for ${esc(st.callLetters)} yet. Submit one on the left and switch to <strong>NPR Team View</strong> to see it scored automatically!</p>`}
+        </div>
+      </div>
+    `;
+
+    const form = document.getElementById('stationTourSubmitForm');
+    if (form) form.addEventListener('submit', e => {
+      e.preventDefault();
+      const reqObj = {
+        station: `${st.callLetters} (${st.name.replace(' (Example)', '')})`,
+        tier: st.tier,
+        prospectName: document.getElementById('stTourVisitor').value.trim(),
+        prospectValue: Number(document.getElementById('stTourGift').value) || 0,
+        stage: document.getElementById('stTourStage').value,
+        hostAvailability: 'Available',
+        rationale: document.getElementById('stTourWhy').value.trim()
+      };
+      const scored = ENGINE.scoreHqTour(reqObj);
+      state.tours.unshift({ id: 'tour-' + Date.now(), stationId: st.id, ...reqObj, score: scored.total, decision: scored.decision, loggedOutcome: 'Received from Local Station View — ready for NPR team scheduling.' });
+      state.tourForm = reqObj;
+      persist();
+      renderStationTourRequestView(stage);
+      showToast('Tour request sent! Switch to NPR Team View -> Tool 05 to review it.');
+    });
+  }
+
+  function renderTeamToursView(stage) {
     const f = state.tourForm;
     const scored = ENGINE.scoreHqTour(f);
 
     stage.innerHTML = `
       <div class="howto-strip">
-        <strong>How to use this page (NPR Team View):</strong> Fill out or change any box on the left to score an incoming tour request on the right. Any request a station submits in <strong>Local Station View</strong> also lands right in the table below.
+        <strong>How to use this page (NPR Team View):</strong> Edit any box on the left to score a tour request using the fair 100-point guide. Requests submitted in Local Station View appear right in the table below.
       </div>
 
       <div class="split-layout">
         <div class="card">
           <span class="eyebrow-pill">NPR Headquarters Visits</span>
           <h3 style="margin-top:0.45rem;">Tour Request &amp; Fair Scoring Form</h3>
-          <p style="font-size:0.86rem; color:var(--ink-muted); margin-top:0;">Every request is scored the same way: Station Tier (30 pts), Joint Gift Goal (40 pts), Fundraising Stage (18 pts), and Host Availability (12 pts).</p>
-
           <div class="grid-2">
-            <div class="field-group">
-              <label for="tourStationIn">Station Name</label>
-              <input id="tourStationIn" class="input" value="${esc(f.station)}">
-            </div>
-            <div class="field-group">
-              <label for="tourTierIn">Station Tier</label>
-              <select id="tourTierIn" class="select">
-                ${['Collaboration', 'Music', 'Membership'].map(t => `<option value="${t}" ${f.tier === t ? 'selected' : ''}>${t}</option>`).join('')}
-              </select>
-            </div>
+            <div class="field-group"><label for="tourStationIn">Station Name</label><input id="tourStationIn" class="input" value="${esc(f.station)}"></div>
+            <div class="field-group"><label for="tourTierIn">Station Tier</label><select id="tourTierIn" class="select">${['Collaboration', 'Music', 'Membership'].map(t => `<option value="${t}" ${f.tier === t ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
           </div>
-
           <div class="grid-2">
-            <div class="field-group">
-              <label for="tourProspectIn">Donor or Visitor Name</label>
-              <input id="tourProspectIn" class="input" value="${esc(f.prospectName)}">
-            </div>
-            <div class="field-group">
-              <label for="tourValIn">Potential Joint Gift ($)</label>
-              <input id="tourValIn" type="number" min="0" step="5000" class="input" value="${Number(f.prospectValue)}">
-            </div>
+            <div class="field-group"><label for="tourProspectIn">Donor or Visitor Name</label><input id="tourProspectIn" class="input" value="${esc(f.prospectName)}"></div>
+            <div class="field-group"><label for="tourValIn">Potential Joint Gift ($)</label><input id="tourValIn" type="number" min="0" step="5000" class="input" value="${Number(f.prospectValue)}"></div>
           </div>
-
           <div class="grid-2">
-            <div class="field-group">
-              <label for="tourStageIn">Fundraising Stage</label>
-              <select id="tourStageIn" class="select">
-                ${['Ready to Ask Soon', 'Active Joint Cultivation', 'Early Conversations', 'Thank-You Visit Only'].map(s => `<option value="${s}" ${f.stage === s ? 'selected' : ''}>${s}</option>`).join('')}
-              </select>
-            </div>
-            <div class="field-group">
-              <label for="tourHostIn">NPR Host Schedule</label>
-              <select id="tourHostIn" class="select">
-                ${['Available', 'Busy — Needs 3 Weeks', 'Very Busy Week (Waitlist)'].map(h => `<option value="${h}" ${f.hostAvailability === h ? 'selected' : ''}>${h}</option>`).join('')}
-              </select>
-            </div>
+            <div class="field-group"><label for="tourStageIn">Fundraising Stage</label><select id="tourStageIn" class="select">${['Ready to Ask Soon', 'Active Joint Cultivation', 'Early Conversations', 'Thank-You Visit Only'].map(s => `<option value="${s}" ${f.stage === s ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+            <div class="field-group"><label for="tourHostIn">NPR Host Schedule</label><select id="tourHostIn" class="select">${['Available', 'Busy — Needs 3 Weeks', 'Very Busy Week (Waitlist)'].map(h => `<option value="${h}" ${f.hostAvailability === h ? 'selected' : ''}>${h}</option>`).join('')}</select></div>
           </div>
-
-          <div class="field-group">
-            <label for="tourRationaleIn">Why This Visit Matters</label>
-            <textarea id="tourRationaleIn" class="textarea">${esc(f.rationale)}</textarea>
-          </div>
-
+          <div class="field-group"><label for="tourRationaleIn">Why This Visit Matters</label><textarea id="tourRationaleIn" class="textarea">${esc(f.rationale)}</textarea></div>
           <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
             <button type="button" class="btn btn-npr-red" id="saveTourBtn">+ Save to Tour List</button>
             <button type="button" class="btn btn-npr-blue" id="copyTourReplyBtn">Copy Station Reply</button>
@@ -1379,34 +1627,26 @@
 
         <div class="card card-accent" style="--card-accent:var(--npr-red);">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.6rem; flex-wrap:wrap;">
-            <div>
-              <div class="kpi-label">Fair Priority Score</div>
-              <div class="kpi-value">${scored.total} <span style="font-size:1rem; color:var(--ink-soft);">out of 100</span></div>
-            </div>
+            <div><div class="kpi-label">Fair Priority Score</div><div class="kpi-value">${scored.total} <span style="font-size:1rem; color:var(--ink-soft);">out of 100</span></div></div>
             <span class="badge ${scored.badgeClass}">${esc(scored.decision)}</span>
           </div>
-
           <div class="grid-4" style="margin:0.75rem 0;">
             <div class="kpi-tile"><div class="kpi-label">Tier</div><div style="font-weight:800;">${scored.breakdown.tierPoints}/30</div></div>
             <div class="kpi-tile"><div class="kpi-label">Gift Size</div><div style="font-weight:800;">${scored.breakdown.valuePoints}/40</div></div>
             <div class="kpi-tile"><div class="kpi-label">Stage</div><div style="font-weight:800;">${scored.breakdown.stagePoints}/18</div></div>
             <div class="kpi-tile"><div class="kpi-label">Host</div><div style="font-weight:800;">${scored.breakdown.hostPoints}/12</div></div>
           </div>
-
           <p style="font-size:0.88rem; margin:0.4rem 0 0.85rem;"><strong>What to do:</strong> ${esc(scored.rationaleSummary)}</p>
-
           <h4>Kind, Clear Reply to the Station</h4>
           <div class="code-preview" style="max-height:245px;">${esc(scored.replyDraft)}</div>
         </div>
       </div>
 
       <div class="card" style="margin-top:1.15rem;">
-        <h3>Saved Tour Requests &amp; Results After the Visit</h3>
+        <h3>Saved Tour Requests &amp; 30/90-Day Results</h3>
         <div class="table-wrap" style="margin-top:0.65rem;">
           <table>
-            <thead>
-              <tr><th>Station &amp; Tier</th><th>Visitor &amp; Potential Gift</th><th>Score &amp; Priority</th><th>What Happened After the Tour</th></tr>
-            </thead>
+            <thead><tr><th>Station &amp; Tier</th><th>Visitor &amp; Potential Gift</th><th>Score &amp; Priority</th><th>What Happened After the Tour</th></tr></thead>
             <tbody>
               ${state.tours.map(t => `
                 <tr>
@@ -1429,189 +1669,249 @@
       el.addEventListener(evt, () => {
         state.tourForm[key] = isNum ? Number(el.value) : el.value;
         persist();
-        renderToursModule(stage);
+        renderTeamToursView(stage);
         if (evt === 'input') {
           const ref = document.getElementById(id);
           if (ref) { ref.focus(); if (ref.setSelectionRange && ref.type !== 'number') ref.setSelectionRange(ref.value.length, ref.value.length); }
         }
       });
     };
-    bind('tourStationIn', 'station');
-    bind('tourTierIn', 'tier');
-    bind('tourProspectIn', 'prospectName');
-    bind('tourValIn', 'prospectValue', true);
-    bind('tourStageIn', 'stage');
-    bind('tourHostIn', 'hostAvailability');
+    bind('tourStationIn', 'station'); bind('tourTierIn', 'tier'); bind('tourProspectIn', 'prospectName');
+    bind('tourValIn', 'prospectValue', true); bind('tourStageIn', 'stage'); bind('tourHostIn', 'hostAvailability');
     bind('tourRationaleIn', 'rationale');
 
     const saveBtn = document.getElementById('saveTourBtn');
     if (saveBtn) saveBtn.addEventListener('click', () => {
       const s = ENGINE.scoreHqTour(state.tourForm);
-      state.tours.unshift({
-        id: 'tour-' + Date.now(),
-        station: state.tourForm.station,
-        tier: state.tourForm.tier,
-        prospectName: state.tourForm.prospectName,
-        prospectValue: Number(state.tourForm.prospectValue) || 0,
-        stage: state.tourForm.stage,
-        hostAvailability: state.tourForm.hostAvailability,
-        rationale: state.tourForm.rationale,
-        score: s.total,
-        decision: s.decision,
-        loggedOutcome: 'Saved! Reminder set to check back 30 and 90 days after the tour.'
-      });
-      persist();
-      renderToursModule(stage);
-      showToast('Tour request saved to list!');
+      state.tours.unshift({ id: 'tour-' + Date.now(), ...state.tourForm, score: s.total, decision: s.decision, loggedOutcome: 'Saved! Reminder set to check back 30 and 90 days after the tour.' });
+      persist(); renderTeamToursView(stage); showToast('Tour request saved!');
     });
-
     const copyBtn = document.getElementById('copyTourReplyBtn');
     if (copyBtn) copyBtn.addEventListener('click', () => copyText(scored.replyDraft, 'Station reply copied!'));
   }
 
-  // Team 05: Donor Permission & Review
-  function renderConsentModule(stage) {
+  // =========================================================================
+  // TAB 06: DONOR PERMISSION & REVIEW (BOTH VIEWS)
+  // =========================================================================
+  function renderStationPermissionsView(stage) {
+    const st = getActiveStation();
+    const myCases = state.cases.filter(c => (c.stationIds || []).includes(st.id) || c.stationsInvolved.includes(st.callLetters));
+
+    stage.innerHTML = `
+      <div class="howto-strip">
+        <strong>Our promise to ${esc(st.callLetters)}:</strong> NPR never reaches out to a matched major donor without a clear written "yes" from your station first. Below are any shared matches tied to your station.
+      </div>
+      ${myCases.length ? myCases.map(c => {
+        const gate = ENGINE.evaluateConsentGate(c.consentChecks);
+        return `
+          <div class="card card-accent" style="--card-accent:${gate.unlocked ? 'var(--green)' : 'var(--npr-red)'}; margin-bottom:1rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.55rem;">
+              <div><h3 style="margin:0;">${esc(c.title)}</h3><div style="font-size:0.84rem; color:var(--ink-muted); margin-top:0.2rem;">${esc(c.donorLabel)}</div></div>
+              <span class="badge ${gate.unlocked ? 'badge-green' : 'badge-red'}">${gate.unlocked ? 'You Approved Joint Plan' : 'Locked — Waiting on Your Yes'}</span>
+            </div>
+            <p style="font-size:0.88rem; margin:0.4rem 0;"><strong>Giving history:</strong> ${esc(c.givingHistory)}</p>
+            <p style="font-size:0.88rem; margin:0.4rem 0 0.85rem;"><strong>Current note:</strong> ${esc(c.stationPosition)}</p>
+            <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-npr-blue btn-sm" data-st-approve="${c.id}">Say "Yes" — OK to Plan Together</button>
+              <button type="button" class="btn btn-npr-red btn-sm" data-st-pause="${c.id}">Pause — Please Call Us First</button>
+            </div>
+          </div>
+        `;
+      }).join('') : `
+        <div class="card">
+          <h3>No Pending Shared-Donor Requests for ${esc(st.callLetters)}</h3>
+          <p style="font-size:0.9rem; color:var(--ink-muted); margin-bottom:0;">Try switching the preview station at the top to <strong>WBLU-FM</strong>, <strong>WGRD-FM</strong>, or <strong>WBAY-FM</strong> to test a live match.</p>
+        </div>
+      `}
+    `;
+
+    stage.querySelectorAll('[data-st-approve]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = state.cases.find(c => c.id === btn.dataset.stApprove);
+        if (target) {
+          target.consentChecks = { relationshipConfirmed: true, affirmativeConsent: true, multiStationAligned: true, jointCreditLogged: true };
+          state.selectedCaseId = target.id;
+          persist(); renderStationPermissionsView(stage);
+          showToast('Saved your "Yes"! NPR Team View -> Tool 06 is now unlocked.');
+        }
+      });
+    });
+    stage.querySelectorAll('[data-st-pause]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = state.cases.find(c => c.id === btn.dataset.stPause);
+        if (target) {
+          target.consentChecks.affirmativeConsent = false;
+          target.isContested = true;
+          state.selectedCaseId = target.id;
+          persist(); renderStationPermissionsView(stage);
+          showToast('Outreach stays locked. Flagged for a phone call in NPR Team View.');
+        }
+      });
+    });
+  }
+
+  function renderTeamConsentView(stage) {
     const activeCase = state.cases.find(c => c.id === state.selectedCaseId) || state.cases[0];
     const gate = ENGINE.evaluateConsentGate(activeCase.consentChecks);
     const briefText = ENGINE.formatDirectorBrief({ ...activeCase, gateStatus: gate.statusLabel });
 
     stage.innerHTML = `
       <div class="howto-strip">
-        <strong>How to use this page (NPR Team View):</strong> Pick one of the 3 donor examples below. Check or uncheck the 4 permission boxes to test the red/green lock, or click <strong>Copy 1-Page Summary</strong> to prepare a fair disagreement packet for the Director.
+        <strong>How to use this page (NPR Team View):</strong> Check or uncheck the 4 written permission boxes to test the red/green lock, or click <strong>Copy 1-Page Summary</strong> to send the facts fairly to the Director when teams disagree. (The Director summary stays strictly internal.)
       </div>
-
       <div class="filter-bar">
-        ${state.cases.map(c => `
-          <button type="button" class="pill-toggle ${c.id === activeCase.id ? 'is-active' : ''}" data-case-id="${c.id}">
-            ${esc(c.title)}
-          </button>
-        `).join('')}
+        ${state.cases.map(c => `<button type="button" class="pill-toggle ${c.id === activeCase.id ? 'is-active' : ''}" data-case-id="${c.id}">${esc(c.title)}</button>`).join('')}
       </div>
-
       <div class="gate-banner ${gate.unlocked ? 'gate-unlocked' : 'gate-locked'}">
         <span>${gate.unlocked ? 'OPEN:' : 'LOCKED:'} ${esc(gate.statusLabel)}</span>
-        <span style="font-size:0.82rem; font-weight:600;">
-          ${gate.unlocked ? 'Safe to connect the NPR gift officer and station lead.' : `Still needed: ${esc(gate.missing.join(' · '))}`}
-        </span>
+        <span style="font-size:0.82rem; font-weight:600;">${gate.unlocked ? 'Safe to connect the NPR gift officer and station lead.' : `Still needed: ${esc(gate.missing.join(' · '))}`}</span>
       </div>
-
       <div class="split-layout">
         <div class="card">
           <h3>4 Permission Steps Before NPR Contacts a Shared Donor</h3>
-          <p style="font-size:0.86rem; color:var(--ink-muted); margin-top:0;">NPR does not reach out until all 4 boxes are checked. Click any box to test the lock.</p>
-
           ${[
             ['relationshipConfirmed', '1. Checked the station’s history with this donor'],
             ['affirmativeConsent', '2. Got a clear written "yes" from the station (no reply does NOT count as yes)'],
             ['multiStationAligned', '3. Spoke with every local station connected to this donor'],
             ['jointCreditLogged', '4. Agreed on how both teams will thank and work with the donor together']
           ].map(([k, lbl]) => `
-            <label class="check-row">
-              <input type="checkbox" data-consent-key="${k}" ${activeCase.consentChecks[k] ? 'checked' : ''}>
-              <span style="font-size:0.86rem;">${esc(lbl)}</span>
-            </label>
+            <label class="check-row"><input type="checkbox" data-consent-key="${k}" ${activeCase.consentChecks[k] ? 'checked' : ''}><span style="font-size:0.86rem;">${esc(lbl)}</span></label>
           `).join('')}
-
           <hr style="border:none; border-top:1px solid var(--border); margin:1rem 0;">
-
           <h4>Edit Notes (Updates the 1-Page Summary Live)</h4>
-          <div class="field-group">
-            <label for="caseHistoryIn">Verified Giving Facts</label>
-            <textarea id="caseHistoryIn" class="textarea" style="min-height:68px;">${esc(activeCase.givingHistory)}</textarea>
-          </div>
-          <div class="field-group">
-            <label for="caseStationPosIn">The Station’s Side of the Story</label>
-            <textarea id="caseStationPosIn" class="textarea" style="min-height:76px;">${esc(activeCase.stationPosition)}</textarea>
-          </div>
-          <div class="field-group">
-            <label for="caseSignalIn">What the Donor Shared</label>
-            <textarea id="caseSignalIn" class="textarea" style="min-height:64px;">${esc(activeCase.donorSignal)}</textarea>
-          </div>
+          <div class="field-group"><label for="caseHistoryIn">Verified Giving Facts</label><textarea id="caseHistoryIn" class="textarea" style="min-height:68px;">${esc(activeCase.givingHistory)}</textarea></div>
+          <div class="field-group"><label for="caseStationPosIn">The Station’s Side of the Story</label><textarea id="caseStationPosIn" class="textarea" style="min-height:76px;">${esc(activeCase.stationPosition)}</textarea></div>
+          <div class="field-group"><label for="caseSignalIn">What the Donor Shared</label><textarea id="caseSignalIn" class="textarea" style="min-height:64px;">${esc(activeCase.donorSignal)}</textarea></div>
         </div>
-
         <div class="card card-accent" style="--card-accent:var(--npr-blue);">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.55rem;">
-            <div>
-              <span class="eyebrow-pill eyebrow-blue">For Director Review (Internal Only)</span>
-              <h3 style="margin-top:0.35rem;">1-Page Disagreement Summary</h3>
-            </div>
+            <div><span class="eyebrow-pill eyebrow-blue">Internal Only · For Director Review</span><h3 style="margin-top:0.35rem;">1-Page Disagreement Summary</h3></div>
             <div style="display:flex; gap:0.4rem;">
               <button type="button" class="btn btn-npr-blue btn-sm" id="copyDirectorBriefBtn">Copy 1-Page Summary</button>
               <button type="button" class="btn btn-sm" id="printBriefBtn">Print</button>
             </div>
           </div>
-
-          <div class="note-callout" style="margin-top:0;">
-            <strong>Respecting Role Boundaries</strong>
-            When a station and NPR disagree, the Senior Manager writes down the facts, the station’s view, and 3 clear options so the Director can make the final decision fairly.
-          </div>
-
           <div class="code-preview" style="max-height:420px;">${esc(briefText)}</div>
         </div>
       </div>
     `;
 
     stage.querySelectorAll('[data-case-id]').forEach(btn => {
-      btn.addEventListener('click', () => { state.selectedCaseId = btn.dataset.caseId; persist(); renderConsentModule(stage); });
+      btn.addEventListener('click', () => { state.selectedCaseId = btn.dataset.caseId; persist(); renderTeamConsentView(stage); });
     });
-
     stage.querySelectorAll('[data-consent-key]').forEach(cb => {
       cb.addEventListener('change', () => {
         const target = state.cases.find(c => c.id === activeCase.id);
-        if (target) {
-          target.consentChecks[cb.dataset.consentKey] = cb.checked;
-          persist();
-          renderConsentModule(stage);
-        }
+        if (target) { target.consentChecks[cb.dataset.consentKey] = cb.checked; persist(); renderTeamConsentView(stage); }
       });
     });
-
     const bindField = (id, prop) => {
       const el = document.getElementById(id);
       if (!el) return;
       el.addEventListener('input', () => {
         const target = state.cases.find(c => c.id === activeCase.id);
         if (target) {
-          target[prop] = el.value;
-          persist();
+          target[prop] = el.value; persist();
           const pre = stage.querySelector('.code-preview');
-          if (pre) {
-            const g = ENGINE.evaluateConsentGate(target.consentChecks);
-            pre.textContent = ENGINE.formatDirectorBrief({ ...target, gateStatus: g.statusLabel });
-          }
+          if (pre) pre.textContent = ENGINE.formatDirectorBrief({ ...target, gateStatus: ENGINE.evaluateConsentGate(target.consentChecks).statusLabel });
         }
       });
     };
-    bindField('caseHistoryIn', 'givingHistory');
-    bindField('caseStationPosIn', 'stationPosition');
-    bindField('caseSignalIn', 'donorSignal');
-
+    bindField('caseHistoryIn', 'givingHistory'); bindField('caseStationPosIn', 'stationPosition'); bindField('caseSignalIn', 'donorSignal');
     const copyBtn = document.getElementById('copyDirectorBriefBtn');
-    if (copyBtn) copyBtn.addEventListener('click', () => {
-      const g = ENGINE.evaluateConsentGate(activeCase.consentChecks);
-      copyText(ENGINE.formatDirectorBrief({ ...activeCase, gateStatus: g.statusLabel }), '1-page summary copied!');
-    });
-
+    if (copyBtn) copyBtn.addEventListener('click', () => copyText(ENGINE.formatDirectorBrief({ ...activeCase, gateStatus: ENGINE.evaluateConsentGate(activeCase.consentChecks).statusLabel }), '1-page summary copied!'));
     const printBtn = document.getElementById('printBriefBtn');
     if (printBtn) printBtn.addEventListener('click', () => window.print());
   }
 
-  // Team 06: Council Meetings & Station Notes
+  // =========================================================================
+  // TAB 07: SHARED INBOX & REPLIES (NPR TEAM ONLY — NO STATION VIEW)
+  // =========================================================================
+  function renderInboxModule(stage) {
+    const activeMacro = DATA.inboxMacros.find(m => m.id === state.selectedMacroId) || DATA.inboxMacros[0];
+    const rendered = ENGINE.renderMacro(activeMacro, state.macroStation, state.macroLead);
+    const activeCount = state.macroCounts[activeMacro.id] || activeMacro.repeatCount;
+
+    stage.innerHTML = `
+      <div class="howto-strip">
+        <strong>Internal NPR Team Tool (no Station View):</strong> Owns the shared Network Philanthropy inbox. Pick a recurring question to see if it should get a saved plain-English reply linking straight to the Shared Resource Library — or a phone call.
+      </div>
+
+      <div class="grid-3" style="margin-bottom:1.15rem;">
+        <div class="kpi-tile"><div class="kpi-label">Most Common Repeat Question</div><div class="kpi-value">${Math.max(...Object.values(state.macroCounts))}x</div><div class="kpi-sub">Flagged at 15+ to move into newsletter</div></div>
+        <div class="kpi-tile"><div class="kpi-label">Saved Plain-English Replies</div><div class="kpi-value">${DATA.inboxMacros.length}</div><div class="kpi-sub">All link to live FY27 guides (no stale PDFs)</div></div>
+        <div class="kpi-tile"><div class="kpi-label">New Station Questions Received</div><div class="kpi-value">${state.stationHelpMessages.length}</div><div class="kpi-sub">Submitted via Shared Resource Library</div></div>
+      </div>
+
+      <div class="split-layout">
+        <div class="card card-accent" style="--card-accent:var(--npr-black);">
+          <h3>Saved Reply Builder</h3>
+          <div class="field-group">
+            <label for="macroSelect">Common Station Question</label>
+            <select id="macroSelect" class="select">
+              ${DATA.inboxMacros.map(m => `<option value="${m.id}" ${m.id === activeMacro.id ? 'selected' : ''}>${esc(m.title)} (${state.macroCounts[m.id] || m.repeatCount}x)</option>`).join('')}
+            </select>
+          </div>
+          <div class="grid-2">
+            <div class="field-group"><label for="macroStationIn">Station Name</label><input id="macroStationIn" class="input" value="${esc(state.macroStation)}"></div>
+            <div class="field-group"><label for="macroLeadIn">Person’s First Name</label><input id="macroLeadIn" class="input" value="${esc(state.macroLead)}"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.75rem; flex-wrap:wrap;">
+            ${routeBadgeHtml(activeMacro.route, activeMacro.routeLabel)}
+            <span style="font-size:0.82rem; color:var(--ink-muted);">Asked <strong>${activeCount} times</strong> this quarter</span>
+          </div>
+          <div class="code-preview" style="max-height:280px;">Subject: ${esc(rendered.subject)}\n\n${esc(rendered.body)}</div>
+          <div style="display:flex; gap:0.5rem; margin-top:0.85rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-npr-blue btn-sm" id="copyMacroBtn">Copy Reply</button>
+            <button type="button" class="btn btn-sm" id="logMacroHitBtn">+ Count Another Email</button>
+          </div>
+          ${activeCount >= 15 ? `
+            <div class="note-callout" style="margin-top:0.85rem;">
+              <strong>Heads Up (Asked 15+ Times)</strong>
+              Too many stations are emailing about this one question. Feature "${esc(activeMacro.docRef)}" at the top of next month’s newsletter and cover it on Week 2 Office Hours.
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="card">
+          <h3>Recent Incoming Station Messages</h3>
+          ${state.stationHelpMessages.length ? state.stationHelpMessages.map(m => `
+            <div style="border:1px solid var(--border); border-radius:7px; padding:0.7rem 0.85rem; margin-bottom:0.55rem; background:var(--surface-tint); font-size:0.86rem;">
+              <strong>${esc(m.station)}</strong> &middot; ${esc(m.date)}<br>${esc(m.note)}
+            </div>
+          `).join('') : `<p style="font-size:0.88rem; color:var(--ink-muted);">No new questions yet during this demo. Switch to <strong>Local Station View &rarr; Shared Resource Library</strong> and send a quick question to watch it arrive here.</p>`}
+        </div>
+      </div>
+    `;
+
+    const mSel = document.getElementById('macroSelect');
+    const mSt = document.getElementById('macroStationIn');
+    const mLd = document.getElementById('macroLeadIn');
+    if (mSel) mSel.addEventListener('change', () => { state.selectedMacroId = mSel.value; persist(); renderInboxModule(stage); });
+    if (mSt) mSt.addEventListener('input', () => { state.macroStation = mSt.value; persist(); renderInboxModule(stage); const r = document.getElementById('macroStationIn'); if (r) { r.focus(); r.setSelectionRange(r.value.length, r.value.length); } });
+    if (mLd) mLd.addEventListener('input', () => { state.macroLead = mLd.value; persist(); renderInboxModule(stage); const r = document.getElementById('macroLeadIn'); if (r) { r.focus(); r.setSelectionRange(r.value.length, r.value.length); } });
+    const copyBtn = document.getElementById('copyMacroBtn');
+    if (copyBtn) copyBtn.addEventListener('click', () => copyText(`Subject: ${rendered.subject}\n\n${rendered.body}`, 'Reply copied!'));
+    const logBtn = document.getElementById('logMacroHitBtn');
+    if (logBtn) logBtn.addEventListener('click', () => { state.macroCounts[activeMacro.id] = (state.macroCounts[activeMacro.id] || activeMacro.repeatCount) + 1; persist(); renderInboxModule(stage); showToast('Counted!'); });
+  }
+
+  // =========================================================================
+  // TAB 08: COUNCIL & STATION NOTES (NPR TEAM ONLY — NO STATION VIEW)
+  // =========================================================================
   function renderCouncilModule(stage) {
     const selectedThemes = state.councilThemes.filter(t => state.selectedThemeIds.includes(t.id));
     const agendaText = ENGINE.buildCouncilAgenda(selectedThemes, state.coChairNames, state.meetingDate);
 
     stage.innerHTML = `
       <div class="howto-strip">
-        <strong>How to use this page (NPR Team View):</strong> Check topics on the left to build a 60-minute Advisory Council meeting agenda on the right (suggestions sent from <strong>Local Station View</strong> appear here automatically). At the bottom, save quick station call notes for Salesforce.
+        <strong>Internal NPR Team Tool (no Station View):</strong> Check topics on the left to build a 60-minute Advisory Council co-chair agenda. Suggestions submitted by stations inside Shared Resource Library appear here automatically. Save Salesforce-style call notes at the bottom.
       </div>
 
       <div class="split-layout">
         <div class="card">
           <span class="eyebrow-pill eyebrow-black">Hearing Every Station</span>
           <h3 style="margin-top:0.4rem;">Council Topics vs. Small-Station Emails</h3>
-          <p style="font-size:0.86rem; color:var(--ink-muted); margin-top:0;">Pick topics to include in the next meeting. Comparing council comments with inbox emails keeps smaller stations from being overlooked.</p>
-
           ${state.councilThemes.map(t => {
             const checked = state.selectedThemeIds.includes(t.id);
             return `
@@ -1638,14 +1938,8 @@
             <button type="button" class="btn btn-npr-blue btn-sm" id="copyAgendaBtn">Copy Agenda</button>
           </div>
           <div class="grid-2" style="margin-top:0.75rem;">
-            <div class="field-group">
-              <label for="coChairsIn">Volunteer Co-Chairs</label>
-              <input id="coChairsIn" class="input" value="${esc(state.coChairNames)}">
-            </div>
-            <div class="field-group">
-              <label for="meetDateIn">Meeting Date</label>
-              <input id="meetDateIn" class="input" value="${esc(state.meetingDate)}">
-            </div>
+            <div class="field-group"><label for="coChairsIn">Volunteer Co-Chairs</label><input id="coChairsIn" class="input" value="${esc(state.coChairNames)}"></div>
+            <div class="field-group"><label for="meetDateIn">Meeting Date</label><input id="meetDateIn" class="input" value="${esc(state.meetingDate)}"></div>
           </div>
           <div class="code-preview" style="max-height:290px;">${esc(agendaText)}</div>
         </div>
@@ -1653,13 +1947,9 @@
 
       <div class="card" style="margin-top:1.15rem;">
         <h3 style="margin:0 0 0.25rem;">Shared Station Call &amp; Email Notes (Salesforce Style)</h3>
-        <p style="font-size:0.85rem; color:var(--ink-muted); margin:0 0 0.9rem;">Save quick, clear notes after every call so other NPR teams know what happened before they talk to the same station.</p>
-
+        <p style="font-size:0.85rem; color:var(--ink-muted); margin:0 0 0.9rem;">Quick cross-team notes so other NPR staff know what happened before calling the same station.</p>
         <form id="crmLogForm" class="grid-4" style="margin-bottom:0.95rem; align-items:end;">
-          <div class="field-group" style="margin:0;">
-            <label for="crmStationIn">Station</label>
-            <input id="crmStationIn" class="input" placeholder="Example: KSND-FM" required>
-          </div>
+          <div class="field-group" style="margin:0;"><label for="crmStationIn">Station</label><input id="crmStationIn" class="input" placeholder="Example: KSND-FM" required></div>
           <div class="field-group" style="margin:0;">
             <label for="crmTierIn">Tier &amp; Contact Type</label>
             <select id="crmTierIn" class="select">
@@ -1669,15 +1959,9 @@
               <option value="Collaboration|Director Summary">Collaboration · Director Summary</option>
             </select>
           </div>
-          <div class="field-group" style="margin:0;">
-            <label for="crmNoteIn">What Happened &amp; Next Step</label>
-            <input id="crmNoteIn" class="input" placeholder="Short, clear note..." required>
-          </div>
-          <div>
-            <button type="submit" class="btn btn-npr-red" style="width:100%;">+ Save Station Note</button>
-          </div>
+          <div class="field-group" style="margin:0;"><label for="crmNoteIn">What Happened &amp; Next Step</label><input id="crmNoteIn" class="input" placeholder="Short, clear note..." required></div>
+          <div><button type="submit" class="btn btn-npr-red" style="width:100%;">+ Save Station Note</button></div>
         </form>
-
         <div class="table-wrap">
           <table>
             <thead><tr><th>Date</th><th>Station</th><th>Type</th><th>Note for NPR Teams</th><th>Owner</th></tr></thead>
@@ -1686,7 +1970,7 @@
                 <tr>
                   <td style="font-family:var(--font-mono); font-size:0.8rem;">${esc(log.date)}</td>
                   <td><strong>${esc(log.station)}</strong><br>${tierBadgeHtml(log.tier)}</td>
-                  <td><span class="badge badge-neutral">${esc(log.mode)}</span></td>
+                  <td><span class="badge ${String(log.mode).includes('Call This Station') ? 'badge-red' : 'badge-neutral'}">${esc(log.mode)}</span></td>
                   <td style="font-size:0.86rem;">${esc(log.summary)}</td>
                   <td style="font-size:0.81rem; color:var(--ink-muted);">${esc(log.owner)}</td>
                 </tr>
@@ -1702,27 +1986,19 @@
         const id = cb.dataset.themeId;
         if (cb.checked && !state.selectedThemeIds.includes(id)) state.selectedThemeIds.push(id);
         if (!cb.checked) state.selectedThemeIds = state.selectedThemeIds.filter(x => x !== id);
-        persist();
-        renderCouncilModule(stage);
+        persist(); renderCouncilModule(stage);
       });
     });
-
     const coIn = document.getElementById('coChairsIn');
     const mdIn = document.getElementById('meetDateIn');
     const refreshAgenda = () => {
-      const sel = state.councilThemes.filter(t => state.selectedThemeIds.includes(t.id));
       const pre = stage.querySelector('.code-preview');
-      if (pre) pre.textContent = ENGINE.buildCouncilAgenda(sel, state.coChairNames, state.meetingDate);
+      if (pre) pre.textContent = ENGINE.buildCouncilAgenda(state.councilThemes.filter(t => state.selectedThemeIds.includes(t.id)), state.coChairNames, state.meetingDate);
     };
     if (coIn) coIn.addEventListener('input', () => { state.coChairNames = coIn.value; persist(); refreshAgenda(); });
     if (mdIn) mdIn.addEventListener('input', () => { state.meetingDate = mdIn.value; persist(); refreshAgenda(); });
-
     const copyAgBtn = document.getElementById('copyAgendaBtn');
-    if (copyAgBtn) copyAgBtn.addEventListener('click', () => {
-      const sel = state.councilThemes.filter(t => state.selectedThemeIds.includes(t.id));
-      copyText(ENGINE.buildCouncilAgenda(sel, state.coChairNames, state.meetingDate), 'Agenda copied!');
-    });
-
+    if (copyAgBtn) copyAgBtn.addEventListener('click', () => copyText(ENGINE.buildCouncilAgenda(state.councilThemes.filter(t => state.selectedThemeIds.includes(t.id)), state.coChairNames, state.meetingDate), 'Agenda copied!'));
     const form = document.getElementById('crmLogForm');
     if (form) form.addEventListener('submit', e => {
       e.preventDefault();
@@ -1730,18 +2006,8 @@
       const [tier, mode] = document.getElementById('crmTierIn').value.split('|');
       const note = document.getElementById('crmNoteIn').value.trim();
       if (!st || !note) return;
-      state.crmLogs.unshift({
-        date: new Date().toISOString().slice(0, 10),
-        station: st,
-        tier,
-        channel: 'Saved in Portal',
-        mode,
-        summary: note,
-        owner: 'Sr. Manager'
-      });
-      persist();
-      renderCouncilModule(stage);
-      showToast(`Saved note for ${st}`);
+      state.crmLogs.unshift({ date: new Date().toISOString().slice(0, 10), station: st, tier, channel: 'Saved in Portal', mode, summary: note, owner: 'Sr. Manager' });
+      persist(); renderCouncilModule(stage); showToast(`Saved note for ${st}`);
     });
   }
 
@@ -1753,13 +2019,11 @@
     modal.hidden = false;
     renderTourSlide();
   }
-
   function closeTour() {
     const modal = document.getElementById('tourModal');
     if (modal) modal.hidden = true;
     try { localStorage.setItem(TOUR_KEY, '1'); } catch (e) { /* ignore */ }
   }
-
   function renderTourSlide() {
     const s = TOUR_SLIDES[tourSlideIndex];
     const kicker = document.getElementById('tourKicker');
@@ -1770,94 +2034,87 @@
     if (kicker) kicker.textContent = s.kicker;
     if (title) title.textContent = s.title;
     if (body) {
-      if (s.bullets) {
-        body.innerHTML = `<ul style="padding-left:1.15rem; margin:0.45rem 0; font-size:0.92rem; display:grid; gap:0.45rem;">${s.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>`;
-      } else {
-        body.innerHTML = `<p style="margin:0.45rem 0 0; font-size:0.95rem; color:var(--ink-muted);">${esc(s.body)}</p>`;
-      }
+      body.innerHTML = s.bullets
+        ? `<ul style="padding-left:1.15rem; margin:0.45rem 0; font-size:0.92rem; display:grid; gap:0.45rem;">${s.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>`
+        : `<p style="margin:0.45rem 0 0; font-size:0.95rem; color:var(--ink-muted);">${esc(s.body)}</p>`;
     }
-    if (nextBtn) {
-      nextBtn.textContent = tourSlideIndex === TOUR_SLIDES.length - 1 ? 'Start Exploring →' : 'Next →';
-    }
+    if (nextBtn) nextBtn.textContent = tourSlideIndex === TOUR_SLIDES.length - 1 ? 'Start Exploring →' : 'Next →';
   }
 
   // ---------- Boot ----------
   function init() {
     const params = new URLSearchParams(window.location.search);
     const urlView = params.get('view');
-    if (urlView === 'station' || urlView === 'team') {
-      state.viewMode = urlView;
-    }
+    if (urlView === 'station' || urlView === 'team') state.preferredView = urlView;
     const urlStation = params.get('station');
     if (urlStation && state.stations.some(s => s.id === urlStation)) {
       state.activeStationViewId = urlStation;
+      state.benefitsTierPreview = getActiveStation().tier;
     }
     const urlMod = params.get('module');
-    activeModuleId = (urlMod && DATA.modules.some(m => m.id === urlMod)) ? urlMod : 'readiness';
+    if (urlMod && DATA.modules.some(m => m.id === urlMod)) {
+      activeModuleId = (state.preferredView === 'station' && getMod(urlMod).viewScope === 'team-only') ? 'resources' : urlMod;
+    } else {
+      activeModuleId = state.preferredView === 'station' ? 'benefits' : 'readiness';
+    }
 
-    const prevBtn = document.getElementById('prevModuleBtn');
-    const nextBtn = document.getElementById('nextModuleBtn');
-    if (prevBtn) prevBtn.addEventListener('click', () => {
-      const idx = DATA.modules.findIndex(m => m.id === activeModuleId);
-      if (idx > 0) setActiveModule(DATA.modules[idx - 1].id, true);
-    });
-    if (nextBtn) nextBtn.addEventListener('click', () => {
-      const idx = DATA.modules.findIndex(m => m.id === activeModuleId);
-      if (idx < DATA.modules.length - 1) setActiveModule(DATA.modules[idx + 1].id, true);
-    });
+    const fromParam = params.get('from');
+    if (fromParam === 'newsletter') {
+      const st = getActiveStation();
+      markStationRepoAccessed(st, 'Monthly newsletter link');
+    }
 
-    const copyLinkBtn = document.getElementById('copyDeepLinkBtn');
-    if (copyLinkBtn) copyLinkBtn.addEventListener('click', () => {
-      copyText(window.location.href, 'Direct link to this view & tool copied!');
+    document.getElementById('prevModuleBtn')?.addEventListener('click', () => {
+      const vis = getVisibleModules();
+      const idx = vis.findIndex(m => m.id === activeModuleId);
+      if (idx > 0) setActiveModule(vis[idx - 1].id, true);
     });
-
-    const resetBtn = document.getElementById('resetDemoBtn');
-    if (resetBtn) resetBtn.addEventListener('click', () => {
+    document.getElementById('nextModuleBtn')?.addEventListener('click', () => {
+      const vis = getVisibleModules();
+      const idx = vis.findIndex(m => m.id === activeModuleId);
+      if (idx < vis.length - 1) setActiveModule(vis[idx + 1].id, true);
+    });
+    document.getElementById('copyDeepLinkBtn')?.addEventListener('click', () => copyText(window.location.href, 'Direct link copied!'));
+    document.getElementById('resetDemoBtn')?.addEventListener('click', () => {
       ENGINE.resetState();
       state = ENGINE.loadState(DEFAULT_STATE);
-      renderViewSwitcher();
-      renderTabs();
-      renderOrientation();
-      renderStage();
+      renderAll();
       showToast('All example data reset');
     });
-
-    const openTourBtn = document.getElementById('openTourBtn');
-    if (openTourBtn) openTourBtn.addEventListener('click', () => openTour(0));
-
-    const closeTourBtn = document.getElementById('closeTourBtn');
-    const skipTourBtn = document.getElementById('skipTourBtn');
-    const tourNextBtn = document.getElementById('tourNextBtn');
-    const modal = document.getElementById('tourModal');
-    if (closeTourBtn) closeTourBtn.addEventListener('click', closeTour);
-    if (skipTourBtn) skipTourBtn.addEventListener('click', closeTour);
-    if (tourNextBtn) tourNextBtn.addEventListener('click', () => {
-      if (tourSlideIndex < TOUR_SLIDES.length - 1) {
-        tourSlideIndex += 1;
-        renderTourSlide();
-      } else {
-        closeTour();
+    document.getElementById('openTourBtn')?.addEventListener('click', () => openTour(0));
+    document.getElementById('closeTourBtn')?.addEventListener('click', closeTour);
+    document.getElementById('skipTourBtn')?.addEventListener('click', closeTour);
+    document.getElementById('tourNextBtn')?.addEventListener('click', () => {
+      if (tourSlideIndex < TOUR_SLIDES.length - 1) { tourSlideIndex += 1; renderTourSlide(); } else closeTour();
+    });
+    document.getElementById('tourModal')?.addEventListener('click', e => { if (e.target.id === 'tourModal') closeTour(); });
+    document.getElementById('closeGuideModalBtn')?.addEventListener('click', closeGuideModal);
+    document.getElementById('doneGuideModalBtn')?.addEventListener('click', closeGuideModal);
+    document.getElementById('guideModal')?.addEventListener('click', e => { if (e.target.id === 'guideModal') closeGuideModal(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        const tm = document.getElementById('tourModal');
+        const gm = document.getElementById('guideModal');
+        if (gm && !gm.hidden) closeGuideModal();
+        else if (tm && !tm.hidden) closeTour();
       }
     });
-    if (modal) modal.addEventListener('click', e => { if (e.target === modal) closeTour(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal && !modal.hidden) closeTour(); });
 
-    renderViewSwitcher();
-    renderTabs();
-    renderOrientation();
-    renderStage();
+    renderAll();
+
+    if (fromParam === 'newsletter') {
+      const g = DATA.repositoryItems.find(d => d.isGuidelines);
+      if (g) openGuideModal(g, 'Opened directly from the Monthly Station Update email (no login required).');
+    }
 
     const forceTour = params.get('tour') === '1';
     let seen = false;
     try { seen = localStorage.getItem(TOUR_KEY) === '1'; } catch (e) { seen = false; }
-    if (forceTour || !seen) {
+    if (forceTour || (!seen && fromParam !== 'newsletter')) {
       openTour(0);
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();

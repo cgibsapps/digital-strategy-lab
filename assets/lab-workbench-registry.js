@@ -2870,28 +2870,28 @@ window.LAB_WORKBENCH_REGISTRY = {
       "trackLabel": "Track 05 • Teams, Campaigns & Mission Ops",
       "audience": "work",
       "district": "editorial-civic",
-      "badge": "NPR Network • 2 Views · 6 Tools",
+      "badge": "NPR Network • 8 Tools (Selective Views)",
       "kindLabel": "Dual-View Public Media Portal",
       "title": "NPR Station Fundraising Portal",
       "shortTitle": "NPR Station Portal",
-      "eyebrow": "NPR Team View + Local Station View (6 Simple Tools)",
-      "desc": "Six plain-English tools built for Collaboration, Music, and Membership public radio stations—with both an NPR Team View for the Senior Manager role and a calmer Local Station View for busy station managers.",
-      "cardHook": "Two connected views (NPR Team View + Local Station View) across 6 plain-English tools for station deadlines, guides, training, HQ tours, donor permissions, and council feedback.",
-      "tagline": "Six plain-English tools with both an NPR Team View and a Local Station View so small stations get clear answers fast and the NPR team knows when to pick up the phone.",
+      "eyebrow": "6 Station-Facing Tools + 2 Internal NPR Team Tools",
+      "desc": "Plain-English tools for Collaboration, Music, and Membership public radio stations — including a dedicated Tier Benefits page, live 50% Month-1 Shared Resource Library demo, empathetic training guides, help-call flags, and internal inbox/council tools hidden from stations.",
+      "cardHook": "8 plain-English tools built with only the views each side needs: Tier Benefits for stations, 5 shared tools, and 2 internal-only NPR team tools.",
+      "tagline": "Shows NPR Team View and Local Station View only where both sides need one — plus a dedicated Tier Benefits page and live 50% Month-1 Shared Resource Library example.",
       "cta": "Open Portal →",
       "extraCta": {
         "label": "NPR Overview",
         "url": "/npr/"
       },
       "highlights": [
-        "NPR Team View + Local Station View",
-        "04 NPR HQ Tour Requests",
-        "05 Donor Permission & Review"
+        "01 Tier Benefits Page",
+        "03 Shared Resource Library (50% Goal)",
+        "07–08 Internal NPR Team Only"
       ],
       "problems": [
-        "Support hundreds of local public radio stations with fundraising deadlines, NPR+, Streamline, and clear plain-English guides",
-        "Decide when a station question should get a clear saved reply versus a real one-on-one phone call",
-        "Give local station managers a calm self-serve view while giving the NPR team full deadline, tour, and donor-permission controls"
+        "Support hundreds of local public radio stations with clear tier benefits, FY27 funding deadlines, NPR+, Streamline, and plain-English guides",
+        "Show how stations actually reach the Shared Resource Library to hit the 50% first-month target",
+        "Separate what local station managers need from internal NPR inbox, council agenda, and Salesforce tools"
       ],
       "vibes": [
         "npr",
@@ -2911,37 +2911,47 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Plain-English Communication",
         "Relationship-First Systems Design"
       ],
-      "wanderNote": "Built in NPR’s red, black, and blue: two connected views (NPR Team View + Local Station View) across six plain-English station fundraising tools.",
+      "wanderNote": "Built in NPR’s red, black, and blue: 8 plain-English tools separating what local station managers need from internal NPR team tools.",
       "modules": [
         {
+          "slug": "benefits",
+          "tab": "01 Tier Benefits",
+          "url": "/projects/npr-network-portal/?view=station&module=benefits"
+        },
+        {
           "slug": "readiness",
-          "tab": "01 Station Deadline Tracker",
+          "tab": "02 Station Deadline Tracker",
           "url": "/projects/npr-network-portal/?module=readiness"
         },
         {
           "slug": "resources",
-          "tab": "02 Guides & Email Replies",
+          "tab": "03 Shared Resource Library",
           "url": "/projects/npr-network-portal/?module=resources"
         },
         {
           "slug": "onboarding",
-          "tab": "03 New Staff Training & Schedule",
+          "tab": "04 Training & Calendar",
           "url": "/projects/npr-network-portal/?module=onboarding"
         },
         {
           "slug": "tours",
-          "tab": "04 NPR HQ Tour Requests",
+          "tab": "05 NPR HQ Tour Requests",
           "url": "/projects/npr-network-portal/?module=tours"
         },
         {
           "slug": "consent",
-          "tab": "05 Donor Permission & Review",
+          "tab": "06 Donor Permission & Review",
           "url": "/projects/npr-network-portal/?module=consent"
         },
         {
+          "slug": "inbox",
+          "tab": "07 Shared Inbox & Replies",
+          "url": "/projects/npr-network-portal/?view=team&module=inbox"
+        },
+        {
           "slug": "council",
-          "tab": "06 Council Meetings & Station Notes",
-          "url": "/projects/npr-network-portal/?module=council"
+          "tab": "08 Council & Station Notes",
+          "url": "/projects/npr-network-portal/?view=team&module=council"
         }
       ]
     }

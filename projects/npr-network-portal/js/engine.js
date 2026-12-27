@@ -1,12 +1,14 @@
 /* ==========================================================================
-   NPR Station Fundraising Portal — Logic & Draft Helpers (v3)
-   Shared by both NPR Team View and Local Station View.
+   NPR Station Fundraising Portal — Logic & Draft Helpers (v4)
+   - helpCallRequested takes top priority -> flips NPR Team View immediately
+     to "Call This Station Today"
+   - evaluateRepoGoal tracks the 50% Month-1 Shared Resource Library goal
    ========================================================================== */
 
 window.NPR_PORTAL_ENGINE = (function () {
   'use strict';
 
-  const STORAGE_KEY = 'cgibsonlab_npr_portal_state_v3';
+  const STORAGE_KEY = 'cgibsonlab_npr_portal_state_v4';
 
   function evaluateStation(station) {
     const c = station.checklist || {};
@@ -31,30 +33,39 @@ window.NPR_PORTAL_ENGINE = (function () {
     let routeLabel = 'All Set (Newsletter Only)';
     let recommendation = 'This station is in good shape. Keep helping them through the monthly newsletter and shared guides.';
     let stationFriendlyStatus = 'You are all set for FY27! Everything required for your station tier is done.';
+    let triggeredByStationRequest = false;
 
-    if (requiresRevPrograms && !revEligible && (station.daysToDeadline <= 21 || station.nudgesSent >= 2)) {
+    if (station.helpCallRequested) {
+      risk = 'human-call';
+      route = 'HUMAN_CALL';
+      routeLabel = 'Call This Station Today';
+      triggeredByStationRequest = true;
+      const noteText = station.helpCallNote ? ` Note from station: "${station.helpCallNote}"` : '';
+      recommendation = `${station.devLead} asked for a 10-minute help call from Local Station View${station.helpCallRequestedAt ? ' on ' + station.helpCallRequestedAt : ''}. Call them today.${noteText}`;
+      stationFriendlyStatus = 'Help call requested! The NPR team now sees "Call This Station Today" on their dashboard and will reach out soon.';
+    } else if (requiresRevPrograms && !revEligible && (station.daysToDeadline <= 21 || station.nudgesSent >= 2)) {
       risk = 'human-call';
       route = 'HUMAN_CALL';
       routeLabel = 'Call This Station Today';
       recommendation = `$${station.revenueAtStake.toLocaleString()} in station funding is at risk with ${station.daysToDeadline} days left and ${station.nudgesSent} emails already sent. Call ${station.devLead} today to help finish ${missingRequired.join(' and ')}.`;
-      stationFriendlyStatus = `Action needed soon (${station.daysToDeadline} days left): Finish ${missingRequired.join(' and ')} to keep your $${station.revenueAtStake.toLocaleString()} FY27 Q3 funding on track. You can ask for a quick 10-minute help call below.`;
+      stationFriendlyStatus = `Action needed soon (${station.daysToDeadline} days left): Finish ${missingRequired.join(' and ')} to keep your $${station.revenueAtStake.toLocaleString()} FY27 Q3 funding on track. Ask for a quick 10-minute help call below anytime.`;
     } else if (requiresRevPrograms && !revEligible) {
       risk = 'auto-nudge';
       route = 'TECH_FIRST';
       routeLabel = 'Send Email Checklist';
-      recommendation = `Still missing ${missingRequired.join(' and ')} with ${station.daysToDeadline} days left. Send the 1-page IT/Finance setup sheet now, and set a reminder to call if it is still open at 21 days.`;
-      stationFriendlyStatus = `Almost there (${station.daysToDeadline} days left): Finish ${missingRequired.join(' and ')} before the FY27 Q3 deadline. Check the 1-page setup guide if your IT or finance helper needs clear steps.`;
+      recommendation = `Still missing ${missingRequired.join(' and ')} with ${station.daysToDeadline} days left. Send the 1-page IT/Finance setup sheet now, and plan to call if it is still open at 21 days.`;
+      stationFriendlyStatus = `Almost there (${station.daysToDeadline} days left): Finish ${missingRequired.join(' and ')} before the FY27 Q3 deadline. Open the 1-page setup guide if your IT or finance helper needs clear steps.`;
     } else if (!c.tierBriefed) {
       risk = 'auto-nudge';
       route = 'HYBRID';
       routeLabel = 'Invite to Group Training';
-      recommendation = 'Invite them to the next New Staff Training group and send the 1-page Tier Benefits chart. Offer a friendly 15-minute phone hello if they are brand new.';
-      stationFriendlyStatus = 'Welcome! Start by reading your 1-page Tier Benefits summary below, or join our next small-group training session.';
+      recommendation = 'Invite them to the next New Staff Training group and share the plain-English Tier Benefits page. Offer a friendly 15-minute phone hello if they are brand new.';
+      stationFriendlyStatus = 'Welcome! Whenever you have 3 minutes, check "My Tier Benefits" to see what comes with your tier, or drop into our next small-group training.';
     } else if (!c.donorMatching) {
       risk = 'on-track';
       route = 'HYBRID';
       routeLabel = 'Optional Program Note';
-      recommendation = 'Their funding deadline is safe! Send the simple 2-page handout on optional Basic Donor Data Matching, with zero pressure.';
+      recommendation = 'Their funding deadline is safe. Share the simple 2-page handout on optional Basic Donor Data Matching with zero pressure.';
       stationFriendlyStatus = 'Your FY27 funding checklist is complete! Basic Donor Data Matching is optional whenever your team has time to look at it.';
     }
 
@@ -66,12 +77,39 @@ window.NPR_PORTAL_ENGINE = (function () {
       route,
       routeLabel,
       recommendation,
-      stationFriendlyStatus
+      stationFriendlyStatus,
+      triggeredByStationRequest
+    };
+  }
+
+  function evaluateRepoGoal(stations) {
+    const list = Array.isArray(stations) ? stations : [];
+    const total = list.length || 1;
+    const accessed = list.filter(s => s.repoAccessedMonth1).length;
+    const pct = Math.round((accessed / total) * 100);
+    const targetCount = Math.ceil(total * 0.5);
+    const needed = Math.max(0, targetCount - accessed);
+    return {
+      accessed,
+      total,
+      pct,
+      targetCount,
+      needed,
+      goalMet: pct >= 50
     };
   }
 
   function buildStationOutreachDraft(station) {
     const evalRes = evaluateStation(station);
+    if (station.helpCallRequested) {
+      const noteLine = station.helpCallNote
+        ? `\n\nI saw your note too: "${station.helpCallNote}" — I will make sure we jump straight to that so we don’t waste your time.`
+        : '';
+      return {
+        subject: `Got your request — let’s do a quick 10-minute help call (${station.callLetters})`,
+        body: `Hi ${station.devLead},\n\nI saw your request for a 10-minute help call for ${station.callLetters}.${noteLine}\n\nCould we connect today or tomorrow morning? Send over one or two times that fit your schedule and I will call you directly — no slide deck, just practical help.\n\nBest,\nChristian Gibson`
+      };
+    }
     if (evalRes.risk === 'human-call') {
       return {
         subject: `Quick 10-minute check-in to protect ${station.callLetters} funding`,
@@ -81,12 +119,12 @@ window.NPR_PORTAL_ENGINE = (function () {
     if (!station.checklist.donorMatching) {
       return {
         subject: `No-pressure handout on Basic Donor Data Matching for ${station.callLetters}`,
-        body: `Hi ${station.devLead},\n\nThank you for keeping ${station.callLetters} in great shape for FY27! As a quick reminder, Basic Donor Data Matching is completely optional. Your funding and tier benefits do not require it.\n\nWhen you have a quiet week, it can be a nice way to spot supporters who already give to both ${station.callLetters} and NPR. And just to be clear, NPR never contacts a matched major donor without getting a written "yes" from your station first.\n\nI attached a simple 2-page handout you can share with your GM or board anytime. Happy to chat for 10 minutes if helpful, or you can save it for later.\n\nBest,\nChristian Gibson`
+        body: `Hi ${station.devLead},\n\nThank you for keeping ${station.callLetters} in great shape for FY27! As a quick reminder, Basic Donor Data Matching is completely optional. Your funding and tier benefits do not require it.\n\nWhen you have a quiet week, it can be a nice way to spot supporters who already give to both ${station.callLetters} and NPR. And just to be clear, NPR never contacts a matched major donor without getting a written "yes" from your station first.\n\nHere is the live handout inside our Shared Resource Library (no login needed): cgibsonlab.com/projects/npr-network-portal/?view=station&module=resources\n\nHappy to chat for 10 minutes if helpful, or you can save it for later.\n\nBest,\nChristian Gibson`
       };
     }
     return {
       subject: `Thank you + quick peer-story idea for ${station.callLetters}`,
-      body: `Hi ${station.devLead},\n\nI just wanted to say thank you. ${station.callLetters} is 100% ready across FY27 tier benefits, NPR+, Streamline, and Basic Donor Data Matching.\n\nBecause your team handled setup so smoothly, would you be open to sharing a 3-minute tip at next month’s ${station.tier} Station Chat? Smaller teams learn so much faster from another station lead than from a slide deck.\n\nThank you for everything you do for your local listeners,\nChristian Gibson`
+      body: `Hi ${station.devLead},\n\nI just wanted to say thank you. ${station.callLetters} is ready across FY27 tier benefits, NPR+, Streamline, and Basic Donor Data Matching.\n\nBecause your team handled setup so smoothly, would you be open to sharing a 3-minute tip at next month’s ${station.tier} Station Chat? Smaller teams learn so much faster from another station lead than from a slide deck.\n\nThank you for everything you do for your local listeners,\nChristian Gibson`
     };
   }
 
@@ -147,7 +185,7 @@ window.NPR_PORTAL_ENGINE = (function () {
       ? `Hi ${input.station} team,\n\nGood news! Based on our NPR HQ Tour priority guide (${input.tier} Tier and active joint fundraising plans), we can put ${input.prospectName} at the top of our tour schedule.\n\nHere is what happens next:\n1. I will hold two good studio times over the next 3 weeks.\n2. Let us have a quick 15-minute phone call with your NPR gift officer so the visit fits your goals.\n3. After the visit, I will check back in at 30 and 90 days so we can track the outcome together.\n\nBest,\nNetwork Philanthropy Team`
       : total >= 56
       ? `Hi ${input.station} team,\n\nThank you for sending the NPR HQ tour request for ${input.prospectName}. Under our tour guide, this visit fits into our Standard Queue.\n\nBecause studio and host schedules fill up fast, could you share 2 or 3 flexible dates at least 3 to 4 weeks away? Once we lock a date, I will send a simple prep sheet for your donor.\n\nBest,\nNetwork Philanthropy Team`
-      : `Hi ${input.station} team,\n\nThank you so much for thinking of NPR HQ for ${input.prospectName}. We love celebrating loyal local supporters.\n\nBecause staff-hosted studio spots are limited across hundreds of stations, private slots are currently saved for active joint major-gift visits. Instead of making you wait on an uncertain list, I would love to offer two reliable choices right away:\n1. Reserved spots on NPR’s guided public HQ tour with a warm personal hello from our team, OR\n2. A private 25-minute Zoom Q&A with an NPR producer from one of their favorite shows.\n\nPlease let me know which option your donor would enjoy most and I will set it up this week.\n\nWarmly,\nNetwork Philanthropy Team`;
+      : `Hi ${input.station} team,\n\nThank you so much for thinking of NPR HQ for ${input.prospectName}. We love celebrating loyal local supporters.\n\nBecause staff-hosted studio spots are limited across hundreds of stations, private slots are typically saved for active joint major-gift visits. Instead of making you wait on an uncertain list, I would love to offer two reliable choices right away:\n1. Reserved spots on NPR’s guided public HQ tour with a warm personal hello from our team, OR\n2. A private 25-minute Zoom Q&A with an NPR producer from one of their favorite shows.\n\nPlease let me know which option your donor would enjoy most and I will set it up this week.\n\nWarmly,\nNetwork Philanthropy Team`;
 
     return {
       total,
@@ -265,6 +303,7 @@ window.NPR_PORTAL_ENGINE = (function () {
 
   return {
     evaluateStation,
+    evaluateRepoGoal,
     buildStationOutreachDraft,
     estimateMatchingLift,
     scoreHqTour,

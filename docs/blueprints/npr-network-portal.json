@@ -3,45 +3,45 @@
   "title": "NPR Station Fundraising Portal",
   "kind": "standalone",
   "parentWorkbench": null,
-  "parentTitle": "NPR Station Fundraising Portal (2 Views · 6 Tools)",
+  "parentTitle": "NPR Station Fundraising Portal (8 Tools · Selective Dual View)",
   "track": "teams-campaigns",
-  "oneLiner": "Two connected plain-English views for NPR Collaboration, Music, and Membership stations: an NPR Team View for the Senior Manager role and a simple Local Station View for station managers.",
-  "problem": "Most station tracking, inbox triage, tour scoring, and Director escalation work belongs on the NPR team's desk—while busy local stations just want a calm, simple view of their own checklist, up-to-date guides, and donor permission lock.",
-  "analogy": "Like a great neighborhood clinic with a clear front counter for visitors and a tidy back desk for staff—both connected to the same chart so nobody has to repeat themselves.",
+  "oneLiner": "Plain-English tools for NPR Collaboration, Music, and Membership stations — showing NPR Team View and Local Station View only where both sides need one, plus a dedicated Tier Benefits page and live 50% Month-1 Shared Resource Library demo.",
+  "problem": "Most tracking, inbox replies, tour scoring, and CRM logs belong on the NPR team's desk — while busy station managers just need their tier benefits, checklist, empathetic training steps, up-to-date guides, and donor permission controls.",
+  "analogy": "Like a well-organized community library with a welcoming front desk for visitors (01–06) and a tidy staff room in the back (07–08) so neither side sees clutter meant for the other.",
   "ingredients": [
-    "Two live connected views (?view=team and ?view=station) sharing one browser state",
-    "8 made-up example stations across Collaboration, Music, and Membership tiers",
-    "A 100-point NPR HQ tour priority guide and kind station reply builder",
-    "A 4-box written station permission lock and printable 1-page Director review summary"
+    "Selective view scope per tab (01 Station Page, 02–06 Both Views, 07–08 NPR Team Only)",
+    "Live help-call flag flipping NPR Team View immediately to 'Call This Station Today'",
+    "3 realistic entry paths + FY27 Collaborative Guidelines Before vs. After reader + 50% Month-1 access tracker",
+    "Empathetic Training & Calendar listing time and concrete payoff on every step"
   ],
   "howItWorksSteps": [
-    "Choose NPR Team View (My Role) or Local Station View (What Stations See) at the top bar.",
-    "In Local Station View, pick any example station, check off steps, submit a tour request, approve/pause a donor match, or send feedback.",
-    "Switch back to NPR Team View to see every station action update live in the team dashboard.",
-    "Copy plain-English emails, agendas, or 1-page Director summaries with one click."
+    "Open 01 Tier Benefits to review Collaboration, Music, or Membership perks and click 'I Understand My Tier Benefits'.",
+    "Switch to Local Station View in 02 and click 'Ask NPR for a 10-Min Help Call' — flip back to NPR Team View to see it marked 'Call This Station Today'.",
+    "In 03 Shared Resource Library, simulate clicking from the monthly newsletter as KSND-FM to push Month-1 access from 38% to 50%.",
+    "Open 07 Shared Inbox & Replies or 08 Council & Station Notes in NPR Team View — notice they stay hidden in Local Station View."
   ],
-  "workedExample": "Switch to Local Station View as WBLU-FM and click 'Ask NPR for a 10-Min Help Call' or submit an HQ Tour Request. Flip back to NPR Team View and see the request appear immediately in the team queue and Salesforce notes.",
+  "workedExample": "KSND-FM starts without Month-1 library access (3 of 8 = 38%). Open Tool 03 as KSND-FM, click 'Simulate Opening From Email', read the FY27 Collaborative Guidelines Before vs. After comparison, and watch the NPR Team tracker flip to 4 of 8 (50% Goal Met!).",
   "keyFormulas": [
-    "Station Readiness Score = Tier Briefed (20) + NPR+ (30) + Streamline (30) + Optional Data Matching (20)",
-    "Phone Call Trigger = Funding Required AND (NPR+ or Streamline missing) AND (Days Left <= 21 OR Missed Emails >= 2)",
+    "Call This Station Today = helpCallRequested === true OR (Funding Required AND missing NPR+/Streamline AND (Days Left <= 21 OR Missed Emails >= 2))",
+    "Month-1 Library Goal = Accessed Stations / Total Stations >= 50%",
     "HQ Tour Priority Score = Tier (30) + Joint Gift Size (40) + Stage (18) + Host Schedule (12)",
     "Donor Outreach Gate = Unlocks ONLY when all 4 written station permission boxes are checked"
   ],
   "elements": [
     {
       "selector": "#viewSwitcherBar",
-      "label": "NPR Team View / Local Station View Switcher",
-      "whatItDoes": "Switches live between the internal Senior Manager dashboard and the simplified single-station view."
+      "label": "Context-Aware View Switcher",
+      "whatItDoes": "Shows Team/Station toggle only on shared tools (02–06), Station Page banner on 01, and Team Only banner on 07–08."
     },
     {
       "selector": "#moduleTabList",
-      "label": "6-Tool Tab Bar",
-      "whatItDoes": "Switches cleanly between all 6 tools and updates tab titles automatically for Team View vs. Station View."
+      "label": "8-Tool Tab Bar (6 in Station View)",
+      "whatItDoes": "Hides internal Tabs 07 & 08 automatically when viewing as a local station."
     },
     {
-      "selector": "#portalStage",
-      "label": "Interactive Tool Workspace",
-      "whatItDoes": "Renders the active tool for whichever view is selected, keeping all edits synced in localStorage."
+      "selector": "#guideModal",
+      "label": "Live FY27 Guide Reader",
+      "whatItDoes": "Opens any guide cleanly in-page, including the Before vs. After update for the Collaborative Fundraising Guidelines."
     }
   ],
   "files": [
@@ -52,7 +52,7 @@
     "projects/npr-network-portal/js/engine.js",
     "projects/npr-network-portal/js/app.js"
   ],
-  "buildRecipe": "Built in clean HTML, CSS, and JavaScript using NPR brand colors (#D62021 red, #111111 black, #237BBD blue) and cache-busted asset URLs (?v=3).",
-  "spreadsheetEquivalent": "Replaces 6 separate spreadsheets, email templates, and PDF trackers with one connected two-sided portal.",
+  "buildRecipe": "Clean HTML, CSS, and JavaScript using NPR brand colors (#D62021 red, #111111 black, #237BBD blue) and ?v=4 cache-busting query strings.",
+  "spreadsheetEquivalent": "Replaces scattered spreadsheets, PDF policy binders, email drafts, and meeting trackers with one calm two-sided site.",
   "guidePath": "/docs/guides/npr-network-portal-guide.md"
 }
