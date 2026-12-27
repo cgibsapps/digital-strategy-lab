@@ -43,6 +43,10 @@
             .replace(/'/g, '&#39;');
     }
 
+    function hasText(val) {
+        return typeof val === 'string' && val.trim().length > 0;
+    }
+
     function detectPageSlug() {
         if (isWorkbenchPage) {
             const wbApi = window.LAB_WORKBENCH_API;
@@ -55,6 +59,7 @@
         }
         const path = window.location.pathname.replace(/\/+$/, '');
         if (!path || path === '' || path === '/index.html') return '_lab-home';
+        if (path === '/npr') return 'npr-network-portal';
         const mProj = path.match(/^\/projects\/([^/]+)/);
         if (mProj) return mProj[1];
         const mPriv = path.match(/^\/(macro-catalyst-engine|upset-parlay-engine)/);
@@ -133,7 +138,7 @@
     function humanizeElementInfo(el, matchedCurated) {
         const tag = el.tagName.toLowerCase();
         const type = (el.getAttribute('type') || '').toLowerCase();
-        let label = matchedCurated?.name || '';
+        let label = matchedCurated?.name || matchedCurated?.label || '';
 
         if (!label) {
             const id = el.id;
@@ -170,10 +175,10 @@
                 el,
                 name: label,
                 kind: matchedCurated.kind || inferKind(tag, type),
-                whatItDoes: matchedCurated.whatItDoes,
-                behindTheScenes: matchedCurated.behindTheScenes,
-                howToBuild: matchedCurated.howToBuild,
-                whereItLives: matchedCurated.whereItLives || 'index.html + js/main.js'
+                whatItDoes: matchedCurated.whatItDoes || '',
+                behindTheScenes: matchedCurated.behindTheScenes || '',
+                howToBuild: matchedCurated.howToBuild || '',
+                whereItLives: matchedCurated.whereItLives || ''
             };
         }
 
@@ -410,13 +415,13 @@
                 <button type="button" class="lab-bp-close" id="labXrayPopClose" aria-label="Close element card">&times;</button>
             </div>
             <div class="lab-xray-pop-body">
-                <p><strong>What it does:</strong> ${esc(item.whatItDoes)}</p>
-                <p><strong>Behind the scenes:</strong> ${esc(item.behindTheScenes)}</p>
-                <p><strong>How to build this piece:</strong> ${esc(item.howToBuild)}</p>
-                <p style="font-size:0.76rem;color:var(--bp-muted);"><strong>Where it lives:</strong> ${esc(item.whereItLives)}</p>
+                ${hasText(item.whatItDoes) ? `<p><strong>What it does:</strong> ${esc(item.whatItDoes)}</p>` : ''}
+                ${hasText(item.behindTheScenes) ? `<p><strong>Behind the scenes:</strong> ${esc(item.behindTheScenes)}</p>` : ''}
+                ${(!currentBlueprint?.hideBuildDetails && hasText(item.howToBuild)) ? `<p><strong>How to build this piece:</strong> ${esc(item.howToBuild)}</p>` : ''}
+                ${(!currentBlueprint?.hideBuildDetails && hasText(item.whereItLives)) ? `<p style="font-size:0.76rem;color:var(--bp-muted);"><strong>Where it lives:</strong> ${esc(item.whereItLives)}</p>` : ''}
             </div>
             <div class="lab-xray-pop-foot">
-                <button type="button" class="lab-bp-btn" id="labXrayOpenDrawerBtn">Open Full Build Blueprint</button>
+                <button type="button" class="lab-bp-btn" id="labXrayOpenDrawerBtn">${currentBlueprint?.hideBuildDetails ? 'Open Overview' : 'Open Full Build Blueprint'}</button>
                 <button type="button" class="lab-bp-btn is-xray-on" id="labXrayPopExitBtn">Exit X-Ray</button>
             </div>
         `;
@@ -731,23 +736,56 @@
         const titleEl = drawerEl.querySelector('#labBpTitle');
         const bodyEl = drawerEl.querySelector('#labBpBody');
         const guideLink = drawerEl.querySelector('#labBpGuideLink');
+        const copyBtn = drawerEl.querySelector('#labBpCopyBtn');
+        const footerEl = drawerEl.querySelector('.lab-bp-footer');
+        const hiddenTabs = Array.isArray(bp.hiddenTabs) ? bp.hiddenTabs : [];
+        const hideBuildDetails = Boolean(bp.hideBuildDetails || hiddenTabs.includes('build'));
+
+        if (hiddenTabs.includes(activeTab)) {
+            activeTab = 'overview';
+        }
 
         if (eyebrowEl) {
-            eyebrowEl.textContent = `${bp.track || 'Digital Strategy Lab'} • ${bp.kind === 'workbench' ? 'Multi-Module Workbench' : 'Interactive Module'} Blueprint`;
+            eyebrowEl.textContent = bp.eyebrowOverride || `${bp.track || 'Digital Strategy Lab'} • ${bp.kind === 'workbench' ? 'Multi-Module Workbench' : 'Interactive Module'} ${hideBuildDetails ? 'Overview' : 'Blueprint'}`;
         }
         if (titleEl) titleEl.textContent = bp.title || bp.slug;
 
+        if (copyBtn) {
+            copyBtn.hidden = Boolean(bp.hideCopyButton);
+        }
+
         if (guideLink) {
-            if (bp.guidePath && bp.slug !== '_lab-home') {
-                guideLink.href = `https://github.com/cgibsapps/digital-strategy-lab/blob/main${bp.guidePath}`;
+            if (!bp.hideGuideLink && bp.guidePath && bp.slug !== '_lab-home') {
+                guideLink.href = bp.localGuideLink ? bp.guidePath : `https://github.com/cgibsapps/digital-strategy-lab/blob/main${bp.guidePath}`;
                 guideLink.hidden = false;
             } else {
                 guideLink.hidden = true;
             }
         }
 
+        if (footerEl) {
+            const copyHidden = !copyBtn || copyBtn.hidden;
+            const guideHidden = !guideLink || guideLink.hidden;
+            footerEl.hidden = copyHidden && guideHidden;
+        }
+
+        const TAB_LABELS = {
+            overview: 'Big Picture',
+            brain: 'How the Brain Works',
+            elements: 'Every Element',
+            build: 'Build It Yourself',
+            jargon: 'Jargon Decoded'
+        };
+        let visibleTabIdx = 0;
         drawerEl.querySelectorAll('[data-bp-tab]').forEach(btn => {
-            const on = btn.dataset.bpTab === activeTab;
+            const key = btn.dataset.bpTab;
+            const isHidden = hiddenTabs.includes(key);
+            btn.hidden = isHidden;
+            if (!isHidden) {
+                visibleTabIdx += 1;
+                btn.textContent = `${visibleTabIdx}. ${TAB_LABELS[key] || key}`;
+            }
+            const on = !isHidden && key === activeTab;
             btn.classList.toggle('is-active', on);
             btn.setAttribute('aria-selected', on ? 'true' : 'false');
         });
@@ -765,6 +803,12 @@
                     <div class="lab-bp-callout">
                         <span class="lab-bp-callout-label">Think of It Like&hellip;</span>
                         ${esc(bp.analogy)}
+                    </div>
+                ` : ''}
+                ${bp.originalityNotice ? `
+                    <div class="lab-bp-callout is-warm">
+                        <span class="lab-bp-callout-label">A Friendly Note on Original Work</span>
+                        ${esc(bp.originalityNotice)}
                     </div>
                 ` : ''}
                 <div class="lab-bp-ingredients">
@@ -855,11 +899,11 @@
                                 <span class="lab-bp-el-kind">${esc(item.kind || 'Control')}</span>
                             </div>
                             <div class="lab-bp-el-rows">
-                                <p class="lab-bp-el-row"><strong>What it does:</strong> ${esc(item.whatItDoes)}</p>
-                                <p class="lab-bp-el-row"><strong>Behind the scenes:</strong> ${esc(item.behindTheScenes)}</p>
-                                <p class="lab-bp-el-row"><strong>How to build this piece:</strong> ${esc(item.howToBuild)}</p>
+                                ${hasText(item.whatItDoes) ? `<p class="lab-bp-el-row"><strong>What it does:</strong> ${esc(item.whatItDoes)}</p>` : ''}
+                                ${hasText(item.behindTheScenes) ? `<p class="lab-bp-el-row"><strong>Behind the scenes:</strong> ${esc(item.behindTheScenes)}</p>` : ''}
+                                ${(!hideBuildDetails && hasText(item.howToBuild)) ? `<p class="lab-bp-el-row"><strong>How to build this piece:</strong> ${esc(item.howToBuild)}</p>` : ''}
                             </div>
-                            <div class="lab-bp-el-code">Where it lives: ${esc(item.whereItLives || 'index.html + js/main.js')}</div>
+                            ${(!hideBuildDetails && hasText(item.whereItLives)) ? `<div class="lab-bp-el-code">Where it lives: ${esc(item.whereItLives)}</div>` : ''}
                         </article>
                     `).join('')}
                 </div>

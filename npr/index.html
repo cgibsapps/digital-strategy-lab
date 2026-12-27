@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
-  <link rel="stylesheet" href="/projects/npr-network-portal/styles.css?v=4">
+  <link rel="stylesheet" href="/projects/npr-network-portal/styles.css?v=5">
 </head>
 <body data-track="teams-campaigns">
 
@@ -77,6 +77,9 @@
         <p>
           I also want to be completely honest: even though I have read carefully about NPR’s member tiers, NPR+, Streamline, and collaborative fundraising, <strong>I know I still have a lot to learn about how NPR and local stations actually work together every day.</strong> So I built this set of simple tools to show how I might help busy local stations—keeping the wording plain enough for anyone to understand and leaving plenty of room to listen and learn from the people already doing this work.
         </p>
+        <div class="originality-note">
+          <strong>A quick, friendly note:</strong> I put all of this together because I genuinely think I could be a major asset to NPR and would love the chance to bring this kind of care and energy to the team. Please enjoy clicking around and sharing the link internally — and out of respect for the time and thought that went into it, I kindly ask that no one copy, reuse, or borrow these tools or ideas without working with me.
+        </div>
       </div>
 
       <aside class="honesty-card">
@@ -175,10 +178,24 @@
         <a href="/">Main Lab Home</a>
       </div>
     </div>
+    <div class="container">
+      <div class="footer-originality">
+        Created originally by Christian Gibson to show how I could be an asset to NPR. Please enjoy exploring it, and kindly refrain from copying or reusing these tools, layouts, or ideas without working with me first.
+      </div>
+    </div>
   </footer>
 
-  <script src="/assets/lab-jargon-tooltips.js" defer></script>
-  <script src="/projects/npr-network-portal/data/portal-data.js?v=4"></script>
+  <!-- Compact Floating Tooltip for "Why This Helps Real Stations" -->
+  <div class="npr-why-popover" id="nprWhyPopover" role="tooltip" hidden>
+    <div class="npr-why-pop-head">
+      <span class="npr-why-pop-tag">Why This Helps Real Stations</span>
+      <button type="button" class="npr-why-pop-close" id="nprWhyPopClose" aria-label="Close note">&times;</button>
+    </div>
+    <div id="nprWhyPopText"></div>
+  </div>
+
+  <script src="/assets/lab-jargon-tooltips.js?v=5" defer></script>
+  <script src="/projects/npr-network-portal/data/portal-data.js?v=5"></script>
   <script>
     (function () {
       const DATA = window.NPR_PORTAL_DATA;
@@ -279,20 +296,90 @@
                 <span class="badge ${tagCls}">${esc(m.tag || '')}</span>
               </div>
               <h3 style="margin:0 0 0.35rem; font-size:1.12rem; font-weight:800; color:var(--npr-black);">${esc(m.teamTitle)}</h3>
-              <p style="font-size:0.86rem; color:var(--ink-muted); margin:0 0 0.5rem;">${scope === 'station-only' ? esc(m.stationSummary) : `<strong>NPR Team View:</strong> ${esc(m.teamSummary)}`}</p>
-              ${scope === 'both' ? `<p style="font-size:0.85rem; color:var(--npr-blue-dark); margin:0 0 0.6rem;"><strong>Station View (${esc(m.stationTitle)}):</strong> ${esc(m.stationSummary)}</p>` : ''}
-              <div class="note-callout" style="margin:0.5rem 0;">
-                <strong>Why This Helps Real Stations</strong>
-                ${esc(m.realWorldNote)}
+              <p style="font-size:0.86rem; color:var(--ink-muted); margin:0 0 0.45rem;">${scope === 'station-only' ? esc(m.stationSummary) : `<strong>NPR Team View:</strong> ${esc(m.teamSummary)}`}</p>
+              ${scope === 'both' ? `<p style="font-size:0.85rem; color:var(--npr-blue-dark); margin:0 0 0.45rem;"><strong>Station View (${esc(m.stationTitle)}):</strong> ${esc(m.stationSummary)}</p>` : ''}
+              <div class="why-tip-row">
+                <button type="button" class="why-tip-trigger" data-why-tip="${esc(m.realWorldNote)}" aria-expanded="false">
+                  <span class="why-tip-icon" aria-hidden="true">?</span>
+                  <span>Why this helps real stations</span>
+                </button>
               </div>
-              <ul class="mod-deliverables">
-                ${(m.helpsWith || []).map(d => `<li>${esc(d)}</li>`).join('')}
-              </ul>
             </div>
-            <div style="margin-top:0.75rem;">${buttonsHtml}</div>
+            <div style="margin-top:0.85rem;">${buttonsHtml}</div>
           </article>
         `;
         }).join('');
+
+        bindWhyTooltips();
+      }
+
+      let activeWhyBtn = null;
+      let whyHideTimer = null;
+
+      function hideWhyPop() {
+        const pop = document.getElementById('nprWhyPopover');
+        if (pop) pop.hidden = true;
+        if (activeWhyBtn) {
+          activeWhyBtn.setAttribute('aria-expanded', 'false');
+          activeWhyBtn = null;
+        }
+      }
+
+      function showWhyPop(btn) {
+        const pop = document.getElementById('nprWhyPopover');
+        const txt = document.getElementById('nprWhyPopText');
+        if (!pop || !txt || !btn) return;
+        clearTimeout(whyHideTimer);
+        if (activeWhyBtn && activeWhyBtn !== btn) {
+          activeWhyBtn.setAttribute('aria-expanded', 'false');
+        }
+        activeWhyBtn = btn;
+        btn.setAttribute('aria-expanded', 'true');
+        txt.textContent = btn.dataset.whyTip || '';
+        pop.hidden = false;
+
+        const r = btn.getBoundingClientRect();
+        const pw = pop.offsetWidth || 320;
+        const ph = pop.offsetHeight || 120;
+        let left = r.left;
+        if (left + pw > window.innerWidth - 12) left = window.innerWidth - pw - 12;
+        if (left < 12) left = 12;
+        let top = r.bottom + 8;
+        if (top + ph > window.innerHeight - 12) {
+          top = Math.max(12, r.top - ph - 8);
+        }
+        pop.style.left = Math.round(left) + 'px';
+        pop.style.top = Math.round(top) + 'px';
+      }
+
+      function bindWhyTooltips() {
+        const pop = document.getElementById('nprWhyPopover');
+        const closeBtn = document.getElementById('nprWhyPopClose');
+        document.querySelectorAll('.why-tip-trigger').forEach(btn => {
+          btn.addEventListener('mouseenter', () => showWhyPop(btn));
+          btn.addEventListener('focus', () => showWhyPop(btn));
+          btn.addEventListener('mouseleave', () => { whyHideTimer = setTimeout(hideWhyPop, 180); });
+          btn.addEventListener('blur', () => { whyHideTimer = setTimeout(hideWhyPop, 180); });
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (activeWhyBtn === btn && pop && !pop.hidden) hideWhyPop();
+            else showWhyPop(btn);
+          });
+        });
+        if (pop && !pop.dataset.bound) {
+          pop.dataset.bound = '1';
+          pop.addEventListener('mouseenter', () => clearTimeout(whyHideTimer));
+          pop.addEventListener('mouseleave', () => { whyHideTimer = setTimeout(hideWhyPop, 160); });
+          if (closeBtn) closeBtn.addEventListener('click', hideWhyPop);
+          document.addEventListener('click', (e) => {
+            if (pop && !pop.hidden && !pop.contains(e.target) && !e.target.closest('.why-tip-trigger')) {
+              hideWhyPop();
+            }
+          });
+          document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideWhyPop(); });
+          window.addEventListener('scroll', hideWhyPop, { passive: true });
+        }
       }
 
       function renderRelated() {

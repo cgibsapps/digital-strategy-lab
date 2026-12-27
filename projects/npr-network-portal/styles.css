@@ -1231,3 +1231,124 @@ tr.selectable-row.is-selected { background: var(--npr-blue-soft); }
 @media (max-width: 920px) {
   .access-paths-grid, .diff-grid { grid-template-columns: 1fr; }
 }
+
+
+/* ---------- v5 Additions: Compact Card Tooltip + Gracious Originality Note ---------- */
+.why-tip-row {
+  margin-top: 0.45rem;
+}
+
+.why-tip-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--npr-red-soft);
+  color: var(--npr-red-dark);
+  border: 1px solid rgba(214, 32, 33, 0.28);
+  border-radius: 999px;
+  padding: 0.24rem 0.65rem;
+  font-size: 0.77rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.why-tip-trigger:hover,
+.why-tip-trigger:focus-visible,
+.why-tip-trigger[aria-expanded="true"] {
+  background: var(--npr-red);
+  color: #FFFFFF;
+  border-color: var(--npr-red);
+  outline: none;
+}
+
+.why-tip-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(214, 32, 33, 0.14);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.why-tip-trigger:hover .why-tip-icon,
+.why-tip-trigger:focus-visible .why-tip-icon,
+.why-tip-trigger[aria-expanded="true"] .why-tip-icon {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.npr-why-popover {
+  position: fixed;
+  z-index: 9500;
+  width: min(330px, calc(100vw - 24px));
+  background: var(--npr-black);
+  color: #F4F5F6;
+  border: 1px solid #32363D;
+  border-top: 4px solid var(--npr-red);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  box-shadow: 0 16px 38px rgba(17, 17, 17, 0.32);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.npr-why-popover[hidden] {
+  display: none !important;
+}
+
+.npr-why-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.npr-why-pop-tag {
+  font-size: 0.69rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #FF8A8A;
+}
+
+.npr-why-pop-close {
+  background: transparent;
+  border: none;
+  color: #C7CDD4;
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0.2rem;
+}
+
+.npr-why-pop-close:hover {
+  color: #FFFFFF;
+}
+
+.originality-note {
+  margin-top: 1.15rem;
+  background: var(--surface-tint);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--npr-black);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1.05rem;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.originality-note strong {
+  color: var(--npr-black);
+}
+
+.footer-originality {
+  margin-top: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid #2A2D32;
+  font-size: 0.8rem;
+  color: #AEB6BF;
+  line-height: 1.55;
+}

@@ -18,7 +18,7 @@
   const ENGINE = window.NPR_PORTAL_ENGINE;
   if (!DATA || !ENGINE) return;
 
-  const TOUR_KEY = 'wb_tour_seen_npr-network-portal_v4';
+  const TOUR_KEY = 'wb_tour_seen_npr-network-portal_v5';
 
   const DEFAULT_STATE = {
     preferredView: 'team', // 'team' | 'station'
@@ -76,7 +76,7 @@
     {
       kicker: 'Step 1 of 3 · Welcome',
       title: 'Two views — only where both sides actually need one',
-      body: 'I work in advancement today, and before this role I worked with 30+ nonprofit clients. I know I still have a lot to learn about how NPR works day to day, so I built this set of simple tools to show how I might help busy local stations.'
+      body: 'Most day-to-day tracking belongs on the NPR team’s desk, while local station managers just need a calm page with their tier benefits, funding checklist, and up-to-date guides. Each tab below only shows a Team vs. Station switch when both sides actually use it.'
     },
     {
       kicker: 'Step 2 of 3 · How the 8 Tabs Split Up',
