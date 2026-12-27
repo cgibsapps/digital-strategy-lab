@@ -195,5 +195,13 @@ window.LAB_JOB_PACKS = {
             'breath-vagal-pacer',
             'sleep-architecture-xray'
         ]
-    },
+    },,
+    'npr': {
+        eyebrow: 'Curated Public Media & Network Philanthropy Showcase',
+        title: 'NPR Network Philanthropy — Collaboration, Music & Membership Tiers',
+        subtitle: 'Built around the Senior Manager, Network Philanthropy role: a 6-module station portal paired with advancement operations, plain-language editorial QA, and stakeholder alignment tools. Visit /npr/ for the dedicated NPR module showcase.',
+        projects: [
+            'npr-network-portal'
+        ]
+    }
 };

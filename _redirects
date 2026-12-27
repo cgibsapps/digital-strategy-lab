@@ -127,3 +127,8 @@
 /places/ /projects/place-ledger/ 302
 /place-ledger /projects/place-ledger/ 302
 /place-ledger/ /projects/place-ledger/ 302
+/npr-portal /projects/npr-network-portal/ 302
+/npr-portal/ /projects/npr-network-portal/ 302
+/npr-station-portal /projects/npr-network-portal/ 302
+/npr-pack /?pack=npr 302
+/npr-pack/ /?pack=npr 302
