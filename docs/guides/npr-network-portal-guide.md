@@ -1,87 +1,70 @@
 # NPR Station Fundraising Portal — Plain-English User Guide
 
 **NPR Overview Page:** `https://cgibsonlab.com/npr/`  
-**6-Tool Interactive Portal:** `https://cgibsonlab.com/projects/npr-network-portal/`  
+**NPR Team View (My Role):** `https://cgibsonlab.com/projects/npr-network-portal/?view=team`  
+**Local Station View (What Stations See):** `https://cgibsonlab.com/projects/npr-network-portal/?view=station`  
 **Plain-English Word Tooltips:** Included automatically through `/assets/lab-jargon-tooltips.js`.
 
 ---
 
 ## 1. What This Project Is
 
-The **NPR Station Fundraising Portal** is a set of 6 simple tools built to help support **Collaboration, Music, and Membership tier public radio stations**.
+The **NPR Station Fundraising Portal** has **two connected views** across 6 simple tools built for **Collaboration, Music, and Membership tier public radio stations**:
 
-* **Who built it:** Christian Gibson (currently working in development and advancement, and previously worked with 30+ nonprofit clients). I built this after researching NPR’s member tiers and fundraising goals, while staying honest that I still have a lot to learn about how NPR and local stations work together every day.
-* **Why it is written so simply:** Station managers and fundraising leads are busy, wear many hats, and may speak English as a second or third language. Every title, button, and instruction is written in plain, everyday English so anyone can understand what each tool does right away.
-* **Core idea:** Technology should do more than help people see and use a process more easily. Its main job is to give people back the time and space for real human relationships to flourish.
+* **NPR Team View (`?view=team`):** The back-office tools the Senior Manager (and team) use every day—tracking funding deadlines across all stations, answering repeat emails, checking internal NPR promo schedules, scoring HQ tours fairly, locking donor outreach until stations say "yes", and preparing 1-page summaries for the Director.
+* **Local Station View (`?view=station`):** The calm, private, single-station page a local station manager sees—with zero internal NPR clutter or other stations’ data. Written in plain everyday English so even a brand-new staffer or someone speaking English as a second or third language can use it immediately.
+* **Who built it:** Christian Gibson (currently working in advancement, and previously worked with 30+ nonprofit clients). Even though I have researched NPR’s member tiers and fundraising programs, I know I still have a lot to learn about how NPR and local stations work together every day—so I built this set of 6 simple tools to show how I might help busy local stations.
 
 ---
 
-## 2. Why It Works (Everyday Realities + Honest Limits)
+## 2. Why Two Connected Views Work Better
 
-Each of the 6 tools covers both the goals listed for the Senior Manager role and the everyday problems smaller stations quietly deal with:
-1. **Busy 2-person teams:** Small stations rarely skip NPR+ or Streamline on purpose; they just need a 1-page setup sheet they can hand to finance or IT.
-2. **Old PDFs sitting on desktops:** Clear "Checked for FY27" stamps stop staff from using outdated rules.
-3. **Brand-new fundraising leads:** A friendly "New Lead Catch-Up" track helps new staff recover half-finished accounts without feeling embarrassed in a big webinar.
-4. **Limited NPR HQ tour slots:** A clear 100-point guide makes tour choices fair and offers kind alternatives when studio calendars are full.
-5. **Protecting local donor trust:** A red/green permission lock keeps outreach stopped until a local station says "yes" in writing, and a 1-page summary lets the Director make the final call when teams disagree.
-6. **Hearing quieter small stations:** Comparing Advisory Council notes against inbox emails makes sure smaller Music and Membership stations are on the meeting agenda too.
+Technology should do more than help people see and use a process more easily. Its main job is to give people back the time and space for real human relationships to flourish.
 
-**Honest note on demo data:** All 8 stations (`WBLU-FM`, `KSND-FM`, `WGRD-FM`, `KPLN-FM`, `WBAY-FM`, `KCAS-FM`, `WPTC-FM`, `KRIO-FM`) are pretend example stations built purely to show how the tools work.
+* **Live two-way connection:** Both views share the same browser state (`localStorage`). If you switch to **Local Station View** as `WBLU-FM`, check off a setup step, submit an HQ tour request, approve/pause a shared donor match, or suggest an Advisory Council topic, switching back to **NPR Team View** immediately shows that update live.
+* **Honest demo data:** All 8 stations (`WBLU-FM`, `KSND-FM`, `WGRD-FM`, `KPLN-FM`, `WBAY-FM`, `KCAS-FM`, `WPTC-FM`, `KRIO-FM`) are pretend examples created just to show how both views work together.
 
 ---
 
 ## 3. How It Works Under the Hood
 
-* **`npr/index.html`** — The dedicated NPR overview page (`/npr/`) styled in NPR’s red (`#D62021`), black (`#111111`), blue (`#237BBD`), and white palette. Shows Christian’s personal note, all 6 clearly named tools, the interactive "When to Email vs. Call" guide, and direct links to live related tools on `cgibsonlab.com`.
+* **`npr/index.html`** — Dedicated NPR overview page styled in NPR Red (`#D62021`), Black (`#111111`), and Blue (`#237BBD`). Explains both views side by side, lists all 6 tools with direct buttons into either view, includes the interactive "When to Email vs. Call" guide, and links to live related tools on `cgibsonlab.com`.
 * **`projects/npr-network-portal/`**
-  * `index.html` — The 6-tab portal shell with direct tool links (`?module=...`) and a skippable 3-step intro (`?tour=1`).
-  * `styles.css` — Crisp NPR red/black/blue/white styling with clean sans-serif typography and print formatting for the 1-page Director summary.
-  * `data/portal-data.js` — All example stations, guides, email replies, checklists, tour examples, donor cases, and plain-English definitions.
-  * `js/engine.js` — Simple JavaScript functions for calculating station readiness, scoring HQ tours, checking the 4-box permission lock, and building email/agenda text.
-  * `js/app.js` — Connects buttons, filters, checkboxes, copy buttons, and browser storage (`localStorage`) so edits stay saved on your device with zero server or login.
+  * `index.html` — Top dual-view switcher (`NPR Team View` | `Local Station View` + station preview picker), 6-tab navigation bar, and skippable 3-step intro (`?tour=1`).
+  * `styles.css?v=3` — NPR brand palette with high-contrast controls and clean print styling for the 1-page Director summary.
+  * `data/portal-data.js?v=3` — All 8 example stations, tier benefit summaries, guides, saved email replies, 90-day training checklists, tour requests, shared donor cases, and council topics.
+  * `js/engine.js?v=3` — Pure calculation and email/summary builder functions shared across both views.
+  * `js/app.js?v=3` — Renders either the full NPR Team View or the simplified Local Station View across all 6 tabs and keeps `?view=`, `?module=`, and `?station=` in sync in the browser URL.
 
 ---
 
-## 4. Step-by-Step Instructions for All 6 Tools
+## 4. Step-by-Step Guide to All 6 Tools (Both Views)
 
-### Tool 01 · Station Deadline Tracker (`?module=readiness`)
-1. Filter the station list by tier (*Collaboration, Music, Membership*), by urgency (*Call Today, Email Reminder, All Set*), or by typing a name.
-2. Click any station row on the left to inspect its details on the right.
-3. Check or uncheck the 4 setup boxes (`NPR+`, `Streamline`, `Tier Benefits`, `Basic Donor Data Matching`) to watch the score, funding at risk, and "Call Today" badge update immediately.
-4. Click **Copy Email** for a ready-to-send note, or slide the **Basic Donor Data Matching Estimator** sliders below the table to show rough shared-donor numbers.
-
-### Tool 02 · Guides & Email Replies (`?module=resources`)
-1. Click the topic buttons (*Check Your Benefits, NPR+ & Streamline, Shared Donor Rules, Fix a Problem*) to see verified FY27 guides and how many stations opened each one.
-2. On the right, choose a common station email question, type the station name and person’s first name, and click **Copy Reply**.
-3. Click **+ Count Another Email** to log repeat questions; once a topic reaches 15+ emails, the page flags it for next month’s newsletter and Office Hours.
-
-### Tool 03 · New Staff Training & Schedule (`?module=onboarding`)
-1. Pick a station track (*Collaboration Tier, Music Tier, Membership Tier, or New Lead Catch-Up*) and check off 90-day steps to watch the progress bar fill.
-2. On the right, view the monthly newsletter/webinar schedule or click **+ Add Top Email Topic** to put a frequent inbox question onto Office Hours.
-3. Click any NPR team status button (*On Time → Check In → Running Late*) and click **Copy Reminder** to send a friendly check-in when promo files are falling behind.
-
-### Tool 04 · NPR HQ Tour Requests (`?module=tours`)
-1. Type or change the station name, tier, visitor name, potential joint gift ($), fundraising stage, and host schedule on the left.
-2. Watch the **Fair Priority Score** (out of 100) and the **Kind, Clear Reply** update on the right.
-3. Click **Copy Station Reply** to copy the email, or click **+ Save to Tour List** to log the visit and track results 30 and 90 days later.
-
-### Tool 05 · Donor Permission & Review (`?module=consent`)
-1. Pick one of the 3 donor examples across the top.
-2. Check or uncheck the 4 permission boxes on the left to test the top lock bar turning red (**OUTREACH LOCKED**) or green (**PERMISSION CONFIRMED**).
-3. Edit the giving facts, the station’s side of the story, or donor notes—the **1-Page Disagreement Summary** on the right updates live. Click **Copy 1-Page Summary** or **Print**.
-
-### Tool 06 · Council Meetings & Station Notes (`?module=council`)
-1. Compare Advisory Council mentions against small-station inbox emails on the left and check the topics you want to discuss.
-2. Edit the Volunteer Co-Chair names or meeting date on the right, then click **Copy Agenda**.
-3. Use the simple form at the bottom to add a quick Salesforce-style call note for other NPR teams.
+1. **Tool 01 — Station Deadline Tracker (Team) / My Funding Checklist (Station)**
+   * *Team View:* Filter all 8 stations by tier or urgency, see which stations need a phone call today, toggle checkboxes, copy tailored outreach emails, or click **See What [Station] Sees →**.
+   * *Station View:* See only your station’s tier benefits and 4-step FY27 checklist, check off finished items, or click **Ask NPR for a 10-Min Help Call**.
+2. **Tool 02 — Guides & Email Replies (Team) / Guides & Get Help (Station)**
+   * *Team View:* Review FY27 guide dates and open rates, build saved replies for common inbox questions, and track when a repeat question hits 15+ emails.
+   * *Station View:* Browse plain-English guides with "Checked for FY27" stamps and send a quick question straight to the NPR support inbox.
+3. **Tool 03 — New Staff Training & Schedule (Team) / Training & Calendar (Station)**
+   * *Team View:* Manage 90-day group training checklists, add top email questions to monthly Office Hours, and track internal NPR promo team delivery dates (hidden from stations).
+   * *Station View:* Follow your own 90-day checklist (or the friendly **New Lead Catch-Up** track) and view upcoming Office Hours and webinars.
+4. **Tool 04 — NPR HQ Tour Requests (Team) / Request an HQ Tour (Station)**
+   * *Team View:* Score incoming tour requests with a fair 100-point guide, copy kind replies when dates are full, and log results 30 and 90 days after visits.
+   * *Station View:* Submit a simple tour request for your station with clear expectations up front and check the status of your station’s requests.
+5. **Tool 05 — Donor Permission & Review (Team) / My Donor Permissions (Station)**
+   * *Team View:* Enforce the 4-box written permission lock before NPR acts on a matched major donor, and edit/copy/print a fair **1-Page Disagreement Summary** for the Director.
+   * *Station View:* See any matched major donors tied to your station and click **Say "Yes"** or **Pause — Please Call Us First** in one click.
+6. **Tool 06 — Council Meetings & Station Notes (Team) / Share Station Feedback (Station)**
+   * *Team View:* Compare Advisory Council topics against small-station inbox emails, build a 60-minute co-chair agenda, and save quick Salesforce call notes.
+   * *Station View:* Suggest any topic for the next Advisory Council or Office Hours in two plain sentences—even if your station is too small to sit on a committee.
 
 ---
 
 ## 5. Key Terms in Plain English
 
 * **Basic Donor Data Matching:** Comparing a station’s donor list with NPR’s list to spot shared supporters. Optional for funding, and NPR never contacts a matched major donor without station permission.
-* **NPR+:** A sponsor-free podcast thank-you perk bundle that stations offer recurring donors. Required (with Streamline) for Collaboration and Music stations receiving FY27 Q3 NPR Network funding.
+* **NPR+:** A sponsor-free podcast thank-you perk bundle stations offer recurring donors. Required (with Streamline) for Collaboration and Music stations receiving FY27 Q3 funding.
 * **Streamline:** Shared online donation tool for public radio stations. Required (with NPR+) for eligible stations receiving FY27 Q3 funding.
 * **Clear Station Permission (Affirmative Consent):** Getting an explicit written "yes" from a local station before NPR contacts a shared major donor. No reply never counts as yes.
 * **Disagreement Case (Contested Case):** When a station and NPR disagree on outreach timing or lead role. The Senior Manager gathers facts and options into a fair 1-page summary for the Director.
-* **Delivery Promise (SLA):** Clear internal promise on when NPR teams deliver promo files or announcements so small station teams have time to use them.

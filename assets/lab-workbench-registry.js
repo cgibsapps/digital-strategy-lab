@@ -2870,28 +2870,28 @@ window.LAB_WORKBENCH_REGISTRY = {
       "trackLabel": "Track 05 • Teams, Campaigns & Mission Ops",
       "audience": "work",
       "district": "editorial-civic",
-      "badge": "NPR Network • 6 Simple Station Tools",
-      "kindLabel": "6-Tool Public Media Portal",
+      "badge": "NPR Network • 2 Views · 6 Tools",
+      "kindLabel": "Dual-View Public Media Portal",
       "title": "NPR Station Fundraising Portal",
       "shortTitle": "NPR Station Portal",
-      "eyebrow": "6 Simple Station Fundraising Tools",
-      "desc": "Six plain-English tools built for Collaboration, Music, and Membership public radio stations: Station Deadline Tracker, Guides & Email Replies, New Staff Training & Schedule, NPR HQ Tour Requests, Donor Permission & Review, and Council Meetings & Station Notes.",
-      "cardHook": "Six simple, plain-English tools helping busy public radio stations stay on top of deadlines, find guides, and know when to email versus pick up the phone.",
-      "tagline": "Six plain-English tools for Collaboration, Music, and Membership stations so small teams get clear answers fast and know when a real phone call matters.",
+      "eyebrow": "NPR Team View + Local Station View (6 Simple Tools)",
+      "desc": "Six plain-English tools built for Collaboration, Music, and Membership public radio stations—with both an NPR Team View for the Senior Manager role and a calmer Local Station View for busy station managers.",
+      "cardHook": "Two connected views (NPR Team View + Local Station View) across 6 plain-English tools for station deadlines, guides, training, HQ tours, donor permissions, and council feedback.",
+      "tagline": "Six plain-English tools with both an NPR Team View and a Local Station View so small stations get clear answers fast and the NPR team knows when to pick up the phone.",
       "cta": "Open Portal →",
       "extraCta": {
         "label": "NPR Overview",
         "url": "/npr/"
       },
       "highlights": [
-        "01 Station Deadline Tracker",
+        "NPR Team View + Local Station View",
         "04 NPR HQ Tour Requests",
         "05 Donor Permission & Review"
       ],
       "problems": [
         "Support hundreds of local public radio stations with fundraising deadlines, NPR+, Streamline, and clear plain-English guides",
         "Decide when a station question should get a clear saved reply versus a real one-on-one phone call",
-        "Score NPR HQ donor tour requests fairly and lock shared major-donor outreach until the local station says yes"
+        "Give local station managers a calm self-serve view while giving the NPR team full deadline, tour, and donor-permission controls"
       ],
       "vibes": [
         "npr",
@@ -2907,11 +2907,11 @@ window.LAB_WORKBENCH_REGISTRY = {
         "onboarding"
       ],
       "skills": [
-        "Nonprofit Advancement & Philanthropy",
+        "Nonprofit Advancement",
         "Plain-English Communication",
         "Relationship-First Systems Design"
       ],
-      "wanderNote": "Built in NPR’s classic red, black, and blue: six kid-simple tools for local public radio stations—from funding deadlines to donor permission locks.",
+      "wanderNote": "Built in NPR’s red, black, and blue: two connected views (NPR Team View + Local Station View) across six plain-English station fundraising tools.",
       "modules": [
         {
           "slug": "readiness",

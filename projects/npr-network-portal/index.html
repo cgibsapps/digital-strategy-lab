@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NPR Station Fundraising Portal | Christian Gibson</title>
-  <meta name="description" content="Six simple, interactive fundraising support tools for NPR Collaboration, Music, and Membership stations — built in plain English so any station team can use them.">
+  <meta name="description" content="Two connected views for NPR Collaboration, Music, and Membership stations: an NPR Team View for the Senior Manager role and a simple Local Station View for station managers.">
   <link rel="canonical" href="https://cgibsonlab.com/projects/npr-network-portal/">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23111111'/><rect x='12' y='24' width='24' height='52' rx='3' fill='%23D62021'/><rect x='38' y='24' width='24' height='52' rx='3' fill='%232B2E33'/><rect x='64' y='24' width='24' height='52' rx='3' fill='%23237BBD'/></svg>">
 
@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
-  <link rel="stylesheet" href="/projects/npr-network-portal/styles.css">
+  <link rel="stylesheet" href="/projects/npr-network-portal/styles.css?v=3">
 </head>
 <body data-track="teams-campaigns">
 
@@ -51,10 +51,10 @@
     <section class="portal-header">
       <div class="portal-header-row">
         <div>
-          <span class="eyebrow-pill">6 Simple Station Tools &bull; Collaboration, Music &amp; Membership Tiers</span>
+          <span class="eyebrow-pill">Two Connected Views &bull; Collaboration, Music &amp; Membership Tiers</span>
           <h1>NPR Station Fundraising Portal</h1>
           <p class="portal-subtitle">
-            Plain-English tools to help small and large public radio stations stay on top of deadlines, find guides, and know when a real phone call is needed. Built by Christian Gibson (currently in development/advancement, previously working with 30+ nonprofit clients), knowing there is still a lot to learn about how NPR works inside.
+            Switch between <strong>NPR Team View</strong> (what the Senior Manager and team use) and <strong>Local Station View</strong> (the simpler page a station manager sees). Built by Christian Gibson (currently in advancement, previously working with 30+ nonprofit clients), knowing I still have a lot to learn about how NPR works day to day.
           </p>
         </div>
         <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
@@ -64,11 +64,14 @@
       </div>
     </section>
 
+    <!-- Prominent Dual-View Switcher Bar -->
+    <section class="view-switcher-bar" id="viewSwitcherBar" aria-label="Choose NPR Team View or Local Station View"></section>
+
     <section class="portal-shell" aria-label="NPR Station Fundraising 6-Tool Portal">
       <div class="tab-rail">
         <div class="tab-rail-meta">
-          <span class="tab-rail-label" id="tabRailCounter">TOOL 1 OF 6</span>
-          <span style="font-size:0.78rem; color:var(--ink-soft);">All station names are made-up examples &middot; Changes save in your browser</span>
+          <span class="tab-rail-label" id="tabRailCounter">NPR TEAM VIEW &middot; TOOL 1 OF 6</span>
+          <span style="font-size:0.78rem; color:var(--ink-soft);">All station names are made-up examples &middot; Both views share live browser state</span>
         </div>
         <div class="tab-list" id="moduleTabList" role="tablist" aria-label="Portal Tools"></div>
       </div>
@@ -91,7 +94,7 @@
   <footer class="site-footer">
     <div class="container footer-row">
       <div>
-        Built by <strong>Christian Gibson</strong> (Washington, DC) &bull; Currently in development/advancement; previously worked with 30+ nonprofit clients. All station data here is made-up example data.
+        Built by <strong>Christian Gibson</strong> (Washington, DC) &bull; Currently in advancement; previously worked with 30+ nonprofit clients. All station data here is made-up example data.
       </div>
       <div style="display:flex; gap:1rem; flex-wrap:wrap;">
         <a href="/npr/">NPR Overview Page</a>
@@ -120,8 +123,8 @@
   <div class="toast" id="portalToast" role="status" aria-live="polite"></div>
 
   <script src="/assets/lab-jargon-tooltips.js" defer></script>
-  <script src="/projects/npr-network-portal/data/portal-data.js"></script>
-  <script src="/projects/npr-network-portal/js/engine.js"></script>
-  <script src="/projects/npr-network-portal/js/app.js"></script>
+  <script src="/projects/npr-network-portal/data/portal-data.js?v=3"></script>
+  <script src="/projects/npr-network-portal/js/engine.js?v=3"></script>
+  <script src="/projects/npr-network-portal/js/app.js?v=3"></script>
 </body>
 </html>

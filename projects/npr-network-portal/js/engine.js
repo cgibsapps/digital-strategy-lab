@@ -1,13 +1,12 @@
 /* ==========================================================================
-   NPR Station Fundraising Portal — Logic & Draft Helpers
-   Keeps all math, scoring rules, and plain-English email builders clean
-   and easy to read or update.
+   NPR Station Fundraising Portal — Logic & Draft Helpers (v3)
+   Shared by both NPR Team View and Local Station View.
    ========================================================================== */
 
 window.NPR_PORTAL_ENGINE = (function () {
   'use strict';
 
-  const STORAGE_KEY = 'cgibsonlab_npr_portal_state_v2';
+  const STORAGE_KEY = 'cgibsonlab_npr_portal_state_v3';
 
   function evaluateStation(station) {
     const c = station.checklist || {};
@@ -31,27 +30,32 @@ window.NPR_PORTAL_ENGINE = (function () {
     let route = 'TECH_FIRST';
     let routeLabel = 'All Set (Newsletter Only)';
     let recommendation = 'This station is in good shape. Keep helping them through the monthly newsletter and shared guides.';
+    let stationFriendlyStatus = 'You are all set for FY27! Everything required for your station tier is done.';
 
     if (requiresRevPrograms && !revEligible && (station.daysToDeadline <= 21 || station.nudgesSent >= 2)) {
       risk = 'human-call';
       route = 'HUMAN_CALL';
       routeLabel = 'Call This Station Today';
       recommendation = `$${station.revenueAtStake.toLocaleString()} in station funding is at risk with ${station.daysToDeadline} days left and ${station.nudgesSent} emails already sent. Call ${station.devLead} today to help finish ${missingRequired.join(' and ')}.`;
+      stationFriendlyStatus = `Action needed soon (${station.daysToDeadline} days left): Finish ${missingRequired.join(' and ')} to keep your $${station.revenueAtStake.toLocaleString()} FY27 Q3 funding on track. You can ask for a quick 10-minute help call below.`;
     } else if (requiresRevPrograms && !revEligible) {
       risk = 'auto-nudge';
       route = 'TECH_FIRST';
       routeLabel = 'Send Email Checklist';
       recommendation = `Still missing ${missingRequired.join(' and ')} with ${station.daysToDeadline} days left. Send the 1-page IT/Finance setup sheet now, and set a reminder to call if it is still open at 21 days.`;
+      stationFriendlyStatus = `Almost there (${station.daysToDeadline} days left): Finish ${missingRequired.join(' and ')} before the FY27 Q3 deadline. Check the 1-page setup guide if your IT or finance helper needs clear steps.`;
     } else if (!c.tierBriefed) {
       risk = 'auto-nudge';
       route = 'HYBRID';
       routeLabel = 'Invite to Group Training';
       recommendation = 'Invite them to the next New Staff Training group and send the 1-page Tier Benefits chart. Offer a friendly 15-minute phone hello if they are brand new.';
+      stationFriendlyStatus = 'Welcome! Start by reading your 1-page Tier Benefits summary below, or join our next small-group training session.';
     } else if (!c.donorMatching) {
       risk = 'on-track';
       route = 'HYBRID';
       routeLabel = 'Optional Program Note';
       recommendation = 'Their funding deadline is safe! Send the simple 2-page handout on optional Basic Donor Data Matching, with zero pressure.';
+      stationFriendlyStatus = 'Your FY27 funding checklist is complete! Basic Donor Data Matching is optional whenever your team has time to look at it.';
     }
 
     return {
@@ -61,7 +65,8 @@ window.NPR_PORTAL_ENGINE = (function () {
       risk,
       route,
       routeLabel,
-      recommendation
+      recommendation,
+      stationFriendlyStatus
     };
   }
 

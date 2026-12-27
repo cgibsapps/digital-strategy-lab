@@ -938,3 +938,121 @@ tr.selectable-row.is-selected { background: var(--npr-blue-soft); }
   .portal-shell { border: none; box-shadow: none; }
   .code-preview { background: #FFFFFF; color: #000000; border: 1px solid #999; max-height: none; }
 }
+
+
+/* ---------- Prominent Dual-View Switcher (NPR Team vs. Local Station) ---------- */
+.view-switcher-bar {
+  background: var(--surface);
+  border: 2px solid var(--npr-black);
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+  margin: 0 0 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-sm);
+}
+
+.view-switcher-bar.is-station-mode {
+  border-color: var(--npr-blue);
+  background: var(--npr-blue-soft);
+}
+
+.view-toggle-group {
+  display: inline-flex;
+  background: var(--surface-alt);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.view-toggle-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.view-toggle-btn:hover {
+  color: var(--npr-black);
+}
+
+.view-toggle-btn.is-active[data-view="team"] {
+  background: var(--npr-black);
+  color: #FFFFFF;
+}
+
+.view-toggle-btn.is-active[data-view="station"] {
+  background: var(--npr-blue);
+  color: #FFFFFF;
+}
+
+.view-context-note {
+  font-size: 0.86rem;
+  color: var(--ink);
+  flex: 1;
+  min-width: 240px;
+}
+
+.station-picker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #FFFFFF;
+  border: 1.5px solid var(--npr-blue);
+  border-radius: 7px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.station-picker-pill select {
+  border: none;
+  background: transparent;
+  font-weight: 800;
+  color: var(--npr-blue-dark);
+  font-size: 0.84rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.dual-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-top: 1rem;
+}
+
+.role-view-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-top: 5px solid var(--npr-black);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.role-view-card.is-station {
+  border-top-color: var(--npr-blue);
+}
+
+.role-view-card ul {
+  margin: 0.65rem 0 1rem;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+@media (max-width: 920px) {
+  .dual-compare-grid { grid-template-columns: 1fr; }
+}

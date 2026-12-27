@@ -1,15 +1,16 @@
 /* ==========================================================================
-   NPR Station Fundraising Portal — Data File
-   Plain, easy-to-read examples for Collaboration, Music, and Membership
-   stations. All station call letters, names, and dollar amounts below are
-   made-up examples created to show how the tools work.
+   NPR Station Fundraising Portal — Data File (v3 Dual View)
+   Supports both:
+     - NPR Team View (what the Senior Manager and team use)
+     - Local Station View (what a busy station manager sees)
+   All station names, contacts, and dollar amounts are made-up examples.
    ========================================================================== */
 
 window.NPR_PORTAL_DATA = {
   meta: {
+    version: '3.0.0',
     title: 'NPR Station Fundraising Portal',
-    subtitle: 'Simple tools for Collaboration, Music, and Membership stations',
-    fiscalTarget: 'FY27 Q2 to Q3 Goals',
+    subtitle: 'Two connected views: one for the NPR Network Philanthropy team, and a simple one for local station managers.',
     author: 'Christian Gibson',
     labHome: '/',
     nprHome: '/npr/',
@@ -20,10 +21,11 @@ window.NPR_PORTAL_DATA = {
     {
       id: 'readiness',
       number: '01',
-      shortTitle: 'Station Deadline Tracker',
-      title: 'Station Deadline Tracker',
-      tag: 'Funding Deadlines & Calls',
-      summary: 'See which stations are ready for FY27 Q3 funding deadlines, which ones need a helpful email reminder, and which ones need a real phone call right away.',
+      teamTitle: 'Station Deadline Tracker',
+      stationTitle: 'My Funding Checklist',
+      tag: 'Deadlines & Tier Benefits',
+      teamSummary: 'See all stations in one table, spot who is close to missing FY27 Q3 funding, and know who needs a real phone call today.',
+      stationSummary: 'See your station’s tier benefits in plain English, check what is done for FY27 Q3 funding, and request a quick phone call if you get stuck.',
       realWorldNote: 'A 2-person station usually is not ignoring NPR+ or Streamline on purpose. They are busy running pledge drives and just need a simple 1-page checklist they can hand to their finance or IT helper.',
       helpsWith: ['FY27 Q3 funding deadlines', 'NPR+ and Streamline setup', 'Optional Donor Data Matching'],
       accent: '#D62021',
@@ -32,62 +34,67 @@ window.NPR_PORTAL_DATA = {
     {
       id: 'resources',
       number: '02',
-      shortTitle: 'Guides & Email Replies',
-      title: 'Guides & Email Replies',
-      tag: 'Shared Library & Inbox',
-      summary: 'Keep every fundraising guide up to date in one place with clear "Checked for FY27" dates, and reply to common station emails quickly in plain English.',
-      realWorldNote: 'Busy station staff often save an old PDF to their desktop and use it for two years. Putting a clear "Checked for FY27" date at the top stops confusion before it starts.',
-      helpsWith: ['50% station use in Month 1', 'Updated fundraising rules', 'Shared email inbox replies'],
+      teamTitle: 'Guides & Email Replies',
+      stationTitle: 'Guides & Get Help',
+      tag: 'Library & Support',
+      teamSummary: 'Keep every fundraising guide up to date with "Checked for FY27" dates, track what stations open, and reply to common inbox emails fast.',
+      stationSummary: 'Find the latest plain-English guides in one place—without guessing if a PDF is outdated—or send a quick question to the NPR support inbox.',
+      realWorldNote: 'Busy station staff often save an old PDF to their computer and use it for two years. Putting a clear "Checked for FY27" date at the top stops confusion before it starts.',
+      helpsWith: ['50% station use in Month 1', 'Up-to-date fundraising rules', 'Fast email answers'],
       accent: '#237BBD',
-      whenToCall: 'Use a clear saved reply and guide link for basic how-to questions. Call the station directly if a real donor relationship or a sensitive mistake is involved.'
+      whenToCall: 'Use a saved reply and guide link for basic how-to questions. Call the station directly if a donor relationship or a mistake is involved.'
     },
     {
       id: 'onboarding',
       number: '03',
-      shortTitle: 'New Staff Training & Schedule',
-      title: 'New Staff Training & Schedule',
-      tag: 'Group Training & Deadlines',
-      summary: 'Help new station fundraising leads learn in small groups, keep a steady schedule of monthly webinars and newsletters, and make sure NPR teams send promo materials on time.',
-      realWorldNote: 'New fundraising leads often take over half-finished accounts from the person before them. A small, friendly catch-up guide helps them get up to speed without feeling embarrassed in a big meeting.',
-      helpsWith: ['Group training for new staff', 'NPR Studio training track', 'Monthly webinars & NPR team deadlines'],
+      teamTitle: 'New Staff Training & Schedule',
+      stationTitle: 'Training & Calendar',
+      tag: 'Training & Promo Dates',
+      teamSummary: 'Train new station fundraising leads in small groups, run monthly office hours and newsletters, and keep NPR promo teams on time.',
+      stationSummary: 'Follow a simple 90-day checklist (including a friendly catch-up plan for new hires), see upcoming Q&A sessions, and check when promo files arrive.',
+      realWorldNote: 'New fundraising leads often take over half-finished accounts from the person before them. A small, friendly catch-up guide helps them get started without feeling embarrassed in a big meeting.',
+      helpsWith: ['Small-group training', 'NPR Studio training track', 'Monthly webinars & promo dates'],
       accent: '#111111',
-      whenToCall: 'Group training, short videos, and checklists cover the basics for everyone. Offer a friendly 15-minute phone hello when a station hires a brand-new lead or goes through a big change.'
+      whenToCall: 'Group training, short videos, and checklists cover the basics for everyone. Offer a friendly 15-minute phone hello when a station hires a new lead.'
     },
     {
       id: 'tours',
       number: '04',
-      shortTitle: 'NPR HQ Tour Requests',
-      title: 'NPR HQ Tour Requests',
-      tag: 'Fair Scoring & Follow-Up',
-      summary: 'A fair, clear point system to review donor tour requests for NPR headquarters, write kind replies when dates are full, and track fundraising results after the tour.',
-      realWorldNote: 'Saying no to a loyal station feels awkward when there are no clear rules. A simple point system makes choices fair, easy to explain, and respectful of every station.',
-      helpsWith: ['Fair HQ tour priority rules', 'Simple request form', 'Follow-up after donor visits'],
+      teamTitle: 'NPR HQ Tour Requests',
+      stationTitle: 'Request an HQ Tour',
+      tag: 'HQ Visits & Follow-Up',
+      teamSummary: 'Review donor tour requests for NPR headquarters with a fair 100-point guide, send kind replies when dates are full, and log results after visits.',
+      stationSummary: 'Submit a simple donor tour request, see right away how private tour priority works, and pick a virtual Q&A option if studio dates are full.',
+      realWorldNote: 'Saying no to a loyal station feels awkward when there are no clear rules. A simple point guide makes choices fair, easy to explain, and respectful of every station.',
+      helpsWith: ['Fair HQ tour priority', 'Simple request form', 'Follow-up after donor visits'],
       accent: '#D62021',
-      whenToCall: 'Use the point system to review requests and send clear updates. Have a real planning call before the tour and check in after the visit whenever a joint gift is in the works.'
+      whenToCall: 'Use the fair scoring guide to review requests and send clear updates. Have a real planning call before the tour and check in after the visit on joint gifts.'
     },
     {
       id: 'consent',
       number: '05',
-      shortTitle: 'Donor Permission & Review',
-      title: 'Donor Permission & Review',
+      teamTitle: 'Donor Permission & Review',
+      stationTitle: 'My Donor Permissions',
       tag: 'Station Permission First',
-      summary: 'Lock outreach so NPR never contacts a shared major donor without a clear "yes" from the local station, and write a fair 1-page summary for the Director if two teams disagree.',
+      teamSummary: 'Lock outreach so NPR never contacts a shared major donor without a clear "yes" from the local station, and write a fair 1-page summary for the Director if teams disagree.',
+      stationSummary: 'See shared donor matches for your own station, know that NPR outreach stays locked until you say "yes", and approve or pause a match in one click.',
       realWorldNote: 'Local stations work hard to earn donor trust and worry that national outreach could hurt local giving. Showing a clear permission lock proves local relationships come first.',
-      helpsWith: ['Clear "yes" before NPR calls', 'Multiple-station donor overlap', '1-page summary for the Director'],
+      helpsWith: ['Written "yes" before NPR calls', 'Multi-station donor overlap', '1-page Director summary'],
       accent: '#237BBD',
-      whenToCall: 'Never handle shared major donors by automated email. Always talk directly with the station to get a clear "yes", and send a fair 1-page summary to the Director if there is a disagreement.'
+      whenToCall: 'Never handle shared major donors by automatic email. Always talk directly with the station to get a clear "yes", and send a fair 1-page summary to the Director if there is a disagreement.'
     },
     {
       id: 'council',
       number: '06',
-      shortTitle: 'Council Meetings & Station Notes',
-      title: 'Council Meetings & Station Notes',
-      tag: 'Listening to Every Station',
-      summary: 'Plan Advisory Council meetings with volunteer co-chairs, compare council feedback with emails from quieter small stations, and save simple call notes for other NPR teams.',
-      realWorldNote: 'Larger stations often have more time to sit on committees. Checking inbox questions from smaller Music and Membership stations makes sure their needs are on the meeting agenda too.',
-      helpsWith: ['Advisory Council agendas', 'Listening to smaller stations', 'Shared CRM station notes'],
+      teamTitle: 'Council Meetings & Station Notes',
+      stationTitle: 'Share Station Feedback',
+      tag: 'Listening & Notes',
+      teamSummary: 'Build Advisory Council agendas with volunteer co-chairs, compare council notes with emails from quieter small stations, and save quick Salesforce notes.',
+      stationSummary: 'Send a quick suggestion for the next Advisory Council meeting or monthly Office Hours—even if your station is too small to sit on a committee.',
+      realWorldNote: 'Larger stations often have more time to sit on committees. Checking inbox questions and feedback from smaller Music and Membership stations makes sure their needs get heard too.',
+      helpsWith: ['Advisory Council agendas', 'Hearing smaller stations', 'Shared Salesforce notes'],
       accent: '#111111',
-      whenToCall: 'Use simple email counts to notice patterns across hundreds of stations. Use live co-chair calls and internal meetings to fix those problems with real people.'
+      whenToCall: 'Use simple topic counts to spot patterns across hundreds of stations. Use live co-chair calls and internal NPR meetings to fix those problems with real people.'
     }
   ],
 
@@ -118,7 +125,7 @@ window.NPR_PORTAL_DATA = {
       group: 'Optional Program',
       route: 'HYBRID',
       routeLabel: 'Send Simple Guide, Then Call High-Interest Stations',
-      why: 'Start by sending a short 1-page guide explaining how matching works and that NPR never calls a donor without station permission. Then follow up by phone with Music and Collaboration stations that could raise a lot more together.',
+      why: 'Start by sending a short 2-page guide explaining how matching works and that NPR never calls a donor without station permission. Then follow up by phone with Music and Collaboration stations that could raise a lot more together.',
       nextStep: 'Put your phone time where joint fundraising can help a station the most.',
       moduleId: 'readiness'
     },
@@ -147,12 +154,30 @@ window.NPR_PORTAL_DATA = {
       label: 'A Membership station asks for a private NPR HQ tour for a loyal $5,000 donor next month',
       group: 'Limited HQ Tour Spots',
       route: 'TECH_FIRST',
-      routeLabel: 'Use Fair Point System + Offer Kind Alternative',
-      why: 'Run the simple HQ tour point system so every station is treated fairly. If private studio spots are full for active major gifts, send a warm reply offering a public tour welcome or a live virtual Q&A with a producer.',
+      routeLabel: 'Use Fair Point Guide + Offer Kind Alternative',
+      why: 'Run the simple HQ tour point guide so every station is treated fairly. If private studio spots are full for active major gifts, send a warm reply offering a public tour welcome or a live virtual Q&A with a producer.',
       nextStep: 'Call the station lead if the donor is considering a much larger joint gift that did not show up on the form.',
       moduleId: 'tours'
     }
   ],
+
+  tierBenefitsSummary: {
+    Collaboration: [
+      'Eligible for FY27 Q3 NPR Network funding when NPR+ and Streamline are active.',
+      'Joint major-donor planning with NPR gift officers (always with your station’s written permission first).',
+      'Access to shared fundraising guides, small-group new-staff training, monthly Office Hours, and HQ donor tours.'
+    ],
+    Music: [
+      'Eligible for FY27 Q3 NPR Network funding when NPR+ and Streamline are active.',
+      'Music-friendly fundraising examples, Tiny Desk / Music Desk collaboration options, and peer chats with other music stations.',
+      'Access to shared guides, small-group training, monthly Office Hours, and HQ donor tours.'
+    ],
+    Membership: [
+      'Full access to up-to-date plain-English fundraising guides, NPR Studio training, monthly newsletters, and open Office Hours.',
+      'Optional Basic Donor Data Matching (never required) with the same written-permission protection.',
+      'HQ public tour welcomes and virtual producer Q&As for loyal local supporters.'
+    ]
+  },
 
   stations: [
     {
@@ -166,12 +191,7 @@ window.NPR_PORTAL_DATA = {
       daysToDeadline: 16,
       nudgesSent: 2,
       revenueAtStake: 42000,
-      checklist: {
-        tierBriefed: true,
-        nprPlus: true,
-        streamline: false,
-        donorMatching: false
-      },
+      checklist: { tierBriefed: true, nprPlus: true, streamline: false, donorMatching: false },
       realSituation: 'Maya just returned from family leave. Their Streamline form is ready, but it is sitting on a university finance desk waiting for one signature.',
       lastContact: '12 days ago (Email reminder #2 was not opened)'
     },
@@ -186,12 +206,7 @@ window.NPR_PORTAL_DATA = {
       daysToDeadline: 19,
       nudgesSent: 2,
       revenueAtStake: 28500,
-      checklist: {
-        tierBriefed: true,
-        nprPlus: false,
-        streamline: false,
-        donorMatching: false
-      },
+      checklist: { tierBriefed: true, nprPlus: false, streamline: false, donorMatching: false },
       realSituation: 'Devon thought NPR+ was mostly for news stations and was unsure how to explain podcast perks to classical music listeners during a pledge drive.',
       lastContact: '9 days ago (Clicked the guide link, did not finish form)'
     },
@@ -206,12 +221,7 @@ window.NPR_PORTAL_DATA = {
       daysToDeadline: 48,
       nudgesSent: 1,
       revenueAtStake: 64000,
-      checklist: {
-        tierBriefed: true,
-        nprPlus: true,
-        streamline: true,
-        donorMatching: false
-      },
+      checklist: { tierBriefed: true, nprPlus: true, streamline: true, donorMatching: false },
       realSituation: 'Their board treasurer had privacy questions about optional Basic Donor Data Matching and wants a simple 1-page handout explaining the permission rules.',
       lastContact: '6 days ago (Joined Q2 Office Hours)'
     },
@@ -226,12 +236,7 @@ window.NPR_PORTAL_DATA = {
       daysToDeadline: 52,
       nudgesSent: 1,
       revenueAtStake: 0,
-      checklist: {
-        tierBriefed: false,
-        nprPlus: false,
-        streamline: true,
-        donorMatching: false
-      },
+      checklist: { tierBriefed: false, nprPlus: false, streamline: true, donorMatching: false },
       realSituation: 'Samir is new and took over messy notes from the last person. He is not sure what Membership Tier includes and feels hesitant to ask basic questions in a big group call.',
       lastContact: '14 days ago (Added to New Staff Group #4)'
     },
@@ -246,12 +251,7 @@ window.NPR_PORTAL_DATA = {
       daysToDeadline: 63,
       nudgesSent: 0,
       revenueAtStake: 35000,
-      checklist: {
-        tierBriefed: true,
-        nprPlus: true,
-        streamline: true,
-        donorMatching: true
-      },
+      checklist: { tierBriefed: true, nprPlus: true, streamline: true, donorMatching: true },
       realSituation: 'All set for FY27! Elena is a great person to invite to share a quick 3-minute story with other Music stations about how they set up NPR+ smoothly.',
       lastContact: '3 days ago (Sent an HQ Tour Request)'
     },
@@ -266,12 +266,7 @@ window.NPR_PORTAL_DATA = {
       daysToDeadline: 34,
       nudgesSent: 1,
       revenueAtStake: 51000,
-      checklist: {
-        tierBriefed: true,
-        nprPlus: true,
-        streamline: false,
-        donorMatching: true
-      },
+      checklist: { tierBriefed: true, nprPlus: true, streamline: false, donorMatching: true },
       realSituation: 'Waiting on updated audio promos from NPR before starting their spring Streamline push so their on-air schedule lines up.',
       lastContact: '5 days ago (Emailed shared inbox)'
     },
@@ -286,12 +281,7 @@ window.NPR_PORTAL_DATA = {
       daysToDeadline: 71,
       nudgesSent: 0,
       revenueAtStake: 58000,
-      checklist: {
-        tierBriefed: true,
-        nprPlus: true,
-        streamline: true,
-        donorMatching: true
-      },
+      checklist: { tierBriefed: true, nprPlus: true, streamline: true, donorMatching: true },
       realSituation: 'Strong partner, and recently asked for help sorting out a $35,000 donor who listens to both WPTC and a nearby station.',
       lastContact: 'Yesterday (Donor permission phone call)'
     },
@@ -306,12 +296,7 @@ window.NPR_PORTAL_DATA = {
       daysToDeadline: 26,
       nudgesSent: 1,
       revenueAtStake: 0,
-      checklist: {
-        tierBriefed: false,
-        nprPlus: false,
-        streamline: false,
-        donorMatching: false
-      },
+      checklist: { tierBriefed: false, nprPlus: false, streamline: false, donorMatching: false },
       realSituation: 'Rarely has budget to fly to national meetings. Needs short, plain-English quarterly emails with clear steps and zero insider jargon.',
       lastContact: '18 days ago (Opened monthly newsletter)'
     }
@@ -441,7 +426,7 @@ window.NPR_PORTAL_DATA = {
       audience: 'For mid-size and larger stations working with NPR on joint fundraising and network funding.',
       steps: [
         { phase: 'First 30 Days', task: 'Finish the short NPR Studio fundraising intro course (45 minutes, at your own pace)', channel: 'Self-Guided' },
-        { phase: 'First 30 Days', task: 'Check your NPR+ and Streamline status on the Station Deadline Tracker', channel: 'Self-Guided' },
+        { phase: 'First 30 Days', task: 'Check your NPR+ and Streamline status on your station checklist', channel: 'Self-Guided' },
         { phase: 'Days 31 to 60', task: 'Join a small-group Q&A on Shared Fundraising Rules and donor permission', channel: 'Group Session' },
         { phase: 'Days 31 to 60', task: 'Read the 2-page handout on optional Basic Donor Data Matching', channel: 'Self-Guided' },
         { phase: 'Days 61 to 90', task: 'Meet your regional NPR gift officer to talk about shared major donors', channel: '1-on-1 Call' },
@@ -498,6 +483,7 @@ window.NPR_PORTAL_DATA = {
   sampleTours: [
     {
       id: 'tour-1',
+      stationId: 'wbay',
       station: 'WBAY-FM (Chesapeake Sounds)',
       tier: 'Music',
       prospectName: 'Dr. & Mrs. Sterling (Music Journalism Supporters)',
@@ -511,6 +497,7 @@ window.NPR_PORTAL_DATA = {
     },
     {
       id: 'tour-2',
+      stationId: 'wgrd',
       station: 'WGRD-FM (Great Lakes Public Media)',
       tier: 'Collaboration',
       prospectName: 'Midwest Civic Foundation Program Officer',
@@ -524,6 +511,7 @@ window.NPR_PORTAL_DATA = {
     },
     {
       id: 'tour-3',
+      stationId: 'kpln',
       station: 'KPLN-FM (High Plains Community Radio)',
       tier: 'Membership',
       prospectName: 'Longtime Local Sustainer Family ($1,800/yr)',
@@ -540,6 +528,7 @@ window.NPR_PORTAL_DATA = {
   consentCases: [
     {
       id: 'case-multi-overlap',
+      stationIds: ['wptc', 'wblu'],
       title: 'Donor Gives to Two Nearby Stations ($35,000)',
       donorLabel: 'Household #M-4821 (Lives near WPTC, weekend home near WBLU)',
       tier: 'Collaboration',
@@ -558,6 +547,7 @@ window.NPR_PORTAL_DATA = {
     },
     {
       id: 'case-music-joint',
+      stationIds: ['wbay'],
       title: 'Shared Music Donor — Station Said Yes ($75,000)',
       donorLabel: 'Household #M-7714 (Arts & Tiny Desk Supporter)',
       tier: 'Music',
@@ -575,6 +565,7 @@ window.NPR_PORTAL_DATA = {
     },
     {
       id: 'case-legacy-dispute',
+      stationIds: ['wgrd'],
       title: 'Longtime Local Supporter — Timing Worry ($20,000)',
       donorLabel: 'Household #M-3109 (18-Year Local Member, Recent $15,000 Fund Gift)',
       tier: 'Collaboration',
@@ -647,7 +638,7 @@ window.NPR_PORTAL_DATA = {
     {
       title: 'Advancement & Mission Hub',
       url: '/projects/advancement-mission-hub/',
-      description: 'Tools from my fundraising and nonprofit work: planning giving campaigns, sorting staff requests, and keeping donor pages up to date.'
+      description: 'Tools from my advancement and nonprofit work: planning giving campaigns, sorting staff requests, and keeping donor pages up to date.'
     },
     {
       title: 'Email & Lifecycle Studio',
@@ -664,48 +655,5 @@ window.NPR_PORTAL_DATA = {
       url: '/projects/workplace-culture-os/',
       description: 'Practical tools for clearer team communication, smoother staff handoffs, and helping new hires settle in without guesswork.'
     }
-  ],
-
-  glossary: {
-    'Basic Donor Data Matching': {
-      title: 'Basic Donor Data Matching',
-      plain: 'A safe way to compare a station’s donor list with NPR’s donor list to see who already gives to both.',
-      why: 'It is optional for funding, and it helps stations spot shared major donors without risking local gifts because NPR asks permission first.'
-    },
-    'NPR+': {
-      title: 'NPR+',
-      plain: 'A thank-you perk bundle (sponsor-free podcasts and bonus episodes) that stations give to recurring supporters.',
-      why: 'Collaboration and Music stations need NPR+ turned on to qualify for FY27 Q3 NPR Network funding.'
-    },
-    'Streamline': {
-      title: 'Streamline',
-      plain: 'A shared online donation tool that makes giving to a local public radio station faster and easier.',
-      why: 'Finishing Streamline setup (along with NPR+) is required for eligible stations to receive FY27 Q3 NPR Network funding.'
-    },
-    'Affirmative Consent': {
-      title: 'Clear Station Permission (Affirmative Consent)',
-      plain: 'Getting an explicit "yes" from a local station before NPR reaches out to a shared mid-level or major donor.',
-      why: 'No reply never counts as a "yes". Requiring clear permission protects local trust.'
-    },
-    'Contested Case': {
-      title: 'Disagreement Case (Contested Case)',
-      plain: 'A situation where a local station and NPR disagree about who should contact a shared donor or when to ask.',
-      why: 'Instead of deciding alone, the Senior Manager writes a fair 1-page summary of the facts and options for the Director.'
-    },
-    'Collaborative Prospect': {
-      title: 'Shared Major Donor (Collaborative Prospect)',
-      plain: 'A generous supporter who cares deeply about both their local station and national NPR programs.',
-      why: 'When a station and NPR work together nicely, the donor has a better experience and often gives more.'
-    },
-    'Federated Network': {
-      title: 'Independent Station Network (Federated Network)',
-      plain: 'A group of locally owned, independent radio stations that choose to partner with NPR rather than being run from headquarters.',
-      why: 'Because stations are independent, clear communication and respect work much better than top-down orders.'
-    },
-    'SLA': {
-      title: 'Delivery Promise (SLA)',
-      plain: 'A simple promise between internal teams about when promo files, links, or answers will be ready.',
-      why: 'When NPR teams deliver early, small 2-person station teams actually have time to put promos on the air.'
-    }
-  }
+  ]
 };

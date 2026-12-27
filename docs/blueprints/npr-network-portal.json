@@ -3,50 +3,45 @@
   "title": "NPR Station Fundraising Portal",
   "kind": "standalone",
   "parentWorkbench": null,
-  "parentTitle": "NPR Station Fundraising Portal (6 Tools)",
+  "parentTitle": "NPR Station Fundraising Portal (2 Views · 6 Tools)",
   "track": "teams-campaigns",
-  "oneLiner": "Six plain-English fundraising support tools built for NPR Collaboration, Music, and Membership stations so small teams get clear answers fast and know when a real phone call matters.",
-  "problem": "Supporting hundreds of independent public radio stations at once is hard to do by phone alone, yet pure automation breaks down when a small station misses a funding deadline or worries about local donor trust.",
-  "analogy": "Like a well-labeled community toolkit: clear checklists and guides handle everyday questions right away, while a bright red flag tells you exactly when to stop typing and pick up the phone.",
+  "oneLiner": "Two connected plain-English views for NPR Collaboration, Music, and Membership stations: an NPR Team View for the Senior Manager role and a simple Local Station View for station managers.",
+  "problem": "Most station tracking, inbox triage, tour scoring, and Director escalation work belongs on the NPR team's desk—while busy local stations just want a calm, simple view of their own checklist, up-to-date guides, and donor permission lock.",
+  "analogy": "Like a great neighborhood clinic with a clear front counter for visitors and a tidy back desk for staff—both connected to the same chart so nobody has to repeat themselves.",
   "ingredients": [
-    "8 made-up example stations covering Collaboration, Music, and Membership tiers",
-    "Plain-English checklists for FY27 Q3 funding deadlines (NPR+, Streamline, optional Basic Donor Data Matching)",
+    "Two live connected views (?view=team and ?view=station) sharing one browser state",
+    "8 made-up example stations across Collaboration, Music, and Membership tiers",
     "A 100-point NPR HQ tour priority guide and kind station reply builder",
-    "A 4-box station permission lock and printable 1-page Director review summary"
+    "A 4-box written station permission lock and printable 1-page Director review summary"
   ],
   "howItWorksSteps": [
-    "Pick any of the 6 clearly named tools from the top tabs or jump directly from /npr/.",
-    "Toggle station checkboxes, score a tour request, or check the 4 donor permission boxes to see results update right away.",
-    "Copy a plain-English email reply, meeting agenda, or 1-page Director summary in one click.",
-    "Everything saves automatically in your browser with no login or server required."
+    "Choose NPR Team View (My Role) or Local Station View (What Stations See) at the top bar.",
+    "In Local Station View, pick any example station, check off steps, submit a tour request, approve/pause a donor match, or send feedback.",
+    "Switch back to NPR Team View to see every station action update live in the team dashboard.",
+    "Copy plain-English emails, agendas, or 1-page Director summaries with one click."
   ],
-  "workedExample": "Click WBLU-FM in Tool 01 (Station Deadline Tracker): with 16 days left and Streamline unchecked, it flags 'Call This Station Today' and writes a friendly 10-minute check-in email. Check the Streamline box and it immediately updates to safe.",
+  "workedExample": "Switch to Local Station View as WBLU-FM and click 'Ask NPR for a 10-Min Help Call' or submit an HQ Tour Request. Flip back to NPR Team View and see the request appear immediately in the team queue and Salesforce notes.",
   "keyFormulas": [
     "Station Readiness Score = Tier Briefed (20) + NPR+ (30) + Streamline (30) + Optional Data Matching (20)",
     "Phone Call Trigger = Funding Required AND (NPR+ or Streamline missing) AND (Days Left <= 21 OR Missed Emails >= 2)",
     "HQ Tour Priority Score = Tier (30) + Joint Gift Size (40) + Stage (18) + Host Schedule (12)",
-    "Donor Outreach Gate = Unlocks ONLY when all 4 station permission boxes are checked"
+    "Donor Outreach Gate = Unlocks ONLY when all 4 written station permission boxes are checked"
   ],
   "elements": [
     {
-      "selector": "#moduleTabList",
-      "label": "6-Tool Tab Bar",
-      "whatItDoes": "Switches cleanly between all 6 station tools and updates the ?module= link in your browser bar."
+      "selector": "#viewSwitcherBar",
+      "label": "NPR Team View / Local Station View Switcher",
+      "whatItDoes": "Switches live between the internal Senior Manager dashboard and the simplified single-station view."
     },
     {
-      "selector": "#stageTechRule",
-      "label": "Email vs. Phone Call Rule",
-      "whatItDoes": "Shows the simple rule for when this tool handles things by email or guide versus when to pick up the phone."
+      "selector": "#moduleTabList",
+      "label": "6-Tool Tab Bar",
+      "whatItDoes": "Switches cleanly between all 6 tools and updates tab titles automatically for Team View vs. Station View."
     },
     {
       "selector": "#portalStage",
       "label": "Interactive Tool Workspace",
-      "whatItDoes": "Renders the active tool—checklists, filters, tour scorer, permission lock, or meeting agenda builder."
-    },
-    {
-      "selector": "#copyDeepLinkBtn",
-      "label": "Copy Direct Tool Link",
-      "whatItDoes": "Copies a direct URL to whichever tool is open so you can share one specific screen with a station manager."
+      "whatItDoes": "Renders the active tool for whichever view is selected, keeping all edits synced in localStorage."
     }
   ],
   "files": [
@@ -57,7 +52,7 @@
     "projects/npr-network-portal/js/engine.js",
     "projects/npr-network-portal/js/app.js"
   ],
-  "buildRecipe": "Built in clean, dependency-free HTML, CSS, and JavaScript using NPR brand colors (#D62021 red, #111111 black, #237BBD blue) and plain-English wording tested for zero corporate jargon.",
-  "spreadsheetEquivalent": "Replaces 6 disconnected spreadsheets, email templates, and PDF trackers with one simple, shareable page.",
+  "buildRecipe": "Built in clean HTML, CSS, and JavaScript using NPR brand colors (#D62021 red, #111111 black, #237BBD blue) and cache-busted asset URLs (?v=3).",
+  "spreadsheetEquivalent": "Replaces 6 separate spreadsheets, email templates, and PDF trackers with one connected two-sided portal.",
   "guidePath": "/docs/guides/npr-network-portal-guide.md"
 }
