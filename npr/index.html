@@ -3,70 +3,119 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NPR Network Philanthropy Showcase | Christian Gibson</title>
-  <meta name="description" content="A dedicated NPR Network Philanthropy showcase by Christian Gibson: 6 interactive station tools demonstrating when to scale with technology and when a 1:1 human call protects public media trust.">
+  <title>NPR Station Fundraising Tools | Christian Gibson</title>
+  <meta name="description" content="Six simple, plain-English fundraising support tools built by Christian Gibson for NPR Collaboration, Music, and Membership tier stations.">
   <link rel="canonical" href="https://cgibsonlab.com/npr/">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23181715'/><rect x='14' y='26' width='22' height='48' rx='4' fill='%23c8322b'/><rect x='39' y='26' width='22' height='48' rx='4' fill='%23faf8f4'/><rect x='64' y='26' width='22' height='48' rx='4' fill='%23235789'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23111111'/><rect x='12' y='24' width='24' height='52' rx='3' fill='%23D62021'/><rect x='38' y='24' width='24' height='52' rx='3' fill='%232B2E33'/><rect x='64' y='24' width='24' height='52' rx='3' fill='%23237BBD'/></svg>">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
   <link rel="stylesheet" href="/projects/npr-network-portal/styles.css">
 </head>
 <body data-track="teams-campaigns">
 
+  <div class="npr-top-stripe" aria-hidden="true">
+    <span class="s-red"></span>
+    <span class="s-black"></span>
+    <span class="s-blue"></span>
+  </div>
+
   <header class="top-rail">
     <div class="container top-rail-inner">
       <div class="rail-left">
-        <span class="npr-color-bars" aria-hidden="true">
-          <span class="bar-red"></span>
-          <span class="bar-ink"></span>
-          <span class="bar-blue"></span>
+        <span class="npr-blocks" aria-hidden="true">
+          <span class="blk-red"></span>
+          <span class="blk-black"></span>
+          <span class="blk-blue"></span>
         </span>
         <nav class="rail-crumb" aria-label="Breadcrumb">
-          <a href="/">&larr; Digital Strategy Lab</a>
+          <a href="/">&larr; Christian’s Main Lab</a>
           <span aria-hidden="true">/</span>
-          <span class="rail-title">NPR Network Philanthropy Showcase</span>
+          <span class="rail-title">NPR Station Fundraising Tools</span>
         </nav>
       </div>
       <div class="rail-actions">
-        <a href="/?pack=npr" class="btn btn-sm">Related Lab Projects</a>
-        <a href="/projects/npr-network-portal/" class="btn btn-sm btn-npr">Open 6-Module Portal &rarr;</a>
+        <a href="#modulesGrid" class="btn btn-sm btn-on-dark">See All 6 Tools</a>
+        <a href="/projects/npr-network-portal/" class="btn btn-sm btn-npr-red">Open Portal &rarr;</a>
       </div>
     </div>
   </header>
 
   <section class="hero-band">
     <div class="container">
-      <p class="hero-eyebrow">Prepared for NPR Network Philanthropy &bull; Collaboration, Music &amp; Membership Tiers</p>
-      <h1>Serving hundreds of public radio stations without ever making a local shop feel like a ticket number.</h1>
+      <div class="hero-tag-row">
+        <span class="hero-chip hero-chip-red">NPR Network Philanthropy</span>
+        <span class="hero-chip hero-chip-blue">Collaboration, Music &amp; Membership Tiers</span>
+        <span class="hero-chip hero-chip-outline">6 Working Tools</span>
+      </div>
+      <h1>Simple fundraising tools that make life easier for busy local stations.</h1>
       <p class="hero-lead">
-        The honest test of this role is whether a station that never gets a 1:1 call still feels clearly supported on fundraising—while knowing the exact moments technology should step aside so a real person picks up the phone.
+        This portal is a set of 6 working examples showing how one person can support hundreds of local public radio stations clearly, while still knowing the exact moments when it is better to pick up the phone.
       </p>
       <div class="hero-cta-row">
-        <a href="/projects/npr-network-portal/" class="btn btn-npr">Launch Full 6-Module Portal &rarr;</a>
-        <a href="#modulesGrid" class="btn" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.28);">Jump to All 6 Modules</a>
-        <a href="#decisionGateSection" class="btn" style="background:transparent; color:#e7e1d6; border-color:rgba(255,255,255,0.24);">Test Tech vs. 1:1 Gate</a>
-      </div>
-
-      <div class="hero-note-card">
-        <strong>A personal note from Christian Gibson (Washington, DC)</strong>
-        <p>
-          Public media works because independent local stations trust a shared national mission enough to build together. Across 15 years in digital strategy, content operations, and audience systems, I’ve learned that portals don’t solve trust problems—clear systems clear away the noise so your human relationships actually have room to breathe. I built this working 6-module prototype with synthetic station archetypes to show how I’d tackle both the FY27 Q2–Q3 roadmap and the quiet, unlisted friction small stations carry every day.
-        </p>
+        <a href="/projects/npr-network-portal/" class="btn btn-npr-red">Open All 6 Tools &rarr;</a>
+        <a href="#modulesGrid" class="btn btn-npr-blue">Browse Each Tool Below</a>
+        <a href="#whenToCallSection" class="btn btn-on-dark">When to Email vs. Call</a>
       </div>
     </div>
   </section>
 
+  <!-- Authentic Personal Note + Honest Learning Mindset -->
+  <section class="personal-note-band">
+    <div class="container personal-note-grid">
+      <div class="personal-note-box">
+        <h2>Why I built this (and what I still have to learn)</h2>
+        <p>
+          Hi, I am Christian Gibson. Right now I work in development and advancement, and before this role I worked with more than 30 nonprofit clients on fundraising, websites, donor systems, and supporter communications.
+        </p>
+        <p>
+          Across all of those organizations, I have learned that technology should do more than help people see and use a process more easily. Its main job is to give people back the time and space for real human relationships to flourish.
+        </p>
+        <p>
+          I also want to be completely honest: even though I have read carefully about NPR’s member tiers, NPR+, Streamline, and collaborative fundraising, <strong>I know I still have a lot to learn about how NPR and local stations actually work together every day.</strong> I did not build this to pretend I already have every answer. I built it because I learn best by putting real ideas on screen, keeping the wording simple enough for any busy station staffer to understand, and then listening closely to the people who know the work best.
+        </p>
+      </div>
+
+      <aside class="honesty-card">
+        <h3>Quick facts before you click around</h3>
+        <ul class="honesty-list">
+          <li><strong>Built for real station teams:</strong> Every button and instruction is written in plain, everyday English so even a brand-new staffer or someone speaking English as a second or third language can use it right away.</li>
+          <li><strong>Clear tool names:</strong> If you want to send one of these 6 tools to a station manager and ask if it would actually help them, each tool name tells them what it does immediately.</li>
+          <li><strong>Made-up example stations:</strong> All 8 station names, contacts, and dollar numbers inside the portal are pretend examples created just to show how the tools work.</li>
+          <li><strong>No login needed:</strong> Everything runs right in your browser and saves locally so you can click around freely.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
   <main class="container">
-    <!-- Interactive Tech vs. 1:1 Decision Gate -->
-    <section class="section-block" id="decisionGateSection">
-      <span class="eyebrow-pill">Core Operating Thesis</span>
-      <h2 class="section-heading" style="margin-top:0.45rem;">When to Use Technology vs. When to Make the 1:1 Call</h2>
+    <!-- All 6 Modules Grid (Put Right Near the Top for Instant Scanning) -->
+    <section class="section-block" id="modulesGrid">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; flex-wrap:wrap; margin-bottom:1.25rem;">
+        <div>
+          <span class="eyebrow-pill eyebrow-blue">Pick Any Tool to Open It Directly</span>
+          <h2 class="section-heading" style="margin-top:0.45rem;">The 6 Station Support Tools</h2>
+          <p class="section-sub" style="margin-bottom:0;">
+            Each button below opens straight to that tool inside the portal. You can also copy a direct link to any single tool to share with a coworker or station manager.
+          </p>
+        </div>
+        <a href="/projects/npr-network-portal/?tour=1" class="btn btn-dark">Open With Quick 3-Step Intro &rarr;</a>
+      </div>
+
+      <div class="grid-3" id="nprModulesContainer"></div>
+    </section>
+
+    <hr style="border:none; border-top:1px solid var(--border); margin:0;">
+
+    <!-- Interactive When to Email vs. Call Examples -->
+    <section class="section-block" id="whenToCallSection">
+      <span class="eyebrow-pill">Making the Right Call</span>
+      <h2 class="section-heading" style="margin-top:0.45rem;">When to Use Technology vs. When to Pick Up the Phone</h2>
       <p class="section-sub">
-        Click any realistic station moment below to inspect the exact routing rule—whether it belongs in a self-serve system, an immediate human phone call, or a factual 1-page Director packet.
+        Click any everyday station situation on the left to see whether it should be handled with a clear guide or email, a real phone call, or a fair 1-page summary for the Director.
       </p>
 
       <div class="split-layout">
@@ -77,36 +126,20 @@
 
     <hr style="border:none; border-top:1px solid var(--border); margin:0;">
 
-    <!-- All 6 Modules Grid -->
-    <section class="section-block" id="modulesGrid">
-      <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; flex-wrap:wrap; margin-bottom:1.25rem;">
-        <div>
-          <span class="eyebrow-pill" style="color:var(--npr-cobalt); background:var(--npr-cobalt-soft); border-color:rgba(35,87,137,0.25);">Inside the Portal</span>
-          <h2 class="section-heading" style="margin-top:0.45rem;">All 6 Working Modules</h2>
-          <p class="section-sub" style="margin-bottom:0;">
-            Every module opens directly via deep link inside the unified workbench—no logins, zero backend lock-in, and every unlisted station pain point surfaced alongside the FY27 deliverables.
-          </p>
-        </div>
-        <a href="/projects/npr-network-portal/?tour=1" class="btn btn-primary">Launch With 30-Sec Guided Tour &rarr;</a>
-      </div>
+    <!-- Other Real Nonprofit & Teamwork Tools Already Live on cgibsonlab.com -->
+    <section class="section-block">
+      <span class="eyebrow-pill eyebrow-black">From My Development &amp; 30+ Nonprofit Client Background</span>
+      <h2 class="section-heading" style="margin-top:0.45rem;">Other Related Tools on My Site</h2>
+      <p class="section-sub">
+        If you want to see other work I have built for fundraising, email, plain-language writing, and team communication, each link below opens directly.
+      </p>
 
-      <div class="grid-3" id="nprModulesContainer"></div>
-    </section>
+      <div class="grid-2" id="relatedLabGrid"></div>
 
-    <!-- Broader Lab Context -->
-    <section class="section-block" style="padding-top:0.5rem;">
-      <div class="card card-muted" style="display:flex; justify-content:space-between; align-items:center; gap:1.2rem; flex-wrap:wrap;">
-        <div style="max-width:64ch;">
-          <h3 style="margin-bottom:0.3rem;">Want to see how this fits my broader Digital Strategy Lab?</h3>
-          <p style="margin:0; font-size:0.9rem; color:var(--ink-muted);">
-            Explore the curated <strong>NPR &amp; Mission Advancement Job Pack</strong> on the main lab—pairing this portal with my Advancement Ops Hub, Civic Accountability Desk, Editorial Plain-Language Grader, and Email Lifecycle Studio.
-          </p>
-        </div>
-        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
-          <a href="/?pack=npr" class="btn btn-cobalt">Open Curated NPR Job Pack &rarr;</a>
-          <a href="/docs/guides/npr-network-portal-guide.md" target="_blank" rel="noopener" class="btn">Read Plain-English Manual</a>
-          <a href="/" class="btn btn-ghost">All Lab Projects</a>
-        </div>
+      <div style="margin-top:1.25rem; display:flex; gap:0.65rem; flex-wrap:wrap;">
+        <a href="/?pack=npr" class="btn btn-npr-red">See Full NPR Curated Pack (8 Tools) &rarr;</a>
+        <a href="/" class="btn btn-dark">Visit My Full Site (cgibsonlab.com) &rarr;</a>
+        <a href="/docs/guides/npr-network-portal-guide.md" target="_blank" rel="noopener" class="btn">Read Plain-English User Guide</a>
       </div>
     </section>
   </main>
@@ -117,9 +150,9 @@
         <strong>Christian Gibson</strong> &bull; Washington, DC &bull; <a href="mailto:christian.d.gibs@gmail.com">christian.d.gibs@gmail.com</a> &bull; <a href="https://www.linkedin.com/in/christiangibson1/" target="_blank" rel="noopener">LinkedIn &#8599;</a>
       </div>
       <div style="display:flex; gap:1rem; flex-wrap:wrap;">
-        <a href="/projects/npr-network-portal/">Open Full Portal</a>
-        <a href="/?pack=npr">NPR Job Pack</a>
-        <a href="/">Digital Strategy Lab Home</a>
+        <a href="/projects/npr-network-portal/">Open 6-Tool Portal</a>
+        <a href="/docs/guides/npr-network-portal-guide.md" target="_blank" rel="noopener">User Guide</a>
+        <a href="/">Main Lab Home</a>
       </div>
     </div>
   </footer>
@@ -132,12 +165,12 @@
       if (!DATA) return;
 
       const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-      let activeGateId = DATA.decisionGateScenarios[1].id;
+      let activeGateId = DATA.whenToCallExamples[1].id;
 
       function badgeClass(route) {
         if (route === 'HUMAN_CALL') return 'badge-red';
-        if (route === 'DIRECTOR_PACKET') return 'badge-plum';
-        if (route === 'HYBRID') return 'badge-amber';
+        if (route === 'DIRECTOR_PACKET') return 'badge-black';
+        if (route === 'HYBRID') return 'badge-blue';
         return 'badge-green';
       }
 
@@ -146,14 +179,14 @@
         const card = document.getElementById('gateVerdictCard');
         if (!list || !card) return;
 
-        list.innerHTML = DATA.decisionGateScenarios.map(sc => {
+        list.innerHTML = DATA.whenToCallExamples.map(sc => {
           const isAct = sc.id === activeGateId;
-          return `<button type="button" class="check-row" data-gate-id="${sc.id}" style="width:100%; text-align:left; justify-content:space-between; align-items:center; ${isAct ? 'border-color:var(--ink); background:var(--surface-alt);' : ''}">
+          return `<button type="button" class="check-row" data-gate-id="${sc.id}" style="width:100%; text-align:left; justify-content:space-between; align-items:center; ${isAct ? 'border-color:var(--npr-black); background:var(--npr-blue-soft);' : ''}">
             <div>
-              <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--ink-soft);">${esc(sc.category)}</div>
-              <div style="font-size:0.88rem; font-weight:700; color:var(--ink); margin-top:0.1rem;">${esc(sc.label)}</div>
+              <div style="font-size:0.73rem; font-weight:800; text-transform:uppercase; color:var(--ink-soft);">${esc(sc.group)}</div>
+              <div style="font-size:0.9rem; font-weight:700; color:var(--npr-black); margin-top:0.1rem;">${esc(sc.label)}</div>
             </div>
-            <span class="badge ${badgeClass(sc.route)}">${esc(sc.route === 'HUMAN_CALL' ? '1:1 Call' : sc.route === 'DIRECTOR_PACKET' ? 'Director Brief' : sc.route === 'HYBRID' ? 'Hybrid' : 'Tech First')}</span>
+            <span class="badge ${badgeClass(sc.route)}">${esc(sc.route === 'HUMAN_CALL' ? 'Phone Call' : sc.route === 'DIRECTOR_PACKET' ? 'Director Summary' : sc.route === 'HYBRID' ? 'Guide + Call' : 'Guide / Email')}</span>
           </button>`;
         }).join('');
 
@@ -161,20 +194,20 @@
           btn.addEventListener('click', () => { activeGateId = btn.dataset.gateId; renderGate(); });
         });
 
-        const cur = DATA.decisionGateScenarios.find(x => x.id === activeGateId) || DATA.decisionGateScenarios[0];
+        const cur = DATA.whenToCallExamples.find(x => x.id === activeGateId) || DATA.whenToCallExamples[0];
         const targetMod = DATA.modules.find(m => m.id === cur.moduleId);
-        card.style.setProperty('--card-accent', cur.route === 'HUMAN_CALL' ? 'var(--npr-red)' : cur.route === 'DIRECTOR_PACKET' ? 'var(--plum)' : 'var(--sage)');
+        card.style.setProperty('--card-accent', cur.route === 'HUMAN_CALL' ? 'var(--npr-red)' : cur.route === 'DIRECTOR_PACKET' ? 'var(--npr-black)' : 'var(--npr-blue)');
         card.innerHTML = `
           <span class="badge ${badgeClass(cur.route)}">${esc(cur.routeLabel)}</span>
-          <h3 style="margin-top:0.65rem; font-size:1.25rem;">${esc(cur.label)}</h3>
-          <p style="font-size:0.92rem; color:var(--ink); margin:0.5rem 0 0.85rem;"><strong>Why this call:</strong> ${esc(cur.why)}</p>
-          <div class="friction-box" style="margin-top:0;">
-            <strong>Human Guardrail / Escalation Boundary</strong>
-            ${esc(cur.humanTrigger)}
+          <h3 style="margin-top:0.65rem; font-size:1.2rem;">${esc(cur.label)}</h3>
+          <p style="font-size:0.94rem; color:var(--ink); margin:0.5rem 0 0.85rem;"><strong>Why:</strong> ${esc(cur.why)}</p>
+          <div class="note-callout" style="margin-top:0;">
+            <strong>Good Next Step</strong>
+            ${esc(cur.nextStep)}
           </div>
           <div style="margin-top:1rem;">
-            <a href="/projects/npr-network-portal/?module=${encodeURIComponent(cur.moduleId)}" class="btn btn-primary">
-              Open Module ${targetMod ? targetMod.number : ''}: ${targetMod ? esc(targetMod.shortTitle) : 'Portal'} &rarr;
+            <a href="/projects/npr-network-portal/?module=${encodeURIComponent(cur.moduleId)}" class="btn btn-npr-blue">
+              Open Tool ${targetMod ? targetMod.number : ''}: ${targetMod ? esc(targetMod.shortTitle) : 'Portal'} &rarr;
             </a>
           </div>
         `;
@@ -187,21 +220,21 @@
           <article class="module-showcase-card" style="--mod-accent:${m.accent};">
             <div>
               <div class="mod-num-row">
-                <span class="mod-num-badge">MODULE ${esc(m.number)}</span>
-                <span class="badge badge-neutral">${esc(m.eyebrow)}</span>
+                <span class="mod-num-badge">TOOL ${esc(m.number)}</span>
+                <span class="badge badge-neutral">${esc(m.tag)}</span>
               </div>
-              <h3 style="font-family:var(--font-serif); margin:0 0 0.45rem; font-size:1.15rem;">${esc(m.title)}</h3>
-              <p style="font-size:0.87rem; color:var(--ink-muted); margin:0 0 0.65rem;">${esc(m.summary)}</p>
-              <div class="friction-box" style="margin:0.55rem 0;">
-                <strong>Unlisted Friction It Anticipates</strong>
-                ${esc(m.unlistedFriction)}
+              <h3 style="margin:0 0 0.45rem; font-size:1.15rem; font-weight:800; color:var(--npr-black);">${esc(m.title)}</h3>
+              <p style="font-size:0.89rem; color:var(--ink-muted); margin:0 0 0.65rem;">${esc(m.summary)}</p>
+              <div class="note-callout" style="margin:0.55rem 0;">
+                <strong>Why This Helps Real Stations</strong>
+                ${esc(m.realWorldNote)}
               </div>
               <ul class="mod-deliverables">
-                ${m.deliverables.map(d => `<li>${esc(d)}</li>`).join('')}
+                ${m.helpsWith.map(d => `<li>${esc(d)}</li>`).join('')}
               </ul>
             </div>
-            <div style="margin-top:0.75rem; display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
-              <a href="/projects/npr-network-portal/?module=${encodeURIComponent(m.id)}" class="btn btn-primary btn-sm" style="width:100%;">
+            <div style="margin-top:0.75rem;">
+              <a href="/projects/npr-network-portal/?module=${encodeURIComponent(m.id)}" class="btn btn-dark btn-sm" style="width:100%;">
                 Open ${esc(m.shortTitle)} &rarr;
               </a>
             </div>
@@ -209,8 +242,21 @@
         `).join('');
       }
 
-      renderGate();
+      function renderRelated() {
+        const grid = document.getElementById('relatedLabGrid');
+        if (!grid || !DATA.relatedLabTools) return;
+        grid.innerHTML = DATA.relatedLabTools.map(tool => `
+          <div class="card">
+            <h3 style="margin-bottom:0.35rem;">${esc(tool.title)}</h3>
+            <p style="font-size:0.9rem; color:var(--ink-muted); margin:0 0 0.85rem;">${esc(tool.description)}</p>
+            <a href="${esc(tool.url)}" class="btn btn-sm btn-npr-blue">Open Tool &rarr;</a>
+          </div>
+        `).join('');
+      }
+
       renderModules();
+      renderGate();
+      renderRelated();
     })();
   </script>
 </body>

@@ -294,7 +294,7 @@ Then open [http://localhost:8000/](http://localhost:8000/) in Chrome or Safari. 
 ### The Place Ledger — Housing, Urbanism & Physical Space Workbench (Sprint 1 · 4 Modules)
 * **[The Place Ledger](/projects/place-ledger/)** (`/places`) · [User Guide](/docs/guides/place-ledger-guide.md) — Interactive 4-module workbench featuring the Big City Worth-It Grader (H+T + Commute Time + Experiential Quadrant), Rent vs. Buy vs. Invest Reality Engine (with Phantom Costs & Renter Discipline slider), True Car vs. Transit/Rideshare Decoder (AAA 2026 costs & Mobility Allowance Wallet), and the direct-manipulation 15-Minute Block Sandbox.
 
-### NPR Network Philanthropy Showcase
-* **Dedicated NPR Homepage (All 6 Modules + Tech vs. 1:1 Gate):** https://cgibsonlab.com/npr/
-* **Interactive 6-Module Station Portal:** https://cgibsonlab.com/projects/npr-network-portal/
-* **Curated NPR & Mission Job Pack:** https://cgibsonlab.com/?pack=npr *(or `/npr-pack`)*
+### NPR Station Fundraising Portal (6 Simple Tools)
+* **NPR Overview Page (All 6 Tools + When to Email vs. Call):** https://cgibsonlab.com/npr/
+* **Interactive 6-Tool Station Portal:** https://cgibsonlab.com/projects/npr-network-portal/
+* **Curated NPR & Nonprofit Pack (8 Tools):** https://cgibsonlab.com/?pack=npr *(or `/npr-pack`)*

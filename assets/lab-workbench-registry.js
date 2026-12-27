@@ -2866,41 +2866,81 @@ window.LAB_WORKBENCH_REGISTRY = {
       "vanity": "/npr",
       "showcaseUrl": "/npr/",
       "url": "/projects/npr-network-portal/",
-      "title": "NPR Network Philanthropy Station Portal",
-      "shortTitle": "NPR Station Portal",
       "track": "teams-campaigns",
       "trackLabel": "Track 05 • Teams, Campaigns & Mission Ops",
-      "eyebrow": "6-Module Public Media Philanthropy Workbench",
-      "tagline": "Six connected tools serving NPR Collaboration, Music & Membership tier stations—balancing scalable self-serve systems with human judgment on revenue saves, HQ tours, affirmative donor consent, and Director case briefs.",
+      "audience": "work",
+      "district": "editorial-civic",
+      "badge": "NPR Network • 6 Simple Station Tools",
+      "kindLabel": "6-Tool Public Media Portal",
+      "title": "NPR Station Fundraising Portal",
+      "shortTitle": "NPR Station Portal",
+      "eyebrow": "6 Simple Station Fundraising Tools",
+      "desc": "Six plain-English tools built for Collaboration, Music, and Membership public radio stations: Station Deadline Tracker, Guides & Email Replies, New Staff Training & Schedule, NPR HQ Tour Requests, Donor Permission & Review, and Council Meetings & Station Notes.",
+      "cardHook": "Six simple, plain-English tools helping busy public radio stations stay on top of deadlines, find guides, and know when to email versus pick up the phone.",
+      "tagline": "Six plain-English tools for Collaboration, Music, and Membership stations so small teams get clear answers fast and know when a real phone call matters.",
+      "cta": "Open Portal →",
+      "extraCta": {
+        "label": "NPR Overview",
+        "url": "/npr/"
+      },
+      "highlights": [
+        "01 Station Deadline Tracker",
+        "04 NPR HQ Tour Requests",
+        "05 Donor Permission & Review"
+      ],
+      "problems": [
+        "Support hundreds of local public radio stations with fundraising deadlines, NPR+, Streamline, and clear plain-English guides",
+        "Decide when a station question should get a clear saved reply versus a real one-on-one phone call",
+        "Score NPR HQ donor tour requests fairly and lock shared major-donor outreach until the local station says yes"
+      ],
+      "vibes": [
+        "npr",
+        "public media",
+        "radio",
+        "fundraising",
+        "philanthropy",
+        "nonprofit",
+        "stations",
+        "advancement",
+        "donors",
+        "plain english",
+        "onboarding"
+      ],
+      "skills": [
+        "Nonprofit Advancement & Philanthropy",
+        "Plain-English Communication",
+        "Relationship-First Systems Design"
+      ],
+      "wanderNote": "Built in NPR’s classic red, black, and blue: six kid-simple tools for local public radio stations—from funding deadlines to donor permission locks.",
       "modules": [
         {
           "slug": "readiness",
-          "tab": "01 Readiness Radar",
+          "tab": "01 Station Deadline Tracker",
           "url": "/projects/npr-network-portal/?module=readiness"
         },
         {
           "slug": "resources",
-          "tab": "02 Resource Hub & Inbox",
+          "tab": "02 Guides & Email Replies",
           "url": "/projects/npr-network-portal/?module=resources"
         },
         {
           "slug": "onboarding",
-          "tab": "03 Cohort Launchpad",
+          "tab": "03 New Staff Training & Schedule",
           "url": "/projects/npr-network-portal/?module=onboarding"
         },
         {
           "slug": "tours",
-          "tab": "04 HQ Tour Scorer",
+          "tab": "04 NPR HQ Tour Requests",
           "url": "/projects/npr-network-portal/?module=tours"
         },
         {
           "slug": "consent",
-          "tab": "05 Consent & Case Briefs",
+          "tab": "05 Donor Permission & Review",
           "url": "/projects/npr-network-portal/?module=consent"
         },
         {
           "slug": "council",
-          "tab": "06 Council & Pulse",
+          "tab": "06 Council Meetings & Station Notes",
           "url": "/projects/npr-network-portal/?module=council"
         }
       ]
@@ -2991,6 +3031,10 @@ window.LAB_WORKBENCH_REGISTRY = {
           {
             "kind": "standalone",
             "id": "the-2100-ballot"
+          },
+          {
+            "kind": "standalone",
+            "id": "npr-network-portal"
           }
         ]
       },
@@ -3244,7 +3288,8 @@ window.LAB_WORKBENCH_REGISTRY = {
       "I'm doomscrolling and bored — give me something phone-free to do right now",
       "Teach me how finance actually works — from checking accounts and stocks to hedge funds, taxes, and the Fed",
       "What happens to global warming, homeowners insurance, and food prices if major countries elect different climate leaders?",
-      "Show me scroll-driven visual essays with editorial art direction and zero form inputs"
+      "Show me scroll-driven visual essays with editorial art direction and zero form inputs",
+      "Help local public radio stations stay on top of fundraising deadlines and donor permission"
     ],
     "quickChips": [
       {

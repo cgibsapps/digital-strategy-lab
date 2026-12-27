@@ -195,13 +195,23 @@ window.LAB_JOB_PACKS = {
             'breath-vagal-pacer',
             'sleep-architecture-xray'
         ]
-    },,
+    },
     'npr': {
-        eyebrow: 'Curated Public Media & Network Philanthropy Showcase',
-        title: 'NPR Network Philanthropy — Collaboration, Music & Membership Tiers',
-        subtitle: 'Built around the Senior Manager, Network Philanthropy role: a 6-module station portal paired with advancement operations, plain-language editorial QA, and stakeholder alignment tools. Visit /npr/ for the dedicated NPR module showcase.',
+        workbenchUrl: '/npr/',
+        workbenchLabel: 'Open Dedicated NPR Overview Page →',
+
+        eyebrow: 'NPR Station Fundraising & Nonprofit Experience',
+        title: 'NPR Station Fundraising Portal & Related Nonprofit Tools',
+        subtitle: 'Six plain-English tools built for Collaboration, Music, and Membership stations—paired with related fundraising, plain-language writing, email, and new-staff onboarding tools from my development and 30+ nonprofit client background.',
         projects: [
-            'npr-network-portal'
+            'npr-network-portal',
+            'giving-campaign-blueprint',
+            'advancement-intake-triage',
+            'advancement-freshness-auditor',
+            'jargon-translator',
+            'send-or-suppress',
+            'email-preflight-qa',
+            'day-one-without-map'
         ]
     }
 };

@@ -2363,38 +2363,38 @@
     },
     "Basic Donor Data Matching": {
         "title": "Basic Donor Data Matching",
-        "plain": "A secure check comparing a local station's donor list with NPR's records to identify shared supporters.",
-        "why": "Even when optional, it uncovers collaborative major-gift prospects without risking local renewals because NPR requires station consent first."
+        "plain": "A safe way to compare a station's donor list with NPR's donor list to see who already gives to both.",
+        "why": "It is optional for funding, and it helps stations spot shared major donors without risking local gifts because NPR asks permission first."
     },
     "NPR+": {
         "title": "NPR+",
-        "plain": "A member-benefit podcast bundle (sponsor-free feeds and bonus episodes) offered by participating public radio stations.",
-        "why": "Eligible Collaboration and Music tier stations must participate in NPR+ and Streamline to receive FY27 Q3 NPR Network revenue distributions."
+        "plain": "A thank-you perk bundle (sponsor-free podcasts and bonus episodes) that stations give to recurring supporters.",
+        "why": "Collaboration and Music stations need NPR+ turned on to qualify for FY27 Q3 NPR Network funding."
     },
     "Streamline": {
         "title": "Streamline",
-        "plain": "A unified online giving platform designed to simplify digital donations across local public radio stations.",
-        "why": "Completing Streamline onboarding alongside NPR+ protects a station's FY27 Q3 NPR Network revenue distribution."
+        "plain": "A shared online donation tool that makes giving to a local public radio station faster and easier.",
+        "why": "Finishing Streamline setup (along with NPR+) is required for eligible stations to receive FY27 Q3 NPR Network funding."
     },
     "Affirmative Consent": {
-        "title": "Affirmative Consent",
-        "plain": "An explicit, documented yes from a local station before NPR contacts a matched mid-level or major donor.",
-        "why": "Silence never counts as permission—hard-locking outreach until consent is logged protects local trust across a federated network."
+        "title": "Clear Station Permission (Affirmative Consent)",
+        "plain": "Getting an explicit yes from a local station before NPR reaches out to a shared mid-level or major donor.",
+        "why": "No reply never counts as a yes. Requiring clear permission protects local trust."
     },
     "Contested Case": {
-        "title": "Contested Case",
-        "plain": "A matched-donor overlap where a station and NPR have competing views on outreach timing or lead stewardship.",
-        "why": "Senior Managers prepare verified facts, the station's fair position, and clear options so the Director adjudicates transparently."
+        "title": "Disagreement Case (Contested Case)",
+        "plain": "A situation where a local station and NPR disagree about who should contact a shared donor or when to ask.",
+        "why": "Instead of deciding alone, the Senior Manager writes a fair 1-page summary of the facts and options for the Director."
     },
     "Collaborative Prospect": {
-        "title": "Collaborative Prospect",
-        "plain": "A mid-level or major donor whose interests span both local public radio and national NPR journalism or music.",
-        "why": "Coordinating cultivation jointly typically yields stronger gifts and healthier long-term stewardship than separate asks."
+        "title": "Shared Major Donor (Collaborative Prospect)",
+        "plain": "A generous supporter who cares deeply about both their local station and national NPR programs.",
+        "why": "When a station and NPR work together nicely, the donor has a better experience and often gives more."
     },
     "Federated Network": {
-        "title": "Federated Network",
-        "plain": "An alliance of independent, locally owned member stations partnering with a national network rather than top-down branch offices.",
-        "why": "Local autonomy means clear systems, empathy, and transparent rules outperform top-down mandates."
+        "title": "Independent Station Network (Federated Network)",
+        "plain": "A group of locally owned, independent radio stations that choose to partner with NPR rather than being run from headquarters.",
+        "why": "Because stations are independent, clear communication and respect work much better than top-down orders."
     }
 };
 

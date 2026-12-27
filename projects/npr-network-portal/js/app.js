@@ -1,7 +1,7 @@
 /* ==========================================================================
-   NPR Network Philanthropy Portal — Interactive Application Controller
-   Supports ?module=readiness|resources|onboarding|tours|consent|council
-   and ?tour=1 for instant 3-slide walkthrough replay.
+   NPR Station Fundraising Portal — Main Interactive Controller
+   Plain, friendly UI for all 6 modules:
+     ?module=readiness | resources | onboarding | tours | consent | council
    ========================================================================== */
 
 (function () {
@@ -11,7 +11,7 @@
   const ENGINE = window.NPR_PORTAL_ENGINE;
   if (!DATA || !ENGINE) return;
 
-  const TOUR_KEY = 'wb_tour_seen_npr-network-portal';
+  const TOUR_KEY = 'wb_tour_seen_npr-network-portal_v2';
 
   const DEFAULT_STATE = {
     stations: DATA.stations,
@@ -42,7 +42,7 @@
       prospectValue: 65000,
       stage: 'Active Joint Cultivation',
       hostAvailability: 'Available',
-      rationale: 'Station Dev Lead and NPR Gift Officer are co-developing a 2-year local/national investigative reporting gift.'
+      rationale: 'Station fundraising lead and NPR gift officer are working together on a 2-year local and national reporting gift.'
     },
 
     selectedCaseId: DATA.consentCases[0].id,
@@ -60,30 +60,29 @@
 
   const TOUR_SLIDES = [
     {
-      kicker: 'Slide 1 of 3 · Why This Portal Exists',
-      title: 'Systems for scale. Humans for trust.',
-      body: 'The Collaboration, Music, and Membership tiers represent the largest share of the NPR Network. The honest measure of this role is whether a station that never gets a 1:1 call still feels supported—while knowing the exact moments a real human conversation or Director brief cannot be automated.'
+      kicker: 'Step 1 of 3 · Welcome',
+      title: 'Simple tools that make room for real conversations',
+      body: 'I work in development and advancement today, and before this role I worked with 30+ nonprofit clients. I know I still have a lot to learn about how NPR works day to day, so I built this set of 6 simple tools as a starting point to show how I think about helping busy local stations.'
     },
     {
-      kicker: 'Slide 2 of 3 · Six Connected Modules',
-      title: 'Built around FY27 deliverables + unlisted station realities',
+      kicker: 'Step 2 of 3 · What Is Inside',
+      title: 'Six clear tools named so any station manager knows what they do',
       bullets: [
-        '01 Readiness Radar — Spots revenue-distribution risk early & routes nudges vs. 1:1 calls.',
-        '02 Resource Hub & Inbox — Living FY27 guides + repeat-email macro builder.',
-        '03 Cohort Launchpad — Tiered 30-60-90 onboarding, Q2 cadence & internal team SLAs.',
-        '04 HQ Tour Scorer — Transparent tier + prospect-value rubric & stewardship logs.',
-        '05 Consent & Case Briefs — Hard-locked affirmative consent gate + 1-page Director packets.',
-        '06 Council & Pulse — Balances Advisory Council voices with quiet-station inbox equity.'
+        '01 Station Deadline Tracker — See which stations are ready for funding deadlines and who needs a phone call soon.',
+        '02 Guides & Email Replies — Keep up-to-date guides in one place and answer repeat station emails fast.',
+        '03 New Staff Training & Schedule — Train new station leads in small groups and keep monthly webinars and promos on time.',
+        '04 NPR HQ Tour Requests — Score tour requests fairly and track results after the visit.',
+        '05 Donor Permission & Review — Lock outreach until a station says "yes" and write fair 1-page summaries for the Director.',
+        '06 Council Meetings & Station Notes — Plan council agendas, hear quieter small stations, and save quick call notes.'
       ]
     },
     {
-      kicker: 'Slide 3 of 3 · How to Test It',
-      title: 'Everything is live and saves locally',
-      body: 'Click any station row, toggle checklists, score a new HQ tour, unlock or lock a donor consent gate, or copy a formatted Director brief straight to your clipboard. All sample stations are clearly labeled synthetic archetypes, and you can reset demo data anytime from the top bar.'
+      kicker: 'Step 3 of 3 · Try Anything Out',
+      title: 'Every button works and all station names are made-up examples',
+      body: 'Click any station row, check off boxes, test the HQ tour score, or copy an email draft. Everything saves right in your browser, and you can click "Reset Examples" at the top anytime.'
     }
   ];
 
-  // ---------- Helpers ----------
   function esc(str) {
     return String(str == null ? '' : str)
       .replace(/&/g, '&amp;')
@@ -105,7 +104,7 @@
   function copyText(text, successMsg) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => {
-        showToast(successMsg || 'Copied to clipboard');
+        showToast(successMsg || 'Copied!');
       }).catch(() => fallbackCopy(text, successMsg));
     } else {
       fallbackCopy(text, successMsg);
@@ -121,7 +120,7 @@
     ta.select();
     try { document.execCommand('copy'); } catch (e) { /* ignore */ }
     document.body.removeChild(ta);
-    showToast(successMsg || 'Copied to clipboard');
+    showToast(successMsg || 'Copied!');
   }
 
   function persist() {
@@ -130,18 +129,17 @@
 
   function routeBadgeHtml(route, label) {
     if (route === 'HUMAN_CALL') return `<span class="badge badge-red">${esc(label)}</span>`;
-    if (route === 'DIRECTOR_PACKET') return `<span class="badge badge-plum">${esc(label)}</span>`;
-    if (route === 'HYBRID') return `<span class="badge badge-amber">${esc(label)}</span>`;
+    if (route === 'DIRECTOR_PACKET') return `<span class="badge badge-black">${esc(label)}</span>`;
+    if (route === 'HYBRID') return `<span class="badge badge-blue">${esc(label)}</span>`;
     return `<span class="badge badge-green">${esc(label)}</span>`;
   }
 
   function tierBadgeHtml(tier) {
     if (tier === 'Collaboration') return `<span class="badge badge-blue">Collaboration</span>`;
-    if (tier === 'Music') return `<span class="badge badge-plum">Music</span>`;
+    if (tier === 'Music') return `<span class="badge badge-red">Music</span>`;
     return `<span class="badge badge-neutral">Membership</span>`;
   }
 
-  // ---------- URL Sync & Tab Navigation ----------
   function getInitialModule() {
     const params = new URLSearchParams(window.location.search);
     const mod = params.get('module');
@@ -168,7 +166,7 @@
     if (!list) return;
     const idx = DATA.modules.findIndex(m => m.id === activeModuleId);
     if (counter) {
-      counter.textContent = `SWITCH MODULE · ${idx + 1} OF ${DATA.modules.length}`;
+      counter.textContent = `TOOL ${idx + 1} OF ${DATA.modules.length}`;
     }
     list.innerHTML = DATA.modules.map(m => {
       const selected = m.id === activeModuleId;
@@ -191,7 +189,7 @@
     const nextBtn = document.getElementById('nextModuleBtn');
     if (!mod) return;
     if (titleEl) titleEl.textContent = `${mod.number} · ${mod.title}`;
-    if (ruleEl) ruleEl.textContent = `Tech vs. 1:1 Rule: ${mod.techRule}`;
+    if (ruleEl) ruleEl.textContent = `When to use email vs. a phone call: ${mod.whenToCall}`;
     const idx = DATA.modules.findIndex(m => m.id === activeModuleId);
     if (prevBtn) prevBtn.disabled = idx <= 0;
     if (nextBtn) nextBtn.disabled = idx >= DATA.modules.length - 1;
@@ -212,12 +210,11 @@
   }
 
   // =========================================================================
-  // MODULE 01: READINESS RADAR
+  // 01: STATION DEADLINE TRACKER
   // =========================================================================
   function renderReadinessModule(stage) {
     const evaluated = state.stations.map(s => ({ station: s, eval: ENGINE.evaluateStation(s) }));
     const humanCalls = evaluated.filter(x => x.eval.risk === 'human-call');
-    const autoNudges = evaluated.filter(x => x.eval.risk === 'auto-nudge');
     const revAtRiskTotal = evaluated
       .filter(x => !x.eval.revEligible)
       .reduce((sum, x) => sum + (x.station.revenueAtStake || 0), 0);
@@ -241,26 +238,30 @@
     const lift = ENGINE.estimateMatchingLift(state.liftDonors, state.liftAvgGift, state.liftTier);
 
     stage.innerHTML = `
+      <div class="howto-strip">
+        <strong>How to use this page:</strong> 1) Click any station row on the left to see its status. 2) Check or uncheck the 4 boxes on the right to see if the station still needs a phone call. 3) Click <strong>Copy Email</strong> to grab a ready-to-send note.
+      </div>
+
       <div class="grid-4" style="margin-bottom:1.15rem;">
         <div class="kpi-tile">
-          <div class="kpi-label">1:1 Human Calls Needed</div>
+          <div class="kpi-label">Needs a Phone Call Today</div>
           <div class="kpi-value" style="color:var(--npr-red);">${humanCalls.length}</div>
-          <div class="kpi-sub">Revenue distribution cliff &lt;21 days</div>
+          <div class="kpi-sub">Less than 21 days left or 2 missed emails</div>
         </div>
         <div class="kpi-tile">
-          <div class="kpi-label">Handled by Systems</div>
-          <div class="kpi-value" style="color:var(--sage);">${state.stations.length - humanCalls.length}</div>
-          <div class="kpi-sub">Automated nudges or on-track self-serve</div>
+          <div class="kpi-label">OK With Email or Newsletter</div>
+          <div class="kpi-value" style="color:var(--npr-blue);">${state.stations.length - humanCalls.length}</div>
+          <div class="kpi-sub">No urgent phone call needed right now</div>
         </div>
         <div class="kpi-tile">
-          <div class="kpi-label">Network Rev At Risk</div>
+          <div class="kpi-label">Station Funding at Risk</div>
           <div class="kpi-value">$${revAtRiskTotal.toLocaleString()}</div>
-          <div class="kpi-sub">Across stations missing NPR+ / Streamline</div>
+          <div class="kpi-sub">Total for stations missing NPR+ or Streamline</div>
         </div>
         <div class="kpi-tile">
-          <div class="kpi-label">Voluntary Data Matching</div>
-          <div class="kpi-value">${matchingAdopted} / ${state.stations.length}</div>
-          <div class="kpi-sub">Optional program adoption rate</div>
+          <div class="kpi-label">Joined Optional Matching</div>
+          <div class="kpi-value">${matchingAdopted} of ${state.stations.length}</div>
+          <div class="kpi-sub">Basic Donor Data Matching (not required)</div>
         </div>
       </div>
 
@@ -268,13 +269,13 @@
         ${['All', 'Collaboration', 'Music', 'Membership'].map(t => `
           <button type="button" class="pill-toggle ${state.stationTierFilter === t ? 'is-active' : ''}" data-tier-filter="${t}">${t === 'All' ? 'All Tiers' : t}</button>
         `).join('')}
-        <select id="riskFilterSelect" class="select" style="width:auto; min-width:190px;">
-          <option value="All" ${state.stationRiskFilter === 'All' ? 'selected' : ''}>All Routing States</option>
-          <option value="human-call" ${state.stationRiskFilter === 'human-call' ? 'selected' : ''}>1:1 Human Call Needed</option>
-          <option value="auto-nudge" ${state.stationRiskFilter === 'auto-nudge' ? 'selected' : ''}>Automated Nudge Queue</option>
-          <option value="on-track" ${state.stationRiskFilter === 'on-track' ? 'selected' : ''}>On Track / Self-Serve</option>
+        <select id="riskFilterSelect" class="select" style="width:auto; min-width:205px;">
+          <option value="All" ${state.stationRiskFilter === 'All' ? 'selected' : ''}>Show All Stations</option>
+          <option value="human-call" ${state.stationRiskFilter === 'human-call' ? 'selected' : ''}>Call Today Only</option>
+          <option value="auto-nudge" ${state.stationRiskFilter === 'auto-nudge' ? 'selected' : ''}>Send Email Reminder Only</option>
+          <option value="on-track" ${state.stationRiskFilter === 'on-track' ? 'selected' : ''}>All Set Only</option>
         </select>
-        <input id="stationSearchInput" type="search" class="input" style="max-width:240px;" placeholder="Filter call letters or lead..." value="${esc(state.stationSearch)}">
+        <input id="stationSearchInput" type="search" class="input" style="max-width:240px;" placeholder="Search station or name..." value="${esc(state.stationSearch)}">
       </div>
 
       <div class="split-layout">
@@ -283,23 +284,23 @@
             <table>
               <thead>
                 <tr>
-                  <th>Station (Synthetic)</th>
+                  <th>Station (Example)</th>
                   <th>Tier</th>
-                  <th>FY27 Score</th>
-                  <th>Routing Decision</th>
+                  <th>Done</th>
+                  <th>What To Do Next</th>
                 </tr>
               </thead>
               <tbody>
                 ${filtered.length ? filtered.map(({ station: s, eval: ev }) => `
                   <tr class="selectable-row ${s.id === sel.id ? 'is-selected' : ''}" data-select-station="${s.id}">
                     <td>
-                      <strong>${esc(s.callLetters)}</strong> · ${esc(s.name.replace(' (Archetype)', ''))}<br>
-                      <span style="font-size:0.78rem; color:var(--ink-muted);">${esc(s.devLead)} · ${esc(s.staffSize)}</span>
+                      <strong>${esc(s.callLetters)}</strong> · ${esc(s.name.replace(' (Example)', ''))}<br>
+                      <span style="font-size:0.79rem; color:var(--ink-muted);">${esc(s.devLead)} · ${esc(s.staffSize)}</span>
                     </td>
                     <td>${tierBadgeHtml(s.tier)}</td>
                     <td>
                       <strong>${ev.score}%</strong><br>
-                      <span style="font-size:0.76rem; color:var(--ink-soft);">${s.daysToDeadline}d left</span>
+                      <span style="font-size:0.77rem; color:var(--ink-soft);">${s.daysToDeadline} days left</span>
                     </td>
                     <td>${routeBadgeHtml(ev.route, ev.routeLabel)}</td>
                   </tr>
@@ -309,15 +310,15 @@
           </div>
 
           <div class="card card-muted" style="margin-top:1.15rem;">
-            <h4>Optional Basic Donor Data Matching — Plain-English Lift Estimator</h4>
-            <p style="font-size:0.84rem; color:var(--ink-muted); margin-top:0;">Use this during webinars or 1:1 calls to show why participating pays off even when it isn’t required for revenue distribution.</p>
+            <h4>Optional Basic Donor Data Matching — Simple Estimator</h4>
+            <p style="font-size:0.86rem; color:var(--ink-muted); margin-top:0;">Move the sliders to show a station roughly how many shared major donors they might find if they choose to try matching.</p>
             <div class="grid-3">
               <div class="field-group">
-                <label for="liftDonorsInput">Station Active Donors: <strong id="liftDonorsVal">${state.liftDonors.toLocaleString()}</strong></label>
+                <label for="liftDonorsInput">Station Donors: <strong>${state.liftDonors.toLocaleString()}</strong></label>
                 <input id="liftDonorsInput" type="range" min="400" max="12000" step="200" value="${state.liftDonors}">
               </div>
               <div class="field-group">
-                <label for="liftGiftInput">Average Annual Gift: <strong id="liftGiftVal">$${state.liftAvgGift}</strong></label>
+                <label for="liftGiftInput">Average Gift: <strong>$${state.liftAvgGift}</strong></label>
                 <input id="liftGiftInput" type="range" min="50" max="350" step="5" value="${state.liftAvgGift}">
               </div>
               <div class="field-group">
@@ -329,58 +330,58 @@
             </div>
             <div class="grid-3" style="margin-top:0.5rem;">
               <div class="kpi-tile">
-                <div class="kpi-label">Likely Matched Prospects</div>
+                <div class="kpi-label">Likely Shared Donors</div>
                 <div class="kpi-value">${lift.matchedMidMajor}</div>
-                <div class="kpi-sub">Shared mid/major households</div>
+                <div class="kpi-sub">Give to both station and NPR</div>
               </div>
               <div class="kpi-tile">
-                <div class="kpi-label">High-Fit Joint Asks</div>
+                <div class="kpi-label">Good Joint-Gift Matches</div>
                 <div class="kpi-value">${lift.collaborativePool}</div>
-                <div class="kpi-sub">Ready for station-approved cultivation</div>
+                <div class="kpi-sub">Only contacted with station "yes"</div>
               </div>
               <div class="kpi-tile">
-                <div class="kpi-label">Illustrative Joint Upside</div>
-                <div class="kpi-value" style="color:var(--sage);">$${lift.conservativeLift.toLocaleString()}</div>
-                <div class="kpi-sub">Zero outreach without affirmative consent</div>
+                <div class="kpi-label">Rough Extra Giving</div>
+                <div class="kpi-value" style="color:var(--green);">$${lift.conservativeLift.toLocaleString()}</div>
+                <div class="kpi-sub">Example estimate only</div>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="card card-accent" style="--card-accent:${selEval.risk === 'human-call' ? 'var(--npr-red)' : 'var(--npr-cobalt)'};">
+        <div class="card card-accent" style="--card-accent:${selEval.risk === 'human-call' ? 'var(--npr-red)' : 'var(--npr-blue)'};">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.6rem; flex-wrap:wrap;">
             <div>
               <span class="eyebrow-pill">${esc(sel.callLetters)} · ${esc(sel.tier)} Tier</span>
               <h3 style="margin-top:0.45rem;">${esc(sel.name)}</h3>
-              <p style="font-size:0.83rem; color:var(--ink-muted); margin:0;">Lead: <strong>${esc(sel.devLead)}</strong> · ${esc(sel.market)}</p>
+              <p style="font-size:0.84rem; color:var(--ink-muted); margin:0;">Contact: <strong>${esc(sel.devLead)}</strong> · ${esc(sel.market)}</p>
             </div>
             ${routeBadgeHtml(selEval.route, selEval.routeLabel)}
           </div>
 
-          <div class="friction-box">
-            <strong>Unlisted Station Friction Spotted</strong>
-            ${esc(sel.unlistedFriction)}
+          <div class="note-callout">
+            <strong>What Is Really Happening at This Station</strong>
+            ${esc(sel.realSituation)}
           </div>
 
-          <p style="font-size:0.86rem; margin:0.6rem 0 0.8rem;"><strong>Recommended Action:</strong> ${esc(selEval.recommendation)}</p>
+          <p style="font-size:0.88rem; margin:0.6rem 0 0.85rem;"><strong>Next Step:</strong> ${esc(selEval.recommendation)}</p>
 
-          <h4 style="margin-bottom:0.5rem;">Interactive FY27 Readiness Checklist (Toggle Live)</h4>
+          <h4 style="margin-bottom:0.5rem;">Station Checklist (Click Any Box to Test)</h4>
           ${[
-            ['tierBriefed', 'Understands FY27 tier benefits & fundraising impacts'],
-            ['nprPlus', 'NPR+ activated (required for Collaboration/Music revenue distribution)'],
-            ['streamline', 'Streamline onboarding complete (required for FY27 Q3 distribution)'],
-            ['donorMatching', 'Opted into Basic Donor Data Matching (voluntary high-upside)']
+            ['tierBriefed', 'Knows what their tier includes for FY27'],
+            ['nprPlus', 'NPR+ is turned on (required for Collaboration & Music funding)'],
+            ['streamline', 'Streamline is set up (required for Collaboration & Music funding)'],
+            ['donorMatching', 'Joined Basic Donor Data Matching (optional)']
           ].map(([key, label]) => `
             <label class="check-row">
               <input type="checkbox" data-toggle-check="${key}" ${sel.checklist[key] ? 'checked' : ''}>
-              <span style="font-size:0.85rem;">${esc(label)}</span>
+              <span style="font-size:0.86rem;">${esc(label)}</span>
             </label>
           `).join('')}
 
-          <div style="margin-top:0.9rem;">
+          <div style="margin-top:0.95rem;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem;">
-              <h4 style="margin:0;">Auto-Tailored Outreach Draft</h4>
-              <button type="button" class="btn btn-sm btn-primary" id="copyStationDraftBtn">Copy Draft</button>
+              <h4 style="margin:0;">Ready-to-Send Email</h4>
+              <button type="button" class="btn btn-sm btn-npr-blue" id="copyStationDraftBtn">Copy Email</button>
             </div>
             <div class="code-preview" style="max-height:220px;">Subject: ${esc(draft.subject)}\n\n${esc(draft.body)}</div>
           </div>
@@ -426,14 +427,14 @@
           target.checklist[cb.dataset.toggleCheck] = cb.checked;
           persist();
           renderReadinessModule(stage);
-          showToast(`Updated ${target.callLetters} — readiness recalculated`);
+          showToast(`Updated ${target.callLetters}`);
         }
       });
     });
 
     const copyBtn = document.getElementById('copyStationDraftBtn');
     if (copyBtn) copyBtn.addEventListener('click', () => {
-      copyText(`Subject: ${draft.subject}\n\n${draft.body}`, 'Station outreach draft copied!');
+      copyText(`Subject: ${draft.subject}\n\n${draft.body}`, 'Email copied!');
     });
 
     const ldIn = document.getElementById('liftDonorsInput');
@@ -445,7 +446,7 @@
   }
 
   // =========================================================================
-  // MODULE 02: RESOURCE HUB & INBOX TRIAGE
+  // 02: GUIDES & EMAIL REPLIES
   // =========================================================================
   function renderResourcesModule(stage) {
     const avgAdoption = Math.round(
@@ -460,21 +461,25 @@
     const activeCount = state.macroCounts[activeMacro.id] || activeMacro.repeatCount;
 
     stage.innerHTML = `
+      <div class="howto-strip">
+        <strong>How to use this page:</strong> On the left, pick a topic to see the latest station guides and how many stations actually opened them. On the right, choose a common station email, type the station name, and click <strong>Copy Reply</strong>.
+      </div>
+
       <div class="grid-3" style="margin-bottom:1.15rem;">
         <div class="kpi-tile">
-          <div class="kpi-label">Month-1 Station Repository Reach</div>
-          <div class="kpi-value" style="color:var(--sage);">${avgAdoption}%</div>
-          <div class="kpi-sub">Target: 50% active station access in Month 1</div>
+          <div class="kpi-label">Stations Opening Guides (Month 1)</div>
+          <div class="kpi-value" style="color:var(--green);">${avgAdoption}%</div>
+          <div class="kpi-sub">Goal: 50% of stations using the library in Month 1</div>
         </div>
         <div class="kpi-tile">
-          <div class="kpi-label">Docs Verified for FY27</div>
-          <div class="kpi-value">${DATA.repositoryItems.filter(d => d.status === 'current').length} / ${DATA.repositoryItems.length}</div>
-          <div class="kpi-sub">Prevents local PDF version drift</div>
+          <div class="kpi-label">Guides Checked for FY27</div>
+          <div class="kpi-value">${DATA.repositoryItems.filter(d => d.status === 'current').length} of ${DATA.repositoryItems.length}</div>
+          <div class="kpi-sub">Clear dates so nobody uses an old PDF</div>
         </div>
         <div class="kpi-tile">
-          <div class="kpi-label">Top Repeat Inbox Theme</div>
-          <div class="kpi-value">${Math.max(...Object.values(state.macroCounts))}x</div>
-          <div class="kpi-sub">Auto-feeds next Office Hour & guide refresh</div>
+          <div class="kpi-label">Most Common Email Question</div>
+          <div class="kpi-value">${Math.max(...Object.values(state.macroCounts))} times</div>
+          <div class="kpi-sub">Helps pick topics for next month’s webinar</div>
         </div>
       </div>
 
@@ -482,11 +487,11 @@
         <div>
           <div class="filter-bar">
             ${[
-              ['all', 'All Station Tasks'],
-              ['claim', 'Claim a Benefit'],
+              ['all', 'All Guides'],
+              ['claim', 'Check Your Benefits'],
               ['setup', 'NPR+ & Streamline'],
-              ['overlap', 'Donor Guidelines'],
-              ['broken', 'Something Isn’t Working']
+              ['overlap', 'Shared Donor Rules'],
+              ['broken', 'Fix a Problem']
             ].map(([k, lbl]) => `
               <button type="button" class="pill-toggle ${state.repoTaskFilter === k ? 'is-active' : ''}" data-repo-filter="${k}">${lbl}</button>
             `).join('')}
@@ -501,26 +506,26 @@
                     <span class="badge badge-neutral">${esc(doc.taskLabel)}</span>
                     <h4 style="margin-top:0.45rem;">${esc(doc.title)}</h4>
                   </div>
-                  <div style="text-align:right; font-size:0.78rem; color:var(--ink-muted);">
-                    <strong>${doc.stationAdoptionPct}%</strong> stations opened<br>${doc.monthlyOpens} views / 30d
+                  <div style="text-align:right; font-size:0.8rem; color:var(--ink-muted);">
+                    <strong>${doc.stationAdoptionPct}%</strong> stations opened<br>${doc.monthlyOpens} opens this month
                   </div>
                 </div>
-                <p style="font-size:0.86rem; color:var(--ink-muted); margin:0.4rem 0 0.55rem;">${esc(doc.summary)}</p>
-                <div style="font-size:0.82rem; background:var(--surface-tint); border:1px solid var(--border); padding:0.55rem 0.75rem; border-radius:8px;">
-                  <strong>Plain-English Bottom Line:</strong> ${esc(doc.keyTakeaway)}
+                <p style="font-size:0.88rem; color:var(--ink-muted); margin:0.4rem 0 0.55rem;">${esc(doc.summary)}</p>
+                <div style="font-size:0.84rem; background:var(--surface-tint); border:1px solid var(--border); padding:0.55rem 0.75rem; border-radius:6px;">
+                  <strong>Key Point:</strong> ${esc(doc.keyTakeaway)}
                 </div>
               </div>
             `).join('')}
           </div>
         </div>
 
-        <div class="card card-accent" style="--card-accent:var(--npr-cobalt);">
-          <span class="eyebrow-pill" style="color:var(--npr-cobalt); background:var(--npr-cobalt-soft); border-color:rgba(35,87,137,0.25);">Network Philanthropy Inbox Engine</span>
-          <h3 style="margin-top:0.45rem;">Standardized Triage &amp; Macro Builder</h3>
-          <p style="font-size:0.84rem; color:var(--ink-muted); margin-top:0;">Pick a recurring station email to verify whether it gets a standardized macro + doc link or a real human call.</p>
+        <div class="card card-accent" style="--card-accent:var(--npr-blue);">
+          <span class="eyebrow-pill eyebrow-blue">Shared Email Inbox</span>
+          <h3 style="margin-top:0.45rem;">Quick Reply Builder</h3>
+          <p style="font-size:0.86rem; color:var(--ink-muted); margin-top:0;">Pick a question from the list to see if it should get a saved reply or a real phone call.</p>
 
           <div class="field-group">
-            <label for="macroSelect">Incoming Station Question</label>
+            <label for="macroSelect">Question from a Station</label>
             <select id="macroSelect" class="select">
               ${DATA.inboxMacros.map(m => `<option value="${m.id}" ${m.id === activeMacro.id ? 'selected' : ''}>${esc(m.title)} (${state.macroCounts[m.id] || m.repeatCount}x)</option>`).join('')}
             </select>
@@ -528,30 +533,30 @@
 
           <div class="grid-2">
             <div class="field-group">
-              <label for="macroStationIn">Station Call Letters</label>
+              <label for="macroStationIn">Station Name</label>
               <input id="macroStationIn" class="input" value="${esc(state.macroStation)}">
             </div>
             <div class="field-group">
-              <label for="macroLeadIn">Development Lead First Name</label>
+              <label for="macroLeadIn">Person’s First Name</label>
               <input id="macroLeadIn" class="input" value="${esc(state.macroLead)}">
             </div>
           </div>
 
           <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.75rem; flex-wrap:wrap;">
             ${routeBadgeHtml(activeMacro.route, activeMacro.routeLabel)}
-            <span style="font-size:0.79rem; color:var(--ink-muted);">Logged <strong>${activeCount} times</strong> this quarter</span>
+            <span style="font-size:0.8rem; color:var(--ink-muted);">Asked <strong>${activeCount} times</strong> this quarter</span>
           </div>
 
           <div class="code-preview" style="max-height:270px;">Subject: ${esc(rendered.subject)}\n\n${esc(rendered.body)}</div>
 
           <div style="display:flex; gap:0.5rem; margin-top:0.85rem; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary btn-sm" id="copyMacroBtn">Copy Reply</button>
-            <button type="button" class="btn btn-sm" id="logMacroHitBtn">+ Log Repeat Ticket (Update Telemetry)</button>
+            <button type="button" class="btn btn-npr-blue btn-sm" id="copyMacroBtn">Copy Reply</button>
+            <button type="button" class="btn btn-sm" id="logMacroHitBtn">+ Count Another Email</button>
           </div>
           ${activeCount >= 15 ? `
-            <div class="friction-box" style="margin-top:0.85rem;">
-              <strong>System Signal Triggered (&ge;15 Repeat Emails)</strong>
-              This question is repeating too often for 1:1 replies. Promote "${esc(activeMacro.docRef)}" to the top of next month’s newsletter and Q2 Office Hours.
+            <div class="note-callout" style="margin-top:0.85rem;">
+              <strong>Heads Up (Asked 15+ Times)</strong>
+              Too many stations are emailing about this one question. Put "${esc(activeMacro.docRef)}" at the top of next month’s newsletter and talk about it on Office Hours.
             </div>
           ` : ''}
         </div>
@@ -574,19 +579,19 @@
     if (mLd) mLd.addEventListener('input', () => { state.macroLead = mLd.value; persist(); renderResourcesModule(stage); const r = document.getElementById('macroLeadIn'); if (r) { r.focus(); r.setSelectionRange(r.value.length, r.value.length); } });
 
     const copyBtn = document.getElementById('copyMacroBtn');
-    if (copyBtn) copyBtn.addEventListener('click', () => copyText(`Subject: ${rendered.subject}\n\n${rendered.body}`, 'Inbox macro copied!'));
+    if (copyBtn) copyBtn.addEventListener('click', () => copyText(`Subject: ${rendered.subject}\n\n${rendered.body}`, 'Reply copied!'));
 
     const logBtn = document.getElementById('logMacroHitBtn');
     if (logBtn) logBtn.addEventListener('click', () => {
       state.macroCounts[activeMacro.id] = (state.macroCounts[activeMacro.id] || activeMacro.repeatCount) + 1;
       persist();
       renderResourcesModule(stage);
-      showToast('Ticket logged — repeat telemetry updated');
+      showToast('Counted! Question total updated.');
     });
   }
 
   // =========================================================================
-  // MODULE 03: COHORT LAUNCHPAD & INTERNAL SLAS
+  // 03: NEW STAFF TRAINING & SCHEDULE
   // =========================================================================
   function renderOnboardingModule(stage) {
     const track = DATA.onboardingTracks[state.activeTrackKey] || DATA.onboardingTracks.collaboration;
@@ -595,14 +600,18 @@
     const pct = Math.round((doneSteps / totalSteps) * 100);
 
     stage.innerHTML = `
+      <div class="howto-strip">
+        <strong>How to use this page:</strong> On the left, pick a station type to see the 90-day training checklist for new staff and check off steps. On the right, see the monthly webinar schedule and click any NPR team status button to update it or copy a friendly reminder.
+      </div>
+
       <div class="split-layout">
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.75rem;">
             <div>
-              <span class="eyebrow-pill" style="color:var(--sage); background:var(--sage-soft); border-color:rgba(31,110,88,0.25);">Cohort Onboarding &amp; NPR Studio</span>
-              <h3 style="margin-top:0.4rem;">30-60-90 Day Fundraiser Onboarding Tracks</h3>
+              <span class="eyebrow-pill eyebrow-black">Group Training &amp; NPR Studio</span>
+              <h3 style="margin-top:0.4rem;">90-Day Checklist for New Station Staff</h3>
             </div>
-            <strong style="font-family:var(--font-mono); font-size:0.88rem; color:var(--sage);">${doneSteps}/${totalSteps} (${pct}%)</strong>
+            <strong style="font-family:var(--font-mono); font-size:0.88rem; color:var(--npr-blue);">${doneSteps} of ${totalSteps} (${pct}%)</strong>
           </div>
 
           <div class="filter-bar">
@@ -611,7 +620,7 @@
             `).join('')}
           </div>
 
-          <p style="font-size:0.86rem; color:var(--ink-muted); margin-top:0;">${esc(track.audience)}</p>
+          <p style="font-size:0.88rem; color:var(--ink-muted); margin-top:0;">${esc(track.audience)}</p>
           <div class="progress-track" style="margin-bottom:0.9rem;"><div class="progress-fill" style="width:${pct}%"></div></div>
 
           ${track.steps.map((st, idx) => {
@@ -622,10 +631,10 @@
                 <input type="checkbox" data-step-key="${key}" ${checked ? 'checked' : ''}>
                 <div style="flex:1;">
                   <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
-                    <strong style="font-size:0.78rem; color:var(--npr-cobalt);">${esc(st.phase)}</strong>
-                    <span class="badge ${st.channel.includes('1:1') ? 'badge-red' : st.channel.includes('Cohort') ? 'badge-amber' : 'badge-green'}">${esc(st.channel)}</span>
+                    <strong style="font-size:0.8rem; color:var(--npr-blue);">${esc(st.phase)}</strong>
+                    <span class="badge ${st.channel.includes('1-on-1') ? 'badge-red' : st.channel.includes('Group') ? 'badge-blue' : 'badge-neutral'}">${esc(st.channel)}</span>
                   </div>
-                  <div style="font-size:0.87rem; margin-top:0.15rem; ${checked ? 'text-decoration:line-through; color:var(--ink-soft);' : ''}">${esc(st.task)}</div>
+                  <div style="font-size:0.88rem; margin-top:0.15rem; ${checked ? 'text-decoration:line-through; color:var(--ink-soft);' : ''}">${esc(st.task)}</div>
                 </div>
               </label>
             `;
@@ -635,43 +644,43 @@
         <div style="display:flex; flex-direction:column; gap:1.1rem;">
           <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-              <h3 style="margin:0;">FY27 Q2 Sustained Cadence</h3>
-              <button type="button" class="btn btn-sm" id="addInboxTopicBtn">+ Add Trending Inbox Topic</button>
+              <h3 style="margin:0;">Monthly Webinar &amp; Newsletter Schedule</h3>
+              <button type="button" class="btn btn-sm" id="addInboxTopicBtn">+ Add Top Email Topic</button>
             </div>
-            <p style="font-size:0.83rem; color:var(--ink-muted); margin:0.35rem 0 0.75rem;">Newsletters, office hours, webinars, and roundtables run on a predictable rhythm so small shops can plan ahead.</p>
+            <p style="font-size:0.85rem; color:var(--ink-muted); margin:0.35rem 0 0.75rem;">Running on the same simple schedule every month helps small teams plan ahead.</p>
             <div style="display:flex; flex-direction:column; gap:0.65rem;">
               ${state.cadenceEvents.map(ev => `
-                <div style="border:1px solid var(--border); border-radius:9px; padding:0.7rem 0.85rem; background:var(--surface-tint);">
+                <div style="border:1px solid var(--border); border-radius:7px; padding:0.7rem 0.85rem; background:var(--surface-tint);">
                   <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
                     <strong style="font-size:0.82rem; color:var(--npr-red);">${esc(ev.month)}</strong>
                     <span class="badge badge-blue">${esc(ev.type)}</span>
                   </div>
-                  <div style="font-weight:700; font-size:0.9rem; margin:0.2rem 0;">${esc(ev.title)}</div>
-                  <div style="font-size:0.81rem; color:var(--ink-muted);">${esc(ev.focus)}</div>
+                  <div style="font-weight:700; font-size:0.92rem; margin:0.2rem 0;">${esc(ev.title)}</div>
+                  <div style="font-size:0.83rem; color:var(--ink-muted);">${esc(ev.focus)}</div>
                 </div>
               `).join('')}
             </div>
           </div>
 
-          <div class="card card-accent" style="--card-accent:var(--amber);">
-            <h3>Internal Cross-Team SLA Accountability</h3>
-            <p style="font-size:0.83rem; color:var(--ink-muted); margin-top:0;">Holding Digital Fundraising, Audio Promos, and Comms to station-friendly lead times. Click status to cycle or copy a gentle nudge.</p>
+          <div class="card card-accent" style="--card-accent:var(--npr-red);">
+            <h3>Keeping Internal NPR Teams on Time</h3>
+            <p style="font-size:0.85rem; color:var(--ink-muted); margin-top:0;">Stations need promo files early so they have time to schedule them. Click a status button to change it, or click <strong>Copy Reminder</strong>.</p>
             <div class="table-wrap">
               <table>
                 <thead>
-                  <tr><th>Team &amp; Asset</th><th>Lead Cushion</th><th>Status</th><th>Action</th></tr>
+                  <tr><th>NPR Team &amp; File</th><th>Early Window</th><th>Status</th><th>Action</th></tr>
                 </thead>
                 <tbody>
                   ${DATA.internalSlas.map(sla => {
                     const st = state.slaStatuses[sla.id] || sla.status;
                     const badgeCls = st === 'on-track' ? 'badge-green' : (st === 'needs-nudge' ? 'badge-amber' : 'badge-red');
-                    const lbl = st === 'on-track' ? 'On Track' : (st === 'needs-nudge' ? 'Needs Nudge' : 'At Risk');
+                    const lbl = st === 'on-track' ? 'On Time' : (st === 'needs-nudge' ? 'Check In' : 'Running Late');
                     return `
                       <tr>
-                        <td><strong>${esc(sla.team)}</strong><br><span style="font-size:0.79rem; color:var(--ink-muted);">${esc(sla.asset)}</span></td>
-                        <td style="font-size:0.8rem;">${esc(sla.cushion)}</td>
+                        <td><strong>${esc(sla.team)}</strong><br><span style="font-size:0.8rem; color:var(--ink-muted);">${esc(sla.asset)}</span></td>
+                        <td style="font-size:0.81rem;">${esc(sla.cushion)}</td>
                         <td><button type="button" class="badge ${badgeCls}" style="cursor:pointer;" data-cycle-sla="${sla.id}">${lbl}</button></td>
-                        <td><button type="button" class="btn btn-sm" data-nudge-sla="${sla.id}">Copy Ping</button></td>
+                        <td><button type="button" class="btn btn-sm" data-nudge-sla="${sla.id}">Copy Reminder</button></td>
                       </tr>
                     `;
                   }).join('')}
@@ -702,20 +711,20 @@
     const addTopicBtn = document.getElementById('addInboxTopicBtn');
     if (addTopicBtn) addTopicBtn.addEventListener('click', () => {
       if (state.cadenceEvents.some(e => e.id === 'cad-inbox-auto')) {
-        showToast('Trending inbox topic is already on the Q2 agenda');
+        showToast('That topic is already on the schedule');
         return;
       }
       state.cadenceEvents.push({
         id: 'cad-inbox-auto',
-        month: 'FY27 Q2 • Bonus Clinic',
+        month: 'FY27 Q2 · Extra Help Desk',
         type: 'Office Hours',
-        title: 'Live Clinic: Answering Station Board Questions on Donor Data Matching',
-        owner: 'Sr. Manager (Auto-promoted from 19+ Inbox tickets)',
-        focus: 'Walkthrough of the 1-page Board FAQ + Affirmative Consent lock.'
+        title: 'Live Q&A: Answering Local Board Questions About Donor Matching',
+        owner: 'Sr. Manager (Added from 19+ station emails)',
+        focus: 'Walk through the simple 2-page board handout and how station permission works.'
       });
       persist();
       renderOnboardingModule(stage);
-      showToast('Promoted top repeat inbox topic to FY27 Q2 Office Hours!');
+      showToast('Added top email topic to the schedule!');
     });
 
     stage.querySelectorAll('[data-cycle-sla]').forEach(btn => {
@@ -732,29 +741,33 @@
       btn.addEventListener('click', () => {
         const sla = DATA.internalSlas.find(x => x.id === btn.dataset.nudgeSla);
         if (!sla) return;
-        const msg = `Hi ${sla.owner} — quick check-in on "${sla.asset}" (${sla.dueDate}). Our smaller Collaboration and Music stations need that ${sla.cushion} so their local traffic/dev teams can actually use it on air. Are we still on track, or is there anything I can help unblock today?`;
-        copyText(msg, `Accountability ping copied for ${sla.team}!`);
+        const msg = `Hi ${sla.owner} — quick check-in on "${sla.asset}" (${sla.dueDate}). Smaller Collaboration and Music stations really need that ${sla.cushion} so their local staff can get everything scheduled in time. Are we still looking good, or can I help clear anything up today?`;
+        copyText(msg, `Friendly reminder copied for ${sla.team}!`);
       });
     });
   }
 
   // =========================================================================
-  // MODULE 04: HQ TOUR POLICY & SCORER
+  // 04: NPR HQ TOUR REQUESTS
   // =========================================================================
   function renderToursModule(stage) {
     const f = state.tourForm;
     const scored = ENGINE.scoreHqTour(f);
 
     stage.innerHTML = `
+      <div class="howto-strip">
+        <strong>How to use this page:</strong> Fill out or change any box on the left to see how the 100-point tour guide scores the request on the right. Click <strong>Copy Station Reply</strong> for a kind, clear answer, or click <strong>Save to Tour List</strong> to track follow-up after the visit.
+      </div>
+
       <div class="split-layout">
         <div class="card">
-          <span class="eyebrow-pill" style="color:var(--amber); background:var(--amber-soft); border-color:rgba(180,83,9,0.25);">Documented Business Rationale Intake</span>
-          <h3 style="margin-top:0.45rem;">NPR HQ Donor Tour Priority Scorer</h3>
-          <p style="font-size:0.84rem; color:var(--ink-muted); margin-top:0;">Transparent policy weighing station tier (30 pts), collaborative prospect value (40 pts), cultivation stage (18 pts), and internal host capacity (12 pts).</p>
+          <span class="eyebrow-pill">NPR Headquarters Visits</span>
+          <h3 style="margin-top:0.45rem;">Tour Request &amp; Fair Scoring Form</h3>
+          <p style="font-size:0.86rem; color:var(--ink-muted); margin-top:0;">Every request is scored the same way: Station Tier (30 pts), Joint Gift Goal (40 pts), Fundraising Stage (18 pts), and Host Availability (12 pts).</p>
 
           <div class="grid-2">
             <div class="field-group">
-              <label for="tourStationIn">Requesting Station</label>
+              <label for="tourStationIn">Station Name</label>
               <input id="tourStationIn" class="input" value="${esc(f.station)}">
             </div>
             <div class="field-group">
@@ -767,78 +780,78 @@
 
           <div class="grid-2">
             <div class="field-group">
-              <label for="tourProspectIn">Prospect / Donor Label</label>
+              <label for="tourProspectIn">Donor or Visitor Name</label>
               <input id="tourProspectIn" class="input" value="${esc(f.prospectName)}">
             </div>
             <div class="field-group">
-              <label for="tourValIn">Collaborative Project Value ($)</label>
+              <label for="tourValIn">Potential Joint Gift ($)</label>
               <input id="tourValIn" type="number" min="0" step="5000" class="input" value="${Number(f.prospectValue)}">
             </div>
           </div>
 
           <div class="grid-2">
             <div class="field-group">
-              <label for="tourStageIn">Cultivation Stage</label>
+              <label for="tourStageIn">Fundraising Stage</label>
               <select id="tourStageIn" class="select">
-                ${['Pre-Solicitation Briefing', 'Active Joint Cultivation', 'Major Discovery', 'General Stewardship'].map(s => `<option value="${s}" ${f.stage === s ? 'selected' : ''}>${s}</option>`).join('')}
+                ${['Ready to Ask Soon', 'Active Joint Cultivation', 'Early Conversations', 'Thank-You Visit Only'].map(s => `<option value="${s}" ${f.stage === s ? 'selected' : ''}>${s}</option>`).join('')}
               </select>
             </div>
             <div class="field-group">
-              <label for="tourHostIn">Internal NPR Host Availability</label>
+              <label for="tourHostIn">NPR Host Schedule</label>
               <select id="tourHostIn" class="select">
-                ${['Available', 'Tight — Needs 3 Weeks', 'Peak Broadcast Week (Waitlist)'].map(h => `<option value="${h}" ${f.hostAvailability === h ? 'selected' : ''}>${h}</option>`).join('')}
+                ${['Available', 'Busy — Needs 3 Weeks', 'Very Busy Week (Waitlist)'].map(h => `<option value="${h}" ${f.hostAvailability === h ? 'selected' : ''}>${h}</option>`).join('')}
               </select>
             </div>
           </div>
 
           <div class="field-group">
-            <label for="tourRationaleIn">Documented Business Rationale</label>
+            <label for="tourRationaleIn">Why This Visit Matters</label>
             <textarea id="tourRationaleIn" class="textarea">${esc(f.rationale)}</textarea>
           </div>
 
           <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary" id="saveTourBtn">+ Save Request to Tour Queue</button>
-            <button type="button" class="btn" id="copyTourReplyBtn">Copy Fair Station Reply</button>
+            <button type="button" class="btn btn-npr-red" id="saveTourBtn">+ Save to Tour List</button>
+            <button type="button" class="btn btn-npr-blue" id="copyTourReplyBtn">Copy Station Reply</button>
           </div>
         </div>
 
-        <div class="card card-accent" style="--card-accent:var(--amber);">
+        <div class="card card-accent" style="--card-accent:var(--npr-red);">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.6rem; flex-wrap:wrap;">
             <div>
-              <div class="kpi-label">Transparent Rubric Score</div>
-              <div class="kpi-value">${scored.total} <span style="font-size:1rem; color:var(--ink-soft);">/ 100</span></div>
+              <div class="kpi-label">Fair Priority Score</div>
+              <div class="kpi-value">${scored.total} <span style="font-size:1rem; color:var(--ink-soft);">out of 100</span></div>
             </div>
             <span class="badge ${scored.badgeClass}">${esc(scored.decision)}</span>
           </div>
 
           <div class="grid-4" style="margin:0.75rem 0;">
             <div class="kpi-tile"><div class="kpi-label">Tier</div><div style="font-weight:800;">${scored.breakdown.tierPoints}/30</div></div>
-            <div class="kpi-tile"><div class="kpi-label">Value</div><div style="font-weight:800;">${scored.breakdown.valuePoints}/40</div></div>
+            <div class="kpi-tile"><div class="kpi-label">Gift Size</div><div style="font-weight:800;">${scored.breakdown.valuePoints}/40</div></div>
             <div class="kpi-tile"><div class="kpi-label">Stage</div><div style="font-weight:800;">${scored.breakdown.stagePoints}/18</div></div>
             <div class="kpi-tile"><div class="kpi-label">Host</div><div style="font-weight:800;">${scored.breakdown.hostPoints}/12</div></div>
           </div>
 
-          <p style="font-size:0.85rem; margin:0.4rem 0 0.85rem;"><strong>Policy Guidance:</strong> ${esc(scored.rationaleSummary)}</p>
+          <p style="font-size:0.88rem; margin:0.4rem 0 0.85rem;"><strong>What to do:</strong> ${esc(scored.rationaleSummary)}</p>
 
-          <h4>Relationship-Preserving Station Reply</h4>
+          <h4>Kind, Clear Reply to the Station</h4>
           <div class="code-preview" style="max-height:245px;">${esc(scored.replyDraft)}</div>
         </div>
       </div>
 
       <div class="card" style="margin-top:1.15rem;">
-        <h3>Active HQ Tour Queue &amp; 30/90-Day Solicitation Outcome Log</h3>
+        <h3>Saved Tour Requests &amp; Results After the Visit</h3>
         <div class="table-wrap" style="margin-top:0.65rem;">
           <table>
             <thead>
-              <tr><th>Station &amp; Tier</th><th>Prospect &amp; Value</th><th>Policy Score &amp; Slot</th><th>Post-Tour Solicitation / Stewardship Outcome</th></tr>
+              <tr><th>Station &amp; Tier</th><th>Visitor &amp; Potential Gift</th><th>Score &amp; Priority</th><th>What Happened After the Tour</th></tr>
             </thead>
             <tbody>
               ${state.tours.map(t => `
                 <tr>
                   <td><strong>${esc(t.station)}</strong><br>${tierBadgeHtml(t.tier)}</td>
-                  <td>${esc(t.prospectName)}<br><strong style="color:var(--sage);">$${Number(t.prospectValue).toLocaleString()}</strong> · ${esc(t.stage)}</td>
-                  <td><strong>${t.score}/100</strong><br><span class="badge ${t.score >= 78 ? 'badge-green' : t.score >= 56 ? 'badge-amber' : 'badge-neutral'}">${esc(t.decision)}</span></td>
-                  <td style="font-size:0.83rem;">${esc(t.loggedOutcome)}</td>
+                  <td>${esc(t.prospectName)}<br><strong style="color:var(--green);">$${Number(t.prospectValue).toLocaleString()}</strong> · ${esc(t.stage)}</td>
+                  <td><strong>${t.score}/100</strong><br><span class="badge ${t.score >= 78 ? 'badge-green' : t.score >= 56 ? 'badge-blue' : 'badge-neutral'}">${esc(t.decision)}</span></td>
+                  <td style="font-size:0.85rem;">${esc(t.loggedOutcome)}</td>
                 </tr>
               `).join('')}
             </tbody>
@@ -883,19 +896,19 @@
         rationale: state.tourForm.rationale,
         score: s.total,
         decision: s.decision,
-        loggedOutcome: 'Logged via intake — 30/90-day post-tour follow-up reminder armed.'
+        loggedOutcome: 'Saved! Reminder set to check back 30 and 90 days after the tour.'
       });
       persist();
       renderToursModule(stage);
-      showToast('HQ Tour request scored & saved to queue!');
+      showToast('Tour request saved to list!');
     });
 
     const copyBtn = document.getElementById('copyTourReplyBtn');
-    if (copyBtn) copyBtn.addEventListener('click', () => copyText(scored.replyDraft, 'Station tour reply copied!'));
+    if (copyBtn) copyBtn.addEventListener('click', () => copyText(scored.replyDraft, 'Station reply copied!'));
   }
 
   // =========================================================================
-  // MODULE 05: CONSENT GATE & DIRECTOR CONTESTED-CASE BRIEF BUILDER
+  // 05: DONOR PERMISSION & REVIEW
   // =========================================================================
   function renderConsentModule(stage) {
     const activeCase = state.cases.find(c => c.id === state.selectedCaseId) || state.cases[0];
@@ -906,70 +919,74 @@
     });
 
     stage.innerHTML = `
+      <div class="howto-strip">
+        <strong>How to use this page:</strong> Pick one of the 3 donor examples below. Check or uncheck the 4 permission boxes to see how the top lock turns red or green. If a station disagrees, edit the notes on the left and click <strong>Copy 1-Page Summary</strong> to send the facts fairly to the Director.
+      </div>
+
       <div class="filter-bar">
         ${state.cases.map(c => `
           <button type="button" class="pill-toggle ${c.id === activeCase.id ? 'is-active' : ''}" data-case-id="${c.id}">
-            ${c.isContested ? '⚖️ ' : '✓ '}${esc(c.title)}
+            ${esc(c.title)}
           </button>
         `).join('')}
       </div>
 
       <div class="gate-banner ${gate.unlocked ? 'gate-unlocked' : 'gate-locked'}">
-        <span>${gate.unlocked ? '🔓' : '🔒'} ${esc(gate.statusLabel)}</span>
-        <span style="font-size:0.8rem; font-weight:600;">
-          ${gate.unlocked ? 'Safe to connect NPR Gift Officer & station lead.' : `Blocked — Missing: ${esc(gate.missing.join(' · '))}`}
+        <span>${gate.unlocked ? 'OPEN:' : 'LOCKED:'} ${esc(gate.statusLabel)}</span>
+        <span style="font-size:0.82rem; font-weight:600;">
+          ${gate.unlocked ? 'Safe to connect the NPR gift officer and station lead.' : `Still needed: ${esc(gate.missing.join(' · '))}`}
         </span>
       </div>
 
       <div class="split-layout">
         <div class="card">
-          <h3>Affirmative Consent Hard-Stop Checklist</h3>
-          <p style="font-size:0.84rem; color:var(--ink-muted); margin-top:0;">NPR never acts on a matched mid/major donor until every trust gate below is explicitly verified. Toggle to test the hard lock.</p>
+          <h3>4 Permission Steps Before NPR Contacts a Shared Donor</h3>
+          <p style="font-size:0.86rem; color:var(--ink-muted); margin-top:0;">NPR does not reach out until all 4 boxes are checked. Click any box to test the lock.</p>
 
           ${[
-            ['relationshipConfirmed', '1. Station relationship confirmed on matched donor record'],
-            ['affirmativeConsent', '2. Affirmative station consent logged in writing (silence != consent)'],
-            ['multiStationAligned', '3. Multi-station overlap coordinated across every matched station'],
-            ['jointCreditLogged', '4. Joint cultivation plan & shared stewardship credit agreed']
+            ['relationshipConfirmed', '1. Checked the station’s history with this donor'],
+            ['affirmativeConsent', '2. Got a clear written "yes" from the station (no reply does NOT count as yes)'],
+            ['multiStationAligned', '3. Spoke with every local station connected to this donor'],
+            ['jointCreditLogged', '4. Agreed on how both teams will thank and work with the donor together']
           ].map(([k, lbl]) => `
             <label class="check-row">
               <input type="checkbox" data-consent-key="${k}" ${activeCase.consentChecks[k] ? 'checked' : ''}>
-              <span style="font-size:0.85rem;">${esc(lbl)}</span>
+              <span style="font-size:0.86rem;">${esc(lbl)}</span>
             </label>
           `).join('')}
 
           <hr style="border:none; border-top:1px solid var(--border); margin:1rem 0;">
 
-          <h4>Edit Facts &amp; Station Position (Feeds Director Packet Live)</h4>
+          <h4>Edit Notes (Updates the 1-Page Summary Live)</h4>
           <div class="field-group">
-            <label for="caseHistoryIn">Verified Giving History &amp; Facts</label>
-            <textarea id="caseHistoryIn" class="textarea" style="min-height:70px;">${esc(activeCase.givingHistory)}</textarea>
+            <label for="caseHistoryIn">Verified Giving Facts</label>
+            <textarea id="caseHistoryIn" class="textarea" style="min-height:68px;">${esc(activeCase.givingHistory)}</textarea>
           </div>
           <div class="field-group">
-            <label for="caseStationPosIn">Station’s Position (Represented Fairly)</label>
+            <label for="caseStationPosIn">The Station’s Side of the Story</label>
             <textarea id="caseStationPosIn" class="textarea" style="min-height:76px;">${esc(activeCase.stationPosition)}</textarea>
           </div>
           <div class="field-group">
-            <label for="caseSignalIn">Donor Signal &amp; Mission Context</label>
-            <textarea id="caseSignalIn" class="textarea" style="min-height:66px;">${esc(activeCase.donorSignal)}</textarea>
+            <label for="caseSignalIn">What the Donor Shared</label>
+            <textarea id="caseSignalIn" class="textarea" style="min-height:64px;">${esc(activeCase.donorSignal)}</textarea>
           </div>
         </div>
 
-        <div class="card card-accent" style="--card-accent:var(--plum);">
+        <div class="card card-accent" style="--card-accent:var(--npr-blue);">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.55rem;">
             <div>
-              <span class="eyebrow-pill" style="color:var(--plum); background:var(--plum-soft); border-color:rgba(109,59,125,0.25);">Director Escalation Standard</span>
-              <h3 style="margin-top:0.35rem;">1-Page Contested-Case Packet</h3>
+              <span class="eyebrow-pill eyebrow-blue">For Director Review</span>
+              <h3 style="margin-top:0.35rem;">1-Page Disagreement Summary</h3>
             </div>
             <div style="display:flex; gap:0.4rem;">
-              <button type="button" class="btn btn-primary btn-sm" id="copyDirectorBriefBtn">Copy Packet</button>
-              <button type="button" class="btn btn-sm" id="printBriefBtn">Print 1-Pager</button>
+              <button type="button" class="btn btn-npr-blue btn-sm" id="copyDirectorBriefBtn">Copy 1-Page Summary</button>
+              <button type="button" class="btn btn-sm" id="printBriefBtn">Print</button>
             </div>
           </div>
 
-          <div class="friction-box" style="margin-top:0;">
-            <strong>Scope Discipline (Why Hiring Managers Notice This)</strong>
-            The Senior Manager compiles objective facts, the station’s position, and 3 actionable options—explicitly preserving adjudication for the Director of Network Philanthropy.
+          <div class="note-callout" style="margin-top:0;">
+            <strong>Respecting Role Boundaries</strong>
+            When a station and NPR disagree, the Senior Manager writes down the facts, the station’s view, and 3 clear options so the Director can make the final decision fairly.
           </div>
 
           <div class="code-preview" style="max-height:420px;">${esc(briefText)}</div>
@@ -1019,7 +1036,7 @@
     const copyBtn = document.getElementById('copyDirectorBriefBtn');
     if (copyBtn) copyBtn.addEventListener('click', () => {
       const g = ENGINE.evaluateConsentGate(activeCase.consentChecks);
-      copyText(ENGINE.formatDirectorBrief({ ...activeCase, gateStatus: g.statusLabel }), 'Director 1-page packet copied!');
+      copyText(ENGINE.formatDirectorBrief({ ...activeCase, gateStatus: g.statusLabel }), '1-page summary copied!');
     });
 
     const printBtn = document.getElementById('printBriefBtn');
@@ -1027,18 +1044,22 @@
   }
 
   // =========================================================================
-  // MODULE 06: ADVISORY COUNCIL & NETWORK INTELLIGENCE
+  // 06: COUNCIL MEETINGS & STATION NOTES
   // =========================================================================
   function renderCouncilModule(stage) {
     const selectedThemes = DATA.councilThemes.filter(t => state.selectedThemeIds.includes(t.id));
     const agendaText = ENGINE.buildCouncilAgenda(selectedThemes, state.coChairNames, state.meetingDate);
 
     stage.innerHTML = `
+      <div class="howto-strip">
+        <strong>How to use this page:</strong> Check the topics on the left to build a 60-minute Advisory Council meeting agenda on the right (notice how red tags highlight issues small stations emailed about). At the bottom, add a quick station call note for Salesforce.
+      </div>
+
       <div class="split-layout">
         <div class="card">
-          <span class="eyebrow-pill" style="color:#0F6B75; background:#ebf7f8; border-color:rgba(15,107,117,0.25);">Anti-Loudest-Room Equity Check</span>
-          <h3 style="margin-top:0.4rem;">Advisory Council Voices vs. Quiet-Station Inbox Signals</h3>
-          <p style="font-size:0.84rem; color:var(--ink-muted); margin-top:0;">Select themes below to assemble your Co-Chair Advisory Council agenda. Notice how inbox clustering catches quiet Music &amp; Membership station pain points.</p>
+          <span class="eyebrow-pill eyebrow-black">Hearing Every Station</span>
+          <h3 style="margin-top:0.4rem;">Council Topics vs. Small-Station Emails</h3>
+          <p style="font-size:0.86rem; color:var(--ink-muted); margin-top:0;">Pick topics to include in the next meeting. Comparing council comments with inbox emails keeps smaller stations from being overlooked.</p>
 
           ${DATA.councilThemes.map(t => {
             const checked = state.selectedThemeIds.includes(t.id);
@@ -1048,22 +1069,22 @@
                 <div style="flex:1;">
                   <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
                     <strong style="font-size:0.9rem;">${esc(t.theme)}</strong>
-                    ${t.blindSpot ? '<span class="badge badge-red">Equity Blind-Spot Alert</span>' : '<span class="badge badge-green">Council + Inbox Consensus</span>'}
+                    ${t.blindSpot ? '<span class="badge badge-red">Small-Station Priority</span>' : '<span class="badge badge-blue">Shared Priority</span>'}
                   </div>
-                  <div style="font-size:0.79rem; color:var(--npr-cobalt); margin:0.2rem 0; font-weight:700;">
-                    Advisory Council mentions: ${t.councilMentions} &nbsp;|&nbsp; Quiet-Station Inbox tickets: ${t.quietInboxMentions}
+                  <div style="font-size:0.8rem; color:var(--npr-blue-dark); margin:0.2rem 0; font-weight:700;">
+                    Council mentions: ${t.councilMentions} &nbsp;|&nbsp; Station inbox emails: ${t.quietInboxMentions}
                   </div>
-                  <div style="font-size:0.83rem; color:var(--ink-muted);">${esc(t.summary)}</div>
+                  <div style="font-size:0.84rem; color:var(--ink-muted);">${esc(t.summary)}</div>
                 </div>
               </label>
             `;
           }).join('')}
         </div>
 
-        <div class="card card-accent" style="--card-accent:#0F6B75;">
+        <div class="card card-accent" style="--card-accent:var(--npr-black);">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-            <h3 style="margin:0;">Co-Chair Agenda Builder</h3>
-            <button type="button" class="btn btn-primary btn-sm" id="copyAgendaBtn">Copy 60-Min Agenda</button>
+            <h3 style="margin:0;">60-Minute Council Agenda</h3>
+            <button type="button" class="btn btn-npr-blue btn-sm" id="copyAgendaBtn">Copy Agenda</button>
           </div>
           <div class="grid-2" style="margin-top:0.75rem;">
             <div class="field-group">
@@ -1071,7 +1092,7 @@
               <input id="coChairsIn" class="input" value="${esc(state.coChairNames)}">
             </div>
             <div class="field-group">
-              <label for="meetDateIn">Session Target</label>
+              <label for="meetDateIn">Meeting Date</label>
               <input id="meetDateIn" class="input" value="${esc(state.meetingDate)}">
             </div>
           </div>
@@ -1080,47 +1101,43 @@
       </div>
 
       <div class="card" style="margin-top:1.15rem;">
-        <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; flex-wrap:wrap; margin-bottom:0.8rem;">
-          <div>
-            <h3 style="margin:0;">Salesforce / CRM Interaction Continuity Log</h3>
-            <p style="font-size:0.83rem; color:var(--ink-muted); margin:0.2rem 0 0;">Maintains timely cross-departmental visibility so Member Partnership, Audience Revenue, and Gift Officers never walk into a station call blind.</p>
-          </div>
-        </div>
+        <h3 style="margin:0 0 0.25rem;">Shared Station Call &amp; Email Notes (Salesforce Style)</h3>
+        <p style="font-size:0.85rem; color:var(--ink-muted); margin:0 0 0.9rem;">Save quick, clear notes after every call so other NPR teams know what happened before they talk to the same station.</p>
 
-        <form id="crmLogForm" class="grid-4" style="margin-bottom:0.9rem; align-items:end;">
+        <form id="crmLogForm" class="grid-4" style="margin-bottom:0.95rem; align-items:end;">
           <div class="field-group" style="margin:0;">
             <label for="crmStationIn">Station</label>
-            <input id="crmStationIn" class="input" placeholder="e.g., KSND-FM" required>
+            <input id="crmStationIn" class="input" placeholder="Example: KSND-FM" required>
           </div>
           <div class="field-group" style="margin:0;">
-            <label for="crmTierIn">Tier &amp; Mode</label>
+            <label for="crmTierIn">Tier &amp; Contact Type</label>
             <select id="crmTierIn" class="select">
-              <option value="Collaboration|Human Call">Collaboration · Human Call</option>
-              <option value="Music|Human Call">Music · Human Call</option>
-              <option value="Membership|System / Cohort">Membership · System / Cohort</option>
-              <option value="Collaboration|Director Brief">Collaboration · Director Brief</option>
+              <option value="Collaboration|1-on-1 Call">Collaboration · 1-on-1 Call</option>
+              <option value="Music|1-on-1 Call">Music · 1-on-1 Call</option>
+              <option value="Membership|Group Training">Membership · Group Training</option>
+              <option value="Collaboration|Director Summary">Collaboration · Director Summary</option>
             </select>
           </div>
           <div class="field-group" style="margin:0;">
-            <label for="crmNoteIn">Plain-English Interaction Note</label>
-            <input id="crmNoteIn" class="input" placeholder="What happened &amp; next step..." required>
+            <label for="crmNoteIn">What Happened &amp; Next Step</label>
+            <input id="crmNoteIn" class="input" placeholder="Short, clear note..." required>
           </div>
           <div>
-            <button type="submit" class="btn btn-cobalt" style="width:100%;">+ Log to CRM Feed</button>
+            <button type="submit" class="btn btn-npr-red" style="width:100%;">+ Save Station Note</button>
           </div>
         </form>
 
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Date</th><th>Station</th><th>Mode</th><th>Cross-Dept Continuity Note</th><th>Owner</th></tr></thead>
+            <thead><tr><th>Date</th><th>Station</th><th>Type</th><th>Note for NPR Teams</th><th>Owner</th></tr></thead>
             <tbody>
               ${state.crmLogs.map(log => `
                 <tr>
-                  <td style="font-family:var(--font-mono); font-size:0.79rem;">${esc(log.date)}</td>
+                  <td style="font-family:var(--font-mono); font-size:0.8rem;">${esc(log.date)}</td>
                   <td><strong>${esc(log.station)}</strong><br>${tierBadgeHtml(log.tier)}</td>
                   <td><span class="badge badge-neutral">${esc(log.mode)}</span></td>
-                  <td style="font-size:0.84rem;">${esc(log.summary)}</td>
-                  <td style="font-size:0.8rem; color:var(--ink-muted);">${esc(log.owner)}</td>
+                  <td style="font-size:0.86rem;">${esc(log.summary)}</td>
+                  <td style="font-size:0.81rem; color:var(--ink-muted);">${esc(log.owner)}</td>
                 </tr>
               `).join('')}
             </tbody>
@@ -1152,7 +1169,7 @@
     const copyAgBtn = document.getElementById('copyAgendaBtn');
     if (copyAgBtn) copyAgBtn.addEventListener('click', () => {
       const sel = DATA.councilThemes.filter(t => state.selectedThemeIds.includes(t.id));
-      copyText(ENGINE.buildCouncilAgenda(sel, state.coChairNames, state.meetingDate), 'Advisory Council 60-min agenda copied!');
+      copyText(ENGINE.buildCouncilAgenda(sel, state.coChairNames, state.meetingDate), 'Agenda copied!');
     });
 
     const form = document.getElementById('crmLogForm');
@@ -1166,18 +1183,18 @@
         date: new Date().toISOString().slice(0, 10),
         station: st,
         tier,
-        channel: 'Logged in Portal',
+        channel: 'Saved in Portal',
         mode,
         summary: note,
         owner: 'Sr. Manager'
       });
       persist();
       renderCouncilModule(stage);
-      showToast(`CRM continuity log added for ${st}`);
+      showToast(`Saved note for ${st}`);
     });
   }
 
-  // ---------- 3-Slide Skippable Tour Modal ----------
+  // ---------- 3-Step Welcome Tour ----------
   function openTour(startIndex) {
     tourSlideIndex = startIndex || 0;
     const modal = document.getElementById('tourModal');
@@ -1203,9 +1220,9 @@
     if (title) title.textContent = s.title;
     if (body) {
       if (s.bullets) {
-        body.innerHTML = `<ul style="padding-left:1.15rem; margin:0.4rem 0; font-size:0.9rem; display:grid; gap:0.45rem;">${s.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>`;
+        body.innerHTML = `<ul style="padding-left:1.15rem; margin:0.45rem 0; font-size:0.92rem; display:grid; gap:0.45rem;">${s.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>`;
       } else {
-        body.innerHTML = `<p style="margin:0.4rem 0 0; font-size:0.94rem; color:var(--ink-muted);">${esc(s.body)}</p>`;
+        body.innerHTML = `<p style="margin:0.45rem 0 0; font-size:0.95rem; color:var(--ink-muted);">${esc(s.body)}</p>`;
       }
     }
     if (nextBtn) {
@@ -1228,7 +1245,7 @@
 
     const copyLinkBtn = document.getElementById('copyDeepLinkBtn');
     if (copyLinkBtn) copyLinkBtn.addEventListener('click', () => {
-      copyText(window.location.href, 'Direct module link copied!');
+      copyText(window.location.href, 'Direct link to this tool copied!');
     });
 
     const resetBtn = document.getElementById('resetDemoBtn');
@@ -1236,7 +1253,7 @@
       ENGINE.resetState();
       state = ENGINE.loadState(DEFAULT_STATE);
       renderStage();
-      showToast('Demo data reset to clean FY27 defaults');
+      showToast('All example data reset');
     });
 
     const openTourBtn = document.getElementById('openTourBtn');

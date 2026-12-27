@@ -65,4 +65,4 @@ Each flagship workbench unites related individual tools under one tabbed roof wi
 
 - **[Our Human Batteries — 8-Module Two-Wing Physiology & Energy Workbench Guide](./our-human-batteries-guide.md)** *(Track 04 · Wing 01: Caffeine Half-Life, Circadian Light & Focus, 90/20 Ultradian Waves, Post-Meal Crash Lab · Wing 02: Zone 2 Training Load, Allostatic Stress Bucket, Breath & Vagal Pacer, Nightcap & Sleep Hypnogram)*
 - **[The Place Ledger — Housing, Urbanism & Physical Space Workbench](./place-ledger-guide.md)** *(Track 04 · 4-Module Sprint 1 Suite: Worth-It Grader, Rent vs. Buy vs. Invest, Car vs. Transit Decoder & 15-Minute Block Sandbox)*
-- **NPR Network Philanthropy Station Portal (6 Modules):** [Plain-English Manual](./npr-network-portal-guide.md) · [NPR Showcase Homepage](/npr/) · [Launch Portal](/projects/npr-network-portal/)
+- **NPR Station Fundraising Portal (6 Tools):** [Plain-English Guide](./npr-network-portal-guide.md) · [NPR Overview Page](/npr/) · [Open Portal](/projects/npr-network-portal/)

@@ -1,92 +1,87 @@
-# NPR Network Philanthropy Station Portal — Complete Guide & Step-by-Step User Manual
+# NPR Station Fundraising Portal — Plain-English User Guide
 
-**Track:** Track 05 — Teams, Campaigns & Mission Operations (`teams-campaigns`)  
-**Category Tag:** Public Media • Federated Network Ops • 6-Module Workbench  
-**Dedicated NPR Showcase Homepage:** `https://cgibsonlab.com/npr/`  
-**Live Interactive Portal:** `https://cgibsonlab.com/projects/npr-network-portal/`  
-**Curated Lab Job Pack:** `https://cgibsonlab.com/?pack=npr`  
-**Plain-English Tooltips:** Enabled automatically via `/assets/lab-jargon-tooltips.js` and `/assets/lab-jargon-tooltips.css`.
+**NPR Overview Page:** `https://cgibsonlab.com/npr/`  
+**6-Tool Interactive Portal:** `https://cgibsonlab.com/projects/npr-network-portal/`  
+**Plain-English Word Tooltips:** Included automatically through `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (Plain-English Overview)
+## 1. What This Project Is
 
-The **NPR Network Philanthropy Station Portal** is a 6-module interactive workbench built to show how a Senior Manager serves the largest share of the NPR Network—**Collaboration, Music, and Membership Tier stations**—without sacrificing local station trust.
+The **NPR Station Fundraising Portal** is a set of 6 simple tools built to help support **Collaboration, Music, and Membership tier public radio stations**.
 
-* **What problem it solves:** Serving hundreds of independent member stations at scale is impossible via ad-hoc one-to-one calls, yet pure automation breaks down the moment a local station feels ignored, fears donor poaching, or misses a revenue-distribution deadline.
-* **Who it helps:** NPR Network Philanthropy leadership, Development Leads at small-to-mid-sized public radio stations, volunteer Advisory Council co-chairs, and cross-functional NPR teams (Digital Fundraising, Audio Promos, Communications, Audience Revenue, and Member Partnership).
-* **The core "aha" moment:** Opening the **Tech vs. 1:1 Decision Gate** on `/npr/` or toggling a single station checkbox in **Module 01 (Readiness Radar)** immediately shows the boundary between smart systems (self-serve guides, cohorts, automated 60-day checks, transparent scoring rubrics) and irreplaceable human judgment (21-day revenue-distribution saves, affirmative major-donor consent, and Director-ready contested-case packets).
+* **Who built it:** Christian Gibson (currently working in development and advancement, and previously worked with 30+ nonprofit clients). I built this after researching NPR’s member tiers and fundraising goals, while staying honest that I still have a lot to learn about how NPR and local stations work together every day.
+* **Why it is written so simply:** Station managers and fundraising leads are busy, wear many hats, and may speak English as a second or third language. Every title, button, and instruction is written in plain, everyday English so anyone can understand what each tool does right away.
+* **Core idea:** Technology should do more than help people see and use a process more easily. Its main job is to give people back the time and space for real human relationships to flourish.
 
 ---
 
-## 2. Why It Works (Real-World Friction, Logic & Guardrails)
+## 2. Why It Works (Everyday Realities + Honest Limits)
 
-* **Federated Autonomy Over Mandates:** Member stations are locally owned community or university organizations, not branch offices. Every message template, rubric, and checklist is written in warm, non-defensive plain English.
-* **Surfacing Unlisted Friction:** Beyond the FY27 Q2–Q3 job description milestones, each module anticipates a real operational snag that rarely appears in a JD:
-  1. *Small-shop capacity blindness* (2-person shops need IT/finance handoff tickets, not longer memos).
-  2. *Local PDF version drift* (FY27 verification stamps keep stations off outdated rules).
-  3. *The "missed the memo" cliff* (new Dev Leads inheriting half-finished setups get a judgment-free Recovery Track).
-  4. *VIP access politics* (an open HQ Tour score turns scarcity into shared stewardship).
-  5. *Fear of national poaching* (a hard-locked Affirmative Consent Gate blocks outreach until documented station yes).
-  6. *Loudest-room bias* (pairing Advisory Council notes with anonymized inbox signals protects quiet Music & Membership voices).
-* **Honest Guardrails:** All 8 station profiles (`WBLU-FM`, `KSND-FM`, `WGRD-FM`, `KPLN-FM`, `WBAY-FM`, `KCAS-FM`, `WPTC-FM`, `KRIO-FM`) are clearly labeled illustrative synthetic archetypes. Zero proprietary NPR or donor data is used.
+Each of the 6 tools covers both the goals listed for the Senior Manager role and the everyday problems smaller stations quietly deal with:
+1. **Busy 2-person teams:** Small stations rarely skip NPR+ or Streamline on purpose; they just need a 1-page setup sheet they can hand to finance or IT.
+2. **Old PDFs sitting on desktops:** Clear "Checked for FY27" stamps stop staff from using outdated rules.
+3. **Brand-new fundraising leads:** A friendly "New Lead Catch-Up" track helps new staff recover half-finished accounts without feeling embarrassed in a big webinar.
+4. **Limited NPR HQ tour slots:** A clear 100-point guide makes tour choices fair and offers kind alternatives when studio calendars are full.
+5. **Protecting local donor trust:** A red/green permission lock keeps outreach stopped until a local station says "yes" in writing, and a 1-page summary lets the Director make the final call when teams disagree.
+6. **Hearing quieter small stations:** Comparing Advisory Council notes against inbox emails makes sure smaller Music and Membership stations are on the meeting agenda too.
+
+**Honest note on demo data:** All 8 stations (`WBLU-FM`, `KSND-FM`, `WGRD-FM`, `KPLN-FM`, `WBAY-FM`, `KCAS-FM`, `WPTC-FM`, `KRIO-FM`) are pretend example stations built purely to show how the tools work.
 
 ---
 
 ## 3. How It Works Under the Hood
 
-* **Dedicated Showcase Page (`/npr/index.html`):** Standalone editorial landing page displaying the personal mission note, live interactive Tech vs. 1:1 Decision Gate, and all 6 module cards with direct deep-links.
-* **Modular Portal Architecture (`/projects/npr-network-portal/`):**
-  * `index.html` — Attached tab-rail workbench shell, breadcrumb links to `/` and `/npr/`, and a skippable 3-slide first-visit tour (`?tour=1`).
-  * `styles.css` — Shared responsive editorial CSS (Fraunces + Plus Jakarta Sans, warm paper `#FAF8F4`, NPR-inspired restrained red/cobalt/sage accents, print-ready 1-page Director memo formatting).
-  * `data/portal-data.js` — Cleanly separated station archetypes, repository library, inbox macros, 30-60-90 tracks, internal SLAs, HQ tour queue, consent cases, Advisory Council themes, and glossary terms.
-  * `js/engine.js` — Pure calculation and text-generation functions (`evaluateStation`, `estimateMatchingLift`, `scoreHqTour`, `evaluateConsentGate`, `formatDirectorBrief`, `renderMacro`, `buildCouncilAgenda`).
-  * `js/app.js` — Stateful interactive UI controller syncing active modules to `?module=<id>` URL parameters and saving edits locally in `localStorage` (`cgibsonlab_npr_portal_state_v1`) with 1-click reset.
-* **Privacy:** 100% client-side on Cloudflare Pages. Nothing is sent to any external server.
+* **`npr/index.html`** — The dedicated NPR overview page (`/npr/`) styled in NPR’s red (`#D62021`), black (`#111111`), blue (`#237BBD`), and white palette. Shows Christian’s personal note, all 6 clearly named tools, the interactive "When to Email vs. Call" guide, and direct links to live related tools on `cgibsonlab.com`.
+* **`projects/npr-network-portal/`**
+  * `index.html` — The 6-tab portal shell with direct tool links (`?module=...`) and a skippable 3-step intro (`?tour=1`).
+  * `styles.css` — Crisp NPR red/black/blue/white styling with clean sans-serif typography and print formatting for the 1-page Director summary.
+  * `data/portal-data.js` — All example stations, guides, email replies, checklists, tour examples, donor cases, and plain-English definitions.
+  * `js/engine.js` — Simple JavaScript functions for calculating station readiness, scoring HQ tours, checking the 4-box permission lock, and building email/agenda text.
+  * `js/app.js` — Connects buttons, filters, checkboxes, copy buttons, and browser storage (`localStorage`) so edits stay saved on your device with zero server or login.
 
 ---
 
-## 4. Step-by-Step Instructions for Every Module & Element
+## 4. Step-by-Step Instructions for All 6 Tools
 
-### NPR-Specific Homepage (`/npr/`)
-1. **Test the Tech vs. 1:1 Decision Gate:** Click any of the 6 realistic station moments on the left to see the routing verdict, rationale, human escalation boundary, and a button jumping straight to the matching module.
-2. **Browse All 6 Modules:** Scan each module card's FY27 deliverables and "Unlisted Friction" box, then click **Open [Module] →** to deep-link straight into that tab.
+### Tool 01 · Station Deadline Tracker (`?module=readiness`)
+1. Filter the station list by tier (*Collaboration, Music, Membership*), by urgency (*Call Today, Email Reminder, All Set*), or by typing a name.
+2. Click any station row on the left to inspect its details on the right.
+3. Check or uncheck the 4 setup boxes (`NPR+`, `Streamline`, `Tier Benefits`, `Basic Donor Data Matching`) to watch the score, funding at risk, and "Call Today" badge update immediately.
+4. Click **Copy Email** for a ready-to-send note, or slide the **Basic Donor Data Matching Estimator** sliders below the table to show rough shared-donor numbers.
 
-### Module 01 · Readiness Radar (`?module=readiness`)
-1. **Filter the Station Table:** Use the tier pills (*All, Collaboration, Music, Membership*), routing dropdown (*1:1 Human Call Needed, Automated Nudge, On Track*), or call-letter search bar.
-2. **Toggle Checklists Live:** Click any station row, then check or uncheck `NPR+`, `Streamline`, `Basic Donor Data Matching`, or `Tier Briefed` in the right panel to watch the readiness score, network revenue at risk, and routing verdict recalculate immediately.
-3. **Copy a Tailored Outreach Draft:** Click **Copy Draft** to copy a ready-to-send 21-day save call email or a zero-pressure voluntary Data Matching note.
-4. **Run the Lift Estimator:** Move the Active Donors and Average Gift sliders (and pick a tier) to demonstrate why voluntary Basic Donor Data Matching pays off without risking local renewals.
+### Tool 02 · Guides & Email Replies (`?module=resources`)
+1. Click the topic buttons (*Check Your Benefits, NPR+ & Streamline, Shared Donor Rules, Fix a Problem*) to see verified FY27 guides and how many stations opened each one.
+2. On the right, choose a common station email question, type the station name and person’s first name, and click **Copy Reply**.
+3. Click **+ Count Another Email** to log repeat questions; once a topic reaches 15+ emails, the page flags it for next month’s newsletter and Office Hours.
 
-### Module 02 · Resource Hub & Inbox (`?module=resources`)
-1. **Filter by Station Task:** Click *Claim a Benefit*, *NPR+ & Streamline*, *Donor Guidelines*, or *Something Isn't Working* to inspect FY27 verification badges and Month-1 station open rates.
-2. **Build & Log Inbox Macros:** Pick an incoming station question, customize the station call letters and Development Lead name, review the Tech vs. 1:1 verdict, click **Copy Reply**, or click **+ Log Repeat Ticket** to watch the system trigger a newsletter/Office Hours promotion alert once a question hits 15+ repeats.
+### Tool 03 · New Staff Training & Schedule (`?module=onboarding`)
+1. Pick a station track (*Collaboration Tier, Music Tier, Membership Tier, or New Lead Catch-Up*) and check off 90-day steps to watch the progress bar fill.
+2. On the right, view the monthly newsletter/webinar schedule or click **+ Add Top Email Topic** to put a frequent inbox question onto Office Hours.
+3. Click any NPR team status button (*On Time → Check In → Running Late*) and click **Copy Reminder** to send a friendly check-in when promo files are falling behind.
 
-### Module 03 · Cohort Launchpad (`?module=onboarding`)
-1. **Switch Cohort Tracks:** Click *Collaboration Tier Lead*, *Music Tier Lead*, *Membership Tier Lead*, or *Inherited-Mess Recovery* and check off 30-60-90 tasks to update the live completion bar.
-2. **Manage Q2 Cadence:** Review monthly newsletters, office hours, and peer roundtables, or click **+ Add Trending Inbox Topic** to promote repeat station questions onto the live Office Hours calendar.
-3. **Track Internal SLAs:** Click any status badge (*On Track → Needs Nudge → At Risk*) on Digital Fundraising, Audio Promos, Communications, or Member Partnership deliverables, and click **Copy Ping** to copy a constructive accountability check-in.
+### Tool 04 · NPR HQ Tour Requests (`?module=tours`)
+1. Type or change the station name, tier, visitor name, potential joint gift ($), fundraising stage, and host schedule on the left.
+2. Watch the **Fair Priority Score** (out of 100) and the **Kind, Clear Reply** update on the right.
+3. Click **Copy Station Reply** to copy the email, or click **+ Save to Tour List** to log the visit and track results 30 and 90 days later.
 
-### Module 04 · HQ Tour Scorer (`?module=tours`)
-1. **Score a Request:** Edit Station, Tier, Prospect Label, Collaborative Project Value ($), Cultivation Stage, Host Availability, and Business Rationale to watch the 100-point rubric recalculate live (*Priority Fast-Track*, *Standard Queue*, or *Graceful Alternative*).
-2. **Preserve Relationships & Log Outcomes:** Click **Copy Fair Station Reply** for a transparent, non-defensive email draft, or click **+ Save Request to Tour Queue** to log it into the 30/90-day post-tour solicitation tracker below.
+### Tool 05 · Donor Permission & Review (`?module=consent`)
+1. Pick one of the 3 donor examples across the top.
+2. Check or uncheck the 4 permission boxes on the left to test the top lock bar turning red (**OUTREACH LOCKED**) or green (**PERMISSION CONFIRMED**).
+3. Edit the giving facts, the station’s side of the story, or donor notes—the **1-Page Disagreement Summary** on the right updates live. Click **Copy 1-Page Summary** or **Print**.
 
-### Module 05 · Consent & Case Briefs (`?module=consent`)
-1. **Test the Affirmative Consent Lock:** Switch between the 3 realistic donor-match scenarios. Toggle the 4 required trust gates to see the top banner switch between **OUTREACH LOCKED** and **CONSENT CLEARED**.
-2. **Build a 1-Page Director Packet:** Edit *Verified Giving History*, *Station's Position*, or *Donor Signal* live—the formatted Director Escalation Brief updates in real time. Click **Copy Packet** or **Print 1-Pager** for a clean interview leave-behind.
-
-### Module 06 · Council & Pulse (`?module=council`)
-1. **Spot Loudest-Room Blind Spots:** Compare Advisory Council mentions against quiet-station inbox tickets. Check or uncheck themes to update the **60-Minute Co-Chair Agenda** live, customize co-chair names/dates, and click **Copy 60-Min Agenda**.
-2. **Log CRM Continuity:** Enter a station, tier/mode, and plain-English interaction note and submit **+ Log to CRM Feed** to record cross-departmental history.
+### Tool 06 · Council Meetings & Station Notes (`?module=council`)
+1. Compare Advisory Council mentions against small-station inbox emails on the left and check the topics you want to discuss.
+2. Edit the Volunteer Co-Chair names or meeting date on the right, then click **Copy Agenda**.
+3. Use the simple form at the bottom to add a quick Salesforce-style call note for other NPR teams.
 
 ---
 
-## 5. Key Jargon Decoded
+## 5. Key Terms in Plain English
 
-* **Basic Donor Data Matching:** A secure check comparing a station's donor list with NPR's records to find shared supporters—optional for revenue distribution, high upside when paired with station consent.
-* **NPR+:** Member-benefit podcast bundle (sponsor-free feeds and bonus episodes) required for eligible Collaboration and Music stations seeking FY27 Q3 revenue distributions.
-* **Streamline:** Unified digital donation platform required alongside NPR+ for eligible Collaboration and Music stations to receive an NPR Network revenue distribution.
-* **Affirmative Consent:** An explicit documented "yes" from a local station before NPR acts on a matched mid/major donor—silence never counts as approval.
-* **Contested Case:** A donor overlap disagreement prepared factually by the Senior Manager (facts, station position, options) for the Director of Network Philanthropy to adjudicate.
-* **Federated Network:** Independent, locally owned public radio stations collaborating with NPR—requiring influence, transparency, and trust rather than top-down directives.
-* **SLA (Service Level Agreement):** Clear internal delivery promise (such as a 21-day audio promo lead cushion) so small station teams can actually use coordinated fundraising assets.
+* **Basic Donor Data Matching:** Comparing a station’s donor list with NPR’s list to spot shared supporters. Optional for funding, and NPR never contacts a matched major donor without station permission.
+* **NPR+:** A sponsor-free podcast thank-you perk bundle that stations offer recurring donors. Required (with Streamline) for Collaboration and Music stations receiving FY27 Q3 NPR Network funding.
+* **Streamline:** Shared online donation tool for public radio stations. Required (with NPR+) for eligible stations receiving FY27 Q3 funding.
+* **Clear Station Permission (Affirmative Consent):** Getting an explicit written "yes" from a local station before NPR contacts a shared major donor. No reply never counts as yes.
+* **Disagreement Case (Contested Case):** When a station and NPR disagree on outreach timing or lead role. The Senior Manager gathers facts and options into a fair 1-page summary for the Director.
+* **Delivery Promise (SLA):** Clear internal promise on when NPR teams deliver promo files or announcements so small station teams have time to use them.

@@ -3,41 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NPR Network Philanthropy Portal | Christian Gibson Lab</title>
-  <meta name="description" content="Interactive 6-module station philanthropy workbench for NPR Collaboration, Music & Membership tiers — balancing scalable self-serve systems with high-trust human judgment.">
+  <title>NPR Station Fundraising Portal | Christian Gibson</title>
+  <meta name="description" content="Six simple, interactive fundraising support tools for NPR Collaboration, Music, and Membership stations — built in plain English so any station team can use them.">
   <link rel="canonical" href="https://cgibsonlab.com/projects/npr-network-portal/">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23181715'/><rect x='14' y='26' width='22' height='48' rx='4' fill='%23c8322b'/><rect x='39' y='26' width='22' height='48' rx='4' fill='%23faf8f4'/><rect x='64' y='26' width='22' height='48' rx='4' fill='%23235789'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23111111'/><rect x='12' y='24' width='24' height='52' rx='3' fill='%23D62021'/><rect x='38' y='24' width='24' height='52' rx='3' fill='%232B2E33'/><rect x='64' y='24' width='24' height='52' rx='3' fill='%23237BBD'/></svg>">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Shared Lab Plain-English Jargon Tooltips -->
   <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
   <link rel="stylesheet" href="/projects/npr-network-portal/styles.css">
 </head>
 <body data-track="teams-campaigns">
 
+  <div class="npr-top-stripe" aria-hidden="true">
+    <span class="s-red"></span>
+    <span class="s-black"></span>
+    <span class="s-blue"></span>
+  </div>
+
   <header class="top-rail">
     <div class="container top-rail-inner">
       <div class="rail-left">
-        <span class="npr-color-bars" aria-hidden="true">
-          <span class="bar-red"></span>
-          <span class="bar-ink"></span>
-          <span class="bar-blue"></span>
+        <span class="npr-blocks" aria-hidden="true">
+          <span class="blk-red"></span>
+          <span class="blk-black"></span>
+          <span class="blk-blue"></span>
         </span>
         <nav class="rail-crumb" aria-label="Breadcrumb">
           <a href="/">&larr; Lab Home</a>
           <span aria-hidden="true">/</span>
-          <a href="/npr/">NPR Showcase</a>
+          <a href="/npr/">NPR Overview</a>
           <span aria-hidden="true">/</span>
           <span class="rail-title">Station Portal</span>
         </nav>
       </div>
       <div class="rail-actions">
-        <button type="button" class="btn btn-sm" id="copyDeepLinkBtn">Copy Part Link</button>
-        <button type="button" class="btn btn-sm" id="resetDemoBtn">Reset Demo</button>
-        <button type="button" class="btn btn-sm btn-primary" id="openTourBtn">? 30-Sec Tour</button>
+        <button type="button" class="btn btn-sm btn-on-dark" id="copyDeepLinkBtn">Copy Tool Link</button>
+        <button type="button" class="btn btn-sm btn-on-dark" id="resetDemoBtn">Reset Examples</button>
+        <button type="button" class="btn btn-sm btn-npr-red" id="openTourBtn">? Quick Intro</button>
       </div>
     </div>
   </header>
@@ -46,36 +51,36 @@
     <section class="portal-header">
       <div class="portal-header-row">
         <div>
-          <span class="eyebrow-pill">6-Module Workbench &bull; Collaboration, Music &amp; Membership Tiers</span>
-          <h1>NPR Network Philanthropy Station Portal</h1>
+          <span class="eyebrow-pill">6 Simple Station Tools &bull; Collaboration, Music &amp; Membership Tiers</span>
+          <h1>NPR Station Fundraising Portal</h1>
           <p class="portal-subtitle">
-            Automate eligibility, onboarding, and clarity at scale—while reserving human calls for affirmative consent, revenue-distribution saves, and shared stewardship.
+            Plain-English tools to help small and large public radio stations stay on top of deadlines, find guides, and know when a real phone call is needed. Built by Christian Gibson (currently in development/advancement, previously working with 30+ nonprofit clients), knowing there is still a lot to learn about how NPR works inside.
           </p>
         </div>
         <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-          <a href="/npr/" class="btn btn-sm">NPR Overview &amp; All 6 Modules</a>
-          <a href="/?pack=npr" class="btn btn-sm btn-ghost">Related Lab Tools &rarr;</a>
+          <a href="/npr/" class="btn btn-sm btn-dark">NPR Overview &amp; All 6 Tools</a>
+          <a href="/" class="btn btn-sm">Back to Main Lab</a>
         </div>
       </div>
     </section>
 
-    <section class="workbench-shell" aria-label="NPR Network Philanthropy 6-Module Workbench">
+    <section class="portal-shell" aria-label="NPR Station Fundraising 6-Tool Portal">
       <div class="tab-rail">
         <div class="tab-rail-meta">
-          <span class="tab-rail-label" id="tabRailCounter">SWITCH MODULE &middot; 1 OF 6</span>
-          <span style="font-size:0.76rem; color:var(--ink-soft);">Synthetic station archetypes &middot; State saves automatically in browser</span>
+          <span class="tab-rail-label" id="tabRailCounter">TOOL 1 OF 6</span>
+          <span style="font-size:0.78rem; color:var(--ink-soft);">All station names are made-up examples &middot; Changes save in your browser</span>
         </div>
-        <div class="tab-list" id="moduleTabList" role="tablist" aria-label="Portal Modules"></div>
+        <div class="tab-list" id="moduleTabList" role="tablist" aria-label="Portal Tools"></div>
       </div>
 
       <div class="stage-orientation">
-        <div class="stage-orientation-left">
-          <h2 class="stage-orientation-title" id="stageTitle">01 &middot; Revenue-Distribution &amp; Readiness Radar</h2>
+        <div>
+          <h2 class="stage-orientation-title" id="stageTitle">01 &middot; Station Deadline Tracker</h2>
           <p class="stage-orientation-rule" id="stageTechRule"></p>
         </div>
         <div class="stage-step-btns">
-          <button type="button" class="btn btn-sm" id="prevModuleBtn">&larr; Prev</button>
-          <button type="button" class="btn btn-sm" id="nextModuleBtn">Next &rarr;</button>
+          <button type="button" class="btn btn-sm" id="prevModuleBtn">&larr; Back</button>
+          <button type="button" class="btn btn-sm btn-npr-blue" id="nextModuleBtn">Next Tool &rarr;</button>
         </div>
       </div>
 
@@ -86,29 +91,28 @@
   <footer class="site-footer">
     <div class="container footer-row">
       <div>
-        Built by <strong>Christian Gibson</strong> (Washington, DC) for <a href="/">cgibsonlab.com</a> &bull; 100% client-side, zero logins, synthetic station demo data.
+        Built by <strong>Christian Gibson</strong> (Washington, DC) &bull; Currently in development/advancement; previously worked with 30+ nonprofit clients. All station data here is made-up example data.
       </div>
       <div style="display:flex; gap:1rem; flex-wrap:wrap;">
-        <a href="/npr/">NPR-Specific Homepage</a>
-        <a href="/?pack=npr">Curated NPR Job Pack</a>
-        <a href="/docs/guides/npr-network-portal-guide.md" target="_blank" rel="noopener">Plain-English Manual</a>
-        <a href="/">Digital Strategy Lab</a>
+        <a href="/npr/">NPR Overview Page</a>
+        <a href="/docs/guides/npr-network-portal-guide.md" target="_blank" rel="noopener">Step-by-Step Guide</a>
+        <a href="/">Christian’s Main Lab</a>
       </div>
     </div>
   </footer>
 
-  <!-- Skippable 3-Slide Tour Modal -->
+  <!-- Skippable 3-Step Intro Modal -->
   <div class="modal-backdrop" id="tourModal" role="dialog" aria-modal="true" aria-labelledby="tourTitle" hidden>
     <div class="modal-card">
       <div class="modal-top">
-        <span class="eyebrow-pill" id="tourKicker">Slide 1 of 3</span>
-        <button type="button" class="btn btn-sm btn-ghost" id="closeTourBtn" aria-label="Skip tour">&times; Skip</button>
+        <span class="eyebrow-pill" id="tourKicker">Step 1 of 3</span>
+        <button type="button" class="btn btn-sm" id="closeTourBtn" aria-label="Close intro">&times; Close</button>
       </div>
-      <h2 id="tourTitle" style="font-family:var(--font-serif); margin:0 0 0.4rem; font-size:1.45rem;"></h2>
+      <h2 id="tourTitle" style="margin:0 0 0.45rem; font-size:1.35rem; font-weight:800; color:var(--npr-black);"></h2>
       <div id="tourBody"></div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-sm btn-ghost" id="skipTourBtn">Skip Tour</button>
-        <button type="button" class="btn btn-primary btn-sm" id="tourNextBtn">Next &rarr;</button>
+        <button type="button" class="btn btn-sm" id="skipTourBtn">Skip Intro</button>
+        <button type="button" class="btn btn-npr-red btn-sm" id="tourNextBtn">Next &rarr;</button>
       </div>
     </div>
   </div>
