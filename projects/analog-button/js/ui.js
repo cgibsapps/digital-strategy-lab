@@ -36,16 +36,24 @@ function renderQualifierRow(q, activeValue, mode = "filter") {
     })
     .join("");
 
+  const mobileSelect = isFilter
+    ? `<select class="q-mobile-select" data-q-idx="${q.idx}" aria-label="${escapeHtml(q.label)}">
+        <option value="any" ${selected === null ? "selected" : ""}>Any</option>
+        ${q.choices.map((label, cIdx) => `<option value="${cIdx}" ${selected === String(cIdx) ? "selected" : ""}>${escapeHtml(label)}</option>`).join("")}
+      </select>`
+    : "";
+
   return `
     <div class="qualifier-row ${selected !== null ? "has-selection" : ""}" data-qualifier-key="${q.key}">
       <div class="qualifier-label">
         <span class="q-num">${String(q.idx + 1).padStart(2, "0")}</span>
         <span>${escapeHtml(q.label)}</span>
       </div>
-      <div class="qualifier-pills" role="group" aria-label="${escapeHtml(q.label)}">
+      <div class="qualifier-pills" data-no-mobile-picker="1" role="group" aria-label="${escapeHtml(q.label)}">
         ${anyBtn}
         ${choiceBtns}
       </div>
+      ${mobileSelect}
     </div>
   `;
 }

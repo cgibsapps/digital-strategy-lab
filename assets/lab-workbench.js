@@ -984,7 +984,7 @@
         });
 
         window.addEventListener('scroll', updateMobileJumpPill, { passive: true });
-        window.addEventListener('resize', updateMobileJumpPill, { passive: true });
+        window.addEventListener('resize', () => { const f = framesBySlug.get(activeSlug); if (f) scheduleMeasureFrame(f); updateMobileJumpPill(); }, { passive: true });
     }
 
     function findResultsOffsetInFrame(iframe) {
@@ -1036,27 +1036,78 @@
             jumpMode = 'to-inputs';
             jumpPill.textContent = 'Inputs ↑';
         }
+
+        // Lift cleanly above .wb-workflow-footer whenever the footer enters the bottom of the screen
+        let bottomOffset = 14;
+        if (wfFooterEl) {
+            const wfRect = wfFooterEl.getBoundingClientRect();
+            if (wfRect.top < window.innerHeight - 8) {
+                bottomOffset = Math.max(14, Math.min(window.innerHeight - 160, Math.ceil(window.innerHeight - wfRect.top) + 10));
+            }
+        }
+        jumpPill.style.bottom = `calc(${bottomOffset}px + env(safe-area-inset-bottom))`;
         jumpPill.hidden = false;
     }
 
     // ------------------------------------------------------------------------
-    // 5. Same-Origin Embed Normalization + Mobile Compaction + Auto-Height
+    // 5. Same-Origin Embed Normalization + Mobile Compaction + True Auto-Height
     // ------------------------------------------------------------------------
+    const frameMeasureTimers = new WeakMap();
+
+    function computeTrueContentHeight(doc, win) {
+        const body = doc.body;
+        if (!body) return 420;
+        const bodyRect = body.getBoundingClientRect();
+        const bodyCs = win.getComputedStyle(body);
+        const padBottom = parseFloat(bodyCs.paddingBottom) || 0;
+        let maxBottom = 0;
+
+        for (const el of Array.from(body.children)) {
+            if (!el || el.hidden) continue;
+            const tag = el.tagName;
+            if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'LINK' || tag === 'TEMPLATE' || tag === 'NOSCRIPT') continue;
+            const cls = typeof el.className === 'string' ? el.className : '';
+            if (/(?:lab-jargon-popover|lab-bp-|lab-xray-|toast|modal-backdrop|overlay-backdrop)/i.test(cls)) continue;
+            const cs = win.getComputedStyle(el);
+            if (!cs || cs.display === 'none' || cs.visibility === 'hidden') continue;
+            if (cs.position === 'fixed' || cs.position === 'absolute') continue;
+            const r = el.getBoundingClientRect();
+            if (r.height <= 0 && r.width <= 0) continue;
+            const mb = parseFloat(cs.marginBottom) || 0;
+            const bottom = (r.bottom - bodyRect.top) + mb;
+            if (bottom > maxBottom) maxBottom = bottom;
+        }
+
+        if (maxBottom < 120) {
+            maxBottom = body.offsetHeight || 420;
+        }
+        const minH = window.innerWidth <= 768 ? 340 : 480;
+        return Math.max(minH, Math.ceil(maxBottom + padBottom) + 8);
+    }
+
     function measureAndResizeFrame(iframe) {
         try {
             const doc = iframe.contentDocument;
-            if (!doc || !doc.body) return;
-            const bodyHeight = doc.body.scrollHeight || 0;
-            const docHeight = doc.documentElement ? doc.documentElement.scrollHeight : 0;
-            const target = Math.max(540, Math.max(bodyHeight, docHeight) + 24);
+            const win = iframe.contentWindow;
+            if (!doc || !doc.body || !win) return;
+            const target = computeTrueContentHeight(doc, win);
             const current = parseInt(iframe.style.height || '0', 10);
-            if (Math.abs(target - current) > 6) {
+            if (Math.abs(target - current) > 4) {
                 iframe.style.height = `${target}px`;
             }
         } catch {
-            iframe.style.height = '1100px';
+            iframe.style.height = '960px';
         }
         updateMobileJumpPill();
+    }
+
+    function scheduleMeasureFrame(iframe) {
+        const existing = frameMeasureTimers.get(iframe);
+        if (existing) clearTimeout(existing);
+        frameMeasureTimers.set(iframe, setTimeout(() => {
+            frameMeasureTimers.delete(iframe);
+            measureAndResizeFrame(iframe);
+        }, 65));
     }
 
     function normalizeEmbeddedFrame(iframe, slug) {
@@ -1073,8 +1124,16 @@
                 const st = doc.createElement('style');
                 st.id = 'wb-embed-normalize';
                 st.textContent = `
-                    html, body { overflow-x: hidden; }
-                    body.embed-mode { padding-bottom: 12px !important; }
+                    html, body {
+                        overflow-x: clip !important;
+                        height: auto !important;
+                        min-height: 0 !important;
+                    }
+                    body.embed-mode {
+                        height: auto !important;
+                        min-height: 0 !important;
+                        padding-bottom: 14px !important;
+                    }
                     body.embed-mode .embed-bar,
                     body.embed-mode .lab-nav,
                     body.embed-mode .tool-notes-drawer,
@@ -1147,6 +1206,10 @@
                             font-size: 16px !important;
                             max-width: 100% !important;
                         }
+                        body.embed-mode textarea {
+                            min-height: 88px !important;
+                            line-height: 1.48 !important;
+                        }
                         body.embed-mode button,
                         body.embed-mode .btn {
                             min-height: 40px;
@@ -1211,15 +1274,30 @@
                 try { resizeObservers.get(slug).disconnect(); } catch { /* ignore */ }
             }
             if (typeof ResizeObserver !== 'undefined') {
-                const ro = new ResizeObserver(() => measureAndResizeFrame(iframe));
-                ro.observe(doc.body);
+                const ro = new ResizeObserver(() => scheduleMeasureFrame(iframe));
+                const mainTarget = doc.querySelector('main, .tool-container, .page-wrap') || doc.body;
+                ro.observe(mainTarget);
+                if (mainTarget !== doc.body) ro.observe(doc.body);
                 resizeObservers.set(slug, ro);
             }
-            const mo = new MutationObserver(() => measureAndResizeFrame(iframe));
-            mo.observe(doc.body, { childList: true, subtree: true, attributes: true });
+            const mo = new MutationObserver((mutations) => {
+                let relevant = false;
+                for (const m of mutations) {
+                    const t = m.target;
+                    if (t && t.closest && t.closest('.lab-jargon-popover, .lab-bp-drawer, .lab-xray-popover')) continue;
+                    relevant = true;
+                    break;
+                }
+                if (relevant) scheduleMeasureFrame(iframe);
+            });
+            mo.observe(doc.body, { childList: true, subtree: true });
 
-            window.setTimeout(() => measureAndResizeFrame(iframe), 350);
-            window.setTimeout(() => measureAndResizeFrame(iframe), 1100);
+            // Trigger immediate re-measure on <details> toggle or picker change inside iframe
+            doc.addEventListener('toggle', () => scheduleMeasureFrame(iframe), true);
+            doc.addEventListener('change', () => scheduleMeasureFrame(iframe), true);
+
+            window.setTimeout(() => measureAndResizeFrame(iframe), 220);
+            window.setTimeout(() => measureAndResizeFrame(iframe), 850);
         } catch {
             iframe.style.height = '1100px';
         }

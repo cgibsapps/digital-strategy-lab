@@ -200,6 +200,19 @@ function handleFilterClick(e) {
   updateFilterChrome();
 }
 
+function handleFilterSelectChange(e) {
+  const sel = e.target.closest(".q-mobile-select");
+  if (!sel) return;
+  const idx = Number(sel.dataset.qIdx);
+  const val = sel.value;
+  if (val === "any") {
+    delete state.activeFilters[idx];
+  } else {
+    state.activeFilters[idx] = val;
+  }
+  updateFilterChrome();
+}
+
 function handleCardAction(e) {
   const btn = e.target.closest("[data-action]");
   if (!btn) return;
@@ -435,7 +448,9 @@ async function init() {
 
   // Filter controls
   els.core5Grid.addEventListener("click", handleFilterClick);
+  els.core5Grid.addEventListener("change", handleFilterSelectChange);
   els.extra16Grid.addEventListener("click", handleFilterClick);
+  els.extra16Grid.addEventListener("change", handleFilterSelectChange);
 
   els.toggle16Btn.addEventListener("click", () => {
     state.extraDrawerOpen = !state.extraDrawerOpen;

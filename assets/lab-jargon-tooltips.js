@@ -2803,6 +2803,148 @@
         } catch { /* ignore */ }
     }
 
+
+    function enhanceMobilePickers(root) {
+        try {
+            // Prune any stale pickers whose source container was replaced by innerHTML re-render
+            document.querySelectorAll('.lab-mob-picker-wrap').forEach(w => {
+                if (!w._labSourceEl || !w._labSourceEl.isConnected) {
+                    w.remove();
+                }
+            });
+
+            const scope = root && root.querySelectorAll ? root : document;
+            const candidates = new Set();
+            const sel = [
+                '[role="group"]',
+                '[role="tablist"]',
+                '.chip-bar',
+                '.scenario-chips',
+                '.preset-row',
+                '.preset-grid',
+                '.preset-bar',
+                '.ftm-preset-row',
+                '.pl-chip-row',
+                '.wp-case-bar',
+                '.hb-preset-row',
+                '.pill-tabs',
+                '.case-tabs',
+                '.mode-tabs',
+                '.filter-bar.is-case-stack'
+            ].join(', ');
+
+            if (scope.matches && scope.matches(sel)) candidates.add(scope);
+            scope.querySelectorAll(sel).forEach(el => candidates.add(el));
+
+            const ACTION_RE = /^(reset|copy|export|download|save|add|remove|delete|clear|submit|print|play|stop|start|close|skip|next|back|prev|launch|open|share|\+)/i;
+            const SKIP_CONTAINER_RE = /(?:nav|header|footer|modal|drawer|popover|toolbar|actions|tier-seg-bar|pill-grid-4|view-toggle-group|door-view-pills|qualifier-pills|producer-cards-grid|shelf-picker-grid|mob-station-list|mob-tool-bar|tab-list|wb-selector|wb-wing|index-pills|concierge-prompts)/i;
+
+            for (const container of candidates) {
+                if (!container || !container.isConnected) continue;
+                if (container.hasAttribute('data-no-mobile-picker')) continue;
+                if (container.closest('header, nav, footer, table, .lab-bp-drawer, .lab-jargon-popover, .modal-backdrop, .overlay-backdrop, .wb-nav, .wb-selector-rail, .top-rail, .tab-rail')) continue;
+
+                const cls = typeof container.className === 'string' ? container.className : '';
+                if (SKIP_CONTAINER_RE.test(cls)) continue;
+
+                // Gather direct child buttons only (ignores nested card grids or mixed form containers)
+                const allDirectBtns = Array.from(container.children).filter(ch => ch.tagName === 'BUTTON' && !ch.hidden);
+                if (allDirectBtns.length < 3 || allDirectBtns.length > 14) continue;
+                // Skip if container mixes inputs/selects/textareas directly alongside buttons
+                if (Array.from(container.children).some(ch => ch.tagName === 'INPUT' || ch.tagName === 'SELECT' || ch.tagName === 'TEXTAREA')) continue;
+
+                const btns = allDirectBtns.filter(b => {
+                    const txt = b.textContent.replace(/\s+/g, ' ').trim();
+                    return txt.length > 0 && !ACTION_RE.test(txt);
+                });
+                if (btns.length < 3 || btns.length !== allDirectBtns.length) continue;
+
+                // Determine active button(s)
+                const isBtnActive = (b) =>
+                    b.getAttribute('aria-pressed') === 'true' ||
+                    b.getAttribute('aria-selected') === 'true' ||
+                    b.classList.contains('is-active') ||
+                    b.classList.contains('active') ||
+                    b.classList.contains('selected');
+
+                const activeIndices = btns.map((b, i) => isBtnActive(b) ? i : -1).filter(i => i >= 0);
+
+                // Must look like a single-choice selector (not a multi-select tag cloud)
+                const strongName = /(?:preset|scenario|case|persona|profile|sample|curveball|archetype|chip-bar|pill-tabs)/i.test(cls);
+                const hasDataSelector = btns.every(b =>
+                    b.hasAttribute('aria-pressed') ||
+                    b.hasAttribute('aria-selected') ||
+                    b.dataset.preset !== undefined ||
+                    b.dataset.scenario !== undefined ||
+                    b.dataset.case !== undefined ||
+                    b.dataset.caseId !== undefined ||
+                    b.dataset.profile !== undefined ||
+                    b.dataset.tab !== undefined ||
+                    b.dataset.mode !== undefined ||
+                    b.dataset.presetId !== undefined
+                );
+                if (!strongName && !hasDataSelector) continue;
+                if (activeIndices.length > 1) continue; // multi-select group -> keep as buttons
+
+                // Only convert if labels are long enough that buttons wrap awkwardly on a phone
+                const labels = btns.map(b => b.textContent.replace(/\s+/g, ' ').trim());
+                const maxLen = Math.max(...labels.map(l => l.length));
+                const avgLen = labels.reduce((s, l) => s + l.length, 0) / labels.length;
+                const worthPicker = (btns.length >= 3 && (maxLen >= 18 || avgLen >= 13)) || btns.length >= 5;
+                if (!worthPicker) continue;
+
+                // If already mounted for this exact DOM node, just sync active index & labels!
+                if (container._labPickerWrap && container._labPickerWrap.isConnected) {
+                    const selEl = container._labPickerWrap.querySelector('select');
+                    if (selEl && activeIndices.length === 1 && selEl.selectedIndex !== activeIndices[0]) {
+                        selEl.selectedIndex = activeIndices[0];
+                    }
+                    continue;
+                }
+
+                // Create accessible mobile <select> picker
+                const wrap = document.createElement('div');
+                wrap.className = 'lab-mob-picker-wrap no-jargon-tips';
+                wrap._labSourceEl = container;
+
+                const rawLabel = (container.getAttribute('aria-label') || '').trim();
+                const labelText = rawLabel || 'Select Preset / Scenario';
+
+                const uid = 'labMobPick_' + Math.random().toString(36).slice(2, 8);
+                const lblEl = document.createElement('label');
+                lblEl.className = 'lab-mob-picker-label';
+                lblEl.setAttribute('for', uid);
+                lblEl.textContent = labelText;
+
+                const select = document.createElement('select');
+                select.id = uid;
+                select.className = 'lab-mob-picker-select';
+                labels.forEach((text, i) => {
+                    const opt = document.createElement('option');
+                    opt.value = String(i);
+                    opt.textContent = text;
+                    if (activeIndices[0] === i) opt.selected = true;
+                    select.appendChild(opt);
+                });
+
+                select.addEventListener('change', () => {
+                    const idx = Number(select.value);
+                    const targetBtn = btns[idx];
+                    if (targetBtn && targetBtn.isConnected) {
+                        targetBtn.click();
+                    }
+                });
+
+                wrap.appendChild(lblEl);
+                wrap.appendChild(select);
+
+                container.classList.add('lab-mob-picker-source');
+                container._labPickerWrap = wrap;
+                container.parentNode.insertBefore(wrap, container);
+            }
+        } catch { /* ignore */ }
+    }
+
     function boot() {
         syncThemeClass();
         ensurePopover();
@@ -2818,7 +2960,7 @@
                         if (n.nodeType === 1 &&
                             !n.classList?.contains('lab-jargon-popover') &&
                             !n.classList?.contains('lab-jargon-tip') &&
-                            !n.classList?.contains('lab-xray-beacon')) {
+                            !n.classList?.contains('lab-xray-beacon') && !n.classList?.contains('lab-mob-picker-wrap')) {
                             pendingRoots.add(n);
                         }
                     }
@@ -2830,7 +2972,7 @@
                     observer.disconnect();
                     syncThemeClass();
                     for (const r of pendingRoots) {
-                        if (r.isConnected) { annotateRoot(r); enhanceMobileTables(r); }
+                        if (r.isConnected) { annotateRoot(r); enhanceMobileTables(r); enhanceMobilePickers(r); }
                     }
                     pendingRoots.clear();
                     observer.observe(document.body, { childList: true, subtree: true });
@@ -2840,6 +2982,27 @@
 
         annotateRoot(document.body);
         enhanceMobileTables(document.body);
+        enhanceMobilePickers(document.body);
+
+        document.addEventListener('click', () => {
+            setTimeout(() => {
+                document.querySelectorAll('.lab-mob-picker-wrap').forEach(w => {
+                    const src = w._labSourceEl;
+                    const sel = w.querySelector('select');
+                    if (!src || !src.isConnected || !sel) return;
+                    const btns = Array.from(src.children).filter(c => c.tagName === 'BUTTON' && !c.hidden);
+                    const idx = btns.findIndex(b =>
+                        b.getAttribute('aria-pressed') === 'true' ||
+                        b.getAttribute('aria-selected') === 'true' ||
+                        b.classList.contains('is-active') ||
+                        b.classList.contains('active') ||
+                        b.classList.contains('selected')
+                    );
+                    if (idx >= 0 && sel.selectedIndex !== idx) sel.selectedIndex = idx;
+                });
+            }, 60);
+        }, true);
+
         observer.observe(document.body, { childList: true, subtree: true });
         maybeLoadBlueprintDrawer();
     }

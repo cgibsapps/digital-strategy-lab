@@ -814,3 +814,52 @@ body.is-embed .lab-crumb { display: none; }
   .qualifier-board { padding: 14px; }
   .qualifier-label { min-width: 100%; }
 }
+
+
+/* ---------- Mobile Compact Qualifier Pickers (Replaces Wrapped Pill Rows on Phones) ---------- */
+.q-mobile-select {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .qualifier-row {
+    flex-wrap: nowrap;
+    padding: 8px 10px;
+    gap: 10px;
+  }
+  .qualifier-label {
+    min-width: 0;
+    flex: 1 1 auto;
+    font-size: 0.85rem;
+  }
+  .qualifier-row .qualifier-pills {
+    display: none !important;
+  }
+  .qualifier-row .q-mobile-select {
+    display: block;
+    flex: 0 0 54%;
+    max-width: 56%;
+    min-height: 42px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1.5px solid var(--ab-border);
+    background: var(--ab-surface);
+    color: var(--ab-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .qualifier-row.has-selection .q-mobile-select {
+    border-color: var(--ab-indigo);
+    background: rgba(38, 59, 94, 0.08);
+    color: var(--ab-indigo);
+    font-weight: 700;
+  }
+  /* Keep submission modal qualifier pills tappable & clean */
+  .modal-body .qualifier-row {
+    flex-wrap: wrap;
+  }
+  .modal-body .qualifier-row .qualifier-pills {
+    display: flex !important;
+  }
+}
