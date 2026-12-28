@@ -136,5 +136,51 @@ export const SCENARIOS = [
                 debrief: 'Compliant and healthy — adding an opt-down frequency choice next makes it even stronger.'
             }
         ]
+    },
+    {
+        id: 7,
+        stakeholder: 'LaTrell Jackson (20 Mins Before Send)',
+        title: 'Send Anyway Even Though the First Name Merge Tag Is Broken?',
+        prompt: '"A test email just went out greeting people as Hi Jordan regardless of their real name, and fixing the CSV mapping will delay the Regalata Themall send by 30 minutes. Should we just ship it?"',
+        options: [
+            {
+                label: 'Ship it anyway. Nobody reads the greeting line.',
+                rep: -22, rev: -8, risk: +26,
+                debrief: 'Instant Report Spam trigger. Calling a reader by someone else\'s name screams sloppy automation and wrecks trust in under two seconds.'
+            },
+            {
+                label: 'Hold 30 minutes, repair the merge field mapping, add a clean fallback, and retest on a live seed list.',
+                rep: +10, rev: +6, risk: -8,
+                debrief: 'Zero regrets. Nobody remembers a 30 minute send shift, while everyone remembers getting called the wrong name in their own inbox.'
+            },
+            {
+                label: 'Delete the greeting line and replace the body with one giant image.',
+                rep: -10, rev: -6, risk: +10,
+                debrief: 'Fixing the merge tag was faster than breaking accessibility and dark mode at the same time.'
+            }
+        ]
+    },
+    {
+        id: 8,
+        stakeholder: 'Fundraising Director (The Doomerist Consumerist Foundation)',
+        title: 'Text Only Panic Appeal vs. Photo Led Impact Letter?',
+        prompt: '"Can we skip the field photos and project breakdown this week and just send a 400 word urgent fundraising note asking people to chip in before midnight?"',
+        options: [
+            {
+                label: 'Send the vague text only panic ask with zero proof of work.',
+                rep: -18, rev: -4, risk: +20,
+                debrief: 'Unsubscribe city. Readers tune out any organization that asks for money without showing the actual work done or explaining exactly where the money goes.'
+            },
+            {
+                label: 'Lead with one crisp field photo, three concrete sentences on what the team accomplished, and a clear line showing where every dollar goes.',
+                rep: +12, rev: +14, risk: -10,
+                debrief: 'This is why impact letters from places like National Geographic, The Nature Conservancy, and sharp local organizing groups actually get opened and read.'
+            },
+            {
+                label: 'Skip fundraising completely for three months.',
+                rep: +3, rev: -14, risk: -2,
+                debrief: 'People are happy to support real work when you show them what you actually did and why they belong in it.'
+            }
+        ]
     }
 ];

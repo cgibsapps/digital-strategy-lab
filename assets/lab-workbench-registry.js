@@ -773,22 +773,22 @@ window.LAB_WORKBENCH_REGISTRY = {
         {
           "key": "campaign",
           "label": "Campaign / Flow Name",
-          "placeholder": "e.g., Fall Subscriber Welcome Series"
+          "placeholder": "e.g., Doomerist Consumerist Impact Letter"
         },
         {
           "key": "segment",
           "label": "Target Audience",
-          "placeholder": "e.g., 90-day active readers"
+          "placeholder": "e.g., Active readers who clicked last 90 days"
         },
         {
           "key": "utm",
           "label": "Primary UTM Campaign",
-          "placeholder": "e.g., 2026_fall_welcome"
+          "placeholder": "e.g., 2026_fall_impact_letter"
         },
         {
           "key": "goal",
           "label": "Primary KPI",
-          "placeholder": "e.g., Click-to-open >= 14%"
+          "placeholder": "e.g., Real clicks and low unsubscribes"
         }
       ],
       "modules": [
@@ -839,14 +839,14 @@ window.LAB_WORKBENCH_REGISTRY = {
       ],
       "shortTagline": "A 4-stage CRM workflow in chronological order: map the journey, set suppression rules, QA HTML, and test results.",
       "tour": {
-        "themeLabel": "Four-Stage Email Workflow",
-        "headline": "Run an entire email campaign from blueprint to A/B proof.",
-        "why": "Email programs lose readers when strategy, suppression guardrails, HTML testing, and measurement happen in silos. Move left to right across these four connected stages to plan, protect your list, preflight creative, and verify results.",
-        "tip": "Pin your campaign name and audience once in Notes (top bar) so your brief stays handy across all 4 stages."
+        "themeLabel": "Four Stage Email Workflow",
+        "headline": "Plan, protect, preflight, and prove an email program without burning your list.",
+        "why": "Nothing earns an instant Unsubscribe faster than an email that greets you with someone else's name or asks for money without ever showing the actual work. Move left to right across these four stages to map triggers, push back on spammy blasts, preflight real HTML, and verify test math.",
+        "tip": "Pin your campaign and audience once in Notes (top bar) so your brief stays visible across all four stages."
       },
       "audience": "work",
       "district": "strategy-revenue",
-      "cardHook": "Run a 4-stage CRM workflow in order: map triggered journeys, protect list health, QA real HTML emails in Dark Mode, and verify A/B tests.",
+      "cardHook": "Run a four stage email workflow: map triggered journeys, protect list health, catch broken merge tags in HTML QA, and verify A/B tests.",
       "highlights": [
         "Journey Architect",
         "Send or Suppress",
@@ -872,7 +872,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "HTML/Dark-Mode QA",
         "Experimentation & Attribution"
       ],
-      "wanderNote": "Upload any raw .html newsletter to inspect dark-mode breaks and auto-tag every UTM link in one click."
+      "wanderNote": "Catch broken merge tags before an email greets someone by the wrong name, preview Dark Mode breaks, and test whether an appeal actually explains the work."
     },
     {
       "id": "editorial-search-studio",
@@ -892,17 +892,17 @@ window.LAB_WORKBENCH_REGISTRY = {
         {
           "key": "topic",
           "label": "Story / Page Topic",
-          "placeholder": "e.g., Annual Impact Report or Pricing FAQ"
+          "placeholder": "e.g., Savlanta Bananas Impact Report"
         },
         {
           "key": "audience",
           "label": "Primary Reader",
-          "placeholder": "e.g., First-time donor or CFO buyer"
+          "placeholder": "e.g., Skeptical visitor looking for a direct answer"
         },
         {
           "key": "targetUrl",
           "label": "Target URL / Keyword",
-          "placeholder": "e.g., /guides/annual-impact"
+          "placeholder": "e.g., /guides/actual-answer"
         }
       ],
       "modules": [
@@ -986,14 +986,14 @@ window.LAB_WORKBENCH_REGISTRY = {
       ],
       "shortTagline": "One publishing command center: convert dense docs, sharpen voice, grade AI search clarity, and triage aging pages.",
       "tour": {
-        "themeLabel": "Draft, Optimize & Refresh Content",
-        "headline": "Seven editorial tools from raw draft to AI-search readiness.",
-        "why": "Great digital publishing balances human clarity with search visibility. Every part in this studio handles one step of the content lifecycle—turning PDFs into readable stories, cutting jargon, checking AEO/SERP readiness, and deciding what to refresh or prune.",
-        "tip": "Filter by stage (Draft & Clarify, Search & AI, Refresh) right in the selector bar to focus on the step you're working on."
+        "themeLabel": "Draft, Clarify and Search Readiness",
+        "headline": "Seven editorial tools built to fight walls of text and fake SEO fluff.",
+        "why": "People can tell within three seconds when a page was written to game Google instead of answering their question. Every part in this studio handles one step of clearer publishing: liberating static PDFs, cutting corporate clichés, grading direct answers, and deciding what decaying pages to fix or prune.",
+        "tip": "Filter by stage right in the selector bar to jump straight to Draft and Clarify, Search and AI, or Refresh."
       },
       "audience": "work",
       "district": "editorial-civic",
-      "cardHook": "Convert dense PDFs into web briefings, sharpen voice, cut corporate jargon, grade AEO/AI-search clarity, and triage decaying pages.",
+      "cardHook": "Turn static PDFs into real web briefings, translate corporate clichés back into human English, grade AI search clarity, and cut SEO fluff.",
       "highlights": [
         "PDF-to-Story",
         "Jargon Translator",
@@ -1020,7 +1020,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "SEO / AEO / GEO Intelligence",
         "Content Lifecycle Governance"
       ],
-      "wanderNote": "Drop a dense PDF report in Part 01 or paste stiff corporate copy into Part 03 to translate it back into human English."
+      "wanderNote": "Paste an email packed with circle back and put a pin in it into Part 03, or watch Part 04 tear apart a bloated recipe page that hides the actual answer."
     },
     {
       "id": "growth-strategy-workbench",
@@ -1040,7 +1040,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         {
           "key": "client",
           "label": "Client / Company",
-          "placeholder": "e.g., Northstar SaaS"
+          "placeholder": "e.g., Regalata Themall Inc."
         },
         {
           "key": "acv",
@@ -1050,7 +1050,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         {
           "key": "quarter",
           "label": "Planning Window",
-          "placeholder": "e.g., Q1–Q2 2027"
+          "placeholder": "e.g., Q1 to Q2 2027"
         }
       ],
       "modules": [
@@ -1124,13 +1124,13 @@ window.LAB_WORKBENCH_REGISTRY = {
       "shortTagline": "Connect unit economics, 90-day roadmaps, demand campaigns, budget pivots, and CFO-ready QBRs in one sequence.",
       "tour": {
         "themeLabel": "Commercial Growth Sequence",
-        "headline": "Six tools connecting acquisition math to executive reporting.",
-        "why": "Growth plans break down when channel budgets, campaign execution, and quarterly executive decks live in disconnected spreadsheets. Walk through parts 01 to 06 to align LTV:CAC payback, 90-day execution, mid-year pivots, and QBR storytelling.",
-        "tip": "Pin your client or business unit in Notes (top bar) so your target payback and goal stay visible across all 6 parts."
+        "headline": "Six tools separating real pipeline math from vanity traffic noise.",
+        "why": "Growth plans fall apart when teams chase shiny traffic charts that never connect to real revenue or payback math. Walk through parts 01 to 06 to test acquisition economics, sequence 90 day execution, model budget pivots, and write executive reviews in plain human English.",
+        "tip": "Pin your company and target window in Notes (top bar) so your goal stays handy across all six parts."
       },
       "audience": "work",
       "district": "strategy-revenue",
-      "cardHook": "Connect LTV:CAC payback math, 90-day roadmaps, demand campaigns, mid-year budget pivots, and CFO-ready QBRs.",
+      "cardHook": "Connect unit payback math, 90 day roadmaps, demand campaigns, budget pivots, and plain English executive reviews.",
       "highlights": [
         "LTV:CAC Modeler",
         "90-Day Blueprint",
@@ -1157,7 +1157,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Executive QBR Storytelling",
         "Demand Generation"
       ],
-      "wanderNote": "Step into Strategy Row: turn messy channel metrics into a calm, CFO-ready payback story in five minutes."
+      "wanderNote": "Step into Strategy Row and turn noisy channel metrics into a plain English payback story with zero vanity traffic spin."
     },
     {
       "id": "agency-ops-os",
@@ -1177,17 +1177,17 @@ window.LAB_WORKBENCH_REGISTRY = {
         {
           "key": "account",
           "label": "Client / Initiative",
-          "placeholder": "e.g., Meridian Health Retainer"
+          "placeholder": "e.g., Regalata Themall Inc."
         },
         {
           "key": "podLead",
           "label": "Pod / Owner",
-          "placeholder": "e.g., Core Digital Pod (4 FTE)"
+          "placeholder": "e.g., LaTrell Jackson + Core Digital Pod"
         },
         {
           "key": "priority",
           "label": "Current Bottleneck",
-          "placeholder": "e.g., Q4 site launch + scope creep"
+          "placeholder": "e.g., Surprise campaign discovered 3 weeks out"
         }
       ],
       "modules": [
@@ -1327,13 +1327,13 @@ window.LAB_WORKBENCH_REGISTRY = {
       "shortTagline": "Three operational wings for agency and creative leaders: Account Health, Pod & Traffic, and Playbooks & Escalations.",
       "tour": {
         "themeLabel": "Client Delivery Operating System",
-        "headline": "Twelve agency ops tools organized into three clean wings.",
-        "why": "Account and operations leaders waste hours hunting for scattered trackers for client risk, team capacity, scope pushback, and escalations. This OS groups all twelve into three focused wings so you only see the 4 tools you need at any moment.",
-        "tip": "Switch wings at the top of the selector (Account Health, Pod & Traffic, Playbooks) to keep the workspace clean and uncluttered."
+        "headline": "Twelve agency tools organized into three clean wings.",
+        "why": "The thing is, delivery teams rarely struggle because nobody is working hard. They struggle because client risk, unclear meeting goals, surprise scope asks, and vendor handoffs live in five different places. This suite groups all twelve tools into three wings so you only see the four you need right now.",
+        "tip": "Switch wings at the top of the selector (Account Health, Pod and Traffic, Playbooks) to keep the workspace calm and focused."
       },
       "audience": "work",
       "district": "agency-launch",
-      "cardHook": "Twelve battle-tested ops tools in three clean wings: Account Health, Pod & Traffic Control, and Scope & Escalation Playbooks.",
+      "cardHook": "Twelve battle tested agency tools in three clean wings: Account Health, Pod and Traffic Control, and Scope and Escalation Playbooks.",
       "highlights": [
         "Account Health Radar",
         "4-Person Pod Planner",
@@ -1360,7 +1360,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Capacity Planning",
         "Stakeholder & Vendor Governance"
       ],
-      "wanderNote": "Twelve battle-tested agency ops playbooks—including calm 'yes-if' scripts for Friday scope creep."
+      "wanderNote": "Twelve agency survival playbooks built from real delivery chaos, including calm tradeoffs when someone asks for a brand new trivia game by Friday."
     },
     {
       "id": "workplace-culture-os",
@@ -1591,12 +1591,12 @@ window.LAB_WORKBENCH_REGISTRY = {
         {
           "key": "domain",
           "label": "Primary Domain",
-          "placeholder": "e.g., example.org"
+          "placeholder": "e.g., regalatathemall.com"
         },
         {
           "key": "cms",
           "label": "CMS / Stack",
-          "placeholder": "e.g., WordPress, Drupal, or Astro"
+          "placeholder": "e.g., WordPress, Drupal, or Wix"
         },
         {
           "key": "launchDate",
@@ -1674,10 +1674,10 @@ window.LAB_WORKBENCH_REGISTRY = {
       ],
       "shortTagline": "Follow a website from CMS selection and editor training through live DNS checks, 301 redirects, and WordPress care.",
       "tour": {
-        "themeLabel": "Six-Stage Website Lifecycle",
-        "headline": "Every critical checkpoint from choosing a CMS to post-launch care.",
-        "why": "Website launches rarely fail on aesthetics—they break on wrong platform picks, missing dev specs, wiped email DNS records, or dropped 301 redirects. Follow parts 01 through 06 in order to launch cleanly and maintain calmly.",
-        "tip": "Stage 04 runs real live Cloudflare DNS lookups so you can check A, MX, SPF, and DMARC records before cutover."
+        "themeLabel": "Six Stage Website Lifecycle",
+        "headline": "Every critical checkpoint from picking a CMS to keeping a live site healthy.",
+        "why": "Websites rarely fail because the homepage lacked flashy animations. They fail because nobody asked who actually updates the site, someone slapped static PDFs and dead buttons onto pages, or a launch wiped out live email DNS records. Follow parts 01 through 06 in order to build for substance instead of shine.",
+        "tip": "Stage 04 runs live Cloudflare DNS lookups so you can verify A, MX, SPF, and DMARC records before cutover."
       },
       "audience": "work",
       "district": "agency-launch",
@@ -1708,7 +1708,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "CMS Governance (WordPress/Drupal)",
         "Creative-to-Dev Handoff"
       ],
-      "wanderNote": "Type any live domain on Earth into Stage 04 to inspect real Cloudflare DNS records and protect MX email routing."
+      "wanderNote": "Settle the classic Wix versus WordPress client debate, rescue a haunted house PDF website, or inspect live Cloudflare DNS records on any domain."
     },
     {
       "id": "advancement-mission-hub",
@@ -1728,17 +1728,17 @@ window.LAB_WORKBENCH_REGISTRY = {
         {
           "key": "org",
           "label": "Institution / Nonprofit",
-          "placeholder": "e.g., Alumni & Annual Giving"
+          "placeholder": "e.g., The Doomerist Consumerist Foundation"
         },
         {
           "key": "campaign",
           "label": "Active Giving Campaign",
-          "placeholder": "e.g., Giving Day 2027"
+          "placeholder": "e.g., Fall Impact Campaign"
         },
         {
           "key": "goal",
           "label": "Donor / Dollar Goal",
-          "placeholder": "e.g., 1,500 donors / $450k"
+          "placeholder": "e.g., 1,500 supporters / $450k"
         }
       ],
       "modules": [
@@ -1789,14 +1789,14 @@ window.LAB_WORKBENCH_REGISTRY = {
       ],
       "shortTagline": "Four mission-sector digital tools for higher-ed and nonprofit teams: giving campaigns, intake triage, web hygiene, and events.",
       "tour": {
-        "themeLabel": "Mission & Donor Digital Ops",
-        "headline": "Four tools built for university advancement and nonprofit teams.",
-        "why": "Mission-driven web teams juggle high-stakes giving days alongside constant stakeholder page requests and aging donor forms. This hub unites campaign planning, intake prioritization, freshness audits, and accessible event media in one workflow.",
-        "tip": "Pin your institution and fiscal-year campaign in Notes (top bar) so every part shares the same context."
+        "themeLabel": "Mission and Donor Digital Ops",
+        "headline": "Four tools for mission teams balancing donor trust and constant rush requests.",
+        "why": "Supporters want great imagery and honest proof of where their money goes, not static PDF flyers or stale event pages from last year. This hub brings together impact first page blueprints, calm intake triage, freshness audits, and accessible media prep in one place.",
+        "tip": "Pin your organization and active campaign in Notes (top bar) so every part shares the same context."
       },
       "audience": "work",
       "district": "editorial-civic",
-      "cardHook": "Mission-sector web operations for universities and nonprofits: annual giving blueprints, campus intake triage, freshness audits, and accessible event media.",
+      "cardHook": "Mission web operations for universities and nonprofits: impact first giving blueprints, rush request triage, freshness audits, and event media.",
       "highlights": [
         "Giving Blueprint",
         "Request Triage",
@@ -1822,7 +1822,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Intake Governance",
         "WCAG Accessible Media"
       ],
-      "wanderNote": "Built for mission-driven web teams juggling high-stakes giving days alongside constant stakeholder requests."
+      "wanderNote": "Built for small mission teams juggling big giving days alongside surprise requests dropped three weeks before launch."
     },
     {
       "id": "civic-accountability-desk",
@@ -1842,12 +1842,12 @@ window.LAB_WORKBENCH_REGISTRY = {
         {
           "key": "matter",
           "label": "Investigation / Issue",
-          "placeholder": "e.g., Agency Ethics Waiver Review"
+          "placeholder": "e.g., DC Statehood & Tax Subsidy Review"
         },
         {
           "key": "agency",
           "label": "Target Agency / Filing",
-          "placeholder": "e.g., FEC Q3 or DOJ FOIA"
+          "placeholder": "e.g., FEC Q3 or Treasury FOIA"
         },
         {
           "key": "embargo",
@@ -1903,14 +1903,14 @@ window.LAB_WORKBENCH_REGISTRY = {
       ],
       "shortTagline": "Four public-interest newsroom tools: decode campaign filings, track FOIA clocks, launch rapid responses, and protect donor lists.",
       "tour": {
-        "themeLabel": "Public-Interest Digital Desk",
-        "headline": "Four watchdog tools from legal research to rapid public launch.",
-        "why": "Civic and oversight teams have to turn dense filings and FOIA records into clear public stories fast—without burning out supporters' inboxes. Move across research decoding, FOIA tracking, 60-minute launch prep, and fundraising health.",
-        "tip": "Pin your investigation or bill name in Notes (top bar) to keep your matter details handy across all 4 desks."
+        "themeLabel": "Public Interest Digital Desk",
+        "headline": "Four accountability tools turning buried filings and public records into plain English.",
+        "why": "Living in Washington, DC makes you notice quickly how much public money, tax subsidizing, and institutional decision making stays buried behind dense filings and slow records clocks. Move across money decoding, FOIA tracking, rapid response prep, and honest grassroots fundraising math.",
+        "tip": "Pin your topic or agency in Notes (top bar) to keep your details handy across all four desks."
       },
       "audience": "work",
       "district": "editorial-civic",
-      "cardHook": "Public-interest newsroom tools: decode campaign-finance filings, track FOIA statutory clocks, launch 60-minute rapid responses, and protect donor lists.",
+      "cardHook": "Public interest desk tools: decode campaign money and wealthy tax subsidies, track FOIA clocks, prep rapid responses, and protect donor trust.",
       "highlights": [
         "Follow the Money",
         "FOIA Tracker",
@@ -1937,7 +1937,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Rapid-Response Publishing",
         "Fundraising Stewardship"
       ],
-      "wanderNote": "A Washington, DC watchdog newsroom desk—from decoding dark-money filings to orchestrating a 60-minute launch."
+      "wanderNote": "A Washington, DC curiosity desk asking how money, tax loopholes, DC statehood, and public records actually work in plain English."
     },
     {
       "id": "sports-reality-lab",
@@ -2585,13 +2585,13 @@ window.LAB_WORKBENCH_REGISTRY = {
       "track": "teams-campaigns",
       "badge": "Standalone 2-Min Game • Launch Humor",
       "title": "“Survive Launch Friday” Text Adventure",
-      "desc": "It's 3:45 PM on a Friday and the CEO just emailed a “quick tweak” to the live site. Make six calm calls to get through launch day with your sanity intact.",
+      "desc": "It is 3:45 PM on a Friday and LaTrell Jackson just dropped a surprise request on your live site. Make calm calls to get through launch day with your playlist and sanity intact.",
       "cta": "Play Adventure",
       "url": "/projects/survive-launch-friday/",
       "audience": "work",
       "district": "agency-launch",
       "kindLabel": "Playable 2-Min Game",
-      "cardHook": "It's 3:45 PM on Friday and the CEO just emailed a 'quick tweak' to the live site. Make six calm calls to survive launch day.",
+      "cardHook": "It is 3:45 PM on Friday and LaTrell Jackson just emailed a quick tweak for the live site. Make calm calls to survive launch day.",
       "highlights": [
         "6 Launch Scenarios",
         "Interactive Humor",
@@ -2615,7 +2615,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Interactive Storytelling",
         "Workplace Empathy"
       ],
-      "wanderNote": "Side-street break: it's 3:45 PM on launch Friday and the CEO just sent an 'urgent tiny tweak.' Can you keep your cool?"
+      "wanderNote": "Side street break: it is 3:45 PM on launch Friday and LaTrell Jackson just sent an urgent tiny tweak. Can you keep your cool?"
     },
     {
       "slug": "anyone-but-cowboys",
@@ -3061,7 +3061,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "id": "work",
         "eyebrow": "Door 01 • Downtown",
         "title": "For Workplaces & Teams",
-        "subtitle": "People & workplace culture leadership, agency delivery, strategy, editorial & AI search, CRM email, web launches, and civic/mission ops.",
+        "subtitle": "People and workplace culture systems, agency delivery, strategy, editorial clarity, email QA, web launches, and civic or mission ops.",
         "stats": "8 Workbenches • 2 Originals • 57 Tools"
       },
       {
@@ -3078,7 +3078,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "num": "01",
         "audience": "work",
         "name": "Strategy & Lifecycle Row",
-        "streetNote": "Unit math, commercial roadmaps, executive QBRs, and end-to-end CRM email systems.",
+        "streetNote": "Unit math, honest commercial roadmaps, plain English executive reviews, and email programs that respect your inbox.",
         "accent": "#1f5c43",
         "items": [
           {
@@ -3096,7 +3096,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "num": "02",
         "audience": "work",
         "name": "Agency, People & Launch District",
-        "streetNote": "People & culture leadership, client delivery governance, pod capacity, live DNS cutover checks, and launch-day survival.",
+        "streetNote": "Healthy workplace tools, agency client survival kits, live DNS launch checks, and calm moves for Friday afternoon surprises.",
         "accent": "#374999",
         "items": [
           {
@@ -3122,7 +3122,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "num": "03",
         "audience": "work",
         "name": "Editorial, Civic & Mission Square",
-        "streetNote": "Plain-language publishing, AEO/AI-search readiness, FOIA watchdogs, and higher-ed donor ops.",
+        "streetNote": "Turning static PDFs into real web pages, cutting corporate jargon, checking AI search clarity, and asking how public power and money actually work.",
         "accent": "#c2410c",
         "items": [
           {

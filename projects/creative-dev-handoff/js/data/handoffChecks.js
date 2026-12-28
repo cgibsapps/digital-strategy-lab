@@ -68,5 +68,15 @@ export const HANDOFF_CHECKS = [
         designerAction: 'Hold a 10-minute Dev Feasibility Check before client presentation so approved layouts match the scoped CMS builder.',
         devAction: 'Lock brand spacing in reusable Divi Global Presets or custom ACF blocks so clients can edit safely post-launch.',
         demoKind: 'builder'
+    },
+    {
+        id: 'flashOverSubstance',
+        title: '8. Flashy Trend Chasing vs. Brand Substance',
+        category: 'UX & Navigation',
+        breaksDesc: 'Stakeholder copies a shiny animation from an unrelated site while leaving out clear navigation, a working search bar, and easy to find contact and address details.',
+        readyDesc: 'Strong imagery balances concise copy, navigation is effortless, site search actually returns results, and contact and address info sit right where visitors expect.',
+        designerAction: 'Lead with authentic imagery and clear navigation hierarchy before proposing decorative motion that does not match the brand vibe.',
+        devAction: 'Verify the search bar works on real queries, pin contact info cleanly, and read the exact error log first before hunting a missing semicolon for an hour.',
+        demoKind: 'mobile'
     }
 ];

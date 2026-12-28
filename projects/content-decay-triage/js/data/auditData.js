@@ -1,7 +1,7 @@
 export const SAMPLE_AUDIT_ROWS = [
     {
-        url: '/compare/vaultgrid-vs-crowdshield',
-        title: 'VaultGrid vs CrowdShield (2024)',
+        url: '/compare/regalata-vs-crowdshield',
+        title: 'Regalata Themall vs CrowdShield (2024)',
         rank: 6,
         monthlyClicks: 410,
         trafficDeltaPct: -34,
@@ -41,7 +41,7 @@ export const SAMPLE_AUDIT_ROWS = [
     },
     {
         url: '/blog/what-is-cnapp-security',
-        title: 'What Is CNAPP? Complete Guide',
+        title: '6 Paragraphs of Fake SEO Fluff That Never Answers the Question',
         rank: 4,
         monthlyClicks: 2400,
         trafficDeltaPct: -19,
@@ -81,7 +81,7 @@ export const SAMPLE_AUDIT_ROWS = [
     },
     {
         url: '/pricing-roi-calculator',
-        title: 'VaultGrid Pricing & ROI Calculator',
+        title: 'Regalata Themall Pricing & ROI Calculator',
         rank: 2,
         monthlyClicks: 890,
         trafficDeltaPct: 18,
@@ -90,8 +90,8 @@ export const SAMPLE_AUDIT_ROWS = [
         intent: 'BOFU'
     },
     {
-        url: '/compare/vaultgrid-vs-wizcore',
-        title: 'VaultGrid vs WizCore Platform Comparison',
+        url: '/compare/regalata-vs-wizcore',
+        title: 'Regalata Themall vs WizCore Platform Comparison',
         rank: 1,
         monthlyClicks: 740,
         trafficDeltaPct: 24,
@@ -102,7 +102,7 @@ export const SAMPLE_AUDIT_ROWS = [
 ];
 
 export const SAMPLE_CUSTOM_CSV = `url,title,rank,monthlyClicks,trafficDeltaPct,demos6Mo,monthsOld,intent
-/compare/acme-vs-rival,Acme vs Rival Review,7,380,-31,9,18,BOFU
+/compare/acme-vs-rival,Savlanta Bananas vs Rival Review,7,380,-31,9,18,BOFU
 /guides/b2b-attribution-guide,B2B Attribution Guide,3,1650,-14,0,15,MOFU
 /blog/2021-marketing-predictions,2021 Marketing Predictions,42,12,-80,0,50,TOFU
-/pricing,Acme Pricing Page,1,920,15,24,6,BOFU`;
+/pricing,Savlanta Bananas Pricing Page,1,920,15,24,6,BOFU`;

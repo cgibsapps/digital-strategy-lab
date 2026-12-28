@@ -10,7 +10,7 @@ export const ANCHOR_CAMPAIGNS = {
     benchmarkStudy: {
         id: 'benchmarkStudy',
         label: 'Original Industry Benchmark Study',
-        hubTitle: '2026 State of Enterprise Cloud Efficiency Report (Ungated Interactive Hub)',
+        hubTitle: 'Regalata Themall Inc. Annual Impact & Reality Report (Ungated Interactive Hub)',
         hubDesc: 'Original survey + anonymized telemetry from 250 B2B teams structured with Chart.js visuals, executive summary bullets, and AEO citations.',
         seoGoal: 'Earn 30+ editorial backlinks, #1 AI Overview citations, and high-intent category authority.',
         spokes: {

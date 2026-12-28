@@ -2,7 +2,7 @@ export const PIVOT_SCENARIOS = {
     upmarket: {
         id: 'upmarket',
         label: 'Client Pivots Upmarket (Enterprise)',
-        client: 'StrataOps RevTech (Month 6 Check-In)',
+        client: 'Regalata Themall Inc. (Month 6 Check-In)',
         monthlyHours: 40,
         baselineNsmPct: 74,
         maxNsmLift: 36,
@@ -26,7 +26,7 @@ export const PIVOT_SCENARIOS = {
     aiOverviews: {
         id: 'aiOverviews',
         label: 'AI Overviews Ate Top Traffic',
-        client: 'CloudPulse Security (Month 5 Check-In)',
+        client: 'Westheimer Cloud (Month 5 Check-In)',
         monthlyHours: 40,
         baselineNsmPct: 79,
         maxNsmLift: 31,
@@ -50,7 +50,7 @@ export const PIVOT_SCENARIOS = {
     highClicksNoDemos: {
         id: 'highClicksNoDemos',
         label: 'High Clicks, Zero Demos',
-        client: 'BrightLedger FinOps (Month 4 Check-In)',
+        client: 'Savlanta Bananas (Month 4 Check-In)',
         monthlyHours: 36,
         baselineNsmPct: 68,
         maxNsmLift: 42,
@@ -74,7 +74,7 @@ export const PIVOT_SCENARIOS = {
     productLaunch: {
         id: 'productLaunch',
         label: 'Sudden Product Launch',
-        client: 'Veridian PeopleOS (Month 8 Check-In)',
+        client: 'The Doomerist Consumerist Foundation (Month 8 Check-In)',
         monthlyHours: 40,
         baselineNsmPct: 84,
         maxNsmLift: 28,

@@ -46,6 +46,22 @@ export const CMS_MISTAKES = [
         badSnippet: '<img src="dsc_0412.jpg" alt="IMG_0412.jpg">',
         goodSnippet: '<img src="scholars-panel.jpg" alt="Three scholarship recipients smiling on stage during the Founders Day panel">',
         why: 'Screen readers announce filenames literally ("I-M-G underscore zero four one two"). Write 1 concise sentence describing who is shown and what is happening.'
+    },
+    {
+        id: 'hauntedPdfButtons',
+        title: '7. Haunted House PDF & JPEG Buttons',
+        category: 'UX & Accessibility',
+        badSnippet: '<img src="gala-flyer-buttons.jpg" alt="flyer"> (static image of buttons that do not actually click)',
+        goodSnippet: '<a class="btn-brand-primary" href="/register">Register for the Savlanta Bananas Event</a> + real HTML schedule text',
+        why: 'Slapping raw PDFs and JPEGs onto pages hoping visitors will not notice dead buttons turns a website into a haunted house. Real buttons and searchable HTML text always beat trapped flyers.'
+    },
+    {
+        id: 'wallOfText',
+        title: '8. Wall of Text + Hidden Address & Search',
+        category: 'Visitor Trust',
+        badSnippet: '1,400 uninterrupted words of plain paragraphs, zero photos, no search bar, and contact info buried four clicks deep',
+        goodSnippet: 'Clear visual imagery, scannable subheads, working top search bar, and visible address and contact link in the footer',
+        why: 'People close tabs fast when a page feels like a homework packet with no imagery, no working search bar, and no obvious way to contact a real human.'
     }
 ];
 

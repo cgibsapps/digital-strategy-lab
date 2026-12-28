@@ -37,10 +37,28 @@ export const REQUIRED_ASSETS = [
 ];
 
 export const INTAKE_PRESETS = {
+    waterFountain: {
+        id: 'waterFountain',
+        label: 'Water Fountain 3 Week Ambush',
+        requester: 'LaTrell Jackson (Major Campaigns)',
+        projectTitle: 'Major Campaign Kept Quiet Until 3 Weeks Out',
+        deliverableType: 'donorMicrosite',
+        daysRequested: 4,
+        assets: { copy: false, photos: false, givingUrl: false, signoff: false }
+    },
+    triviaRush: {
+        id: 'triviaRush',
+        label: 'Build a Trivia Game by Friday',
+        requester: 'LaTrell Jackson (Live Events)',
+        projectTitle: 'Custom Event Trivia Game With Unvetted Add On',
+        deliverableType: 'eventHub',
+        daysRequested: 3,
+        assets: { copy: true, photos: false, givingUrl: true, signoff: false }
+    },
     galaPanic: {
         id: 'galaPanic',
         label: 'Last-Minute Gala Flyer Panic',
-        requester: 'Jordan Ellis (Special Events)',
+        requester: 'LaTrell Jackson (Special Events)',
         projectTitle: 'Spring Founders Gala Sponsorship Page',
         deliverableType: 'landingPage',
         daysRequested: 2,
@@ -49,8 +67,8 @@ export const INTAKE_PRESETS = {
     alumniUpdate: {
         id: 'alumniUpdate',
         label: 'Alumni Chapter Quick Update',
-        requester: 'Priya Nair (Regional Alumni Chapters)',
-        projectTitle: 'Update Atlanta Chapter Mixer Time & Venue',
+        requester: 'Maya Lin (Chapel Hill & Savannah Chapters)',
+        projectTitle: 'Update Savannah Forsyth Park Chapter Mixer Time & Venue',
         deliverableType: 'copyUpdate',
         daysRequested: 3,
         assets: { copy: true, photos: true, givingUrl: true, signoff: true }
@@ -58,7 +76,7 @@ export const INTAKE_PRESETS = {
     givingMicrosite: {
         id: 'givingMicrosite',
         label: 'Giving Day Microsite Launch',
-        requester: 'Marcus Reed (Annual Giving)',
+        requester: 'Devon Brooks (Doomerist Consumerist Foundation)',
         projectTitle: '24-Hour Giving Day Priority Fund Hub',
         deliverableType: 'donorMicrosite',
         daysRequested: 14,

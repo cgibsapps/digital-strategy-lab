@@ -1,7 +1,7 @@
 export const SAAS_PRESETS = {
     midmarket: {
         id: 'midmarket',
-        label: 'Mid-Market SaaS',
+        label: 'Regalata Themall Inc. (Mid Market)',
         shortLabel: 'Mid-Market',
         description: 'B2B workflow or DevOps software sold to directors and VPs ($18k ACV).',
         acv: 18000,
@@ -13,7 +13,7 @@ export const SAAS_PRESETS = {
     },
     smb: {
         id: 'smb',
-        label: 'SMB Product-Led (PLG)',
+        label: 'Savlanta Bananas (Self Serve)',
         shortLabel: 'SMB PLG',
         description: 'Self-serve B2B app with high search volume and faster signups ($4.8k ACV).',
         acv: 4800,
@@ -25,7 +25,7 @@ export const SAAS_PRESETS = {
     },
     enterprise: {
         id: 'enterprise',
-        label: 'Enterprise Cloud',
+        label: 'Westheimer Cloud (Enterprise)',
         shortLabel: 'Enterprise',
         description: 'Complex security or data platform with long sales cycles and high retention ($60k ACV).',
         acv: 60000,

@@ -1,8 +1,8 @@
 export const INITIAL_FLEET = [
     {
         id: 'oakwood',
-        name: 'Oakwood Food Bank',
-        domain: 'oakwoodfoodbank.org',
+        name: 'The Doomerist Consumerist Foundation',
+        domain: 'doomeristconsumerist.org',
         host: 'Flywheel',
         builder: 'Divi Child Theme',
         phpVersion: '8.2',
@@ -18,8 +18,8 @@ export const INITIAL_FLEET = [
     },
     {
         id: 'piedmontArts',
-        name: 'Piedmont Arts Council',
-        domain: 'piedmontartscouncil.org',
+        name: 'Savlanta Bananas',
+        domain: 'savlantabananas.com',
         host: 'Flywheel',
         builder: 'WPBakery Child Theme',
         phpVersion: '8.0 (EOL Soon)',
@@ -35,8 +35,8 @@ export const INITIAL_FLEET = [
     },
     {
         id: 'carolinaYouth',
-        name: 'Carolina Youth Mentoring',
-        domain: 'carolinayouthmentoring.org',
+        name: 'Regalata Themall Inc.',
+        domain: 'regalatathemall.com',
         host: 'DigitalOcean',
         builder: 'Custom Child Theme + Git',
         phpVersion: '8.2',
@@ -134,5 +134,22 @@ export const INITIAL_FLEET = [
         threatsBlocked: 231,
         uptimePct: '99.99%',
         steps: { backup: true, staging: true, production: true }
+    },
+    {
+        id: 'forsythHaunted',
+        name: 'Forsyth Park Legacy Archive (Inherited)',
+        domain: 'forsythlegacy.org',
+        host: 'Flywheel',
+        builder: 'Static PDFs & JPEGs Slapped on Pages',
+        phpVersion: '8.1',
+        wpVersion: '6.5.4',
+        carePlanMrr: 250,
+        status: 'red',
+        issueBadge: 'Haunted House Site',
+        issueDetail: 'Inherited build where half the homepage buttons are unclickable JPEGs, the search bar returns zero results, and the physical address is trapped inside a scanned PDF.',
+        pluginsUpdated: 9,
+        threatsBlocked: 530,
+        uptimePct: '99.91%',
+        steps: { backup: false, staging: false, production: false }
     }
 ];

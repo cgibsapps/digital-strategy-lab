@@ -24,7 +24,7 @@ export const EMAIL_SUITES = {
         id: 'm365',
         label: 'Microsoft 365 Email',
         protectedRecords: [
-            { type: 'MX', host: '@', value: 'clientdomain-org.mail.protection.outlook.com (Priority 0)', reason: 'Routes all inbound Microsoft 365 staff email' },
+            { type: 'MX', host: '@', value: 'regalatathemall-com.mail.protection.outlook.com (Priority 0)', reason: 'Routes all inbound Microsoft 365 staff email' },
             { type: 'TXT', host: '@', value: 'v=spf1 include:spf.protection.outlook.com -all', reason: 'Prevents outgoing client email from landing in spam' },
             { type: 'CNAME', host: 'autodiscover', value: 'autodiscover.outlook.com', reason: 'Keeps Outlook desktop & mobile apps synced' }
         ]

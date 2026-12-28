@@ -8,21 +8,21 @@ export const STAGES = [
 
 export const INITIAL_CAMPAIGNS = [
     {
-        id: 'NG-401', title: 'Weekly Science & Ocean Dispatch', type: 'Batch Newsletter',
+        id: 'NG-401', title: 'Doomerist Consumerist Impact Letter (Photo Led)', type: 'Batch Newsletter',
         stage: 'ready', sendSlot: 'Thu 8:00 AM ET', segment: 'All Engaged (480k)',
         owner: 'You', blocked: false, blockerText: 'Cleared all 8 QA checks and seed-list tests.'
     },
     {
-        id: 'NG-402', title: 'Holiday Gift Subscription Push #2', type: 'Promo Campaign',
+        id: 'NG-402', title: 'Savlanta Bananas Fall Event Blast (Merge Tag Bug)', type: 'Promo Campaign',
         stage: 'qa', sendSlot: 'Thu 8:00 AM ET', segment: 'All Engaged (480k)',
         owner: 'You (Peer QA)', blocked: true,
-        blockerText: 'Peer QA flagged broken UTM parameter on Hero CTA + same Thu 8 AM slot as Science Dispatch (audience collision!).'
+        blockerText: 'Peer QA caught a broken merge tag greeting readers with someone else\'s name plus an 8 AM collision with the Impact Letter.'
     },
     {
-        id: 'NG-403', title: 'Expeditions 2027 Arctic Voyages', type: 'Promo Campaign',
+        id: 'NG-403', title: 'Regalata Themall Inc. Houston & Savannah Tour', type: 'Promo Campaign',
         stage: 'review', sendSlot: 'Fri 10:00 AM ET', segment: 'Travel Browsers (115k)',
         owner: 'You', blocked: true,
-        blockerText: 'Stakeholder requested updated cabin pricing footnote and legal disclaimer before final approval.'
+        blockerText: 'LaTrell Jackson asked to add concrete proof of where event proceeds go before final approval.'
     },
     {
         id: 'NG-404', title: 'Subscriber 14-Day Renewal Trigger', type: 'Triggered Sequence',

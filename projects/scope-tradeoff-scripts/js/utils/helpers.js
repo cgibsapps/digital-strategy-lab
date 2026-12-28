@@ -11,17 +11,17 @@ export function escapeHtml(str = '') {
 
 function getEmpathyOpener(mood, poc) {
     if (mood === 'stressed') {
-        return `Totally hear the urgency on this, ${poc} — I know leadership is watching this closely, and I want to make sure we set you up for a win.`;
+        return `Totally hear the urgency on this, ${poc}. The thing is, I know leadership is watching closely and I want to make sure whatever we build actually gets used cleanly and safely.`;
     }
     if (mood === 'renewal') {
-        return `Love this idea, ${poc} — definitely want to make sure you feel fully supported heading into next quarter.`;
+        return `Love the energy behind this idea, ${poc}. I want to make sure you feel fully supported and that we keep the goal crystal clear before building.`;
     }
     return `Happy to help think through this, ${poc}!`;
 }
 
 export function generateThreeScripts(state) {
     const askObj = ASK_TYPES[state.askType] || ASK_TYPES.landingPage;
-    const poc = state.pocName.trim() || 'there';
+    const poc = state.pocName.trim() || 'LaTrell';
     const customAsk = state.askText.trim() || askObj.defaultAsk;
     const swapTarget = state.swapDeliverable.trim() || 'our 2 planned comparison pages';
     const opener = getEmpathyOpener(state.mood, poc);

@@ -2,20 +2,20 @@ export const SNIPPET_SAMPLES = {
     needsTrim: {
         id: 'needsTrim',
         label: 'Too-Long Draft (Needs Trim)',
-        domain: 'https://vaultgrid.io',
+        domain: 'https://regalatathemall.com',
         slug: '/blog/2026/04/complete-ultimate-guide-to-enterprise-cloud-security-posture-management-cspm-solutions-comparison',
         keyword: 'enterprise cloud security',
-        title: 'The Complete 2026 Ultimate Enterprise Cloud Security Posture Management Buyer Guide & Platform Comparison | VaultGrid',
+        title: 'The Complete 2026 Ultimate Enterprise Cloud Security Posture Management Buyer Guide & Platform Comparison | Regalata Themall Inc.',
         description: 'Looking for the best enterprise cloud security posture management software in 2026? Read our massive, in-depth guide covering every single cloud compliance framework, deployment step, pricing detail, and vendor feature across AWS, Azure, and GCP.',
         h1: 'Complete Guide to Cloud Posture Management'
     },
     clean: {
         id: 'clean',
         label: 'Clean Optimized Sample',
-        domain: 'https://vaultgrid.io',
+        domain: 'https://regalatathemall.com',
         slug: '/guides/enterprise-cloud-security',
         keyword: 'enterprise cloud security',
-        title: 'Enterprise Cloud Security Guide (2026) | VaultGrid',
+        title: 'Enterprise Cloud Security Guide (2026) | Regalata Themall Inc.',
         description: 'Compare top enterprise cloud security platforms, agentless setup times, and TCO benchmarks. Download the CISO evaluation rubric to shortlist faster.',
         h1: 'Enterprise Cloud Security: 2026 CISO Evaluation Guide'
     }

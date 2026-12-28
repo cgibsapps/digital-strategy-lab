@@ -1002,7 +1002,7 @@
 
     if (buzzBtn && bioEl) {
         const HUMAN_BIO = bioEl.dataset.humanBio || bioEl.textContent.trim();
-        const BUZZWORD_BIO = 'Leveraging 15+ years of cross-functional thought leadership to ideate synergistic, scalable digital ecosystems that move the needle on North Star KPIs while socializing best-in-class omnichannel transformation paradigms across zero-cost cloud-native edge architecture.';
+        const BUZZWORD_BIO = 'Leveraging holistic thought leadership around the bend so we can put a pin in legacy silos, circle back on synergistic omnichannel paradigms, and operationalize scalable digital ecosystems that move the needle on North Star KPIs across cloud native edge architecture.';
         let buzzActive = false;
 
         buzzBtn.addEventListener('click', () => {

@@ -19,9 +19,9 @@ const dom = {
 };
 
 const state = {
-    scenarioId: 'givingDayCrunch',
-    internalHours: SCENARIOS.givingDayCrunch.defaultInternalHours,
-    freelanceHours: SCENARIOS.givingDayCrunch.defaultFreelanceHours,
+    scenarioId: 'waterFountainCrunch',
+    internalHours: SCENARIOS.waterFountainCrunch.defaultInternalHours,
+    freelanceHours: SCENARIOS.waterFountainCrunch.defaultFreelanceHours,
     legalBuffer: true,
     qaBuffer: true,
     routes: {}

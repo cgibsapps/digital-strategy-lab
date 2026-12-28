@@ -9,14 +9,14 @@ export const SURFACES = [
 export const SERP_DATASETS = {
     cloudSecurity: {
         id: 'cloudSecurity',
-        label: 'Cloud Security (VaultGrid)',
-        brand: 'VaultGrid',
+        label: 'Cloud Security (Regalata Themall)',
+        brand: 'Regalata Themall',
         competitors: ['CrowdShield', 'SentinelCloud', 'WizCore'],
         icp: 'VP of Cloud Security & CISO at 500–5,000 employee tech firms',
         rows: [
             {
                 id: 'cs-1',
-                keyword: 'VaultGrid vs CrowdShield',
+                keyword: 'Regalata Themall vs CrowdShield',
                 funnel: 'BOFU',
                 monthlyVolume: 1900,
                 intent: 'Commercial Comparison',
@@ -26,7 +26,7 @@ export const SERP_DATASETS = {
                 recommendedFormat: 'Interactive Head-to-Head Comparison Page + Architecture Table',
                 recommendedAngle: 'Transparent side-by-side matrix highlighting agentless 15-minute setup, real TCO calculator, and verified G2 customer quotes.',
                 h2Outline: [
-                    'Executive Verdict: When to Choose VaultGrid vs. CrowdShield',
+                    'Executive Verdict: When to Choose Regalata Themall vs. CrowdShield',
                     'Feature & Deployment Speed Comparison Table (Agentless vs. Agent-Based)',
                     'Total Cost of Ownership: Hidden Licensing & Engineering Maintenance Fees',
                     'Verified G2 Security Leader Reviews & Migration Timeline'
@@ -41,9 +41,9 @@ export const SERP_DATASETS = {
                 intent: 'Vendor Shortlist',
                 dominantCompetitor: 'WizCore',
                 surfaces: { aiOverview: 'competitor', organic: 'thirdParty', comparison: 'competitor', reviews: 'competitor', community: 'competitor' },
-                competitorGap: 'WizCore dominates both the AI Overview and G2 roundup snippets; VaultGrid is omitted from top-5 shortlist citations.',
+                competitorGap: 'WizCore dominates both the AI Overview and G2 roundup snippets; Regalata Themall is omitted from top-5 shortlist citations.',
                 recommendedFormat: 'Buyer Selection Guide + Structured Criteria Matrix (AEO-Optimized)',
-                recommendedAngle: 'Objective 7-point CISO evaluation rubric with clear Q&A schema and direct answers so AI Overviews cite VaultGrid as a category authority.',
+                recommendedAngle: 'Objective 7-point CISO evaluation rubric with clear Q&A schema and direct answers so AI Overviews cite Regalata Themall as a category authority.',
                 h2Outline: [
                     'What CISOs Actually Need in a Modern CSPM Platform (2026 Criteria)',
                     'Top 6 Enterprise CSPM Platforms Compared by Cloud Stack',
@@ -54,17 +54,17 @@ export const SERP_DATASETS = {
             },
             {
                 id: 'cs-3',
-                keyword: 'VaultGrid pricing and implementation timeline',
+                keyword: 'Regalata Themall pricing and implementation timeline',
                 funnel: 'BOFU',
                 monthlyVolume: 1100,
                 intent: 'Purchase Evaluation',
                 dominantCompetitor: 'Third-Party Resellers',
                 surfaces: { aiOverview: 'thirdParty', organic: 'brand', comparison: 'thirdParty', reviews: 'brand', community: 'thirdParty' },
-                competitorGap: 'Third-party procurement blogs guess VaultGrid pricing inaccurately, driving confused AI summaries before prospects reach sales.',
+                competitorGap: 'Third-party procurement blogs guess Regalata Themall pricing inaccurately, driving confused AI summaries before prospects reach sales.',
                 recommendedFormat: 'Transparent Packaging & ROI Pricing Explainer',
                 recommendedAngle: 'Clear tier breakdown, workload-based pricing logic, and realistic 30-day onboarding milestones to reclaim AI Overview accuracy.',
                 h2Outline: [
-                    'How VaultGrid Pricing Scales by Cloud Workloads',
+                    'How Regalata Themall Pricing Scales by Cloud Workloads',
                     'What Is Included in Every Enterprise Plan (Zero Hidden Add-Ons)',
                     'Week-by-Week 30-Day Implementation Timeline',
                     'Estimate Your Annual Security Consolidation Savings'
@@ -79,7 +79,7 @@ export const SERP_DATASETS = {
                 intent: 'Solution Research',
                 dominantCompetitor: 'SentinelCloud',
                 surfaces: { aiOverview: 'competitor', organic: 'brand', comparison: 'thirdParty', reviews: 'thirdParty', community: 'competitor' },
-                competitorGap: 'VaultGrid ranks #4 organically, but SentinelCloud wins the AI Overview and Reddit threads with a downloadable evidence checklist.',
+                competitorGap: 'Regalata Themall ranks #4 organically, but SentinelCloud wins the AI Overview and Reddit threads with a downloadable evidence checklist.',
                 recommendedFormat: 'Actionable Playbook + Automated Audit Readiness Checklist',
                 recommendedAngle: 'Step-by-step cloud evidence map tied directly to AWS/GCP controls, paired with a native community AMA recap.',
                 h2Outline: [
@@ -286,7 +286,7 @@ export const SERP_DATASETS = {
 };
 
 export const SAMPLE_CUSTOM_CSV = `keyword,funnel,monthlyVolume,dominantCompetitor,aiOverview,organic,comparison,reviews,community
-AcmeCloud vs CompetitorX,BOFU,1800,CompetitorX,competitor,competitor,competitor,brand,thirdParty
+Savlanta BananasCloud vs CompetitorX,BOFU,1800,CompetitorX,competitor,competitor,competitor,brand,thirdParty
 best B2B analytics platform,BOFU,3200,DataRival,competitor,thirdParty,competitor,competitor,competitor
 SOC 2 analytics governance guide,MOFU,2400,DataRival,brand,brand,thirdParty,thirdParty,competitor
 what is revenue intelligence,TOFU,5100,CompetitorX,brand,brand,thirdParty,thirdParty,thirdParty`;

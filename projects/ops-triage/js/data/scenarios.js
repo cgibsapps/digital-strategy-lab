@@ -5,6 +5,80 @@ export const INTAKE_TIERS = {
 };
 
 export const SCENARIOS = {
+    waterFountainCrunch: {
+        id: 'waterFountainCrunch',
+        title: 'Water Fountain Surprise + Trivia Rush',
+        context: 'Your boss is out of town and you happen to overhear a casual hallway conversation revealing a major campaign that other teams knew about for months launches in three weeks. That same afternoon, LaTrell Jackson drops a rush request to build a brand new trivia game before Friday.',
+        defaultInternalHours: 96,
+        defaultFreelanceHours: 30,
+        requests: [
+            {
+                id: 'wf-major-campaign',
+                title: 'Major Campaign Hub Discovered 3 Weeks Before Launch',
+                division: 'Executive Comms & External Affairs',
+                tier: 'tier1',
+                deadline: '72 Hours',
+                baseHours: 28,
+                legalHours: 6,
+                qaHours: 4,
+                canOutsource: false,
+                description: 'Campaign messaging had been circulating elsewhere in the organization for months without alerting the web team. Needs fast landing page architecture, clear contact info, and visual storytelling immediately.',
+                defaultRoute: 'inhouse'
+            },
+            {
+                id: 'wf-trivia-game',
+                title: 'Brand New Interactive Trivia Game for Live Event (LaTrell Jackson)',
+                division: 'Special Events (Savlanta Bananas)',
+                tier: 'tier2',
+                deadline: '4 Days',
+                baseHours: 22,
+                legalHours: 4,
+                qaHours: 4,
+                canOutsource: true,
+                description: 'First time the organization has ever built a live trivia app. Requires security review on an unvetted add on feature and written confirmation that the team will actually use what gets built.',
+                defaultRoute: 'inhouse'
+            },
+            {
+                id: 'wf-haunted-pdf',
+                title: 'Rescue Haunted House Page Covered in Static PDFs & Dead Buttons',
+                division: 'The Doomerist Consumerist Foundation',
+                tier: 'tier2',
+                deadline: '1 Week',
+                baseHours: 18,
+                legalHours: 2,
+                qaHours: 3,
+                canOutsource: true,
+                description: 'Inherited campaign microsite where someone slapped raw PDFs and JPEGs onto pages hoping visitors would not notice the buttons did not work.',
+                defaultRoute: 'freelance'
+            },
+            {
+                id: 'wf-search-contact',
+                title: 'Fix Broken Site Search Bar & Buried Address/Contact Page',
+                division: 'Core Web Operations (Regalata Themall Inc.)',
+                tier: 'tier2',
+                deadline: '5 Days',
+                baseHours: 14,
+                legalHours: 0,
+                qaHours: 3,
+                canOutsource: false,
+                description: 'Visitors are bouncing immediately because the search bar returns nothing and basic contact details take five clicks to locate.',
+                defaultRoute: 'inhouse'
+            },
+            {
+                id: 'wf-unclear-meeting',
+                title: 'Undefined "Circle Back" Strategy Deck With Zero Clear Goal',
+                division: 'Regional Advisory Board',
+                tier: 'tier3',
+                deadline: '2 Weeks',
+                baseHours: 12,
+                legalHours: 0,
+                qaHours: 2,
+                canOutsource: true,
+                description: 'Request asks to put a pin in current roadmap items and build a shiny slide deck without stating a single decision or objective.',
+                defaultRoute: 'defer'
+            }
+        ]
+    },
     givingDayCrunch: {
         id: 'givingDayCrunch',
         title: 'University Giving Day + Breaking News',

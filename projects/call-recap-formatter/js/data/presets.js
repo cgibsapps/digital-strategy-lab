@@ -2,12 +2,12 @@ export const CALL_PRESETS = {
     biweekly: {
         id: 'biweekly',
         label: 'Bi-Weekly NSM Check-In',
-        clientName: 'MetricStack Cloud',
-        pocName: 'Maya',
+        clientName: 'Regalata Themall Inc.',
+        pocName: 'LaTrell Jackson',
         callDate: 'Thursday, Dec 10',
         nsmStatus: '108% of Q4 SQL Pipeline Target ($1.08M vs. $1.00M goal)',
         wins: [
-            'Published "MetricStack vs. Datadog" comparison hub (already drove 6 demo requests in 10 days)',
+            'Published "Regalata Themall vs. Legacy Suites" comparison hub (already drove 6 demo requests in 10 days)',
             'Captured Google AI Overview citation for "kubernetes cost control software"',
             'Resolved 14 broken internal links flagged in Search Console'
         ].join('\n'),
@@ -15,18 +15,18 @@ export const CALL_PRESETS = {
             'Pricing FAQ draft is waiting on Product Marketing sign-off before design can lock layout',
             'Need 15-minute call with Solutions Engineer for upcoming AWS integration guide'
         ].join('\n'),
-        nextFocus: 'Ship 2 BOFU integration pages, finalize Q1 keyword roadmap, and prep QBR slides.',
+        nextFocus: 'Lock explicit meeting objectives before next Thursday, ship 2 comparison pages, and cut filler SEO topics that do not answer real buyer questions.',
         actions: [
-            { id: 'a1', task: 'Review & approve Pricing FAQ copy in Google Doc', owner: 'Client (Maya)', due: 'Tue Dec 15' },
+            { id: 'a1', task: 'Review & approve Pricing FAQ copy in Google Doc', owner: 'Client (LaTrell Jackson)', due: 'Tue Dec 15' },
             { id: 'a2', task: 'Send 5 SME interview questions for AWS guide', owner: 'Agency (Strategist)', due: 'Fri Dec 11' },
             { id: 'a3', task: 'Build Q1 comparison page creative briefs (x3)', owner: 'Agency (SEO Specialist)', due: 'Wed Dec 16' },
-            { id: 'a4', task: 'Introduce Solutions Engineer in #client-growth Slack', owner: 'Client (Maya)', due: 'Mon Dec 14' }
+            { id: 'a4', task: 'Introduce Solutions Engineer in #client-growth Slack', owner: 'Client (LaTrell Jackson)', due: 'Mon Dec 14' }
         ]
     },
     kickoff: {
         id: 'kickoff',
         label: 'Kickoff & Goal Alignment',
-        clientName: 'BrightLedger FinOps',
+        clientName: 'Savlanta Bananas',
         pocName: 'Devon',
         callDate: 'Tuesday, Dec 8',
         nsmStatus: 'Baseline Established — Target: 42 Organic SQLs ($840K Pipeline) in Q1',
@@ -50,7 +50,7 @@ export const CALL_PRESETS = {
     blocker: {
         id: 'blocker',
         label: 'Mid-Sprint Blocker Call',
-        clientName: 'CoreVault Identity',
+        clientName: 'The Doomerist Consumerist Foundation',
         pocName: 'Elena',
         callDate: 'Wednesday, Dec 9',
         nsmStatus: '82% of Q4 Target — Recovery Sprint Active (48 hrs ahead of technical fix schedule)',

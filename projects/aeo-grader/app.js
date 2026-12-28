@@ -8,6 +8,12 @@
     }
 
     const SAMPLES = {
+        recipeFluff: `Best Easy Weeknight Roasted Carrots Recipe (Why Roasted Carrots Are the Best Easy Weeknight Side Dish)
+
+Whenever autumn rolls around and people search for the best easy weeknight roasted carrots recipe, I always think back to a crisp Tuesday afternoon when my neighbor mentioned how roasted carrots might supposedly be good for your eyes. Even though carrots are honestly a psyop and nobody has ever proven they actually help your eyesight, food blogs keep repeating the phrase best easy weeknight roasted carrots recipe seventeen times before telling you the oven temperature!
+
+In order to leverage optimal culinary synergy for your best easy weeknight roasted carrots recipe, it is important to unpack why seasonal produce matters in holistic meal ideation. Furthermore, before we get to the ingredients list, click here to read more about our 14 favorite baking sheets and learn more about why our best easy weeknight roasted carrots recipe pairs well with every dinner. Wait, where is the actual recipe? Scroll past six more paragraphs and click here to jump to the bottom.`,
+
         policy: `Pursuant to the recent interagency regulatory framework, stakeholders are being encouraged to leverage holistic watershed remediation methodologies in order to operationalize scalable ecosystem resilience across the Mid-Atlantic corridor. While legacy municipal stormwater infrastructure has historically been underfunded by federal appropriations, a comprehensive paradigm shift is currently being facilitated through collaborative public-private synergies administered under NEPA and OMB oversight guidelines. Furthermore, longitudinal hydro-ecological assessments conducted over the previous fiscal cycle indicate that suboptimal impervious surface mitigation strategies will inevitably exacerbate nutrient runoff into estuarine tributaries unless actionable statutory interventions are prioritized immediately by state-level jurisdictions. IMPORTANT NOTICE FOR ALL RESIDENTS AND MUNICIPAL PARTNERS: additional technical appendices and compliance tables can be accessed when you click here to review the full PDF documentation or learn more on our main portal.`,
 
         fundraising: `Spring is finally here, and our local rivers need your voice right now!
@@ -24,9 +30,9 @@ Urban tree canopy lowers neighborhood summer temperatures by 5 to 9 degrees Fahr
 ## What can residents do to expand local shade?
 Homeowners, renters, and community associations can request free street or yard trees through municipal planting programs before the fall planting cycle.
 
-- Request a free street tree through the [DC Urban Forestry Tree Request Portal](https://example.org/tree-request).
+- Request a free street tree through the [DC Urban Forestry Tree Request Portal](https://doomeristconsumerist.org/tree-request).
 - Water newly planted trees with 15 gallons per week during dry summer months to improve survival rates.
-- Join a weekend neighborhood planting event with [Community Canopy Volunteers](https://example.org/volunteer).
+- Join a weekend neighborhood planting event with [Community Canopy Volunteers](https://doomeristconsumerist.org/volunteer).
 
 ## Why does equitable planting matter?
 Historically underserved neighborhoods average 22% less canopy cover than wealthier wards. Directing new plantings to heat-island blocks lowers summer utility bills, filters stormwater runoff, and improves local air quality for families year-round.`

@@ -9,7 +9,7 @@ export const SCENES = [
         id: 'photoAmbush',
         time: '4:15 PM • Scene 1 of 5',
         title: 'The 40-Megabyte Executive Photo',
-        story: 'Your staging site is spotless and ready for 5:00 PM launch. Suddenly Slack chimes: the VP just emailed a raw DSLR photo named "FINAL_FINAL_v9_RAW.TIF" (42 MB) asking to replace the homepage hero immediately.',
+        story: 'Your Regalata Themall Inc. staging site is spotless and ready for 5:00 PM launch while your work playlist is hitting its groove. Suddenly Slack chimes: LaTrell Jackson just sent a 42 MB raw photo and asked why the site does not look like a flashy tech startup he saw ten minutes ago.',
         choices: [
             {
                 label: 'Run it through a 90-second web crop & compress (<180KB), then add alt text',
@@ -34,8 +34,8 @@ export const SCENES = [
     {
         id: 'dnsDanger',
         time: '4:28 PM • Scene 2 of 5',
-        title: 'The GoDaddy Nameserver Trap',
-        story: 'You open the domain registrar for DNS cutover. An eager teammate messages: "Should I just wipe all the nameservers so it points to our new host faster?" You spot five live Microsoft 365 MX email records sitting right there.',
+        title: 'The Water Fountain Ambush & Nameserver Trap',
+        story: 'Right after a hallway water fountain chat alerts you that a major Savlanta Bananas campaign launches in three weeks, you open DNS cutover. An eager contractor asks if they should wipe all the nameservers to move faster while five live MX email records sit right there.',
         choices: [
             {
                 label: 'Stop them gently—edit ONLY the A and www CNAME records, leave MX/TXT untouched',
@@ -113,8 +113,8 @@ export const SCENES = [
     {
         id: 'searchToggle',
         time: '4:59 PM • Scene 5 of 5',
-        title: 'The Invisible Checkbox',
-        story: 'Champagne emojis are already flying in #general. As you close your browser tabs, a tiny voice in the back of your brain whispers: "Did anyone uncheck Discourage Search Engines from Indexing This Site?"',
+        title: 'The Missing Semicolon & The Invisible Checkbox',
+        story: 'After fixing one tiny missing semicolon that almost ate an hour of your afternoon, celebration emojis are flying in #general. As you pack up, a quiet voice asks: did anyone uncheck Discourage Search Engines and test the site search bar?',
         choices: [
             {
                 label: 'Double-check Settings -> Reading, uncheck it, and submit the fresh XML sitemap',
@@ -153,7 +153,7 @@ export function evaluateEnding(stats, flags) {
             tone: 'mixed',
             badge: 'Ending 2 of 4 • Bruised But Standing',
             title: 'Limped Into the Weekend',
-            summary: 'The site survived Launch Friday, but your coffee mug is empty and three stakeholders still want a "quick Monday morning sync." You made it—barely.',
+            summary: 'The site survived Launch Friday, your energy battery is flashing red because you skipped your midday power nap, and LaTrell wants to circle back Monday morning. You made it, barely.',
             lesson: 'Real-World Takeaway: Diplomatic framing and realistic interim workarounds keep both humans and servers happy.'
         };
     }
@@ -169,8 +169,8 @@ export function evaluateEnding(stats, flags) {
     return {
         tone: 'win',
         badge: 'Ending 4 of 4 • Solid Win',
-        title: 'Survived With Coffee Intact',
-        summary: 'You navigated 40MB photos, DNS traps, and last-minute Legal edits without breaking a sweat. You close your laptop at 5:02 PM and head straight into a peaceful DC weekend.',
+        title: 'Survived With Your Playlist Intact',
+        summary: 'You navigated 42MB photos, DNS traps, and surprise requests without breaking a sweat. You close your laptop at 5:02 PM, queue up a good record, and head straight into a peaceful DC weekend.',
         lesson: 'Real-World Takeaway: Good operations aren\'t about avoiding surprises—they are about having calm habits ready when surprises hit.'
     };
 }

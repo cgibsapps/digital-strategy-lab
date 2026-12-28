@@ -14,21 +14,21 @@ function escapeHtml(str = '') {
 
 const FRAMING = {
     factual: {
-        label: 'Fact-First Accountability (Recommended)',
+        label: 'Show Actual Work & Exact Dollar Impact (Recommended)',
         baseGiftPer1k: 28,
         decayPerMonth: 0.04,
         churnPerEmail: 0.0022,
         trustBase: 92
     },
     urgent: {
-        label: 'Urgent Deadline / Match Countdown',
+        label: 'Vague Match Countdown (Hides Where Money Goes)',
         baseGiftPer1k: 34,
         decayPerMonth: 0.14,
         churnPerEmail: 0.0048,
         trustBase: 74
     },
     alarmist: {
-        label: 'Alarmist Clickbait Hype',
+        label: 'Spammy Panic Blast + Wrong Merge Tag Name',
         baseGiftPer1k: 41,
         decayPerMonth: 0.30,
         churnPerEmail: 0.0110,
@@ -90,7 +90,7 @@ function runSimulation() {
     if (trustScore < 55 || retentionPct < 82) {
         verdict = 'High Burnout Risk — Push Back on Agency';
         tone = 'bad';
-        advice = 'Short-term Month 1 cash is cannibalizing Months 2–3 and driving heavy unsubscribes. Cap sends at 3–4/week, require fact-first copy, and turn on smart segmentation.';
+        advice = 'Readers hit Unsubscribe in under two seconds when emails hide what the organization actually did, skip where the money goes, or call them by someone else\'s name. Lead with real impact and strong imagery instead.';
     } else if (trustScore < 75 || retentionPct < 90) {
         verdict = 'Watch Fatigue Closely';
         tone = 'warn';

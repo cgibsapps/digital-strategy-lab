@@ -1,7 +1,7 @@
 export const CAMPAIGN_PRESETS = {
     cloudAgentOverhead: {
         id: 'cloudAgentOverhead',
-        label: 'Cloud Security (Hidden Agent Overhead)',
+        label: 'Regalata Themall Inc. (Kill the Gated PDF)',
         icp: 'VP of Cloud Security & DevSecOps Lead (500+ emp)',
         painPoint: 'Legacy security agents spike production Kubernetes CPU usage and stall engineering deploys.',
         competitorFlaw: 'Top rival hides agent maintenance time and engineering labor inside enterprise pricing quotes.',

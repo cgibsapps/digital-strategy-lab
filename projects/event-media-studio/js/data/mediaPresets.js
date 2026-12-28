@@ -40,9 +40,9 @@ export const CROP_SPECS = [
 export const SAMPLE_SCENES = {
     foundersGala: {
         id: 'foundersGala',
-        label: 'Founders Gala Stage',
-        filename: 'founders-gala-2026-keynote',
-        heroOverlay: 'Celebrating 2026 Scholarship Impact',
+        label: 'Savlanta Bananas Impact Keynote',
+        filename: 'savlanta-bananas-impact-keynote',
+        heroOverlay: 'Where Every Dollar Actually Went',
         altText: 'Alumni donors and scholarship honorees applauding beneath warm stage lighting during the annual Founders Gala keynote.',
         caption: 'More than 450 alumni and supporters gathered for the 2026 Founders Gala to expand first-generation scholarships.',
         credit: 'University Advancement Photography',

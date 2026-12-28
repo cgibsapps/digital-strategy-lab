@@ -1,7 +1,7 @@
 export const INITIAL_ACCOUNTS = [
     {
         id: 'nexacloud',
-        name: 'NexaCloud Security',
+        name: 'Regalata Themall Inc.',
         vertical: 'B2B Cloud Security',
         mrr: 14000,
         renewalDays: 42,
@@ -15,7 +15,7 @@ export const INITIAL_ACCOUNTS = [
     },
     {
         id: 'strataops',
-        name: 'StrataOps RevTech',
+        name: 'Savlanta Bananas',
         vertical: 'B2B Revenue Operations',
         mrr: 12500,
         renewalDays: 95,
@@ -29,7 +29,7 @@ export const INITIAL_ACCOUNTS = [
     },
     {
         id: 'brightledger',
-        name: 'BrightLedger FinOps',
+        name: 'The Doomerist Consumerist Foundation',
         vertical: 'B2B Financial SaaS',
         mrr: 11000,
         renewalDays: 68,
@@ -43,7 +43,7 @@ export const INITIAL_ACCOUNTS = [
     },
     {
         id: 'veridianhr',
-        name: 'Veridian PeopleOS',
+        name: 'Westheimer Cloud Systems',
         vertical: 'Mid-Market HRIS',
         mrr: 9500,
         renewalDays: 55,

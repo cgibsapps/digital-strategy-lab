@@ -1,4 +1,11 @@
 export const ASK_TYPES = {
+    triviaGame: {
+        id: 'triviaGame',
+        label: 'Surprise Trivia Game by Friday',
+        defaultAsk: 'get approval and build an entire interactive trivia game from scratch in under five days with a risky custom add on',
+        estHours: '18 to 24 hrs',
+        addonEstimate: '$3,400 custom interactive sprint + security sign off'
+    },
     landingPage: {
         id: 'landingPage',
         label: 'Urgent Landing Page Rewrite',

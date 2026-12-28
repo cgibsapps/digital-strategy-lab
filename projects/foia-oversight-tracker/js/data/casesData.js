@@ -88,5 +88,25 @@ export const TRACKED_CASES = [
         daysElapsed: 118,
         outcomeNote: '215 pages of scoring rubrics released and posted online.',
         whyItMatters: 'Confirms disaster relief dollars follow objective community-need criteria rather than political favoritism.'
+    },
+    {
+        id: 'CASE-109',
+        title: 'DC Statehood & Federal Taxation Without Representation Analysis',
+        agency: 'Office of Management & Budget (OMB)',
+        topic: 'Agency Oversight',
+        stage: 2,
+        daysElapsed: 84,
+        outcomeNote: 'Still waiting on federal fiscal impact memos showing how much DC residents pay in federal taxes without a single voting seat in Congress.',
+        whyItMatters: 'Washington, DC residents pay more federal taxes than multiple states while lacking full voting representation. Plain English public records show how absurd the status quo looks up close.'
+    },
+    {
+        id: 'CASE-110',
+        title: 'Wealthy Corporate Subsidy & Tax Abatement Cost Ledgers',
+        agency: 'Treasury / Commerce Oversight',
+        topic: 'Money in Politics',
+        stage: 3,
+        daysElapsed: 132,
+        outcomeNote: 'Escalated after agency redacted the dollar value of tax breaks awarded to billionaire backed development LLCs.',
+        whyItMatters: 'Most people do not fully grasp how much public money subsidizes the ultra wealthy or how different public services would look if billionaires paid their fair share.'
     }
 ];

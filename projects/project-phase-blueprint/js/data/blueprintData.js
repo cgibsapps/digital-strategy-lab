@@ -37,7 +37,7 @@ export const CLIENT_ARCHETYPES = {
     highTrafficLowLeads: {
         id: 'highTrafficLowLeads',
         label: 'High Traffic, Low Pipeline',
-        clientName: 'MetricStack Cloud',
+        clientName: 'Regalata Themall Inc. Cloud',
         acv: '$32,000 ACV',
         nsmTarget: '45 Organic SQLs / Quarter (+35% Qualified Pipeline)',
         summary: 'Client gets 40k+ monthly blog clicks from broad glossary articles, but sales complains organic leads rarely convert into enterprise demos.',
@@ -127,7 +127,7 @@ export const CLIENT_ARCHETYPES = {
     enterpriseRebrand: {
         id: 'enterpriseRebrand',
         label: 'Enterprise Rebrand & Migration',
-        clientName: 'CoreVault Enterprise',
+        clientName: 'Savlanta Bananas Enterprise',
         acv: '$78,000 ACV',
         nsmTarget: 'Protect 100% Legacy Equity + Grow Enterprise Pipeline 25%',
         summary: 'Multi-product enterprise company consolidating 3 acquired domains into one brand while keeping quarterly revenue pipeline uninterrupted.',

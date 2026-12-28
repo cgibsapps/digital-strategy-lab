@@ -2,7 +2,7 @@ export const QBR_SCENARIOS = {
     pipelineSurge: {
         id: 'pipelineSurge',
         label: 'Traffic Dip, Pipeline Surge',
-        clientName: 'MetricStack Cloud (Series C SaaS)',
+        clientName: 'Regalata Themall Inc. (Series C SaaS)',
         quarter: 'Q3 2026 Business Review',
         statusBadge: '112% NSM Attainment',
         statusClass: 'badge-green',
@@ -17,7 +17,7 @@ export const QBR_SCENARIOS = {
         rawTableRows: [
             { url: '/blog/what-is-observability', sessions: '6,140', delta: '-31%', bounce: '78%', sqls: '0' },
             { url: '/blog/cloud-monitoring-glossary', sessions: '4,890', delta: '-24%', bounce: '81%', sqls: '1' },
-            { url: '/compare/metricstack-vs-datadog', sessions: '1,920', delta: '+68%', bounce: '34%', sqls: '19' },
+            { url: '/compare/regalata-vs-legacy', sessions: '1,920', delta: '+68%', bounce: '34%', sqls: '19' },
             { url: '/solutions/kubernetes-cost-control', sessions: '1,480', delta: '+52%', bounce: '39%', sqls: '14' },
             { url: '/pricing-roi-calculator', sessions: '1,150', delta: '+41%', bounce: '28%', sqls: '12' }
         ],
@@ -58,7 +58,7 @@ export const QBR_SCENARIOS = {
     turnaround: {
         id: 'turnaround',
         label: 'Behind Pace (Turnaround)',
-        clientName: 'CoreVault Identity (Enterprise SaaS)',
+        clientName: 'Savlanta Bananas (Enterprise SaaS)',
         quarter: 'Q2 2026 Business Review',
         statusBadge: '78% NSM Attainment',
         statusClass: 'badge-amber',
@@ -86,7 +86,7 @@ export const QBR_SCENARIOS = {
         ],
         whatWorked: [
             'Screaming Frog crawl audit isolated 412 broken legacy URLs from April\'s CMS migration before high-intent pages lost authority permanently.',
-            '"CoreVault vs. Okta" stayed resilient (+12% sessions, 9 SQLs) even during the migration dip.'
+            '"Savlanta Bananas vs. Okta" stayed resilient (+12% sessions, 9 SQLs) even during the migration dip.'
         ],
         whatStalled: [
             'April website redesign accidentally dropped 301 redirects on 18 high-converting integration pages, causing an immediate 28% drop in non-brand clicks.',

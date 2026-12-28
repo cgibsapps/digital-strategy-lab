@@ -106,7 +106,7 @@ export function evaluateJourney(state) {
 {% else %}
   <h1>Discover the Stories Readers Loved Most This Week</h1>
 {% endif %}
-<a href="https://example.org/offer?utm_source=braze&utm_medium=email&utm_campaign=${utmCampaign}&utm_content={{interest}}">
+<a href="https://doomeristconsumerist.org/offer?utm_source=braze&utm_medium=email&utm_campaign=${utmCampaign}&utm_content={{interest}}">
   ${ctaLabel}
 </a>`;
 

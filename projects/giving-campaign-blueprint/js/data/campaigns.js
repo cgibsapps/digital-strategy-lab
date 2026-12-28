@@ -1,8 +1,8 @@
 export const CAMPAIGNS = {
     foundersGala: {
         id: 'foundersGala',
-        label: 'Annual Founders Gala',
-        urlPath: 'giving.university.edu/founders-gala',
+        label: 'Doomerist Consumerist Annual Impact Gala',
+        urlPath: 'giving.doomeristconsumerist.org/founders-gala',
         audience: 'Major donors, alumni leaders & corporate sponsors',
         goal: 'Drive table sponsorships, individual tickets & scholarship gifts',
         beforeFlyer: {
@@ -79,7 +79,7 @@ export const CAMPAIGNS = {
     givingDay: {
         id: 'givingDay',
         label: '24-Hour Giving Day',
-        urlPath: 'giving.university.edu/giving-day',
+        urlPath: 'giving.doomeristconsumerist.org/giving-day',
         audience: 'Broad alumni base, young alumni, faculty, staff & parents',
         goal: 'Maximize donor participation count & unlock matching challenge gifts',
         beforeFlyer: {
@@ -144,7 +144,7 @@ export const CAMPAIGNS = {
     scholarshipDrive: {
         id: 'scholarshipDrive',
         label: 'Scholarship Endowment Drive',
-        urlPath: 'giving.university.edu/first-gen-scholars',
+        urlPath: 'giving.doomeristconsumerist.org/first-gen-scholars',
         audience: 'Planned-giving prospects, alumni benefactors & foundation officers',
         goal: 'Generate major-gift inquiries, multi-year pledges & retention grants',
         beforeFlyer: {
@@ -199,7 +199,7 @@ export const CAMPAIGNS = {
     alumniWeekend: {
         id: 'alumniWeekend',
         label: 'Alumni Homecoming Weekend',
-        urlPath: 'alumni.university.edu/homecoming',
+        urlPath: 'alumni.doomeristconsumerist.org/homecoming',
         audience: 'Returning alumni, reunion classes & local alumni families',
         goal: 'Simplify mobile schedules, boost registrations & weave in reunion class giving',
         beforeFlyer: {

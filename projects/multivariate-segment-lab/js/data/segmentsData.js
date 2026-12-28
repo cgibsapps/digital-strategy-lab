@@ -11,7 +11,7 @@ export const SEGMENTS = {
             { id: 'C', name: 'Cell C: Generic Subject + Field-Photo Hero & Benefit CTA', ctrPct: 3.10, convPct: 0.58 },
             { id: 'D', name: 'Cell D (Combo): Curiosity Subject + Field-Photo Hero + Benefit CTA', ctrPct: 3.72, convPct: 0.74 }
         ],
-        recommendation: 'Roll out Cell D to the remaining holdout list — combining a curiosity subject line with authentic field photography drives +55% higher CTR and +76% stronger paid conversions than control.'
+        recommendation: 'Roll out Cell D to the remaining holdout list. Combining great imagery with clear proof of the actual work done drives +55% higher clicks and +76% stronger conversions than text heavy filler.'
     },
     active: {
         id: 'active',

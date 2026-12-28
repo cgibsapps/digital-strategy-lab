@@ -7,7 +7,7 @@ export const POD_ROLES = [
 
 export const BASE_TASKS = [
     {
-        id: 't1', title: 'Flagship Campaign Finance Report Rollout (Web + Graphics + Launch)',
+        id: 't1', title: 'The Doomerist Consumerist Foundation Impact Rollout (Web + Imagery + Launch)',
         priority: 'Core', pausable: false, paused: false, breaking: false,
         hrs: { design: 10, video: 8, social: 8, fundraising: 8 }
     },
@@ -22,7 +22,7 @@ export const BASE_TASKS = [
         hrs: { design: 4, video: 12, social: 4, fundraising: 2 }
     },
     {
-        id: 't4', title: 'Website Homepage Archive Refresh (With Backend Web Vendor)',
+        id: 't4', title: 'Regalata Themall Inc. Website Refresh (Verify You Are Talking to the Actual Builder)',
         priority: 'Planned', pausable: true, paused: false, breaking: false,
         hrs: { design: 8, video: 2, social: 2, fundraising: 4 }
     },
@@ -35,7 +35,7 @@ export const BASE_TASKS = [
 
 export const BREAKING_TASK = {
     id: 'breaking-1',
-    title: 'BREAKING: Major FOIA Document Release + Rapid-Response Press & Donor Surge',
+    title: 'SURPRISE: Major Campaign Kept Quiet Until 3 Weeks Out (Overheard Near the Water Fountain)',
     priority: 'URGENT', pausable: false, paused: false, breaking: true,
     hrs: { design: 10, video: 11, social: 11, fundraising: 10 }
 };

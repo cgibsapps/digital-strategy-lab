@@ -58,5 +58,20 @@ export const MONEY_CHANNELS = [
         whatsDisclosed: 'Contracts, fee totals, media outreach, and lists of U.S. officials contacted—filed with the Justice Department every 6 months.',
         whatsHidden: 'Lobbyists who register under the weaker domestic Lobbying Disclosure Act (LDA) instead of FARA, or unregistered back-channel advisors.',
         redFlags: 'Former senior U.S. officials advising foreign state-backed entities without filing timely FARA disclosures.'
+    },
+    {
+        id: 'wealthy-subsidies',
+        label: 'Billionaire Tax Loopholes & Public Subsidies',
+        filingForm: 'Federal Tax Expenditures & State Subsidy Ledgers',
+        limitLabel: 'Billions Annually in Quiet Subsidies',
+        transparencyScore: 22,
+        disclosedPct: 22,
+        delayedPct: 28,
+        hiddenPct: 50,
+        summary: 'Explains how ultra wealthy owners borrow against stock, defer capital gains indefinitely, and collect public tax subsidies while regular paychecks get taxed every two weeks.',
+        whereFrom: 'Capital gains deferral, stepped up basis rules, carried interest, and local corporate tax abatements backed by taxpayer funds.',
+        whatsDisclosed: 'High level aggregate estimates in Treasury tax expenditure tables, rarely tied to individual beneficiaries.',
+        whatsHidden: 'Exact effective tax rates paid by individual billionaires and how much public infrastructure or school funding gets traded away for private subsidies.',
+        redFlags: 'A narrative claiming billionaires are purely self made while their companies quietly collect nine figure public subsidies and pay lower effective rates than teachers.'
     }
 ];

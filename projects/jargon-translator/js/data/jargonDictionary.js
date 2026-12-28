@@ -1,10 +1,24 @@
 export const JARGON_RULES = [
     {
+        pattern: /\baround the bend\b/gi,
+        phrase: 'around the bend',
+        polite: 'coming up in the next few weeks',
+        real: 'vaguely planned with no actual date attached',
+        blunt: 'nobody has put this on a calendar yet'
+    },
+    {
+        pattern: /\bput a pin in (it|that|this)\b/gi,
+        phrase: 'put a pin in it',
+        polite: 'revisit this after the current sprint',
+        real: 'drop this idea into a drawer and probably never open it again',
+        blunt: 'we are quietly burying this topic forever'
+    },
+    {
         pattern: /\bcircle back\b/gi,
         phrase: 'circle back',
         polite: 'follow up next week',
-        real: 'stall until we forget or have an actual answer',
-        blunt: 'ignore this until Thursday and hope it resolves itself'
+        real: 'pretend we will follow up even though nobody ever circles back',
+        blunt: 'this conversation is officially over and neither of us is emailing again'
     },
     {
         pattern: /\bper my last email\b/gi,
@@ -170,6 +184,11 @@ export const JARGON_RULES = [
 ];
 
 export const CORPORATE_SAMPLES = [
+    {
+        id: 'latrellPing',
+        label: 'LaTrell Jackson Eye Roll Special',
+        text: 'The thing is, we have a big Regalata Themall launch around the bend so let us put a pin in the actual user questions, circle back next Thursday, and leverage our scalable ecosystem to align on cross functional synergies.'
+    },
     {
         id: 'classicSync',
         label: 'Classic Alignment Email',

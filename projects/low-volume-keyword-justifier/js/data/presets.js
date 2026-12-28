@@ -1,7 +1,7 @@
 export const KW_PRESETS = {
     midmarket: {
         id: 'midmarket',
-        label: 'Mid-Market SaaS ($35k ACV)',
+        label: 'Regalata Themall Inc. ($35k ACV)',
         bofuKeyword: 'SOC 2 compliance automation pricing',
         tofuKeyword: 'what is SOC 2 compliance',
         acv: 35000,
@@ -16,7 +16,7 @@ export const KW_PRESETS = {
     },
     enterprise: {
         id: 'enterprise',
-        label: 'Enterprise Cloud ($75k ACV)',
+        label: 'Westheimer Cloud ($75k ACV)',
         bofuKeyword: 'enterprise kubernetes security vendor comparison',
         tofuKeyword: 'kubernetes security best practices',
         acv: 75000,
@@ -31,7 +31,7 @@ export const KW_PRESETS = {
     },
     smb: {
         id: 'smb',
-        label: 'SMB SaaS ($6k ACV)',
+        label: 'Savlanta Bananas Events ($6k ACV)',
         bofuKeyword: 'multi state payroll software for remote teams',
         tofuKeyword: 'how does payroll tax work',
         acv: 6000,

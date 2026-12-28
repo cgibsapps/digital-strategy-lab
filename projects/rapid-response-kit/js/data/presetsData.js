@@ -25,5 +25,14 @@ export const RR_PRESETS = [
         receipt: 'OGE Form 278e Public Financial Disclosure + Federal Register Waiver Notices.',
         status: 'Ethics Review Requested',
         whyItMatters: 'Public trust depends on officials recusing themselves whenever their personal finances overlap with government decisions.'
+    },
+    {
+        id: 'dc-statehood-tax',
+        label: 'DC Statehood & Tax Subsidy Brief',
+        headline: 'New Public Ledger Shows Billions in Quiet Subsidies While DC Taxpayers Still Lack Voting Representation',
+        finding: 'Public tax expenditure tables and state subsidy filings show billionaire backed corporations receiving nine figure tax breaks while over 700,000 Washington, DC residents still have zero voting senators.',
+        receipt: 'Treasury Tax Expenditure Report + IRS Statistics of Income Federal Tax Collections by Jurisdiction.',
+        status: 'Plain English Public Brief Published',
+        whyItMatters: 'When you strip away the jargon, people deserve to see who actually funds the government, who receives the subsidies, and who gets a real vote.'
     }
 ];

@@ -56,6 +56,11 @@ export const SCOPING_FACTORS = [
 ];
 
 export const CLIENT_PRESETS = {
+    wixStandoff: {
+        id: 'wixStandoff',
+        label: 'The Wix Familiarity Standoff (LaTrell Jackson)',
+        factors: { budget: 'mid', integrations: 'moderate', design: 'customBrand', seoScale: 'growing', staffComfort: 'guided', timeline: 'standard' }
+    },
     growingNonprofit: {
         id: 'growingNonprofit',
         label: 'Growing Nonprofit (Donor CRM + Blog)',
@@ -92,7 +97,7 @@ export const PLATFORMS = {
         label: 'WordPress + Divi / WPBakery Child Theme',
         hosting: 'Flywheel Managed WordPress (Staging + Nightly Backups)',
         bestFor: 'Growing nonprofits and SMBs that need strong SEO, donor forms, and visual drag-and-drop editing for marketing staff.',
-        whyPick: 'Gives clients total WordPress flexibility and full SEO control while letting trained staff safely update modules after launch using locked brand presets.',
+        whyPick: 'The thing is, when a longtime client asks for Wix only because they already know where the buttons live, a clean WordPress build gives them far stronger customization while still staying genuinely easy to edit after a short walkthrough.',
         careNote: 'Include a custom child theme for global CSS guardrails plus a Flywheel Care Plan for monthly plugin security.'
     },
     squarespace: {
@@ -109,6 +114,6 @@ export const PLATFORMS = {
         hosting: 'Built-In Wix Cloud + App Market',
         bestFor: 'Fast local business promos, simple event microsites, or clients already deeply embedded in Wix Bookings/Events.',
         whyPick: 'Enables fast visual turnarounds and simple built-in event tools without configuring external servers or WordPress plugins.',
-        careNote: 'Avoid for large SEO libraries or complex third-party enterprise CRM integrations due to export and customization limits.'
+        careNote: 'Customization ceilings show up fast here. If a client insists on Wix after an honest hour of tradeoffs, scratch the WordPress pitch cleanly and scope strictly within what Wix actually handles well.'
     }
 };

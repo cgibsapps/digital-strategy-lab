@@ -29,25 +29,25 @@ export const ROADBLOCK_PRESETS = {
     croLeak: {
         id: 'croLeak',
         label: 'Conversion Leak (Not an SEO Problem)',
-        clientName: 'MetricStack Cloud',
+        clientName: 'Regalata Themall Inc.',
         gauges: { visibility: 'green', ctr: 'green', conversion: 'red', quality: 'green' }
     },
     aiCtrDrain: {
         id: 'aiCtrDrain',
         label: 'AI Overview Click Drain',
-        clientName: 'CloudPulse Security',
+        clientName: 'Savlanta Bananas',
         gauges: { visibility: 'green', ctr: 'red', conversion: 'warn', quality: 'green' }
     },
     techCrawlDrop: {
         id: 'techCrawlDrop',
         label: 'Traffic Drop (Technical Crawl)',
-        clientName: 'CoreVault Identity',
+        clientName: 'The Doomerist Consumerist Foundation',
         gauges: { visibility: 'red', ctr: 'warn', conversion: 'green', quality: 'green' }
     },
     salesRejecting: {
         id: 'salesRejecting',
         label: 'Sales Rejecting Leads',
-        clientName: 'StrataOps RevTech',
+        clientName: 'Westheimer Cloud Systems',
         gauges: { visibility: 'green', ctr: 'green', conversion: 'green', quality: 'red' }
     }
 };

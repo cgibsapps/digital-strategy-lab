@@ -1,9 +1,32 @@
 export const SUPPORT_CASES = {
+    hauntedPdfs: {
+        id: 'hauntedPdfs',
+        label: '"Half the Buttons on Our Inherited Site Are Just JPEGs!"',
+        clientName: 'Regalata Themall Inc.',
+        sender: 'LaTrell Jackson (Operations Lead)',
+        rawEmail: 'We just inherited our old microsite from a previous vendor and visitors keep emailing us because nothing clicks. Also nobody can find our address or use the search bar.',
+        techLayer: 'Legacy CMS Architecture & UX Hygiene',
+        priority: 'P1 Urgent (Broken Navigation & Accessibility)',
+        priorityClass: 'badge-red',
+        scopeRuling: 'Discovery Audit + Rebuild Sprint',
+        effort: '4 to 6 hrs (triage + clean page conversion)',
+        devDiagnosis: 'Classic haunted house website: raw PDFs and JPEGs were slapped onto pages instead of real HTML links, the search widget points nowhere, and contact info is buried inside an image.',
+        devChecklist: [
+            'Replace every static JPEG button and trapped PDF flyer with semantic HTML buttons and accessible text.',
+            'Restore a working site search bar and pin clear contact and address information in the header and footer.',
+            'Confirm with the client who actually owns the live hosting and domain logins before touching production.'
+        ],
+        aeQuestions: [
+            'Which top three pages get the most visitor questions right now so we rescue those first?',
+            'Do you have the editable text for those PDFs, or should we extract and rewrite them into clean web pages?',
+            'Can you confirm who on the previous vendor team actually built the theme so we know what custom scripts exist?'
+        ]
+    },
     formDown: {
         id: 'formDown',
         label: '"Contact Form Stopped Sending Leads!"',
-        clientName: 'Oakwood Food Bank',
-        sender: 'Rachel (Development Director)',
+        clientName: 'The Doomerist Consumerist Foundation',
+        sender: 'LaTrell Jackson (Operations Lead)',
         rawEmail: 'Hey! A volunteer just told me they filled out our contact form yesterday and we never got an email. Can someone check if our website is broken??',
         techLayer: 'SMTP / DNS Email Authentication',
         priority: 'P1 Urgent (Lead / Donor Loss)',
@@ -25,7 +48,7 @@ export const SUPPORT_CASES = {
     mobileWeird: {
         id: 'mobileWeird',
         label: '"Homepage Looks Weird on My Phone!"',
-        clientName: 'Piedmont Arts Council',
+        clientName: 'Savlanta Bananas',
         sender: 'David (Marketing Manager)',
         rawEmail: 'Hi team, I just pulled up our homepage on my phone before a board meeting and the top section looks totally weird and cut off. Help!',
         techLayer: 'CSS / Divi Responsive Breakpoint + Cache',
@@ -94,7 +117,7 @@ export const SUPPORT_CASES = {
     sslWarning: {
         id: 'sslWarning',
         label: '"Browser Says Not Secure!"',
-        clientName: 'Carolina Youth Mentoring',
+        clientName: 'Regalata Themall Inc.',
         sender: 'Tanya (Executive Director)',
         rawEmail: 'A major donor just emailed saying Chrome warned them our website is "Not Secure" when they tried to donate. Please fix immediately!',
         techLayer: 'SSL Certificate / Mixed-Content HTTPS',

@@ -16,7 +16,7 @@ export const SME_ROLES = {
             },
             {
                 tag: '3. Competitor Blind Spot',
-                q: `Where do competing tools look fine in a sales demo for ${topic}, but quietly break down once a customer scales into production?`,
+                q: `Where do competing tools or outside vendors look shiny in a pitch for ${topic}, and how can a buyer make sure they are talking to the actual person who built the work instead of just the folks cutting checks?`,
                 why: `Gives concrete differentiation for ${stage} comparison tables.`
             },
             {

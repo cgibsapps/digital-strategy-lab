@@ -19,7 +19,7 @@ export const SOP_PLAYBOOKS = {
                 steps: [
                     'Keep main synced to production and staging synced to the online staging server; do all feature/bug work in short-lived feature/* branches.',
                     'Enqueue child styles/scripts cleanly via wp_enqueue_scripts() with version cache-busting — zero inline CSS hacks.',
-                    'Sanitize/escape all PHP template outputs (esc_html, esc_url, esc_attr) to maintain agency security standards.'
+                    'Sanitize/escape all PHP template outputs, read the actual error message before rewriting ten files over a missing semicolon, and verify any outside contractor lets you speak directly to the person who built their portfolio work.'
                 ]
             },
             {
