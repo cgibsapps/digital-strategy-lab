@@ -5,7 +5,7 @@
   "parentWorkbench": null,
   "parentTitle": "NPR Station Fundraising Portal (8 Tools · Selective Dual View)",
   "track": "NPR Network Philanthropy Showcase",
-  "eyebrowOverride": "NPR Network Philanthropy • Tool Overview",
+  "eyebrowOverride": "NPR Network Philanthropy · Tool Overview",
   "hiddenTabs": [
     "brain",
     "build"
@@ -13,21 +13,21 @@
   "hideCopyButton": true,
   "hideGuideLink": true,
   "hideBuildDetails": true,
-  "oneLiner": "Plain-English tools built for NPR Collaboration, Music, and Membership stations — showing NPR Team View and Local Station View only where both sides need one, plus a dedicated Tier Benefits page and a live 50% Month-1 Shared Resource Library example.",
-  "problem": "Most station tracking, inbox replies, tour scoring, and CRM logs belong on the NPR team's desk — while busy station managers just need their tier benefits, funding checklist, empathetic training steps, up-to-date guides, and donor permission controls.",
-  "analogy": "Like a welcoming community library with a calm front desk for station visitors (Tabs 01–06) and a tidy staff desk in the back (Tabs 07–08) so neither side sees clutter meant for the other.",
-  "originalityNotice": "I put this entire portal together because I genuinely care about public media and believe I could be a major asset to NPR. Please enjoy clicking through it — and out of respect for the time and thought behind it, I kindly ask that no one copy, reuse, or borrow these tools, layouts, or ideas without working with me.",
+  "oneLiner": "Simple tools built for NPR Collaboration, Music, and Membership stations, showing NPR Team View and Local Station View only where both sides need one, plus a Tier Benefits page and a live 50% Month-1 Shared Resource Library example.",
+  "problem": "Most station tracking, inbox replies, tour scoring, and CRM notes belong on the NPR team's desk, while busy station managers just need their tier benefits, funding checklist, short training steps, current guides, and donor permission controls.",
+  "analogy": "Like a community library with a simple front counter for station visitors (Tabs 01 to 06) and a tidy staff desk in the back (Tabs 07 to 08) so neither side sees clutter meant for the other.",
+  "originalityNotice": "Original concept and tools by Christian Gibson. Please don't reuse or copy without asking.",
   "ingredients": {
-    "staticData": "Eight made-up example stations across Collaboration, Music, and Membership tiers, plain-English FY27 tier benefit tables, empathetic 90-day training checklists, and updated Collaborative Fundraising Guidelines examples.",
-    "liveFeeds": "None — runs 100% locally in your browser with zero logins, zero passwords, and zero external accounts required.",
-    "storagePrivacy": "Everything you click, check off, or submit saves privately in your own browser (localStorage) so both NPR Team View and Local Station View stay synced during your visit."
+    "staticData": "Eight example stations across Collaboration, Music, and Membership tiers, FY27 tier benefit tables, 90-day training checklists, and updated Collaborative Fundraising Guidelines examples.",
+    "liveFeeds": "Runs locally in your browser with no logins, passwords, or external accounts needed.",
+    "storagePrivacy": "Everything you click, check off, or submit saves privately in your browser (localStorage) so both NPR Team View and Local Station View stay synced during your visit."
   },
   "elements": [
     {
       "selector": "#viewSwitcherBar",
       "name": "Context-Aware View Switcher",
       "kind": "View Switch",
-      "whatItDoes": "Shows the NPR Team View | Local Station View toggle only on shared tools (02–06), a clean Station Page bar on 01 Tier Benefits, and an NPR Team Only banner on 07–08.",
+      "whatItDoes": "Shows the NPR Team View | Local Station View toggle only on shared tools (02 to 06), a Station Page bar on 01 Tier Benefits, and an NPR Team Only banner on 07 to 08.",
       "behindTheScenes": "Reads each tab's view scope automatically and hides Tabs 07 and 08 from the tab bar whenever Local Station View is active."
     },
     {
@@ -41,7 +41,7 @@
       "selector": "#portalStage",
       "name": "Interactive Tool Workspace",
       "kind": "Workspace",
-      "whatItDoes": "Displays the active tool — checklists, live help-call flags, the 50% Month-1 library tracker, tour priority scorer, written donor permission lock, or council agenda builder.",
+      "whatItDoes": "Displays the active tool: checklists, live help-call flags, the 50% Month-1 library tracker, tour priority scorer, written donor permission lock, or council agenda builder.",
       "behindTheScenes": "Both NPR Team View and Local Station View read from the same browser state, so requesting a help call or opening a guide as a station updates the NPR team dashboard right away."
     },
     {

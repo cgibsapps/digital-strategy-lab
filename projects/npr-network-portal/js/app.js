@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NPR Station Fundraising Portal — Selective Dual-View Controller (v4)
+   NPR Station Fundraising Portal: Selective Dual-View Controller (v4)
    - Only shows "NPR Team View | Local Station View" on tabs where BOTH apply:
        01 benefits    -> Station Page only (no fake Team toggle)
        02 readiness   -> Both Views (help-call button flips NPR side live!)
@@ -18,7 +18,7 @@
   const ENGINE = window.NPR_PORTAL_ENGINE;
   if (!DATA || !ENGINE) return;
 
-  const TOUR_KEY = 'wb_tour_seen_npr-network-portal_v5';
+  const TOUR_KEY = 'wb_tour_seen_npr-network-portal_v6';
 
   const DEFAULT_STATE = {
     preferredView: 'team', // 'team' | 'station'
@@ -38,7 +38,7 @@
     repoTaskFilter: 'all',
     selectedMacroId: DATA.inboxMacros[0].id,
     macroStation: 'WBLU-FM',
-    macroLead: 'Maya',
+    macroLead: 'Tanya',
     macroCounts: Object.fromEntries(DATA.inboxMacros.map(m => [m.id, m.repeatCount])),
     stationHelpMessages: [],
 
@@ -63,8 +63,8 @@
 
     councilThemes: DATA.councilThemes,
     selectedThemeIds: ['th-1', 'th-2', 'th-4'],
-    coChairNames: 'Rachel Osei (WPTC-FM) & Elena Vasquez (WBAY-FM)',
-    meetingDate: 'FY27 Q2 — Third Thursday',
+    coChairNames: 'Rachel Osei (WPTC-FM) & Keisha Grant (WBAY-FM)',
+    meetingDate: 'FY27 Q2 (Third Thursday)',
     crmLogs: DATA.crmLogs
   };
 
@@ -75,22 +75,22 @@
   const TOUR_SLIDES = [
     {
       kicker: 'Step 1 of 3 · Welcome',
-      title: 'Two views — only where both sides actually need one',
-      body: 'Most day-to-day tracking belongs on the NPR team’s desk, while local station managers just need a calm page with their tier benefits, funding checklist, and up-to-date guides. Each tab below only shows a Team vs. Station switch when both sides actually use it.'
+      title: 'Two views, only where both sides need one',
+      body: 'Most day-to-day tracking belongs on the NPR team’s desk, while local station managers just need a simple page with their tier benefits, funding checklist, and current guides. Each tab only shows a Team vs. Station switch when both sides use it.'
     },
     {
       kicker: 'Step 2 of 3 · How the 8 Tabs Split Up',
-      title: 'Clear boundaries so neither side sees clutter',
+      title: 'Clear split between station pages and internal tools',
       bullets: [
-        '01 Tier Benefits — Made for local stations (Collaboration, Music, Membership) to see what comes with their tier and how to claim it.',
-        '02 to 06 (Shared Tools) — Show an NPR Team View | Local Station View switcher at the top. Try asking for a 10-min help call or opening a guide as a station, then switch back to NPR Team View to see it update live.',
-        '07 Shared Inbox & Replies + 08 Council & Station Notes — NPR Team Only. These stay completely hidden in Local Station View because stations do not need them.'
+        '01 Tier Benefits: Built for local stations (Collaboration, Music, Membership) to see what comes with their tier and how to claim it.',
+        '02 to 06 (Shared Tools): Include the NPR Team View | Local Station View switcher at the top. Changes made in Station View show up right away when you switch back to NPR Team View.',
+        '07 Shared Inbox & Replies + 08 Council & Station Notes: NPR Team Only. These stay hidden in Local Station View.'
       ]
     },
     {
-      kicker: 'Step 3 of 3 · Try Two Quick Flows',
-      title: 'Made-up examples, live browser updates',
-      body: 'In Local Station View, click "Ask NPR for a 10-Min Help Call" in Tool 02 and watch it flip to "Call This Station Today" on the NPR side. Or pick KSND-FM in Tool 03 and read a guide to push the Month-1 Shared Resource Library goal from 38% to 50%.'
+      kicker: 'Step 3 of 3 · Two Quick Things to Try',
+      title: 'Example data, live browser updates',
+      body: 'In Local Station View, click "Ask NPR for a 10-Min Help Call" in Tool 02 and watch it flip to "Call This Station Today" on the NPR side. Or switch to KSND-FM in Tool 03 and open a guide to push the Month-1 library count from 38% to 50%.'
     }
   ];
 
@@ -230,7 +230,7 @@
       bar.innerHTML = `
         <div class="view-context-note">
           <span class="badge badge-blue" style="margin-right:0.45rem;">Station Page</span>
-          <strong>Made for local stations</strong> to see what comes with their tier — no separate internal view needed. Any NPR staffer can open this same page to double-check a tier rule.
+          <strong>Station Page:</strong> Built for local stations to see what comes with their tier. NPR staff can open this same page anytime to double-check a rule.
         </div>
         <div style="display:flex; gap:0.55rem; align-items:center; flex-wrap:wrap;">
           <label class="station-picker-pill">
@@ -247,9 +247,9 @@
       bar.innerHTML = `
         <div class="view-context-note">
           <span class="badge badge-black" style="margin-right:0.45rem;">NPR Team Only</span>
-          <strong>Internal tool (hidden from local stations).</strong> Stations do not need an inbox reply queue, Advisory Council agenda builder, or internal Salesforce notes — they send questions and ideas from <strong>Shared Resource Library</strong>.
+          <strong>Internal NPR Team Tool:</strong> Hidden from local stations. Stations send questions and topic ideas from <strong>Shared Resource Library</strong>.
         </div>
-        <button type="button" class="btn btn-sm btn-npr-blue" id="jumpStationViewFromTeamOnly">See What Stations See Instead &rarr;</button>
+        <button type="button" class="btn btn-sm btn-npr-blue" id="jumpStationViewFromTeamOnly">Open Station View</button>
       `;
     } else {
       const isStation = getEffectiveView(mod) === 'station';
@@ -265,7 +265,7 @@
         </div>
         <div class="view-context-note">
           ${isStation
-            ? `<strong>Viewing as ${esc(curStation.callLetters)}:</strong> Simple, private view for this station only — zero internal NPR notes. Updates here sync straight to NPR Team View.`
+            ? `<strong>Viewing as ${esc(curStation.callLetters)}:</strong> Shows only this station’s checklist and records. Updates sync straight to NPR Team View.`
             : `<strong>Viewing as NPR Network Philanthropy:</strong> Full internal view across all stations. Tabs 07 &amp; 08 stay hidden from stations.`
           }
         </div>
@@ -446,7 +446,7 @@
   }
 
   // =========================================================================
-  // TAB 01: TIER BENEFITS PAGE (STATION PAGE — NO TEAM VS. STATION TOGGLE)
+  // TAB 01: TIER BENEFITS PAGE (STATION PAGE: NO TEAM VS. STATION TOGGLE)
   // =========================================================================
   function renderBenefitsPage(stage) {
     const curStation = getActiveStation();
@@ -498,7 +498,7 @@
               <strong style="font-size:0.92rem;">${esc(b.item)}</strong>
               <div style="font-size:0.84rem; color:var(--ink-muted); margin-top:0.15rem;">${esc(b.howToClaim)}</div>
             </div>
-            <button type="button" class="btn btn-sm btn-npr-blue" data-jump-benefit="${esc(b.moduleId)}">${esc(b.cta)} &rarr;</button>
+            <button type="button" class="btn btn-sm btn-npr-blue" data-jump-benefit="${esc(b.moduleId)}">${esc(b.cta)}</button>
           </div>
         `).join('')}
 
@@ -589,7 +589,7 @@
 
     stage.innerHTML = `
       <div class="howto-strip">
-        <strong>Welcome, ${esc(st.devLead)} (${esc(st.callLetters)}):</strong> Everything here is private to your station. Check off steps as you finish them. If you get stuck, click <strong>Ask NPR for a 10-Min Help Call</strong> below — it immediately flips your station to <strong>"Call This Station Today"</strong> on the NPR team’s tracker.
+        <strong>${esc(st.callLetters)} (${esc(st.devLead)}):</strong> Check off items as you finish them, or click <strong>Ask NPR for a 10-Min Help Call</strong> below to flag the NPR team to call you today.
       </div>
 
       <div class="gate-banner ${st.helpCallRequested ? 'gate-locked' : ev.revEligible ? 'gate-unlocked' : 'gate-locked'}">
@@ -602,7 +602,7 @@
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.65rem;">
             <div>
               ${tierBadgeHtml(st.tier)}
-              <h3 style="margin-top:0.4rem;">${esc(st.callLetters)} — My FY27 Checklist</h3>
+              <h3 style="margin-top:0.4rem;">${esc(st.callLetters)}: My FY27 Checklist</h3>
             </div>
             <strong style="font-family:var(--font-mono); color:var(--npr-blue);">${ev.score}% Done</strong>
           </div>
@@ -629,7 +629,7 @@
                 ${st.helpCallNote ? `<div style="margin-top:0.25rem;">Your note: "${esc(st.helpCallNote)}"</div>` : ''}
               </div>
               <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
-                <button type="button" class="btn btn-sm btn-dark" id="jumpTeamCheckBtn">Switch to NPR Team View to See It &rarr;</button>
+                <button type="button" class="btn btn-sm btn-dark" id="jumpTeamCheckBtn">Check NPR Team View</button>
                 <button type="button" class="btn btn-sm" id="cancelHelpCallBtn">Cancel Call Request</button>
               </div>
             ` : `
@@ -639,7 +639,7 @@
               </div>
               <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
                 <button type="button" class="btn btn-npr-red btn-sm" id="requestHelpCallBtn">Ask NPR for a 10-Min Help Call</button>
-                <button type="button" class="btn btn-sm" id="jumpStationBenefitsBtn">Review My Tier Benefits &rarr;</button>
+                <button type="button" class="btn btn-sm" id="jumpStationBenefitsBtn">Review My Tier Benefits</button>
               </div>
             `}
           </div>
@@ -659,7 +659,7 @@
           `}
           <div class="note-callout" style="margin:0; border-left-color:var(--npr-blue); background:var(--npr-blue-soft); border-color:rgba(35,123,189,0.28);">
             <strong style="color:var(--npr-blue-dark);">Connected to the NPR Team</strong>
-            Checking any box or requesting a call updates the NPR Team View right away — so nobody reminds you about a step you already finished.
+            Checking a box or requesting a call updates the NPR Team View right away so you will not get reminders for steps you already finished.
           </div>
         </div>
       </div>
@@ -750,7 +750,7 @@
 
     stage.innerHTML = `
       <div class="howto-strip">
-        <strong>How to use this page (NPR Team View):</strong> Click any station row to inspect it. If a station clicks <strong>"Ask NPR for a 10-Min Help Call"</strong> in Local Station View, they jump straight into <strong>Call This Station Today</strong> with a red flag below.
+        <strong>NPR Team View:</strong> Click any station row to view details or edit its checklist. Any station that requests a 10-minute help call flips straight into <strong>Call This Station Today</strong>.
       </div>
 
       <div class="grid-4" style="margin-bottom:1.15rem;">
@@ -814,7 +814,7 @@
           </div>
 
           <div class="card card-muted" style="margin-top:1.15rem;">
-            <h4>Optional Basic Donor Data Matching — Rough Estimator</h4>
+            <h4>Optional Basic Donor Data Matching Estimator</h4>
             <p style="font-size:0.86rem; color:var(--ink-muted); margin-top:0;">Move the sliders to show a station roughly how many shared supporters they might discover. Numbers are illustrative estimates.</p>
             <div class="grid-3">
               <div class="field-group">
@@ -871,7 +871,7 @@
 
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem; flex-wrap:wrap;">
             <h4 style="margin:0;">Station Checklist</h4>
-            <button type="button" class="btn btn-sm" id="previewAsThisStationBtn">See What ${esc(sel.callLetters)} Sees &rarr;</button>
+            <button type="button" class="btn btn-sm" id="previewAsThisStationBtn">Preview as ${esc(sel.callLetters)}</button>
           </div>
           ${[
             ['tierBriefed', 'Knows what their tier includes for FY27'],
@@ -956,8 +956,8 @@
     const st = getActiveStation();
     return `
       <div class="card card-muted" style="margin-bottom:1.15rem;">
-        <h3 style="margin-bottom:0.25rem;">How Stations Actually Access the Shared Resource Library (Zero Logins)</h3>
-        <p style="font-size:0.86rem; color:var(--ink-muted); margin:0;">To hit the <strong>50% first-month goal</strong>, stations should not have to hunt for a buried intranet folder. Click any of the 3 real entry paths below to see how a station lands straight on the right guide:</p>
+        <h3 style="margin-bottom:0.25rem;">How Stations Access the Shared Resource Library (No Login Needed)</h3>
+        <p style="font-size:0.86rem; color:var(--ink-muted); margin:0;">Stations reach the library in one click from three places they already use. Test any path below to open the updated Collaborative Fundraising Guidelines:</p>
 
         <div class="access-paths-grid">
           <div class="access-path-card" style="--path-accent:var(--npr-red);">
@@ -995,12 +995,12 @@
               <span class="badge badge-black" style="margin-bottom:0.4rem;">Path 3 · Live Answers</span>
               <h4>Support Reply Link</h4>
               <p>Every saved reply from the Network Philanthropy inbox links directly to the live FY27 guide instead of attaching a static PDF that goes stale.</p>
-              <p style="margin-top:0.4rem; font-size:0.8rem;"><em>"Here is the live guide — always kept up to date for FY27..."</em></p>
+              <p style="margin-top:0.4rem; font-size:0.8rem;"><em>"Here is the live FY27 guide (always kept current)..."</em></p>
             </div>
             <button type="button" class="btn btn-sm btn-dark" data-sim-entry="Support reply link">Simulate Opening Reply Link</button>
           </div>
         </div>
-        ${isStation ? `<p style="font-size:0.8rem; color:var(--ink-muted); margin:0;">Clicking any button above opens the updated <strong>Collaborative Fundraising Guidelines</strong> and logs <strong>${esc(st.callLetters)}</strong> as having accessed the library this month.</p>` : `<p style="font-size:0.8rem; color:var(--ink-muted); margin:0;">Try switching to <strong>Local Station View</strong> as a station that has not visited yet (like <strong>KSND-FM</strong> or <strong>KPLN-FM</strong>) and clicking any guide or path above — then switch back to watch the 50% Month-1 counter update live.</p>`}
+        ${isStation ? `<p style="font-size:0.8rem; color:var(--ink-muted); margin:0;">Clicking any button above opens the updated <strong>Collaborative Fundraising Guidelines</strong> and logs <strong>${esc(st.callLetters)}</strong> as having accessed the library this month.</p>` : `<p style="font-size:0.8rem; color:var(--ink-muted); margin:0;">Switch to <strong>Local Station View</strong> as an unvisited station (like <strong>KSND-FM</strong> or <strong>KPLN-FM</strong>) and open any guide to watch the 50% Month-1 counter update live.</p>`}
       </div>
     `;
   }
@@ -1013,7 +1013,7 @@
 
     stage.innerHTML = `
       <div class="howto-strip">
-        <strong>All up-to-date guides in one place (${esc(st.callLetters)}):</strong> Every guide has a clear FY27 date stamp so you never rely on an outdated file. Click <strong>Open &amp; Read</strong> on any guide — especially the newly updated <strong>Collaborative Fundraising Guidelines</strong>.
+        <strong>${esc(st.callLetters)} Library:</strong> Every guide carries a FY27 check date. Click <strong>Open &amp; Read</strong> on any guide below.
       </div>
 
       ${renderAccessPathsBlock(true)}
@@ -1047,7 +1047,7 @@
                 <p style="font-size:0.88rem; color:var(--ink-muted); margin:0.35rem 0 0.55rem;">${esc(doc.summary)}</p>
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:0.6rem; flex-wrap:wrap;">
                   <div style="font-size:0.83rem; flex:1; min-width:190px;"><strong>Short answer:</strong> ${esc(doc.keyTakeaway)}</div>
-                  <button type="button" class="btn btn-sm ${doc.isGuidelines ? 'btn-npr-red' : 'btn-npr-blue'}" data-open-guide="${doc.id}">Open &amp; Read &rarr;</button>
+                  <button type="button" class="btn btn-sm ${doc.isGuidelines ? 'btn-npr-red' : 'btn-npr-blue'}" data-open-guide="${doc.id}">Open &amp; Read</button>
                 </div>
               </div>
             `).join('')}
@@ -1056,8 +1056,7 @@
 
         <div style="display:flex; flex-direction:column; gap:1rem;">
           <div class="card card-accent" style="--card-accent:var(--npr-blue);">
-            <span class="eyebrow-pill eyebrow-blue">Ask NPR Support</span>
-            <h3 style="margin-top:0.45rem;">Send a Quick Question</h3>
+            <h3>Send a Quick Question</h3>
             <p style="font-size:0.85rem; color:var(--ink-muted); margin-top:0;">Sent straight to the NPR team’s inbox (Tab 07 in NPR Team View). Stations never have to manage a ticket system.</p>
             <form id="stationHelpForm">
               <div class="field-group">
@@ -1088,8 +1087,7 @@
           </div>
 
           <div class="card card-accent" style="--card-accent:var(--npr-black);">
-            <span class="eyebrow-pill eyebrow-black">No Committee Seat Needed</span>
-            <h3 style="margin-top:0.45rem;">Suggest an Advisory Council Topic</h3>
+            <h3>Suggest an Advisory Council Topic</h3>
             <p style="font-size:0.84rem; color:var(--ink-muted); margin-top:0;">Even 2-person stations deserve a voice. Your idea goes straight onto the NPR team’s Council Agenda list (Tab 08).</p>
             <form id="stationFeedbackForm">
               <div class="field-group">
@@ -1116,7 +1114,7 @@
         openGuideModal(
           guideDoc,
           wasNew
-            ? `Opened via ${via}! ${st.callLetters} now counts toward the Month-1 goal (${goal.accessed} of ${goal.total} = ${goal.pct}%${goal.goalMet ? ' — 50% Goal Met!' : ''}).`
+            ? `Opened via ${via}! ${st.callLetters} now counts toward the Month-1 goal (${goal.accessed} of ${goal.total} = ${goal.pct}%${goal.goalMet ? ' (50% Goal Met)' : ''}).`
             : `Opened via ${via} as ${st.callLetters} (Month-1 library access: ${goal.accessed} of ${goal.total} = ${goal.pct}%).`
         );
         renderStationLibraryView(stage);
@@ -1132,7 +1130,7 @@
         openGuideModal(
           doc,
           wasNew
-            ? `${st.callLetters} logged in Month-1 access (${goal.accessed} of ${goal.total} = ${goal.pct}%${goal.goalMet ? ' — 50% Goal Met!' : ''}).`
+            ? `${st.callLetters} logged in Month-1 access (${goal.accessed} of ${goal.total} = ${goal.pct}%${goal.goalMet ? ' (50% Goal Met)' : ''}).`
             : ''
         );
         renderStationLibraryView(stage);
@@ -1185,7 +1183,7 @@
 
     stage.innerHTML = `
       <div class="howto-strip">
-        <strong>How to use this page (NPR Team View):</strong> Tracks the job description milestone: <em>"Shared resource repository live and in active use with 50% of stations accessing it in the first month, including updates to the Collaborative Fundraising Guidelines."</em> (Scaled to 8 example stations so 4 of 8 = 50%.)
+        <strong>NPR Team View:</strong> Tracks the 50% Month-1 library access target (scaled to 8 example stations so 4 of 8 = 50%) along with the updated Collaborative Fundraising Guidelines.
       </div>
 
       <div class="grid-3" style="margin-bottom:1.15rem;">
@@ -1287,7 +1285,7 @@
         markStationRepoAccessed(firstUnvisited, via);
         const goalNow = ENGINE.evaluateRepoGoal(state.stations);
         const g = DATA.repositoryItems.find(d => d.isGuidelines) || DATA.repositoryItems[0];
-        openGuideModal(g, `Simulated ${firstUnvisited.callLetters} arriving via ${via}! Month-1 access is now ${goalNow.accessed} of ${goalNow.total} (${goalNow.pct}%${goalNow.goalMet ? ' — 50% Goal Met!' : ''}).`);
+        openGuideModal(g, `Simulated ${firstUnvisited.callLetters} arriving via ${via}! Month-1 access is now ${goalNow.accessed} of ${goalNow.total} (${goalNow.pct}%${goalNow.goalMet ? ' (50% Goal Met)' : ''}).`);
         renderTeamLibraryView(stage);
       });
     });
@@ -1312,8 +1310,7 @@
 
     stage.innerHTML = `
       <div class="empathy-banner">
-        <strong>We know how busy your team is — no rush on any of this.</strong>
-        Between pledge drives, local shows, donor thank-yous, and wearing five hats at once, long training lists are the last thing you need. Skip around, take 10 minutes when you have a breather, and use the green note under each task to see <strong>what you will actually get out of doing it</strong> before you spend the time.
+        <strong>Take this at your own pace.</strong> We know station teams are stretched thin between pledge drives and local shows, so each step lists roughly how long it takes and what you get out of it before you start.
       </div>
 
       <div class="split-layout">
@@ -1353,7 +1350,7 @@
 
         <div class="card">
           <h3>Upcoming Office Hours &amp; Peer Chats</h3>
-          <p style="font-size:0.86rem; color:var(--ink-muted); margin-top:0;">Join only when a topic helps you right now — recordings stay available, and anonymous questions are always welcome.</p>
+          <p style="font-size:0.86rem; color:var(--ink-muted); margin-top:0;">Join whenever a topic is useful. Recordings stay up afterward, and anonymous questions are always welcome.</p>
           <div style="display:flex; flex-direction:column; gap:0.65rem;">
             ${state.cadenceEvents.map(ev => `
               <div style="border:1px solid var(--border); border-radius:7px; padding:0.7rem 0.85rem; background:var(--surface-tint);">
@@ -1386,15 +1383,14 @@
 
     stage.innerHTML = `
       <div class="howto-strip">
-        <strong>How to use this page (NPR Team View):</strong> Manage the 90-day group training checklists (each step explains time + payoff to respect busy station staff), keep the monthly Q&amp;A calendar steady, and track internal NPR promo deadlines on the right.
+        <strong>NPR Team View:</strong> Manage the 90-day training checklists, monthly Q&amp;A calendar, and internal NPR promo deadlines.
       </div>
 
       <div class="split-layout">
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.75rem;">
             <div>
-              <span class="eyebrow-pill eyebrow-black">Group Training &amp; NPR Studio</span>
-              <h3 style="margin-top:0.4rem;">90-Day Checklists (With Time &amp; Payoff)</h3>
+              <h3>90-Day Training Checklists</h3>
             </div>
             <strong style="font-family:var(--font-mono); font-size:0.88rem; color:var(--npr-blue);">${doneSteps} of ${totalSteps} (${pct}%)</strong>
           </div>
@@ -1509,7 +1505,7 @@
       btn.addEventListener('click', () => {
         const sla = DATA.internalSlas.find(x => x.id === btn.dataset.nudgeSla);
         if (!sla) return;
-        copyText(`Hi ${sla.owner} — quick check-in on "${sla.asset}" (${sla.dueDate}). Smaller Collaboration and Music stations really need that ${sla.cushion} so their local staff can schedule everything in time. Are we still looking good, or can I help clear anything up today?`, `Reminder copied for ${sla.team}!`);
+        copyText(`Hey ${sla.owner}, quick check-in on "${sla.asset}" (${sla.dueDate}). Smaller Collaboration and Music stations really need that ${sla.cushion} so their local staff can schedule everything in time. Are we still on track, or can I help with anything today?`, `Reminder copied for ${sla.team}!`);
       });
     });
   }
@@ -1536,7 +1532,7 @@
             </div>
             <div class="grid-2">
               <div class="field-group">
-                <label for="stTourGift">Expected Joint Gift Goal ($ — 0 if thank-you visit)</label>
+                <label for="stTourGift">Expected Joint Gift Goal ($; enter 0 for a thank-you visit)</label>
                 <input id="stTourGift" type="number" min="0" step="1000" class="input" value="25000">
               </div>
               <div class="field-group">
@@ -1585,7 +1581,7 @@
         rationale: document.getElementById('stTourWhy').value.trim()
       };
       const scored = ENGINE.scoreHqTour(reqObj);
-      state.tours.unshift({ id: 'tour-' + Date.now(), stationId: st.id, ...reqObj, score: scored.total, decision: scored.decision, loggedOutcome: 'Received from Local Station View — ready for NPR team scheduling.' });
+      state.tours.unshift({ id: 'tour-' + Date.now(), stationId: st.id, ...reqObj, score: scored.total, decision: scored.decision, loggedOutcome: 'Received from Local Station View (ready for NPR team scheduling).' });
       state.tourForm = reqObj;
       persist();
       renderStationTourRequestView(stage);
@@ -1599,13 +1595,12 @@
 
     stage.innerHTML = `
       <div class="howto-strip">
-        <strong>How to use this page (NPR Team View):</strong> Edit any box on the left to score a tour request using the fair 100-point guide. Requests submitted in Local Station View appear right in the table below.
+        <strong>NPR Team View:</strong> Edit any field on the left to score a tour request. Requests sent from Local Station View show up in the table below.
       </div>
 
       <div class="split-layout">
         <div class="card">
-          <span class="eyebrow-pill">NPR Headquarters Visits</span>
-          <h3 style="margin-top:0.45rem;">Tour Request &amp; Fair Scoring Form</h3>
+          <h3>Tour Request &amp; Scoring Form</h3>
           <div class="grid-2">
             <div class="field-group"><label for="tourStationIn">Station Name</label><input id="tourStationIn" class="input" value="${esc(f.station)}"></div>
             <div class="field-group"><label for="tourTierIn">Station Tier</label><select id="tourTierIn" class="select">${['Collaboration', 'Music', 'Membership'].map(t => `<option value="${t}" ${f.tier === t ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
@@ -1616,7 +1611,7 @@
           </div>
           <div class="grid-2">
             <div class="field-group"><label for="tourStageIn">Fundraising Stage</label><select id="tourStageIn" class="select">${['Ready to Ask Soon', 'Active Joint Cultivation', 'Early Conversations', 'Thank-You Visit Only'].map(s => `<option value="${s}" ${f.stage === s ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
-            <div class="field-group"><label for="tourHostIn">NPR Host Schedule</label><select id="tourHostIn" class="select">${['Available', 'Busy — Needs 3 Weeks', 'Very Busy Week (Waitlist)'].map(h => `<option value="${h}" ${f.hostAvailability === h ? 'selected' : ''}>${h}</option>`).join('')}</select></div>
+            <div class="field-group"><label for="tourHostIn">NPR Host Schedule</label><select id="tourHostIn" class="select">${['Available', 'Busy (Needs 3 Weeks)', 'Very Busy Week (Waitlist)'].map(h => `<option value="${h}" ${f.hostAvailability === h ? 'selected' : ''}>${h}</option>`).join('')}</select></div>
           </div>
           <div class="field-group"><label for="tourRationaleIn">Why This Visit Matters</label><textarea id="tourRationaleIn" class="textarea">${esc(f.rationale)}</textarea></div>
           <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
@@ -1707,13 +1702,13 @@
           <div class="card card-accent" style="--card-accent:${gate.unlocked ? 'var(--green)' : 'var(--npr-red)'}; margin-bottom:1rem;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.55rem;">
               <div><h3 style="margin:0;">${esc(c.title)}</h3><div style="font-size:0.84rem; color:var(--ink-muted); margin-top:0.2rem;">${esc(c.donorLabel)}</div></div>
-              <span class="badge ${gate.unlocked ? 'badge-green' : 'badge-red'}">${gate.unlocked ? 'You Approved Joint Plan' : 'Locked — Waiting on Your Yes'}</span>
+              <span class="badge ${gate.unlocked ? 'badge-green' : 'badge-red'}">${gate.unlocked ? 'You Approved Joint Plan' : 'Locked (Waiting on Your Yes)'}</span>
             </div>
             <p style="font-size:0.88rem; margin:0.4rem 0;"><strong>Giving history:</strong> ${esc(c.givingHistory)}</p>
             <p style="font-size:0.88rem; margin:0.4rem 0 0.85rem;"><strong>Current note:</strong> ${esc(c.stationPosition)}</p>
             <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
-              <button type="button" class="btn btn-npr-blue btn-sm" data-st-approve="${c.id}">Say "Yes" — OK to Plan Together</button>
-              <button type="button" class="btn btn-npr-red btn-sm" data-st-pause="${c.id}">Pause — Please Call Us First</button>
+              <button type="button" class="btn btn-npr-blue btn-sm" data-st-approve="${c.id}">Say "Yes" (OK to Plan Together)</button>
+              <button type="button" class="btn btn-npr-red btn-sm" data-st-pause="${c.id}">Pause (Please Call Us First)</button>
             </div>
           </div>
         `;
@@ -1757,7 +1752,7 @@
 
     stage.innerHTML = `
       <div class="howto-strip">
-        <strong>How to use this page (NPR Team View):</strong> Check or uncheck the 4 written permission boxes to test the red/green lock, or click <strong>Copy 1-Page Summary</strong> to send the facts fairly to the Director when teams disagree. (The Director summary stays strictly internal.)
+        <strong>NPR Team View:</strong> Toggle the 4 permission boxes to test the outreach lock, or copy/print the internal 1-page summary for Director review.
       </div>
       <div class="filter-bar">
         ${state.cases.map(c => `<button type="button" class="pill-toggle ${c.id === activeCase.id ? 'is-active' : ''}" data-case-id="${c.id}">${esc(c.title)}</button>`).join('')}
@@ -1825,7 +1820,7 @@
   }
 
   // =========================================================================
-  // TAB 07: SHARED INBOX & REPLIES (NPR TEAM ONLY — NO STATION VIEW)
+  // TAB 07: SHARED INBOX & REPLIES (NPR TEAM ONLY: NO STATION VIEW)
   // =========================================================================
   function renderInboxModule(stage) {
     const activeMacro = DATA.inboxMacros.find(m => m.id === state.selectedMacroId) || DATA.inboxMacros[0];
@@ -1834,12 +1829,12 @@
 
     stage.innerHTML = `
       <div class="howto-strip">
-        <strong>Internal NPR Team Tool (no Station View):</strong> Owns the shared Network Philanthropy inbox. Pick a recurring question to see if it should get a saved plain-English reply linking straight to the Shared Resource Library — or a phone call.
+        <strong>Internal NPR Team Tool:</strong> Pick a common station question to grab a short reply linked to the Shared Resource Library, or flag it for a phone call.
       </div>
 
       <div class="grid-3" style="margin-bottom:1.15rem;">
         <div class="kpi-tile"><div class="kpi-label">Most Common Repeat Question</div><div class="kpi-value">${Math.max(...Object.values(state.macroCounts))}x</div><div class="kpi-sub">Flagged at 15+ to move into newsletter</div></div>
-        <div class="kpi-tile"><div class="kpi-label">Saved Plain-English Replies</div><div class="kpi-value">${DATA.inboxMacros.length}</div><div class="kpi-sub">All link to live FY27 guides (no stale PDFs)</div></div>
+        <div class="kpi-tile"><div class="kpi-label">Saved Replies</div><div class="kpi-value">${DATA.inboxMacros.length}</div><div class="kpi-sub">All link to live FY27 guides</div></div>
         <div class="kpi-tile"><div class="kpi-label">New Station Questions Received</div><div class="kpi-value">${state.stationHelpMessages.length}</div><div class="kpi-sub">Submitted via Shared Resource Library</div></div>
       </div>
 
@@ -1897,7 +1892,7 @@
   }
 
   // =========================================================================
-  // TAB 08: COUNCIL & STATION NOTES (NPR TEAM ONLY — NO STATION VIEW)
+  // TAB 08: COUNCIL & STATION NOTES (NPR TEAM ONLY: NO STATION VIEW)
   // =========================================================================
   function renderCouncilModule(stage) {
     const selectedThemes = state.councilThemes.filter(t => state.selectedThemeIds.includes(t.id));
@@ -1905,13 +1900,12 @@
 
     stage.innerHTML = `
       <div class="howto-strip">
-        <strong>Internal NPR Team Tool (no Station View):</strong> Check topics on the left to build a 60-minute Advisory Council co-chair agenda. Suggestions submitted by stations inside Shared Resource Library appear here automatically. Save Salesforce-style call notes at the bottom.
+        <strong>Internal NPR Team Tool:</strong> Check topics on the left to build a 60-minute Advisory Council agenda, or save a Salesforce-style station note below.
       </div>
 
       <div class="split-layout">
         <div class="card">
-          <span class="eyebrow-pill eyebrow-black">Hearing Every Station</span>
-          <h3 style="margin-top:0.4rem;">Council Topics vs. Small-Station Emails</h3>
+          <h3>Council Topics vs. Small-Station Emails</h3>
           ${state.councilThemes.map(t => {
             const checked = state.selectedThemeIds.includes(t.id);
             return `
@@ -2038,7 +2032,7 @@
         ? `<ul style="padding-left:1.15rem; margin:0.45rem 0; font-size:0.92rem; display:grid; gap:0.45rem;">${s.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>`
         : `<p style="margin:0.45rem 0 0; font-size:0.95rem; color:var(--ink-muted);">${esc(s.body)}</p>`;
     }
-    if (nextBtn) nextBtn.textContent = tourSlideIndex === TOUR_SLIDES.length - 1 ? 'Start Exploring →' : 'Next →';
+    if (nextBtn) nextBtn.textContent = tourSlideIndex === TOUR_SLIDES.length - 1 ? 'Start Exploring' : 'Next';
   }
 
   // ---------- Boot ----------

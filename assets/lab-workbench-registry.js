@@ -2878,9 +2878,9 @@ window.LAB_WORKBENCH_REGISTRY = {
       "title": "NPR Station Fundraising Portal",
       "shortTitle": "NPR Station Portal",
       "eyebrow": "6 Station-Facing Tools + 2 Internal NPR Team Tools",
-      "desc": "Plain-English tools for Collaboration, Music, and Membership public radio stations — including a dedicated Tier Benefits page, live 50% Month-1 Shared Resource Library demo, empathetic training guides, help-call flags, and internal inbox/council tools hidden from stations.",
-      "cardHook": "8 plain-English tools built with only the views each side needs: Tier Benefits for stations, 5 shared tools, and 2 internal-only NPR team tools.",
-      "tagline": "Shows NPR Team View and Local Station View only where both sides need one — plus a dedicated Tier Benefits page and live 50% Month-1 Shared Resource Library example.",
+      "desc": "Simple tools for Collaboration, Music, and Membership public radio stations, including a Tier Benefits page, live 50% Month-1 Shared Resource Library demo, go-at-your-own-pace training guides, help-call flags, and internal inbox/council tools hidden from stations.",
+      "cardHook": "8 simple tools built with only the views each side needs: Tier Benefits for stations, 5 shared tools, and 2 internal-only NPR team tools.",
+      "tagline": "Shows NPR Team View and Local Station View only where both sides need one, plus a Tier Benefits page and live 50% Month-1 Shared Resource Library example.",
       "cta": "Open Portal →",
       "extraCta": {
         "label": "NPR Overview",
@@ -2914,7 +2914,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Plain-English Communication",
         "Relationship-First Systems Design"
       ],
-      "wanderNote": "Built in NPR’s red, black, and blue: 8 plain-English tools separating what local station managers need from internal NPR team tools.",
+      "wanderNote": "Built in NPR’s red, black, and blue: 8 simple tools separating what local station managers need from internal NPR team tools.",
       "modules": [
         {
           "slug": "benefits",
@@ -2969,11 +2969,11 @@ window.LAB_WORKBENCH_REGISTRY = {
       "district": "listening-salon",
       "badge": "NPR Just for Fun • 60s Studio Clock Game",
       "kindLabel": "Public Radio Clock Game",
-      "title": "Hit the Post — Public Radio Clock Game",
+      "title": "Hit the Post (Public Radio Clock Game)",
       "shortTitle": "Hit the Post",
       "eyebrow": "NPR Just for Fun • 3-Round Broadcast Timing Toy",
-      "desc": "A playful 60-second public radio timing mini-game: tap underwriting, button music, station IDs, or a frantic wrap-up wave to land cleanly on 01:00.0 before local stations cut away.",
-      "cardHook": "Step behind the public-radio studio glass and try to land 3 live segments on the exact 01:00.0 post without dead air or getting sliced off mid-sentence.",
+      "desc": "A lighthearted 60-second public radio timing mini-game: tap underwriting, button music, station IDs, or a wrap-up wave to land cleanly on 01:00.0 before local stations cut away.",
+      "cardHook": "Step behind the public-radio studio glass and try to land 3 live segments on the exact 01:00.0 post without dead air or getting cut off mid-sentence.",
       "tagline": "3-round public radio timing toy built around real studio clocks and automated local station breaks.",
       "cta": "Play Game →",
       "extraCta": {
@@ -3005,7 +3005,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Interactive Storytelling",
         "Public Media Curiosity"
       ],
-      "wanderNote": "Step behind the glass with a glowing red public-radio clock and try to hit 01:00.0 sharp before an automated jingle in Des Moines cuts your host off."
+      "wanderNote": "Step behind the glass with a glowing red public-radio clock and try to hit 01:00.0 sharp before an automated jingle cuts your host off."
     },
     {
       "id": "pack-your-tiny-desk",
@@ -3018,11 +3018,11 @@ window.LAB_WORKBENCH_REGISTRY = {
       "district": "listening-salon",
       "badge": "NPR Just for Fun • Shelf & Setlist Maker",
       "kindLabel": "Interactive Music Desk Toy",
-      "title": "Pack Your Tiny Desk — Shelf & 3-Song Set Maker",
+      "title": "Pack Your Tiny Desk (Shelf & 3-Song Set Maker)",
       "shortTitle": "Pack Your Tiny Desk",
       "eyebrow": "NPR Just for Fun • Illustrated Bookshelf & Audio Previews",
-      "desc": "Decorate an illustrated NPR Tiny Desk bookcase with 5 quirky shelf objects, search any real song for live 30-second audio previews, pick your office crowd vibe, and export a poster PNG.",
-      "cardHook": "Curate 5 quirky objects for the famous Tiny Desk bookshelves, build your dream 3-song acoustic setlist with live 30-second previews, and export a poster card.",
+      "desc": "Decorate an illustrated NPR Tiny Desk bookcase with 5 fun objects, search any real song for live 30-second audio previews, pick your office crowd vibe, and export a poster PNG.",
+      "cardHook": "Pick 5 objects for the Tiny Desk bookshelves, build your dream 3-song acoustic setlist with live 30-second previews, and export a poster card.",
       "tagline": "Illustrated Tiny Desk bookshelf decorator, 3-song acoustic setlist builder, and PNG concert poster maker.",
       "cta": "Pack Your Desk →",
       "extraCta": {
@@ -3030,7 +3030,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "url": "/npr/"
       },
       "highlights": [
-        "16 Quirky Shelf Objects",
+        "16 Shelf Objects",
         "Live 30s Song Previews",
         "Downloadable Poster PNG"
       ],
@@ -3055,7 +3055,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Music Curation",
         "Interactive Canvas & SVG Craft"
       ],
-      "wanderNote": "Sneak an Emmy hat rack and stolen office sleigh bells onto the Tiny Desk shelves, then queue up your dream 3-song acoustic concert with live previews."
+      "wanderNote": "Put a 6LACK vinyl, glowing chicken tender lamp, and Emmy hat rack on the Tiny Desk shelves, then queue up your dream 3-song acoustic set."
     }
   ],
   "cityGuide": {

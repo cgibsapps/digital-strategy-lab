@@ -202,7 +202,7 @@ window.LAB_JOB_PACKS = {
 
         eyebrow: 'NPR Station Fundraising & Nonprofit Experience',
         title: 'NPR Station Fundraising Portal & Related Nonprofit Tools',
-        subtitle: 'Plain-English tools built for Collaboration, Music, and Membership stations (with Tier Benefits, selective NPR Team vs. Station views, and a live 50% Month-1 Resource Library demo) — paired with related fundraising, email, plain-language, and onboarding tools from my advancement and 30+ nonprofit client background.',
+        subtitle: 'Simple tools built for Collaboration, Music, and Membership stations (with Tier Benefits, selective NPR Team vs. Station views, and a live 50% Month-1 Shared Resource Library demo), paired with two public-radio activities and related nonprofit tools from my advancement background.',
         projects: [
             'npr-network-portal',
             'hit-the-post',

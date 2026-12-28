@@ -1,11 +1,11 @@
 {
   "slug": "pack-your-tiny-desk",
-  "title": "Pack Your Tiny Desk — Shelf & 3-Song Set Maker",
+  "title": "Pack Your Tiny Desk (Shelf & 3-Song Set Maker)",
   "kind": "standalone",
   "parentWorkbench": null,
-  "parentTitle": "NPR Showcase • Just for Fun",
-  "track": "NPR Showcase • Just for Fun",
-  "eyebrowOverride": "NPR Showcase • Just for Fun",
+  "parentTitle": "NPR Showcase · Just for Fun",
+  "track": "NPR Showcase · Just for Fun",
+  "eyebrowOverride": "NPR Showcase · Just for Fun",
   "hiddenTabs": [
     "brain",
     "build"
@@ -13,35 +13,35 @@
   "hideCopyButton": true,
   "hideGuideLink": true,
   "hideBuildDetails": true,
-  "oneLiner": "Decorate an illustrated NPR Tiny Desk bookcase with 5 quirky shelf objects, build your dream 3-song acoustic setlist with live 30-second song previews, and export a poster PNG.",
-  "problem": "Everyone who loves public media has a dream Tiny Desk artist — and a couple of weird objects they would sneak onto those famous office shelves.",
-  "analogy": "Like a cozy miniature music-office diorama paired with a 3-track acoustic mixtape maker.",
-  "originalityNotice": "I put all of this together because I genuinely care about public media and believe I could be a major asset to NPR. Please enjoy playing around with it — and out of respect for the time and thought behind it, I kindly ask that no one copy, reuse, or borrow these tools, layouts, or ideas without working with me.",
+  "oneLiner": "Decorate an illustrated NPR Tiny Desk bookcase with 5 shelf objects, build your dream 3-song acoustic setlist with live 30-second previews, and export a poster PNG.",
+  "problem": "Everyone who loves public media has a dream Tiny Desk artist and a few fun objects they would sneak onto those office shelves.",
+  "analogy": "Like a miniature music-office diorama paired with a 3-track acoustic mixtape maker.",
+  "originalityNotice": "Original concept and tools by Christian Gibson. Please don't reuse or copy without asking.",
   "ingredients": {
-    "staticData": "Sixteen custom illustrated shelf objects (mixing real Tiny Desk lore with everyday public-radio charm), 3 office crowd vibes, and 4 starter music presets.",
+    "staticData": "Sixteen illustrated shelf objects (mixing real Tiny Desk lore with personal picks like a 6LACK vinyl, glowing chicken tender lamp, and Houston Texans horseshoe), 3 crowd vibes, and 4 starter music presets.",
     "liveFeeds": "Optional keyless iTunes Search JSONP for real 30-second song previews (works completely offline too with manual song entry).",
-    "storagePrivacy": "Saves your decorated desk and setlist locally in your browser with zero accounts or logins."
+    "storagePrivacy": "Saves your decorated desk and setlist locally in your browser with no accounts or logins."
   },
   "elements": [
     {
       "selector": "#deskSvgWrap",
       "name": "Illustrated Tiny Desk & Bookshelf",
       "kind": "Interactive Illustration",
-      "whatItDoes": "Displays your 5 chosen shelf objects, artist desk placard, and live hallway crowd — click any shelf item to read its story.",
+      "whatItDoes": "Displays your 5 chosen shelf objects, artist desk placard, and hallway crowd. Click any shelf item to read its note.",
       "behindTheScenes": "Renders an inline SVG scene dynamically from your selected shelf items and crowd vibe."
     },
     {
       "selector": "#setlistSlots",
       "name": "3-Song Acoustic Setlist",
       "kind": "Audio Preview List",
-      "whatItDoes": "Holds your 3 chosen songs with 1-click 30-second audio preview playback.",
+      "whatItDoes": "Holds your 3 chosen songs with 1-click 30-second audio preview playback, plus quick swap-in bonus picks for each vibe.",
       "behindTheScenes": "Uses public iTunes 30-second audio clips through HTML5 Audio with automatic stop/swap handling."
     },
     {
       "selector": "#downloadPosterBtn",
       "name": "Download Poster PNG",
       "kind": "Export Button",
-      "whatItDoes": "Draws and downloads a crisp, NPR-branded concert poster card showing your artist, setlist, 5 shelf items, and crowd vibe.",
+      "whatItDoes": "Draws and downloads a crisp NPR-branded concert poster card showing your artist, setlist, 5 shelf items, and crowd vibe.",
       "behindTheScenes": "Paints an off-screen 1200x760 HTML5 Canvas and triggers a direct PNG download right in your browser."
     }
   ],

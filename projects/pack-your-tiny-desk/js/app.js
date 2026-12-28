@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Pack Your Tiny Desk — Interactive Shelf, Live 30s Previews & Poster Export
+   Pack Your Tiny Desk: Interactive Shelf, Live 30s Previews & Poster Export
    Uses keyless iTunes JSONP for real 30-second song previews (with smooth
    offline fallback) and HTML5 Canvas to download a crisp Tiny Desk poster PNG.
    ========================================================================== */
@@ -10,7 +10,7 @@
   const DATA = window.TINY_DESK_DATA;
   if (!DATA) return;
 
-  const STORAGE_KEY = 'cgibsonlab_pack_tiny_desk_v1';
+  const STORAGE_KEY = 'cgibsonlab_pack_tiny_desk_v2';
   const MAX_SHELF = 5;
 
   const DEFAULT_PRESET = DATA.starterPresets[0];
@@ -134,7 +134,7 @@
     }
 
     if (!url) {
-      showToast('Preview audio unavailable right now (offline or blocked network) — song stays on your setlist!');
+      showToast('Preview audio unavailable right now (offline or blocked network). The song stays on your setlist.');
       return;
     }
 
@@ -151,7 +151,7 @@
     } catch (e) {
       stopAudio();
       renderSetlist();
-      showToast('Browser blocked playback — click Play again to hear the 30s snippet.');
+      showToast('Browser blocked playback; click Play again to hear the 30s snippet.');
     }
   }
 
@@ -179,7 +179,7 @@
         <g class="svg-shelf-item" data-svg-item="${esc(item.id)}" transform="translate(${pos.x}, ${pos.y})" style="cursor:pointer;">
           <rect x="-4" y="-4" width="64" height="50" rx="6" fill="${isSel ? 'rgba(214,32,33,0.16)' : 'transparent'}" stroke="${isSel ? '#D62021' : 'transparent'}" stroke-width="2" />
           ${item.svg}
-          <title>${esc(item.name)} — Click to read why it’s on the shelf</title>
+          <title>${esc(item.name)} (click to read its note)</title>
         </g>
       `;
     }).join('');
@@ -275,7 +275,7 @@
     if (!el) return;
     const item = DATA.shelfItems.find(x => x.id === state.selectedStoryId) || DATA.shelfItems.find(x => x.id === state.shelfIds[0]);
     if (!item) {
-      el.innerHTML = 'Pick up to 5 quirky items below to decorate the Tiny Desk shelves.';
+      el.innerHTML = 'Pick up to 5 items below to decorate the Tiny Desk shelves.';
       return;
     }
     el.innerHTML = `<strong>${esc(item.name)}</strong> (${esc(item.tag)}): ${esc(item.story)}`;
@@ -341,6 +341,34 @@
     wrap.querySelectorAll('[data-play-slot]').forEach(btn => {
       btn.addEventListener('click', () => togglePlaySong(Number(btn.dataset.playSlot)));
     });
+
+    const bonusEl = document.getElementById('bonusPicksWrap');
+    if (bonusEl) {
+      const curPreset = DATA.starterPresets.find(p => p.id === state.activePresetId);
+      const extras = (curPreset && Array.isArray(curPreset.bonusSongs)) ? curPreset.bonusSongs : [];
+      if (!extras.length) {
+        bonusEl.hidden = true;
+      } else {
+        bonusEl.hidden = false;
+        bonusEl.innerHTML = `
+          <div><strong>More picks from this vibe</strong> (click to swap into Song #3):</div>
+          <div class="bonus-picks-row">
+            ${extras.map((b, i) => `<button type="button" class="btn btn-sm" data-bonus-idx="${i}">+ ${esc(b.title)} (${esc(b.artist)})</button>`).join('')}
+          </div>
+        `;
+        bonusEl.querySelectorAll('[data-bonus-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const pick = extras[Number(btn.dataset.bonusIdx)];
+            if (!pick) return;
+            stopAudio();
+            state.songs[2] = { title: pick.title, artist: pick.artist, previewUrl: '', note: pick.note || '' };
+            saveState();
+            renderSetlist();
+            showToast(`Swapped "${pick.title}" into Song #3!`);
+          });
+        });
+      }
+    }
   }
 
   function renderSearchResults() {
@@ -543,7 +571,7 @@
       `Note: ${state.hostNote}`,
       '',
       '3-Song Setlist:',
-      ...state.songs.map((s, i) => `  0${i + 1}. ${s.title} — ${s.artist}`),
+      ...state.songs.map((s, i) => `  0${i + 1}. ${s.title} by ${s.artist}`),
       '',
       `5 Shelf Objects: ${shelfNames.join(', ')}`,
       `Office Crowd: ${crowd.label}`,
@@ -587,7 +615,7 @@
       searching = false;
       if (!hits || !hits.length) {
         searchResults = [];
-        searchNotice = 'No live matches came back (or your network blocked iTunes search) — you can still type any custom song below!';
+        searchNotice = 'No live matches came back (or your network blocked iTunes search), but you can still type any custom song below.';
       } else {
         searchResults = hits;
       }

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Hit the Post — Public Radio Clock Game Controller
+   Hit the Post: Public Radio Clock Game Controller
    Supports Practice Mode (build at your own pace) and Live Clock Mode
    (real-time ticking toward 01:00.0) + optional muted-by-default Web Audio chime.
    ========================================================================== */
@@ -160,7 +160,7 @@
       headline = reqMet ? 'Nailed the Post!' : 'Hit the Clock, Missed the Producer Note!';
       detail = reqMet
         ? `You landed right on ${formatClock(total)}. Local member stations from Maine to Oregon cut in cleanly without dropping a single word.`
-        : `You hit ${formatClock(total)}, which was smooth on the clock — but you forgot to include the required card (${r.requiredHint}).`;
+        : `You hit ${formatClock(total)}, which was smooth on the clock, though you missed to include the required card (${r.requiredHint}).`;
       playChime(reqMet);
     } else if (total < DATA.winMin) {
       const deadAir = Math.round((DATA.targetSec - total) * 10) / 10;
@@ -176,7 +176,7 @@
       points = Math.max(5, points);
       status = 'miss';
       headline = `Cut Off by Automation (+${overBy.toFixed(1)}s Over)`;
-      detail = `Your feed ran to ${formatClock(total)}. Your host got sliced off mid-sentence ("—and that is why the—") by an automated pledge-drive jingle in ${r.cityName}.`;
+      detail = `Your feed ran to ${formatClock(total)}. Your host got sliced off mid-sentence ("...and that is why the...") by an automated pledge-drive jingle in ${r.cityName}.`;
       playChime(false);
     }
 
@@ -418,8 +418,8 @@
       } else {
         const totalScore = roundResults.reduce((s, r) => s + r.points, 0);
         const badge = DATA.badges.find(b => totalScore >= b.minScore) || DATA.badges[DATA.badges.length - 1];
-        const summaryLines = roundResults.map(r => `R${r.roundNum} (${r.title}): ${formatClock(r.total)} — ${r.points}/100`).join(' | ');
-        const shareText = `Hit the Post (Public Radio Clock Game): ${totalScore}/300 — "${badge.title}"\n${summaryLines}\ncgibsonlab.com/projects/hit-the-post/`;
+        const summaryLines = roundResults.map(r => `R${r.roundNum} (${r.title}): ${formatClock(r.total)} (${r.points}/100)`).join(' | ');
+        const shareText = `Hit the Post (Public Radio Clock Game): ${totalScore}/300: "${badge.title}"\n${summaryLines}\ncgibsonlab.com/projects/hit-the-post/`;
 
         finalEl.hidden = false;
         finalEl.innerHTML = `

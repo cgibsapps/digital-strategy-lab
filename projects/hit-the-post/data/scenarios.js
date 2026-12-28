@@ -1,6 +1,5 @@
 /* ==========================================================================
-   Hit the Post — Public Radio Clock Game Data
-   Plain-English broadcast timing rounds & producer cards.
+   Hit the Post: Public Radio Clock Game Data (v2)
    ========================================================================== */
 
 window.HIT_THE_POST_DATA = {
@@ -16,7 +15,7 @@ window.HIT_THE_POST_DATA = {
       kind: 'fill',
       color: '#237BBD',
       shortLine: '"Support for NPR comes from..."',
-      note: 'Calm, steady sponsor thank-you. Great for filling a big gap.'
+      note: 'Steady sponsor thank-you. Good for filling a bigger gap.'
     },
     {
       id: 'promo',
@@ -33,17 +32,17 @@ window.HIT_THE_POST_DATA = {
       seconds: 8,
       kind: 'fill',
       color: '#D62021',
-      shortLine: 'Warm acoustic guitar & upright bass',
+      shortLine: 'Acoustic guitar and upright bass',
       note: 'Classic public-radio transition music between segments.'
     },
     {
-      id: 'followup',
-      label: 'Quick Host Follow-Up',
+      id: 'extra-q',
+      label: 'One More Question',
       seconds: 7,
       kind: 'fill',
       color: '#237BBD',
-      shortLine: '"Before we let you go, one fast question..."',
-      note: 'Natural way to stretch a great interview a few more seconds.'
+      shortLine: '"Before we let you go, one quick question..."',
+      note: 'Easy way to stretch a good interview a few more seconds.'
     },
     {
       id: 'station-id',
@@ -61,16 +60,16 @@ window.HIT_THE_POST_DATA = {
       kind: 'fill',
       color: '#111111',
       shortLine: '"Rain clearing out along the East Coast..."',
-      note: 'Snappy 4-second check-in when you are almost at the post.'
+      note: 'Short 4-second update when you are almost at the post.'
     },
     {
       id: 'breath',
-      label: 'Calm Host Pause',
+      label: 'Short Host Pause',
       seconds: 2,
       kind: 'fill',
       color: '#575E68',
-      shortLine: 'Unrushed 2-second studio breath',
-      note: 'A tiny bit of breathing room so the host does not sound rushed.'
+      shortLine: 'Easy 2-second studio pause',
+      note: 'A little breathing room so the host does not sound rushed.'
     },
     {
       id: 'micro-fade',
@@ -78,8 +77,8 @@ window.HIT_THE_POST_DATA = {
       seconds: 1,
       kind: 'fill',
       color: '#575E68',
-      shortLine: 'Gentle chime ring-out',
-      note: 'Precision 1-second nudge to land right on 01:00.0.'
+      shortLine: 'Soft chime ring-out',
+      note: 'Small 1-second nudge to land right on 01:00.0.'
     },
     {
       id: 'trim',
@@ -87,8 +86,8 @@ window.HIT_THE_POST_DATA = {
       seconds: -3,
       kind: 'trim',
       color: '#B45309',
-      shortLine: 'Hand-wave through the studio glass',
-      note: 'Shaves 3 seconds off if you accidentally packed too much!'
+      shortLine: 'Hand wave through the studio glass',
+      note: 'Shaves 3 seconds off if you packed a little too much in.'
     }
   ],
 
@@ -97,11 +96,11 @@ window.HIT_THE_POST_DATA = {
       id: 'round-1',
       number: 1,
       title: 'Quiet Tuesday Morning',
-      subtitle: 'Warm-up round — get a feel for the clock.',
-      setup: 'Your guest gave a crisp, thoughtful answer and finished 19 seconds early. Fill the gap so the show lands between 00:59.0 and 01:00.0.',
+      subtitle: 'Warm-up round to get a feel for the clock.',
+      setup: 'Your guest gave a short, clear answer and wrapped 19 seconds early. Fill the gap so the show lands between 00:59.0 and 01:00.0.',
       startElapsed: 41.0,
       requiredCardId: null,
-      requiredHint: 'Any clean mix of cards works here — aim right for 60.0s.',
+      requiredHint: 'Any mix of cards works here. Aim right for 60.0s.',
       liveClockSpeed: 0.45,
       cityName: 'Des Moines'
     },
@@ -109,11 +108,11 @@ window.HIT_THE_POST_DATA = {
       id: 'round-2',
       number: 2,
       title: 'Pledge-Drive Scramble',
-      subtitle: 'Local stations are waiting for their break!',
-      setup: 'The interview wrapped 26 seconds early — AND the producer tapped the glass asking you to include at least one Local Station ID Cue (+5s) before the top of the hour.',
+      subtitle: 'Local stations are waiting for their break.',
+      setup: 'The interview wrapped 26 seconds early, and the producer tapped the glass asking for at least one Local Station ID Cue (+5s) before the top of the hour.',
       startElapsed: 34.0,
       requiredCardId: 'station-id',
-      requiredHint: 'Must include at least one "Local Station ID Cue (+5s)".',
+      requiredHint: 'Include at least one "Local Station ID Cue (+5s)".',
       liveClockSpeed: 0.65,
       cityName: 'Minneapolis'
     },
@@ -121,11 +120,11 @@ window.HIT_THE_POST_DATA = {
       id: 'round-3',
       number: 3,
       title: 'Breaking News Shuffle',
-      subtitle: 'A guest ran a little long, then a quick script change opened 15.5 seconds.',
-      setup: 'You have 15.5 seconds left to hit the exact 01:00.0 post, AND you need to slip in a Button Music Bed (+8s) so the tone resets before the newsroom takes over.',
+      subtitle: 'A quick script change opened 15.5 seconds.',
+      setup: 'You have 15.5 seconds left to hit the exact 01:00.0 post, and you need a Button Music Bed (+8s) so the tone resets before the newsroom comes on.',
       startElapsed: 44.5,
       requiredCardId: 'music-bed',
-      requiredHint: 'Must include at least one "Button Music Bed (+8s)".',
+      requiredHint: 'Include at least one "Button Music Bed (+8s)".',
       liveClockSpeed: 0.85,
       cityName: 'Portland'
     }
@@ -135,22 +134,22 @@ window.HIT_THE_POST_DATA = {
     {
       minScore: 270,
       title: 'Studio 2A Ready',
-      line: 'Cool hands, zero dead air, and not a single local station cut off mid-word. Someone get you a laminated clock cheat sheet.'
+      line: 'Steady hands, no dead air, and every local station got a clean handoff. You definitely belong behind the glass.'
     },
     {
       minScore: 200,
-      title: 'Laminated Cheat Sheet Certified',
-      line: 'Solid broadcast instincts! Maybe one commuter heard a brief pause, but your local member stations stayed happy.'
+      title: 'Clock Sheet Certified',
+      line: 'Nice shift! Maybe one commuter noticed a short pause, but the local stations stayed right on schedule.'
     },
     {
       minScore: 120,
       title: 'Saved by the Button Music',
-      line: 'A little chaotic behind the glass, yet somehow you kept the feed mostly upright. Acoustic guitar rescues all.'
+      line: 'Things got a little bumpy behind the glass, but you kept the show moving and landed on your feet.'
     },
     {
       minScore: 0,
-      title: 'Cut Off Mid-Syllable',
-      line: 'Your host is still politely finishing their sentence while an automated weather jingle plays across three time zones. Try another shift!'
+      title: 'Cut Off Mid-Word',
+      line: 'Your host was still finishing a sentence when the local weather jingle kicked in. Give it another shift!'
     }
   ]
 };

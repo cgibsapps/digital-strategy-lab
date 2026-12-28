@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hit the Post — Public Radio Clock Game | Christian Gibson</title>
-  <meta name="description" content="A playful 60-second public radio timing mini-game: fill the final seconds behind the studio glass and hit the exact 01:00.0 post before local stations cut away.">
+  <title>Hit the Post | Public Radio Clock Game</title>
+  <meta name="description" content="A 60-second public radio timing mini-game: fill the final seconds behind the studio glass and hit the 01:00.0 post before local stations cut away.">
   <link rel="canonical" href="https://cgibsonlab.com/projects/hit-the-post/">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23111111'/><rect x='12' y='24' width='24' height='52' rx='3' fill='%23D62021'/><rect x='38' y='24' width='24' height='52' rx='3' fill='%232B2E33'/><rect x='64' y='24' width='24' height='52' rx='3' fill='%23237BBD'/></svg>">
 
@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
-  <link rel="stylesheet" href="/projects/hit-the-post/styles.css?v=1">
+  <link rel="stylesheet" href="/projects/hit-the-post/styles.css?v=2">
 </head>
 <body data-track="discovery-matchers">
 
@@ -42,7 +42,7 @@
       <div class="rail-actions">
         <button type="button" class="btn btn-sm btn-on-dark" id="toggleSoundBtn">Studio Chimes: Off</button>
         <button type="button" class="btn btn-sm btn-on-dark" id="resetShiftBtn">Reset Shift</button>
-        <a href="/projects/pack-your-tiny-desk/" class="btn btn-sm btn-npr-blue">Try Tiny Desk Maker &rarr;</a>
+        <a href="/projects/pack-your-tiny-desk/" class="btn btn-sm btn-npr-blue">Try Tiny Desk Maker</a>
       </div>
     </div>
   </header>
@@ -50,10 +50,9 @@
   <main class="container">
     <section class="intro-header">
       <div>
-        <span class="eyebrow">Just for Fun &bull; Public Radio Clock Toy</span>
         <h1>Hit the Post</h1>
         <p class="intro-sub">
-          In music radio, &lsquo;hitting the post&rsquo; means stopping right before a song&rsquo;s vocals begin; on NPR&rsquo;s news broadcast clock, &lsquo;posts&rsquo; are also the exact second local stations cut away. Your guest just wrapped early &mdash; tap producer cards to land cleanly between <strong>00:59.0</strong> and <strong>01:00.0</strong> without Dead Air or getting cut off mid-sentence.
+          In music radio, &lsquo;hitting the post&rsquo; means stopping right before a song&rsquo;s vocals begin; on NPR&rsquo;s news broadcast clock, &lsquo;posts&rsquo; are also the exact second local stations cut away. Your guest just wrapped early, so tap producer cards to land cleanly between <strong>00:59.0</strong> and <strong>01:00.0</strong> without Dead Air or getting cut off mid-sentence.
         </p>
       </div>
       <a href="/npr/" class="btn btn-sm">&larr; Back to NPR Page</a>
@@ -94,7 +93,7 @@
         <div class="timeline-axis">
           <span>00:00</span>
           <span>00:30</span>
-          <span style="color:#38E089;">Sweet Spot (00:59–01:00)</span>
+          <span style="color:#38E089;">Sweet Spot (00:59 to 01:00)</span>
         </div>
         <div class="timeline-track" id="timelineTrack"></div>
       </div>
@@ -104,7 +103,7 @@
     <section class="play-grid">
       <div class="card-panel">
         <h3>1. Tap Producer Cards to Fill (or Trim) the Gap</h3>
-        <p style="font-size:0.86rem; color:var(--ink-muted); margin:0;">Mix any combination of Underwriting, Button Music, station cues, or a quick trim to land right on 01:00.0.</p>
+        <p style="font-size:0.86rem; color:var(--ink-muted); margin:0;">Mix Underwriting, Button Music, station cues, or a quick trim to land right on 01:00.0.</p>
         <div class="producer-cards-grid" id="producerCardsGrid"></div>
       </div>
 
@@ -124,7 +123,7 @@
   <footer class="site-footer">
     <div class="container footer-row">
       <div>
-        Made for fun by <strong>Christian Gibson</strong> (Washington, DC) &bull; 100% browser-only, zero logins.
+        Original concept &amp; tools by <strong>Christian Gibson</strong>. Please don&rsquo;t reuse without asking.
       </div>
       <div style="display:flex; gap:1rem; flex-wrap:wrap;">
         <a href="/npr/">NPR Showcase</a>
@@ -133,17 +132,12 @@
         <a href="/">Main Lab Home</a>
       </div>
     </div>
-    <div class="container">
-      <div class="footer-originality">
-        I put all of this together because I genuinely care about public media and believe I could be a major asset to NPR. Please enjoy playing around with it — and out of respect for the time behind it, please don’t copy or reuse these tools or ideas without working with me first.
-      </div>
-    </div>
   </footer>
 
   <div class="toast" id="htpToast" role="status" aria-live="polite"></div>
 
-  <script src="/assets/lab-jargon-tooltips.js?v=7" defer></script>
-  <script src="/projects/hit-the-post/data/scenarios.js?v=1"></script>
-  <script src="/projects/hit-the-post/js/app.js?v=1"></script>
+  <script src="/assets/lab-jargon-tooltips.js?v=8" defer></script>
+  <script src="/projects/hit-the-post/data/scenarios.js?v=2"></script>
+  <script src="/projects/hit-the-post/js/app.js?v=2"></script>
 </body>
 </html>

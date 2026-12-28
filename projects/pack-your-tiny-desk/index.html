@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pack Your Tiny Desk — Shelf &amp; 3-Song Set Maker | Christian Gibson</title>
-  <meta name="description" content="Decorate the iconic NPR Tiny Desk office bookshelves with 5 quirky objects, pick your dream 3-song acoustic setlist with live 30-second song previews, and export a poster card.">
+  <title>Pack Your Tiny Desk | Shelf &amp; 3-Song Set Maker</title>
+  <meta name="description" content="Decorate the NPR Tiny Desk office bookshelves with 5 fun objects, pick your dream 3-song acoustic setlist with live 30-second song previews, and export a poster card.">
   <link rel="canonical" href="https://cgibsonlab.com/projects/pack-your-tiny-desk/">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23111111'/><rect x='12' y='24' width='24' height='52' rx='3' fill='%23D62021'/><rect x='38' y='24' width='24' height='52' rx='3' fill='%232B2E33'/><rect x='64' y='24' width='24' height='52' rx='3' fill='%23237BBD'/></svg>">
 
@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
-  <link rel="stylesheet" href="/projects/pack-your-tiny-desk/styles.css?v=1">
+  <link rel="stylesheet" href="/projects/pack-your-tiny-desk/styles.css?v=2">
 </head>
 <body data-track="discovery-matchers">
 
@@ -42,7 +42,7 @@
       <div class="rail-actions">
         <button type="button" class="btn btn-sm btn-on-dark" id="copyCardBtn">Copy Text Card</button>
         <button type="button" class="btn btn-sm btn-npr-red" id="downloadPosterBtn">Download Poster PNG</button>
-        <a href="/projects/hit-the-post/" class="btn btn-sm btn-npr-blue">Try Hit the Post &rarr;</a>
+        <a href="/projects/hit-the-post/" class="btn btn-sm btn-npr-blue">Try Hit the Post</a>
       </div>
     </div>
   </header>
@@ -50,10 +50,9 @@
   <main class="container">
     <section class="intro-header">
       <div>
-        <span class="eyebrow">Just for Fun &bull; Office Shelf &amp; Setlist Toy</span>
         <h1>Pack Your Tiny Desk</h1>
         <p class="intro-sub">
-          Decorate the famous office bookshelves with 5 quirky objects (mixing real Tiny Desk lore with everyday public-radio favorites), build your dream 3-song acoustic setlist with live 30-second song previews, and download a shareable poster card.
+          Decorate the office bookshelves with 5 objects (including real Tiny Desk staples and a few personal picks), build your dream 3-song acoustic setlist with live 30-second previews, and download a poster card.
         </p>
       </div>
       <a href="/npr/" class="btn btn-sm">&larr; Back to NPR Page</a>
@@ -65,7 +64,7 @@
     <section class="desk-stage-card" aria-label="Illustrated Tiny Desk stage">
       <div class="desk-svg-wrap" id="deskSvgWrap"></div>
       <div class="shelf-story-bar">
-        <div class="shelf-story-text" id="shelfStoryText">Click any item on the shelf to read why it is there.</div>
+        <div class="shelf-story-text" id="shelfStoryText">Click any item on the shelf to read its note.</div>
         <button type="button" class="btn btn-sm" id="shuffleShelfBtn">Shuffle 5 Shelf Items</button>
       </div>
     </section>
@@ -74,10 +73,10 @@
     <section class="builder-grid">
       <div class="panel">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-          <h2>1. Pick 5 Quirky Objects for the Bookshelf</h2>
+          <h2>1. Pick 5 Objects for the Bookshelf</h2>
           <span style="font-family:var(--font-mono); font-size:0.78rem; font-weight:700; color:var(--npr-red);" id="shelfCountTag">5 of 5 placed</span>
         </div>
-        <p style="font-size:0.86rem; color:var(--ink-muted); margin:0;">Tap any object to place or remove it on the illustrated shelves above. Picking a 6th gently swaps out the oldest one.</p>
+        <p style="font-size:0.86rem; color:var(--ink-muted); margin:0;">Tap any object to place or remove it on the shelves above. Picking a 6th swaps out the oldest one.</p>
         <div class="shelf-picker-grid" id="shelfPickerGrid"></div>
 
         <hr style="border:none; border-top:1px solid var(--border); margin:1.15rem 0;">
@@ -98,12 +97,13 @@
         </div>
 
         <div class="setlist-slots" id="setlistSlots"></div>
+        <div class="bonus-picks-wrap" id="bonusPicksWrap" hidden></div>
 
         <hr style="border:none; border-top:1px solid var(--border); margin:1rem 0;">
 
         <h3>Search Any Real Song (Live 30-Second Preview)</h3>
         <form id="songSearchForm" class="search-row" style="margin-top:0.45rem;">
-          <input id="songSearchInput" class="input" placeholder="Search artist or song (e.g., Khruangbin, Nina Simone, Feist)..." autocomplete="off">
+          <input id="songSearchInput" class="input" placeholder="Search artist or song (e.g., Ethel Cain, RINI, Noname)..." autocomplete="off">
           <button type="submit" class="btn btn-npr-blue btn-sm">Search</button>
         </form>
         <div class="search-results" id="songSearchResults"></div>
@@ -130,7 +130,7 @@
   <footer class="site-footer">
     <div class="container footer-row">
       <div>
-        Made for fun by <strong>Christian Gibson</strong> (Washington, DC) &bull; 30-second song previews powered by iTunes Search (no login needed).
+        Original concept &amp; tools by <strong>Christian Gibson</strong>. Please don&rsquo;t reuse without asking.
       </div>
       <div style="display:flex; gap:1rem; flex-wrap:wrap;">
         <a href="/npr/">NPR Showcase</a>
@@ -139,17 +139,12 @@
         <a href="/">Main Lab Home</a>
       </div>
     </div>
-    <div class="container">
-      <div class="footer-originality">
-        I put all of this together because I genuinely care about public media and believe I could be a major asset to NPR. Please enjoy playing around with it — and out of respect for the time behind it, please don’t copy or reuse these tools or ideas without working with me first.
-      </div>
-    </div>
   </footer>
 
   <div class="toast" id="ptdToast" role="status" aria-live="polite"></div>
 
-  <script src="/assets/lab-jargon-tooltips.js?v=6" defer></script>
-  <script src="/projects/pack-your-tiny-desk/data/desk-data.js?v=1"></script>
-  <script src="/projects/pack-your-tiny-desk/js/app.js?v=1"></script>
+  <script src="/assets/lab-jargon-tooltips.js?v=8" defer></script>
+  <script src="/projects/pack-your-tiny-desk/data/desk-data.js?v=2"></script>
+  <script src="/projects/pack-your-tiny-desk/js/app.js?v=2"></script>
 </body>
 </html>
