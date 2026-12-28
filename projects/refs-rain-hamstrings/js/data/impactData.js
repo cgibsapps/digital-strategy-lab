@@ -1,4 +1,38 @@
 export const LEAGUE_IMPACTS = {
+    college: {
+        id: 'college',
+        label: 'College Heartbreaks (CFB & March Madness)',
+        sampleNote: 'Single elimination brackets and 12 game seasons turn one brutal non call, one concussion, or one buzzer beater into lifelong sports trauma.',
+        factors: [
+            {
+                key: 'refs',
+                name: 'Referee Calls & Non Calls',
+                fanPerception: 58,
+                realityPct: 16,
+                headline: 'One Reversed Targeting Call Can Haunt a Fanbase Forever (OSU vs. Georgia)',
+                reality: 'In a single elimination playoff game like the Peach Bowl, one high leverage call changes history. When a Georgia defender blasted Marvin Harrison Jr. in the end zone and officials picked up the flag, CJ Stroud still nearly willed Ohio State to victory, yet plenty of fans will never be convinced Kirby Smart did not slip the refs a check.',
+                howAffected: 'Single elimination games give zero margin for a blown fourth quarter call to average out over a season.'
+            },
+            {
+                key: 'injuries',
+                name: 'Key Player Injuries & Knockout Hits',
+                fanPerception: 52,
+                realityPct: 34,
+                headline: 'Losing Your Best Receiver Mid Playoff Game Flips Everything',
+                reality: 'When an All American receiver like Marvin Harrison Jr. gets knocked out of a national semifinal on a brutal end zone hit, every coverage bracket shifts instantly and red zone touchdowns turn into field goals.',
+                howAffected: 'College rosters have sharper drop offs behind superstar playmakers than NFL depth charts.'
+            },
+            {
+                key: 'weather',
+                name: 'Chaos, Floor Debris & Buzzer Beaters',
+                fanPerception: 30,
+                realityPct: 14,
+                headline: 'Houston to Chapel Hill in Complete Silence (2016 UNC vs. Villanova)',
+                reality: 'Indoors means zero wind, yet March Madness single possession chaos hits like a hurricane. Sitting four rows off the floor watching Marcus Paige hit an impossible double clutch tie, begging people to stop throwing stuff onto the court so nobody loses focus, and then driving straight through the night from Houston back to Chapel Hill without speaking of the game again is pure variance.',
+                howAffected: 'Single game tournament formats turn tiny five second momentum swings into permanent memory scars.'
+            }
+        ]
+    },
     nfl: {
         id: 'nfl',
         label: 'NFL (Football)',

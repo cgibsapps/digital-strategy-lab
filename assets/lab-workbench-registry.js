@@ -22,24 +22,24 @@ window.LAB_WORKBENCH_REGISTRY = {
         {
           "key": "seed",
           "label": "Seed Work or Artist",
-          "placeholder": "e.g., Khruangbin, The Secret History, or Blade Runner"
+          "placeholder": "e.g., The Overstory, The Prestige, or Col3trane"
         },
         {
           "key": "lens",
           "label": "Target Vibe / Lens",
-          "placeholder": "e.g., Echo, Counterpoint, or Deep Cuts"
+          "placeholder": "e.g., Echo, Counterpoint, or Chill Workday"
         },
         {
           "key": "notes",
           "label": "Curation Notes",
-          "placeholder": "e.g., Friday night listening & reading menu"
+          "placeholder": "e.g., Vinyl listening and climate fiction night"
         }
       ],
       "tour": {
-        "themeLabel": "Audio Discovery & Cross-Media Curation",
-        "headline": "Six connected curation tools—spanning neural cross-media pairing, indie verification, and manual DSP playlist mixing.",
-        "why": "Great curation combines human taste with transparent algorithms. Compare our 4-stage neural recommender (Pairing Engine v3) side-by-side with the editorial Pairing Table v2.1, then verify independent artists and trace sample DNA without leaving one studio.",
-        "tip": "Start on Part 01 (Pairing Engine v3) for automatic 4-stage cross-media discovery, or jump to Part 06 (Mender DSP Mixer) to dial exact BPM, Energy, Valence, and Popularity sliders."
+        "themeLabel": "Audio Discovery and Cross Media Curation",
+        "headline": "Six connected curation tools built around real human taste and transparent algorithms.",
+        "why": "Great curation connects books that rewire your brain, films built with craft perfection, massive museum landscapes, and songs whose first thirty seconds hook you every single time. Compare neural cross media pairing with manual slider mixing and indie crate digging all inside one studio.",
+        "tip": "Start in Part 01 with The Overstory or The Prestige, or jump to Part 06 (Mender) to dial a chill workday playlist."
       },
       "modules": [
         {
@@ -111,7 +111,7 @@ window.LAB_WORKBENCH_REGISTRY = {
       ],
       "audience": "life",
       "district": "listening-salon",
-      "cardHook": "Pair books, films, music, and art via 4-stage neural ranking (Pairing Engine v3), dial 8 manual DSP playlist sliders in Mender, and scout real indie bands.",
+      "cardHook": "Pair books, films, music, and massive museum landscapes via neural ranking, dial eight manual playlist sliders in Mender, and spotlight underrated artists who deserve ten times more love.",
       "highlights": [
         "Pairing Engine v3",
         "Pairing Table v2.1",
@@ -141,7 +141,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Cross-Media Taxonomy",
         "Live Open-Data APIs"
       ],
-      "wanderNote": "Enter the Listening Salon: feed in one song, novel, or painting and watch a 4-stage neural ranker curate a full cross-media menu."
+      "wanderNote": "Feed in The Overstory, The Prestige, Someone Great, or Mariah the Scientist and watch the studio curate a full cross media menu."
     },
     {
       "id": "travel-command-suite",
@@ -613,17 +613,17 @@ window.LAB_WORKBENCH_REGISTRY = {
         {
           "key": "artist",
           "label": "Artist / Band Focus",
-          "placeholder": "e.g., MJ Lenderman or Khruangbin"
+          "placeholder": "e.g., Col3trane, Mariah the Scientist, or Shaboozey"
         },
         {
           "key": "festival",
-          "label": "Show or Festival",
-          "placeholder": "e.g., 9:30 Club or All Things Go"
+          "label": "Show or Venue",
+          "placeholder": "e.g., 9:30 Club or The Olympia Theatre"
         },
         {
           "key": "budget",
-          "label": "Ticket / Merch Budget",
-          "placeholder": "e.g., $180 weekend"
+          "label": "Vinyl / Ticket Budget",
+          "placeholder": "e.g., Zero guilt vinyl splurge"
         }
       ],
       "modules": [
@@ -718,14 +718,14 @@ window.LAB_WORKBENCH_REGISTRY = {
       ],
       "shortTagline": "Two connected wings: how music money and songwriting work, plus indie discovery and live-show planning.",
       "tour": {
-        "themeLabel": "Music Money, Craft & Live Shows",
-        "headline": "How the music business pays—and how to get more out of live shows.",
-        "why": "Fans and indie artists constantly hit myths about streaming pennies, festival pricing, and what makes a band truly independent. This bench pairs two wings: Economics & Craft (how artists make and monetize music) and Live & Discovery (finding real indie acts and planning festivals).",
-        "tip": "Use the two wing buttons at the top of the selector to flip cleanly between Economics & Craft and Live & Discovery."
+        "themeLabel": "Music Money, Craft and Live Shows",
+        "headline": "How the music business pays and how to protect a great night at a live show.",
+        "why": "More people should listen to music while they work because we would all be way more chill. This bench splits into Economics and Craft (why buying your favorite artist on vinyl beats thousands of streams) and Live Shows and Discovery (catching peak intimate nights like 9:30 Club or The Olympia Theatre without getting burned by fees).",
+        "tip": "Flip the two wing buttons up top to jump cleanly between Economics and Craft and Live and Discovery."
       },
       "audience": "life",
       "district": "listening-salon",
-      "cardHook": "Two connected wings: how streaming pools, indie tour P&L, and song hooks actually work—plus festival clash maps and concert ticket fee audits.",
+      "cardHook": "Two connected wings: how streaming pools, guilt free vinyl splurges, and instant thirty second hooks actually work, plus festival clash maps and concert ticket fee audits.",
       "highlights": [
         "Streaming Payouts",
         "Tour P&L",
@@ -753,7 +753,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Interactive Data Visualization",
         "Consumer Math"
       ],
-      "wanderNote": "Expose concert ticket junk fees, map 3-day festival stage walks, or see where your $11.99 streaming bill actually goes."
+      "wanderNote": "Audit ticket junk fees (still mad about skipping Halsey HFK over fees), celebrate guilt free vinyl splurges, and plan festivals while dodging people who talk through the set."
     },
     {
       "id": "email-lifecycle-studio",
@@ -1957,12 +1957,12 @@ window.LAB_WORKBENCH_REGISTRY = {
         {
           "key": "team",
           "label": "Team / League Focus",
-          "placeholder": "e.g., Washington Commanders or NBA"
+          "placeholder": "e.g., UNC, Ohio State, or picking a soccer club"
         },
         {
           "key": "question",
           "label": "Debate to Test",
-          "placeholder": "e.g., Should we tank or push for the 7-seed?"
+          "placeholder": "e.g., Real parlay win odds or fluke ref calls"
         }
       ],
       "modules": [
@@ -2024,14 +2024,14 @@ window.LAB_WORKBENCH_REGISTRY = {
       ],
       "shortTagline": "Five plain-English sports probability explainers: live odds vig math, tanking tradeoffs, career variance, fluke luck, and global fandom.",
       "tour": {
-        "themeLabel": "Sports Math & Honest Variance",
-        "headline": "Five interactive tools that separate real odds from sports hot takes.",
-        "why": "Sports media loves bold narratives and flashy parlay promos that hide basic probability and sample-size noise. Each part in this lab tests a different sports myth with fast, interactive math you can play with in 30 seconds.",
-        "tip": "Every tool runs publicly right in your browser—try Part 01 to strip the hidden sportsbook house cut off real odds."
+        "themeLabel": "Sports Math and Honest Variance",
+        "headline": "Five interactive tools separating honest probability from sportsbook hype and loud hot takes.",
+        "why": "Betting apps love flashing impossible parlay payouts while hiding real win percentages, and sports talk loves flattening heartbreaking games into neat clichés. Each tool here puts transparent probability and honest fan memory right in front of you.",
+        "tip": "Start in Part 01 to test the Forced Pre Bet Truth Popup that betting apps should be required to show before anyone places a parlay."
       },
       "audience": "life",
       "district": "human-play",
-      "cardHook": "Five plain-English sports probability explainers: strip hidden house cuts off live betting odds, test tanking vs. playoffs, model athlete careers, and dissect flukes.",
+      "cardHook": "Five plain English sports probability tools born from an 11 PM betting odds rabbit hole: strip hidden house cuts, trigger a forced pre bet percentage truth popup, dissect ref and injury heartbreaks, and match yourself to a global sport.",
       "highlights": [
         "Odds & Parlay Lab",
         "Playoff vs. Tank",
@@ -2059,7 +2059,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Honest Math Explainers",
         "Live Sports Feeds"
       ],
-      "wanderNote": "Run 100 simulated parlay tickets on real odds to watch how fast sportsbook vig turns hot takes into lottery math."
+      "wanderNote": "Born from an 11 PM rabbit hole into how sportsbook apps calculate odds and why parlays are a scam: test the forced pre bet percentage popup or revisit unforgettable college sports heartbreaks."
     },
     {
       "id": "dc-field-weekend-guide",
@@ -2467,7 +2467,7 @@ window.LAB_WORKBENCH_REGISTRY = {
       "audience": "life",
       "district": "listening-salon",
       "kindLabel": "Standalone Salon • Day/Night",
-      "cardHook": "Museum-catalog cultural sommelier: enter any book, film, song, or artwork for a 4-medium pairing board with auto Day/Night lighting and audio previews.",
+      "cardHook": "Museum catalog cultural sommelier: enter The Overstory, The Prestige, Someone Great, Col3trane, or any artwork for a four medium pairing board with audio previews.",
       "highlights": [
         "8-Axis Aesthetic DNA",
         "Echo / Counterpoint / Lineage",
@@ -2493,7 +2493,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Cross-Media Taxonomy",
         "Museum & Audio APIs"
       ],
-      "wanderNote": "Pull up a chair at The Pairing Table: automatic daylight-to-screening-room lighting for pairing books, film, records, and art."
+      "wanderNote": "Pull up a chair at The Pairing Table: pair books, films, vinyl favorites, and huge museum landscapes across Echo, Counterpoint, and Lineage lenses."
     },
     {
       "slug": "rollcall-live",

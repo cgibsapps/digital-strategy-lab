@@ -108,17 +108,65 @@ export const MEDIUM_META = {
 };
 
 export const FEATURED_SEEDS = [
+    'film-the-prestige',
+    'book-overstory',
+    'music-sacrifice-mariah',
     'art-nighthawks',
-    'film-blade-runner',
-    'book-secret-history',
+    'film-someone-great',
     'music-kind-of-blue',
-    'film-in-the-mood-for-love',
     'art-great-wave',
-    'book-invisible-cities',
-    'music-blonde'
+    'book-secret-history'
 ];
 
 export const ANCHOR_WORKS = [
+    {
+        id: 'book-overstory',
+        medium: 'book',
+        title: 'The Overstory',
+        creator: 'Richard Powers',
+        year: 2018,
+        subLabel: 'Climate Fiction · 502 pp.',
+        movement: 'Contemporary Climate Fiction',
+        dna: { luminosity: 56, tempo: 34, warmth: 64, density: 86, reality: 42, friction: 68, texture: 84, scale: 94 },
+        tags: ['trees', 'ecology', 'climate fiction', 'forests', 'wonder', 'nature', 'epic'],
+        essence: 'Nine interlocking lives braided into the patient intelligence of trees, permanently rewiring how you see every street canopy and forest walk.',
+        imageUrl: '',
+        openLibraryIsbn: '9780393635522',
+        wikiTitle: 'The_Overstory',
+        lineage: { roots: ['art-great-wave', 'book-invisible-cities'], ripples: ['film-the-prestige'] }
+    },
+    {
+        id: 'film-someone-great',
+        medium: 'film',
+        title: 'Someone Great',
+        creator: 'Jennifer Kaytin Robinson',
+        year: 2019,
+        subLabel: 'NYC Heartbreak & Friendship · 92 min',
+        movement: 'Modern Romantic Postmortem',
+        dna: { luminosity: 68, tempo: 64, warmth: 78, density: 58, reality: 24, friction: 56, texture: 48, scale: 32 },
+        tags: ['heartbreak', 'friendship', 'music', 'city', 'warm', 'modern', 'craft'],
+        essence: 'One luminous farewell day in New York with best friends that turns heartbreak, music memory, and letting go into pure screenwriting craft.',
+        imageUrl: '',
+        wikiTitle: 'Someone_Great_(film)',
+        tmdbQuery: 'Someone Great',
+        lineage: { roots: ['film-in-the-mood-for-love'], ripples: ['music-sacrifice-mariah'] }
+    },
+    {
+        id: 'music-sacrifice-mariah',
+        medium: 'music',
+        title: 'Sacrifice',
+        creator: 'Mariah the Scientist',
+        year: 2021,
+        subLabel: 'Alt R&B · Instant 30s Hook',
+        movement: 'Contemporary Atmospheric R&B',
+        dna: { luminosity: 42, tempo: 54, warmth: 70, density: 52, reality: 30, friction: 62, texture: 46, scale: 44 },
+        tags: ['r&b', 'hook', 'atmospheric', 'vocals', 'late night', 'vinyl', 'modern'],
+        essence: 'Magnetic opening thirty seconds that hook you every single time without rushing, pairing warm restraint with unmistakable vocal gravity.',
+        imageUrl: '',
+        wikiTitle: 'Mariah_the_Scientist',
+        itunesQuery: 'Mariah the Scientist Sacrifice',
+        lineage: { roots: ['music-blonde', 'music-kind-of-blue'], ripples: ['film-someone-great'] }
+    },
     // =========================================================================
     // VISUAL & FINE ART (20)
     // =========================================================================

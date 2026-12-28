@@ -14,7 +14,7 @@ function escapeHtml(str = '') {
 
 const PRESETS = [
     { id: 'diy', label: 'DIY 4-Piece in a Van', members: 4, shows: 12, guarantee: 850, merchPerShow: 550, merchCutPct: 0, transport: 'van', hasCrew: false, hasAgent: true },
-    { id: 'club', label: 'Rising Club Headliner', members: 4, shows: 12, guarantee: 2200, merchPerShow: 1100, merchCutPct: 20, transport: 'van', hasCrew: true, hasAgent: true },
+    { id: 'club', label: '9:30 Club / Olympia Theatre Packed Room', members: 4, shows: 12, guarantee: 2600, merchPerShow: 1350, merchCutPct: 15, transport: 'van', hasCrew: true, hasAgent: true },
     { id: 'fly', label: 'Fly-Date Showcase (3-Piece)', members: 3, shows: 8, guarantee: 2400, merchPerShow: 900, merchCutPct: 20, transport: 'flights', hasCrew: false, hasAgent: true }
 ];
 

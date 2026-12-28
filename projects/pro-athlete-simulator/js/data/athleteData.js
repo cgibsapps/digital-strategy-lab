@@ -13,7 +13,7 @@ export const SPORTS_PROFILES = {
         baseHsToProPct: 0.08,
         avgYouthCost: '$1,200–$4,500/yr (7-on-7 + camps)',
         costSensitivity: 0.30,
-        geoNote: 'High school powerhouse hubs (TX, FL, CA, GA, OH) get far more D1 scout visits; physical contact makes injury durability critical.'
+        geoNote: 'High school powerhouse hubs like Houston, Texas alongside Florida, California, Georgia, and Ohio draw far more D1 scout visits, while brutal physical contact makes durability critical.'
     },
     baseball: {
         id: 'baseball',

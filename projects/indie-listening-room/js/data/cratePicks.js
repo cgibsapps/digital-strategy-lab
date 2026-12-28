@@ -1,6 +1,6 @@
 export const ACTIVITIES = [
-    { id: 'coding', label: 'Deep-Focus Coding' },
-    { id: 'coffee', label: 'Sunday Morning Coffee' },
+    { id: 'coding', label: 'Music While Working (Way More Chill)' },
+    { id: 'coffee', label: 'Sunday Morning Vinyl (Zero Caffeine)' },
     { id: 'cooking', label: 'Cooking Dinner' },
     { id: 'metro', label: 'Long Metro Ride' }
 ];
@@ -13,6 +13,32 @@ export const ENERGIES = [
 ];
 
 export const CRATE_PICKS = [
+    {
+        id: 'col3trane-heroine',
+        artist: 'Col3trane',
+        album: 'Lush Life / Heroine Rotation',
+        year: 2019,
+        label: 'Independent / Alt R&B Rotation',
+        genre: 'Alt R&B / Smooth Groove',
+        keyTrack: 'Superpowers',
+        activity: 'coding',
+        energy: 'mid',
+        weird: false,
+        linerNotes: 'An artist who genuinely deserves ten times more love. Effortless vocal pockets, rich production detail, and the exact proof that more people should listen to music while working so everyone stays a little more chill. Keep a stash of FaveRed Starbursts or Sour Mambas far out of reach if you want to keep your self control intact.'
+    },
+    {
+        id: 'mariah-sacrifice',
+        artist: 'Mariah the Scientist',
+        album: 'Master / Ry Ry World Orbit',
+        year: 2019,
+        label: 'Alt R&B Essential',
+        genre: 'Atmospheric R&B / Instant Hook',
+        keyTrack: 'Sacrifice',
+        activity: 'cooking',
+        energy: 'mid',
+        weird: false,
+        linerNotes: 'The first thirty seconds of Sacrifice hook you every single time without ever feeling rushed or engineered for a cheap skip algorithm. Ideal on vinyl while cooking something ambitious at home instead of paying twenty eight dollars out.'
+    },
     {
         id: 'khruangbin-universe',
         artist: 'Khruangbin',

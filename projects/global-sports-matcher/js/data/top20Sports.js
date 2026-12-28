@@ -20,7 +20,7 @@ export const TOP_20_SPORTS = [
         origin: 'Codified in 1863 at a London tavern when English schools wanted one universal set of rules for kicking games played worldwide for centuries.',
         doesForSociety: 'Unites entire nations across class lines with almost zero equipment cost—just a ball and two backpacks for goalposts.',
         doesNotDo: 'Does not immune itself from corruption, sportswashing by wealthy states, or occasional fan hooliganism.',
-        firstWatch: 'Watch one Champions League knockout match: 45 uninterrupted minutes per half, zero commercial breaks during play, and pure crowd theater.'
+        firstWatch: 'Watch one Champions League knockout match: 45 uninterrupted minutes per half, zero commercial breaks during play, and pure crowd theater. If you played as a kid and loved it, picking one club to follow makes full obsession a done deal.'
     },
     {
         rank: 2,

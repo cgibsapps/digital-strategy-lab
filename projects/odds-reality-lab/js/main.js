@@ -29,6 +29,7 @@ const state = {
     slateLeague: 'nfl',
     inspectedGameIdx: 0,
     insightTab: 'compare',
+    showTruthPopup: true,
     legs: [
         { label: 'Eagles ML', odds: -190 },
         { label: 'Lions ML', odds: -135 },
@@ -291,6 +292,11 @@ dom.parlayRoot.addEventListener('submit', (e) => {
 });
 
 dom.parlayRoot.addEventListener('click', (e) => {
+    if (e.target.closest('[data-action="toggle-truth-popup"]')) {
+        state.showTruthPopup = !state.showTruthPopup;
+        renderParlayLab(dom.parlayRoot, { state, parlay: calculateParlay(state.legs, state.stake), slateGames, customLegError });
+        return;
+    }
     if (e.target.closest('[data-action="apply-safer-slate"]')) {
         const curParlay = calculateParlay(state.legs, state.stake);
         const alt = buildSaferSlateParlay(slateGames, state.legs.length, state.stake, curParlay);

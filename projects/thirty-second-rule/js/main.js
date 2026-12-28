@@ -19,7 +19,7 @@ const METRICS = {
         id: 'introSec', label: 'Intro Before Vocals (sec)', unit: 'sec',
         data: [21, 24, 19, 15, 11, 5],
         reality2020s: 5,
-        takeaway: 'Intros shrank by ~75% from the 1980s (24 sec) to the 2020s (~5 sec) so listeners hit the main vocal hook long before the 30-second skip-penalty clock.'
+        takeaway: 'Intros shrank by roughly 75% from the 1980s (24 sec) to the 2020s (5 sec) so listeners hit the hook before the 30 second skip wall. Some modern tracks still nail that opening spell honestly, like Mariah the Scientist on Sacrifice whose first 30 seconds hook you every single time.'
     },
     lengthSec: {
         id: 'lengthSec', label: 'Average Hit Length (sec)', unit: 'sec',

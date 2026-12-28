@@ -151,7 +151,7 @@ function renderOutput() {
                 <div style="font-size:0.77rem;color:#cbd5e1;">One tour shirt at the merch table beats <strong>${Math.round(m.streamsForShirt / Math.max(1, m.favArtistStreams))} months</strong> of heavy personal streaming.</div>
             </article>
             <article class="equiv-card">
-                <span class="badge badge-amber">$28 Vinyl LP (~$16 net)</span>
+                <span class="badge badge-amber">$28 Vinyl LP (~$16 net &bull; Zero Guilt Splurge)</span>
                 <div class="equiv-num">${m.streamsForVinyl.toLocaleString('en-US')} streams</div>
                 <div style="font-size:0.77rem;color:#cbd5e1;">One record purchase generates immediate cash flow to fund studio time or tour gas.</div>
             </article>

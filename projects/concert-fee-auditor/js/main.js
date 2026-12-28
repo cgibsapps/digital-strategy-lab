@@ -13,12 +13,13 @@ function escapeHtml(str = '') {
 }
 
 const TICKET_PRESETS = [
+    { id: 'club930', label: 'Peak Intimate Night (9:30 Club / Olympia Theatre)', face: 42, service: 9, facility: 3, resale: 0, parking: 6, qty: 2 },
+    { id: 'halseyHfk', label: 'The Halsey HFK Tour Fee Regret ($85 + Wild Fees)', face: 85, service: 34, facility: 14, resale: 35, parking: 30, qty: 2 },
     { id: 'indie', label: 'Indie Club Direct ($32)', face: 32, service: 7, facility: 3, resale: 0, parking: 10, qty: 2 },
-    { id: 'arena', label: 'Arena Show + Fees ($95)', face: 95, service: 28, facility: 12, resale: 0, parking: 40, qty: 2 },
     { id: 'resale', label: 'Resale Markup Trap ($110)', face: 110, service: 44, facility: 14, resale: 85, parking: 45, qty: 2 }
 ];
 
-const SAMPLE_POSTER_TEXT = `Sabrina Carpenter, The xx, Turnstile, Disclosure, Dijon, Lykke Li, Blood Orange, Ethel Cain, Devo, The Strokes, David Byrne, Alex G, Blondshell, Interpol, PinkPantheress, Jack White, Karol G, Laufey, Clipse, Wet Leg, FKA twigs, Iggy Pop, Little Simz, Röyksopp`;
+const SAMPLE_POSTER_TEXT = `Shaboozey, Jon Bellion, Halsey, Mariah the Scientist, Col3trane, Sabrina Carpenter, The xx, Turnstile, Disclosure, Dijon, Blood Orange, Ethel Cain, The Strokes, David Byrne, Alex G, PinkPantheress, Jack White, Laufey, Clipse, Wet Leg, FKA twigs, Little Simz`;
 
 function parsePosterArtists(rawText) {
     const cleanedLines = String(rawText || '')
@@ -137,7 +138,7 @@ function renderBody() {
             </div>
 
             <div class="verdict-box ${tone}">
-                <strong>Reality Check:</strong> ${escapeHtml(verdict)}
+                <strong>Reality Check:</strong> ${escapeHtml(verdict)} <span style="display:block;margin-top:0.35rem;font-size:0.8rem;opacity:0.86;">Field note: Skipping Halsey on her HFK tour because the fees looked crazy was a genuine mistake (made up for by seeing her three times since), whereas peak intimate rooms like Shaboozey at 9:30 Club or Jon Bellion at The Olympia Theatre in Dublin stay priceless. Just please stop talking during the artist's set instead of downtime.</span>
             </div>
         `;
         return;

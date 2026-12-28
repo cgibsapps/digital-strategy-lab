@@ -180,6 +180,29 @@ export function renderParlayLab(container, { state, parlay, slateGames = [], cus
 
         ${advisorHtml}
 
+        <div class="safer-slate-box" style="border-left:4px solid #b91c1c;background:#fef2f2;margin-top:0.85rem;">
+            <div class="safer-slate-head" style="margin-bottom:0.35rem;">
+                <span class="safer-slate-title" style="color:#991b1b;">Mandatory Pre Bet Truth Popup (What Betting Apps Should Have to Show)</span>
+                <button type="button" class="btn-secondary" data-action="toggle-truth-popup" style="padding:0.32rem 0.72rem;font-size:0.78rem;border-color:#fca5a5;color:#991b1b;">
+                    ${state.showTruthPopup ? 'Close Truth Popup' : 'Simulate Forced Pre Bet Popup'}
+                </button>
+            </div>
+            <p class="advisor-next-leg" style="margin:0;color:#7f1d1d;">
+                Betting apps claim they give you tools to restrict yourself while advertising massive parlay payouts you will almost never hit. At minimum, every app should be required to flash your real percentage win chance right next to the bet button before you tap submit.
+            </p>
+            ${state.showTruthPopup ? `
+                <div role="alert" style="margin-top:0.75rem;padding:0.9rem 1rem;border-radius:10px;background:#181715;color:#f8fafc;border:2px solid #ef4444;">
+                    <div style="font-size:0.72rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#fca5a5;">Before You Place This ${state.legs.length} Leg Parlay</div>
+                    <div style="font-size:1.15rem;font-weight:800;margin:0.3rem 0 0.45rem;">
+                        Your real chance of winning this slip is <span style="color:#f87171;">${state.legs.length ? formatProbabilityPct(parlay.trueFairProb) : '0%'}</span> (${state.legs.length ? formatOneIn(parlay.trueFairProb) : 'add legs above'}).
+                    </div>
+                    <p style="font-size:0.83rem;line-height:1.5;margin:0;color:#e2e8f0;">
+                        That means roughly <strong>${state.legs.length ? (100 - parlay.trueFairProb * 100).toFixed(1) : '100'}% of the time</strong>, this $${state.stake} ticket turns into $0 while the sportsbook pockets an estimated <strong>${state.legs.length ? parlay.vigLossPct.toFixed(1) : '0.0'}% compounded house cut</strong>. Parlays are designed to look fun while quietly functioning like a rigged lottery ticket.
+                    </p>
+                </div>
+            ` : ''}
+        </div>
+
         <div class="spectrum-legend" aria-label="House-edge color spectrum legend">
             <strong style="color:var(--text-primary);">Leg House-Edge Spectrum:</strong>
             <div class="spectrum-bar-wrap">

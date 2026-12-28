@@ -46,14 +46,14 @@ export const MEDIUM_META = {
 };
 
 export const FEATURED_SEED_IDS = [
-    'book-secret-history',
+    'book-overstory',
     'film-the-prestige',
+    'music-sacrifice-mariah',
+    'film-someone-great',
+    'book-secret-history',
     'music-kind-of-blue',
-    'book-invisible-cities',
     'film-in-the-mood-for-love',
-    'music-blonde',
-    'book-dune',
-    'music-ny-state-of-mind'
+    'music-blonde'
 ];
 
 export const CORPUS_BY_ID = new Map(V3_STARTER_CORPUS.map(w => [w.id, w]));

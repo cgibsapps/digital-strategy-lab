@@ -2,7 +2,7 @@ export const SAMPLE_CHAINS = [
     {
         id: 'amen-break',
         label: 'The "Amen Break" (1969)',
-        origin: { year: '1969', artist: 'The Winstons', track: '"Amen, Brother" (B-Side Soul)', note: 'A 6-second drum solo by Gregory Coleman tucked inside a 1969 B-side from Washington, DC.' },
+        origin: { year: '1969', artist: 'The Winstons', track: '"Amen, Brother" (B-Side Soul)', note: 'A six second drum solo by Gregory Coleman tucked inside a 1969 B side recorded by Washington, DC group The Winstons.' },
         gen2: { year: '1988', artist: 'N.W.A / Salt-N-Pepa', track: 'Golden-Era Hip-Hop Foundation', note: 'Early samplers looped and pitched the 6-second breakbeat into the backbone of late-80s hip-hop.' },
         gen3: { year: '1990s–2020s', artist: 'Jungle, Drum & Bass & Modern Pop', track: '6,000+ Tracks Worldwide', note: 'Sped up to 170 BPM, it birthed entire electronic genres — yet the original drummer never saw royalties before passing.' },
         whyFamous: 'Shows how a single uncredited 6-second drum break became the most sampled audio clip in recorded music history.'
