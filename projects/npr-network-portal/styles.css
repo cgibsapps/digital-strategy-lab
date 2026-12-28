@@ -1352,3 +1352,52 @@ tr.selectable-row.is-selected { background: var(--npr-blue-soft); }
   color: #AEB6BF;
   line-height: 1.55;
 }
+
+
+/* ---------- Just for Fun Shelf on /npr/ ---------- */
+.fun-section-box {
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-top: 5px solid var(--npr-blue);
+  border-radius: 12px;
+  padding: 1.45rem 1.5rem;
+}
+
+.fun-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  background: #F9FAFB;
+  border: 1.5px solid var(--border);
+  border-left: 5px solid var(--fun-accent, var(--npr-red));
+  border-radius: 10px;
+  padding: 1.2rem 1.25rem;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+
+.fun-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--npr-black);
+}
+
+.fun-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.fun-mini-art {
+  width: 54px;
+  height: 36px;
+  border-radius: 6px;
+  background: var(--npr-black);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}

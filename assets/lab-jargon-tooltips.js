@@ -2395,6 +2395,26 @@
         "title": "Independent Station Network (Federated Network)",
         "plain": "A group of locally owned, independent radio stations that choose to partner with NPR rather than being run from headquarters.",
         "why": "Because stations are independent, clear communication and respect work much better than top-down orders."
+    },
+    "Hit the Post": {
+        "title": "Hit the Post",
+        "plain": "Landing a live radio segment on the exact second before local member stations automatically cut away to local news or weather.",
+        "why": "Automated station breaks happen on the exact second — missing the post cuts a host off mid-sentence."
+    },
+    "Button Music": {
+        "title": "Button Music",
+        "plain": "Short, warm instrumental clips (often acoustic guitar, piano, or jazz) played between public-radio stories.",
+        "why": "Gives listeners a brief mental breath between heavy news segments and helps producers hit the clock cleanly."
+    },
+    "Dead Air": {
+        "title": "Dead Air",
+        "plain": "Unplanned silence on live radio when nobody is speaking and no music is playing.",
+        "why": "Even three seconds of unexpected silence makes commuters wonder if their car stereo or local signal dropped out."
+    },
+    "Underwriting": {
+        "title": "Underwriting",
+        "plain": "Calm, brief sponsor thank-you announcements read on public radio instead of loud commercial ads.",
+        "why": "Helps fund non-commercial journalism while keeping the tone steady and uncluttered."
     }
 };
 

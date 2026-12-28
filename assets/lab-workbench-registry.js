@@ -1,7 +1,7 @@
 window.LAB_WORKBENCH_REGISTRY = {
   "version": "1.0.0",
   "generated": "2026-12-25",
-  "totalModules": 123,
+  "totalModules": 125,
   "workbenches": [
     {
       "id": "audio-culture-studio",
@@ -2954,6 +2954,105 @@ window.LAB_WORKBENCH_REGISTRY = {
           "url": "/projects/npr-network-portal/?view=team&module=council"
         }
       ]
+    },
+    {
+      "id": "hit-the-post",
+      "slug": "hit-the-post",
+      "vanity": "/hit-the-post",
+      "url": "/projects/hit-the-post/",
+      "track": "discovery-matchers",
+      "trackLabel": "Track 03 • Smart Matchers & Discovery",
+      "audience": "life",
+      "district": "listening-salon",
+      "badge": "NPR Just for Fun • 60s Studio Clock Game",
+      "kindLabel": "Public Radio Clock Game",
+      "title": "Hit the Post — Public Radio Clock Game",
+      "shortTitle": "Hit the Post",
+      "eyebrow": "NPR Just for Fun • 3-Round Broadcast Timing Toy",
+      "desc": "A playful 60-second public radio timing mini-game: tap underwriting, button music, station IDs, or a frantic wrap-up wave to land cleanly on 01:00.0 before local stations cut away.",
+      "cardHook": "Step behind the public-radio studio glass and try to land 3 live segments on the exact 01:00.0 post without dead air or getting sliced off mid-sentence.",
+      "tagline": "3-round public radio timing toy built around real studio clocks and automated local station breaks.",
+      "cta": "Play Game →",
+      "extraCta": {
+        "label": "NPR Showcase",
+        "url": "/npr/"
+      },
+      "highlights": [
+        "Practice & Live Ticking Clock",
+        "9 Producer Timing Cards",
+        "Copyable Producer Badge"
+      ],
+      "problems": [
+        "Play a fun 2-minute public radio studio clock timing game",
+        "Experience what it feels like for radio producers to hit the exact 01:00.0 post without dead air"
+      ],
+      "vibes": [
+        "npr",
+        "radio",
+        "public media",
+        "game",
+        "clock",
+        "studio",
+        "fun",
+        "producer",
+        "broadcast"
+      ],
+      "skills": [
+        "Playful Systems Design",
+        "Interactive Storytelling",
+        "Public Media Curiosity"
+      ],
+      "wanderNote": "Step behind the glass with a glowing red public-radio clock and try to hit 01:00.0 sharp before an automated jingle in Des Moines cuts your host off."
+    },
+    {
+      "id": "pack-your-tiny-desk",
+      "slug": "pack-your-tiny-desk",
+      "vanity": "/tiny-desk",
+      "url": "/projects/pack-your-tiny-desk/",
+      "track": "discovery-matchers",
+      "trackLabel": "Track 03 • Smart Matchers & Discovery",
+      "audience": "life",
+      "district": "listening-salon",
+      "badge": "NPR Just for Fun • Shelf & Setlist Maker",
+      "kindLabel": "Interactive Music Desk Toy",
+      "title": "Pack Your Tiny Desk — Shelf & 3-Song Set Maker",
+      "shortTitle": "Pack Your Tiny Desk",
+      "eyebrow": "NPR Just for Fun • Illustrated Bookshelf & Audio Previews",
+      "desc": "Decorate an illustrated NPR Tiny Desk bookcase with 5 quirky shelf objects, search any real song for live 30-second audio previews, pick your office crowd vibe, and export a poster PNG.",
+      "cardHook": "Curate 5 quirky objects for the famous Tiny Desk bookshelves, build your dream 3-song acoustic setlist with live 30-second previews, and export a poster card.",
+      "tagline": "Illustrated Tiny Desk bookshelf decorator, 3-song acoustic setlist builder, and PNG concert poster maker.",
+      "cta": "Pack Your Desk →",
+      "extraCta": {
+        "label": "NPR Showcase",
+        "url": "/npr/"
+      },
+      "highlights": [
+        "16 Quirky Shelf Objects",
+        "Live 30s Song Previews",
+        "Downloadable Poster PNG"
+      ],
+      "problems": [
+        "Build a dream NPR Tiny Desk 3-song acoustic setlist with live 30-second song previews",
+        "Decorate the famous Tiny Desk office bookshelves and download a shareable poster card"
+      ],
+      "vibes": [
+        "npr",
+        "tiny desk",
+        "music",
+        "indie",
+        "jazz",
+        "soul",
+        "acoustic",
+        "setlist",
+        "fun",
+        "poster"
+      ],
+      "skills": [
+        "Visual Direction",
+        "Music Curation",
+        "Interactive Canvas & SVG Craft"
+      ],
+      "wanderNote": "Sneak an Emmy hat rack and stolen office sleigh bells onto the Tiny Desk shelves, then queue up your dream 3-song acoustic concert with live previews."
     }
   ],
   "cityGuide": {
@@ -3071,6 +3170,14 @@ window.LAB_WORKBENCH_REGISTRY = {
           {
             "kind": "standalone",
             "id": "how-money-moves"
+          },
+          {
+            "kind": "standalone",
+            "id": "hit-the-post"
+          },
+          {
+            "kind": "standalone",
+            "id": "pack-your-tiny-desk"
           }
         ]
       },

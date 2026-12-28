@@ -300,3 +300,5 @@ Then open [http://localhost:8000/](http://localhost:8000/) in Chrome or Safari. 
 * **Station Benefits Page:** https://cgibsonlab.com/projects/npr-network-portal/?view=station&module=benefits
 * **Newsletter → Shared Resource Library Demo:** https://cgibsonlab.com/projects/npr-network-portal/?view=station&module=resources&from=newsletter
 * **Curated NPR & Nonprofit Pack (8 Tools):** https://cgibsonlab.com/?pack=npr *(or `/npr-pack`)*
+* **Just for Fun — Hit the Post (60-Second Studio Clock Game):** https://cgibsonlab.com/projects/hit-the-post/ *(or `/hit-the-post`)*
+* **Just for Fun — Pack Your Tiny Desk (Bookshelf & 3-Song Set Maker):** https://cgibsonlab.com/projects/pack-your-tiny-desk/ *(or `/tiny-desk`)*

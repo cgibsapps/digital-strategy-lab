@@ -1,0 +1,283 @@
+/* ==========================================================================
+   Pack Your Tiny Desk — Office Shelf & 3-Song Acoustic Set Maker Stylesheet
+   NPR Brand Palette (#D62021 red, #111111 black, #237BBD blue) paired with
+   warm illustrated wood bookshelf tones.
+   ========================================================================== */
+
+:root {
+  --npr-red: #D62021;
+  --npr-red-dark: #B01718;
+  --npr-red-soft: #FDF1F1;
+  --npr-black: #111111;
+  --npr-blue: #237BBD;
+  --npr-blue-dark: #1A5F94;
+  --npr-blue-soft: #EEF6FC;
+  --bg: #F4F5F6;
+  --surface: #FFFFFF;
+  --surface-alt: #EBEEF1;
+  --ink: #16181A;
+  --ink-muted: #4D535B;
+  --border: #DCE0E5;
+  --border-strong: #C5CBD3;
+  --green: #1B7A4A;
+  --green-soft: #ECF8F1;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 15.5px; line-height: 1.58; }
+a { color: var(--npr-blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.container { width: min(1140px, calc(100% - 2rem)); margin: 0 auto; }
+
+.npr-top-stripe { display: grid; grid-template-columns: 1fr 1fr 1fr; height: 5px; }
+.npr-top-stripe .s-red { background: var(--npr-red); }
+.npr-top-stripe .s-black { background: var(--npr-black); }
+.npr-top-stripe .s-blue { background: var(--npr-blue); }
+
+.top-rail { position: sticky; top: 0; z-index: 50; background: var(--npr-black); color: #FFFFFF; border-bottom: 1px solid #2A2D32; }
+.top-rail-inner { display: flex; align-items: center; justify-content: space-between; gap: 0.85rem; min-height: 56px; padding: 0.45rem 0; flex-wrap: wrap; }
+.rail-left { display: flex; align-items: center; gap: 0.7rem; }
+.npr-blocks { display: inline-flex; gap: 2px; }
+.npr-blocks span { width: 9px; height: 20px; border-radius: 2px; display: inline-block; }
+.blk-red { background: var(--npr-red); }
+.blk-black { background: #33373D; border: 1px solid #555A62; }
+.blk-blue { background: var(--npr-blue); }
+.rail-crumb { font-size: 0.86rem; font-weight: 600; color: #B8BFC7; display: inline-flex; gap: 0.45rem; align-items: center; flex-wrap: wrap; }
+.rail-crumb a { color: #DCE2E8; }
+.rail-crumb a:hover { color: #FFFFFF; }
+.rail-title { color: #FFFFFF; font-weight: 800; }
+.rail-actions { display: flex; gap: 0.45rem; align-items: center; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+  padding: 0.52rem 0.95rem; border-radius: 6px; border: 1.5px solid var(--border-strong);
+  background: var(--surface); color: var(--ink); font-family: inherit; font-size: 0.85rem;
+  font-weight: 700; cursor: pointer; text-decoration: none; transition: transform 0.12s ease, background 0.14s ease;
+}
+.btn:hover { transform: translateY(-1px); border-color: var(--npr-black); text-decoration: none; }
+.btn-sm { padding: 0.36rem 0.72rem; font-size: 0.79rem; }
+.btn-npr-red { background: var(--npr-red); color: #FFFFFF; border-color: var(--npr-red); }
+.btn-npr-red:hover { background: var(--npr-red-dark); border-color: var(--npr-red-dark); color: #FFFFFF; }
+.btn-npr-blue { background: var(--npr-blue); color: #FFFFFF; border-color: var(--npr-blue); }
+.btn-npr-blue:hover { background: var(--npr-blue-dark); border-color: var(--npr-blue-dark); color: #FFFFFF; }
+.btn-dark { background: var(--npr-black); color: #FFFFFF; border-color: var(--npr-black); }
+.btn-on-dark { background: transparent; color: #FFFFFF; border-color: rgba(255,255,255,0.34); }
+.btn-on-dark:hover { background: rgba(255,255,255,0.12); border-color: #FFFFFF; color: #FFFFFF; }
+
+.intro-header {
+  padding: 1.45rem 0 1rem;
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap;
+}
+.eyebrow {
+  display: inline-block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--npr-blue-dark); background: var(--npr-blue-soft); border: 1px solid rgba(35,123,189,0.28);
+  padding: 0.2rem 0.6rem; border-radius: 4px;
+}
+.intro-header h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; margin: 0.35rem 0 0.28rem; color: var(--npr-black); }
+.intro-sub { margin: 0; color: var(--ink-muted); max-width: 66ch; font-size: 0.95rem; }
+
+.preset-bar { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem; }
+.preset-pill {
+  padding: 0.38rem 0.78rem; border-radius: 6px; border: 1.5px solid var(--border-strong);
+  background: var(--surface); color: var(--ink-muted); font-size: 0.81rem; font-weight: 700; cursor: pointer;
+}
+.preset-pill.is-active { background: var(--npr-black); color: #FFFFFF; border-color: var(--npr-black); }
+
+/* ---------- Illustrated Tiny Desk Stage ---------- */
+.desk-stage-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-top: 5px solid var(--npr-red);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(17,17,17,0.08);
+  margin-bottom: 1.25rem;
+}
+
+.desk-svg-wrap {
+  background: linear-gradient(180deg, #FBF7F0 0%, #EFE6D6 100%);
+  padding: 1rem 1rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.desk-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: 330px;
+}
+
+.shelf-story-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.85rem 1.15rem;
+  background: #F9FAFB;
+  flex-wrap: wrap;
+}
+
+.shelf-story-text {
+  font-size: 0.89rem;
+  color: var(--ink);
+  flex: 1;
+  min-width: 240px;
+}
+
+.shelf-story-text strong { color: var(--npr-red-dark); }
+
+/* ---------- Main Builder Grid ---------- */
+.builder-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1.2rem;
+  align-items: start;
+  margin-bottom: 2rem;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.15rem 1.25rem;
+}
+
+.panel h2, .panel h3 {
+  margin: 0 0 0.35rem;
+  font-weight: 800;
+  color: var(--npr-black);
+}
+.panel h2 { font-size: 1.12rem; }
+.panel h3 { font-size: 0.98rem; }
+
+/* ---------- Shelf Item Picker Grid ---------- */
+.shelf-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+}
+
+.shelf-obj-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.25rem;
+  padding: 0.55rem 0.4rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.shelf-obj-btn:hover { transform: translateY(-1px); border-color: var(--npr-black); }
+.shelf-obj-btn.is-picked {
+  border-color: var(--npr-red);
+  background: var(--npr-red-soft);
+  box-shadow: inset 0 0 0 1px var(--npr-red);
+}
+
+.shelf-obj-btn svg { width: 42px; height: 34px; }
+.shelf-obj-name { font-size: 0.74rem; font-weight: 700; color: var(--ink); line-height: 1.25; }
+
+/* ---------- Setlist & iTunes Live Preview Search ---------- */
+.field-group { display: flex; flex-direction: column; gap: 0.28rem; margin-bottom: 0.8rem; }
+.field-group label { font-size: 0.8rem; font-weight: 700; color: var(--ink); }
+.input {
+  width: 100%; padding: 0.52rem 0.72rem; border: 1.5px solid var(--border-strong);
+  border-radius: 6px; font-family: inherit; font-size: 0.9rem; background: #FFFFFF;
+}
+.input:focus { outline: 2px solid rgba(35,123,189,0.28); border-color: var(--npr-blue); }
+
+.setlist-slots { display: flex; flex-direction: column; gap: 0.6rem; margin: 0.75rem 0; }
+
+.song-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.65rem 0.8rem;
+  border: 1.5px solid var(--border);
+  border-left: 4px solid var(--npr-blue);
+  border-radius: 7px;
+  background: #F9FAFB;
+}
+
+.song-slot.is-playing {
+  border-left-color: var(--npr-red);
+  background: var(--npr-red-soft);
+}
+
+.song-num {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--npr-blue-dark);
+  width: 24px;
+  flex-shrink: 0;
+}
+
+.song-meta { flex: 1; min-width: 0; }
+.song-title { font-weight: 800; font-size: 0.9rem; color: var(--npr-black); }
+.song-sub { font-size: 0.8rem; color: var(--ink-muted); }
+
+.search-row { display: flex; gap: 0.45rem; }
+
+.search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+  max-height: 230px;
+  overflow-y: auto;
+}
+
+.search-hit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #FFFFFF;
+  font-size: 0.83rem;
+}
+
+.crowd-pills { display: flex; flex-direction: column; gap: 0.45rem; margin: 0.65rem 0 1rem; }
+.crowd-btn {
+  text-align: left;
+  padding: 0.6rem 0.78rem;
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.crowd-btn.is-active { border-color: var(--npr-blue); background: var(--npr-blue-soft); }
+.crowd-btn strong { display: block; font-size: 0.88rem; color: var(--npr-black); }
+.crowd-btn span { font-size: 0.8rem; color: var(--ink-muted); }
+
+.site-footer { background: var(--npr-black); color: #C7CDD4; border-top: 4px solid var(--npr-red); padding: 1.5rem 0 2rem; font-size: 0.85rem; }
+.site-footer a { color: #8AC4EE; }
+.footer-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.footer-originality { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid #2A2D32; font-size: 0.8rem; color: #AEB6BF; }
+
+.toast {
+  position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 150;
+  background: var(--npr-black); color: #FFFFFF; border-left: 4px solid var(--npr-red);
+  padding: 0.72rem 1rem; border-radius: 8px; font-size: 0.85rem; font-weight: 700;
+  opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.toast.is-visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 920px) {
+  .builder-grid { grid-template-columns: 1fr; }
+  .shelf-picker-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .shelf-picker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

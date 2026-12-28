@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hit the Post — Public Radio Clock Game | Christian Gibson</title>
+  <meta name="description" content="A playful 60-second public radio timing mini-game: fill the final seconds behind the studio glass and hit the exact 01:00.0 post before local stations cut away.">
+  <link rel="canonical" href="https://cgibsonlab.com/projects/hit-the-post/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23111111'/><rect x='12' y='24' width='24' height='52' rx='3' fill='%23D62021'/><rect x='38' y='24' width='24' height='52' rx='3' fill='%232B2E33'/><rect x='64' y='24' width='24' height='52' rx='3' fill='%23237BBD'/></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+  <link rel="stylesheet" href="/projects/hit-the-post/styles.css?v=1">
+</head>
+<body data-track="discovery-matchers">
+
+  <div class="npr-top-stripe" aria-hidden="true">
+    <span class="s-red"></span>
+    <span class="s-black"></span>
+    <span class="s-blue"></span>
+  </div>
+
+  <header class="top-rail">
+    <div class="container top-rail-inner">
+      <div class="rail-left">
+        <span class="npr-blocks" aria-hidden="true">
+          <span class="blk-red"></span>
+          <span class="blk-black"></span>
+          <span class="blk-blue"></span>
+        </span>
+        <nav class="rail-crumb" aria-label="Breadcrumb">
+          <a href="/">&larr; Lab Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/npr/">NPR Showcase</a>
+          <span aria-hidden="true">/</span>
+          <span class="rail-title">Hit the Post</span>
+        </nav>
+      </div>
+      <div class="rail-actions">
+        <button type="button" class="btn btn-sm btn-on-dark" id="toggleSoundBtn">Studio Chimes: Off</button>
+        <button type="button" class="btn btn-sm btn-on-dark" id="resetShiftBtn">Reset Shift</button>
+        <a href="/projects/pack-your-tiny-desk/" class="btn btn-sm btn-npr-blue">Try Tiny Desk Maker &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro-header">
+      <div>
+        <span class="eyebrow">Just for Fun &bull; Public Radio Clock Toy</span>
+        <h1>Hit the Post</h1>
+        <p class="intro-sub">
+          In public radio, local stations automatically cut in and out on the exact second (called hitting the "post"). Your guest just wrapped early — tap producer cards to land cleanly between <strong>00:59.0</strong> and <strong>01:00.0</strong> without Dead Air or getting cut off mid-sentence.
+        </p>
+      </div>
+      <a href="/npr/" class="btn btn-sm">&larr; Back to NPR Page</a>
+    </section>
+
+    <div class="controls-strip">
+      <div class="round-pills" id="roundPills"></div>
+      <div class="mode-toggle" role="group" aria-label="Clock speed mode">
+        <button type="button" class="mode-btn is-active" data-mode-pick="practice">Practice (No Rush)</button>
+        <button type="button" class="mode-btn" data-mode-pick="live">Live Ticking Clock</button>
+      </div>
+    </div>
+
+    <!-- Broadcast Studio LED Clock Deck -->
+    <section class="studio-deck" aria-label="Broadcast Studio Clock">
+      <div class="studio-top-row">
+        <div class="on-air-badge" id="onAirBadge">
+          <span class="on-air-dot" aria-hidden="true"></span>
+          <span>PRACTICE MODE</span>
+        </div>
+        <span style="font-family:var(--font-mono); font-size:0.78rem; color:#B8BFC7;" id="liveClockTag">HARD POST: 01:00.0</span>
+      </div>
+
+      <div class="clock-grid">
+        <div class="led-clock-box">
+          <div class="led-label">Planned Out-Time</div>
+          <div class="led-time" id="ledClockTime">00:41.0</div>
+          <div class="led-delta" id="ledClockDelta">19.0s left to fill</div>
+        </div>
+        <div class="scenario-brief">
+          <h2 id="roundTitle">Round 1 of 3: Quiet Tuesday Morning</h2>
+          <p id="roundSetup"></p>
+          <span class="req-pill" id="roundReqPill"></span>
+        </div>
+      </div>
+
+      <div class="timeline-wrap">
+        <div class="timeline-axis">
+          <span>00:00</span>
+          <span>00:30</span>
+          <span style="color:#38E089;">Sweet Spot (00:59–01:00)</span>
+        </div>
+        <div class="timeline-track" id="timelineTrack"></div>
+      </div>
+    </section>
+
+    <!-- Producer Cards & Active Cue List -->
+    <section class="play-grid">
+      <div class="card-panel">
+        <h3>1. Tap Producer Cards to Fill (or Trim) the Gap</h3>
+        <p style="font-size:0.86rem; color:var(--ink-muted); margin:0;">Mix any combination of Underwriting, Button Music, station cues, or a quick trim to land right on 01:00.0.</p>
+        <div class="producer-cards-grid" id="producerCardsGrid"></div>
+      </div>
+
+      <div class="card-panel">
+        <h3>2. Your Final-Seconds Cue Sheet</h3>
+        <p style="font-size:0.86rem; color:var(--ink-muted); margin:0;">Click <strong>Remove</strong> on any card to swap it out before airing.</p>
+        <div class="queue-list" id="queueList"></div>
+        <div style="display:flex; gap:0.55rem; flex-wrap:wrap;" id="roundActionRow"></div>
+        <div id="roundResultBox"></div>
+      </div>
+    </section>
+
+    <!-- Final 3-Round Producer Badge -->
+    <section class="final-card" id="finalScoreCard" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>
+        Made for fun by <strong>Christian Gibson</strong> (Washington, DC) &bull; 100% browser-only, zero logins.
+      </div>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <a href="/npr/">NPR Showcase</a>
+        <a href="/projects/npr-network-portal/">NPR Station Portal</a>
+        <a href="/projects/pack-your-tiny-desk/">Pack Your Tiny Desk</a>
+        <a href="/">Main Lab Home</a>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-originality">
+        I put all of this together because I genuinely care about public media and believe I could be a major asset to NPR. Please enjoy playing around with it — and out of respect for the time behind it, please don’t copy or reuse these tools or ideas without working with me first.
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="htpToast" role="status" aria-live="polite"></div>
+
+  <script src="/assets/lab-jargon-tooltips.js?v=6" defer></script>
+  <script src="/projects/hit-the-post/data/scenarios.js?v=1"></script>
+  <script src="/projects/hit-the-post/js/app.js?v=1"></script>
+</body>
+</html>

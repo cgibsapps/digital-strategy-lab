@@ -1,0 +1,55 @@
+{
+  "slug": "hit-the-post",
+  "title": "Hit the Post — Public Radio Clock Game",
+  "kind": "standalone",
+  "parentWorkbench": null,
+  "parentTitle": "NPR Showcase • Just for Fun",
+  "track": "NPR Showcase • Just for Fun",
+  "eyebrowOverride": "NPR Showcase • Just for Fun",
+  "hiddenTabs": [
+    "brain",
+    "build"
+  ],
+  "hideCopyButton": true,
+  "hideGuideLink": true,
+  "hideBuildDetails": true,
+  "oneLiner": "A lighthearted 60-second public radio timing mini-game where you tap producer cards to land a live segment cleanly between 00:59.0 and 01:00.0 before local stations cut away.",
+  "problem": "Everyone around public radio sees the glowing red studio clocks and hears jokes about hitting the post — this turns that exact moment into a playful 3-round desk break.",
+  "analogy": "Like Tetris with seconds instead of blocks, where going one second over slices your host off mid-word in Des Moines.",
+  "originalityNotice": "I put all of this together because I genuinely care about public media and believe I could be a major asset to NPR. Please enjoy playing around with it — and out of respect for the time and thought behind it, I kindly ask that no one copy, reuse, or borrow these tools, layouts, or ideas without working with me.",
+  "ingredients": {
+    "staticData": "Three public-radio broadcast scenarios, 9 producer timing cards (+1s to +12s plus a -3s trim), and 4 end-of-shift producer badges.",
+    "liveFeeds": "None — runs 100% locally in your browser with optional muted-by-default Web Audio chimes.",
+    "storagePrivacy": "Zero logins, zero tracking, and nothing leaves your browser."
+  },
+  "elements": [
+    {
+      "selector": "#ledClockTime",
+      "name": "Studio LED Clock",
+      "kind": "Clock Readout",
+      "whatItDoes": "Shows your planned out-time in classic glowing studio red — turning green inside the 00:59.0 to 01:00.0 sweet spot and amber if you run over.",
+      "behindTheScenes": "Adds your chosen producer cards onto the round's starting elapsed time on every click."
+    },
+    {
+      "selector": "#timelineTrack",
+      "name": "60-Second Feed Timeline",
+      "kind": "Timeline Bar",
+      "whatItDoes": "Draws each queued segment visually across the full minute so you can see how close you are to the green target window.",
+      "behindTheScenes": "Scales every block proportionally to 60 seconds and moves the red playhead across the track in Live Clock Mode."
+    },
+    {
+      "selector": "#producerCardsGrid",
+      "name": "Producer Cards",
+      "kind": "Action Deck",
+      "whatItDoes": "Lets you add underwriting reads, button music, station IDs, follow-up questions, or a 3-second trim to your cue sheet.",
+      "behindTheScenes": "Appends each card to the active round queue and checks whether any required producer note has been met."
+    }
+  ],
+  "jargonTerms": [
+    "Hit the Post",
+    "Dead Air",
+    "Button Music",
+    "Underwriting"
+  ],
+  "guidePath": "/docs/guides/hit-the-post-guide.md"
+}
