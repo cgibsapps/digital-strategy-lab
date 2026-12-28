@@ -26,7 +26,7 @@
 5. Complete all 3 rounds to earn your producer badge and click **Copy Score Card for Slack** to share it with a coworker.
 
 ## 5. Key Terms Decoded
-* **Hit the Post:** Landing a live radio segment on the exact second before local member stations automatically cut away.
+* **Hit the Post:** In music radio, 'hitting the post' means stopping right before a song's vocals begin; on NPR's news broadcast clock, 'posts' are also the exact second local stations cut away.
 * **Dead Air:** Unplanned silence on live radio—even 3 seconds feels like an eternity in the studio.
 * **Button Music:** Short, warm instrumental music (often guitar or piano) played between public-radio stories.
 * **Underwriting:** Brief, calm sponsor thank-you announcements read on public radio instead of loud commercials.

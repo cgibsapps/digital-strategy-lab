@@ -2398,8 +2398,8 @@
     },
     "Hit the Post": {
         "title": "Hit the Post",
-        "plain": "Landing a live radio segment on the exact second before local member stations automatically cut away to local news or weather.",
-        "why": "Automated station breaks happen on the exact second — missing the post cuts a host off mid-sentence."
+        "plain": "In music radio, 'hitting the post' means stopping right before a song's vocals begin; on NPR's news broadcast clock, 'posts' are also the exact second local stations cut away.",
+        "why": "Whether you are introducing a track on a Music Tier station or handing off a live news feed, timing the exact second keeps the transition seamless."
     },
     "Button Music": {
         "title": "Button Music",
