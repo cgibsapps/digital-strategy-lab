@@ -161,22 +161,22 @@ window.LAB_WORKBENCH_REGISTRY = {
         {
           "key": "tripName",
           "label": "Trip Name",
-          "placeholder": "e.g., OBX Labor Day or Lisbon Spring"
+          "placeholder": "e.g., October Canyonlands or Vienna Walk"
         },
         {
           "key": "destination",
           "label": "Destination / Route",
-          "placeholder": "e.g., DCA -> LIS or Outer Banks, NC"
+          "placeholder": "e.g., IAD -> VIE or DC -> Cleveland"
         },
         {
           "key": "dates",
           "label": "Target Dates",
-          "placeholder": "e.g., Oct 8–14"
+          "placeholder": "e.g., Oct 12 to Oct 19"
         },
         {
           "key": "partySize",
           "label": "Travelers",
-          "placeholder": "e.g., 2 adults or 10 friends"
+          "placeholder": "e.g., Solo or 8 friends (buy groceries first!)"
         }
       ],
       "modules": [
@@ -283,13 +283,13 @@ window.LAB_WORKBENCH_REGISTRY = {
       "shortTagline": "Bucket lists, destination dupes, weather, deals, FX, transit, and group trip splits in one place.",
       "tour": {
         "themeLabel": "One Trip, From Idea to Return Flight",
-        "headline": "Nine travel tools built around a single trip.",
-        "why": "Planning a trip usually means juggling weather charts, currency fees, flight buffers, and group spreadsheets across nine tabs. Every part in this workbench tackles one stage of the same journey—from picking where to go to splitting the house fairly.",
-        "tip": "Everything here stays private in your browser. Ready to host a real friend trip with live PINs? Open Rollcall Live anytime from the ⋯ menu."
+        "headline": "Nine practical travel tools built for real trips, not brochure fantasy.",
+        "why": "Planning a trip usually means juggling weather charts, airport transit realities, currency rules, and group spreadsheets while half the group stays quiet until the trip starts. Move across these nine parts to pick smarter off season spots, pack a food plan, and split a house fairly.",
+        "tip": "Everything stays private in your browser. Ready to host a real friend trip with live PINs? Open Rollcall Live anytime from the top menu."
       },
       "audience": "life",
       "district": "travel-dc",
-      "cardHook": "Track 50 global bucket lists in Stampbook Atlas, find cheaper lookalike cities, check real weather, audit deals & FX fees, and stress-test group trip splits.",
+      "cardHook": "Track 50 global bucket lists in Stampbook, swap crowded Zion for October Canyonlands, audit DC airports and TSA Pre sprints, check FX rules, and plan group trips without bad financial mojo.",
       "highlights": [
         "Stampbook Atlas",
         "Rollcall Sandbox",
@@ -318,7 +318,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Live Climate & FX APIs",
         "Consumer Utility Design"
       ],
-      "wanderNote": "Nine travel tools under one roof—from 50 global bucket lists in Stampbook Atlas to live 12-month climate curves."
+      "wanderNote": "Nine opinionated travel tools: Canyonlands over Zion, honest DCA/IAD/BWI takes, TSA Pre invincibility math, and why buying groceries on Day 1 saves every group trip."
     },
     {
       "id": "human-os-workbench",
@@ -2078,13 +2078,13 @@ window.LAB_WORKBENCH_REGISTRY = {
       "contextFields": [
         {
           "key": "neighborhood",
-          "label": "Starting Neighborhood / Metro",
-          "placeholder": "e.g., Columbia Heights (Green Line)"
+          "label": "Starting Corridor / Metro",
+          "placeholder": "e.g., Euclid St / Adams Morgan"
         },
         {
           "key": "window",
           "label": "Time Window",
-          "placeholder": "e.g., Saturday 10 AM – 3 PM"
+          "placeholder": "e.g., Saturday 10 AM to 3 PM"
         }
       ],
       "modules": [
@@ -2136,13 +2136,13 @@ window.LAB_WORKBENCH_REGISTRY = {
       "shortTagline": "Four local Washington, DC companions: off-the-Mall neighborhood spins, quick outdoor resets, live wildlife sightings, and native plants.",
       "tour": {
         "themeLabel": "Get Outside in Washington, DC",
-        "headline": "Four local-first guides to break out of your usual DC routine.",
-        "why": "Even longtime DC residents end up repeating the same three blocks. Start with an off-the-Mall neighborhood spin or a quick outdoor break, then explore live nearby wildlife sightings and native plants right outside.",
-        "tip": "Pin your neighborhood or Metro line in Notes (top bar) to tailor your weekend loop."
+        "headline": "Four local guides for making a big city feel small in the best way.",
+        "why": "Living close enough to strangers to make a random friend anytime is what makes city rent worth it. Spin an opinionated neighborhood loop, take a quick screen free outdoor quest, or check live wildlife and native plants around Rock Creek.",
+        "tip": "Pin your starting corridor or Metro line in Notes (top bar) to anchor your weekend loop."
       },
       "audience": "life",
       "district": "travel-dc",
-      "cardHook": "Four local Washington, DC companions: off-the-Mall neighborhood roulette, realistic outdoor breaks, live nearby wildlife sightings, and native plants.",
+      "cardHook": "Four local Washington, DC companions: Euclid St to Green Zone spins, MLK Library rooftop and National Gallery loops, live wildlife sightings, and native plants.",
       "highlights": [
         "DC Roulette",
         "Touch Grass",
@@ -2170,7 +2170,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Open Ecological APIs",
         "Calm Utility UX"
       ],
-      "wanderNote": "Skip the National Mall: spin an opinionated DC neighborhood itinerary or check live wildlife sightings near Rock Creek."
+      "wanderNote": "Skip the tourist traps: walk Euclid St to see the bat eared foxes, meet a stranger on the MLK Library rooftop, or stand in front of massive National Gallery landscapes."
     },
     {
       "id": "scroll-editions",
@@ -2285,7 +2285,7 @@ window.LAB_WORKBENCH_REGISTRY = {
       "audience": "life",
       "district": "human-play",
       "kindLabel": "8-Part Physiology Workbench",
-      "cardHook": "Treat daily energy like transparent physics across 2 wings: drag coffee curfews, flatten lunch crashes, balance Zone 2 vs. burnout, drain your stress bucket, and X-ray nightcap sleep.",
+      "cardHook": "Treat daily energy like transparent physics across two wings: compare caffeine curves against a zero caffeine baseline, flatten fried lunch crashes, balance walking vs. burnout, drain stress, and inspect sleep.",
       "highlights": [
         "2 Wings • 8 Modules",
         "Draggable Curves & .ics",
@@ -2330,30 +2330,30 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Systems Modeling",
         "Behavioral Product UX"
       ],
-      "wanderNote": "Why your 2:45 PM iced latte lingers at midnight, why a 12-minute lunch walk flattens 3 PM fog, and how a 2-drink nightcap shreds second-half REM.",
+      "wanderNote": "Model a zero caffeine baseline (except espresso martinis), see why air fried tenders and endless fries cause a 3 PM cliff, and see how pushing through a midday nap wrecks sleep.",
       "contextTitle": "Shared Energy Profile Notes",
       "contextFields": [
         {
           "key": "schedule",
           "label": "Wake / Bed Schedule",
-          "placeholder": "e.g., 7:00 AM wake / 11:00 PM bed"
+          "placeholder": "e.g., Morning person / 11:00 PM bed"
         },
         {
           "key": "chronotype",
           "label": "Chronotype",
-          "placeholder": "e.g., Intermediate or Night Owl"
+          "placeholder": "e.g., Morning Person (Needs Power Naps)"
         },
         {
           "key": "caffeine",
-          "label": "Caffeine Metabolism",
-          "placeholder": "e.g., Average (5h half-life)"
+          "label": "Caffeine Habit",
+          "placeholder": "e.g., Zero daily caffeine (only espresso martinis)"
         }
       ],
       "tour": {
-        "themeLabel": "Everyday Physiology & Energy Mechanics",
-        "headline": "Eight interactive physiology tools across two wings—wired to one human battery.",
-        "why": "Afternoon caffeine, lunch spikes, evening light, training stress, daily cortisol, and nightcaps all draw from one biological recovery account. Wing 01 tunes daytime Clocks, Fuel & Focus; Wing 02 protects Load, Stress & Sleep Architecture.",
-        "tip": "Use the 2-wing toggle above the tabs to switch between Clocks/Fuel and Load/Sleep, and click 'Tune Baseline' at the top of any part to keep all 8 models synced privately in your browser."
+        "themeLabel": "Everyday Physiology and Energy Mechanics",
+        "headline": "Eight interactive energy tools wired to one honest human battery.",
+        "why": "Daily energy is not willpower. Whether you run on coffee or zero daily caffeine, pushing through a midday nap, eating endless fries at lunch, or staying up late on a great coding project or book all pull from the same recovery account. Wing 01 covers Clocks, Fuel, and Focus; Wing 02 covers Load, Stress, and Sleep.",
+        "tip": "Flip the two wing buttons above the tabs to switch between Clocks/Fuel and Load/Sleep, or tap Tune Baseline to keep all eight models synced privately in your browser."
       },
       "modules": [
         {
@@ -2500,7 +2500,7 @@ window.LAB_WORKBENCH_REGISTRY = {
       "track": "planners-utilities",
       "badge": "Standalone Live App • Cloudflare D1 + PINs",
       "title": "Rollcall Live (v2): Real-Friends Trip & Hosting Hub",
-      "desc": "Live group-trip deployment kept cleanly isolated from the zero-PII lab sandbox: unguessable trip URLs, 6-digit Host PIN, 4-digit Guest PIN, bulk roster paste, actual cost tracking, and Pure App Mode (?app=true).",
+      "desc": "Live group trip hosting hub built for the planner who usually gets left to figure everything out: unguessable URLs, host and guest PINs, upfront opinion voting, and Day 1 grocery math.",
       "cta": "Open Rollcall Live",
       "url": "/projects/rollcall-live/",
       "extraCta": {
@@ -2510,7 +2510,7 @@ window.LAB_WORKBENCH_REGISTRY = {
       "audience": "life",
       "district": "travel-dc",
       "kindLabel": "Live Cloudflare D1 App",
-      "cardHook": "Host a real friend trip with zero logins: unguessable trip URL, 6-digit Host PIN, 4-digit Guest PIN, bulk roster paste, actual costs, and shared voting.",
+      "cardHook": "Host a real friend trip with zero logins: lock opinions before departure, split actual costs fairly, and budget the Day 1 grocery run so you protect trip financial mojo.",
       "highlights": [
         "Zero-Login PIN Sync",
         "Shared Groceries & Votes",
@@ -2534,7 +2534,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Zero-Login Auth Design",
         "Real-World Hosting UX"
       ],
-      "wanderNote": "Spin up a real friend trip in 30 seconds with a private URL and 4-digit Guest PIN—zero account sign-ups required."
+      "wanderNote": "Built for the group trip planner tired of people having zero opinions during planning and plenty once the trip starts."
     },
     {
       "slug": "mind-game",
@@ -2658,13 +2658,13 @@ window.LAB_WORKBENCH_REGISTRY = {
       "track": "discovery-matchers",
       "badge": "Standalone Original • 1,292 Offline Missions",
       "title": "The Analog Button — Put Your Phone Down",
-      "desc": "One-tap real-world activity engine pre-loaded with 1,292 screen-free missions across 21 'This vs. That' qualifiers, exact-now calendar blocking (.ics & Google Calendar), and a moderated community pool.",
+      "desc": "One tap real world activity engine with over 1,290 screen free missions, exact minute calendar blocking, and local favorites like walking to see the bat eared foxes with a climate fiction book.",
       "cta": "Go Offline",
       "url": "/projects/analog-button/",
       "audience": "life",
       "district": "human-play",
       "kindLabel": "Offline Activity Engine",
-      "cardHook": "Tap once to trade doomscrolling for one of 1,292 concrete screen-free missions across 21 'This vs. That' qualifiers—and stamp it onto your calendar right now.",
+      "cardHook": "Tap once to trade doomscrolling for a concrete screen free mission and stamp it straight onto your calendar starting right now.",
       "highlights": [
         "1,292 Zero-Repeat Missions",
         "21 'This vs. That' Dials",
@@ -2701,7 +2701,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "RFC 5545 Calendar Export",
         "Stage 1 to Cloudflare D1 Adapters"
       ],
-      "wanderNote": "Put the phone down: one tap deals a concrete screen-free mission from 1,292 unseen cards and blocks your calendar starting this exact minute."
+      "wanderNote": "Put the phone down for 90 minutes: read climate fiction on a walk to the zoo, spin a full vinyl record, or recreate a restaurant dish at home."
     },
     {
       "slug": "red-handed",
@@ -2746,13 +2746,13 @@ window.LAB_WORKBENCH_REGISTRY = {
       "track": "calculators-decoders",
       "badge": "Standalone Masterclass • 4 Wings • 12 Modules",
       "title": "How Money Moves: Interactive Finance Masterclass",
-      "desc": "An all-in-one 12-module interactive flight simulator across 4 Wings—taking complete beginners from checking accounts and debt gravity through stock exchanges, hedge funds, corporate balance sheets, billionaire tax rules, central banks, and global currency flows.",
+      "desc": "A plain English twelve module flight simulator built from honest curiosity: why nobody explains early compound interest clearly, how Wall Street works, and how billionaire tax loopholes and public subsidies actually operate.",
       "cta": "Open Masterclass",
       "url": "/projects/how-money-moves/",
       "audience": "life",
       "district": "listening-salon",
       "kindLabel": "4-Wing Finance Masterclass",
-      "cardHook": "Follow a single dollar across 4 Wings and 12 live simulators—from checking accounts and credit cards to hedge funds, DCF valuation, billionaire tax codes, and central banks.",
+      "cardHook": "Follow one dollar across four wings and twelve simulators: early compound interest, Wall Street plumbing, corporate scoreboards, and how billionaire tax loopholes and subsidies actually work.",
       "highlights": [
         "4 Wings & 12 Live Simulators",
         "Everyday → Under the Hood → Boardroom Lens",
@@ -2784,7 +2784,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Progressive-Disclosure UX",
         "Macroeconomic Systems Thinking"
       ],
-      "wanderNote": "Interactive 4-Wing finance flight simulator: start with $10,000 in checking and quietly build boardroom fluency across Wall Street, balance sheets, taxes, and central banks."
+      "wanderNote": "Plain English finance without the Wall Street ego: test early retirement compounding, unpack the self made billionaire myth, and pilot a central bank."
     },
     {
       "slug": "the-2100-ballot",
@@ -2858,7 +2858,10 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Behavioral Choice Design",
         "Direct-Manipulation UX",
         "Data Storytelling"
-      ]
+      ],
+      "desc": "Compare walkable neighborhoods like DC, Chapel Hill, Savannah near Forsyth Park, and Vienna against car dependent suburbia and Texas strip malls across real housing, transit, and everyday life math.",
+      "cardHook": "Compare a $3,000+ DC two bedroom against Chapel Hill, Forsyth Park in Savannah, Vienna, and North Dallas suburbia across real rent, cars, time, and walkable community.",
+      "wanderNote": "Why living close enough to strangers to make a random friend feels worth the rent, and how car traffic and strip malls quietly drain your week."
     },
     {
       "id": "npr-network-portal",

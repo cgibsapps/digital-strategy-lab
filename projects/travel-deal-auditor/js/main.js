@@ -10,8 +10,8 @@ const state = {
     mode: params.get('mode') === 'fees' ? 'fees' : 'points',
     points: { cash: 380, points: 15000, fees: 0, baseline: 1.7 },
     nights: 3,
-    optA: { name: 'Option A ("Cheap" Headline Deal)', baseRate: 139, resortFeePerNight: 48, parkingPerNight: 45, bagsAndSeats: 95, transferCost: 60 },
-    optB: { name: 'Option B (Transparent All-In Listing)', baseRate: 195, resortFeePerNight: 0, parkingPerNight: 0, bagsAndSeats: 0, transferCost: 15 }
+    optA: { name: 'Option A (Cheap Headline + No Food Plan / Day 1 Restaurant Panic)', baseRate: 139, resortFeePerNight: 48, parkingPerNight: 45, bagsAndSeats: 95, transferCost: 60 },
+    optB: { name: 'Option B (Transparent Rate + Packed Plane Food + Day 1 Groceries)', baseRate: 195, resortFeePerNight: 0, parkingPerNight: 0, bagsAndSeats: 0, transferCost: 15 }
 };
 
 const dom = {

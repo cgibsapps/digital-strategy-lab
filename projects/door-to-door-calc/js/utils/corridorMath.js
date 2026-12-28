@@ -69,7 +69,7 @@ export function calculateCorridorComparison(corridor, state) {
     // 1. FLYING (Door-to-Door)
     const airHrs = corridor.flightAirHrs ?? Math.max(0.95, 0.55 + miles / 460);
     const homeToAirportHrs = isMetro ? 0.75 : 0.55;
-    const tsaAndBoardHrs = state.hasPreCheck ? 1.25 : 1.75;
+    const tsaAndBoardHrs = state.preCheckSprint ? 0.55 : (state.hasPreCheck ? 1.25 : 1.75);
     const deplaneAndDestHrs = isMetro ? 0.90 : 0.75;
     const flyTotalHrs = homeToAirportHrs + tsaAndBoardHrs + airHrs + deplaneAndDestHrs;
 

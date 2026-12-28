@@ -17,6 +17,7 @@ const state = {
     vehicleType: ['gas', 'diesel', 'ev'].includes(params.get('vehicle')) ? params.get('vehicle') : 'ev',
     airportTransit: 'metro',
     hasPreCheck: true,
+    preCheckSprint: false,
     checkedBags: false
 };
 
@@ -107,6 +108,7 @@ dom.ctrlRoot.addEventListener('change', (e) => {
     if (e.target.id === 'tsaSelect') {
         const val = e.target.value;
         state.hasPreCheck = val.startsWith('pre');
+        state.preCheckSprint = val === 'pre-sprint';
         state.checkedBags = val.endsWith('bag');
         renderAll();
     }

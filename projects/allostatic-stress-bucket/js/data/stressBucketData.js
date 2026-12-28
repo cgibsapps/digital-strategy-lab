@@ -8,7 +8,9 @@ window.STRESS_BUCKET_DATA = {
         { id: 'drinks',      label: '2 Evening Drinks',        cat: 'Sleep & Clock', load: 14, color: '#5A4A6A' },
         { id: 'lateCaf',     label: '3:30 PM Rescue Coffee',   cat: 'Sleep & Clock', load: 10, color: '#C27D28' },
         { id: 'doomscroll',  label: '90m News / Doomscrolling',cat: 'Work & Cognitive', load: 9,  color: '#6E7781' },
-        { id: 'skippedMeal', label: 'Skipped Lunch / Low Fuel',cat: 'Physical', load: 11, color: '#B0722B' }
+        { id: 'skippedMeal', label: 'Skipped Lunch / Low Fuel',cat: 'Physical', load: 11, color: '#B0722B' },
+        { id: 'skippedNap',  label: 'Pushed Through Midday Nap',cat: 'Sleep & Clock', load: 13, color: '#5A4A6A' },
+        { id: 'lateProject', label: 'Up Late Coding / Great Book',cat: 'Sleep & Clock', load: 12, color: '#334E68' }
     ],
     drains: [
         { id: 'walk20',     label: '20m Outdoor Walk (Phone-Free)', drain: 14, hint: 'Optic flow + low-intensity cortisol clearance' },
@@ -16,7 +18,8 @@ window.STRESS_BUCKET_DATA = {
         { id: 'solidSleep', label: 'Protected 8h Sleep Night',      drain: 24, hint: 'Largest single overnight allostatic drain' },
         { id: 'zone2Flush', label: '35m Easy Zone 2 Flush',         drain: 9,  hint: 'Clears stress metabolites without spiking load' },
         { id: 'sayNo',      label: 'Cancel / Decline 1 Non-Urgent', drain: 15, hint: 'Reclaims agency and lowers cognitive threat' },
-        { id: 'analogEve',  label: 'Phone-Free Evening Hour',       drain: 11, hint: 'Stops fresh open loops before bedtime' }
+        { id: 'analogEve',  label: 'Phone Free Walk to See Foxes',  drain: 13, hint: 'Climate fiction + long outdoor walk with zero screens' },
+        { id: 'workMusic',  label: 'Good Playlist While Working',   drain: 9,  hint: 'Steadies mood and makes workdays noticeably more chill' }
     ],
     presets: {
         crunch: {

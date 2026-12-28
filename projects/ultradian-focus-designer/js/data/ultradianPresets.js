@@ -11,7 +11,7 @@ window.ULTRADIAN_PRESETS = {
             label: 'True Offline Rest',
             recoveryEff: 0.80,
             residuePenalty: 0,
-            examples: '15-min walk outside, gaze out a window, brew tea phone-free, or 10-min eyes-closed NSDR.'
+            examples: 'Take a real 20 minute power nap right when fatigue hits, go for a long neighborhood walk phone free, or put on a chill album while resetting.'
         },
         mixed: {
             id: 'mixed',
@@ -25,7 +25,7 @@ window.ULTRADIAN_PRESETS = {
             label: '"Fake Rest" (Phone / Inbox)',
             recoveryEff: 0.19,
             residuePenalty: 16,
-            examples: 'Doomscrolling social feeds, triaging email, or bouncing across browser tabs during breaks.'
+            examples: 'Pushing through a midday nap to keep working, crashing an hour too late, and throwing the next three nights of sleep completely out of whack.'
         }
     }
 };

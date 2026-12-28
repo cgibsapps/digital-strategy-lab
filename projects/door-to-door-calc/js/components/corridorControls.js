@@ -67,7 +67,8 @@ export function renderCorridorControls(container, { state, corridor, citySearch 
                 <label class="field-label" for="tsaSelect">TSA / Bags</label>
                 <select id="tsaSelect" class="field-select">
                     <option value="std-carry" ${!state.hasPreCheck && !state.checkedBags ? 'selected' : ''}>Standard TSA + Carry-On</option>
-                    <option value="pre-carry" ${state.hasPreCheck && !state.checkedBags ? 'selected' : ''}>TSA PreCheck + Carry-On</option>
+                    <option value="pre-sprint" ${state.preCheckSprint ? 'selected' : ''}>TSA Pre Invincible (20 Mins Before Boarding)</option>
+                        <option value="pre-carry" ${state.hasPreCheck && !state.preCheckSprint && !state.checkedBags ? 'selected' : ''}>TSA PreCheck + Carry-On</option>
                     <option value="std-bag" ${!state.hasPreCheck && state.checkedBags ? 'selected' : ''}>Standard TSA + Checked Bag</option>
                     <option value="pre-bag" ${state.hasPreCheck && state.checkedBags ? 'selected' : ''}>TSA PreCheck + Checked Bag</option>
                 </select>

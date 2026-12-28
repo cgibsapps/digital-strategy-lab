@@ -2,7 +2,7 @@ export const COUNTRIES_MONEY = [
     {
         id: 'jp', country: 'Japan', code: 'JPY', symbol: '¥', fallbackRate: 152.0, sampleBill: 8500,
         tipStatus: 'Do Not Tip (Culturally Refused)', tipTone: 'green',
-        tipNote: 'Tipping is not practiced in Japan and staff may chase you down the block to return extra cash. Great service is already built into the price.',
+        tipNote: 'Tipping is not practiced in Japan and staff may chase you down the block to return extra cash. Great service is baked into the price with zero awkward order at the counter tip screens.',
         taxNote: '10% consumption tax (8% takeaway) is almost always included in displayed menu prices. Tourists can claim tax-free shopping on purchases over ¥5,000 with a passport.'
     },
     {

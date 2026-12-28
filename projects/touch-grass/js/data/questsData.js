@@ -18,6 +18,26 @@ export const ENERGIES = [
 
 export const SIDE_QUESTS = [
     {
+        id: 'bat-eared-foxes-walk',
+        title: 'Walk to See the Bat Eared Foxes With Climate Fiction',
+        minutes: 45,
+        weather: 'sunny',
+        energy: 'curious',
+        mission: 'Leave your phone tucked away for 90 minutes, bring a climate fiction book (or The Overstory), and take a long walk to the zoo or nearest green trail to visit the bat eared foxes or local wildlife.',
+        bonusRule: 'Take the Rock Creek trail stretch near the Omni if you are in DC and enjoy how quiet the world feels away from car traffic.',
+        trivia: 'Bat eared foxes have oversized ears packed with blood vessels that both radiate desert heat and let them hear termites underground.'
+    },
+    {
+        id: 'mlk-rooftop-stranger',
+        title: 'Visit a Public Library Rooftop & Talk to One Stranger',
+        minutes: 45,
+        weather: 'rainy',
+        energy: 'curious',
+        mission: 'Head to a public third place like the MLK Library rooftop during an event or a massive free museum gallery with huge landscape paintings, and say hello to one person you do not know yet.',
+        bonusRule: 'Notice how living close enough to strangers to make a random friend makes a big city feel small in the best way.',
+        trivia: 'Sociologist Ray Oldenburg coined the term third place for free or low cost public hangouts outside home and work that glue neighborhoods together.'
+    },
+    {
         id: 'three-native-trees',
         title: 'Spot Three Different Street Trees on Your Block',
         minutes: 20,

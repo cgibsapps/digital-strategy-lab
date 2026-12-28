@@ -1,5 +1,24 @@
 export const CORRIDORS = [
     {
+        id: 'dc-cleveland',
+        label: 'Washington, DC → Cleveland, OH (375 mi / The Delayed Flight Escape)',
+        from: 'Washington, DC',
+        to: 'Cleveland, OH',
+        miles: 375,
+        flightAirHrs: 1.25,
+        flightFarePerPerson: 235,
+        trainHrs: 8.5,
+        trainFarePerPerson: 78,
+        trainName: 'Amtrak Capitol Limited',
+        tollsRoundTrip: 58,
+        metroOrigin: 'WMATA to DCA (awful logistics) or Silver Line to IAD',
+        metroDest: 'RTA Red Line from CLE Hopkins ($2.50) or straight to the rental car counter',
+        driveStops: [
+            { name: 'The Rental Car Victory Lap (I-76 / I-70)', note: 'When an airline refuses to admit your delayed Cleveland flight is cancelled, renting a car and driving straight home to DC beats the rescheduled next morning flight every time.' },
+            { name: 'Breezewood / Western PA Pit Stop', note: 'Quick fuel and snack stretch, assuming you already packed real food so you are never trapped paying highway or airport markups.' }
+        ]
+    },
+    {
         id: 'dc-nyc',
         label: 'Washington, DC → New York City (225 mi / 362 km)',
         from: 'Washington, DC',

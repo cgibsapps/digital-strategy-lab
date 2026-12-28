@@ -24,25 +24,25 @@ window.MEAL_PRESETS = {
         },
         heavyFried: {
             id: 'heavyFried',
-            label: 'Heavy Fried / Greasy Lunch',
-            short: 'Heavy Fried',
+            label: 'Air Fried Chicken Tenders & Endless Fries',
+            short: 'Tenders & Fries',
             refinedCarb: 60,
             fiber: 12,
             protein: 38,
             fat: 92,
             heavyFried: true,
-            note: 'High saturated fat slows stomach emptying for hours—blunting the sharp spike, but shifting heavy digestive blood flow into a long, sluggish afternoon drag.'
+            note: 'The lazy midday air fryer trap: you can eat any amount of fries and feel nothing right away, until the heavy starch and fat combo locks in a thick 3 PM food coma.'
         },
         balanced: {
             id: 'balanced',
-            label: 'Balanced Protein / Fiber / Fat',
-            short: 'Balanced Plate',
+            label: 'Grilled Chicken Salad, Mixed Nuts, Cosmic Crisp & Clementine',
+            short: 'Chicken + Fruit Salad',
             refinedCarb: 24,
             fiber: 78,
             protein: 76,
             fat: 52,
             heavyFried: false,
-            note: 'Fiber matrix + protein + moderate healthy fats release steady fuel across 4 hours with almost no rebound dip.'
+            note: 'Mixed greens, grilled chicken, mixed nuts, a Cosmic Crisp or Honeycrisp apple, and a clementine carry steady energy for hours with zero afternoon crash.'
         }
     }
 };

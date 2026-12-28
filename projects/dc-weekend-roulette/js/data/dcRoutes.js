@@ -15,6 +15,32 @@ export const QUADRANTS = [
 
 export const DC_ITINERARIES = [
     {
+        id: 'euclid-zoo-greenzone',
+        title: 'Euclid St, Bat Eared Foxes & The Green Zone',
+        mood: 'parkBakery',
+        quadrant: 'nw',
+        metro: 'Green Line (Columbia Heights) or Woodley Park',
+        vibe: 'A favorite neighborhood walk in DC paired with climate fiction, Rock Creek trees, and one of the coolest bars in the city.',
+        stops: [
+            { step: 'Stop 1 • Favorite DC Walk', name: 'Euclid St (Adams Morgan to Columbia Heights)', note: 'Take your time walking Euclid St between AdMo and Columbia Heights where rowhouses, stoops, and neighborhood energy make DC feel like a village.', tip: 'Bring a climate fiction book for the walk over to the zoo.' },
+            { step: 'Stop 2 • Zoo & Quiet Trail', name: 'National Zoo Bat Eared Foxes + Rock Creek Near the Omni', note: 'Pop into the free zoo specifically to check on the bat eared foxes, then loop onto the Rock Creek Park trail near the Omni when car traffic is light.', tip: '90 minutes without your phone flies by here.' },
+            { step: 'Stop 3 • Unbeatable Third Place', name: 'The Green Zone', note: 'Wrap up at The Green Zone, hands down one of the coolest neighborhood bars anywhere for great drinks, music, and lively conversation.', tip: 'Zero caffeine day? Grab a mocktail or save the lone exception for an espresso martini.' }
+        ]
+    },
+    {
+        id: 'mlk-rooftop-nga',
+        title: 'MLK Library Rooftop & Massive NGA Landscapes',
+        mood: 'rainyCulture',
+        quadrant: 'nw',
+        metro: 'Red / Green / Yellow (Gallery Place or Metro Center)',
+        vibe: 'Making a random friend at DC best public third place followed by getting completely lost inside enormous landscape paintings.',
+        stops: [
+            { step: 'Stop 1 • Best Place to Meet a Stranger', name: 'MLK Memorial Library Rooftop', note: 'Head straight to the MLK Library rooftop, especially when a talk, exhibit, or community event is happening. Easily the best spot in DC to strike up a great conversation with a stranger.', tip: 'Check the DC Public Library events board on your way up.' },
+            { step: 'Stop 2 • Immersive Scale', name: 'National Gallery of Art (Giant Landscape Galleries)', note: 'Walk ten minutes south and stand in front of the massive, wall sized landscape paintings at the National Gallery of Art until your phone stops existing.', tip: 'Zero admission fee and plenty of quiet benches.' },
+            { step: 'Stop 3 • Cook or Stroll', name: 'Downtown Walk Back + Home Kitchen Inspiration', note: 'Skip overpriced counter service tip screens and grab fresh ingredients on the way home to recreate something great in your own kitchen.', tip: 'Queue up a vinyl record the second you walk in the door.' }
+        ]
+    },
+    {
         id: 'dupont-admo-arts',
         title: 'Dupont Bookshops & Kalorama Galleries',
         mood: 'artsCoffee',

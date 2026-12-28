@@ -13,7 +13,7 @@ window.CIRCADIAN_PRESETS = {
             starts: { deep: 870, admin: 540, workout: 1230, convo: 810 } // Deep at 2:30 PM, Admin at 9 AM, Workout at 8:30 PM
         },
         aligned: {
-            label: 'Biologically Aligned',
+            label: 'Morning Person + Long Walk Aligned',
             morningLuxMin: 25,
             eveningLux: 'low',
             starts: { deep: 570, admin: 840, workout: 1020, convo: 690 } // Deep at 9:30 AM, Admin at 2 PM, Workout at 5 PM

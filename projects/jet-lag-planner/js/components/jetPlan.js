@@ -18,7 +18,7 @@ export function renderJetPlan(container, { homeTz, destTz, plan }) {
             <h3>${escapeHtml(day.phase)} (${escapeHtml(day.tzLabel)})</h3>
             <div class="habit-list">
                 <div><strong>Target Wake:</strong> ${escapeHtml(day.wakeClock)}</div>
-                <div><strong>Caffeine Cutoff:</strong> ${escapeHtml(day.caffeineCutoff)}</div>
+                <div><strong>Caffeine Cutoff (or Zero Caffeine Nap Window):</strong> ${escapeHtml(day.caffeineCutoff)} &bull; <em>Always pack real flight food so you are not stuck sleeping for dinner on long hauls.</em></div>
                 <div><strong>Target Bedtime:</strong> ${escapeHtml(day.bedClock)}</div>
                 <div style="padding-top:0.4rem;border-top:1px solid var(--border);"><strong>Light &amp; Strategy:</strong> ${escapeHtml(day.lightAdvice)}</div>
             </div>

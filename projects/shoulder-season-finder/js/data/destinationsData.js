@@ -14,6 +14,24 @@ export const CONTINENTS = [
 export const DESTINATIONS = [
     // === NORTH AMERICA (6: 2 Iconic + 4 Niche) ===
     {
+        id: 'canyonlands-ut', name: 'Canyonlands National Park, Utah', continent: 'North America', tier: 'niche',
+        lat: 38.3269, lng: -109.8783,
+        blurb: 'Hands down the best national park in Utah and a massive upgrade over overcrowded Zion. Peak magic hits in October and November with crisp air and wide open canyon rims.',
+        tempF: [42, 49, 60, 68, 79, 91, 96, 93, 84, 70, 55, 43],
+        rain: [16, 15, 18, 18, 16, 10, 14, 18, 16, 16, 14, 15],
+        crowd: [18, 20, 48, 65, 72, 62, 54, 52, 64, 48, 28, 16],
+        price: [54, 56, 72, 80, 82, 74, 68, 68, 78, 66, 56, 52]
+    },
+    {
+        id: 'vienna-at', name: 'Vienna, Austria', continent: 'Europe', tier: 'classic',
+        lat: 48.2082, lng: 16.3738,
+        blurb: 'Magical height restricted, mixed use city packed with grand architecture, effortless transit, and endless world class museums where walking anywhere feels effortless.',
+        tempF: [38, 42, 51, 61, 70, 76, 80, 79, 70, 59, 47, 40],
+        rain: [26, 24, 28, 30, 36, 38, 36, 34, 30, 28, 30, 28],
+        crowd: [45, 44, 58, 70, 78, 84, 88, 86, 76, 68, 56, 88],
+        price: [58, 56, 66, 74, 80, 84, 86, 84, 78, 72, 64, 88]
+    },
+    {
         id: 'nyc', name: 'New York City, USA', continent: 'North America', tier: 'classic',
         lat: 40.7128, lng: -74.0060,
         blurb: 'World-class museums, neighborhood food, and Broadway—far calmer in crisp late spring and autumn.',

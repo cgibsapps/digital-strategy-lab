@@ -8,7 +8,7 @@ window.BREATH_PATTERNS = {
             { key: 'inhale2', label: 'Quick Top-Off', dur: 1.0, dir: 'up', from: 0.80, to: 1.00 },
             { key: 'exhale',  label: 'Long Slow Exhale', dur: 6.5, dir: 'down', from: 1.00, to: 0.25 }
         ],
-        useCase: 'Fastest evidence-backed offload of carbon dioxide and acute stress—2–3 cycles visibly drop heart rate.',
+        useCase: 'Fastest evidence backed way to offload carbon dioxide and calm a spiked nervous system. Two or three slow cycles visibly drop your heart rate.',
         accent: '#2F6F5E'
     },
     coherent: {

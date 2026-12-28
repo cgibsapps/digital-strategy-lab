@@ -4,6 +4,10 @@
  * Wildcard '*' in markers21 means the mission naturally fits any choice on that qualifier.
  */
 export const BUILTIN_ACTIVITIES_TUPLES = [
+  ["ab-1293", "Climate Fiction Zoo Walk", "Leave your phone pocketed for 90 minutes, carry a climate fiction book, and walk to a local zoo or wildlife trail to watch the bat eared foxes or whatever animals look most unbothered.", 45, "111000001001110100101", "Neighborhood"],
+  ["ab-1294", "Library Rooftop Stranger Chat", "Visit a public library rooftop or free neighborhood talk and start one genuine conversation with a stranger. Big cities feel small in the best way when you speak first.", 45, "111000100001010111101", "Social"],
+  ["ab-1295", "Massive Landscape Painting Stare", "Walk into an art museum, find the single largest landscape painting in the building, and sit in front of it for fifteen uninterrupted minutes noticing tiny details in the corners.", 35, "101000001001110100101", "Observation"],
+  ["ab-1296", "Recreate a Restaurant Dish at Home", "Pick a favorite twenty eight dollar restaurant meal (skip overpriced fancy pizza), buy the fresh ingredients yourself, put on a full vinyl record, and try building your own version from scratch.", 60, "000000010*00101100000", "Kitchen"],
   ["ab-0001", "One-Block Architecture Audit", "Walk one full block around your building and count five architectural details above the second floor you have never noticed before.", 20, "101000001001110100101", "Observation"],
   ["ab-0002", "Ballpoint Window Sketch", "Sit by your nearest window and sketch the entire view using only a ballpoint pen—no erasing, no peeking at references.", 20, "000000010*00100100000", "Paper & Sketch"],
   ["ab-0003", "Unfamiliar Pastry Field Test", "Walk to a neighborhood bakery or café and order one pastry or drink you have never tried before; eat it there with zero screens.", 35, "111000100001010111101", "Neighborhood"],

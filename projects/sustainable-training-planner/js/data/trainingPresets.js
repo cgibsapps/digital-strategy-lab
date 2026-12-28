@@ -10,6 +10,20 @@ window.TRAINING_PRESETS = {
     },
     typeOrder: ['rest', 'walk', 'zone2', 'strength', 'gray', 'hiit'],
     scenarios: {
+        longWalker: {
+            label: 'Long Walker (Sports & Wild Animals Only)',
+            rampPct: 3,
+            baseLoad: 210,
+            week: [
+                { type: 'walk', mins: 55 },
+                { type: 'walk', mins: 60 },
+                { type: 'strength', mins: 40 },
+                { type: 'walk', mins: 50 },
+                { type: 'zone2', mins: 45 },
+                { type: 'walk', mins: 75 },
+                { type: 'rest', mins: 0 }
+            ]
+        },
         burnout: {
             label: 'All-Out January Burnout',
             rampPct: 12,

@@ -4,7 +4,7 @@
  */
 
 export const DEST_BENCHMARKS = [
-  { id: 'obx', name: 'Outer Banks, NC', region: 'Coastal Drive / ORF or RDU', airport: 'ORF (1.75h) / RDU (3.5h)', tiers: { '3-4BR': [320, 480], '5-7BR': [580, 920], '8-10BR': [1150, 1750], '11-14BR': [1750, 2650] }, note: 'Labor Day week usually books Sat–Sat; septic caps count infants.' },
+  { id: 'obx', name: 'Outer Banks, NC', region: 'Coastal Drive / ORF or RDU', airport: 'ORF (1.75h) / RDU (3.5h)', tiers: { '3-4BR': [320, 480], '5-7BR': [580, 920], '8-10BR': [1150, 1750], '11-14BR': [1750, 2650] }, note: 'Host Rule #1: grab groceries immediately upon or before arrival so nobody immediately burns money at a restaurant and sets bad financial mojo. Lock group opinions before departure.' },
   { id: '30a', name: '30A / Destin, FL', region: 'Gulf Coast Fly or Drive', airport: 'ECP (45m) / VPS (1h)', tiers: { '3-4BR': [420, 650], '5-7BR': [780, 1280], '8-10BR': [1450, 2250], '11-14BR': [2300, 3400] }, note: 'High summer demand; bike rentals & beach chair setups add ~$65/adult.' },
   { id: 'nashville', name: 'Nashville, TN', region: 'Everyone Flies / Celebration', airport: 'BNA (15–25m)', tiers: { '3-4BR': [340, 560], '5-7BR': [650, 1080], '8-10BR': [1200, 1850], '11-14BR': [1900, 2750] }, note: 'Short Uber rides to Broadway; check strict neighborhood noise ordinances.' },
   { id: 'scottsdale', name: 'Scottsdale, AZ', region: 'Pool Villa / Sun Retreat', airport: 'PHX (20m)', tiers: { '3-4BR': [380, 620], '5-7BR': [740, 1250], '8-10BR': [1350, 2100], '11-14BR': [2100, 3100] }, note: 'Pool heat fee is often $75–$125/day extra in shoulder months.' },

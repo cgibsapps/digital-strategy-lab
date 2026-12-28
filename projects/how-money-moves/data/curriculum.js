@@ -36,7 +36,7 @@ export const MODULES = [
     "wing": 1,
     "title": "The Idle Cash Leak",
     "kicker": "Checking vs. HYSA vs. Index vs. Hedge Fund",
-    "lead": "Leaving $10,000 in a standard checking account feels safe\u2014until inflation quietly eats half of what it can buy. Drag the levers to watch identical dollars take four wildly different paths.",
+    "lead": "Nobody explains compound interest and early retirement contributions in plain English when you start out, which is why so many people barely contribute to their first retirement plan because they feel too young to care. Drag the levers to watch identical dollars take four wildly different paths.",
     "lenses": {
       "everyday": {
         "headline": "Cash feels safe, but inflation is a silent tax on standing still.",
@@ -585,11 +585,11 @@ export const MODULES = [
     "wing": 4,
     "title": "The Tax Engine & Social Contract",
     "kicker": "Progressive brackets, Buy-Borrow-Die & global tax models",
-    "lead": "Why does a surgeon earning $350,000 often pay a higher effective tax rate than a billionaire whose net worth grew by $500 million? And how do nations like Denmark or Germany fund universal healthcare and tuition-free college? Test both engines side by side.",
+    "lead": "Billionaires truly do not pay their fair share of taxes, governments quietly subsidize the wealthy at massive scale, and the self made billionaire myth collapses fast once you trace public rules and subsidies. Test the mechanics side by side to see how different public life looks when asset wealth is taxed like real work.",
     "lenses": {
       "everyday": {
         "headline": "Tax codes treat money earned by WORK completely differently from money earned by OWNING ASSETS.",
-        "body": "Wages are taxed every paycheck at higher progressive brackets plus payroll tax. Stock wealth isn't taxed at all until you sell it\u2014so ultra-wealthy owners can live off low-rate bank loans backed by their shares ('Buy-Borrow-Die') and report almost zero taxable income.",
+        "body": "Wages get taxed every single paycheck. Stock wealth is not taxed until sold, letting ultra wealthy owners live on cheap bank loans backed by shares while collecting government subsidies and paying lower effective rates than working households. Seeing the real math makes it obvious how differently our world would work if everyone paid a fair share.",
         "formula": "Effective Tax Rate = Total Taxes Paid \u00f7 True Economic Income"
       },
       "mechanics": {
