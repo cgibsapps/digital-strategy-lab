@@ -1,6 +1,6 @@
-# Home Cue & Identity Studio — Plain-English User Guide
+# Home Cue & Identity Studio, User Guide
 
-## 1. What the Project Is (Plain-English Overview)
+## 1. What the Project Is (Overview)
 A 4-zone household environmental-design studio applying James Clear's Four Laws of Behavior Change to build cultural representation, Habit Stacks, joyful traditions, and a Truth Foundation Manifesto.
 
 ## 2. Why It Works
@@ -10,9 +10,9 @@ Good intentions about family culture, diverse representation, and honest convers
 Client-side ES modules (`js/data/homeCueData.js`, `js/main.js`, `js/utils/labShell.js`). Tracks 16 room-by-law toggles across 4 household zones, stores custom Habit Stacks, Implementation Intentions, and your 4-part Manifesto locally in `localStorage` (`humanos_home_cue_v1`), and compiles clean Markdown/Print artifacts.
 
 ## 4. Step-by-Step Instructions for Every Segment & Element
-1. **Tab 1 — 4-Zone Home Cue Auditor:** Click each home zone (*Bookshelf & Wall Art, Kitchen & Dinner Table, Screens/Media, Community & Calendar*) and toggle on any of the Four Laws switches you want active.
-2. **Tab 2 — Habit Stacks & Traditions:** Pair new 2-minute identity rituals onto existing daily anchors, and lock exact When/What Implementation Intentions for seasonal traditions.
-3. **Tab 3 — Truth Foundation Manifesto:** Edit the 4 core promises (Honesty, Sanctuary, Heritage Pride, Warmth & Ambition), preview the framed artifact live, and copy or print your full checklist.
+1. **Tab 1, 4-Zone Home Cue Auditor:** Click each home zone (*Bookshelf & Wall Art, Kitchen & Dinner Table, Screens/Media, Community & Calendar*) and toggle on any of the Four Laws switches you want active.
+2. **Tab 2, Habit Stacks & Traditions:** Pair new 2-minute identity rituals onto existing daily anchors, and lock exact When/What Implementation Intentions for seasonal traditions.
+3. **Tab 3, Truth Foundation Manifesto:** Edit the 4 core promises (Honesty, Sanctuary, Heritage Pride, Warmth & Ambition), preview the framed artifact live, and copy or print your full checklist.
 
 ## 5. Key Jargon Decoded
 - **Habit Stacking:** Linking a new habit directly onto a routine you already do automatically.

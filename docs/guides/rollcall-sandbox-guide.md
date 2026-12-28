@@ -1,22 +1,22 @@
-# Rollcall Sandbox (v1): Adaptive Group Trip Command Center — Complete Guide & Step-by-Step User Manual
+# Rollcall Sandbox (v1): Adaptive Group Trip Command Center, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 04 — Personal Planners & Everyday Utilities  
+**Track:** Track 04, Personal Planners & Everyday Utilities  
 **Category Tag:** 6 Trip Modes • Weighted Room Math • Zero-PII Demo  
 **Live Tool:** `https://cgibsonlab.com/projects/rollcall-sandbox/`  
 **Source Folder:** `/projects/rollcall-sandbox/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/rollcall-sandbox))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (Plain-English Overview)
+## 1. What This Project Is (Overview)
 
-Rollcall Sandbox (v1) is a safe, zero-login public playground for testing an adaptive group-trip command center. It ships with 6 pre-filled real-world scenarios—headlined by a 24-adult, 5-kid Outer Banks beach house reunion—using 100% anonymized placeholders (`Person 1`–`Person 24`, `Kid 1`–`Kid 5`) so visitors can poke every slider, toggle, and calculator without touching personal data.
+Rollcall Sandbox (v1) is a safe, no logins public playground for testing an adaptive group-trip command center. It ships with 6 pre-filled real-world scenarios, headlined by a 24-adult, 5-kid Outer Banks beach house reunion, using 100% anonymized placeholders (`Person 1`–`Person 24`, `Kid 1`–`Kid 5`) so visitors can poke every slider, toggle, and calculator without touching personal data.
 
-The core "aha" moment happens in the first 15 seconds: clicking a Trip Mode (like *Beach House*, *International*, or *Bach Weekend*) reshapes the dashboard's active modules and fairness rules automatically—applying Kids Free math, EUR FX buffers, Honoree Pays $0 redistribution, or Weighted Room Equity live.
+The core "aha" moment happens in the first 15 seconds: clicking a Trip Mode (like *Beach House*, *International*, or *Bach Weekend*) reshapes the dashboard's active modules and fairness rules automatically, applying Kids Free math, EUR FX buffers, Honoree Pays $0 redistribution, or Weighted Room Equity live.
 
 ## 2. Why It Works (Problem, Logic & Takeaway)
 
-* **The Real-World Friction:** Group trips rarely break because of bad destinations—they break over awkward money math (one host fronting $7,400+ on a credit card), unfair flat splits between oceanfront Kings and bunk rooms, duplicate grocery runs, and uncoordinated airport rides.
+* **The Real-World Friction:** Group trips rarely break because of bad destinations, they break over awkward money math (one host fronting $7,400+ on a credit card), unfair flat splits between oceanfront Kings and bunk rooms, duplicate grocery runs, and uncoordinated airport rides.
 * **The Math Behind the Calm:**
   * **Weighted Room Equity** assigns fair multipliers (`Primary En-Suite 1.25x`, `Standard Queen 1.0x`, `Shared Hall Bath 0.9x`, `Twin / Bunk 0.72x`) so nobody overpays for a bunk bed.
   * **Greedy Debt Simplification** condenses dozens of messy IOUs into the minimum number of clean Venmo/Zelle transfers.
@@ -25,11 +25,11 @@ The core "aha" moment happens in the first 15 seconds: clicking a Trip Mode (lik
 
 ## 3. How It Works Under the Hood
 
-* **`projects/rollcall-sandbox/index.html`** — Semantic shell linking `/styles.css`, `/editorial-theme.css`, `/assets/lab-jargon-tooltips.js`, and ES module entry point.
-* **`js/data/tripPresets.js`** — Separated anonymized data for all 6 Trip Modes and 8 destination house benchmarks.
-* **`js/utils/tripMath.js`** — Pure functions for weighted room shares, greedy debt simplification, opt-in outing pricing, and airport Overlap Pods.
-* **`js/services/tripStore.js`** — Repository Adapter (`LocalStorageAdapter` active now) showing the clean handoff path to Stage 2 (`rollcall-live`).
-* **`js/main.js`** — Renders mode switcher, live KPIs, 6 interactive tabs, copyable nudges, and the JSON snapshot modal.
+* **`projects/rollcall-sandbox/index.html`**: Semantic shell linking `/styles.css`, `/editorial-theme.css`, `/assets/lab-jargon-tooltips.js`, and ES module entry point.
+* **`js/data/tripPresets.js`**: Separated anonymized data for all 6 Trip Modes and 8 destination house benchmarks.
+* **`js/utils/tripMath.js`**: Pure functions for weighted room shares, greedy debt simplification, opt-in outing pricing, and airport Overlap Pods.
+* **`js/services/tripStore.js`**: Repository Adapter (`LocalStorageAdapter` active now) showing the clean handoff path to Stage 2 (`rollcall-live`).
+* **`js/main.js`**: Renders mode switcher, live KPIs, 6 interactive tabs, copyable nudges, and the JSON snapshot modal.
 
 ## 4. Step-by-Step Instructions for Every Segment & Element
 

@@ -1,5 +1,5 @@
 /**
- * Plain-English Methodology, Hope vs. Reality Guide, Sources, & Local Jargon Popover Fallback
+ * Clear Methodology, Hope vs. Reality Guide, Sources, & Local Jargon Popover Fallback
  */
 
 import { EXPLAINER_SECTIONS, JARGON_GLOSSARY } from '../../data/explainerAndPresets.js';
@@ -39,7 +39,7 @@ export function renderExplainerDrawer(container) {
     container.innerHTML = `
         <details class="methodology-details">
             <summary class="methodology-summary">
-                <span><strong>How This Model Works, Calibration Sources &amp; Plain-English Climate Glossary</strong></span>
+                <span><strong>How This Model Works, Calibration Sources &amp; Clear Climate Glossary</strong></span>
                 <span class="summary-hint">Open Objective Primer &darr;</span>
             </summary>
             <div class="methodology-body">
@@ -63,7 +63,7 @@ export function renderExplainerDrawer(container) {
                 </div>
 
                 <div class="glossary-box">
-                    <h3>Plain-English Climate &amp; Markets Glossary</h3>
+                    <h3>Clear Climate &amp; Markets Glossary</h3>
                     <div class="glossary-grid">${glossaryItems}</div>
                 </div>
             </div>
@@ -73,7 +73,7 @@ export function renderExplainerDrawer(container) {
 
 /**
  * Lightweight local hover/tap tooltip fallback for [data-jargon] spans so tooltips work
- * seamlessly even if opened offline or before terms are merged into /assets/lab-jargon-tooltips.js
+ * smoothly even if opened offline or before terms are merged into /assets/lab-jargon-tooltips.js
  */
 export function initLocalJargonFallback() {
     let tipEl = document.getElementById('localClimateTooltip');

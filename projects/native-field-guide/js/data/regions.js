@@ -138,7 +138,7 @@ export const ECOREGIONS = {
                 wildlife: 'Magnet for native bumblebees, swallowtail butterflies, and goldfinches that eat winter seedheads.',
                 spaceTips: {
                     balcony: 'Thrives in a 14-inch well-drained pot; skip deadheading in fall so songbirds can visit.',
-                    yard: 'Plant in sunny clusters of 3–5 for effortless drought-tolerant summer color.',
+                    yard: 'Plant in sunny clusters of 3–5 for smooth drought-tolerant summer color.',
                     park: 'Ideal for sunny pollinator borders and low-mow civic entryways.'
                 }
             },
@@ -165,7 +165,7 @@ export const ECOREGIONS = {
                 spaces: ['balcony', 'yard'],
                 wildlife: 'Brilliant scarlet spires evolved specifically to feed migrating ruby-throated hummingbirds.',
                 spaceTips: {
-                    balcony: 'Great for shaded apartment balconies—use a self-watering planter to keep soil evenly damp.',
+                    balcony: 'Great for shaded apartment balconies, use a self-watering planter to keep soil evenly damp.',
                     yard: 'Excels in rain gardens, downspout basins, and moist shaded borders.'
                 }
             },
@@ -294,7 +294,7 @@ export const ECOREGIONS = {
                 wildlife: 'Nonstop red flower spikes that draw hummingbirds, sulfur butterflies, and bumblebees from spring to frost.',
                 spaceTips: {
                     balcony: 'Compact, heat-proof performer in 12-inch containers.',
-                    yard: 'Fills sunny or dappled beds effortlessly and tolerates humid summers.',
+                    yard: 'Fills sunny or dappled beds smoothly and tolerates humid summers.',
                     park: 'High-impact seasonal nectar strip for community gardens.'
                 }
             },
@@ -322,7 +322,7 @@ export const ECOREGIONS = {
                 wildlife: 'Primary larval host plant for Gulf Fritillary and Variegated Fritillary butterflies.',
                 spaceTips: {
                     balcony: 'Train up a small balcony trellis in a 16-inch planter for exotic native blooms.',
-                    yard: 'Vigorous native vine for sunny fences—replaces invasive vines with butterfly habitat.'
+                    yard: 'Vigorous native vine for sunny fences, replaces invasive vines with butterfly habitat.'
                 }
             },
             {
@@ -404,7 +404,7 @@ export const ECOREGIONS = {
                 spaces: ['balcony', 'yard', 'park'],
                 wildlife: 'Essential Monarch butterfly host plant and summer nectar hub for native bees.',
                 spaceTips: {
-                    balcony: 'Needs a deep 16-inch pot for its taproot and bright sun—minimal watering needed.',
+                    balcony: 'Needs a deep 16-inch pot for its taproot and bright sun, minimal watering needed.',
                     yard: 'Brilliant orange centerpiece for dry, sunny front-yard prairie beds.',
                     park: 'Iconic Monarch corridor anchor for municipal parkway plantings.'
                 }
@@ -615,7 +615,7 @@ export const ECOREGIONS = {
                     commonName: 'Saltcedar (Tamarisk)',
                     scientificName: 'Tamarix ramosissima',
                     idCue: 'Feathery cedar-like scale leaves coated in salt crystals and wispy pink flower plumes along dry washes.',
-                    threat: 'Concentrates salt on the soil surface—poisoning neighboring native plants—while consuming scarce desert groundwater.'
+                    threat: 'Concentrates salt on the soil surface, poisoning neighboring native plants, while consuming scarce desert groundwater.'
                 },
                 native: {
                     commonName: 'Desert Willow',
@@ -654,7 +654,7 @@ export const ECOREGIONS = {
                 wildlife: 'Cheery papery-yellow blooms supply nectar for native desert bees and painted lady butterflies.',
                 spaceTips: {
                     balcony: 'Thrives in terracotta pots on scorching west-facing balconies.',
-                    yard: 'Effortless desert wildflower for gravel yards and sunny curbsides.',
+                    yard: 'Smooth desert wildflower for gravel yards and sunny curbsides.',
                     park: 'Bright, zero-irrigation accent for arid civic walkways.'
                 }
             },
@@ -807,7 +807,7 @@ export const ECOREGIONS = {
                 wildlife: 'Evergreen architectural fronds shelter winter wrens, native salamanders, and beneficial ground beetles.',
                 spaceTips: {
                     balcony: 'Unbeatable year-round lush greenery for north-facing or shaded balconies.',
-                    yard: 'Effortless native groundcover under cedars, firs, and shaded north walls.',
+                    yard: 'Smooth native groundcover under cedars, firs, and shaded north walls.',
                     park: 'Erosion-stopping Pacific Northwest forest floor icon.'
                 }
             },

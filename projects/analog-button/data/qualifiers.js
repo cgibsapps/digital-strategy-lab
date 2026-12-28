@@ -1,5 +1,5 @@
 /**
- * The Analog Button — 21 "This vs. That" Qualifier Taxonomy
+ * The Analog Button, 21 "This vs. That" Qualifier Taxonomy
  * Compact 21-character vector format: each position maps 1:1 to QUALIFIERS[index].
  * Wildcard '*' in built-in catalog items matches any chosen value on that axis.
  */
@@ -170,7 +170,7 @@ export const QUALIFIERS = [
     "weight": 1.3,
     "choices": [
       "Purely for Fun",
-      "Quietly Productive"
+      "Silently Productive"
     ]
   },
   {
@@ -242,7 +242,7 @@ export const QUALIFIERS = [
 ];
 
 export const QUALIFIER_GROUPS = [
-  { id: "core",      title: "Core 5 Qualifiers",  subtitle: "Always visible — set your baseline vibe", indices: [0, 1, 2, 3, 4] },
+  { id: "core",      title: "Core 5 Qualifiers",  subtitle: "Always visible, set your baseline vibe", indices: [0, 1, 2, 3, 4] },
   { id: "logistics", title: "Logistics & Time",   subtitle: "Who, how long, prep, weather & mess",     indices: [5, 6, 7, 8, 9, 10] },
   { id: "bodymind",  title: "Body & Mind",        subtitle: "Effort, focus, making vs. taking in",     indices: [11, 12, 13, 14, 15] },
   { id: "texture",   title: "Social & Texture",   subtitle: "Noise, people, novelty, pace & keepsake", indices: [16, 17, 18, 19, 20] }

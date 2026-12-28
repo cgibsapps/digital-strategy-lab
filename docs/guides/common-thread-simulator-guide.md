@@ -1,14 +1,14 @@
-# Common Thread: Compatibility Pool Simulator — Complete Guide & Step-by-Step User Manual
+# Common Thread: Compatibility Pool Simulator, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 07 — Social Connection & Human-Centered Experiments  
+**Track:** Track 07, Social Connection & Human-Centered Experiments  
 **Category Tag:** Common Thread • Part 2 of 4 • Soft-75% Matching  
 **Live Tool:** `https://cgibsonlab.com/projects/common-thread-simulator/`  
 **Source Folder:** `/projects/common-thread-simulator/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/common-thread-simulator))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Take a 10-question forced-choice quiz with zero “right” answers, preview the peer-blind verification vault, watch soft-75% clustering beat random rooms across 16 or 24 DC seats, and test live 3-point date cards.
 
@@ -18,7 +18,7 @@ Take a quick 10-question quiz with no “right” answers, try the peer-blind ve
 
 * **The Real-World Problem It Solves:** Random speed-dating rooms are total hit-or-miss, while strict hard-cutoff matching (“everyone must hit 75%+”) leaves half the waitlist stranded on a weeknight.
 * **Why This Approach Works:** Your answers across 5 everyday dimensions feed a soft-75% room matcher that compares random seating against a clustered 16- or 24-person DC pool. From there, it turns real overlap into 3 live talking points and post-date mystery clues.
-* **The Bigger Takeaway:** Shows how balanced questions and clear matching math can quietly build a much better room without turning real people into visible compatibility scores.
+* **The Bigger Takeaway:** Shows how balanced questions and clear matching math can build a much better room without turning real people into visible compatibility scores.
 
 ## 3. How It Works Under the Hood (Architecture & Capabilities)
 
@@ -39,17 +39,17 @@ Take a quick 10-question quiz with no “right” answers, try the peer-blind ve
 | `js/components/vaultPreview.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/data/dcWaitlist.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit. |
 | `js/data/questions.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: Weekend Pace, Talk Style, Social Battery, Plans vs. Flow, Curiosity & Play). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/services/matchingEngine.js` | Calculation, formatting, scoring, or export engine — key functions: `scoreUserProfile, computeCompatibility, simulatePools, generateBondingPoints, suggestDcDateSpot, simulateMorningReveal`. |
-| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine — key functions: `escapeHtml, shuffleArray, copyToClipboard, downloadJson`. |
-| `js/utils/themeSync.js` | Calculation, formatting, scoring, or export engine — key functions: `getInitialTheme, applySharedTheme, initThemeToggle`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/services/matchingEngine.js` | Calculation, formatting, scoring, or export engine, key functions: `scoreUserProfile, computeCompatibility, simulatePools, generateBondingPoints, suggestDcDateSpot, simulateMorningReveal`. |
+| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine, key functions: `escapeHtml, shuffleArray, copyToClipboard, downloadJson`. |
+| `js/utils/themeSync.js` | Calculation, formatting, scoring, or export engine, key functions: `getInitialTheme, applySharedTheme, initThemeToggle`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
 
 ### Quick-Start Workflow
 1. Open `https://cgibsonlab.com/projects/common-thread-simulator/`—everything loads instantly in your browser with sample data pre-filled so you can see how the tool behaves right away.
-2. Hover or tap any **dotted-underline term** anywhere on the page if you ever want a quick plain-English refresher on industry jargon.
+2. Hover or tap any **dotted-underline term** anywhere on the page if you ever want a quick refresher on industry jargon.
 3. Adjust the controls below to match your real-world scenario, inspect the live updated outputs, and copy or export your finished result.
 
 ### Segment-by-Segment & Element Guide
@@ -85,11 +85,11 @@ Use these controls to run checks, add/remove custom rows, reset defaults, copy f
 
 ## 5. Key Jargon Decoded (Live Hover/Tap Tooltips Inside This Tool)
 
-Every specialized term below is automatically underlined with a dotted accent inside the live tool—hover (desktop) or tap (mobile) any of them for a quick plain-English explanation:
+Every specialized term below is automatically underlined with a dotted accent inside the live tool, hover (desktop) or tap (mobile) any of them for a quick explanation:
 
-| Term | Plain-English Meaning | Why It Matters |
+| Term | What It Means | Why It Matters |
 | :--- | :--- | :--- |
-| **PII (Personally Identifiable Information)** | Private details that can identify a real person—like full legal name, phone number, home address, email, or face photo. | Zero-PII web prototypes let anyone test an idea safely without risking real people’s privacy. |
+| **PII (Personally Identifiable Information)** | Private details that can identify a real person, like full legal name, phone number, home address, email, or face photo. | Zero-PII web prototypes let anyone test an idea safely without risking real people’s privacy. |
 | **Forced-Choice Question (Anti-Steering)** | A quiz prompt that makes you pick between two equally appealing real-world trade-offs instead of a boring 1-to-5 'Strongly Agree' slider where everyone picks the 'nice' answer. | Reveals genuine personality and compatibility instead of socially polite guesses. |
 
 ## 6. Tips, URL Parameters & Local Preview

@@ -122,7 +122,7 @@ export const ANCHOR_CAMPAIGNS = {
         },
         timeline: [
             { week: 'Week 1 • Math & Inputs', title: 'Validate ROI Model With Finance/Sales', items: ['Confirm realistic savings inputs with client Sales & Product leads.', 'Approve UX wireframe & GA4 conversion events in Asana.'] },
-            { week: 'Week 2 • Build & Copy', title: 'Develop Widget & Plain-English Framing', items: ['Build clean responsive calculator + exportable CFO brief.', 'Write surrounding SEO copy answering pricing & payback FAQs.'] },
+            { week: 'Week 2 • Build & Copy', title: 'Develop Widget & Clear Framing', items: ['Build clean responsive calculator + exportable CFO brief.', 'Write surrounding SEO copy answering pricing & payback FAQs.'] },
             { week: 'Week 3 • QA & Teasers', title: 'Cross-Device QA & Social Assets', items: ['Test calculator math, WCAG keyboard flow & GA4 event firing.', 'Capture 15-second screen GIFs for Paid Social & Email pods.'] },
             { week: 'Week 4 • Full Activation', title: 'Launch Across Web, Paid & Sales', items: ['Publish hub + link from pricing and top BOFU comparison pages.', 'Activate Paid Search/Social traffic & run 10-min Sales enablement Loom.'] }
         ]

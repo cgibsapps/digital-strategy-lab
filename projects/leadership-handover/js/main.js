@@ -6,9 +6,9 @@
         {
             id: 'funded-plan',
             day: 'Day 3 · Inherited Funded Plan',
-            bad: 'Quietly freeze the funded hiring & resource plan with zero comment.',
+            bad: 'Silently freeze the funded hiring & resource plan with zero comment.',
             good: 'Publish a Keep / Pause / Evolve ledger honoring funded commitments transparently.',
-            heardBad: 'Room Translation: “I literally took this job to build that plan—now it’s dead and nobody will admit it.”',
+            heardBad: 'Room Translation: “I literally took this job to build that plan, now it’s dead and nobody will admit it.”',
             heardGood: 'Room Translation: “Even with a new leader, commitments are honored and transitions make sense.”'
         },
         {
@@ -16,14 +16,14 @@
             day: 'Day 14 · All-Staff Cadence & Hospitality',
             bad: 'Cancel All-Staffs last minute and cut basic hospitality (no lunch, rushed agenda).',
             good: 'Keep the monthly cadence and basic hospitality locked as stability anchors.',
-            heardBad: 'Room Translation: “They’re pinching pennies on lunch and cancelling our room—staff don’t matter.”',
+            heardBad: 'Room Translation: “They’re pinching pennies on lunch and cancelling our room, staff don’t matter.”',
             heardGood: 'Room Translation: “Steady hand on the wheel; our time and presence are still respected.”'
         },
         {
             id: 'middle-mgmt',
             day: 'Day 25 · The Middle-Management Layering Trap',
             bad: 'Hire outside middle managers to “fix things” instead of elevating proven internal veterans.',
-            good: 'Audit internal readiness first—promote proven operators and protect pay/authority equity.',
+            good: 'Audit internal readiness first, promote proven operators and protect pay/authority equity.',
             heardBad: 'Room Translation: “No raises for us, yet budget magically appears for new bosses we now have to train and manage up.”',
             heardGood: 'Room Translation: “Institutional knowledge is rewarded instead of layered over.”'
         },
@@ -32,7 +32,7 @@
             day: 'Day 35 · Direction & Goals',
             bad: 'Replace strategy with one blunt number (“Just raise $X”).',
             good: 'Connect the target to visible quarterly milestones, resourcing reality, and explicit trade-offs.',
-            heardBad: 'Room Translation: “There is no actual plan—just pressure to hit a number with half the tools.”',
+            heardBad: 'Room Translation: “There is no actual plan, just pressure to hit a number with half the tools.”',
             heardGood: 'Room Translation: “I can see exactly how my craft drives the department’s goals.”'
         },
         {
@@ -40,7 +40,7 @@
             day: 'Day 50 · Room Tone Under Pressure',
             bad: 'Talk down to staff in meetings when legitimate operational questions surface.',
             good: 'Hold peer-level open Q&A and treat hard questions as diagnostic signals.',
-            heardBad: 'Room Translation: “Asking smart questions gets you scolded—everyone goes silent in meetings.”',
+            heardBad: 'Room Translation: “Asking smart questions gets you scolded, everyone goes silent in meetings.”',
             heardGood: 'Room Translation: “Psychological safety held through turnover; real problems surface early.”'
         },
         {
@@ -48,7 +48,7 @@
             day: 'Day 75 · Permanent Horizon',
             bad: 'Leave the department in indefinite interim limbo with no search timeline.',
             good: 'Share permanent-search milestones and run real stay-conversations with core builders.',
-            heardBad: 'Room Translation: “Months of drift with no end in sight—time to start taking recruiter calls.”',
+            heardBad: 'Room Translation: “Months of drift with no end in sight, time to start taking recruiter calls.”',
             heardGood: 'Room Translation: “Clear timeline, steady leadership, and a real reason to stay.”'
         }
     ];
@@ -126,7 +126,7 @@
             let stateText = 'Invested & Building';
             if (hits === 2 || (hits === 1 && goodCount <= 2)) {
                 cls = 'is-flight';
-                stateText = hits === 2 ? 'Updating Resume / Exit Risk' : 'Quietly Checking Out';
+                stateText = hits === 2 ? 'Updating Resume / Exit Risk' : 'Silently Checking Out';
                 flightCount++;
             } else if (hits === 1 || goodCount <= 3) {
                 cls = 'is-cautious';
@@ -171,7 +171,7 @@
             box.innerHTML = '<strong>Steward Handover locked.</strong> Protecting inherited momentum, basic hospitality, respectful tone, and internal career equity keeps seasoned builders engaged instead of driving them out the door.';
         } else if (choices['middle-mgmt'] === 'bad') {
             box.className = 'wp-callout is-bad';
-            box.innerHTML = '<strong>Middle-Management Layering Alert:</strong> Hiring extra management layers while leaving veteran staff flat on pay and title breeds instant resentment and forces your strongest builders to burn hours managing up—or leave.';
+            box.innerHTML = '<strong>Middle-Management Layering Alert:</strong> Hiring extra management layers while leaving veteran staff flat on pay and title breeds instant resentment and forces your strongest builders to burn hours managing up, or leave.';
         } else {
             box.className = 'wp-callout is-warn';
             box.innerHTML = '<strong>Transition wobbling.</strong> Staff can handle honest constraints during leadership turnover, but cancelled rituals, blunt dollar mandates, and condescension accelerate exits fast.';
@@ -189,12 +189,12 @@
             {
                 title: 'Day-7 Keep / Pause / Evolve Ledger',
                 note: 'Replaces interim silence with immediate clarity on inherited plans.',
-                body: `TRANSITION LEDGER — FIRST 90 DAYS\n• KEEP (Moving full speed, zero interruption):\n  - [Funded initiatives & working team rituals]\n• PAUSE (Temporarily held, with exact review date):\n  - [Item + real reason + date we revisit]\n• EVOLVE (Co-designed with staff over next 45 days):\n  - [Area needing adjustment + listening session dates]`
+                body: `TRANSITION LEDGER, FIRST 90 DAYS\n• KEEP (Moving full speed, zero interruption):\n  - [Funded initiatives & working team rituals]\n• PAUSE (Temporarily held, with exact review date):\n  - [Item + real reason + date we revisit]\n• EVOLVE (Co-designed with staff over next 45 days):\n  - [Area needing adjustment + listening session dates]`
             },
             {
                 title: 'Internal-First Promotion Audit (Before Hiring Middle Management)',
                 note: 'Prevents layering outside managers over capable existing veterans.',
-                body: `BEFORE OPENING AN EXTERNAL MANAGER REQ:\n1. Who on the existing team already owns these systems or coaches peers?\n2. What specific gap (if any) prevents elevating them today?\n3. If an external hire is genuinely required, what pay, title, or scope growth protects veteran equity so nobody is forced to train their own boss for flat pay?`
+                body: `BEFORE OPENING AN EXTERNAL MANAGER REQ:\n1. Who on the existing team already owns these systems or coaches peers?\n2. What specific gap (if any) prevents elevating them today?\n3. If an external hire is required, what pay, title, or scope growth protects veteran equity so nobody is forced to train their own boss for flat pay?`
             }
         ]);
 

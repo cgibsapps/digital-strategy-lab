@@ -25,7 +25,7 @@ function parseDateHeader(line, fallbackIso) {
     if (!trimmed || /\(.+,.+\)/.test(trimmed)) return null;
 
     // Match "Friday, April 10, 2026" or "April 10, 2026" or "Fri Apr 10"
-    const fullMatch = trimmed.match(/^(?:(?:mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)[a-z]*,?\s+)?([a-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?$/i);
+    const fullMatch = trimmed.match(/^(?:(?:mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)[a-z]*,?\s+)?([a-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?(?:?\s+(\d{4}))?$/i);
     if (fullMatch) {
         const monthNum = MONTH_MAP[fullMatch[1].toLowerCase()];
         if (monthNum) {
@@ -36,7 +36,7 @@ function parseDateHeader(line, fallbackIso) {
         }
     }
 
-    // Match "Day 1", "Day 2 — Saturday", "Friday", "Saturday", "Sunday"
+    // Match "Day 1", "Day 2, Saturday", "Friday", "Saturday", "Sunday"
     if (/^(day\s+\d+|friday|saturday|sunday|thursday|monday|tuesday|wednesday)(\b|\s|[-—:])/i.test(trimmed) && trimmed.length <= 48) {
         return { label: trimmed, dateIso: fallbackIso };
     }

@@ -19,7 +19,7 @@ export function evaluateAccount(acc) {
         riskPoints += 15;
         signals.push({ text: `Borderline CSAT (${acc.csat.toFixed(1)})`, type: 'amber' });
     } else if (acc.csat >= 4.9) {
-        signals.push({ text: `5.0 Promoter CSAT — Referral Window`, type: 'green' });
+        signals.push({ text: `5.0 Promoter CSAT, Referral Window`, type: 'green' });
     } else {
         signals.push({ text: `Healthy CSAT (${acc.csat.toFixed(1)})`, type: 'green' });
     }

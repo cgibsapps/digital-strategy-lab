@@ -339,7 +339,7 @@ export function buildLegDecaySeries(legs) {
     return rows;
 }
 
-// Plain-English, respectful "When to Stop Adding Picks" advisor based on true odds & compounded vig
+// Clear, respectful "When to Stop Adding Picks" advisor based on true odds & compounded vig
 export function evaluateParlayStoppingPoint(parlay) {
     if (!parlay || parlay.count < 2) {
         return null;
@@ -355,7 +355,7 @@ export function evaluateParlayStoppingPoint(parlay) {
     const nextRetention = (1 - edge / 100) / (1 + getLegVigRate(-110));
     const nextEdge = Math.min(99.9, (1 - nextRetention) * 100);
     const nextLegNote = count >= 25
-        ? 'You are at the 25-leg maximum — every extra leg beyond a few picks compounds the house edge dramatically.'
+        ? 'You are at the 25-leg maximum, every extra leg beyond a few picks compounds the house edge dramatically.'
         : `Adding just one more standard -110 leg would lower your true win chance to ~${formatProbabilityPct(nextProb)} (${formatOneIn(nextProb)}) and lift the house edge to ~${nextEdge.toFixed(1)}%.`;
 
     if (p >= 0.25 && edge < 15 && count <= 3) {
@@ -363,7 +363,7 @@ export function evaluateParlayStoppingPoint(parlay) {
             zoneClass: 'zone-good',
             badgeClass: 'badge-green',
             badgeLabel: 'Reasonable Zone',
-            title: 'Still Within Reach — Keeping It Short Helps',
+            title: 'Still Within Reach, Keeping It Short Helps',
             message: `At ${formatProbabilityPct(p)} (${formatOneIn(p)}) true win probability, this ${count}-leg ticket still behaves like a realistic sports wager rather than a longshot. Stopping at 2–3 legs is usually the sweet spot before the house edge starts snowballing.`,
             nextLegNote
         };
@@ -374,8 +374,8 @@ export function evaluateParlayStoppingPoint(parlay) {
             zoneClass: 'zone-pause',
             badgeClass: 'badge-blue',
             badgeLabel: 'Good Place to Stop',
-            title: 'Diminishing Returns — Worth Stopping Here',
-            message: `Your true win chance is now ${formatProbabilityPct(p)} (${formatOneIn(p)}) with a ${edge.toFixed(1)}% compounded house edge. Adding more legs from here makes the payout look flashier, but each extra pick quietly works against your odds of actually cashing.`,
+            title: 'Diminishing Returns, Worth Stopping Here',
+            message: `Your true win chance is now ${formatProbabilityPct(p)} (${formatOneIn(p)}) with a ${edge.toFixed(1)}% compounded house edge. Adding more legs from here makes the payout look flashier, but each extra pick works against your odds of actually cashing.`,
             nextLegNote
         };
     }
@@ -385,7 +385,7 @@ export function evaluateParlayStoppingPoint(parlay) {
             zoneClass: 'zone-tough',
             badgeClass: 'badge-amber',
             badgeLabel: 'Tough Math',
-            title: 'Steep Odds — Consider Trimming a Leg Instead of Adding',
+            title: 'Steep Odds, Consider Trimming a Leg Instead of Adding',
             message: `At ${formatProbabilityPct(p)} (${formatOneIn(p)}), this ${count}-leg parlay will miss more than 9 out of 10 times even with strong picks, while the sportsbook's compounded cut sits at ${edge.toFixed(1)}%. Pausing here or splitting into straight bets is usually much friendlier to your bankroll.`,
             nextLegNote
         };
@@ -396,7 +396,7 @@ export function evaluateParlayStoppingPoint(parlay) {
         badgeClass: 'badge-red',
         badgeLabel: 'Lottery Territory',
         title: 'Better to Stop Adding Picks Here',
-        message: `At ${formatProbabilityPct(p)} (${formatOneIn(p)}) with a ${edge.toFixed(1)}% compounded house edge, this ${count}-leg slip now behaves like a lottery ticket. Even great sports insight rarely overcomes odds this steep—if you want a realistic shot at winning, trimming back to 2–3 favorites makes a huge difference.`,
+        message: `At ${formatProbabilityPct(p)} (${formatOneIn(p)}) with a ${edge.toFixed(1)}% compounded house edge, this ${count}-leg slip now behaves like a lottery ticket. Even great sports insight rarely overcomes odds this steep, if you want a realistic shot at winning, trimming back to 2–3 favorites makes a huge difference.`,
         nextLegNote
     };
 }
@@ -463,11 +463,11 @@ export function buildRealityReport({ singleOdds, stake, legs, parlay }) {
                 `  - Closest Everyday / Lottery Equivalent: ${parlay.closestBenchmark.name}`,
                 '',
                 'LEGS INCLUDED (WITH HOUSE-EDGE CONTRIBUTION):',
-                ...parlay.legBreakdowns.map((b, i) => `  ${i + 1}. ${b.label} (${formatAmerican(b.odds)}) — ${b.spectrum.tier} | Leg Edge ~${b.spectrum.standaloneEdgePct.toFixed(1)}% (+${b.marginalEdgeAddedPct.toFixed(1)}% compounded)`)
+                ...parlay.legBreakdowns.map((b, i) => `  ${i + 1}. ${b.label} (${formatAmerican(b.odds)}), ${b.spectrum.tier} | Leg Edge ~${b.spectrum.standaloneEdgePct.toFixed(1)}% (+${b.marginalEdgeAddedPct.toFixed(1)}% compounded)`)
             ]
             : ['  - No parlay legs added yet.']),
         '',
-        'DISCLAIMER: Hypothetical educational probability tool only — NOT betting, financial, or gambling advice.',
+        'DISCLAIMER: Hypothetical educational probability tool only, NOT betting, financial, or gambling advice.',
         'Sportsbook payouts are structured with a house edge and wins are less likely than they appear.',
         'Gambling problem? Free, confidential 24/7 help: Call/text 1-800-GAMBLER (1-800-426-2537) or chat at 1800gamblerchat.org.',
         '(cgibsonlab.com/projects/odds-reality-lab/)'

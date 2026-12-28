@@ -1,5 +1,5 @@
 /**
- * Red-Handed — Combinatorial Scenario & Witness-Graph Templates
+ * Red-Handed, Combinatorial Scenario & Witness-Graph Templates
  *
  * Every scenario dynamically binds to:
  *  - theme rooms (including optional custom places!)
@@ -55,7 +55,7 @@ export const ACT1_SCENARIOS = [
                 takeProp: false,
                 shadyTag: true,
                 outcome: 'You freeze behind the drapery. Footsteps hurry past, leaving the {room} strangely quiet.',
-                publicAction: 'lingered quietly near the doorway of the {room} to overhear the conversation',
+                publicAction: 'lingered silently near the doorway of the {room} to overhear the conversation',
                 witnessSnippet: 'stepping out from behind a curtain in the {room} looking startled'
             },
             {
@@ -85,7 +85,7 @@ export const ACT1_SCENARIOS = [
                 takeProp: false,
                 shadyTag: true,
                 outcome: 'The note mentions a private meeting with {victim} right now. You slip through the {destRoom} door.',
-                publicAction: 'checked a folded note by the {room} and walked quietly into the {destRoom}',
+                publicAction: 'checked a folded note by the {room} and walked silently into the {destRoom}',
                 witnessSnippet: 'pocketing a folded note and hurrying through the doorway of the {destRoom}'
             },
             {
@@ -194,7 +194,7 @@ export const ACT1_SCENARIOS = [
                 shadyTag: true,
                 outcome: 'You slip into the {destRoom} and pocket the {prop} as the latch clicks shut.',
                 publicAction: 'stepped inside the {destRoom} to inspect a propped-open door',
-                witnessSnippet: 'quietly pulling the door of the {destRoom} shut from the inside'
+                witnessSnippet: 'silently pulling the door of the {destRoom} shut from the inside'
             },
             {
                 key: 'B',
@@ -230,7 +230,7 @@ export const ACT1_SCENARIOS = [
                 shadyTag: true,
                 outcome: 'You linger in the shadows of the {room}, watching the corridor traffic pass by.',
                 publicAction: 'waited near the {room} archway watching guests move up and down the hall',
-                witnessSnippet: 'hovering quietly in the corner of the {room} watching the corridor'
+                witnessSnippet: 'hovering silently in the corner of the {room} watching the corridor'
             }
         ]
     },
@@ -246,7 +246,7 @@ export const ACT1_SCENARIOS = [
                 victimProximity: 2,
                 takeProp: false,
                 shadyTag: true,
-                outcome: 'The service passage is empty and fast—you emerge quietly inside the {destRoom}.',
+                outcome: 'The service passage is empty and fast, you emerge silently inside the {destRoom}.',
                 publicAction: 'slipped down the service hall into the {destRoom} to brush off a spill',
                 witnessSnippet: 'emerging from the service corridor into the {destRoom} wiping their hands'
             },
@@ -282,7 +282,7 @@ export const ACT1_SCENARIOS = [
                 victimProximity: 2,
                 takeProp: false,
                 shadyTag: false,
-                outcome: 'You dab your sleeve and watch {victim} slip quietly out the far side of the {room}.',
+                outcome: 'You dab your sleeve and watch {victim} slip silently out the far side of the {room}.',
                 publicAction: 'stayed near the {room} keeping an eye on the crowd',
                 witnessSnippet: 'standing near the edge of the {room} intently watching the exits'
             }
@@ -336,7 +336,7 @@ export const ACT1_SCENARIOS = [
                 victimProximity: 2,
                 takeProp: true,
                 shadyTag: true,
-                outcome: 'A tiny harmless switch—or so it seems. You carry the {prop} briskly into the {destRoom}.',
+                outcome: 'A tiny harmless switch, or so it seems. You carry the {prop} briskly into the {destRoom}.',
                 publicAction: 'rearranged a couple of items outside the {room} before walking into the {destRoom}',
                 witnessSnippet: 'fiddling with a {prop} near the doorway before heading into the {destRoom}'
             }
@@ -370,7 +370,7 @@ export const INNOCENT_LATE_SCENARIOS = [
                 takeProp: false,
                 outcome: 'The {destRoom} is hushed and dimly lit, giving you a clear view of the hallway door.',
                 publicAction: 'ducked into the {destRoom} for a few quiet minutes away from the noise',
-                witnessSnippet: 'slipping quietly out of sight inside the {destRoom}'
+                witnessSnippet: 'slipping silently out of sight inside the {destRoom}'
             },
             {
                 key: 'C',
@@ -410,7 +410,7 @@ export const INNOCENT_LATE_SCENARIOS = [
             },
             {
                 key: 'B',
-                label: 'Do not touch a thing—head straight into the {socialRoom}',
+                label: 'Do not touch a thing, head straight into the {socialRoom}',
                 moveMode: 'socialRoom',
                 shadyTag: false,
                 takeProp: false,
@@ -506,7 +506,7 @@ export const INNOCENT_LATE_SCENARIOS = [
                 moveMode: 'altRoom',
                 shadyTag: false,
                 takeProp: false,
-                outcome: 'Nobody in the {destRoom} gives a straight answer—everyone seems slightly on edge.',
+                outcome: 'Nobody in the {destRoom} gives a straight answer, everyone seems slightly on edge.',
                 publicAction: 'went into the {destRoom} asking if anyone had seen the host lately',
                 witnessSnippet: 'asking hushed questions near the entrance to the {destRoom}'
             },
@@ -518,7 +518,7 @@ export const INNOCENT_LATE_SCENARIOS = [
                 takeProp: false,
                 outcome: 'You park yourself in the well-lit {destRoom} and keep mental notes on everyone’s movements.',
                 publicAction: 'stayed under the bright lights of the {destRoom} keeping an eye on the room',
-                witnessSnippet: 'watching the crowd quietly from the corner of the {destRoom}'
+                witnessSnippet: 'watching the crowd silently from the corner of the {destRoom}'
             },
             {
                 key: 'D',
@@ -526,7 +526,7 @@ export const INNOCENT_LATE_SCENARIOS = [
                 moveMode: 'stay',
                 shadyTag: true,
                 takeProp: false,
-                outcome: 'You double back into the {room} for thirty seconds—long enough to raise an eyebrow if anyone saw.',
+                outcome: 'You double back into the {room} for thirty seconds, long enough to raise an eyebrow if anyone saw.',
                 publicAction: 'doubled back into the {room} briefly to look for something they thought they dropped',
                 witnessSnippet: 'doubling back unexpectedly into the {room} and scanning the floor'
             }
@@ -535,13 +535,13 @@ export const INNOCENT_LATE_SCENARIOS = [
 ];
 
 /**
- * The Fatal Catalyst Turn — Played by the Emergent Killer right at the midpoint!
+ * The Fatal Catalyst Turn, Played by the Emergent Killer right at the midpoint!
  * Choice A/B/C/D all look tense/mischievous before clicking, then reveal the fatal twist
- * tailored to Noir vs. Chaotic tone — flipping their UI to CRIMSON for the rest of the game!
+ * tailored to Noir vs. Chaotic tone, flipping their UI to CRIMSON for the rest of the game!
  */
 export const FATAL_CATALYST_SCENARIO = {
     noir: {
-        prompt: 'Inside the {crimeRoom}, you run straight into {victim} alone—holding proof tied to {motive}. Right as {ambient}, {victim} smirks and warns you they are announcing everything in five minutes. A {weapon} sits within arm’s reach.',
+        prompt: 'Inside the {crimeRoom}, you run straight into {victim} alone, holding proof tied to {motive}. Right as {ambient}, {victim} smirks and warns you they are announcing everything in five minutes. A {weapon} sits within arm’s reach.',
         choices: [
             {
                 key: 'A',
@@ -562,7 +562,7 @@ export const FATAL_CATALYST_SCENARIO = {
                 label: 'Use the {weapon} cleanly while the noise covers the sound, then lock the side latch',
                 tactic: 'calculated-strike',
                 publicAction: 'walked past the side door of the {crimeRoom} while checking the latch',
-                witnessSnippet: 'pulling the {crimeRoom} door quietly shut and pausing to listen'
+                witnessSnippet: 'pulling the {crimeRoom} door silently shut and pausing to listen'
             },
             {
                 key: 'D',
@@ -585,7 +585,7 @@ export const FATAL_CATALYST_SCENARIO = {
             },
             {
                 key: 'B',
-                label: 'Shove the door shut to stall {victim} for five minutes—what is the worst that could happen?',
+                label: 'Shove the door shut to stall {victim} for five minutes, what is the worst that could happen?',
                 tactic: 'botched-lockin',
                 publicAction: 'closed the door to the {crimeRoom} on their way past the corridor',
                 witnessSnippet: 'shoving the {crimeRoom} door shut firmly and walking off fast'
@@ -609,7 +609,7 @@ export const FATAL_CATALYST_SCENARIO = {
 };
 
 /**
- * Act III Killer "RED TURNS" — Cover-Up, Framing, Alibi Fabrication & Misdirection
+ * Act III Killer "RED TURNS", Cover-Up, Framing, Alibi Fabrication & Misdirection
  * Dynamically fills {frameTarget} with a real innocent player!
  */
 export const KILLER_RED_SCENARIOS = [
@@ -622,7 +622,7 @@ export const KILLER_RED_SCENARIOS = [
                 label: '[WIPE TRACKS] Duck back near the {crimeRoom} to wipe prints off the {weapon} and hide it in the {quietRoom}',
                 strategy: 'wipe',
                 moveMode: 'quietRoom',
-                outcome: 'You scrub the {weapon} clean and stash it in the {destRoom}. Risky—anyone in the hall might have clocked your exit.',
+                outcome: 'You scrub the {weapon} clean and stash it in the {destRoom}. Risky, anyone in the hall might have clocked your exit.',
                 publicAction: 'made a quick quiet pass near the {destRoom} before rejoining the crowd',
                 coverReminder: 'You wiped prints off the {weapon} and hid it in the {destRoom}.',
                 witnessSnippet: 'slipping quickly from the direction of the {crimeRoom} toward the {destRoom} wiping a cloth'
@@ -643,9 +643,9 @@ export const KILLER_RED_SCENARIOS = [
                 label: '[BUILD ALIBI] Walk straight into the {socialRoom}, pour a loud drink, and lock eyes with {alibiTarget}',
                 strategy: 'alibi',
                 moveMode: 'socialRoom',
-                outcome: 'You flash an effortless smile in the {destRoom} and strike up a loud story with {alibiTarget} to anchor your timeline.',
+                outcome: 'You flash an smooth smile in the {destRoom} and strike up a loud story with {alibiTarget} to anchor your timeline.',
                 publicAction: 'chatted loudly with {alibiTarget} inside the {destRoom} over a fresh drink',
-                coverReminder: 'You used {alibiTarget} in the {destRoom} to build a public alibi—cite them early.',
+                coverReminder: 'You used {alibiTarget} in the {destRoom} to build a public alibi, cite them early.',
                 witnessSnippet: 'talking unusually loudly with {alibiTarget} in the {destRoom} as if trying to be noticed'
             },
             {
@@ -671,7 +671,7 @@ export const KILLER_RED_SCENARIOS = [
                 moveMode: 'quietRoom',
                 outcome: 'You scrub away a faint smudge inside the {destRoom} and steady your breathing in the mirror.',
                 publicAction: 'ducked into the {destRoom} briefly to freshen up',
-                coverReminder: 'You stopped in the {destRoom} to clean up—claim you were just taking a breather.',
+                coverReminder: 'You stopped in the {destRoom} to clean up, claim you were just taking a breather.',
                 witnessSnippet: 'coming out of the {destRoom} checking their sleeves and hands closely'
             },
             {
@@ -679,10 +679,10 @@ export const KILLER_RED_SCENARIOS = [
                 label: '[FRAME {frameTarget}] Casually ask {alibiTarget} if {frameTarget} seemed "strangely tense" near the {crimeRoom}',
                 strategy: 'frame',
                 moveMode: 'socialRoom',
-                outcome: 'You plant the seed effortlessly in the {destRoom}. {alibiTarget} furrows their brow and glances toward {frameTarget}.',
+                outcome: 'You plant the seed smoothly in the {destRoom}. {alibiTarget} furrows their brow and glances toward {frameTarget}.',
                 publicAction: 'exchanged a brief worried whisper with {alibiTarget} in the {destRoom}',
                 coverReminder: 'You whispered to {alibiTarget} that {frameTarget} looked tense near the {crimeRoom}.',
-                witnessSnippet: 'quietly pulling {alibiTarget} aside in the {destRoom} and pointing toward {frameTarget}',
+                witnessSnippet: 'silently pulling {alibiTarget} aside in the {destRoom} and pointing toward {frameTarget}',
                 plantedWitnessSnippet: 'seeing {frameTarget} walking alone near the hall outside the {crimeRoom} looking oddly tense'
             },
             {
@@ -690,7 +690,7 @@ export const KILLER_RED_SCENARIOS = [
                 label: '[FAKE TIMELINE] Stage a loud clumsy spill in the {socialRoom} so everyone remembers you were right there',
                 strategy: 'alibi',
                 moveMode: 'socialRoom',
-                outcome: 'Half the {destRoom} turns as you laugh off the spill. Instant unforgettable alibi—for this minute, at least.',
+                outcome: 'Half the {destRoom} turns as you laugh off the spill. Instant unforgettable alibi, for this minute, at least.',
                 publicAction: 'caused a loud, friendly commotion over a spilled drink in the {destRoom}',
                 coverReminder: 'You staged a loud spill in the {destRoom} to anchor everyone’s memory of where you were.',
                 witnessSnippet: 'making a very noticeable scene over a spilled drink in the {destRoom}'
@@ -700,10 +700,10 @@ export const KILLER_RED_SCENARIOS = [
                 label: '[LOCK DOWN] Double back to lock the {crimeRoom} from the outside and pocket the spare latch key',
                 strategy: 'misdirect',
                 moveMode: 'crimeRoom',
-                outcome: 'The lock clicks softly behind you. That buys precious minutes—provided nobody saw you at the door.',
+                outcome: 'The lock clicks softly behind you. That buys precious minutes, provided nobody saw you at the door.',
                 publicAction: 'walked quickly down the corridor past the {crimeRoom} checking the time',
                 coverReminder: 'You doubled back to lock the {crimeRoom}—do NOT admit you went back down that hall.',
-                witnessSnippet: 'turning quietly away from the locked door of the {crimeRoom} and pocketing something metallic'
+                witnessSnippet: 'turning silently away from the locked door of the {crimeRoom} and pocketing something metallic'
             }
         ]
     },
@@ -749,7 +749,7 @@ export const KILLER_RED_SCENARIOS = [
                 moveMode: 'quietRoom',
                 outcome: 'Cold air hits your face in the {destRoom}. You straighten your clothes and walk back in calmly.',
                 publicAction: 'stepped briefly into the {destRoom} for fresh air before returning inside',
-                coverReminder: 'You stepped into the {destRoom} for air—say you were there the whole last ten minutes.',
+                coverReminder: 'You stepped into the {destRoom} for air, say you were there the whole last ten minutes.',
                 witnessSnippet: 'returning briskly from the {destRoom} looking noticeably out of breath'
             }
         ]

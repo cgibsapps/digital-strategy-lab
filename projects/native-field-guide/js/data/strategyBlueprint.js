@@ -26,7 +26,7 @@ export function buildMacroFunnel({ location, ecoregion, spaceMeta, selectedCount
             {
                 step: 'Stage 2 • Engagement',
                 title: 'ZIP-Personalized Interactive Tool',
-                detail: `Moves visitors from passive reading to hands-on selection via lookalike swiping and the 3-plant ${spaceLabel.toLowerCase()} builder—emitting rich first-party intent signals without login friction.`,
+                detail: `Moves visitors from passive reading to hands-on selection via lookalike swiping and the 3-plant ${spaceLabel.toLowerCase()} builder, emitting rich first-party intent signals without login friction.`,
                 kpi: 'GA4 events: zip_lookup, lookalike_swipe, space_select & plan_complete (3/3)'
             },
             {

@@ -43,7 +43,7 @@ export function renderMathExplainer(rootEl, games, state) {
                 <p class="terminal-kicker">MODULE_04 // TRANSPARENT QUANT ARCHITECTURE</p>
                 <h2 class="section-title">How the 5-Stage Math Engine Proves Picks Are Optimal</h2>
                 <p class="section-sub">
-                    Every number on this dashboard runs live in your browser from FanDuel&rsquo;s odds and sharp consensus benchmarks&mdash;zero black-box guesses.
+                    Every number on this dashboard runs live in your browser from FanDuel&rsquo;s odds and sharp consensus benchmarks, zero black-box guesses.
                 </p>
             </div>
         </div>
@@ -59,7 +59,7 @@ export function renderMathExplainer(rootEl, games, state) {
             <article class="stage-card">
                 <span class="stage-num">STAGE 02</span>
                 <h3>Power Devig Bisection (Trap Longshot Killer)</h3>
-                <p>Naive proportional math splits sportsbook vig equally between favorites and longshots, which wildly overrates +2000 blowouts. Our engine solves <code>&Sigma;(p<sub>raw,i</sub>)<sup>k</sup> = 1</code> via 42-step bisection to apply real favorite-longshot bias&mdash;automatically catching fake-value blowouts while validating live +200 to +500 dogs.</p>
+                <p>Naive proportional math splits sportsbook vig equally between favorites and longshots, which wildly overrates +2000 blowouts. Our engine solves <code>&Sigma;(p<sub>raw,i</sub>)<sup>k</sup> = 1</code> via 42-step bisection to apply real favorite-longshot bias, automatically catching fake-value blowouts while validating live +200 to +500 dogs.</p>
                 <div class="formula-box">&Sigma; (1 / D<sub>i</sub>)<sup>k</sup> = 1 &nbsp;&rArr;&nbsp; p<sub>true,i</sub> = (1 / D<sub>i</sub>)<sup>k</sup></div>
             </article>
 
@@ -73,7 +73,7 @@ export function renderMathExplainer(rootEl, games, state) {
             <article class="stage-card">
                 <span class="stage-num">STAGE 04</span>
                 <h3>Generalized F<sub>&beta;</sub> Harmonic &ldquo;Sweet Spot&rdquo;</h3>
-                <p>Hit probability and payout are almost exact inverses (r &approx; &minus;0.90), so raw EV collapses into pure longshots while raw probability collapses into chalk. Ranking parlays by the Harmonic Mean of percentile ranks peaks strictly where <em>both</em> hit rate and payout are strong&mdash;and your Balance Slider adjusts &beta; smoothly.</p>
+                <p>Hit probability and payout are almost exact inverses (r &approx; &minus;0.90), so raw EV collapses into pure longshots while raw probability collapses into chalk. Ranking parlays by the Harmonic Mean of percentile ranks peaks strictly where <em>both</em> hit rate and payout are strong, and your Balance Slider adjusts &beta; smoothly.</p>
                 <div class="formula-box">S<sub>&beta;</sub> = (1 + &beta;<sup>2</sup>) &middot; r<sub>P</sub> &middot; r<sub>Y</sub> / (&beta;<sup>2</sup>&middot;r<sub>P</sub> + r<sub>Y</sub>)</div>
             </article>
 
@@ -113,8 +113,8 @@ export function renderMathExplainer(rootEl, games, state) {
                         </tr>
                         <tr>
                             <td>Real Bonus Bet Conversion</td>
-                            <td class="is-good"><strong>${formatPct(cleanPick.bonusConversion)}</strong> &mdash; PASS</td>
-                            <td class="is-danger"><strong>${formatPct(trapPick.bonusConversion)}</strong> &mdash; AUTO-REJECTED</td>
+                            <td class="is-good"><strong>${formatPct(cleanPick.bonusConversion)}</strong>, PASS</td>
+                            <td class="is-danger"><strong>${formatPct(trapPick.bonusConversion)}</strong>, AUTO-REJECTED</td>
                         </tr>
                     </tbody>
                 </table>

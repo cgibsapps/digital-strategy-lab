@@ -52,7 +52,7 @@ export function mountSpatialSandbox(container, getState, updateState) {
         <span class="pl-kicker">Module 04 &bull; Direct-Manipulation Urban Physics</span>
         <h2>The ${jargonTag("15-Minute City", "15-Minute Neighborhood")} Trade-Off Sandbox</h2>
         <p class="pl-lead">
-          Every neighborhood choice carries a physical price tag. Pick a tile below and click or drag across the 6&times;6 block around your front door—watch walkability, private space, quiet, parking ease, and ${jargonTag("Tax Productivity", "tax productivity")} shift in real time.
+          Every neighborhood choice carries a physical price tag. Pick a tile below and click or drag across the 6&times;6 block around your front door, watch walkability, private space, quiet, parking ease, and ${jargonTag("Tax Productivity", "tax productivity")} shift in real time.
         </p>
       </div>
       <div class="pl-chip-row" role="group" aria-label="Neighborhood block presets">
@@ -263,7 +263,7 @@ export function mountSpatialSandbox(container, getState, updateState) {
       </div>
 
       ${meter("Errands Reachable on Foot", ev.walkablePct, "%", "#236B59", "Groceries, coffee, parks & transit without starting a car")}
-      ${meter("Private Indoor & Yard Space", ev.privateSpaceScore, "/100", "#52734D", "Larger private yards raise this—and stretch walk distances")}
+      ${meter("Private Indoor & Yard Space", ev.privateSpaceScore, "/100", "#52734D", "Larger private yards raise this, and stretch walk distances")}
       ${meter(`Street Vitality &amp; ${jargonTag("Weak Ties", "Weak Ties")}`, ev.vitalityScore, "/100", "#C24E32", "Accidental neighbor run-ins and active third places")}
       ${meter("Peace, Quiet &amp; Low Street Noise", ev.quietScore, "/100", "#334E68", "Trades off directly against bustling ground-floor shops")}
       ${meter("Easy Street / Lot Parking", ev.parkingEaseScore, "/100", "#6B7280", "High parking ease comes at the expense of walkability")}
@@ -272,7 +272,7 @@ export function mountSpatialSandbox(container, getState, updateState) {
 
     q("#sbCopyBtn").addEventListener("click", () => {
       const txt = [
-        `THE PLACE LEDGER — 15-Minute Neighborhood Sandbox`,
+        `THE PLACE LEDGER, 15-Minute Neighborhood Sandbox`,
         `Block Archetype: ${ev.archetypeLabel} (~${ev.totalUnits} homes)`,
         `Walkable Errands: ${ev.walkablePct}% (Avg Errand: ${ev.avgErrandMins} min)`,
         `Private Space: ${ev.privateSpaceScore}/100 | Quiet: ${ev.quietScore}/100 | Vitality: ${ev.vitalityScore}/100`,
@@ -294,11 +294,11 @@ export function mountSpatialSandbox(container, getState, updateState) {
       `).join("") : `
         <div class="pl-physics-alert is-balanced">
           <strong>Balanced Urban Geometry</strong>
-          <p>Your mix of housing, shops, green space, and mobility avoids major physical bottlenecks—enough foot traffic to keep local businesses alive without drowning the block in asphalt or noise.</p>
+          <p>Your mix of housing, shops, green space, and mobility avoids major physical bottlenecks, enough foot traffic to keep local businesses alive without drowning the block in asphalt or noise.</p>
         </div>
       `}
       <p class="pl-micro-note" style="margin-top:0.7rem">
-        <strong>Try This Experiment:</strong> Load <em>Auto-Centric Sunbelt Suburb</em>, then swap just 6 surface parking lots into ${jargonTag("Missing Middle", "Rowhouses")}, 2 Corner Cafés, and 1 Transit Stop. Watch your monthly transport burden drop by hundreds of dollars while street parking tightens—showing why you can't get everything for free.
+        <strong>Try This Experiment:</strong> Load <em>Auto-Centric Sunbelt Suburb</em>, then swap just 6 surface parking lots into ${jargonTag("Missing Middle", "Rowhouses")}, 2 Corner Cafés, and 1 Transit Stop. Watch your monthly transport burden drop by hundreds of dollars while street parking tightens, showing why you can't get everything for free.
       </p>
     `;
   }

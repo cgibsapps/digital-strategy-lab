@@ -1,5 +1,5 @@
 /**
- * Rollcall v1 Lab Sandbox — Anonymized Trip Presets & Destination Benchmarks
+ * Rollcall v1 Lab Sandbox, Anonymized Trip Presets & Destination Benchmarks
  * 100% zero-PII test data (Person 1..24, Kid 1..5) safe for public cgibsonlab.com demo.
  */
 
@@ -24,24 +24,24 @@ export const ROOM_WEIGHTS = {
 
 function makeObxRoster() {
   const couplesWithKids = [
-    { group: 'Couple A (with Kids)', adults: ['Person 1', 'Person 2'], kids: ['Kid 1 (4y)', 'Kid 2 (2y)'], origin: 'NC', mode: 'Driving (Own Car)', airport: '—', window: 'Sat 2:00 PM', seats: 0, room: 'Primary En-Suite', rsvp: 'Confirmed', paid: 'Deposit Paid', contact: 'person1@example.test' },
-    { group: 'Couple B (with Kids)', adults: ['Person 3', 'Person 4'], kids: ['Kid 3 (3y)', 'Kid 4 (1y)'], origin: 'NC', mode: 'Driving (Own Car)', airport: '—', window: 'Sat 2:30 PM', seats: 0, room: 'Primary En-Suite', rsvp: 'Confirmed', paid: 'Deposit Paid', contact: 'person3@example.test' },
+    { group: 'Couple A (with Kids)', adults: ['Person 1', 'Person 2'], kids: ['Kid 1 (4y)', 'Kid 2 (2y)'], origin: 'NC', mode: 'Driving (Own Car)', airport: ', ', window: 'Sat 2:00 PM', seats: 0, room: 'Primary En-Suite', rsvp: 'Confirmed', paid: 'Deposit Paid', contact: 'person1@example.test' },
+    { group: 'Couple B (with Kids)', adults: ['Person 3', 'Person 4'], kids: ['Kid 3 (3y)', 'Kid 4 (1y)'], origin: 'NC', mode: 'Driving (Own Car)', airport: ', ', window: 'Sat 2:30 PM', seats: 0, room: 'Primary En-Suite', rsvp: 'Confirmed', paid: 'Deposit Paid', contact: 'person3@example.test' },
     { group: 'Couple C (with Baby)', adults: ['Person 5', 'Person 6'], kids: ['Kid 5 (<1y)'], origin: 'TX', mode: 'Flying + Rental Car', airport: 'ORF', window: 'Sat 1:15 PM', seats: 1, room: 'Primary En-Suite', rsvp: 'Likely', paid: 'Committed', contact: 'person5@example.test' }
   ];
   const couplesNoKids = [
-    { group: 'Couple D', adults: ['Person 7', 'Person 8'], origin: 'DC', mode: 'Driving (DC Carpool #1)', airport: '—', window: 'Sat 1:00 PM', seats: 1, room: 'Standard Queen', rsvp: 'Confirmed', paid: 'Balance Paid', contact: 'person7@example.test' },
+    { group: 'Couple D', adults: ['Person 7', 'Person 8'], origin: 'DC', mode: 'Driving (DC Carpool #1)', airport: ', ', window: 'Sat 1:00 PM', seats: 1, room: 'Standard Queen', rsvp: 'Confirmed', paid: 'Balance Paid', contact: 'person7@example.test' },
     { group: 'Couple E', adults: ['Person 9', 'Person 10'], origin: 'NC', mode: 'Driving (RDU Pickup)', airport: 'RDU', window: 'Sat 12:30 PM', seats: 0, room: 'Standard Queen', rsvp: 'Confirmed', paid: 'Deposit Paid', contact: 'person9@example.test' },
-    { group: 'Couple F', adults: ['Person 11', 'Person 12'], origin: 'NC', mode: 'Driving (NC Carpool)', airport: '—', window: 'Sat 3:00 PM', seats: 1, room: 'Standard Queen', rsvp: 'Confirmed', paid: 'Deposit Paid', contact: 'person11@example.test' },
-    { group: 'Couple G', adults: ['Person 13', 'Person 14'], origin: 'NC', mode: 'Carpooling w/ Couple F', airport: '—', window: 'Sat 3:00 PM', seats: 0, room: 'Standard Queen', rsvp: 'Confirmed', paid: 'Committed', contact: 'person13@example.test' },
+    { group: 'Couple F', adults: ['Person 11', 'Person 12'], origin: 'NC', mode: 'Driving (NC Carpool)', airport: ', ', window: 'Sat 3:00 PM', seats: 1, room: 'Standard Queen', rsvp: 'Confirmed', paid: 'Deposit Paid', contact: 'person11@example.test' },
+    { group: 'Couple G', adults: ['Person 13', 'Person 14'], origin: 'NC', mode: 'Carpooling w/ Couple F', airport: ', ', window: 'Sat 3:00 PM', seats: 0, room: 'Standard Queen', rsvp: 'Confirmed', paid: 'Committed', contact: 'person13@example.test' },
     { group: 'Couple H', adults: ['Person 15', 'Person 16'], origin: 'WA', mode: 'Flying + Shared SUV', airport: 'ORF', window: 'Sat 1:40 PM', seats: 2, room: 'Standard Queen', rsvp: 'Confirmed', paid: 'Deposit Paid', contact: 'person15@example.test' },
     { group: 'Couple I', adults: ['Person 17', 'Person 18'], origin: 'WA', mode: 'Flying + Shared SUV', airport: 'ORF', window: 'Sat 2:05 PM', seats: 1, room: 'Shared Hall Bath', rsvp: 'Confirmed', paid: 'Deposit Paid', contact: 'person17@example.test' },
-    { group: 'Couple J', adults: ['Person 19', 'Person 20'], origin: 'DC', mode: 'Driving (DC Carpool #2)', airport: '—', window: 'Sat 1:30 PM', seats: 2, room: 'Shared Hall Bath', rsvp: 'Confirmed', paid: 'Balance Paid', contact: 'person19@example.test' }
+    { group: 'Couple J', adults: ['Person 19', 'Person 20'], origin: 'DC', mode: 'Driving (DC Carpool #2)', airport: ', ', window: 'Sat 1:30 PM', seats: 2, room: 'Shared Hall Bath', rsvp: 'Confirmed', paid: 'Balance Paid', contact: 'person19@example.test' }
   ];
   const singles = [
     { name: 'Person 21', group: 'Single', origin: 'TX', mode: 'Flying → Riding w/ Couple E', airport: 'RDU', window: 'Sat 12:15 PM', seats: 0, room: 'Twin / Bunk', rsvp: 'Confirmed', paid: 'Deposit Paid', contact: 'person21@example.test' },
     { name: 'Person 22', group: 'Single', origin: 'MN', mode: 'Flying → Riding w/ Couple E', airport: 'RDU', window: 'Sat 12:25 PM', seats: 0, room: 'Twin / Bunk', rsvp: 'Confirmed', paid: 'Committed', contact: 'person22@example.test' },
     { name: 'Person 23', group: 'Single', origin: 'CA', mode: 'Flying (Needs Ride Match)', airport: 'ORF', window: 'Sat 1:50 PM', seats: 0, room: 'Twin / Bunk', rsvp: 'Likely', paid: 'Committed', contact: 'person23@example.test' },
-    { name: 'Person 24', group: 'Single', origin: 'DC', mode: 'Riding w/ DC Carpool #2', airport: '—', window: 'Sat 1:30 PM', seats: 0, room: 'Twin / Bunk', rsvp: 'Confirmed', paid: 'Deposit Paid', contact: 'person24@example.test' }
+    { name: 'Person 24', group: 'Single', origin: 'DC', mode: 'Riding w/ DC Carpool #2', airport: ', ', window: 'Sat 1:30 PM', seats: 0, room: 'Twin / Bunk', rsvp: 'Confirmed', paid: 'Deposit Paid', contact: 'person24@example.test' }
   ];
 
   const roster = [];
@@ -51,7 +51,7 @@ function makeObxRoster() {
       roster.push({ id: `p${idCounter++}`, name: a, isKid: false, group: c.group, origin: c.origin, mode: c.mode, airport: c.airport, arrivalTime: c.window, openSeats: c.seats, roomTier: c.room, rsvp: c.rsvp, paidStatus: c.paid, contact: c.contact });
     }
     for (const k of c.kids) {
-      roster.push({ id: `p${idCounter++}`, name: k, isKid: true, group: c.group, origin: c.origin, mode: 'With Parents', airport: '—', arrivalTime: c.window, openSeats: 0, roomTier: 'Host / Free', rsvp: c.rsvp, paidStatus: 'Waived', contact: '' });
+      roster.push({ id: `p${idCounter++}`, name: k, isKid: true, group: c.group, origin: c.origin, mode: 'With Parents', airport: ', ', arrivalTime: c.window, openSeats: 0, roomTier: 'Host / Free', rsvp: c.rsvp, paidStatus: 'Waived', contact: '' });
     }
   }
   for (const c of couplesNoKids) {
@@ -229,7 +229,7 @@ export const TRIP_MODES = {
       group: i < 5 ? 'Local Crew' : 'Flying In',
       origin: i < 5 ? 'DC (Local)' : 'Out of Town',
       mode: i < 5 ? 'Local Metro / Car' : 'Flying into DCA',
-      airport: i < 5 ? '—' : 'DCA',
+      airport: i < 5 ? ', ' : 'DCA',
       arrivalTime: i < 5 ? 'Fri 6:00 PM' : (i < 8 ? 'Fri 3:20 PM' : 'Fri 4:00 PM'),
       openSeats: i === 0 ? 3 : 0,
       roomTier: i < 5 ? 'Host / Free' : 'Standard Queen',
@@ -278,7 +278,7 @@ export const TRIP_MODES = {
       group: i < 8 ? 'Dinner + Drinks' : 'Food / NA Only',
       origin: 'Local',
       mode: 'Transit / Rideshare',
-      airport: '—',
+      airport: ', ',
       arrivalTime: 'Sat 6:30 PM',
       openSeats: 0,
       roomTier: 'Host / Free',
@@ -344,7 +344,7 @@ export const TRIP_MODES = {
     ],
     outings: [
       { id: 'bo1', title: 'Honky-Tonk Rooftop Reserve Table', costPerPerson: 55, duration: '3 hrs', minGuests: 8, notes: 'Honoree covered automatically across opted-in guests.', votes: { must: 10, down: 2, pass: 0, veto: 0 } },
-      { id: 'bo2', title: 'Private Party Tractor Tour', costPerPerson: 65, duration: '1.5 hrs', minGuests: 8, notes: 'Optional loud outing — pass freely if not your vibe.', votes: { must: 5, down: 3, pass: 3, veto: 1 } }
+      { id: 'bo2', title: 'Private Party Tractor Tour', costPerPerson: 65, duration: '1.5 hrs', minGuests: 8, notes: 'Optional loud outing, pass freely if not your vibe.', votes: { must: 5, down: 3, pass: 3, veto: 1 } }
     ],
     destVotes: { nashville: 8, scottsdale: 3, charleston: 1 }
   }

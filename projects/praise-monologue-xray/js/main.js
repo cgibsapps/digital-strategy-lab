@@ -27,27 +27,27 @@ function analyzeCustomPhrase(input) {
   const patterns = [
     {
       re: /\b(smart|genius|natural|gifted|talented|brilliant|rockstar)\b/,
-      trap: 'Innate Trait Praise — feels warm right now, but quietly creates fear of failing harder tasks later.',
+      trap: 'Innate Trait Praise, feels warm right now, but silently creates fear of failing harder tasks later.',
       mechanism: 'Process-Oriented Praise',
-      rewrite: `Swap the trait label for what they actually did: "I noticed the specific strategy, focus, and patience you brought to this—how did you figure out that tricky part?"`
+      rewrite: `Swap the trait label for what they actually did: "I noticed the specific strategy, focus, and patience you brought to this, how did you figure out that tricky part?"`
     },
     {
       re: /\b(always|never|terrible|bad at|stupid|dumb|can't|cannot|not a .* person|impostor|failure)\b/,
-      trap: 'Permanent Identity Verdict — turns a temporary skill gap or messy day into a fixed life sentence.',
+      trap: 'Permanent Identity Verdict: turns a temporary skill gap or messy day into a fixed life sentence.',
       mechanism: 'The Power of Yet + Strategy',
       rewrite: `Add "yet" and name one lever: "${input.replace(/[.!?]+$/, '')}—yet. What single small strategy could I test on the next rep?"`
     },
     {
       re: /\b(perfect|flawless|crushed it|won|first place|got an a)\b/,
-      trap: 'Outcome-Only Spotlight — celebrates the finish line while skipping the repeatable habits that created it.',
+      trap: 'Outcome-Only Spotlight, celebrates the finish line while skipping the repeatable habits that created it.',
       mechanism: 'Process & Grit Highlight',
-      rewrite: `Tie the win to effort and prep: "Awesome result—what I respected even more was the consistency and planning you put in before today."`
+      rewrite: `Tie the win to effort and prep: "Awesome result, what I respected even more was the consistency and planning you put in before today."`
     },
     {
       re: /\b(should have|why did you|dropped the ball|your fault)\b/,
-      trap: 'Blame / Threat Framing — pushes the listener into self-defense and shuts down learning.',
+      trap: 'Blame / Threat Framing, pushes the listener into self-defense and shuts down learning.',
       mechanism: 'Curiosity & System Debrief',
-      rewrite: `Shift from blame to workflow: "That didn't land how we hoped—where did the process break down, and what tweak helps next time?"`
+      rewrite: `Shift from blame to workflow: "That didn't land how we hoped, where did the process break down, and what tweak helps next time?"`
     }
   ];
 
@@ -55,9 +55,9 @@ function analyzeCustomPhrase(input) {
     if (p.re.test(low)) return p;
   }
   return {
-    trap: 'Check for hidden outcome or identity assumptions — ask yourself whether this sentence praises/judges WHO someone is, or HOW they approached the work.',
+    trap: 'Check for hidden outcome or identity assumptions, ask yourself whether this sentence praises/judges WHO someone is, or HOW they approached the work.',
     mechanism: 'Process + Agency Check',
-    rewrite: `Growth Upgrade: Focus on observable effort, strategy, or curiosity—e.g., "I saw how thoughtfully you worked through that step—what did you learn along the way?"`
+    rewrite: `Growth Upgrade: Focus on observable effort, strategy, or curiosity, e.g., "I saw how thoughtfully you worked through that step, what did you learn along the way?"`
   };
 }
 

@@ -5,12 +5,12 @@
   "parentWorkbench": "our-human-batteries",
   "parentTitle": "Our Human Batteries",
   "track": "Track 04 • Everyday Life & Culture",
-  "oneLiner": "Compare 4-hour nonstop grinds, 25/5 Pomodoro, and 90/20 Ultradian waves—and expose how phone-scroll 'Fake Rest' drains afternoon brain battery.",
+  "oneLiner": "Compare 4-hour nonstop grinds, 25/5 Pomodoro, and 90/20 Ultradian waves, and expose how phone-scroll 'Fake Rest' drains afternoon brain battery.",
   "problem": "Workers take breaks by scrolling social feeds or checking Slack, wondering why they return to their desk feeling just as mentally fried as before.",
-  "analogy": "Think of phone-scrolling on a break like trying to recharge your phone while streaming 4K video at max brightness—the charger is plugged in, but the battery barely moves.",
+  "analogy": "Think of phone-scrolling on a break like trying to recharge your phone while streaming 4K video at max brightness, the charger is plugged in, but the battery barely moves.",
   "ingredients": {
     "staticData": "js/data/ultradianPresets.js defines the 3 cadence presets and 3 break restoration efficiencies (Offline 80%, Mixed 48%, Fake Rest 19%).",
-    "liveFeeds": "None — 100% client-side 6-hour attention-reserve simulation plus live wave timer.",
+    "liveFeeds": "None: 100% client-side 6-hour attention-reserve simulation plus live wave timer.",
     "storagePrivacy": "Uses shared Wake Time from localStorage to schedule .ics focus waves."
   },
   "howItWorksSteps": [
@@ -70,7 +70,7 @@
       "selector": "#ultTimerBar",
       "name": "Built-In Wave & Demo Timer",
       "kind": "Live Timer",
-      "whatItDoes": "Counts down your next focus wave + break in real time—or at 60x Demo Speed.",
+      "whatItDoes": "Counts down your next focus wave + break in real time, or at 60x Demo Speed.",
       "behindTheScenes": "setInterval decrements seconds by 1 (or 60 in demo mode) and flips wave/break phases.",
       "howToBuild": "Track remaining seconds in state with a 1000ms interval.",
       "whereItLives": "projects/ultradian-focus-designer/js/main.js"

@@ -827,7 +827,7 @@ export function auditCashout(ticket, offerAmount, liveGamesById = new Map(), hed
         return {
             valid: false,
             verdict: 'DEAD',
-            reason: 'At least one leg has already settled as a LOSS — ticket value is $0.00.',
+            reason: 'At least one leg has already settled as a LOSS, ticket value is $0.00.',
             fairValue: 0,
             remainingProb: 0,
             haircut: 1,
@@ -840,7 +840,7 @@ export function auditCashout(ticket, offerAmount, liveGamesById = new Map(), hed
         return {
             valid: true,
             verdict: 'WON',
-            reason: 'All legs have settled WIN — full payout already locked!',
+            reason: 'All legs have settled WIN, full payout already locked!',
             fairValue: payout,
             remainingProb: 1,
             haircut: offer > 0 ? Math.max(0, 1 - offer / payout) : 0,

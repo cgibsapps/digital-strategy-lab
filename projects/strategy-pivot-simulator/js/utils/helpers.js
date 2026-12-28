@@ -20,10 +20,10 @@ export function calculatePivotOutcome(scenario, shiftPct) {
     let verdict = 'On Track to Exceed 100% NSM';
     if (projectedNsmPct < 90) {
         status = 'red';
-        verdict = 'Under-Allocated — Still Behind Goal';
+        verdict = 'Under-Allocated, Still Behind Goal';
     } else if (projectedNsmPct < 100) {
         status = 'amber';
-        verdict = 'Recovering — Push Reallocation Higher';
+        verdict = 'Recovering, Push Reallocation Higher';
     }
 
     return { shiftedHours, coreHours, projectedNsmPct, status, verdict };
@@ -31,7 +31,7 @@ export function calculatePivotOutcome(scenario, shiftPct) {
 
 export function buildRevisionProposal(scenario, shiftPct, outcome) {
     return [
-        `LIVING STRATEGY REVISION PROPOSAL — ${scenario.client.toUpperCase()}`,
+        `LIVING STRATEGY REVISION PROPOSAL, ${scenario.client.toUpperCase()}`,
         `Pivot Trigger: ${scenario.label}`,
         `Proposed Production Shift: ${shiftPct}% (${outcome.shiftedHours} of ${scenario.monthlyHours} monthly hrs) into Revised Priorities`,
         `Projected NSM Recovery: ${scenario.baselineNsmPct}% -> ${outcome.projectedNsmPct}% (${outcome.verdict})`,
@@ -46,10 +46,10 @@ export function buildRevisionProposal(scenario, shiftPct, outcome) {
         '1. PAUSE (FREE UP BANDWIDTH WITHOUT BURNOUT):',
         ...scenario.pause.map(p => `  - ${p}`),
         '',
-        `2. KEEP (PROTECT CORE EQUITY — ${outcome.coreHours} HRS/MO):`,
+        `2. KEEP (PROTECT CORE EQUITY, ${outcome.coreHours} HRS/MO):`,
         ...scenario.keep.map(k => `  - ${k}`),
         '',
-        `3. ACCELERATE (NEW NSM DRIVERS — ${outcome.shiftedHours} HRS/MO):`,
+        `3. ACCELERATE (NEW NSM DRIVERS, ${outcome.shiftedHours} HRS/MO):`,
         ...scenario.accelerate.map(a => `  - ${a}`),
         '',
         'NEXT STEP: Review with Associate Director, approve revised Asana sprint priorities, and present on Thursday\'s client call.'

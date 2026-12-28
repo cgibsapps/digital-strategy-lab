@@ -9,7 +9,7 @@
  *  - No player payload contains any `isKiller` flag or other players' dossiers.
  *  - All records auto-expire after 24 hours (`expirationTtl: 86400`).
  *  - Returns 503 gracefully if `RED_HANDED_KV` is not bound yet so the client
- *    seamlessly falls back to offline compressed URL-hash links.
+ *    smoothly falls back to offline compressed URL-hash links.
  */
 
 const TTL_SECONDS = 86400; // 24 hours

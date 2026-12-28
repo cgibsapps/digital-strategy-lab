@@ -48,7 +48,7 @@ export async function submitPasskey(passkey) {
                 sessionStorage.setItem(LOCAL_PREVIEW_KEY, '1');
                 return { ok: true, localPreview: true, authenticated: true };
             }
-            return { ok: false, localPreview: true, error: 'Local static preview mode detected — type "PREVIEW" to test locally, or deploy to Cloudflare Pages for real server-side passkey protection.' };
+            return { ok: false, localPreview: true, error: 'Local static preview mode detected, type "PREVIEW" to test locally, or deploy to Cloudflare Pages for real server-side passkey protection.' };
         }
         const data = await res.json();
         return { ok: res.ok && data.ok, ...data };
@@ -57,7 +57,7 @@ export async function submitPasskey(passkey) {
             sessionStorage.setItem(LOCAL_PREVIEW_KEY, '1');
             return { ok: true, localPreview: true, authenticated: true };
         }
-        return { ok: false, localPreview: true, error: 'Offline preview mode — type "PREVIEW" to enter locally.' };
+        return { ok: false, localPreview: true, error: 'Offline preview mode, type "PREVIEW" to enter locally.' };
     }
 }
 

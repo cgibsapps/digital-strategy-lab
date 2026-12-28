@@ -63,7 +63,7 @@ export function initAuthGate({ onAuthenticated, onLocked }) {
             setStatus('> ACCESS GRANTED // LOADING MACRO CONSTRUCT...', 'is-good');
             showShell(res);
         } else {
-            setStatus(`> ${res.error || 'ACCESS DENIED — PASSKEY DID NOT MATCH.'}`, 'is-danger');
+            setStatus(`> ${res.error || 'ACCESS DENIED, PASSKEY DID NOT MATCH.'}`, 'is-danger');
             input?.select();
         }
     });

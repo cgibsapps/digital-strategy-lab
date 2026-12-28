@@ -28,7 +28,7 @@ export function renderRawExportView(container, scenario) {
         </div>
 
         <div class="raw-warning-bar">
-            <strong>Why clients tune out here:</strong> Dumping raw session counts, bounce rates, and URL tables without business framing creates confusion&mdash;or panic when vanity traffic dips.
+            <strong>Why clients tune out here:</strong> Dumping raw session counts, bounce rates, and URL tables without business framing creates confusion, or panic when vanity traffic dips.
         </div>
 
         <div class="raw-metrics-grid">

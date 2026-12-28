@@ -1,5 +1,5 @@
 /**
- * Digital Strategy Lab (cgibsonlab.com) — City Guide & Two Doors Controller
+ * Digital Strategy Lab (cgibsonlab.com), City Guide & Two Doors Controller
  *
  * Powers:
  *  1. Two-Door & 6-District walkable homepage (Downtown Workplaces vs. Cultural Quarter Life)
@@ -232,7 +232,7 @@
                 html += `
                     <div class="city-half-divider">
                         <span class="half-pill ${isWork ? 'is-work' : 'is-life'}">
-                            ${isWork ? 'Door 01 • Downtown — For Workplaces & Teams' : 'Door 02 • The Cultural Quarter — For Life, Vibes & Curiosity'}
+                            ${isWork ? 'Door 01 • Downtown, For Workplaces & Teams' : 'Door 02 • The Cultural Quarter, For Life, Vibes & Curiosity'}
                         </span>
                         <span class="half-rule" aria-hidden="true"></span>
                     </div>
@@ -311,7 +311,7 @@
         'from', 'into', 'like', 'just', 'make', 'out', 'up', 'if', 'not', 'at', 'by', 'as', 'so'
     ]);
 
-    // Everyday plain-English concept -> lab vocabulary bridge
+    // Everyday clear concept -> lab vocabulary bridge
     const INTENT_SYNONYMS = {
         boss: ['qbr', 'executive', 'cfo', 'scope', 'friday', 'launch'],
         ceo: ['friday', 'launch', 'qbr', 'executive'],
@@ -671,7 +671,7 @@
         const packEntries = Object.entries(JOB_PACKS);
         drawerPacksEl.innerHTML = packEntries.map(([slug, pack]) => `
             <button type="button" class="pack-jump-btn" data-launch-pack="${escapeHtml(slug)}">
-                <strong>${escapeHtml(pack.title.split('—')[0].trim())}</strong>
+                <strong>${escapeHtml(pack.title.split(', ')[0].trim())}</strong>
                 <span>/${escapeHtml(slug)} &bull; ${(pack.projects || []).length} tools</span>
             </button>
         `).join('');
@@ -764,7 +764,7 @@
                 moods
             });
         });
-        // Add standout deep-link gems so wandering feels genuinely rich
+        // Add standout deep-link gems so wandering feels rich
         const gemSlugs = [
             'pairing-engine-v3', 'mender-studio', 'stampbook', 'shoulder-season-finder',
             'dns-launch-preflight', 'pdf-to-story', 'scope-tradeoff-scripts', 'odds-reality-lab',

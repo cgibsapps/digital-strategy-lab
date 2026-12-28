@@ -1,14 +1,14 @@
-# The Indie Liner-Notes Listening Room — Complete Guide & Step-by-Step User Manual
+# The Indie Liner-Notes Listening Room, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 03 — Smart Matchers & Discovery Guides  
+**Track:** Track 03, Smart Matchers & Discovery Guides  
 **Category Tag:** Record Shop Energy • Live Previews  
 **Live Tool:** `https://cgibsonlab.com/projects/indie-listening-room/`  
 **Source Folder:** `/projects/indie-listening-room/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/indie-listening-room))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Browse hand-picked indie records with staff-pick liner notes, genre moods, and instant 30-second audio previews built to feel like flipping bins at a local record store.
 
@@ -16,7 +16,7 @@ Cozy record-shop staff picks powered by the lab’s open music API: pick what yo
 
 ## 2. Why It Works (The Problem, Logic & Takeaway)
 
-* **The Real-World Problem It Solves:** Algorithmic mood playlists flatten great independent records into anonymous background wallpaper—stripping away the stories, scenes, and human curation that make music stick.
+* **The Real-World Problem It Solves:** Algorithmic mood playlists flatten great independent records into anonymous background wallpaper, stripping away the stories, scenes, and human curation that make music stick.
 * **Why This Approach Works:** Choose your current moment and energy level (or hit Give Me Something Weird), read 3 sentences of honest liner notes, sample a live 30-second audio preview via our Cloudflare music proxy, and copy a music-rec text.
 * **The Bigger Takeaway:** Reuses existing serverless infrastructure (/api/music) for a second playful product while demonstrating editorial taste, cultural curiosity, and graceful API fallbacks.
 
@@ -35,21 +35,21 @@ Cozy record-shop staff picks powered by the lab’s open music API: pick what yo
 | `js/components/roomControls.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/components/turntableCard.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/data/cratePicks.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: Deep-Focus Coding, Sunday Morning Coffee, Cooking Dinner, Long Metro Ride, Any Energy). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/services/previewService.js` | Calculation, formatting, scoring, or export engine — key functions: `fetchItunesJsonp, cleanup, lookupLivePreview`. |
-| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine — key functions: `escapeHtml, buildPlatformLinks, buildStaffPickExport, copyToClipboard`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/services/previewService.js` | Calculation, formatting, scoring, or export engine, key functions: `fetchItunesJsonp, cleanup, lookupLivePreview`. |
+| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine, key functions: `escapeHtml, buildPlatformLinks, buildStaffPickExport, copyToClipboard`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
 
 ### Quick-Start Walkthrough (How It Works, Fast Walkthrough & Strategy Notes)
-1. Algorithmic mood playlists flatten great independent records into anonymous background wallpaper—stripping away the stories, scenes, and human curation that make music stick.
+1. Algorithmic mood playlists flatten great independent records into anonymous background wallpaper, stripping away the stories, scenes, and human curation that make music stick.
 2. Choose your current moment and energy level (or hit Give Me Something Weird), read 3 sentences of honest liner notes, sample a live 30-second audio preview via our Cloudflare music proxy, and copy a music-rec text.
 3. Reuses existing serverless infrastructure (/api/music) for a second playful product while demonstrating editorial taste, cultural curiosity, and graceful API fallbacks.
 4. One of the best parts of walking into a good independent record shop is reading the tiny handwritten staff-pick index card taped under an album you would never have discovered on Spotify’s autoplay.
-5. This listening room recreates that feeling online—pairing human-written liner notes with live 30-second audio previews pulled through the same free /api/music edge function built for Indie Signal & Scout .
+5. This listening room recreates that feeling online, pairing human-written liner notes with live 30-second audio previews pulled through the same free /api/music edge function built for Indie Signal & Scout .
 6. Match your current moment: Start on Deep-Focus Coding , or click Sunday Morning Coffee , Cooking Dinner , or Long Metro Ride .
-7. Dial the energy level: Switch between Low & Warm , Mid-Tempo Groove , and High Energy —or click Give Me Something Weird to jump straight to left-field gems.
+7. Dial the energy level: Switch between Low & Warm , Mid-Tempo Groove , and High Energy, or click Give Me Something Weird to jump straight to left-field gems.
 8. Sample a 30-second preview: Click Play 30s Preview on the live track card to hear the pick right inside your browser (with direct Bandcamp, Spotify, YouTube, and Apple Music links right underneath).
 9. Pass the record along: Hit Copy Staff-Pick Card to share the album and liner notes with a friend.
 
@@ -64,7 +64,7 @@ As you move top-to-bottom (or across panels), the interactive workspace is organ
 * **The Backstory**
 * **How to Try It Out (30 Seconds)**
 * **1. Set the Room Vibe**
-* **2. Now Spinning — Staff Pick Card**
+* **2. Now Spinning, Staff Pick Card**
 
 **3. Built-In Scenarios, Presets & Reference Datasets**
 Start fast by selecting from the pre-loaded options baked into this tool (then customize with your own numbers or text):
@@ -76,9 +76,9 @@ Use these controls to run checks, add/remove custom rows, reset defaults, copy f
 
 ## 5. Key Jargon Decoded (Live Hover/Tap Tooltips Inside This Tool)
 
-Every specialized term below is automatically underlined with a dotted accent inside the live tool—hover (desktop) or tap (mobile) any of them for a quick plain-English explanation:
+Every specialized term below is automatically underlined with a dotted accent inside the live tool, hover (desktop) or tap (mobile) any of them for a quick explanation:
 
-| Term | Plain-English Meaning | Why It Matters |
+| Term | What It Means | Why It Matters |
 | :--- | :--- | :--- |
 | **API (Application Programming Interface)** | A structured digital waiter that lets one app safely request live data (like weather, sports scores, or stock quotes) from another server. | Lets lightweight static web tools pull live real-world data without maintaining giant databases. |
 

@@ -34,7 +34,7 @@ export function getFallbackAvatarSvg() {
 
 export function buildListenerExportText({ seeds, artists, minNicheness = 0 }) {
     const lines = [
-        'INDIE SIGNAL & SCOUT — MUSIC DISCOVERY LIST',
+        'INDIE SIGNAL & SCOUT, MUSIC DISCOVERY LIST',
         `Seeds (${seeds.length}): ${seeds.map(s => s.chipLabel).join(', ')}`,
         `Minimum Nicheness Filter: ${minNicheness}+`,
         '==================================================',
@@ -57,7 +57,7 @@ export function buildListenerExportText({ seeds, artists, minNicheness = 0 }) {
 
 export function buildScoutBriefText({ seeds, artists, minNicheness = 0 }) {
     const lines = [
-        'A&R / GROWTH SCOUTING BRIEF — INDIE SIGNAL & SCOUT',
+        'A&R / GROWTH SCOUTING BRIEF, INDIE SIGNAL & SCOUT',
         `Reference Taste Profile (${seeds.length} seeds): ${seeds.map(s => s.chipLabel).join(', ')}`,
         `Minimum Nicheness Filter: ${minNicheness}+`,
         '==================================================',

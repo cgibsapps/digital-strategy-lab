@@ -33,13 +33,13 @@ export function buildVendorTicketText(inc, state) {
 
 export function buildLeadershipUpdateText(inc, state) {
     return [
-        `Subject: Quick Status Update — ${inc.label} (${inc.severity === 'inhouse' ? 'Resolved' : 'Workaround Active'})`,
+        `Subject: Quick Status Update, ${inc.label} (${inc.severity === 'inhouse' ? 'Resolved' : 'Workaround Active'})`,
         '',
         'Hi Leadership Team,',
         '',
         `Wanted to share a proactive heads-up regarding ${state.url}.`,
         '',
-        `WHAT HAPPENED (PLAIN ENGLISH):`,
+        `WHAT HAPPENED (CLEAR):`,
         `• ${state.symptom}`,
         '',
         'HOW DONORS & ALUMNI ARE PROTECTED RIGHT NOW:',
@@ -47,7 +47,7 @@ export function buildLeadershipUpdateText(inc, state) {
         '',
         'NEXT STEP & TIMELINE:',
         inc.severity === 'inhouse'
-            ? '• No outside escalation was needed — our team resolved this directly inside Drupal and verified it on desktop and mobile.'
+            ? '• No outside escalation was needed, our team resolved this directly inside Drupal and verified it on desktop and mobile.'
             : `• We have sent a complete technical reproduction packet to ${inc.ownerLane} so their engineers can resolve it without back-and-forth. Estimated fix window: ${inc.eta}.`,
         '',
         'I will follow up as soon as the permanent fix is verified live.',

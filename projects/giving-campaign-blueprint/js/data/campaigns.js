@@ -6,7 +6,7 @@ export const CAMPAIGNS = {
         audience: 'Major donors, alumni leaders & corporate sponsors',
         goal: 'Drive table sponsorships, individual tickets & scholarship gifts',
         beforeFlyer: {
-            title: '2026 Annual Founders Day Gala — Tickets Now Available',
+            title: '2026 Annual Founders Day Gala, Tickets Now Available',
             body: 'Join the Office of Development and Alumni Relations on March 14 at the Grand Ballroom for our annual celebration. Doors open at 6:00 PM. Black tie optional. Sponsorship tiers start at $5,000. Please click the PDF link below for parking directions and form instructions.',
             flaws: [
                 'Leads with logistics (doors, dress code) instead of why the scholarship fund matters.',
@@ -20,7 +20,7 @@ export const CAMPAIGNS = {
                 slot: 'Section 1 • Above the Fold',
                 title: 'Impact-First Hero & Dual Action Bar',
                 preview: '"100% of Gala Proceeds Fund First-Gen Scholarships" + side-by-side [Reserve Seats] and [Give From Afar] buttons.',
-                whyWorks: 'Heatmaps and GA4 click data show over half of alumni visitors cannot travel to campus—pairing a "Give From Afar" button right beside "Reserve Seats" captures donors who otherwise bounce immediately.',
+                whyWorks: 'Heatmaps and GA4 click data show over half of alumni visitors cannot travel to campus, pairing a "Give From Afar" button right beside "Reserve Seats" captures donors who otherwise bounce immediately.',
                 behaviorInsight: 'Donors decide in 5 seconds whether an event is an exclusive dinner or a mission they can join.',
                 reusability: 'Hero headline and stat lockup repurpose directly as the Mailchimp appeal header and LinkedIn banner.',
                 kpi: 'Above-the-fold CTA click rate & non-attendee online gift share'
@@ -57,7 +57,7 @@ export const CAMPAIGNS = {
             },
             {
                 id: 'mobileCta',
-                slot: 'Section 5 • Frictionless Conversion',
+                slot: 'Section 5 • Smooth Conversion',
                 title: 'Sticky Mobile Gift CTA & Sponsor Inquiry Strip',
                 preview: 'High-contrast accessible bottom bar on mobile + one-click Corporate Sponsorship Deck request.',
                 whyWorks: 'Over 65% of alumni email clicks happen on smartphones. Keeping the primary giving button within thumb reach prevents drop-off after reading long stories.',
@@ -83,7 +83,7 @@ export const CAMPAIGNS = {
         audience: 'Broad alumni base, young alumni, faculty, staff & parents',
         goal: 'Maximize donor participation count & unlock matching challenge gifts',
         beforeFlyer: {
-            title: 'Support Our Annual Day of Giving — Donate Today',
+            title: 'Support Our Annual Day of Giving, Donate Today',
             body: 'Our annual 24-hour fundraising campaign is underway. Every gift of any size supports excellence across our colleges and schools. Click the link below to access the general university giving portal and select your designation from the dropdown menu of 140 funds.',
             flaws: [
                 'Dropdown of 140 fund codes creates instant decision paralysis and form abandonment.',
@@ -106,7 +106,7 @@ export const CAMPAIGNS = {
                 id: 'funds',
                 slot: 'Section 2 • Guided Choice',
                 title: 'Curated 6-Card Priority Fund Picker',
-                preview: 'Visual cards for Student Emergency Fund, Athletics, STEM, Arts, Nursing & Library—with pre-tagged giving URLs.',
+                preview: 'Visual cards for Student Emergency Fund, Athletics, STEM, Arts, Nursing & Library, with pre-tagged giving URLs.',
                 whyWorks: 'Replacing a 140-item dropdown with 6 clear priority cards (plus a clean search fallback) lifts conversion by eliminating choice overload.',
                 behaviorInsight: 'Donors convert fastest when they can immediately click the school or cause they remember fondly.',
                 reusability: 'Each card URL powers segmented Mailchimp blasts tailored by alumni college/major.',
@@ -171,7 +171,7 @@ export const CAMPAIGNS = {
                 id: 'quotes',
                 slot: 'Section 2 • Human Return',
                 title: 'Scholar-to-Alumnus Career Arc Stories',
-                preview: '3 concise profiles showing where past scholarship recipients work today—and how they now mentor current students.',
+                preview: '3 concise profiles showing where past scholarship recipients work today, and how they now mentor current students.',
                 whyWorks: 'Demonstrates generational return on investment rather than one-time charity.',
                 behaviorInsight: 'Major donors want confidence that their gift compounds over decades.',
                 reusability: 'Adapts directly into quarterly donor stewardship newsletters.',
@@ -181,8 +181,8 @@ export const CAMPAIGNS = {
                 id: 'options',
                 slot: 'Section 3 • Clear Pathways',
                 title: '3-Path Giving Matrix (Immediate, Endowed, Planned)',
-                preview: 'Plain-English comparison of Current-Use Scholarships, Named Endowments, and Estate/IRA gifts.',
-                whyWorks: 'Demystifies complex planned-giving options in plain language so donors self-identify their preferred path.',
+                preview: 'Clear comparison of Current-Use Scholarships, Named Endowments, and Estate/IRA gifts.',
+                whyWorks: 'Demystifies complex planned-giving options clearly so donors self-identify their preferred path.',
                 behaviorInsight: 'Removing financial jargon encourages prospects to raise their hand online.',
                 reusability: 'Eliminates repetitive explanation emails for gift officers.',
                 kpi: 'Qualified gift-officer consultation requests'
@@ -190,7 +190,7 @@ export const CAMPAIGNS = {
         ],
         assets: [
             { id: 's1', dept: 'Institutional Research', item: 'Verified first-gen graduation & retention rate statistics' },
-            { id: 's2', dept: 'Major Gifts / Gift Planning', item: 'Plain-English minimum thresholds for current-use vs. endowed funds' },
+            { id: 's2', dept: 'Major Gifts / Gift Planning', item: 'Clear minimum thresholds for current-use vs. endowed funds' },
             { id: 's3', dept: 'Alumni Relations', item: '3 alumni career-outcome spotlights with approved portraits' },
             { id: 's4', dept: 'Advancement CRM Team', item: 'Direct notification routing so inquiry forms alert gift officers within 1 hour' }
         ]

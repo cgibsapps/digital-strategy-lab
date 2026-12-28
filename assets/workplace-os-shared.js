@@ -1,5 +1,5 @@
 /**
- * The Healthy Workplace OS — Shared Module Runtime
+ * The Healthy Workplace OS, Shared Module Runtime
  * Handles:
  *  - ?embed=true detection (body.embed-mode)
  *  - Shared Team Context sync via localStorage ('workplace_os_context_v1') + workbench postMessage

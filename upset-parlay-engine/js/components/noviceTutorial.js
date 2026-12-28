@@ -1,7 +1,7 @@
 /**
- * TIER 1 ("I KNOW NOTHING") — THE TRAINING CONSTRUCT
- * An interactive, zero-jargon Matrix tutorial powered by today's real cached matchups.
- * Explains how odds, hidden house cuts, parlays, and trap longshots work — and lets
+ * TIER 1 ("I KNOW NOTHING"), THE TRAINING CONSTRUCT
+ * An interactive, direct Matrix tutorial powered by today's real cached matchups.
+ * Explains how odds, hidden house cuts, parlays, and trap longshots work, and lets
  * beginners run a Play-Money "Sweat Tonight" Simulator to feel real variance risk-free.
  */
 
@@ -122,7 +122,7 @@ export function renderNoviceTutorial(rootEl, games, state, callbacks) {
                 <p class="terminal-kicker">TRAINING_CONSTRUCT // LEVEL 01: I KNOW NOTHING ABOUT BETTING</p>
                 <h2 class="section-title">How Sports Betting Works (and Why Winning Long-Term Is Hard)</h2>
                 <p class="section-sub">
-                    Zero jargon, zero real money. Every interactive example below runs on <strong>today&rsquo;s actual matchups</strong> so you can see how sportsbook pricing works, why parlays drain bankrolls, and what realistic variance feels like before you ever risk a dollar.
+                    No jargon, zero real money. Every interactive example below runs on <strong>today&rsquo;s actual matchups</strong> so you can see how sportsbook pricing works, why parlays drain bankrolls, and what realistic variance feels like before you ever risk a dollar.
                 </p>
             </div>
             <button type="button" class="matrix-btn is-primary" id="noviceGraduateTopBtn">
@@ -196,14 +196,14 @@ export function renderNoviceTutorial(rootEl, games, state, callbacks) {
                 <h3 id="lesson2Title">Why Even Guessing 50% Right Still Loses Money (The Hidden House Cut)</h3>
             </div>
             <p class="lesson-intro">
-                If you flip a fair coin with a friend for $10, winning 50 out of 100 flips leaves you dead even ($0). Sportsbooks don&rsquo;t offer fair coin flips—they price a 50/50 matchup at <code>-110</code> on both sides.
+                If you flip a fair coin with a friend for $10, winning 50 out of 100 flips leaves you dead even ($0). Sportsbooks don&rsquo;t offer fair coin flips, they price a 50/50 matchup at <code>-110</code> on both sides.
             </p>
 
             <div class="coinflip-demo-grid">
                 <div class="coinflip-box">
                     <span class="metric-lbl">IMPLIED PROBABILITIES ADDED TOGETHER</span>
                     <strong class="metric-val is-warn">52.38% + 52.38% = 104.76%</strong>
-                    <p>Because both sides add up to <strong>4.76% over 100%</strong>, the sportsbook collects a built-in <strong>4.55% House Cut</strong> (&ldquo;vig&rdquo;) on every dollar wagered—no matter who wins.</p>
+                    <p>Because both sides add up to <strong>4.76% over 100%</strong>, the sportsbook collects a built-in <strong>4.55% House Cut</strong> (&ldquo;vig&rdquo;) on every dollar wagered, no matter who wins.</p>
                 </div>
 
                 <div class="coinflip-box">
@@ -227,7 +227,7 @@ export function renderNoviceTutorial(rootEl, games, state, callbacks) {
                 <h3 id="lesson3Title">Why Parlays Are So Hard to Win (Click 1 to 5 Games Below)</h3>
             </div>
             <p class="lesson-intro">
-                A <strong>parlay</strong> bundles multiple games onto one ticket. Every single pick must win—if 4 out of 5 hit and 1 misses, the ticket pays <strong>$0</strong>. Click games below and watch what happens to your <strong>Real Chance to Win</strong> versus the <strong>Sportsbook&rsquo;s House Cut</strong>:
+                A <strong>parlay</strong> bundles multiple games onto one ticket. Every single pick must win, if 4 out of 5 hit and 1 misses, the ticket pays <strong>$0</strong>. Click games below and watch what happens to your <strong>Real Chance to Win</strong> versus the <strong>Sportsbook&rsquo;s House Cut</strong>:
             </p>
 
             <div class="clicker-games-grid">
@@ -272,9 +272,9 @@ export function renderNoviceTutorial(rootEl, games, state, callbacks) {
                     <div class="meter-summary-strip">
                         <span>Pretend $${fakeStake} bet pays: <strong class="is-cyan">${formatMoney(liveParlayEval.payout)}</strong> (${formatAmerican(liveParlayEval.americanOdds)})</span>
                         <span>Takeaway: <strong>${liveParlayEval.legCount <= 2
-                            ? '2-leg parlays keep the house cut under ~10% and stay genuinely hit-able.'
+                            ? '2-leg parlays keep the house cut under ~10% and stay hit-able.'
                             : (liveParlayEval.legCount === 3
-                                ? '3-leg parlays hit a sweet spot of bigger payout vs. ~12% house cut—but still miss 90%+ of the time.'
+                                ? '3-leg parlays hit a sweet spot of bigger payout vs. ~12% house cut, but still miss 90%+ of the time.'
                                 : `${liveParlayEval.legCount}-leg parlays stack ~${(liveParlayEval.combinedHold * 100).toFixed(0)}% house cut and miss ${(100 - liveParlayEval.trueProb * 100).toFixed(1)}% of the time. Fun for tiny stakes, brutal for serious bankrolls.`)}</strong></span>
                     </div>
                 </div>
@@ -297,14 +297,14 @@ export function renderNoviceTutorial(rootEl, games, state, callbacks) {
                         <span class="plain-role is-good">SMART COMPETITIVE UPSET</span>
                         <h4>${escapeHtml(realCleanExample.teamName)} (${formatAmerican(realCleanExample.ml)})</h4>
                         <p><strong>Real chance to win:</strong> ${formatPct(realCleanExample.trueProb)} (${approxOutOfTen(realCleanExample.trueProb)}).</p>
-                        <p><strong>Expected value on $100 of Bonus Bets:</strong> <strong class="is-good">${formatMoney(realCleanExample.bonusConversion * 100)}</strong> — genuine value because the price closely matches reality.</p>
+                        <p><strong>Expected value on $100 of Bonus Bets:</strong> <strong class="is-good">${formatMoney(realCleanExample.bonusConversion * 100)}</strong>: genuine value because the price closely matches reality.</p>
                     </div>
 
                     <div class="plain-odds-box is-trap-box">
                         <span class="plain-role is-danger">FLASHY LONGSHOT TRAP (AUTO-BLOCKED)</span>
                         <h4>${escapeHtml(trapExample.teamName)} (${formatAmerican(trapExample.ml)})</h4>
                         <p><strong>Simple math illusion:</strong> Looks like ${formatPct(trapExample.propProb)} chance to win. <strong>Real Power-Devig chance:</strong> only <strong class="is-danger">${formatPct(trapExample.fdPowerProb)}</strong>!</p>
-                        <p><strong>Real expected value on $100 of Bonus Bets:</strong> only <strong class="is-danger">${formatMoney(trapExample.bonusConversion * 100)}</strong> — flashy payout, terrible real odds.</p>
+                        <p><strong>Real expected value on $100 of Bonus Bets:</strong> only <strong class="is-danger">${formatMoney(trapExample.bonusConversion * 100)}</strong>: flashy payout, terrible real odds.</p>
                     </div>
                 </div>
             ` : ''}
@@ -317,7 +317,7 @@ export function renderNoviceTutorial(rootEl, games, state, callbacks) {
                 <h3 id="lesson5Title">Play-Money &ldquo;Sweat Tonight&rdquo; Reality Simulator</h3>
             </div>
             <p class="lesson-intro">
-                Here are <strong>10 mathematically optimized ${simLegCount}-leg parlays</strong> built from today&rsquo;s real games using <strong>$${simStakePerTicket * 10} in fake play money</strong> ($${simStakePerTicket} per ticket). Click <strong>[RUN TONIGHT&rsquo;S GAMES]</strong> over and over to feel what real sports variance looks like—even when you pick smartly.
+                Here are <strong>10 mathematically optimized ${simLegCount}-leg parlays</strong> built from today&rsquo;s real games using <strong>$${simStakePerTicket * 10} in fake play money</strong> ($${simStakePerTicket} per ticket). Click <strong>[RUN TONIGHT&rsquo;S GAMES]</strong> over and over to feel what real sports variance looks like, even when you pick smartly.
             </p>
 
             <div class="control-row-compact" style="margin-bottom:0.9rem;">
@@ -401,11 +401,11 @@ export function renderNoviceTutorial(rootEl, games, state, callbacks) {
             `}
         </section>
 
-        <!-- STARTER STRIP: TODAY'S 5 CLEANEST UPSETS IN PLAIN ENGLISH -->
+        <!-- STARTER STRIP: TODAY'S 5 CLEANEST UPSETS IN CLEAR -->
         <section class="lesson-card" aria-labelledby="starterStripTitle">
             <div class="lesson-head">
                 <span class="stage-num">LIVE SLATE PREVIEW</span>
-                <h3 id="starterStripTitle">Today&rsquo;s 5 Cleanest Upsets (Translated Into Plain English)</h3>
+                <h3 id="starterStripTitle">Today&rsquo;s 5 Cleanest Upsets (Translated Into Clear Summary)</h3>
             </div>
 
             <div class="novice-starter-grid">

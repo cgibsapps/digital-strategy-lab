@@ -1,9 +1,9 @@
 /**
- * CGIBSONLAB UNIVERSAL PLAIN-ENGLISH JARGON TOOLTIP ENGINE v2.0
+ * CGIBSONLAB UNIVERSAL JARGON TOOLTIP ENGINE v2.0
  * Automatically scans static & dynamically rendered text across cgibsonlab.com
  * tools (including the in-app "How It's Built" Blueprint Drawer & Element X-Ray)
  * and turns technical, math, science, and industry jargon into accessible
- * hover & tap plain-English tooltips written for a smart high schooler.
+ * hover & tap tooltips for unfamiliar terms.
  *
  * Also auto-mounts the lightweight "How It's Built & Element X-Ray" drawer
  * across every standalone project, private engine, and the lab homepage
@@ -18,13 +18,13 @@
         "caseSensitive": true,
         "title": "AEO (Answer Engine Optimization)",
         "plain": "Writing web pages with clear, direct answers up front so AI tools (like ChatGPT, Perplexity, and Google AI Overviews) can quote you accurately.",
-        "why": "People increasingly read the AI summary instead of clicking 10 blue links—clear structure gets your work cited."
+        "why": "People increasingly read the AI summary instead of clicking 10 blue links, clear structure gets your work cited."
     },
     "GEO": {
         "caseSensitive": true,
         "title": "GEO (Generative Engine Optimization)",
         "plain": "Structuring facts, tables, and credible sources on a page so generative AI search engines trust and include your content in synthesized answers.",
-        "why": "Pairs plain-English writing with concrete specifics so AI models choose your page over generic fluff."
+        "why": "Pairs clear writing with concrete specifics so AI models choose your page over generic fluff."
     },
     "SEO": {
         "caseSensitive": true,
@@ -47,19 +47,19 @@
     "CTA": {
         "caseSensitive": true,
         "title": "CTA (Call to Action)",
-        "plain": "The clear next step you invite a reader to take—like a button that says 'Try the Calculator' or 'Sign Up Free.'",
+        "plain": "The clear next step you invite a reader to take, like a button that says 'Try the Calculator' or 'Sign Up Free.'",
         "why": "Without one obvious CTA, interested readers finish the page and leave without doing anything."
     },
     "BOFU": {
         "caseSensitive": true,
         "title": "BOFU (Bottom of the Funnel)",
-        "plain": "Content written for someone who is almost ready to buy—like pricing comparisons, vs.-pages, or real ROI calculators.",
+        "plain": "Content written for someone who is almost ready to buy, like pricing comparisons, vs.-pages, or real ROI calculators.",
         "why": "BOFU pages get fewer total clicks than broad blog posts, but convert into real customers at much higher rates."
     },
     "TOFU": {
         "caseSensitive": true,
         "title": "TOFU (Top of the Funnel)",
-        "plain": "Broad, beginner-friendly articles aimed at people just starting to learn about a topic—long before they are ready to buy.",
+        "plain": "Broad, beginner-friendly articles aimed at people just starting to learn about a topic, long before they are ready to buy.",
         "why": "Great for building awareness, but easy to over-invest in if you ignore ready-to-buy pages."
     },
     "CRO": {
@@ -71,9 +71,9 @@
     "WCAG": {
         "caseSensitive": true,
         "title": "WCAG (Web Content Accessibility Guidelines)",
-        "plain": "The international rulebook for making websites usable by everyone—including people using screen readers, keyboards, or needing strong color contrast.",
+        "plain": "The international rulebook for making websites usable by everyone, including people using screen readers, keyboards, or needing strong color contrast.",
         "why": "Accessible pages aren’t just the right thing to build; they are cleaner, faster, and easier for everyone to read.",
-        "analogy": "Think of WCAG like curb cuts on sidewalks—built for wheelchairs, helpful for strollers, bikes, and luggage too."
+        "analogy": "Think of WCAG like curb cuts on sidewalks, built for wheelchairs, helpful for strollers, bikes, and luggage too."
     },
     "content decay": {
         "title": "Content Decay",
@@ -87,7 +87,7 @@
     },
     "redirect loop": {
         "title": "Redirect Loop",
-        "plain": "A broken forwarding setup where Page A sends visitors to Page B, and Page B sends them right back to Page A forever—crashing the page.",
+        "plain": "A broken forwarding setup where Page A sends visitors to Page B, and Page B sends them right back to Page A forever, crashing the page.",
         "why": "Catching loops before launch prevents instant downtime and lost traffic."
     },
     "canonical": {
@@ -98,7 +98,7 @@
     "meta description": {
         "title": "Meta Description",
         "plain": "The short 1–2 sentence preview blurb that shows up underneath your page title on Google search results.",
-        "why": "Think of it as a tiny movie trailer—clear descriptions earn way more clicks."
+        "why": "Think of it as a tiny movie trailer, clear descriptions earn way more clicks."
     },
     "zero-click": {
         "title": "Zero-Click Search",
@@ -112,7 +112,7 @@
     },
     "alt text": {
         "title": "Alt Text (Alternative Text)",
-        "plain": "A short plain-English description attached to an image so screen readers can describe it aloud to blind or low-vision visitors.",
+        "plain": "A short description attached to an image so screen readers can describe it aloud to blind or low-vision visitors.",
         "why": "Required for accessible websites and also helps images appear when a slow connection fails to load them."
     },
     "long-tail": {
@@ -153,14 +153,14 @@
     "ACV": {
         "caseSensitive": true,
         "title": "ACV (Annual Contract Value)",
-        "plain": "The average yearly dollar value of a single customer contract—ignoring one-time setup fees.",
+        "plain": "The average yearly dollar value of a single customer contract, ignoring one-time setup fees.",
         "why": "A $50,000 ACV product only needs a few closed deals per year from an article to pay for an entire content program."
     },
     "MRR": {
         "caseSensitive": true,
         "title": "MRR (Monthly Recurring Revenue)",
         "plain": "The predictable subscription income a business collects every single month.",
-        "why": "The heartbeat metric of subscription businesses—smoother and more reliable than one-off sales."
+        "why": "The heartbeat metric of subscription businesses, smoother and more reliable than one-off sales."
     },
     "ARR": {
         "caseSensitive": true,
@@ -183,8 +183,8 @@
     "ROI": {
         "caseSensitive": true,
         "title": "ROI (Return on Investment)",
-        "plain": "How much money or value you got back compared to what you spent—(Gain minus Cost) divided by Cost.",
-        "why": "The universal plain-English test executives use to decide whether to keep funding a project."
+        "plain": "How much money or value you got back compared to what you spent, (Gain minus Cost) divided by Cost.",
+        "why": "The core test executives use to decide whether to keep funding a project."
     },
     "KPI": {
         "caseSensitive": true,
@@ -195,14 +195,14 @@
     "NSM": {
         "caseSensitive": true,
         "title": "NSM (North Star Metric)",
-        "plain": "The single most important goal a team rallies around—so everyone pulls in the same direction instead of chasing conflicting numbers.",
+        "plain": "The single most important goal a team rallies around, so everyone pulls in the same direction instead of chasing conflicting numbers.",
         "why": "When an NSM stalls, you trace the funnel step-by-step to find the exact broken gear."
     },
     "QBR": {
         "caseSensitive": true,
         "title": "QBR (Quarterly Business Review)",
         "plain": "A recurring 3-month check-in meeting where a team or agency shows leadership what worked, what stalled, and what the plan is for next quarter.",
-        "why": "Great QBRs tell a plain-English business story instead of dumping 40 cluttered spreadsheet slides."
+        "why": "Great QBRs tell a clear business story instead of dumping 40 cluttered spreadsheet slides."
     },
     "CSAT": {
         "caseSensitive": true,
@@ -213,8 +213,8 @@
     "churn": {
         "title": "Churn (Customer Churn Rate)",
         "plain": "The percentage of customers or subscribers who cancel or stop renewing over a month or year.",
-        "why": "High churn is like trying to fill a leaky bucket—fixing retention multiplies every growth effort.",
-        "analogy": "Think of a gym where 10 out of 100 members cancel every month—that's 10% monthly churn."
+        "why": "High churn is like trying to fill a leaky bucket, fixing retention multiplies every growth effort.",
+        "analogy": "Think of a gym where 10 out of 100 members cancel every month, that's 10% monthly churn."
     },
     "pipeline": {
         "title": "Sales Pipeline",
@@ -224,29 +224,29 @@
     "gated content": {
         "title": "Gated Content",
         "plain": "Locking an article, guide, or PDF behind an email-signup form so visitors must hand over their contact info before reading it.",
-        "why": "Often frustrates busy buyers—leaving great content open and ungated frequently builds more trust and better leads."
+        "why": "Often frustrates busy buyers, leaving great content open and ungated frequently builds more trust and better leads."
     },
     "vanity metric": {
         "title": "Vanity Metric",
-        "plain": "A big, flashy number—like raw pageviews or social impressions—that looks impressive on a slide but doesn’t actually prove anyone bought, donated, or took action.",
+        "plain": "A big, flashy number, like raw pageviews or social impressions, that looks impressive on a slide but doesn’t actually prove anyone bought, donated, or took action.",
         "why": "Translating vanity metrics into real outcomes builds instant credibility with leaders."
     },
     "SOP": {
         "caseSensitive": true,
         "title": "SOP (Standard Operating Procedure)",
-        "plain": "A simple, step-by-step written checklist showing how a team repeats a task cleanly every time—even if someone is out sick.",
+        "plain": "A simple, step-by-step written checklist showing how a team repeats a task cleanly every time, even if someone is out sick.",
         "why": "Turns messy tribal knowledge into a repeatable, stress-free workflow."
     },
     "SLA": {
         "caseSensitive": true,
         "title": "SLA (Service Level Agreement)",
-        "plain": "A clear written promise on response or turnaround speed—like 'urgent outages get a reply within 2 hours, routine tweaks within 2 business days.'",
+        "plain": "A clear written promise on response or turnaround speed, like 'urgent outages get a reply within 2 hours, routine tweaks within 2 business days.'",
         "why": "Prevents frustration because everyone knows what 'fast' actually means up front."
     },
     "SME": {
         "caseSensitive": true,
         "title": "SME (Subject Matter Expert)",
-        "plain": "The real-world specialist inside an organization (like a scientist, engineer, doctor, or founder) who knows the topic deeply—even if they hate writing.",
+        "plain": "The real-world specialist inside an organization (like a scientist, engineer, doctor, or founder) who knows the topic deeply, even if they hate writing.",
         "why": "A sharp 15-minute SME interview beats hours of generic internet research."
     },
     "RACI": {
@@ -256,7 +256,7 @@
     },
     "scope creep": {
         "title": "Scope Creep",
-        "plain": "When tiny 'can we also add this real quick?' requests quietly pile up until a project blows past its budget and deadline.",
+        "plain": "When tiny 'can we also add this real quick?' requests pile up until a project blows past its budget and deadline.",
         "why": "Handling scope politely with clear trade-offs ('yes, if we move X to Phase 2') protects both quality and sanity."
     },
     "CRM": {
@@ -279,7 +279,7 @@
     "DNS": {
         "caseSensitive": true,
         "title": "DNS (Domain Name System)",
-        "plain": "The internet’s master phonebook—translating human website names (like cgibsonlab.com) into the computer server IP addresses that load the site and deliver email.",
+        "plain": "The internet’s master phonebook, translating human website names (like cgibsonlab.com) into the computer server IP addresses that load the site and deliver email.",
         "why": "One sloppy DNS edit during a website launch can accidentally break company email overnight."
     },
     "TTL": {
@@ -333,7 +333,7 @@
     "MPP": {
         "caseSensitive": true,
         "title": "MPP (Apple Mail Privacy Protection)",
-        "plain": "An Apple privacy feature that pre-loads email tracking pixels automatically—making emails look 'opened' even if the person never actually read them.",
+        "plain": "An Apple privacy feature that pre-loads email tracking pixels automatically, making emails look 'opened' even if the person never actually read them.",
         "why": "Because of MPP, raw email Open Rates are inflated; smart marketers measure real clicks and conversions instead."
     },
     "UTM": {
@@ -354,7 +354,7 @@
     },
     "z-test": {
         "title": "Z-Test (Statistical Significance Check)",
-        "plain": "A math check that tells you whether Version B truly beat Version A in an A/B test—or if the difference was just lucky coin-flip noise.",
+        "plain": "A math check that tells you whether Version B truly beat Version A in an A/B test, or if the difference was just lucky coin-flip noise.",
         "why": "Prevents teams from declaring a fake winner after only 50 clicks."
     },
     "p-value": {
@@ -370,13 +370,13 @@
     "QA": {
         "caseSensitive": true,
         "title": "QA (Quality Assurance)",
-        "plain": "Systematically testing a website, email, or app before launch—checking links, mobile screens, dark mode, and forms—so real users don’t hit bugs.",
+        "plain": "Systematically testing a website, email, or app before launch, checking links, mobile screens, dark mode, and forms, so real users don’t hit bugs.",
         "why": "Five minutes of disciplined QA saves hours of frantic post-launch apologies."
     },
     "UX": {
         "caseSensitive": true,
         "title": "UX (User Experience)",
-        "plain": "How effortless, clear, and enjoyable it feels for a real person to actually use a website or tool from start to finish.",
+        "plain": "How smooth, clear, and enjoyable it feels for a real person to actually use a website or tool from start to finish.",
         "why": "Good UX removes friction so people focus on the answer instead of fighting the interface."
     },
     "API": {
@@ -390,7 +390,7 @@
         "caseSensitive": true,
         "title": "CSV (Comma-Separated Values)",
         "plain": "A universal plain-text spreadsheet format that opens cleanly in Excel, Google Sheets, and web tools everywhere.",
-        "why": "Makes moving data into and out of lab tools effortless with zero vendor lock-in.",
+        "why": "Makes moving data into and out of lab tools smooth with no vendor lock-in.",
         "analogy": "Think of CSV like a stripped-down spreadsheet saved as simple text so every computer program on Earth can open it."
     },
     "PHP": {
@@ -413,13 +413,13 @@
     "localStorage": {
         "title": "Browser localStorage",
         "plain": "A small private storage locker built right inside your own web browser so a tool remembers your notes or progress without sending personal data to any server.",
-        "why": "Gives you instant saving with zero logins and zero privacy leakage.",
-        "analogy": "Think of localStorage like a sticky note taped inside your own desk drawer—only you can see it, and it stays put until you clear it."
+        "why": "Gives you instant saving with no logins and no privacy leakage.",
+        "analogy": "Think of localStorage like a sticky note taped inside your own desk drawer, only you can see it, and it stays put until you clear it."
     },
     "OUC": {
         "caseSensitive": true,
         "title": "OUC (Office of University Communications)",
-        "plain": "A university’s central communications, brand, and web strategy team—coordinating messaging across schools, newsrooms, and fundraising.",
+        "plain": "A university’s central communications, brand, and web strategy team, coordinating messaging across schools, newsrooms, and fundraising.",
         "why": "Balancing urgent stakeholder requests with clear intake triage keeps university web teams focused on high-impact work."
     },
     "DAR": {
@@ -436,7 +436,7 @@
     "FOIA": {
         "caseSensitive": true,
         "title": "FOIA (Freedom of Information Act)",
-        "plain": "The U.S. federal law giving any citizen, journalist, or watchdog the legal right to request public records from federal agencies—with a 20-business-day statutory reply clock.",
+        "plain": "The U.S. federal law giving any citizen, journalist, or watchdog the legal right to request public records from federal agencies, with a 20-business-day statutory reply clock.",
         "why": "Knowing the exact business-day clock (excluding federal holidays) lets requesters follow up on time instead of letting requests gather dust."
     },
     "FARA": {
@@ -465,11 +465,11 @@
     "grassroots": {
         "title": "Grassroots Fundraising",
         "plain": "Raising money from lots of everyday small-dollar supporters ($15–$50 each) rather than relying on a handful of wealthy mega-donors.",
-        "why": "Small-dollar recurring donors create resilient, people-powered campaigns—as long as spammy guilt-trip tactics don’t burn them out."
+        "why": "Small-dollar recurring donors create resilient, people-powered campaigns, as long as spammy guilt-trip tactics don’t burn them out."
     },
     "stewardship": {
         "title": "Donor Stewardship",
-        "plain": "How an organization thanks donors and reports back on the real-world impact of their gift AFTER they donate—not just asking for money again.",
+        "plain": "How an organization thanks donors and reports back on the real-world impact of their gift AFTER they donate, not just asking for money again.",
         "why": "Strong stewardship is the #1 driver of whether first-time donors give a second year."
     },
     "DCC": {
@@ -481,13 +481,13 @@
     "FX": {
         "caseSensitive": true,
         "title": "FX (Foreign Exchange Rate & Spread)",
-        "plain": "The conversion rate between two countries’ currencies—plus any hidden percentage fee ('spread') a bank, ATM, or airport kiosk pockets on the swap.",
+        "plain": "The conversion rate between two countries’ currencies, plus any hidden percentage fee ('spread') a bank, ATM, or airport kiosk pockets on the swap.",
         "why": "Airport currency booths often charge 8%–15% hidden spreads compared to 0% on a no-foreign-fee card."
     },
     "VAT": {
         "caseSensitive": true,
         "title": "VAT (Value-Added Tax)",
-        "plain": "A built-in sales tax (often 15%–25%) included inside shelf prices across Europe and many other countries—which international visitors can sometimes partially refund at the airport.",
+        "plain": "A built-in sales tax (often 15%–25%) included inside shelf prices across Europe and many other countries, which international visitors can sometimes partially refund at the airport.",
         "why": "Knowing VAT refund rules and minimums saves real cash on bigger overseas purchases."
     },
     "shoulder season": {
@@ -497,23 +497,23 @@
     },
     "minimum connection time": {
         "title": "Minimum Connection Time (MCT)",
-        "plain": "The shortest layover an airline is legally allowed to sell you—designed for perfect, delay-free days, not real-world customs lines or terminal sprints.",
+        "plain": "The shortest layover an airline is legally allowed to sell you, designed for perfect, delay-free days, not real-world customs lines or terminal sprints.",
         "why": "Adding a realistic buffer on top of MCT saves you from sleeping on an airport floor."
     },
     "circadian rhythm": {
         "title": "Circadian Rhythm",
-        "plain": "Your body’s built-in 24-hour internal sleep-wake clock, reset primarily by the exact timing of bright sunlight hitting your eyes—not just when you get into bed.",
+        "plain": "Your body’s built-in 24-hour internal sleep-wake clock, reset primarily by the exact timing of bright sunlight hitting your eyes, not just when you get into bed.",
         "why": "Timing sunlight and darkness correctly cuts jet lag recovery time in half.",
         "analogy": "Think of it like an orchestra conductor keeping every organ in your body playing on the same tempo."
     },
     "native plant": {
         "title": "Native Plant",
-        "plain": "A plant that evolved naturally in your local region over thousands of years—adapted to local soil, rain, and native bees, butterflies, and birds.",
+        "plain": "A plant that evolved naturally in your local region over thousands of years, adapted to local soil, rain, and native bees, butterflies, and birds.",
         "why": "Needs far less watering and fertilizer than ornamental imports while supporting local ecosystems."
     },
     "pro-rata": {
         "title": "Pro-Rata Streaming Payout",
-        "plain": "The big-pool payout system used by Spotify and Apple Music: every subscriber’s money goes into one giant bucket and gets split by total platform streams—so your $12/mo mostly pays megastars even if you only listen to indie bands.",
+        "plain": "The big-pool payout system used by Spotify and Apple Music: every subscriber’s money goes into one giant bucket and gets split by total platform streams, so your $12/mo mostly pays megastars even if you only listen to indie bands.",
         "why": "Explains why indie artists earn fractions of a cent per stream even from superfans."
     },
     "user-centric": {
@@ -523,23 +523,23 @@
     },
     "mechanical royalty": {
         "title": "Mechanical Royalty",
-        "plain": "Money owed to songwriters and publishers every time their song is reproduced—whether pressed onto vinyl, downloaded, or streamed interactively.",
-        "why": "Separate from the sound recording ('master') payout—meaning two different buckets of money exist for every song."
+        "plain": "Money owed to songwriters and publishers every time their song is reproduced, whether pressed onto vinyl, downloaded, or streamed interactively.",
+        "why": "Separate from the sound recording ('master') payout, meaning two different buckets of money exist for every song."
     },
     "master rights": {
         "title": "Master Rights (Sound Recording)",
-        "plain": "Ownership of the actual recorded audio track you hear (usually owned by a record label or an independent artist)—separate from the underlying written lyrics and melody ('publishing').",
+        "plain": "Ownership of the actual recorded audio track you hear (usually owned by a record label or an independent artist), separate from the underlying written lyrics and melody ('publishing').",
         "why": "This is why Taylor Swift re-recorded her albums: owning the publishing let her record brand-new masters."
     },
     "door deal": {
         "title": "Door Deal vs. Guarantee",
-        "plain": "At small venues, a 'door deal' means a band only gets paid a percentage of ticket sales after the venue covers room costs—whereas a 'guarantee' is a locked-in flat fee no matter how many people show up.",
+        "plain": "At small venues, a 'door deal' means a band only gets paid a percentage of ticket sales after the venue covers room costs, whereas a 'guarantee' is a locked-in flat fee no matter how many people show up.",
         "why": "Knowing the difference shows why touring is financially brutal for emerging bands."
     },
     "merch cut": {
         "title": "Venue Merch Cut",
         "plain": "The percentage (often 15%–25%) a concert venue takes out of every t-shirt or vinyl record a band sells at the merch table.",
-        "why": "Because streaming pays pennies, merch is often what pays for tour van gas—making high venue cuts painful."
+        "why": "Because streaming pays pennies, merch is often what pays for tour van gas, making high venue cuts painful."
     },
     "dynamic pricing": {
         "title": "Dynamic Ticket Pricing",
@@ -554,13 +554,13 @@
     "PII": {
         "caseSensitive": true,
         "title": "PII (Personally Identifiable Information)",
-        "plain": "Private details that can identify a real person—like full legal name, phone number, home address, email, or face photo.",
+        "plain": "Private details that can identify a real person, like full legal name, phone number, home address, email, or face photo.",
         "why": "Zero-PII web prototypes let anyone test an idea safely without risking real people’s privacy."
     },
     "EXIF": {
         "caseSensitive": true,
         "title": "EXIF Metadata",
-        "plain": "Hidden digital tags automatically tucked inside phone photos—often including exact GPS home coordinates, camera model, and timestamp.",
+        "plain": "Hidden digital tags automatically tucked inside phone photos, often including exact GPS home coordinates, camera model, and timestamp.",
         "why": "Stripping EXIF automatically on upload protects users’ physical privacy."
     },
     "liveness check": {
@@ -575,8 +575,8 @@
     },
     "double opt-in": {
         "title": "Double Opt-In (Mutual Match)",
-        "plain": "Neither person sees a match unless BOTH people independently choose 'yes'—so nobody ever faces awkward one-sided rejection.",
-        "why": "Keeps social events relaxed, dignified, and zero-pressure."
+        "plain": "Neither person sees a match unless BOTH people independently choose 'yes', so nobody ever faces awkward one-sided rejection.",
+        "why": "Keeps social events relaxed, dignified, and low pressure."
     },
     "Likert scale": {
         "title": "Likert Scale",
@@ -585,7 +585,7 @@
     },
     "vig": {
         "title": "Vig / Hold (The House Cut)",
-        "plain": "The hidden percentage fee a sportsbook bakes into the odds so both sides add up to more than 100%—guaranteeing the house a cut regardless of who wins.",
+        "plain": "The hidden percentage fee a sportsbook bakes into the odds so both sides add up to more than 100%, guaranteeing the house a cut regardless of who wins.",
         "why": "Spotting low-vig games (under 4.5%) keeps you from starting every ticket in a deep math hole."
     },
     "overround": {
@@ -600,7 +600,7 @@
     },
     "Power Devig": {
         "title": "Power Devig (FLB-Adjusted)",
-        "plain": "An advanced math formula that removes the house cut while accounting for 'favorite-longshot bias'—the fact that sportsbooks hide much bigger margins on huge underdogs than on favorites.",
+        "plain": "An advanced math formula that removes the house cut while accounting for 'favorite-longshot bias', the fact that sportsbooks hide much bigger margins on huge underdogs than on favorites.",
         "why": "Prevents you from falling for flashy +2500 longshots that look great under naive math."
     },
     "favorite-longshot bias": {
@@ -611,18 +611,18 @@
     "moneyline": {
         "title": "Moneyline (ML)",
         "plain": "The simplest bet in sports: picking which team wins the game straight up, with no point spread. Minus (-) = favorite; Plus (+) = underdog.",
-        "why": "Easy to read—and clean to compare across different sportsbooks."
+        "why": "Clean to compare across different sportsbooks."
     },
     "parlay": {
         "title": "Parlay",
-        "plain": "Bundling 2 or more separate picks onto one ticket for a bigger combined payout. Every single pick must win—if even one misses, the whole ticket loses.",
+        "plain": "Bundling 2 or more separate picks onto one ticket for a bigger combined payout. Every single pick must win, if even one misses, the whole ticket loses.",
         "why": "Because the house cut multiplies with every added leg, keeping parlays tight and selective matters enormously."
     },
     "EV": {
         "caseSensitive": true,
         "title": "EV (Expected Value)",
         "plain": "The average profit or loss you’d expect per bet if you played the exact same odds thousands of times. Positive (+EV) means the math is in your favor; Negative (-EV) favors the house.",
-        "why": "Even a +EV bet loses plenty of individual nights—it measures long-term price quality, not a guarantee."
+        "why": "Even a +EV bet loses plenty of individual nights, it measures long-term price quality, not a guarantee."
     },
     "CLV": {
         "caseSensitive": true,
@@ -632,7 +632,7 @@
     },
     "Kelly Criterion": {
         "title": "Kelly Criterion",
-        "plain": "A classic math formula that calculates the exact percentage of your bankroll to risk based on your edge and odds—so you grow smoothly without going broke.",
+        "plain": "A classic math formula that calculates the exact percentage of your bankroll to risk based on your edge and odds, so you grow smoothly without going broke.",
         "why": "Pros almost always use Quarter-Kelly (0.25x) to keep bumpy losing streaks gentle."
     },
     "round robin": {
@@ -648,17 +648,17 @@
     "ATS": {
         "caseSensitive": true,
         "title": "ATS (Against the Spread)",
-        "plain": "How often a team beats the sportsbook’s point spread—not just whether they won the game outright.",
-        "why": "Shows whether a team has been quietly outperforming or underperforming market expectations."
+        "plain": "How often a team beats the sportsbook’s point spread, not just whether they won the game outright.",
+        "why": "Shows whether a team has been outperforming or underperforming market expectations."
     },
     "bankroll": {
         "title": "Bankroll",
-        "plain": "A strictly separate, fixed pool of entertainment or research money you can comfortably afford to lose—never mixed with rent or bills.",
+        "plain": "A strictly separate, fixed pool of entertainment or research money you can comfortably afford to lose, never mixed with rent or bills.",
         "why": "Sizing every ticket as a tiny fraction of your bankroll protects you from variance."
     },
     "variance": {
         "title": "Variance (Normal Luck Swings)",
-        "plain": "The natural ups and downs of probability—even a smart 30% underdog loses 7 times out of 10, and can easily lose 8 times in a row purely by chance.",
+        "plain": "The natural ups and downs of probability, even a smart 30% underdog loses 7 times out of 10, and can easily lose 8 times in a row purely by chance.",
         "why": "Understanding variance stops you from tilting or abandoning good math after a cold week."
     },
     "asymmetry": {
@@ -669,7 +669,7 @@
     "pick-and-shovel": {
         "title": "Pick-and-Shovel Play",
         "plain": "Owning the essential supplier selling tools to everyone in a boom instead of trying to guess which single famous brand wins.",
-        "why": "In a gold rush, most miners go broke—the stores selling picks and shovels make steady money from everyone."
+        "why": "In a gold rush, most miners go broke, the stores selling picks and shovels make steady money from everyone."
     },
     "causal proxy": {
         "title": "Causal Proxy (Weather → Oil Logic)",
@@ -686,11 +686,11 @@
         "caseSensitive": true,
         "title": "ROIC (Return on Invested Capital)",
         "plain": "How much yearly profit a business earns for every dollar of cash and debt invested into running it.",
-        "why": "A top hedge-fund quality check—15%–20%+ signals a powerful compounding machine."
+        "why": "A top hedge-fund quality check, 15%–20%+ signals a powerful compounding machine."
     },
     "capex": {
         "title": "Capex (Capital Expenditure)",
-        "plain": "Big upfront money companies or governments spend building physical stuff—like factories, data centers, power grids, or ships.",
+        "plain": "Big upfront money companies or governments spend building physical stuff, like factories, data centers, power grids, or ships.",
         "why": "Tracking where capex flows reveals which unsexy suppliers are about to get flooded with orders."
     },
     "Lead Domino": {
@@ -740,7 +740,7 @@
     },
     "Internal Locus of Control": {
         "title": "Internal Locus of Control",
-        "plain": "Focusing your energy on the choices, boundaries, and attitudes you genuinely own rather than external noise.",
+        "plain": "Focusing your energy on the choices, boundaries, and attitudes you own rather than external noise.",
         "why": "Strongly linked in research to lower anxiety and faster recovery from setbacks."
     },
     "Tragic Optimism": {
@@ -786,12 +786,12 @@
     "Overlap Pod": {
         "title": "Airport Overlap Pod",
         "plain": "An automatic cluster of travelers landing at the same airport within roughly 90 minutes of each other.",
-        "why": "Helps guests—even friends-of-friends who don't know each other yet—split a rental SUV or carpool effortlessly."
+        "why": "Helps guests, even friends-of-friends who don't know each other yet, split a rental SUV or carpool smoothly."
     },
     "Unguessable Token": {
         "title": "Unguessable URL Token",
         "plain": "A randomly generated 20-character code built into your trip link (like rc_9k2m7x...) that cannot be guessed or brute-forced.",
-        "why": "Lets you share a private group trip safely with zero account sign-ups or passwords."
+        "why": "Lets you share a private group trip safely with no account sign-up or passwords."
     },
     "Cloudflare D1": {
         "title": "Cloudflare D1 (Free Edge SQLite)",
@@ -801,17 +801,17 @@
     "Place Graph": {
         "title": "Place Graph (Connected Travel Atlas)",
         "plain": "A shared map of canonical destinations where landmarks, parks, and states link upward to their country and continent.",
-        "why": "Check off one place like Machu Picchu or Zion and every connected bucket list updates automatically with zero double-entry."
+        "why": "Check off one place like Machu Picchu or Zion and every connected bucket list updates automatically with no double-entry."
     },
     "Seven Summits": {
         "title": "The Seven Summits",
         "plain": "The highest mountain on each of the seven continents (noting both Mt. Kosciuszko in Australia and Puncak Jaya in Indonesia for Oceania).",
-        "why": "One of the world's most famous adventure checklists—ranging from a doable day hike in Australia to full expeditions."
+        "why": "One of the world's most famous adventure checklists, ranging from a doable day hike in Australia to full expeditions."
     },
     "StorageAdapter": {
         "title": "Storage Adapter (Stage 1 -> Stage 2 Seam)",
         "plain": "A clean code boundary that runs 100% in your browser today and upgrades to a cloud database like Cloudflare D1 later without rewriting the app.",
-        "why": "Lets prototypes ship fast with zero logins or personal data while staying ready for live multi-user sync."
+        "why": "Lets prototypes ship fast with no logins or personal data while staying ready for live multi-user sync."
     },
     "Aesthetic DNA": {
         "title": "Aesthetic DNA (8 Universal Axes)",
@@ -850,7 +850,7 @@
     },
     "Cross-Encoder": {
         "title": "Neural Cross-Encoder Reranker",
-        "plain": "A specialized AI model that reads the seed work and each shortlisted candidate side-by-side in one pass to score how genuinely well they match.",
+        "plain": "A specialized AI model that reads the seed work and each shortlisted candidate side-by-side in one pass to score how well they match.",
         "why": "Far more accurate than simple keyword overlap or single-vector cosine distance, while staying fast because it only scores the top shortlist."
     },
     "MMR": {
@@ -861,7 +861,7 @@
     "Rocchio Update": {
         "title": "Rocchio Session Vector Update",
         "plain": "A classic information-retrieval formula that nudges your active search vector closer to items you thumbs-up and further away from items you thumbs-down.",
-        "why": "Lets recommendations adapt to your taste immediately in a single session with zero account login."
+        "why": "Lets recommendations adapt to your taste immediately in a single session with no account login."
     },
     "Bayesian Smoothing": {
         "title": "Bayesian Smoothing (Crowd CTR Prior)",
@@ -890,7 +890,7 @@
     },
     "Euclidean Distance": {
         "title": "Euclidean Distance Scoring",
-        "plain": "Straight-line geometric distance across multiple sliders at once—measuring how close a song's actual traits sit to your locked targets.",
+        "plain": "Straight-line geometric distance across multiple sliders at once, measuring how close a song's actual traits sit to your locked targets.",
         "why": "Balances every locked slider together so a track cannot win by nailing BPM while completely missing your mood target."
     },
     "Popularity Spectrum": {
@@ -900,7 +900,7 @@
     },
     "DRI": {
         "title": "DRI (Directly Responsible Individual)",
-        "plain": "The single named person who owns the final decision and follow-through on a project—even when a whole team collaborates on it.",
+        "plain": "The single named person who owns the final decision and follow-through on a project, even when a whole team collaborates on it.",
         "why": "Kills 'everyone owns it so nobody does' diffusion and stops last-minute finger-pointing."
     },
     "COLA": {
@@ -915,8 +915,8 @@
     },
     "Psychological Safety": {
         "title": "Psychological Safety",
-        "plain": "The shared confidence that you can ask an honest question, flag a broken process, or admit an early mistake without being mocked, scolded, or quietly punished.",
-        "why": "Teams without psychological safety hide problems until they explode publicly—and lose their strongest thinkers first."
+        "plain": "The shared confidence that you can ask an honest question, flag a broken process, or admit an early mistake without being mocked, scolded, or silently punished.",
+        "why": "Teams without psychological safety hide problems until they explode publicly, and lose their strongest thinkers first."
     },
     "Competence Penalty": {
         "title": "The Competence Penalty",
@@ -925,7 +925,7 @@
     },
     "Institutional Amnesia": {
         "title": "Institutional Amnesia",
-        "plain": "The tendency for an organization to absorb a major proactive improvement into the wallpaper within a year—forgetting what was broken before and who fixed it.",
+        "plain": "The tendency for an organization to absorb a major proactive improvement into the wallpaper within a year, forgetting what was broken before and who fixed it.",
         "why": "Permanent Before/After Impact Receipts ensure major contributions stay credited during reviews and promotions."
     },
     "Decision Receipt": {
@@ -950,23 +950,23 @@
     },
     "Tolerance Tax": {
         "title": "The Tolerance Tax",
-        "plain": "The real financial and cultural price an organization pays—in silenced rooms, defensive busywork, and veteran resignations—every month it excuses toxic behavior.",
+        "plain": "The real financial and cultural price an organization pays, in silenced rooms, defensive busywork, and veteran resignations, every month it excuses toxic behavior.",
         "why": "Even when an offender is senior or high-producing, the hidden collateral damage quickly dwarfs their solo output."
     },
     "Task-Matched Flexibility": {
         "title": "Task-Matched Flexibility",
-        "plain": "Matching physical location to the actual nature of the work—in person when hands-on presence matters, and remote when deep uninterrupted focus wins.",
+        "plain": "Matching physical location to the actual nature of the work, in person when hands-on presence matters, and remote when deep uninterrupted focus wins.",
         "why": "Eliminates performative seat-time and commute resentment while keeping real in-person collaboration strong."
     },
     "Party of One": {
         "title": "Party of One (Solo Niche Specialist)",
-        "plain": "A specialist hired into a department where nobody else shares their technical craft—meaning their manager cannot teach the skill, but MUST hand over the organizational map.",
+        "plain": "A specialist hired into a department where nobody else shares their technical craft, meaning their manager cannot teach the skill, but MUST hand over the organizational map.",
         "why": "Providing admin keys, stakeholder intros, intake clarity, and a co-authored 30-60-90 charter unlocks solo hires in weeks instead of months."
     },
     "HTML": {
         "caseSensitive": true,
         "title": "HTML (HyperText Markup Language)",
-        "plain": "The skeleton of every web page. It defines what things ARE on the screen—headings, paragraphs, buttons, sliders, tables, and images—before any colors or math are added.",
+        "plain": "The skeleton of every web page. It defines what things ARE on the screen, headings, paragraphs, buttons, sliders, tables, and images, before any colors or math are added.",
         "why": "Every project in this lab starts with an index.html file that sets up the page structure so both humans and screen readers can navigate it.",
         "analogy": "Think of HTML like the wooden framing and walls of a house before you paint them or wire the electricity."
     },
@@ -980,7 +980,7 @@
     "JavaScript": {
         "title": "JavaScript (The Interactive Brain)",
         "plain": "The programming language built into every web browser that listens for clicks and slider drags, runs calculations, and updates the screen instantly without reloading the page.",
-        "why": "Because JavaScript runs right inside your browser, almost every lab tool works instantaneously with zero logins and zero server bills.",
+        "why": "Because JavaScript runs right inside your browser, almost every lab tool works instantaneously with no logins and no server bills.",
         "analogy": "Think of JavaScript like the wiring, switches, and smart thermostat that make the house actually respond when you flip a switch."
     },
     "DOM": {
@@ -1011,7 +1011,7 @@
     },
     "URL parameter": {
         "title": "URL Parameter (Address-Bar Setting)",
-        "plain": "Extra instructions added to the end of a web link after a question mark—like ?module=stampbook or ?embed=true—that tell a page how to open.",
+        "plain": "Extra instructions added to the end of a web link after a question mark, like ?module=stampbook or ?embed=true, that tell a page how to open.",
         "why": "Lets you share a direct link to a specific tab, theme, or pre-filled view without needing a database.",
         "analogy": "Think of a URL parameter like adding 'Apt 4B, Ring Bell Twice' to a mailing address."
     },
@@ -1029,9 +1029,9 @@
     },
     "server-side": {
         "title": "Server-Side (Runs on a Remote Computer)",
-        "plain": "Code that runs on a remote computer on the internet—used when an app needs to hide secret API keys, check passwords, or share saved data across multiple people's phones.",
+        "plain": "Code that runs on a remote computer on the internet, used when an app needs to hide secret API keys, check passwords, or share saved data across multiple people's phones.",
         "why": "Powers shared features like Rollcall Live group trips or password-protected engines without exposing secrets in your browser.",
-        "analogy": "Think of server-side like a bank vault behind the counter—your browser asks for what it is allowed to see, while the sensitive machinery stays locked in back."
+        "analogy": "Think of server-side like a bank vault behind the counter, your browser asks for what it is allowed to see, while the sensitive machinery stays locked in back."
     },
     "static hosting": {
         "title": "Static Hosting",
@@ -1049,7 +1049,7 @@
         "title": "Edge Function (Serverless Mini-Backend)",
         "plain": "A tiny piece of server-side JavaScript in the /functions/ folder that wakes up for a fraction of a second near the user to fetch live data or talk to a database, then shuts off.",
         "why": "Lets a static website pull live sports odds, verify passwords, or sync group trips without paying for a 24/7 server.",
-        "analogy": "Think of an Edge Function like a motion-sensor light—it only turns on for the exact moment someone walks by."
+        "analogy": "Think of an Edge Function like a motion-sensor light, it only turns on for the exact moment someone walks by."
     },
     "KV": {
         "caseSensitive": true,
@@ -1072,14 +1072,14 @@
     },
     "event listener": {
         "title": "Event Listener",
-        "plain": "A line of JavaScript that waits quietly for a specific user action—like clicking a button, dragging a slider, or pressing Enter—and immediately runs a response function.",
+        "plain": "A line of JavaScript that waits silently for a specific user action, like clicking a button, dragging a slider, or pressing Enter, and immediately runs a response function.",
         "why": "Event listeners are the glue connecting every visual control on screen to the calculator brain behind it.",
         "analogy": "Think of an event listener like a doorbell chime waiting for someone to press the button."
     },
     "MutationObserver": {
         "title": "MutationObserver (Live Page Watcher)",
         "plain": "A built-in browser tool that automatically notices whenever JavaScript adds or changes elements on a page.",
-        "why": "Lets the Lab Jargon Tooltip engine automatically add plain-English definitions to brand-new results the instant they appear.",
+        "why": "Lets the Lab Jargon Tooltip engine automatically add quick definitions to brand-new results the instant they appear.",
         "analogy": "Think of a MutationObserver like a stagehand who watches the set and immediately puts a label on any new prop carried onstage."
     },
     "ResizeObserver": {
@@ -1092,12 +1092,12 @@
         "title": "Responsive Design",
         "plain": "Building layouts that automatically adapt their columns, font sizes, and buttons to look great on a narrow smartphone as well as a wide desktop monitor.",
         "why": "Ensures every lab tool stays usable on the subway on a phone, not just at a desk.",
-        "analogy": "Think of responsive design like water pouring into a tall glass versus a wide bowl—it reshapes cleanly to fit whatever container holds it."
+        "analogy": "Think of responsive design like water pouring into a tall glass versus a wide bowl, it reshapes cleanly to fit whatever container holds it."
     },
     "SVG": {
         "caseSensitive": true,
         "title": "SVG (Scalable Vector Graphics)",
-        "plain": "Images, charts, maps, and icons drawn with math shapes (lines, circles, paths) instead of fixed pixels—so they stay razor-sharp at any zoom level.",
+        "plain": "Images, charts, maps, and icons drawn with math shapes (lines, circles, paths) instead of fixed pixels, so they stay razor-sharp at any zoom level.",
         "why": "Powers crisp charts, world maps, and diagrams in the lab with tiny file sizes and interactive hover states.",
         "analogy": "Think of SVG like instructions saying 'draw a circle from A to B' rather than a blurry photo of a circle."
     },
@@ -1109,7 +1109,7 @@
     },
     "regex": {
         "title": "Regex (Regular Expression)",
-        "plain": "A compact pattern-matching formula used to find, check, or replace specific shapes of text—like email addresses, dates, or jargon words.",
+        "plain": "A compact pattern-matching formula used to find, check, or replace specific shapes of text, like email addresses, dates, or jargon words.",
         "why": "Used in graders, CSV parsers, and the tooltip engine to spot exact words without false matches inside other words.",
         "analogy": "Think of regex like a super-powered Ctrl+F that can search for 'any 5-digit ZIP code' instead of one fixed word."
     },
@@ -1121,13 +1121,13 @@
     },
     "state": {
         "title": "App State (Current Snapshot)",
-        "plain": "The complete bundle of live values an app is holding right now—which tab is open, where every slider sits, and what items are checked.",
+        "plain": "The complete bundle of live values an app is holding right now, which tab is open, where every slider sits, and what items are checked.",
         "why": "Good apps keep all state in one tidy JavaScript object so changing one slider cleanly redraws every dependent chart and total.",
         "analogy": "Think of state like the scoreboard and piece positions of a chess game at one exact second."
     },
     "array": {
         "title": "Array (Ordered List)",
-        "plain": "A numbered list of items in code—like a list of 60 destinations, 10 songs, or 5 checklist steps—enclosed in square brackets [ ].",
+        "plain": "A numbered list of items in code, like a list of 60 destinations, 10 songs, or 5 checklist steps, enclosed in square brackets [ ].",
         "why": "Lets a program loop through, filter, sort, or count dozens of items using the exact same few lines of code.",
         "analogy": "Think of an array like a numbered grocery list where item 0 is at the top and you can sort or cross items off."
     },
@@ -1135,13 +1135,13 @@
         "title": "Boolean (True / False Switch)",
         "plain": "A value that can only ever be one of two states: true (ON) or false (OFF).",
         "why": "Every checkbox, toggle switch, dark-mode flag, and pass/fail badge in a web app is powered by a boolean.",
-        "analogy": "Think of a boolean like a simple light switch—it is either up (true) or down (false), with no in-between."
+        "analogy": "Think of a boolean like a simple light switch, it is either up (true) or down (false), with no in-between."
     },
     "ES Module": {
         "title": "ES Module (Modular JavaScript File)",
         "plain": "A standard way to split JavaScript into clean, reusable files using 'export' and 'import' so data, math, and screen drawing stay separate.",
         "why": "Makes lab projects easy for beginners to read and edit without wading through one giant 3,000-line file.",
-        "analogy": "Think of ES Modules like kitchen stations—prep, grill, and plating each do one clear job and pass finished plates along."
+        "analogy": "Think of ES Modules like kitchen stations, prep, grill, and plating each do one clear job and pass finished plates along."
     },
     "CORS": {
         "caseSensitive": true,
@@ -1170,7 +1170,7 @@
     },
     "selector": {
         "title": "CSS Selector (Element Address)",
-        "plain": "A short address pattern—like #budgetSlider or .result-card—that tells CSS or JavaScript exactly which piece of the page to style or inspect.",
+        "plain": "A short address pattern, like #budgetSlider or .result-card, that tells CSS or JavaScript exactly which piece of the page to style or inspect.",
         "why": "Powers both styling and the live Element X-Ray highlighter so the drawer can point directly at a specific button or slider.",
         "analogy": "Think of a selector like a street address ('#house42') or a group name ('.blue-doors') on a map."
     },
@@ -1182,8 +1182,8 @@
     },
     "algorithm": {
         "title": "Algorithm (Step-by-Step Recipe)",
-        "plain": "A clear, finite set of step-by-step rules a computer follows to turn inputs into an answer—nothing magical, just ordered instructions.",
-        "why": "Once you read an algorithm in plain English, you can usually recreate it yourself in a spreadsheet or simple script.",
+        "plain": "A clear, finite set of step-by-step rules a computer follows to turn inputs into an answer, nothing magical, just ordered instructions.",
+        "why": "Once you see how an algorithm works step by step, you can usually recreate it yourself in a spreadsheet or simple script.",
         "analogy": "Think of an algorithm like a baking recipe: follow the exact steps in order with the ingredients and you get the same cake every time."
     },
     "heuristic": {
@@ -1196,23 +1196,23 @@
         "title": "Weighted Average",
         "plain": "An average where more important items count more toward the final score than less important items.",
         "why": "Used across scorecards, room-equity splits, and rankers so a big factor (like safety or core cost) isn't drowned out by tiny details.",
-        "analogy": "Think of a class grade where the final exam counts for 50% and weekly quizzes count for 10%—they don't pull equally."
+        "analogy": "Think of a class grade where the final exam counts for 50% and weekly quizzes count for 10%, they don't pull equally."
     },
     "percentile": {
         "title": "Percentile (Rank Out of 100)",
         "plain": "Shows what share of a group falls below a given value. Being in the 90th percentile means scoring higher than 90% of the comparison pool.",
         "why": "Turns raw, confusing numbers into an instant sense of whether something is unusually high, typical, or unusually low.",
-        "analogy": "Think of lining up 100 people by height—the 75th percentile person is taller than 75 of them."
+        "analogy": "Think of lining up 100 people by height, the 75th percentile person is taller than 75 of them."
     },
     "expected value": {
-        "title": "Expected Value (EV — Long-Run Average)",
+        "title": "Expected Value (EV, Long-Run Average)",
         "plain": "The average amount you would win or lose per try if you repeated the exact same bet or decision thousands of times: (Chance of Winning × Payout) minus Cost.",
-        "why": "Separates genuinely smart long-term decisions from flashy outcomes that quietly drain money over time.",
+        "why": "Separates smart long-term decisions from flashy outcomes that drain money over time.",
         "analogy": "Think of a coin-flip game that pays $3 on heads and costs $1 to play: half the time you get $3, so your average value is $1.50 per $1 spent (+$0.50 EV)."
     },
     "probability": {
         "title": "Probability (Chance of Happening)",
-        "plain": "A number from 0% (impossible) to 100% (certain)—often written as 0.0 to 1.0 in code—measuring how likely an outcome is.",
+        "plain": "A number from 0% (impossible) to 100% (certain), often written as 0.0 to 1.0 in code, measuring how likely an outcome is.",
         "why": "Multiplying probabilities explains why stacking 5 unlikely events into one parlay or tight flight connection drops your odds dramatically.",
         "analogy": "Think of probability like the fraction of slices on a spinner wheel painted your winning color."
     },
@@ -1236,13 +1236,13 @@
     },
     "cosine similarity": {
         "title": "Cosine Similarity (Vibe-Direction Match)",
-        "plain": "A clean geometry score from 0 to 1 measuring whether two items point in the same direction across many traits—even if one is louder or larger overall.",
+        "plain": "A clean geometry score from 0 to 1 measuring whether two items point in the same direction across many traits, even if one is louder or larger overall.",
         "why": "Powers recommendation engines like Pairing Engine v3 to match a moody novel with an album and film sharing the exact same emotional coordinates.",
         "analogy": "Think of two arrows on a compass: if both point Northeast, their cosine similarity is near 100%, even if one arrow is longer than the other."
     },
     "vector": {
         "title": "Vector (List of Trait Coordinates)",
-        "plain": "Simply an ordered list of numbers describing something across several traits—for example, [mood=0.8, energy=0.3, pace=0.6].",
+        "plain": "Simply an ordered list of numbers describing something across several traits, for example, [mood=0.8, energy=0.3, pace=0.6].",
         "why": "Turning books, songs, or travel cities into number lists lets math compare 'vibes' and distances accurately.",
         "analogy": "Think of a vector like GPS coordinates, except instead of North/East it measures traits like Cozy/Bold/Fast."
     },
@@ -1254,15 +1254,15 @@
     },
     "Euclidean distance": {
         "title": "Euclidean Distance (Straight-Line Gap)",
-        "plain": "The good old Pythagorean theorem extended to multiple sliders—measuring the straight-line gap between what you asked for and what an item actually is.",
+        "plain": "The good old Pythagorean theorem extended to multiple sliders, measuring the straight-line gap between what you asked for and what an item actually is.",
         "why": "Used in Mender DSP Mixer and Destination Dupe Matcher to rank whichever songs or cities land closest to your target sliders.",
         "analogy": "Think of measuring 'as the crow flies' with a ruler between two pins on a map."
     },
     "correlation": {
         "title": "Correlation (Moving Together)",
-        "plain": "A measure of how strongly two things tend to rise or fall together—from -1 (exact opposites) to 0 (unrelated) to +1 (move in lockstep).",
+        "plain": "A measure of how strongly two things tend to rise or fall together, from -1 (exact opposites) to 0 (unrelated) to +1 (move in lockstep).",
         "why": "Reminds us that two things moving together don't automatically mean one caused the other, and warns when portfolio risks overlap.",
-        "analogy": "Think of ice cream sales and sunglasses sales rising together in July—they correlate strongly because summer drives both."
+        "analogy": "Think of ice cream sales and sunglasses sales rising together in July, they correlate strongly because summer drives both."
     },
     "standard deviation": {
         "title": "Standard Deviation (Typical Spread)",
@@ -1272,7 +1272,7 @@
     },
     "median": {
         "title": "Median (True Middle Value)",
-        "plain": "The exact middle number when you line up all values from smallest to largest—half are above it and half are below it.",
+        "plain": "The exact middle number when you line up all values from smallest to largest, half are above it and half are below it.",
         "why": "Often much more honest than a plain average because one billionaire walking into a room distorts the average income but barely budges the median.",
         "analogy": "Think of picking the middle-height person in a lineup so one 7-foot basketball player doesn't skew everyone's estimate."
     },
@@ -1284,25 +1284,25 @@
     },
     "clamping": {
         "title": "Clamping (Safety Guardrails)",
-        "plain": "Forcing a calculated number to stay inside a safe minimum and maximum boundary—like never letting a score drop below 0 or jump above 100.",
+        "plain": "Forcing a calculated number to stay inside a safe minimum and maximum boundary, like never letting a score drop below 0 or jump above 100.",
         "why": "Stops extreme edge-case slider combinations from breaking charts or displaying nonsensical negative percentages.",
         "analogy": "Think of bowling alley bumper rails keeping the ball inside the lane."
     },
     "harmonic mean": {
         "title": "Harmonic Mean (Weakest-Link Average)",
-        "plain": "A strict kind of average that heavily penalizes imbalance—you only get a high score when BOTH numbers are reasonably strong.",
+        "plain": "A strict kind of average that heavily penalizes imbalance, you only get a high score when BOTH numbers are reasonably strong.",
         "why": "Used in sweet-spot rankers so a tiny 0.01% chance paired with a huge payout doesn't fool the calculator into calling it a 'good' average.",
-        "analogy": "Think of a two-person relay where one sprinter is lightning fast and the other walks—harmonic mean reflects how much the slow leg drags the team down."
+        "analogy": "Think of a two-person relay where one sprinter is lightning fast and the other walks, harmonic mean reflects how much the slow leg drags the team down."
     },
     "compound": {
         "title": "Compounding (Growth on Top of Growth)",
         "plain": "When each step multiplies the result of the previous step rather than simply adding a flat amount.",
         "why": "Explains both why long-term savings accelerate and why stacking multiple small risks or fees multiplies fast.",
-        "analogy": "Think of a snowball rolling downhill—every turn picks up snow across a bigger surface than the turn before."
+        "analogy": "Think of a snowball rolling downhill, every turn picks up snow across a bigger surface than the turn before."
     },
     "break-even": {
         "title": "Break-Even Point",
-        "plain": "The exact spot where total money coming in equals total money going out—zero profit and zero loss.",
+        "plain": "The exact spot where total money coming in equals total money going out, zero profit and zero loss.",
         "why": "Tells event hosts, indie bands on tour, and marketers exactly how many tickets or customers they need before making their first dollar of profit.",
         "analogy": "Think of a lemonade stand that spent $20 on lemons and cups: at $2 a cup, cup #10 is your break-even point."
     },
@@ -1322,11 +1322,11 @@
         "title": "Deterministic (Same Input = Same Output)",
         "plain": "A calculation with zero randomness: give it the exact same inputs tomorrow and it will always produce the exact same result.",
         "why": "Makes diagnostic calculators trustworthy, testable, and easy to double-check by hand.",
-        "analogy": "Think of a vending machine—pressing B4 always drops the exact same snack, unlike a mystery grab bag."
+        "analogy": "Think of a vending machine, pressing B4 always drops the exact same snack, unlike a mystery grab bag."
     },
     "A/B test": {
         "title": "A/B Test (Head-to-Head Experiment)",
-        "plain": "Splitting an audience randomly into two groups—showing Version A to half and Version B to the other half—to measure which actually performs better.",
+        "plain": "Splitting an audience randomly into two groups, showing Version A to half and Version B to the other half, to measure which actually performs better.",
         "why": "Replaces opinionated debates in marketing and product design with real behavioral evidence.",
         "analogy": "Think of putting two different lemonade signs on opposite corners of the same street to see which brings more buyers."
     },
@@ -1334,7 +1334,7 @@
         "title": "Sample Size (How Many People You Measured)",
         "plain": "The total number of observations, emails, or votes included in a test. Too small a sample makes luck look like a pattern.",
         "why": "Prevents declaring a winner after 12 clicks when a tiny coin-flip swing could easily reverse the result.",
-        "analogy": "Think of flipping a coin 4 times and getting 3 heads—you wouldn't claim the coin is rigged until you flipped it hundreds of times."
+        "analogy": "Think of flipping a coin 4 times and getting 3 heads, you wouldn't claim the coin is rigged until you flipped it hundreds of times."
     },
     "statistical significance": {
         "title": "Statistical Significance (Real Signal vs. Luck)",
@@ -1344,7 +1344,7 @@
     },
     "confidence interval": {
         "title": "Confidence Interval (Honest Margin Range)",
-        "plain": "A high-to-low range around an estimate showing where the true number almost certainly lives—for example, '42% give or take 4%'.",
+        "plain": "A high-to-low range around an estimate showing where the true number almost certainly lives, for example, '42% give or take 4%'.",
         "why": "Honest forecasts show a realistic range rather than pretending one single number is guaranteed.",
         "analogy": "Think of a weather forecast saying 'between 1 and 3 inches of snow' instead of pretending it will be exactly 2.14 inches."
     },
@@ -1363,19 +1363,19 @@
     "threshold": {
         "title": "Threshold (Cutoff Line)",
         "plain": "A preset boundary line that triggers a warning, badge, or category switch the moment a number crosses it.",
-        "why": "Turns raw metrics into plain-English verdicts like Green / Yellow / Red so users know immediately when to act.",
-        "analogy": "Think of a thermostat set to 72°F—crossing that exact line tells the AC to click on."
+        "why": "Turns raw metrics into direct verdicts like Green / Yellow / Red so users know immediately when to act.",
+        "analogy": "Think of a thermostat set to 72°F, crossing that exact line tells the AC to click on."
     },
     "melatonin": {
         "title": "Melatonin (Darkness Signal Hormone)",
         "plain": "A natural hormone your brain releases a couple of hours before bedtime when lights dim, telling your body 'nighttime has started.'",
-        "why": "Taking tiny doses at the right clock hour—or blocking bright blue light—helps nudge your body clock earlier or later after long flights.",
+        "why": "Taking tiny doses at the right clock hour, or blocking bright blue light, helps nudge your body clock earlier or later after long flights.",
         "analogy": "Think of melatonin less like a sleeping pill and more like the starter pistol announcing that sleep window is opening."
     },
     "CO2e": {
         "caseSensitive": true,
         "title": "CO2e (Carbon Dioxide Equivalent)",
-        "plain": "A universal unit measuring total greenhouse gas impact—combining carbon dioxide and other warming gases into one comparable weight (usually kilograms).",
+        "plain": "A universal unit measuring total greenhouse gas impact, combining carbon dioxide and other warming gases into one comparable weight (usually kilograms).",
         "why": "Lets the Fly vs. Drive calculator compare a short jet flight's real climate footprint fairly against driving a gas or electric car.",
         "analogy": "Think of CO2e like converting euros, yen, and pesos all into US dollars so you can add them up cleanly."
     },
@@ -1383,37 +1383,37 @@
         "title": "Cognitive Load (Mental RAM)",
         "plain": "The total amount of working memory and attention a screen, form, or workday demands from your brain at one time.",
         "why": "Great design strips away clutter and jargon so your mental energy goes to making the decision, not decoding the interface.",
-        "analogy": "Think of cognitive load like having 30 browser tabs open in your head—past a certain point everything slows down."
+        "analogy": "Think of cognitive load like having 30 browser tabs open in your head, past a certain point everything slows down."
     },
     "choice architecture": {
         "title": "Choice Architecture",
-        "plain": "How options are grouped, ordered, labeled, and defaulted—which quietly shapes what people pick without forcing anyone.",
-        "why": "Explains why smart presets, visible checklists, and frictionless home cues work better than sheer willpower.",
+        "plain": "How options are grouped, ordered, labeled, and defaulted, which shapes what people pick without forcing anyone.",
+        "why": "Explains why smart presets, visible checklists, and smooth home cues work better than sheer willpower.",
         "analogy": "Think of placing fresh fruit at eye level in a cafeteria instead of hiding it behind a counter."
     },
     "feedback loop": {
         "title": "Feedback Loop",
-        "plain": "A cycle where the output of an action loops back to influence the next round—either amplifying a problem (runaway loop) or keeping things steady (balancing loop).",
+        "plain": "A cycle where the output of an action loops back to influence the next round, either amplifying a problem (runaway loop) or keeping things steady (balancing loop).",
         "why": "Explains how workplace rumor vacuums snowball, or how quick post-launch checks keep a website healthy.",
-        "analogy": "Think of a microphone held too close to a speaker—a tiny sound feeds back and turns into a loud screech."
+        "analogy": "Think of a microphone held too close to a speaker, a tiny sound feeds back and turns into a loud screech."
     },
     "bottleneck": {
         "title": "Bottleneck (Tightest Choke Point)",
         "plain": "The single slowest step in a chain that caps how fast the entire system can move, no matter how fast every other step gets.",
         "why": "Pinpointing the real bottleneck saves teams from wasting weeks speeding up steps that weren't slowing anyone down.",
-        "analogy": "Think of a 6-lane highway narrowing to 1 tollbooth—paving 2 extra lanes before the booth won't clear the traffic jam."
+        "analogy": "Think of a 6-lane highway narrowing to 1 tollbooth, paving 2 extra lanes before the booth won't clear the traffic jam."
     },
     "signal-to-noise": {
         "title": "Signal-to-Noise Ratio",
-        "plain": "How much genuinely useful information ('signal') is getting through compared to distracting clutter, fluff, or random chatter ('noise').",
-        "why": "Core principle behind plain-language graders, QBR translators, and workplace communication autopsies.",
+        "plain": "How much useful information ('signal') is getting through compared to distracting clutter, fluff, or random chatter ('noise').",
+        "why": "Core principle behind clear graders, QBR translators, and workplace communication autopsies.",
         "analogy": "Think of trying to hear a friend's directions over loud static on a walkie-talkie."
     },
     "readability grade": {
         "title": "Readability Grade Level",
         "plain": "An estimate of what school grade (like 8th grade or college) someone needs to read a passage comfortably on the first pass, based on sentence length and word syllables.",
         "why": "Even PhDs prefer clear Grade 8–10 prose on the web because nobody wants to re-read a tangled 45-word sentence.",
-        "analogy": "Think of it like a trail difficulty rating—easy trails let everyone reach the summit faster without stumbling."
+        "analogy": "Think of it like a trail difficulty rating, easy trails let everyone reach the summit faster without stumbling."
     },
     "Flesch-Kincaid": {
         "title": "Flesch-Kincaid Grade Formula",
@@ -1424,26 +1424,26 @@
     "DSP": {
         "caseSensitive": true,
         "title": "DSP (Digital Signal Processing)",
-        "plain": "Using math to measure, filter, or shape audio traits—like tempo, energy, acoustic warmth, and brightness—from digital sound waves.",
+        "plain": "Using math to measure, filter, or shape audio traits, like tempo, energy, acoustic warmth, and brightness, from digital sound waves.",
         "why": "Powers audio tools like Mender DSP Mixer to sort songs by how they actually sound rather than vague genre labels.",
         "analogy": "Think of DSP like the treble, bass, and tempo dials on a studio mixing board turned into software."
     },
     "BPM": {
         "caseSensitive": true,
         "title": "BPM (Beats Per Minute)",
-        "plain": "The speed of a song's pulse—60 BPM is one beat per second (like a slow ballad), while 120–130 BPM is brisk walking or dance-pop speed.",
+        "plain": "The speed of a song's pulse, 60 BPM is one beat per second (like a slow ballad), while 120–130 BPM is brisk walking or dance-pop speed.",
         "why": "Helps match songs smoothly in playlists without jarring tempo whiplash.",
         "analogy": "Think of BPM like a runner's footsteps per minute."
     },
     "zero-PII": {
         "title": "Zero-PII (No Personal Info Stored)",
-        "plain": "Designed so zero Personally Identifiable Information—no real names, emails, phone numbers, or addresses—is collected or sent to any server.",
+        "plain": "Designed so zero Personally Identifiable Information, no real names, emails, phone numbers, or addresses, is collected or sent to any server.",
         "why": "Lets public sandboxes like Rollcall Sandbox demonstrate full real-world group math safely with placeholder names (Person 1–24).",
         "analogy": "Think of test-driving a model house staged with cardboard books instead of anyone's private mail."
     },
     "unit economics": {
         "title": "Unit Economics (Profit Per Single Customer or Ticket)",
-        "plain": "Zooming in on the revenue and direct costs of ONE single unit—one subscriber, one concert ticket, or one dinner seat—before worrying about company-wide scale.",
+        "plain": "Zooming in on the revenue and direct costs of ONE single unit, one subscriber, one concert ticket, or one dinner seat, before worrying about company-wide scale.",
         "why": "If you lose $5 on every single unit you sell, selling a million of them only makes you lose money faster.",
         "analogy": "Think of checking whether a single cup of coffee brings in more than the beans, cup, and milk cost before opening 10 cafes."
     },
@@ -1451,13 +1451,13 @@
         "title": "Gross Margin (What's Left After Direct Costs)",
         "plain": "The percentage of sales revenue left over after paying the direct costs required to make or deliver the product, before rent and overhead.",
         "why": "A 75% software margin behaves completely differently from a 20% concert or retail margin.",
-        "analogy": "Think of selling a $10 T-shirt that cost $4 to print—your $6 leftover is a 60% gross margin."
+        "analogy": "Think of selling a $10 T-shirt that cost $4 to print, your $6 leftover is a 60% gross margin."
     },
     "conversion rate": {
         "title": "Conversion Rate",
         "plain": "The percentage of people who see an offer, email, or page and actually take the desired next step (like signing up, donating, or buying).",
         "why": "Doubling your conversion rate from 2% to 4% doubles results without spending an extra cent on ads.",
-        "analogy": "Think of a shop where 100 people walk in and 8 buy something—that's an 8% conversion rate."
+        "analogy": "Think of a shop where 100 people walk in and 8 buy something, that's an 8% conversion rate."
     },
     "retention": {
         "title": "Retention (Staying Power)",
@@ -1468,8 +1468,8 @@
     "opportunity cost": {
         "title": "Opportunity Cost (What You Gave Up)",
         "plain": "The value of the next-best alternative you couldn't do because you spent your time, money, or team hours on this choice instead.",
-        "why": "Helps leaders spot hidden costs—like spending 40 hours polishing a low-impact deck instead of fixing a broken signup flow.",
-        "analogy": "Think of spending Saturday afternoon mowing a huge lawn—the opportunity cost is the beach trip or paid shift you skipped."
+        "why": "Helps leaders spot hidden costs, like spending 40 hours polishing a low-impact deck instead of fixing a broken signup flow.",
+        "analogy": "Think of spending Saturday afternoon mowing a huge lawn, the opportunity cost is the beach trip or paid shift you skipped."
     },
     "exchange rate": {
         "title": "Exchange Rate (FX Rate)",
@@ -1487,19 +1487,19 @@
         "title": "Taxonomy (Organized Category System)",
         "plain": "A clear, consistent tree of categories and tags so every article, project, or destination has one predictable home.",
         "why": "Makes search, filtering, and cross-linking work smoothly as a library grows from 10 items to 100+.",
-        "analogy": "Think of supermarket aisle signs—pasta sauce is always in Aisle 4, never randomly tucked next to laundry soap."
+        "analogy": "Think of supermarket aisle signs, pasta sauce is always in Aisle 4, never randomly tucked next to laundry soap."
     },
     "governance": {
         "title": "Governance (Clear Rules of the Road)",
         "plain": "Simple, agreed-upon ownership rules covering who approves changes, how quality gets checked, and how old pages get retired.",
         "why": "Without lightweight governance, websites and teams slowly accumulate broken links, stale facts, and conflicting copies.",
-        "analogy": "Think of traffic lights and lane markings—a few clear rules let thousands of drivers move faster without crashing."
+        "analogy": "Think of traffic lights and lane markings, a few clear rules let thousands of drivers move faster without crashing."
     },
     "playbook": {
         "title": "Playbook (Ready-to-Run Action Plan)",
         "plain": "A pre-written checklist of exact next moves, scripts, and owners to pull off the shelf the moment a predictable situation happens.",
         "why": "Prevents panicked improvising during client escalations, DNS launches, or crisis responses.",
-        "analogy": "Think of a sports coach's laminated call sheet—the team practices the response before game-day pressure hits."
+        "analogy": "Think of a sports coach's laminated call sheet, the team practices the response before game-day pressure hits."
     },
     "ARIA": {
         "caseSensitive": true,
@@ -1511,14 +1511,14 @@
     ".ics": {
         "title": ".ics (iCalendar File)",
         "plain": "A small universal calendar slip format that Apple Calendar, Outlook, and Google Calendar can all open and save in one tap.",
-        "why": "Lets a zero-login web tool block off time on your real calendar without ever asking for your password or account permissions.",
+        "why": "Lets a no logins web tool block off time on your real calendar without ever asking for your password or account permissions.",
         "analogy": "Think of it like a printed appointment card that your phone calendar automatically reads and files away."
     },
     "UTC Timestamp": {
         "title": "UTC Timestamp (Coordinated Universal Time)",
         "plain": "A single shared global clock format (like 20261225T235000Z) that never shifts for local time zones or daylight saving time.",
         "why": "Using UTC inside calendar files ensures your event lands on the exact right local minute whether you are in DC, London, or Tokyo.",
-        "analogy": "Think of it like aviation Zulu time—every airport speaks one clock, and your watch translates it to your doorstep."
+        "analogy": "Think of it like aviation Zulu time, every airport speaks one clock, and your watch translates it to your doorstep."
     },
     "Fisher-Yates Shuffle": {
         "title": "Fisher-Yates Shuffle",
@@ -1536,11 +1536,11 @@
         "title": "Weighted Hamming Distance",
         "plain": "A mismatch score that counts how many selected filters an option misses, while giving bigger penalties to deal-breakers like Inside/Outside or Free.",
         "why": "Prevents frustrating '0 results found' dead ends by surfacing the closest matching activity and showing exactly which 1–2 markers flexed.",
-        "analogy": "Think of it like a friend picking a restaurant when nothing matches all 10 cravings—they protect 'cheap and nearby' before flexing 'quiet.'"
+        "analogy": "Think of it like a friend picking a restaurant when nothing matches all 10 cravings, they protect 'cheap and nearby' before flexing 'quiet.'"
     },
     "Hamming Distance": {
         "title": "Hamming Distance",
-        "plain": "The count of positions where two equal-length codes differ—like comparing your selected filter picks against a card's 21-character marker string.",
+        "plain": "The count of positions where two equal-length codes differ, like comparing your selected filter picks against a card's 21-character marker string.",
         "why": "Gives a super-fast way to measure how close two items are when exact matches run out.",
         "analogy": "Think of it like grading a 21-question multiple-choice quiz by counting how many answers didn't match the key."
     },
@@ -1560,7 +1560,7 @@
         "title": "Storage Adapter (Stage 1 -> Stage 2 Seam)",
         "plain": "A plug-in layer separating the app's screen logic from where data is saved (browser localStorage locally vs. Cloudflare D1 in production).",
         "why": "Lets a prototype launch immediately with zero server cost and upgrade to a shared global database later without rewriting the UI.",
-        "analogy": "Think of it like a travel power plug—your laptop works identically whether you plug into a home outlet or an adapter abroad."
+        "analogy": "Think of it like a travel power plug, your laptop works identically whether you plug into a home outlet or an adapter abroad."
     },
     "URL Hash": {
         "title": "URL Hash (#...)",
@@ -1570,7 +1570,7 @@
     },
     "Emergent Killer": {
         "title": "Emergent Killer",
-        "plain": "A mystery structure where nobody is assigned the villain at the start—the engine promotes whoever's organic choices collide with the victim midway through.",
+        "plain": "A mystery structure where nobody is assigned the villain at the start, the engine promotes whoever's organic choices collide with the victim midway through.",
         "why": "Every run feels unpredictable and nobody spends an hour reading a pre-written static script."
     },
     "Clue Trail Floor": {
@@ -1585,9 +1585,9 @@
     },
     "Inflation": {
         "title": "Inflation",
-        "plain": "The gradual rise in everyday prices, which quietly shrinks what each dollar in your pocket can buy.",
+        "plain": "The gradual rise in everyday prices, which silently shrinks what each dollar in your pocket can buy.",
         "why": "Cash earning 0.05% in checking loses real purchasing power every single year inflation runs at 3%.",
-        "analogy": "A slow leak in a bicycle tire — the tire still looks the same size at first glance, until you actually try to ride it."
+        "analogy": "A slow leak in a bicycle tire, the tire still looks the same size at first glance, until you actually try to ride it."
     },
     "Real Return": {
         "title": "Real Return (vs. Nominal Return)",
@@ -1597,9 +1597,9 @@
     },
     "Compound Interest": {
         "title": "Compound Interest",
-        "plain": "Earning returns on top of your previous returns — or paying interest on top of unpaid interest.",
-        "why": "It is the single strongest force in finance: it builds wealth effortlessly for savers and buries high-APR borrowers.",
-        "analogy": "A snowball rolling down a long hill — tiny at the top, unstoppable at the bottom."
+        "plain": "Earning returns on top of your previous returns, or paying interest on top of unpaid interest.",
+        "why": "It is the single strongest force in finance: it builds wealth smoothly for savers and buries high-APR borrowers.",
+        "analogy": "A snowball rolling down a long hill, tiny at the top, unstoppable at the bottom."
     },
     "HYSA": {
         "title": "High-Yield Savings Account (HYSA)",
@@ -1629,7 +1629,7 @@
         "title": "Amortization",
         "plain": "Paying off a loan through fixed monthly payments where early payments mostly cover interest and later payments mostly pay down principal.",
         "why": "Explains why after 5 years of paying a 30-year mortgage, your loan balance has barely budged.",
-        "analogy": "Shoveling snow while it's still snowing — early on, most of your effort just keeps up with fresh interest."
+        "analogy": "Shoveling snow while it's still snowing, early on, most of your effort just keeps up with fresh interest."
     },
     "Credit Utilization": {
         "title": "Credit Utilization",
@@ -1641,7 +1641,7 @@
         "title": "Volatility",
         "plain": "How sharply and frequently an investment's price bounces up and down over time.",
         "why": "Short-term volatility feels scary, but it is NOT the same thing as permanent loss unless you panic-sell.",
-        "analogy": "Turbulence on an airplane — bumpy and uncomfortable, but rarely crashes the plane."
+        "analogy": "Turbulence on an airplane, bumpy and uncomfortable, but rarely crashes the plane."
     },
     "Diversification": {
         "title": "Diversification",
@@ -1658,7 +1658,7 @@
     "Market Cap": {
         "title": "Market Capitalization (Market Cap)",
         "plain": "The total market price tag of an entire company: Share Price multiplied by Total Shares Outstanding.",
-        "why": "A $50 stock can be 10x larger than a $500 stock — share price alone tells you nothing about company size.",
+        "why": "A $50 stock can be 10x larger than a $500 stock, share price alone tells you nothing about company size.",
         "analogy": "A $20 pizza cut into 10 slices ($2/slice) isn't 'cheaper' than a $16 pizza cut into 4 slices ($4/slice)."
     },
     "IPO": {
@@ -1670,7 +1670,7 @@
     "Bid-Ask Spread": {
         "title": "Bid-Ask Spread",
         "plain": "The gap between the highest price a buyer will pay right now (Bid) and the lowest price a seller will accept (Ask).",
-        "why": "It is a hidden transaction cost on every trade — tiny on Apple, huge on obscure thinly traded stocks.",
+        "why": "It is a hidden transaction cost on every trade, tiny on Apple, huge on obscure thinly traded stocks.",
         "analogy": "The markup between what a used-car dealer pays you for your trade-in and what they sell it for on the lot."
     },
     "Market Maker": {
@@ -1689,7 +1689,7 @@
         "title": "Hedge Fund",
         "plain": "A private investment pool for wealthy institutions and individuals that can use short selling, leverage, and complex bets off-limits to everyday funds.",
         "why": "Originally built to 'hedge' (reduce) market risk, many charge steep '2-and-20' fees that eat up investor gains.",
-        "analogy": "A custom Formula 1 race car — capable of fancy maneuvers, super expensive to maintain, and easy to crash if pushed too hard."
+        "analogy": "A custom Formula 1 race car, capable of fancy maneuvers, super expensive to maintain, and easy to crash if pushed too hard."
     },
     "2-and-20": {
         "title": "2-and-20 Fee Structure",
@@ -1705,21 +1705,21 @@
     },
     "Private Equity": {
         "title": "Private Equity (PE)",
-        "plain": "Firms that buy entire companies (often using large amounts of borrowed money — a leveraged buyout), restructure them, and aim to resell them in 3–7 years.",
-        "why": "Drives huge chunks of the real economy — from healthcare clinics to software firms — using heavy debt to amplify returns.",
+        "plain": "Firms that buy entire companies (often using large amounts of borrowed money, a leveraged buyout), restructure them, and aim to resell them in 3–7 years.",
+        "why": "Drives huge chunks of the real economy, from healthcare clinics to software firms, using heavy debt to amplify returns.",
         "analogy": "House-flipping on a billion-dollar scale, using a big mortgage to buy the business and renovate it for resale."
     },
     "Venture Capital": {
         "title": "Venture Capital (VC)",
         "plain": "Early-stage investors who fund risky startups in exchange for ownership stakes, expecting most to fail and 1 or 2 mega-winners to pay for the entire fund.",
-        "why": "Explains why tech startups chase hyper-growth instead of steady modest profits — VCs need 20x–100x outliers.",
+        "why": "Explains why tech startups chase hyper-growth instead of steady modest profits, VCs need 20x–100x outliers.",
         "analogy": "Backing 20 garage bands knowing 17 will break up, 2 will pay rent, and 1 might become The Beatles."
     },
     "Duration": {
         "title": "Bond Duration",
         "plain": "A measure of how violently a bond's market price drops when interest rates rise (or jumps when rates fall).",
-        "why": "Long-term 30-year bonds can lose 30%+ of their market value in a single year when interest rates jump — even if the borrower never defaults!",
-        "analogy": "Standing at the far end of a long seesaw — a tiny tilt in the middle launches you way up or way down."
+        "why": "Long-term 30-year bonds can lose 30%+ of their market value in a single year when interest rates jump, even if the borrower never defaults!",
+        "analogy": "Standing at the far end of a long seesaw, a tiny tilt in the middle launches you way up or way down."
     },
     "Call Option": {
         "title": "Call Option",
@@ -1729,13 +1729,13 @@
     },
     "Put Option": {
         "title": "Put Option",
-        "plain": "A contract giving you the RIGHT to sell a stock at a locked-in price before a deadline — gaining value when the stock crashes.",
+        "plain": "A contract giving you the RIGHT to sell a stock at a locked-in price before a deadline, gaining value when the stock crashes.",
         "why": "Institutions use puts as crash insurance on their portfolios; speculators use them to bet on drops without unlimited short-squeeze risk.",
-        "analogy": "Buying car insurance — you hope you don't crash, and the policy expires unused if everything goes smoothly."
+        "analogy": "Buying car insurance, you hope you don't crash, and the policy expires unused if everything goes smoothly."
     },
     "Margin Call": {
         "title": "Margin Call",
-        "plain": "A broker's demand to deposit emergency cash immediately — or have your investments forcibly sold at the bottom — because your borrowed leverage got too risky.",
+        "plain": "A broker's demand to deposit emergency cash immediately, or have your investments forcibly sold at the bottom, because your borrowed leverage got too risky.",
         "why": "Leverage turns temporary dips into permanent wipeouts by forcing you to sell at the worst exact moment.",
         "analogy": "A pawnshop selling your watch the moment your collateral falls below what you owe."
     },
@@ -1748,20 +1748,20 @@
     "Income Statement": {
         "title": "Income Statement (P&L)",
         "plain": "A company's scoreboard over a quarter or year: Revenue minus Expenses equals Net Income (Profit).",
-        "why": "Measures accounting profitability — NOT actual cash hitting the bank account.",
+        "why": "Measures accounting profitability, NOT actual cash hitting the bank account.",
         "analogy": "A movie showing how many points a team scored this season (whereas the Balance Sheet is a freeze-frame photograph)."
     },
     "Cash Flow Statement": {
         "title": "Cash Flow Statement",
         "plain": "Tracks actual dollars entering and leaving the company's bank account across Operations, Investments, and Financing.",
-        "why": "The ultimate truth detector in corporate finance — companies can fake accounting profit for a while, but they cannot fake bank cash.",
+        "why": "The ultimate truth detector in corporate finance, companies can fake accounting profit for a while, but they cannot fake bank cash.",
         "analogy": "Your actual checking account ledger, ignoring IOUs and promises until money truly clears."
     },
     "Accounts Receivable": {
         "title": "Accounts Receivable",
         "plain": "Money customers owe a business for goods or services already delivered on credit.",
         "why": "Counts as revenue on the Income Statement right away, even though $0 of cash has actually arrived yet.",
-        "analogy": "An IOU tab at a diner — you booked the sale, but you can't pay your cooks with IOUs."
+        "analogy": "An IOU tab at a diner, you booked the sale, but you can't pay your cooks with IOUs."
     },
     "Depreciation": {
         "title": "Depreciation",
@@ -1772,7 +1772,7 @@
     "Free Cash Flow": {
         "title": "Free Cash Flow (FCF)",
         "plain": "The true surplus cash a business generates after paying all operating bills AND maintaining its equipment and buildings (CapEx).",
-        "why": "The single number CFOs and top investors care most about — it's the real cash available to grow, pay down debt, or reward owners.",
+        "why": "The single number CFOs and top investors care most about, it's the real cash available to grow, pay down debt, or reward owners.",
         "analogy": "Your leftover paycheck AFTER rent, groceries, AND keeping your car running so you can keep getting to work."
     },
     "DCF": {
@@ -1796,12 +1796,12 @@
     "Dilution": {
         "title": "Equity Dilution",
         "plain": "When a company issues brand-new shares to raise money, shrinking existing owners' percentage slice of the company.",
-        "why": "Owning 10% of a $100M company beats owning 50% of a $2M company — dilution only hurts if the new money doesn't grow the pie.",
-        "analogy": "Cutting a pizza into more slices — your slice only shrinks if the pizza itself didn't grow bigger."
+        "why": "Owning 10% of a $100M company beats owning 50% of a $2M company, dilution only hurts if the new money doesn't grow the pie.",
+        "analogy": "Cutting a pizza into more slices, your slice only shrinks if the pizza itself didn't grow bigger."
     },
     "Liquidation Preference": {
         "title": "Liquidation Preference",
-        "plain": "A contract clause letting preferred investors (like VCs) get paid back first — sometimes 1x or 2x their money — before founders or employees see a dime.",
+        "plain": "A contract clause letting preferred investors (like VCs) get paid back first, sometimes 1x or 2x their money, before founders or employees see a dime.",
         "why": "Explains how a startup can sell for $50 million and leave employees with $0 for their stock options.",
         "analogy": "VIP wristbands that let certain guests take their full share of the buffet before the general line opens."
     },
@@ -1814,8 +1814,8 @@
     "Marginal Tax Rate": {
         "title": "Marginal vs. Effective Tax Rate",
         "plain": "Your marginal rate applies ONLY to the next dollar you earn above a bracket cutoff; your effective rate is your true average tax across all dollars.",
-        "why": "Getting a raise NEVER makes you take home less money — only the dollars inside the higher tier face the higher rate.",
-        "analogy": "Filling stacked buckets — overflowing into the 24% bucket never changes the water already sitting in the 12% bucket."
+        "why": "Getting a raise NEVER makes you take home less money, only the dollars inside the higher tier face the higher rate.",
+        "analogy": "Filling stacked buckets, overflowing into the 24% bucket never changes the water already sitting in the 12% bucket."
     },
     "Capital Gains": {
         "title": "Capital Gains Tax",
@@ -1839,7 +1839,7 @@
         "title": "Federal Funds Rate",
         "plain": "The benchmark overnight interest rate set by the Federal Reserve that anchors borrowing costs across the entire economy.",
         "why": "When the Fed raises it, mortgages, car loans, and corporate borrowing get pricier to cool down inflation.",
-        "analogy": "The master thermostat for the entire US economy — turn it up to cool overheating prices, turn it down to warm up jobs."
+        "analogy": "The master thermostat for the entire US economy, turn it up to cool overheating prices, turn it down to warm up jobs."
     },
     "Quantitative Easing": {
         "title": "Quantitative Easing (QE)",
@@ -1851,13 +1851,13 @@
         "title": "Yield Curve (and Inversion)",
         "plain": "A line showing interest rates on government bonds from 3 months to 30 years. Normally longer loans pay more; when short rates exceed long rates, it 'inverts.'",
         "why": "An inverted yield curve means markets expect the central bank will soon have to slash rates due to a coming slowdown.",
-        "analogy": "When umbrellas cost more to rent for 1 hour than for a whole week — it's a loud signal a storm is expected soon."
+        "analogy": "When umbrellas cost more to rent for 1 hour than for a whole week, it's a loud signal a storm is expected soon."
     },
     "Trade Deficit": {
         "title": "Trade Deficit (Current vs. Capital Account)",
-        "plain": "When a country buys more goods from abroad than it sells abroad. Those foreign dollars don't vanish — foreigners reinvest them right back into US bonds, stocks, and factories.",
+        "plain": "When a country buys more goods from abroad than it sells abroad. Those foreign dollars don't vanish, foreigners reinvest them right back into US bonds, stocks, and factories.",
         "why": "A trade deficit is NOT the same as a company losing money; it mirrors a Capital Account surplus of global investment flowing in.",
-        "analogy": "You run a permanent 'trade deficit' with your grocery store — you give them cash, they give you food, and you both benefit."
+        "analogy": "You run a permanent 'trade deficit' with your grocery store, you give them cash, they give you food, and you both benefit."
     },
     "Tariff": {
         "title": "Tariff",
@@ -1868,25 +1868,25 @@
     "Carry Trade": {
         "title": "Currency Carry Trade",
         "plain": "Borrowing cheaply in a low-interest-rate currency (historically Japanese Yen) to invest in higher-yielding assets in another currency (like US Treasuries or tech stocks).",
-        "why": "Works quietly for years until the cheap currency suddenly spikes — triggering violent global market sell-offs as traders rush to unwind.",
-        "analogy": "Picking up pennies in front of a steamroller — steady easy income right up until the exchange rate snaps back."
+        "why": "Works silently for years until the cheap currency suddenly spikes, triggering violent global market sell-offs as traders rush to unwind.",
+        "analogy": "Picking up pennies in front of a steamroller, steady easy income right up until the exchange rate snaps back."
     },
     "Reserve Currency": {
         "title": "Global Reserve Currency ('Exorbitant Privilege')",
         "plain": "A currency (today the US Dollar) that foreign central banks and global businesses hold in huge vaults to settle oil, trade, and emergency debts.",
-        "why": "Lets the US borrow more cheaply than other nations and pay foreign bills in its own currency — while giving US Fed hikes worldwide ripple effects.",
+        "why": "Lets the US borrow more cheaply than other nations and pay foreign bills in its own currency, while giving US Fed hikes worldwide ripple effects.",
         "analogy": "Being the casino whose chips every other table in town agrees to use as cash."
     },
     "Sovereign Debt": {
         "title": "Sovereign Debt",
         "plain": "Money borrowed by a national government through selling Treasury bills and bonds to domestic and foreign investors.",
-        "why": "Nations that borrow in their own currency rarely default outright — instead, excessive debt creates inflation or currency weakness risk.",
+        "why": "Nations that borrow in their own currency rarely default outright, instead, excessive debt creates inflation or currency weakness risk.",
         "analogy": "A nation's credit line backed by its future tax base and economic output."
     },
     "GtCO₂e": {
         "title": "GtCO₂e (Gigatonnes of CO₂ Equivalent)",
         "plain": "One billion metric tons of greenhouse gases combined into a single yardstick so carbon dioxide, methane, and nitrous oxide can be added together.",
-        "why": "Humanity emits roughly 55 GtCO₂e per year—watching whether that curve bends down or stays flat reveals where warming is headed.",
+        "why": "Humanity emits roughly 55 GtCO₂e per year, watching whether that curve bends down or stays flat reveals where warming is headed.",
         "analogy": "Converting dollars, euros, and yen into one shared currency so you can read the total bill at a glance."
     },
     "Wright's Law": {
@@ -1904,12 +1904,12 @@
     "Overshoot": {
         "title": "Temperature Overshoot",
         "plain": "Temporarily rising above the 1.5°C Paris benchmark around 2030 before deep emissions cuts and carbon removal bend global temperatures back down later in the century.",
-        "why": "Crossing 1.5°C is not an all-or-nothing cliff—keeping the peak lower (1.72°C vs. 2.77°C) and shorter dramatically limits permanent damage.",
-        "analogy": "Briefly running a fever before medicine brings it down—the peak temperature and how long it lasts matter hugely."
+        "why": "Crossing 1.5°C is not an all-or-nothing cliff, keeping the peak lower (1.72°C vs. 2.77°C) and shorter dramatically limits permanent damage.",
+        "analogy": "Briefly running a fever before medicine brings it down, the peak temperature and how long it lasts matter hugely."
     },
     "Tipping Point": {
         "title": "Earth System Tipping Point",
-        "plain": "A threshold where warming triggers a self-reinforcing shift—such as thawing permafrost releasing trapped methane or Amazon forest drying into savanna.",
+        "plain": "A threshold where warming triggers a self-reinforcing shift, such as thawing permafrost releasing trapped methane or Amazon forest drying into savanna.",
         "why": "Tipping points are why +2.8°C is far more disruptive than simply being a little warmer than +1.7°C.",
         "analogy": "Leaning back in a dining chair: it tilts smoothly until one tiny extra inch tips the whole chair over."
     },
@@ -1917,24 +1917,24 @@
         "title": "LULUCF (Land Use, Land-Use Change & Forestry)",
         "plain": "The net carbon released by clearing forests and draining peatlands minus the carbon absorbed by regrowing trees and healthy soils.",
         "why": "Halting deforestation in Brazil and Indonesia is one of the fastest, lowest-cost levers to slow global warming immediately.",
-        "analogy": "Earth's living sponge—cutting down rainforests squeezes stored carbon out, while restoring them soaks it back in."
+        "analogy": "Earth's living sponge, cutting down rainforests squeezes stored carbon out, while restoring them soaks it back in."
     },
     "CDR": {
         "title": "CDR (Carbon Dioxide Removal)",
-        "plain": "Nature-based and engineered methods—from reforestation and enhanced rock weathering to direct air capture—that actively pull CO₂ back out of the atmosphere.",
+        "plain": "Nature-based and engineered methods, from reforestation and enhanced rock weathering to direct air capture, that actively pull CO₂ back out of the atmosphere.",
         "why": "CDR cannot replace cutting fossil fuels, but it is essential for offsetting hard-to-abate farming/aviation emissions and cooling temperatures back below 1.5°C.",
-        "analogy": "Bailing water out of a boat with a bucket—it only works if you also plug the leak."
+        "analogy": "Bailing water out of a boat with a bucket, it only works if you also plug the leak."
     },
     "NGFS Phase V": {
         "title": "NGFS Phase V Climate Scenarios",
         "plain": "Standard economic stress-test models created by global central banks (Network for Greening the Financial System) to measure how warming and energy transitions affect GDP.",
         "why": "They show that unmitigated physical climate shocks drag down global wealth far more over time than investing early in clean grids.",
-        "analogy": "A bank stress test for the planet—checking whether fixing a leaky roof now costs less than replacing a flooded house later."
+        "analogy": "A bank stress test for the planet, checking whether fixing a leaky roof now costs less than replacing a flooded house later."
     },
     "Stranded Asset": {
         "title": "Stranded Fossil Asset",
         "plain": "A coal plant, oil field, or pipeline that loses financial value before the end of its expected life because cleaner alternatives become cheaper or rules tighten.",
-        "why": "Understanding stranded assets explains why legacy energy regions resist sudden mandates—and why durable policy funds local transition plans.",
+        "why": "Understanding stranded assets explains why legacy energy regions resist sudden mandates, and why durable policy funds local transition plans.",
         "analogy": "Building a brand-new DVD factory the year streaming takes off."
     },
     "Physical Risk": {
@@ -1945,13 +1945,13 @@
     },
     "Scrollytelling": {
         "title": "Scrollytelling (Scroll-Driven Visual Essay)",
-        "plain": "An interactive story format where scrolling down the page directly advances animations, camera framing, charts, or timelines—without forms or sliders.",
+        "plain": "An interactive story format where scrolling down the page directly advances animations, camera framing, charts, or timelines, without forms or sliders.",
         "why": "Lets the pace of reading physically control the visual argument so complex ideas land intuitively.",
         "analogy": "Think of it like flipping a flipbook at your own speed instead of pressing buttons on a remote."
     },
     "Aspect Ratio": {
         "title": "Aspect Ratio (Frame Shape)",
-        "plain": "The proportion between a film frame's width and height—such as wide 2.39:1 cinema scope versus boxy 1.33:1.",
+        "plain": "The proportion between a film frame's width and height, such as wide 2.39:1 cinema scope versus boxy 1.33:1.",
         "why": "Directors narrow the frame to make a scene feel trapped and claustrophobic, or widen it to emphasize isolation and open air.",
         "analogy": "Think of it like looking through a wide windshield versus peering through a narrow mail slot."
     },
@@ -1969,7 +1969,7 @@
     },
     "Right-of-Way": {
         "title": "Right-of-Way (Street Width)",
-        "plain": "The entire public strip between building fronts on opposite sides of a street—divided among sidewalks, trees, bike lanes, and car lanes.",
+        "plain": "The entire public strip between building fronts on opposite sides of a street, divided among sidewalks, trees, bike lanes, and car lanes.",
         "why": "How a city slices that width decides whether a street belongs to people on foot or becomes a high-speed car funnel.",
         "analogy": "Think of it like a household budget: every extra foot given to turning lanes comes straight out of sidewalks and shade."
     },
@@ -1977,7 +1977,7 @@
         "title": "Induced Demand / Congestion",
         "plain": "The traffic pattern where widening a car-only road temporarily eases delays, which encourages more housing and driving until the wider lanes clog right back up.",
         "why": "Explains why suburban arterial corridors stay jammed even after expensive multi-lane expansions.",
-        "analogy": "Think of loosening your belt to cure overeating—it buys relief for a minute, then fills right back in."
+        "analogy": "Think of loosening your belt to cure overeating, it buys relief for a minute, then fills right back in."
     },
     "Human Signal": {
         "title": "Human Signal (Editorial Voice)",
@@ -1989,7 +1989,7 @@
         "title": "30-Second Streaming Payout Threshold",
         "plain": "The industry rule where major music streaming services only count and pay for a stream once a listener stays past 0:30.",
         "why": "Pushed songwriters and labels to shrink song intros from 20+ seconds to under 5 seconds so listeners don't skip before the royalty triggers.",
-        "analogy": "Think of a restaurant that only gets paid if you stay seated past the appetizer—so every waiter sprints out with dessert first."
+        "analogy": "Think of a restaurant that only gets paid if you stay seated past the appetizer, so every waiter sprints out with dessert first."
     },
     "Dynamic Range": {
         "title": "Dynamic Range (Quiet vs. Loud Contrast)",
@@ -2006,7 +2006,7 @@
     "Net Profit Margin": {
         "title": "Net Profit Margin",
         "plain": "The exact share of a sale left over as true profit after ingredients, payroll, rent, utilities, taxes, and swipe fees are all paid.",
-        "why": "Independent restaurants typically average just 3%–7% net margin—meaning a $28 pasta dish clears about $1.40 on a good night.",
+        "why": "Independent restaurants typically average just 3%–7% net margin, meaning a $28 pasta dish clears about $1.40 on a good night.",
         "analogy": "Think of pouring a full pitcher of water through four sponges and measuring the small splash left in the cup."
     },
     "Delivery Commission": {
@@ -2017,14 +2017,14 @@
     },
     "Diegetic Sound": {
         "title": "Diegetic Sound (In-Scene Audio)",
-        "plain": "Any sound that actually happens inside the characters' world—laughter, wind, shouting, clinking glasses—as opposed to calm narration or background score.",
+        "plain": "Any sound that actually happens inside the characters' world, laughter, wind, shouting, clinking glasses, as opposed to calm narration or background score.",
         "why": "Cutting suddenly from quiet voiceover into loud diegetic sound makes a memory feel alive and physical instead of nostalgic.",
         "analogy": "Think of the difference between reading a story about a roller coaster and suddenly hearing the wind roar in your ears."
     },
     "Volta": {
         "title": "Volta (The Emotional Turn)",
         "plain": "The sharp pivot point in a speech, poem, or film scene where the speaker stops bargaining or reminiscing and faces the real truth.",
-        "why": "Every memorable monologue earns its ending by pivoting cleanly—like jumping from wild laughter straight into 'But that's not real, is it?'",
+        "why": "Every memorable monologue earns its ending by pivoting cleanly, like jumping from wild laughter straight into 'But that's not real, is it?'",
         "analogy": "Think of a hinge on a door: everything before it opens one room, and everything after it steps into another."
     },
     "YouTube IFrame API": {
@@ -2035,7 +2035,7 @@
     },
     "Cocktail Subsidy": {
         "title": "The Cocktail Subsidy Trap",
-        "plain": "The restaurant economic reality where high-margin bar drinks (~70% gross margin) quietly pay for a kitchen whose food dishes barely break even.",
+        "plain": "The restaurant economic reality where high-margin bar drinks (~70% gross margin) silently pay for a kitchen whose food dishes barely break even.",
         "why": "Explains why a restaurant packed every Friday night can still abruptly close when diners drink less or switch to delivery apps.",
         "analogy": "Think of a movie theater that barely breaks even on tickets and survives almost entirely on popcorn and soda."
     },
@@ -2043,18 +2043,18 @@
         "title": "Half-Life (Clearance Time)",
         "plain": "The amount of time it takes your body to clear exactly 50% of a substance from your bloodstream.",
         "why": "For average caffeine metabolism (~5 hours), half of a 2:30 PM coffee is still active at 7:30 PM and a quarter is still active at 12:30 AM.",
-        "analogy": "Think of an ice cube that shrinks to half its size every 5 hours—it takes several cycles before the glass is actually empty."
+        "analogy": "Think of an ice cube that shrinks to half its size every 5 hours, it takes several cycles before the glass is actually empty."
     },
     "Adenosine": {
         "title": "Adenosine (Sleep-Pressure Signal)",
         "plain": "A natural chemical that slowly accumulates in your brain every hour you stay awake, creating the urge to sleep.",
-        "why": "Caffeine works by parking in adenosine's receptors like a fake key—hiding tiredness temporarily without clearing the buildup underneath.",
+        "why": "Caffeine works by parking in adenosine's receptors like a fake key, hiding tiredness temporarily without clearing the buildup underneath.",
         "analogy": "Think of adenosine like water filling a bucket all day; caffeine puts a lid over the gauge so you can't see how full it is."
     },
     "Homeostatic Sleep Pressure": {
         "title": "Homeostatic Sleep Pressure (Process S)",
         "plain": "The biological drive for sleep that grows stronger the longer you have been awake and drains away while you sleep.",
-        "why": "Explains why pulling an all-nighter makes sleep feel urgent—and why late naps or caffeine can scramble your evening sleepiness.",
+        "why": "Explains why pulling an all-nighter makes sleep feel urgent, and why late naps or caffeine can scramble your evening sleepiness.",
         "analogy": "Think of it like hunger for sleep: the longer since your last full meal, the louder the signal gets."
     },
     "Pharmacokinetics": {
@@ -2087,11 +2087,11 @@
         "title": "ACWR (Acute:Chronic Workload Ratio)",
         "plain": "This week's training load divided by your average weekly load over the last 4 weeks.",
         "why": "Staying near 0.80x–1.25x builds fitness steadily, while sudden spikes above 1.30x sharply raise injury and burnout risk.",
-        "analogy": "Think of it like comparing this week's credit-card bill against your monthly income—a sudden 2x spike puts you in the red."
+        "analogy": "Think of it like comparing this week's credit-card bill against your monthly income, a sudden 2x spike puts you in the red."
     },
     "Polarized Training": {
         "title": "Polarized (80/20) Training",
-        "plain": "Spending roughly 80% of your cardio time genuinely easy (Zone 1–2) and keeping only ~20% truly hard.",
+        "plain": "Spending roughly 80% of your cardio time easy (Zone 1–2) and keeping only ~20% truly hard.",
         "why": "Avoids the exhausting middle 'Gray Zone' so you arrive fresh enough for quality hard sessions and recover cleanly.",
         "analogy": "Think of high-contrast lighting: keep easy days truly easy so your hard days can actually count."
     },
@@ -2099,11 +2099,11 @@
         "title": "The 'Gray Zone' Trap",
         "plain": "Moderate-hard workouts done too fast to recover easily, yet too fatigued to spark top-end fitness adaptations.",
         "why": "Many enthusiastic exercisers live in the Gray Zone 5 days a week and stall out by Week 5 feeling constantly sore.",
-        "analogy": "Think of driving in second gear on the highway—the engine screams and burns fuel without going very fast."
+        "analogy": "Think of driving in second gear on the highway, the engine screams and burns fuel without going very fast."
     },
     "Allostatic Load": {
         "title": "Allostatic Load (Total Stress Budget)",
-        "plain": "The combined wear-and-tear placed on your body by every stressor at once—short sleep, work deadlines, emotional friction, and hard workouts.",
+        "plain": "The combined wear-and-tear placed on your body by every stressor at once, short sleep, work deadlines, emotional friction, and hard workouts.",
         "why": "Your nervous system uses one shared recovery account, so a brutal work week shrinks how much hard training you can safely absorb.",
         "analogy": "Think of one shared backpack: heavy rocks from work leave less room for heavy gym loads."
     },
@@ -2111,30 +2111,30 @@
         "title": "Ultradian Rhythm (~90-Minute Focus Wave)",
         "plain": "A natural ~90-minute biological cycle of higher alertness followed by a ~20-minute dip that repeats throughout the day.",
         "why": "Working in 90-minute waves with real 20-minute breaks matches how your brain actually sustains deep concentration.",
-        "analogy": "Think of ocean tides on a smaller scale—riding the crest and resting in the trough beats swimming nonstop."
+        "analogy": "Think of ocean tides on a smaller scale, riding the crest and resting in the trough beats swimming nonstop."
     },
     "Attention Residue": {
         "title": "Attention Residue",
         "plain": "The lingering mental drag left behind in working memory when you switch tasks or glance at messages mid-project.",
         "why": "Even a 30-second inbox check during a break leaves part of your brain stuck on that message for 15–20 minutes.",
-        "analogy": "Think of trying to paint over wet paint—switching too quickly smudges both canvases."
+        "analogy": "Think of trying to paint over wet paint, switching too quickly smudges both canvases."
     },
     "Vagal Tone": {
         "title": "Vagal Tone (Nervous-System Brake)",
-        "plain": "How effectively your Vagus Nerve—the main cable of your rest-and-digest system—can smoothly slow your heart rate after stress.",
+        "plain": "How effectively your Vagus Nerve, the main cable of your rest-and-digest system, can smoothly slow your heart rate after stress.",
         "why": "Long, slow exhales directly activate the vagal brake in seconds, shifting your body out of fight-or-flight.",
-        "analogy": "Think of vagal tone like responsive brakes on a bike—helping you slow down smoothly when a hill gets steep."
+        "analogy": "Think of vagal tone like responsive brakes on a bike, helping you slow down smoothly when a hill gets steep."
     },
     "Respiratory Sinus Arrhythmia": {
         "title": "Respiratory Sinus Arrhythmia (RSA)",
         "plain": "The healthy, normal pattern where your heart beats slightly faster while you inhale and slows down while you exhale.",
-        "why": "Proves that breathing isn't just 'mindfulness'—extending your exhale physically slows your pacemaker beat-by-beat.",
+        "why": "Proves that breathing isn't just 'mindfulness', extending your exhale physically slows your pacemaker beat-by-beat.",
         "analogy": "Think of a gentle seesaw connecting your lungs and heart rate on every single breath."
     },
     "Physiological Sigh": {
         "title": "Physiological Sigh",
         "plain": "Two quick inhales through the nose (one full breath plus a short top-off) followed by one long, slow exhale.",
-        "why": "Re-inflates tiny collapsed air sacs in the lungs and offloads carbon dioxide rapidly—one of the fastest ways to calm acute stress.",
+        "why": "Re-inflates tiny collapsed air sacs in the lungs and offloads carbon dioxide rapidly, one of the fastest ways to calm acute stress.",
         "analogy": "Think of shaking open a folded paper bag with a second quick puff before letting all the air out slowly."
     },
     "Baroreflex Resonance": {
@@ -2173,7 +2173,7 @@
         "title": "HPA Axis (Stress-Hormone Command Loop)",
         "plain": "The communication loop linking your brain (hypothalamus and pituitary) to your adrenal glands to release cortisol and adrenaline under pressure.",
         "why": "Because work stress, short sleep, and intense workouts all pull the same HPA lever, they draw from one shared daily stress bucket.",
-        "analogy": "Think of one central dispatch switchboard answering every alarm in the building—whether it's a gym sprint or a tense email."
+        "analogy": "Think of one central dispatch switchboard answering every alarm in the building, whether it's a gym sprint or a tense email."
     },
     "Sleep Architecture": {
         "title": "Sleep Architecture",
@@ -2183,20 +2183,20 @@
     },
     "Hypnogram": {
         "title": "Hypnogram (Sleep Stage Timeline)",
-        "plain": "A stepped chart that traces which sleep stage—Awake, REM, Light, or Deep N3—your brain occupies every few minutes from lights-out to wake-up.",
+        "plain": "A stepped chart that traces which sleep stage, Awake, REM, Light, or Deep N3, your brain occupies every few minutes from lights-out to wake-up.",
         "why": "Makes invisible nighttime disruptions (like 3:30 AM alcohol rebound or an overheated bedroom) immediately obvious at a glance.",
         "analogy": "Think of a hypnogram like a flight altitude map showing when you cruised in deep sleep versus bumped through turbulence."
     },
     "REM Sleep": {
         "title": "REM Sleep (Rapid Eye Movement)",
         "plain": "The vivid dreaming stage concentrated mostly in the second half of the night when your brain consolidates memories, creativity, and emotional steadiness.",
-        "why": "Alcohol and short sleep cut into the final 2–3 hours of the night first—disproportionately robbing REM sleep.",
+        "why": "Alcohol and short sleep cut into the final 2–3 hours of the night first, disproportionately robbing REM sleep.",
         "analogy": "Think of REM sleep like overnight file-sorting and emotional therapy running while your body stays still."
     },
     "Warm Bath Effect": {
         "title": "The Warm Bath Effect (Core-Temp Drop)",
         "plain": "The counterintuitive drop in internal core body temperature that happens after taking a warm shower or bath ~90 minutes before bed.",
-        "why": "Warm water pulls blood to your hands, feet, and skin surface so heat radiates out rapidly once you step into a cool bedroom—helping you fall asleep faster and reach deeper N3 sleep.",
+        "why": "Warm water pulls blood to your hands, feet, and skin surface so heat radiates out rapidly once you step into a cool bedroom, helping you fall asleep faster and reach deeper N3 sleep.",
         "analogy": "Think of opening a radiator valve so the engine dumps heat quickly once you pull into the garage."
     },
     "H+T Index": {
@@ -2213,25 +2213,25 @@
     },
     "15-Minute City": {
         "title": "15-Minute Neighborhood",
-        "plain": "A neighborhood where daily essentials—groceries, coffee, parks, transit, and friends—sit within a 15-minute walk or bike ride of your front door.",
+        "plain": "A neighborhood where daily essentials, groceries, coffee, parks, transit, and friends, sit within a 15-minute walk or bike ride of your front door.",
         "why": "Cutting mandatory car trips gives back hours every week and multiplies casual, unplanned run-ins with neighbors.",
         "analogy": "Like a college campus where everything you need is a short walk away instead of a 20-minute highway merge."
     },
     "Third Place": {
         "title": "Third Place",
-        "plain": "A welcoming neighborhood hangout that isn't home (first place) or work (second place)—like a corner café, library, park bench, or local pub.",
-        "why": "Third places make friendships effortless because you bump into people naturally instead of scheduling calendar invites three weeks out.",
+        "plain": "A welcoming neighborhood hangout that isn't home (first place) or work (second place), like a corner café, library, park bench, or local pub.",
+        "why": "Third places make friendships smooth because you bump into people naturally instead of scheduling calendar invites three weeks out.",
         "analogy": "Like the living room you share with your neighborhood."
     },
     "Weak Ties": {
         "title": "Weak Ties",
-        "plain": "Friendly everyday acquaintances—the barista, the dog-walker on your block, a friend-of-a-friend you see at trivia.",
+        "plain": "Friendly everyday acquaintances, the barista, the dog-walker on your block, a friend-of-a-friend you see at trivia.",
         "why": "Sociology research shows weak ties drive both daily happiness and surprising job or life breakthroughs far more than people realize.",
         "analogy": "Like loose bridges connecting your close friend group to the rest of the city."
     },
     "Missing Middle": {
         "title": "Missing Middle Housing",
-        "plain": "Human-scale homes that sit between a big suburban house and a glass high-rise—like rowhouses, duplexes, triplexes, and small courtyard apartments.",
+        "plain": "Human-scale homes that sit between a big suburban house and a glass high-rise, like rowhouses, duplexes, triplexes, and small courtyard apartments.",
         "why": "They add enough neighbors to keep corner shops and buses alive without turning a street into a towering canyon.",
         "analogy": "Like the medium-sized clothes on a rack when a store only stocks XS and XXL."
     },
@@ -2239,7 +2239,7 @@
         "title": "Renter Discipline Rate",
         "plain": "The share of your monthly savings (when renting costs less than owning) that you actually invest instead of spending on lifestyle upgrades.",
         "why": "Renting beats buying on a spreadsheet only if you invest the difference; buying acts like a forced savings account for people who tend to spend extra cash.",
-        "analogy": "Like canceling a $100 subscription—it only grows your savings if you move that $100 into investments instead of ordering extra takeout."
+        "analogy": "Like canceling a $100 subscription, it only grows your savings if you move that $100 into investments instead of ordering extra takeout."
     },
     "Closing Friction": {
         "title": "Round-Trip Transaction Friction",
@@ -2256,7 +2256,7 @@
     "Serendipity Dividend": {
         "title": "Urban Serendipity Dividend",
         "plain": "The extra concerts, spontaneous dinners, career run-ins, and new friendships that happen simply because thousands of interesting people live within 20 minutes of you.",
-        "why": "Cost-of-living calculators only count rent and groceries—they assign $0 to the experiences and opportunities that actually make a city worth paying for.",
+        "why": "Cost-of-living calculators only count rent and groceries, they assign $0 to the experiences and opportunities that actually make a city worth paying for.",
         "analogy": "Like paying slightly more for a festival pass where 40 great bands are a 5-minute walk apart."
     },
     "Break-Even Mileage": {
@@ -2268,56 +2268,56 @@
     "Surface Parking Tax": {
         "title": "Hidden Surface Parking Cost",
         "plain": "The invisible extra rent, longer walking distances, and summer heat caused when neighborhoods devote huge lots to 'free' car storage.",
-        "why": "Parking isn't free—businesses and landlords fold the cost of concrete and wasted land into your rent and grocery bill even if you don't own a car.",
+        "why": "Parking isn't free, businesses and landlords fold the cost of concrete and wasted land into your rent and grocery bill even if you don't own a car.",
         "analogy": "Like a restaurant adding a mandatory $8 valet fee onto every salad whether you drove or walked."
     },
     "Effective Hourly Rate": {
         "title": "After-Tax Effective Hourly Wage",
-        "plain": "Your take-home pay divided by the hours you actually spend working—used to put an honest dollar value on unpaid weekly commuting.",
+        "plain": "Your take-home pay divided by the hours you actually spend working, used to put an honest dollar value on unpaid weekly commuting.",
         "why": "Saving $200/month in rent by adding 8 unpaid hours of highway traffic every week means you're effectively working a second job for $6/hour.",
         "analogy": "Like checking whether a 'free' 2-hour rebate errand is actually worth your Saturday morning."
     },
     "Filter Precision": {
         "title": "Online Filter Precision",
         "plain": "How fast the internet lets you find people who share a super-specific hobby, background, or quirk without living near them.",
-        "why": "Virtual communities shine when you want 40 people who love an obscure synth genre or niche book—something a small town rarely offers locally.",
+        "why": "Virtual communities shine when you want 40 people who love an obscure synth genre or niche book, something a small town rarely offers locally.",
         "analogy": "Like searching a giant digital library by exact keyword instead of browsing one neighborhood shelf."
     },
     "Unplug Fragility": {
         "title": "Unplug Fragility",
         "plain": "How quickly a social network goes quiet if you log off an app, stop posting, or need real-world help like an airport ride or soup when you're sick.",
         "why": "Purely online friendships can feel lively on screen yet vanish the moment you close Discord or need someone physically in the room.",
-        "analogy": "Like a bright neon sign that looks warm from across the street—until someone pulls the plug."
+        "analogy": "Like a bright neon sign that looks warm from across the street, until someone pulls the plug."
     },
     "Ambient Presence": {
         "title": "Ambient Social Presence",
-        "plain": "The calm sense of belonging you absorb just by sharing sidewalks, parks, and neighborhood cafes with familiar faces—even without scheduling a hangout.",
+        "plain": "The calm sense of belonging you absorb just by sharing sidewalks, parks, and neighborhood cafes with familiar faces, even without scheduling a hangout.",
         "why": "Low-pressure repeated run-ins turn strangers into casual acquaintances and acquaintances into close friends with almost zero calendar friction.",
         "analogy": "Like background warmth from a fireplace versus having to strike a match every single time you want heat."
     },
     "Cost per Used Sq Ft": {
         "title": "Cost per Actually Used Square Foot",
-        "plain": "Your monthly housing cost divided only by the rooms you genuinely use every day—stripping out dusty formal dining rooms, extra hallways, and storage garages.",
+        "plain": "Your monthly housing cost divided only by the rooms you use every day, stripping out dusty formal dining rooms, extra hallways, and storage garages.",
         "why": "A cheaper per-square-foot suburban house can actually cost just as much per *lived-in* square foot once you ignore rooms that sit empty 95% of the year.",
         "analogy": "Like paying less per ounce for a giant warehouse club tub of spinach when half of it wilts in the back of the fridge."
     },
     "Shared Living Room": {
         "title": "The City as Your Shared Living Room",
-        "plain": "All the walkable neighborhood amenities—parks, patios, corner cafes, libraries, gyms—that expand your usable daily life beyond your apartment walls.",
+        "plain": "All the walkable neighborhood amenities, parks, patios, corner cafes, libraries, gyms, that expand your usable daily life beyond your apartment walls.",
         "why": "You don't need to buy, heat, or clean a 200-square-foot private library or backyard if a sunlit neighborhood park and cafe sit three minutes away.",
         "analogy": "Like sharing a commercial espresso machine with your block instead of buying, descaling, and storing one on your own counter."
     },
     "Orbit Porosity": {
         "title": "Weekly Orbit Porosity",
         "plain": "How open your everyday Monday-through-Sunday routine is to unplanned human run-ins, neighborhood stops, and spontaneous walks.",
-        "why": "A 'closed windshield loop' (garage to highway to desk to couch) filters out accidental connection—even if you technically live in a busy metro area.",
+        "why": "A 'closed windshield loop' (garage to highway to desk to couch) filters out accidental connection, even if you technically live in a busy metro area.",
         "analogy": "Like a screen porch that lets the breeze in versus a sealed glass capsule."
     },
     "Parking Minimums": {
         "title": "Mandatory Parking Minimums",
-        "plain": "City zoning laws forcing apartments, restaurants, and shops to build a fixed number of parking spaces—even when neighbors walk, bike, or take transit.",
-        "why": "Mandatory minimums eat up to half of a commercial district in asphalt, push buildings farther apart, and quietly inflate rents for everyone.",
-        "analogy": "Like a law forcing every restaurant to include a mandatory side of steak on every plate—and charging vegetarians for it too."
+        "plain": "City zoning laws forcing apartments, restaurants, and shops to build a fixed number of parking spaces, even when neighbors walk, bike, or take transit.",
+        "why": "Mandatory minimums eat up to half of a commercial district in asphalt, push buildings farther apart, and silently inflate rents for everyone.",
+        "analogy": "Like a law forcing every restaurant to include a mandatory side of steak on every plate, and charging vegetarians for it too."
     },
     "Unbundled Parking": {
         "title": "Unbundled Parking",
@@ -2333,7 +2333,7 @@
     },
     "Dead-Time Tax": {
         "title": "Windshield Dead-Time Tax",
-        "plain": "The share of travel time where your hands, eyes, and attention are locked onto traffic—unlike walking (which counts as exercise) or riding rail (where you can read or decompress).",
+        "plain": "The share of travel time where your hands, eyes, and attention are locked onto traffic, unlike walking (which counts as exercise) or riding rail (where you can read or decompress).",
         "why": "Forty minutes behind a steering wheel in stop-and-go traffic drains vastly more waking energy than a 35-minute train ride or 20-minute walk.",
         "analogy": "Like sitting in a waiting room with no phone or book versus reading a novel in a sunny café."
     },
@@ -2351,14 +2351,14 @@
     },
     "Career Optionality": {
         "title": "Career-Switching Optionality",
-        "plain": "How many strong employers in your field sit within a realistic commute—so if a boss changes or layoffs hit, you can switch jobs without selling your house or uprooting your life again.",
+        "plain": "How many strong employers in your field sit within a realistic commute, so if a boss changes or layoffs hit, you can switch jobs without selling your house or uprooting your life again.",
         "why": "Dense metros act as quiet career insurance; moving to a low-employer town for one remote job creates high risk if return-to-office rules change.",
         "analogy": "Like living near 12 grocery stores instead of relying on one corner shop that might close next spring."
     },
     "Social Rebuild Lag": {
         "title": "Social Rebuild Lag (12–24 Months)",
         "plain": "The realistic time and effort it takes after moving to a new city to go from polite acquaintances back to close friends who'd pick you up from the airport.",
-        "why": "Spreadsheet relocation calculators count $0 for starting over socially—even though loneliness in Year 1 is the #1 reason people regret a 'cheaper' move.",
+        "why": "Spreadsheet relocation calculators count $0 for starting over socially, even though loneliness in Year 1 is the #1 reason people regret a 'cheaper' move.",
         "analogy": "Like replanting a mature shade tree: the new sapling will grow, but you won't sit under its shade this summer."
     },
     "Basic Donor Data Matching": {
@@ -2399,7 +2399,7 @@
     "Hit the Post": {
         "title": "Hit the Post",
         "plain": "In music radio, 'hitting the post' means stopping right before a song's vocals begin; on NPR's news broadcast clock, 'posts' are also the exact second local stations cut away.",
-        "why": "Whether you are introducing a track on a Music Tier station or handing off a live news feed, timing the exact second keeps the transition seamless."
+        "why": "Whether you are introducing a track on a Music Tier station or handing off a live news feed, timing the exact second keeps the transition smooth."
     },
     "Button Music": {
         "title": "Button Music",
@@ -2648,7 +2648,7 @@
             : '';
         pop.innerHTML =
             '<div class="lab-jp-head">' +
-                '<span class="lab-jp-tag">Plain-English Definition</span>' +
+                '<span class="lab-jp-tag">Clear Definition</span>' +
                 '<span class="lab-jp-title">' + esc(entry.title) + '</span>' +
             '</div>' +
             '<p class="lab-jp-plain">' + esc(entry.plain) + '</p>' +
@@ -2737,7 +2737,7 @@
             const tables = scope.tagName === 'TABLE' ? [scope] : Array.from(scope.querySelectorAll('table'));
             for (const tbl of tables) {
                 if (!tbl || tbl.dataset.labMobTableDone === '1') continue;
-                // Skip tables that already have bespoke mobile card renderers or live inside drawers
+                // Skip tables that already have custom mobile card renderers or live inside drawers
                 if (tbl.closest('.is-desktop-roster, .is-desktop-table, .lab-bp-drawer, .lab-jargon-popover')) continue;
 
                 const headCells = Array.from(tbl.querySelectorAll('thead th'));

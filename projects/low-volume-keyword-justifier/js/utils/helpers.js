@@ -48,7 +48,7 @@ export function calculateKeywordMatchup(inputs) {
 }
 
 export function buildClientPitch(inputs, math) {
-    return `Even though "${inputs.bofuKeyword}" only shows ${inputs.bofuVol} monthly searches in SEO tools (${math.volumeRatio}x smaller than "${inputs.tofuKeyword}"), everyone searching it is actively ready to evaluate vendors. At a ${formatCurrency(inputs.acv)} average contract value, capturing Page 1 for this single buyer keyword projects ${formatCurrency(math.bofu.arrYr)}/year in closed ARR (~${math.bofu.dealsYr} deals) versus ${formatCurrency(math.tofu.arrYr)}/year from the high-volume glossary post—making the low-volume term ${math.multiplier}x more valuable to pipeline.`;
+    return `Even though "${inputs.bofuKeyword}" only shows ${inputs.bofuVol} monthly searches in SEO tools (${math.volumeRatio}x smaller than "${inputs.tofuKeyword}"), everyone searching it is actively ready to evaluate vendors. At a ${formatCurrency(inputs.acv)} average contract value, capturing Page 1 for this single buyer keyword projects ${formatCurrency(math.bofu.arrYr)}/year in closed ARR (~${math.bofu.dealsYr} deals) versus ${formatCurrency(math.tofu.arrYr)}/year from the high-volume glossary post, making the low-volume term ${math.multiplier}x more valuable to pipeline.`;
 }
 
 export async function copyToClipboard(text, buttonEl, defaultLabel) {

@@ -14,7 +14,7 @@ export function buildAsdHuddleBrief({ clientName, gauges, diag }) {
     const gaugeLines = FUNNEL_LAYERS.map(l => `  - ${l.name} (${l.metric}): ${statusText[gauges[l.id]]}`);
 
     return [
-        `ASSOCIATE DIRECTOR (AsD) STRATEGY HUDDLE BRIEF — ${clientName.toUpperCase()}`,
+        `ASSOCIATE DIRECTOR (AsD) STRATEGY HUDDLE BRIEF, ${clientName.toUpperCase()}`,
         `Diagnosis: ${diag.badge}`,
         '==================================================',
         '',

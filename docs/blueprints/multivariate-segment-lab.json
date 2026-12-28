@@ -7,10 +7,10 @@
   "track": "Track 06 • Website & Email Checkers",
   "oneLiner": "Drop in your own A/B test sends, clicks, and conversions for instant 95% z-test confidence and sample-size guidance, or test how Apple Mail Privacy Protection skews open rates.",
   "problem": "Teams routinely declare fake A/B winners on tiny sample sizes (or Apple MPP-inflated open rates), rolling out losing copy to hundreds of thousands of subscribers.",
-  "analogy": "Think of it like a home inspector walking through a website or email campaign with a flashlight before launch day—catching broken DNS records, missing redirects, or spam triggers before visitors ever see them.",
+  "analogy": "Think of it like a home inspector walking through a website or email campaign with a flashlight before launch day, catching broken DNS records, missing redirects, or spam triggers before visitors ever see them.",
   "ingredients": {
     "staticData": "Separate data file(s) (js/data/segmentsData.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
-    "liveFeeds": "None — runs 100% offline inside your browser using zero external servers or API keys.",
+    "liveFeeds": "None: runs 100% offline inside your browser using no external servers or API keys.",
     "storagePrivacy": "100% private in browser memory: nothing is sent to a server or stored in an account. Refreshing gives you a clean slate."
   },
   "howItWorksSteps": [
@@ -19,8 +19,8 @@
       "detail": "When Multivariate & Segment Metrics Lab opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
     },
     {
-      "title": "Step 2: Translate your inputs through plain-English rules",
-      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like computeSignificance, evaluateCustomVariants, buildStrategyMemo, buildCustomCampaignMemo) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+      "title": "Step 2: Translate your inputs through the underlying rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like computeSignificance, evaluateCustomVariants, buildStrategyMemo, buildCustomCampaignMemo) converts your choices into clean numbers, percentages, or categories using transparent formulas, no mystery black box."
     },
     {
       "title": "Step 3: Check thresholds & build verdicts",
@@ -80,7 +80,7 @@
     "Create a new folder named multivariate-segment-lab/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
     "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
     "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/segmentsData.js) so changing words or weights never risks breaking code.",
-    "Write one clean calculation function modeled after computeSignificance() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Write one clean calculation function modeled after computeSignificance() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).",
     "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
     "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
   ],

@@ -5,12 +5,12 @@
   "parentWorkbench": "human-os-workbench",
   "parentTitle": "Human Operating System Workbench",
   "track": "Track 07 • Social & Human Experiments",
-  "oneLiner": "Decode hidden fixed-mindset traps inside 32 everyday compliments, critiques, and self-talk lines—or paste any custom sentence to X-ray it into Process Praise and build a household Scripting Sheet.",
+  "oneLiner": "Decode hidden fixed-mindset traps inside 32 everyday compliments, critiques, and self-talk lines, or paste any custom sentence to X-ray it into Process Praise and build a household Scripting Sheet.",
   "problem": "Turns a messy, hard-to-visualize decision into clear, interactive numbers you can test in seconds inside The Praise & Monologue X-Ray.",
-  "analogy": "Think of it like a calm flight simulator for everyday human life—letting you practice tough conversations, fairer group gatherings, or better daily habits in a zero-stakes sandbox before real life happens.",
+  "analogy": "Think of it like a calm flight simulator for everyday human life, letting you practice tough conversations, fairer group gatherings, or better daily habits in a zero-stakes sandbox before real life happens.",
   "ingredients": {
     "staticData": "Separate data file(s) (js/data/phrasesData.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
-    "liveFeeds": "None — runs 100% offline inside your browser using zero external servers or API keys.",
+    "liveFeeds": "None: runs 100% offline inside your browser using no external servers or API keys.",
     "storagePrivacy": "100% private in browser memory: nothing is sent to a server or stored in an account. Refreshing gives you a clean slate."
   },
   "howItWorksSteps": [
@@ -19,8 +19,8 @@
       "detail": "When The Praise & Monologue X-Ray opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
     },
     {
-      "title": "Step 2: Translate your inputs through plain-English rules",
-      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like analyzeCustomPhrase) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+      "title": "Step 2: Translate your inputs through the underlying rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like analyzeCustomPhrase) converts your choices into clean numbers, percentages, or categories using transparent formulas, no mystery black box."
     },
     {
       "title": "Step 3: Check thresholds & build verdicts",
@@ -56,7 +56,7 @@
       "selector": "#scanBtn",
       "name": "X-Ray Phrase",
       "kind": "Button",
-      "whatItDoes": "Triggers \"X-Ray Phrase\"—loading a preset scenario, running a check, or switching views.",
+      "whatItDoes": "Triggers \"X-Ray Phrase\", loading a preset scenario, running a check, or switching views.",
       "behindTheScenes": "Clicking #scanBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
       "howToBuild": "Create <button type=\"button\" id=\"scanBtn\">X-Ray Phrase</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
       "whereItLives": "index.html (#scanBtn) → wired in js/main.js"
@@ -65,7 +65,7 @@
       "selector": "#sheetCount",
       "name": "My Scripting Sheet ( 0 )",
       "kind": "Button",
-      "whatItDoes": "Triggers \"My Scripting Sheet ( 0 )\"—loading a preset scenario, running a check, or switching views.",
+      "whatItDoes": "Triggers \"My Scripting Sheet ( 0 )\", loading a preset scenario, running a check, or switching views.",
       "behindTheScenes": "Clicking #sheetCount updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
       "howToBuild": "Create <button type=\"button\" id=\"sheetCount\">My Scripting Sheet ( 0 )</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
       "whereItLives": "index.html (#sheetCount) → wired in js/main.js"
@@ -74,7 +74,7 @@
       "selector": "#flipAllBtn",
       "name": "Flip All Cards to Growth",
       "kind": "Button",
-      "whatItDoes": "Triggers \"Flip All Cards to Growth\"—loading a preset scenario, running a check, or switching views.",
+      "whatItDoes": "Triggers \"Flip All Cards to Growth\", loading a preset scenario, running a check, or switching views.",
       "behindTheScenes": "Clicking #flipAllBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
       "howToBuild": "Create <button type=\"button\" id=\"flipAllBtn\">Flip All Cards to Growth</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
       "whereItLives": "index.html (#flipAllBtn) → wired in js/main.js"
@@ -83,7 +83,7 @@
       "selector": "#resetFlipBtn",
       "name": "Reset Cards",
       "kind": "Button",
-      "whatItDoes": "Triggers \"Reset Cards\"—loading a preset scenario, running a check, or switching views.",
+      "whatItDoes": "Triggers \"Reset Cards\", loading a preset scenario, running a check, or switching views.",
       "behindTheScenes": "Clicking #resetFlipBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
       "howToBuild": "Create <button type=\"button\" id=\"resetFlipBtn\">Reset Cards</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
       "whereItLives": "index.html (#resetFlipBtn) → wired in js/main.js"
@@ -120,7 +120,7 @@
     "Create a new folder named praise-monologue-xray/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
     "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
     "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/phrasesData.js) so changing words or weights never risks breaking code.",
-    "Write one clean calculation function modeled after analyzeCustomPhrase() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Write one clean calculation function modeled after analyzeCustomPhrase() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).",
     "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
     "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
   ],

@@ -1,24 +1,24 @@
-# Concert Fee & Festival Pass Auditor — Complete Guide & Step-by-Step User Manual
+# Concert Fee & Festival Pass Auditor, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 02 — Honest Money, Odds & Deal Calculators  
+**Track:** Track 02, Honest Money, Odds & Deal Calculators  
 **Category Tag:** Fee Stripper • Paste Real Posters  
 **Live Tool:** `https://cgibsonlab.com/projects/concert-fee-auditor/`  
 **Source Folder:** `/projects/concert-fee-auditor/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/concert-fee-auditor))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Expose hidden ticketing and resale markups on single shows, or paste a real festival poster and check off only the bands you care about to get your honest Cost Per Act.
 
-Strip hidden service, parking, and resale fees off concert tickets—or switch to Festival Value Check , paste any real festival lineup poster , click the exact artists you actually want to see, and compute your honest Cost Per Must-See Act .
+Strip hidden service, parking, and resale fees off concert tickets, or switch to Festival Value Check , paste any real festival lineup poster , click the exact artists you actually want to see, and compute your honest Cost Per Must-See Act .
 
 ## 2. Why It Works (The Problem, Logic & Takeaway)
 
-* **The Real-World Problem It Solves:** A “$65 concert ticket” quietly turns into $118 at checkout after fees and parking—and a $450 festival wristband looks cheap until you check off how few bands on the poster you genuinely want to see.
+* **The Real-World Problem It Solves:** A “$65 concert ticket” turns into $118 at checkout after fees and parking, and a $450 festival wristband looks cheap until you check off how few bands on the poster you really want to see.
 * **Why This Approach Works:** Use Mode 1 (Ticket Fee Stripper) to expose hidden checkout inflation %, or Mode 2 (Festival Value Check) to paste a real festival poster list, click off your must-see bands, and compare Cost Per Act against standalone club shows.
-* **The Bigger Takeaway:** Delivers instant consumer pricing transparency for live-music fans—turning a real festival poster into honest per-act value math in 20 seconds.
+* **The Bigger Takeaway:** Delivers instant consumer pricing transparency for live-music fans, turning a real festival poster into honest per-act value math in 20 seconds.
 
 ## 3. How It Works Under the Hood (Architecture & Capabilities)
 
@@ -31,20 +31,20 @@ Strip hidden service, parking, and resale fees off concert tickets—or switch t
 | File | Role in the Project |
 | :--- | :--- |
 | `index.html` | Semantic page structure, onboarding framing, walkthrough drawer, and live workspace containers (+ automatic Lab Jargon Tooltips). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
 
 ### Quick-Start Walkthrough (How It Works, Fast Walkthrough & Strategy Notes)
-1. A “$65 concert ticket” quietly turns into $118 at checkout after fees and parking—and a $450 festival wristband looks cheap until you check off how few bands on the poster you genuinely want to see.
+1. A “$65 concert ticket” turns into $118 at checkout after fees and parking, and a $450 festival wristband looks cheap until you check off how few bands on the poster you really want to see.
 2. Use Mode 1 (Ticket Fee Stripper) to expose hidden checkout inflation %, or Mode 2 (Festival Value Check) to paste a real festival poster list, click off your must-see bands, and compare Cost Per Act against standalone club shows.
-3. Delivers instant consumer pricing transparency for live-music fans—turning a real festival poster into honest per-act value math in 20 seconds.
+3. Delivers instant consumer pricing transparency for live-music fans, turning a real festival poster into honest per-act value math in 20 seconds.
 4. Ticketing checkout screens separate “face value” from service charges, facility fees, and resale markups until you’re already committed.
 5. Now upgraded with a Paste a Real Festival Lineup checker in Mode 2: paste any festival poster (bullet list, comma list, or Artist (Time, Stage) schedule), tap only the artists you care about seeing, and watch your real Cost Per Must-See Act update live.
 6. Strip hidden ticket fees: In Mode 1: Ticket Fee Stripper , test presets like Arena Show + Fees vs. Resale Markup Trap to expose the exact Hidden Fee Markup % .
 7. Paste a real festival lineup: Click Mode 2: Festival Value Check , paste a festival poster list into the blue Paste Real Festival Lineup box, and click Load Lineup Chips .
-8. Check off only the bands you care about: Click the artist chips you genuinely want to see—your Must-See Acts counter and Real Cost Per Act recalculate automatically.
+8. Check off only the bands you care about: Click the artist chips you really want to see, your Must-See Acts counter and Real Cost Per Act recalculate automatically.
 9. Share the verdict: Click Copy Concert Math Verdict to paste your honest breakdown (including your checked artists) into your group chat.
 
 ### Segment-by-Segment & Element Guide
@@ -58,8 +58,8 @@ As you move top-to-bottom (or across panels), the interactive workspace is organ
 * **The Backstory**
 * **How to Try It Out (30 Seconds)**
 * **Choose Your Live-Music Reality Check**
-* **Ticket Fee Stripper — Face Value vs. Real Checkout Cost**
-* **Festival Pass Value Check — True Cost Per Must-See Act**
+* **Ticket Fee Stripper, Face Value vs. Real Checkout Cost**
+* **Festival Pass Value Check, True Cost Per Must-See Act**
 
 **3. Mode, Tab & Preset Switchers**
 Click any of these view/preset buttons to instantly switch modes or load realistic sample scenarios without refreshing the page:

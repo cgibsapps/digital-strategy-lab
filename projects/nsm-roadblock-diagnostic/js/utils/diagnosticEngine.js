@@ -6,7 +6,7 @@ export function diagnoseFunnel(gauges) {
         return {
             severity: 'green',
             badge: 'All 4 Funnel Layers Healthy',
-            title: 'No Active Roadblock — Shift to Scale & Expansion',
+            title: 'No Active Roadblock, Shift to Scale & Expansion',
             rootCause: 'Visibility, clicks, page conversion, and CRM lead quality are all tracking at or above benchmark. Protect current winners and use your next AsD sync to pitch expansion.',
             optionA: {
                 title: 'Option A: Scale Winning BOFU Velocity',
@@ -30,14 +30,14 @@ export function diagnoseFunnel(gauges) {
     // Prioritize primary broken layer cleanly
     const primary = broken[0] || slipping[0];
     const multiNote = broken.length > 1
-        ? ` (Note: ${broken.length} layers are red simultaneously — sequence fixes upstream to downstream.)`
+        ? ` (Note: ${broken.length} layers are red simultaneously, sequence fixes upstream to downstream.)`
         : '';
 
     const playbooks = {
         visibility: {
             severity: broken.includes('visibility') ? 'red' : 'warn',
             badge: 'Root Cause: Layer 1 (Search Visibility)',
-            title: 'Impressions & Rankings Dropped — Diagnose Technical Crawl or Decay First',
+            title: 'Impressions & Rankings Dropped, Diagnose Technical Crawl or Decay First',
             rootCause: `Buyers are not seeing the brand on Page 1. Publishing new random articles will not fix an indexation, redirect, or authority bottleneck.${multiNote}`,
             optionA: {
                 title: 'Option A: 14-Day Technical & Striking-Distance Rescue Sprint',
@@ -59,8 +59,8 @@ export function diagnoseFunnel(gauges) {
         ctr: {
             severity: broken.includes('ctr') ? 'red' : 'warn',
             badge: 'Root Cause: Layer 2 (Click-Through Rate)',
-            title: 'High Impressions, Falling Clicks — AI Overviews or Stale SERP Snippets',
-            rootCause: `You are still visible in Google Search Console, but searchers are not clicking — typically because Google AI Overviews answer generic queries directly or competitor titles look fresher.${multiNote}`,
+            title: 'High Impressions, Falling Clicks, AI Overviews or Stale SERP Snippets',
+            rootCause: `You are still visible in Google Search Console, but searchers are not clicking, typically because Google AI Overviews answer generic queries directly or competitor titles look fresher.${multiNote}`,
             optionA: {
                 title: 'Option A: SERP Snippet & Commercial Pivot Sprint',
                 recommended: true,
@@ -81,7 +81,7 @@ export function diagnoseFunnel(gauges) {
         conversion: {
             severity: broken.includes('conversion') ? 'red' : 'warn',
             badge: 'Root Cause: Layer 3 (Page-to-Demo CRO)',
-            title: 'Conversion Leak — Traffic Is Fine, Pages Are Failing to Convert Buyers',
+            title: 'Conversion Leak, Traffic Is Fine, Pages Are Failing to Convert Buyers',
             rootCause: `This is NOT an SEO traffic problem. Visitors are landing on the site, but weak above-the-fold proof, buried CTAs, or friction-heavy forms are killing demo conversion.${multiNote}`,
             optionA: {
                 title: 'Option A: Top-10 Landing Page CRO & CTA Retrofit',
@@ -103,7 +103,7 @@ export function diagnoseFunnel(gauges) {
         quality: {
             severity: broken.includes('quality') ? 'red' : 'warn',
             badge: 'Root Cause: Layer 4 (Lead Quality / ICP Fit)',
-            title: 'Sales Rejecting Leads — Content Is Attracting the Wrong Buyer Tier',
+            title: 'Sales Rejecting Leads, Content Is Attracting the Wrong Buyer Tier',
             rootCause: `Traffic and form fills look healthy in GA4, but CRM shows low MQL-to-SQL acceptance because content targets small-business or educational visitors outside the client\'s true ICP.${multiNote}`,
             optionA: {
                 title: 'Option A: ICP Keyword Filter & Sales-Aligned BOFU Reset',

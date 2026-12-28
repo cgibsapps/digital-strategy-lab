@@ -6,11 +6,11 @@
   "parentTitle": "Our Human Batteries",
   "track": "Track 04 • Everyday Life & Culture",
   "oneLiner": "Drag coffee and tea chips directly along a 48-hour pharmacokinetic timeline to see residual bedtime caffeine, find your clean-sleep curfew, and expose the 7-day sleep-debt adaptation illusion.",
-  "problem": "Because caffeine takes 5+ hours just to drop by half, a harmless 2:45 PM iced latte still leaves ~65–70 mg active at 11:00 PM—silently trimming deep slow-wave sleep.",
+  "problem": "Because caffeine takes 5+ hours just to drop by half, a harmless 2:45 PM iced latte still leaves ~65–70 mg active at 11:00 PM, silently trimming deep slow-wave sleep.",
   "analogy": "Think of caffeine like ice cubes melting in a glass: even hours later, half the meltwater is still sitting at the bottom at bedtime.",
   "ingredients": {
     "staticData": "js/data/caffeinePresets.js stores standard drink milligram values and 3 daily presets (Ordinary Tuesday, Double Cold Brew, Clean Curfew).",
-    "liveFeeds": "None — 100% client-side pharmacokinetic calculation.",
+    "liveFeeds": "None: 100% client-side pharmacokinetic calculation.",
     "storagePrivacy": "Reads and writes your caffeine half-life tier and sleep window in browser localStorage via assets/human-batteries-shared.js."
   },
   "howItWorksSteps": [

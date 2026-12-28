@@ -43,7 +43,7 @@ export const LEAGUE_IMPACTS = {
                 name: 'Referee Calls',
                 fanPerception: 34,
                 realityPct: 9,
-                headline: 'Accuracy Is High — Yet Late Pass Interference Carries Massive Leverage',
+                headline: 'Accuracy Is High, Yet Late Pass Interference Carries Massive Leverage',
                 reality: 'Roughly 90%+ of NFL plays are officiated cleanly, and most penalties wash out across 130+ plays. However, in one-score games (~50% of NFL contests), a single late Pass Interference or Holding flag can swing win probability by 20–35% in ~9% of games.',
                 howAffected: 'Extends stalled 3rd-down drives, awards 30+ yard spot fouls, and shows mild (~2–3%) historical home-field bias.'
             },
@@ -52,8 +52,8 @@ export const LEAGUE_IMPACTS = {
                 name: 'Key Player Injuries',
                 fanPerception: 46,
                 realityPct: 28,
-                headline: 'Biggest True Game-Changer in Pro Sports (Especially QB1)',
-                reality: 'Unlike officiating myths, injuries genuinely reshape NFL outcomes. Losing a starting quarterback swings Vegas point spreads by 4 to 7+ points immediately—representing the single largest external shock in North American sports (~28% of games see meaningful starter-tier line impact).',
+                headline: 'Biggest True Difference maker in Pro Sports (Especially QB1)',
+                reality: 'Unlike officiating myths, injuries reshape NFL outcomes. Losing a starting quarterback swings Vegas point spreads by 4 to 7+ points immediately, representing the single largest external shock in North American sports (~28% of games see meaningful starter-tier line impact).',
                 howAffected: 'Drops passing EPA sharply, shrinks playbooks, and cascades onto tired defenses forced to stay on the field.'
             },
             {
@@ -62,7 +62,7 @@ export const LEAGUE_IMPACTS = {
                 fanPerception: 26,
                 realityPct: 11,
                 headline: 'Wind > 15 MPH Matters Far More Than Cold or Light Snow',
-                reality: 'Fans love dramatic snow games, yet historical totals show cold air alone barely dents scoring. Sustained winds above 15–20 mph and heavy rain are the true culprits—affecting ~11% of outdoor NFL games significantly (remember ~35% of games are played indoors).',
+                reality: 'Fans love dramatic snow games, yet historical totals show cold air alone barely dents scoring. Sustained winds above 15–20 mph and heavy rain are the true culprits, affecting ~11% of outdoor NFL games significantly (remember ~35% of games are played indoors).',
                 howAffected: 'Cuts deep-pass completion rate, shortens field-goal range by 8–10 yards, and pushes scoring totals down 3–5 points.'
             }
         ]
@@ -86,7 +86,7 @@ export const LEAGUE_IMPACTS = {
                 name: 'Key Player Injuries',
                 fanPerception: 48,
                 realityPct: 36,
-                headline: '1 Superstar = 20% of Your Floor — Massive Win-Rate Swing',
+                headline: '1 Superstar = 20% of Your Floor, Massive Win-Rate Swing',
                 reality: 'Because only 5 players play at once (and stars log 36+ minutes), losing an All-NBA starter or load-management rest night swings game odds dramatically in ~36% of regular-season matchups.',
                 howAffected: 'Collapses offensive spacing and defensive switchability; spreads routinely move 5 to 9 points on late injury scratches.'
             },
@@ -111,8 +111,8 @@ export const LEAGUE_IMPACTS = {
                 name: 'Umpire Calls',
                 fanPerception: 32,
                 realityPct: 8,
-                headline: 'Plate Umpires Average ~94% Accuracy — Yet Blown 3-2 Calls Swing Runs',
-                reality: 'Umpire Scorecards data across 2,430 games shows plate umpires call ~94% of pitches accurately. In 1-run games (~28% of MLB), a +1.0 run net umpire favorability flips outcomes roughly ~8% of the time—driving MLB\'s ABS challenge system.',
+                headline: 'Plate Umpires Average ~94% Accuracy, Yet Blown 3-2 Calls Swing Runs',
+                reality: 'Umpire Scorecards data across 2,430 games shows plate umpires call ~94% of pitches accurately. In 1-run games (~28% of MLB), a +1.0 run net umpire favorability flips outcomes roughly ~8% of the time, driving MLB\'s ABS challenge system.',
                 howAffected: 'Alters 2-strike counts, cuts walks short, or extends innings ahead of high-leverage home runs.'
             },
             {
@@ -129,7 +129,7 @@ export const LEAGUE_IMPACTS = {
                 name: 'Severe Weather',
                 fanPerception: 22,
                 realityPct: 14,
-                headline: 'Warm Air + Outbound Wind Quietly Turns Flyouts Into Home Runs',
+                headline: 'Warm Air + Outbound Wind Turns Flyouts Into Home Runs',
                 reality: 'Physics loves baseball: every +10°F temperature jump carries fly balls ~3–4 feet farther, and 15 mph wind blowing out at parks like Wrigley swings scoring dramatically (~14% of outdoor games show measurable weather scoring shifts).',
                 howAffected: 'Boosts or suppresses home run carry, delays starting pitchers via rain delays (ending their outing early), and dampens grip.'
             }
@@ -146,7 +146,7 @@ export const LEAGUE_IMPACTS = {
                 fanPerception: 33,
                 realityPct: 10,
                 headline: '"Game Management" Penalties Create Real Power-Play Leverage',
-                reality: 'Because hockey averages only ~6 total goals per game, a single 2-minute power play (~21% conversion rate) carries outsized weight—and studies confirm NHL refs subtly call fewer penalties on teams already trailing, influencing ~10% of tight finishes.',
+                reality: 'Because hockey averages only ~6 total goals per game, a single 2-minute power play (~21% conversion rate) carries outsized weight, and studies confirm NHL refs subtly call fewer penalties on teams already trailing, influencing ~10% of tight finishes.',
                 howAffected: 'Creates 5-on-4 scoring chances and momentum swings; playoff overtime whistles tighten dramatically.'
             },
             {
@@ -155,7 +155,7 @@ export const LEAGUE_IMPACTS = {
                 fanPerception: 37,
                 realityPct: 21,
                 headline: 'Starting Goalie & #1 Defenseman Injuries Swing Odds Fastest',
-                reality: 'Skaters rotate in 45-second shifts (~18–22 mins/game), diluting single-forward absences—except when a starting goaltender or top-pair defenseman goes down (~21% measurable line impact).',
+                reality: 'Skaters rotate in 45-second shifts (~18–22 mins/game), diluting single-forward absences, except when a starting goaltender or top-pair defenseman goes down (~21% measurable line impact).',
                 howAffected: 'Backup goalies average noticeably lower save percentages, and losing top PK defenders weakens special teams.'
             },
             {
@@ -163,7 +163,7 @@ export const LEAGUE_IMPACTS = {
                 name: 'Severe Weather',
                 fanPerception: 4,
                 realityPct: 1,
-                headline: '1% — Almost Entirely Indoor (Except Humidity & Outdoor Classics)',
+                headline: '1%, Almost Entirely Indoor (Except Humidity & Outdoor Classics)',
                 reality: 'Regular NHL games are played indoors, though humid spring arenas create "soft/slushy" ice that slows puck bounce, and the rare Stadium Series / Winter Classic games introduce sun glare and snow (~1% overall).',
                 howAffected: 'Warm humid arenas create choppy late-period ice; outdoor showcase games alter visibility and puck glide.'
             }

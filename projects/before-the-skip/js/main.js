@@ -72,7 +72,7 @@
                 events: {
                     onReady() {
                         ytReady = true;
-                        if (dockStatus) dockStatus.textContent = 'Ready — playhead locks to live song time';
+                        if (dockStatus) dockStatus.textContent = 'Ready, playhead locks to live song time';
                         if (autoPlayOnReady) {
                             ytPlayer.playVideo();
                         }
@@ -82,14 +82,14 @@
                         ytPlaying = (ev.data === YTState.PLAYING);
                         updateSongButtons();
                         if (ytPlaying) {
-                            if (dockStatus) dockStatus.textContent = 'Playing — watch the playhead cross the 0:30 cliff';
+                            if (dockStatus) dockStatus.textContent = 'Playing, watch the playhead cross the 0:30 cliff';
                             startLivePoll();
                         } else {
-                            if (dockStatus) dockStatus.textContent = 'Paused — resume anytime or keep scrolling';
+                            if (dockStatus) dockStatus.textContent = 'Paused, resume anytime or keep scrolling';
                         }
                     },
                     onError() {
-                        if (dockStatus) dockStatus.textContent = 'Embed blocked on this network — use "Open on YouTube" or scroll synth';
+                        if (dockStatus) dockStatus.textContent = 'Embed blocked on this network, use "Open on YouTube" or scroll synth';
                     }
                 }
             });
@@ -383,7 +383,7 @@
     if (copyBtn) {
         copyBtn.addEventListener('click', () => {
             const cfg = DATA.audioModes[demoMode];
-            const txt = `Before the Skip — 30-Second Streaming Cliff Takeaway\nMode: ${cfg.label}\n${cfg.contrastScore}\n${cfg.skipRate}\nFrom cgibsonlab.com/projects/before-the-skip/`;
+            const txt = `Before the Skip, 30-Second Streaming Cliff Takeaway\nMode: ${cfg.label}\n${cfg.contrastScore}\n${cfg.skipRate}\nFrom cgibsonlab.com/projects/before-the-skip/`;
             window.ScrollCore.copyText(txt, copyBtn, 'Takeaway Copied');
         });
     }

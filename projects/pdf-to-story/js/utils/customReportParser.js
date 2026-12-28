@@ -227,7 +227,7 @@ export async function extractPdfFileText(file) {
     }
 
     if (typeof window.pdfjsLib === 'undefined') {
-        throw new Error('PDF.js library did not load (check internet connection) — you can still paste text directly below.');
+        throw new Error('PDF.js library did not load (check internet connection), you can still paste text directly below.');
     }
 
     window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -302,7 +302,7 @@ export async function extractPdfFileText(file) {
 }
 
 // ============================================================================
-// 4. Content-Aware Chapter Discovery & Plain-Language Distillation
+// 4. Content-Aware Chapter Discovery & Clear Distillation
 // ============================================================================
 const TOPIC_THEMES = [
     {
@@ -401,7 +401,7 @@ function distillChapterDigest(bodyText, maxSentences = 3) {
 }
 
 function extractBestChapterStat(text) {
-    const rx = /(\$\d[\d,.]*(?:\s*(?:million|billion|thousand|M|B))?(?:\s*per\s*share)?|\d+(?:\.\d+)?%|\b\d{1,3}(?:,\d{3})+\+?\s+(?:SF|RSF|square feet|buildings|signs|cabs|metric tons|riders)\b)/gi;
+    const rx = /(\$\d[\d,.]*(?:\s*(?:million|billion|thousand|M|B))?(?:\s*per\s*share)?|\d+(?:\.\d+)?%|\b\d{1,3}(?:\d{3})+\+?\s+(?:SF|RSF|square feet|buildings|signs|cabs|metric tons|riders)\b)/gi;
     const matches = String(text || '').match(rx) || [];
     for (const m of matches) {
         const clean = m.trim();
@@ -547,7 +547,7 @@ export function analyzeCustomReport(title, rawText, extractionMeta = null) {
 
     const sentences = splitCleanSentences(cleanText);
 
-    const statRegex = /(\$\d[\d,.]*(?:\s*(?:million|billion|thousand|M|B))?(?:\s*per\s*share)?|\d+(?:\.\d+)?%|\b\d{1,3}(?:,\d{3})+\+?\s+(?:SF|RSF|square feet|buildings|signs|cabs|metric tons|riders|employees|properties)\b)/gi;
+    const statRegex = /(\$\d[\d,.]*(?:\s*(?:million|billion|thousand|M|B))?(?:\s*per\s*share)?|\d+(?:\.\d+)?%|\b\d{1,3}(?:\d{3})+\+?\s+(?:SF|RSF|square feet|buildings|signs|cabs|metric tons|riders|employees|properties)\b)/gi;
     const stats = [];
     const seenVals = new Set();
 
@@ -624,7 +624,7 @@ export function buildCustomMarkdown(report) {
         '',
         ...(report.stats.length ? [
             '## Standout Figures Extracted',
-            ...report.stats.map(s => `- **${s.value}** — ${s.context}`),
+            ...report.stats.map(s => `- **${s.value}**: ${s.context}`),
             ''
         ] : []),
         `## Scannable Web Briefing Chapters (${report.chapters.length})`,
@@ -644,7 +644,7 @@ export function buildCustomBriefingHtml(report) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${escapeHtml(report.title)} — Web Briefing</title>
+<title>${escapeHtml(report.title)} | Web Briefing</title>
 <style>
   body { font-family: system-ui, -apple-system, sans-serif; max-width: 820px; margin: 2rem auto; padding: 0 1.25rem; color: #0f172a; line-height: 1.6; }
   .hero { background: #0f172a; color: #fff; padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; }
@@ -798,7 +798,7 @@ export function buildSimulatedTextPages(title, rawText) {
                 meta: 'Simulated 2-column dense print layout from pasted/text source',
                 sectionLabel: `SECTION ${pageNum}`,
                 paragraphs: bucket,
-                footnote: 'Dense static text layout prior to plain-language web restructuring.',
+                footnote: 'Dense static text layout prior to clear web restructuring.',
                 frictionNote: 'Dense unformatted prose requires readers to scan manually for key statistics and takeaways.'
             };
             pageNum += 1;
@@ -815,7 +815,7 @@ export function buildSimulatedTextPages(title, rawText) {
             meta: 'Simulated 2-column dense print layout from pasted/text source',
             sectionLabel: `SECTION ${pageNum}`,
             paragraphs: bucket,
-            footnote: 'Dense static text layout prior to plain-language web restructuring.',
+            footnote: 'Dense static text layout prior to clear web restructuring.',
             frictionNote: 'Dense unformatted prose requires readers to scan manually for key statistics and takeaways.'
         };
     }

@@ -13,7 +13,7 @@ export function renderControlsBar(container, { state, filteredDests, weather, se
         ? weather.sourceLabel
         : isLoading
             ? `Fetching live Open-Meteo climate & weather data...`
-            : `Live Open-Meteo weather could not be reached — displaying hardcoded 12-month climate & crowd normals.`;
+            : `Live Open-Meteo weather could not be reached, displaying hardcoded 12-month climate & crowd normals.`;
 
     const contBtns = CONTINENTS.map(c => `
         <button type="button" class="chip-btn" data-continent="${escapeHtml(c.id)}" aria-pressed="${!state.customDest && state.continent === c.id ? 'true' : 'false'}">${escapeHtml(c.label)}</button>

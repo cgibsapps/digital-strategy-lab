@@ -1,26 +1,26 @@
-# Sports Reality & Probability Lab — Detailed Project Guide & User Manual
+# Sports Reality & Probability Lab, Detailed Project Guide & User Manual
 
 **Live Workbench URL:** `https://cgibsonlab.com/projects/sports-reality-lab/` (Clean shortcut: `https://cgibsonlab.com/sports-lab`)
 **Track:** Track 02 • Honest Money, Odds & Deals | **Modules Included:** 5
 
 ---
 
-## 1. What This Workbench Is (Plain-English Overview)
+## 1. What This Workbench Is (Overview)
 Strip the house cut off live betting odds, simulate 100 parlay tickets, calculate when tanking beats a wild-card chase, model pro-athlete career variance, dissect fluke game narratives, and match yourself to a global sport.
 
 Instead of asking visitors to click through 5 separate pages, this flagship workbench brings every connected tool under one clean, tabbed roof with instant `?module=` deep-links and a shared workflow context bar.
 
 ## 2. Why It Works
 - **The Problem:** Sports coverage is flooded with hot takes and flashy parlay promos that hide basic probability, sample-size noise, and sportsbook margin.
-- **How It Works:** Five plain-English public sports explainers and simulators in one lab—including live odds math, Monte Carlo ticket runs, and interactive fandom tools.
+- **How It Works:** Five public sports explainers and simulators in one lab, including live odds math, Monte Carlo ticket runs, and interactive fandom tools.
 - **Strategic Takeaway:** Turns complex probability and sports analytics into fast, honest interactive stories anyone can play with in 30 seconds.
 - **Zero-Breakage Guardrail:** Every original standalone tool remains intact at `/projects/<slug>/`, so existing bookmarks, GitHub source links, and live APIs continue to work identically.
 
 ## 3. How It Works Under the Hood
 - **Shell & Registry:** Powered by `/assets/lab-workbench-registry.js`, `/assets/lab-workbench.js`, and `/assets/lab-workbench.css` alongside `/editorial-theme.css` and `/assets/lab-jargon-tooltips.js`.
-- **Keep-Alive Tab Mounting:** Each module mounts lazily on first click and remains alive in the DOM when you switch tabs—so form entries, uploaded files, and charts are never wiped when jumping between steps.
-- **Seamless Auto-Height Sizing:** Same-origin `ResizeObserver` and `MutationObserver` listeners dynamically adjust module height to eliminate nested scrollbars.
-- **Local Privacy:** Shared Context fields are stored only in `localStorage` under `cgibsonlab_suite_ctx_sports-reality-lab_v1` (zero servers, zero logins).
+- **Keep-Alive Tab Mounting:** Each module mounts lazily on first click and remains alive in the DOM when you switch tabs, so form entries, uploaded files, and charts are never wiped when jumping between steps.
+- **Smooth Auto-Height Sizing:** Same-origin `ResizeObserver` and `MutationObserver` listeners dynamically adjust module height to eliminate nested scrollbars.
+- **Local Privacy:** Shared Context fields are stored only in `localStorage` under `cgibsonlab_suite_ctx_sports-reality-lab_v1` (zero servers, no logins).
 
 ## 4. Step-by-Step Instructions for Every Element
 
@@ -47,4 +47,4 @@ Click **Edit Context** to pin details across every tab:
 | 5 | **Global Sports Match** | `Fandom` | `/projects/sports-reality-lab/?module=global-sports-matcher` | Not sure which sport fits your attention span or sense of drama? Answer four quick questions to match with a global sport and learn its backstory in 60 seconds. |
 
 ## 5. Key Jargon Decoded
-Technical, financial, and operational terms inside both this workbench shell and its child modules are automatically highlighted with hover/tap plain-English definitions powered by `/assets/lab-jargon-tooltips.js`. For module-specific deep dives, consult each individual manual in `docs/guides/<module-slug>-guide.md`.
+Technical, financial, and operational terms inside both this workbench shell and its child modules are automatically highlighted with hover/tap quick definitions powered by `/assets/lab-jargon-tooltips.js`. For module-specific deep dives, consult each individual manual in `docs/guides/<module-slug>-guide.md`.

@@ -18,7 +18,7 @@ function loadEntries() {
       id: 'seed-1',
       bookId: 'stixrud',
       chapter: 'Chapter 4: The Consultant\'s Script',
-      topic: 'The Self-Driven Child — Starter Agreement',
+      topic: 'The Self-Driven Child, Starter Agreement',
       date: 'Starter Example',
       debriefA: 'Noticed I jump straight into solving logistics when stressed.',
       debriefB: 'I relax fastest when asked whether I want listening or brainstorming first.',
@@ -42,7 +42,7 @@ function renderModule() {
   const b = getActiveBook();
   document.getElementById('customTopicWrap').hidden = b.id !== 'custom';
   document.getElementById('moduleMeta').innerHTML = `
-    <strong>${escapeHtml(b.chapter)}</strong> &mdash; ${escapeHtml(b.focus)}<br>
+    <strong>${escapeHtml(b.chapter)}</strong>, ${escapeHtml(b.focus)}<br>
     <span style="font-size:0.86rem;"><em>Tonight's Prompt:</em> ${escapeHtml(b.prompt)}</span>
   `;
   const card = b.cards[cardIdx % b.cards.length];
@@ -90,7 +90,7 @@ function renderNotebook() {
           </div>
           ${e.script ? `<p style="margin:6px 0 4px;font-size:0.92rem;"><strong>Agreed Principle / Script:</strong> ${escapeHtml(e.script)}</p>` : ''}
           ${e.action ? `<p style="margin:0 0 4px;font-size:0.88rem;color:var(--sage);"><strong>Weekly Action Step:</strong> ${escapeHtml(e.action)}</p>` : ''}
-          ${(e.debriefA || e.debriefB) ? `<details style="margin-top:6px;font-size:0.84rem;color:var(--ink-muted);"><summary style="cursor:pointer;">View Blind Debrief Notes</summary><p style="margin:5px 0 2px;"><strong>Partner A:</strong> ${escapeHtml(e.debriefA || '—')}</p><p style="margin:0;"><strong>Partner B:</strong> ${escapeHtml(e.debriefB || '—')}</p></details>` : ''}
+          ${(e.debriefA || e.debriefB) ? `<details style="margin-top:6px;font-size:0.84rem;color:var(--ink-muted);"><summary style="cursor:pointer;">View Blind Debrief Notes</summary><p style="margin:5px 0 2px;"><strong>Partner A:</strong> ${escapeHtml(e.debriefA || ', ')}</p><p style="margin:0;"><strong>Partner B:</strong> ${escapeHtml(e.debriefB || ', ')}</p></details>` : ''}
         </div>
       `).join('')}
     </div>
@@ -193,7 +193,7 @@ document.getElementById('revealBothBtn').addEventListener('click', () => {
   document.getElementById('noteB').classList.remove('blind-hidden');
   document.getElementById('hideABtn').textContent = 'Hide Note';
   document.getElementById('hideBBtn').textContent = 'Hide Note';
-  showToast('Both debrief notes revealed — start discussing!');
+  showToast('Both debrief notes revealed, start discussing!');
 });
 
 document.getElementById('drawCardBtn').addEventListener('click', () => {

@@ -25,7 +25,7 @@
             id: 'gatekeeper',
             num: 'Case 03',
             title: 'Opportunity Isolator',
-            sub: 'Quietly shutting a strong worker out of events, credit, or growth.',
+            sub: 'Silently shutting a strong worker out of events, credit, or growth.',
             convenience: 'Keeps a quiet workhorse trapped in a narrow lane without pushback.',
             monthlyDrag: 9800,
             exitsAt12: 2
@@ -98,15 +98,15 @@
         const tBox = document.getElementById('ttTaxCallout');
         tBox.className = 'wp-callout ' + (gov === 'zero' ? 'is-good' : 'is-bad');
         tBox.innerHTML = gov === 'zero'
-            ? '<strong>Zero-Tolerance Enforced in Month 1:</strong> Swift, documented intervention protects the entire department and proves standards apply to everyone—regardless of title or tenure.'
-            : `<strong>The Hidden Compound Cost:</strong> Tolerating mistreatment for ${months} months quietly drains ${fmtMoney(totalCost)} in defensive work, lost innovation, and turnover—dwarfing any short-term convenience.`;
+            ? '<strong>Zero-Tolerance Enforced in Month 1:</strong> Swift, documented intervention protects the entire department and proves standards apply to everyone, regardless of title or tenure.'
+            : `<strong>The Hidden Compound Cost:</strong> Tolerating mistreatment for ${months} months drains ${fmtMoney(totalCost)} in defensive work, lost innovation, and turnover, dwarfing any short-term convenience.`;
 
         document.querySelectorAll('#ttGovSeg [data-gov]').forEach(btn => {
             btn.setAttribute('aria-pressed', btn.dataset.gov === gov ? 'true' : 'false');
         });
 
         const steps = gov === 'zero' ? [
-            { title: '1. Independent Intake Channel', body: 'Complaints bypass the offender’s reporting chain completely—no one has to report their boss to their boss’s best friend.' },
+            { title: '1. Independent Intake Channel', body: 'Complaints bypass the offender’s reporting chain completely, no one has to report their boss to their boss’s best friend.' },
             { title: '2. Documented Fact-Finding (7-Day SLA)', body: 'HR and impartial leadership investigate patterns, interview witnesses confidentially, and record objective facts.' },
             { title: '3. Stern Formal Warning or Immediate Removal', body: 'Clear behavioral accountability with zero double standards for senior titles or “top producers.”' },
             { title: '4. Active Anti-Retaliation Shield', body: 'Check-ins at 30, 60, and 90 days verify the whistleblower faces zero exclusion, demotion, or quiet punishment.' }
@@ -114,7 +114,7 @@
             { title: '1. Compromised Reporting Path', body: 'Staff hesitate to speak up because complaints loop straight back to the same leadership clique.' },
             { title: '2. Minimization & Gaslighting', body: 'Report gets brushed off as “personality conflict” or “just how she communicates when stressed.”' },
             { title: '3. Subtle Retaliation Against the Reporter', body: 'Whistleblower gets frozen out of visible work, labeled “difficult,” or denied growth.' },
-            { title: '4. Silent Exodus', body: 'Everyone watches what happened to the person who spoke up—and quietly updates their resumes.' }
+            { title: '4. Silent Exodus', body: 'Everyone watches what happened to the person who spoke up, and silently updates their resumes.' }
         ];
 
         document.getElementById('ttSpeakUpFlow').innerHTML = steps.map(s => `

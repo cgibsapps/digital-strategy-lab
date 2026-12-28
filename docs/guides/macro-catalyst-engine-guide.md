@@ -1,4 +1,4 @@
-# Macro Catalyst Engine (v1.4) — Complete Architecture, Philosophy & Step-by-Step User Manual
+# Macro Catalyst Engine (v1.4), Complete Architecture, Philosophy & Step-by-Step User Manual
 
 **Private Workbench Route:** `https://cgibsonlab.com/macro-catalyst-engine`  
 **Theme:** Daylight Mint-Phosphor Matrix Construct (`#eef8f2` canvas, soft emerald Matrix rain, frosted mint-white surfaces, deep pine-charcoal ink)  
@@ -9,11 +9,11 @@
 
 ## Table of Contents
 
-1. [What This Project Is — And Why It Works](#1-what-this-project-is--and-why-it-works)
+1. [What This Project Is, And Why It Works](#1-what-this-project-is--and-why-it-works)
 2. [How the Architecture Works Under the Hood](#2-how-the-architecture-works-under-the-hood)
 3. [The 7 Switchable Investment Strategies](#3-the-7-switchable-investment-strategies)
-4. [Deep Dive: Mode_06 — The Universal "Weather → Oil" Determining-Factor Strategy (Works for ANY Industry)](#4-deep-dive-mode_06--the-universal-weather--oil-determining-factor-strategy-works-for-any-industry)
-5. [Deep Dive: Module 06 — The One-Click Automatic 5-Step Sunday Intelligence Chain Report](#5-deep-dive-module-06--the-one-click-automatic-5-step-sunday-intelligence-chain-report)
+4. [Deep Dive: Mode_06, The Universal "Weather → Oil" Determining-Factor Strategy (Works for ANY Industry)](#4-deep-dive-mode_06--the-universal-weather--oil-determining-factor-strategy-works-for-any-industry)
+5. [Deep Dive: Module 06, The One-Click Automatic 5-Step Sunday Intelligence Chain Report](#5-deep-dive-module-06--the-one-click-automatic-5-step-sunday-intelligence-chain-report)
 6. [Step-by-Step Guide to Every Screen, Module & Element](#6-step-by-step-guide-to-every-screen-module--element)
 7. [How the Math & Scoring Engine Work](#7-how-the-math--scoring-engine-work)
 8. [Your 15-Minute Weekly Intelligence Ritual](#8-your-15-minute-weekly-intelligence-ritual)
@@ -21,17 +21,17 @@
 
 ---
 
-## 1. What This Project Is — And Why It Works
+## 1. What This Project Is, And Why It Works
 
-Most everyday investors read markets backwards: they hear about a hot sector after it hits the front page, buy when prices are stretched, and panic-sell on the first 15% dip—or they fall in love with a futuristic 2040 technology that runs out of cash in 2028.
+Most everyday investors read markets backwards: they hear about a hot sector after it hits the front page, buy when prices are stretched, and panic-sell on the first 15% dip, or they fall in love with a futuristic 2040 technology that runs out of cash in 2028.
 
-**The Macro Catalyst Engine (v1.4)** translates professional macro hedge-fund thinking into an interactive, plain-English personal workbench built around **five core design advantages**:
+**The Macro Catalyst Engine (v1.4)** translates professional macro hedge-fund thinking into an interactive, clear personal workbench built around **five core design advantages**:
 
 1. **Separates "Great Company" from "Good Price Today":** Every curated stock gets both a **Strategy Fit Score** (0–100) and **Today's Tactical Entry Score** (0–100) so you never confuse an amazing business with an overheated entry point.
 2. **Makes Investment Principle Clashes Visible:** On every ticker card, X-Ray, and 5-Step Report, the **Principle Conflict Resolver** names *which* investing principle is winning right now and *which* principle it is overriding.
-3. **Zero Wall Street Jargon Barriers:** Written in conversational plain English (and high-school reading level inside Module 06 reports), with 55+ automatic dotted-green **Jargon Tooltips** you can hover or tap anywhere.
-4. **Universal "Weather → Oil" Causal Proxy Thinking for ANY Industry (`Mode_06`):** Generalizes Eduardo Saverin's insight from *The Social Network* beyond energy—automatically identifying the exact forward-looking physical or economic determining factor for **any** industry you pick (16 built-in industries + smart synthesis for any custom topic).
-5. **One-Click Automated 5-Step Sunday Intelligence Chain (`Module 06`):** Everywhere in the workbench—top bar, sector cards, ticker cards, X-Ray, and Next-Wave radar—clicking **`[⚡ 5-STEP REPORT]`** automatically executes all 5 steps of the Sunday Intelligence Chain and outputs a complete, printable/downloadable report an average high schooler can understand immediately.
+3. **Zero Wall Street Jargon Barriers:** Written directly without Wall Street bloat, with 55+ automatic dotted-green **Jargon Tooltips** you can hover or tap anywhere.
+4. **Universal "Weather → Oil" Causal Proxy Thinking for ANY Industry (`Mode_06`):** Generalizes Eduardo Saverin's insight from *The Social Network* beyond energy, automatically identifying the exact forward-looking physical or economic determining factor for **any** industry you pick (16 built-in industries + smart synthesis for any custom topic).
+5. **One-Click Automated 5-Step Sunday Intelligence Chain (`Module 06`):** Everywhere in the workbench, top bar, sector cards, ticker cards, X-Ray, and Next-Wave radar, clicking **`[⚡ 5-STEP REPORT]`** automatically executes all 5 steps of the Sunday Intelligence Chain and outputs a complete, printable/downloadable report an average high schooler can understand immediately.
 
 ---
 
@@ -40,7 +40,7 @@ Most everyday investors read markets backwards: they hear about a hot sector aft
 | Layer | Files | Purpose |
 | :--- | :--- | :--- |
 | **Security & Middleware** | `functions/macro-catalyst-engine/_middleware.js`, `functions/api/_macroAuthHelper.js`, `functions/api/macro-auth.js` | Blocks search engines (`noindex, nofollow`), verifies `MACRO_ENGINE_PASSWORD` in constant time, and issues a signed 14-day `HttpOnly; Secure` cookie. |
-| **Live Market & X-Ray APIs** | `functions/api/macro-slate.js`, `functions/api/macro-ticker.js` | Pulls Finnhub free-tier quotes for all 24 watchlist stocks (cached 6h in `MACRO_KV`) and on-demand Any-Ticker X-Ray data—quotes, profile, 16 financials, Wall Street peers, analyst buy/hold/sell ratings, insider sentiment, 30-day news, **USA Spending federal contracts**, and **Senate lobbying filings** (cached 4h per ticker). |
+| **Live Market & X-Ray APIs** | `functions/api/macro-slate.js`, `functions/api/macro-ticker.js` | Pulls Finnhub free-tier quotes for all 24 watchlist stocks (cached 6h in `MACRO_KV`) and on-demand Any-Ticker X-Ray data, quotes, profile, 16 financials, Wall Street peers, analyst buy/hold/sell ratings, insider sentiment, 30-day news, **USA Spending federal contracts**, and **Senate lobbying filings** (cached 4h per ticker). |
 | **Cross-Device Scorecard Sync** | `functions/api/macro-scorecard.js` | Syncs logged predictions, grades, and lessons to `MACRO_KV` + `localStorage`. |
 | **Editable Intelligence Data** | `data/strategiesAndPrinciples.js`, `data/sectorsAndTickers.js`, `data/industryCausalEngine.js`, `data/tickerInfluenceGraph.js`, `data/jargonGlossary.js` | Separates all 7 strategies, 24 curated tickers, 16 universal industry blueprints, and 55+ jargon tooltips cleanly from UI code. |
 | **Engines & UI Modules** | `js/utils/scoringEngine.js`, `js/utils/chainReportEngine.js`, `js/utils/jargonTooltips.js`, `js/components/*` | Powers instant client-side strategy re-scoring, the Universal Determining-Factor Finder, and the Automated 5-Step Report generator. |
@@ -63,12 +63,12 @@ Clicking any of the 7 buttons in the persistent top **Strategy Switcher Bar** re
 
 ---
 
-## 4. Deep Dive: Mode_06 — The Universal "Weather → Oil" Determining-Factor Strategy (Works for ANY Industry)
+## 4. Deep Dive: Mode_06, The Universal "Weather → Oil" Determining-Factor Strategy (Works for ANY Industry)
 
 ### The Real Meaning Behind Eduardo Saverin's Insight
 In *The Social Network*, Eduardo Saverin's weather-to-oil trade illustrates one of the most powerful principles in investing: **financial earnings reports look backward (telling you what happened 30–120 days ago), while real-world physical & economic causes look forward.**
 
-Weather is just the determining factor for *oil, natural gas, power, and crops*. **Every single industry has its own equivalent of "weather."** Mode_06 (`data/industryCausalEngine.js`) bakes that universal strategy into the entire app across **16 industries**—plus an automatic synthesizer for any custom topic you type:
+Weather is just the determining factor for *oil, natural gas, power, and crops*. **Every single industry has its own equivalent of "weather."** Mode_06 (`data/industryCausalEngine.js`) bakes that universal strategy into the entire app across **16 industries**: plus an automatic synthesizer for any custom topic you type:
 
 | Industry Selected | Its "Weather → Oil" Determining Factor | Where Anyone Can Check It Free |
 | :--- | :--- | :--- |
@@ -92,25 +92,25 @@ Weather is just the determining factor for *oil, natural gas, power, and crops*.
 ### How to Use the Universal Determining-Factor Engine Step-by-Step
 1. Click **`MODE_06 // CAUSAL PROXY`** in the top Strategy Bar.
 2. Immediately below the Strategy Explainer, the blue-mint **Universal Determining-Factor Engine** appears.
-3. Choose any of the **16 industries** from the dropdown—OR type **any niche topic** (like `Coffee`, `Space`, `Video Games`, `Hotels`) into the text box and click **`[FIND FACTOR]`**.
-4. Read the 3 plain-English cards (**The Determining Factor**, **The Strategy**, and **Free Data Source + Dec 2026 Pulse**), click any of the **4 Key Ticker chips** (`Core`, `Proxy`, `Peer`, `Hedge`) to inspect its X-Ray, or click **`[⚡ RUN FULL 5-STEP REPORT FOR THIS INDUSTRY →]`** to generate the complete high-school-level report!
+3. Choose any of the **16 industries** from the dropdown, OR type **any niche topic** (like `Coffee`, `Space`, `Video Games`, `Hotels`) into the text box and click **`[FIND FACTOR]`**.
+4. Read the 3 clear cards (**The Determining Factor**, **The Strategy**, and **Free Data Source + Dec 2026 Pulse**), click any of the **4 Key Ticker chips** (`Core`, `Proxy`, `Peer`, `Hedge`) to inspect its X-Ray, or click **`[⚡ RUN FULL 5-STEP REPORT FOR THIS INDUSTRY →]`** to generate the complete high-school-level report!
 
 ---
 
-## 5. Deep Dive: Module 06 — The One-Click Automatic 5-Step Sunday Intelligence Chain Report
+## 5. Deep Dive: Module 06, The One-Click Automatic 5-Step Sunday Intelligence Chain Report
 
-Every time you click **`[⚡ 5-STEP REPORT]`** anywhere in the project—from the persistent **Top Command Bar**, any **Sector Card**, any **Ticker Card**, any **Next-Wave Card**, the **7-Angle Drawer**, the **Universal Proxy Engine**, or **Any-Ticker X-Ray**—the workbench automatically jumps to **Module 06**, runs a 5-step execution pipeline (`STEP 01 ✓ → STEP 02 ✓ → STEP 03 ✓ → STEP 04 ✓ → STEP 05 ✓`), pulls live Finnhub financials/federal contracts if you ran it on a stock ticker, and renders a **complete plain-English report written so an average high schooler can understand every word**:
+Every time you click **`[⚡ 5-STEP REPORT]`** anywhere in the project, from the persistent **Top Command Bar**, any **Sector Card**, any **Ticker Card**, any **Next-Wave Card**, the **7-Angle Drawer**, the **Universal Proxy Engine**, or **Any-Ticker X-Ray**: the workbench automatically jumps to **Module 06**, runs a 5-step execution pipeline (`STEP 01 ✓ → STEP 02 ✓ → STEP 03 ✓ → STEP 04 ✓ → STEP 05 ✓`), pulls live Finnhub financials/federal contracts if you ran it on a stock ticker, and renders a **complete clear report written so an average high schooler can understand every word**:
 
-1. **Executive "Explain It Like I’m in High School" Snapshot:** A crisp 3-sentence plain-English summary, **Verdict Badge**, **Realistic Payoff Clock**, and (for stocks) a 7-metric quick strip (Price, Off 52W High, Market Cap, P/E, Gross Margin, Debt/Equity, Bounciness/Beta).
+1. **Executive Snapshot:** A crisp 3-sentence clear summary, **Verdict Badge**, **Realistic Payoff Clock**, and (for stocks) a 7-metric quick strip (Price, Off 52W High, Market Cap, P/E, Gross Margin, Debt/Equity, Bounciness/Beta).
 2. **Leading Signal Box ("The Weather to Its Oil"):** Automatically names the exact real-world determining factor for that industry or stock, why it moves prices before earnings, and where anyone can check it free.
-3. **STEP 01 — Sovereign Money & Geopolitical Dominoes:** Explains where real government budgets, tariffs, laws, and world politics are pushing actual cash—with a late-2026 reality check and a clear "real cash vs. press release" rule.
-4. **STEP 02 — Pick-and-Shovel Supply-Chain Forensics:** Draws a **4-Layer Supply-Chain Map** (`1. Raw Inputs → 2. Boring Chokepoint ★ → 3. Operators/Builders → 4. Famous Brands`) highlighting Layer 2 in glowing emerald—plus clickable Upstream/Downstream stocks that move the price.
-5. **STEP 03 — Market Upset & 3-Leg Catalyst Stack:** Contrasts *What Everyone Already Believes* against *Why They Might Be Wrong*, lists the **3 Concrete Triggers** (each rated High/Medium/Low odds), and spells out the payoff if 2 of 3 hit vs. all 3 vs. 0.
-6. **STEP 04 — Thesis Red-Teamer & Pre-Mortem Audit:** Pretends it is 2031 and the idea totally flopped, lists the **3 most realistic reasons why**, runs a **Timing Trap Check**, and prints one bright-red **Hard Kill Switch** telling you exactly when to walk away.
-7. **STEP 05 — Entry Timing, Sizing & Keep Score:** Evaluates the pick under your **currently selected Strategy Mode** (flipping strategies at the top updates the report live!), displays the active **Principle Override**, suggests a sensible risk sleeve (`Core 85%` vs. `Small 15%` vs. `Watchlist Only`), and gives you three 1-click buttons:
-   - **`[+ LOG TO SCORECARD]`** — Auto-fills and saves the prediction + Kill Switch directly into Module 05!
-   - **`[DOWNLOAD .MD]`** — Downloads a clean Markdown file of the full report for your notes or Google Drive.
-   - **`[PRINT / PDF]`** — Opens a clean, ink-friendly print/PDF view (hiding the Matrix background, navbars, and buttons automatically!).
+3. **STEP 01, Sovereign Money & Geopolitical Dominoes:** Explains where real government budgets, tariffs, laws, and world politics are pushing actual cash, with a late-2026 reality check and a clear "real cash vs. press release" rule.
+4. **STEP 02, Pick-and-Shovel Supply-Chain Forensics:** Draws a **4-Layer Supply-Chain Map** (`1. Raw Inputs → 2. Boring Chokepoint ★ → 3. Operators/Builders → 4. Famous Brands`) highlighting Layer 2 in glowing emerald, plus clickable Upstream/Downstream stocks that move the price.
+5. **STEP 03, Market Upset & 3-Leg Catalyst Stack:** Contrasts *What Everyone Already Believes* against *Why They Might Be Wrong*, lists the **3 Concrete Triggers** (each rated High/Medium/Low odds), and spells out the payoff if 2 of 3 hit vs. all 3 vs. 0.
+6. **STEP 04, Thesis Red-Teamer & Pre-Mortem Audit:** Pretends it is 2031 and the idea totally flopped, lists the **3 most realistic reasons why**, runs a **Timing Trap Check**, and prints one bright-red **Hard Kill Switch** telling you exactly when to walk away.
+7. **STEP 05, Entry Timing, Sizing & Keep Score:** Evaluates the pick under your **currently selected Strategy Mode** (flipping strategies at the top updates the report live!), displays the active **Principle Override**, suggests a sensible risk sleeve (`Core 85%` vs. `Small 15%` vs. `Watchlist Only`), and gives you three 1-click buttons:
+   - **`[+ LOG TO SCORECARD]`**: Auto-fills and saves the prediction + Kill Switch directly into Module 05!
+   - **`[DOWNLOAD .MD]`**: Downloads a clean Markdown file of the full report for your notes or Google Drive.
+   - **`[PRINT / PDF]`**: Opens a clean, ink-friendly print/PDF view (hiding the Matrix background, navbars, and buttons automatically!).
 
 ---
 
@@ -120,7 +120,7 @@ Every time you click **`[⚡ 5-STEP REPORT]`** anywhere in the project—from th
 
 ### Why We Built Our Own Transparent 16-Factor Model (Instead of Paid Wall Street ESG)
 * **No Free Public Full-Coverage ESG API Exists:** Commercial corporate ESG APIs (including Finnhub's `Company ESG Scores` endpoint, EODHD ESG, MSCI, and Sustainalytics) are paywalled.
-* **Wall Street ESG Misses Mental, Emotional & Propaganda Harm:** Even paid Wall Street ESG ratings measure financial risk *to the company*, not real-world damage to Earth or human minds—so crude oil drillers and addictive social-media giants frequently receive misleadingly high corporate ESG scores.
+* **Wall Street ESG Misses Mental, Emotional & Propaganda Harm:** Even paid Wall Street ESG ratings measure financial risk *to the company*, not real-world damage to Earth or human minds, so crude oil drillers and addictive social-media giants frequently receive misleadingly high corporate ESG scores.
 * **Live Public Data Integration Where It Exists:** Whenever your free `FINNHUB_API_KEY` is connected, our engine cross-checks live **Senate Lobbying Disclosures** (`$1M+` and `$5M+` spend tiers automatically tighten the **Lobbying & Regulatory Capture** factor).
 
 ### The 3 Pillars & All 16 Explained Factors
@@ -133,7 +133,7 @@ Every time you click **`[⚡ 5-STEP REPORT]`** anywhere in the project—from th
 | **3. Information, Civic & Ethics (25%)** | 12. Propaganda, Outrage & Disinformation · 13. Lobbying & Regulatory Capture *(live Senate data!)* · 14. Greenwashing vs. Radical Honesty · 15. Weapons, Mass-Surveillance & Conflict Impact · 16. Everyday Community & Human Utility | **Low:** `META` (outrage/propaganda amplification & lobbying), `XOM` (climate lobbying & greenwashing), `PLTR`/`LMT`/`GD` (military/surveillance systems) · **High:** `FLNC`, `PWR`, `POWL` |
 
 ### The "Severe Harm Cap" Guardrail
-If a company causes heavy damage in **any single pillar** (`≤ 22` caps overall score at `minPillar + 14`; `≤ 34` caps at `minPillar + 20`), it **cannot hide severe harm** behind a strong mark elsewhere. That is why **`META` (~24/100)** scores just as low as **`XOM` (~23/100)**—proving that mental, emotional, and propaganda pollution counts just as seriously as smokestack pollution.
+If a company causes heavy damage in **any single pillar** (`≤ 22` caps overall score at `minPillar + 14`; `≤ 34` caps at `minPillar + 20`), it **cannot hide severe harm** behind a strong mark elsewhere. That is why **`META` (~24/100)** scores just as low as **`XOM` (~23/100)**: proving that mental, emotional, and propaganda pollution counts just as seriously as smokestack pollution.
 
 ### Global Setting: "Strictly Above 75 (>75 Env Only)"
 You can flip **`[🛡️ >75 ENV: ON]`** anytime from the **Top Command Bar**, the **Strategy Switcher Bar**, the **MODE_07 Quick Strip**, or the Module 02 **`ENV IMPACT`** dropdown (saved automatically in `localStorage`, or bookmarkable via `?minEnv=75` or `?strategy=planet&minEnv=75`). When enabled:
@@ -152,10 +152,10 @@ You can flip **`[🛡️ >75 ENV: ON]`** anytime from the **Top Command Bar**, t
 
 * **Stage 0 (Passkey Gate):** Open `https://cgibsonlab.com/macro-catalyst-engine` (or type `PREVIEW` on localhost) and enter your `MACRO_ENGINE_PASSWORD`.
 * **Top Command Bar:** Always shows **`[🛡️ >75 ENV: OFF/ON]`** (global >75 filter), **`[⚡ 5-STEP REPORT]`** (runs an instant report on whatever ticker or industry you're viewing), **`[SYNC QUOTES]`** (refreshes Finnhub quotes), **`[RAIN: ON/OFF]`**, and **`[LOCK]`**.
-* **Module 01 (`WHAT / WHY / HOW`):** Plain-English academy covering the Big Idea, Why It Matters, 5-Step Sunday Chain (with a 1-click auto-run button), Mode_06 Weather→Oil Playbook, Late-2026 Geopolitical Baseline, all 11 Investment Principles, and the searchable 55+ Term Jargon Dictionary.
+* **Module 01 (`WHAT / WHY / HOW`):** Clear academy covering the Big Idea, Why It Matters, 5-Step Sunday Chain (with a 1-click auto-run button), Mode_06 Weather→Oil Playbook, Late-2026 Geopolitical Baseline, all 11 Investment Principles, and the searchable 55+ Term Jargon Dictionary.
 * **Module 02 (`TODAY’S SETUPS & SECTORS`):** Top 3 Tactical Entry Windows Today, 4 Active Wave 1 Sectors, filter/sort toolbar across all 24 curated tickers, **Principle Conflict Resolver** on every card, **Mode_06 Causal Proxy Box** when Mode_06 is active, and 1-click buttons for **`[7-ANGLE OUTLOOK & ENV]`**, **`[TICKER X-RAY]`**, and **`[⚡ 5-STEP REPORT]`**.
 * **Module 03 (`NEXT SECTORS 2027–2046`):** Interactive 4-Factor Emergence Sliders (Grant Velocity, Chokepoint Severity, Cost-Curve Proximity, Mainstream Blindness), Next-Wave Deep Cards (Nuclear, Grid Storage, Physical AI, plus Watchlist-Only Bio-Manufacturing), and 1-click **`[⚡ 5-STEP REPORT]`** buttons on every emerging sector.
-* **Module 04 (`ANY-TICKER X-RAY`):** Type any U.S. stock ticker to get a 12-metric Hedge-Fund KPI Grid, Live Strategy Verdict, **Mode_06 Real-World Causal Proxy Panel**, **2-Way Price-Influence Network** (every upstream/downstream stock 1-click jumpable), Connected Sectors & 2046 Emerging Fields, 6-Pillar Wall Street Analyst Audit Checklist, Live USA Spending Federal Contracts & Senate Lobbying (with Finnhub key), and **`[⚡ RUN 5-STEP PLAIN-ENGLISH REPORT]`**.
+* **Module 04 (`ANY-TICKER X-RAY`):** Type any U.S. stock ticker to get a 12-metric Hedge-Fund KPI Grid, Live Strategy Verdict, **Mode_06 Real-World Causal Proxy Panel**, **2-Way Price-Influence Network** (every upstream/downstream stock 1-click jumpable), Connected Sectors & 2046 Emerging Fields, 6-Pillar Wall Street Analyst Audit Checklist, Live USA Spending Federal Contracts & Senate Lobbying (with Finnhub key), and **`[⚡ RUN 5-STEP CLEAR REPORT]`**.
 * **Module 05 (`SCORECARD`):** Pre-loaded with your 4 falsifiable 2027 baseline calls; receives 1-click logged predictions directly from Module 06 reports; tracks Hit Rate, grades Hits/Misses, records lessons, syncs via `MACRO_KV`, and exports JSON backups.
 * **Module 06 (`⚡ 5-STEP REPORT`):** Your dedicated Automatic 5-Step Sunday Intelligence Chain Report page for any industry, custom topic, or stock ticker.
 

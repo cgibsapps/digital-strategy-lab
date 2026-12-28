@@ -1,5 +1,5 @@
 /**
- * Module 01: Big City Worth-It Grader — Pure Math & Grading Engine
+ * Module 01: Big City Worth-It Grader, Pure Math & Grading Engine
  * Grounded in the H+T (Housing + Transportation) framework + honest experiential fit scoring.
  */
 
@@ -12,7 +12,7 @@ export const URBAN_PRIORITY_KEYS = [
   { key: "friends", label: "Spontaneous Friend Run-Ins", hint: "Impromptu Tuesday hangs & casual neighborhood third places" },
   { key: "career", label: "Career & Idea Collisions", hint: "Dense employer network & face-to-face serendipity" },
   { key: "socialPool", label: "Dating & Diverse Social Pool", hint: "Broad mix of communities, hobbies & new people" },
-  { key: "walkDaily", label: "Car-Free Daily Movement", hint: "Getting 7,000+ effortless steps just running normal errands" }
+  { key: "walkDaily", label: "Car-Free Daily Movement", hint: "Getting 7,000+ smooth steps just running normal errands" }
 ];
 
 export const SPACE_PRIORITY_KEYS = [
@@ -140,7 +140,7 @@ export function computeWorthItAnalysis(state) {
     winner = cityA.name;
     tone = "city";
     headline = `Real premium, high return: ${cityA.name} earns its keep.`;
-    summary = `You pay a true adjusted premium of +$${trueNetDelta.toLocaleString()}/mo (+$${cashHTDelta.toLocaleString()}/mo in pure H+T cash) over ${cityB.name}. Because you actually use walkable dining, culture, and spontaneous social life, that works out to ~$${Math.round(effectiveCostPerExtraExp)} per extra walkable outing—plus ${Math.max(0, extraDrivingHoursYr)} fewer hours stuck behind a windshield every year.`;
+    summary = `You pay a true adjusted premium of +$${trueNetDelta.toLocaleString()}/mo (+$${cashHTDelta.toLocaleString()}/mo in pure H+T cash) over ${cityB.name}. Because you actually use walkable dining, culture, and spontaneous social life, that works out to ~$${Math.round(effectiveCostPerExtraExp)} per extra walkable outing, plus ${Math.max(0, extraDrivingHoursYr)} fewer hours stuck behind a windshield every year.`;
   } else if (fitAdvantageCity >= 4 && trueNetDelta > 950) {
     quadrant = "Steep Stretch Premium";
     grade = "B-";
@@ -153,21 +153,21 @@ export function computeWorthItAnalysis(state) {
     grade = trueNetDelta >= 450 ? "A" : "A-";
     winner = cityB.name;
     tone = "suburb";
-    headline = `Honest verdict: ${cityB.name} genuinely wins for your priorities.`;
-    summary = `You value space, quiet, and lower overhead more than nightly urban density—so paying a +$${trueNetDelta.toLocaleString()}/mo city premium makes no sense. ${cityB.name} beats ${cityA.name} on both lifestyle fit (+${Math.abs(fitAdvantageCity)} pts) and total cost, even after paying for ${subCarPreset.label.toLowerCase()}.`;
+    headline = `Honest verdict: ${cityB.name} wins for your priorities.`;
+    summary = `You value space, quiet, and lower overhead more than nightly urban density, so paying a +$${trueNetDelta.toLocaleString()}/mo city premium makes no sense. ${cityB.name} beats ${cityA.name} on both lifestyle fit (+${Math.abs(fitAdvantageCity)} pts) and total cost, even after paying for ${subCarPreset.label.toLowerCase()}.`;
   } else if (fitAdvantageCity < 0 && trueNetDelta < 0) {
     quadrant = "Quiet Space Premium";
     grade = "B+";
     winner = cityB.name;
     tone = "suburb";
-    headline = `${cityB.name} fits your lifestyle better—watch the car bill.`;
+    headline = `${cityB.name} fits your lifestyle better, watch the car bill.`;
     summary = `${cityB.name} aligns stronger with your space and quiet goals (+${Math.abs(fitAdvantageCity)} fit pts), though heavy car costs actually make ${cityA.name} slightly cheaper on paper by $${Math.abs(trueNetDelta).toLocaleString()}/mo. Dropping to a paid-off used car in ${cityB.name} flips both math and lifestyle cleanly in your favor.`;
   } else {
     quadrant = "Expensive Mismatch";
     grade = trueNetDelta > 500 ? "C" : "B";
     winner = trueNetDelta > 250 ? cityB.name : "Toss-Up";
     tone = "warn";
-    headline = `Close call on lifestyle—don't overpay for amenities you won't use.`;
+    headline = `Close call on lifestyle, don't overpay for amenities you won't use.`;
     summary = `Your priority mix scores nearly even between ${cityA.name} (${cityAFitScore}/100) and ${cityB.name} (${cityBFitScore}/100), while ${cityA.name} carries a ${trueNetDelta >= 0 ? `+$${trueNetDelta.toLocaleString()}` : `-$${Math.abs(trueNetDelta).toLocaleString()}`}/mo true ledger gap. Test a Mid-COL walkable neighborhood or downsize one vehicle before locking in a lease.`;
   }
 

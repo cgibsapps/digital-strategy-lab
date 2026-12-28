@@ -98,7 +98,7 @@ export async function renderUploadedPdfView(container, { pdfDoc, fileName, activ
 
     const frictionNote = skippedTotal > 0
         ? `This ${totalPages}-page PDF contains ${skippedTotal} garbled-font or regulatory/Form 10-K boilerplate section(s). The Audience-First Briefing on the right automatically skipped that noise to surface ${report?.chapters?.length || 0} clean chapters.`
-        : `Viewing real page ${safePage} of ${totalPages} (${report?.wordCount?.toLocaleString('en-US') || '—'} clean words, est. Grade ${report?.sourceGrade || '—'}). Compare how dense static print pages feel next to the scannable web briefing.`;
+        : `Viewing real page ${safePage} of ${totalPages} (${report?.wordCount?.toLocaleString('en-US') || ', '} clean words, est. Grade ${report?.sourceGrade || ', '}). Compare how dense static print pages feel next to the scannable web briefing.`;
 
     container.innerHTML = `
         <div class="pdf-viewer-frame">

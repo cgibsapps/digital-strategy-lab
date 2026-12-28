@@ -108,7 +108,7 @@ export const ARCHETYPES = [
         title: 'The Mythic Frame-Maker',
         subtitle: 'Invents original worlds and voices first, then sharpens them with clear intent.',
         summary:
-            'Originality is your starting spark. Fresh concepts, vivid language, and unmistakable point of view arrive first, and then your sharp strategic mind shapes them so they genuinely land in the real world.',
+            'Originality is your starting spark. Fresh concepts, vivid language, and unmistakable point of view arrive first, and then your sharp strategic mind shapes them so they land in the real world.',
         orderNote:
             'Unlike The Pattern Alchemist (Strategy leading Creation), your creative leap comes first and strategy serves to focus and protect it.',
         superpower: 'Breathing fresh, unmistakable identity into tired spaces that everyone else treats as boring.',
@@ -126,7 +126,7 @@ export const ARCHETYPES = [
         title: 'The Resonant Alchemist',
         subtitle: 'Turns dense reality into warm human meaning that people actually remember.',
         summary:
-            'You care deeply about honesty, craft, and how an experience genuinely feels to the person on the other end. You take cold, intimidating material and turn it into something vivid, welcoming, and real.',
+            'You care deeply about honesty, craft, and how an experience feels to the person on the other end. You take cold, intimidating material and turn it into something vivid, welcoming, and real.',
         orderNote:
             'Because Creation leads Stewardship, original storytelling and thoughtful craft are your favorite ways to serve and uplift real people.',
         superpower: 'Making complicated topics feel warm, clear, and deeply human without ever talking down to your audience.',
@@ -202,7 +202,7 @@ export const ARCHETYPES = [
         title: 'The Diplomatic Oracle',
         subtitle: 'Earns real human trust first, then turns candid listening into sharp direction.',
         summary:
-            'People tell you the honest truth quickly because they feel genuinely heard, not judged. That deep ground-level understanding lets you spot what is really broken and guide a group toward smart, lasting choices.',
+            'People tell you the honest truth quickly because they feel heard, not judged. That deep ground-level understanding lets you spot what is really broken and guide a group toward smart, lasting choices.',
         orderNote:
             'Unlike The Bridge-Builder in the Fog (Strategy leading Stewardship), human care comes first for you and clear strategy grows directly out of listening.',
         superpower: 'Listening closely enough to hear what people actually need before anyone pitches an answer, then turning that insight into a plan everyone trusts.',
@@ -242,7 +242,7 @@ export const ARCHETYPES = [
         orderNote:
             'Because Stewardship leads Drive, you earn followership through fairness and care first, then turn it into confident forward motion.',
         superpower: 'Helping overlooked or worn-out teams rediscover their confidence and pull off results nobody expected.',
-        shadow: 'Shielding your people quietly can hide how much heavy lifting you are doing. Let the right people see the wins you are driving.',
+        shadow: 'Shielding your people silently can hide how much heavy lifting you are doing. Let the right people see the wins you are driving.',
         horizons: [
             'Leading creative, editorial, or mission-driven teams that need both heart and spine',
             'Directing growing programs or divisions where retention and results matter equally',
@@ -336,7 +336,7 @@ export const ARCHETYPES = [
         orderNote:
             'Unlike The Velvet Commander (Stewardship leading Drive), the bold mission target leads first, and caring for allies is how you mobilize people to reach it.',
         superpower: 'Turning separate departments, partners, or community groups into one energized front chasing a shared win.',
-        shadow: 'When deadlines heat up, pause long enough to make sure allies still feel genuinely heard rather than just recruited.',
+        shadow: 'When deadlines heat up, pause long enough to make sure allies still feel heard rather than just recruited.',
         horizons: [
             'Advocacy campaigns, strategic partnerships, or public-interest leadership',
             'Directing multi-team initiatives, fundraising drives, or community coalitions',
@@ -368,7 +368,7 @@ export const ARCHETYPES = [
         title: 'The Sovereign Pathfinder',
         subtitle: 'Outgrows rigged games and claims larger rooms through sheer nerve and agency.',
         summary:
-            'You are wired for real autonomy, bigger stakes, and unmapped territory. When an old room starts feeling too small for who you are, you do not wait to be invited—you redesign the path and move.',
+            'You are wired for real autonomy, bigger stakes, and unmapped territory. When an old room starts feeling too small for who you are, you do not wait to be invited, you redesign the path and move.',
         orderNote:
             'Because Drive leads Horizon, your hunger for freedom and meaningful impact pulls you boldly into unfamiliar arenas.',
         superpower: 'Breaking inertia, stepping into intimidating new spaces, and turning bold personal bets into real momentum.',
@@ -390,10 +390,10 @@ export const ARCHETYPES = [
         title: 'The Master Systems Steward',
         subtitle: 'Builds rock-solid engines first, then spots hidden leverage from how things actually run.',
         summary:
-            'You trust what holds up under real daily load. Because you understand how tools, workflows, and details genuinely behave on the ground, you see smart strategic moves that armchair theorists miss completely.',
+            'You trust what holds up under real daily load. Because you understand how tools, workflows, and details behave on the ground, you see smart strategic moves that armchair theorists miss completely.',
         orderNote:
             'Unlike The Unbound Architect (Strategy leading Architecture), hands-on structural mastery comes first and grounds your bigger vision.',
-        superpower: 'Turning fragile, duct-taped setups into clean foundations that quietly unlock whole new possibilities.',
+        superpower: 'Turning fragile, duct-taped setups into clean foundations that silently unlock whole new possibilities.',
         shadow: 'Do not wait until every single gear is spotless before sharing your bigger strategic instincts with leadership.',
         horizons: [
             'Platform architecture, digital infrastructure, or complex systems leadership',
@@ -408,7 +408,7 @@ export const ARCHETYPES = [
         title: 'The Precision Artisan',
         subtitle: 'Uses clean structure and thoughtful detail as a canvas for refined, lasting craft.',
         summary:
-            'To you, solid engineering and great beauty are the same discipline. You build dependable foundations, accessible designs, and thoughtful touches that quietly elevate everything resting on them.',
+            'To you, solid engineering and great beauty are the same discipline. You build dependable foundations, accessible designs, and thoughtful touches that silently raise everything resting on them.',
         orderNote:
             'Unlike The Clockwork Dreamer (Creation leading Architecture), structural reliability comes first, and originality blooms inside clean craft.',
         superpower: 'Shipping polished, accessible products and experiences where beauty never gets in the way of usability.',
@@ -426,7 +426,7 @@ export const ARCHETYPES = [
         title: 'The Quiet Pillar',
         subtitle: 'Steadies chaotic spaces with fair rituals and clean handoffs so everyone can breathe.',
         summary:
-            'When everything around a group feels frantic and reactive, you bring grounded order. You build predictable habits, fair standards, and clear documentation that quietly earn deep gratitude from everyone around you.',
+            'When everything around a group feels frantic and reactive, you bring grounded order. You build predictable habits, fair standards, and clear documentation that silently earn deep gratitude from everyone around you.',
         orderNote:
             'Unlike The Humane Architect (Stewardship leading Architecture), building dependable structure is your first instinct, and human peace is its finest reward.',
         superpower: 'Eliminating endless fire drills so creative and technical people can finally focus on work that matters.',
@@ -462,7 +462,7 @@ export const ARCHETYPES = [
         title: 'The Scaffolding Pioneer',
         subtitle: 'Builds the practical rails and standards that make wild new frontiers usable for everyone.',
         summary:
-            'Hype fades fast without sturdy tracks. You enjoy stepping into brand-new spaces—like emerging tech, fresh digital platforms, or modern civic tools—and building the first clean standards others can rely on.',
+            'Hype fades fast without sturdy tracks. You enjoy stepping into brand-new spaces, like emerging tech, fresh digital platforms, or modern civic tools, and building the first clean standards others can rely on.',
         orderNote:
             'Because Architecture leads Horizon, you tame unfamiliar territory by turning messy experiments into trustworthy, durable foundations.',
         superpower: 'Bridging wild early experimentation and real-world reliability so everyday teams can adopt new ideas safely.',
@@ -523,7 +523,7 @@ export const ARCHETYPES = [
             'You have the rare nerve to explore unfamiliar territory first and the empathy to remember what it felt like to be a beginner. You turn intimidating shifts into welcoming paths everyday people can trust.',
         orderNote:
             'Unlike The Sanctuary Guide (Stewardship leading Horizon), personal curiosity sends you out ahead first, and your care brings everyone safely along.',
-        superpower: 'Demystifying scary shifts—like new technology, career pivots, or big life changes—so real people feel capable instead of left behind.',
+        superpower: 'Demystifying scary shifts, like new technology, career pivots, or big life changes, so real people feel capable instead of left behind.',
         shadow: 'Avoid getting stuck endlessly reassuring cautious crowds when part of you is eager to scout the next ridge.',
         horizons: [
             'Public education, digital literacy, or human-centered tech guidance',
@@ -545,7 +545,7 @@ export const ARCHETYPES = [
         shadow: 'Anchor your wildest frontier ideas in one small, concrete proof point so cautious partners feel safe saying yes.',
         horizons: [
             'New ventures, launching fresh initiatives, or carving out custom leadership roles',
-            'Independent advising for groups ready to try something genuinely new',
+            'Independent advising for groups ready to try something new',
             'Entrepreneurial projects that cross traditional boundaries'
         ]
     },

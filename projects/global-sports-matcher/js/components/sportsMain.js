@@ -56,7 +56,7 @@ export function renderSportsMain(container, state) {
 
     container.innerHTML = `
         <div class="panel-title-row">
-            <h2 id="sportsMainHead" class="panel-title">Top 20 Most-Watched Global Sports &mdash; History &amp; Honest Critique</h2>
+            <h2 id="sportsMainHead" class="panel-title">Top 20 Most-Watched Global Sports, History &amp; Honest Critique</h2>
             <span class="badge badge-slate">Click Any Sport to Inspect</span>
         </div>
 
@@ -79,7 +79,7 @@ export function renderSportsMain(container, state) {
                         <p>${escapeHtml(activeSport.origin)}</p>
                     </div>
                     <div class="soc-block good">
-                        <strong>What It Genuinely Does for Society</strong>
+                        <strong>What It Does for Society</strong>
                         <p>${escapeHtml(activeSport.doesForSociety)}</p>
                     </div>
                     <div class="soc-block critique">

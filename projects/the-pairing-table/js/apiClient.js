@@ -55,7 +55,7 @@ async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 6000) {
 }
 
 /**
- * Browser-side iTunes JSONP loader — runs from the visitor's own IP so it avoids
+ * Browser-side iTunes JSONP loader, runs from the visitor's own IP so it avoids
  * Cloudflare shared-IP throttling and browser CORS blocks.
  */
 function fetchItunesJsonp(paramsObj, timeoutMs = 4500) {
@@ -500,7 +500,7 @@ async function searchArtInstituteClient(query, limit = 4) {
                 essence: a.style_title ? `${a.style_title} work (${a.date_display || a.date_end || 'Archival'}) in the Art Institute of Chicago.` : `Held in the Art Institute of Chicago collection (${a.date_display || 'Archival'}).`,
                 imageUrl: isPublic ? `https://www.artic.edu/iiif/2/${a.image_id}/full/843,/0/default.jpg` : '',
                 plaqueOnly: !isPublic,
-                plaqueNote: isPublic ? '' : 'Protected museum artwork — displayed as an archival gallery plaque with direct catalog link.',
+                plaqueNote: isPublic ? '' : 'Protected museum artwork, displayed as an archival gallery plaque with direct catalog link.',
                 museumUrl: `https://www.artic.edu/artworks/${a.id}`,
                 sourceLabel: 'Art Institute',
                 _popBoost: popBoost
@@ -558,7 +558,7 @@ async function searchWikipediaClient(query, mediumHint = 'art', limit = 3) {
             essence: extract ? extract.split(/(?<=[.!?])\s+/).slice(0, 2).join(' ') : 'Resolved live from Wikipedia archival summary.',
             imageUrl: sum.thumbnail?.source || '',
             plaqueOnly: isArt && !sum.thumbnail?.source,
-            plaqueNote: isArt && !sum.thumbnail?.source ? 'Contemporary or protected artwork — displayed as an archival gallery plaque.' : '',
+            plaqueNote: isArt && !sum.thumbnail?.source ? 'Contemporary or protected artwork, displayed as an archival gallery plaque.' : '',
             externalUrl: sum.content_urls?.desktop?.page || '',
             museumUrl: isArt ? (sum.content_urls?.desktop?.page || '') : '',
             sourceLabel: isArt ? 'Global Art Archive' : 'Wikipedia Cinema',

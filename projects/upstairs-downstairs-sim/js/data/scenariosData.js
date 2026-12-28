@@ -9,12 +9,12 @@ export const SCENARIOS = [
         line: '"Stop crying right now! That is glass and you know better. Everybody is staring at you!"',
         heatDelta: +14,
         quality: 'bad',
-        verdict: 'Heat spikes to 98%. Shaming and lecturing hit an offline upstairs brain—triggering deeper panic and louder crying.',
+        verdict: 'Heat spikes to 98%. Shaming and lecturing hit an offline upstairs brain, triggering deeper panic and louder crying.',
         unlock: null
       },
       {
         label: 'Fix / Bribe Fast',
-        line: '"Okay, okay, shhh—if you stand up right now I will buy you candy at checkout."',
+        line: '"Okay, okay, shhh, if you stand up right now I will buy you candy at checkout."',
         heatDelta: -10,
         quality: 'mid',
         verdict: 'Short-term quiet, long-term trap. It teaches the downstairs brain that public meltdowns win negotiations.',
@@ -22,7 +22,7 @@ export const SCENARIOS = [
       },
       {
         label: 'Connect & Redirect (Whole-Brain)',
-        line: 'Kneel to eye level, calm voice: "You really wanted to hold that shiny jar. It is so frustrating when I have to take it away. I have to keep your hands safe—do you want to hold the cereal box or push the cart?"',
+        line: 'Kneel to eye level, calm voice: "You really wanted to hold that shiny jar. It is so frustrating when I have to take it away. I have to keep your hands safe, do you want to hold the cereal box or push the cart?"',
         heatDelta: -48,
         quality: 'good',
         verdict: 'Connection calms the alarm first ("Name it to tame it"), holds the safety boundary firmly, and hands back a small slice of autonomy.',
@@ -40,7 +40,7 @@ export const SCENARIOS = [
         line: '"Don\'t talk like that, you\'re super smart! Move over, let me just show you how to do problems 1 through 5."',
         heatDelta: +8,
         quality: 'bad',
-        verdict: 'Dismisses the feeling ("don\'t talk like that") and grabs control of the homework—quietly confirming they couldn\'t handle it alone.',
+        verdict: 'Dismisses the feeling ("don\'t talk like that") and grabs control of the homework, silently confirming they couldn\'t handle it alone.',
         unlock: null
       },
       {
@@ -49,7 +49,7 @@ export const SCENARIOS = [
         heatDelta: -44,
         quality: 'good',
         verdict: 'Validates exhaustion, lowers cortisol with a brief break, and hands agency back with a low-friction choice.',
-        unlock: 'Upstairs brain back online: "Show me your strategy on #2—I\'m here as your consultant if you get stuck."'
+        unlock: 'Upstairs brain back online: "Show me your strategy on #2, I\'m here as your consultant if you get stuck."'
       },
       {
         label: 'Strict Consequence',
@@ -68,19 +68,19 @@ export const SCENARIOS = [
     choices: [
       {
         label: 'Silver-Lining Rush',
-        line: '"Honestly that coach plays favorites anyway! Plus now we have our weekends back—let\'s look at the bright side."',
+        line: '"Honestly that coach plays favorites anyway! Plus now we have our weekends back, let\'s look at the bright side."',
         heatDelta: +6,
         quality: 'bad',
-        verdict: 'Rushing to silver linings accidentally signals that grief isn\'t welcome—and nudges them toward an external locus of control (blaming the coach).',
+        verdict: 'Rushing to silver linings accidentally signals that grief isn\'t welcome, and nudges them toward an external locus of control (blaming the coach).',
         unlock: null
       },
       {
         label: 'Non-Anxious Presence',
-        line: 'Put a hand on their shoulder: "I\'m so sorry, buddy. You worked really hard for that and it genuinely hurts. I\'m right here—do you want quiet music on the ride home or do you want to vent?"',
+        line: 'Put a hand on their shoulder: "I\'m so sorry, buddy. You worked really hard for that and it hurts. I\'m right here, do you want quiet music on the ride home or do you want to vent?"',
         heatDelta: -46,
         quality: 'good',
         verdict: 'Holds spacious warmth without fixing or minimizing. Gives them control over how to process the first 20 minutes.',
-        unlock: 'Later that evening: "Whenever you\'re ready, we can talk about what you want next—whether that\'s rec league, training, or trying something totally new."'
+        unlock: 'Later that evening: "Whenever you\'re ready, we can talk about what you want next, whether that\'s rec league, training, or trying something totally new."'
       },
       {
         label: 'Immediate Action Plan',
@@ -99,7 +99,7 @@ export const SCENARIOS = [
     choices: [
       {
         label: 'Match the Volume',
-        line: '"Excuse me?! Do NOT walk into my house with that tone! Give me your phone right now—you\'re grounded for a month!"',
+        line: '"Excuse me?! Do NOT walk into my house with that tone! Give me your phone right now, you\'re grounded for a month!"',
         heatDelta: +12,
         quality: 'bad',
         verdict: 'Both lids are now flipped. You joined their downstairs brain, turning a safety/trust conversation into trench warfare.',
@@ -118,7 +118,7 @@ export const SCENARIOS = [
         line: '"Fine, whatever, just go to bed. I guess midnight is okay if everyone else is doing it."',
         heatDelta: -14,
         quality: 'mid',
-        verdict: 'Drops heat briefly but erodes reliable guardrails—teens actually feel safer when boundaries are warm AND steady.',
+        verdict: 'Drops heat briefly but erodes reliable guardrails, teens actually feel safer when boundaries are warm AND steady.',
         unlock: null
       }
     ]
@@ -130,7 +130,7 @@ export const SCENARIOS = [
     choices: [
       {
         label: 'Minimize / Colorblind Brush-Off',
-        line: '"Oh honey, kids just say silly things—don\'t think about race, we\'re all just human on the inside."',
+        line: '"Oh honey, kids just say silly things, don\'t think about race, we\'re all just human on the inside."',
         heatDelta: +6,
         quality: 'bad',
         verdict: 'Leaves the child feeling unseen and unprepared. Silence teaches them that tough realities about identity aren\'t safe to bring home.',
@@ -138,7 +138,7 @@ export const SCENARIOS = [
       },
       {
         label: 'Truth Foundation + Warm Validation',
-        line: '"I\'m really glad you told me. That comment was unfair and it makes total sense it felt weird or hurtful. Our family\'s blend is something to be deeply proud of—how did it feel in your stomach when they said it?"',
+        line: '"I\'m really glad you told me. That comment was unfair and it makes total sense it felt weird or hurtful. Our family\'s blend is something to be deeply proud of, how did it feel in your stomach when they said it?"',
         heatDelta: -48,
         quality: 'good',
         verdict: 'Combines emotional validation (Whole-Brain Child), identity affirmation (Nayani), and calm truth-telling without crushing joy.',
@@ -149,7 +149,7 @@ export const SCENARIOS = [
         line: '"Who was it?! I\'m emailing the principal and calling their parents tonight!"',
         heatDelta: +10,
         quality: 'bad',
-        verdict: 'Hijacks the child\'s agency with parental alarm—making them hesitant to share future school moments for fear of drama.',
+        verdict: 'Hijacks the child\'s agency with parental alarm, making them hesitant to share future school moments for fear of drama.',
         unlock: null
       }
     ]
@@ -157,19 +157,19 @@ export const SCENARIOS = [
   {
     id: 'p6', category: 'parenting', age: 'Teen (Age 16)', title: 'Wants to Quit Piano After 6 Years',
     initialHeat: 72,
-    setup: 'Your teen tells you they want to quit piano lessons—something you loved and paid thousands for—so they can learn digital music production.',
+    setup: 'Your teen tells you they want to quit piano lessons, something you loved and paid thousands for, so they can learn digital music production.',
     choices: [
       {
         label: 'Carpenter / Sunk-Cost Guilt',
         line: '"After everything we spent? You\'re going to regret quitting when you\'re older. You\'re finishing through senior year."',
         heatDelta: +18,
         quality: 'bad',
-        verdict: 'Classic Carpenter parenting—defending your sunk cost instead of their intrinsic drive, breeding quiet resentment.',
+        verdict: 'Classic Carpenter parenting, defending your sunk cost instead of their intrinsic drive, breeding quiet resentment.',
         unlock: null
       },
       {
         label: 'Gardener / Consultant Pivot',
-        line: '"Honestly my first instinct is sadness because I love hearing you play—AND it\'s your life. Walk me through what excites you about production and how you\'d finish out this month gracefully with your teacher."',
+        line: '"Honestly my first instinct is sadness because I love hearing you play, AND it\'s your life. Walk me through what excites you about production and how you\'d finish out this month gracefully with your teacher."',
         heatDelta: -46,
         quality: 'good',
         verdict: 'Models honest self-awareness while honoring autonomy and teaching responsible transitions.',
@@ -200,7 +200,7 @@ export const SCENARIOS = [
       },
       {
         label: 'Consultant Check-In',
-        line: '"That sounds genuinely exhausting—no wonder your shoulders are up to your ears. Do you want to just vent and get a hug, or do you want to brainstorm strategy together after dinner?"',
+        line: '"That sounds exhausting, no wonder your shoulders are up to your ears. Do you want to just vent and get a hug, or do you want to brainstorm strategy together after dinner?"',
         heatDelta: -48,
         quality: 'good',
         verdict: 'Classic Stixrud/Johnson Consultant question: validates stress first and lets your partner choose the mode of support.',
@@ -223,7 +223,7 @@ export const SCENARIOS = [
     choices: [
       {
         label: 'Manager Correction',
-        line: '"Why are you putting the bowls there? If you don\'t angle them my way they don\'t rinse properly—here, let me redo it."',
+        line: '"Why are you putting the bowls there? If you don\'t angle them my way they don\'t rinse properly, here, let me redo it."',
         heatDelta: +18,
         quality: 'bad',
         verdict: 'Redoing a partner\'s effort punishes initiative and trains them to stop volunteering.',
@@ -231,11 +231,11 @@ export const SCENARIOS = [
       },
       {
         label: 'Surrender the Outcome (Gardener Lens)',
-        line: 'Take a breath, let go of the 10% style difference, and say: "Thank you for knocking out the kitchen tonight—it feels so good walking into a clean counter."',
+        line: 'Take a breath, let go of the 10% style difference, and say: "Thank you for knocking out the kitchen tonight, it feels so good walking into a clean counter."',
         heatDelta: -46,
         quality: 'good',
         verdict: 'Protects relational warmth over minor procedural perfection. Saves energy for issues that actually matter.',
-        unlock: 'Bonus: If a genuine efficiency tip matters, bring it up playfully during a calm moment—never mid-chore.'
+        unlock: 'Bonus: If a genuine efficiency tip matters, bring it up playfully during a calm moment, never mid-chore.'
       },
       {
         label: 'Silent Resentment Fix',
@@ -270,10 +270,10 @@ export const SCENARIOS = [
       },
       {
         label: 'Avoidance',
-        line: '"Let\'s just put it on the card and not talk about it—money talks ruin my mood."',
+        line: '"Let\'s just put it on the card and not talk about it, money talks ruin my mood."',
         heatDelta: +6,
         quality: 'mid',
-        verdict: 'Pushes anxiety underground where it quietly compounds into toxic stress.',
+        verdict: 'Pushes anxiety underground where it silently compounds into toxic stress.',
         unlock: null
       }
     ]
@@ -297,11 +297,11 @@ export const SCENARIOS = [
         heatDelta: -46,
         quality: 'good',
         verdict: 'Separates love for family from clarity of household boundaries, keeping your partner in collaborative Consultant mode.',
-        unlock: 'Drafted boundary: "Thanks for caring—we\'ve put a lot of thought into our approach and we\'re sticking with it."'
+        unlock: 'Drafted boundary: "Thanks for caring, we\'ve put a lot of thought into our approach and we\'re sticking with it."'
       },
       {
         label: 'Swallow It Forever',
-        line: 'Pretend it didn\'t bother you while quietly dreading every holiday visit.',
+        line: 'Pretend it didn\'t bother you while silently dreading every holiday visit.',
         heatDelta: +8,
         quality: 'mid',
         verdict: 'Unspoken friction accumulates until it erupts over something small months later.',
@@ -319,7 +319,7 @@ export const SCENARIOS = [
         line: '"Just take it, you\'re overthinking this. Anyone would jump at that offer."',
         heatDelta: +10,
         quality: 'bad',
-        verdict: 'Removes their agency—so if the new role gets bumpy later, they feel pushed rather than self-driven.',
+        verdict: 'Removes their agency, so if the new role gets bumpy later, they feel pushed rather than self-driven.',
         unlock: null
       },
       {
@@ -332,7 +332,7 @@ export const SCENARIOS = [
       },
       {
         label: 'Project Your Own Fear',
-        line: '"Honestly the market is scary right now—don\'t risk our stability."',
+        line: '"Honestly the market is scary right now, don\'t risk our stability."',
         heatDelta: +14,
         quality: 'bad',
         verdict: 'Transfers unexamined anxiety instead of evaluating real financial runway together.',
@@ -347,7 +347,7 @@ export const SCENARIOS = [
     choices: [
       {
         label: 'Keep Score',
-        line: '"I\'ve been carrying the calendar all month—why didn\'t you check the shared invite?!"',
+        line: '"I\'ve been carrying the calendar all month, why didn\'t you check the shared invite?!"',
         heatDelta: +16,
         quality: 'bad',
         verdict: 'Scorekeeping flips both lids at 8 PM right before Monday morning.',
@@ -355,7 +355,7 @@ export const SCENARIOS = [
       },
       {
         label: 'Name the Lid + Co-Regulate',
-        line: '"Pause—I can hear my own voice getting sharp because I\'m tired. Let\'s take 60 seconds, grab tea, and see which one thing we can cancel or delegate this week."',
+        line: '"Pause, I can hear my own voice getting sharp because I\'m tired. Let\'s take 60 seconds, grab tea, and see which one thing we can cancel or delegate this week."',
         heatDelta: -50,
         quality: 'good',
         verdict: 'Self-naming ("my lid is starting to flip") immediately disarms defensiveness and moves both partners back into problem-solving.',
@@ -375,8 +375,8 @@ export const SCENARIOS = [
 
 export const DEFAULT_SCRIPTS = [
   'Do you want me to just listen, brainstorm together, or help solve this?',
-  'I trust your judgment—how are you thinking about handling that?',
+  'I trust your judgment, how are you thinking about handling that?',
   'You are really frustrated right now, and that makes sense. Let\'s breathe for a minute before we figure out the next step.',
-  'My own lid is starting to flip—give me 3 minutes to reset so I can hear you well.',
+  'My own lid is starting to flip, give me 3 minutes to reset so I can hear you well.',
   'I love you too much to fight about this tonight. Let\'s talk calmly in the morning.'
 ];

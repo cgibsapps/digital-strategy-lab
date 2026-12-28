@@ -1,5 +1,5 @@
 /**
- * The Place Ledger — 3-Wing, 10-Module Workbench Shell Controller
+ * The Place Ledger, 3-Wing, 10-Module Workbench Shell Controller
  * Handles ?wing=1|2|3, ?module=<slug>, ?embed=true, Shared Place Profile drawer, ? Tour, and keep-alive modules.
  */
 
@@ -41,12 +41,12 @@ const TOUR_SLIDES = [
   {
     step: "2 of 3",
     title: "One Shared Profile Drives All 10 Tools",
-    body: "Expand the Place Profile bar at the top to pick a preset (like DC Urban Pro, Growing Family, or Quiet Remote Homebody) or enter your own income and cities. Every module syncs instantly—and stays 100% private in your browser."
+    body: "Expand the Place Profile bar at the top to pick a preset (like DC Urban Pro, Growing Family, or Quiet Remote Homebody) or enter your own income and cities. Every module syncs instantly, and stays 100% private in your browser."
   },
   {
     step: "3 of 3",
     title: "Honest Trade-Offs, Zero Urbanist Preaching",
-    body: "Every tool includes built-in counter-cases where suburbs, larger houses, paid-off cars, remote towns, or online communities genuinely win—so you can stress-test your real life."
+    body: "Every tool includes built-in counter-cases where suburbs, larger houses, paid-off cars, remote towns, or online communities win, so you can stress-test your real life."
   }
 ];
 

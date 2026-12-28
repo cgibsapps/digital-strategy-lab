@@ -77,7 +77,7 @@ window.SHATTERED_GLASS_DATA = {
         },
         {
             id: 'glitter',
-            title: 'Let the Light In — Forever',
+            title: 'Let the Light In, Forever',
             audioMode: 'VOICEOVER + NATE SHOUT',
             pacing: 'OPEN AIR: 9.0s',
             light: 'GOLDEN HOUR SUNBEAM',
@@ -99,7 +99,7 @@ window.SHATTERED_GLASS_DATA = {
         'But in between meals, maybe we can lie in bed one more time.',
         'One more prolonged moment where time suspends indefinitely as I rest my head on your chest.',
         'My hope is if we add up the “one mores,” they will equal a lifetime, and I’ll never have to get to the part where I let you go.',
-        '—',
+        ', ',
         'But that’s not real, is it? There are no more “one mores.”',
         'I met you when everything was new and exciting, and the possibilities of the world seemed endless. And they still are. For you, for me. But not for us.',
         'Somewhere between then and now, here and there, I guess we didn’t just grow apart, we grew up.',
@@ -118,17 +118,17 @@ window.SHATTERED_GLASS_DATA = {
     cutStructures: {
         real: {
             label: 'The Film’s Cut (Diegetic Ambush)',
-            note: 'Interrupting Jenny’s poetic voiceover with loud, messy, handheld laughter (“Grip on tight... You’re a d*ck!”) proves their love wasn’t an idealized poem—it was loud, reckless, and real. That makes the sudden silence of “But that’s not real, is it?” hit like a physical drop.',
+            note: 'Interrupting Jenny’s poetic voiceover with loud, messy, handheld laughter (“Grip on tight... You’re a d*ck!”) proves their love wasn’t an idealized poem, it was loud, reckless, and real. That makes the sudden silence of “But that’s not real, is it?” hit like a physical drop.',
             sequence: [
                 { tag: 'VOICEOVER · QUIET', text: '“My hope is if we add up the ‘one mores,’ they will equal a lifetime, and I’ll never have to get to the part where I let you go.”', kind: 'vo' },
-                { tag: 'DIEGETIC CUT · LOUD + HANDHELD', text: '[laughing] “Yes, baby! Grip on tight. Go, go, go—no, f*ck this... Oh! sh*t! You’re a d*ck!”', kind: 'diegetic' },
+                { tag: 'DIEGETIC CUT · LOUD + HANDHELD', text: '[laughing] “Yes, baby! Grip on tight. Go, go, go, no, f*ck this... Oh! sh*t! You’re a d*ck!”', kind: 'diegetic' },
                 { tag: 'HARD CUT TO SILENCE · THE TURN', text: '“But that’s not real, is it? There are no more ‘one mores.’”', kind: 'turn' },
                 { tag: 'GOLDEN HOUR · VOICEOVER + ECHO', text: '“When you let the light in, shattered glass will glitter... Forever.”  [Nate shouts] “Forever!”  [Jenny laughs]', kind: 'glitter' }
             ]
         },
         smooth: {
             label: 'Uninterrupted Voiceover Only',
-            note: 'Cutting straight from the “one mores” into “But that’s not real, is it?” reads cleanly on paper—but stays at one emotional temperature the entire time. Without the noisy, imperfect flashback breaking in, you never feel the whiplash of waking up from a memory.',
+            note: 'Cutting straight from the “one mores” into “But that’s not real, is it?” reads cleanly on paper, but stays at one emotional temperature the entire time. Without the noisy, imperfect flashback breaking in, you never feel the whiplash of waking up from a memory.',
             sequence: [
                 { tag: 'VOICEOVER · CONTINUOUS', text: '“My hope is if we add up the ‘one mores,’ they will equal a lifetime, and I’ll never have to get to the part where I let you go.”', kind: 'vo' },
                 { tag: 'VOICEOVER · CONTINUOUS (NO CUTAWAY)', text: '“But that’s not real, is it? There are no more ‘one mores.’”', kind: 'vo' },
@@ -140,11 +140,11 @@ window.SHATTERED_GLASS_DATA = {
     lightModes: {
         closed: {
             label: 'Before the Light (Just Broken)',
-            note: 'With the blinds shut, the exact same fracture lines read as pure loss—cold slate glass and sharp edges.'
+            note: 'With the blinds shut, the exact same fracture lines read as pure loss, cold slate glass and sharp edges.'
         },
         sunbeam: {
             label: 'Let the Light In (Glitter)',
-            note: 'Not a single crack disappears or gets glued back together. Changing the light angle turns the exact same shards into golden prism light—visual proof that grief and gratitude can occupy the same frame.'
+            note: 'Not a single crack disappears or gets glued back together. Changing the light angle turns the exact same shards into golden prism light, visual proof that grief and gratitude can occupy the same frame.'
         }
     }
 };

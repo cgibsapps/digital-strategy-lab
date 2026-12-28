@@ -57,12 +57,12 @@ export const LOCAL_JARGON = {
   },
   'Fixed Mindset': {
     title: 'Fixed Mindset',
-    plain: 'Believing talent or intelligence is a permanent trait you either have or don\'t—making mistakes feel like proof you aren\'t good enough.',
+    plain: 'Believing talent or intelligence is a permanent trait you either have or don\'t, making mistakes feel like proof you aren\'t good enough.',
     why: 'Makes people avoid hard challenges and hide errors.'
   },
   'Growth Mindset': {
     title: 'Growth Mindset',
-    plain: 'Believing abilities grow through strategy, feedback, and sustained practice—making mistakes useful clues rather than verdicts.',
+    plain: 'Believing abilities grow through strategy, feedback, and sustained practice, making mistakes useful clues rather than verdicts.',
     why: 'Builds durability under criticism and keeps effort tied to learning.'
   },
   'Power of Yet': {
@@ -83,16 +83,16 @@ export const LOCAL_JARGON = {
   'Toxic Stress': {
     title: 'Toxic vs. Healthy Stress',
     plain: 'Healthy stress is a tough challenge where you feel agency and recovery; toxic stress is feeling trapped, powerless, and chronically overloaded.',
-    why: 'A sense of control—not zero difficulty—is what turns pressure into resilience.'
+    why: 'A sense of control, not zero difficulty, is what turns pressure into resilience.'
   },
   'Logotherapy': {
     title: 'Logotherapy (Meaning-Centered Resilience)',
-    plain: 'Viktor Frankl\'s framework showing humans endure hard seasons by anchoring in meaning—through work/creation, love, or chosen attitude.',
+    plain: 'Viktor Frankl\'s framework showing humans endure hard seasons by anchoring in meaning, through work/creation, love, or chosen attitude.',
     why: 'Gives you a sturdy compass when comfort disappears.'
   },
   'Tragic Optimism': {
     title: 'Tragic Optimism',
-    plain: 'Saying yes to life with clear eyes—acknowledging real pain, loss, or injustice without surrendering warmth, hope, or agency.',
+    plain: 'Saying yes to life with clear eyes, acknowledging real pain, loss, or injustice without surrendering warmth, hope, or agency.',
     why: 'Replaces naive positivity with durable courage.'
   },
   'Gardener vs. Carpenter': {

@@ -17,7 +17,7 @@ window.ESSAY_02_DATA = {
         { ft: 280, name: 'Grass Shoulder & Drainage Culvert', cat: 'Unpaved Edge' },
         { ft: 520, name: '55 MPH Arterial Lanes & Turn Bay', cat: 'No Crosswalk' },
         { ft: 780, name: 'Utility Easement & Gravel Drop-Off', cat: 'Zero Pedestrian Path' },
-        { ft: 1080, name: 'Hashtag India (2965 FM 1385) — Nearest Restaurant', cat: 'Strip Plaza · No Walk Path' }
+        { ft: 1080, name: 'Hashtag India (2965 FM 1385), Nearest Restaurant', cat: 'Strip Plaza · No Walk Path' }
     ],
     dcDirectory: [
         { name: 'Harris Teeter (Kalorama Rd)', type: 'Full Grocery · 5 min walk' },
@@ -46,7 +46,7 @@ window.ESSAY_02_DATA = {
             },
             tx: {
                 target: 'Hashtag India (2965 FM 1385)',
-                mode: 'Car required — unsafe to walk along FM 1385',
+                mode: 'Car required, unsafe to walk along FM 1385',
                 time: '4 min drive / dangerous grass-shoulder walk',
                 sidewalk: 'Broken or missing sidewalks along FM 1385',
                 options: '1 small strip center reachable only by stepping beside high-speed lanes',
@@ -80,7 +80,7 @@ window.ESSAY_02_DATA = {
                 time: 'Zero minutes spent parking or sitting at signals',
                 sidewalk: 'Tree-lined 18th St NW the entire afternoon',
                 options: 'Coffee, books, vintage shops, dinner & Madam’s Organ on one stretch',
-                verdict: 'Your neighborhood functions like an open-air living room where stops chain together effortlessly.'
+                verdict: 'Your neighborhood functions like an open-air living room where stops chain together smoothly.'
             },
             tx: {
                 target: 'Multiple separate strip centers across North Dallas',

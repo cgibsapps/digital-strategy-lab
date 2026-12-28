@@ -1,5 +1,5 @@
 /**
- * AUTOMATIC PLAIN-ENGLISH JARGON TOOLTIP SYSTEM
+ * AUTOMATIC CLEAR JARGON TOOLTIP SYSTEM
  * Scans plain text for 50+ financial/macro terms and wraps them in accessible,
  * hover-and-tap dotted-underline triggers that open a viewport-clamped floating card.
  */
@@ -45,7 +45,7 @@ export function jt(termKey, label) {
 /**
  * Automatically escapes plain text, turns **bold** into <strong>,
  * and annotates the FIRST occurrence of each jargon term inside that text block
- * with an interactive plain-English tooltip (keeping paragraphs clean and uncluttered).
+ * with an interactive clear tooltip (keeping paragraphs clean and uncluttered).
  */
 export function autoJargon(rawText) {
     const escaped = escapeHtml(rawText || '');
@@ -119,7 +119,7 @@ function showForTrigger(triggerEl) {
     const pop = ensurePopover();
     pop.innerHTML = `
         <div class="jp-head">
-            <span class="jp-tag">PLAIN ENGLISH</span>
+            <span class="jp-tag">CLEAR</span>
             <strong>${escapeHtml(entry.title)}</strong>
         </div>
         <p class="jp-plain">${escapeHtml(entry.plain)}</p>

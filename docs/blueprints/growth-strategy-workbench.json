@@ -5,11 +5,11 @@
   "track": "Track 02 • Honest Money, Odds & Deals",
   "oneLiner": "Model LTV:CAC payback, blueprint 90-day phases, design demand generation programs, multiply flagship assets across channels, simulate mid-year budget pivots, and translate channel metrics into CFO-ready QBRs.",
   "problem": "Growth decks often fall apart because acquisition math, campaign execution, mid-year pivots, and executive reporting live in separate templates that disagree with each other.",
-  "analogy": "Think of B2B Growth & Executive Strategy Workbench like a Swiss Army knife where 6 focused tools share one sturdy handle—you can flip between parts without opening 6 browser tabs or losing your pinned context.",
+  "analogy": "Think of B2B Growth & Executive Strategy Workbench like a Swiss Army knife where 6 focused tools share one sturdy handle, you can flip between parts without opening 6 browser tabs or losing your pinned context.",
   "ingredients": {
     "staticData": "Configured centrally in assets/lab-workbench-registry.js, listing all 6 module tabs, wings, tour slides, and optional pinned context fields.",
-    "liveFeeds": "The workbench shell itself runs 100% client-side with zero external calls (individual modules inside may call free public APIs—switch scope to Active Module to inspect each part).",
-    "storagePrivacy": "Remembers your optional pinned notes in browser localStorage (key: cgibsonlab_suite_ctx_growth-strategy-workbench_v1) and your last open tab in sessionStorage—everything stays privately on your device."
+    "liveFeeds": "The workbench shell itself runs 100% client-side with zero external calls (individual modules inside may call free public APIs, switch scope to Active Module to inspect each part).",
+    "storagePrivacy": "Remembers your optional pinned notes in browser localStorage (key: cgibsonlab_suite_ctx_growth-strategy-workbench_v1) and your last open tab in sessionStorage, everything stays privately on your device."
   },
   "howItWorksSteps": [
     {
@@ -18,7 +18,7 @@
     },
     {
       "title": "Step 2: Switching tabs mounts keep-alive iframes",
-      "detail": "Clicking any module tab loads /projects/<module-slug>/?embed=true inside a same-origin iframe and hides—never destroys—previously opened tabs so your sliders and notes stay alive when you flip back."
+      "detail": "Clicking any module tab loads /projects/<module-slug>/?embed=true inside a same-origin iframe and hides, never destroys, previously opened tabs so your sliders and notes stay alive when you flip back."
     },
     {
       "title": "Step 3: Automatic height fitting & clean embedding",
@@ -29,7 +29,7 @@
       "detail": "Each tab switch updates the address bar (?module=<slug>) via history.replaceState so copying the URL takes someone straight to that exact part."
     }
   ],
-  "workedExample": "Click any tab in the B2B Growth & Executive Strategy Workbench switcher rail—for example, Content-to-Pipeline & LTV:CAC Modeler. Notice the URL updates to ?module=ltv-cac-modeler, the active module loads inside the stage, and when you click Part 2 and return to Part 1, every slider you moved is still right where you left it.",
+  "workedExample": "Click any tab in the B2B Growth & Executive Strategy Workbench switcher rail, for example, Content-to-Pipeline & LTV:CAC Modeler. Notice the URL updates to ?module=ltv-cac-modeler, the active module loads inside the stage, and when you click Part 2 and return to Part 1, every slider you moved is still right where you left it.",
   "modulesOverview": [
     {
       "slug": "ltv-cac-modeler",
@@ -59,7 +59,7 @@
     {
       "slug": "qbr-translator",
       "title": "Vanity Metrics to QBR Story Translator",
-      "desc": "Skip the 40-slide traffic dump. Plug in quarterly campaign numbers to frame what worked, what stalled, and what changes next in plain language executives care about."
+      "desc": "Skip the 40-slide traffic dump. Plug in quarterly campaign numbers to frame what worked, what stalled, and what changes next in terms executives care about."
     }
   ],
   "elements": [
@@ -94,7 +94,7 @@
       "selector": "#wbStage",
       "name": "Live Module Stage (Keep-Alive Iframes)",
       "kind": "Stage",
-      "whatItDoes": "Displays the currently selected interactive tool seamlessly inside the workbench frame.",
+      "whatItDoes": "Displays the currently selected interactive tool smoothly inside the workbench frame.",
       "behindTheScenes": "Injects #wb-embed-normalize CSS into each same-origin iframe to hide duplicate navbars and auto-fits the frame height using ResizeObserver.",
       "howToBuild": "Create an <iframe src='/projects/slug/?embed=true'>, wait for its load event, measure contentDocument.body.scrollHeight, and set iframe.style.height.",
       "whereItLives": "assets/lab-workbench.js (#wbStage)"
@@ -124,7 +124,7 @@
     {
       "path": "assets/lab-blueprint-drawer.js",
       "role": "How It's Built & X-Ray Engine",
-      "plain": "Powers this slide-over plain-English guide and live Element X-Ray inspector across every module."
+      "plain": "Powers this slide-over guide and live Element X-Ray inspector across every module."
     }
   ],
   "buildRecipe": [

@@ -33,7 +33,7 @@ export function generateAllChannels(state) {
         `HEADLINE: ${state.headline}`,
         `STATUS TAG: ${state.status}`,
         '',
-        'PLAIN-ENGLISH LEAD (FOR WEB ARTICLE):',
+        'CLEAR LEAD (FOR WEB ARTICLE):',
         `${state.finding}`,
         '',
         'WHY IT MATTERS TO EVERYDAY PEOPLE:',
@@ -51,17 +51,17 @@ export function generateAllChannels(state) {
         '60-SECOND VERTICAL VIDEO SCRIPT (REELS / TIKTOK / SHORTS)',
         'Owner: Video Producer | Tone: Calm, factual, receipt-on-screen',
         '',
-        '[0:00–0:06 HOOK — SHOW DOCUMENT ON SCREEN]',
+        '[0:00–0:06 HOOK, SHOW DOCUMENT ON SCREEN]',
         `"${state.headline}."`,
         '',
-        '[0:06–0:28 THE RECEIPT — ZOOM IN ON HIGHLIGHTED LINE]',
+        '[0:06–0:28 THE RECEIPT, ZOOM IN ON HIGHLIGHTED LINE]',
         `"Here is what the public record actually shows: ${state.finding}"`,
         '',
         '[0:28–0:46 WHY THIS MATTERS]',
         `"Why does this matter? ${state.whyItMatters}"`,
         '',
         '[0:46–0:60 STATUS & CALL TO ACTION]',
-        `"Current status: ${state.status}. You can read the primary documents yourself at the link in our bio — because sunlight works best when everyone can see the receipts."`
+        `"Current status: ${state.status}. You can read the primary documents yourself at the link in our bio, because sunlight works best when everyone can see the receipts."`
     ].join('\n');
 
     const social = [
@@ -69,7 +69,7 @@ export function generateAllChannels(state) {
         'Owner: Social Media Manager',
         '',
         `POST 1 (THE HEADLINE):`,
-        `NEW (${state.status}): ${state.headline}. Here is what the public records show — and why it matters. 🧵`,
+        `NEW (${state.status}): ${state.headline}. Here is what the public records show, and why it matters. 🧵`,
         '',
         `POST 2 (THE RECEIPT):`,
         `${state.finding}`,
@@ -85,7 +85,7 @@ export function generateAllChannels(state) {
         '',
         `SUBJECT LINE A: ${state.status}: ${state.headline.slice(0, 56)}`,
         `SUBJECT LINE B: What we just uncovered in public records`,
-        `PREHEADER: Read the primary documents — and help power our next investigation.`,
+        `PREHEADER: Read the primary documents, and help power our next investigation.`,
         '',
         'BODY:',
         'Friend,',
@@ -94,12 +94,12 @@ export function generateAllChannels(state) {
         '',
         `${state.whyItMatters}`,
         '',
-        `Getting public records like this (${state.receipt || 'primary filings'}) takes months of legal follow-through and careful research. We never take corporate PAC money—our investigations run on grassroots supporters who care about accountable government.`,
+        `Getting public records like this (${state.receipt || 'primary filings'}) takes months of legal follow-through and careful research. We never take corporate PAC money, our investigations run on grassroots supporters who care about accountable government.`,
         '',
         '[BUTTON: Read the Documents & Chip In $15]',
         '',
         'Thank you for standing up for transparency.',
-        '— The Research & Digital Team'
+        ', The Research & Digital Team'
     ].join('\n');
 
     return { web, video, social, email };
@@ -107,7 +107,7 @@ export function generateAllChannels(state) {
 
 export function buildFullPackExport(state, channels, tone) {
     return [
-        `RAPID-RESPONSE 4-CHANNEL LAUNCH PACK — ${state.status.toUpperCase()}`,
+        `RAPID-RESPONSE 4-CHANNEL LAUNCH PACK, ${state.status.toUpperCase()}`,
         `Tone Check: ${tone.isClean ? 'PASSED (Factual & Nonpartisan)' : 'REVIEW FLAGGED TERMS BEFORE PUBLISHING'}`,
         '==================================================',
         '',

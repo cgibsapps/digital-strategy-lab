@@ -79,7 +79,7 @@ window.LAB_JOB_PACKS = {
 
         eyebrow: 'Curated Civic & Watchdog Pack • Transparency, Oversight & Digital Leadership',
         title: 'Politics, Government Ethics & Civic Accountability Pack',
-        subtitle: 'Twelve interactive prototypes built for public-interest watchdogs, democracy groups, and fast-moving digital teams: rapid-response multi-channel launches, plain-English money-in-politics decoders, FOIA case trackers, donor-fatigue agency oversight, 4-person team planning, and accessible publishing.',
+        subtitle: 'Twelve interactive prototypes built for public-interest watchdogs, democracy groups, and fast-moving digital teams: rapid-response multi-channel launches, clear money-in-politics decoders, FOIA case trackers, donor-fatigue agency oversight, 4-person team planning, and accessible publishing.',
         projects: [
             'rapid-response-kit',
             'follow-the-money-decoder',
@@ -98,7 +98,7 @@ window.LAB_JOB_PACKS = {
     },
     'crew': {
         eyebrow: 'Curated Application Pack • Citizens for Responsibility and Ethics in Washington (CREW)',
-        title: 'CREW Digital Director — Rapid-Response, Fundraising & Oversight Portfolio Pack',
+        title: 'CREW Digital Director, Rapid-Response, Fundraising & Oversight Portfolio Pack',
         subtitle: 'Twelve hand-picked tools mapped directly to CREW’s mission and Digital Director role: turning original legal and FOIA research into coordinated 4-channel launches, demystifying money in politics, overseeing digital fundraising agencies, managing a 4-person digital pod, and running clean web/email ops.',
         projects: [
             'rapid-response-kit',
@@ -120,7 +120,7 @@ window.LAB_JOB_PACKS = {
         workbenchLabel: 'Open Combined Email & Lifecycle Studio →',
 
         eyebrow: 'Curated Application Pack • National Geographic Partners (Job ID 10165116)',
-        title: 'National Geographic — Email & Lifecycle Marketing Portfolio Pack',
+        title: 'National Geographic, Email & Lifecycle Marketing Portfolio Pack',
         subtitle: 'Ten hand-picked interactive prototypes built for high-volume media & subscription email operations: minor HTML/dark-mode QA, Braze-style click personalization, 10-campaign Jira/Teams traffic control, multivariate segment analytics, deliverability stewardship, plus wildlife, travel, and media prep.',
         projects: [
             'email-preflight-qa',
@@ -142,7 +142,7 @@ window.LAB_JOB_PACKS = {
         workbenchLabel: 'Open Combined Common Thread Studio →',
 
         eyebrow: '4-Project Product Lab Series • Washington, DC',
-        title: 'Common Thread — Washington, DC Social Connection Series',
+        title: 'Common Thread, Washington, DC Social Connection Series',
         subtitle: 'Four connected prototypes exploring a warm, peer-blind, soft-75% compatibility speed-dating pool in Washington, DC: a real-feel interactive consumer web app prototype, product & unit-economics blueprint, live clustering simulator, and Thursday-night host companion.',
         projects: [
             'common-thread-app',
@@ -156,7 +156,7 @@ window.LAB_JOB_PACKS = {
         workbenchLabel: 'Open Combined Travel Command Suite →',
 
         eyebrow: '2-Stage Group Trip & Hosting Suite • Track 04',
-        title: 'Rollcall — Adaptive Group Trip & Hosting Command Center',
+        title: 'Rollcall, Adaptive Group Trip & Hosting Command Center',
         subtitle: 'Start in the zero-PII Rollcall v1 Sandbox to stress-test 6 trip modes and room-equity math, then launch Rollcall Live (v2) to coordinate real friend trips with an unguessable URL, 6-digit Host PIN, 4-digit Guest PIN, and free Cloudflare D1 sync.',
         projects: [
             'rollcall-sandbox',
@@ -169,7 +169,7 @@ window.LAB_JOB_PACKS = {
     },
     'scroll-editions': {
         eyebrow: 'Visual Storytelling & Art Direction Pack',
-        title: 'Scroll Editions — 5 Visual Essays',
+        title: 'Scroll Editions, 5 Visual Essays',
         subtitle: 'Zero-form scroll-driven visual essays proving editorial pacing, art direction, motion craft, and human-centered AI judgment.',
         slugs: [
             'scroll-editions',

@@ -18,7 +18,7 @@ function destroyDecayChart() {
 
 const SECTION_DISCLAIMER_HTML = `
     <p class="section-disclaimer">
-        <strong>Hypothetical Educational Simulation Only:</strong> Straight-bet tables, 100-ticket Monte Carlo runs, and decay charts use modeled house cuts and independent-event math to show why big payouts are a mirage and wins are less likely than they appear&mdash;never betting or financial advice. Gambling problem? Call or text <a href="tel:18004262537">1-800-GAMBLER</a>.
+        <strong>Hypothetical Educational Simulation Only:</strong> Straight-bet tables, 100-ticket Monte Carlo runs, and decay charts use modeled house cuts and independent-event math to show why big payouts are a mirage and wins are less likely than they appear, never betting or financial advice. Gambling problem? Call or text <a href="tel:18004262537">1-800-GAMBLER</a>.
     </p>
 `;
 
@@ -34,7 +34,7 @@ export function renderParlayInsights(container, { state, parlay, activeTab, simR
     const headerHtml = `
         <div class="panel-title-row">
             <div>
-                <h2 id="deepDiveHead" class="panel-title">4. Parlay Reality Check &mdash; Deep Dive</h2>
+                <h2 id="deepDiveHead" class="panel-title">4. Parlay Reality Check, Deep Dive</h2>
                 <p style="font-size:0.79rem;color:var(--text-muted);margin:0.15rem 0 0;">Switch tabs to compare straight bets, run 100 simulated tickets, or chart how each added leg crushes win odds.</p>
             </div>
         </div>

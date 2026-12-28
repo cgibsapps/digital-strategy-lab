@@ -41,7 +41,7 @@ export function buildFallbackSlate() {
                 awayStats: { name: 'Tottenham Hotspur', record: '8-3-5', awayRecord: '3-2-3', lastTen: '5-2-3', streak: 'L1', diff: 7 },
                 scouting: {
                     tendency: 'Hull City packs the midfield at MKM Stadium and strikes cleanly on set pieces and counters while Tottenham pushes high fullbacks.',
-                    upsetAngle: 'Tottenham dominates possession away from home but concedes high-leverage transition chances—giving a +340 home dog real 90-minute upset teeth.'
+                    upsetAngle: 'Tottenham dominates possession away from home but concedes high-leverage transition chances, giving a +340 home dog real 90-minute upset teeth.'
                 }
             },
             {
@@ -113,7 +113,7 @@ export function buildFallbackSlate() {
                 awayStats: { name: 'Brooklyn Nets', record: '11-14', awayRecord: '5-7', lastTen: '5-5', streak: 'W2', diff: -1.6 },
                 scouting: {
                     tendency: 'Brooklyn plays methodical half-court sets and shoots efficiently from the corners, keeping games within two possessions late.',
-                    upsetAngle: 'Pistons are priced like a heavyweight at -300 despite a modest +3.9 point differential—making Brooklyn +245 a live road dog.'
+                    upsetAngle: 'Pistons are priced like a heavyweight at -300 despite a modest +3.9 point differential, making Brooklyn +245 a live road dog.'
                 }
             },
             {
@@ -131,7 +131,7 @@ export function buildFallbackSlate() {
                 awayStats: { name: 'Miami Heat', record: '16-9', awayRecord: '7-6', lastTen: '6-4', streak: 'W1', diff: 3.1 },
                 scouting: {
                     tendency: 'Chicago pushes top-5 pace at the United Center while Miami plays slow, physical half-court possessions.',
-                    upsetAngle: 'Home underdog at +235 facing a Heat squad that is just 7-6 on the road—one hot shooting quarter flips this script.'
+                    upsetAngle: 'Home underdog at +235 facing a Heat squad that is just 7-6 on the road, one hot shooting quarter flips this script.'
                 }
             },
             {
@@ -202,7 +202,7 @@ export function buildFallbackSlate() {
                 homeStats: { name: 'Houston Rockets', record: '16-8', homeRecord: '10-2', lastTen: '7-3', streak: 'W2', diff: 5.1 },
                 awayStats: { name: 'New York Knicks', record: '15-10', awayRecord: '7-6', lastTen: '6-4', streak: 'W1', diff: 4.2 },
                 scouting: {
-                    tendency: 'Clash of top-10 efficiency squads—New York limits turnovers and executes late-clock half-court offense cleanly.',
+                    tendency: 'Clash of top-10 efficiency squads, New York limits turnovers and executes late-clock half-court offense cleanly.',
                     upsetAngle: 'High-probability +150 underdog (+4.2 net diff) that lifts parlay hit rates without bloating vig (3.87% hold).'
                 }
             },
@@ -257,7 +257,7 @@ export function buildFallbackSlate() {
                 awayStats: { name: 'Florida Panthers', record: '17-11-2', awayRecord: '8-6-1', lastTen: '6-4-0', streak: 'W1', diff: 9 },
                 scouting: {
                     tendency: 'Philly grinds out low-event home games (9-5-2 at Wells Fargo) with disciplined shot blocking.',
-                    upsetAngle: 'Home underdog winning ~44% of the time—strong balance leg for higher-probability 3- and 4-leg parlays.'
+                    upsetAngle: 'Home underdog winning ~44% of the time, strong balance leg for higher-probability 3- and 4-leg parlays.'
                 }
             },
             {
@@ -275,7 +275,7 @@ export function buildFallbackSlate() {
                 awayStats: { name: 'Northwestern State', record: '4-6', awayRecord: '2-4', lastTen: '4-6', streak: 'W1', diff: -2.8 },
                 scouting: {
                     tendency: 'Northwestern State forces turnovers at a high rate and slows non-conference road games into half-court possessions.',
-                    upsetAngle: 'Competitive mid-major +348 underdog with a clean 4.42% hold—avoids the trap-blowout zone while paying +348.'
+                    upsetAngle: 'Competitive mid-major +348 underdog with a clean 4.42% hold, avoids the trap-blowout zone while paying +348.'
                 }
             },
             {
@@ -292,7 +292,7 @@ export function buildFallbackSlate() {
                 homeStats: { name: 'Santa Clara', record: '8-3', homeRecord: '5-1', lastTen: '7-3', streak: 'W2', diff: 7.2 },
                 awayStats: { name: 'McNeese', record: '7-3', awayRecord: '3-2', lastTen: '7-3', streak: 'W3', diff: 8.5 },
                 scouting: {
-                    tendency: 'McNeese is one of the sharpest mid-major squads in the country—entering 7-3 with a +8.5 scoring margin and W3 streak.',
+                    tendency: 'McNeese is one of the sharpest mid-major squads in the country, entering 7-3 with a +8.5 scoring margin and W3 streak.',
                     upsetAngle: '3.88% hold on a battle-tested +158 underdog that actually outpaces the favorite in season point differential.'
                 }
             },
@@ -311,7 +311,7 @@ export function buildFallbackSlate() {
                 awayStats: { name: 'Cal Baptist', record: '6-4', awayRecord: '2-3', lastTen: '6-4', streak: 'W2', diff: 3.4 },
                 scouting: {
                     tendency: 'Cal Baptist controls the defensive glass and brings a +3.4 scoring margin into a near coin-flip West Coast clash.',
-                    upsetAngle: '4.01% hold with 42% true win probability—ideal glue leg when balancing probability and payout.'
+                    upsetAngle: '4.01% hold with 42% true win probability, ideal glue leg when balancing probability and payout.'
                 }
             },
             {
@@ -382,7 +382,7 @@ export function buildFallbackSlate() {
                 homeStats: { name: 'Tampa Bay Buccaneers', record: '9-5', homeRecord: '5-2', lastTen: '6-4', streak: 'W1', diff: 3.4 },
                 awayStats: { name: 'New Orleans Saints', record: '6-8', awayRecord: '3-4', lastTen: '4-6', streak: 'W1', diff: -2.1 },
                 scouting: {
-                    tendency: 'NFC South divisional rivalries consistently play tighter than market spreads—New Orleans excels at creating short fields.',
+                    tendency: 'NFC South divisional rivalries consistently play tighter than market spreads, New Orleans excels at creating short fields.',
                     upsetAngle: 'Sunday 1:01 PM EST divisional underdog at +235 with clean ~4% hold and slight FanDuel price edge over sharp consensus.'
                 }
             }

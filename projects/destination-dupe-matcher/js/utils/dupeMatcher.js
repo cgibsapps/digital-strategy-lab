@@ -41,12 +41,12 @@ export function rankAllDupes(state) {
 export function buildDupeExport(state, visibleList) {
     const vibeLabels = state.vibes.map(getVibeLabel).join(' • ') || 'Walkable Food & Markets';
     return [
-        `DESTINATION DUPE SHORTLIST (SKIP THE OVERCROWDED CLASSIC — TOP ${visibleList.length})`,
+        `DESTINATION DUPE SHORTLIST (SKIP THE OVERCROWDED CLASSIC, TOP ${visibleList.length})`,
         `Region: ${state.continent} | Vibes: ${vibeLabels}`,
         '==================================================',
         '',
         ...visibleList.map((d, i) => [
-            `${i + 1}. ${d.dupe} (${d.continent}) — ${d.matchPct}% Match`,
+            `${i + 1}. ${d.dupe} (${d.continent}), ${d.matchPct}% Match`,
             `   Skip: ${d.skip} | Est. Savings: ~${d.savingsPct}% | Best Season: ${d.season}`,
             `   Why It Hits: ${d.why}`,
             ''

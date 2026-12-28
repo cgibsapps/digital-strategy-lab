@@ -52,7 +52,7 @@ export function renderUpsetsBoard(rootEl, games, state, callbacks) {
         <div class="section-header-row">
             <div>
                 <p class="terminal-kicker">${isCasual ? 'GUIDED_MODE // TOP DAILY UPSETS' : 'MODULE_01 // FANDUEL MORNING UPSET SCANNER'}</p>
-                <h2 class="section-title">${isCasual ? 'Today’s Best Value Upsets (Plain English)' : 'Daily Best Bet Upsets Ranked by Balanced Value'}</h2>
+                <h2 class="section-title">${isCasual ? 'Today’s Best Value Upsets (Clear Summary)' : 'Daily Best Bet Upsets Ranked by Balanced Value'}</h2>
                 <p class="section-sub">
                     ${isCasual
                         ? 'We automatically strip out trap blowouts and rank every realistic underdog by win chance and low sportsbook cut (vig). Expand any card to read real ESPN team form, injuries &amp; rest.'

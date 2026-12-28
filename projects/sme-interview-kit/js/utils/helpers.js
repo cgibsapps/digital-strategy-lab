@@ -8,12 +8,12 @@ export function escapeHtml(str = '') {
 }
 
 export function buildInviteMessage({ smeName, topic, roleObj }) {
-    return `Hey ${smeName}! We're writing a high-intent piece on "${topic}" and want it grounded in real ${roleObj.label.toLowerCase()} insight—zero generic fluff. No prep needed! Could we grab 15 minutes (or even better, I can drop 5 quick questions here for a 4-minute Slack voice memo)?`;
+    return `Hey ${smeName}! We're writing a high-intent piece on "${topic}" and want it grounded in real ${roleObj.label.toLowerCase()} insight, zero generic fluff. No prep needed! Could we grab 15 minutes (or even better, I can drop 5 quick questions here for a 4-minute Slack voice memo)?`;
 }
 
 export function buildFullInterviewKit({ smeName, topic, stage, roleObj, questions }) {
     return [
-        `15-MINUTE SME INTERVIEW GUIDE — ${topic.toUpperCase()}`,
+        `15-MINUTE SME INTERVIEW GUIDE, ${topic.toUpperCase()}`,
         `Expert: ${smeName} (${roleObj.label}) | Stage: ${stage}`,
         `Editorial Focus: ${roleObj.angle}`,
         '==================================================',

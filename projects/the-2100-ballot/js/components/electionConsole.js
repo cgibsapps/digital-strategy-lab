@@ -24,7 +24,7 @@ export function renderElectionConsole(container, state, simResult, callbacks) {
         ? 'High short-term transition friction: abrupt fossil taxes or closures risk populist pushback unless paired with household rebates and worker retraining.'
         : (backlash >= 36
             ? 'Moderate political effort: industrial clean-tech investments face grid-permitting and capex debates, but build durable local-job coalitions.'
-            : 'Low immediate voter friction—though avoiding early transition effort shifts much steeper disaster costs onto future voters.');
+            : 'Low immediate voter friction, though avoiding early transition effort shifts much steeper disaster costs onto future voters.');
 
     const eraTabsHtml = ERAS.map(e => {
         const isActive = e.index === state.activeEra;

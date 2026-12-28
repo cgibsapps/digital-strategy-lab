@@ -107,9 +107,9 @@ export class RollcallStorageService {
           return { tripId: out.tripId, role: 'host', backendMode: 'cloud_d1', tripData: out.tripData, hostPinLocked: true };
         }
       }
-    } catch { /* fall through to localStorage seamlessly */ }
+    } catch { /* fall through to localStorage smoothly */ }
 
-    // Seamless Local Fallback
+    // Smooth Local Fallback
     this.backendMode = 'local_fallback';
     const tripId = generateUnguessableTripId();
     const salt = generateUnguessableTripId();

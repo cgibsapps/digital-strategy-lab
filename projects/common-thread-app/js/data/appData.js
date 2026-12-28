@@ -153,7 +153,7 @@ export const VIBE_QUESTIONS = [
         kicker: "Honest check-in",
         prompt: "If a close friend asked why you're single right now, what's the truest answer?",
         options: [
-            { id: "A", tag: "selective", text: "I genuinely like my own life and haven't wanted to settle just to couple up.", weights: { depth: 0.3 } },
+            { id: "A", tag: "selective", text: "I like my own life and haven't wanted to settle just to couple up.", weights: { depth: 0.3 } },
             { id: "B", tag: "appburnout", text: "Work, friends, and life have kept me moving, and I'm honestly burned out on swipe apps.", weights: { pace: 0.3, battery: 0.2 } }
         ]
     },
@@ -278,7 +278,7 @@ export const DC_LOCALS_POOL = [
         profile: { pace: 72, depth: 74, battery: 56, planning: 48, play: 72 },
         traits: { kids: "want", partnerStyle: "spark", workStyle: "clockoff", politics: "quiet", outdoors: "outdoors", sports: "diehard", music: "hype", art: "coast" },
         quirk: "has seen the same indie band seven times",
-        mismatch: "swears pineapple on pizza is genuinely underrated",
+        mismatch: "swears pineapple on pizza is underrated",
         chatReply: "Yes!! So glad we matched. I was honestly hoping your name would pop up in my Friday inbox. Let's lock it in!"
     },
     {

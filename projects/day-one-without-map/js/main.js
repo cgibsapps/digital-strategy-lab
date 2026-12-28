@@ -17,21 +17,21 @@
             title: 'Solo Digital Strategist',
             sub: 'First person hired to connect content, analytics, and campaigns.',
             craft: ['Channel strategy, SEO/AEO, and lifecycle funnels', 'Turning scattered efforts into measurable campaigns', 'Auditing software and vendor ROI'],
-            map: ['Who holds budget sign-off vs. who just gives opinions', 'Which past ideas were tried and quietly abandoned', 'Where all logins, analytics properties, and vendor contracts live']
+            map: ['Who holds budget sign-off vs. who just gives opinions', 'Which past ideas were tried and silently abandoned', 'Where all logins, analytics properties, and vendor contracts live']
         },
         {
             id: 'solo-data',
             num: 'Role 03',
             title: 'First Data & Ops Lead',
             sub: 'Brought in to modernize manual reporting across siloed teams.',
-            craft: ['Data modeling, clean dashboards, and automation', 'Separating real metrics from vanity numbers', 'Translating numbers into executive plain English'],
+            craft: ['Data modeling, clean dashboards, and automation', 'Separating real metrics from vanity numbers', 'Translating numbers into executive direct language'],
             map: ['Which spreadsheets different leaders treat as “sacred truth”', 'How to request database permissions across IT silos', 'Who is anxious about automation and needs a warm partner intro']
         }
     ];
 
     const DAYS = [
-        { day: 'Day 1 · Admin Keys & Access', sw: 'keys', trap: 'Arrives ready to build—discovers external IT holds all CMS/tool keys and nobody requested access beforehand.', mapped: 'Pre-Day-1 Keys & Stakeholder Map ready on the desk, plus a warm Day-2 intro to central IT.' },
-        { day: 'Day 2 · Unwritten Politics & Acronyms', sw: 'buddy', trap: 'Sits through 3 meetings full of unexplained acronyms and defensive cliques, feeling completely like an outsider.', mapped: 'Non-manager Peer Buddy walks through the plain-English glossary, real org norms, and casual coffee intros.' },
+        { day: 'Day 1 · Admin Keys & Access', sw: 'keys', trap: 'Arrives ready to build, discovers external IT holds all CMS/tool keys and nobody requested access beforehand.', mapped: 'Pre-Day-1 Keys & Stakeholder Map ready on the desk, plus a warm Day-2 intro to central IT.' },
+        { day: 'Day 2 · Unwritten Politics & Acronyms', sw: 'buddy', trap: 'Sits through 3 meetings full of unexplained acronyms and defensive cliques, feeling completely like an outsider.', mapped: 'Non-manager Peer Buddy walks through the clear glossary, real org norms, and casual coffee intros.' },
         { day: 'Day 3 · “Just Figure Out What You Should Do”', sw: 'discovery', trap: 'Manager admits “we’re not totally sure what your day-to-day looks like” and leaves them guessing in a vacuum.', mapped: '30-Day Discovery Mandate gives explicit authority to audit current systems and co-author the 30-60-90 charter.' },
         { day: 'Day 4 · The Surprise Ad-Hoc Request', sw: 'keys', trap: 'Coworker drops an urgent favor with zero context; new hire worries saying “wait” looks uncooperative.', mapped: 'Clear intake expectations & manager air cover protect discovery time from Day-4 ambushes.' },
         { day: 'Day 5 · Fear of Making a Visible Mistake', sw: 'safe', trap: 'Hesitates to ask a basic organizational question out of anxiety about being judged or mocked.', mapped: 'Explicit “Safe-Mistake Calibration” check-in normalizes early questions and turns friction into fast learning.' }
@@ -39,7 +39,7 @@
 
     const SWITCHES = [
         { id: 'keys', title: 'Pre-Day-1 Keys & Gatekeeper Map', desc: 'Request admin/staging permissions before start date & intro the external keyholders personally.' },
-        { id: 'discovery', title: '30-Day Discovery Mandate + Co-Authored 30-60-90', desc: 'Don’t pretend to know their craft—empower the specialist to audit and co-write the technical roadmap with you.' },
+        { id: 'discovery', title: '30-Day Discovery Mandate + Co-Authored 30-60-90', desc: 'Don’t pretend to know their craft, empower the specialist to audit and co-write the technical roadmap with you.' },
         { id: 'buddy', title: 'Cultural Peer Buddy & Acronym Glossary', desc: 'Pair every new hire with a non-manager ally to decode unwritten culture and build belonging.' },
         { id: 'safe', title: 'Safe-Mistake & Calibration Norms', desc: 'Eliminate judgment anxiety with weekly 15-minute “what’s confusing or broken here?” check-ins.' }
     ];

@@ -25,7 +25,7 @@ const METRICS = {
         id: 'lengthSec', label: 'Average Hit Length (sec)', unit: 'sec',
         data: [232, 250, 261, 242, 224, 189],
         reality2020s: 189,
-        takeaway: 'CDs let 1990s hits stretch past 4:20 (261s). Streaming reversed that completely—today\'s average hit sits near 3:09 (189s), boosting repeat replays.'
+        takeaway: 'CDs let 1990s hits stretch past 4:20 (261s). Streaming reversed that completely, today\'s average hit sits near 3:09 (189s), boosting repeat replays.'
     },
     albumTracks: {
         id: 'albumTracks', label: 'Avg Major-Album Tracks', unit: 'tracks',
@@ -235,7 +235,7 @@ dom.dataRoot.addEventListener('click', async (e) => {
     const copyBtn = e.target.closest('#copyTrendBtn');
     if (copyBtn) {
         const text = [
-            'THE 30-SECOND RULE — HOW STREAMING CHANGED SONGWRITING (1970s–2020s)',
+            'THE 30-SECOND RULE, HOW STREAMING CHANGED SONGWRITING (1970s–2020s)',
             '==================================================',
             `• Intro Before Vocals: 24 sec (1980s) -> ~5 sec (2020s) [Your guess: ${state.guesses.introSec}s]`,
             `• Average Hit Length: 4:21 (1990s CD era) -> 3:09 (2020s) [Your guess: ${fmtDuration(state.guesses.lengthSec)}]`,

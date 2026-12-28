@@ -29,7 +29,7 @@ export function evaluateJourney(state) {
     let delay = 'Scheduled Friday 8:00 AM ET';
     let subject = 'This Week\'s Top Stories in Science, History & Exploration';
     let headline = 'Discover the Stories Readers Loved Most This Week';
-    let offerText = 'Curated weekly journalism — zero extra promo noise.';
+    let offerText = 'Curated weekly journalism, zero extra promo noise.';
     let ctaLabel = 'Read Top Stories';
     let utmCampaign = 'weekly_digest_batch';
     let priority = 'Standard Batch';
@@ -39,7 +39,7 @@ export function evaluateJourney(state) {
         delay = '2 Hours After Checkout Exit';
         subject = 'Still Thinking It Over? Finish Unlocking Full Archive Access';
         headline = 'Your Digital + Print Subscription Cart Is Waiting';
-        offerText = 'Save 25% on your first year — bypasses promo frequency cap because user initiated checkout.';
+        offerText = 'Save 25% on your first year, bypasses promo frequency cap because user initiated checkout.';
         ctaLabel = 'Complete My Membership';
         utmCampaign = 'trigger_abandoned_checkout_2h';
         priority = 'High-Priority Trigger (Overrides Cap)';
@@ -68,14 +68,14 @@ export function evaluateJourney(state) {
         delay = '24 Hours After Pricing Page View';
         subject = 'Inside Our 2027 Small-Ship Voyages (Full Itinerary Inside)';
         headline = 'Explore the Galápagos & Arctic With Field Photographers';
-        offerText = 'Triggered directly from website pricing-page click attribution — includes brochure PDF & advisor Q&A.';
+        offerText = 'Triggered directly from website pricing-page click attribution, includes brochure PDF & advisor Q&A.';
         ctaLabel = 'View 2027 Voyages';
         utmCampaign = 'trigger_expeditions_nurture';
         priority = 'Behavioral Trigger';
     } else if (events.includes('paywall') && state.tier === 'free') {
         branchName = 'Paywall Conversion Trigger';
         delay = '4 Hours After 3rd Free Article';
-        subject = 'You Reached Your Free Story Limit — Unlock Unlimited Access';
+        subject = 'You Reached Your Free Story Limit, Unlock Unlimited Access';
         headline = interest === 'wildlife'
             ? 'Unlock Every Wildlife Investigation for $2/Month'
             : 'Get Unlimited Science, Travel & History Reporting';

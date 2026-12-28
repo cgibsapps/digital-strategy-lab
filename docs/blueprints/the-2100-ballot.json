@@ -1,6 +1,6 @@
 {
   "slug": "the-2100-ballot",
-  "title": "The 2100 Ballot — Global Climate & Leadership Simulator",
+  "title": "The 2100 Ballot, Global Climate & Leadership Simulator",
   "kind": "standalone",
   "parentWorkbench": null,
   "parentTitle": "Standalone Lab Tool",
@@ -10,7 +10,7 @@
   "analogy": "Think of global climate policy like steering six massive cargo ships through a shared harbor: each captain picks speed vs. short-term friction, their wake pulls 189 smaller boats along behind them, and the difference between turning now or waiting 10 years shows up decades down the channel.",
   "ingredients": {
     "staticData": "Four clean JavaScript data modules (data/countriesAndCandidates.js, data/climateCalibration.js, data/cascadeImpacts.js, data/explainerAndPresets.js) hold late-2026 EDGAR emissions shares (55.0 GtCO2e), 4 non-partisan governing archetypes, UNEP/CAT/NGFS calibration parameters, and 4 real-world presets.",
-    "liveFeeds": "None — runs 100% offline in your browser with zero external API keys, zero server costs, and instant sub-millisecond recalculation on every click.",
+    "liveFeeds": "None: runs 100% offline in your browser with zero external API keys, zero server costs, and instant sub-millisecond recalculation on every click.",
     "storagePrivacy": "100% private in browser localStorage plus an optional 12-character hex URL parameter (?b=...&d=...) so you can share an exact 24-choice timeline without accounts or tracking."
   },
   "howItWorksSteps": [
@@ -31,7 +31,7 @@
       "detail": "computeCascadeReport() translates your scenario at 2035, 2050, or 2100 into Earth tipping-point gauges, NGFS Phase V GDP drag, homeowners-insurance stress, crop-yield volatility, outdoor labor loss, geopolitical friction, and 8 market sectors."
     }
   ],
-  "workedExample": "Starting from the 2026 Current Trajectory (+2.77°C by 2100), flipping just the United States and China to Industrial Clean-Tech Hawk across all four eras triggers Wright's Law solar/battery cost drops that also pull Rest-of-World emissions down—cutting roughly 0.57°C off 2100 warming (+2.20°C) even before other nations act. Switching the full board to The Turnaround Window holds peak overshoot to +1.72°C (2048) and bends temperatures back to +1.51°C by 2100—while testing +10yr Delay reveals why waiting adds ~+0.15°C to peak warming yet still avoids catastrophic 2.7°C+ damage.",
+  "workedExample": "Starting from the 2026 Current Trajectory (+2.77°C by 2100), flipping just the United States and China to Industrial Clean-Tech Hawk across all four eras triggers Wright's Law solar/battery cost drops that also pull Rest-of-World emissions down, cutting roughly 0.57°C off 2100 warming (+2.20°C) even before other nations act. Switching the full board to The Turnaround Window holds peak overshoot to +1.72°C (2048) and bends temperatures back to +1.51°C by 2100, while testing +10yr Delay reveals why waiting adds ~+0.15°C to peak warming yet still avoids catastrophic 2.7°C+ damage.",
   "keyFormulas": [
     {
       "name": "Cumulative Emissions to Warming (TCRE Approximation)",
@@ -71,7 +71,7 @@
       "name": "4-Era × 6-Country Leadership Console",
       "kind": "Interactive Controls",
       "whereItLives": "projects/the-2100-ballot/js/components/electionConsole.js",
-      "whatItDoes": "Lets you choose among 4 non-partisan governing philosophies per country across 2026–29, 2030–34, 2035–39, and 2040–60—showing honest upsides, trade-offs, Rest-of-World spillovers, and Voter Friction.",
+      "whatItDoes": "Lets you choose among 4 non-partisan governing philosophies per country across 2026–29, 2030–34, 2035–39, and 2040–60, showing honest upsides, trade-offs, Rest-of-World spillovers, and Voter Friction.",
       "behindTheScenes": "Updates state.ballot[countryId][eraIndex] (or copies across eras) and triggers an immediate recalculation of emissions, warming, and backlash risk."
     },
     {
@@ -95,46 +95,46 @@
       "name": "Objective Methodology Primer & Climate Glossary",
       "kind": "Collapsible Explainer Drawer",
       "whereItLives": "projects/the-2100-ballot/js/components/explainerDrawer.js",
-      "whatItDoes": "Explains how climate models work, why overshoot is a dimmer switch rather than surrender, late-2026 calibration benchmarks, and 10 plain-English climate/market definitions.",
+      "whatItDoes": "Explains how climate models work, why overshoot is a dimmer switch rather than surrender, late-2026 calibration benchmarks, and 10 clear climate/market definitions.",
       "behindTheScenes": "Renders static reference sections and attaches a lightweight local hover/tap fallback popover for [data-jargon] terms alongside the lab-wide tooltip engine."
     }
   ],
   "files": [
     {
       "path": "projects/the-2100-ballot/index.html",
-      "role": "The Skeleton — semantic split workspace, framing triad, and live mounts"
+      "role": "The Skeleton, semantic split workspace, framing triad, and live mounts"
     },
     {
       "path": "projects/the-2100-ballot/styles.css",
-      "role": "Paint & Layout — editorial climate-atlas theme, responsive grids, and ?embed=true mode"
+      "role": "Paint & Layout, editorial climate-atlas theme, responsive grids, and ?embed=true mode"
     },
     {
       "path": "projects/the-2100-ballot/data/countriesAndCandidates.js",
-      "role": "Fact Sheet 1 — 6 major players, 4 eras, and 4 non-partisan governing archetypes"
+      "role": "Fact Sheet 1, 6 major players, 4 eras, and 4 non-partisan governing archetypes"
     },
     {
       "path": "projects/the-2100-ballot/data/climateCalibration.js",
-      "role": "Fact Sheet 2 — late-2026 EDGAR, UNEP, CAT, and TCRE physics constants"
+      "role": "Fact Sheet 2, late-2026 EDGAR, UNEP, CAT, and TCRE physics constants"
     },
     {
       "path": "projects/the-2100-ballot/data/cascadeImpacts.js",
-      "role": "Impact Brain — 6 Beyond-Weather domains, 5 tipping-point gauges, and 8 market sectors"
+      "role": "Impact Brain, 6 Beyond-Weather domains, 5 tipping-point gauges, and 8 market sectors"
     },
     {
       "path": "projects/the-2100-ballot/data/explainerAndPresets.js",
-      "role": "Fact Sheet 3 — 4 benchmark presets, methodology notes, and 10-term glossary"
+      "role": "Fact Sheet 3, 4 benchmark presets, methodology notes, and 10-term glossary"
     },
     {
       "path": "projects/the-2100-ballot/js/climateEngine.js",
-      "role": "Calculator Brain — 2026–2100 annual loop, Wright's Law spillovers, and 12-hex URL codec"
+      "role": "Calculator Brain, 2026–2100 annual loop, Wright's Law spillovers, and 12-hex URL codec"
     },
     {
       "path": "projects/the-2100-ballot/js/components/",
-      "role": "Screen Painters — electionConsole.js, warmingChart.js, cascadeBoard.js, explainerDrawer.js"
+      "role": "Screen Painters, electionConsole.js, warmingChart.js, cascadeBoard.js, explainerDrawer.js"
     },
     {
       "path": "projects/the-2100-ballot/js/main.js",
-      "role": "Traffic Cop — coordinates state, presets, Pin Timeline A, URL sharing, and Markdown export"
+      "role": "Traffic Cop, coordinates state, presets, Pin Timeline A, URL sharing, and Markdown export"
     }
   ],
   "buildRecipe": [
@@ -142,7 +142,7 @@
     "2. Write a 75-year loop (2026..2100) that updates each country's annual emissions from its policy rate plus a shared Wright's Law spillover term, then adds a reactive Rest-of-World bloc.",
     "3. Sum cumulative net emissions (gross + land sink - CDR) and multiply by ~0.36°C per 1,000 GtCO2e plus thermal inertia to get Temp(t) and a ±11.5% band.",
     "4. Render the active curve and 2026 baseline ghost curve inside a clean inline SVG, then pass Temp(t) into lookup formulas for tipping points, GDP drag, insurance, food, health, geopolitics, and sectors.",
-    "5. Pack the 24 two-bit choices into a 12-character hex URL parameter (?b=...) so every custom future is instantly shareable with zero backend."
+    "5. Pack the 24 two-bit choices into a 12-character hex URL parameter (?b=...) so every custom future is instantly shareable with no backend."
   ],
   "spreadsheetEquivalent": "Set up 75 rows (years 2026–2100) with 6 country columns plus Rest of World, a lookup table mapping archetype codes 0–3 to annual % rates, a cumulative sum column multiplied by 0.00036°C/Gt, and a summary tab plotting the active vs. baseline curves alongside threshold formulas for tipping points and GDP drag.",
   "guidePath": "/docs/guides/the-2100-ballot-guide.md"

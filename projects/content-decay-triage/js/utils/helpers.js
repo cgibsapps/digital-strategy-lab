@@ -102,16 +102,16 @@ export function buildSprintPlanText(items) {
         `Breakdown: ${groups.refresh.length} Quick-Win Refreshes | ${groups.rewrite.length} Conversion/AI Rewrites | ${groups.merge.length} Merge & 301s | ${groups.keep.length} Leave Alone`,
         '==================================================',
         '',
-        '1. SPRINT PRIORITY 1 — QUICK-WIN REFRESHES (FASTEST PIPELINE LIFT):',
+        '1. SPRINT PRIORITY 1, QUICK-WIN REFRESHES (FASTEST PIPELINE LIFT):',
         fmt(groups.refresh),
         '',
-        '2. SPRINT PRIORITY 2 — REWRITE FOR CONVERSIONS & AI ANSWERS:',
+        '2. SPRINT PRIORITY 2, REWRITE FOR CONVERSIONS & AI ANSWERS:',
         fmt(groups.rewrite),
         '',
-        '3. TECHNICAL HOUSEKEEPING — MERGE & 301 REDIRECT:',
+        '3. TECHNICAL HOUSEKEEPING, MERGE & 301 REDIRECT:',
         fmt(groups.merge),
         '',
-        '4. PROTECT & MONITOR — LEAVE ALONE:',
+        '4. PROTECT & MONITOR, LEAVE ALONE:',
         fmt(groups.keep)
     ].join('\n');
 }

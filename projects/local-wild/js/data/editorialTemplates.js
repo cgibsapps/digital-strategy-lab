@@ -7,7 +7,7 @@ export const TAXON_META = {
         habitatNeed: 'layered native shrubs, safe flight corridors, and clean freshwater',
         stewardship: {
             neighbors: 'Turn off non-essential outdoor lights between 11 PM and 6 AM and add simple window-collision decals to reflective glass panes to protect local and migrating birds.',
-            gardeners: 'Plant berry- and seed-producing native shrubs and keep a shallow, refreshed birdbath available—skipping broad-spectrum lawn pesticides that wipe out nestling food.',
+            gardeners: 'Plant berry- and seed-producing native shrubs and keep a shallow, refreshed birdbath available, skipping broad-spectrum lawn pesticides that wipe out nestling food.',
             stewards: 'Give nesting and foraging birds generous buffer distance along shorelines and trails, and log unusual seasonal sightings to help biologists track migration shifts.'
         }
     },
@@ -26,7 +26,7 @@ export const TAXON_META = {
         role: 'pollinating native wildflowers and crops while supplying essential protein for songbirds and freshwater fish',
         habitatNeed: 'native host plants, chemical-free soil, and undisturbed leaf litter',
         stewardship: {
-            neighbors: 'Swap harsh patio insecticides for native-friendly yard care—and leave a patch of fallen leaves in garden beds where overwintering pollinators shelter.',
+            neighbors: 'Swap harsh patio insecticides for native-friendly yard care, and leave a patch of fallen leaves in garden beds where overwintering pollinators shelter.',
             gardeners: 'Plant clustered drifts of region-specific native perennials that bloom across spring, summer, and fall so local insects have reliable nectar and larval host plants.',
             stewards: 'Join a neighborhood pollinator count or community meadow restoration day to replace mowed turf strips with native flowering corridors.'
         }
@@ -37,7 +37,7 @@ export const TAXON_META = {
         habitatNeed: 'undisturbed basking banks, clean water edges, and safe road crossings',
         stewardship: {
             neighbors: 'Watch slow-moving road crossings near wetlands after rainstorms; if helping a turtle cross safely, always move it in the exact direction it was already headed.',
-            gardeners: 'Skip plastic landscaping netting—which frequently traps snakes and turtles—and retain natural rock or log edges near sunny garden borders.',
+            gardeners: 'Skip plastic landscaping netting, which frequently traps snakes and turtles, and retain natural rock or log edges near sunny garden borders.',
             stewards: 'Support local wetland buffer protections and keep shoreline fishing line and litter out of basking zones.'
         }
     },
@@ -46,7 +46,7 @@ export const TAXON_META = {
         role: 'acting as living water-quality barometers whose permeable skin reflects the health of local streams, vernal pools, and stormwater runoff',
         habitatNeed: 'clean, pesticide-free streams, damp leaf cover, and intact vernal pools',
         stewardship: {
-            neighbors: 'Reduce lawn fertilizer and storm-drain runoff—every drop washing off neighborhood driveways flows straight into local amphibian breeding creeks.',
+            neighbors: 'Reduce lawn fertilizer and storm-drain runoff, every drop washing off neighborhood driveways flows straight into local amphibian breeding creeks.',
             gardeners: 'Install a small rain barrel or native rain garden to filter roof runoff naturally while creating moist, shaded micro-habitats.',
             stewards: 'Protect ephemeral spring vernal pools during wet-weather trail hikes by staying on marked paths and keeping pets out of breeding ponds.'
         }
@@ -56,7 +56,7 @@ export const TAXON_META = {
         role: 'anchoring local soil, cooling urban heat islands, filtering stormwater runoff, and feeding native insects and wildlife',
         habitatNeed: 'healthy living soil, natural rainfall infiltration, and protection from aggressive invasive vines',
         stewardship: {
-            neighbors: 'Check whether aggressive invasives like English ivy or bush honeysuckle are crowding out native trees in your neighborhood park—and join a local weekend pull.',
+            neighbors: 'Check whether aggressive invasives like English ivy or bush honeysuckle are crowding out native trees in your neighborhood park, and join a local weekend pull.',
             gardeners: 'Choose regionally native species matched to your sun and soil conditions; native roots run deeper, need far less watering, and support dramatically more local wildlife.',
             stewards: 'Clean mud and seeds off hiking boots before moving between trailheads to prevent spreading invasive plants into intact native habitats.'
         }
@@ -66,7 +66,7 @@ export const TAXON_META = {
         role: 'strengthening local biodiversity and keeping neighborhood ecosystems resilient through changing seasons',
         habitatNeed: 'clean water, native vegetation, and connected green space',
         stewardship: {
-            neighbors: 'Reduce single-use plastics and chemical runoff around your block—everyday household habits directly shape water and habitat quality downstream.',
+            neighbors: 'Reduce single-use plastics and chemical runoff around your block, everyday household habits directly shape water and habitat quality downstream.',
             gardeners: 'Replace even a small corner of turf grass with regionally native plants to create an immediate stepping-stone habitat for local wildlife.',
             stewards: 'Keep logging community observations on open platforms like iNaturalist so conservation planners have accurate, ground-level local data.'
         }
@@ -147,8 +147,8 @@ export function buildMacroFunnelData(location, lens = 'neighbors', taxon = 'all'
             },
             {
                 step: 'Stage 2 • Engagement',
-                title: 'Zero-Friction Interactive Tool',
-                detail: `Turns passive readers into active participants through instant ZIP personalization and voice switching—generating first-party behavioral signals without gated paywalls.`,
+                title: 'Low friction Interactive Tool',
+                detail: `Turns passive readers into active participants through instant ZIP personalization and voice switching, generating first-party behavioral signals without gated paywalls.`,
                 kpi: 'GA4 custom events: zip_lookup, voice_toggle & kit_copy'
             },
             {
@@ -178,7 +178,7 @@ export function buildEditorialKit(species, location, lens = 'neighbors') {
 
     let microStory = '';
     if (lens === 'gardeners') {
-        microStory = `You don’t need a national park to spot the ${species.commonName} (${species.scientificName})—citizen scientists around ${placeLabel} logged ${countText} recently. During ${season.cue}, this ${meta.badge.toLowerCase()} plays a quiet, vital role by ${meta.role}, thriving wherever yards and neighborhood parks offer ${meta.habitatNeed}.`;
+        microStory = `You don’t need a national park to spot the ${species.commonName} (${species.scientificName}), citizen scientists around ${placeLabel} logged ${countText} recently. During ${season.cue}, this ${meta.badge.toLowerCase()} plays a quiet, vital role by ${meta.role}, thriving wherever yards and neighborhood parks offer ${meta.habitatNeed}.`;
     } else if (lens === 'stewards') {
         microStory = `Recent field logs around ${placeLabel} highlight ${countText} of the ${species.commonName} (${species.scientificName}). Tracking this ${meta.badge.toLowerCase()} through ${season.cue} gives local conservationists a practical pulse check on ecosystem health, as the species supports the region by ${meta.role}.`;
     } else {

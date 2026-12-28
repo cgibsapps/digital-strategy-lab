@@ -44,7 +44,7 @@ export const LIVING_ROOM_PRESETS = [
   {
     id: "hosting-family",
     label: "Honest Counter-Case: Family of 4 + Workshop",
-    tagline: "When you genuinely use 88% of a house, suburban space wins big",
+    tagline: "When you use 88% of a house, suburban space wins big",
     cfg: {
       suburbMonthlyCost: 3150,
       suburbUpkeepHrsWk: 4.0,
@@ -118,11 +118,11 @@ export function computeLivingRoomAudit(cfg) {
 
   if (suburbUtilPct >= 78 && suburbUsedPerSqft <= aptFunctionalPerSqft * 1.15) {
     verdictTone = "suburb";
-    headline = `Honest verdict: you actually use ${suburbUtilPct}% of the house—the suburban space wins.`;
-    summary = `Because your household genuinely fills ${suburbUsedSqft.toLocaleString()} sq ft daily (just ${suburbUnusedSqft.toLocaleString()} sq ft idle), your cost per used sq ft drops to $${suburbUsedPerSqft.toFixed(2)}/sq ft. A ${aptSqft} sq ft apartment can't replace a daily workshop, playroom, or hosting kitchen.`;
+    headline = `Honest verdict: you actually use ${suburbUtilPct}% of the house, the suburban space wins.`;
+    summary = `Because your household fills ${suburbUsedSqft.toLocaleString()} sq ft daily (just ${suburbUnusedSqft.toLocaleString()} sq ft idle), your cost per used sq ft drops to $${suburbUsedPerSqft.toFixed(2)}/sq ft. A ${aptSqft} sq ft apartment can't replace a daily workshop, playroom, or hosting kitchen.`;
   } else if (aptFunctionalPerSqft < suburbUsedPerSqft) {
     verdictTone = "city";
-    headline = `Your neighborhood adds +${sharedEquivSqft.toLocaleString()} sq ft of shared living room—with zero mowing.`;
+    headline = `Your neighborhood adds +${sharedEquivSqft.toLocaleString()} sq ft of shared living room, with zero mowing.`;
     summary = `On sticker price, the suburban house looks far cheaper ($${suburbStickerPerSqft.toFixed(2)} vs. $${aptStickerPerSqft.toFixed(2)}/sq ft). Strip out ${suburbUnusedSqft.toLocaleString()} sq ft of rarely used rooms (~$${suburbUnusedMonthlyCost}/mo of idle overhead) and count your ${activeShared.length} walkable shared rooms: your city life runs $${aptFunctionalPerSqft.toFixed(2)}/functional sq ft and saves ${Math.max(0, suburbUpkeepHrsYr - aptUpkeepHrsYr)} hours/yr of chores.`;
   } else {
     verdictTone = "warn";

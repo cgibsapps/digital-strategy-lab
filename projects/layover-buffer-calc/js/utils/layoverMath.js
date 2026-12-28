@@ -64,18 +64,18 @@ export function calculateLayoverBudget(airport, state) {
 
     let verdict = 'Stay Airside';
     let tone = 'stay';
-    let headline = 'Not Enough Safe Margin — Stay Inside the Terminal';
+    let headline = 'Not Enough Safe Margin, Stay Inside the Terminal';
     let explanation = `After deplaning, transit, security re-entry, and a 45-minute boarding buffer, you have only ${formatMins(usableMins)} left. Exiting security risks missing your next flight.`;
 
     if (usableMins >= 90) {
         verdict = 'Go Explore!';
         tone = 'go';
-        headline = `Green Light — ${formatMins(usableMins)} of Real City Time (${formatClock(arriveDowntownMins)} – ${formatClock(leaveDowntownCutoffMins)})`;
+        headline = `Green Light, ${formatMins(usableMins)} of Real City Time (${formatClock(arriveDowntownMins)} – ${formatClock(leaveDowntownCutoffMins)})`;
         explanation = `Even with conservative airport buffers, you can explore ${airport.city} calmly as long as you head back to ${airport.code} by ${formatClock(leaveDowntownCutoffMins)}.`;
     } else if (usableMins >= 45) {
         verdict = 'Tight & Risky';
         tone = 'risky';
-        headline = `Borderline (${formatMins(usableMins)} Usable) — Hard Return Cutoff ${formatClock(leaveDowntownCutoffMins)}`;
+        headline = `Borderline (${formatMins(usableMins)} Usable), Hard Return Cutoff ${formatClock(leaveDowntownCutoffMins)}`;
         explanation = `One delayed train or unexpected security surge would wipe out your margin. Only step out if flights are on time and you stay right near the rail station.`;
     }
 
@@ -161,7 +161,7 @@ export function generateLayoverIcs(airport, state, calc) {
 
 export function buildLayoverExport(airport, state, calc) {
     return [
-        `LAYOVER REAL-CLOCK PLAN — ${airport.name} (${state.layoverDate})`,
+        `LAYOVER REAL-CLOCK PLAN, ${airport.name} (${state.layoverDate})`,
         `Flight Times: Lands ${formatClock(calc.landMins)} -> Next Departs ${formatClock(calc.departMins)} (${calc.layoverHrs}h total)`,
         `Verdict: ${calc.verdict.toUpperCase()} — ${formatMins(calc.usableMins)} Usable City Time`,
         '==================================================',

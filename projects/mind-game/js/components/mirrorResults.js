@@ -63,7 +63,7 @@ export function renderMirrorResults(root, { profile, choices, mode, pdfTheme = '
                             <span class="eyebrow-dream" style="margin-bottom:0.2rem;">Take Your Results With You &bull; 1-Click Local Downloads</span>
                             <h2 id="exportStudioHeading">Download Your PDF Dossier or Keepsake Card</h2>
                         </div>
-                        <span class="export-privacy-pill">100% Local &bull; Zero Sign-Up</span>
+                        <span class="export-privacy-pill">100% Local &bull; No sign-up</span>
                     </div>
 
                     <div class="pdf-theme-grid" role="group" aria-label="Choose your PDF dossier style">

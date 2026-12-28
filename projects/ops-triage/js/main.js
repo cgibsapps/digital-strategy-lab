@@ -145,11 +145,11 @@ function computeSprintMetrics(scenario) {
 
     if (inHouseUtilization > 100 || freelanceUtilization > 100 || riskScore >= 55) {
         statusTone = 'fail';
-        statusTitle = 'Burnout & Bottleneck Alert — Rebalance Required';
+        statusTitle = 'Burnout & Bottleneck Alert, Rebalance Required';
         statusSummary = 'Incoming commitments exceed available bandwidth or bypass critical review gates. Route Tier-2 work to freelancers or defer Tier-3 items.';
     } else if (inHouseUtilization > 85 || riskScore >= 30) {
         statusTone = 'warn';
-        statusTitle = 'Tight Sprint Buffer — Monitor Closely';
+        statusTitle = 'Tight Sprint Buffer, Monitor Closely';
         statusSummary = 'Deliverables fit on paper, but minimal buffer remains if another rapid-response request drops mid-week.';
     }
 
@@ -159,7 +159,7 @@ function computeSprintMetrics(scenario) {
         diagnostics.push({
             tone: 'fail',
             title: 'Core Team Overload',
-            detail: `Internal load (${inHouseLoad}h) exceeds team capacity (${state.internalHours}h) by ${inHouseLoad - state.internalHours}h—high risk of weekend burnout and slipped deadlines.`
+            detail: `Internal load (${inHouseLoad}h) exceeds team capacity (${state.internalHours}h) by ${inHouseLoad - state.internalHours}h, high risk of weekend burnout and slipped deadlines.`
         });
     } else if (inHouseUtilization > 85) {
         diagnostics.push({
@@ -179,7 +179,7 @@ function computeSprintMetrics(scenario) {
         diagnostics.push({
             tone: 'fail',
             title: 'Legal / Compliance Gate Bypassed',
-            detail: `${unreviewedLegalItems} active deliverable(s) lack General Counsel or policy review time—exposing the institution to public corrections.`
+            detail: `${unreviewedLegalItems} active deliverable(s) lack General Counsel or policy review time, exposing the institution to public corrections.`
         });
     } else {
         diagnostics.push({
@@ -207,7 +207,7 @@ function computeSprintMetrics(scenario) {
         diagnostics.push({
             tone: 'fail',
             title: 'Tier-1 Rapid Response Deferred',
-            detail: `${deferredTier1Count} urgent Tier-1 institutional request is currently deferred—re-activate it before pausing Tier-3 work.`
+            detail: `${deferredTier1Count} urgent Tier-1 institutional request is currently deferred, re-activate it before pausing Tier-3 work.`
         });
     }
 

@@ -271,7 +271,7 @@ function renderPlan() {
     dom.planRoot.innerHTML = `
         <div class="panel-title-row">
             <div>
-                <h2 id="fPlanHead" class="panel-title">2. Your Itinerary &mdash; ${escapeHtml(activeDay.label)} (${an.picked.length} Sets Selected)</h2>
+                <h2 id="fPlanHead" class="panel-title">2. Your Itinerary, ${escapeHtml(activeDay.label)} (${an.picked.length} Sets Selected)</h2>
                 ${state.days.length > 1 ? `<p style="font-size:0.78rem;color:var(--text-muted);margin:0.15rem 0 0;">Total sets selected across all ${state.days.length} days: <strong>${totalAllDaysPicked}</strong></p>` : ''}
             </div>
             <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
@@ -393,7 +393,7 @@ dom.gridRoot.addEventListener('click', (e) => {
     if (e.target.closest('[data-action="parse-lineup"]')) {
         const raw = state.pasteDraft.trim();
         if (!raw) {
-            state.pasteStatus = 'Paste a festival lineup first — e.g. Sabrina Carpenter (9:05, Coachella Stage).';
+            state.pasteStatus = 'Paste a festival lineup first, e.g. Sabrina Carpenter (9:05, Coachella Stage).';
             state.pasteError = true;
             renderGrid();
             return;
@@ -481,7 +481,7 @@ dom.planRoot.addEventListener('click', async (e) => {
         state.days.forEach(d => {
             const an = analyzeDay(d);
             if (!an.picked.length) return;
-            blocks.push('', `${d.label.toUpperCase()} (${d.dateIso}) — ${an.picked.length} Sets | Clashes: ${an.clashes.length}`);
+            blocks.push('', `${d.label.toUpperCase()} (${d.dateIso}), ${an.picked.length} Sets | Clashes: ${an.clashes.length}`);
             an.picked.forEach(s => {
                 blocks.push(`  • ${fmtTime(s.start)}–${fmtTime(s.end)}: ${s.artist} @ ${stageLabel(s.stage)}`);
             });

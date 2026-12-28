@@ -1,5 +1,5 @@
 /**
- * Cloudflare Pages Edge Function — The Pairing Engine v3.2 (4-Stage Production Recommender)
+ * Cloudflare Pages Edge Function, The Pairing Engine v3.2 (4-Stage Production Recommender)
  * Route:
  *   GET  /api/v3-recommend?health=1
  *   POST /api/v3-recommend  {
@@ -8,7 +8,7 @@
  *   }
  *
  * 4-Stage Pipeline ($0/month Cloudflare Stack):
- *   Stage 1 (Multi-Source Retrieval — 4 Parallel Generators):
+ *   Stage 1 (Multi-Source Retrieval, 4 Parallel Generators):
  *     - Gen A: Cloudflare Vectorize 768d ANN (bge-base-en-v1.5 + live Rocchio shift) with spam/placeholder filters
  *     - Gen B: Live Collaborative Graphs (TMDB /recommendations, ReccoBeats DSP, Deezer Related, ListenBrainz, OL/GB)
  *     - Gen C: Catalog-Verified Cultural Candidate Generator (Workers AI nominates lens-specific real works -> verified live)
@@ -238,12 +238,12 @@ async function generateVerifiedCulturalCandidates(seed, lens, discoverySpectrum,
         ? 'COUNTERPOINT LENS: Pick works that keep similar ambition/scale while deliberately INVERTING the seed’s brightness, warmth, and tension.'
         : (lens === 'lineage'
             ? 'LINEAGE LENS: Pick real earlier influences (roots) and later works clearly shaped by the same lineage (ripples).'
-            : 'ECHO LENS: Pick works that genuinely share this exact work’s core themes, emotional temperature, pacing/energy, and world-building.');
+            : 'ECHO LENS: Pick works that share this exact work’s core themes, emotional temperature, pacing/energy, and world-building.');
 
     const pacingGuard = seed.medium === 'music' && seed.audioFeatures?.energy <= 0.48
-        ? 'CRITICAL SONIC GUARD: This seed is a slow, hushed, low-energy track—for Echo music picks, choose ONLY slow, intimate, emotionally aligned tracks (NEVER upbeat dance/pop hits).'
+        ? 'CRITICAL SONIC GUARD: This seed is a slow, hushed, low-energy track, for Echo music picks, choose ONLY slow, intimate, emotionally aligned tracks (NEVER upbeat dance/pop hits).'
         : (seed.dna?.tempo <= 40 && lens === 'echo'
-            ? 'CRITICAL PACING GUARD: This seed is slow and contemplative—match its unhurried, reflective pacing.'
+            ? 'CRITICAL PACING GUARD: This seed is slow and contemplative, match its unhurried, reflective pacing.'
             : '');
 
     const avoid = (excludeTitles || []).slice(0, 10).join('; ');

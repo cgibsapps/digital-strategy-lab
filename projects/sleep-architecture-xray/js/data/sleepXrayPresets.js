@@ -16,7 +16,7 @@ window.SLEEP_XRAY_PRESETS = {
             roomTempF: 70,
             warmShower: false,
             lateMeal: false,
-            note: 'The classic myth: 2 drinks shave ~9 minutes off falling asleep via GABA sedation—then trigger 3:30 AM rebound micro-wakes and shred second-half REM sleep.'
+            note: 'The classic myth: 2 drinks shave ~9 minutes off falling asleep via GABA sedation, then trigger 3:30 AM rebound micro-wakes and shred second-half REM sleep.'
         },
         warmDinner: {
             label: 'Warm Room + Late Dinner',

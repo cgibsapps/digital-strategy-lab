@@ -304,7 +304,7 @@ export async function discoverRecommendedArtists(seeds, { minNicheness = 0, onPr
     }
 
     // Step 4: Fetch Deezer artist portraits/top tracks + ListenBrainz top tracks + Browser iTunes JSONP
-    onProgress(`Found ${qualifying.length} qualifying matches — loading artist portraits, top 5 tracks & previews...`);
+    onProgress(`Found ${qualifying.length} qualifying matches, loading artist portraits, top 5 tracks & previews...`);
     const [deezerResults, lbTrackResults, itunesResults] = await Promise.all([
         Promise.all(topWinners.map(c =>
             fetchJsonCached(`/api/music?action=deezer&q=${encodeURIComponent(c.name)}`).catch(() => ({ artist: null, tracks: [] }))

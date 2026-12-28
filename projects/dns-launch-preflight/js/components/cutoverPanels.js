@@ -36,7 +36,7 @@ export function renderCutoverPanels(checkContainer, noticeContainer, state) {
                 <button type="button" class="btn-primary" id="copyLaunchNoticeBtn">Copy Client Launch Notice</button>
             </div>
             <p style="font-size:0.81rem;color:var(--text-muted);margin:-0.35rem 0 0.8rem;">
-                Jargon-free email an Account Executive can send the client 24 hours before DNS cutover.
+                Clear email an Account Executive can send the client 24 hours before DNS cutover.
             </p>
             <pre class="output-pre">${escapeHtml(buildClientLaunchNotice(state))}</pre>
         `;

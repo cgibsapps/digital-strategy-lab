@@ -1,14 +1,14 @@
-# Living Strategy Pivot Simulator — Complete Guide & Step-by-Step User Manual
+# Living Strategy Pivot Simulator, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 05 — Running Teams, Deadlines & Big Campaigns  
+**Track:** Track 05, Running Teams, Deadlines & Big Campaigns  
 **Category Tag:** Mid-Year Reallocation  
 **Live Tool:** `https://cgibsonlab.com/projects/strategy-pivot-simulator/`  
 **Source Folder:** `/projects/strategy-pivot-simulator/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/strategy-pivot-simulator))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Rebalance team hours mid-quarter when priorities shift, showing clearly what speeds up and what pauses.
 
@@ -18,7 +18,7 @@ Strategies shouldn’t collect dust after kickoff: simulate real mid-contract bu
 
 * **The Real-World Problem It Solves:** Clients lose trust when teams keep following an outdated January plan after business priorities, target buyers, or Google search results shift halfway through the year.
 * **Why This Approach Works:** Pick from four realistic mid-year curveballs, review what to Pause, Keep, and Accelerate, adjust how many monthly hours shift into the new plan, and copy a clear revision proposal.
-* **The Bigger Takeaway:** Shows how I treat strategy as a living plan—cutting tactics that stall and moving effort into what drives results right now.
+* **The Bigger Takeaway:** Shows how I treat strategy as a living plan, cutting tactics that stall and moving effort into what drives results right now.
 
 ## 3. How It Works Under the Hood (Architecture & Capabilities)
 
@@ -35,8 +35,8 @@ Strategies shouldn’t collect dust after kickoff: simulate real mid-contract bu
 | `js/components/pivotComparison.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/components/pivotControls.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/data/pivotScenarios.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: Client Pivots Upmarket (Enterprise), AI Overviews Ate Top Traffic, High Clicks, Zero Demos, Sudden Product Launch). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine — key functions: `escapeHtml, calculatePivotOutcome, buildRevisionProposal, copyToClipboard`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine, key functions: `escapeHtml, calculatePivotOutcome, buildRevisionProposal, copyToClipboard`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
@@ -44,7 +44,7 @@ Strategies shouldn’t collect dust after kickoff: simulate real mid-contract bu
 ### Quick-Start Walkthrough (Quick Guide, 30-Second Test Drive & Why I Built This)
 1. Clients lose trust when teams keep following an outdated January plan after business priorities, target buyers, or Google search results shift halfway through the year.
 2. Pick from four realistic mid-year curveballs, review what to Pause, Keep, and Accelerate, adjust how many monthly hours shift into the new plan, and copy a clear revision proposal.
-3. Shows how I treat strategy as a living plan—cutting tactics that stall and moving effort into what drives results right now.
+3. Shows how I treat strategy as a living plan, cutting tactics that stall and moving effort into what drives results right now.
 4. In B2B tech, priorities rarely stay frozen for twelve months. Halfway through the year, a client decides to chase bigger Enterprise contracts, moves up a product launch by 60 days, or watches Google AI Overviews absorb half their old blog clicks.
 5. Weak agencies just keep cranking out the old editorial calendar because “that’s what we agreed to in January.” Strong strategists proactively pause what isn’t converting and shift writer hours into what moves the client’s real goal right now.
 6. Pick a mid-year curveball: The tool opens on Client Pivots Upmarket (Enterprise) . Click AI Overviews Ate Top Traffic , High Clicks, Zero Demos , or Sudden Product Launch to see each customized pivot plan.
@@ -85,14 +85,14 @@ Use these controls to run checks, add/remove custom rows, reset defaults, copy f
 
 ## 5. Key Jargon Decoded (Live Hover/Tap Tooltips Inside This Tool)
 
-Every specialized term below is automatically underlined with a dotted accent inside the live tool—hover (desktop) or tap (mobile) any of them for a quick plain-English explanation:
+Every specialized term below is automatically underlined with a dotted accent inside the live tool, hover (desktop) or tap (mobile) any of them for a quick explanation:
 
-| Term | Plain-English Meaning | Why It Matters |
+| Term | What It Means | Why It Matters |
 | :--- | :--- | :--- |
 | **SEO (Search Engine Optimization)** | Making your website easy for Google and other search engines to understand, trust, and show near the top when people search for answers. | Good SEO brings steady, free visitors who are actively looking for what you offer. |
 | **B2B (Business-to-Business)** | Companies that sell products or services to other companies rather than to everyday individual shoppers. | B2B deals usually take longer, involve multiple decision-makers, and carry much bigger contract sizes. |
-| **ROI (Return on Investment)** | How much money or value you got back compared to what you spent—(Gain minus Cost) divided by Cost. | The universal plain-English test executives use to decide whether to keep funding a project. |
-| **NSM (North Star Metric)** | The single most important goal a team rallies around—so everyone pulls in the same direction instead of chasing conflicting numbers. | When an NSM stalls, you trace the funnel step-by-step to find the exact broken gear. |
+| **ROI (Return on Investment)** | How much money or value you got back compared to what you spent, (Gain minus Cost) divided by Cost. | The core test executives use to decide whether to keep funding a project. |
+| **NSM (North Star Metric)** | The single most important goal a team rallies around, so everyone pulls in the same direction instead of chasing conflicting numbers. | When an NSM stalls, you trace the funnel step-by-step to find the exact broken gear. |
 
 ## 6. Tips, URL Parameters & Local Preview
 

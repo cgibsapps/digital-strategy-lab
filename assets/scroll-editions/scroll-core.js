@@ -1,5 +1,5 @@
 /**
- * ScrollCore — Shared Lightweight Scroll-Driven Essay Engine for cgibsonlab.com
+ * ScrollCore, Shared Lightweight Scroll-Driven Essay Engine for cgibsonlab.com
  * Zero external dependencies. Supports NYT Visual Investigation, Neal.fun Scale,
  * and The Pudding Sticky Stage grammars with 60fps rAF scrubbing + reduced motion.
  */
@@ -31,7 +31,7 @@
             num: '03',
             slug: 'what-they-want-to-hear',
             title: 'What They Want to Hear',
-            subtitle: 'Using AI can be completely fine when you are genuinely represented in what you create.',
+            subtitle: 'Using AI can be completely fine when you are represented in what you create.',
             grammar: 'The Pudding Sticky Stage',
             accent: '#C93B2B',
             url: '/projects/what-they-want-to-hear/',

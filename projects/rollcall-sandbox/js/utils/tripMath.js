@@ -135,7 +135,7 @@ export function simplifyDebts(trip) {
 }
 
 export function buildArrivalPods(roster) {
-  const flyers = roster.filter(p => !p.isKid && p.airport && p.airport !== '—');
+  const flyers = roster.filter(p => !p.isKid && p.airport && p.airport !== ', ');
   const byAirport = new Map();
   for (const p of flyers) {
     const key = p.airport.toUpperCase();

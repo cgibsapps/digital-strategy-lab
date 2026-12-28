@@ -10,7 +10,7 @@
   "analogy": "Think of your Vagus Nerve like a bicycle handbrake for your heart: inhaling briefly lets go of the lever, while a long slow exhale squeezes the brake smoothly.",
   "ingredients": {
     "staticData": "js/data/breathPatterns.js stores phase timings for Physiological Sigh, Coherent 5.5s, Box 4-4-4-4, 4-7-8, and Custom Ratio Lab.",
-    "liveFeeds": "None — runs locally via requestAnimationFrame and optional Web Audio API sine chimes (zero audio files).",
+    "liveFeeds": "None: runs locally via requestAnimationFrame and optional Web Audio API sine chimes (zero audio files).",
     "storagePrivacy": "100% browser-local with zero recordings, camera feeds, or telemetry."
   },
   "howItWorksSteps": [
@@ -27,7 +27,7 @@
       "detail": "Shifts a rolling 110-point heart-rate buffer upward on inhale (vagal brake lifted) and downward on extended exhale (vagal brake engaged)."
     }
   ],
-  "workedExample": "Physiological Sigh runs 2.5s inhale + 1.0s top-off inhale (3.5s total in) followed by a 6.5s exhale—an Exhale:Inhale ratio of 1.86:1 at 6.0 breaths/min. In Custom Ratio Lab, flipping inhale to 6s and exhale to 3s shows the autonomic tilt flip to 'Alerting' immediately.",
+  "workedExample": "Physiological Sigh runs 2.5s inhale + 1.0s top-off inhale (3.5s total in) followed by a 6.5s exhale, an Exhale:Inhale ratio of 1.86:1 at 6.0 breaths/min. In Custom Ratio Lab, flipping inhale to 6s and exhale to 3s shows the autonomic tilt flip to 'Alerting' immediately.",
   "keyFormulas": [
     {
       "name": "Breaths Per Minute",
@@ -61,7 +61,7 @@
       "selector": "#brOrbSvg",
       "name": "Animated Diaphragm Ring",
       "kind": "Kinetic SVG",
-      "whatItDoes": "Visually guides your inhale, hold, and long exhale with zero guesswork.",
+      "whatItDoes": "Visually guides your inhale, hold, and long exhale with no guesswork.",
       "behindTheScenes": "Sets SVG <circle> radius attributes smoothly between 38px and 96px each frame.",
       "howToBuild": "Update circle.setAttribute('r', value) using cosine easing.",
       "whereItLives": "projects/breath-vagal-pacer/js/main.js"

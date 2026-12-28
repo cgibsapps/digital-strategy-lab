@@ -1,43 +1,43 @@
-# The Rumor Vacuum — Transparency & Trust Simulator — Complete Plain-English Guide & Build Blueprint
+# The Rumor Vacuum, Transparency & Trust Simulator, Complete Guide & Build Blueprint
 
 **Workbench:** The Healthy Workplace OS (`/projects/workplace-culture-os/?module=rumor-vacuum`)  
 **Live Tool:** `https://cgibsonlab.com/projects/rumor-vacuum/`  
 **Source Folder:** `/projects/rumor-vacuum/`  
 **Interactive Blueprint & Live Element X-Ray:** Click **How It's Built** (or **X-Ray**) right inside the tool.  
-**Plain-English Tooltips:** Enabled automatically via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Drag a 72-hour silence clock to watch vague executive spin spawn worse rumors than bad news, then open four honest Decision Window lanes to rebuild trust.
 
-**Think of it like this:** Think of it like an MRI machine for everyday office friction—letting leaders and teammates toggle realistic workplace habits ON or OFF and watch morale, wasted hours, and hidden dollar costs respond live.
+**Think of it like this:** Think of it like an MRI machine for everyday office friction, letting leaders and teammates toggle realistic workplace habits ON or OFF and watch morale, wasted hours, and hidden dollar costs respond live.
 
 ## 2. Why It Works (The Problem, Logic & Takeaway)
 
-* **The Real-World Friction:** Turns a messy, hard-to-visualize decision into clear, interactive numbers you can test in seconds inside The Rumor Vacuum — Transparency & Trust Simulator.
-* **Shared Team Context:** Connects seamlessly to `assets/workplace-os-shared.js` (`localStorage` key `workplace_os_context_v1`) so your team size, work mode (in-person/hybrid/remote), budget posture, role lens, and average salary flow automatically across all 12 Healthy Workplace OS simulators.
+* **The Real-World Friction:** Turns a messy, hard-to-visualize decision into clear, interactive numbers you can test in seconds inside The Rumor Vacuum, Transparency & Trust Simulator.
+* **Shared Team Context:** Connects smoothly to `assets/workplace-os-shared.js` (`localStorage` key `workplace_os_context_v1`) so your team size, work mode (in-person/hybrid/remote), budget posture, role lens, and average salary flow automatically across all 12 Healthy Workplace OS simulators.
 * **Built-In Scenarios & Circuit Breakers:**
-* **The Quietly Frozen Plan**
+* **The Silently Frozen Plan**
 * **The Sudden Outside Contractor**
 * **The Cancelled All-Staff**
 * **The Closed-Door Reorg**
-* **1. What Changed (Plain English)**
+* **1. What Changed (Clear Summary)**
 * **2. Why Now (Real Constraint, Not Spin)**
 * **3. Fixed vs. Where You Have Real Input**
 * **4. Exact Next Update Date**
 
 ## 3. How It Works Under the Hood (File Map & Privacy)
 
-* **Built-In Data:** Built-in scenarios and options baked right into the script (including: The Quietly Frozen Plan, The Sudden Outside Contractor, The Cancelled All-Staff, The Closed-Door Reorg) so you can click and explore immediately.
-* **Live Feeds vs. Offline:** None — runs 100% offline inside your browser using zero external servers or API keys.
+* **Built-In Data:** Built-in scenarios and options baked right into the script (including: The Silently Frozen Plan, The Sudden Outside Contractor, The Cancelled All-Staff, The Closed-Door Reorg) so you can click and explore immediately.
+* **Live Feeds vs. Offline:** None: runs 100% offline inside your browser using no external servers or API keys.
 * **Privacy & Storage:** 100% private in browser memory: nothing is sent to a server or stored in an account. Refreshing gives you a clean slate.
 
 | File | Role in the Project |
 | :--- | :--- |
-| `projects/rumor-vacuum/index.html` | The Skeleton (HTML) — Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added. |
-| `projects/rumor-vacuum/js/main.js` | The Traffic Cop (Controller) — Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw. |
+| `projects/rumor-vacuum/index.html` | The Skeleton (HTML), Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added. |
+| `projects/rumor-vacuum/js/main.js` | The Traffic Cop (Controller), Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw. |
 
 ## 4. Step-by-Step Instructions & How to Duplicate It Yourself
 
@@ -51,7 +51,7 @@ Drag a 72-hour silence clock to watch vague executive spin spawn worse rumors th
 1. Create a new folder named rumor-vacuum/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).
 2. Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.
 3. Store your built-in examples and scoring rules in a plain JavaScript array or JSON table so changing words or weights never risks breaking code.
-4. Write one clean calculation function modeled after buildCandorMemo() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).
+4. Write one clean calculation function modeled after buildCandorMemo() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).
 5. Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.
 6. Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText().
 

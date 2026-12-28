@@ -1,14 +1,14 @@
-# Content-to-Pipeline & LTV:CAC Modeler — Complete Guide & Step-by-Step User Manual
+# Content-to-Pipeline & LTV:CAC Modeler, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 02 — Honest Money, Odds & Deal Calculators  
+**Track:** Track 02, Honest Money, Odds & Deal Calculators  
 **Category Tag:** B2B Pipeline • Payback Charts  
 **Live Tool:** `https://cgibsonlab.com/projects/ltv-cac-modeler/`  
 **Source Folder:** `/projects/ltv-cac-modeler/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/ltv-cac-modeler))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Connect monthly content budgets to qualified pipeline, payback windows, and customer lifetime value so marketing plans speak the same math as finance.
 
@@ -36,9 +36,9 @@ Interactive revenue calculator translating monthly SEO and content retainers int
 | `js/components/metricsSummary.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/components/revenueChart.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/data/presets.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: Mid-Market SaaS, Mid-Market, SMB Product-Led (PLG), SMB PLG, Enterprise Cloud). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/utils/calculator.js` | Calculation, formatting, scoring, or export engine — key functions: `calculateForecast`. |
-| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine — key functions: `escapeHtml, formatCurrency, formatNumber, buildForecastBrief, copyToClipboard`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/utils/calculator.js` | Calculation, formatting, scoring, or export engine, key functions: `calculateForecast`. |
+| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine, key functions: `escapeHtml, formatCurrency, formatNumber, buildForecastBrief, copyToClipboard`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
@@ -48,7 +48,7 @@ Interactive revenue calculator translating monthly SEO and content retainers int
 2. Pick from three software company profiles, adjust deal size and monthly budget sliders, and compare broad blog traffic against buyer-focused pages on a live 12-month revenue chart.
 3. Connects SEO and content planning directly to the revenue and payback numbers executives care about.
 4. Getting thousands of clicks to a blog post feels great on paper, but clicks alone do not pay for a $10,000-a-month marketing budget. Software leaders need to know one thing before renewing a content strategy: if we spend money creating articles and landing pages today, will the customers we win bring in far more revenue than we spent to get them?
-5. This calculator translates everyday website traffic into plain-English business math. It shows why writing fewer, high-intent buyer guides often beats chasing high-volume blog traffic—and gives you a one-click financial summary ready for client kickoff meetings.
+5. This calculator translates everyday website traffic into clear business math. It shows why writing fewer, high-intent buyer guides often beats chasing high-volume blog traffic, and gives you a one-click financial summary ready for client kickoff meetings.
 6. Inspect the traffic-first trap: The tool opens on Mid-Market SaaS set to Traffic-First (TOFU Heavy) . Notice how it generates over 35,400 visits , yet lands at a weak 1.9x LTV:CAC ratio (below the healthy 3.0x B2B benchmark).
 7. Shift toward buyer intent: Click Buyer-Intent (BOFU Focus) in the Content Strategy Mix bar. Raw traffic drops by more than half, yet qualified pipeline more than triples to $1.50M and LTV:CAC jumps to a healthy 6.4x .
 8. Test other business sizes: Switch presets to SMB Product-Led (PLG) or Enterprise Cloud , or drag the Average Contract Value and Monthly Retainer sliders to stress-test the break-even timeline on the chart.
@@ -84,19 +84,19 @@ Use these controls to run checks, add/remove custom rows, reset defaults, copy f
 
 ## 5. Key Jargon Decoded (Live Hover/Tap Tooltips Inside This Tool)
 
-Every specialized term below is automatically underlined with a dotted accent inside the live tool—hover (desktop) or tap (mobile) any of them for a quick plain-English explanation:
+Every specialized term below is automatically underlined with a dotted accent inside the live tool, hover (desktop) or tap (mobile) any of them for a quick explanation:
 
-| Term | Plain-English Meaning | Why It Matters |
+| Term | What It Means | Why It Matters |
 | :--- | :--- | :--- |
 | **SEO (Search Engine Optimization)** | Making your website easy for Google and other search engines to understand, trust, and show near the top when people search for answers. | Good SEO brings steady, free visitors who are actively looking for what you offer. |
-| **BOFU (Bottom of the Funnel)** | Content written for someone who is almost ready to buy—like pricing comparisons, vs.-pages, or real ROI calculators. | BOFU pages get fewer total clicks than broad blog posts, but convert into real customers at much higher rates. |
-| **TOFU (Top of the Funnel)** | Broad, beginner-friendly articles aimed at people just starting to learn about a topic—long before they are ready to buy. | Great for building awareness, but easy to over-invest in if you ignore ready-to-buy pages. |
+| **BOFU (Bottom of the Funnel)** | Content written for someone who is almost ready to buy, like pricing comparisons, vs.-pages, or real ROI calculators. | BOFU pages get fewer total clicks than broad blog posts, but convert into real customers at much higher rates. |
+| **TOFU (Top of the Funnel)** | Broad, beginner-friendly articles aimed at people just starting to learn about a topic, long before they are ready to buy. | Great for building awareness, but easy to over-invest in if you ignore ready-to-buy pages. |
 | **B2B (Business-to-Business)** | Companies that sell products or services to other companies rather than to everyday individual shoppers. | B2B deals usually take longer, involve multiple decision-makers, and carry much bigger contract sizes. |
 | **SaaS (Software as a Service)** | Software you rent through a monthly or yearly subscription in your web browser (like Slack, Figma, or Notion) instead of buying a disc once. | Because customers pay every month, keeping existing subscribers happy (low churn) is just as important as winning new ones. |
 | **LTV:CAC Ratio** | Compares how much total profit a customer brings in over their whole relationship (LTV) against what it cost in marketing and sales to win them (CAC). | A healthy 3:1 ratio means every $1 spent winning a customer brings back $3 in lifetime value. |
 | **LTV (Customer Lifetime Value)** | The total gross profit a business expects to earn from one customer over the entire time they stay subscribed or keep buying. | Tells you how much you can smartly afford to spend to acquire a new customer. |
 | **CAC (Customer Acquisition Cost)** | The total marketing, ad, content, and sales money spent divided by the number of brand-new paying customers won. | If your CAC is higher than what a customer pays you, growing faster actually loses money faster. |
-| **ACV (Annual Contract Value)** | The average yearly dollar value of a single customer contract—ignoring one-time setup fees. | A $50,000 ACV product only needs a few closed deals per year from an article to pay for an entire content program. |
+| **ACV (Annual Contract Value)** | The average yearly dollar value of a single customer contract, ignoring one-time setup fees. | A $50,000 ACV product only needs a few closed deals per year from an article to pay for an entire content program. |
 | **ARR (Annual Recurring Revenue)** | Predictable yearly subscription revenue (basically Monthly Recurring Revenue multiplied by 12). | How investors and executives measure the scale of subscription companies. |
 | **Sales Pipeline** | The total dollar value of active, real deals currently moving toward a signed contract. | Connecting content and marketing to pipeline proves real revenue impact to executives. |
 | **API (Application Programming Interface)** | A structured digital waiter that lets one app safely request live data (like weather, sports scores, or stock quotes) from another server. | Lets lightweight static web tools pull live real-world data without maintaining giant databases. |

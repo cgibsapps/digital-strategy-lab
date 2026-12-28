@@ -1,6 +1,6 @@
 {
   "slug": "anatomy-of-a-28-plate",
-  "title": "Anatomy of a $28 Plate \u2014 Why Packed Restaurants Still Close",
+  "title": "Anatomy of a $28 Plate, Why Packed Restaurants Still Close",
   "track": "money-odds",
   "elements": [
     {
@@ -14,7 +14,7 @@
     {
       "selector": ".twist-section",
       "name": "The Cocktail Subsidy Trap Explainer",
-      "whatItDoes": "Reveals why a restaurant packed every Friday can still close: high-margin bar drinks quietly subsidize razor-thin kitchen profits.",
+      "whatItDoes": "Reveals why a restaurant packed every Friday can still close: high-margin bar drinks subsidize razor-thin kitchen profits.",
       "behindTheScenes": "Contrasts 2 pasta plates (~$2.80 net) against 2 cocktails (~$18+ contribution) side by side.",
       "howToBuild": "A two-column dark-mode comparison section directly beneath the 140px profit strip.",
       "file": "projects/anatomy-of-a-28-plate/index.html"
@@ -24,7 +24,7 @@
       "name": "Break the Two-Person Table Simulator",
       "whatItDoes": "Lets visitors toggle losing alcohol sales, delivery app fees, dairy spikes, and rent resets to see table profit turn negative.",
       "behindTheScenes": "Recalculates two-person table revenue and costs live from 4 boolean stress switches.",
-      "howToBuild": "Four toggle buttons updating a thermal-style table P&L receipt and plain-English verdict.",
+      "howToBuild": "Four toggle buttons updating a thermal-style table P&L receipt and clear verdict.",
       "file": "projects/anatomy-of-a-28-plate/js/main.js"
     }
   ],

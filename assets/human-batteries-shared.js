@@ -1,5 +1,5 @@
 /**
- * Our Human Batteries — Shared EnergyProfile State, Calendar (.ics) Exporter & Utilities
+ * Our Human Batteries, Shared EnergyProfile State, Calendar (.ics) Exporter & Utilities
  * Synchronizes Wake Time, Bedtime, Chronotype, Caffeine Metabolism, and Life Stress
  * across all 8 modules privately via browser localStorage.
  */

@@ -29,7 +29,7 @@ export const CALL_PRESETS = {
         clientName: 'Savlanta Bananas',
         pocName: 'Devon',
         callDate: 'Tuesday, Dec 8',
-        nsmStatus: 'Baseline Established — Target: 42 Organic SQLs ($840K Pipeline) in Q1',
+        nsmStatus: 'Baseline Established, Target: 42 Organic SQLs ($840K Pipeline) in Q1',
         wins: [
             'Aligned with Associate Director & Client VP Marketing on 90-day North Star Metric',
             'Confirmed GA4, Google Search Console, and HubSpot CRM read access for full-funnel reporting',
@@ -53,7 +53,7 @@ export const CALL_PRESETS = {
         clientName: 'The Doomerist Consumerist Foundation',
         pocName: 'Elena',
         callDate: 'Wednesday, Dec 9',
-        nsmStatus: '82% of Q4 Target — Recovery Sprint Active (48 hrs ahead of technical fix schedule)',
+        nsmStatus: '82% of Q4 Target, Recovery Sprint Active (48 hrs ahead of technical fix schedule)',
         wins: [
             'Engineering shipped 340 of 412 missing 301 redirects from CMS migration',
             'Non-brand clicks stabilized week-over-week across top 6 security landing pages'

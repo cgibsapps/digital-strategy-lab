@@ -51,7 +51,7 @@ export function buildCircadianPlan({ homeTz, destTz, departDate, normalBedHr }) 
                 ? `Seek 30–45 min bright outdoor sunlight right after waking (${formatClockHour(normalWakeHr + stepPerDay)}). Dim screens 90 min before bed.`
                 : direction === 'westbound'
                     ? `Get bright late-afternoon sunlight (${formatClockHour(normalWakeHr + 9)}–${formatClockHour(normalWakeHr + 11)}) to gently push your clock later.`
-                    : 'No time-zone shift needed — keep your regular sleep routine.'
+                    : 'No time-zone shift needed, keep your regular sleep routine.'
         },
         {
             offsetDays: -1,
@@ -103,7 +103,7 @@ export function buildCircadianPlan({ homeTz, destTz, departDate, normalBedHr }) 
             bedHr: normalBedHr,
             wakeHr: normalWakeHr,
             tzLabel: 'Destination Local Time',
-            lightAdvice: `Anchor your clock with outdoor morning daylight (${formatClockHour(normalWakeHr + 1)}) and local meal times — most travelers feel 80%+ adjusted by Day ${Math.max(2, recoveryDays)}.`
+            lightAdvice: `Anchor your clock with outdoor morning daylight (${formatClockHour(normalWakeHr + 1)}) and local meal times, most travelers feel 80%+ adjusted by Day ${Math.max(2, recoveryDays)}.`
         }
     ].map(item => ({
         ...item,

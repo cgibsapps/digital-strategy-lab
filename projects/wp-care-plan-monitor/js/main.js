@@ -84,7 +84,7 @@ dom.inspectorRoot.addEventListener('click', (e) => {
             site.issueBadge = 'Healthy & Protected';
             site.phpVersion = site.phpVersion.includes('8.0') ? '8.2' : site.phpVersion;
             site.pluginsUpdated += 1;
-            site.issueDetail = 'Verified on staging and pushed cleanly to live production — backup snapshot archived and contact/donation forms confirmed working.';
+            site.issueDetail = 'Verified on staging and pushed cleanly to live production, backup snapshot archived and contact/donation forms confirmed working.';
         }
         renderAll();
         return;

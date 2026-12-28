@@ -1,6 +1,6 @@
 /**
- * Rollcall Live (Stage 2) — Cryptographic Helpers for Cloudflare Pages Functions
- * Zero-login unguessable trip IDs, salted SHA-256 PIN hashing, and HMAC-signed role tokens.
+ * Rollcall Live (Stage 2), Cryptographic Helpers for Cloudflare Pages Functions
+ * No logins unguessable trip IDs, salted SHA-256 PIN hashing, and HMAC-signed role tokens.
  */
 
 const TOKEN_ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789';

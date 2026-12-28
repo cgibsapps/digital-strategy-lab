@@ -82,7 +82,7 @@ export function buildRedirectReportText(validation) {
         '',
         validation.issues.length
             ? 'ISSUES DETECTED BEFORE LAUNCH:'
-            : 'ALL CHECKS PASSED — READY FOR ENGINEERING DEPLOY!',
+            : 'ALL CHECKS PASSED, READY FOR ENGINEERING DEPLOY!',
         ...validation.issues.map((i, idx) => `  ${idx + 1}. [${i.type.toUpperCase()}] ${i.detail}`)
     ].join('\n');
 }

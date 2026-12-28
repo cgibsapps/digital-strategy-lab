@@ -20,30 +20,30 @@
   "Depreciation": {
     "title": "Vehicle Depreciation",
     "plain": "The silent drop in your car's resale value every year simply from age and miles driven.",
-    "why": "Depreciation is usually the single biggest cost of owning a newer car\u2014often larger than gas and maintenance combined\u2014even though you never get a monthly bill for it.",
-    "analogy": "Like buying a $40,000 phone that quietly loses $4,400 in trade-in value every year it sits in your pocket."
+    "why": "Depreciation is usually the single biggest cost of owning a newer car, often larger than gas and maintenance combined, even though you never get a monthly bill for it.",
+    "analogy": "Like buying a $40,000 phone that silently loses $4,400 in trade-in value every year it sits in your pocket."
   },
   "15-Minute City": {
     "title": "15-Minute Neighborhood",
-    "plain": "A neighborhood where daily essentials\u2014groceries, coffee, parks, transit, and friends\u2014sit within a 15-minute walk or bike ride of your front door.",
+    "plain": "A neighborhood where daily essentials, groceries, coffee, parks, transit, and friends, sit within a 15-minute walk or bike ride of your front door.",
     "why": "Cutting mandatory car trips gives back hours every week and multiplies casual, unplanned run-ins with neighbors.",
     "analogy": "Like a college campus where everything you need is a short walk away instead of a 20-minute highway merge."
   },
   "Third Place": {
     "title": "Third Place",
-    "plain": "A welcoming neighborhood hangout that isn't home (first place) or work (second place)\u2014like a corner caf\u00e9, library, park bench, or local pub.",
-    "why": "Third places make friendships effortless because you bump into people naturally instead of scheduling calendar invites three weeks out.",
+    "plain": "A welcoming neighborhood hangout that isn't home (first place) or work (second place), like a corner café, library, park bench, or local pub.",
+    "why": "Third places make friendships smooth because you bump into people naturally instead of scheduling calendar invites three weeks out.",
     "analogy": "Like the living room you share with your neighborhood."
   },
   "Weak Ties": {
     "title": "Weak Ties",
-    "plain": "Friendly everyday acquaintances\u2014the barista, the dog-walker on your block, a friend-of-a-friend you see at trivia.",
+    "plain": "Friendly everyday acquaintances, the barista, the dog-walker on your block, a friend-of-a-friend you see at trivia.",
     "why": "Sociology research shows weak ties drive both daily happiness and surprising job or life breakthroughs far more than people realize.",
     "analogy": "Like loose bridges connecting your close friend group to the rest of the city."
   },
   "Missing Middle": {
     "title": "Missing Middle Housing",
-    "plain": "Human-scale homes that sit between a big suburban house and a glass high-rise\u2014like rowhouses, duplexes, triplexes, and small courtyard apartments.",
+    "plain": "Human-scale homes that sit between a big suburban house and a glass high-rise, like rowhouses, duplexes, triplexes, and small courtyard apartments.",
     "why": "They add enough neighbors to keep corner shops and buses alive without turning a street into a towering canyon.",
     "analogy": "Like the medium-sized clothes on a rack when a store only stocks XS and XXL."
   },
@@ -51,30 +51,30 @@
     "title": "Renter Discipline Rate",
     "plain": "The share of your monthly savings (when renting costs less than owning) that you actually invest instead of spending on lifestyle upgrades.",
     "why": "Renting beats buying on a spreadsheet only if you invest the difference; buying acts like a forced savings account for people who tend to spend extra cash.",
-    "analogy": "Like canceling a $100 subscription\u2014it only grows your savings if you move that $100 into investments instead of ordering extra takeout."
+    "analogy": "Like canceling a $100 subscription, it only grows your savings if you move that $100 into investments instead of ordering extra takeout."
   },
   "Amortization": {
     "title": "Mortgage Amortization",
     "plain": "The schedule that splits each fixed monthly mortgage payment between bank interest and paying down your actual loan balance.",
-    "why": "In the first 7\u201310 years of a 7% mortgage, roughly 75\u201385% of every payment goes straight to bank interest rather than building equity.",
-    "analogy": "Like a snowball rolling uphill at first\u2014very little equity sticks in Year 1, and it only speeds up in the final decade."
+    "why": "In the first 7–10 years of a 7% mortgage, roughly 75–85% of every payment goes straight to bank interest rather than building equity.",
+    "analogy": "Like a snowball rolling uphill at first, very little equity sticks in Year 1, and it only speeds up in the final decade."
   },
   "Closing Friction": {
     "title": "Round-Trip Transaction Friction",
-    "plain": "The upfront closing fees when you buy a home (typically 2%\u20134%) plus agent commissions and taxes when you sell it (typically 6%\u20138%).",
-    "why": "Losing ~9%\u201311% of a home's price on entry and exit is why buying rarely pays off if you might move within 3\u20135 years.",
+    "plain": "The upfront closing fees when you buy a home (typically 2%–4%) plus agent commissions and taxes when you sell it (typically 6%–8%).",
+    "why": "Losing ~9%–11% of a home's price on entry and exit is why buying rarely pays off if you might move within 3–5 years.",
     "analogy": "Like paying a 10% cover charge every time you switch tables at a restaurant."
   },
   "Tax Productivity": {
     "title": "Neighborhood Tax Productivity (Value per Acre)",
     "plain": "How much local property and sales tax revenue a block generates per acre compared to the cost of its pipes, roads, and streetlights.",
     "why": "Dense mixed-use blocks generate far more city tax per acre than sprawling parking lots, funding better parks, libraries, and transit.",
-    "analogy": "Like a busy caf\u00e9 earning $500 per square foot versus a giant empty warehouse paying pennies."
+    "analogy": "Like a busy café earning $500 per square foot versus a giant empty warehouse paying pennies."
   },
   "Serendipity Dividend": {
     "title": "Urban Serendipity Dividend",
     "plain": "The extra concerts, spontaneous dinners, career run-ins, and new friendships that happen simply because thousands of interesting people live within 20 minutes of you.",
-    "why": "Cost-of-living calculators only count rent and groceries\u2014they assign $0 to the experiences and opportunities that actually make a city worth paying for.",
+    "why": "Cost-of-living calculators only count rent and groceries, they assign $0 to the experiences and opportunities that actually make a city worth paying for.",
     "analogy": "Like paying slightly more for a festival pass where 40 great bands are a 5-minute walk apart."
   },
   "Break-Even Mileage": {
@@ -86,61 +86,61 @@
   "Surface Parking Tax": {
     "title": "Hidden Surface Parking Cost",
     "plain": "The invisible extra rent, longer walking distances, and summer heat caused when neighborhoods devote huge lots to 'free' car storage.",
-    "why": "Parking isn't free\u2014businesses and landlords fold the cost of concrete and wasted land into your rent and grocery bill even if you don't own a car.",
+    "why": "Parking isn't free, businesses and landlords fold the cost of concrete and wasted land into your rent and grocery bill even if you don't own a car.",
     "analogy": "Like a restaurant adding a mandatory $8 valet fee onto every salad whether you drove or walked."
   },
   "Effective Hourly Rate": {
     "title": "After-Tax Effective Hourly Wage",
-    "plain": "Your take-home pay divided by the hours you actually spend working\u2014used to put an honest dollar value on unpaid weekly commuting.",
+    "plain": "Your take-home pay divided by the hours you actually spend working, used to put an honest dollar value on unpaid weekly commuting.",
     "why": "Saving $200/month in rent by adding 8 unpaid hours of highway traffic every week means you're effectively working a second job for $6/hour.",
     "analogy": "Like checking whether a 'free' 2-hour rebate errand is actually worth your Saturday morning."
   },
   "Filter Precision": {
     "title": "Online Filter Precision",
     "plain": "How fast the internet lets you find people who share a super-specific hobby, background, or quirk without living near them.",
-    "why": "Virtual communities shine when you want 40 people who love an obscure synth genre or niche book\u2014something a small town rarely offers locally.",
+    "why": "Virtual communities shine when you want 40 people who love an obscure synth genre or niche book, something a small town rarely offers locally.",
     "analogy": "Like searching a giant digital library by exact keyword instead of browsing one neighborhood shelf."
   },
   "Unplug Fragility": {
     "title": "Unplug Fragility",
     "plain": "How quickly a social network goes quiet if you log off an app, stop posting, or need real-world help like an airport ride or soup when you're sick.",
     "why": "Purely online friendships can feel lively on screen yet vanish the moment you close Discord or need someone physically in the room.",
-    "analogy": "Like a bright neon sign that looks warm from across the street\u2014until someone pulls the plug."
+    "analogy": "Like a bright neon sign that looks warm from across the street, until someone pulls the plug."
   },
   "Ambient Presence": {
     "title": "Ambient Social Presence",
-    "plain": "The calm sense of belonging you absorb just by sharing sidewalks, parks, and neighborhood cafes with familiar faces\u2014even without scheduling a hangout.",
+    "plain": "The calm sense of belonging you absorb just by sharing sidewalks, parks, and neighborhood cafes with familiar faces, even without scheduling a hangout.",
     "why": "Low-pressure repeated run-ins turn strangers into casual acquaintances and acquaintances into close friends with almost zero calendar friction.",
     "analogy": "Like background warmth from a fireplace versus having to strike a match every single time you want heat."
   },
   "Cost per Used Sq Ft": {
     "title": "Cost per Actually Used Square Foot",
-    "plain": "Your monthly housing cost divided only by the rooms you genuinely use every day\u2014stripping out dusty formal dining rooms, extra hallways, and storage garages.",
+    "plain": "Your monthly housing cost divided only by the rooms you use every day, stripping out dusty formal dining rooms, extra hallways, and storage garages.",
     "why": "A cheaper per-square-foot suburban house can actually cost just as much per *lived-in* square foot once you ignore rooms that sit empty 95% of the year.",
     "analogy": "Like paying less per ounce for a giant warehouse club tub of spinach when half of it wilts in the back of the fridge."
   },
   "Shared Living Room": {
     "title": "The City as Your Shared Living Room",
-    "plain": "All the walkable neighborhood amenities\u2014parks, patios, corner cafes, libraries, gyms\u2014that expand your usable daily life beyond your apartment walls.",
+    "plain": "All the walkable neighborhood amenities, parks, patios, corner cafes, libraries, gyms, that expand your usable daily life beyond your apartment walls.",
     "why": "You don't need to buy, heat, or clean a 200-square-foot private library or backyard if a sunlit neighborhood park and cafe sit three minutes away.",
     "analogy": "Like sharing a commercial espresso machine with your block instead of buying, descaling, and storing one on your own counter."
   },
   "Orbit Porosity": {
     "title": "Weekly Orbit Porosity",
     "plain": "How open your everyday Monday-through-Sunday routine is to unplanned human run-ins, neighborhood stops, and spontaneous walks.",
-    "why": "A 'closed windshield loop' (garage to highway to desk to couch) filters out accidental connection\u2014even if you technically live in a busy metro area.",
+    "why": "A 'closed windshield loop' (garage to highway to desk to couch) filters out accidental connection, even if you technically live in a busy metro area.",
     "analogy": "Like a screen porch that lets the breeze in versus a sealed glass capsule."
   },
   "Parking Minimums": {
     "title": "Mandatory Parking Minimums",
-    "plain": "City zoning laws forcing apartments, restaurants, and shops to build a fixed number of parking spaces\u2014even when neighbors walk, bike, or take transit.",
-    "why": "Mandatory minimums eat up to half of a commercial district in asphalt, push buildings farther apart, and quietly inflate rents for everyone.",
-    "analogy": "Like a law forcing every restaurant to include a mandatory side of steak on every plate\u2014and charging vegetarians for it too."
+    "plain": "City zoning laws forcing apartments, restaurants, and shops to build a fixed number of parking spaces, even when neighbors walk, bike, or take transit.",
+    "why": "Mandatory minimums eat up to half of a commercial district in asphalt, push buildings farther apart, and silently inflate rents for everyone.",
+    "analogy": "Like a law forcing every restaurant to include a mandatory side of steak on every plate, and charging vegetarians for it too."
   },
   "Unbundled Parking": {
     "title": "Unbundled Parking",
     "plain": "Separating the price of an apartment from the price of a garage spot so only residents who actually own a car pay for parking.",
-    "why": "Stops car-free renters from silently subsidizing $175\u2013$325/month of concrete garage construction they never use.",
+    "why": "Stops car-free renters from silently subsidizing $175–$325/month of concrete garage construction they never use.",
     "analogy": "Like letting airline passengers pay only for checked bags they actually bring instead of baking two suitcases into every ticket."
   },
   "True Effective Wage": {
@@ -151,32 +151,32 @@
   },
   "Dead-Time Tax": {
     "title": "Windshield Dead-Time Tax",
-    "plain": "The share of travel time where your hands, eyes, and attention are locked onto traffic\u2014unlike walking (which counts as exercise) or riding rail (where you can read or decompress).",
+    "plain": "The share of travel time where your hands, eyes, and attention are locked onto traffic, unlike walking (which counts as exercise) or riding rail (where you can read or decompress).",
     "why": "Forty minutes behind a steering wheel in stop-and-go traffic drains vastly more waking energy than a 35-minute train ride or 20-minute walk.",
-    "analogy": "Like sitting in a waiting room with no phone or book versus reading a novel in a sunny caf\u00e9."
+    "analogy": "Like sitting in a waiting room with no phone or book versus reading a novel in a sunny café."
   },
   "Moving Friction": {
     "title": "Relocation & Transaction Friction",
     "plain": "All the one-time cash burned just to change zip codes: movers, double rent or home-selling commissions, security deposits, furniture swaps, and buying a car if moving to a car-dependent town.",
-    "why": "Even a move that saves $350/month can take 2 to 4 years just to earn back $10,000\u2013$35,000 in upfront switching costs.",
+    "why": "Even a move that saves $350/month can take 2 to 4 years just to earn back $10,000–$35,000 in upfront switching costs.",
     "analogy": "Like switching cell carriers to save $15/month while paying a $400 early-termination fee."
   },
   "State Tax Mirage": {
     "title": "The No-Income-Tax State Mirage",
     "plain": "The surprise gap between a state's headline 0% income tax rate and its higher property taxes, sales taxes, toll roads, and home/auto insurance bills.",
-    "why": "Moving from a 5%\u20137% income tax city to a 0% income tax suburb rarely saves the full headline tax percentage once total local overhead hits.",
+    "why": "Moving from a 5%–7% income tax city to a 0% income tax suburb rarely saves the full headline tax percentage once total local overhead hits.",
     "analogy": "Like a 'no cover charge' bar where every drink costs $6 more."
   },
   "Career Optionality": {
     "title": "Career-Switching Optionality",
-    "plain": "How many strong employers in your field sit within a realistic commute\u2014so if a boss changes or layoffs hit, you can switch jobs without selling your house or uprooting your life again.",
+    "plain": "How many strong employers in your field sit within a realistic commute, so if a boss changes or layoffs hit, you can switch jobs without selling your house or uprooting your life again.",
     "why": "Dense metros act as quiet career insurance; moving to a low-employer town for one remote job creates high risk if return-to-office rules change.",
     "analogy": "Like living near 12 grocery stores instead of relying on one corner shop that might close next spring."
   },
   "Social Rebuild Lag": {
-    "title": "Social Rebuild Lag (12\u201324 Months)",
+    "title": "Social Rebuild Lag (12–24 Months)",
     "plain": "The realistic time and effort it takes after moving to a new city to go from polite acquaintances back to close friends who'd pick you up from the airport.",
-    "why": "Spreadsheet relocation calculators count $0 for starting over socially\u2014even though loneliness in Year 1 is the #1 reason people regret a 'cheaper' move.",
+    "why": "Spreadsheet relocation calculators count $0 for starting over socially, even though loneliness in Year 1 is the #1 reason people regret a 'cheaper' move.",
     "analogy": "Like replanting a mature shade tree: the new sapling will grow, but you won't sit under its shade this summer."
   }
 }

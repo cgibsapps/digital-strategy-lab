@@ -1,7 +1,7 @@
 /**
  * Placed Ticket Vault & Free ESPN Live Score Auto-Grader Service.
  * Persists tickets + Bonus Bet budget to PARLAY_KV via /api/parlay-tickets (cross-device sync),
- * with seamless localStorage mirroring for offline/local-dev reliability.
+ * with smooth localStorage mirroring for offline/local-dev reliability.
  */
 
 const LS_KEY = 'upe_ticket_vault_v1';
@@ -91,7 +91,7 @@ export function recomputeTicketStatus(ticket) {
 }
 
 /**
- * Calls /api/parlay-scores (0 Odds API credits — keyless ESPN scoreboards)
+ * Calls /api/parlay-scores (0 Odds API credits, keyless ESPN scoreboards)
  * and auto-grades all matching legs on open tickets!
  */
 export async function syncLiveTicketScores(tickets) {

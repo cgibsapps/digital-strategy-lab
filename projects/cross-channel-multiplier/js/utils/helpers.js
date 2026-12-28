@@ -14,7 +14,7 @@ export function buildHolisticBriefText(anchor, activeChannels) {
     const crossSellList = CHANNELS.filter(c => !activeChannels[c.id]);
 
     return [
-        `HOLISTIC CROSS-CHANNEL CAMPAIGN BRIEF — ${anchor.label.toUpperCase()}`,
+        `HOLISTIC CROSS-CHANNEL CAMPAIGN BRIEF, ${anchor.label.toUpperCase()}`,
         `Anchor Content & SEO Hub: ${anchor.hubTitle}`,
         `Primary SEO / AEO Goal: ${anchor.seoGoal}`,
         `Active Divisions Wired: Content & SEO + ${activeList.map(c => c.label).join(', ') || 'Standalone SEO'}`,
@@ -49,7 +49,7 @@ export async function copyToClipboard(text, buttonEl, defaultLabel) {
     if (!text || !buttonEl) return;
     try {
         await navigator.clipboard.writeText(text);
-        buttonEl.textContent = 'Copied Holistic Brief ✓';
+        buttonEl.textContent = 'Copied Unified Brief ✓';
         setTimeout(() => { buttonEl.textContent = defaultLabel; }, 2200);
     } catch {
         buttonEl.textContent = 'Copy unavailable';

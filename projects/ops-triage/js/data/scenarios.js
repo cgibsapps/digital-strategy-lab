@@ -82,7 +82,7 @@ export const SCENARIOS = {
     givingDayCrunch: {
         id: 'givingDayCrunch',
         title: 'University Giving Day + Breaking News',
-        context: '48 hours before Annual Giving Day, a major federal research grant announcement drops—while Admissions, Academic Affairs, and General Counsel all submit urgent web, email, and social requests.',
+        context: '48 hours before Annual Giving Day, a major federal research grant announcement drops, while Admissions, Academic Affairs, and General Counsel all submit urgent web, email, and social requests.',
         defaultInternalHours: 110,
         defaultFreelanceHours: 35,
         requests: [
@@ -122,7 +122,7 @@ export const SCENARIOS = {
                 legalHours: 2,
                 qaHours: 4,
                 canOutsource: true,
-                description: 'Plain-language web guide and parent email sequence ahead of deposit deadlines; requires WCAG table and form checks.',
+                description: 'Clear web guide and parent email sequence ahead of deposit deadlines; requires WCAG table and form checks.',
                 defaultRoute: 'inhouse'
             },
             {
@@ -170,7 +170,7 @@ export const SCENARIOS = {
     nonprofitPolicyBlitz: {
         id: 'nonprofitPolicyBlitz',
         title: 'National Nonprofit: Court Ruling + Annual Report',
-        context: 'A federal appellate ruling lands the same week your flagship Annual Impact Report goes to press—triggering simultaneous requests from Legal, Policy, Development, and Field Affiliates.',
+        context: 'A federal appellate ruling lands the same week your flagship Annual Impact Report goes to press, triggering simultaneous requests from Legal, Policy, Development, and Field Affiliates.',
         defaultInternalHours: 105,
         defaultFreelanceHours: 40,
         requests: [

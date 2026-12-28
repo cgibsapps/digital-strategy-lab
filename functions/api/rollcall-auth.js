@@ -1,5 +1,5 @@
 /**
- * Rollcall Live (Stage 2) — Zero-Login PIN Verification & Guest PIN Rotation
+ * Rollcall Live (Stage 2), No logins PIN Verification & Guest PIN Rotation
  * - Verifies 6-digit Host PIN (locked once set) or 4-digit Guest PIN against Cloudflare D1 (ROLLCALL_DB).
  * - Allows authenticated Hosts to update the 4-digit Guest PIN anytime (Host PIN cannot be overwritten).
  * - Returns { localFallback: true } cleanly if ROLLCALL_DB is not bound yet.
@@ -67,7 +67,7 @@ export async function onRequestPost(context) {
 
     const newGuestHash = await hashPinWithSalt(newGuestPin, row.salt);
     await env.ROLLCALL_DB
-      .prepare("UPDATE rollcall_trips SET guest_pin_hash = ?, updated_at = datetime('now') WHERE trip_id = ?")
+      .prepare("UPDATE rollcall_trips SET guest_pin_hash = ? updated_at = datetime('now') WHERE trip_id = ?")
       .bind(newGuestHash, tripId)
       .run();
 

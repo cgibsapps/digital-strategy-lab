@@ -9,7 +9,7 @@ window.ESSAY_05_DATA = {
             heightPx: 810,
             remainingAfter: 19.90,
             color: '#C4922B',
-            detail: 'Wholesale burrata, San Marzano tomatoes, fresh rigatoni, butter, basil, Parmigiano—plus the unavoidable 8% trim and perishable spoilage before the doors even open.'
+            detail: 'Wholesale burrata, San Marzano tomatoes, fresh rigatoni, butter, basil, Parmigiano, plus the unavoidable 8% trim and perishable spoilage before the doors even open.'
         },
         {
             id: 'labor',
@@ -18,7 +18,7 @@ window.ESSAY_05_DATA = {
             heightPx: 925,
             remainingAfter: 10.65,
             color: '#B84A39',
-            detail: 'This isn’t an abstract accounting line. It is the 14-hour human relay required to put hot pasta on your table at 8:15 PM—plus employer payroll taxes and workers’ comp.',
+            detail: 'This isn’t an abstract accounting line. It is the 14-hour human relay required to put hot pasta on your table at 8:15 PM, plus employer payroll taxes and workers’ comp.',
             clock: [
                 { time: '10:30 AM', role: 'Prep cook arrives to simmer sauce, portion dough, and trim herbs.' },
                 { time: '04:00 PM', role: 'Line cooks fire 500°F burners; servers polish 140 glasses.' },
@@ -33,7 +33,7 @@ window.ESSAY_05_DATA = {
             heightPx: 580,
             remainingAfter: 4.85,
             color: '#46586B',
-            detail: 'Commercial rent on a walkable street, exhaust hood cleanings, gas lines, commercial walk-in coolers humming 24 hours a day, and liability insurance—due on the 1st whether the dining room is packed or empty.'
+            detail: 'Commercial rent on a walkable street, exhaust hood cleanings, gas lines, commercial walk-in coolers humming 24 hours a day, and liability insurance, due on the 1st whether the dining room is packed or empty.'
         },
         {
             id: 'friction',

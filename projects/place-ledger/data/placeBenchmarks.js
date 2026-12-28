@@ -1,5 +1,5 @@
 /**
- * The Place Ledger — Curated 2026 U.S. Benchmarks & Household Archetypes
+ * The Place Ledger, Curated 2026 U.S. Benchmarks & Household Archetypes
  * Zero APIs, 100% client-side, transparent editable defaults.
  *
  * Baseline anchors (late 2026):
@@ -606,7 +606,7 @@ export const HOUSEHOLD_PRESETS = [
   {
     id: "midcol-family",
     label: "Growing Family (Yard Priority)",
-    tagline: "Honest counter-case: space, hosting & quiet genuinely win",
+    tagline: "Honest counter-case: space, hosting & quiet win",
     profile: {
       grossIncome: 155000,
       householdAdults: 2,

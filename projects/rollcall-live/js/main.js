@@ -1,5 +1,5 @@
 /**
- * Rollcall Live (v2) — Main Application Controller
+ * Rollcall Live (v2), Main Application Controller
  */
 
 import {
@@ -26,16 +26,16 @@ const TUTORIAL_KEY = 'cgibsonlab_rollcall_live_tutorial_seen_v2';
 
 const TUTORIAL_STEPS = [
   {
-    title: 'Welcome to Rollcall Live — Zero-Login Group Trip Planning',
-    body: 'Stop chasing RSVPs, grocery lists, airport pickups, and house deposits across 4 different apps. Pick from 10 ready-made trip templates—or build a custom trip—and your dashboard adapts automatically.'
+    title: 'Welcome to Rollcall Live, No logins Group Trip Planning',
+    body: 'Stop chasing RSVPs, grocery lists, airport pickups, and house deposits across 4 different apps. Pick from 10 ready-made trip templates, or build a custom trip, and your dashboard adapts automatically.'
   },
   {
     title: 'Unguessable Link + Two Simple PINs (No Accounts Ever)',
-    body: 'Creating a trip automatically generates a random unguessable URL (you never need to pick or risk a guessable slug). Set a 6-digit Host PIN once for full admin powers, plus a 4-digit Guest PIN you can text to friends—and change anytime.'
+    body: 'Creating a trip automatically generates a random unguessable URL (you never need to pick or risk a guessable slug). Set a 6-digit Host PIN once for full admin powers, plus a 4-digit Guest PIN you can text to friends, and change anytime.'
   },
   {
     title: 'Replace "Person 1" in Seconds with Bulk Roster Paste',
-    body: 'Every starter blueprint uses clean anonymized placeholders (Person 1, Kid 1). Click any name inline to edit—or use Paste Your Roster with our exact template format to load your entire real group in one paste.'
+    body: 'Every starter blueprint uses clean anonymized placeholders (Person 1, Kid 1). Click any name inline to edit, or use Paste Your Roster with our exact template format to load your entire real group in one paste.'
   },
   {
     title: 'Log Actual Costs & Protect Opt-Out Budgets',
@@ -81,7 +81,7 @@ function updateBackendBadge() {
     el.title = storageService.backendReason || 'Connected to Cloudflare D1';
   } else if (storageService.backendMode === 'schema_missing') {
     el.className = 'rc2-badge amber';
-    el.textContent = 'D1 Bound — Run Schema SQL';
+    el.textContent = 'D1 Bound, Run Schema SQL';
     el.title = storageService.backendReason || 'Run docs/rollcall-d1-schema.sql in Cloudflare D1 Console';
   } else {
     el.className = 'rc2-badge teal';
@@ -157,7 +157,7 @@ function renderLauncher() {
     <div class="rc2-sandbox-callout">
       <div>
         <strong>Aren&rsquo;t ready to make a trip yet? Want to test things out first?</strong>
-        <p>Play with 6 pre-filled sample trips (beach house, flights, international, bach weekend) in the zero-setup sandbox before creating a real trip.</p>
+        <p>Play with 6 pre-filled sample trips (beach house, flights, international, bach weekend) in the no setup sandbox before creating a real trip.</p>
       </div>
       <a href="/projects/rollcall-sandbox/" class="rc2-sandbox-link">Open v1 Lab Sandbox &rarr;</a>
     </div>
@@ -198,7 +198,7 @@ function renderLauncher() {
         </div>
       </div>
       <p style="font-size:0.88rem;color:#57534e;margin-top:0;">
-        Describe your event and check what applies—Rollcall will automatically wire the right modules and math rules into your dashboard.
+        Describe your event and check what applies, Rollcall will automatically wire the right modules and math rules into your dashboard.
       </p>
       <form id="customTripForm">
         <div class="rc2-form-grid">
@@ -262,11 +262,11 @@ function renderPinGate() {
 
   root.innerHTML = `
     <section class="rc2-card" style="max-width:540px;margin:1rem auto;">
-      <span class="rc2-badge ink">Zero-Login PIN Access</span>
+      <span class="rc2-badge ink">No logins PIN Access</span>
       <h2 style="font-family:'Fraunces',Georgia,serif;margin:0.45rem 0 0.2rem;">${escapeHtml(title)}</h2>
       <p style="margin:0 0 1rem;color:#57534e;font-size:0.9rem;">${escapeHtml(loc)}${dates ? ` &bull; ${escapeHtml(dates)}` : ''}</p>
       <p style="font-size:0.86rem;color:#44403c;background:#faf8f5;padding:0.75rem 0.9rem;border-radius:10px;border:1px solid #e7e1d6;">
-        Enter the <strong>4-digit Guest PIN</strong> your host shared to vote on outings, claim groceries, log your arrival, and view shared notes—or enter the <strong>6-digit Host PIN</strong> for full host controls.
+        Enter the <strong>4-digit Guest PIN</strong> your host shared to vote on outings, claim groceries, log your arrival, and view shared notes, or enter the <strong>6-digit Host PIN</strong> for full host controls.
       </p>
       <form id="pinGateForm" style="display:grid;gap:0.85rem;margin-top:1rem;">
         <div class="rc2-field">
@@ -370,7 +370,7 @@ function renderActiveDashModule() {
     panel.innerHTML = `
       <div class="rc2-head-row">
         <h3>Trip Details &amp; Actual Costs</h3>
-        <span class="rc2-badge ${isHost ? 'amber' : 'teal'}">${isHost ? 'Host Editable — Auto-Saves' : 'Read-Only Guest Summary'}</span>
+        <span class="rc2-badge ${isHost ? 'amber' : 'teal'}">${isHost ? 'Host Editable, Auto-Saves' : 'Read-Only Guest Summary'}</span>
       </div>
 
       <form id="tripDetailsForm" class="rc2-subcard" style="margin-bottom:1.1rem;">
@@ -569,7 +569,7 @@ function renderActiveDashModule() {
                 <td><strong>${escapeHtml(g.item)}</strong></td>
                 <td><span class="rc2-badge">${escapeHtml(g.category)}</span></td>
                 <td>${Math.max(1, Math.ceil((g.qtyPerAdult || 0.25) * adults))} ${escapeHtml(g.unit || 'units')}</td>
-                <td>${escapeHtml(g.diet || '—')}</td>
+                <td>${escapeHtml(g.diet || ', ')}</td>
                 <td>${g.claimedBy ? `<strong>${escapeHtml(g.claimedBy)}</strong>` : '<span class="rc2-badge amber">Unclaimed</span>'}</td>
                 <td>
                   <button type="button" class="rc2-btn sm v2-grocery-btn" data-gid="${escapeHtml(g.id)}">
@@ -677,7 +677,7 @@ function renderActiveDashModule() {
             <div class="rc2-subcard">
               <h4 style="margin:0 0 0.35rem;">Airport Pod: ${escapeHtml(pod.airport)} (${pod.count} Travelers &bull; ${pod.openSeats} Open Seats)</h4>
               <ul style="margin:0;padding-left:1.1rem;font-size:0.84rem;display:grid;gap:0.25rem;">
-                ${pod.people.map(p => `<li><strong>${escapeHtml(p.name)}</strong> (${escapeHtml(p.arrivalTime)}) — ${escapeHtml(p.mode)}${p.contact ? ` &bull; <em>${escapeHtml(p.contact)}</em>` : ''}</li>`).join('')}
+                ${pod.people.map(p => `<li><strong>${escapeHtml(p.name)}</strong> (${escapeHtml(p.arrivalTime)}), ${escapeHtml(p.mode)}${p.contact ? ` &bull; <em>${escapeHtml(p.contact)}</em>` : ''}</li>`).join('')}
               </ul>
             </div>
           `).join('')}
@@ -845,11 +845,11 @@ function openShareAndPinModal() {
   const shareUrl = getShareUrl(true);
   openUtilityModal(`
     <div class="rc2-head-row">
-      <h3>Share Link &amp; Zero-Login PIN Gate</h3>
+      <h3>Share Link &amp; No logins PIN Gate</h3>
       <button type="button" class="rc2-btn sm close-util-modal">Close</button>
     </div>
     <p style="font-size:0.86rem;color:#57534e;margin-top:0;">
-      Your unguessable trip URL is permanently locked by Rollcall so nobody can guess it. Text this link + your <strong>4-digit Guest PIN</strong> to friends—they open straight into clean Pure App Mode with zero sign-up.
+      Your unguessable trip URL is permanently locked by Rollcall so nobody can guess it. Text this link + your <strong>4-digit Guest PIN</strong> to friends, they open straight into clean Pure App Mode with no sign-up.
     </p>
     <div class="rc2-url-box">${escapeHtml(shareUrl)}</div>
     <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin:0.75rem 0 1.1rem;">
@@ -992,9 +992,9 @@ function bindEvents() {
         name: `Person ${nextNum}`,
         isKid: false,
         group: 'Single',
-        origin: '—',
+        origin: ', ',
         mode: 'Driving',
-        airport: '—',
+        airport: ', ',
         arrivalTime: 'TBD',
         openSeats: 0,
         roomTier: 'Standard Queen',
@@ -1170,7 +1170,7 @@ function bindEvents() {
         depositPct: 50,
         depositHolder: 'Person 1',
         modules,
-        rosterConfig: { airport: fd.get('optFlying') ? 'TBD' : '—', mode: fd.get('optFlying') ? 'Flying' : 'Driving' }
+        rosterConfig: { airport: fd.get('optFlying') ? 'TBD' : ', ', mode: fd.get('optFlying') ? 'Flying' : 'Driving' }
       });
 
       const initNotes = String(fd.get('initNotes') || '').trim();
@@ -1422,7 +1422,7 @@ async function openTripById(tripId) {
   if (!res.found) {
     state.view = 'launcher';
     renderApp();
-    showToast('Trip not found — start a new trip or check your link.');
+    showToast('Trip not found, start a new trip or check your link.');
     return;
   }
   state.tripId = tripId;

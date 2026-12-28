@@ -1,22 +1,22 @@
-# Rapid-Response Launch Kit — Complete Guide & Step-by-Step User Manual
+# Rapid-Response Launch Kit, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 01 — Clear Stories & Everyday Explainers  
+**Track:** Track 01, Clear Stories & Everyday Explainers  
 **Category Tag:** 4-Channel Sync • Fact-First Tone  
 **Live Tool:** `https://cgibsonlab.com/projects/rapid-response-kit/`  
 **Source Folder:** `/projects/rapid-response-kit/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/rapid-response-kit))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Enter one verified research finding and primary receipt to draft a web explainer, 60-second video script, social thread, and donor email at once, with an automatic check for charged language.
 
-Turn one dense FOIA document, ethics filing, or legal release into a coordinated, nonpartisan launch pack for your whole digital team: a plain-English web explainer, a 60-second vertical video script, a multi-platform social thread, and a rapid-response donor email.
+Turn one dense FOIA document, ethics filing, or legal release into a coordinated, nonpartisan launch pack for your whole digital team: a clear web explainer, a 60-second vertical video script, a multi-platform social thread, and a rapid-response donor email.
 
 ## 2. Why It Works (The Problem, Logic & Takeaway)
 
-* **The Real-World Problem It Solves:** When a watchdog group drops breaking research or files a lawsuit, the web writer, video producer, social manager, and fundraiser often scramble in separate docs—losing hours and drifting off message.
+* **The Real-World Problem It Solves:** When a watchdog group drops breaking research or files a lawsuit, the web writer, video producer, social manager, and fundraiser often scramble in separate docs, losing hours and drifting off message.
 * **Why This Approach Works:** Load a realistic watchdog scenario (or type your own finding, primary receipt, and legal status), run an automatic nonpartisan & factual tone check, and generate synchronized channel drafts for all four team roles in one click.
 * **The Bigger Takeaway:** Shows how a Digital Director keeps rapid-response communications fast, accurate, and unified across creative, video, social, and fundraising without sacrificing nonpartisan credibility.
 
@@ -33,17 +33,17 @@ Turn one dense FOIA document, ethics filing, or legal release into a coordinated
 | `index.html` | Semantic page structure, onboarding framing, walkthrough drawer, and live workspace containers (+ automatic Lab Jargon Tooltips). |
 | `js/components/kitViews.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/data/presetsData.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: FOIA Document Drop, Campaign Finance Complaint, Conflict-of-Interest Filing). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/utils/kitGenerator.js` | Calculation, formatting, scoring, or export engine — key functions: `escapeHtml, auditNonpartisanTone, generateAllChannels, buildFullPackExport, copyToClipboard`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/utils/kitGenerator.js` | Calculation, formatting, scoring, or export engine, key functions: `escapeHtml, auditNonpartisanTone, generateAllChannels, buildFullPackExport, copyToClipboard`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
 
 ### Quick-Start Walkthrough (Guide, Walkthrough & What Prompted This Tool)
-1. When a watchdog group drops breaking research or files a lawsuit, the web writer, video producer, social manager, and fundraiser often scramble in separate docs—losing hours and drifting off message.
+1. When a watchdog group drops breaking research or files a lawsuit, the web writer, video producer, social manager, and fundraiser often scramble in separate docs, losing hours and drifting off message.
 2. Load a realistic watchdog scenario (or type your own finding, primary receipt, and legal status), run an automatic nonpartisan & factual tone check, and generate synchronized channel drafts for all four team roles in one click.
 3. Shows how a Digital Director keeps rapid-response communications fast, accurate, and unified across creative, video, social, and fundraising without sacrificing nonpartisan credibility.
-4. In government oversight and public-interest communications, speed matters—but accuracy and nonpartisan discipline matter even more. One sloppy adjective or unverified claim can undermine months of careful legal and FOIA work.
+4. In government oversight and public-interest communications, speed matters, but accuracy and nonpartisan discipline matter even more. One sloppy adjective or unverified claim can undermine months of careful legal and FOIA work.
 5. This launch kit turns a single verified finding into ready-to-edit drafts for all four specialists on a digital team while automatically flagging partisan buzzwords or missing primary-source receipts.
 6. Load a real-world watchdog preset: Click FOIA Document Drop , Campaign Finance Complaint , or Conflict-of-Interest Filing to populate the brief instantly.
 7. Test the Nonpartisan Tone Guardrail: Try typing a charged word like “corrupt” or “rigged” into the Core Finding box to watch the Fact-First Tone Check flag it and suggest neutral, evidence-based phrasing.
@@ -68,7 +68,7 @@ Start fast by selecting from the pre-loaded options baked into this tool (then c
 * **FOIA Document Drop**, **Campaign Finance Complaint**, **Conflict-of-Interest Filing**
 
 **4. Text, Number, Date & Paste Inputs**
-* **Plain-English Headline** (`text` input)
+* **Clear Headline** (`text` input)
 * **Current Legal / Research Status** (`text` input)
 * **Primary Source Receipt (Exact Document, Filing, Date, or Page)** (`text` input)
 
@@ -78,11 +78,11 @@ Use these controls to run checks, add/remove custom rows, reset defaults, copy f
 
 ## 5. Key Jargon Decoded (Live Hover/Tap Tooltips Inside This Tool)
 
-Every specialized term below is automatically underlined with a dotted accent inside the live tool—hover (desktop) or tap (mobile) any of them for a quick plain-English explanation:
+Every specialized term below is automatically underlined with a dotted accent inside the live tool, hover (desktop) or tap (mobile) any of them for a quick explanation:
 
-| Term | Plain-English Meaning | Why It Matters |
+| Term | What It Means | Why It Matters |
 | :--- | :--- | :--- |
-| **FOIA (Freedom of Information Act)** | The U.S. federal law giving any citizen, journalist, or watchdog the legal right to request public records from federal agencies—with a 20-business-day statutory reply clock. | Knowing the exact business-day clock (excluding federal holidays) lets requesters follow up on time instead of letting requests gather dust. |
+| **FOIA (Freedom of Information Act)** | The U.S. federal law giving any citizen, journalist, or watchdog the legal right to request public records from federal agencies, with a 20-business-day statutory reply clock. | Knowing the exact business-day clock (excluding federal holidays) lets requesters follow up on time instead of letting requests gather dust. |
 
 ## 6. Tips, URL Parameters & Local Preview
 

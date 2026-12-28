@@ -25,7 +25,7 @@ export function renderHandoffPreview(container, state) {
             </div>
             ${stats.missing.length
                 ? `<p style="font-size:0.77rem;color:var(--text-muted);margin:0.4rem 0 0;">Still open: ${escapeHtml(stats.missing.join(' • '))}</p>`
-                : `<p style="font-size:0.77rem;color:var(--success);margin:0.4rem 0 0;font-weight:600;">All transition safeguards verified — clear to notify client!</p>`}
+                : `<p style="font-size:0.77rem;color:var(--success);margin:0.4rem 0 0;font-weight:600;">All transition safeguards verified, clear to notify client!</p>`}
         </div>
 
         <div class="tab-strip" role="group" aria-label="Handoff document output">

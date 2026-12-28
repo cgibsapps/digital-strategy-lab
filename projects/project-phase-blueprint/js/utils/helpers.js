@@ -26,7 +26,7 @@ export function buildBlueprintSummary({ archetype, state }) {
     });
 
     return [
-        `90-DAY PROJECT PHASE STRATEGY BLUEPRINT — ${state.clientName.toUpperCase()}`,
+        `90-DAY PROJECT PHASE STRATEGY BLUEPRINT, ${state.clientName.toUpperCase()}`,
         `Archetype: ${archetype.label} | Deal Tier: ${state.acv}`,
         `North Star Metric (NSM): ${state.nsmTarget}`,
         `Best Practices Active: ${archetype.bestPractices.join(' • ')}`,

@@ -21,7 +21,7 @@
             id: 'workflow-fix',
             title: 'Build a Self-Service Intake & QA Tool',
             desc: 'Use unconventional coding + ops skills to eliminate recurring cross-team delays.',
-            blackbox: 'No response — idea dies in an unread email thread.',
+            blackbox: 'No response, idea dies in an unread email thread.',
             glassbox: 'Written 5-day response: Adopted org-wide and logged toward promotion rubric.'
         },
         {
@@ -160,7 +160,7 @@
         const vBox = document.getElementById('gbVerdictCallout');
         if (isGlass) {
             vBox.className = 'wp-callout is-good';
-            vBox.innerHTML = '<strong>Glass Box Active:</strong> Builders know exactly how milestones connect to pay and progression—and unconventional initiative gets a clear sandbox instead of dying in silence.';
+            vBox.innerHTML = '<strong>Glass Box Active:</strong> Builders know exactly how milestones connect to pay and progression, and unconventional initiative gets a clear sandbox instead of dying in silence.';
         } else {
             vBox.className = 'wp-callout is-bad';
             vBox.innerHTML = '<strong>49% Active Job-Search Trigger (Gallup):</strong> Going 2.5+ years with flat pay while unconventional ideas are ignored guarantees your highest-leverage people will leave for an org that pays market rate.';
@@ -188,12 +188,12 @@
             {
                 title: '1:1 Career Milestone Charter',
                 note: 'Replaces moving goalposts with observable, mutually signed criteria.',
-                body: `CAREER MILESTONE CHARTER — [Employee Name]\nCurrent Role: [Title] → Target Next Step: [Title / Expanded Scope]\n\n3 Observable Milestones (No vague “vibe” criteria):\n1. [Concrete outcome / system owned]\n2. [Cross-team impact or leadership proof]\n3. [Skill/upskilling milestone supported by org]\n\nTarget Review Date: [Date — 6 months out]\nLeadership Commitment When Hit: [Exact title / comp band / authority upgrade]`
+                body: `CAREER MILESTONE CHARTER, [Employee Name]\nCurrent Role: [Title] → Target Next Step: [Title / Expanded Scope]\n\n3 Observable Milestones (No vague “vibe” criteria):\n1. [Concrete outcome / system owned]\n2. [Cross-team impact or leadership proof]\n3. [Skill/upskilling milestone supported by org]\n\nTarget Review Date: [Date, 6 months out]\nLeadership Commitment When Hit: [Exact title / comp band / authority upgrade]`
             },
             {
                 title: 'Anti-Ignore Staff Pitch Response Rule',
                 note: 'Every unconventional idea receives a real reply within 5 business days.',
-                body: `STAFF IDEA RESPONSE (5-DAY SLA)\n• Idea Pitched: [Summary]\n• Decision: [Pilot in 15% Sandbox / Scheduled for Q_ / Not Now]\n• Plain-English Reasoning: [Why — real constraint, never silence]\n• Credit & Owner: [Pitcher leads the pilot & presents results]`
+                body: `STAFF IDEA RESPONSE (5-DAY SLA)\n• Idea Pitched: [Summary]\n• Decision: [Pilot in 15% Sandbox / Scheduled for Q_ / Not Now]\n• Clear Reasoning: [Why, real constraint, never silence]\n• Credit & Owner: [Pitcher leads the pilot & presents results]`
             }
         ]);
 

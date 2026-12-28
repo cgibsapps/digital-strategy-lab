@@ -64,7 +64,7 @@ class PreviewAudioController {
             await this.audio.play();
         } catch {
             this.activeId = null;
-            this.emit('Playback blocked by browser autoplay policy—tap again.');
+            this.emit('Playback blocked by browser autoplay policy, tap again.');
         }
     }
 

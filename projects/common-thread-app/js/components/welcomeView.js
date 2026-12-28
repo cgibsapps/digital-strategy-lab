@@ -46,7 +46,7 @@ export function renderWelcomeView(container, state, handlers) {
                 </div>
                 <h1 class="hero-display">Easy Thursday chemistry, without the awkward first-date interview.</h1>
                 <p class="hero-lead">
-                    We quietly group <strong>${escapeHtml(poolSlot.label)}</strong> around real lifestyle overlap in <strong>${escapeHtml(hoodSlot.label)}</strong>, then put 3 shared talking points on your card at every table.
+                    We silently group <strong>${escapeHtml(poolSlot.label)}</strong> around real lifestyle overlap in <strong>${escapeHtml(hoodSlot.label)}</strong>, then put 3 shared talking points on your card at every table.
                 </p>
                 ${renderSelectorGrid(poolSlot, hoodSlot, vibeSlot, actSlot)}
                 <div class="hero-cta-row">

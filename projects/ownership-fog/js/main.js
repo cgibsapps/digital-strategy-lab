@@ -9,10 +9,10 @@
             title: 'The Ad-Hoc Ambush',
             sub: 'Unmarked intake collides with planned launches, sparking unfair blame.',
             lanes: [
-                { who: 'Adjacent Requestors', fog: 'Drops urgent campaign ask in a random DM—no idea an intake queue exists.', clear: 'Submits via 60-second Front Door form and sees confirmed Thursday slot.' },
+                { who: 'Adjacent Requestors', fog: 'Drops urgent campaign ask in a random DM, no idea an intake queue exists.', clear: 'Submits via 60-second Front Door form and sees confirmed Thursday slot.' },
                 { who: 'Department Manager', fog: 'Assumes “everyone is collaborating” with zero named project lead.', clear: 'Assigns one single-threaded DRI with authority to sequence trade-offs.' },
                 { who: 'Specialist Builder', fog: 'Pulled off flagship work mid-sprint; previous DM request gets misplaced.', clear: 'Protected daily focus blocks; every task has files, owner, and deadline.' },
-                { who: 'Executive Sponsor', fog: 'Only hears about missed launch after partner complains.', clear: 'Sees green/yellow/red risk flags on Tuesday—zero client-facing surprises.' }
+                { who: 'Executive Sponsor', fog: 'Only hears about missed launch after partner complains.', clear: 'Sees green/yellow/red risk flags on Tuesday, zero client-facing surprises.' }
             ]
         },
         {
@@ -42,8 +42,8 @@
     ];
 
     const SWITCHES = [
-        { id: 'dri', title: 'Single-Threaded Owner (DRI)', desc: 'One named person owns the final call—ending “everyone owns it so nobody does.”' },
-        { id: 'intake', title: 'Visible Front-Door Intake', desc: 'One plain-English request lane so coworkers stop losing projects in side-channel DMs.' },
+        { id: 'dri', title: 'Single-Threaded Owner (DRI)', desc: 'One named person owns the final call, ending “everyone owns it so nobody does.”' },
+        { id: 'intake', title: 'Visible Front-Door Intake', desc: 'One clear request lane so coworkers stop losing projects in side-channel DMs.' },
         { id: 'board', title: 'Weekly Milestone & Risk Board', desc: 'Replaces brittle Excel tabs with a bird’s-eye view flagging blockers before they hit clients.' },
         { id: 'receipt', title: 'Written Decision Receipt', desc: 'Locks verbal meeting calls into a 3-line log so scope never shifts behind builders’ backs.' }
     ];
@@ -149,7 +149,7 @@
             {
                 title: '1-Page Initiative Charter (Kills Ownership Fog)',
                 note: 'Complete in 5 minutes before any cross-functional project kicks off.',
-                body: `INITIATIVE CHARTER — [Project Name]\n• Single-Threaded Owner (DRI): [One Name]\n• Executive Approver (Final Sign-Off): [One Name]\n• Front-Door Intake & Assets Link: [URL]\n• Weekly Milestone Gates: [Tue Risk Check / Thu Review / Launch Date]\n• Explicit Out-of-Scope Items: [Prevents surprise mid-sprint bloat]`
+                body: `INITIATIVE CHARTER, [Project Name]\n• Single-Threaded Owner (DRI): [One Name]\n• Executive Approver (Final Sign-Off): [One Name]\n• Front-Door Intake & Assets Link: [URL]\n• Weekly Milestone Gates: [Tue Risk Check / Thu Review / Launch Date]\n• Explicit Out-of-Scope Items: [Prevents surprise mid-sprint bloat]`
             }
         ]);
 

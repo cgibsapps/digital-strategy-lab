@@ -1,5 +1,5 @@
 /**
- * Module 04: 15-Minute Neighborhood Trade-Off Sandbox — Pure Spatial Physics Engine
+ * Module 04: 15-Minute Neighborhood Trade-Off Sandbox, Pure Spatial Physics Engine
  * 6x6 buildable grid (36 tiles) centered on "Your Home Block" (row 2, col 2 -> index 14).
  */
 
@@ -40,7 +40,7 @@ export const TILE_TYPES = {
     taxYield: 2,
     parkingSupply: 3,
     heatImpact: 0,
-    tradeoffNote: "Maximum yard, quiet & private space—but spreads neighbors far apart, forcing car trips for groceries."
+    tradeoffNote: "Maximum yard, quiet & private space, but spreads neighbors far apart, forcing car trips for groceries."
   },
   rowhouse: {
     id: "rowhouse",
@@ -72,7 +72,7 @@ export const TILE_TYPES = {
     taxYield: 10,
     parkingSupply: 0,
     heatImpact: 2,
-    tradeoffNote: "Major boost to housing supply, walkable storefronts & tax revenue—trades off private yards and adds street energy."
+    tradeoffNote: "Major boost to housing supply, walkable storefronts & tax revenue, trades off private yards and adds street energy."
   },
   cafe: {
     id: "cafe",
@@ -88,7 +88,7 @@ export const TILE_TYPES = {
     taxYield: 8,
     parkingSupply: -2,
     heatImpact: 1,
-    tradeoffNote: "Supercharges walkable errands and spontaneous weak-tie run-ins—needs nearby foot traffic to stay in business."
+    tradeoffNote: "Supercharges walkable errands and spontaneous weak-tie run-ins, needs nearby foot traffic to stay in business."
   },
   transit: {
     id: "transit",
@@ -104,7 +104,7 @@ export const TILE_TYPES = {
     taxYield: 7,
     parkingSupply: -1,
     heatImpact: 0,
-    tradeoffNote: "Slashes household car dependence and connects your block to the wider city—reduces easy street parking."
+    tradeoffNote: "Slashes household car dependence and connects your block to the wider city, reduces easy street parking."
   },
   park: {
     id: "park",
@@ -136,7 +136,7 @@ export const TILE_TYPES = {
     taxYield: 1,
     parkingSupply: 8,
     heatImpact: 5,
-    tradeoffNote: "Makes driving & parking effortless—but eats valuable land, widens walking gaps, raises heat & pays tiny city taxes."
+    tradeoffNote: "Makes driving & parking smooth, but eats valuable land, widens walking gaps, raises heat & pays tiny city taxes."
   },
   strip: {
     id: "strip",
@@ -163,7 +163,7 @@ export const PAINTABLE_KEYS = [
 export const SANDBOX_PRESETS = {
   "streetcar-suburb": {
     label: "Adams Morgan / Streetcar Block",
-    desc: "Rowhouses, corner cafés, pocket parks & a Metro stop—90%+ walkable errands",
+    desc: "Rowhouses, corner cafés, pocket parks & a Metro stop, 90%+ walkable errands",
     grid: [
       "rowhouse", "rowhouse", "park",     "rowhouse", "midrise",  "midrise",
       "rowhouse", "cafe",     "rowhouse", "rowhouse", "cafe",     "midrise",
@@ -175,7 +175,7 @@ export const SANDBOX_PRESETS = {
   },
   "sunbelt-sprawl": {
     label: "Auto-Centric Sunbelt Suburb",
-    desc: "Big single-family yards, easy parking & strip-mall errands—requires 1–2 cars",
+    desc: "Big single-family yards, easy parking & strip-mall errands, requires 1–2 cars",
     grid: [
       "sfh",     "sfh",     "sfh",     "sfh",     "parking", "strip",
       "sfh",     "sfh",     "sfh",     "sfh",     "parking", "strip",
@@ -187,7 +187,7 @@ export const SANDBOX_PRESETS = {
   },
   "missing-middle": {
     label: "Balanced Missing-Middle",
-    desc: "Gentle rowhouses, yards at the edge, corner grocer & park—quiet yet walkable",
+    desc: "Gentle rowhouses, yards at the edge, corner grocer & park, quiet yet walkable",
     grid: [
       "sfh",      "sfh",      "park",     "rowhouse", "rowhouse", "sfh",
       "sfh",      "rowhouse", "rowhouse", "cafe",     "rowhouse", "sfh",
@@ -263,7 +263,7 @@ export function evaluateSandboxGrid(grid) {
   const vitalityScore = clamp(Math.round(18 + vitalitySum * 0.48), 8, 99);
   const taxProductivityScore = clamp(Math.round((taxSum / 260) * 100), 12, 99);
 
-  // Parking ease (0 = tight city street parking, 100 = effortless driveway/surface lots)
+  // Parking ease (0 = tight city street parking, 100 = smooth driveway/surface lots)
   const parkingEaseScore = clamp(Math.round(45 + parkingBalance * 0.72), 10, 99);
 
   // Estimated household monthly transportation burden ($145 car-free up to $1,550 two-car sprawl)
@@ -285,7 +285,7 @@ export function evaluateSandboxGrid(grid) {
     warnings.push({
       type: "asphalt",
       title: "Asphalt & Heat-Island Tax",
-      text: `${deadAsphaltCount} tiles (${Math.round((deadAsphaltCount / 36) * 100)}% of your block) are locked in surface parking or strip malls—widening walk gaps, spiking summer heat, and starving city tax revenue.`
+      text: `${deadAsphaltCount} tiles (${Math.round((deadAsphaltCount / 36) * 100)}% of your block) are locked in surface parking or strip malls, widening walk gaps, spiking summer heat, and starving city tax revenue.`
     });
   }
   if ((counts.midrise || 0) >= 6 && (counts.park || 0) === 0) {

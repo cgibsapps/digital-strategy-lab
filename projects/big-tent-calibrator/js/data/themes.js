@@ -16,7 +16,7 @@ export const STRATEGY_MATRIX = {
                         funnel: 'trust',
                         kicker: 'Habitat & Access Report',
                         headline: 'Cleaner Headwaters Mean Stronger Trout Streams and Open Public Access',
-                        copy: 'Healthy wetlands filter runoff before it reaches your favorite launch site. See how local sportsmen’s chapters and watershed crews are restoring 45 miles of riparian buffers this season—and check water-level and habitat maps in your county.',
+                        copy: 'Healthy wetlands filter runoff before it reaches your favorite launch site. See how local sportsmen’s chapters and watershed crews are restoring 45 miles of riparian buffers this season, and check water-level and habitat maps in your county.',
                         cta: 'Explore Local Watershed Maps',
                         kpi: 'Interactive map engagement & local chapter sign-ups'
                     },
@@ -32,7 +32,7 @@ export const STRATEGY_MATRIX = {
                     social: {
                         funnel: 'awareness',
                         kicker: 'Field Dispatch • Instagram / Facebook',
-                        headline: '45 Miles of Restored Creek Banks—Built With Local Anglers',
+                        headline: '45 Miles of Restored Creek Banks, Built With Local Anglers',
                         copy: 'Cold, clear water doesn’t happen by accident. Watch how volunteers and private landowners teamed up this spring to rebuild native stream banks and bring back healthy spawning habitat. Tag your fishing partner below.',
                         cta: 'Watch the 45-Second Field Clip',
                         kpi: '3-second video hold rate, shares & regional reach'
@@ -43,7 +43,7 @@ export const STRATEGY_MATRIX = {
                 name: 'Urban Family',
                 subtitle: 'Neighborhood parents & park visitors',
                 emotionalHook: 'Child safety, clean tap water & accessible weekend nature close to home',
-                tone: 'Warm, relatable, empowering & zero-jargon',
+                tone: 'Warm, relatable, empowering & direct',
                 guardrail: 'Avoid doomsday framing that induces helplessness; pair every environmental risk with a concrete, family-friendly step.',
                 channels: {
                     web: {
@@ -59,7 +59,7 @@ export const STRATEGY_MATRIX = {
                         subject: 'Subject: 3 kid-friendly river walks + a 10-minute home water check',
                         kicker: 'Weekend Family Nature Brief',
                         headline: 'Your Weekend Guide to Clean Water and Green Parks',
-                        copy: 'Looking for an easy Saturday morning outdoors? We rounded up three shaded river trails with stroller-friendly paths and wildlife spotting tips—plus a quick checklist on how native yard plants keep household runoff clean.',
+                        copy: 'Looking for an easy Saturday morning outdoors? We rounded up three shaded river trails with stroller-friendly paths and wildlife spotting tips, plus a quick checklist on how native yard plants keep household runoff clean.',
                         cta: 'Download the Weekend Family Guide',
                         kpi: 'Email open rate, guide downloads & repeat click engagement'
                     },
@@ -67,7 +67,7 @@ export const STRATEGY_MATRIX = {
                         funnel: 'awareness',
                         kicker: 'Carousel • Instagram / Facebook',
                         headline: 'From Your Storm Drain to Your Tap: Where Rainwater Goes in 60 Seconds',
-                        copy: 'Swipe through 4 quick slides to see how tree-lined streets and neighborhood rain gardens filter pollution before it reaches local rivers—and grab a free native plant starter kit for your block.',
+                        copy: 'Swipe through 4 quick slides to see how tree-lined streets and neighborhood rain gardens filter pollution before it reaches local rivers, and grab a free native plant starter kit for your block.',
                         cta: 'Claim a Free Native Plant Kit',
                         kpi: 'Carousel saves, local zip-code reach & kit requests'
                     }
@@ -118,7 +118,7 @@ export const STRATEGY_MATRIX = {
                         funnel: 'stewardship',
                         kicker: '2026 Impact & Stewardship Hub',
                         headline: 'Turning Philanthropic Seed Funding Into a 50-Affiliate Watershed Coalition',
-                        copy: 'Your investment doesn’t fund isolated pilots—it equips local partners across 12 states with shared data tools, legal expertise, and matching federal grants. Review our audited 2026 impact scorecard and multi-year restoration roadmap.',
+                        copy: 'Your investment doesn’t fund isolated pilots, it equips local partners across 12 states with shared data tools, legal expertise, and matching federal grants. Review our audited 2026 impact scorecard and multi-year restoration roadmap.',
                         cta: 'Explore the 2026 Impact Scorecard',
                         kpi: 'Major-gift inquiry submissions & annual report reads'
                     },
@@ -161,7 +161,7 @@ export const STRATEGY_MATRIX = {
                         funnel: 'trust',
                         kicker: 'Rural Connectivity Tracker',
                         headline: 'Bringing Fiber-Speed Internet to Rural Counties Without Hidden Fees',
-                        copy: 'Rural families pay more for slower connections—costing farms and main-street shops real income. Check your county’s broadband buildout timeline and see how community co-ops are closing the last-mile gap.',
+                        copy: 'Rural families pay more for slower connections, costing farms and main-street shops real income. Check your county’s broadband buildout timeline and see how community co-ops are closing the last-mile gap.',
                         cta: 'Check Your County Buildout Map',
                         kpi: 'Address/county lookups & local co-op referrals'
                     },
@@ -189,7 +189,7 @@ export const STRATEGY_MATRIX = {
                 subtitle: 'Students, job seekers & multi-device households',
                 emotionalHook: 'Homework equity, telehealth access & household budget relief',
                 tone: 'Clear, supportive, action-oriented & accessible',
-                guardrail: 'Avoid assuming desktop-only access or complex paperwork; highlight mobile-first enrollment and plain-language eligibility.',
+                guardrail: 'Avoid assuming desktop-only access or complex paperwork; highlight mobile-first enrollment and clear eligibility.',
                 channels: {
                     web: {
                         funnel: 'action',
@@ -204,7 +204,7 @@ export const STRATEGY_MATRIX = {
                         subject: 'Subject: Free 1-on-1 help setting up low-cost home Wi-Fi this Saturday',
                         kicker: 'Neighborhood Digital Access Update',
                         headline: 'Get Connected Before the New Semester Starts',
-                        copy: 'Signing up for discounted home internet shouldn’t require hours on hold. Drop by your neighborhood library branch this Saturday for 20-minute sign-up help, free refurbished Chromebook sign-ups, and plain-language bill reviews.',
+                        copy: 'Signing up for discounted home internet shouldn’t require hours on hold. Drop by your neighborhood library branch this Saturday for 20-minute sign-up help, free refurbished Chromebook sign-ups, and clear bill reviews.',
                         cta: 'Reserve a Library Drop-In Spot',
                         kpi: 'Workshop RSVPs & partner referral traffic'
                     },
@@ -212,7 +212,7 @@ export const STRATEGY_MATRIX = {
                         funnel: 'awareness',
                         kicker: 'Quick Guide • Instagram / Facebook',
                         headline: 'Paying Over $75/Month for Home Internet? You May Qualify for a $20 Plan',
-                        copy: 'Swipe to see 3 low-cost home internet programs available across our city—no credit check or long-term contract required. Share with a neighbor or parent group!',
+                        copy: 'Swipe to see 3 low-cost home internet programs available across our city, no credit check or long-term contract required. Share with a neighbor or parent group!',
                         cta: 'Check Eligibility in 30 Seconds',
                         kpi: 'Post saves, shares & mobile landing-page conversions'
                     }
@@ -305,7 +305,7 @@ export const STRATEGY_MATRIX = {
                     web: {
                         funnel: 'trust',
                         kicker: 'Pathways & Financial Aid Hub',
-                        headline: 'Your Degree, Built Around Your Work Schedule—With Transparent Net Cost Up Front',
+                        headline: 'Your Degree, Built Around Your Work Schedule, With Transparent Net Cost Up Front',
                         copy: 'Navigating credit transfers and financial aid shouldn’t require an insider’s handbook. Use our 2-minute net-price estimator, see which work credentials count toward credit, and connect with a dedicated first-gen advisor.',
                         cta: 'Estimate Your True Cost & Aid',
                         kpi: 'Estimator completions & advisor call bookings'
@@ -339,7 +339,7 @@ export const STRATEGY_MATRIX = {
                     web: {
                         funnel: 'trust',
                         kicker: 'Family Outcomes & Support Guide',
-                        headline: '91% Career or Grad-School Placement Within 6 Months—Backed by Day-One Advising',
+                        headline: '91% Career or Grad-School Placement Within 6 Months, Backed by Day-One Advising',
                         copy: 'Sending a student to college is a major family investment. Explore our transparent breakdown of four-year graduation rates, paid internship guarantees, campus health support, and average graduate starting salaries by major.',
                         cta: 'Explore Outcomes by Major',
                         kpi: 'Family guide downloads & campus tour registrations'
@@ -349,7 +349,7 @@ export const STRATEGY_MATRIX = {
                         subject: 'Subject: How our 4-year advising guarantee keeps students on track to graduate',
                         kicker: 'Parent & Family Briefing',
                         headline: 'What Happens After Move-In Day Matters Most',
-                        copy: 'Every incoming student is paired with both an academic advisor and a career coach from week one—catching missed prerequisites early and protecting families from costly extra semesters. Join our Dean of Students for Thursday’s live Q&A.',
+                        copy: 'Every incoming student is paired with both an academic advisor and a career coach from week one, catching missed prerequisites early and protecting families from costly extra semesters. Join our Dean of Students for Thursday’s live Q&A.',
                         cta: 'RSVP for the Live Family Q&A',
                         kpi: 'Webinar attendance & deposit conversion rate'
                     },
@@ -357,7 +357,7 @@ export const STRATEGY_MATRIX = {
                         funnel: 'awareness',
                         kicker: 'Parent Carousel • Facebook / LinkedIn',
                         headline: '5 Questions Every Family Should Ask Before Comparing Financial Aid Letters',
-                        copy: 'Not all aid packages are structured equally. Swipe through our plain-English guide to spotting renewable grants versus loans—and download our side-by-side worksheet.',
+                        copy: 'Not all aid packages are structured equally. Swipe through our guide to spotting renewable grants versus loans, and download our side-by-side worksheet.',
                         cta: 'Download the Aid Comparison Sheet',
                         kpi: 'Shares among parent groups & worksheet downloads'
                     }
@@ -383,7 +383,7 @@ export const STRATEGY_MATRIX = {
                         subject: 'Subject: Charter Day Impact: Your scholarship gift unlocked 48 new full-ride awards',
                         kicker: 'Alumni & Advancement Update',
                         headline: 'Look What Our Alumni Community Built Together This Spring',
-                        copy: 'Because 3,400 alumni stepped up during Charter Day, 48 first-generation scholars are entering next semester without financial holds. Watch their 90-second thank-you reel—and see how a monthly $25 gift keeps our completion fund ready all year.',
+                        copy: 'Because 3,400 alumni stepped up during Charter Day, 48 first-generation scholars are entering next semester without financial holds. Watch their 90-second thank-you reel, and see how a monthly $25 gift keeps our completion fund ready all year.',
                         cta: 'Join the Monthly Scholars Circle',
                         kpi: 'Recurring donor upgrades & alumni participation rate'
                     },
@@ -425,7 +425,7 @@ export const STRATEGY_MATRIX = {
                         funnel: 'awareness',
                         kicker: 'Research & Policy Card • LinkedIn',
                         headline: '81% of Our State-Funded Healthcare Graduates Stay and Serve Local Communities',
-                        copy: 'Public investment in accessible higher education isn’t an expense—it’s the backbone of our state’s workforce pipeline. Explore our 2026 Economic Mobility Scorecard.',
+                        copy: 'Public investment in accessible higher education isn’t an expense, it’s the backbone of our state’s workforce pipeline. Explore our 2026 Economic Mobility Scorecard.',
                         cta: 'Read the Mobility Scorecard',
                         kpi: 'Civic leader shares & institutional authority mentions'
                     }
@@ -445,13 +445,13 @@ export const STRATEGY_MATRIX = {
                 subtitle: 'Individuals & families navigating rights violations',
                 emotionalHook: 'Safety, dignity, immediate practical recourse & being believed',
                 tone: 'Calm, protective, multilingual-ready & action-clear',
-                guardrail: 'Never exploit trauma for clicks or fundraising shock value; prioritize privacy, plain-language legal rights, and verified safety resources first.',
+                guardrail: 'Never exploit trauma for clicks or fundraising shock value; prioritize privacy, clear legal rights, and verified safety resources first.',
                 channels: {
                     web: {
                         funnel: 'action',
                         kicker: 'Know Your Rights & Legal Aid Hub',
-                        headline: 'Clear, Confidential Guides to Your Legal Rights—Available in 8 Languages',
-                        copy: 'If your family or community is facing unlawful detention, discrimination, or housing retaliation, you deserve clear facts—not legal fine print. Download printable pocket cards, verify hotline hours, and connect safely with vetted legal clinics.',
+                        headline: 'Clear, Confidential Guides to Your Legal Rights, Available in 8 Languages',
+                        copy: 'If your family or community is facing unlawful detention, discrimination, or housing retaliation, you deserve clear facts, not legal fine print. Download printable pocket cards, verify hotline hours, and connect safely with vetted legal clinics.',
                         cta: 'Access Know-Your-Rights Guides',
                         kpi: 'Resource downloads, multilingual traffic & hotline connections'
                     },
@@ -460,7 +460,7 @@ export const STRATEGY_MATRIX = {
                         subject: 'Subject: Free local legal clinics this week + printable rights cards',
                         kicker: 'Community Protection Update',
                         headline: 'Updated Rights Guidance and Free Legal Intake Near You',
-                        copy: 'Following this week’s court ruling, our legal partners updated our plain-language rights checklist and added three evening walk-in clinics. No registration or personal details are required to download the guide or share it with a neighbor.',
+                        copy: 'Following this week’s court ruling, our legal partners updated our clear rights checklist and added three evening walk-in clinics. No registration or personal details are required to download the guide or share it with a neighbor.',
                         cta: 'Download the Updated Pocket Card',
                         kpi: 'Guide downloads & partner community forwards'
                     },
@@ -468,7 +468,7 @@ export const STRATEGY_MATRIX = {
                         funnel: 'awareness',
                         kicker: 'Saveable Infographic • Instagram / WhatsApp',
                         headline: 'Save & Share: 4 Essential Rights Every Resident Should Know',
-                        copy: 'Clear, verified legal steps reviewed by civil rights attorneys—designed to screenshot and keep offline. Swipe for English, Spanish, French, and Amharic cards.',
+                        copy: 'Clear, verified legal steps reviewed by civil rights attorneys, designed to screenshot and keep offline. Swipe for English, Spanish, French, and Amharic cards.',
                         cta: 'Get Printable Cards in 8 Languages',
                         kpi: 'Post saves, private DM shares & multilingual clicks'
                     }
@@ -491,7 +491,7 @@ export const STRATEGY_MATRIX = {
                     },
                     email: {
                         funnel: 'action',
-                        subject: 'Subject: Public comment closes Thursday—add your voice for oversight',
+                        subject: 'Subject: Public comment closes Thursday, add your voice for oversight',
                         kicker: 'Rapid-Response Action Alert',
                         headline: 'Federal Oversight Rules Need Public Backing Before Thursday Night',
                         copy: 'Agencies are legally required to review unique public comments before finalizing detention and privacy standards. Use our guided 3-minute builder to submit an individualized comment backed by verified field findings.',
@@ -501,7 +501,7 @@ export const STRATEGY_MATRIX = {
                     social: {
                         funnel: 'awareness',
                         kicker: 'Explainer Reel • Instagram / TikTok',
-                        headline: 'Why Independent Oversight Matters—Explained in 60 Seconds',
+                        headline: 'Why Independent Oversight Matters, Explained in 60 Seconds',
                         copy: 'Legal headlines move fast, and jargon is often used to obscure accountability. Here is what changed this week, who it affects, and the single concrete action moving the needle right now.',
                         cta: 'Join the Rapid-Response List',
                         kpi: 'Shares, new follower conversions & SMS opt-ins'
@@ -536,7 +536,7 @@ export const STRATEGY_MATRIX = {
                         funnel: 'awareness',
                         kicker: 'Evidence Thread • LinkedIn / X',
                         headline: 'What 3,200 Pages of Newly Released Compliance Records Reveal',
-                        copy: 'Read the key findings from our 18-month legal investigation—with full primary-source citations and bipartisan statutory recommendations linked in our archive.',
+                        copy: 'Read the key findings from our 18-month legal investigation, with full primary-source citations and bipartisan statutory recommendations linked in our archive.',
                         cta: 'Read the Full Legal Report',
                         kpi: 'Journalist/attorney reposts & research hub referrals'
                     }
@@ -552,7 +552,7 @@ export const STRATEGY_MATRIX = {
                     web: {
                         funnel: 'stewardship',
                         kicker: 'Impact & Litigation Ledger',
-                        headline: '19 Landmark Precedents Secured—Powered by Independent Sustaining Support',
+                        headline: '19 Landmark Precedents Secured, Powered by Independent Sustaining Support',
                         copy: 'Defending fundamental rights takes legal rigor that lasts beyond a single news cycle. Review our 2026 docket outcomes, local legal-aid partner grants, and audited financial transparency report.',
                         cta: 'Review the 2026 Impact Ledger',
                         kpi: 'Major-donor inquiries & annual report reads'
@@ -595,7 +595,7 @@ export const STRATEGY_MATRIX = {
                     web: {
                         funnel: 'action',
                         kicker: 'Adopt, Foster & Pet Care Hub',
-                        headline: 'Meet Local Pets Ready for Home—Plus Free Low-Cost Vet & Pet-Food Resources',
+                        headline: 'Meet Local Pets Ready for Home, Plus Free Low-Cost Vet & Pet-Food Resources',
                         copy: 'Whether you have room for a lifelong companion or a two-week weekend foster, you can save a shelter life today. Browse real-time shelter profiles or locate sliding-scale clinics keeping beloved pets with their families.',
                         cta: 'Meet Adoptable Pets Near You',
                         kpi: 'Adoption/foster applications & pet-support resource lookups'
@@ -605,7 +605,7 @@ export const STRATEGY_MATRIX = {
                         subject: 'Subject: Can you host a shelter dog for just one weekend?',
                         kicker: 'Community Foster Alert',
                         headline: 'Even a 48-Hour Sleepover Cuts Shelter Stress by Half',
-                        copy: 'Studies show that a single weekend out of a kennel lowers cortisol levels in shelter dogs and helps staff learn how they behave in real homes—tripling their chances of adoption. We supply the food, crate, and leash.',
+                        copy: 'Studies show that a single weekend out of a kennel lowers cortisol levels in shelter dogs and helps staff learn how they behave in real homes, tripling their chances of adoption. We supply the food, crate, and leash.',
                         cta: 'Sign Up for a Weekend Foster',
                         kpi: 'Foster onboarding completions & shelter length-of-stay drop'
                     },
@@ -630,7 +630,7 @@ export const STRATEGY_MATRIX = {
                         funnel: 'trust',
                         kicker: 'Higher-Welfare Producer Network',
                         headline: 'Practical Grants and Certification Support for Humane Family Farms',
-                        copy: 'Independent producers who invest in healthier barns, pasture rotation, and low-stress handling deserve fair market returns—not impossible paperwork. Explore transition micro-grants, peer vet guides, and wholesale buyer directories.',
+                        copy: 'Independent producers who invest in healthier barns, pasture rotation, and low-stress handling deserve fair market returns, not impossible paperwork. Explore transition micro-grants, peer vet guides, and wholesale buyer directories.',
                         cta: 'Explore Producer Transition Grants',
                         kpi: 'Producer grant applications & technical guide downloads'
                     },
@@ -658,7 +658,7 @@ export const STRATEGY_MATRIX = {
                 subtitle: 'City councilors, shelter directors & state legislators',
                 emotionalHook: 'Public safety, taxpayer efficiency & measurable shelter outcomes',
                 tone: 'Solution-oriented, fiscally grounded & evidence-backed',
-                guardrail: 'Pair humane ethics with municipal budget realities—show how spay/neuter and intake-diversion programs save city budgets money.',
+                guardrail: 'Pair humane ethics with municipal budget realities, show how spay/neuter and intake-diversion programs save city budgets money.',
                 channels: {
                     web: {
                         funnel: 'trust',
@@ -698,7 +698,7 @@ export const STRATEGY_MATRIX = {
                         funnel: 'stewardship',
                         kicker: 'Emergency Rescue & Impact Hub',
                         headline: 'Keeping Mobile Vet Vans and Disaster Rescue Teams Ready Before Storms Hit',
-                        copy: 'When hurricanes or wildfires strike, our mobile rescue units deploy within 6 hours—evacuating shelters, reuniting lost pets, and delivering emergency supplies. See how monthly supporters keep every van stocked year-round.',
+                        copy: 'When hurricanes or wildfires strike, our mobile rescue units deploy within 6 hours, evacuating shelters, reuniting lost pets, and delivering emergency supplies. See how monthly supporters keep every van stocked year-round.',
                         cta: 'Power the Rapid-Rescue Fleet',
                         kpi: 'Monthly donor conversion rate & average recurring gift'
                     },
@@ -706,7 +706,7 @@ export const STRATEGY_MATRIX = {
                         funnel: 'stewardship',
                         subject: 'Subject: Update on the 38 flood-rescued pups you helped bring to safety',
                         kicker: 'Rescue Field Update',
-                        headline: 'From Flooded Kennels to Warm Beds—All 38 Animals Are Safe',
+                        headline: 'From Flooded Kennels to Warm Beds, All 38 Animals Are Safe',
                         copy: 'Thanks to our monthly rescue circle, our transport van reached two rural shelters before floodwaters closed the highway. Thirty-one pets are already in foster homes and seven were reunited with relieved families. See their recovery photos inside.',
                         cta: 'See the Full Recovery Gallery',
                         kpi: 'Donor retention rate & emergency-fund upgrade gifts'
@@ -715,7 +715,7 @@ export const STRATEGY_MATRIX = {
                         funnel: 'trust',
                         kicker: 'Behind-the-Scenes Reel • Instagram / Facebook',
                         headline: 'Inside the Mobile Vet Van That Treated 1,200 Pets for Free This Year',
-                        copy: 'No corporate gatekeepers—just veterinary teams and everyday monthly donors showing up where communities need care most. Take a 45-second tour of Van #3.',
+                        copy: 'No corporate gatekeepers, just veterinary teams and everyday monthly donors showing up where communities need care most. Take a 45-second tour of Van #3.',
                         cta: 'Join the Monthly Care Circle',
                         kpi: 'Social-to-donation conversions & video saves'
                     }
@@ -728,20 +728,20 @@ export const STRATEGY_MATRIX = {
         title: 'Musical Artist Protections & Fair Pay',
         category: 'creative',
         tags: ['music', 'royalties', 'streaming', 'ticketing', 'voice', 'ai', 'copyright', 'songwriters'],
-        sharedAnchor: 'Music fuels culture and billion-dollar platforms—the songwriters, vocalists, and working musicians who create it deserve fair pay, consent, and transparency.',
+        sharedAnchor: 'Music fuels culture and billion-dollar platforms, the songwriters, vocalists, and working musicians who create it deserve fair pay, consent, and transparency.',
         personas: {
             indieMusicians: {
                 name: 'Independent & Touring Musicians',
                 subtitle: 'Songwriters, session players & DIY bands',
                 emotionalHook: 'Respect for the craft, sustainable livelihoods & practical rights protection',
-                tone: 'Artist-first, candid, practical & jargon-free',
+                tone: 'Artist-first, candid, practical and direct',
                 guardrail: 'Never talk down to artists or over-promise quick payouts; deliver clear royalty checklists, contract red flags, and collective leverage.',
                 channels: {
                     web: {
                         funnel: 'trust',
                         kicker: 'Working Musician Rights Toolkit',
                         headline: 'Track Every Royalty Stream, Audit Streaming Splits, and Protect Your Voiceprint',
-                        copy: 'Between streaming micro-payouts, venue merch cuts, and unauthorized AI voice clones, working musicians leave thousands on the table. Use our plain-English rights checklist, contract red-flag guide, and fair-pay petition hub.',
+                        copy: 'Between streaming micro-payouts, venue merch cuts, and unauthorized AI voice clones, working musicians leave thousands on the table. Use our clear rights checklist, contract red-flag guide, and fair-pay petition hub.',
                         cta: 'Open the Artist Rights Toolkit',
                         kpi: 'Toolkit downloads & verified artist coalition sign-ups'
                     },
@@ -750,7 +750,7 @@ export const STRATEGY_MATRIX = {
                         subject: 'Subject: Don’t sign that sync or label rider before checking Clause 4',
                         kicker: 'Artist Rights Dispatch',
                         headline: 'New AI Voice-Cloning Clauses Are Showing Up in Standard Contracts',
-                        copy: 'We reviewed 40 recent session and distribution agreements and found broad "synthetic likeness" buyouts buried in fine print. Download our 1-page opt-out addendum—and add your name to back federal voice-protection legislation.',
+                        copy: 'We reviewed 40 recent session and distribution agreements and found broad "synthetic likeness" buyouts buried in fine print. Download our 1-page opt-out addendum, and add your name to back federal voice-protection legislation.',
                         cta: 'Download the Contract Addendum',
                         kpi: 'Addendum downloads & artist petition signatures'
                     },
@@ -758,7 +758,7 @@ export const STRATEGY_MATRIX = {
                         funnel: 'awareness',
                         kicker: 'Breakdown Reel • Instagram / TikTok',
                         headline: 'Where Does Your $10.99 Streaming Subscription Actually Go?',
-                        copy: 'Watch a 45-second visual breakdown of how a single streaming dollar splits across platforms, intermediaries, songwriters, and session players—and what fair user-centric reform would fix.',
+                        copy: 'Watch a 45-second visual breakdown of how a single streaming dollar splits across platforms, intermediaries, songwriters, and session players, and what fair user-centric reform would fix.',
                         cta: 'Join the Fair-Pay Artist Coalition',
                         kpi: 'Artist reshares, saves & coalition sign-ups'
                     }
@@ -860,7 +860,7 @@ export const STRATEGY_MATRIX = {
                         funnel: 'awareness',
                         kicker: 'Economic Card • LinkedIn / X',
                         headline: '2.5 Million U.S. Music Jobs Depend on Modern Consent and Copyright Rules',
-                        copy: 'Protecting a musician’s voice and songs isn’t anti-tech—it’s basic property law for the digital era. See the state-by-state creative economy breakdown.',
+                        copy: 'Protecting a musician’s voice and songs isn’t anti-tech, it’s basic property law for the digital era. See the state-by-state creative economy breakdown.',
                         cta: 'Explore the State Jobs Map',
                         kpi: 'Policy-beat shares & briefing clicks'
                     }
@@ -873,7 +873,7 @@ export const STRATEGY_MATRIX = {
         title: 'Protecting Visual Artists from AI Scraping',
         category: 'creative',
         tags: ['ai', 'visual art', 'illustrators', 'photographers', 'copyright', 'scraping', 'licensing'],
-        sharedAnchor: 'Human creativity is not free training fuel—visual artists deserve informed consent, clear attribution, and fair compensation before their work enters any AI dataset.',
+        sharedAnchor: 'Human creativity is not free training fuel, visual artists deserve informed consent, clear attribution, and fair compensation before their work enters any AI dataset.',
         personas: {
             workingIllustrators: {
                 name: 'Working Illustrators & Photographers',
@@ -886,7 +886,7 @@ export const STRATEGY_MATRIX = {
                         funnel: 'action',
                         kicker: 'Artist Defense & Opt-Out Toolkit',
                         headline: 'Practical Steps to Shield Your Portfolio From Unauthorized AI Training Datasets',
-                        copy: 'Your brushwork, lighting, and visual style took years to build—they shouldn’t be scraped in seconds without consent. Check whether your images appear in public training sets, add machine-readable opt-out metadata, and download client contract clauses.',
+                        copy: 'Your brushwork, lighting, and visual style took years to build, they shouldn’t be scraped in seconds without consent. Check whether your images appear in public training sets, add machine-readable opt-out metadata, and download client contract clauses.',
                         cta: 'Launch the Portfolio Protection Checklist',
                         kpi: 'Checklist completions, contract downloads & registry opt-ins'
                     },
@@ -920,7 +920,7 @@ export const STRATEGY_MATRIX = {
                         funnel: 'awareness',
                         kicker: 'Human-Made Verification & Directory',
                         headline: 'Know the Human Hands Behind the Art You Buy, Read, and Share',
-                        copy: 'Art matters because a human lived through something to make it. Explore our curated directory of verified human illustrators, book-cover artists, and photographers—and back clear "Human-Made" disclosure standards.',
+                        copy: 'Art matters because a human lived through something to make it. Explore our curated directory of verified human illustrators, book-cover artists, and photographers, and back clear "Human-Made" disclosure standards.',
                         cta: 'Explore the Verified Human Artists Directory',
                         kpi: 'Directory referrals to artist shops & fan pledge sign-ups'
                     },
@@ -936,8 +936,8 @@ export const STRATEGY_MATRIX = {
                     social: {
                         funnel: 'awareness',
                         kicker: 'Process Reel • Instagram / TikTok',
-                        headline: '42 Hours of Sketching, Ink, and Color—No Prompts Required',
-                        copy: 'Watch illustrator Maya Lin-Torres take a book cover from thumbnail sketch to final gouache painting. Share this to celebrate real human craft and support consent-first AI rules.',
+                        headline: '42 Hours of Sketching, Ink, and Color, No Prompts Required',
+                        copy: 'Watch illustrator Tanya Cho take a book cover from thumbnail sketch to final gouache painting. Share this to celebrate real human craft and support consent-first AI rules.',
                         cta: 'Back Consent-First Artist Rights',
                         kpi: 'Video shares, saves & campaign hub clicks'
                     }
@@ -948,7 +948,7 @@ export const STRATEGY_MATRIX = {
                 subtitle: 'Creative directors, publishers & agency legal leads',
                 emotionalHook: 'Brand trust, copyright safety & risk-free ethical sourcing',
                 tone: 'Strategic, commercially savvy & risk-aware',
-                guardrail: 'Lead with copyright liability, brand-reputation risk, and distinctive visual equity—not moral lectures.',
+                guardrail: 'Lead with copyright liability, brand-reputation risk, and distinctive visual equity, not moral lectures.',
                 channels: {
                     web: {
                         funnel: 'trust',
@@ -982,7 +982,7 @@ export const STRATEGY_MATRIX = {
                 subtitle: 'Copyright counsel, FTC/commerce aides & tech policy teams',
                 emotionalHook: 'Fair licensing markets, dataset transparency & property-rights clarity',
                 tone: 'Balanced, pro-market licensing, technically informed',
-                guardrail: 'Position opt-in licensing and dataset disclosure as market-enabling rules that create healthy licensing commerce—not anti-innovation bans.',
+                guardrail: 'Position opt-in licensing and dataset disclosure as market-enabling rules that create healthy licensing commerce, not anti-innovation bans.',
                 channels: {
                     web: {
                         funnel: 'trust',
@@ -1039,7 +1039,7 @@ export const STRATEGY_MATRIX = {
                         funnel: 'trust',
                         subject: 'Subject: Quick check: Is your employer following new summer heat-safety rules?',
                         kicker: 'Workplace Safety Alert',
-                        headline: 'Water, Shade, and Paid Rest Breaks Aren’t Perks—They’re Safety Basics',
+                        headline: 'Water, Shade, and Paid Rest Breaks Aren’t Perks, They’re Safety Basics',
                         copy: 'As summer temperatures climb in warehouses and delivery routes, know what protections apply on your shift and how to document unsafe conditions safely without putting your job at risk. Printable 1-page guide attached.',
                         cta: 'Open the Mobile Heat-Safety Guide',
                         kpi: 'Mobile guide opens & peer shares'
@@ -1065,7 +1065,7 @@ export const STRATEGY_MATRIX = {
                         funnel: 'trust',
                         kicker: 'High-Road Employers Network',
                         headline: 'Why Fair Wage Enforcement Protects Honest Small Businesses From Low-Road Competitors',
-                        copy: 'When unscrupulous contractors misclassify workers or skip safety rules, responsible local businesses lose bids unfairly. Access plain-English compliance checklists, retention case studies, and our High-Road Business Coalition.',
+                        copy: 'When unscrupulous contractors misclassify workers or skip safety rules, responsible local businesses lose bids unfairly. Access clear compliance checklists, retention case studies, and our High-Road Business Coalition.',
                         cta: 'Join the High-Road Employers Network',
                         kpi: 'Small-business coalition sign-ons & compliance kit downloads'
                     },
@@ -1074,7 +1074,7 @@ export const STRATEGY_MATRIX = {
                         subject: 'Subject: Cutting staff turnover by 38% with predictable 2-week schedules',
                         kicker: 'Small Business Operations Brief',
                         headline: 'Better Workplace Standards Pay for Themselves in Lower Turnover',
-                        copy: 'Replacing a trained hourly employee costs $3,500+ on average. See how local restaurants and contractors cut turnover by 38% using advance scheduling and paid sick time—plus our 1-page template to get started.',
+                        copy: 'Replacing a trained hourly employee costs $3,500+ on average. See how local restaurants and contractors cut turnover by 38% using advance scheduling and paid sick time, plus our 1-page template to get started.',
                         cta: 'Download the Retention Playbook',
                         kpi: 'Playbook downloads & business-owner op-ed sign-ups'
                     },
@@ -1082,7 +1082,7 @@ export const STRATEGY_MATRIX = {
                         funnel: 'awareness',
                         kicker: 'Owner Story • LinkedIn / Facebook',
                         headline: '“Paying Fair and Posting Schedules Early Was the Best Business Decision I Made.”',
-                        copy: 'Hear how a 24-person regional bakery doubled employee retention and boosted customer satisfaction—and why they back state wage-theft enforcement that levels the playing field.',
+                        copy: 'Hear how a 24-person regional bakery doubled employee retention and boosted customer satisfaction, and why they back state wage-theft enforcement that levels the playing field.',
                         cta: 'Read the High-Road Case Study',
                         kpi: 'Business-owner shares & coalition inquiries'
                     }
@@ -1133,7 +1133,7 @@ export const STRATEGY_MATRIX = {
                         funnel: 'trust',
                         kicker: 'Workforce & Enforcement Data Hub',
                         headline: 'Recovering $1.4B in Lost State Tax Revenue by Enforcing Worker Misclassification Laws',
-                        copy: 'Payroll fraud doesn’t only hurt workers—it drains state unemployment and workers’-comp funds while penalizing compliant businesses. Explore state-by-state enforcement ROI models and draft statutory language.',
+                        copy: 'Payroll fraud doesn’t only hurt workers, it drains state unemployment and workers’-comp funds while penalizing compliant businesses. Explore state-by-state enforcement ROI models and draft statutory language.',
                         cta: 'Download the Enforcement ROI Report',
                         kpi: 'Policy report downloads & legislative inquiries'
                     },
@@ -1150,7 +1150,7 @@ export const STRATEGY_MATRIX = {
                         funnel: 'awareness',
                         kicker: 'Policy Chart • LinkedIn / X',
                         headline: '41% Fewer Heat-Related Workers’-Comp Claims Under Basic Safety Standards',
-                        copy: 'Prevention is cheaper than emergency rooms—for workers, employers, and state budgets alike. Full data breakdown in our 2026 Workforce Safety Brief.',
+                        copy: 'Prevention is cheaper than emergency rooms, for workers, employers, and state budgets alike. Full data breakdown in our 2026 Workforce Safety Brief.',
                         cta: 'View the 2026 Data Brief',
                         kpi: 'Policy community reposts & report clicks'
                     }
@@ -1185,7 +1185,7 @@ export const STRATEGY_MATRIX = {
                         subject: 'Subject: 3 affordable pantry swaps + this week’s verified recall alerts',
                         kicker: 'Weekly Kitchen & Recall Brief',
                         headline: 'Clear, Calm Food Safety Updates You Can Read in 90 Seconds',
-                        copy: 'Skip the social-media panic—here are this week’s two verified grocery recalls (with lot numbers), plus a plain-English guide to cutting heavy-metal exposure in everyday snacks without spending extra.',
+                        copy: 'Skip the social-media panic, here are this week’s two verified grocery recalls (with lot numbers), plus a guide to cutting heavy-metal exposure in everyday snacks without spending extra.',
                         cta: 'Check This Week’s Verified Recalls',
                         kpi: 'Weekly open rate, recall lookup clicks & list retention'
                     },
@@ -1193,7 +1193,7 @@ export const STRATEGY_MATRIX = {
                         funnel: 'awareness',
                         kicker: 'Grocery Aisle Carousel • Instagram / TikTok',
                         headline: 'What "Natural" on a Food Box Actually Means Legally (Spoiler: Almost Nothing)',
-                        copy: 'Swipe through 4 quick label myths every shopper should know—and the 2 simple certifications that actually guarantee independent safety testing.',
+                        copy: 'Swipe through 4 quick label myths every shopper should know, and the 2 simple certifications that actually guarantee independent safety testing.',
                         cta: 'Get Free Recall Text Alerts',
                         kpi: 'Saves, parent-group shares & alert opt-ins'
                     }
@@ -1210,7 +1210,7 @@ export const STRATEGY_MATRIX = {
                         funnel: 'trust',
                         kicker: 'Grower Safety & Testing Resources',
                         headline: 'Scale-Appropriate Water Testing and Traceability Tools Built for Independent Farms',
-                        copy: 'Clean food starts with healthy soil and transparent supply chains—but one-size-fits-all regulations hit small farms hardest. Access low-cost lab testing networks, plain-language FSMA checklists, and regional buyer connections.',
+                        copy: 'Clean food starts with healthy soil and transparent supply chains, but one-size-fits-all regulations hit small farms hardest. Access low-cost lab testing networks, clear FSMA checklists, and regional buyer connections.',
                         cta: 'Access the Small-Farm Safety Hub',
                         kpi: 'Checklist downloads & grower network sign-ups'
                     },
@@ -1294,7 +1294,7 @@ export const STRATEGY_MATRIX = {
                     social: {
                         funnel: 'awareness',
                         kicker: 'Science Chart • LinkedIn / X',
-                        headline: '$17.6B a Year in Preventable Foodborne Illness—Why Traceability Modernization Pays Off',
+                        headline: '$17.6B a Year in Preventable Foodborne Illness, Why Traceability Modernization Pays Off',
                         copy: 'Faster recall tracking and independent pre-market chemical reviews protect families and reduce massive recall losses for responsible food makers. Read our 2026 Policy Scorecard.',
                         cta: 'Read the Food Safety Scorecard',
                         kpi: 'Public-health shares & report clicks'
@@ -1308,7 +1308,7 @@ export const STRATEGY_MATRIX = {
         title: 'Advancing Environmental Justice',
         category: 'environment',
         tags: ['ej', 'clean air', 'climate', 'lead pipes', 'heat island', 'equity', 'frontline'],
-        sharedAnchor: 'Clean air, safe drinking water, and climate-resilient neighborhoods are basic rights—not privileges determined by zip code.',
+        sharedAnchor: 'Clean air, safe drinking water, and climate-resilient neighborhoods are basic rights, not privileges determined by zip code.',
         personas: {
             frontlineResidents: {
                 name: 'Frontline Neighborhood Residents',
@@ -1330,7 +1330,7 @@ export const STRATEGY_MATRIX = {
                         subject: 'Subject: Free water testing & AC filter pickup at the community center Saturday',
                         kicker: 'Neighborhood Health Update',
                         headline: 'Free Lead Water Kits and Clean-Air Filters Available This Weekend',
-                        copy: 'Community volunteers and local health nurses are hosting a drop-in station this Saturday from 10 AM–2 PM—no ID or proof of income needed. Pick up a free home water test, HEPA air filters, and help filing utility credits.',
+                        copy: 'Community volunteers and local health nurses are hosting a drop-in station this Saturday from 10 AM–2 PM, no ID or proof of income needed. Pick up a free home water test, HEPA air filters, and help filing utility credits.',
                         cta: 'See Saturday Pickup Details',
                         kpi: 'Event attendance & neighbor-to-neighbor forwards'
                     },
@@ -1371,7 +1371,7 @@ export const STRATEGY_MATRIX = {
                     social: {
                         funnel: 'awareness',
                         kicker: 'Youth Dispatch Reel • TikTok / Instagram',
-                        headline: 'How 40 High Schoolers Mapped a 9-Degree Heat Gap—and Won 400 New Street Trees',
+                        headline: 'How 40 High Schoolers Mapped a 9-Degree Heat Gap, and Won 400 New Street Trees',
                         copy: 'Armed with handheld thermometers and a Saturday walk, students in Ward 7 proved where shade was missing and got city forestry funding redirected. Watch how they did it.',
                         cta: 'Start a Heat Map on Your Block',
                         kpi: 'Video shares, comments & organizer sign-ups'
@@ -1383,7 +1383,7 @@ export const STRATEGY_MATRIX = {
                 subtitle: 'Sustainability directors, transit planners & public-health leads',
                 emotionalHook: 'Equitable infrastructure delivery, lower ER asthma burden & grant readiness',
                 tone: 'Technical, collaborative, outcomes-driven',
-                guardrail: 'Go beyond equity slogans—deliver GIS-ready vulnerability data, cost-benefit health math, and turnkey community co-design models.',
+                guardrail: 'Go beyond equity slogans, deliver GIS-ready vulnerability data, cost-benefit health math, and turnkey community co-design models.',
                 channels: {
                     web: {
                         funnel: 'trust',
@@ -1406,7 +1406,7 @@ export const STRATEGY_MATRIX = {
                         funnel: 'awareness',
                         kicker: 'Urban Planning Card • LinkedIn',
                         headline: '24% Fewer Pediatric Asthma ER Visits When Clean-Air Investments Target High-Burden Blocks',
-                        copy: 'Equitable urban planning isn’t just fair—it delivers the highest public-health return per municipal dollar. Explore our open 2026 Resilience Playbook.',
+                        copy: 'Equitable urban planning isn’t just fair, it delivers the highest public-health return per municipal dollar. Explore our open 2026 Resilience Playbook.',
                         cta: 'View the Municipal Playbook',
                         kpi: 'Planner/official reposts & playbook downloads'
                     }
@@ -1429,7 +1429,7 @@ export const STRATEGY_MATRIX = {
                     },
                     email: {
                         funnel: 'stewardship',
-                        subject: 'Subject: 6 neighborhood resilience hubs built—and 100% community-governed',
+                        subject: 'Subject: 6 neighborhood resilience hubs built, and 100% community-governed',
                         kicker: 'Philanthropic Partner Report',
                         headline: 'When Frontline Leaders Set the Priorities, Solutions Last',
                         copy: 'Over the past 12 months, your flexible multi-year grant funded six solar-backed neighborhood cooling hubs, trained 45 paid local air-quality monitors, and leveraged $6.8M in public flood-mitigation funds. Full impact report inside.',

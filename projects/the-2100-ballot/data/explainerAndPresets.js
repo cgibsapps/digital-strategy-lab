@@ -68,9 +68,9 @@ export const PRESETS = [
 export const EXPLAINER_SECTIONS = [
     {
         id: 'how-models-work',
-        title: 'How Climate Modeling Actually Works (Plain English)',
+        title: 'How Climate Modeling Actually Works (Clear Summary)',
         paragraphs: [
-            'Climate models are not weather forecasts—they do not guess whether it will rain on Tuesday in 2047. Instead, they track Earth’s energy budget: every billion tonnes of greenhouse gases (GtCO₂e) added to the atmosphere traps extra heat, and cumulative CO₂ emissions map closely to global warming (roughly +0.4°C per 1,000 GtCO₂).',
+            'Climate models are not weather forecasts, they do not guess whether it will rain on Tuesday in 2047. Instead, they track Earth’s energy budget: every billion tonnes of greenhouse gases (GtCO₂e) added to the atmosphere traps extra heat, and cumulative CO₂ emissions map closely to global warming (roughly +0.4°C per 1,000 GtCO₂).',
             'Because oceans absorb heat slowly and power plants run for 30–40 years, today’s policy votes act like steering a cargo ship. You feel the first course change within a decade through cleaner air and cheaper electricity, while the biggest temperature gap opens up between 2040 and 2100.'
         ]
     },
@@ -78,7 +78,7 @@ export const EXPLAINER_SECTIONS = [
         id: 'why-hope',
         title: 'Why There Is Grounded Hope (Even After 1.5°C Overshoot)',
         paragraphs: [
-            'Both the October 2026 UNEP Emissions Gap Report and November 2026 Climate Action Tracker are candid: temporarily crossing 1.5°C around 2030 is now effectively locked in. Doom narratives treat 1.5°C like a cliff where everything ends at 1.51°C. Climate physics says the opposite—warming is a dimmer switch, not an on/off cliff.',
+            'Both the October 2026 UNEP Emissions Gap Report and November 2026 Climate Action Tracker are candid: temporarily crossing 1.5°C around 2030 is now effectively locked in. Doom narratives treat 1.5°C like a cliff where everything ends at 1.51°C. Climate physics says the opposite, warming is a dimmer switch, not an on/off cliff.',
             'Every 0.1°C avoided spares millions from extreme heat, keeps homeowners-insurance markets functioning, and lowers the odds of crossing irreversible tipping points. Even better: clean energy is no longer just a moral sacrifice. Since the Paris Agreement, solar deployment grew 7× faster than projected, and in 2025 clean electricity met all new global power demand growth. When just 2 or 3 major economies scale Clean-Tech Hawk policies, Wright’s Law crashes global battery and solar prices for everyone else.'
         ]
     },
@@ -86,7 +86,7 @@ export const EXPLAINER_SECTIONS = [
         id: 'why-nonpartisan',
         title: 'Why Policy Archetypes Instead of Named Politicians?',
         paragraphs: [
-            'Real leaders leave office, pivot under economic pressure, and trigger instant tribal reflexes. Using 4 governing philosophies lets you test the actual policy levers—fossil expansion, incrementalism, industrial clean-tech scale, and full decarbonization—while transparently seeing both the climate payoff AND the near-term political/economic trade-offs (grid capex, permitting battles, and voter backlash risk).'
+            'Real leaders leave office, pivot under economic pressure, and trigger instant tribal reflexes. Using 4 governing philosophies lets you test the actual policy levers, fossil expansion, incrementalism, industrial clean-tech scale, and full decarbonization, while transparently seeing both the climate payoff AND the near-term political/economic trade-offs (grid capex, permitting battles, and voter backlash risk).'
         ]
     },
     {
@@ -103,7 +103,7 @@ export const JARGON_GLOSSARY = {
     "GtCO₂e": {
         title: "GtCO₂e (Gigatonnes of CO₂ Equivalent)",
         plain: "One billion metric tons of greenhouse gases measured on a single yardstick so carbon dioxide, methane, and nitrous oxide can be added together.",
-        whyCares: "Humanity currently emits about 55 GtCO₂e every year—watching whether that number bends down or stays flat tells you where future warming is headed."
+        whyCares: "Humanity currently emits about 55 GtCO₂e every year, watching whether that number bends down or stays flat tells you where future warming is headed."
     },
     "Wright's Law": {
         title: "Wright's Law (Clean-Tech Learning Curve)",
@@ -118,11 +118,11 @@ export const JARGON_GLOSSARY = {
     "Overshoot": {
         title: "Temperature Overshoot",
         plain: "Temporarily rising above the 1.5°C Paris goal around 2030 before deep emissions cuts and carbon removal bend global temperatures back down later in the century.",
-        whyCares: "Crossing 1.5°C is not 'game over'—keeping the peak lower (1.72°C vs. 2.77°C) and shorter drastically reduces permanent damage."
+        whyCares: "Crossing 1.5°C is not 'game over', keeping the peak lower (1.72°C vs. 2.77°C) and shorter drastically reduces permanent damage."
     },
     "Tipping Point": {
         title: "Earth System Tipping Point",
-        plain: "A threshold where warming triggers a self-reinforcing shift—like thawing permafrost releasing trapped methane or Amazon forest drying into savanna.",
+        plain: "A threshold where warming triggers a self-reinforcing shift, like thawing permafrost releasing trapped methane or Amazon forest drying into savanna.",
         whyCares: "Tipping points are why +2.8°C is far more dangerous than simply being 'a bit warmer' than +1.7°C."
     },
     "LULUCF": {
@@ -132,7 +132,7 @@ export const JARGON_GLOSSARY = {
     },
     "CDR": {
         title: "CDR (Carbon Dioxide Removal)",
-        plain: "Technologies and nature-based methods—from reforestation and enhanced rock weathering to direct air capture—that actively pull CO₂ back out of the sky.",
+        plain: "Technologies and nature-based methods, from reforestation and enhanced rock weathering to direct air capture, that actively pull CO₂ back out of the sky.",
         whyCares: "CDR cannot replace cutting fossil fuels, but it is essential for offsetting hard-to-abate aviation/farming emissions and cooling Earth back below 1.5°C."
     },
     "NGFS Phase V": {
@@ -143,7 +143,7 @@ export const JARGON_GLOSSARY = {
     "Stranded Asset": {
         title: "Stranded Fossil Asset",
         plain: "A coal plant, oil field, or pipeline that loses financial value before the end of its expected life because clean alternatives become cheaper or regulations tighten.",
-        whyCares: "Understanding stranded assets explains why incumbent energy regions push back—and why smart transitions fund local retraining."
+        whyCares: "Understanding stranded assets explains why incumbent energy regions push back, and why smart transitions fund local retraining."
     },
     "Physical Risk": {
         title: "Physical vs. Transition Risk",

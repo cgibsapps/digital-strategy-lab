@@ -79,7 +79,7 @@ export const SUPPORT_CASES = {
         priorityClass: 'badge-blue',
         scopeRuling: 'Out-of-Scope Billable Enhancement',
         effort: '4–6 hrs (Design + Dev + QA)',
-        devDiagnosis: 'Navigation restructuring + custom countdown modal requires Creative mockup check, WCAG keyboard-trap testing, and Flywheel staging QA — cannot safely be rushed in 2 hours.',
+        devDiagnosis: 'Navigation restructuring + custom countdown modal requires Creative mockup check, WCAG keyboard-trap testing, and Flywheel staging QA, cannot safely be rushed in 2 hours.',
         devChecklist: [
             'Hold build until AE confirms approved estimate or retainer sprint swap.',
             'Offer fast 20-minute interim option: enable existing brand announcement bar at top of header.',
@@ -96,7 +96,7 @@ export const SUPPORT_CASES = {
         label: '"White Screen After Plugin Click"',
         clientName: 'Durham Makers Collective',
         sender: 'Sam (Operations Coordinator)',
-        rawEmail: 'Uh oh — I logged into WordPress to update our hours and clicked update on 4 plugins, and now the whole site says "There has been a critical error on this website."',
+        rawEmail: 'Uh oh, I logged into WordPress to update our hours and clicked update on 4 plugins, and now the whole site says "There has been a critical error on this website."',
         techLayer: 'PHP Fatal Error / Plugin Conflict',
         priority: 'P1 Critical (Live Site Down)',
         priorityClass: 'badge-red',
@@ -111,7 +111,7 @@ export const SUPPORT_CASES = {
         aeQuestions: [
             'Good news first: we have nightly backups on Flywheel and are restoring the live site right now (no need to touch anything else in WordPress!).',
             'Did you save any page copy changes today before clicking update that we should make sure to re-apply once the backup is live?',
-            'Once we\'re back up, we\'ll test those plugin updates safely on staging for you — sound good?'
+            'Once we\'re back up, we\'ll test those plugin updates safely on staging for you, sound good?'
         ]
     },
     sslWarning: {
@@ -134,7 +134,7 @@ export const SUPPORT_CASES = {
         aeQuestions: [
             'Did the donor see a full red warning screen or a small "Not Secure" note in the browser address bar?',
             'Which exact link did they click (e.g., from an email newsletter or Google)?',
-            'Our dev is already auditing the SSL certificate and donation page right now — we will confirm once the green padlock is verified across all browsers.'
+            'Our dev is already auditing the SSL certificate and donation page right now, we will confirm once the green padlock is verified across all browsers.'
         ]
     }
 };

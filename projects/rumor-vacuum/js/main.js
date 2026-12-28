@@ -6,17 +6,17 @@
         {
             id: 'frozen-plan',
             num: 'Shift 01',
-            title: 'The Quietly Frozen Plan',
+            title: 'The Silently Frozen Plan',
             sub: 'A funded hiring & resource plan stops moving with zero explanation.',
             spin: '“We remain deeply committed to strategic alignment and are continuously evaluating optimal resource pacing for the fiscal year.”',
             rumors: [
                 { hr: 4, text: '“Did you notice the two open requisitions vanished from the careers page? Nobody mentioned it.”' },
-                { hr: 24, text: '“I heard the funding got pulled back to central admin—meaning our workload is doubling permanently.”' },
-                { hr: 52, text: '“People are already updating resumes. Why stay for a plan that leadership quietly killed behind closed doors?”' }
+                { hr: 24, text: '“I heard the funding got pulled back to central admin, meaning our workload is doubling permanently.”' },
+                { hr: 52, text: '“People are already updating resumes. Why stay for a plan that leadership silently killed behind closed doors?”' }
             ],
             lanes: {
                 what: 'We are pausing two of the four planned hires for the next 90 days while interim leadership completes a budget review.',
-                why: 'The departing leader’s approval has to be re-signed under the new fiscal oversight threshold—this is an administrative hold, not a performance judgment on our team.',
+                why: 'The departing leader’s approval has to be re-signed under the new fiscal oversight threshold, this is an administrative hold, not a performance judgment on our team.',
                 input: 'Fixed: the 90-day hiring pause. Open for your input: which two lower-impact projects we explicitly pause so nobody absorbs extra unpaid workload.',
                 next: 'Next concrete update: Thursday at 2:00 PM in All-Staff (even if the sign-off is still in progress, you will see the exact status).'
             }
@@ -33,7 +33,7 @@
                 { hr: 60, text: '“Clearly leadership doesn’t trust our team’s skills. Don’t bother pitching new ideas anymore.”' }
             ],
             lanes: {
-                what: 'We brought in a short-term contractor for 6 weeks strictly for overflow event production—not to replace internal digital or strategy roles.',
+                what: 'We brought in a short-term contractor for 6 weeks strictly for overflow event production, not to replace internal digital or strategy roles.',
                 why: 'This came from a one-time restricted event grant that legally cannot be moved into recurring staff salaries.',
                 input: 'Fixed: the 6-week grant window. Open for your input: internal staff own the architectural sign-off and decide what work stays in-house.',
                 next: 'Next concrete update: We will review contractor handoff and internal capability gaps together at Friday’s retrospective.'
@@ -46,7 +46,7 @@
             sub: 'Recurring meetings vanish; only vague revenue targets remain.',
             spin: '“To give everyone time back, we are streamlining meetings. Please remain focused on hitting our annual fundraising target.”',
             rumors: [
-                { hr: 3, text: '“All-staff cancelled 15 minutes before start again—that’s the third month in a row.”' },
+                { hr: 3, text: '“All-staff cancelled 15 minutes before start again, that’s the third month in a row.”' },
                 { hr: 20, text: '“Nobody upstairs actually has a plan beyond shouting a dollar target at us.”' },
                 { hr: 48, text: '“If leadership won’t show up for a 45-minute room check-in, why are we busting our tails here?”' }
             ],
@@ -64,7 +64,7 @@
             sub: 'Reporting lines shift overnight without explaining why.',
             spin: '“These exciting organizational enhancements position us for next-generation excellence and streamlined agility.”',
             rumors: [
-                { hr: 2, text: '“Wait—I report to a brand-new middle manager now? Nobody even told me before the org chart email.”' },
+                { hr: 2, text: '“Wait, I report to a brand-new middle manager now? Nobody even told me before the org chart email.”' },
                 { hr: 18, text: '“They brought in another manager layer instead of promoting anyone who actually knows how this place runs.”' },
                 { hr: 44, text: '“Everyone is protecting their own turf now because nobody knows who is actually safe.”' }
             ],
@@ -78,10 +78,10 @@
     ];
 
     const LANE_META = [
-        { key: 'what', title: '1. What Changed (Plain English)', desc: 'State the concrete fact without buzzwords or euphemisms.' },
+        { key: 'what', title: '1. What Changed (Clear Summary)', desc: 'State the concrete fact without buzzwords or euphemisms.' },
         { key: 'why', title: '2. Why Now (Real Constraint, Not Spin)', desc: 'Explain the actual reason or budget rule so people stop inventing worse ones.' },
-        { key: 'input', title: '3. Fixed vs. Where You Have Real Input', desc: 'Be honest about what is already decided and genuinely invite input where it counts.' },
-        { key: 'next', title: '4. Exact Next Update Date', desc: 'Commit to when the team hears next—even if the final answer is still in progress.' }
+        { key: 'input', title: '3. Fixed vs. Where You Have Real Input', desc: 'Be honest about what is already decided and invite input where it counts.' },
+        { key: 'next', title: '4. Exact Next Update Date', desc: 'Commit to when the team hears next, even if the final answer is still in progress.' }
     ];
 
     let activeShiftId = 'frozen-plan';
@@ -96,7 +96,7 @@
         if (lanesOpen.why) parts.push(`WHY NOW:\n${shift.lanes.why}`);
         if (lanesOpen.input) parts.push(`FIXED VS. YOUR INPUT:\n${shift.lanes.input}`);
         if (lanesOpen.next) parts.push(`WHEN YOU WILL HEAR NEXT:\n${shift.lanes.next}`);
-        if (!parts.length) return 'Toggle any of the 4 Decision Window lanes above to assemble a plain-English, trust-building update.';
+        if (!parts.length) return 'Toggle any of the 4 Decision Window lanes above to assemble a clear, trust-building update.';
         return parts.join('\n\n');
     }
 
@@ -211,7 +211,7 @@
             {
                 title: '4-Lane Transparent Update Memo',
                 note: 'Send within 24 hours of any org, budget, or leadership change.',
-                body: `SUBJECT: Clear Update on [Topic] — What Changed & What Happens Next\n\n1. What changed (plain English):\n   [State the exact fact without jargon]\n\n2. Why now (the real constraint):\n   [Explain the real budget, timeline, or operational reason]\n\n3. What is fixed vs. where you have real input:\n   - Fixed: [Non-negotiable boundary]\n   - Open for your input: [What the team gets to shape + how]\n\n4. When you will hear next:\n   [Exact date/time — even if the update is "still in review"]`
+                body: `SUBJECT: Clear Update on [Topic], What Changed & What Happens Next\n\n1. What changed (direct language):\n   [State the exact fact without jargon]\n\n2. Why now (the real constraint):\n   [Explain the real budget, timeline, or operational reason]\n\n3. What is fixed vs. where you have real input:\n   - Fixed: [Non-negotiable boundary]\n   - Open for your input: [What the team gets to shape + how]\n\n4. When you will hear next:\n   [Exact date/time, even if the update is "still in review"]`
             },
             {
                 title: 'Human All-Staff Q&A Protocol',

@@ -15,7 +15,7 @@ export function formatSpeciesExportText(species, kit, location, includeStrategy 
         `SPECIES: ${species.commonName} (${species.scientificName})`,
         `Location: ${location.city}, ${location.state} | Recent Sightings: ${species.observationsCount}`,
         ``,
-        `PLAIN-LANGUAGE MICRO-STORY:`,
+        `CLEAR MICRO-STORY:`,
         kit.microStory,
         ``,
         `SEASONAL SOCIAL CAPTION:`,
@@ -31,7 +31,7 @@ export function formatSpeciesExportText(species, kit, location, includeStrategy 
     if (includeStrategy && kit.strategy) {
         lines.push(
             ``,
-            `STRATEGIST MODE — FUNNEL & ATTRIBUTION NOTES:`,
+            `STRATEGIST MODE, FUNNEL & ATTRIBUTION NOTES:`,
             `- Target SEO / AEO Query: ${kit.strategy.seoQuery}`,
             `- GA4 Tracking Event: ${kit.strategy.gaEvent}`,
             `- CRM Segment Tag: ${kit.strategy.crmSegment}`,
@@ -81,7 +81,7 @@ export function renderStoryCard(species, kit, index) {
 
                 <div class="kit-block">
                     <div class="kit-block-header">
-                        <span class="kit-label">Plain-Language Micro-Story</span>
+                        <span class="kit-label">Clear Micro-Story</span>
                         <span class="strat-tag">${escapeHtml(strat.stageTags.story)}</span>
                     </div>
                     <p>${escapeHtml(kit.microStory)}</p>

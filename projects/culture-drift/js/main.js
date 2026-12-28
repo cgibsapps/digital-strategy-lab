@@ -3,7 +3,7 @@
     const { mountContextStrip, onContextChange, escapeHtml, renderHabitDrawer } = window.WPOS;
 
     const TRIGGERS = [
-        { id: 'music', title: '01 · Joy Policing (The Music Check)', bad: 'Leader marches out to kill quiet morale-boosting music instead of closing their office door.', good: 'Leader closes door or agrees on shared quiet hours—managing noise without policing joy.' },
+        { id: 'music', title: '01 · Joy Policing (The Music Check)', bad: 'Leader marches out to kill quiet morale-boosting music instead of closing their office door.', good: 'Leader closes door or agrees on shared quiet hours, managing noise without policing joy.' },
         { id: 'tryharder', title: '02 · The “Try Harder” Deflection', bad: 'Underpaid staff raise legitimate workload concerns and are scolded to “do your part.”', good: 'Leadership answers real constraints honestly without guilt-tripping staff.' },
         { id: 'hypocrisy', title: '03 · Mission Hypocrisy', bad: 'Insecure leaders mock degrees or caring about education inside a university.', good: 'Credentials, curiosity, and expertise are treated as institutional assets.' },
         { id: 'cliques', title: '04 · Survival Siloing', bad: 'Coworkers huddle into tight protective pods just to survive neglect and mean-girls politics.', good: 'Impartial standards & visible appreciation turn defensive pods into genuine teamwork.' }
@@ -11,9 +11,9 @@
 
     const STANDARDS = [
         { id: 'door', title: 'Manage Noise, Not Morale', desc: 'Close the office door or set fair shared norms instead of punishing harmless morale boosters.' },
-        { id: 'honest', title: 'Ban “Try Harder” Guilt Deflections', desc: 'Answer pay, staffing, and capacity concerns like an adult—never with condescension.' },
+        { id: 'honest', title: 'Ban “Try Harder” Guilt Deflections', desc: 'Answer pay, staffing, and capacity concerns like an adult, never with condescension.' },
         { id: 'respect', title: 'Respect Craft & Credentials', desc: 'Never belittle staff expertise or education because of leadership insecurity.' },
-        { id: 'impartial', title: 'Unbiased Day-1 Peer Standards', desc: 'Address genuine peer gossip or turf wars early and impartially—without playing favorites.' }
+        { id: 'impartial', title: 'Unbiased Day-1 Peer Standards', desc: 'Address genuine peer gossip or turf wars early and impartially, without playing favorites.' }
     ];
 
     let doorClosed = false;
@@ -76,8 +76,8 @@
                 <line x1="535" y1="114" x2="495" y2="162" stroke="#374999" stroke-width="3.5"/>
                 <rect x="20" y="162" width="315" height="92" rx="10" fill="${healthy ? '#e8f4ee' : '#fef3c7'}" stroke="${healthy ? '#1f5c43' : '#b45309'}" stroke-width="1.5"/>
                 <text x="34" y="188" fill="${healthy ? '#1f5c43' : '#b45309'}" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700">${healthy ? 'CROSS-TEAM TRUST RESTORED' : 'CROSS-CLIQUE REALITY CHECK'}</text>
-                <text x="34" y="212" fill="#181715" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">${healthy ? 'Walls dropped—pods work as one team.' : '“Wait—they told YOUR pod the exact'}</text>
-                <text x="34" y="230" fill="#181715" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">${healthy ? 'Energy stays focused on craft.' : 'same thing?! It’s not us—it’s leadership.”'}</text>
+                <text x="34" y="212" fill="#181715" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">${healthy ? 'Walls dropped, pods work as one team.' : '“Wait, they told YOUR pod the exact'}</text>
+                <text x="34" y="230" fill="#181715" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">${healthy ? 'Energy stays focused on craft.' : 'same thing?! It’s not us, it’s leadership.”'}</text>
             ` : `
                 <rect x="20" y="162" width="315" height="92" rx="10" fill="#f3efe8" stroke="#d4cbc0" stroke-width="1.3" stroke-dasharray="5 4"/>
                 <text x="34" y="192" fill="#57534e" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600">SILOED SURVIVAL MODE</text>
@@ -95,7 +95,7 @@
             rev.innerHTML = `<strong>Adult Standards Active (${escapeHtml(tr.title)}):</strong> ${escapeHtml(tr.good)}`;
         } else if (cliquesConnected) {
             rev.className = 'wp-callout is-warn';
-            rev.innerHTML = `<strong>What Leadership Calls “Cliques &amp; Complaining” vs. Reality:</strong> When pods finally meet and compare notes, they realize they aren’t being petty—they are all enduring the same top-down neglect. (${escapeHtml(tr.bad)})`;
+            rev.innerHTML = `<strong>What Leadership Calls “Cliques &amp; Complaining” vs. Reality:</strong> When pods finally meet and compare notes, they realize they aren’t being petty, they are all enduring the same top-down neglect. (${escapeHtml(tr.bad)})`;
         } else {
             rev.className = 'wp-callout is-bad';
             rev.innerHTML = `<strong>Active Culture Leak (${escapeHtml(tr.title)}):</strong> ${escapeHtml(tr.bad)}`;

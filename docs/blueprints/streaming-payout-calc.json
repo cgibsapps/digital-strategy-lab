@@ -6,11 +6,11 @@
   "parentTitle": "Music Industry, Craft & Live-Show Lab",
   "track": "Track 02 • Honest Money, Odds & Deals",
   "oneLiner": "Compare Spotify, Apple Music, Tidal, and YouTube Music under Pro-Rata vs. User-Centric pools, and see how many thousand streams equal one $10 Bandcamp album or tour shirt.",
-  "problem": "Most listeners assume their $11.99 monthly subscription goes straight to the artists they listen to—when in reality, pro-rata pools send the bulk of that money to top-0.1% superstars while independent artists earn fractions of a cent.",
-  "analogy": "Think of it like a transparent kitchen scale for money and probability—stripping away marketing hype, hidden fees, and house markups so you see what a deal or wager is actually worth.",
+  "problem": "Most listeners assume their $11.99 monthly subscription goes straight to the artists they listen to, when in reality, pro-rata pools send the bulk of that money to top-0.1% superstars while independent artists earn fractions of a cent.",
+  "analogy": "Think of it like a transparent kitchen scale for money and probability, stripping away marketing hype, hidden fees, and house markups so you see what a deal or wager is actually worth.",
   "ingredients": {
     "staticData": "Separate data file(s) (js/data/platformsData.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
-    "liveFeeds": "None — runs 100% offline inside your browser using zero external servers or API keys.",
+    "liveFeeds": "None: runs 100% offline inside your browser using no external servers or API keys.",
     "storagePrivacy": "100% private in browser memory: nothing is sent to a server or stored in an account. Refreshing gives you a clean slate."
   },
   "howItWorksSteps": [
@@ -19,8 +19,8 @@
       "detail": "When “Where Does Your $11.99 Go?” Streaming Calc opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
     },
     {
-      "title": "Step 2: Translate your inputs through plain-English rules",
-      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like computeModel) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+      "title": "Step 2: Translate your inputs through the underlying rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like computeModel) converts your choices into clean numbers, percentages, or categories using transparent formulas, no mystery black box."
     },
     {
       "title": "Step 3: Check thresholds & build verdicts",
@@ -31,7 +31,7 @@
       "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
     }
   ],
-  "workedExample": "Walkthrough in action: Most listeners assume their $11.99 monthly subscription goes straight to the artists they listen to—when in reality, pro-rata pools send the bulk of that money to top-0.1% superstars while independent artists earn fractions of a cent. Pick a streaming platform, dial your monthly listening hours and indie vs. superstar mix, toggle Pro-Rata vs. User-Centric payouts on Chart.js bars, and see exact Bandcamp album and merch-shirt stream equivalents.",
+  "workedExample": "Walkthrough in action: Most listeners assume their $11.99 monthly subscription goes straight to the artists they listen to, when in reality, pro-rata pools send the bulk of that money to top-0.1% superstars while independent artists earn fractions of a cent. Pick a streaming platform, dial your monthly listening hours and indie vs. superstar mix, toggle Pro-Rata vs. User-Centric payouts on Chart.js bars, and see exact Bandcamp album and merch-shirt stream equivalents.",
   "keyFormulas": [],
   "elements": [
     {
@@ -70,7 +70,7 @@
     "Create a new folder named streaming-payout-calc/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
     "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
     "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/platformsData.js) so changing words or weights never risks breaking code.",
-    "Write one clean calculation function modeled after computeModel() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Write one clean calculation function modeled after computeModel() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).",
     "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
     "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
   ],

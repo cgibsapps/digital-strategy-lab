@@ -25,7 +25,7 @@ export function renderLiveDnsInspector(container, { domain, liveDns }) {
             <div class="auth-health-grid">
                 <div class="auth-pill-card ${d.ttlOk ? '' : 'warn'}">
                     <strong>Web TTL: ${d.maxWebTtl ? `${d.maxWebTtl}s` : 'None'}</strong>
-                    <span>${d.ttlOk ? 'Fast cutover ready (<=600s).' : 'High TTL — lower to 300s 48h before launch.'}</span>
+                    <span>${d.ttlOk ? 'Fast cutover ready (<=600s).' : 'High TTL, lower to 300s 48h before launch.'}</span>
                 </div>
                 <div class="auth-pill-card ${d.hasMx ? '' : 'warn'}">
                     <strong>MX Email Routing</strong>
@@ -33,11 +33,11 @@ export function renderLiveDnsInspector(container, { domain, liveDns }) {
                 </div>
                 <div class="auth-pill-card ${d.hasSpf ? '' : 'fail'}">
                     <strong>SPF Authentication</strong>
-                    <span>${d.hasSpf ? 'Verified v=spf1 record present.' : 'Missing SPF — outgoing mail risks spam.'}</span>
+                    <span>${d.hasSpf ? 'Verified v=spf1 record present.' : 'Missing SPF, outgoing mail risks spam.'}</span>
                 </div>
                 <div class="auth-pill-card ${d.hasDmarc ? '' : 'fail'}">
                     <strong>DMARC Policy (_dmarc)</strong>
-                    <span>${d.hasDmarc ? 'Verified v=DMARC1 record active.' : 'Missing DMARC — add p=none or quarantine.'}</span>
+                    <span>${d.hasDmarc ? 'Verified v=DMARC1 record active.' : 'Missing DMARC, add p=none or quarantine.'}</span>
                 </div>
             </div>
 

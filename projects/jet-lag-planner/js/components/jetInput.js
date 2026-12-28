@@ -11,7 +11,7 @@ export function renderJetInput(container, state) {
     container.innerHTML = `
         <div class="panel-title-row">
             <h2 id="jetInHead" class="panel-title">1. Enter Your Flight Time Zones &amp; Normal Bedtime</h2>
-            <span class="badge badge-blue">Zero Login &bull; Instant .ics File</span>
+            <span class="badge badge-blue">No logins &bull; Instant .ics File</span>
         </div>
 
         <div class="jet-form-grid">

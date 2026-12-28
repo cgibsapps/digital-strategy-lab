@@ -231,7 +231,7 @@
         copyNoteBtn.addEventListener('click', () => {
             const cutCfg = DATA.cutStructures[bayState.cut];
             const lightCfg = DATA.lightModes[bayState.light];
-            const txt = `Shattered Glass Will Glitter — Editing Craft Note\nCut Structure: ${cutCfg.label}\nLight Angle: ${lightCfg.label}\nWhy it works: ${cutCfg.note}\nFrom cgibsonlab.com/projects/shattered-glass/`;
+            const txt = `Shattered Glass Will Glitter, Editing Craft Note\nCut Structure: ${cutCfg.label}\nLight Angle: ${lightCfg.label}\nWhy it works: ${cutCfg.note}\nFrom cgibsonlab.com/projects/shattered-glass/`;
             window.ScrollCore.copyText(txt, copyNoteBtn, 'Craft Note Copied');
         });
     }

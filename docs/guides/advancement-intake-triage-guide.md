@@ -1,14 +1,14 @@
-# Advancement Web Request Triage — Complete Guide & Step-by-Step User Manual
+# Advancement Web Request Triage, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 05 — Running Teams, Deadlines & Big Campaigns  
+**Track:** Track 05, Running Teams, Deadlines & Big Campaigns  
 **Category Tag:** Web Intake • Deadlines  
 **Live Tool:** `https://cgibsonlab.com/projects/advancement-intake-triage/`  
 **Source Folder:** `/projects/advancement-intake-triage/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/advancement-intake-triage))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Help campus and nonprofit partners submit complete web requests up front and see realistic turnaround timelines automatically.
 
@@ -34,9 +34,9 @@ Replace vague last-minute “can you put this up by 3 PM?” emails with a struc
 | `js/components/intakeForm.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/components/intakeResult.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/data/intakeData.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: Quick Copy / Date Update, New Campaign Landing Page, Event Registration Hub, Major Donor / Flagship Microsite, Final Approved Copy (Proofread)). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine — key functions: `escapeHtml, buildPmTicket, buildStakeholderReply, copyToClipboard`. |
-| `js/utils/triageLogic.js` | Calculation, formatting, scoring, or export engine — key functions: `evaluateIntake`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine, key functions: `escapeHtml, buildPmTicket, buildStakeholderReply, copyToClipboard`. |
+| `js/utils/triageLogic.js` | Calculation, formatting, scoring, or export engine, key functions: `evaluateIntake`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
@@ -45,7 +45,7 @@ Replace vague last-minute “can you put this up by 3 PM?” emails with a struc
 1. Last-minute emails missing approved copy, photos, or tested donation links derail planned launches and create frantic rework.
 2. Choose the size of the web request, target launch date, and which materials are actually ready to flag missing blockers upfront and generate a clean project ticket plus a polite reply.
 3. Sets calm, transparent expectations across campus partners so web projects launch smoothly and on time.
-4. Most web delays inside Advancement and Alumni Relations don’t happen during the build—they happen because a ticket gets submitted before the copy is approved or the online giving link is tested. That puts the web developer in an impossible spot when a deadline arrives.
+4. Most web delays inside Advancement and Alumni Relations don’t happen during the build, they happen because a ticket gets submitted before the copy is approved or the online giving link is tested. That puts the web developer in an impossible spot when a deadline arrives.
 5. This intake builder shifts that conversation to Day 1. It makes required assets and standard turnaround times transparent, turns every valid request into a clean Asana/Monday ticket, and writes a helpful, diplomatic reply whenever a deadline is too tight or key assets are missing.
 6. Inspect a classic rush request: The tool opens on Last-Minute Gala Flyer Panic (a New Campaign Landing Page requested in 2 business days with only 1 of 4 assets ready). Notice the red Hold / Missing Blockers verdict and realistic SLA window.
 7. Resolve the blockers live: Check off Approved Copy , High-Res Photos , Verified Giving-Form URL , and Leadership Sign-Off , then slide Business Days Until Launch up to 7 days . Watch the status flip to Cleared for Production .
@@ -87,11 +87,11 @@ Use these controls to run checks, add/remove custom rows, reset defaults, copy f
 
 ## 5. Key Jargon Decoded (Live Hover/Tap Tooltips Inside This Tool)
 
-Every specialized term below is automatically underlined with a dotted accent inside the live tool—hover (desktop) or tap (mobile) any of them for a quick plain-English explanation:
+Every specialized term below is automatically underlined with a dotted accent inside the live tool, hover (desktop) or tap (mobile) any of them for a quick explanation:
 
-| Term | Plain-English Meaning | Why It Matters |
+| Term | What It Means | Why It Matters |
 | :--- | :--- | :--- |
-| **SLA (Service Level Agreement)** | A clear written promise on response or turnaround speed—like 'urgent outages get a reply within 2 hours, routine tweaks within 2 business days.' | Prevents frustration because everyone knows what 'fast' actually means up front. |
+| **SLA (Service Level Agreement)** | A clear written promise on response or turnaround speed, like 'urgent outages get a reply within 2 hours, routine tweaks within 2 business days.' | Prevents frustration because everyone knows what 'fast' actually means up front. |
 | **Higher-Ed Advancement** | The combined umbrella of university fundraising, alumni relations, and donor communications that builds long-term financial support for a school. | Every click of friction on an advancement page costs real scholarship and research dollars. |
 
 ## 6. Tips, URL Parameters & Local Preview

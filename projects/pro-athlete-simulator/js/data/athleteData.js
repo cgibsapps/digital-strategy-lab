@@ -29,7 +29,7 @@ export const SPORTS_PROFILES = {
         baseHsToProPct: 0.28,
         avgYouthCost: '$7,500–$18,000/yr (ice time, gear, travel)',
         costSensitivity: 0.90,
-        geoNote: 'Among the highest financial and geographic barriers in sports—rink access, gear upgrades, and AAA travel hockey strongly favor upper-income cold-climate families.'
+        geoNote: 'Among the highest financial and geographic barriers in sports, rink access, gear upgrades, and AAA travel hockey strongly favor upper-income cold-climate families.'
     },
     soccer: {
         id: 'soccer',
@@ -45,7 +45,7 @@ export const SPORTS_PROFILES = {
         baseHsToProPct: 0.05,
         avgYouthCost: '$12,000–$30,000+/yr (private coaching & ITF travel)',
         costSensitivity: 0.95,
-        geoNote: 'Individual sport with no team salary until you crack the Top ~250 worldwide—meaning players self-fund flights, hotels, and coaches for years.'
+        geoNote: 'Individual sport with no team salary until you crack the Top ~250 worldwide, meaning players self-fund flights, hotels, and coaches for years.'
     },
     golf: {
         id: 'golf',
@@ -53,7 +53,7 @@ export const SPORTS_PROFILES = {
         baseHsToProPct: 0.04,
         avgYouthCost: '$10,000–$25,000+/yr (club access, junior tours)',
         costSensitivity: 0.95,
-        geoNote: 'Course access, swing coaches, club fittings, and junior tour entry fees create steep upfront barriers—though pro careers last much longer than collision sports.'
+        geoNote: 'Course access, swing coaches, club fittings, and junior tour entry fees create steep upfront barriers, though pro careers last much longer than collision sports.'
     }
 };
 
@@ -105,7 +105,7 @@ export const SACRIFICE_DECISIONS = [
             injury: -10,
             finance: -4,
             life: +8,
-            verdict: 'HELPS: Over 85% of drafted NFL/NBA/MLB athletes played multiple sports in high school—building better agility and healthier joints.'
+            verdict: 'HELPS: Over 85% of drafted NFL/NBA/MLB athletes played multiple sports in high school, building better agility and healthier joints.'
         }
     },
     {
@@ -202,7 +202,7 @@ export const SACRIFICE_DECISIONS = [
             injury: +8,
             finance: +10,
             life: -30,
-            verdict: 'Small boost to pro edge, huge drop in Life-After-Sports security—remember even pro careers average only 3.3–5 years.'
+            verdict: 'Small boost to pro edge, huge drop in Life-After-Sports security, remember even pro careers average only 3.3–5 years.'
         },
         optB: {
             label: 'Train smart AND finish an employable degree/network',

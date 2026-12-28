@@ -25,7 +25,7 @@ export const DESTINATIONS = [
     {
         id: 'vienna-at', name: 'Vienna, Austria', continent: 'Europe', tier: 'classic',
         lat: 48.2082, lng: 16.3738,
-        blurb: 'Magical height restricted, mixed use city packed with grand architecture, effortless transit, and endless world class museums where walking anywhere feels effortless.',
+        blurb: 'Magical height restricted, mixed use city packed with grand architecture, smooth transit, and endless world class museums where walking anywhere feels smooth.',
         tempF: [38, 42, 51, 61, 70, 76, 80, 79, 70, 59, 47, 40],
         rain: [26, 24, 28, 30, 36, 38, 36, 34, 30, 28, 30, 28],
         crowd: [45, 44, 58, 70, 78, 84, 88, 86, 76, 68, 56, 88],
@@ -34,7 +34,7 @@ export const DESTINATIONS = [
     {
         id: 'nyc', name: 'New York City, USA', continent: 'North America', tier: 'classic',
         lat: 40.7128, lng: -74.0060,
-        blurb: 'World-class museums, neighborhood food, and Broadway—far calmer in crisp late spring and autumn.',
+        blurb: 'World-class museums, neighborhood food, and Broadway, far calmer in crisp late spring and autumn.',
         tempF: [39, 42, 50, 62, 72, 80, 85, 84, 76, 65, 54, 44],
         rain: [32, 30, 36, 36, 38, 36, 34, 34, 30, 28, 30, 32],
         crowd: [52, 48, 64, 78, 86, 92, 95, 93, 88, 85, 82, 98],
@@ -43,7 +43,7 @@ export const DESTINATIONS = [
     {
         id: 'oaxaca', name: 'Oaxaca City, Mexico', continent: 'North America', tier: 'niche',
         lat: 17.0732, lng: -96.7266,
-        blurb: 'Mole, mezcal, Zapotec ruins, and colorful colonial courtyards—skip peak Day of the Dead surge for quiet sunny weeks.',
+        blurb: 'Mole, mezcal, Zapotec ruins, and colorful colonial courtyards, skip peak Day of the Dead surge for quiet sunny weeks.',
         tempF: [77, 81, 86, 88, 86, 81, 80, 80, 78, 79, 79, 77],
         rain: [5, 6, 10, 20, 42, 68, 62, 60, 72, 34, 12, 6],
         crowd: [68, 64, 70, 72, 52, 46, 86, 54, 48, 92, 95, 84],
@@ -52,7 +52,7 @@ export const DESTINATIONS = [
     {
         id: 'quebec-city', name: 'Québec City, Canada', continent: 'North America', tier: 'niche',
         lat: 46.8139, lng: -71.2080,
-        blurb: 'Cobblestone walled old town with European cafe energy—early autumn foliage and late spring dodge cruise crowds.',
+        blurb: 'Cobblestone walled old town with European cafe energy, early autumn foliage and late spring dodge cruise crowds.',
         tempF: [19, 23, 34, 48, 63, 72, 77, 75, 66, 52, 38, 25],
         rain: [40, 34, 34, 36, 40, 42, 42, 40, 38, 38, 40, 42],
         crowd: [56, 74, 42, 38, 58, 78, 95, 96, 82, 76, 40, 78],
@@ -70,7 +70,7 @@ export const DESTINATIONS = [
     {
         id: 'banff', name: 'Banff & Canmore, Canada', continent: 'North America', tier: 'classic',
         lat: 51.1784, lng: -115.5708,
-        blurb: 'Glacier-fed turquoise lakes and dramatic Rockies peaks—June and late September skip gridlocked parking lots.',
+        blurb: 'Glacier-fed turquoise lakes and dramatic Rockies peaks, June and late September skip gridlocked parking lots.',
         tempF: [25, 31, 39, 48, 58, 65, 72, 70, 61, 48, 32, 24],
         rain: [24, 20, 22, 26, 36, 44, 34, 34, 28, 22, 24, 24],
         crowd: [64, 66, 62, 42, 56, 78, 98, 100, 76, 48, 44, 78],
@@ -90,7 +90,7 @@ export const DESTINATIONS = [
     {
         id: 'buenos-aires', name: 'Buenos Aires, Argentina', continent: 'South America', tier: 'classic',
         lat: -34.6037, lng: -58.3816,
-        blurb: 'Grand European boulevards, steakhouse culture, and jacaranda blooms—October/November and April shine.',
+        blurb: 'Grand European boulevards, steakhouse culture, and jacaranda blooms, October/November and April shine.',
         tempF: [85, 83, 79, 72, 65, 59, 58, 62, 66, 72, 78, 83],
         rain: [34, 34, 36, 34, 28, 24, 24, 24, 26, 36, 36, 36],
         crowd: [86, 84, 78, 66, 56, 52, 68, 58, 64, 76, 84, 90],
@@ -99,7 +99,7 @@ export const DESTINATIONS = [
     {
         id: 'cusco', name: 'Cusco & Sacred Valley, Peru', continent: 'South America', tier: 'classic',
         lat: -13.5319, lng: -71.9675,
-        blurb: 'Incan stone alleys and Andean trails—April/May and October bring lush green valleys with far smaller crowds.',
+        blurb: 'Incan stone alleys and Andean trails, April/May and October bring lush green valleys with far smaller crowds.',
         tempF: [66, 66, 67, 68, 68, 67, 67, 69, 69, 70, 70, 68],
         rain: [74, 70, 62, 32, 12, 6, 6, 10, 22, 36, 48, 68],
         crowd: [54, 48, 52, 66, 78, 96, 98, 94, 80, 72, 62, 68],
@@ -146,7 +146,7 @@ export const DESTINATIONS = [
     {
         id: 'lisbon', name: 'Lisbon, Portugal', continent: 'Europe', tier: 'classic',
         lat: 38.7223, lng: -9.1393,
-        blurb: 'Tiled hillsides, Atlantic light, and pastel de nata—April/May and October dodge peak summer tram queues.',
+        blurb: 'Tiled hillsides, Atlantic light, and pastel de nata, April/May and October dodge peak summer tram queues.',
         tempF: [59, 61, 65, 68, 72, 78, 82, 83, 79, 73, 65, 60],
         rain: [38, 34, 28, 26, 20, 8, 4, 4, 14, 30, 38, 40],
         crowd: [46, 48, 64, 76, 82, 92, 98, 100, 88, 74, 52, 58],
@@ -155,7 +155,7 @@ export const DESTINATIONS = [
     {
         id: 'rome', name: 'Rome, Italy', continent: 'Europe', tier: 'classic',
         lat: 41.9028, lng: 12.4964,
-        blurb: 'Ancient ruins and neighborhood trattorias—skip blistering July crowds for golden October or crisp March.',
+        blurb: 'Ancient ruins and neighborhood trattorias, skip blistering July crowds for golden October or crisp March.',
         tempF: [54, 56, 61, 66, 74, 82, 88, 88, 80, 72, 62, 55],
         rain: [34, 32, 30, 30, 24, 14, 8, 10, 24, 34, 40, 36],
         crowd: [48, 50, 68, 84, 90, 96, 100, 94, 90, 80, 56, 66],
@@ -173,7 +173,7 @@ export const DESTINATIONS = [
     {
         id: 'kotor', name: 'Kotor, Montenegro', continent: 'Europe', tier: 'niche',
         lat: 42.4247, lng: 18.7712,
-        blurb: 'Dramatic fjord-like Adriatic bay framed by Venetian walls—May and late September beat August cruise ships.',
+        blurb: 'Dramatic fjord-like Adriatic bay framed by Venetian walls, May and late September beat August cruise ships.',
         tempF: [53, 55, 60, 67, 75, 83, 89, 89, 81, 72, 62, 55],
         rain: [44, 42, 38, 34, 24, 16, 10, 12, 26, 38, 48, 48],
         crowd: [24, 24, 34, 48, 64, 82, 96, 100, 72, 44, 28, 26],
@@ -182,7 +182,7 @@ export const DESTINATIONS = [
     {
         id: 'ghent', name: 'Ghent, Belgium', continent: 'Europe', tier: 'niche',
         lat: 51.0543, lng: 3.7174,
-        blurb: 'Medieval canals, lively university energy, craft beer, and castles—all the charm of Bruges with half the tourists.',
+        blurb: 'Medieval canals, lively university energy, craft beer, and castles, all the charm of Bruges with half the tourists.',
         tempF: [43, 45, 51, 58, 65, 70, 74, 73, 67, 59, 50, 44],
         rain: [40, 36, 36, 32, 34, 36, 36, 36, 36, 38, 42, 42],
         crowd: [34, 36, 48, 62, 70, 76, 86, 84, 68, 56, 42, 64],
@@ -202,7 +202,7 @@ export const DESTINATIONS = [
     {
         id: 'cape-town', name: 'Cape Town, South Africa', continent: 'Africa', tier: 'classic',
         lat: -33.9249, lng: 18.4241,
-        blurb: 'Table Mountain hikes, Cape Winelands, and coastal penguins—March/April and November deliver warm sun and lower rates.',
+        blurb: 'Table Mountain hikes, Cape Winelands, and coastal penguins, March/April and November deliver warm sun and lower rates.',
         tempF: [79, 80, 78, 73, 68, 64, 63, 64, 67, 71, 74, 77],
         rain: [10, 10, 12, 22, 36, 46, 44, 42, 28, 18, 14, 12],
         crowd: [94, 92, 78, 66, 48, 40, 42, 44, 54, 68, 80, 98],
@@ -211,7 +211,7 @@ export const DESTINATIONS = [
     {
         id: 'marrakech', name: 'Marrakech, Morocco', continent: 'Africa', tier: 'classic',
         lat: 31.6295, lng: -7.9811,
-        blurb: 'Lantern-lit riads, spice souks, and Atlas Mountain day trips—spring and autumn dodge 100°F summer heat.',
+        blurb: 'Lantern-lit riads, spice souks, and Atlas Mountain day trips, spring and autumn dodge 100°F summer heat.',
         tempF: [65, 69, 74, 78, 84, 92, 99, 98, 91, 82, 73, 67],
         rain: [16, 16, 16, 14, 10, 4, 2, 4, 8, 12, 16, 16],
         crowd: [64, 68, 82, 90, 84, 64, 56, 58, 74, 88, 76, 82],
@@ -238,7 +238,7 @@ export const DESTINATIONS = [
     {
         id: 'swakopmund', name: 'Swakopmund, Namibia', continent: 'Africa', tier: 'niche',
         lat: -22.6784, lng: 14.5258,
-        blurb: 'Where towering golden Namib desert dunes plunge straight into the cool Atlantic—surreal landscapes and zero mega-crowds.',
+        blurb: 'Where towering golden Namib desert dunes plunge straight into the cool Atlantic, surreal landscapes and zero mega-crowds.',
         tempF: [72, 73, 73, 71, 70, 68, 66, 65, 65, 67, 69, 71],
         rain: [4, 6, 6, 2, 2, 2, 2, 2, 2, 2, 2, 4],
         crowd: [64, 52, 50, 56, 58, 60, 74, 78, 72, 68, 58, 80],
@@ -258,7 +258,7 @@ export const DESTINATIONS = [
     {
         id: 'kyoto', name: 'Kyoto, Japan', continent: 'Asia', tier: 'classic',
         lat: 35.0116, lng: 135.7681,
-        blurb: 'Cedar temples and lantern alleys—late May and early December deliver crisp calm right outside cherry-blossom peaks.',
+        blurb: 'Cedar temples and lantern alleys, late May and early December deliver crisp calm right outside cherry-blossom peaks.',
         tempF: [48, 50, 57, 68, 76, 82, 89, 91, 84, 73, 62, 52],
         rain: [22, 24, 34, 34, 38, 54, 50, 36, 42, 30, 24, 20],
         crowd: [56, 58, 86, 100, 76, 62, 72, 74, 66, 82, 98, 64],
@@ -267,7 +267,7 @@ export const DESTINATIONS = [
     {
         id: 'bangkok', name: 'Bangkok, Thailand', continent: 'Asia', tier: 'classic',
         lat: 13.7563, lng: 100.5018,
-        blurb: 'River ferries, gilded shrines, and legendary street food—November and February balance comfortable warmth and dry skies.',
+        blurb: 'River ferries, gilded shrines, and legendary street food, November and February balance comfortable warmth and dry skies.',
         tempF: [90, 92, 94, 96, 94, 92, 91, 91, 90, 90, 89, 89],
         rain: [6, 10, 16, 26, 52, 50, 52, 56, 70, 62, 24, 8],
         crowd: [92, 88, 78, 74, 58, 56, 62, 64, 54, 66, 84, 96],
@@ -314,7 +314,7 @@ export const DESTINATIONS = [
     {
         id: 'sydney', name: 'Sydney, Australia', continent: 'Oceania', tier: 'classic',
         lat: -33.8688, lng: 151.2093,
-        blurb: 'Harbor ferries, cliffside ocean walks, and specialty coffee—March/April and October/November hit warm perfection.',
+        blurb: 'Harbor ferries, cliffside ocean walks, and specialty coffee, March/April and October/November hit warm perfection.',
         tempF: [79, 79, 77, 73, 68, 63, 62, 65, 69, 72, 75, 78],
         rain: [34, 38, 40, 36, 32, 36, 26, 24, 24, 26, 30, 30],
         crowd: [92, 86, 76, 70, 56, 52, 54, 56, 64, 74, 82, 96],
@@ -323,7 +323,7 @@ export const DESTINATIONS = [
     {
         id: 'queenstown', name: 'Queenstown, New Zealand', continent: 'Oceania', tier: 'classic',
         lat: -45.0312, lng: 168.6626,
-        blurb: 'Alpine lake framed by the Remarkables—April autumn foliage and November spring skip both ski and summer surges.',
+        blurb: 'Alpine lake framed by the Remarkables, April autumn foliage and November spring skip both ski and summer surges.',
         tempF: [72, 71, 66, 59, 52, 46, 46, 50, 55, 60, 65, 69],
         rain: [30, 26, 28, 28, 30, 30, 26, 28, 30, 32, 30, 32],
         crowd: [94, 90, 74, 62, 46, 62, 86, 84, 64, 58, 68, 92],
@@ -359,7 +359,7 @@ export const DESTINATIONS = [
     {
         id: 'nadi-fiji', name: 'Savusavu & Fiji Outer Islands', continent: 'Oceania', tier: 'niche',
         lat: -16.7789, lng: 179.3333,
-        blurb: 'Lush volcanic bays, coral reefs, and warm village hospitality—May and October dodge cyclone rains and winter surges.',
+        blurb: 'Lush volcanic bays, coral reefs, and warm village hospitality, May and October dodge cyclone rains and winter surges.',
         tempF: [87, 88, 87, 86, 84, 83, 82, 82, 83, 84, 86, 87],
         rain: [64, 64, 66, 50, 32, 22, 18, 20, 24, 34, 48, 58],
         crowd: [64, 52, 48, 58, 64, 78, 92, 90, 82, 72, 62, 84],

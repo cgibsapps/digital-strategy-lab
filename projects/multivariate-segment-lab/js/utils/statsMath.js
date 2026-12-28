@@ -97,15 +97,15 @@ export function buildStrategyMemo(seg, state, sig) {
     const cellSample = Math.round((seg.size * (state.samplePct / 100)) / 4);
 
     return [
-        `SEGMENT MULTIVARIATE STRATEGY MEMO — ${seg.label.toUpperCase()}`,
+        `SEGMENT MULTIVARIATE STRATEGY MEMO, ${seg.label.toUpperCase()}`,
         `Segment Size: ${seg.size.toLocaleString('en-US')} | Test Sample: ${state.samplePct}% (${cellSample.toLocaleString('en-US')}/cell)`,
-        `Open Rate (${state.filterMpp ? 'Apple MPP Filtered — True Human' : 'Raw Unfiltered incl. Apple Bots'}): ${openRate.toFixed(1)}%`,
+        `Open Rate (${state.filterMpp ? 'Apple MPP Filtered, True Human' : 'Raw Unfiltered incl. Apple Bots'}): ${openRate.toFixed(1)}%`,
         '==================================================',
         '',
         `WINNING CELL: ${winner.name}`,
         `  • CTR: ${winner.ctrPct.toFixed(2)}% (+${liftPct}% lift vs. Control ${control.ctrPct.toFixed(2)}%)`,
         `  • Paid Conversion Rate: ${winner.convPct.toFixed(2)}% (vs. Control ${control.convPct.toFixed(2)}%)`,
-        `  • Statistical Confidence: ${sig.confidencePct}% (z = ${sig.z}) — ${sig.significant95 ? 'CLEARED FOR 80% HOLDOUT ROLLOUT' : 'HOLD — INCREASE SAMPLE SIZE BEFORE CALLING WINNER'}`,
+        `  • Statistical Confidence: ${sig.confidencePct}% (z = ${sig.z}), ${sig.significant95 ? 'CLEARED FOR 80% HOLDOUT ROLLOUT' : 'HOLD, INCREASE SAMPLE SIZE BEFORE CALLING WINNER'}`,
         '',
         `STRATEGIC RECOMMENDATION:`,
         `  ${seg.recommendation}`,
@@ -119,10 +119,10 @@ export function buildCustomCampaignMemo(evalRes, primaryMetric) {
     const best = evalRes.bestVariant;
     const isControlBest = best.id === evalRes.control.id;
     const verdict = isControlBest
-        ? 'KEEP CONTROL — No test variant outperformed Control.'
+        ? 'KEEP CONTROL, No test variant outperformed Control.'
         : best.significant95 && best.z > 0
-            ? `ROLL OUT WINNER (${best.name}) — Statistically significant +${best.liftPct}% lift (${best.confidencePct}% confidence, z=${best.z}).`
-            : `INCONCLUSIVE — ${best.name} leads by +${best.liftPct}% (${best.confidencePct}% confidence), needs ~${best.neededPerCell.toLocaleString('en-US')} total sends/cell for 95% certainty.`;
+            ? `ROLL OUT WINNER (${best.name}), Statistically significant +${best.liftPct}% lift (${best.confidencePct}% confidence, z=${best.z}).`
+            : `INCONCLUSIVE, ${best.name} leads by +${best.liftPct}% (${best.confidencePct}% confidence), needs ~${best.neededPerCell.toLocaleString('en-US')} total sends/cell for 95% certainty.`;
 
     return [
         `CUSTOM A/B & MULTIVARIATE TEST VERDICT (PRIMARY KPI: ${metricLabel.toUpperCase()})`,

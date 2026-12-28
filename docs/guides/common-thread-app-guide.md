@@ -1,14 +1,14 @@
-# Common Thread: Real-Feel Interactive Web App — Complete Guide & Step-by-Step User Manual
+# Common Thread: Real-Feel Interactive Web App, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 07 — Social Connection & Human-Centered Experiments  
+**Track:** Track 07, Social Connection & Human-Centered Experiments  
 **Category Tag:** Common Thread • Part 4 of 4 • Interactive Web App  
 **Live Tool:** `https://cgibsonlab.com/projects/common-thread-app/`  
 **Source Folder:** `/projects/common-thread-app/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/common-thread-app))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Send-to-a-friend consumer prototype in The Loom & Stitch and Golden Hour Patio themes: Thursday night planner, 14-question match quiz (with a visual art pick), live camera/photo vault, evening round cards, mystery clues, and working 72-hour match chat.
 
@@ -40,10 +40,10 @@ Send-to-a-friend consumer prototype in The Loom & Stitch and Golden Hour Patio t
 | `js/components/welcomeView.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/data/appData.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: 16 locals, 24 locals, Adams Morgan, Dupont Circle, Shaw). |
 | `js/data/themes.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: The Loom & Stitch, Golden Hour Patio). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/services/appStore.js` | Calculation, formatting, scoring, or export engine — key functions: `getStoredSharedTheme, setStoredSharedTheme, createFreshAppState, loadAppState, saveAppState, populateDemoUser`. |
-| `js/services/matchingService.js` | Calculation, formatting, scoring, or export engine — key functions: `extractUserTraits, scoreProfile, pairScore, getClusteredPool, getBondingPoints, getTailoredDateSpot`. |
-| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine — key functions: `escapeHtml, shuffleArray, formatClock, playSoftChime, copyToClipboard, renderDoorQrSvg`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/services/appStore.js` | Calculation, formatting, scoring, or export engine, key functions: `getStoredSharedTheme, setStoredSharedTheme, createFreshAppState, loadAppState, saveAppState, populateDemoUser`. |
+| `js/services/matchingService.js` | Calculation, formatting, scoring, or export engine, key functions: `extractUserTraits, scoreProfile, pairScore, getClusteredPool, getBondingPoints, getTailoredDateSpot`. |
+| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine, key functions: `escapeHtml, shuffleArray, formatClock, playSoftChime, copyToClipboard, renderDoorQrSvg`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
@@ -83,13 +83,13 @@ Start fast by selecting from the pre-loaded options baked into this tool (then c
 * **16 locals**, **24 locals**, **Adams Morgan**, **Dupont Circle**, **Shaw**, **Capitol Hill**, **real talks**, **skipping small talk**, **easy chemistry**, **team trivia**, **board games**, **wine & vinyl**
 
 **4. Text, Number, Date & Paste Inputs**
-* **Private 1-line note for Friday morning (only you see this)** (`text` input) — e.g. *"e.g., hilarious Lisbon story, ask about trivia!"*
+* **Private 1-line note for Friday morning (only you see this)** (`text` input), e.g. *"e.g., hilarious Lisbon story, ask about trivia!"*
 * **Send a note...** (`text` input)
-* **First name** (`text` input) — e.g. *"e.g., Jordan"*
+* **First name** (`text` input), e.g. *"e.g., Jordan"*
 * **Age (21+ for DC bar venues)** (`number` input)
-* **Mobile number (SMS check)** (`tel` input) — e.g. *"(202) 555-0194"*
-* **Your DC neighborhood** (`text` input) — e.g. *"Adams Morgan, Shaw..."*
-* **One fun fact about you (used anonymously in the day-before room tease)** (`text` input) — e.g. *"e.g., once biked the entire C&O Canal towpath"*
+* **Mobile number (SMS check)** (`tel` input), e.g. *"(202) 555-0194"*
+* **Your DC neighborhood** (`text` input), e.g. *"Adams Morgan, Shaw..."*
+* **One fun fact about you (used anonymously in the day-before room tease)** (`text` input), e.g. *"e.g., once biked the entire C&O Canal towpath"*
 * **vaultFileInput** (`file` input)
 
 **5. Action, Calculation & Export Buttons**
@@ -98,11 +98,11 @@ Use these controls to run checks, add/remove custom rows, reset defaults, copy f
 
 ## 5. Key Jargon Decoded (Live Hover/Tap Tooltips Inside This Tool)
 
-Every specialized term below is automatically underlined with a dotted accent inside the live tool—hover (desktop) or tap (mobile) any of them for a quick plain-English explanation:
+Every specialized term below is automatically underlined with a dotted accent inside the live tool, hover (desktop) or tap (mobile) any of them for a quick explanation:
 
-| Term | Plain-English Meaning | Why It Matters |
+| Term | What It Means | Why It Matters |
 | :--- | :--- | :--- |
-| **PII (Personally Identifiable Information)** | Private details that can identify a real person—like full legal name, phone number, home address, email, or face photo. | Zero-PII web prototypes let anyone test an idea safely without risking real people’s privacy. |
+| **PII (Personally Identifiable Information)** | Private details that can identify a real person, like full legal name, phone number, home address, email, or face photo. | Zero-PII web prototypes let anyone test an idea safely without risking real people’s privacy. |
 
 ## 6. Tips, URL Parameters & Local Preview
 

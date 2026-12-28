@@ -1,8 +1,8 @@
 /**
- * Daily Optimal Parlay Engine (2 to 25 Legs) — 3 Modes (v2.3):
- *   1. most_probable     — Highest Hit Rate (cleanest favorites evenly across sports)
- *   2. balanced_overlap  — Sweet-Spot Overlap of Most Probable & Most Lucrative (log2-adaptive F_beta Harmonic Mean)
- *   3. most_lucrative    — Highest Clean Payout (highest-value non-trap underdogs evenly across sports)
+ * Daily Optimal Parlay Engine (2 to 25 Legs), 3 Modes (v2.3):
+ *   1. most_probable, Highest Hit Rate (cleanest favorites evenly across sports)
+ *   2. balanced_overlap, Sweet-Spot Overlap of Most Probable & Most Lucrative (log2-adaptive F_beta Harmonic Mean)
+ *   3. most_lucrative, Highest Clean Payout (highest-value non-trap underdogs evenly across sports)
  *
  * Includes contextual per-sport explanations, factual toss-up / not-guaranteed risk breakdowns,
  * and Same-Sport / Flip-Side / Other-Sport alternate leg options with zero duplicate games.
@@ -37,7 +37,7 @@ function computeProbableScore(pick) {
  * - At 2-4 legs (beta ~1.0-1.3): targets competitive coin-flips & live mild dogs (-115 to +165).
  * - At 5-12 legs (beta ~1.45-1.9): blends tight favorites (-175 to -115) & value dogs (+100 to +140).
  * - At 15-25 legs (beta ~2.0-2.25): leans into strong low-vig favorites (-250 to -140) so 15-25L
- *   builds stay genuinely mid-range between Most Probable and Most Lucrative without exploding to trillions.
+ *   builds stay mid-range between Most Probable and Most Lucrative without exploding to trillions.
  */
 function computeOverlapScore(pick, legCount = 5) {
     const beta = 1.0 + 0.34 * Math.log2(Math.max(2, legCount) / 2.0);
@@ -123,7 +123,7 @@ export function buildSportContextExplanation(pick, sportStats, strategy, rankInS
             ? `an ultra-tight ${formatPct(pick.hold, 1)} FanDuel hold`
             : `a ${formatPct(pick.hold, 1)} FanDuel hold`;
         sentences.push(
-            `Ranked #${rankInSport} of ${totalInSport} ${sportName} games for clean payout value at ${formatAmerican(pick.ml)} (${payMult}x multiplier) with ${vigNote} and ${formatPct(pick.bonusConversion, 1)} Bonus Bet conversion${pick.isTrapLongshot ? ' (trap override enabled)' : ' — passing the Power-Devig trap filter'}.`
+            `Ranked #${rankInSport} of ${totalInSport} ${sportName} games for clean payout value at ${formatAmerican(pick.ml)} (${payMult}x multiplier) with ${vigNote} and ${formatPct(pick.bonusConversion, 1)} Bonus Bet conversion${pick.isTrapLongshot ? ' (trap override enabled)' : ', passing the Power-Devig trap filter'}.`
         );
     }
 
@@ -170,18 +170,18 @@ export function buildTossUpAnalysis(pick, cachedIntel = null) {
         badge = 'HIGH VARIANCE UPSET';
         tone = 'danger';
     } else if (pick.trueProb > 0.72) {
-        badge = 'FAVORITE — NOT A LOCK';
+        badge = 'FAVORITE, NOT A LOCK';
         tone = 'cyan';
     }
 
     const risks = [];
 
     if (pick.trueProb >= 0.42 && pick.trueProb <= 0.58) {
-        risks.push(`Near coin-flip market (${formatPct(pick.trueProb, 1)} win vs. ${formatPct(loseProb, 1)} fail) — functionally a toss-up where one late possession or bounce decides the ticket.`);
+        risks.push(`Near coin-flip market (${formatPct(pick.trueProb, 1)} win vs. ${formatPct(loseProb, 1)} fail), functionally a toss-up where one late possession or bounce decides the ticket.`);
     } else if (pick.trueProb < 0.42) {
         risks.push(`Expected to lose ${formatPct(loseProb, 1)} of the time (~${outOfTenFail} out of 10 games); big payout comes directly from high miss risk.`);
     } else {
-        risks.push(`Still loses ${formatPct(loseProb, 1)} of the time (~1 out of every ${oneInFail} games) — heavy favorites routinely bust multi-leg parlays.`);
+        risks.push(`Still loses ${formatPct(loseProb, 1)} of the time (~1 out of every ${oneInFail} games), heavy favorites routinely bust multi-leg parlays.`);
     }
 
     if (pick.isThreeWay && !pick.isDraw && pick.game.odds?.draw !== null) {
@@ -468,7 +468,7 @@ export function buildDailyOptimalParlay(games, options = {}) {
 
     let slateLimitNote = '';
     if (effectiveTarget < requestedLegs) {
-        slateLimitNote = `Requested ${requestedLegs} legs, but today's filtered slate has ${effectiveTarget} unique eligible games — showing the maximum ${effectiveTarget}-leg balanced parlay. (Tip: check "Include Serie A & La Liga" or clear removed games to add more legs.)`;
+        slateLimitNote = `Requested ${requestedLegs} legs, but today's filtered slate has ${effectiveTarget} unique eligible games, showing the maximum ${effectiveTarget}-leg balanced parlay. (Tip: check "Include Serie A & La Liga" or clear removed games to add more legs.)`;
     }
 
     return {

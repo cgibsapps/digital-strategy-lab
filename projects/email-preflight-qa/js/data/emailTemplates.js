@@ -57,7 +57,7 @@ export const EMAIL_TEMPLATES = [
         id: 'expeditions-offer',
         label: 'Expeditions Flash Offer',
         subject: 'Save $500 on 2027 Small-Ship Arctic & Galápagos Voyages',
-        preheader: 'Limited cabins remaining for spring departures — reserve by Friday.',
+        preheader: 'Limited cabins remaining for spring departures, reserve by Friday.',
         buggyHtml: `<div style="font-family:Arial,sans-serif;">
   <div style="background:#111827;color:#ffffff;padding:12px 14px;font-weight:bold;">EXPEDITIONS TRAVEL ALERT</div>
   <img src="https://placehold.co/560x210/0369a1/ffffff?text=Galapagos+Small+Ship+Voyage" alt="Expedition vessel anchored off volcanic island" style="width:100%;display:block;margin:10px 0;border-radius:6px;">
@@ -68,7 +68,7 @@ export const EMAIL_TEMPLATES = [
   </p>
   <p style="font-size:12px;color:#64748b;">Questions? Reply to our expedition specialists.</p>
 </div>`,
-        cleanPreheader: 'Limited cabins remaining for spring departures — reserve by Friday.',
+        cleanPreheader: 'Limited cabins remaining for spring departures, reserve by Friday.',
         cleanHtml: `<div style="font-family:Arial,sans-serif;">
   <div style="background:#111827;color:#ffffff;padding:12px 14px;font-weight:bold;">EXPEDITIONS TRAVEL ALERT</div>
   <img src="https://placehold.co/560x210/0369a1/ffffff?text=Galapagos+Small+Ship+Voyage" alt="Expedition vessel anchored off volcanic island" style="width:100%;display:block;margin:10px 0;border-radius:6px;">

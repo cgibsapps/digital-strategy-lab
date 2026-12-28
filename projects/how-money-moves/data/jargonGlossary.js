@@ -2,9 +2,9 @@ export const FINANCE_GLOSSARY = [
   {
     "term": "Inflation",
     "title": "Inflation",
-    "plain": "The gradual rise in everyday prices, which quietly shrinks what each dollar in your pocket can buy.",
+    "plain": "The gradual rise in everyday prices, which silently shrinks what each dollar in your pocket can buy.",
     "why": "Cash earning 0.05% in checking loses real purchasing power every single year inflation runs at 3%.",
-    "analogy": "A slow leak in a bicycle tire \u2014 the tire still looks the same size at first glance, until you actually try to ride it."
+    "analogy": "A slow leak in a bicycle tire, the tire still looks the same size at first glance, until you actually try to ride it."
   },
   {
     "term": "Real Return",
@@ -16,9 +16,9 @@ export const FINANCE_GLOSSARY = [
   {
     "term": "Compound Interest",
     "title": "Compound Interest",
-    "plain": "Earning returns on top of your previous returns \u2014 or paying interest on top of unpaid interest.",
-    "why": "It is the single strongest force in finance: it builds wealth effortlessly for savers and buries high-APR borrowers.",
-    "analogy": "A snowball rolling down a long hill \u2014 tiny at the top, unstoppable at the bottom."
+    "plain": "Earning returns on top of your previous returns, or paying interest on top of unpaid interest.",
+    "why": "It is the single strongest force in finance: it builds wealth smoothly for savers and buries high-APR borrowers.",
+    "analogy": "A snowball rolling down a long hill, tiny at the top, unstoppable at the bottom."
   },
   {
     "term": "HYSA",
@@ -53,7 +53,7 @@ export const FINANCE_GLOSSARY = [
     "title": "Amortization",
     "plain": "Paying off a loan through fixed monthly payments where early payments mostly cover interest and later payments mostly pay down principal.",
     "why": "Explains why after 5 years of paying a 30-year mortgage, your loan balance has barely budged.",
-    "analogy": "Shoveling snow while it's still snowing \u2014 early on, most of your effort just keeps up with fresh interest."
+    "analogy": "Shoveling snow while it's still snowing, early on, most of your effort just keeps up with fresh interest."
   },
   {
     "term": "Credit Utilization",
@@ -67,7 +67,7 @@ export const FINANCE_GLOSSARY = [
     "title": "Volatility",
     "plain": "How sharply and frequently an investment's price bounces up and down over time.",
     "why": "Short-term volatility feels scary, but it is NOT the same thing as permanent loss unless you panic-sell.",
-    "analogy": "Turbulence on an airplane \u2014 bumpy and uncomfortable, but rarely crashes the plane."
+    "analogy": "Turbulence on an airplane, bumpy and uncomfortable, but rarely crashes the plane."
   },
   {
     "term": "Diversification",
@@ -87,7 +87,7 @@ export const FINANCE_GLOSSARY = [
     "term": "Market Cap",
     "title": "Market Capitalization (Market Cap)",
     "plain": "The total market price tag of an entire company: Share Price multiplied by Total Shares Outstanding.",
-    "why": "A $50 stock can be 10x larger than a $500 stock \u2014 share price alone tells you nothing about company size.",
+    "why": "A $50 stock can be 10x larger than a $500 stock, share price alone tells you nothing about company size.",
     "analogy": "A $20 pizza cut into 10 slices ($2/slice) isn't 'cheaper' than a $16 pizza cut into 4 slices ($4/slice)."
   },
   {
@@ -101,7 +101,7 @@ export const FINANCE_GLOSSARY = [
     "term": "Bid-Ask Spread",
     "title": "Bid-Ask Spread",
     "plain": "The gap between the highest price a buyer will pay right now (Bid) and the lowest price a seller will accept (Ask).",
-    "why": "It is a hidden transaction cost on every trade \u2014 tiny on Apple, huge on obscure thinly traded stocks.",
+    "why": "It is a hidden transaction cost on every trade, tiny on Apple, huge on obscure thinly traded stocks.",
     "analogy": "The markup between what a used-car dealer pays you for your trade-in and what they sell it for on the lot."
   },
   {
@@ -123,7 +123,7 @@ export const FINANCE_GLOSSARY = [
     "title": "Hedge Fund",
     "plain": "A private investment pool for wealthy institutions and individuals that can use short selling, leverage, and complex bets off-limits to everyday funds.",
     "why": "Originally built to 'hedge' (reduce) market risk, many charge steep '2-and-20' fees that eat up investor gains.",
-    "analogy": "A custom Formula 1 race car \u2014 capable of fancy maneuvers, super expensive to maintain, and easy to crash if pushed too hard."
+    "analogy": "A custom Formula 1 race car, capable of fancy maneuvers, super expensive to maintain, and easy to crash if pushed too hard."
   },
   {
     "term": "2-and-20",
@@ -142,23 +142,23 @@ export const FINANCE_GLOSSARY = [
   {
     "term": "Private Equity",
     "title": "Private Equity (PE)",
-    "plain": "Firms that buy entire companies (often using large amounts of borrowed money \u2014 a leveraged buyout), restructure them, and aim to resell them in 3\u20137 years.",
-    "why": "Drives huge chunks of the real economy \u2014 from healthcare clinics to software firms \u2014 using heavy debt to amplify returns.",
+    "plain": "Firms that buy entire companies (often using large amounts of borrowed money, a leveraged buyout), restructure them, and aim to resell them in 3\u20137 years.",
+    "why": "Drives huge chunks of the real economy, from healthcare clinics to software firms, using heavy debt to amplify returns.",
     "analogy": "House-flipping on a billion-dollar scale, using a big mortgage to buy the business and renovate it for resale."
   },
   {
     "term": "Venture Capital",
     "title": "Venture Capital (VC)",
     "plain": "Early-stage investors who fund risky startups in exchange for ownership stakes, expecting most to fail and 1 or 2 mega-winners to pay for the entire fund.",
-    "why": "Explains why tech startups chase hyper-growth instead of steady modest profits \u2014 VCs need 20x\u2013100x outliers.",
+    "why": "Explains why tech startups chase hyper-growth instead of steady modest profits, VCs need 20x\u2013100x outliers.",
     "analogy": "Backing 20 garage bands knowing 17 will break up, 2 will pay rent, and 1 might become The Beatles."
   },
   {
     "term": "Duration",
     "title": "Bond Duration",
     "plain": "A measure of how violently a bond's market price drops when interest rates rise (or jumps when rates fall).",
-    "why": "Long-term 30-year bonds can lose 30%+ of their market value in a single year when interest rates jump \u2014 even if the borrower never defaults!",
-    "analogy": "Standing at the far end of a long seesaw \u2014 a tiny tilt in the middle launches you way up or way down."
+    "why": "Long-term 30-year bonds can lose 30%+ of their market value in a single year when interest rates jump, even if the borrower never defaults!",
+    "analogy": "Standing at the far end of a long seesaw, a tiny tilt in the middle launches you way up or way down."
   },
   {
     "term": "Call Option",
@@ -170,14 +170,14 @@ export const FINANCE_GLOSSARY = [
   {
     "term": "Put Option",
     "title": "Put Option",
-    "plain": "A contract giving you the RIGHT to sell a stock at a locked-in price before a deadline \u2014 gaining value when the stock crashes.",
+    "plain": "A contract giving you the RIGHT to sell a stock at a locked-in price before a deadline, gaining value when the stock crashes.",
     "why": "Institutions use puts as crash insurance on their portfolios; speculators use them to bet on drops without unlimited short-squeeze risk.",
-    "analogy": "Buying car insurance \u2014 you hope you don't crash, and the policy expires unused if everything goes smoothly."
+    "analogy": "Buying car insurance, you hope you don't crash, and the policy expires unused if everything goes smoothly."
   },
   {
     "term": "Margin Call",
     "title": "Margin Call",
-    "plain": "A broker's demand to deposit emergency cash immediately \u2014 or have your investments forcibly sold at the bottom \u2014 because your borrowed leverage got too risky.",
+    "plain": "A broker's demand to deposit emergency cash immediately, or have your investments forcibly sold at the bottom, because your borrowed leverage got too risky.",
     "why": "Leverage turns temporary dips into permanent wipeouts by forcing you to sell at the worst exact moment.",
     "analogy": "A pawnshop selling your watch the moment your collateral falls below what you owe."
   },
@@ -192,14 +192,14 @@ export const FINANCE_GLOSSARY = [
     "term": "Income Statement",
     "title": "Income Statement (P&L)",
     "plain": "A company's scoreboard over a quarter or year: Revenue minus Expenses equals Net Income (Profit).",
-    "why": "Measures accounting profitability \u2014 NOT actual cash hitting the bank account.",
+    "why": "Measures accounting profitability, NOT actual cash hitting the bank account.",
     "analogy": "A movie showing how many points a team scored this season (whereas the Balance Sheet is a freeze-frame photograph)."
   },
   {
     "term": "Cash Flow Statement",
     "title": "Cash Flow Statement",
     "plain": "Tracks actual dollars entering and leaving the company's bank account across Operations, Investments, and Financing.",
-    "why": "The ultimate truth detector in corporate finance \u2014 companies can fake accounting profit for a while, but they cannot fake bank cash.",
+    "why": "The ultimate truth detector in corporate finance, companies can fake accounting profit for a while, but they cannot fake bank cash.",
     "analogy": "Your actual checking account ledger, ignoring IOUs and promises until money truly clears."
   },
   {
@@ -207,7 +207,7 @@ export const FINANCE_GLOSSARY = [
     "title": "Accounts Receivable",
     "plain": "Money customers owe a business for goods or services already delivered on credit.",
     "why": "Counts as revenue on the Income Statement right away, even though $0 of cash has actually arrived yet.",
-    "analogy": "An IOU tab at a diner \u2014 you booked the sale, but you can't pay your cooks with IOUs."
+    "analogy": "An IOU tab at a diner, you booked the sale, but you can't pay your cooks with IOUs."
   },
   {
     "term": "Depreciation",
@@ -220,7 +220,7 @@ export const FINANCE_GLOSSARY = [
     "term": "Free Cash Flow",
     "title": "Free Cash Flow (FCF)",
     "plain": "The true surplus cash a business generates after paying all operating bills AND maintaining its equipment and buildings (CapEx).",
-    "why": "The single number CFOs and top investors care most about \u2014 it's the real cash available to grow, pay down debt, or reward owners.",
+    "why": "The single number CFOs and top investors care most about, it's the real cash available to grow, pay down debt, or reward owners.",
     "analogy": "Your leftover paycheck AFTER rent, groceries, AND keeping your car running so you can keep getting to work."
   },
   {
@@ -249,19 +249,19 @@ export const FINANCE_GLOSSARY = [
     "title": "ROIC (Return on Invested Capital)",
     "plain": "How much operating profit a company squeezes out of every $100 of debt and shareholder cash invested in the business.",
     "why": "Separates truly great businesses (high ROIC) from mediocre ones that have to burn huge cash just to grow.",
-    "analogy": "Miles-per-gallon for corporate money \u2014 how far the engine goes on each gallon of capital."
+    "analogy": "Miles-per-gallon for corporate money, how far the engine goes on each gallon of capital."
   },
   {
     "term": "Dilution",
     "title": "Equity Dilution",
     "plain": "When a company issues brand-new shares to raise money, shrinking existing owners' percentage slice of the company.",
-    "why": "Owning 10% of a $100M company beats owning 50% of a $2M company \u2014 dilution only hurts if the new money doesn't grow the pie.",
-    "analogy": "Cutting a pizza into more slices \u2014 your slice only shrinks if the pizza itself didn't grow bigger."
+    "why": "Owning 10% of a $100M company beats owning 50% of a $2M company, dilution only hurts if the new money doesn't grow the pie.",
+    "analogy": "Cutting a pizza into more slices, your slice only shrinks if the pizza itself didn't grow bigger."
   },
   {
     "term": "Liquidation Preference",
     "title": "Liquidation Preference",
-    "plain": "A contract clause letting preferred investors (like VCs) get paid back first \u2014 sometimes 1x or 2x their money \u2014 before founders or employees see a dime.",
+    "plain": "A contract clause letting preferred investors (like VCs) get paid back first, sometimes 1x or 2x their money, before founders or employees see a dime.",
     "why": "Explains how a startup can sell for $50 million and leave employees with $0 for their stock options.",
     "analogy": "VIP wristbands that let certain guests take their full share of the buffet before the general line opens."
   },
@@ -276,8 +276,8 @@ export const FINANCE_GLOSSARY = [
     "term": "Marginal Tax Rate",
     "title": "Marginal vs. Effective Tax Rate",
     "plain": "Your marginal rate applies ONLY to the next dollar you earn above a bracket cutoff; your effective rate is your true average tax across all dollars.",
-    "why": "Getting a raise NEVER makes you take home less money \u2014 only the dollars inside the higher tier face the higher rate.",
-    "analogy": "Filling stacked buckets \u2014 overflowing into the 24% bucket never changes the water already sitting in the 12% bucket."
+    "why": "Getting a raise NEVER makes you take home less money, only the dollars inside the higher tier face the higher rate.",
+    "analogy": "Filling stacked buckets, overflowing into the 24% bucket never changes the water already sitting in the 12% bucket."
   },
   {
     "term": "Capital Gains",
@@ -304,7 +304,7 @@ export const FINANCE_GLOSSARY = [
     "term": "VAT",
     "title": "VAT (Value-Added Tax)",
     "plain": "A broad national consumption tax (often 19%\u201325% across Europe) baked into the price of goods and services at every stage of production.",
-    "why": "How high-social-service nations like Denmark and Germany fund universal healthcare and tuition-free college \u2014 everyone pays more at the register, not just billionaires.",
+    "why": "How high-social-service nations like Denmark and Germany fund universal healthcare and tuition-free college, everyone pays more at the register, not just billionaires.",
     "analogy": "A bigger national sales tax built straight into the sticker price on the shelf."
   },
   {
@@ -312,7 +312,7 @@ export const FINANCE_GLOSSARY = [
     "title": "Federal Funds Rate",
     "plain": "The benchmark overnight interest rate set by the Federal Reserve that anchors borrowing costs across the entire economy.",
     "why": "When the Fed raises it, mortgages, car loans, and corporate borrowing get pricier to cool down inflation.",
-    "analogy": "The master thermostat for the entire US economy \u2014 turn it up to cool overheating prices, turn it down to warm up jobs."
+    "analogy": "The master thermostat for the entire US economy, turn it up to cool overheating prices, turn it down to warm up jobs."
   },
   {
     "term": "Quantitative Easing",
@@ -326,14 +326,14 @@ export const FINANCE_GLOSSARY = [
     "title": "Yield Curve (and Inversion)",
     "plain": "A line showing interest rates on government bonds from 3 months to 30 years. Normally longer loans pay more; when short rates exceed long rates, it 'inverts.'",
     "why": "An inverted yield curve means markets expect the central bank will soon have to slash rates due to a coming slowdown.",
-    "analogy": "When umbrellas cost more to rent for 1 hour than for a whole week \u2014 it's a loud signal a storm is expected soon."
+    "analogy": "When umbrellas cost more to rent for 1 hour than for a whole week, it's a loud signal a storm is expected soon."
   },
   {
     "term": "Trade Deficit",
     "title": "Trade Deficit (Current vs. Capital Account)",
-    "plain": "When a country buys more goods from abroad than it sells abroad. Those foreign dollars don't vanish \u2014 foreigners reinvest them right back into US bonds, stocks, and factories.",
+    "plain": "When a country buys more goods from abroad than it sells abroad. Those foreign dollars don't vanish, foreigners reinvest them right back into US bonds, stocks, and factories.",
     "why": "A trade deficit is NOT the same as a company losing money; it mirrors a Capital Account surplus of global investment flowing in.",
-    "analogy": "You run a permanent 'trade deficit' with your grocery store \u2014 you give them cash, they give you food, and you both benefit."
+    "analogy": "You run a permanent 'trade deficit' with your grocery store, you give them cash, they give you food, and you both benefit."
   },
   {
     "term": "Tariff",
@@ -346,21 +346,21 @@ export const FINANCE_GLOSSARY = [
     "term": "Carry Trade",
     "title": "Currency Carry Trade",
     "plain": "Borrowing cheaply in a low-interest-rate currency (historically Japanese Yen) to invest in higher-yielding assets in another currency (like US Treasuries or tech stocks).",
-    "why": "Works quietly for years until the cheap currency suddenly spikes \u2014 triggering violent global market sell-offs as traders rush to unwind.",
-    "analogy": "Picking up pennies in front of a steamroller \u2014 steady easy income right up until the exchange rate snaps back."
+    "why": "Works silently for years until the cheap currency suddenly spikes, triggering violent global market sell-offs as traders rush to unwind.",
+    "analogy": "Picking up pennies in front of a steamroller, steady easy income right up until the exchange rate snaps back."
   },
   {
     "term": "Reserve Currency",
     "title": "Global Reserve Currency ('Exorbitant Privilege')",
     "plain": "A currency (today the US Dollar) that foreign central banks and global businesses hold in huge vaults to settle oil, trade, and emergency debts.",
-    "why": "Lets the US borrow more cheaply than other nations and pay foreign bills in its own currency \u2014 while giving US Fed hikes worldwide ripple effects.",
+    "why": "Lets the US borrow more cheaply than other nations and pay foreign bills in its own currency, while giving US Fed hikes worldwide ripple effects.",
     "analogy": "Being the casino whose chips every other table in town agrees to use as cash."
   },
   {
     "term": "Sovereign Debt",
     "title": "Sovereign Debt",
     "plain": "Money borrowed by a national government through selling Treasury bills and bonds to domestic and foreign investors.",
-    "why": "Nations that borrow in their own currency rarely default outright \u2014 instead, excessive debt creates inflation or currency weakness risk.",
+    "why": "Nations that borrow in their own currency rarely default outright, instead, excessive debt creates inflation or currency weakness risk.",
     "analogy": "A nation's credit line backed by its future tax base and economic output."
   }
 ];

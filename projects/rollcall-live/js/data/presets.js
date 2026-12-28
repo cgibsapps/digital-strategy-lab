@@ -1,5 +1,5 @@
 /**
- * Rollcall Live (v2) — Module Catalog, 10 Anonymized Presets & 12 House Benchmarks
+ * Rollcall Live (v2), Module Catalog, 10 Anonymized Presets & 12 House Benchmarks
  */
 
 export const MODULE_CATALOG = [
@@ -93,7 +93,7 @@ export const ROOM_WEIGHTS = {
 
 function buildGenericRoster(adultCount, kidCount, config = {}) {
   const roster = [];
-  const defaultAirport = config.airport || '—';
+  const defaultAirport = config.airport || ', ';
   const defaultMode = config.mode || 'Driving';
   const origins = config.origins || ['NC', 'DC', 'TX', 'CA', 'WA', 'NY'];
   const windows = config.windows || ['Fri 1:00 PM', 'Fri 1:35 PM', 'Fri 2:10 PM', 'Fri 4:30 PM'];
@@ -115,7 +115,7 @@ function buildGenericRoster(adultCount, kidCount, config = {}) {
       group: groupLabel,
       origin: isLocal ? 'Local' : origins[(i - 1) % origins.length],
       mode: isLocal ? 'Local Transit / Car' : defaultMode,
-      airport: isLocal ? '—' : defaultAirport,
+      airport: isLocal ? ', ' : defaultAirport,
       arrivalTime: windows[(i - 1) % windows.length],
       openSeats: (!isLocal && i % 4 === 1) ? 2 : 0,
       roomTier: tier,
@@ -133,7 +133,7 @@ function buildGenericRoster(adultCount, kidCount, config = {}) {
       group: `Pair ${Math.min(Math.ceil(k / 2), Math.max(1, Math.floor(adultCount / 2)))}`,
       origin: origins[0],
       mode: 'With Parents',
-      airport: '—',
+      airport: ', ',
       arrivalTime: windows[0],
       openSeats: 0,
       roomTier: 'Host / Free',
@@ -345,7 +345,7 @@ export const TRIP_SUGGESTIONS = [
     depositDueDate: '2026-06-01',
     depositHolder: 'Person 1',
     modules: ['details', 'roster', 'outings', 'payments', 'notes'],
-    rosterConfig: { airport: '—', mode: 'Local Transit', origins: ['Local'] },
+    rosterConfig: { airport: ', ', mode: 'Local Transit', origins: ['Local'] },
     extraCosts: [
       { id: 'c1', label: 'Shared Appetizers & Table Minimum', category: 'Venue', amount: 340, payer: 'Person 1', splitType: 'Adults Only' }
     ]
@@ -476,7 +476,7 @@ export function instantiateTripFromSuggestion(suggestion) {
       { id: 'g4', item: 'Shared welcome night snacks & fruit', category: 'Snacks', qtyPerAdult: 0.35, unit: 'trays', claimedBy: '', bought: false, diet: 'GF / Nut-safe' }
     ],
     outings: [
-      { id: 'o1', title: 'Group Sunset Boat / Scenic Tour', costPerPerson: 78, duration: '3 hrs', minGuests: 6, notes: 'Optional group outing — cost splits strictly among opted-in guests.', votes: { must: 4, down: 3, pass: 2, veto: 0 } },
+      { id: 'o1', title: 'Group Sunset Boat / Scenic Tour', costPerPerson: 78, duration: '3 hrs', minGuests: 6, notes: 'Optional group outing, cost splits strictly among opted-in guests.', votes: { must: 4, down: 3, pass: 2, veto: 0 } },
       { id: 'o2', title: 'Local Food Crawl / Casual Group Dinner', costPerPerson: 38, duration: '2.5 hrs', minGuests: 4, notes: 'Easy crowd-pleaser with vegetarian & gluten-free choices.', votes: { must: 6, down: 3, pass: 1, veto: 0 } }
     ],
     destVotes: { obx: 3, '30a': 2, lisbon: 2, nashville: 2 },
@@ -490,7 +490,7 @@ export function instantiateTripFromSuggestion(suggestion) {
       doorCode: 'Sent 48 hours before arrival',
       address: suggestion.location,
       quietHours: '11:00 PM – 7:30 AM (respect neighbors & kids)',
-      checkoutTime: '10:00 AM sharp — strip beds & start dishwasher',
+      checkoutTime: '10:00 AM sharp, strip beds & start dishwasher',
       urgentCare: 'Add nearest urgent care + grocery store before trip'
     }
   };

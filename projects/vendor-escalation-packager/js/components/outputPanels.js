@@ -18,7 +18,7 @@ export function renderDualOutputs(vendorContainer, execContainer, state) {
     if (execContainer) {
         execContainer.innerHTML = `
             <div class="panel-title-row">
-                <h2 id="execHead" class="panel-title">2B. Plain-English Leadership Update</h2>
+                <h2 id="execHead" class="panel-title">2B. Clear Leadership Update</h2>
                 <button type="button" class="btn-primary" id="copyExecUpdateBtn">Copy Leadership Status Update</button>
             </div>
             <p class="audience-note">Audience: VP of Advancement, Annual Giving &amp; Event Directors</p>

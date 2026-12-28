@@ -1,25 +1,25 @@
-# Red-Handed — Plain-English Guide & User Manual
+# Red-Handed, Guide & User Manual
 
 **Live Path:** `/projects/red-handed/` (Vanity route: `/red-handed`)
 **Players:** 4 to 20 &middot; **Themes:** 20 Settings &middot; **Cost:** $0/month (Offline-Ready + Free Cloudflare KV & Workers AI)
 
 ---
 
-## 1. What Red-Handed Is (Plain-English Overview)
+## 1. What Red-Handed Is (Overview)
 
 **Red-Handed** is a pass-and-play murder mystery game generator for living rooms, road trips, and parties. Instead of printing paper packets or forcing someone to memorize a pre-written script, you pick your group size (4–20 people), choose one of 20 themes, optionally add real names, places, or inside jokes, and pass one phone around the room.
 
-**The Core "Aha" Moment:** Nobody starts the game as the murderer. Everyone begins by making ordinary A/B/C/D choices—slipping into a quiet room, pocketing a stray key, dodging an awkward toast. Midway through the timer, the game picks the **Emergent Killer** based on whose path organically collided with the victim. Suddenly, that player's screen quietly turns dark crimson, and their choices shift into wiping prints, planting evidence on another guest, and building an alibi—while other players start witnessing real room overlaps. When the timer ends, every player scans a QR code to receive their own private, murder-free evening summary, and the room debates who did it before unsealing the truth.
+**The Core "Aha" Moment:** Nobody starts the game as the murderer. Everyone begins by making ordinary A/B/C/D choices, slipping into a quiet room, pocketing a stray key, dodging an awkward toast. Midway through the timer, the game picks the **Emergent Killer** based on whose path organically collided with the victim. Suddenly, that player's screen turns dark crimson, and their choices shift into wiping prints, planting evidence on another guest, and building an alibi, while other players start witnessing real room overlaps. When the timer ends, every player scans a QR code to receive their own private, murder-free evening summary, and the room debates who did it before unsealing the truth.
 
 ---
 
 ## 2. Why It Works
 
-Traditional party murder mysteries break down in three predictable ways—and Red-Handed solves each one structurally:
+Traditional party murder mysteries break down in three predictable ways, and Red-Handed solves each one structurally:
 
 * **Zero Pre-Game Prep:** No envelopes, no character sheets, and no printing. You can go from landing on the page to Turn 1 in under 30 seconds.
 * **Mathematically Airtight Continuity:** Rather than letting an AI invent a plot from scratch (which frequently puts one player in two rooms at once), a deterministic **Story-Graph Engine** tracks every room hop, prop, and timestamp. Optional **Cloudflare Workers AI** acts strictly as a prose stylist at the end, locked to the verified facts.
-* **Guaranteed Solvable Clues + Balanced Red Herrings:** Once the Emergent Killer triggers, the engine enforces a **Clue Trail Floor**—ensuring at least 2 to 5 innocent players genuinely witness physical overlaps with the killer, balanced against innocent guests doing mildly shady things so the group actually has to compare timelines.
+* **Guaranteed Solvable Clues + Balanced Red Herrings:** Once the Emergent Killer triggers, the engine enforces a **Clue Trail Floor**: ensuring at least 2 to 5 innocent players witness physical overlaps with the killer, balanced against innocent guests doing mildly shady things so the group actually has to compare timelines.
 * **Dim-Room Safe Crimson Mode:** In a dark living room, a bright red screen reflecting off someone's face gives them away instantly. **Stealth Red Mode** keeps the background dark obsidian and signals killer turns using subtle burgundy hairlines, badges, and button tints.
 * **Single-Device Playing Host Protection:** If the person running the game is also playing, Red-Handed asks before opening the Investigation Board whether to keep the Board on that device (with a thumb-activated **Hold-to-Peek** private dossier that blurs the instant you lift your finger) or cast the public Board to a TV/laptop via QR code so your phone stays strictly private.
 
@@ -27,7 +27,7 @@ Traditional party murder mysteries break down in three predictable ways—and Re
 
 ## 3. How It Works Under the Hood
 
-| File | Plain-English Job |
+| File | Clear Job |
 | :--- | :--- |
 | `projects/red-handed/data/themes.js` | Houses all 20 themes (8 rooms, 8 props, 6 victims with both Noir & Chaotic causes, 5 motives, 4 chaotic triggers, and 6 ambient beats per theme). |
 | `projects/red-handed/data/scenarioTemplates.js` | Combinatorial Act I, Act II/III Innocent, Fatal Catalyst, and Killer Red-Turn A/B/C/D templates with dynamic room/prop/player slots. |
@@ -56,7 +56,7 @@ Traditional party murder mysteries break down in three predictable ways—and Re
 7. Tap **Generate Mystery & Start Turn 1 →**.
 
 ### Segment B: Pass-and-Play Turns
-1. **Privacy Shield Screen:** Shows `"Player X is up"`. Pass the device safely; tap **I am [Name] — Reveal My Turn** only once nobody is looking. *(Non-Playing Game Masters can press and hold **Hold to Peek: Game Master Strip** here to inspect pacing without spoiling players.)*
+1. **Privacy Shield Screen:** Shows `"Player X is up"`. Pass the device safely; tap **I am [Name], Reveal My Turn** only once nobody is looking. *(Non-Playing Game Masters can press and hold **Hold to Peek: Game Master Strip** here to inspect pacing without spoiling players.)*
 2. **Your Turn Card:** Read your timestamp, current room, any **What You Just Witnessed** box (real actions taken by other players earlier!), and choose **A, B, C, or D**.
 3. **Crimson / Red Turns:** Once one player triggers the murder, their screen shifts to crimson/burgundy with a private banner (`YOUR HANDS ARE RED`). They pick between **Wiping Tracks**, **Framing Another Player**, **Building a Public Alibi**, or **Misdirection**.
 4. **Hide & Pass:** After reading your outcome beat, tap **Hide Screen & Pass to Next Player** so the screen clears back to neutral dark obsidian before handing the phone over.
@@ -76,7 +76,7 @@ Traditional party murder mysteries break down in three predictable ways—and Re
 
 ## 5. Key Jargon Decoded
 
-* **Emergent Killer:** A mystery structure where nobody is assigned the killer role at the start—instead, the game promotes whoever's organic choices cross paths with the victim at the midpoint.
+* **Emergent Killer:** A mystery structure where nobody is assigned the killer role at the start, instead, the game promotes whoever's organic choices cross paths with the victim at the midpoint.
 * **Clue Trail Floor:** A fairness rule built into the engine guaranteeing at least 2–5 innocent players witness real physical overlaps with the killer so the mystery is always solvable by logic, never pure guesswork.
 * **Red Herring:** A real but innocent suspicious moment (like someone hiding a note or stepping out of a side room) designed to keep the debate lively without breaking timeline truth.
 * **Cloudflare KV (Key-Value Storage):** Fast, zero-cost edge storage that turns long dossier payloads into tiny 7-character share links that automatically self-delete after 24 hours.

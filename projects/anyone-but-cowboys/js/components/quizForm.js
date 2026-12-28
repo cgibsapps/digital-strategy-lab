@@ -44,7 +44,7 @@ export function renderQuizForm(container, { state, location }) {
 
         ${location.isTexas ? `
             <div class="texas-alert" role="alert">
-                <strong>Texas Drift Alert (ZIP ${escapeHtml(location.zip)}):</strong> Nice try! Even from Dallas/Texas, this engine permanently blocks the Cowboys&mdash;consider the Houston Texans, New Orleans Saints, or Kansas City Chiefs instead!
+                <strong>Texas Drift Alert (ZIP ${escapeHtml(location.zip)}):</strong> Nice try! Even from Dallas/Texas, this engine permanently blocks the Cowboys, consider the Houston Texans, New Orleans Saints, or Kansas City Chiefs instead!
             </div>
         ` : ''}
     `;

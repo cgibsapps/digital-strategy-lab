@@ -1,5 +1,5 @@
 /**
- * MODULE 02: DAILY OPTIMAL PARLAY BUILDER (2 TO 25 LEGS) — v2.3
+ * MODULE 02: DAILY OPTIMAL PARLAY BUILDER (2 TO 25 LEGS), v2.3
  * - 3 Head-to-Head Modes computed live from FanDuel's daily cached slate (0 extra credits):
  *     1. MOST PROBABLE    (Highest Hit Rate)
  *     2. BALANCED OVERLAP (Sweet Spot intersection of Most Probable & Most Lucrative)
@@ -38,7 +38,7 @@ const STRATEGY_TITLES = {
 
 function previewStats(res) {
     if (!res?.parlay) {
-        return { odds: '—', pay: '$0.00', hit: '—', conv: '—' };
+        return { odds: ', ', pay: '$0.00', hit: ', ', conv: ', ' };
     }
     const p = res.parlay;
     return {
@@ -117,7 +117,7 @@ export function renderDailyOptimalParlay(rootEl, games, state, callbacks) {
                 <p class="terminal-kicker">${isCasual ? 'GUIDED_MODE // DAILY BEST PARLAY BUILDER (2–25 GAMES)' : 'MODULE_02 // DAILY OPTIMAL PARLAY BUILDER (2 TO 25 LEGS)'}</p>
                 <h2 class="section-title">Most Probable, Balanced Overlap &amp; Most Lucrative Parlays (2&ndash;25 Legs)</h2>
                 <p class="section-sub">
-                    Automatically builds an <strong>evenly sport-balanced</strong> parlay of any size (2 to FanDuel&rsquo;s 25-leg max) from today&rsquo;s cached FanDuel odds (0 extra credits). Switch between <strong>Most Probable</strong>, <strong>Balanced Overlap</strong> (where probability and payout intersect), and <strong>Most Lucrative</strong>—with per-sport reasoning, toss-up risk notes, and 1-click alternates.
+                    Automatically builds an <strong>evenly sport-balanced</strong> parlay of any size (2 to FanDuel&rsquo;s 25-leg max) from today&rsquo;s cached FanDuel odds (0 extra credits). Switch between <strong>Most Probable</strong>, <strong>Balanced Overlap</strong> (where probability and payout intersect), and <strong>Most Lucrative</strong>: with per-sport reasoning, toss-up risk notes, and 1-click alternates.
                 </p>
             </div>
         </div>
@@ -156,7 +156,7 @@ export function renderDailyOptimalParlay(rootEl, games, state, callbacks) {
                     <span class="strat-badge is-cyan">MODE C // HIGHEST CLEAN PAYOUT</span>
                     <strong>MOST LUCRATIVE (${lucRes.actualLegs}L)</strong>
                 </div>
-                <p class="strat-desc">Each sport&rsquo;s highest-payout non-trap underdogs evenly across sports—blocking fake blowout traps via Power Devig.</p>
+                <p class="strat-desc">Each sport&rsquo;s highest-payout non-trap underdogs evenly across sports, blocking fake blowout traps via Power Devig.</p>
                 <div class="strat-preview-nums">
                     <span>Odds: <strong class="is-good">${lStat.odds}</strong></span>
                     <span>Pay: <strong class="is-cyan">${lStat.pay}</strong></span>
@@ -170,7 +170,7 @@ export function renderDailyOptimalParlay(rootEl, games, state, callbacks) {
             <div class="control-block">
                 <div class="sync-row" style="justify-content:space-between;">
                     <label class="control-label" for="optimalLegsSlider">
-                        NUMBER OF LEGS (2 TO 25 — FANDUEL MAX): <strong class="is-good" style="font-size:0.95rem;">${legCount} LEGS</strong>
+                        NUMBER OF LEGS (2 TO 25, FANDUEL MAX): <strong class="is-good" style="font-size:0.95rem;">${legCount} LEGS</strong>
                         <span class="sync-meta" style="display:inline; margin-left:0.5rem;">(${activeResult.maxAvailableGames} unique eligible games on today&rsquo;s slate)</span>
                     </label>
                     <div class="sync-row" style="gap:0.4rem;">
@@ -537,7 +537,7 @@ function renderAlternatesPanel(item, state) {
                     </div>
                 </div>
             ` : `
-                <p class="intel-muted" style="margin:0.3rem 0 0.6rem;">All other eligible ${escapeHtml(p.sport)} games are already used in this parlay — try flipping sides or picking an alternate from another sport below.</p>
+                <p class="intel-muted" style="margin:0.3rem 0 0.6rem;">All other eligible ${escapeHtml(p.sport)} games are already used in this parlay, try flipping sides or picking an alternate from another sport below.</p>
             `}
 
             ${item.flipSides.length > 0 ? `

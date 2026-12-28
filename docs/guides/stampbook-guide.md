@@ -1,7 +1,7 @@
-# Stampbook: 50-List Travel Bucket-List Atlas — Plain-English User Guide
+# Stampbook: 50-List Travel Bucket-List Atlas, User Guide
 
-## 1. What Stampbook Is (Plain-English Overview)
-**Stampbook** is a zero-login travel bucket-list atlas and milestone tracker built for `cgibsonlab.com` and embedded inside the **Rollcall & Smart Travel Command Suite** workbench.
+## 1. What Stampbook Is (Overview)
+**Stampbook** is a no logins travel bucket-list atlas and milestone tracker built for `cgibsonlab.com` and embedded inside the **Rollcall & Smart Travel Command Suite** workbench.
 
 Instead of handing you an empty box, Stampbook ships pre-loaded with **50 curated bucket lists across 6 filterable themes** backed by an **855-place connected Place Graph**:
 * **Geography (15 Lists):** All 7 Continents, All 195 Countries, 6 Continental Slices (South America, Africa, Europe, Asia, North America & Caribbean, Oceania), All 50 US States (+DC), All 50 US State Capitals, All 13 Canadian Provinces & Territories, All 8 Australian States & Mainland Territories, All 5 US Territories, 6 European Microstates, and Top 20 Iconic World Cities.
@@ -26,7 +26,7 @@ Instead of handing you an empty box, Stampbook ships pre-loaded with **50 curate
 * `projects/stampbook/js/data/placesData.js` — 855 verified canonical places with upward `parents` links and breadth-first ancestor resolution.
 * `projects/stampbook/js/data/curatedLists.js` — `LIST_THEMES` (6 themes) + all 50 curated bucket lists referencing canonical place IDs.
 * `projects/stampbook/js/data/communityLists.js` — 6 pre-seeded "User-Created" community decks + 14 high-leverage multi-stop trip combos.
-* `projects/stampbook/js/services/storageAdapter.js` — Stage 1 `LocalStorageAdapter` (`stampbook_personal_v1`, zero PII, `#list=...` URL-hash sharing) pre-wired to upgrade seamlessly to Stage 2 `D1ApiAdapter` (`/api/stampbook-lists`) when Cloudflare D1 is bound.
+* `projects/stampbook/js/services/storageAdapter.js` — Stage 1 `LocalStorageAdapter` (`stampbook_personal_v1`, zero PII, `#list=...` URL-hash sharing) pre-wired to upgrade smoothly to Stage 2 `D1ApiAdapter` (`/api/stampbook-lists`) when Cloudflare D1 is bound.
 
 ---
 
@@ -50,7 +50,7 @@ Instead of handing you an empty box, Stampbook ships pre-loaded with **50 curate
 ## 6. Stage 2 Free Cloudflare D1 Community Features
 When `STAMPBOOK_DB` is bound in Cloudflare Pages (`docs/stampbook-stage2-setup.md`), Stampbook automatically unlocks global Stage 2 features at **$0/month** while keeping personal stamps and Private lists strictly local:
 * **Global "User-Created" Directory:** Public lists published by any traveler appear worldwide in Tab 03 with **Trending**, **Most Adopted**, **Most Upvoted**, and **Newest** sorting plus theme & keyword filters.
-* **4-Digit Author Edit PIN (Zero Accounts):** Setting an optional 4-digit PIN when publishing lets you edit or delete your list later from any device (salted SHA-256 hashed on Cloudflare Edge; never stored in plaintext).
+* **4-Digit Author Edit PIN (No accounts):** Setting an optional 4-digit PIN when publishing lets you edit or delete your list later from any device (salted SHA-256 hashed on Cloudflare Edge; never stored in plaintext).
 * **Live Community Upvotes & Adoptions:** Clicking **▲** or **+ Adopt** updates real global counters in D1.
 * **Short Shareable Deep-Links (`?list=sb_...`):** D1-published public lists share via compact URLs instead of long base64 hashes (Private lists continue using zero-server `#list=...` hash links).
 * **Zero-PII Spam & Safety Guardrails:** Blocks spam URLs and abusive language server-side, caps hourly publishes per daily-salted IP hash, and includes a **⚑ Report** button that automatically hides lists flagged by 3+ unique travelers.

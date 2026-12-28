@@ -1,11 +1,11 @@
-# Email & Lifecycle Marketing Studio — Detailed Project Guide & User Manual
+# Email & Lifecycle Marketing Studio, Detailed Project Guide & User Manual
 
 **Live Workbench URL:** `https://cgibsonlab.com/projects/email-lifecycle-studio/` (Clean shortcut: `https://cgibsonlab.com/email-studio`)
 **Track:** Track 06 • Website & Email Checkers | **Modules Included:** 4
 
 ---
 
-## 1. What This Workbench Is (Plain-English Overview)
+## 1. What This Workbench Is (Overview)
 Run the complete lifecycle workflow in order: architect triggered journeys, decide who to send or suppress, preflight-QA real HTML emails with 1-click UTM tagging, and validate A/B segment tests.
 
 Instead of asking visitors to click through 4 separate pages, this flagship workbench brings every connected tool under one clean, tabbed roof with instant `?module=` deep-links and a shared workflow context bar.
@@ -13,14 +13,14 @@ Instead of asking visitors to click through 4 separate pages, this flagship work
 ## 2. Why It Works
 - **The Problem:** High-volume email teams lose subscribers and sender reputation when journey design, suppression rules, HTML QA, and A/B test math happen in disconnected silos.
 - **How It Works:** Follow the four chronological CRM stages from left to right while pinning your campaign name, audience, and goal in the shared brief bar.
-- **Strategic Takeaway:** Showcases senior CRM and lifecycle operations discipline—protecting deliverability, dark-mode rendering, clean attribution, and honest statistical rigor.
+- **Strategic Takeaway:** Showcases senior CRM and lifecycle operations discipline, protecting deliverability, dark-mode rendering, clean attribution, and honest statistical rigor.
 - **Zero-Breakage Guardrail:** Every original standalone tool remains intact at `/projects/<slug>/`, so existing bookmarks, GitHub source links, and live APIs continue to work identically.
 
 ## 3. How It Works Under the Hood
 - **Shell & Registry:** Powered by `/assets/lab-workbench-registry.js`, `/assets/lab-workbench.js`, and `/assets/lab-workbench.css` alongside `/editorial-theme.css` and `/assets/lab-jargon-tooltips.js`.
-- **Keep-Alive Tab Mounting:** Each module mounts lazily on first click and remains alive in the DOM when you switch tabs—so form entries, uploaded files, and charts are never wiped when jumping between steps.
-- **Seamless Auto-Height Sizing:** Same-origin `ResizeObserver` and `MutationObserver` listeners dynamically adjust module height to eliminate nested scrollbars.
-- **Local Privacy:** Shared Context fields are stored only in `localStorage` under `cgibsonlab_suite_ctx_email-lifecycle-studio_v1` (zero servers, zero logins).
+- **Keep-Alive Tab Mounting:** Each module mounts lazily on first click and remains alive in the DOM when you switch tabs, so form entries, uploaded files, and charts are never wiped when jumping between steps.
+- **Smooth Auto-Height Sizing:** Same-origin `ResizeObserver` and `MutationObserver` listeners dynamically adjust module height to eliminate nested scrollbars.
+- **Local Privacy:** Shared Context fields are stored only in `localStorage` under `cgibsonlab_suite_ctx_email-lifecycle-studio_v1` (zero servers, no logins).
 
 ## 4. Step-by-Step Instructions for Every Element
 
@@ -48,4 +48,4 @@ Click **Edit Context** to pin details across every tab:
 | 4 | **04 A/B Segment Lab** | `Measure` | `/projects/email-lifecycle-studio/?module=multivariate-segment-lab` | Drop in your own A/B test sends, clicks, and conversions for instant 95% z-test confidence and sample-size guidance, or test how Apple Mail Privacy Protection skews open rates. |
 
 ## 5. Key Jargon Decoded
-Technical, financial, and operational terms inside both this workbench shell and its child modules are automatically highlighted with hover/tap plain-English definitions powered by `/assets/lab-jargon-tooltips.js`. For module-specific deep dives, consult each individual manual in `docs/guides/<module-slug>-guide.md`.
+Technical, financial, and operational terms inside both this workbench shell and its child modules are automatically highlighted with hover/tap quick definitions powered by `/assets/lab-jargon-tooltips.js`. For module-specific deep dives, consult each individual manual in `docs/guides/<module-slug>-guide.md`.

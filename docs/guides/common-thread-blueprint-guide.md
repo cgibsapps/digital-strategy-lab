@@ -1,14 +1,14 @@
-# Common Thread: Product & Economics Blueprint — Complete Guide & Step-by-Step User Manual
+# Common Thread: Product & Economics Blueprint, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 07 — Social Connection & Human-Centered Experiments  
+**Track:** Track 07, Social Connection & Human-Centered Experiments  
 **Category Tag:** Common Thread • Part 1 of 4 • DC Event Math  
 **Live Tool:** `https://cgibsonlab.com/projects/common-thread-blueprint/`  
 **Source Folder:** `/projects/common-thread-blueprint/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/common-thread-blueprint))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Compare swipe apps, blind speed dating, and mystery dinner clubs side-by-side, step through a 5-stage phone wireframe and 4-layer human verification ladder, and stress-test real DC pilot profit math.
 
@@ -37,17 +37,17 @@ A straight-talking look at why modern dating apps and secretive social clubs fal
 | `js/components/landscapeCompare.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/components/trustLadder.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/data/blueprintData.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: Swipe Apps (Hinge / Bumble), Traditional Blind Speed Dating, Mystery Dinner Clubs (e.g., 222 / Timeleft), Anti-Steering Quiz, Q1 • Saturday Morning Reality). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/services/economicsEngine.js` | Calculation, formatting, scoring, or export engine — key functions: `calculateEconomics`. |
-| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine — key functions: `escapeHtml, formatCurrency, copyToClipboard, downloadJson`. |
-| `js/utils/themeSync.js` | Calculation, formatting, scoring, or export engine — key functions: `getInitialTheme, applySharedTheme, initThemeToggle`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/services/economicsEngine.js` | Calculation, formatting, scoring, or export engine, key functions: `calculateEconomics`. |
+| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine, key functions: `escapeHtml, formatCurrency, copyToClipboard, downloadJson`. |
+| `js/utils/themeSync.js` | Calculation, formatting, scoring, or export engine, key functions: `getInitialTheme, applySharedTheme, initThemeToggle`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
 
 ### Quick-Start Workflow
 1. Open `https://cgibsonlab.com/projects/common-thread-blueprint/`—everything loads instantly in your browser with sample data pre-filled so you can see how the tool behaves right away.
-2. Hover or tap any **dotted-underline term** anywhere on the page if you ever want a quick plain-English refresher on industry jargon.
+2. Hover or tap any **dotted-underline term** anywhere on the page if you ever want a quick refresher on industry jargon.
 3. Adjust the controls below to match your real-world scenario, inspect the live updated outputs, and copy or export your finished result.
 
 ### Segment-by-Segment & Element Guide
@@ -91,12 +91,12 @@ Use these controls to run checks, add/remove custom rows, reset defaults, copy f
 
 ## 5. Key Jargon Decoded (Live Hover/Tap Tooltips Inside This Tool)
 
-Every specialized term below is automatically underlined with a dotted accent inside the live tool—hover (desktop) or tap (mobile) any of them for a quick plain-English explanation:
+Every specialized term below is automatically underlined with a dotted accent inside the live tool, hover (desktop) or tap (mobile) any of them for a quick explanation:
 
-| Term | Plain-English Meaning | Why It Matters |
+| Term | What It Means | Why It Matters |
 | :--- | :--- | :--- |
-| **UX (User Experience)** | How effortless, clear, and enjoyable it feels for a real person to actually use a website or tool from start to finish. | Good UX removes friction so people focus on the answer instead of fighting the interface. |
-| **PII (Personally Identifiable Information)** | Private details that can identify a real person—like full legal name, phone number, home address, email, or face photo. | Zero-PII web prototypes let anyone test an idea safely without risking real people’s privacy. |
+| **UX (User Experience)** | How smooth, clear, and enjoyable it feels for a real person to actually use a website or tool from start to finish. | Good UX removes friction so people focus on the answer instead of fighting the interface. |
+| **PII (Personally Identifiable Information)** | Private details that can identify a real person, like full legal name, phone number, home address, email, or face photo. | Zero-PII web prototypes let anyone test an idea safely without risking real people’s privacy. |
 
 ## 6. Tips, URL Parameters & Local Preview
 

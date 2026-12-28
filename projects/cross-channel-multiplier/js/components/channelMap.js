@@ -25,7 +25,7 @@ export function renderChannelMap(container, state) {
     container.innerHTML = `
         <div class="panel-title-row">
             <h2 id="channelMapHeading" class="panel-title">2. Hub-and-Spoke Discoverability Map (1 Hub &rarr; ${activeCount} Active Spokes)</h2>
-            <button type="button" class="btn-primary" id="copyHolisticBtn">Copy Holistic Campaign Brief</button>
+            <button type="button" class="btn-primary" id="copyHolisticBtn">Copy Unified Campaign Brief</button>
         </div>
 
         <div class="hub-banner">

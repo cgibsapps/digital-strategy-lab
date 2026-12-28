@@ -1,5 +1,5 @@
 /**
- * Module 05: Screens vs. Sidewalks — Virtual Friends vs. Urban Presence
+ * Module 05: Screens vs. Sidewalks, Virtual Friends vs. Urban Presence
  * 1-Year Friendship, Weak-Ties & Serendipity Simulator.
  * Anchored in late-2026 social-connection findings (43.9% disagree virtual equals in-person;
  * distance + effort are top barriers; 25% remote-worker loneliness vs. recurring third-place regulars).
@@ -11,7 +11,7 @@ export const SOCIAL_ARCHETYPES = [
   {
     id: "virtual-first",
     label: "Virtual-First (Discord / Gaming / Niche)",
-    tagline: "High niche matching, zero commute—high unplug fragility",
+    tagline: "High niche matching, zero commute, high unplug fragility",
     inputs: {
       thirdPlaceVisitsWk: 0.5,
       driveMinToFriend: 32,
@@ -152,11 +152,11 @@ export function computeSocialSimulation(cfg) {
     diagnosis = "Digital Lifeline (Low Local Density)";
     tone = "suburb";
     headline = "Honest verdict: online friends are doing real heavy lifting here.";
-    summary = `When only ~${localNiche}% of your local area shares your interests and friends are ${travelMin} min away, virtual spaces deliver high Filter Precision (${filterPrecision}/100) that a small town can't match. The risk is Unplug Fragility (${unplugFragility}/100)—add just 1–2 recurring local third-place anchors so you also have someone physically nearby in a pinch.`;
+    summary = `When only ~${localNiche}% of your local area shares your interests and friends are ${travelMin} min away, virtual spaces deliver high Filter Precision (${filterPrecision}/100) that a small town can't match. The risk is Unplug Fragility (${unplugFragility}/100), add just 1–2 recurring local third-place anchors so you also have someone physically nearby in a pinch.`;
   } else if (unplugFragility >= 62) {
     diagnosis = "High Unplug Fragility";
     tone = "warn";
-    headline = "Active on screen—but fragile the moment you close the app.";
+    headline = "Active on screen, but fragile the moment you close the app.";
     summary = `You log ~${end.onlineHrsCumulative} hrs/yr online vs. ${end.inPersonHrsCumulative} hrs/yr in person. With ${travelMin}-minute travel friction and ${visits} weekly third-place visits, your spontaneous Tuesday-night odds sit at just ${tuesdayHangOdds}%. Moving even 2 online hours into one recurring walkable hangout shifts your real-world safety net sharply.`;
   } else if (ambientPresence >= 68 && filterPrecision >= 68) {
     diagnosis = "Hybrid Bridge (Optimal Mix)";
@@ -167,7 +167,7 @@ export function computeSocialSimulation(cfg) {
     diagnosis = "High Ambient Urban Belonging";
     tone = "city";
     headline = "Sidewalks and recurring third places are compounding your social life.";
-    summary = `Living ~${travelMin} minutes from friends with ${visits} weekly third-place visits drives ${tuesdayHangOdds}% spontaneous hangout odds and ~${end.inPersonHrsCumulative} real-world hours a year—building effortless belonging without constant calendar logistics.`;
+    summary = `Living ~${travelMin} minutes from friends with ${visits} weekly third-place visits drives ${tuesdayHangOdds}% spontaneous hangout odds and ~${end.inPersonHrsCumulative} real-world hours a year, building smooth belonging without constant calendar logistics.`;
   } else {
     diagnosis = "Calendar-Dependent Social Life";
     tone = "warn";

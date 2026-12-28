@@ -11,19 +11,19 @@ export const DIAGNOSTIC_QS = [
     id: 'q2',
     prompt: 'A child (or mentee) builds a lopsided tower that is clearly about to topple. What feels most natural in the moment?',
     a: { text: 'Step in lightly to show the sturdier base pattern now so they feel the satisfaction of a strong build.', dA: -1, dB: 0 },
-    b: { text: 'Let it crash cheerfully and ask what they noticed—even if frustration pops up for two minutes.', dA: +1, dB: 0 }
+    b: { text: 'Let it crash cheerfully and ask what they noticed, even if frustration pops up for two minutes.', dA: +1, dB: 0 }
   },
   {
     id: 'q3',
     prompt: 'When you imagine a great neighborhood for raising kids, which feels more essential?',
-    a: { text: 'A tight-knit block where neighbors swap favors, tools, and porch dinners—even if it comes with occasional drop-ins.', dA: 0, dB: +1 },
+    a: { text: 'A tight-knit block where neighbors swap favors, tools, and porch dinners, even if it comes with occasional drop-ins.', dA: 0, dB: +1 },
     b: { text: 'A peaceful, well-resourced sanctuary where your immediate household has maximum privacy and control over routines.', dA: 0, dB: -1 }
   },
   {
     id: 'q4',
     prompt: 'Your future child reveals an obsessive passion for something completely outside your strengths (e.g., insects, theater, or beat-making).',
     a: { text: 'Feel thrilled to learn alongside them as an amateur, even if you can\'t map a clear career path for it.', dA: +1, dB: 0 },
-    b: { text: 'Support it while quietly steering them toward structured programs that build durable credentials too.', dA: -1, dB: 0 }
+    b: { text: 'Support it while silently steering them toward structured programs that build durable credentials too.', dA: -1, dB: 0 }
   },
   {
     id: 'q5',
@@ -35,12 +35,12 @@ export const DIAGNOSTIC_QS = [
     id: 'q6',
     prompt: 'You read a scary headline about competitive admissions or future job markets. What happens inside your chest?',
     a: { text: 'I immediately start researching milestones and back-planning skills to make sure our family stays ahead.', dA: -1, dB: 0 },
-    b: { text: 'I zoom out—the world changes too fast to engineer outcomes; adaptability and warmth matter more than checklists.', dA: +1, dB: 0 }
+    b: { text: 'I zoom out, the world changes too fast to engineer outcomes; adaptability and warmth matter more than checklists.', dA: +1, dB: 0 }
   },
   {
     id: 'q7',
     prompt: 'When hosting a holiday or family dinner, which standard feels closer to home?',
-    a: { text: 'Open extra chairs for neighbors or friends without nearby family—even if the table gets slightly chaotic.', dA: 0, dB: +1 },
+    a: { text: 'Open extra chairs for neighbors or friends without nearby family, even if the table gets slightly chaotic.', dA: 0, dB: +1 },
     b: { text: 'Keep the guest list intimate and intentional so your core circle gets calm, high-quality time.', dA: 0, dB: -1 }
   },
   {
@@ -53,18 +53,18 @@ export const DIAGNOSTIC_QS = [
     id: 'q9',
     prompt: 'You buy or grow extra produce, books, or gear. What is your default instinct?',
     a: { text: 'Pass the surplus into a neighborhood Buy Nothing group, Little Free Library, or friend\'s porch right away.', dA: 0, dB: +1 },
-    b: { text: 'Organize and store it cleanly—or resell it—to keep household resources efficient and waste-free.', dA: 0, dB: -1 }
+    b: { text: 'Organize and store it cleanly, or resell it, to keep household resources efficient and waste-free.', dA: 0, dB: -1 }
   },
   {
     id: 'q10',
     prompt: 'A child struggles for 15 minutes trying to resolve a small disagreement with a friend.',
-    a: { text: 'Stay nearby as a calm witness and only intervene if safety breaks—letting messy social negotiation teach them.', dA: +1, dB: 0 },
+    a: { text: 'Stay nearby as a calm witness and only intervene if safety breaks, letting messy social negotiation teach them.', dA: +1, dB: 0 },
     b: { text: 'Step in promptly to mediate a fair turn-taking rule so play stays harmonious and respectful.', dA: -1, dB: 0 }
   },
   {
     id: 'q11',
     prompt: 'When spending time in nature on a weekend walk, what feels most natural?',
-    a: { text: 'Slow down to learn local tree names, birds, and seasonal rhythms—treating the land like a neighbor.', dA: 0, dB: +1 },
+    a: { text: 'Slow down to learn local tree names, birds, and seasonal rhythms, treating the land like a neighbor.', dA: 0, dB: +1 },
     b: { text: 'Focus on the scenic workout, fresh air, and hitting your step or mileage target cleanly.', dA: 0, dB: -1 }
   },
   {
@@ -94,6 +94,6 @@ export const ARCHETYPES = {
   anxiousArchitect: {
     name: 'The High-Craft Carpenter',
     badge: 'High Outcome Structure • High Nuclear Focus',
-    summary: 'You pour extraordinary care, planning, and protection into the people you love—which can quietly turn into outcome anxiety. Your unlock: build a real Surrender List and trade two rigid expectations for one playful community habit.'
+    summary: 'You pour extraordinary care, planning, and protection into the people you love, which can silently turn into outcome anxiety. Your unlock: build a real Surrender List and trade two rigid expectations for one playful community habit.'
   }
 };

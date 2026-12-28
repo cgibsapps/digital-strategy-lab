@@ -1,5 +1,5 @@
 /**
- * Red-Handed — Main Application Controller
+ * Red-Handed, Main Application Controller
  * Coordinates setup, live timers, press-and-hold privacy reveals,
  * Cloudflare KV / Workers AI link dispatch, and standalone ?d= / ?b= hydration.
  */
@@ -34,7 +34,7 @@ const appRoot = document.getElementById('appRoot');
 const modalRoot = document.getElementById('modalRoot');
 const toastEl = document.getElementById('rhToast');
 
-// Detect ?embed=true for seamless cgibsonlab.com iframe integration
+// Detect ?embed=true for smooth cgibsonlab.com iframe integration
 const urlParams = new URLSearchParams(window.location.search);
 if (urlParams.get('embed') === 'true') {
     document.body.classList.add('embed-mode');
@@ -142,7 +142,7 @@ function toggleDebateTimer() {
         if (el) el.textContent = formatClock(app.debateSeconds);
         if (app.debateSeconds <= 0) {
             stopDebateTimer();
-            showToast('Debate timer reached 00:00 — time to lock in your accusation!');
+            showToast('Debate timer reached 00:00, time to lock in your accusation!');
             render();
         }
     }, 1000);
@@ -370,14 +370,14 @@ document.addEventListener('click', async e => {
             await navigator.clipboard.writeText(url);
             showToast(`Copied ${label}!`);
         } catch {
-            showToast('Copy failed — long-press or scan QR instead.');
+            showToast('Copy failed, long-press or scan QR instead.');
         }
     } else if (action === 'share-player-link') {
         const url = btn.dataset.url;
         const name = btn.dataset.name || 'Player';
         try {
             await navigator.share({
-                title: `Red-Handed — ${name}’s Private Dossier`,
+                title: `Red-Handed, ${name}’s Private Dossier`,
                 text: `Here is your private evening dossier for Red-Handed (eyes only):`,
                 url
             });

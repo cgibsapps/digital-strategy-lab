@@ -1,5 +1,5 @@
 /**
- * The Pairing Engine v3 — API Client, Live Search, Media Hydration & Feedback Logger
+ * The Pairing Engine v3, API Client, Live Search, Media Hydration & Feedback Logger
  */
 
 import { V3_STARTER_CORPUS } from '../data/starter-corpus.js';

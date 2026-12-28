@@ -1,14 +1,14 @@
-# Festival Clash & Stamina Planner — Complete Guide & Step-by-Step User Manual
+# Festival Clash & Stamina Planner, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 04 — Personal Planners & Everyday Utilities  
+**Track:** Track 04, Personal Planners & Everyday Utilities  
 **Category Tag:** Paste Multi-Day Lineups • .ics Export  
 **Live Tool:** `https://cgibsonlab.com/projects/festival-clash-planner/`  
 **Source Folder:** `/projects/festival-clash-planner/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/festival-clash-planner))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Paste any real 3-day festival schedule, click the sets you want to catch, flag overlapping clashes and long stage walks before you’re sprinting in crowds, and export an offline calendar.
 
@@ -33,8 +33,8 @@ Paste any real multi-day festival schedule (like Artist (9:05, Main Stage) ) or 
 | :--- | :--- |
 | `index.html` | Semantic page structure, onboarding framing, walkthrough drawer, and live workspace containers (+ automatic Lab Jargon Tooltips). |
 | `js/data/festivalData.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: Main Field, Pine Grove Tent, River Stage, Discovery Dome). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/utils/lineupParser.js` | Calculation, formatting, scoring, or export engine — key functions: `slugify, parseDateHeader, parseSingleClock, parseTimeToken, parseSetLine, addDaysIso`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/utils/lineupParser.js` | Calculation, formatting, scoring, or export engine, key functions: `slugify, parseDateHeader, parseSingleClock, parseTimeToken, parseSetLine, addDaysIso`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
@@ -44,7 +44,7 @@ Paste any real multi-day festival schedule (like Artist (9:05, Main Stage) ) or 
 2. Paste a full 1-to-3 day festival set-time list directly into the importer (or add custom acts), switch between auto-detected day tabs, search and click artists across dynamic stage columns, and download a real .ics schedule.
 3. Pairs forgiving client-side text parsing (multi-day dates, nested parentheses, past-midnight sets) with interval-conflict detection and offline-ready .ics calendar generation.
 4. Anyone who has sprinted half a mile across a crowded festival field only to catch the last two songs of a set knows that poster lineups lie about time.
-5. Now you can paste an entire multi-day festival schedule straight from an article, Reddit thread, or notes app—like Sabrina Carpenter (9:05, Coachella Stage) —and the planner automatically detects each day, builds every stage column, handles past-midnight headliners like 12:05 AM , flags clashes and stamina gaps, and exports an .ics calendar that works even when cell service dies.
+5. Now you can paste an entire multi-day festival schedule straight from an article, Reddit thread, or notes app, like Sabrina Carpenter (9:05, Coachella Stage), and the planner automatically detects each day, builds every stage column, handles past-midnight headliners like 12:05 AM , flags clashes and stamina gaps, and exports an .ics calendar that works even when cell service dies.
 6. Paste your real festival lineup: Open the Paste a Festival Lineup box in Section 1, paste a multi-day list in Artist (Time, Stage) format (with day headers like Friday, April 10, 2026 ), choose a default set length, and click Parse & Load Lineup .
 7. Switch days & filter artists fast: Click any auto-detected Day Tab and use the Filter Artists or Stages box to spot your must-see acts across all stage columns, then click sets to add them.
 8. Spot clashes & sprint warnings: Check Section 2 for red Set Clash alerts, amber Tight Stage Sprint warnings, and Stamina & Hydration reminders.
@@ -61,7 +61,7 @@ As you move top-to-bottom (or across panels), the interactive workspace is organ
 * **The Backstory**
 * **How to Try It Out (30 Seconds)**
 * **1. Paste Any Festival Lineup & Click Sets Across Stages ( Stages)**
-* **2. Your Itinerary — ( Sets Selected)**
+* **2. Your Itinerary, ( Sets Selected)**
 
 **3. Built-In Scenarios, Presets & Reference Datasets**
 Start fast by selecting from the pre-loaded options baked into this tool (then customize with your own numbers or text):
@@ -74,7 +74,7 @@ Start fast by selecting from the pre-loaded options baked into this tool (then c
 **5. Text, Number, Date & Paste Inputs**
 * **Active Day Date:** (`date` input)
 * **Filter artists or stages on ...** (`search` input)
-* **Add Single Custom Artist** (`text` input) — e.g. *"e.g. Khruangbin"*
+* **Add Single Custom Artist** (`text` input), e.g. *"e.g. Khruangbin"*
 * **Start Time** (`time` input)
 * **End Time** (`time` input)
 

@@ -1,5 +1,5 @@
 /**
- * The Analog Button — Activity Pool Storage Adapter
+ * The Analog Button, Activity Pool Storage Adapter
  * Stage 1 (Default / Local): LocalStorageAdapter + URL-hash shareable community cards.
  * Stage 2 (Cloudflare Pages + D1): Auto-detects /api/analog-pool and syncs approved
  * user-created activities globally with $0/mo server cost.
@@ -135,7 +135,7 @@ export class ActivityPoolAdapter {
         }
       }
     } catch {
-      // Static local preview — stay cleanly in LocalStorageAdapter mode
+      // Static local preview, stay cleanly in LocalStorageAdapter mode
     }
     this.mode = "local";
     return this._dedupe([...localItems, ...SEEDED_COMMUNITY]);

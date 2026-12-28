@@ -1,7 +1,7 @@
-# What They Want to Hear — Editorial Voice Essay Guide
+# What They Want to Hear, Editorial Voice Essay Guide
 
-## 1. What the Project Is (Plain-English Overview)
-A *Pudding* style sticky stage visual essay exploring a nuanced truth about AI: **using AI can be completely fine when you are genuinely represented in what you prompt and create.** It is a tool, not a replacement for thinking. The hollow prose happens when people ask a machine to guess what the room wants to hear.
+## 1. What the Project Is (Overview)
+A *Pudding* style sticky stage visual essay exploring a nuanced truth about AI: **using AI can be completely fine when you are represented in what you prompt and create.** It is a tool, not a replacement for thinking. The hollow prose happens when people ask a machine to guess what the room wants to hear.
 
 ## 2. Why It Works
 Visitors watch a real human draft degrade in real time through redlines, decorative em dashes, font flattening, and corporate blue styling as safe approval seeking takes over. Then the final screen lets them bring real details, an actual stand, and clean phrasing back into a bland draft.

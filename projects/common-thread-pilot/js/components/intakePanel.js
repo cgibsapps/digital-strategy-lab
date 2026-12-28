@@ -36,7 +36,7 @@ export function renderIntakePanel(container, appState, handlers) {
                 </div>
 
                 <div class="field">
-                    <label for="guestIntent">Connection Intent (Honest, Zero Pressure)</label>
+                    <label for="guestIntent">Connection Intent (Honest, Low pressure)</label>
                     <select id="guestIntent">
                         <option value="Romance-First" ${draft.intent === "Romance-First" ? "selected" : ""}>Romance-First</option>
                         <option value="Romance + Open to Friends" ${draft.intent === "Romance + Open to Friends" ? "selected" : ""}>Romance + Open to Friends</option>

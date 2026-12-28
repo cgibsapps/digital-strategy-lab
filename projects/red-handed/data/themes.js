@@ -1,5 +1,5 @@
 /**
- * Red-Handed — 20-Theme Modular Story Blueprints
+ * Red-Handed, 20-Theme Modular Story Blueprints
  * Each theme supplies 8 distinct locations, 8 props, 6 victims (supporting both
  * Opportunistic Noir and Chaotic Accident causes), 5 motives, 4 chaotic triggers,
  * and 6 ambient beats so combinatorial playthroughs never repeat.
@@ -51,10 +51,10 @@ export const THEMES = [
         victims: [
             { name: 'Baron Viktor Lind', role: 'Diplomatic Courier', quirk: 'keeps a locked briefcase chained to his wrist', noirCause: 'silenced inside a darkened compartment right as the brakes locked', chaoticCause: 'knocked down the narrow baggage steps when an unlatched steamer trunk slid loose' },
             { name: 'Margo Bellini', role: 'Prima Donna Soprano', quirk: 'insists on herbal tea at exactly ten o’clock', noirCause: 'poisoned through a doctored kettle brought down the swaying aisle', chaoticCause: 'trapped in the freezing vestibule after someone wedged the coupling door shut' },
-            { name: 'Inspector Henri Duval', role: 'Retired Detective', quirk: 'quietly sketching passengers in the lounge', noirCause: 'eliminated before he could compare his sketchbook to an old wanted wire', chaoticCause: 'struck by an overhead brass luggage rack whose clasp had been tampered with' },
+            { name: 'Inspector Henri Duval', role: 'Retired Detective', quirk: 'silently sketching passengers in the lounge', noirCause: 'eliminated before he could compare his sketchbook to an old wanted wire', chaoticCause: 'struck by an overhead brass luggage rack whose clasp had been tampered with' },
             { name: 'Clara Osgood', role: 'Railroad Heiress', quirk: 'threatening to fire half the board in Vienna', noirCause: 'pushed into the dark vestibule between carriages during the steam vent', chaoticCause: 'collapsed after drinking from a switched medicinal flask meant as a sleeping joke' },
             { name: 'Dr. Otto Kessler', role: 'Antiquities Dealer', quirk: 'hiding a stolen relic inside his violin case', noirCause: 'confronted over the relic and struck before the conductor’s round', chaoticCause: 'tangled in the emergency brake chain while lunging after a stolen coat' },
-            { name: 'Nadia Orlov', role: 'Cipher Clerk', quirk: 'burning telegram strips in the ashtray', noirCause: 'strangled quietly while the train whistle blared through the tunnel', chaoticCause: 'slipped on an icy platform threshold left unbolted during a rushed hideout' }
+            { name: 'Nadia Orlov', role: 'Cipher Clerk', quirk: 'burning telegram strips in the ashtray', noirCause: 'strangled silently while the train whistle blared through the tunnel', chaoticCause: 'slipped on an icy platform threshold left unbolted during a rushed hideout' }
         ],
         motives: ['a coded telegram linking you to a border heist', 'a stolen transit pass they recognized at dinner', 'a diplomatic pouch worth a fortune in Zurich', 'an old betrayal from the last winter crossing', 'a passenger manifest error they swore to report at the border'],
         chaoticTriggers: ['wedging their berth latch shut so they would miss the midnight card game', 'swapping their nightcap flask with bitter tonic as a petty dare', 'unlatching a baggage trunk to dig out an embarrassing letter', 'pulling the corridor breaker to sneak past without paying a bet'],
@@ -91,7 +91,7 @@ export const THEMES = [
         icon: '🎬',
         tagline: 'Silver-screen egos, missing film reels, and flashbulbs in the canyon hills.',
         timeWindow: ['8:30 PM', '8:55 PM', '9:20 PM', '9:45 PM', '10:10 PM', '10:35 PM', '11:00 PM', '11:25 PM'],
-        settingHook: 'Above the glittering Los Angeles basin, the studio’s biggest epic has just wrapped—and someone wants the final reel buried before dawn.',
+        settingHook: 'Above the glittering Los Angeles basin, the studio’s biggest epic has just wrapped, and someone wants the final reel buried before dawn.',
         rooms: ['Screening Room', 'Poolside Terrace', 'Director’s Bungalow', 'Film Vault', 'Tiki Bar Lounge', 'Makeup & Wardrobe Room', 'Canyon Driveway', 'Projection Booth'],
         props: ['35mm film canister', 'pearl-handled prop revolver', 'studio contract carbon copy', 'amber gin tumbler', 'monogrammed lighter', 'red greasepaint pencil', 'backlot gate pass', 'shattered studio award'],
         victims: [
@@ -114,7 +114,7 @@ export const THEMES = [
         icon: '⛵',
         tagline: 'Teak decks, black-tie fortunes, and ten miles of black Atlantic water.',
         timeWindow: ['8:00 PM', '8:25 PM', '8:50 PM', '9:15 PM', '9:40 PM', '10:05 PM', '10:30 PM', '10:55 PM'],
-        settingHook: 'Anchored off Newport in dead calm fog, the *SS Aurelia* gleams like a floating palace—with no launch returning until morning.',
+        settingHook: 'Anchored off Newport in dead calm fog, the *SS Aurelia* gleams like a floating palace, with no launch returning until morning.',
         rooms: ['Aft Promenade Deck', 'Teak Dining Salon', 'Chart & Bridge Room', 'Engine Room Catwalk', 'Owner’s Stateroom', 'Cigar Lounge', 'Lower Galley', 'Lifeboat Davit Bay'],
         props: ['brass sextant', 'silk deck scarf', 'sealed share certificate', 'silver marlinspike', 'crystal brandy snifter', 'captain’s logbook', 'rope belay knot', 'engraved cigarette case'],
         victims: [
@@ -148,7 +148,7 @@ export const THEMES = [
             { name: 'Gavin Mercer', role: 'Celebrity Productivity Guru', quirk: 'filming every private argument for his podcast', noirCause: 'eliminated beside the cold plunge before his mic synced to the cloud', chaoticCause: 'locked inside the sub-zero cryotherapy pod after someone jammed the smart-lock app' },
             { name: 'Nikhil Rao', role: 'Head of Legal', quirk: 'carrying termination packets in his tote bag', noirCause: 'struck inside the war room when he refused to bury an audit', chaoticCause: 'collapsed after drinking an unlabeled "focus elixir" swapped into his smoothie' }
         ],
-        motives: ['your equity vesting cliff was quietly erased from the cap table', 'they found out your core feature is faked with hardcoded demos', 'they threatened to leak your private Slack messages to TechCrunch', 'they blocked your acquisition payout to save face', 'they stole your patent filing before joining the company'],
+        motives: ['your equity vesting cliff was silently erased from the cap table', 'they found out your core feature is faked with hardcoded demos', 'they threatened to leak your private Slack messages to TechCrunch', 'they blocked your acquisition payout to save face', 'they stole your patent filing before joining the company'],
         chaoticTriggers: ['cranking the smart-sauna app to max heat to delay their awful keynote', 'swapping their biohacker smoothie with a double-shot cayenne prank mix', 'taping over the delivery-bot sensors so it would crash their pitch', 'killing the compound Wi-Fi router right before their investor Zoom'],
         ambientEvents: ['the compound smart-lights randomly cycle into "Focus Magenta"', 'an automated wellness chime echoes from the ceiling speakers', 'someone’s drone buzzes loudly past the patio glass', 'the espresso grinder shrieks over a heated debate', 'a Slack notification pings on the giant lobby TV', 'desert wind rattles the sliding glass walls']
     },
@@ -183,7 +183,7 @@ export const THEMES = [
         icon: '📸',
         tagline: 'Hot mics, alliance betrayals, and $500,000 on the line before the final rose.',
         timeWindow: ['8:00 PM', '8:25 PM', '8:50 PM', '9:15 PM', '9:40 PM', '10:05 PM', '10:30 PM', '10:55 PM'],
-        settingHook: 'Production just announced a sixty-minute blackout before the live finale vote—and the cameras are supposedly off.',
+        settingHook: 'Production just announced a sixty-minute blackout before the live finale vote, and the cameras are supposedly off.',
         rooms: ['Confessional Booth', 'Infinity Pool Deck', 'Hot Tub Grotto', 'Control Room Trailer', 'Glam & Dressing Suite', 'Outdoor Tiki Bar', 'Rooftop Fire Lounge', 'Pantry & Mic Locker'],
         props: ['live lavalier mic pack', 'producer’s cue clipboard', 'golden immunity envelope', 'cracked ring light', 'protein shaker bottle', 'fake elimination rose', 'walkie-talkie handset', 'velvet rope stanchion'],
         victims: [
@@ -229,12 +229,12 @@ export const THEMES = [
         icon: '🎓',
         tagline: 'Old crushes, inflated LinkedIn titles, and a time capsule nobody should open.',
         timeWindow: ['7:30 PM', '7:55 PM', '8:20 PM', '8:45 PM', '9:10 PM', '9:35 PM', '10:00 PM', '10:25 PM'],
-        settingHook: 'Decorated in fading school colors, the old gymnasium is packed with classmates pretending they’re thriving—until the 2011 time capsule gets pried open.',
+        settingHook: 'Decorated in fading school colors, the old gymnasium is packed with classmates pretending they’re thriving, until the 2011 time capsule gets pried open.',
         rooms: ['Decorated Gymnasium', 'Old Trophy Hallway', 'Bleacher Underpass', 'AV & Projector Booth', 'Chemistry Prep Room', 'Parking Lot Tailgate', 'Principal’s Outer Office', 'Catering Punch Table'],
         props: ['2011 yearbook with torn page', 'rusted time-capsule padlock', 'vintage varsity trophy', 'spiked punch ladle', 'laminated name badge', 'burned CD-R mixtape', 'gym whistle on lanyard', 'Polaroid photo strip'],
         victims: [
             { name: 'Kyle "Varsity" Donovan', role: 'Former Quarterback & Crypto Bro', quirk: 'pitching a shady investment fund by the punch bowl', noirCause: 'confronted under the bleachers over a fraudulent fund and struck hard', chaoticCause: 'clobbered by the collapsing balloon-drop rig whose release line was snagged early' },
-            { name: 'Heather Kensington', role: 'Reunion Committee Chair', quirk: 'kept the class treasury—and everyone’s secrets', noirCause: 'silenced in the trophy hall after refusing to share the missing budget receipts', chaoticCause: 'trapped inside the jammed equipment closet during a petty prank over the crown' },
+            { name: 'Heather Kensington', role: 'Reunion Committee Chair', quirk: 'kept the class treasury, and everyone’s secrets', noirCause: 'silenced in the trophy hall after refusing to share the missing budget receipts', chaoticCause: 'trapped inside the jammed equipment closet during a petty prank over the crown' },
             { name: 'Principal Roger Vance', role: 'Retired Dean', quirk: 'bringing out the sealed disciplinary folder from senior year', noirCause: 'ambushed outside his old office before he could open the sealed file', chaoticCause: 'slipped on a puddle of spiked punch near the gym double doors' },
             { name: 'Derek "DJ" Morales', role: 'Class Prankster', quirk: 'playing a secret video montage at 9:30 PM', noirCause: 'eliminated inside the AV booth before hitting play on the projector', chaoticCause: 'tangled in the folding bleacher winch after someone bumped the wall switch' },
             { name: 'Tiffany Mercer', role: 'Former Valedictorian', quirk: 'discovered someone rigged the senior scholarship vote', noirCause: 'poisoned via a doctored cup from the alumni punch bowl', chaoticCause: 'knocked cold by a heavy glass trophy case shelf jarred loose in the dark' },
@@ -298,7 +298,7 @@ export const THEMES = [
         icon: '🎡',
         tagline: 'Creaking Ferris wheels, rusted mirrors, and a midnight VIP preview gone wrong.',
         timeWindow: ['8:45 PM', '9:10 PM', '9:35 PM', '10:00 PM', '10:25 PM', '10:50 PM', '11:15 PM', '11:40 PM'],
-        settingHook: 'Shuttered for twenty years after a mysterious fire, Starlight Pier is hosting one private preview before demolition—and old ghosts came with tickets.',
+        settingHook: 'Shuttered for twenty years after a mysterious fire, Starlight Pier is hosting one private preview before demolition, and old ghosts came with tickets.',
         rooms: ['Hall of Mirrors', 'Ferris Wheel Platform', 'Carousel Pavilion', 'Fortune-Teller’s Tent', 'Midway Arcade', 'Ticketmaster’s Booth', 'Funhouse Catwalk', 'Generator Trailer'],
         props: ['brass carousel ring', 'cracked fortune card', 'rusted iron crank handle', 'vintage carnival token', 'canvas tent mallet', 'frayed neon bulb', 'oil-stained grease gun', 'torn 2006 admission stub'],
         victims: [
@@ -328,7 +328,7 @@ export const THEMES = [
             { name: 'Miss Lavinia Beauregard', role: 'Inn Proprietor', quirk: 'insists the house’s ghost warns her who is lying', noirCause: 'silenced inside the library study before she could reveal the deed’s true heir', chaoticCause: 'tumbled down the steep attic stairs after a loose runner rug slipped underfoot' },
             { name: 'Judge Harlan Vance', role: 'Retired Magistrate', quirk: 'presided over a notorious local trial thirty years ago', noirCause: 'poisoned via a doctored glass of peach brandy on the wrap-around porch', chaoticCause: 'knocked unconscious by a heavy iron porch swing whose chain hook slipped' },
             { name: 'Clara-Mae Sutton', role: 'Genealogy Researcher', quirk: 'just matched a hidden diary to a living guest', noirCause: 'ambushed inside the root cellar while holding the original land grant', chaoticCause: 'locked inside the drafty pantry after someone wedged the antique skeleton key' },
-            { name: 'Beau Montgomery', role: 'Antiques Broker', quirk: 'quietly swapping genuine heirlooms for replicas', noirCause: 'struck cleanly in the gazebo garden between thunderclaps', chaoticCause: 'tripped over an uprooted flagstone while running from a fake ghost prank' },
+            { name: 'Beau Montgomery', role: 'Antiques Broker', quirk: 'silently swapping genuine heirlooms for replicas', noirCause: 'struck cleanly in the gazebo garden between thunderclaps', chaoticCause: 'tripped over an uprooted flagstone while running from a fake ghost prank' },
             { name: 'Dr. Abigail Crane', role: 'Paranormal Investigator', quirk: 'set up motion cameras down the upstairs hallway', noirCause: 'cornered on the attic landing before she could review her memory card', chaoticCause: 'shocked by an antique brass lamp with frayed cloth wiring bumped in the dark' },
             { name: 'Cousin Jasper Boone', role: 'Estranged Relative', quirk: 'showed up claiming the manor sits on buried silver', noirCause: 'eliminated in the parlor shadows with a heavy brass candlestick', chaoticCause: 'collapsed after drinking from a mislabeled herbal tonic jar in the tea room' }
         ],
@@ -344,7 +344,7 @@ export const THEMES = [
         icon: '🦉',
         tagline: 'Candlelit crypts, velvet robes, and ruthless alumni guarding a century of favors.',
         timeWindow: ['8:30 PM', '8:55 PM', '9:20 PM', '9:45 PM', '10:10 PM', '10:35 PM', '11:00 PM', '11:25 PM'],
-        settingHook: 'Inside the windowless limestone Tomb on campus, twenty-year rivalries resurface as the Owl Society votes on its next Chancellor—and one blackball triggers chaos.',
+        settingHook: 'Inside the windowless limestone Tomb on campus, twenty-year rivalries resurface as the Owl Society votes on its next Chancellor, and one blackball triggers chaos.',
         rooms: ['Limestone Banquet Hall', 'Rare-Books Crypt', 'Candlelit Initiation Chamber', 'Dean’s Reading Room', 'Bell-Tower Stair', 'Port Wine Cellar', 'Cloakroom Vault', 'Stone Cloister Walk'],
         props: ['wax-sealed blackball token', 'engraved owl signet ring', 'leather-bound ledger of favors', 'silver port decanter', 'brass candle snuffer', 'stolen exam key', 'velvet ceremonial sash', 'ivory fountain pen'],
         victims: [
@@ -374,7 +374,7 @@ export const THEMES = [
             { name: 'Commander Sarah Vance', role: 'Mission Director', quirk: 'logging every minor protocol violation for Earth Command', noirCause: 'silenced inside the server core after discovering a falsified telemetry log', chaoticCause: 'locked inside the chilly cryo-vestibule after a harmless "reboot the badge reader" stunt froze the bulkhead' },
             { name: 'Dr. Aris Thorne', role: 'Xenobotanist', quirk: 'hiding an unauthorized bio-sample in Hydroponics', noirCause: 'poisoned via a laced nutrient pouch inside the mess hall', chaoticCause: 'knocked unconscious by a floating cargo crate when gravity dropped for ten seconds' },
             { name: 'Kieran Patel', role: 'Corporate Auditor', quirk: 'recommends shutting down the station to save quarterly costs', noirCause: 'ambushed beside the EVA airlock before transmitting his kill-switch report', chaoticCause: 'tangled in a misfired magnetic safety tether during a chaotic zero-G scramble' },
-            { name: 'Lt. Maya Lin', role: 'Systems Engineer', quirk: 'noticed somebody siphoning reactor power to a hidden server', noirCause: 'struck cleanly inside the cupola while tracing the power leak', chaoticCause: 'zapped by a miswired coffee-rehydrator panel someone rigged as a harmless prank' },
+            { name: 'Lt. Keisha Grant', role: 'Systems Engineer', quirk: 'noticed somebody siphoning reactor power to a hidden server', noirCause: 'struck cleanly inside the cupola while tracing the power leak', chaoticCause: 'zapped by a miswired coffee-rehydrator panel someone rigged as a harmless prank' },
             { name: 'Dr. Viktor Kozlov', role: 'Chief Medical Officer', quirk: 'knows one crew member faked their psych clearance', noirCause: 'cornered inside the med-bay before locking his encrypted file', chaoticCause: 'overcome by pressurized CO2 mist when a tampered hydroponics valve burst open' },
             { name: 'Zoe Mercer', role: 'Comms Specialist', quirk: 'decrypted a secret buyout transmission from Mars', noirCause: 'eliminated on the bridge deck during the solar-flare static burst', chaoticCause: 'slipped hard on leaked coolant while dodging an over-eager cleaning drone' }
         ],
@@ -390,7 +390,7 @@ export const THEMES = [
         icon: '🌆',
         tagline: 'Neon rain, black-market memory chips, and basslines shaking the sub-basement.',
         timeWindow: ['11:00 PM', '11:25 PM', '11:50 PM', '12:15 AM', '12:40 AM', '1:05 AM', '1:30 AM', '1:55 AM'],
-        settingHook: 'Three levels beneath Sector 7, Club *Neon Static* locks its blast doors during a corporate curfew sweep—trapping hackers, fixers, and VIPs with one stolen neural shard.',
+        settingHook: 'Three levels beneath Sector 7, Club *Neon Static* locks its blast doors during a corporate curfew sweep, trapping hackers, fixers, and VIPs with one stolen neural shard.',
         rooms: ['Main Laser Dancefloor', 'VIP Neon Booth', 'DJ Synth Deck', 'Back-Alley Airlock', 'Ripper-Doc Backroom', 'Cryo-Bar Counter', 'Server Cage Loft', 'Sub-Basement Vault'],
         props: ['glowing neural data shard', 'chrome burner deck', 'neon cocktail shaker', 'EMP jammer fob', 'hologram VIP wristband', 'synthetic ice tongs', 'encrypted cred-stick', 'cracked smart-visor'],
         victims: [
@@ -413,7 +413,7 @@ export const THEMES = [
         icon: '🏕️',
         tagline: 'Boomboxes, lake fog, and former counselors settling scores from 1987.',
         timeWindow: ['7:45 PM', '8:10 PM', '8:35 PM', '9:00 PM', '9:25 PM', '9:50 PM', '10:15 PM', '10:40 PM'],
-        settingHook: 'Camp Whispering Pines is closing forever tomorrow, so the class of ’87 returned for one last bonfire—right as a storm rolls across the lake.',
+        settingHook: 'Camp Whispering Pines is closing forever tomorrow, so the class of ’87 returned for one last bonfire, right as a storm rolls across the lake.',
         rooms: ['Main Mess Hall', 'Lakeside Boathouse', 'Cabin 4 Bunkhouse', 'Archery Range Shed', 'Campfire Amphitheater', 'Arts & Crafts Lodge', 'Nurse’s Infirmary', 'Radio & PA Cabin'],
         props: ['cassette boombox', 'brass camp bugle', 'wooden canoe paddle', 'glow-in-the-dark flashlight', '1987 Color War trophy', 'lanyard whistle', 'sealed Polaroid envelope', 'thermos of campfire cocoa'],
         victims: [
@@ -459,13 +459,13 @@ export const THEMES = [
         icon: '🥧',
         tagline: 'Blue-ribbon rivalries, secret sourdough starters, and passive-aggressive pies.',
         timeWindow: ['1:00 PM', '1:25 PM', '1:50 PM', '2:15 PM', '2:40 PM', '3:05 PM', '3:30 PM', '3:55 PM'],
-        settingHook: 'Under the striped bunting of Maple Creek’s 40th Annual Pie & Pastry Fair, a sudden thunderstorm traps contestants inside the pavilion—just as the Grand Champion ribbon vanishes.',
+        settingHook: 'Under the striped bunting of Maple Creek’s 40th Annual Pie & Pastry Fair, a sudden thunderstorm traps contestants inside the pavilion, just as the Grand Champion ribbon vanishes.',
         rooms: ['Main Judging Pavilion', 'Prep Kitchen Tent', 'Cold-Storage Pantry', 'Ribbon & Trophy Gazebo', 'Apple-Cider Press Barn', 'Town Hall Parlor', 'Herb & Berry Garden', 'Equipment Supply Trailer'],
         props: ['heirloom marble rolling pin', 'jar of 50-year sourdough starter', 'blue-ribbon scorecard', 'copper sugar thermometer', 'bottle of almond extract', 'embroidered apron', 'vintage pastry crimper', 'stolen recipe index card'],
         victims: [
             { name: 'Judge Bernice Higgins', role: 'Reigning Pie Critic', quirk: 'has disqualified six bakers in three years for "soggy bottoms"', noirCause: 'silenced inside the pantry before unveiling a bribed judging scorecard', chaoticCause: 'knocked cold by an avalanche of 25-pound flour sacks bumped loose during a covert recipe swap' },
             { name: 'Arthur "Crust King" Pendelton', role: 'Seven-Time Defending Champ', quirk: 'guards his grandmother’s flaky-crust card like state secrets', noirCause: 'ambushed inside the cider barn when his stolen recipe was exposed', chaoticCause: 'locked inside the chilly cold-storage pantry during a petty "delay his meringue" scheme' },
-            { name: 'Mayor Linda Holloway', role: 'Festival Host', quirk: 'quietly selling the fairgrounds to a highway strip mall', noirCause: 'cornered in the town hall parlor over the hidden zoning contract', chaoticCause: 'tripped over a coiled festival bunting cord pulled across the gazebo steps' },
+            { name: 'Mayor Linda Holloway', role: 'Festival Host', quirk: 'silently selling the fairgrounds to a highway strip mall', noirCause: 'cornered in the town hall parlor over the hidden zoning contract', chaoticCause: 'tripped over a coiled festival bunting cord pulled across the gazebo steps' },
             { name: 'Chef Marco Bellini', role: 'Celebrity Guest Judge', quirk: 'paid under the table to crown a sponsored pastry brand', noirCause: 'dosed via a mislabeled almond-extract tasting spoon at the prep counter', chaoticCause: 'slipped dramatically on spilled pie-glaze near the supply trailer ramp' },
             { name: 'Wanda Sue Miller', role: 'Local Gossip & Newsletter Editor', quirk: 'snapped photos of someone buying store-bought crust at 6 AM', noirCause: 'eliminated beside the berry garden before printing the afternoon flyer', chaoticCause: 'clobbered by a collapsing awning pole whose stake was borrowed to prop a door' },
             { name: 'Barnaby "Sourdough" Finch', role: 'Artisan Baker', quirk: 'accusing rivals of sabotaging his oven temperature', noirCause: 'struck cleanly behind the supply trailer with a heavy marble rolling pin', chaoticCause: 'collapsed after sampling a wildly over-salted "mystery tart" switched onto his tray' }

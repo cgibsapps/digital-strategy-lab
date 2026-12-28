@@ -141,7 +141,7 @@ export function renderParlayLab(rootEl, games, state, callbacks) {
                 <p class="section-sub">
                     ${isCasual
                         ? 'Pick how many games you want and choose a risk preset. Guardrails are automatically locked ON (no trap blowouts, 1 pick per sport, max 1 big longshot) so every ticket stays realistic.'
-                        : 'Build single-size 2&ndash;6 leg batches, slice an entire Bonus Bet balance across multi-tier portfolios with global exposure caps, or generate clean Round Robins&mdash;then log tickets directly to your Vault or export to Google Sheets CSV.'}
+                        : 'Build single-size 2&ndash;6 leg batches, slice an entire Bonus Bet balance across multi-tier portfolios with global exposure caps, or generate clean Round Robins, then log tickets directly to your Vault or export to Google Sheets CSV.'}
                 </p>
             </div>
         </div>
@@ -567,7 +567,7 @@ export function renderParlayCard(parlay, rank, state, extraTag = '', isLogged = 
                             const cached = getCachedIntel(leg.gameId);
                             return `
                                 <div class="leg-scout-item">
-                                    <div class="leg-scout-title">&gt; LEG ${i + 1}: ${escapeHtml(leg.teamName)} (${formatAmerican(leg.ml)}) &mdash; ${escapeHtml(sc.teamProfile)}</div>
+                                    <div class="leg-scout-title">&gt; LEG ${i + 1}: ${escapeHtml(leg.teamName)} (${formatAmerican(leg.ml)}), ${escapeHtml(sc.teamProfile)}</div>
                                     <div data-parlay-leg-intel="${i}">
                                         ${cached
                                             ? renderLiveIntelMarkup(cached, leg, { compact: true })

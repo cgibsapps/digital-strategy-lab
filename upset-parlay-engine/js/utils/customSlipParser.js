@@ -181,7 +181,7 @@ export function evaluateManualLeg(spec, options = {}) {
         riskBadge = 'HIGH VARIANCE PICK';
         riskTone = 'danger';
     } else if (trueProb > 0.72) {
-        riskBadge = 'FAVORITE — NOT A LOCK';
+        riskBadge = 'FAVORITE, NOT A LOCK';
         riskTone = 'cyan';
     }
 
@@ -189,9 +189,9 @@ export function evaluateManualLeg(spec, options = {}) {
         `Expected to miss ${formatPct(loseProb, 1)} of the time (~1 in ${Math.max(1, Math.round(1 / loseProb))} fails for favorites, or ${(loseProb * 10).toFixed(1)} of 10 games).`
     ];
     if (holdEstimated) {
-        riskBullets.push(`Opposite odds were omitted — true probability assumes a ${(hold * 100).toFixed(1)}% hold. Enter the opposite line for exact 2-way Power Devig.`);
+        riskBullets.push(`Opposite odds were omitted, true probability assumes a ${(hold * 100).toFixed(1)}% hold. Enter the opposite line for exact 2-way Power Devig.`);
     } else if (hold > 0.06) {
-        riskBullets.push(`Elevated ${formatPct(hold, 1)} 2-way hold taxes your parlay payout — FanDuel is taking extra margin on this market.`);
+        riskBullets.push(`Elevated ${formatPct(hold, 1)} 2-way hold taxes your parlay payout, FanDuel is taking extra margin on this market.`);
     }
     if (isTrapLongshot) {
         riskBullets.push(`Trap Longshot Warning: extreme +${ml} lines carry steep favorite-longshot bias.`);
@@ -348,14 +348,14 @@ export function evaluateCustomSlip(draftLegs, games, options = {}) {
     const conversionRate = mode === 'bonus' ? bonusConversion : cashEvRatio;
     const expectedCash = trueProb * payout;
 
-    // Plain-English Audit Verdict
+    // Clear Audit Verdict
     let verdict = { code: 'SOLID', tone: 'good', headline: 'CLEAN MATH PROFILE', detail: '' };
     if (trapCount > 0) {
         verdict = {
             code: 'TRAP',
             tone: 'danger',
             headline: `TRAP LONGSHOT DETECTED (${trapCount} LEG${trapCount > 1 ? 'S' : ''})`,
-            detail: 'At least one extreme longshot fails Power Devig due to heavy favorite-longshot bias — real expected return is far lower than the payout looks.'
+            detail: 'At least one extreme longshot fails Power Devig due to heavy favorite-longshot bias, real expected return is far lower than the payout looks.'
         };
     } else if (vigBadge.code === 'HIGH_VIG') {
         verdict = {
@@ -485,7 +485,7 @@ export function serializeCustomSlipForVault(slip, extraMeta = {}) {
  *   "Wizards ML (+360 / -461)"
  *   "Steelers +6.5 (-110)"
  *   "Jalen Brunson 25+ Pts +135"
- *   "1. [NBA] Brooklyn Nets (+245) — Brooklyn Nets @ Detroit Pistons"
+ *   "1. [NBA] Brooklyn Nets (+245), Brooklyn Nets @ Detroit Pistons"
  */
 export function parseQuickPasteLegs(rawText, games) {
     const lines = String(rawText || '')
@@ -530,12 +530,12 @@ export function parseQuickPasteLegs(rawText, games) {
             }
         }
 
-        // Extract optional matchup after "—" or " - "
+        // Extract optional matchup after ", " or " - "
         let matchup = '';
         const dashSplit = label.split(/\s+[—–]\s+/);
         if (dashSplit.length >= 2) {
             label = dashSplit[0].trim();
-            matchup = dashSplit.slice(1).join(' — ').trim();
+            matchup = dashSplit.slice(1).join(', ').trim();
         }
 
         if (!label || ml === null) continue;

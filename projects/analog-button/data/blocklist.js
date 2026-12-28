@@ -1,5 +1,5 @@
 /**
- * The Analog Button — Normalized Cleanliness, Safety & Anti-Spam Patterns
+ * The Analog Button, Normalized Cleanliness, Safety & Anti-Spam Patterns
  * Checked after Unicode normalization, zero-width stripping, and leetspeak decoding.
  */
 export const BLOCKED_WORDS = [

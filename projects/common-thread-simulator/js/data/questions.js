@@ -47,7 +47,7 @@ export const QUESTIONS = [
     {
         id: "Q5",
         dim: "play",
-        prompt: "Pick a weeknight outing you'd genuinely look forward to:",
+        prompt: "Pick a weeknight outing you'd look forward to:",
         options: [
             { id: "A", text: "A neighborhood spot you already trust with great pasta, solid drinks, and easy conversation.", weights: { play: -1.0, planning: 0.2 } },
             { id: "B", text: "A quirky pop-up pottery class, indie film screening, or weird themed trivia night.", weights: { play: 1.0, pace: 0.2 } }

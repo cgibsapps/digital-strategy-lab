@@ -7,10 +7,10 @@
   "track": "Track 06 • Website & Email Checkers",
   "oneLiner": "Type any real domain to inspect live A, CNAME, MX, SPF, and DMARC records with actual TTLs, separate web cutover edits from protected email records, and copy a client launch notice.",
   "problem": "Pointing a real domain to a new web server on launch day can accidentally knock out company email, leave slow 1-hour TTLs cached, or ship without SPF/DMARC email protection.",
-  "analogy": "Think of it like a home inspector walking through a website or email campaign with a flashlight before launch day—catching broken DNS records, missing redirects, or spam triggers before visitors ever see them.",
+  "analogy": "Think of it like a home inspector walking through a website or email campaign with a flashlight before launch day, catching broken DNS records, missing redirects, or spam triggers before visitors ever see them.",
   "ingredients": {
     "staticData": "Separate data file(s) (js/data/dnsData.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
-    "liveFeeds": "Pulls live data from: Cloudflare DNS-over-HTTPS (free live DNS record checker — looks up real MX, SPF, DKIM, DMARC records safely).",
+    "liveFeeds": "Pulls live data from: Cloudflare DNS-over-HTTPS (free live DNS record checker, looks up real MX, SPF, DKIM, DMARC records safely).",
     "storagePrivacy": "100% private in browser memory: nothing is sent to a server or stored in an account. Refreshing gives you a clean slate."
   },
   "howItWorksSteps": [
@@ -20,11 +20,11 @@
     },
     {
       "title": "Step 2: Fetch fresh public data with an offline safety net",
-      "detail": "Pulls live data from: Cloudflare DNS-over-HTTPS (free live DNS record checker — looks up real MX, SPF, DKIM, DMARC records safely). If a live feed is ever slow or offline, the app falls back gracefully so it never breaks."
+      "detail": "Pulls live data from: Cloudflare DNS-over-HTTPS (free live DNS record checker, looks up real MX, SPF, DKIM, DMARC records safely). If a live feed is ever slow or offline, the app falls back gracefully so it never breaks."
     },
     {
-      "title": "Step 3: Translate your inputs through plain-English rules",
-      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like buildClientLaunchNotice, buildDevRunbook) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+      "title": "Step 3: Translate your inputs through the underlying rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like buildClientLaunchNotice, buildDevRunbook) converts your choices into clean numbers, percentages, or categories using transparent formulas, no mystery black box."
     },
     {
       "title": "Step 4: Check thresholds & build verdicts",
@@ -87,7 +87,7 @@
     {
       "path": "projects/dns-launch-preflight/js/services/dnsLookupService.js",
       "role": "Data & Sync Bridge (Service)",
-      "plain": "Handles talking to browser localStorage or free public APIs/Edge Functions—with graceful offline fallbacks."
+      "plain": "Handles talking to browser localStorage or free public APIs/Edge Functions, with graceful offline fallbacks."
     },
     {
       "path": "projects/dns-launch-preflight/js/utils/helpers.js",
@@ -104,7 +104,7 @@
     "Create a new folder named dns-launch-preflight/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
     "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
     "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/dnsData.js) so changing words or weights never risks breaking code.",
-    "Write one clean calculation function modeled after buildClientLaunchNotice() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Write one clean calculation function modeled after buildClientLaunchNotice() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).",
     "Add an async fetch() helper to pull the live JSON feed, wrapped in a try/catch block that falls back to your built-in sample data if offline.",
     "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
     "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."

@@ -168,13 +168,13 @@
         const box = document.getElementById('flVerdictCallout');
         if (policy === 'matched' && !clockHold) {
             box.className = 'wp-callout is-good';
-            box.innerHTML = `<strong>Logical, Mutual Respect:</strong> Staff gladly show up in person for genuine physical anchors (${physicalDays} day${physicalDays === 1 ? '' : 's'}/wk) while protecting uninterrupted remote focus for deep technical work—building loyalty even in lean-budget orgs.`;
+            box.innerHTML = `<strong>Logical, Mutual Respect:</strong> Staff gladly show up in person for genuine physical anchors (${physicalDays} day${physicalDays === 1 ? '' : 's'}/wk) while protecting uninterrupted remote focus for deep technical work, building loyalty even in lean-budget orgs.`;
         } else if (clarity === 'fuzzy' && policy === 'mandate') {
             box.className = 'wp-callout is-bad';
-            box.innerHTML = '<strong>The Empty-Vision Seat-Time Trap:</strong> Forcing commuters into an office when there isn’t a clear vision—just to take Zoom calls and pretend to look busy until 5:00 PM—destroys morale and sends reliable staff to closer employers.';
+            box.innerHTML = '<strong>The Empty-Vision Seat-Time Trap:</strong> Forcing commuters into an office when there isn’t a clear vision, just to take Zoom calls and pretend to look busy until 5:00 PM, destroys morale and sends reliable staff to closer employers.';
         } else {
             box.className = 'wp-callout is-warn';
-            box.innerHTML = '<strong>Unnecessary Friction:</strong> Drop arbitrary seat-time or 5:00 PM clock-holding on days where work is fully digital—measure real shipped deliverables instead.';
+            box.innerHTML = '<strong>Unnecessary Friction:</strong> Drop arbitrary seat-time or 5:00 PM clock-holding on days where work is fully digital, measure real shipped deliverables instead.';
         }
     }
 
@@ -195,7 +195,7 @@
             {
                 title: 'Task-Matched Presence Agreement',
                 note: 'Replaces arbitrary badge mandates with clear, adult logic.',
-                body: `HOW WE MATCH PRESENCE TO THE WORK\n• In-Person Anchor Work (Worth the commute):\n  - Live workshops, physical events, hands-on onboarding, quarterly whiteboarding.\n• Deep-Focus & Digital Work (Work from anywhere):\n  - Software dev, design systems, writing, analysis, and all-virtual Zoom days.\n• Output Rule:\n  - We judge shipped deliverables and responsiveness—never who sat in a chair until 5:00 PM.`
+                body: `HOW WE MATCH PRESENCE TO THE WORK\n• In-Person Anchor Work (Worth the commute):\n  - Live workshops, physical events, hands-on onboarding, quarterly whiteboarding.\n• Deep-Focus & Digital Work (Work from anywhere):\n  - Software dev, design systems, writing, analysis, and all-virtual Zoom days.\n• Output Rule:\n  - We judge shipped deliverables and responsiveness, never who sat in a chair until 5:00 PM.`
             }
         ]);
 

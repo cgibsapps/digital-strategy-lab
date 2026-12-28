@@ -127,7 +127,7 @@ export function evaluateScoutSignal({ backing, nicheness, listenerCount, totalLi
         summary = `${backing.backingTier} artist showing strong organic traction (${listenerCount.toLocaleString()} ListenBrainz listeners, ${listensPerListener} listens/fan) across ${overlapCount} seed match${overlapCount > 1 ? 'es' : ''}.`;
     } else if (isIndependent) {
         headline = 'Early Underground Indie Signal';
-        summary = `Unsigned or independent catalog (${backing.summaryLabel}) in the ${nicheness.tier.toLowerCase()} tier—worth monitoring for touring and playlist velocity.`;
+        summary = `Unsigned or independent catalog (${backing.summaryLabel}) in the ${nicheness.tier.toLowerCase()} tier, worth monitoring for touring and playlist velocity.`;
     }
 
     return { isBreakout, headline, summary, listensPerListener };

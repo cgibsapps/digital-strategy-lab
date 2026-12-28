@@ -17,7 +17,7 @@
             num: 'Ch 01',
             name: 'The Capped Builder',
             mgmtLabel: '“Coasting / checked out”',
-            realDrain: 'Locked out of permissions, tools, and creative problem-solving—forced to do bare-minimum tickets.',
+            realDrain: 'Locked out of permissions, tools, and creative problem-solving, forced to do bare-minimum tickets.',
             target: { pay: 75, autonomy: 92, teamwork: 60, recognition: 82, timeoff: 70, goals: 90 }
         },
         {
@@ -170,7 +170,7 @@
             gate.innerHTML = `<strong>Frequency Matched for ${escapeHtml(p.name)}.</strong> Instead of guessing with generic morale perks, you listened individually and gave them something real to look forward to.`;
         } else {
             gate.className = 'wp-callout is-warn';
-            gate.innerHTML = '<strong>Still Guessing:</strong> Dial the 6 faders toward this teammate’s actual priorities—or click <em>Ask, Don’t Guess</em> to see their real curve.';
+            gate.innerHTML = '<strong>Still Guessing:</strong> Dial the 6 faders toward this teammate’s actual priorities, or click <em>Ask, Don’t Guess</em> to see their real curve.';
         }
 
         const pf = document.getElementById('mePerkFeedback');
@@ -209,7 +209,7 @@
             {
                 title: '5-Question Quarterly Motivation Check-In',
                 note: 'Ask directly instead of assuming everyone runs on the same fuel.',
-                body: `QUARTERLY ENERGY CHECK-IN (15 MIN 1:1)\n1. Which 2 hours of work last month gave you genuine energy?\n2. What recurring friction is quietly draining you right now?\n3. What skill or project do you actually want to look forward to next quarter?\n4. Which recognition feels real to you (public room credit, autonomy, comp, flexibility)?\n5. What is one obstacle I can remove for you this month?`
+                body: `QUARTERLY ENERGY CHECK-IN (15 MIN 1:1)\n1. Which 2 hours of work last month gave you genuine energy?\n2. What recurring friction is draining you right now?\n3. What skill or project do you actually want to look forward to next quarter?\n4. Which recognition feels real to you (public room credit, autonomy, comp, flexibility)?\n5. What is one obstacle I can remove for you this month?`
             }
         ]);
 

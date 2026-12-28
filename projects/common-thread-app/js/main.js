@@ -436,7 +436,7 @@ document.addEventListener("DOMContentLoaded", () => {
     modal.querySelectorAll("[data-safety]").forEach((btn) => {
         btn.addEventListener("click", () => {
             const messages = {
-                check: "Sent quietly to your host. They'll swing by your table casually in about a minute.",
+                check: "Sent silently to your host. They'll swing by your table casually in about a minute.",
                 skip: "Got it! Take a breather at the bar for the next round, and your host will handle the rotation.",
                 flag: "Logged privately for immediate host review. Thank you for speaking up. We take care of our room."
             };

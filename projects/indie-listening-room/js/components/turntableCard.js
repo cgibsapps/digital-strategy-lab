@@ -27,7 +27,7 @@ export function renderTurntableCard(container, { pick, preview, isLoadingPreview
 
     container.innerHTML = `
         <div class="panel-title-row">
-            <h2 id="turntableHead" class="panel-title">2. Now Spinning &mdash; Staff Pick Card</h2>
+            <h2 id="turntableHead" class="panel-title">2. Now Spinning, Staff Pick Card</h2>
             <span class="badge ${weirdOnly || pick.weird ? 'badge-amber' : 'badge-green'}">
                 ${weirdOnly || pick.weird ? 'Left-Field Crate Pick' : 'Independent Staff Pick'}
             </span>

@@ -34,7 +34,7 @@ export function renderTeamDashboard(container, { state, teams, sourceLabel, sour
                 <span class="badge badge-amber">League Not Currently In Season</span>
                 <h3>${escapeHtml(cfg.fullName)} Is Currently in Its Offseason</h3>
                 <p>
-                    The <strong>${escapeHtml(cfg.label)}</strong> regular season is not live right now&mdash;play resumes in <strong>${escapeHtml(cfg.nextSeasonLabel)}</strong>. Once games begin, this dashboard tracks live standings, remaining-game playoff math, and draft priority automatically.
+                    The <strong>${escapeHtml(cfg.label)}</strong> regular season is not live right now, play resumes in <strong>${escapeHtml(cfg.nextSeasonLabel)}</strong>. Once games begin, this dashboard tracks live standings, remaining-game playoff math, and draft priority automatically.
                 </p>
                 <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.9rem;">
                     <strong>League Format Note:</strong> ${escapeHtml(cfg.draftNote)}

@@ -1,5 +1,5 @@
 /**
- * Cloudflare Pages Edge Function — Mender DSP 10-Track Playlist Synthesizer
+ * Cloudflare Pages Edge Function, Mender DSP 10-Track Playlist Synthesizer
  * Module 06 of Audio & Culture Curation Studio (cgibsonlab.com/curation-studio)
  *
  * Keyless $0/mo pipeline:

@@ -1,5 +1,5 @@
 /**
- * Stampbook — 50 Pre-Loaded Curated Bucket Lists Across 6 Filterable Themes
+ * Stampbook, 50 Pre-Loaded Curated Bucket Lists Across 6 Filterable Themes
  * Every list references canonical IDs from placesData.js so progress stays 100% synced.
  */
 export const LIST_THEMES = [
@@ -50,7 +50,7 @@ export const CURATED_LISTS = [
     "icon": "🌍",
     "difficulty": "Lifelong Horizon",
     "defaultActive": true,
-    "description": "Set foot on every major landmass on Earth — auto-unlocked whenever you stamp any country, park, stadium, or landmark there.",
+    "description": "Set foot on every major landmass on Earth, auto-unlocked whenever you stamp any country, park, stadium, or landmark there.",
     "itemIds": [
       "cont-na",
       "cont-sa",
@@ -276,7 +276,7 @@ export const CURATED_LISTS = [
     "icon": "🦜",
     "difficulty": "Achievable Continent",
     "defaultActive": true,
-    "description": "Only 12 sovereign nations — one of the most doable full-continent checklists on Earth, from Colombia to Patagonia.",
+    "description": "Only 12 sovereign nations, one of the most doable full-continent checklists on Earth, from Colombia to Patagonia.",
     "itemIds": [
       "ctry-argentina",
       "ctry-bolivia",
@@ -366,7 +366,7 @@ export const CURATED_LISTS = [
     "icon": "🚆",
     "difficulty": "Rail-Friendly",
     "defaultActive": false,
-    "description": "All 44 European countries — including walkable microstates like Vatican City, Monaco, and San Marino.",
+    "description": "All 44 European countries, including walkable microstates like Vatican City, Monaco, and San Marino.",
     "itemIds": [
       "ctry-albania",
       "ctry-andorra",
@@ -606,7 +606,7 @@ export const CURATED_LISTS = [
     "icon": "🏛️",
     "difficulty": "Road-Trip Quest",
     "defaultActive": false,
-    "description": "Visit every US state capital from Annapolis and Austin to Juneau and Honolulu — each ripples into its home state.",
+    "description": "Visit every US state capital from Annapolis and Austin to Juneau and Honolulu, each ripples into its home state.",
     "itemIds": [
       "cap-al",
       "cap-ak",
@@ -668,7 +668,7 @@ export const CURATED_LISTS = [
     "icon": "🍁",
     "difficulty": "Regional Deep Dive",
     "defaultActive": false,
-    "description": "All 10 Canadian provinces plus Yukon, Northwest Territories, and Nunavut — synced with Canada's ski resorts, NHL arenas & parks.",
+    "description": "All 10 Canadian provinces plus Yukon, Northwest Territories, and Nunavut, synced with Canada's ski resorts, NHL arenas & parks.",
     "itemIds": [
       "ca-ab",
       "ca-bc",
@@ -693,7 +693,7 @@ export const CURATED_LISTS = [
     "icon": "🦘",
     "difficulty": "Regional Deep Dive",
     "defaultActive": false,
-    "description": "All 6 Australian states plus the Northern Territory (Uluru) and ACT (Canberra) — each ripples straight into Australia & Oceania.",
+    "description": "All 6 Australian states plus the Northern Territory (Uluru) and ACT (Canberra), each ripples straight into Australia & Oceania.",
     "itemIds": [
       "au-nsw",
       "au-vic",
@@ -713,7 +713,7 @@ export const CURATED_LISTS = [
     "icon": "🌺",
     "difficulty": "Quick-Win Quest",
     "defaultActive": false,
-    "description": "Puerto Rico, U.S. Virgin Islands, Guam, American Samoa, and the Northern Mariana Islands — tropical horizons with no US passport required.",
+    "description": "Puerto Rico, U.S. Virgin Islands, Guam, American Samoa, and the Northern Mariana Islands, tropical horizons with no US passport required.",
     "itemIds": [
       "terr-pr",
       "terr-vi",
@@ -730,7 +730,7 @@ export const CURATED_LISTS = [
     "icon": "👑",
     "difficulty": "Country Booster",
     "defaultActive": false,
-    "description": "Vatican City, Monaco, San Marino, Andorra, Liechtenstein, and Malta — each adds +1 to Europe and All 195 Countries in an afternoon.",
+    "description": "Vatican City, Monaco, San Marino, Andorra, Liechtenstein, and Malta, each adds +1 to Europe and All 195 Countries in an afternoon.",
     "itemIds": [
       "ctry-vatican-city",
       "ctry-monaco",
@@ -748,7 +748,7 @@ export const CURATED_LISTS = [
     "icon": "🏙️",
     "difficulty": "Global Essentials",
     "defaultActive": false,
-    "description": "Twenty defining global capitals and cultural powerhouses across 6 continents — from NYC, Paris, and Tokyo to Cape Town and Buenos Aires.",
+    "description": "Twenty defining global capitals and cultural powerhouses across 6 continents, from NYC, Paris, and Tokyo to Cape Town and Buenos Aires.",
     "itemIds": [
       "city-nyc",
       "city-london",
@@ -780,7 +780,7 @@ export const CURATED_LISTS = [
     "icon": "🌋",
     "difficulty": "Bucket List Classic",
     "defaultActive": true,
-    "description": "Earth's seven iconic geological and atmospheric marvels — from the Grand Canyon and Great Barrier Reef to the Aurora Borealis.",
+    "description": "Earth's seven iconic geological and atmospheric marvels, from the Grand Canyon and Great Barrier Reef to the Aurora Borealis.",
     "itemIds": [
       "nw-grand-canyon",
       "nw-great-barrier-reef",
@@ -799,7 +799,7 @@ export const CURATED_LISTS = [
     "icon": "🏛️",
     "difficulty": "Bucket List Classic",
     "defaultActive": true,
-    "description": "Seven monumental human-built landmarks standing today across four continents — Petra, Machu Picchu, the Colosseum, and more.",
+    "description": "Seven monumental human-built landmarks standing today across four continents, Petra, Machu Picchu, the Colosseum, and more.",
     "itemIds": [
       "new7-great-wall",
       "new7-petra",
@@ -837,7 +837,7 @@ export const CURATED_LISTS = [
     "icon": "🗿",
     "difficulty": "Heritage Sampler",
     "defaultActive": false,
-    "description": "A focused 12-stop starter slice of humanity's greatest heritage sites — Angkor Wat, Galapagos, Pompeii, Acropolis, Kyoto, and more.",
+    "description": "A focused 12-stop starter slice of humanity's greatest heritage sites, Angkor Wat, Galapagos, Pompeii, Acropolis, Kyoto, and more.",
     "itemIds": [
       "stop-angkor-wat",
       "stop-galapagos",
@@ -1057,7 +1057,7 @@ export const CURATED_LISTS = [
     "icon": "🏔️",
     "difficulty": "Expedition",
     "defaultActive": false,
-    "description": "The highest mountain on each of the seven continents — from a sunny day-hike up Australia's Mt. Kosciuszko to Everest and Vinson.",
+    "description": "The highest mountain on each of the seven continents, from a sunny day-hike up Australia's Mt. Kosciuszko to Everest and Vinson.",
     "itemIds": [
       "sum-everest",
       "sum-aconcagua",
@@ -1076,7 +1076,7 @@ export const CURATED_LISTS = [
     "icon": "⛰️",
     "difficulty": "Hiker's Quest",
     "defaultActive": false,
-    "description": "The highest natural point in every US state — ranging from Florida's 345-ft Britton Hill to Mount Rainier, Whitney, and Denali.",
+    "description": "The highest natural point in every US state, ranging from Florida's 345-ft Britton Hill to Mount Rainier, Whitney, and Denali.",
     "itemIds": [
       "hp-al",
       "hp-ak",
@@ -1138,7 +1138,7 @@ export const CURATED_LISTS = [
     "icon": "🎿",
     "difficulty": "Winter Adventure",
     "defaultActive": false,
-    "description": "Bucket-list ski mountains across 5 continents — Whistler, Zermatt, Chamonix, Niseko JaPow, Vail, Jackson Hole, Park City, and Queenstown.",
+    "description": "Bucket-list ski mountains across 5 continents, Whistler, Zermatt, Chamonix, Niseko JaPow, Vail, Jackson Hole, Park City, and Queenstown.",
     "itemIds": [
       "ski-whistler-blackcomb",
       "ski-zermatt-matterhorn-ski-paradise",
@@ -1205,7 +1205,7 @@ export const CURATED_LISTS = [
     "icon": "🧊",
     "difficulty": "Living Earth",
     "defaultActive": false,
-    "description": "Places where you can witness Earth reshaping itself — Great Barrier Reef, Patagonia Glaciers, Yellowstone, Kilauea, Mt. Fuji & Victoria Falls.",
+    "description": "Places where you can witness Earth reshaping itself, Great Barrier Reef, Patagonia Glaciers, Yellowstone, Kilauea, Mt. Fuji & Victoria Falls.",
     "itemIds": [
       "nw-great-barrier-reef",
       "stop-patagonia",
@@ -1339,7 +1339,7 @@ export const CURATED_LISTS = [
     "icon": "⚾",
     "difficulty": "Sports Road Trip",
     "defaultActive": true,
-    "description": "Visit all 30 Major League Baseball parks across the US and Toronto — from Fenway and Wrigley to Oracle Park and Camden Yards.",
+    "description": "Visit all 30 Major League Baseball parks across the US and Toronto, from Fenway and Wrigley to Oracle Park and Camden Yards.",
     "itemIds": [
       "mlb-fenway-park",
       "mlb-wrigley-field",
@@ -1381,7 +1381,7 @@ export const CURATED_LISTS = [
     "icon": "🏈",
     "difficulty": "Sports Road Trip",
     "defaultActive": true,
-    "description": "Every current NFL stadium (MetLife hosts Giants/Jets; SoFi hosts Rams/Chargers) — from Lambeau and Arrowhead to Allegiant and Superdome.",
+    "description": "Every current NFL stadium (MetLife hosts Giants/Jets; SoFi hosts Rams/Chargers), from Lambeau and Arrowhead to Allegiant and Superdome.",
     "itemIds": [
       "nfl-lambeau-field",
       "nfl-geha-field-at-arrowhead-stadium",
@@ -1423,7 +1423,7 @@ export const CURATED_LISTS = [
     "icon": "🏀",
     "difficulty": "Sports Road Trip",
     "defaultActive": false,
-    "description": "All 30 NBA arenas including MSG, TD Garden, Chase Center, and the Clippers' Intuit Dome — shared venues automatically sync with NHL!",
+    "description": "All 30 NBA arenas including MSG, TD Garden, Chase Center, and the Clippers' Intuit Dome, shared venues automatically sync with NHL!",
     "itemIds": [
       "nba-madison-square-garden",
       "nba-barclays-center",
@@ -1465,7 +1465,7 @@ export const CURATED_LISTS = [
     "icon": "🏒",
     "difficulty": "Sports Road Trip",
     "defaultActive": false,
-    "description": "Every NHL barn across the US and Canada — Bell Centre, Scotiabank Arena, Climate Pledge & shared NBA arenas ripple automatically!",
+    "description": "Every NHL barn across the US and Canada, Bell Centre, Scotiabank Arena, Climate Pledge & shared NBA arenas ripple automatically!",
     "itemIds": [
       "nhl-bell-centre",
       "nba-scotiabank-arena",
@@ -1592,7 +1592,7 @@ export const CURATED_LISTS = [
     "icon": "🍜",
     "difficulty": "Foodie Quest",
     "defaultActive": false,
-    "description": "Tokyo, Oaxaca, Bangkok, Istanbul, Hanoi, Addis Ababa, Naples, Lima, Penang, Taipei, Lisbon & New Orleans — where the best meal costs under $10.",
+    "description": "Tokyo, Oaxaca, Bangkok, Istanbul, Hanoi, Addis Ababa, Naples, Lima, Penang, Taipei, Lisbon & New Orleans, where the best meal costs under $10.",
     "itemIds": [
       "stop-tokyo",
       "stop-oaxaca",

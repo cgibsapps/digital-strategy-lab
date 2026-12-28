@@ -109,7 +109,7 @@ export async function fetchMatchupIntel(game) {
             return {
                 error: true,
                 message: res.status === 401
-                    ? 'Session expired — lock and re-authenticate to pull live ESPN intel.'
+                    ? 'Session expired, lock and re-authenticate to pull live ESPN intel.'
                     : `Live ESPN intel unavailable right now (HTTP ${res.status}).`
             };
         } catch {

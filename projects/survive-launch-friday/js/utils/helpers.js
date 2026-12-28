@@ -13,7 +13,7 @@ export function clampStat(val) {
 
 export function buildPostMortemCard(stats, ending, log) {
     return [
-        `SURVIVE LAUNCH FRIDAY — POST-MORTEM BADGE`,
+        `SURVIVE LAUNCH FRIDAY, POST-MORTEM BADGE`,
         `Outcome: ${ending.title} (${ending.badge})`,
         `Final Meters: Team Sanity ${stats.sanity}/100 | Site Uptime ${stats.uptime}/100 | Stakeholder Calm ${stats.calm}/100`,
         '==================================================',

@@ -44,7 +44,7 @@ function ensurePopover() {
 }
 
 export function initTooltipFallback() {
-  // Always enable interactive click/hover on .pl-jargon tags so tooltips work seamlessly everywhere
+  // Always enable interactive click/hover on .pl-jargon tags so tooltips work smoothly everywhere
   const pop = ensurePopover();
 
   const showFor = async target => {

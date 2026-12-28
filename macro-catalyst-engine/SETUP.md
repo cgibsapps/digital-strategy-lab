@@ -1,4 +1,4 @@
-# Macro Catalyst Engine v1.4 — Private Workbench Setup Guide
+# Macro Catalyst Engine v1.4, Private Workbench Setup Guide
 
 Private Lighter-Matrix Route: **`https://cgibsonlab.com/macro-catalyst-engine`**
 Unlisted from every public page on `cgibsonlab.com`, protected by server-side HMAC-SHA256 cookies + `noindex, nofollow` middleware.
@@ -26,11 +26,11 @@ Open **Cloudflare Dashboard → Workers & Pages → `digital-strategy-lab` → S
 
 1. **`MACRO_ENGINE_PASSWORD`** *(Required Secret)*
    - Controls your Daylight Matrix passkey screen. Changing this value and redeploying immediately invalidates all old sessions.
-2. **`FINNHUB_API_KEY`** *(Optional but Highly Recommended — 100% Free)*
+2. **`FINNHUB_API_KEY`** *(Optional but Highly Recommended, 100% Free)*
    - Create a free personal key at `https://finnhub.io/register` (60 calls/min free tier).
    - Unlocks live daily quotes for all tracked watchlist stocks PLUS live **Any-Ticker Hedge Fund X-Ray** (quote, company profile, P/E, margins, debt/equity, ROIC, beta, 52W range, Wall Street peers, analyst buy/hold/sell ratings, insider sentiment, 30-day news, **USA Spending federal contracts**, and **Senate lobbying disclosures**) for literally any US stock symbol!
    - *Without this key, the workbench still runs smoothly on its verified December 2026 baseline snapshot and 20+ pre-loaded stocks.*
-3. **`MACRO_KV`** *(Optional KV Namespace Binding — Free Tier)*
+3. **`MACRO_KV`** *(Optional KV Namespace Binding, Free Tier)*
    - Bind a Cloudflare KV namespace named `MACRO_KV` under **Settings → Bindings** to cache Finnhub quotes (6h), Any-Ticker X-Ray pulls (4h), and sync your Module 05 Prediction Scorecard across devices.
    - *Without `MACRO_KV`, predictions still save cleanly to browser `localStorage`.*
 

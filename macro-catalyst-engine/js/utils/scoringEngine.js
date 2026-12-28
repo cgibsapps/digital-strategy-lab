@@ -46,7 +46,7 @@ export function hydrateTickerWithQuote(ticker, liveQuotes = {}) {
  * computing:
  *  - strategyScore (0-100)
  *  - dailyEntryScore (0-100) ("Best Setup Today" score)
- *  - entryBadge & plain-English timing explanation
+ *  - entryBadge & clear timing explanation
  *  - activeConflict (which investment principle is overriding another!)
  *  - warnings (e.g., Fortress Balance Sheet Warning, Visionary Timing Trap Warning)
  */
@@ -105,7 +105,7 @@ export function evaluateCuratedTicker(rawTicker, strategyId = 'upset', liveQuote
     if (strategyId === 'proxy') {
         if ((fs.proxySignal ?? 70) < 55) {
             rawStrategyScore -= 18;
-            warnings.push({ tone: 'is-danger', text: 'WEAK PHYSICAL PROXY: Pre-revenue or pure narrative stock — real-world weather/spot dials do NOT move sales yet.' });
+            warnings.push({ tone: 'is-danger', text: 'WEAK PHYSICAL PROXY: Pre-revenue or pure narrative stock, real-world weather/spot dials do NOT move sales yet.' });
         } else if ((fs.proxySignal ?? 70) >= 88) {
             rawStrategyScore += 4;
         }
@@ -118,7 +118,7 @@ export function evaluateCuratedTicker(rawTicker, strategyId = 'upset', liveQuote
             warnings.push({ tone: 'is-danger', text: `FAILS PLANET & HUMAN SCREEN (${ev}/100): Heavy physical, mental, or propaganda harm detected.` });
         } else if (ev < 68) {
             rawStrategyScore -= 10;
-            warnings.push({ tone: 'is-warn', text: `TRANSITIONAL IMPACT (${ev}/100): Mixed physical, defense, or civic trade-offs — check the 16-factor breakdown.` });
+            warnings.push({ tone: 'is-warn', text: `TRANSITIONAL IMPACT (${ev}/100): Mixed physical, defense, or civic trade-offs, check the 16-factor breakdown.` });
         } else if (ev > 75) {
             rawStrategyScore += 4;
         }
@@ -150,15 +150,15 @@ export function evaluateCuratedTicker(rawTicker, strategyId = 'upset', liveQuote
         Math.min(97, Math.round(strategyScore * 0.50 + pullbackPts * 0.22 + rsiPts * 0.13 + catalystPts * 0.15))
     );
 
-    let entryBadge = { label: 'FAIR ENTRY ZONE', tone: 'is-cyan', explain: 'Reasonable everyday price—no rush to chase, fine to scale in slowly.' };
+    let entryBadge = { label: 'FAIR ENTRY ZONE', tone: 'is-cyan', explain: 'Reasonable everyday price, no rush to chase, fine to scale in slowly.' };
     if (t.horizonCode === 'moonshot' && strategyId !== 'visionary') {
         entryBadge = { label: 'WATCHLIST / TINY SIZE ONLY', tone: 'is-warn', explain: 'Early-stage execution risk is high; wait for commercial proof or size tiny.' };
     } else if (dailyEntryScore >= 82 && warnings.every(x => x.tone !== 'is-danger')) {
         entryBadge = { label: 'PRIME SETUP TODAY', tone: 'is-good', explain: 'High fit for your active strategy + calm pullback price + upcoming catalyst within ~60 days.' };
     } else if (vsMa50Pct > 10 || t.rsi >= 66) {
-        entryBadge = { label: 'OVERHEATED — WAIT FOR DIP', tone: 'is-warn', explain: 'Stock has sprinted well above its 50-day average; chasing today increases short-term pullback risk.' };
+        entryBadge = { label: 'OVERHEATED, WAIT FOR DIP', tone: 'is-warn', explain: 'Stock has sprinted well above its 50-day average; chasing today increases short-term pullback risk.' };
     } else if (warnings.some(x => x.tone === 'is-danger')) {
-        entryBadge = { label: 'CLASHES WITH STRATEGY', tone: 'is-danger', explain: 'Fails a core rule of your active investment strategy—switch modes to see why another lens likes it.' };
+        entryBadge = { label: 'CLASHES WITH STRATEGY', tone: 'is-danger', explain: 'Fails a core rule of your active investment strategy, switch modes to see why another lens likes it.' };
     }
 
     let conflict = t.principleConflict?.[strategyId] || t.principleConflict?.upset;
@@ -168,7 +168,7 @@ export function evaluateCuratedTicker(rawTicker, strategyId = 'upset', liveQuote
             conflict = {
                 winner: `Planet & Human Integrity (${ev}/100)`,
                 overridden: 'Pure Short-Term Speculation',
-                explanation: `${t.symbol} clears the strict >75 threshold (Planet ${envScore.pillars.physical.score}, Mental ${envScore.pillars.mental.score}, Civic ${envScore.pillars.civic.score})—actively advancing clean infrastructure or honest utility without exploiting human attention.`
+                explanation: `${t.symbol} clears the strict >75 threshold (Planet ${envScore.pillars.physical.score}, Mental ${envScore.pillars.mental.score}, Civic ${envScore.pillars.civic.score}), actively advancing clean infrastructure or honest utility without exploiting human attention.`
             };
         } else if (ev < 45 || envScore.harmCapTriggered) {
             conflict = {
@@ -180,7 +180,7 @@ export function evaluateCuratedTicker(rawTicker, strategyId = 'upset', liveQuote
             conflict = {
                 winner: `Impact Trade-Off Audit (${ev}/100)`,
                 overridden: 'Unfiltered Return Chasing',
-                explanation: `${t.symbol} sits in the middle (${ev}/100 — Planet ${envScore.pillars.physical.score}, Mental ${envScore.pillars.mental.score}, Civic ${envScore.pillars.civic.score}). Mode_07 weights cleaner >75 leaders ahead of transitional or defense-linked plays.`
+                explanation: `${t.symbol} sits in the middle (${ev}/100, Planet ${envScore.pillars.physical.score}, Mental ${envScore.pillars.mental.score}, Civic ${envScore.pillars.civic.score}). Mode_07 weights cleaner >75 leaders ahead of transitional or defense-linked plays.`
             };
         }
     }
@@ -290,7 +290,7 @@ export function buildTickerXrayProfile(rawSymbol, livePayload, strategyId = 'ups
             if (!existingDown.has(p) && !existingUp.has(p)) {
                 influences = [
                     ...influences,
-                    { symbol: p, relation: 'Direct Wall Street Peer', why: `Funds compare ${symbol} and ${p} side-by-side—earnings surprises at ${symbol} often move ${p} immediately.` }
+                    { symbol: p, relation: 'Direct Wall Street Peer', why: `Funds compare ${symbol} and ${p} side-by-side, earnings surprises at ${symbol} often move ${p} immediately.` }
                 ];
             }
         }
@@ -305,34 +305,34 @@ export function buildTickerXrayProfile(rawSymbol, livePayload, strategyId = 'ups
     // Check 1: Valuation
     const pe = metrics.forwardPE ?? metrics.peTTM;
     if (pe === null) {
-        hfChecks.push({ pillar: 'Valuation Check', grade: 'SPECULATIVE', tone: 'is-warn', plain: 'Not currently profitable on standard earnings—hedge funds value this on future sales, cash runway, or strategic asset replacement value instead of P/E.' });
+        hfChecks.push({ pillar: 'Valuation Check', grade: 'SPECULATIVE', tone: 'is-warn', plain: 'Not currently profitable on standard earnings, hedge funds value this on future sales, cash runway, or strategic asset replacement value instead of P/E.' });
     } else if (pe <= 20) {
-        hfChecks.push({ pillar: 'Valuation Check', grade: 'ATTRACTIVE', tone: 'is-good', plain: `Trading around ${pe.toFixed(1)}x earnings—reasonably priced with a solid Margin of Safety if profits hold up.` });
+        hfChecks.push({ pillar: 'Valuation Check', grade: 'ATTRACTIVE', tone: 'is-good', plain: `Trading around ${pe.toFixed(1)}x earnings, reasonably priced with a solid Margin of Safety if profits hold up.` });
     } else if (pe <= 36) {
-        hfChecks.push({ pillar: 'Valuation Check', grade: 'FAIR / GROWTH', tone: 'is-cyan', plain: `Trading around ${pe.toFixed(1)}x earnings—Wall Street expects steady double-digit profit growth to justify the price tag.` });
+        hfChecks.push({ pillar: 'Valuation Check', grade: 'FAIR / GROWTH', tone: 'is-cyan', plain: `Trading around ${pe.toFixed(1)}x earnings, Wall Street expects steady double-digit profit growth to justify the price tag.` });
     } else {
-        hfChecks.push({ pillar: 'Valuation Check', grade: 'STRETCHED', tone: 'is-danger', plain: `Priced at ${pe.toFixed(1)}x earnings—priced for near-perfection. Any minor growth slowdown could trigger a sharp valuation reset.` });
+        hfChecks.push({ pillar: 'Valuation Check', grade: 'STRETCHED', tone: 'is-danger', plain: `Priced at ${pe.toFixed(1)}x earnings, priced for near-perfection. Any minor growth slowdown could trigger a sharp valuation reset.` });
     }
 
     // Check 2: Profitability & Moat Quality
     const gm = metrics.grossMarginPct;
     const roic = metrics.roicPct;
     if ((roic !== null && roic >= 15) || (gm !== null && gm >= 40)) {
-        hfChecks.push({ pillar: 'Moat & Capital Efficiency', grade: 'ELITE', tone: 'is-good', plain: `Strong pricing power (${gm !== null ? gm.toFixed(1) + '% gross margin' : 'solid margins'}${roic !== null ? ', ' + roic.toFixed(1) + '% ROIC' : ''})—signs of a durable Economic Moat that competitors struggle to copy.` });
+        hfChecks.push({ pillar: 'Moat & Capital Efficiency', grade: 'ELITE', tone: 'is-good', plain: `Strong pricing power (${gm !== null ? gm.toFixed(1) + '% gross margin' : 'solid margins'}${roic !== null ? ', ' + roic.toFixed(1) + '% ROIC' : ''}), signs of a durable Economic Moat that competitors struggle to copy.` });
     } else if ((gm !== null && gm >= 18) || (roic !== null && roic >= 8)) {
         hfChecks.push({ pillar: 'Moat & Capital Efficiency', grade: 'SOLID', tone: 'is-cyan', plain: `Healthy industrial/operating margins (${gm !== null ? gm.toFixed(1) + '% gross margin' : 'positive returns'}). Watch backlog and operating leverage for margin expansion.` });
     } else {
-        hfChecks.push({ pillar: 'Moat & Capital Efficiency', grade: 'THIN / RAMPING', tone: 'is-warn', plain: 'Thin or negative current margins—typical of cyclical turnarounds or early-stage factories still scaling up.' });
+        hfChecks.push({ pillar: 'Moat & Capital Efficiency', grade: 'THIN / RAMPING', tone: 'is-warn', plain: 'Thin or negative current margins, typical of cyclical turnarounds or early-stage factories still scaling up.' });
     }
 
     // Check 3: Balance Sheet & Survival Safety
     const de = metrics.debtToEquity;
     if (de !== null && de <= 0.45) {
-        hfChecks.push({ pillar: 'Balance-Sheet Safety', grade: 'FORTRESS', tone: 'is-good', plain: `Low debt-to-equity (${de.toFixed(2)}x)—plenty of breathing room to survive recessions or high interest rates without diluting shareholders.` });
+        hfChecks.push({ pillar: 'Balance-Sheet Safety', grade: 'FORTRESS', tone: 'is-good', plain: `Low debt-to-equity (${de.toFixed(2)}x), plenty of breathing room to survive recessions or high interest rates without diluting shareholders.` });
     } else if (de !== null && de <= 1.1) {
-        hfChecks.push({ pillar: 'Balance-Sheet Safety', grade: 'MANAGEABLE', tone: 'is-cyan', plain: `Moderate debt-to-equity (${de.toFixed(2)}x)—normal for capital-intensive businesses as long as Free Cash Flow stays positive.` });
+        hfChecks.push({ pillar: 'Balance-Sheet Safety', grade: 'MANAGEABLE', tone: 'is-cyan', plain: `Moderate debt-to-equity (${de.toFixed(2)}x), normal for capital-intensive businesses as long as Free Cash Flow stays positive.` });
     } else if (de !== null) {
-        hfChecks.push({ pillar: 'Balance-Sheet Safety', grade: 'ELEVATED DEBT', tone: 'is-danger', plain: `Higher debt load (${de.toFixed(2)}x debt-to-equity)—magnifies upside in booms, but adds real fragility during downturns.` });
+        hfChecks.push({ pillar: 'Balance-Sheet Safety', grade: 'ELEVATED DEBT', tone: 'is-danger', plain: `Higher debt load (${de.toFixed(2)}x debt-to-equity), magnifies upside in booms, but adds real fragility during downturns.` });
     } else {
         hfChecks.push({ pillar: 'Balance-Sheet Safety', grade: 'CHECK FILINGS', tone: 'is-warn', plain: 'Check latest quarterly cash balance vs. quarterly cash burn to verify at least 24 months of Cash Runway.' });
     }
@@ -340,9 +340,9 @@ export function buildTickerXrayProfile(rawSymbol, livePayload, strategyId = 'ups
     // Check 4: Growth & Earnings Momentum
     const rg = metrics.revGrowthPct;
     if (rg !== null && rg >= 18) {
-        hfChecks.push({ pillar: 'Top-Line Growth Engine', grade: 'FAST ACCELERATION', tone: 'is-good', plain: `Revenue expanding rapidly (+${rg.toFixed(1)}% YoY)—institutional growth funds actively hunt companies sustaining 18%+ sales growth.` });
+        hfChecks.push({ pillar: 'Top-Line Growth Engine', grade: 'FAST ACCELERATION', tone: 'is-good', plain: `Revenue expanding rapidly (+${rg.toFixed(1)}% YoY), institutional growth funds actively hunt companies sustaining 18%+ sales growth.` });
     } else if (rg !== null && rg >= 5) {
-        hfChecks.push({ pillar: 'Top-Line Growth Engine', grade: 'STEADY COMPOUNDER', tone: 'is-cyan', plain: `Consistent +${rg.toFixed(1)}% annual sales growth—dependable pacing when paired with strong pricing power.` });
+        hfChecks.push({ pillar: 'Top-Line Growth Engine', grade: 'STEADY COMPOUNDER', tone: 'is-cyan', plain: `Consistent +${rg.toFixed(1)}% annual sales growth, dependable pacing when paired with strong pricing power.` });
     } else {
         hfChecks.push({ pillar: 'Top-Line Growth Engine', grade: 'CYCLICAL / EARLY', tone: 'is-warn', plain: `${rg !== null ? rg.toFixed(1) + '% YoY revenue change' : 'Early or cyclical revenue'}—investors are betting on a future inflection or turnaround rather than recent sales.` });
     }
@@ -350,11 +350,11 @@ export function buildTickerXrayProfile(rawSymbol, livePayload, strategyId = 'ups
     // Check 5: Technical Entry & Volatility
     if (pctBelowHigh !== null) {
         if (pctBelowHigh >= 15 && pctBelowHigh <= 48) {
-            hfChecks.push({ pillar: 'Technical Setup & Volatility', grade: 'PULLBACK WINDOW', tone: 'is-good', plain: `Sitting ${pctBelowHigh}% below its 52-week high (Beta ${metrics.beta?.toFixed(2) || '1.1'})—cooled off from peak euphoria, offering a calmer entry than chasing highs.` });
+            hfChecks.push({ pillar: 'Technical Setup & Volatility', grade: 'PULLBACK WINDOW', tone: 'is-good', plain: `Sitting ${pctBelowHigh}% below its 52-week high (Beta ${metrics.beta?.toFixed(2) || '1.1'}), cooled off from peak euphoria, offering a calmer entry than chasing highs.` });
         } else if (pctBelowHigh < 15) {
-            hfChecks.push({ pillar: 'Technical Setup & Volatility', grade: 'NEAR HIGHS', tone: 'is-cyan', plain: `Trading within ${pctBelowHigh}% of its 52-week high (Beta ${metrics.beta?.toFixed(2) || '1.1'})—strong momentum, though patience for a 5%–10% dip lowers short-term risk.` });
+            hfChecks.push({ pillar: 'Technical Setup & Volatility', grade: 'NEAR HIGHS', tone: 'is-cyan', plain: `Trading within ${pctBelowHigh}% of its 52-week high (Beta ${metrics.beta?.toFixed(2) || '1.1'}), strong momentum, though patience for a 5%–10% dip lowers short-term risk.` });
         } else {
-            hfChecks.push({ pillar: 'Technical Setup & Volatility', grade: 'DEEP DRAWDOWN', tone: 'is-warn', plain: `Down ${pctBelowHigh}% from its 52-week high—either an asymmetric turnaround opportunity OR a falling knife. Check the Bear Case carefully.` });
+            hfChecks.push({ pillar: 'Technical Setup & Volatility', grade: 'DEEP DRAWDOWN', tone: 'is-warn', plain: `Down ${pctBelowHigh}% from its 52-week high, either an asymmetric turnaround opportunity OR a falling knife. Check the Bear Case carefully.` });
         }
     }
 
@@ -410,7 +410,7 @@ export function buildTickerXrayProfile(rawSymbol, livePayload, strategyId = 'ups
                 winner: pass ? 'Economic Moat & Balance-Sheet Quality' : 'Balance-Sheet Safety Guardrail',
                 overridden: pass ? 'Short-Term Noise' : 'Growth Narrative',
                 explanation: pass
-                    ? `${symbol} clears quality checks—Fortress mode prioritizes compounding reliability over chasing short-term pops.`
+                    ? `${symbol} clears quality checks, Fortress mode prioritizes compounding reliability over chasing short-term pops.`
                     : `Fortress mode refuses to compromise on profitability and debt safety, even if ${symbol} has an exciting future story.`
             };
         } else if (strategyId === 'value') {
@@ -421,10 +421,10 @@ export function buildTickerXrayProfile(rawSymbol, livePayload, strategyId = 'ups
             activeOverride = {
                 winner: 'Margin of Safety Valuation Floor',
                 overridden: 'Headline Growth Story',
-                explanation: `Deep Value mode demands buying below intrinsic value—${isCheap ? `${symbol} passes the price check.` : `${symbol} may be a great company, but today’s price tag is rich.`}`
+                explanation: `Deep Value mode demands buying below intrinsic value, ${isCheap ? `${symbol} passes the price check.` : `${symbol} may be a great company, but today’s price tag is rich.`}`
             };
         } else if (strategyId === 'visionary') {
-            strategyVerdict = `Visionary 2046 Lens: evaluate whether ${symbol} sits on the rising slope of its connected emerging fields (${emergingFields.map(e => e.field).join(', ')})—and check Cash Runway before sizing up.`;
+            strategyVerdict = `Visionary 2046 Lens: evaluate whether ${symbol} sits on the rising slope of its connected emerging fields (${emergingFields.map(e => e.field).join(', ')}), and check Cash Runway before sizing up.`;
             activeOverride = {
                 winner: '20-Year S-Curve & Platform Potential',
                 overridden: 'Near-Term Valuation Multiple',
@@ -441,16 +441,16 @@ export function buildTickerXrayProfile(rawSymbol, livePayload, strategyId = 'ups
             const ev = computedEnvScore.overall;
             const passes75 = ev > 75;
             strategyVerdict = passes75
-                ? `Passes Planet & Human First (${ev}/100 — strictly above 75): strong alignment across Earth (${computedEnvScore.pillars.physical.score}), Mental (${computedEnvScore.pillars.mental.score}), and Civic (${computedEnvScore.pillars.civic.score}) pillars.`
+                ? `Passes Planet & Human First (${ev}/100, strictly above 75): strong alignment across Earth (${computedEnvScore.pillars.physical.score}), Mental (${computedEnvScore.pillars.mental.score}), and Civic (${computedEnvScore.pillars.civic.score}) pillars.`
                 : (ev < 45 || computedEnvScore.harmCapTriggered
-                    ? `FAILS Planet & Human First (${ev}/100): Severe physical, mental, or propaganda harm detected—disqualified under ethical screening regardless of profit margins.`
+                    ? `FAILS Planet & Human First (${ev}/100): Severe physical, mental, or propaganda harm detected, disqualified under ethical screening regardless of profit margins.`
                     : `Transitional / Mixed under Planet & Human First (${ev}/100): below the strict >75 threshold. Inspect the 16 factors below before deciding if its trade-offs fit your values.`);
             activeOverride = {
                 winner: passes75 ? `Planet & Human Integrity (${ev}/100)` : `16-Factor Harm Guardrail (${ev}/100)`,
                 overridden: passes75 ? 'Pure Short-Term Speculation' : 'Financial Profit / Valuation Alone',
                 explanation: passes75
                     ? `Mode_07 elevates ${symbol} because it combines real business utility with clean ecological, mental-health, and civic scores above 75.`
-                    : `Mode_07 weights real-world harm at 40%—refusing to let high profits or cheap multiples hide negative physical, emotional, or propaganda externalities.`
+                    : `Mode_07 weights real-world harm at 40%, refusing to let high profits or cheap multiples hide negative physical, emotional, or propaganda externalities.`
             };
         } else if (strategyId === 'barbell') {
             const isCore = (metrics.beta || 1.2) <= 1.4 && pe !== null && (metrics.debtToEquity === null || metrics.debtToEquity <= 1.0);

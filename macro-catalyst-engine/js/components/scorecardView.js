@@ -25,7 +25,7 @@ export function renderScorecardView(rootEl, state, callbacks) {
                 <p class="terminal-kicker">MODULE_05 // PREDICTION SCORECARD &amp; JUDGMENT CALIBRATION</p>
                 <h2 class="section-title">Keep Honest Score on Your Macro Calls</h2>
                 <p class="section-sub">
-                    Hedge funds improve by logging specific, testable calls BEFORE they happen and grading them honestly 6–12 months later. Pre-loaded with your 4 late-2026 baseline calls—saved to ${state.scorecardKvConfigured ? '<strong>Cloudflare MACRO_KV + Local Storage</strong>' : '<strong>Browser Local Storage</strong> (bind MACRO_KV for cross-device sync)'}.
+                    Hedge funds improve by logging specific, testable calls BEFORE they happen and grading them honestly 6–12 months later. Pre-loaded with your 4 late-2026 baseline calls, saved to ${state.scorecardKvConfigured ? '<strong>Cloudflare MACRO_KV + Local Storage</strong>' : '<strong>Browser Local Storage</strong> (bind MACRO_KV for cross-device sync)'}.
                 </p>
             </div>
             <div class="hero-quick-actions">

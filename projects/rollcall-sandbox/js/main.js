@@ -1,5 +1,5 @@
 /**
- * Rollcall v1 Lab Sandbox — Main Interactive Controller
+ * Rollcall v1 Lab Sandbox, Main Interactive Controller
  */
 
 import { DEST_BENCHMARKS, ROOM_WEIGHTS } from './data/tripPresets.js';
@@ -273,7 +273,7 @@ function renderGroceriesPanel(trip) {
                 <td><strong>${escapeHtml(g.item)}</strong></td>
                 <td><span class="rc-badge">${escapeHtml(g.category)}</span></td>
                 <td>${qty} ${escapeHtml(g.unit)}</td>
-                <td>${escapeHtml(g.diet || '—')}</td>
+                <td>${escapeHtml(g.diet || ', ')}</td>
                 <td>${g.claimedBy ? `<strong>${escapeHtml(g.claimedBy)}</strong>` : '<span class="rc-badge amber">Unclaimed</span>'}</td>
                 <td>
                   <button type="button" class="rc-btn sm toggle-grocery-btn" data-gid="${escapeHtml(g.id)}">
@@ -378,7 +378,7 @@ function renderArrivalsPanel(trip) {
             <h4>Airport Overlap Pod: ${escapeHtml(pod.airport)} (${pod.count} Flyers)</h4>
             <p style="font-size:0.84rem;color:#57534e;margin:0.25rem 0 0.5rem;">${escapeHtml(pod.matchHint)}</p>
             <ul style="margin:0;padding-left:1.1rem;font-size:0.84rem;display:grid;gap:0.25rem;">
-              ${pod.people.map(p => `<li><strong>${escapeHtml(p.name)}</strong> (${escapeHtml(p.origin)}) — ${escapeHtml(p.arrivalTime)} &bull; ${escapeHtml(p.mode)}</li>`).join('')}
+              ${pod.people.map(p => `<li><strong>${escapeHtml(p.name)}</strong> (${escapeHtml(p.origin)}), ${escapeHtml(p.arrivalTime)} &bull; ${escapeHtml(p.mode)}</li>`).join('')}
             </ul>
           </div>
         `).join('')}

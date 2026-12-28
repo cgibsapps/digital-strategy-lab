@@ -1,5 +1,5 @@
 /**
- * The Pairing Engine v3 — Main Orchestrator
+ * The Pairing Engine v3, Main Orchestrator
  * Manages 4-Stage Retrieval/Ranking/MMR/Rocchio state, Discovery Spectrum slider,
  * live 👍/👎 session adaptation + D1 feedback logging, 30s audio previews, and Day/Night clock theme.
  */
@@ -126,12 +126,12 @@ async function toggleAudio(trackId, previewUrl, candidateMeta = null) {
         }
     } catch {
         activeTrackId = null;
-        showToast('Audio preview blocked by browser autoplay policy—tap again.');
+        showToast('Audio preview blocked by browser autoplay policy, tap again.');
     }
 }
 
 /**
- * Surgical in-place audio progress updater — updates ONLY play/pause buttons and
+ * Surgical in-place audio progress updater, updates ONLY play/pause buttons and
  * progress bar widths so playing a 30s preview NEVER rebuilds the DOM, flashes cards,
  * reloads artwork, or collapses open Algorithm X-Ray drawers!
  */

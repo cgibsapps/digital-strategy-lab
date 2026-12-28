@@ -1,20 +1,20 @@
-# Mender DSP Mixer — Plain-English User Manual & Architecture Guide
+# Mender DSP Mixer, User Manual & Architecture Guide
 
 **Live Route:** `/projects/mender-studio/` (Vanity URL: `/mender`)  
 **Workbench:** Module 06 of **Audio & Culture Curation Studio** (`/curation-studio`) · Track 03
 
-## 1. What the Project Is (Plain-English Overview)
+## 1. What the Project Is (Overview)
 **Mender DSP Mixer** is a precision 10-song playlist synthesizer. Instead of relying on an opaque streaming algorithm to guess what you want, you blend up to **five seeds** (any mix of artists, reference songs, and free-form genre tags), lock the exact sonic traits you care about (Energy, Danceability, Valence, Acousticness, Instrumentalness, Speechiness, Liveness, and Tempo BPM), set a **Popularity Spectrum** from Deep Cuts to Mainstream, and generate a ranked 10-track playlist with instant 30-second audio previews.
 
 ## 2. Why It Works
 * **Solves Black-Box Playlist Drift:** Standard streaming "radio" stations optimize for broad engagement and quickly drift into the same top-40 hits. Mender scores every candidate track transparently using **Euclidean Distance** across only the sliders you choose to lock.
-* **Keyless & Sustainable ($0/mo):** Rather than depending on Spotify's deprecated `/audio-features` and `/recommendations` endpoints, Mender resolves live catalogs through Deezer, bridges each track's **ISRC** into ReccoBeats' free audio-feature index, and plays 30-second previews with zero logins or API paywalls.
+* **Keyless & Sustainable ($0/mo):** Rather than depending on Spotify's deprecated `/audio-features` and `/recommendations` endpoints, Mender resolves live catalogs through Deezer, bridges each track's **ISRC** into ReccoBeats' free audio-feature index, and plays 30-second previews with no logins or API paywalls.
 * **Honest Guardrails:** Each mix caps any single artist at **2 tracks** so one catalog cannot dominate your 10 slots, and tracks missing measured telemetry are labeled `Est.` instead of pretending to have exact numbers.
 
 ## 3. How It Works Under the Hood
 * **Frontend (`projects/mender-studio/`):** Vanilla HTML, CSS, and ES Modules (`index.html`, `styles.css`, `js/main.js`) with Day/Night theme sync, `?embed=true` workbench compatibility, and a client-side iTunes fallback for offline/local static previewing.
 * **Edge Function (`functions/api/mender-synth.js`):** Cloudflare Pages Function reusing `_pairingCatalogs.js` to run live type-ahead seed searches (`GET`) and multi-seed candidate pooling, ISRC-batched ReccoBeats DSP hydration, and Euclidean RMSE + Popularity Percentile ranking (`POST`).
-* **Privacy Boundary:** Zero user accounts, zero tracking cookies, and zero server-side PII; only your Day/Night theme preference is stored in browser `localStorage`.
+* **Privacy Boundary:** Zero user accounts, no tracking cookies, and zero server-side PII; only your Day/Night theme preference is stored in browser `localStorage`.
 
 ## 4. Step-by-Step Instructions for Every Segment & Element
 1. **Quick Presets (Top Strip):** Click any preset chip (*Modern Country Drive*, *Late-Night Focus*, *Underground Crate Dig*, *Sunday Acoustic*, or *High-BPM Run*) to load a ready-made seed, slider, and popularity profile and immediately synthesize a mix.

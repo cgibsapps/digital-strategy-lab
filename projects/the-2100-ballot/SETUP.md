@@ -1,6 +1,6 @@
-# The 2100 Ballot — Drop-In Setup & Site Wiring Guide (`cgibsonlab.com`)
+# The 2100 Ballot, Drop-In Setup & Site Wiring Guide (`cgibsonlab.com`)
 
-This package is **100% client-side** (zero API keys, zero KV/D1 bindings, zero build step).
+This package is **100% client-side** (no API keys, zero KV/D1 bindings, zero build step).
 
 ## 1. Unzip Directly Into Your Repo Root
 ```bash
@@ -9,7 +9,7 @@ unzip -o ~/Downloads/the-2100-ballot-v1.0-package.zip
 ```
 This installs:
 - `projects/the-2100-ballot/` (HTML, CSS, 4 calibrated data modules, climate engine, 4 UI components)
-- `docs/guides/the-2100-ballot-guide.md` (5-section plain-English manual)
+- `docs/guides/the-2100-ballot-guide.md` (5-section user manual)
 - `docs/blueprints/the-2100-ballot.json` (Lab X-Ray blueprint)
 
 ## 2. Preview Locally Immediately
@@ -24,7 +24,7 @@ When you're ready to feature **The 2100 Ballot** on your homepage and vanity URL
 
 ### A. `_redirects` (Vanity URL)
 ```text
-# The 2100 Ballot — Climate & Policy Systems Simulator
+# The 2100 Ballot, Climate & Policy Systems Simulator
 /2100-ballot /projects/the-2100-ballot/ 302
 /2100-ballot/ /projects/the-2100-ballot/ 302
 /climate-ballot /projects/the-2100-ballot/ 302
@@ -62,5 +62,5 @@ When you're ready to feature **The 2100 Ballot** on your homepage and vanity URL
 
 ### C. `docs/guides/INDEX.md`
 ```markdown
-- [The 2100 Ballot — Global Climate & Leadership Simulator](the-2100-ballot-guide.md)
+- [The 2100 Ballot, Global Climate & Leadership Simulator](the-2100-ballot-guide.md)
 ```

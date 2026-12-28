@@ -54,7 +54,7 @@ export function validateRedirects(rawText) {
                 severity: 'err',
                 type: 'Self-Redirect',
                 line: rule.lineNum,
-                detail: `Line ${rule.lineNum}: "${rule.source}" redirects to itself — remove this rule to prevent infinite browser loops.`
+                detail: `Line ${rule.lineNum}: "${rule.source}" redirects to itself, remove this rule to prevent infinite browser loops.`
             });
         }
 

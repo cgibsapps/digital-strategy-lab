@@ -1,11 +1,11 @@
-# B2B Growth & Executive Strategy Workbench — Detailed Project Guide & User Manual
+# B2B Growth & Executive Strategy Workbench, Detailed Project Guide & User Manual
 
 **Live Workbench URL:** `https://cgibsonlab.com/projects/growth-strategy-workbench/` (Clean shortcut: `https://cgibsonlab.com/growth-workbench`)
 **Track:** Track 02 • Honest Money, Odds & Deals | **Modules Included:** 6
 
 ---
 
-## 1. What This Workbench Is (Plain-English Overview)
+## 1. What This Workbench Is (Overview)
 Model LTV:CAC payback, blueprint 90-day phases, design demand generation programs, multiply flagship assets across channels, simulate mid-year budget pivots, and translate channel metrics into CFO-ready QBRs.
 
 Instead of asking visitors to click through 6 separate pages, this flagship workbench brings every connected tool under one clean, tabbed roof with instant `?module=` deep-links and a shared workflow context bar.
@@ -13,14 +13,14 @@ Instead of asking visitors to click through 6 separate pages, this flagship work
 ## 2. Why It Works
 - **The Problem:** Growth decks often fall apart because acquisition math, campaign execution, mid-year pivots, and executive reporting live in separate templates that disagree with each other.
 - **How It Works:** Pin one client or business unit in the shared context bar and walk straight from unit economics through campaign architecture, pivot stress-testing, and quarterly executive translation.
-- **Strategic Takeaway:** Demonstrates commercial fluency—translating marketing activity into unit economics, payback windows, and board-level tradeoffs.
+- **Strategic Takeaway:** Demonstrates commercial fluency, translating marketing activity into unit economics, payback windows, and board-level tradeoffs.
 - **Zero-Breakage Guardrail:** Every original standalone tool remains intact at `/projects/<slug>/`, so existing bookmarks, GitHub source links, and live APIs continue to work identically.
 
 ## 3. How It Works Under the Hood
 - **Shell & Registry:** Powered by `/assets/lab-workbench-registry.js`, `/assets/lab-workbench.js`, and `/assets/lab-workbench.css` alongside `/editorial-theme.css` and `/assets/lab-jargon-tooltips.js`.
-- **Keep-Alive Tab Mounting:** Each module mounts lazily on first click and remains alive in the DOM when you switch tabs—so form entries, uploaded files, and charts are never wiped when jumping between steps.
-- **Seamless Auto-Height Sizing:** Same-origin `ResizeObserver` and `MutationObserver` listeners dynamically adjust module height to eliminate nested scrollbars.
-- **Local Privacy:** Shared Context fields are stored only in `localStorage` under `cgibsonlab_suite_ctx_growth-strategy-workbench_v1` (zero servers, zero logins).
+- **Keep-Alive Tab Mounting:** Each module mounts lazily on first click and remains alive in the DOM when you switch tabs, so form entries, uploaded files, and charts are never wiped when jumping between steps.
+- **Smooth Auto-Height Sizing:** Same-origin `ResizeObserver` and `MutationObserver` listeners dynamically adjust module height to eliminate nested scrollbars.
+- **Local Privacy:** Shared Context fields are stored only in `localStorage` under `cgibsonlab_suite_ctx_growth-strategy-workbench_v1` (zero servers, no logins).
 
 ## 4. Step-by-Step Instructions for Every Element
 
@@ -46,7 +46,7 @@ Click **Edit Context** to pin details across every tab:
 | 3 | **03 Demand Architect** | `Campaigns` | `/projects/growth-strategy-workbench/?module=customer-gen-architect` | Build a focused campaign brief around real buyer questions instead of gated whitepapers nobody wants to fill out a form for. |
 | 4 | **04 Channel Multiplier** | `Campaigns` | `/projects/growth-strategy-workbench/?module=cross-channel-multiplier` | Take one strong piece of original research or storytelling and map how it cleanly adapts across web, newsletter, LinkedIn, video, and partner channels. |
 | 5 | **05 Pivot Simulator** | `Adaptation` | `/projects/growth-strategy-workbench/?module=strategy-pivot-simulator` | Rebalance team hours mid-quarter when priorities shift, showing clearly what speeds up and what pauses. |
-| 6 | **06 QBR Translator** | `Executive` | `/projects/growth-strategy-workbench/?module=qbr-translator` | Skip the 40-slide traffic dump. Plug in quarterly campaign numbers to frame what worked, what stalled, and what changes next in plain language executives care about. |
+| 6 | **06 QBR Translator** | `Executive` | `/projects/growth-strategy-workbench/?module=qbr-translator` | Skip the 40-slide traffic dump. Plug in quarterly campaign numbers to frame what worked, what stalled, and what changes next in terms executives care about. |
 
 ## 5. Key Jargon Decoded
-Technical, financial, and operational terms inside both this workbench shell and its child modules are automatically highlighted with hover/tap plain-English definitions powered by `/assets/lab-jargon-tooltips.js`. For module-specific deep dives, consult each individual manual in `docs/guides/<module-slug>-guide.md`.
+Technical, financial, and operational terms inside both this workbench shell and its child modules are automatically highlighted with hover/tap quick definitions powered by `/assets/lab-jargon-tooltips.js`. For module-specific deep dives, consult each individual manual in `docs/guides/<module-slug>-guide.md`.

@@ -94,7 +94,7 @@ export function renderTickerDrawer(drawerRoot, state, callbacks) {
                     ${activeAngle === 'environment' && t.envScore ? `
                         <div class="card-top-bar">
                             <h4>7. Planet &amp; Human Environment Audit (16 Factors)</h4>
-                            <span class="status-chip ${t.envScore.grade.tone}">${t.envScore.overall}/100 &mdash; ${escapeHtml(t.envScore.grade.label)}</span>
+                            <span class="status-chip ${t.envScore.grade.tone}">${t.envScore.overall}/100, ${escapeHtml(t.envScore.grade.label)}</span>
                         </div>
                         <p style="margin-bottom:0.65rem;">${autoJargon(t.envScore.summary)}</p>
                         ${t.envScore.harmCapTriggered ? `<div class="warn-banner is-danger" style="margin-bottom:0.65rem;">&gt; SEVERE HARM CAP ACTIVE: Heavy physical, mental, or civic harm caps the overall score so a company cannot hide damage behind high marks in another pillar.</div>` : ''}
@@ -136,7 +136,7 @@ export function renderTickerDrawer(drawerRoot, state, callbacks) {
 
                 <div class="drawer-footer-actions" style="display:flex; flex-direction:column; gap:0.45rem;">
                     <button type="button" class="matrix-btn is-primary is-block" id="drawerRunChainBtn">
-                        [⚡ RUN AUTOMATIC 5-STEP PLAIN-ENGLISH REPORT FOR ${escapeHtml(t.symbol)} &rarr;]
+                        [⚡ RUN AUTOMATIC 5-STEP CLEAR REPORT FOR ${escapeHtml(t.symbol)} &rarr;]
                     </button>
                     <button type="button" class="matrix-btn is-ghost is-block" id="drawerOpenFullXrayBtn">
                         [OPEN FULL HEDGE-FUND X-RAY &amp; INFLUENCE MAP FOR ${escapeHtml(t.symbol)} &rarr;]

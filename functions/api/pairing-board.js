@@ -1,5 +1,5 @@
 /**
- * Cloudflare Pages Edge Function — The Pairing Table v2.0 (Complete Architecture Rework)
+ * Cloudflare Pages Edge Function, The Pairing Table v2.0 (Complete Architecture Rework)
  * Route:
  *   GET  /api/pairing-board?health=1              (Status check)
  *   GET  /api/pairing-board?health=1&testAi=1     (Live 1-second Workers AI binding test)
@@ -7,7 +7,7 @@
  *
  * Clean 3-Step Pipeline:
  *   Step 1: Enrich exact seed with 4-source deep telemetry + compute bounded weighted-average DNA.
- *   Step 2: Layer 2 (Workers AI — Primary Brain): compact 8-work JSON output (~650 tokens, 2–4s)
+ *   Step 2: Layer 2 (Workers AI, Primary Brain): compact 8-work JSON output (~650 tokens, 2–4s)
  *           across a verified 3-model Cloudflare ladder (Llama 3.3 70B → Mistral Small 3.1 24B → Llama 3.1 8B),
  *           automatically falling back to plain JSON if JSON Mode rejects a request.
  *   Step 3: Verify & hydrate every pick against real catalogs with strict anti-encyclopedia,
@@ -184,7 +184,7 @@ function formatTelemetryForAi(seed) {
 
 /**
  * Compact, Fast Workers AI Cultural Sommelier (~650 output tokens -> 2–4 seconds!)
- * Asks for holistic 8-axis `seedDna` + 2 deeply-matched, verified-worthy pairings per medium.
+ * Asks for unified 8-axis `seedDna` + 2 deeply-matched, verified-worthy pairings per medium.
  */
 
 function hslToHex(h, s, l) {
@@ -305,7 +305,7 @@ async function runWorkersAiBridge(seed, lens, env, excludeTitles = []) {
         ? 'COUNTERPOINT LENS: Keep Scale, Density, and Reality close to the seed, while intentionally INVERTING Luminosity, Warmth, and Friction to balance or answer the seed.'
         : (lens === 'lineage'
             ? 'LINEAGE LENS: Pick real historical influences ("root") that shaped the seed and real later works ("ripple") it inspired across mediums.'
-            : 'ECHO LENS: Pick culturally specific works across books, films, music, and fine art that genuinely share this exact work’s themes, emotional world, era/craft texture, and atmosphere.');
+            : 'ECHO LENS: Pick culturally specific works across books, films, music, and fine art that share this exact work’s themes, emotional world, era/craft texture, and atmosphere.');
 
     const avoidList = [...OVERUSED_CLICHES, ...(excludeTitles || []).slice(0, 10)].join('; ');
 
@@ -317,10 +317,10 @@ ${lensInstruction}
 
 STRICT RULES:
 1. Think deeply about what THIS specific work is actually about (themes, setting, artistry, era, emotional tone).
-2. Avoid generic clichés (${avoidList}) unless genuinely indispensable.
+2. Avoid generic clichés (${avoidList}) unless indispensable.
 3. For "book": pick real novels, memoirs, or poetry collections by real authors (NO academic textbooks or literary criticism).
 4. For "film": pick real feature films or prestige TV series with their real director/creator.
-5. For "music": pick exact real song titles + real artists (never repeat the seed artist). CRITICAL PACING RULE: For Echo lens, strictly match the seed’s real tempo and energy (if the seed is a slow, intimate, or low-energy song/work, NEVER pick upbeat dance, pop, or high-BPM party songs—pick slow, hushed, emotionally aligned songs).
+5. For "music": pick exact real song titles + real artists (never repeat the seed artist). CRITICAL PACING RULE: For Echo lens, strictly match the seed’s real tempo and energy (if the seed is a slow, intimate, or low-energy song/work, NEVER pick upbeat dance, pop, or high-BPM party songs, pick slow, hushed, emotionally aligned songs).
 6. For "palette": return 5 hex colors (#RRGGBB, short color name, and 3-5 word vibe role) that capture the seed’s mood under the selected lens (Echo = same soul, Counterpoint = intentional contrast, Lineage = historical roots/evolution).
 7. Score "seedDna" accurately (integers 8–92 across all 8 axes; never flat 50s and never all 90s):
    luminosity (0 Nocturnal..100 Sunlit), tempo (0 Meditative..100 Kinetic), warmth (0 Detached..100 Tender), density (0 Spare..100 Ornate), reality (0 Grounded..100 Dreamlike), friction (0 Restorative..100 Unsettling), texture (0 Organic..100 Synthetic), scale (0 Intimate..100 Sweeping).
@@ -387,7 +387,7 @@ Return ONLY valid JSON matching this exact structure (2 items per array):
 
 /**
  * Clean, Strictly Filtered Layer 3 Native Fallback (Only runs when Workers AI is unavailable)
- * - Art ONLY queries real museums (Art Institute & The Met with strict attribution + CC0 filter) — NEVER Wikipedia styles!
+ * - Art ONLY queries real museums (Art Institute & The Met with strict attribution + CC0 filter), NEVER Wikipedia styles!
  * - Books strictly filter out Unknown Author, textbooks & theses!
  * - Music strictly filters out SEO-spam compilation tracks!
  */
@@ -590,7 +590,7 @@ export async function onRequestPost(context) {
     const aiAttempt = await runWorkersAiBridge(hydratedSeed, lens, context.env, excludeTitles);
     if (aiAttempt.result) {
         const aiResult = aiAttempt.result;
-        // Trust AI's holistic understanding of the seed's DNA, anchored gently by real measured telemetry!
+        // Trust AI's unified understanding of the seed's DNA, anchored gently by real measured telemetry!
         let finalSeedDna = measuredSeedDna;
         if (!isFlatDefaultDna(aiResult.seedDna)) {
             const aiDna = normalizeDna(aiResult.seedDna);

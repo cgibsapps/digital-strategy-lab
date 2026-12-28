@@ -110,12 +110,12 @@ window.CaffeineMath = (function () {
         if (bedtimeCaf >= 65) {
             sleepTier = 'bad';
             sleepLabel = 'Deep-Sleep Fragmented';
-            verdictTitle = `~${Math.round(bedtimeCaf)} mg is still active at lights-out—like drinking a shot of espresso right before bed.`;
+            verdictTitle = `~${Math.round(bedtimeCaf)} mg is still active at lights-out, like drinking a shot of espresso right before bed.`;
             verdictBody = 'Even if you fall asleep from exhaustion, lingering caffeine blocks adenosine receptors and trims deep slow-wave sleep, fueling tomorrow\'s 3:00 PM craving.';
         } else if (bedtimeCaf >= 35) {
             sleepTier = 'warn';
             sleepLabel = 'Deep-Sleep Trim Zone';
-            verdictTitle = `~${Math.round(bedtimeCaf)} mg lingers at bedtime—quietly trimming deep recovery.`;
+            verdictTitle = `~${Math.round(bedtimeCaf)} mg lingers at bedtime, silently trimming deep recovery.`;
             verdictBody = 'Drag your latest drink 60–90 minutes earlier (or swap to green tea/matcha) to drop under 35 mg before lights-out.';
         }
 

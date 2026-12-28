@@ -18,7 +18,7 @@ export function evaluateIntake(state) {
     if (hasMissing && isRush) {
         status = 'red';
         badge = 'Hold / Missing Blockers + Rush Risk';
-        title = 'Cannot Start Clock Yet — Missing Assets & Under Standard SLA';
+        title = 'Cannot Start Clock Yet, Missing Assets & Under Standard SLA';
         explanation = `A ${typeObj.label} normally requires ${typeObj.standardDays} business days once all assets are finalized. Right now ${missingAssets.length} required item(s) are still missing, so we need to gather those first or launch a lightweight interim version.`;
     } else if (hasMissing) {
         status = 'amber';

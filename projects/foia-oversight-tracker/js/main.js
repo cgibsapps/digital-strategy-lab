@@ -129,7 +129,7 @@ function renderGrid() {
             const statusBadge = req.stage === 4
                 ? '<span class="badge badge-green">4. Documents Won ✓</span>'
                 : clock.isOverdue
-                    ? `<span class="badge badge-red">OVERDUE by ${Math.abs(clock.daysUntilDue)} day(s) — Ready to Appeal</span>`
+                    ? `<span class="badge badge-red">OVERDUE by ${Math.abs(clock.daysUntilDue)} day(s), Ready to Appeal</span>`
                     : `<span class="badge badge-blue">${clock.daysUntilDue} cal. day(s) until statutory deadline</span>`;
 
             return `
@@ -158,7 +158,7 @@ function renderGrid() {
             <div class="panel-title-row">
                 <div>
                     <h2 id="trGridHead" class="panel-title">2. Your Personal FOIA Deadlines (${state.myRequests.length} Saved Locally)</h2>
-                    <p style="font-size:0.79rem;color:var(--text-muted);margin:0.15rem 0 0;">Stored privately in your browser (<code>localStorage</code>) — zero external servers.</p>
+                    <p style="font-size:0.79rem;color:var(--text-muted);margin:0.15rem 0 0;">Stored privately in your browser (<code>localStorage</code>), no external servers.</p>
                 </div>
             </div>
             <div class="cases-grid">
@@ -205,7 +205,7 @@ function renderGrid() {
             </div>
         </div>
         <div class="cases-grid">
-            ${cardsHtml || '<p style="font-size:0.86rem;color:var(--text-muted);margin:0;">No cases match that filter — try resetting to All Topics / All Stages.</p>'}
+            ${cardsHtml || '<p style="font-size:0.86rem;color:var(--text-muted);margin:0;">No cases match that filter, try resetting to All Topics / All Stages.</p>'}
         </div>
     `;
 }

@@ -1,26 +1,26 @@
-# Rollcall & Smart Travel Command Suite — Detailed Project Guide & User Manual
+# Rollcall & Smart Travel Command Suite, Detailed Project Guide & User Manual
 
 **Live Workbench URL:** `https://cgibsonlab.com/projects/travel-command-suite/` (Clean shortcut: `https://cgibsonlab.com/travel-suite`)
 **Track:** Track 04 • Planners & Utilities | **Modules Included:** 9
 
 ---
 
-## 1. What This Workbench Is (Plain-English Overview)
+## 1. What This Workbench Is (Overview)
 Plan where to go, audit whether a deal is real, compare fly vs. drive, decode foreign fees, map layovers & jet lag, and stress-test a full group trip in one place.
 
 Instead of asking visitors to click through 9 separate pages, this flagship workbench brings every connected tool under one clean, tabbed roof with instant `?module=` deep-links and a shared workflow context bar.
 
 ## 2. Why It Works
-- **The Problem:** Planning a real trip usually takes nine open browser tabs—weather averages in one, currency fees in another, flight connections in a third, and group room splits in a messy spreadsheet.
+- **The Problem:** Planning a real trip usually takes nine open browser tabs, weather averages in one, currency fees in another, flight connections in a third, and group room splits in a messy spreadsheet.
 - **How It Works:** Switch across all nine travel modules inside one shared trip shell. Your trip name, destination, dates, and group size stay pinned in the Shared Trip Context bar while every tool keeps its state live as you jump between tabs.
-- **Strategic Takeaway:** Shows how nine single-purpose consumer utilities combine into one coherent travel workflow—while preserving a clean privacy boundary between the zero-PII Rollcall Sandbox and live friend-trip hosting in Rollcall Live.
+- **Strategic Takeaway:** Shows how nine single-purpose consumer utilities combine into one coherent travel workflow, while preserving a clean privacy boundary between the zero-PII Rollcall Sandbox and live friend-trip hosting in Rollcall Live.
 - **Zero-Breakage Guardrail:** Every original standalone tool remains intact at `/projects/<slug>/`, so existing bookmarks, GitHub source links, and live APIs continue to work identically.
 
 ## 3. How It Works Under the Hood
 - **Shell & Registry:** Powered by `/assets/lab-workbench-registry.js`, `/assets/lab-workbench.js`, and `/assets/lab-workbench.css` alongside `/editorial-theme.css` and `/assets/lab-jargon-tooltips.js`.
-- **Keep-Alive Tab Mounting:** Each module mounts lazily on first click and remains alive in the DOM when you switch tabs—so form entries, uploaded files, and charts are never wiped when jumping between steps.
-- **Seamless Auto-Height Sizing:** Same-origin `ResizeObserver` and `MutationObserver` listeners dynamically adjust module height to eliminate nested scrollbars.
-- **Local Privacy:** Shared Context fields are stored only in `localStorage` under `cgibsonlab_suite_ctx_travel-command-suite_v1` (zero servers, zero logins).
+- **Keep-Alive Tab Mounting:** Each module mounts lazily on first click and remains alive in the DOM when you switch tabs, so form entries, uploaded files, and charts are never wiped when jumping between steps.
+- **Smooth Auto-Height Sizing:** Same-origin `ResizeObserver` and `MutationObserver` listeners dynamically adjust module height to eliminate nested scrollbars.
+- **Local Privacy:** Shared Context fields are stored only in `localStorage` under `cgibsonlab_suite_ctx_travel-command-suite_v1` (zero servers, no logins).
 
 ### Privacy Boundary With Rollcall Live (v2)
 - Every module inside this workbench runs 100% locally in your browser with zero personally identifiable information (PII).
@@ -47,7 +47,7 @@ Click **Edit Context** to pin details across every tab:
 | # | Module Tab | Group | Direct Deep-Link | What It Does |
 | :--- | :--- | :--- | :--- | :--- |
 | 1 | **Rollcall Sandbox** | `Group Hosting` | `/projects/travel-command-suite/?module=rollcall-sandbox` | Test 6 adaptive group-trip modes with anonymized rosters (Person 1–24, Kid 1–5): weighted room equity, solo-fronted house payback, cancel-out risk buffer, greedy debt simplifier, and airport carpool pods. |
-| 2 | **Stampbook Atlas** | `Where & When` | `/projects/travel-command-suite/?module=stampbook` | Check off any of 855 destinations once and watch it ripple across 50 pre-loaded lists filterable by theme (Geography, Attractions, Nature, Sports stadiums, Museums, Ski Resorts, Culture & Journeys)—plus Private & Public (“User-Created”) lists. |
+| 2 | **Stampbook Atlas** | `Where & When` | `/projects/travel-command-suite/?module=stampbook` | Check off any of 855 destinations once and watch it ripple across 50 pre-loaded lists filterable by theme (Geography, Attractions, Nature, Sports stadiums, Museums, Ski Resorts, Culture & Journeys), plus Private & Public (“User-Created”) lists. |
 | 3 | **Destination Dupes** | `Where & When` | `/projects/travel-command-suite/?module=destination-dupe-matcher` | Pick up to four travel vibes across 60 under-the-radar cities on all 6 livable continents that deliver the magic of famous tourist traps at 25–50% lower cost. |
 | 4 | **Shoulder Season** | `Where & When` | `/projects/travel-command-suite/?module=shoulder-season-finder` | Type any city or island on Earth (or browse 36 curated classics and niche gems across all 6 continents) to pull real 12-month climate history and spot the best off-peak months. |
 | 5 | **Deal Auditor** | `Cost & Money` | `/projects/travel-command-suite/?module=travel-deal-auditor` | Grade airline and hotel points redemptions in cents per point, or strip resort fees, parking, and carry-on charges off two listings to see which one is truly cheaper. |
@@ -57,4 +57,4 @@ Click **Edit Context** to pin details across every tab:
 | 9 | **Jet Lag Planner** | `Getting There` | `/projects/travel-command-suite/?module=jet-lag-planner` | Plug in your flight time zones, departure date, and bedtime to get a 5-day sunlight, caffeine, and sleep schedule, then download a real .ics file straight into your phone calendar. |
 
 ## 5. Key Jargon Decoded
-Technical, financial, and operational terms inside both this workbench shell and its child modules are automatically highlighted with hover/tap plain-English definitions powered by `/assets/lab-jargon-tooltips.js`. For module-specific deep dives, consult each individual manual in `docs/guides/<module-slug>-guide.md`.
+Technical, financial, and operational terms inside both this workbench shell and its child modules are automatically highlighted with hover/tap quick definitions powered by `/assets/lab-jargon-tooltips.js`. For module-specific deep dives, consult each individual manual in `docs/guides/<module-slug>-guide.md`.

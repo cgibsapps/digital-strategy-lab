@@ -141,10 +141,10 @@ window.SleepXrayMath = (function () {
         if (residualDrinks >= 1.2) {
             tier = 'bad';
             verdictTitle = `The Nightcap Illusion: You Nod Off Faster (${onsetMin}m), But Lose Second-Half REM (${remPct}%).`;
-            verdictBody = `Alcohol acts as a brief sedative—not natural sleep. Around 3–4 hours in, hepatic clearance triggers sympathetic rebound (${midNightWakes} micro-awakenings), slashing emotional and memory-consolidating REM sleep.`;
+            verdictBody = `Alcohol acts as a brief sedative, not natural sleep. Around 3–4 hours in, hepatic clearance triggers sympathetic rebound (${midNightWakes} micro-awakenings), slashing emotional and memory-consolidating REM sleep.`;
         } else if (qualityScore < 72) {
             tier = 'warn';
-            verdictTitle = `Fragmented Recovery (${qualityScore}/100) — Thermal or Digestive Drag Detected.`;
+            verdictTitle = `Fragmented Recovery (${qualityScore}/100), Thermal or Digestive Drag Detected.`;
             verdictBody = tempExcess >= 3
                 ? `A ${roomTempF}°F bedroom prevents the ~2°F core temperature drop needed to stay in Deep N3 sleep. Cooling toward 65–68°F (or adding a warm shower 90m before bed) restores depth immediately.`
                 : 'Finishing dinner 3+ hours before lights-out or pushing drinks earlier protects both Deep N3 and morning REM.';

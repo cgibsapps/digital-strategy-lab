@@ -4,7 +4,7 @@
  * Takes ANY target (a curated Ticker, ANY arbitrary U.S. Ticker with live Finnhub data,
  * ANY of the 16 Universal Industries, or ANY custom topic typed by the user) + the user's
  * active Investment Strategy Mode, and automatically executes all 5 Steps of the Sunday
- * Intelligence Chain—outputting a rich, crystal-clear report written so an average high
+ * Intelligence Chain, outputting a rich, crystal-clear report written so an average high
  * schooler can understand every concept immediately (with interactive tooltips everywhere).
  */
 
@@ -41,16 +41,16 @@ export function buildAutoFiveStepReport({
 
         const topPick = [...sectorTickers].sort((a, b) => b.dailyEntryScore - a.dailyEntryScore)[0] || null;
         const verdictLabel = bp.id === 'biomanufacturing'
-            ? 'WATCHLIST ONLY — TOO EARLY TO BUY'
+            ? 'WATCHLIST ONLY, TOO EARLY TO BUY'
             : (topPick && topPick.dailyEntryScore >= 80
                 ? 'STRONG GREEN LIGHT TO RESEARCH & WATCH'
-                : 'ACTIVE MACRO THEME — BE PICKY ON ENTRY PRICE');
+                : 'ACTIVE MACRO THEME, BE PICKY ON ENTRY PRICE');
 
         const verdictTone = bp.id === 'biomanufacturing'
             ? 'is-warn'
             : (topPick && topPick.dailyEntryScore >= 80 ? 'is-good' : 'is-cyan');
 
-        const hsSummary = `Think of ${bp.name} like this: instead of guessing from TV news, the secret dial that actually drives money here is **${bp.determiningFactor}**. Right now in late 2026, ${bp.late2026Pulse} Under your **${strat.name}** strategy, the smart move is to focus on the unsexy middle suppliers who hold real bottlenecks—while keeping a strict Kill Switch ready in case the math changes.`;
+        const hsSummary = `Think of ${bp.name} like this: instead of guessing from TV news, the secret dial that actually drives money here is **${bp.determiningFactor}**. Right now in late 2026, ${bp.late2026Pulse} Under your **${strat.name}** strategy, the smart move is to focus on the unsexy middle suppliers who hold real bottlenecks, while keeping a strict Kill Switch ready in case the math changes.`;
 
         const recommendedPrediction = {
             sector: bp.name,
@@ -84,16 +84,16 @@ export function buildAutoFiveStepReport({
                 signalStatus: matchedSector ? 'REAL MONEY & POLICY ACTIVE' : 'VERIFY APPROPRIATIONS VS. HEADLINES',
                 plainBody: bp.sovereignContext,
                 late2026Note: bp.late2026Pulse,
-                keyRule: 'High-School Rule: Never celebrate when politicians merely "talk about" a bill. Look for real signed budgets, binding rules, or actual customer money changing hands.'
+                keyRule: 'Core Rule: Never celebrate when politicians merely "talk about" a bill. Look for real signed budgets, binding rules, or actual customer money changing hands.'
             },
             step2: {
                 headline: 'Dig Underneath the Famous Names to Find the Boring Chokepoint',
-                plainIntro: `When an industry booms, famous consumer brands often fight brutal price wars. The safest, smartest money usually hides in Layer 2—the boring middle supplier that EVERYONE has to buy from:`,
+                plainIntro: `When an industry booms, famous consumer brands often fight brutal price wars. The safest, smartest money usually hides in Layer 2, the boring middle supplier that EVERYONE has to buy from:`,
                 layers: bp.supplyChainLayers,
                 keyTickers: bp.keyTickers
             },
             step3: {
-                headline: 'What Wall Street Already Believes — And the 3 Triggers That Could Surprise Them',
+                headline: 'What Wall Street Already Believes, And the 3 Triggers That Could Surprise Them',
                 consensusLine: bp.consensusLine,
                 mispricingThesis: bp.mispricingThesis,
                 catalysts: bp.catalysts,
@@ -102,7 +102,7 @@ export function buildAutoFiveStepReport({
             step4: {
                 headline: 'Try Hard to Break This Idea (Pretend It Is 2031 and It Totally Flopped)',
                 preMortem: bp.preMortem,
-                timingTrap: `Check the clock: ${bp.horizonLabel}. Ask yourself honestly—can the companies here survive 2 rough years of 4%+ interest rates without running out of cash or printing tons of new shares?`,
+                timingTrap: `Check the clock: ${bp.horizonLabel}. Ask yourself honestly, can the companies here survive 2 rough years of 4%+ interest rates without running out of cash or printing tons of new shares?`,
                 killSwitch: bp.killSwitch
             },
             step5: {
@@ -123,7 +123,7 @@ export function buildAutoFiveStepReport({
                     { role: 'Challenger / Pick-and-Shovel', symbol: bp.keyTickers.challenger, note: 'Higher-torque enabler or value alternative.' },
                     { role: 'Related Hedge / Companion', symbol: bp.keyTickers.hedge, note: 'Balances risk or plays the adjacent chokepoint.' }
                 ] : [],
-                sizingPlain: `Smart Sizing Rule: Put the heavy chunk of long-term money (80%–85%) only in profitable, low-debt leaders—and keep bumpy or early-stage bets capped small (15% or less total).`
+                sizingPlain: `Smart Sizing Rule: Put the heavy chunk of long-term money (80%–85%) only in profitable, low-debt leaders, and keep bumpy or early-stage bets capped small (15% or less total).`
             },
             recommendedPrediction
         };
@@ -154,15 +154,15 @@ export function buildAutoFiveStepReport({
     const verdictLabel = evalT
         ? `${evalT.entryBadge.label} (TODAY SETUP: ${evalT.dailyEntryScore}/100)`
         : (xray.metrics.debtToEquity !== null && xray.metrics.debtToEquity > 1.3
-            ? 'CAUTION — WATCH DEBT & ENTRY PRICE'
-            : 'SOLID CANDIDATE — VERIFY ENTRY & KILL SWITCH');
+            ? 'CAUTION, WATCH DEBT & ENTRY PRICE'
+            : 'SOLID CANDIDATE, VERIFY ENTRY & KILL SWITCH');
     const verdictTone = evalT ? evalT.entryBadge.tone : 'is-cyan';
 
     const priceSentence = xray.price
         ? `Right now ${cleanSym} trades around **${formatMoney(xray.price)}** (${formatSignedPct(xray.changePct, 2)} today${xray.pctBelowHigh !== null ? `, sitting ${xray.pctBelowHigh}% below its 52-week high` : ''}).`
         : '';
 
-    const hsSummary = `**In plain English:** ${xray.name} (${cleanSym}) is ${xray.plainSummary.charAt(0).toLowerCase() + xray.plainSummary.slice(1)} ${priceSentence} Instead of guessing from headlines, the real-world physical signal that predicts where ${cleanSym} is heading is **${xray.causalProxy?.signal || matchedInd.determiningFactor}**. Under your **${strat.name}** lens, ${xray.strategyVerdict}`;
+    const hsSummary = `**In direct language:** ${xray.name} (${cleanSym}) is ${xray.plainSummary.charAt(0).toLowerCase() + xray.plainSummary.slice(1)} ${priceSentence} Instead of guessing from headlines, the real-world physical signal that predicts where ${cleanSym} is heading is **${xray.causalProxy?.signal || matchedInd.determiningFactor}**. Under your **${strat.name}** lens, ${xray.strategyVerdict}`;
 
     // Build supply chain layers centered on this exact company
     const supplyLayers = matchedInd.supplyChainLayers.map((l, idx) => {
@@ -190,7 +190,7 @@ export function buildAutoFiveStepReport({
         || (xray.bearCase.includes('Kill Switch:') ? xray.bearCase.split('Kill Switch:')[1].trim() : `Two straight quarters of slowing sales growth paired with shrinking profit margins or rising debt.`);
 
     const sizingAdvice = (evalT?.warnings?.some(w => w.tone === 'is-danger') || (xray.metrics.beta || 1.2) >= 1.9 || xray.metrics.peTTM === null)
-        ? `Keep it small (Small Asymmetric Sleeve — max 2% to 5% of a portfolio) or Watchlist Only. High volatility (Beta ${xray.metrics.beta?.toFixed(2) || 'High'}) or turnaround/pre-revenue risk means it can drop 30%+ fast.`
+        ? `Keep it small (Small Asymmetric Sleeve, max 2% to 5% of a portfolio) or Watchlist Only. High volatility (Beta ${xray.metrics.beta?.toFixed(2) || 'High'}) or turnaround/pre-revenue risk means it can drop 30%+ fast.`
         : `Candidate for a Core Anchor Sleeve (steady long-term sizing), scaling in gradually on calm pullback days rather than all at once.`;
 
     const recommendedPrediction = {
@@ -214,14 +214,14 @@ export function buildAutoFiveStepReport({
         horizonLabel: xray.horizonLabel,
         envScore: xray.envScore,
         priceSnapshot: {
-            price: xray.price ? formatMoney(xray.price) : '—',
+            price: xray.price ? formatMoney(xray.price) : ', ',
             changePct: xray.price ? formatSignedPct(xray.changePct, 2) : '',
             marketCap: formatMarketCapB(xray.marketCapB),
             forwardPE: formatMultiple(xray.metrics.forwardPE || xray.metrics.peTTM),
-            grossMargin: xray.metrics.grossMarginPct !== null ? `${xray.metrics.grossMarginPct.toFixed(1)}%` : '—',
-            debtToEquity: xray.metrics.debtToEquity !== null ? `${xray.metrics.debtToEquity.toFixed(2)}x` : '—',
-            beta: xray.metrics.beta !== null ? xray.metrics.beta.toFixed(2) : '—',
-            offHigh: xray.pctBelowHigh !== null ? `-${xray.pctBelowHigh}%` : '—',
+            grossMargin: xray.metrics.grossMarginPct !== null ? `${xray.metrics.grossMarginPct.toFixed(1)}%` : ', ',
+            debtToEquity: xray.metrics.debtToEquity !== null ? `${xray.metrics.debtToEquity.toFixed(2)}x` : ', ',
+            beta: xray.metrics.beta !== null ? xray.metrics.beta.toFixed(2) : ', ',
+            offHigh: xray.pctBelowHigh !== null ? `-${xray.pctBelowHigh}%` : ', ',
             entryScore
         },
         highSchoolTldr: hsSummary,
@@ -237,21 +237,21 @@ export function buildAutoFiveStepReport({
             signalStatus: xray.isLive ? 'LIVE FINNHUB + POLICY AUDIT' : 'MACRO BASELINE AUDIT',
             plainBody: `${curated?.angles?.geopolitical ? curated.angles.geopolitical + ' ' : ''}${xray.sovereignSummary}`,
             late2026Note: matchedInd.late2026Pulse,
-            keyRule: 'High-School Rule: Politicians make loud promises all the time. Check whether real budgets, signed contracts, or binding rules are actually forcing customers to buy from this company.'
+            keyRule: 'Core Rule: Politicians make loud promises all the time. Check whether real budgets, signed contracts, or binding rules are actually forcing customers to buy from this company.'
         },
         step2: {
             headline: `Where ${cleanSym} Sits in the Supply Chain (And Who Moves Its Price)`,
-            plainIntro: `A company’s power depends on how hard it is to replace. Here is where ${cleanSym} sits in its industry—plus the exact stocks that push its price up or down:`,
+            plainIntro: `A company’s power depends on how hard it is to replace. Here is where ${cleanSym} sits in its industry, plus the exact stocks that push its price up or down:`,
             layers: supplyLayers,
             influencedBy: xray.influencedBy.slice(0, 4),
             influences: xray.influences.slice(0, 4)
         },
         step3: {
-            headline: `What Wall Street Expects — And the 3 Triggers That Move ${cleanSym}`,
+            headline: `What Wall Street Expects, And the 3 Triggers That Move ${cleanSym}`,
             consensusLine: matchedSec?.consensusLine || `Check Wall Street’s mood: ${xray.hfChecks.find(c => c.pillar.includes('Wall Street'))?.plain || 'When almost every analyst already shouts BUY, good news is priced in; surprises happen when reality beats cautious expectations.'}`,
             mispricingThesis: matchedSec?.mispricingThesis || xray.bullCase,
             catalysts,
-            payoffPlain: `Bullish Case in Plain English: ${xray.bullCase}`
+            payoffPlain: `Bullish Case Overview: ${xray.bullCase}`
         },
         step4: {
             headline: `Try Hard to Break ${cleanSym} (Red-Team Pre-Mortem & Kill Switch)`,
@@ -290,36 +290,36 @@ export function buildMarkdownReportExport(report) {
         `- **How It Drives the Price:** ${report.causalProxy.whyItWorksPlain}`,
         `- **Where to Check Free:** ${report.causalProxy.whereToCheckFree}`,
         '',
-        `## STEP 01 — Sovereign Money & World Politics: ${report.step1.headline}`,
+        `## STEP 01, Sovereign Money & World Politics: ${report.step1.headline}`,
         report.step1.plainBody,
         `> *Late-2026 Reality Check:* ${report.step1.late2026Note}`,
         '',
-        `## STEP 02 — Pick-and-Shovel Supply-Chain Forensics: ${report.step2.headline}`,
+        `## STEP 02, Pick-and-Shovel Supply-Chain Forensics: ${report.step2.headline}`,
         ...report.step2.layers.map(l => `- **${l.layer}:** ${l.who}`),
         '',
-        `## STEP 03 — Market Upset & 3-Leg Catalyst Stack: ${report.step3.headline}`,
+        `## STEP 03, Market Upset & 3-Leg Catalyst Stack: ${report.step3.headline}`,
         `- **What Everyone Currently Assumes:** ${report.step3.consensusLine}`,
         `- **Why They Might Be Wrong:** ${report.step3.mispricingThesis}`,
         ...report.step3.catalysts.map(c => `- **${c.leg} (${c.prob} Odds):** ${c.text}`),
         '',
-        `## STEP 04 — Red-Team Pre-Mortem & Kill Switch: ${report.step4.headline}`,
+        `## STEP 04, Red-Team Pre-Mortem & Kill Switch: ${report.step4.headline}`,
         ...report.step4.preMortem.map((m, i) => `${i + 1}. ${m}`),
         `- **Timing Trap Check:** ${report.step4.timingTrap}`,
         `- **HARD KILL SWITCH:** ${report.step4.killSwitch}`,
         '',
         ...(report.envScore ? [
-            `## Planet & Human Environment Audit (${report.envScore.overall}/100 — ${report.envScore.grade.label})`,
+            `## Planet & Human Environment Audit (${report.envScore.overall}/100, ${report.envScore.grade.label})`,
             `- **Physical & Planet (45%):** ${report.envScore.pillars.physical.score}/100 | **Mental & Emotional (30%):** ${report.envScore.pillars.mental.score}/100 | **Info, Civic & Ethics (25%):** ${report.envScore.pillars.civic.score}/100`,
-            `- **Plain-English Impact Summary:** ${report.envScore.summary}`,
+            `- **Clear Impact Summary:** ${report.envScore.summary}`,
             ...report.envScore.positives.map(p => `- **Positive:** ${p}`),
             ...report.envScore.negatives.map(n => `- **Harm / Trade-Off:** ${n}`),
             ''
         ] : []),
-        `## STEP 05 — Entry Timing, Sizing & Scorecard: ${report.step5.headline}`,
+        `## STEP 05, Entry Timing, Sizing & Scorecard: ${report.step5.headline}`,
         `- **Strategy Take (${report.strategyName}):** ${report.step5.strategyTake}`,
         `- **Position Sizing Rule:** ${report.step5.sizingPlain}`,
         '',
-        '*Educational research report generated by Macro Catalyst Engine v1.2 — not personalized financial advice.*'
+        '*Educational research report generated by Macro Catalyst Engine v1.2, not personalized financial advice.*'
     ];
     return lines.join('\n');
 }

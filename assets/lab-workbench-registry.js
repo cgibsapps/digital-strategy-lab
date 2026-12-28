@@ -11,11 +11,11 @@ window.LAB_WORKBENCH_REGISTRY = {
       "track": "discovery-matchers",
       "trackLabel": "Track 03 • Smart Matchers & Discovery",
       "eyebrow": "6-Module Audio Discovery & Cross-Media Curation Workbench",
-      "tagline": "Discover verified independent artists, trace sample lineage, dial 8 manual audio-feature sliders in Mender DSP Mixer, and compare two generations of cross-media recommenders—Pairing Table v2.1 alongside Pairing Engine v3's 4-stage neural ranker.",
+      "tagline": "Discover verified independent artists, trace sample lineage, dial 8 manual audio-feature sliders in Mender DSP Mixer, and compare two generations of cross-media recommenders, Pairing Table v2.1 alongside Pairing Engine v3's 4-stage neural ranker.",
       "shortTagline": "Six audio & cultural curation tools: verified indie discovery, sample lineage, Mender 8-slider playlist mixer, Pairing Table v2.1, and Pairing Engine v3.",
       "problem": "Streaming algorithms trap listeners inside shallow genre loops and opaque feeds, while book, film, and music discovery live in disconnected silos.",
       "howItWorks": "Unites six curation tools across two wings: Cross-Media Pairing Engines (Pairing Engine v3's Retrieval → Cross-Encoder → MMR → Rocchio funnel beside Pairing Table v2.1) and Audio Discovery & Synthesis (Indie Signal, Listening Room, Sample DNA, and Mender DSP Mixer).",
-      "takeaway": "Showcases side-by-side recommendation systems engineering—comparing transparent editorial matching (v2.1) against a multi-stage neural retrieval, re-ranking, and closed-loop feedback stack (v3).",
+      "takeaway": "Showcases side-by-side recommendation systems engineering, comparing transparent editorial matching (v2.1) against a multi-stage neural retrieval, re-ranking, and closed-loop feedback stack (v3).",
       "specialMode": null,
       "contextTitle": "Shared Curation Scratchpad",
       "contextFields": [
@@ -47,7 +47,7 @@ window.LAB_WORKBENCH_REGISTRY = {
           "tab": "01 Pairing Engine v3",
           "group": "Cross-Media Pairing",
           "hint": "4-stage Vectorize + Cross-Encoder + MMR + Rocchio ranker",
-          "fullTitle": "Pairing Engine v3 — 4-Stage Neural Recommender",
+          "fullTitle": "Pairing Engine v3, 4-Stage Neural Recommender",
           "tag": "4-Stage Ranker • Vectorize + Cross-Encoder + D1",
           "desc": "Meta/Spotify-style 4-stage funnel: multi-source retrieval, neural Cross-Encoder reranking, MMR diversity, 5-color hex swatch palette, Discovery Spectrum slider, and live 👍/👎 Rocchio feedback.",
           "audience": "life",
@@ -58,7 +58,7 @@ window.LAB_WORKBENCH_REGISTRY = {
           "tab": "02 Pairing Table v2.1",
           "group": "Cross-Media Pairing",
           "hint": "Editorial 8-Axis DNA sommelier & 5-color swatch",
-          "fullTitle": "The Pairing Table (v2.1) — Cultural Sommelier",
+          "fullTitle": "The Pairing Table (v2.1), Cultural Sommelier",
           "tag": "Editorial Matcher • 8-Axis DNA + Hex Swatch",
           "desc": "Preserved v2.1 editorial cross-media matcher with 8-Axis Aesthetic DNA sliders, Echo/Counterpoint/Lineage lenses, 30s audio previews, and 5-color hex swatch mood board.",
           "audience": "life",
@@ -69,9 +69,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "tab": "03 Indie Signal",
           "group": "Audio Discovery & Lineage",
           "hint": "Find verified indie bands via ListenBrainz data",
-          "fullTitle": "Indie Signal — Verified Independent Band Scout",
+          "fullTitle": "Indie Signal, Verified Independent Band Scout",
           "tag": "Music Discovery • ListenBrainz + MusicBrainz",
-          "desc": "Surface genuinely independent musicians using ListenBrainz similarity graphs and MusicBrainz major-label ownership checks.",
+          "desc": "Surface independent musicians using ListenBrainz similarity graphs and MusicBrainz major-label ownership checks.",
           "audience": "life",
           "district": "listening-salon"
         },
@@ -80,7 +80,7 @@ window.LAB_WORKBENCH_REGISTRY = {
           "tab": "04 Listening Room",
           "group": "Audio Discovery & Lineage",
           "hint": "Audition & check label independence on artists",
-          "fullTitle": "Indie Listening Room — Live Artist Audition Deck",
+          "fullTitle": "Indie Listening Room, Live Artist Audition Deck",
           "tag": "Audio Curation • 30s Previews + Label Check",
           "desc": "Preview tracks inline, inspect release labels, and assemble independent listening sessions without major-label algorithm bias.",
           "audience": "life",
@@ -91,7 +91,7 @@ window.LAB_WORKBENCH_REGISTRY = {
           "tab": "05 Sample DNA",
           "group": "Audio Discovery & Lineage",
           "hint": "Trace master vs. publishing sample clearance lineage",
-          "fullTitle": "Sample DNA — Songwriting Lineage & Clearance Explainer",
+          "fullTitle": "Sample DNA, Songwriting Lineage & Clearance Explainer",
           "tag": "Music Craft • Sample Lineage & Rights",
           "desc": "Trace how iconic songs borrow, flip, and clear historical recordings across master and publishing rights.",
           "audience": "life",
@@ -102,7 +102,7 @@ window.LAB_WORKBENCH_REGISTRY = {
           "tab": "06 Mender DSP Mixer",
           "group": "Audio Discovery & Lineage",
           "hint": "Dial 8 audio sliders & popularity for a 10-song mix",
-          "fullTitle": "Mender DSP Mixer — 10-Track Audio Feature Synthesizer",
+          "fullTitle": "Mender DSP Mixer, 10-Track Audio Feature Synthesizer",
           "tag": "Playlist Synthesizer • ReccoBeats DSP + Deezer",
           "desc": "Blend up to 5 artist, track, and genre seeds, lock explicit Energy, Valence, Acousticness, and BPM sliders, steer the Popularity Spectrum, and synthesize a playable 10-song mix.",
           "audience": "life",
@@ -152,9 +152,9 @@ window.LAB_WORKBENCH_REGISTRY = {
       "trackLabel": "Track 04 • Planners & Utilities",
       "eyebrow": "9-Module Trip Planning, Bucket-List & Group Hosting Workbench",
       "tagline": "Track global travel bucket lists, pick where to go, audit whether a deal is real, compare fly vs. drive, decode foreign fees, map layovers & jet lag, and stress-test a full group trip in one place.",
-      "problem": "Planning a real trip usually takes nine open browser tabs—bucket lists in one, weather averages in another, currency fees in a third, flight connections in a fourth, and group room splits in a messy spreadsheet.",
+      "problem": "Planning a real trip usually takes nine open browser tabs, bucket lists in one, weather averages in another, currency fees in a third, flight connections in a fourth, and group room splits in a messy spreadsheet.",
       "howItWorks": "Switch across all nine travel modules inside one shared trip shell. Your trip name, destination, dates, and group size stay pinned in the Shared Trip Context bar while every tool keeps its state live as you jump between tabs.",
-      "takeaway": "Shows how nine single-purpose consumer utilities combine into one coherent travel workflow—from lifetime bucket-list tracking to zero-PII Rollcall Sandbox hosting and live Cloudflare D1 friend trips in Rollcall Live.",
+      "takeaway": "Shows how nine single-purpose consumer utilities combine into one coherent travel workflow, from lifetime bucket-list tracking to zero-PII Rollcall Sandbox hosting and live Cloudflare D1 friend trips in Rollcall Live.",
       "specialMode": "travel-rollcall",
       "contextTitle": "Shared Trip Context",
       "contextFields": [
@@ -198,7 +198,7 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Track 50 global bucket lists + custom lists",
           "fullTitle": "Stampbook: Travel Bucket-List Atlas & Milestone Engine",
           "tag": "Travel Atlas • 50 Pre-Loaded Lists • 6 Themes",
-          "desc": "Check off any of 855 destinations once and watch it ripple across 50 pre-loaded lists filterable by theme—Geography, Attractions (Wonders, Museums, Castles, Theme Parks), Nature (Parks, Ski Resorts, Hikes, Safaris), Sports (MLB, NFL, NBA, NHL & World Soccer), Culture, and Journeys—plus Private & Public (“User-Created”) lists.",
+          "desc": "Check off any of 855 destinations once and watch it ripple across 50 pre-loaded lists filterable by theme, Geography, Attractions (Wonders, Museums, Castles, Theme Parks), Nature (Parks, Ski Resorts, Hikes, Safaris), Sports (MLB, NFL, NBA, NHL & World Soccer), Culture, and Journeys, plus Private & Public (“User-Created”) lists.",
           "audience": "life",
           "district": "travel-dc"
         },
@@ -330,8 +330,8 @@ window.LAB_WORKBENCH_REGISTRY = {
       "eyebrow": "8-Module Life, Parenting & Household Values Workbench",
       "tagline": "Audit your decade, practice staying calm in heated moments, rewire fixed self-talk, design identity-affirming home habits, curate a clickbait-free learning diet, and run a weekly family seminar.",
       "problem": "Personal growth insights from great books fade fast when each exercise lives in a separate notebook or isolated web page with no unified household record.",
-      "howItWorks": "All eight Human OS modules now share one unified workbench with a live 8-artifact completion meter that reads your browser storage directly—plus 1-click JSON export and restore so you can back up your entire household notebook safely.",
-      "takeaway": "Turns eight thoughtful behavioral tools into one cohesive personal operating system with zero cloud accounts, zero tracking, and portable user-owned backups.",
+      "howItWorks": "All eight Human OS modules now share one unified workbench with a live 8-artifact completion meter that reads your browser storage directly, plus 1-click JSON export and restore so you can back up your entire household notebook safely.",
+      "takeaway": "Turns eight thoughtful behavioral tools into one cohesive personal operating system with zero cloud accounts, no tracking, and portable user-owned backups.",
       "specialMode": "human-os",
       "contextTitle": "Household Focus Banner",
       "contextFields": [
@@ -370,7 +370,7 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Practice staying calm in heated moments",
           "fullTitle": "Upstairs / Downstairs Conflict Flight Simulator",
           "tag": "Human OS • 2 of 8 • Conflict Sandbox",
-          "desc": "Practice 12 high-heat parenting and couples moments beside an animated Hand Model nervous-system gauge—comparing Manager fixes against Connect & Redirect Consultant responses and building a printable Pocket Card.",
+          "desc": "Practice 12 high-heat parenting and couples moments beside an animated Hand Model nervous-system gauge, comparing Manager fixes against Connect & Redirect Consultant responses and building a printable Pocket Card.",
           "audience": "life",
           "district": "human-play"
         },
@@ -381,7 +381,7 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Rewrite fixed praise into growth-minded language",
           "fullTitle": "The Praise & Monologue X-Ray",
           "tag": "Human OS • 3 of 8 • Growth Language",
-          "desc": "Decode hidden fixed-mindset traps inside 32 everyday compliments, critiques, and self-talk lines—or paste any custom sentence to X-ray it into Process Praise and build a household Scripting Sheet.",
+          "desc": "Decode hidden fixed-mindset traps inside 32 everyday compliments, critiques, and self-talk lines, or paste any custom sentence to X-ray it into Process Praise and build a household Scripting Sheet.",
           "audience": "life",
           "district": "human-play"
         },
@@ -425,7 +425,7 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Swap doomscrolling for intentional learning inputs",
           "fullTitle": "The Anti-Algorithm Learning Diet Studio",
           "tag": "Human OS • 7 of 8 • 35-Category Study Plate",
-          "desc": "Balance 25 deep-growth domains with 10 active-rest pressure valves on a live Intellectual Nutrition Plate—launching 105 long-form YouTube queries in one click and saving theses to a local Action Archive.",
+          "desc": "Balance 25 deep-growth domains with 10 active-rest pressure valves on a live Intellectual Nutrition Plate, launching 105 long-form YouTube queries in one click and saving theses to a local Action Archive.",
           "audience": "life",
           "district": "human-play"
         },
@@ -445,12 +445,12 @@ window.LAB_WORKBENCH_REGISTRY = {
       "tour": {
         "themeLabel": "One Household Operating System",
         "headline": "Eight exercises that build one shared household playbook.",
-        "why": "Insights from great books fade fast when they live in scattered notes. These eight parts work together—from mapping your ideal week to staying calm under stress—so every saved exercise feeds into Part 08: your weekly Monday Seminar.",
+        "why": "Insights from great books fade fast when they live in scattered notes. These eight parts work together, from mapping your ideal week to staying calm under stress, so every saved exercise feeds into Part 08: your weekly Monday Seminar.",
         "tip": "All 8 tools save privately in your browser. Tap Notebook in the top bar anytime to track progress (0/8) or export a single JSON backup."
       },
       "audience": "life",
       "district": "human-play",
-      "cardHook": "Eight private personal-growth and household exercises—from designing your ideal Tuesday to staying calm in heated moments—feeding one weekly seminar.",
+      "cardHook": "Eight private personal-growth and household exercises, from designing your ideal Tuesday to staying calm in heated moments, feeding one weekly seminar.",
       "highlights": [
         "Tuesday Architect",
         "Conflict Sim",
@@ -484,15 +484,15 @@ window.LAB_WORKBENCH_REGISTRY = {
     {
       "id": "common-thread-studio",
       "vanity": "/common-thread-studio",
-      "title": "Common Thread Studio — DC Social Connection",
+      "title": "Common Thread Studio, DC Social Connection",
       "shortTitle": "Common Thread Studio",
       "track": "social-connection",
       "trackLabel": "Track 07 • Social & Human Experiments",
       "eyebrow": "4-Module Product Strategy, Simulator, Consumer App & Pilot Host Studio",
       "tagline": "Explore the entire Washington, DC speed-dating & social connection concept in one studio: consumer phone prototype, unit-economics blueprint, soft-75% pool simulator, and live Thursday-night host run-of-show.",
-      "problem": "Showing four separate cards for one product concept makes portfolio visitors wonder where to click first—and disconnects the business model from the live user experience.",
-      "howItWorks": "Move seamlessly across Consumer App, Product Blueprint, Pool Simulator, and Live Host Pilot from one mode bar, with a synced Loom & Stitch / Golden Hour Patio theme switcher and a 1-click Pure App link for sending straight to friends.",
-      "takeaway": "Demonstrates end-to-end product leadership—from market teardown and unit economics to matching math, consumer UX craft, and real-world event operations.",
+      "problem": "Showing four separate cards for one product concept makes portfolio visitors wonder where to click first, and disconnects the business model from the live user experience.",
+      "howItWorks": "Move smoothly across Consumer App, Product Blueprint, Pool Simulator, and Live Host Pilot from one mode bar, with a synced Loom & Stitch / Golden Hour Patio theme switcher and a 1-click Pure App link for sending straight to friends.",
+      "takeaway": "Demonstrates end-to-end product leadership, from market teardown and unit economics to matching math, consumer UX craft, and real-world event operations.",
       "specialMode": "common-thread",
       "contextTitle": "DC Pilot Snapshot",
       "contextFields": [
@@ -563,7 +563,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "themeLabel": "One Product, Four Perspectives",
         "headline": "See one product concept from consumer screen to live event.",
         "why": "Instead of splitting one product across four disconnected pages, this studio shows the whole system in one place: try the phone app first, then inspect the economics, test the matching math, and run the Thursday-night host desk.",
-        "tip": "Flip between The Loom & Stitch and Golden Hour Patio right in the top bar—the visual theme stays synced across all 4 parts."
+        "tip": "Flip between The Loom & Stitch and Golden Hour Patio right in the top bar, the visual theme stays synced across all 4 parts."
       },
       "audience": "life",
       "district": "human-play",
@@ -593,7 +593,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Matching Math & Simulation",
         "Event Operations"
       ],
-      "wanderNote": "Try a photo-blind DC speed-dating prototype—then flip behind the curtain to inspect the matching math and Thursday P&L."
+      "wanderNote": "Try a photo-blind DC speed-dating prototype, then flip behind the curtain to inspect the matching math and Thursday P&L."
     },
     {
       "id": "music-culture-lab",
@@ -766,7 +766,7 @@ window.LAB_WORKBENCH_REGISTRY = {
       "tagline": "Run the complete lifecycle workflow in order: architect triggered journeys, decide who to send or suppress, preflight-QA real HTML emails with 1-click UTM tagging, and validate A/B segment tests.",
       "problem": "High-volume email teams lose subscribers and sender reputation when journey design, suppression rules, HTML QA, and A/B test math happen in disconnected silos.",
       "howItWorks": "Follow the four chronological CRM stages from left to right while pinning your campaign name, audience, and goal in the shared brief bar.",
-      "takeaway": "Showcases senior CRM and lifecycle operations discipline—protecting deliverability, dark-mode rendering, clean attribution, and honest statistical rigor.",
+      "takeaway": "Showcases senior CRM and lifecycle operations discipline, protecting deliverability, dark-mode rendering, clean attribution, and honest statistical rigor.",
       "specialMode": null,
       "contextTitle": "Shared Campaign Brief",
       "contextFields": [
@@ -877,7 +877,7 @@ window.LAB_WORKBENCH_REGISTRY = {
     {
       "id": "editorial-search-studio",
       "vanity": "/editorial-studio",
-      "title": "Editorial, Plain-Language & Search Intelligence Studio",
+      "title": "Editorial, Clarity & Search Intelligence Studio",
       "shortTitle": "Editorial & Search Studio",
       "track": "clear-stories",
       "trackLabel": "Track 01 • Clear Stories & Explainers",
@@ -885,7 +885,7 @@ window.LAB_WORKBENCH_REGISTRY = {
       "tagline": "Turn dense PDFs into web briefings, calibrate voice for broad audiences, strip corporate jargon, grade AEO/GEO clarity, map SERP competition, defend high-intent niche topics, and triage decaying content.",
       "problem": "Modern editorial leaders have to balance human clarity, accessibility, executive buy-in, traditional SEO, and AI answer engines without turning writers into robots.",
       "howItWorks": "Move from raw document conversion and voice calibration through pre-publish AEO grading and post-publish refresh triage inside one editorial command center.",
-      "takeaway": "Proves hands-on editorial systems thinking—connecting reader empathy directly to measurable organic search and AI-citation readiness.",
+      "takeaway": "Proves hands-on editorial systems thinking, connecting reader empathy directly to measurable organic search and AI-citation readiness.",
       "specialMode": null,
       "contextTitle": "Active Story / URL Context",
       "contextFields": [
@@ -932,10 +932,10 @@ window.LAB_WORKBENCH_REGISTRY = {
           "slug": "jargon-translator",
           "tab": "Jargon Translator",
           "group": "Draft & Clarify",
-          "hint": "Rewrite corporate buzzwords into plain English",
+          "hint": "Rewrite corporate buzzwords into what people actually mean",
           "fullTitle": "Corporate Jargon-to-Human Translator",
-          "tag": "Plain English • Humor",
-          "desc": "Paste bloated corporate memos or LinkedIn buzzwords and dial the honesty slider to see what the paragraph actually means in plain English.",
+          "tag": "Buzzwords • Humor",
+          "desc": "Paste bloated corporate memos or LinkedIn buzzwords and dial the honesty slider to see what the paragraph actually means.",
           "audience": "work",
           "district": "editorial-civic"
         },
@@ -944,7 +944,7 @@ window.LAB_WORKBENCH_REGISTRY = {
           "tab": "AEO/GEO Grader",
           "group": "Search & AI",
           "hint": "Grade answer clarity, reading level & AI readiness",
-          "fullTitle": "AEO/GEO & Plain-Language Grader",
+          "fullTitle": "AEO/GEO & Clarity Grader",
           "tag": "AI Search • Readability • WCAG",
           "desc": "Paste any draft to check reading grade, structure, AI answer readiness, and accessibility basics in seconds. Built to make pre-publish editorial QA fast and painless.",
           "audience": "work",
@@ -993,7 +993,7 @@ window.LAB_WORKBENCH_REGISTRY = {
       },
       "audience": "work",
       "district": "editorial-civic",
-      "cardHook": "Turn static PDFs into real web briefings, translate corporate clichés back into human English, grade AI search clarity, and cut SEO fluff.",
+      "cardHook": "Turn static PDFs into real web briefings, translate corporate clichés back into how people actually talk, grade AI search clarity, and cut SEO fluff.",
       "highlights": [
         "PDF-to-Story",
         "Jargon Translator",
@@ -1002,7 +1002,7 @@ window.LAB_WORKBENCH_REGISTRY = {
       ],
       "problems": [
         "Convert a long dense PDF report into a readable web briefing with charts",
-        "Strip corporate buzzwords and stiff jargon into clear plain English",
+        "Strip corporate buzzwords and stiff jargon down to what people actually mean",
         "Grade an article for AI answer engines (AEO/GEO), reading level, and schema readiness",
         "Justify low-volume high-intent niche SEO keywords and triage old decaying URLs"
       ],
@@ -1012,11 +1012,11 @@ window.LAB_WORKBENCH_REGISTRY = {
         "seo",
         "ai search",
         "accessibility",
-        "plain english",
+        "jargon",
         "publishing"
       ],
       "skills": [
-        "Editorial Systems & Plain Language",
+        "Editorial Systems & Clarity",
         "SEO / AEO / GEO Intelligence",
         "Content Lifecycle Governance"
       ],
@@ -1033,7 +1033,7 @@ window.LAB_WORKBENCH_REGISTRY = {
       "tagline": "Model LTV:CAC payback, blueprint 90-day phases, design demand generation programs, multiply flagship assets across channels, simulate mid-year budget pivots, and translate channel metrics into CFO-ready QBRs.",
       "problem": "Growth decks often fall apart because acquisition math, campaign execution, mid-year pivots, and executive reporting live in separate templates that disagree with each other.",
       "howItWorks": "Pin one client or business unit in the shared context bar and walk straight from unit economics through campaign architecture, pivot stress-testing, and quarterly executive translation.",
-      "takeaway": "Demonstrates commercial fluency—translating marketing activity into unit economics, payback windows, and board-level tradeoffs.",
+      "takeaway": "Demonstrates commercial fluency, translating marketing activity into unit economics, payback windows, and board-level tradeoffs.",
       "specialMode": null,
       "contextTitle": "Client / Business Unit Context",
       "contextFields": [
@@ -1116,7 +1116,7 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Turn raw channel metrics into an executive story",
           "fullTitle": "Vanity Metrics to QBR Story Translator",
           "tag": "Reporting • Charts • Slack",
-          "desc": "Skip the 40-slide traffic dump. Plug in quarterly campaign numbers to frame what worked, what stalled, and what changes next in plain language executives care about.",
+          "desc": "Skip the 40-slide traffic dump. Plug in quarterly campaign numbers to frame what worked, what stalled, and what changes next in terms executives care about.",
           "audience": "work",
           "district": "strategy-revenue"
         }
@@ -1125,12 +1125,12 @@ window.LAB_WORKBENCH_REGISTRY = {
       "tour": {
         "themeLabel": "Commercial Growth Sequence",
         "headline": "Six tools separating real pipeline math from vanity traffic noise.",
-        "why": "Growth plans fall apart when teams chase shiny traffic charts that never connect to real revenue or payback math. Walk through parts 01 to 06 to test acquisition economics, sequence 90 day execution, model budget pivots, and write executive reviews in plain human English.",
+        "why": "Growth plans fall apart when teams chase shiny traffic charts that never connect to real revenue or payback math. Walk through parts 01 to 06 to test acquisition economics, sequence 90 day execution, model budget pivots, and write executive reviews people actually want to read.",
         "tip": "Pin your company and target window in Notes (top bar) so your goal stays handy across all six parts."
       },
       "audience": "work",
       "district": "strategy-revenue",
-      "cardHook": "Connect unit payback math, 90 day roadmaps, demand campaigns, budget pivots, and plain English executive reviews.",
+      "cardHook": "Connect unit payback math, 90 day roadmaps, demand campaigns, budget pivots, and direct executive reviews.",
       "highlights": [
         "LTV:CAC Modeler",
         "90-Day Blueprint",
@@ -1157,7 +1157,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Executive QBR Storytelling",
         "Demand Generation"
       ],
-      "wanderNote": "Step into Strategy Row and turn noisy channel metrics into a plain English payback story with zero vanity traffic spin."
+      "wanderNote": "Step into Strategy Row and turn noisy channel metrics into a clear payback story with zero vanity traffic spin."
     },
     {
       "id": "agency-ops-os",
@@ -1275,7 +1275,7 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Transition accounts with zero lost context",
           "fullTitle": "Zero-Drop Account Handoff Builder",
           "tag": "Team Transitions • Continuity",
-          "desc": "Package institutional knowledge, client quirks, logins, and active deadlines so team transitions feel effortless to the client.",
+          "desc": "Package institutional knowledge, client quirks, logins, and active deadlines so team transitions feel smooth to the client.",
           "audience": "work",
           "district": "agency-launch"
         },
@@ -1370,11 +1370,11 @@ window.LAB_WORKBENCH_REGISTRY = {
       "track": "teams-campaigns",
       "trackLabel": "Track 05 • People & Team Leadership",
       "eyebrow": "12-Module People Leadership, Culture & Organizational Systems Workbench",
-      "tagline": "Twelve playable workplace autopsies organized across four leadership wings: trace communication leaks, invisible work, interim paralysis, performative seat-time, survival cliques, six-figure shelfware waste, and solo-specialist onboarding—and steal the operating habits that fix them.",
+      "tagline": "Twelve playable workplace autopsies organized across four leadership wings: trace communication leaks, invisible work, interim paralysis, performative seat-time, survival cliques, six-figure shelfware waste, and solo-specialist onboarding, and steal the operating habits that fix them.",
       "shortTagline": "Twelve interactive workplace simulators across four leadership wings covering communication, appreciation, transitions, flexibility, culture, tooling, and onboarding.",
       "problem": "Most workplace advice stops at vague slogans (“communicate better,” “boost morale”) while ignoring real structural breakdowns: gatekept context, invisible judgment, interim drift, locked permissions, and flat-pay erosion.",
       "howItWorks": "Unites twelve interactive leadership tools across four balanced 3-part wings (Clarity & Transitions, Value & Growth, Culture & Safety, Systems & Ramp) sharing one synced Team Context drawer and copyable operating habits.",
-      "takeaway": "Proves high-EQ executive systems thinking—diagnosing structural root causes of team friction and installing calm, human, zero-drama operating habits.",
+      "takeaway": "Proves high-EQ executive systems thinking, diagnosing structural root causes of team friction and installing calm, human, zero-drama operating habits.",
       "specialMode": "workplace-os",
       "contextTitle": "Shared Team Context (Synced Across All 12 Simulators)",
       "contextFields": [
@@ -1396,13 +1396,13 @@ window.LAB_WORKBENCH_REGISTRY = {
       ],
       "tour": {
         "themeLabel": "People & Culture Operating System",
-        "headline": "Twelve real workplace breakdowns—built to test, break, and fix.",
+        "headline": "Twelve real workplace breakdowns, built to test, break, and fix.",
         "why": "Every simulator here comes from real organizational friction: gatekept info, unrecognized redesigns, stalled leadership handovers, $100K shelfware budgets, survival cliques, and onboarding a niche “Party of One.” Flip the leadership switches to see what actually works.",
         "tip": "Use the four Wing tabs (Clarity, Value & Growth, Culture & Safety, Systems & Ramp) to browse 3 tools at a time, and open Team Context in the top bar to scale numbers to your org size and budget reality."
       },
       "audience": "work",
       "district": "agency-launch",
-      "cardHook": "Twelve playable workplace simulators across four leadership wings—diagnosing communication leaks, invisible work, transitions, flexibility, culture, tech waste, and solo onboarding.",
+      "cardHook": "Twelve playable workplace simulators across four leadership wings, diagnosing communication leaks, invisible work, transitions, flexibility, culture, tech waste, and solo onboarding.",
       "highlights": [
         "Signal Loss Autopsy",
         "Invisible Work Ledger",
@@ -1437,14 +1437,14 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Change Management & Retention",
         "Martech & Fiscal Governance"
       ],
-      "wanderNote": "Twelve candid workplace autopsies—from a 4-floor communication leak simulator to onboarding a solo specialist nobody knows how to manage.",
+      "wanderNote": "Twelve candid workplace autopsies, from a 4-floor communication leak simulator to onboarding a solo specialist nobody knows how to manage.",
       "modules": [
         {
           "slug": "signal-loss",
           "tab": "Signal Loss",
           "group": "Clarity & Transitions",
           "hint": "Trace 4 org communication leaks & flip circuit-breaker fixes",
-          "fullTitle": "Signal Loss — Communication Breakdown Autopsy",
+          "fullTitle": "Signal Loss, Communication Breakdown Autopsy",
           "tag": "Challenge 01 • Communication Architecture",
           "desc": "Run four real workplace communication meltdowns (Quiet Gatekeeper, Invisible Bench, Hallway Ambush, Decision Amnesia) across a 4-floor org cutaway, pull the X-Ray Lens, and flip lightweight leadership switches.",
           "audience": "work",
@@ -1455,7 +1455,7 @@ window.LAB_WORKBENCH_REGISTRY = {
           "tab": "Rumor Vacuum",
           "group": "Clarity & Transitions",
           "hint": "Scrub 72 hours of silence & replace spin with human candor",
-          "fullTitle": "The Rumor Vacuum — Transparency & Trust Simulator",
+          "fullTitle": "The Rumor Vacuum, Transparency & Trust Simulator",
           "tag": "Challenge 12 • Transparency & Trust",
           "desc": "Drag a 72-hour silence clock to watch vague executive spin spawn worse rumors than bad news, then open four honest Decision Window lanes to rebuild trust.",
           "audience": "work",
@@ -1466,9 +1466,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "tab": "Leadership Handover",
           "group": "Clarity & Transitions",
           "hint": "Steer a 90-day transition without paralysis or extra layers",
-          "fullTitle": "The Leadership Handover — 90-Day Transition Board",
+          "fullTitle": "The Leadership Handover, 90-Day Transition Board",
           "tag": "Challenge 03 • Leadership Change",
-          "desc": "Compare Interim Drift, Day-One Bulldozer, and Steward Handover choices across six checkpoints—including the middle-management layering trap and Managing-Up Tax.",
+          "desc": "Compare Interim Drift, Day-One Bulldozer, and Steward Handover choices across six checkpoints, including the middle-management layering trap and Managing-Up Tax.",
           "audience": "work",
           "district": "agency-launch"
         },
@@ -1477,9 +1477,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "tab": "Invisible Work",
           "group": "Value & Growth",
           "hint": "Peel the competence penalty & mix real appreciation on $0",
-          "fullTitle": "The Invisible Work Ledger — Craft X-Ray & Recognition Mixer",
+          "fullTitle": "The Invisible Work Ledger, Craft X-Ray & Recognition Mixer",
           "tag": "Challenge 02 • Employee Appreciation",
-          "desc": "Scrub beneath surface deliverables to reveal hidden judgment, track 12-month institutional amnesia, and mix structural appreciation currencies—even on a $0 payroll budget.",
+          "desc": "Scrub beneath surface deliverables to reveal hidden judgment, track 12-month institutional amnesia, and mix structural appreciation currencies, even on a $0 payroll budget.",
           "audience": "work",
           "district": "agency-launch"
         },
@@ -1488,7 +1488,7 @@ window.LAB_WORKBENCH_REGISTRY = {
           "tab": "Glass Box Ladder",
           "group": "Value & Growth",
           "hint": "Price the silent pay cut & fix pigeonholing of staff ideas",
-          "fullTitle": "The Glass Box Ladder — Career Advancement & Silent Pay Cut",
+          "fullTitle": "The Glass Box Ladder, Career Advancement & Silent Pay Cut",
           "tag": "Challenge 07 • Career Advancement",
           "desc": "Graph real purchasing power loss across 2.5+ years with zero raises or COLA against replacement-hire costs, then test unconventional staff pitches under Black Box vs. Glass Box rules.",
           "audience": "work",
@@ -1499,7 +1499,7 @@ window.LAB_WORKBENCH_REGISTRY = {
           "tab": "Motivation EQ",
           "group": "Value & Growth",
           "hint": "Dial a 6-fader team console & test why blanket perks fail",
-          "fullTitle": "The Motivation Equalizer — 6-Channel Team Console",
+          "fullTitle": "The Motivation Equalizer, 6-Channel Team Console",
           "tag": "Challenge 08 • Engagement & Motivation",
           "desc": "Mix 6 real motivation drivers across 5 mislabeled team profiles, hit the Baseline Fairness Gate, test blanket perks failing, and unlock tailored curves with Ask, Don’t Guess.",
           "audience": "work",
@@ -1510,7 +1510,7 @@ window.LAB_WORKBENCH_REGISTRY = {
           "tab": "Flexibility Test",
           "group": "Culture & Safety",
           "hint": "Compare arbitrary seat time against task-matched flexibility",
-          "fullTitle": "The Flexibility Stress Test — Presence vs. Output Simulator",
+          "fullTitle": "The Flexibility Stress Test, Presence vs. Output Simulator",
           "tag": "Challenge 04 • Work-Life Balance",
           "desc": "Allocate a 5-day workweek across Physical Anchors, Deep Craft, and Virtual Syncs to expose low-vision seat-time theater, commute taxes, and the Closer-Job Flight Risk line.",
           "audience": "work",
@@ -1521,9 +1521,9 @@ window.LAB_WORKBENCH_REGISTRY = {
           "tab": "Culture Drift",
           "group": "Culture & Safety",
           "hint": "Separate top-down survival cliques from real peer conflict",
-          "fullTitle": "Culture Drift — Floorplan & Survival Clique Diagnostic",
+          "fullTitle": "Culture Drift, Floorplan & Survival Clique Diagnostic",
           "tag": "Challenge 05 • Team Dynamics",
-          "desc": "Explore an interactive floorplan contrasting joy-policing, “try harder” deflections, and mission hypocrisy against Adult Leadership Standards—plus the Connect Two Cliques reality check.",
+          "desc": "Explore an interactive floorplan contrasting joy-policing, “try harder” deflections, and mission hypocrisy against Adult Leadership Standards, plus the Connect Two Cliques reality check.",
           "audience": "work",
           "district": "agency-launch"
         },
@@ -1532,7 +1532,7 @@ window.LAB_WORKBENCH_REGISTRY = {
           "tab": "Tolerance Tax",
           "group": "Culture & Safety",
           "hint": "Price 12 months of excused toxicity & test speak-up safety",
-          "fullTitle": "The Tolerance Tax — Mistreatment Cost & Speak-Up Safety Check",
+          "fullTitle": "The Tolerance Tax, Mistreatment Cost & Speak-Up Safety Check",
           "tag": "Challenge 10 • Toxic Behavior",
           "desc": "Weigh short-term avoidance against the real 12-month financial and attrition tax of toxic leaders or protected producers, and audit Performative vs. Real Zero-Tolerance reporting.",
           "audience": "work",
@@ -1543,7 +1543,7 @@ window.LAB_WORKBENCH_REGISTRY = {
           "tab": "Stack Friction",
           "group": "Systems & Ramp",
           "hint": "Audit $100K shelfware waste & solve locked Drupal keys",
-          "fullTitle": "The Stack Friction Tax — Shelfware, Contractors & Locked Keys",
+          "fullTitle": "The Stack Friction Tax, Shelfware, Contractors & Locked Keys",
           "tag": "Challenge 06 • Technology & Governance",
           "desc": "Compare $140K of unused software and redundant contractor spend against denied 4% team raises, and navigate the Locked-Keys Drupal trap via permission advocacy or a strategy pivot.",
           "audience": "work",
@@ -1554,7 +1554,7 @@ window.LAB_WORKBENCH_REGISTRY = {
           "tab": "Ownership Fog",
           "group": "Systems & Ramp",
           "hint": "Fix 4-lane project relays with single-threaded ownership",
-          "fullTitle": "Ownership Fog — Cross-Functional Project Relay",
+          "fullTitle": "Ownership Fog, Cross-Functional Project Relay",
           "tag": "Challenge 09 • Project Management",
           "desc": "Trace ad-hoc ambushes, competing Excel trackers, and mid-stream contractor collisions across four lanes, then activate DRI, Front-Door Intake, Weekly Risk Boards, and Decision Receipts.",
           "audience": "work",
@@ -1565,7 +1565,7 @@ window.LAB_WORKBENCH_REGISTRY = {
           "tab": "Day One Map",
           "group": "Systems & Ramp",
           "hint": "Onboard a solo niche specialist when you don’t know their craft",
-          "fullTitle": "Day One Without a Map — Onboarding a “Party of One”",
+          "fullTitle": "Day One Without a Map, Onboarding a “Party of One”",
           "tag": "Challenge 11 • New Employees & Onboarding",
           "desc": "Separate Craft (what you hired them for) from the Org Map (keys, politics, intake, norms), walk five Week-1 tripwires, and install a non-technical manager onboarding blueprint.",
           "audience": "work",
@@ -1583,7 +1583,7 @@ window.LAB_WORKBENCH_REGISTRY = {
       "eyebrow": "6-Stage End-to-End Web Build, DNS Cutover & Care Workbench",
       "tagline": "Guide a website from platform selection through editor training, creative-to-dev handoff, live Cloudflare DoH DNS checks, 301 redirect preflight, and ongoing WordPress care monitoring.",
       "problem": "Website launches break in predictable places: wrong CMS choice, messy Figma-to-dev specs, accidentally wiping MX email records at DNS cutover, or dropping legacy SEO redirects.",
-      "howItWorks": "Six chronological launch stages in one workbench—including live Cloudflare DNS-over-HTTPS lookups right inside Stage 04 so you protect email delivery during real domain cutovers.",
+      "howItWorks": "Six chronological launch stages in one workbench, including live Cloudflare DNS-over-HTTPS lookups right inside Stage 04 so you protect email delivery during real domain cutovers.",
       "takeaway": "Bridges strategy, editorial governance, and front-end/DNS engineering into one repeatable launch checklist.",
       "specialMode": null,
       "contextTitle": "Active Site Launch Context",
@@ -1612,7 +1612,7 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Match team governance needs to the right CMS",
           "fullTitle": "CMS & Build-Path Selector",
           "tag": "WordPress vs. Squarespace vs. Static",
-          "desc": "Answer six plain-English questions about budget, editors, and custom features to pick the right website platform without over-engineering.",
+          "desc": "Answer six quick questions about budget, editors, and custom features to pick the right website platform without over-engineering.",
           "audience": "work",
           "district": "agency-launch"
         },
@@ -1832,10 +1832,10 @@ window.LAB_WORKBENCH_REGISTRY = {
       "track": "clear-stories",
       "trackLabel": "Track 01 • Clear Stories & Explainers",
       "eyebrow": "4-Module Public-Interest Watchdog, FOIA & Rapid-Response Workbench",
-      "tagline": "Decode campaign-finance filings in plain English, track live FOIA requests and agency deadlines, orchestrate 4-channel rapid-response launches, and stress-test grassroots email fundraising against donor fatigue.",
-      "problem": "Watchdog and democracy teams have to turn dense legal filings and FOIA documents into clear public stories within hours—without burning out their email lists.",
+      "tagline": "Decode campaign finance filings, track live FOIA requests and agency deadlines, orchestrate 4-channel rapid-response launches, and stress-test grassroots email fundraising against donor fatigue.",
+      "problem": "Watchdog and democracy teams have to turn dense legal filings and FOIA documents into clear public stories within hours, without burning out their email lists.",
       "howItWorks": "Brings your four core public-interest prototypes together into one newsroom-style desk covering research decoding, oversight tracking, rapid launch, and sustainable grassroots fundraising.",
-      "takeaway": "Built directly for public-interest digital directors balancing speed, legal accuracy, plain-English translation, and list stewardship.",
+      "takeaway": "Built directly for public-interest digital directors balancing speed, legal accuracy, clear translation, and list stewardship.",
       "specialMode": null,
       "contextTitle": "Active Matter / Filing Context",
       "contextFields": [
@@ -1863,7 +1863,7 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Decode PACs, Super PACs, 501(c)(4)s & FARA",
           "fullTitle": "“Follow the Money” Filing Decoder",
           "tag": "Campaign Finance • Visual Explainer",
-          "desc": "Plain-English breakdown of Corporate PACs, Super PACs, Dark Money 501(c)(4)s, and foreign lobbying (FARA). Shows what voters can see, what stays hidden, and the red flags investigators watch.",
+          "desc": "Breakdown of Corporate PACs, Super PACs, Dark Money 501(c)(4)s, and foreign lobbying (FARA). Shows what voters can see, what stays hidden, and the red flags investigators watch.",
           "audience": "work",
           "district": "editorial-civic"
         },
@@ -1904,7 +1904,7 @@ window.LAB_WORKBENCH_REGISTRY = {
       "shortTagline": "Four public-interest newsroom tools: decode campaign filings, track FOIA clocks, launch rapid responses, and protect donor lists.",
       "tour": {
         "themeLabel": "Public Interest Digital Desk",
-        "headline": "Four accountability tools turning buried filings and public records into plain English.",
+        "headline": "Four accountability tools turning buried filings and public records into clear public briefs.",
         "why": "Living in Washington, DC makes you notice quickly how much public money, tax subsidizing, and institutional decision making stays buried behind dense filings and slow records clocks. Move across money decoding, FOIA tracking, rapid response prep, and honest grassroots fundraising math.",
         "tip": "Pin your topic or agency in Notes (top bar) to keep your details handy across all four desks."
       },
@@ -1918,7 +1918,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Grassroots Sim"
       ],
       "problems": [
-        "Explain Super PACs, 501(c)(4) dark money, and FARA foreign lobbying filings in plain English",
+        "Explain Super PACs, 501(c)(4) dark money, and FARA foreign lobbying filings directly",
         "Track FOIA public-records request statutory deadlines and administrative appeals",
         "Coordinate a 60-minute rapid-response launch across web, email, social, and press",
         "Balance short-term grassroots fundraising spikes against donor email list burnout"
@@ -1937,7 +1937,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Rapid-Response Publishing",
         "Fundraising Stewardship"
       ],
-      "wanderNote": "A Washington, DC curiosity desk asking how money, tax loopholes, DC statehood, and public records actually work in plain English."
+      "wanderNote": "A Washington, DC curiosity desk asking how money, tax loopholes, DC statehood, and public records actually work."
     },
     {
       "id": "sports-reality-lab",
@@ -1949,7 +1949,7 @@ window.LAB_WORKBENCH_REGISTRY = {
       "eyebrow": "5-Module Public Sports Math, Variance & Fandom Workbench",
       "tagline": "Strip the house cut off live betting odds, simulate 100 parlay tickets, calculate when tanking beats a wild-card chase, model pro-athlete career variance, dissect fluke game narratives, and match yourself to a global sport.",
       "problem": "Sports coverage is flooded with hot takes and flashy parlay promos that hide basic probability, sample-size noise, and sportsbook margin.",
-      "howItWorks": "Five plain-English public sports explainers and simulators in one lab—including live odds math, Monte Carlo ticket runs, and interactive fandom tools.",
+      "howItWorks": "Five public sports explainers and simulators in one lab, including live odds math, Monte Carlo ticket runs, and interactive fandom tools.",
       "takeaway": "Turns complex probability and sports analytics into fast, honest interactive stories anyone can play with in 30 seconds.",
       "specialMode": null,
       "contextTitle": "Active Team / Matchup Notes",
@@ -2022,7 +2022,7 @@ window.LAB_WORKBENCH_REGISTRY = {
           "district": "human-play"
         }
       ],
-      "shortTagline": "Five plain-English sports probability explainers: live odds vig math, tanking tradeoffs, career variance, fluke luck, and global fandom.",
+      "shortTagline": "Five sports probability explainers: live odds vig math, tanking tradeoffs, career variance, fluke luck, and global fandom.",
       "tour": {
         "themeLabel": "Sports Math and Honest Variance",
         "headline": "Five interactive tools separating honest probability from sportsbook hype and loud hot takes.",
@@ -2031,7 +2031,7 @@ window.LAB_WORKBENCH_REGISTRY = {
       },
       "audience": "life",
       "district": "human-play",
-      "cardHook": "Five plain English sports probability tools born from an 11 PM betting odds rabbit hole: strip hidden house cuts, trigger a forced pre bet percentage truth popup, dissect ref and injury heartbreaks, and match yourself to a global sport.",
+      "cardHook": "Five sports probability tools born from an 11 PM betting odds rabbit hole: strip hidden house cuts, trigger a forced pre bet percentage truth popup, dissect ref and injury heartbreaks, and match yourself to a global sport.",
       "highlights": [
         "Odds & Parlay Lab",
         "Playoff vs. Tank",
@@ -2042,7 +2042,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Understand American betting odds, strip sportsbook house cut vig, and simulate 100 parlay tickets",
         "Calculate whether a sports team should tank for draft lottery odds or chase a playoff spot",
         "Simulate pro athlete career earnings, injury variance, and draft survival odds",
-        "Separate real team skill from weather, referee calls, and fumble luck—or pick a new global sport"
+        "Separate real team skill from weather, referee calls, and fumble luck, or pick a new global sport"
       ],
       "vibes": [
         "sports",
@@ -2070,7 +2070,7 @@ window.LAB_WORKBENCH_REGISTRY = {
       "trackLabel": "Track 03 • Smart Matchers & Discovery",
       "eyebrow": "4-Module Local Washington, DC Outdoors & Neighborhood Companion",
       "tagline": "Skip the tourist traps with a Metro-friendly DC neighborhood roulette, get an instant outdoor reset nudge, spot real local wildlife around you, and browse a native plant & ecology field guide.",
-      "problem": "Even people who live in Washington, DC fall into repeating the same three blocks—missing neighborhood gems, Rock Creek trails, and real urban biodiversity right outside.",
+      "problem": "Even people who live in Washington, DC fall into repeating the same three blocks, missing neighborhood gems, Rock Creek trails, and real urban biodiversity right outside.",
       "howItWorks": "Four local-first discovery guides inside one weekend companion: spin a neighborhood plan, pick a quick outdoor reset, check live local wildlife sightings, and identify native species.",
       "takeaway": "Blends open ecological APIs with genuine local taste to build useful, calm consumer utilities.",
       "specialMode": null,
@@ -2175,19 +2175,19 @@ window.LAB_WORKBENCH_REGISTRY = {
     {
       "id": "scroll-editions",
       "vanity": "/scroll-editions",
-      "title": "Scroll Editions — 5 Visual Essays",
+      "title": "Scroll Editions, 5 Visual Essays",
       "shortTitle": "Scroll Editions",
       "track": "clear-stories",
       "trackLabel": "Track 01 • Clear Stories & Explainers",
       "eyebrow": "5 Scroll-Driven Visual Essays (Zero Form Inputs)",
-      "tagline": "Five scrollytelling essays in the spirit of The Pudding, Neal.fun, and NYT Visual Investigations—where scrolling drives editing rhythm, real geography, live waveforms, and proportional cost breakdowns.",
+      "tagline": "Five scrollytelling essays in the spirit of The Pudding, Neal.fun, and NYT Visual Investigations, where scrolling drives editing rhythm, real geography, live waveforms, and proportional cost breakdowns.",
       "problem": "Most web portfolios prove utility dashboards and forms, leaving editorial art direction, pacing, and visual storytelling unseen.",
       "howItWorks": "Each edition runs on one shared client-side scroll engine with zero form inputs during the narrative, then unlocks a single earned interactive payoff on the final screen.",
       "takeaway": "Proves editorial storytelling, motion choreography, and point-of-view art direction across film craft, real walkability geography, AI judgment, synced music economics, and restaurant survival math.",
       "audience": "both",
       "district": "editorial-civic",
       "kindLabel": "5-Part Visual Essay Series",
-      "cardHook": "Zero forms during the story—scrolling drives Jenny's goodbye letter, a real DC vs. Winn Ridge grocery walk, AI voice erosion, synced Mike Posner audio, and a 2,800px $28 pasta breakdown.",
+      "cardHook": "Zero forms during the story, scrolling drives Jenny's goodbye letter, a real DC vs. Winn Ridge grocery walk, AI voice erosion, synced Mike Posner audio, and a 2,800px $28 pasta breakdown.",
       "highlights": [
         "5 Complete Visual Essays",
         "Zero Form Inputs",
@@ -2226,7 +2226,7 @@ window.LAB_WORKBENCH_REGISTRY = {
           "tab": "01 · Shattered Glass",
           "group": "Culture & Craft",
           "hint": "How Jenny's goodbye letter turns bargaining into golden-hour light",
-          "fullTitle": "Shattered Glass Will Glitter — The Editing Rhythm of a Goodbye Letter",
+          "fullTitle": "Shattered Glass Will Glitter, The Editing Rhythm of a Goodbye Letter",
           "tag": "NYT Visual Investigation • Film Craft",
           "desc": "How Jenny's goodbye letter in Someone Great uses voiceover bargaining, a loud diegetic flashback ambush, and golden-hour light on fractured glass to turn heartbreak into gratitude."
         },
@@ -2235,34 +2235,34 @@ window.LAB_WORKBENCH_REGISTRY = {
           "tab": "02 · Two Intersections",
           "group": "Cities & Systems",
           "hint": "Adams Morgan DC vs. FM 1385 & Winn Ridge (Hashtag India + grocery zoom-out)",
-          "fullTitle": "Two Intersections — Can You Walk to Dinner or Groceries?",
+          "fullTitle": "Two Intersections, Can You Walk to Dinner or Groceries?",
           "tag": "Neal.fun Physical Scale • Real Geography",
-          "desc": "Compare walking from FM 1385 & Winn Ridge Blvd toward Hashtag India against Calvert St -> 18th St NW in Adams Morgan—then zoom out to grocery-store scale."
+          "desc": "Compare walking from FM 1385 & Winn Ridge Blvd toward Hashtag India against Calvert St -> 18th St NW in Adams Morgan, then zoom out to grocery-store scale."
         },
         {
           "slug": "what-they-want-to-hear",
           "tab": "03 · Voice Erosion",
           "group": "Workplace & AI",
           "hint": "Using AI can be fine when you stay represented in the draft",
-          "fullTitle": "What They Want to Hear — Editorial Voice & AI",
+          "fullTitle": "What They Want to Hear, Editorial Voice & AI",
           "tag": "The Pudding Sticky Stage • AI Judgment",
-          "desc": "Using AI can be completely fine when you are genuinely represented in what you create. Watch a real draft dissolve when prompts try to guess what the room wants to hear."
+          "desc": "Using AI can be completely fine when you are represented in what you create. Watch a real draft dissolve when prompts try to guess what the room wants to hear."
         },
         {
           "slug": "before-the-skip",
           "tab": "04 · Before the Skip",
           "group": "Culture & Craft",
           "hint": "Press play on Mike Posner's 'Perfect' & scroll across the 0:30 cliff",
-          "fullTitle": "Before the Skip — The 30-Second Cliff",
+          "fullTitle": "Before the Skip, The 30-Second Cliff",
           "tag": "Pudding Stage + Synced Audio • Music",
-          "desc": "Press play on Mike Posner's 'Perfect' and scroll as the live playhead crosses streaming's 0:30 payout wall—showing why patience still hits harder."
+          "desc": "Press play on Mike Posner's 'Perfect' and scroll as the live playhead crosses streaming's 0:30 payout wall, showing why patience still hits harder."
         },
         {
           "slug": "anatomy-of-a-28-plate",
           "tab": "05 · $28 Plate",
           "group": "Cities & Systems",
           "hint": "Scroll 2,800 proportional pixels + the Cocktail Subsidy Trap",
-          "fullTitle": "Anatomy of a $28 Plate — Why Packed Restaurants Still Close",
+          "fullTitle": "Anatomy of a $28 Plate, Why Packed Restaurants Still Close",
           "tag": "Neal.fun Proportional Descent • Hospitality Math",
           "desc": "Scroll 2,800 proportional pixels (100px = $1.00) down an 18th St pasta plate, trace the 14-hour kitchen clock, and uncover the Cocktail Subsidy Trap."
         }
@@ -2271,7 +2271,7 @@ window.LAB_WORKBENCH_REGISTRY = {
     {
       "id": "our-human-batteries",
       "vanity": "/batteries",
-      "title": "Our Human Batteries — Everyday Physiology & Energy Mechanics",
+      "title": "Our Human Batteries, Everyday Physiology & Energy Mechanics",
       "shortTitle": "Our Human Batteries",
       "track": "planners-utilities",
       "trackLabel": "Track 04 • Everyday Life & Culture",
@@ -2280,7 +2280,7 @@ window.LAB_WORKBENCH_REGISTRY = {
       "shortTagline": "Eight physiology simulators across two wings: caffeine curfews, circadian focus, 90/20 waves, post-meal crashes, Zone 2 load, stress bucket, vagal breath pacer, and sleep hypnograms.",
       "problem": "Most wellness advice is vague and fragmented, hiding how afternoon coffee, evening screens, lunch spikes, hard workouts, daily stress, and nightcaps draw from one shared biological battery.",
       "howItWorks": "Two balanced 4-module wings under one shared Energy Profile (wake time, bedtime, chronotype, caffeine metabolism, and life stress) so tweaking your baseline recalculates every live curve, friction score, bucket fill, and sleep hypnogram.",
-      "takeaway": "Turns everyday pharmacokinetics, circadian biology, glycemic physics, and autonomic recovery into tactile, zero-login visual models you can test in 30 seconds.",
+      "takeaway": "Turns everyday pharmacokinetics, circadian biology, glycemic physics, and autonomic recovery into tactile, no logins visual models you can test in 30 seconds.",
       "specialMode": null,
       "audience": "life",
       "district": "human-play",
@@ -2289,7 +2289,7 @@ window.LAB_WORKBENCH_REGISTRY = {
       "highlights": [
         "2 Wings • 8 Modules",
         "Draggable Curves & .ics",
-        "Zero Logins"
+        "No logins"
       ],
       "problems": [
         "Figure out why my afternoon coffee wrecks my sleep and calculate my exact caffeine curfew",
@@ -2372,7 +2372,7 @@ window.LAB_WORKBENCH_REGISTRY = {
           "hint": "Map light, DLMO & drag workday blocks onto your alertness wave",
           "fullTitle": "Circadian Light & Focus Window Mapper",
           "tag": "Two-Process Clock • .ics Export",
-          "desc": "Tune morning outdoor light and evening screen brightness to see your analytical peak, post-lunch trough, and melatonin onset—then drag calendar blocks to cut friction."
+          "desc": "Tune morning outdoor light and evening screen brightness to see your analytical peak, post-lunch trough, and melatonin onset, then drag calendar blocks to cut friction."
         },
         {
           "slug": "ultradian-focus-designer",
@@ -2436,7 +2436,7 @@ window.LAB_WORKBENCH_REGISTRY = {
       "slug": "the-pairing-table",
       "track": "discovery-matchers",
       "badge": "Standalone Flagship • 4-Medium Cultural Sommelier",
-      "title": "The Pairing Table — Books, Film, Music & Fine Art",
+      "title": "The Pairing Table, Books, Film, Music & Fine Art",
       "desc": "Type any book, movie, song, musical artist, or artwork to decode its 8-axis Aesthetic DNA and curate a four-medium pairing salon across Echo, Counterpoint, and Lineage lenses with real BPM telemetry, 30s audio previews, and museum CC0 art.",
       "cta": "Open Pairing Table →",
       "url": "/projects/the-pairing-table/",
@@ -2510,9 +2510,9 @@ window.LAB_WORKBENCH_REGISTRY = {
       "audience": "life",
       "district": "travel-dc",
       "kindLabel": "Live Cloudflare D1 App",
-      "cardHook": "Host a real friend trip with zero logins: lock opinions before departure, split actual costs fairly, and budget the Day 1 grocery run so you protect trip financial mojo.",
+      "cardHook": "Host a real friend trip with no logins: lock opinions before departure, split actual costs fairly, and budget the Day 1 grocery run so you protect trip financial mojo.",
       "highlights": [
-        "Zero-Login PIN Sync",
+        "No logins PIN Sync",
         "Shared Groceries & Votes",
         "Pure App Mode"
       ],
@@ -2531,7 +2531,7 @@ window.LAB_WORKBENCH_REGISTRY = {
       ],
       "skills": [
         "Full-Stack Cloudflare D1",
-        "Zero-Login Auth Design",
+        "No logins Auth Design",
         "Real-World Hosting UX"
       ],
       "wanderNote": "Built for the group trip planner tired of people having zero opinions during planning and plenty once the trip starts."
@@ -2540,7 +2540,7 @@ window.LAB_WORKBENCH_REGISTRY = {
       "slug": "mind-game",
       "track": "discovery-matchers",
       "badge": "Standalone Labyrinth • Ender's Game Inspired",
-      "title": "The Mind Game — Surreal Starter Aptitude Labyrinth",
+      "title": "The Mind Game, Surreal Starter Aptitude Labyrinth",
       "desc": "Twelve surreal, conversational chambers synthesized from the top 10 free aptitude tests with zero Likert scales. Play in Pure Immersive mode or toggle the Battle School Observer Sidebar to decode every choice in real time.",
       "cta": "Enter the Mind Game →",
       "url": "/projects/mind-game/",
@@ -2552,7 +2552,7 @@ window.LAB_WORKBENCH_REGISTRY = {
       "audience": "life",
       "district": "human-play",
       "kindLabel": "Surreal Labyrinth • Imagination",
-      "cardHook": "Twelve surreal, Ender's Game-inspired conversational chambers distilled from the top 10 aptitude tests—zero Likert scales, optional Observer Sidebar.",
+      "cardHook": "Twelve surreal, Ender's Game-inspired conversational chambers distilled from the top 10 aptitude tests, zero Likert scales, optional Observer Sidebar.",
       "highlights": [
         "12 Surreal Chambers",
         "Zero Likert Scales",
@@ -2595,7 +2595,7 @@ window.LAB_WORKBENCH_REGISTRY = {
       "highlights": [
         "6 Launch Scenarios",
         "Interactive Humor",
-        "Zero Logins"
+        "No logins"
       ],
       "problems": [
         "Take a funny 2-minute break about chaotic Friday website launches and last-minute CEO requests",
@@ -2657,7 +2657,7 @@ window.LAB_WORKBENCH_REGISTRY = {
       "slug": "analog-button",
       "track": "discovery-matchers",
       "badge": "Standalone Original • 1,292 Offline Missions",
-      "title": "The Analog Button — Put Your Phone Down",
+      "title": "The Analog Button, Put Your Phone Down",
       "desc": "One tap real world activity engine with over 1,290 screen free missions, exact minute calendar blocking, and local favorites like walking to see the bat eared foxes with a climate fiction book.",
       "cta": "Go Offline",
       "url": "/projects/analog-button/",
@@ -2708,13 +2708,13 @@ window.LAB_WORKBENCH_REGISTRY = {
       "track": "discovery-matchers",
       "badge": "Standalone Party Game • 4–20 Players",
       "title": "Red-Handed: Emergent Murder Mystery Maker",
-      "desc": "Pass one device across 4–20 players and 20 themes. Nobody starts as the killer—until one player's harmless choices turn crimson, unlocking cover-ups, framing moves, and instant private QR dossiers for the live room debate.",
+      "desc": "Pass one device across 4–20 players and 20 themes. Nobody starts as the killer, until one player's harmless choices turn crimson, unlocking cover-ups, framing moves, and instant private QR dossiers for the live room debate.",
       "cta": "Play Red-Handed",
       "url": "/projects/red-handed/",
       "audience": "life",
       "district": "human-play",
       "kindLabel": "Emergent Party Mystery",
-      "cardHook": "Pass one phone across 4–20 players and 20 themes. Nobody starts as the killer—until someone's screen quietly turns crimson.",
+      "cardHook": "Pass one phone across 4–20 players and 20 themes. Nobody starts as the killer, until someone's screen turns crimson.",
       "highlights": [
         "20 Themes & 4–20 Players",
         "Emergent Red-Turn Twist",
@@ -2739,14 +2739,14 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Procedural Narrative Systems",
         "Social Game UX"
       ],
-      "wanderNote": "Game-night twist: pass one phone around 4–20 friends—nobody starts as the killer until one person's screen quietly turns crimson."
+      "wanderNote": "Game-night twist: pass one phone around 4–20 friends, nobody starts as the killer until one person's screen turns crimson."
     },
     {
       "slug": "how-money-moves",
       "track": "calculators-decoders",
       "badge": "Standalone Masterclass • 4 Wings • 12 Modules",
       "title": "How Money Moves: Interactive Finance Masterclass",
-      "desc": "A plain English twelve module flight simulator built from honest curiosity: why nobody explains early compound interest clearly, how Wall Street works, and how billionaire tax loopholes and public subsidies actually operate.",
+      "desc": "A twelve module finance flight simulator built from honest curiosity: why nobody explains early compound interest clearly, how Wall Street works, and how billionaire tax loopholes and public subsidies actually operate.",
       "cta": "Open Masterclass",
       "url": "/projects/how-money-moves/",
       "audience": "life",
@@ -2784,13 +2784,13 @@ window.LAB_WORKBENCH_REGISTRY = {
         "Progressive-Disclosure UX",
         "Macroeconomic Systems Thinking"
       ],
-      "wanderNote": "Plain English finance without the Wall Street ego: test early retirement compounding, unpack the self made billionaire myth, and pilot a central bank."
+      "wanderNote": "Real finance without the Wall Street ego: test early retirement compounding, unpack the self made billionaire myth, and pilot a central bank."
     },
     {
       "slug": "the-2100-ballot",
       "track": "clear-stories",
       "badge": "Standalone Simulator • Climate & Policy Atlas",
-      "title": "The 2100 Ballot — Global Climate & Leadership Simulator",
+      "title": "The 2100 Ballot, Global Climate & Leadership Simulator",
       "desc": "Pick non-partisan governing philosophies across 6 major world powers over 4 decisive decades (2026–2060) and watch global warming trajectories ripple beyond weather into tipping points, homeowners insurance, food prices, health, geopolitics, and 8 market sectors.",
       "cta": "Launch Simulator",
       "url": "/projects/the-2100-ballot/",
@@ -2833,7 +2833,7 @@ window.LAB_WORKBENCH_REGISTRY = {
       "id": "place-ledger",
       "slug": "place-ledger",
       "vanity": "/places",
-      "title": "The Place Ledger — Housing, Urbanism & Physical Space Workbench",
+      "title": "The Place Ledger, Housing, Urbanism & Physical Space Workbench",
       "shortTitle": "The Place Ledger",
       "track": "planners-utilities",
       "trackLabel": "Track 04 • Planners & Everyday Utilities",
@@ -2861,7 +2861,7 @@ window.LAB_WORKBENCH_REGISTRY = {
       ],
       "desc": "Compare walkable neighborhoods like DC, Chapel Hill, Savannah near Forsyth Park, and Vienna against car dependent suburbia and Texas strip malls across real housing, transit, and everyday life math.",
       "cardHook": "Compare a $3,000+ DC two bedroom against Chapel Hill, Forsyth Park in Savannah, Vienna, and North Dallas suburbia across real rent, cars, time, and walkable community.",
-      "wanderNote": "Why living close enough to strangers to make a random friend feels worth the rent, and how car traffic and strip malls quietly drain your week."
+      "wanderNote": "Why living close enough to strangers to make a random friend feels worth the rent, and how car traffic and strip malls drain your week."
     },
     {
       "id": "npr-network-portal",
@@ -2892,7 +2892,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "07–08 Internal NPR Team Only"
       ],
       "problems": [
-        "Support hundreds of local public radio stations with clear tier benefits, FY27 funding deadlines, NPR+, Streamline, and plain-English guides",
+        "Support hundreds of local public radio stations with clear tier benefits, FY27 funding deadlines, NPR+, Streamline, and clear guides",
         "Show how stations actually reach the Shared Resource Library to hit the 50% first-month target",
         "Separate what local station managers need from internal NPR inbox, council agenda, and Salesforce tools"
       ],
@@ -2906,12 +2906,12 @@ window.LAB_WORKBENCH_REGISTRY = {
         "stations",
         "advancement",
         "donors",
-        "plain english",
+        "jargon",
         "onboarding"
       ],
       "skills": [
         "Nonprofit Advancement",
-        "Plain-English Communication",
+        "Clear Communication",
         "Relationship-First Systems Design"
       ],
       "wanderNote": "Built in NPR’s red, black, and blue: 8 simple tools separating what local station managers need from internal NPR team tools.",
@@ -3081,7 +3081,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "num": "01",
         "audience": "work",
         "name": "Strategy & Lifecycle Row",
-        "streetNote": "Unit math, honest commercial roadmaps, plain English executive reviews, and email programs that respect your inbox.",
+        "streetNote": "Unit math, honest commercial roadmaps, direct executive reviews, and email programs that respect your inbox.",
         "accent": "#1f5c43",
         "items": [
           {
@@ -3155,7 +3155,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "num": "04",
         "audience": "life",
         "name": "The Listening Room & Salon",
-        "streetNote": "Cross-media pairing across books, film, records, and fine art—plus honest music-industry math.",
+        "streetNote": "Cross-media pairing across books, film, records, and fine art, plus honest music-industry math.",
         "accent": "#0f6b75",
         "items": [
           {
@@ -3252,7 +3252,7 @@ window.LAB_WORKBENCH_REGISTRY = {
     "skillsMatrix": [
       {
         "id": "editorial-aeo",
-        "domain": "Editorial Systems, Plain Language & AI Search",
+        "domain": "Editorial Systems, Clarity & AI Search",
         "proof": "Turning dense reports into accessible web briefings, grading AEO/GEO readiness, and governing aging content libraries.",
         "stack": "PDF.js • Schema/AEO Scoring • WCAG Readability",
         "links": [
@@ -3273,7 +3273,7 @@ window.LAB_WORKBENCH_REGISTRY = {
       {
         "id": "people-culture",
         "domain": "People Leadership, Workplace Culture & Org Systems",
-        "proof": "Turning messy organizational realities—communication leaks, invisible craft, interim transitions, hybrid flexibility, shelfware waste, and solo-role onboarding—into durable human operating habits.",
+        "proof": "Turning messy organizational realities, communication leaks, invisible craft, interim transitions, hybrid flexibility, shelfware waste, and solo-role onboarding, into durable human operating habits.",
         "stack": "12 Interactive Simulators • Change & Retention Models • Zero-Drama Playbooks",
         "links": [
           {
@@ -3405,8 +3405,8 @@ window.LAB_WORKBENCH_REGISTRY = {
       "Turn a dense 40-page PDF report into a clean web briefing",
       "Build a 10-song late-night playlist with exact BPM and energy sliders",
       "Show me tools proving email QA, CRM journeys, and deliverability skills",
-      "I'm doomscrolling and bored — give me something phone-free to do right now",
-      "Teach me how finance actually works — from checking accounts and stocks to hedge funds, taxes, and the Fed",
+      "I'm doomscrolling and bored, give me something phone-free to do right now",
+      "Teach me how finance actually works, from checking accounts and stocks to hedge funds, taxes, and the Fed",
       "What happens to global warming, homeowners insurance, and food prices if major countries elect different climate leaders?",
       "Show me scroll-driven visual essays with editorial art direction and zero form inputs",
       "Help local public radio stations stay on top of fundraising deadlines and donor permission"

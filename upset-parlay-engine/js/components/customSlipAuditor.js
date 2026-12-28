@@ -179,7 +179,7 @@ export function renderCustomSlipAuditor(rootEl, games, state, callbacks, pickerG
                         </div>
 
                         <div class="sync-row" style="margin-top:0.7rem; justify-content:space-between;">
-                            <span class="sync-meta" style="margin:0;">Leave Opp Odds blank for props &mdash; assumes ${estHoldPct.toFixed(1)}% hold.</span>
+                            <span class="sync-meta" style="margin:0;">Leave Opp Odds blank for props, assumes ${estHoldPct.toFixed(1)}% hold.</span>
                             <button type="submit" class="matrix-btn is-sm is-primary">[+ ADD LEG TO SLIP]</button>
                         </div>
                         <p id="manualLegFormErr" class="is-danger" style="margin:0.4rem 0 0; font-size:0.76rem;" hidden></p>
@@ -305,7 +305,7 @@ export function renderCustomSlipAuditor(rootEl, games, state, callbacks, pickerG
                         <!-- Log to Vault & Copy Actions -->
                         <div class="card-footer-actions" style="margin-top:0.9rem; padding-top:0.75rem; border-top:1px solid var(--mx-border);">
                             <button type="button" class="matrix-btn is-primary ${isAlreadyLogged ? 'is-logged' : ''}" id="logCustomSlipToVaultBtn">
-                                ${isAlreadyLogged ? '[ALREADY IN VAULT — LOG ANOTHER COPY]' : `[+ LOG THIS ${slip.legCount}-LEG SLIP TO VAULT]`}
+                                ${isAlreadyLogged ? '[ALREADY IN VAULT, LOG ANOTHER COPY]' : `[+ LOG THIS ${slip.legCount}-LEG SLIP TO VAULT]`}
                             </button>
                             <button type="button" class="matrix-btn is-sm is-ghost" id="copyCustomAuditBtn">[COPY AUDIT]</button>
                         </div>
@@ -368,7 +368,7 @@ export function renderCustomSlipAuditor(rootEl, games, state, callbacks, pickerG
             return;
         }
         if (ml === null) {
-            errEl.textContent = '> Enter valid American odds (e.g. -110, +140, +360 — not between -99 and +99).';
+            errEl.textContent = '> Enter valid American odds (e.g. -110, +140, +360, not between -99 and +99).';
             errEl.hidden = false;
             return;
         }
@@ -554,7 +554,7 @@ function renderPasteAndCsvImporter(rootEl, games, state, callbacks) {
         const parsed = parseQuickPasteLegs(raw, games);
         if (!parsed.drafts.length) {
             if (msgEl) {
-                msgEl.textContent = 'No valid legs found — include American odds on each line like "Steelers +6.5 (-110)".';
+                msgEl.textContent = 'No valid legs found, include American odds on each line like "Steelers +6.5 (-110)".';
                 msgEl.className = 'sync-meta is-danger';
             }
             return;

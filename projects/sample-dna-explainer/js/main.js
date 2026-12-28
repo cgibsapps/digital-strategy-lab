@@ -37,7 +37,7 @@ function computeClearance() {
             origMasterShare: 0,
             newArtistShare: 100,
             upfrontEstimate: '$0',
-            approvalsNeeded: '0 external approvals — you own 100% of both Master & Publishing.',
+            approvalsNeeded: '0 external approvals, you own 100% of both Master & Publishing.',
             mixtapeRisk: 'Cleared Immediately'
         };
     }
@@ -58,7 +58,7 @@ function computeClearance() {
     const mixtapeRisk = newArtistShare <= 15
         ? 'High Risk of Being Blocked / Pulled From Streaming'
         : newArtistShare <= 45
-            ? 'Expensive Clearance — Often Delayed Months or Years'
+            ? 'Expensive Clearance, Often Delayed Months or Years'
             : 'Manageable Clearance With Fair Publishing Split';
 
     return {
@@ -189,7 +189,7 @@ dom.chainRoot.addEventListener('click', async (e) => {
         const ch = getChain();
         const sim = computeClearance();
         const text = [
-            `SAMPLE DNA EXPLAINER — ${ch.label.toUpperCase()}`,
+            `SAMPLE DNA EXPLAINER, ${ch.label.toUpperCase()}`,
             `1. Origin (${ch.origin.year}): ${ch.origin.artist} — ${ch.origin.track}`,
             `2. Classic Flip (${ch.gen2.year}): ${ch.gen2.artist} — ${ch.gen2.track}`,
             `3. Legacy (${ch.gen3.year}): ${ch.gen3.artist} — ${ch.gen3.track}`,

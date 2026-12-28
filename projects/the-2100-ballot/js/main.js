@@ -1,5 +1,5 @@
 /**
- * The 2100 Ballot — Main Application Controller
+ * The 2100 Ballot, Main Application Controller
  * Coordinates state, URL sharing (?b=...&d=...), 4 benchmark presets,
  * Timeline A/B comparison, SVG warming chart, Election Console, and 6-Domain Cascade Board.
  */
@@ -196,15 +196,15 @@ function renderScoreboard(sim, delayedSim, pinnedSim) {
                 await navigator.clipboard.writeText(window.location.href);
                 showToast('Copied shareable timeline link to clipboard!');
             } catch {
-                showToast('URL updated in your address bar — copy to share.');
+                showToast('URL updated in your address bar, copy to share.');
             }
         } else if (action === 'copy-brief') {
             const md = buildMarkdownBrief(sim, delayedSim);
             try {
                 await navigator.clipboard.writeText(md);
-                showToast('Copied plain-English Scenario Brief (Markdown)!');
+                showToast('Copied clear Scenario Brief (Markdown)!');
             } catch {
-                showToast('Clipboard blocked — try copying from URL.');
+                showToast('Clipboard blocked, try copying from URL.');
             }
         } else if (action === 'reset-baseline') {
             state.ballot = getDefaultBallot();
@@ -222,7 +222,7 @@ function buildMarkdownBrief(sim, delayedSim) {
     const rep2100 = computeCascadeReport(sim, 2100);
     const verdict = buildTimelineVerdict(sim, baselineSim);
     const lines = [
-        `# The 2100 Ballot — Climate Scenario Brief`,
+        `# The 2100 Ballot, Climate Scenario Brief`,
         ``,
         `- **Verdict:** ${verdict.badge} — ${verdict.headline}`,
         `- **2100 Warming:** +${sim.warming2100C.toFixed(2)}°C (range ${sim.warming2100LowC.toFixed(1)}°C–${sim.warming2100HighC.toFixed(1)}°C) | **Peak:** +${sim.peakWarmingC.toFixed(2)}°C (${sim.peakYear})`,

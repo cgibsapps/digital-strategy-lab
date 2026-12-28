@@ -14,14 +14,14 @@ export const COUNTRIES_MONEY = [
     {
         id: 'gb', country: 'United Kingdom', code: 'GBP', symbol: '£', fallbackRate: 0.79, sampleBill: 55,
         tipStatus: 'Check Bill First (10–12.5%)', tipTone: 'blue',
-        tipNote: 'Many London and city restaurants automatically add a 12.5% optional service charge—check the receipt so you do not double-tip. Zero tipping at pubs for drinks at the bar.',
+        tipNote: 'Many London and city restaurants automatically add a 12.5% optional service charge, check the receipt so you do not double-tip. Zero tipping at pubs for drinks at the bar.',
         taxNote: '20% VAT is always included in displayed prices.'
     },
     {
         id: 'mx', country: 'Mexico', code: 'MXN', symbol: 'MX$', fallbackRate: 20.1, sampleBill: 850,
         tipStatus: 'Expected at Sit-Down Spots (10–15%)', tipTone: 'amber',
         tipNote: '10%–15% ("propina") is standard at sit-down restaurants; check that propina is not already added. Small coins for street stalls or baggers are appreciated.',
-        taxNote: '16% IVA tax is usually included in menu prices—double-check at upscale resort restaurants.'
+        taxNote: '16% IVA tax is usually included in menu prices, double-check at upscale resort restaurants.'
     },
     {
         id: 'ca', country: 'Canada', code: 'CAD', symbol: 'C$', fallbackRate: 1.40, sampleBill: 80,
@@ -50,7 +50,7 @@ export const COUNTRIES_MONEY = [
     {
         id: 'kr', country: 'South Korea', code: 'KRW', symbol: '₩', fallbackRate: 1410.0, sampleBill: 45000,
         tipStatus: 'Do Not Tip', tipTone: 'green',
-        tipNote: 'Tipping is not expected anywhere—restaurants, cafes, or taxis—and leaving cash on the table can cause confusion.',
+        tipNote: 'Tipping is not expected anywhere, restaurants, cafes, or taxis, and leaving cash on the table can cause confusion.',
         taxNote: '10% VAT is included in almost all menu and store prices.'
     },
     {
@@ -68,7 +68,7 @@ export const COUNTRIES_MONEY = [
     {
         id: 'br', country: 'Brazil', code: 'BRL', symbol: 'R$', fallbackRate: 5.95, sampleBill: 220,
         tipStatus: '10% Service Usually On Bill', tipTone: 'blue',
-        tipNote: 'Most sit-down restaurants automatically add a 10% "taxa de serviço" to the bill—no extra tip needed beyond that.',
+        tipNote: 'Most sit-down restaurants automatically add a 10% "taxa de serviço" to the bill, no extra tip needed beyond that.',
         taxNote: 'Local taxes are built into menu prices.'
     },
     {

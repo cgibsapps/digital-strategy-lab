@@ -38,8 +38,8 @@ export async function fetchMorningSlate({ refresh = false, extraSoccer = false, 
                 sportStatus: data.sportStatus || {},
                 usedFallback: true,
                 fallbackReason: data.keyConfigured
-                    ? 'No upcoming live markets returned right now — loaded verified multi-sport snapshot.'
-                    : 'ODDS_API_KEY not configured yet — loaded verified multi-sport FanDuel snapshot.'
+                    ? 'No upcoming live markets returned right now, loaded verified multi-sport snapshot.'
+                    : 'ODDS_API_KEY not configured yet, loaded verified multi-sport FanDuel snapshot.'
             };
         }
     } catch {
@@ -51,6 +51,6 @@ export async function fetchMorningSlate({ refresh = false, extraSoccer = false, 
         unauthorized: false,
         ...fb,
         usedFallback: true,
-        fallbackReason: 'Live proxy offline — running on verified multi-sport snapshot.'
+        fallbackReason: 'Live proxy offline, running on verified multi-sport snapshot.'
     };
 }

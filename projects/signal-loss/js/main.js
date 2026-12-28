@@ -5,8 +5,8 @@
     const SWITCHES = [
         { id: 'relay', title: 'Context Relay (Monday 5-Bullet Pulse)', desc: 'Leadership decisions and upcoming initiatives are shared in writing every Monday so context never dies in a middle layer.' },
         { id: 'ledger', title: 'Capability Ledger ("Past Lives & Hidden Skills")', desc: 'Visible team index documenting what every new and existing builder has shipped previously so leadership stops overlooking internal talent.' },
-        { id: 'frontdoor', title: 'Visible Front Door (Zero-Friction Intake)', desc: 'One plain-English request lane shared across departments so coworkers stop lobbing ad-hoc side-channel favors.' },
-        { id: 'receipt', title: '3-Line Decision Receipt', desc: 'Every meeting decision gets logged in 3 lines: What we decided, Who owns it, and When we revisit it—ending decision amnesia.' }
+        { id: 'frontdoor', title: 'Visible Front Door (Low friction Intake)', desc: 'One clear request lane shared across departments so coworkers stop lobbing ad-hoc side-channel favors.' },
+        { id: 'receipt', title: '3-Line Decision Receipt', desc: 'Every meeting decision gets logged in 3 lines: What we decided, Who owns it, and When we revisit it, ending decision amnesia.' }
     ];
 
     const CASES = [
@@ -21,14 +21,14 @@
             brokenMoraleDelta: -38,
             brokenHoursLost: 18,
             brokenPath: [
-                { floor: 'Executive Floor', status: 'warn', quote: '“We have three major digital initiatives coming up—flag who has capacity.”', heard: 'Assumes department managers are sharing upcoming priorities with their teams.', fix: 'Publish a 5-bullet Monday Leadership Pulse directly to all department channels.' },
-                { floor: 'Team Manager', status: 'bad', quote: '“Not much work coming down the pipe this week, folks. Stay caught up.”', heard: 'Team senses they are being starved of real projects while leadership looks elsewhere.', fix: 'Relay real upstream priorities transparently—even when timelines are still forming.' },
+                { floor: 'Executive Floor', status: 'warn', quote: '“We have three major digital initiatives coming up, flag who has capacity.”', heard: 'Assumes department managers are sharing upcoming priorities with their teams.', fix: 'Publish a 5-bullet Monday Leadership Pulse directly to all department channels.' },
+                { floor: 'Team Manager', status: 'bad', quote: '“Not much work coming down the pipe this week, folks. Stay caught up.”', heard: 'Team senses they are being starved of real projects while leadership looks elsewhere.', fix: 'Relay real upstream priorities transparently, even when timelines are still forming.' },
                 { floor: 'Core Team', status: 'bad', quote: '“Why did an outside agency just get hired to build something we can crush in two weeks?”', heard: 'Resentment builds; skilled builders conclude leadership has zero faith in them.', fix: 'Pair Context Relay with a visible Capability Ledger so internal capacity is obvious upstairs.' }
             ],
             fixedPath: [
-                { floor: 'Executive Floor', status: 'good', quote: '“Monday Pulse posted: Q3 flagship build needs scoping by Thursday.”', heard: 'Entire team sees the priority at the same time—zero gatekeeping.', fix: 'Context flows cleanly across floors without waiting for verbal relay.' },
+                { floor: 'Executive Floor', status: 'good', quote: '“Monday Pulse posted: Q3 flagship build needs scoping by Thursday.”', heard: 'Entire team sees the priority at the same time, zero gatekeeping.', fix: 'Context flows cleanly across floors without waiting for verbal relay.' },
                 { floor: 'Team Manager', status: 'good', quote: '“Our Capability Ledger shows two builders who have shipped this exact architecture.”', heard: 'Manager advocates upward with concrete proof instead of hoarding info.', fix: 'Work stays in-house, saving $45K in agency spend.' },
-                { floor: 'Core Team', status: 'good', quote: '“We scoped the v1 sprint before Wednesday—ready to present directly.”', heard: 'High trust, visible ownership, zero outsourced resentment.', fix: 'Internal team executes faster than an outside vendor could onboard.' }
+                { floor: 'Core Team', status: 'good', quote: '“We scoped the v1 sprint before Wednesday, ready to present directly.”', heard: 'High trust, visible ownership, zero outsourced resentment.', fix: 'Internal team executes faster than an outside vendor could onboard.' }
             ]
         },
         {
@@ -42,12 +42,12 @@
             brokenMoraleDelta: -31,
             brokenHoursLost: 14,
             brokenPath: [
-                { floor: 'Executive Floor', status: 'bad', quote: '“This interactive concept is probably over our staff’s heads—let’s simplify or hire out.”', heard: 'Leadership mistakes their own ignorance of staff history for a skill deficit.', fix: 'Review each hire’s past portfolio and maintain a shared Capability Ledger.' },
-                { floor: 'Team Manager', status: 'warn', quote: '“Just stick to routine updates for now—that’s what your title says.”', heard: 'Pigeonholes a multidisciplinary builder into the narrowest slice of their skillset.', fix: 'Inventory unconventional skills during onboarding and quarterly reviews.' },
-                { floor: 'Core Team', status: 'bad', quote: '“I literally built systems ten times harder than this at my last two jobs—nobody even asked.”', heard: 'Innovation dies on the vine; top talent starts interviewing where they are trusted.', fix: 'Publish a lightweight 1-page Team Capability Index leadership actually reads.' }
+                { floor: 'Executive Floor', status: 'bad', quote: '“This interactive concept is probably over our staff’s heads, let’s simplify or hire out.”', heard: 'Leadership mistakes their own ignorance of staff history for a skill deficit.', fix: 'Review each hire’s past portfolio and maintain a shared Capability Ledger.' },
+                { floor: 'Team Manager', status: 'warn', quote: '“Just stick to routine updates for now, that’s what your title says.”', heard: 'Pigeonholes a multidisciplinary builder into the narrowest slice of their skillset.', fix: 'Inventory unconventional skills during onboarding and quarterly reviews.' },
+                { floor: 'Core Team', status: 'bad', quote: '“I literally built systems ten times harder than this at my last two jobs, nobody even asked.”', heard: 'Innovation dies on the vine; top talent starts interviewing where they are trusted.', fix: 'Publish a lightweight 1-page Team Capability Index leadership actually reads.' }
             ],
             fixedPath: [
-                { floor: 'Executive Floor', status: 'good', quote: '“Checked the Capability Ledger—our developer built custom web apps and UX systems before joining.”', heard: 'Leadership stops guessing and starts deploying real talent already on payroll.', fix: 'Innovation stays internal at zero extra vendor cost.' },
+                { floor: 'Executive Floor', status: 'good', quote: '“Checked the Capability Ledger, our developer built custom web apps and UX systems before joining.”', heard: 'Leadership stops guessing and starts deploying real talent already on payroll.', fix: 'Innovation stays internal at zero extra vendor cost.' },
                 { floor: 'Team Manager', status: 'good', quote: '“Take point on the prototype pitch and walk leadership through it Friday.”', heard: 'Staff expertise is actively invited into strategic conversations.', fix: 'Builders feel seen for their judgment, not just their narrow job title.' },
                 { floor: 'Core Team', status: 'good', quote: '“Shipped a working prototype in 48 hours using constraints we already know inside out.”', heard: 'Momentum and pride surge across the team.', fix: 'High-leverage craft replaces quiet disengagement.' }
             ]
@@ -63,13 +63,13 @@
             brokenMoraleDelta: -26,
             brokenHoursLost: 22,
             brokenPath: [
-                { floor: 'Adjacent Coworkers', status: 'warn', quote: '“Hey quick favor—can you update this page by tomorrow? Just dropping it in your DM.”', heard: 'Coworker has no idea an intake process exists and treats it like a 5-minute tweak.', fix: 'Advertise one dead-simple Front Door link in email footers, Slack headers, and org intros.' },
-                { floor: 'Core Team', status: 'bad', quote: '“I was buried in 4 planned launches and lost that DM—now they’re escalating to my boss.”', heard: 'Side-channel requests silently collide with prioritized work and get misplaced.', fix: 'Use a warm, non-bureaucratic 2-line redirect into the visible queue.' },
+                { floor: 'Adjacent Coworkers', status: 'warn', quote: '“Hey quick favor, can you update this page by tomorrow? Just dropping it in your DM.”', heard: 'Coworker has no idea an intake process exists and treats it like a 5-minute tweak.', fix: 'Advertise one dead-simple Front Door link in email footers, Slack headers, and org intros.' },
+                { floor: 'Core Team', status: 'bad', quote: '“I was buried in 4 planned launches and lost that DM, now they’re escalating to my boss.”', heard: 'Side-channel requests silently collide with prioritized work and get misplaced.', fix: 'Use a warm, non-bureaucratic 2-line redirect into the visible queue.' },
                 { floor: 'Team Manager', status: 'bad', quote: '“Why are other departments saying our team drops the ball?”', heard: 'Unmarked intake turns an invisible workflow gap into a reputation hit.', fix: 'Make intake turnaround times public so every partner knows what to expect.' }
             ],
             fixedPath: [
-                { floor: 'Adjacent Coworkers', status: 'good', quote: '“Submitted via the Team Front Door—saw my request land in Thursday’s slot immediately.”', heard: 'Coworkers get instant confirmation and a real delivery date instead of DM roulette.', fix: 'Transparency eliminates side-channel anxiety.' },
-                { floor: 'Core Team', status: 'good', quote: '“Zero surprise ambushes—every ask has files, deadline, and owner in one place.”', heard: 'Deep work stays protected while urgent needs still have a clear fast lane.', fix: 'Predictable execution replaces firefighting.' },
+                { floor: 'Adjacent Coworkers', status: 'good', quote: '“Submitted via the Team Front Door, saw my request land in Thursday’s slot immediately.”', heard: 'Coworkers get instant confirmation and a real delivery date instead of DM roulette.', fix: 'Transparency eliminates side-channel anxiety.' },
+                { floor: 'Core Team', status: 'good', quote: '“Zero surprise ambushes, every ask has files, deadline, and owner in one place.”', heard: 'Deep work stays protected while urgent needs still have a clear fast lane.', fix: 'Predictable execution replaces firefighting.' },
                 { floor: 'Team Manager', status: 'good', quote: '“On-time delivery hit 96% this month and partner complaints dropped to zero.”', heard: 'Other teams trust the process because it actually makes their lives easier.', fix: 'Intake feels like a concierge desk, not red tape.' }
             ]
         },
@@ -84,14 +84,14 @@
             brokenMoraleDelta: -29,
             brokenHoursLost: 19,
             brokenPath: [
-                { floor: 'Executive Floor', status: 'bad', quote: '“Wait—why did we build Option B? I don’t remember approving that two weeks ago.”', heard: 'Verbal approval evaporated the second the Zoom closed, triggering expensive rework.', fix: 'Post a 3-line Decision Receipt in the shared thread before leaving the room.' },
+                { floor: 'Executive Floor', status: 'bad', quote: '“Wait, why did we build Option B? I don’t remember approving that two weeks ago.”', heard: 'Verbal approval evaporated the second the Zoom closed, triggering expensive rework.', fix: 'Post a 3-line Decision Receipt in the shared thread before leaving the room.' },
                 { floor: 'Team Manager', status: 'bad', quote: '“Nobody wrote down who owned the follow-up, so it sat untouched for 10 days.”', heard: 'Important action items vanish until a deadline is already on fire.', fix: 'Every follow-up requires 1 named owner + 1 date before the meeting adjourns.' },
-                { floor: 'Core Team', status: 'bad', quote: '“We spent 20 hours building what was agreed to—now we’re scrambling to undo it.”', heard: 'Team burns out redoing work caused by leadership memory lapses.', fix: 'A searchable Decision Log protects builders from moving goalposts.' }
+                { floor: 'Core Team', status: 'bad', quote: '“We spent 20 hours building what was agreed to, now we’re scrambling to undo it.”', heard: 'Team burns out redoing work caused by leadership memory lapses.', fix: 'A searchable Decision Log protects builders from moving goalposts.' }
             ],
             fixedPath: [
-                { floor: 'Executive Floor', status: 'good', quote: '“Saw the Decision Receipt from Oct 12—yep, we approved Option B. Keep moving.”', heard: 'Zero revisionist history; everyone operates from one shared record.', fix: 'Written receipts end accidental whiplash.' },
-                { floor: 'Team Manager', status: 'good', quote: '“All 3 action items have one owner and a Tuesday check-in—nothing slipped.”', heard: 'Follow-through happens automatically instead of at the 11th hour.', fix: 'Accountability feels calm, not punitive.' },
-                { floor: 'Core Team', status: 'good', quote: '“Zero rework this sprint—we shipped clean on the first pass.”', heard: 'Protected craft time and higher confidence in leadership commitments.', fix: 'Meetings finally produce durable outcomes.' }
+                { floor: 'Executive Floor', status: 'good', quote: '“Saw the Decision Receipt from Oct 12, yep, we approved Option B. Keep moving.”', heard: 'Zero revisionist history; everyone operates from one shared record.', fix: 'Written receipts end accidental whiplash.' },
+                { floor: 'Team Manager', status: 'good', quote: '“All 3 action items have one owner and a Tuesday check-in, nothing slipped.”', heard: 'Follow-through happens automatically instead of at the 11th hour.', fix: 'Accountability feels calm, not punitive.' },
+                { floor: 'Core Team', status: 'good', quote: '“Zero rework this sprint, we shipped clean on the first pass.”', heard: 'Protected craft time and higher confidence in leadership commitments.', fix: 'Meetings finally produce durable outcomes.' }
             ]
         }
     ];
@@ -254,7 +254,7 @@
             vBox.innerHTML = `<strong>Half-patched system.</strong> You closed one gap, but this breakdown needs both <em>${escapeHtml(primaryName)}</em> and <em>${escapeHtml(secondaryName)}</em> turned on to stop recurring leaks.`;
         } else {
             vBox.className = 'wp-callout is-bad';
-            vBox.innerHTML = `<strong>Why it keeps happening:</strong> Nobody wakes up trying to miscommunicate—the org simply lacks <em>${escapeHtml(primaryName)}</em> and <em>${escapeHtml(secondaryName)}</em>. Flip them below and re-run the week.`;
+            vBox.innerHTML = `<strong>Why it keeps happening:</strong> Nobody wakes up trying to miscommunicate, the org simply lacks <em>${escapeHtml(primaryName)}</em> and <em>${escapeHtml(secondaryName)}</em>. Flip them below and re-run the week.`;
         }
 
         // Switches
@@ -313,7 +313,7 @@
             {
                 title: 'Monday 5-Bullet Context Relay',
                 note: 'Send every Monday morning so leadership priorities never die in middle management.',
-                body: `MONDAY CONTEXT PULSE — [Date]\n1. Top org priorities discussed upstairs this week:\n   - [Initiative A — Target date & owner]\n2. Upcoming work our team could own internally (speak up if interested):\n   - [Upcoming project / pitch window]\n3. Decisions locked last week (no surprises):\n   - [Decision + link]\n4. What we are explicitly pausing this week:\n   - [Paused item]\n5. Open questions / blockers leadership needs to hear:\n   - [Reply in thread by Wed 2pm]`
+                body: `MONDAY CONTEXT PULSE, [Date]\n1. Top org priorities discussed upstairs this week:\n   - [Initiative A, Target date & owner]\n2. Upcoming work our team could own internally (speak up if interested):\n   - [Upcoming project / pitch window]\n3. Decisions locked last week (no surprises):\n   - [Decision + link]\n4. What we are explicitly pausing this week:\n   - [Paused item]\n5. Open questions / blockers leadership needs to hear:\n   - [Reply in thread by Wed 2pm]`
             },
             {
                 title: 'Team Capability Ledger ("Past Lives")',
@@ -328,7 +328,7 @@
             {
                 title: '3-Line Decision Receipt',
                 note: 'Post immediately after any meeting to kill Decision Amnesia forever.',
-                body: `DECISION RECEIPT — [Project / Meeting Name] ([Date])\n• What we decided: [Plain-English call]\n• Single owner & next milestone: [Name] by [Date]\n• Revisit trigger (only changes if): [Specific condition]`
+                body: `DECISION RECEIPT, [Project / Meeting Name] ([Date])\n• What we decided: [Clear call]\n• Single owner & next milestone: [Name] by [Date]\n• Revisit trigger (only changes if): [Specific condition]`
             }
         ]);
 

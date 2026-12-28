@@ -491,7 +491,7 @@
               <strong style="font-size:0.86rem; color:var(--npr-black);">${esc(ch.topic)}</strong>
               <div class="diff-grid">
                 <div class="diff-old"><strong style="display:block; color:var(--npr-red-dark); font-size:0.72rem; text-transform:uppercase; margin-bottom:0.2rem;">Old Dense Wording</strong>${esc(ch.before)}</div>
-                <div class="diff-new"><strong style="display:block; color:var(--green); font-size:0.72rem; text-transform:uppercase; margin-bottom:0.2rem;">FY27 Plain-English Update</strong>${esc(ch.after)}</div>
+                <div class="diff-new"><strong style="display:block; color:var(--green); font-size:0.72rem; text-transform:uppercase; margin-bottom:0.2rem;">FY27 Clear Update</strong>${esc(ch.after)}</div>
               </div>
             </div>
           `).join('')}
@@ -565,7 +565,7 @@
         </div>
 
         <div class="note-callout" style="margin-top:0.9rem; border-left-color:${t.accent}; background:${t.fundingRequired ? 'var(--amber-soft)' : 'var(--green-soft)'}; border-color:var(--border);">
-          <strong style="color:${t.fundingRequired ? 'var(--amber)' : 'var(--green)'};">Funding Rule in Plain English</strong>
+          <strong style="color:${t.fundingRequired ? 'var(--amber)' : 'var(--green)'};">Funding Rule Overview</strong>
           ${esc(t.fundingRule)}
         </div>
 

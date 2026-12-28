@@ -11,7 +11,7 @@ export function renderSceneCard(container, state) {
         const badgeClass = ending.tone === 'win' ? 'badge-green' : ending.tone === 'mixed' ? 'badge-amber' : 'badge-red';
         container.innerHTML = `
             <div class="panel-title-row">
-                <h2 id="sceneHeading" class="panel-title">5:05 PM &mdash; Final Outcome</h2>
+                <h2 id="sceneHeading" class="panel-title">5:05 PM, Final Outcome</h2>
                 <span class="badge ${badgeClass}">${escapeHtml(ending.badge)}</span>
             </div>
 

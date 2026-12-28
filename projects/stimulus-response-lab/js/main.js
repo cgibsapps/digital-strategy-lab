@@ -99,7 +99,7 @@ function renderGauge() {
     v.innerHTML = `<strong>${unsorted} piece(s) still swirling in fog.</strong> Sort them into <em>Release</em> or <em>Own</em> so your nervous system stops burning energy on what you can't control.`;
   } else if (agency === 0) {
     v.className = 'callout danger';
-    v.innerHTML = `<strong>Everything feels outside your control right now.</strong> Add at least one tiny action you <em>do</em> own—even "take a 10-minute walk" or "protect bedtime"—to reclaim your Internal Locus of Control.`;
+    v.innerHTML = `<strong>Everything feels outside your control right now.</strong> Add at least one tiny action you <em>do</em> own, even "take a 10-minute walk" or "protect bedtime", to reclaim your Internal Locus of Control.`;
   } else {
     v.className = 'callout sage';
     v.innerHTML = `<strong>Healthy Challenge Mode Unlocked:</strong> You released ${external} external factor(s) and claimed ${agency} concrete lever(s) inside your agency.`;
@@ -161,7 +161,7 @@ document.querySelectorAll('.preset-btn').forEach((b) => {
     const key = b.dataset.preset;
     state.factors = STRESS_PRESETS[key].map((x, i) => ({ id: `f-${Date.now()}-${i}`, ...x }));
     save(); renderTrays();
-    showToast('Loaded stress scenario — sort each card!');
+    showToast('Loaded stress scenario, sort each card!');
   });
 });
 

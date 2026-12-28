@@ -1,5 +1,5 @@
 /**
- * Aesthetic DNA Math & Cross-Media Pairing Engine (v2.0 — Bounded Weighted Average)
+ * Aesthetic DNA Math & Cross-Media Pairing Engine (v2.0, Bounded Weighted Average)
  * Shared by Layer 1 (120-Work Curated Anchor Graph), Layer 3 (Clean Native Fallback),
  * and the interactive "Tune the Room" 8-axis equalizer.
  *
@@ -29,7 +29,7 @@ export const LENS_CONFIG = {
         id: 'lineage',
         label: 'Lineage',
         subtitle: 'Roots & Ripples',
-        plainDesc: 'Steps beyond pure mood to spotlight creative ancestry—earlier movements that shaped your seed and later works it inspired across other mediums.'
+        plainDesc: 'Steps beyond pure mood to spotlight creative ancestry, earlier movements that shaped your seed and later works it inspired across other mediums.'
     }
 };
 
@@ -492,7 +492,7 @@ export function buildEditorialRationale(seed, cand, lens, lineageRel = null) {
         return avg <= 50 ? ax.low.toLowerCase() : ax.high.toLowerCase();
     };
     const medWord = (MEDIUM_META[cand.medium]?.label || cand.medium).toLowerCase();
-    return `Shares ${seed.title}’s ${cleanTrait(bridges[0].key)}, ${cleanTrait(bridges[1].key)} sensibility—translating the same emotional wavelength into ${medWord}.`;
+    return `Shares ${seed.title}’s ${cleanTrait(bridges[0].key)}, ${cleanTrait(bridges[1].key)} sensibility, translating the same emotional wavelength into ${medWord}.`;
 }
 
 export function buildBoardFromPool(seedWork, lens = 'echo', extraCandidates = [], customDnaOverride = null, excludeTitles = []) {

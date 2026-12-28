@@ -205,7 +205,7 @@ export function mountCashVsInvesting(root, appState, onRegisterScenario) {
                         <div class="ftm-verdict-box ${local.shock ? 'is-warn' : 'is-good'}">
                             <strong>${local.shock ? 'Shock Lesson Active:' : 'The Core Takeaway:'}</strong>
                             ${local.shock
-                                ? `With no emergency fund in Year 3, pulling $6,000 out of stocks mid-downturn triggers a forced-sale penalty (~28% loss/tax hit) that costs tens of thousands in lost future compounding. That's why pros keep 3–6 months in a HYSA first—and invest everything beyond that.`
+                                ? `With no emergency fund in Year 3, pulling $6,000 out of stocks mid-downturn triggers a forced-sale penalty (~28% loss/tax hit) that costs tens of thousands in lost future compounding. That's why pros keep 3–6 months in a HYSA first, and invest everything beyond that.`
                                 : `You contributed <strong>${fmtMoney(totalIn)}</strong> out of pocket. In checking, inflation left you with <strong>${fmtMoney(checking.afterTaxReal)}</strong> of real buying power. Even though the Hedge Fund earned 2.4%/yr MORE before fees than the Index Fund, its <strong>2-and-20 fees (${fmtMoney(hedgeFund.totalFees)})</strong> dragged it right back toward (or below) the humble 0.03% Index Fund!`}
                         </div>
                     </div>
@@ -380,7 +380,7 @@ export function mountDebtGravity(root, appState, onRegisterScenario) {
                             <div class="ftm-kpi ${utilization > 0.30 ? 'is-danger' : 'is-good'}">
                                 <div class="ftm-kpi-label">Credit Utilization</div>
                                 <div class="ftm-kpi-val">${fmtPct(utilization, 0)}</div>
-                                <div class="ftm-kpi-sub">${utilization > 0.30 ? 'Above 30% — hurting score' : 'Under 30% healthy zone'}</div>
+                                <div class="ftm-kpi-sub">${utilization > 0.30 ? 'Above 30%, hurting score' : 'Under 30% healthy zone'}</div>
                             </div>` : `
                             <div class="ftm-kpi">
                                 <div class="ftm-kpi-label">Arbitrage Spread</div>
@@ -403,7 +403,7 @@ export function mountDebtGravity(root, appState, onRegisterScenario) {
                                 ? `Your monthly payment (${fmtExactMoney(local.basePayment)}) is smaller than the monthly interest accruing (${fmtExactMoney(baseSim.minNeeded)}). Your balance is mathematically growing forever!`
                                 : (payDebtWins
                                     ? `Because your ${local.apr.toFixed(1)}% APR exceeds (or closely rivals) your ${local.investReturn.toFixed(1)}% expected investment return, crushing the debt first builds <strong>${fmtMoney(finalNetA - finalNetB)} more net worth</strong> with zero market risk.`
-                                    : `Because your debt is locked at a low ${local.apr.toFixed(1)}% APR while investments compound at ${local.investReturn.toFixed(1)}%, keeping the low-rate loan and investing the extra cash leads by <strong>${fmtMoney(finalNetB - finalNetA)}</strong> over ${horizonYears} years—just remember investments fluctuate while debt payments are guaranteed.`)}
+                                    : `Because your debt is locked at a low ${local.apr.toFixed(1)}% APR while investments compound at ${local.investReturn.toFixed(1)}%, keeping the low-rate loan and investing the extra cash leads by <strong>${fmtMoney(finalNetB - finalNetA)}</strong> over ${horizonYears} years, just remember investments fluctuate while debt payments are guaranteed.`)}
                         </div>
                     </div>
                 </div>
@@ -433,26 +433,26 @@ export function mountPanicSimulator(root, appState, onRegisterScenario) {
         twin: {
             label: 'Twin Crashes (2000–2020 Style)',
             years: [
-                { y: 1, s: -0.10, b: 0.08, h: 'Tech bubble wobbles — pundits warn "new era is over."' },
+                { y: 1, s: -0.10, b: 0.08, h: 'Tech bubble wobbles, pundits warn "new era is over."' },
                 { y: 2, s: -0.13, b: 0.07, h: 'Corporate scandals rock headlines; stocks sink again.' },
                 { y: 3, s: -0.22, b: 0.10, h: 'PANIC: Third straight losing year! Friends flee to cash.' },
                 { y: 4, s: 0.28, b: 0.04, h: 'Surprise rebound! Stocks surge while news still sounds gloomy.' },
                 { y: 5, s: 0.11, b: 0.04, h: 'Steady economic expansion; confidence slowly returns.' },
                 { y: 6, s: 0.05, b: 0.03, h: 'Quiet sideways year; housing market looks unstoppable.' },
-                { y: 7, s: 0.15, b: 0.04, h: 'Everyone at dinner brags about effortless real estate gains.' },
+                { y: 7, s: 0.15, b: 0.04, h: 'Everyone at dinner brags about smooth real estate gains.' },
                 { y: 8, s: 0.05, b: 0.06, h: 'Subprime mortgage cracks appear; banks deny big trouble.' },
                 { y: 9, s: -0.37, b: 0.09, h: 'GLOBAL FINANCIAL CRISIS: Major banks collapse; TV screams "SELL EVERYTHING!"' },
-                { y: 10, s: 0.26, b: 0.02, h: 'Unemployment hits 10%, yet stocks quietly skyrocket +26%.' },
+                { y: 10, s: 0.26, b: 0.02, h: 'Unemployment hits 10%, yet stocks silently skyrocket +26%.' },
                 { y: 11, s: 0.15, b: 0.06, h: 'Recovery rolls on despite endless "double-dip recession" forecasts.' },
                 { y: 12, s: 0.02, b: 0.07, h: 'European debt scare rattles markets; choppy flat year.' },
                 { y: 13, s: 0.16, b: 0.04, h: 'Corporate profits hit new records; skeptics still wait in cash.' },
-                { y: 14, s: 0.32, b: -0.02, h: 'Roaring bull year (+32%) — FOMO returns in force.' },
+                { y: 14, s: 0.32, b: -0.02, h: 'Roaring bull year (+32%), FOMO returns in force.' },
                 { y: 15, s: 0.13, b: 0.05, h: 'Low inflation and steady compounding reward patient holders.' },
                 { y: 16, s: 0.01, b: 0.01, h: 'Global slowdown worries pause the rally.' },
                 { y: 17, s: 0.12, b: 0.03, h: 'Markets shrug off political drama and climb higher.' },
                 { y: 18, s: 0.21, b: 0.03, h: 'Calm melt-up year; volatility hits historic lows.' },
                 { y: 19, s: -0.06, b: 0.01, h: 'Rate hike scare triggers a sharp December sell-off.' },
-                { y: 20, s: 0.31, b: 0.08, h: 'Massive surge caps 20 years — rewarding anyone who stayed seated.' }
+                { y: 20, s: 0.31, b: 0.08, h: 'Massive surge caps 20 years, rewarding anyone who stayed seated.' }
             ]
         },
         pandemic: {
@@ -462,19 +462,19 @@ export function mountPanicSimulator(root, appState, onRegisterScenario) {
                 { y: 2, s: 0.18, b: 0.02, h: 'Tech stocks boom; everybody feels like a genius.' },
                 { y: 3, s: -0.05, b: 0.01, h: 'Trade war headlines spark sharp autumn jitters.' },
                 { y: 4, s: 0.29, b: 0.08, h: 'Central bank cuts rates; stocks rocket nearly +30%.' },
-                { y: 5, s: -0.30, b: 0.07, h: 'GLOBAL LOCKDOWN SHOCK: Markets plunge 30% in 5 weeks — pure terror.' },
+                { y: 5, s: -0.30, b: 0.07, h: 'GLOBAL LOCKDOWN SHOCK: Markets plunge 30% in 5 weeks, pure terror.' },
                 { y: 6, s: 0.42, b: 0.02, h: 'Historic stimulus sparks furious V-shaped recovery (+42%).' },
-                { y: 7, s: 0.27, b: -0.02, h: 'Meme stocks & crypto mania — FOMO reaches boiling point!' },
+                { y: 7, s: 0.27, b: -0.02, h: 'Meme stocks & crypto mania, FOMO reaches boiling point!' },
                 { y: 8, s: -0.19, b: -0.13, h: 'INFLATION SURGE: Rare year where BOTH stocks and bonds tumble together.' },
                 { y: 9, s: 0.24, b: 0.05, h: 'AI boom defies recession predictions; stocks roar back.' },
                 { y: 10, s: 0.20, b: 0.04, h: 'Inflation cools; diversified investors hit fresh all-time highs.' },
                 { y: 11, s: -0.14, b: 0.06, h: 'Valuation reset knocks tech down; bonds cushion the blow.' },
                 { y: 12, s: 0.16, b: 0.04, h: 'Earnings catch up; disciplined buyers profit from Year 11 dip.' },
-                { y: 13, s: 0.11, b: 0.04, h: 'Boring compounding year — the secret engine of real wealth.' },
+                { y: 13, s: 0.11, b: 0.04, h: 'Boring compounding year, the secret engine of real wealth.' },
                 { y: 14, s: -0.12, b: 0.07, h: 'Credit scare triggers a swift 12% pullback.' },
                 { y: 15, s: 0.22, b: 0.03, h: 'Fast rebound punishes market timers sitting in cash.' },
                 { y: 16, s: 0.09, b: 0.04, h: 'Steady mid-cycle growth.' },
-                { y: 17, s: 0.13, b: 0.03, h: 'Dividends reinvested quietly accelerate share count.' },
+                { y: 17, s: 0.13, b: 0.03, h: 'Dividends reinvested silently accelerate share count.' },
                 { y: 18, s: -0.08, b: 0.05, h: 'Mild recession dip; bonds hold firm.' },
                 { y: 19, s: 0.19, b: 0.04, h: 'New expansion cycle lifts global equities.' },
                 { y: 20, s: 0.12, b: 0.04, h: '20-year finish line reached.' }
@@ -494,7 +494,7 @@ export function mountPanicSimulator(root, appState, onRegisterScenario) {
         robotHistory: [{ x: 0, y: appState.profile.cash }],
         panicCount: 0,
         buyDipCount: 0,
-        lastHeadline: 'Ready at Year 0. Choose your mix, then step through 20 years of real-world headlines — try not to panic-sell at the bottom!'
+        lastHeadline: 'Ready at Year 0. Choose your mix, then step through 20 years of real-world headlines, try not to panic-sell at the bottom!'
     };
 
     function resetSim() {

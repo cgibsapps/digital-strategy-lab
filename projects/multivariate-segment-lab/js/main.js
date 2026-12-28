@@ -92,7 +92,7 @@ dom.ctrlRoot.addEventListener('click', (e) => {
             return;
         }
         state.customVariants = parsed;
-        state.pasteNotice = `Imported ${parsed.length} variants — significance recalculated!`;
+        state.pasteNotice = `Imported ${parsed.length} variants, significance recalculated!`;
         renderAll();
         return;
     }

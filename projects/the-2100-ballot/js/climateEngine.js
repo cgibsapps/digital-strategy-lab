@@ -308,9 +308,9 @@ export function buildTimelineVerdict(sim, baselineSim) {
         badge = 'Paris Turnaround Achieved';
         tone = 'good';
         headline = `Peak overshoot held to +${sim.peakWarmingC.toFixed(2)}°C (${sim.peakYear}), bending back to +${sim.warming2100C.toFixed(2)}°C by 2100.`;
-        detail = `Your leadership choices cut ${Math.abs(delta2100).toFixed(2)}°C off the 2026 baseline—keeping major ice-sheet and Amazon tipping points out of runaway territory.`;
+        detail = `Your leadership choices cut ${Math.abs(delta2100).toFixed(2)}°C off the 2026 baseline, keeping major ice-sheet and Amazon tipping points out of runaway territory.`;
     } else if (sim.warming2100C <= 2.15) {
-        badge = 'Major Progress — Overshoot Contained';
+        badge = 'Major Progress, Overshoot Contained';
         tone = 'info';
         headline = `Warming slows to +${sim.warming2100C.toFixed(2)}°C by 2100 (peak +${sim.peakWarmingC.toFixed(2)}°C), avoiding the worst extremes.`;
         detail = `That saves ${Math.abs(delta2100).toFixed(2)}°C compared to today’s stalled path. Stronger 2030s cuts or carbon removal could bend the curve back below 1.5°C.`;

@@ -1,15 +1,15 @@
-# Audio & Culture Curation Studio — Plain-English Workbench Guide
+# Audio & Culture Curation Studio, Clear Workbench Guide
 
 **Live Route:** `/projects/audio-culture-studio/` (Vanity URL: `/curation-studio`)  
 **Track:** Track 03 · Smart Matchers & Discovery · **6 Connected Modules**
 
-## 1. What the Project Is (Plain-English Overview)
-**Audio & Culture Curation Studio** brings together all six of your audio discovery, songwriting lineage, and cross-media recommendation experiments under one unified workbench shell—keeping your preserved **Pairing Table v2.1** untouched while letting visitors compare it directly against **Pairing Engine v3's 4-stage neural ranker**.
+## 1. What the Project Is (Overview)
+**Audio & Culture Curation Studio** brings together all six of your audio discovery, songwriting lineage, and cross-media recommendation experiments under one unified workbench shell, keeping your preserved **Pairing Table v2.1** untouched while letting visitors compare it directly against **Pairing Engine v3's 4-stage neural ranker**.
 
 ## 2. Why It Works
 Instead of scattering music discovery and cross-media matchers across separate links, the studio organizes them into two clear wings with shared browser-local curation notes:
 * **Cross-Media Pairing:** Compare two distinct recommendation philosophies side by side—**Pairing Engine v3** (Meta/Spotify-style Retrieval → Cross-Encoder → MMR → Rocchio funnel) and **The Pairing Table v2.1** (transparent editorial 8-Axis DNA sommelier).
-* **Audio Discovery & Lineage:** Go deeper on any artist or song you find—verify label independence in **Indie Signal**, audition tracks in **Listening Room**, dissect sample clearance lineage in **Sample DNA**, and synthesize precision 10-track playlists with manual audio-feature sliders in **Mender DSP Mixer**.
+* **Audio Discovery & Lineage:** Go deeper on any artist or song you find, verify label independence in **Indie Signal**, audition tracks in **Listening Room**, dissect sample clearance lineage in **Sample DNA**, and synthesize precision 10-track playlists with manual audio-feature sliders in **Mender DSP Mixer**.
 
 ## 3. How It Works Under the Hood
 * Powered by the shared Digital Strategy Lab v2.0 Workbench Shell (`/assets/lab-workbench.js`, `/assets/lab-workbench.css`, `/assets/lab-workbench-registry.js`).

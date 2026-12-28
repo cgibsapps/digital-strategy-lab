@@ -1,14 +1,14 @@
 # “Is That Travel Deal Actually a Deal?” — Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 02 — Honest Money, Odds & Deal Calculators  
+**Track:** Track 02, Honest Money, Odds & Deal Calculators  
 **Category Tag:** Points CPP • Hidden Fees  
 **Live Tool:** `https://cgibsonlab.com/projects/travel-deal-auditor/`  
 **Source Folder:** `/projects/travel-deal-auditor/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/travel-deal-auditor))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Grade airline and hotel points redemptions in cents per point, or strip resort fees, parking, and carry-on charges off two listings to see which one is truly cheaper.
 
@@ -16,7 +16,7 @@ Two fast reality checks in one workspace: grade whether burning airline/hotel po
 
 ## 2. Why It Works (The Problem, Logic & Takeaway)
 
-* **The Real-World Problem It Solves:** Loyalty programs make 85,000 points sound like a bargain when it is barely 0.7¢ per point, while “cheap” $129 hotels and $89 flights quietly double once resort fees, parking, and carry-on bags hit checkout.
+* **The Real-World Problem It Solves:** Loyalty programs make 85,000 points sound like a bargain when it is barely 0.7¢ per point, while “cheap” $129 hotels and $89 flights double once resort fees, parking, and carry-on bags hit checkout.
 * **Why This Approach Works:** Switch between Mode 1 (Points vs. Cash Cents-Per-Point Grader with program benchmarks) and Mode 2 (Side-by-Side Hidden-Fee Stripper for hotels or flights) to uncover the real all-in winner in 15 seconds.
 * **The Bigger Takeaway:** Demonstrates consumer-first pricing transparency and crisp dual-mode UX that turns messy checkout math into an instant go/no-go decision.
 
@@ -32,18 +32,18 @@ Two fast reality checks in one workspace: grade whether burning airline/hotel po
 | :--- | :--- |
 | `index.html` | Semantic page structure, onboarding framing, walkthrough drawer, and live workspace containers (+ automatic Lab Jargon Tooltips). |
 | `js/components/auditorView.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/utils/dealMath.js` | Calculation, formatting, scoring, or export engine — key functions: `escapeHtml, evaluatePointsDeal, calculateHiddenFees, buildDealAuditExport, copyToClipboard`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/utils/dealMath.js` | Calculation, formatting, scoring, or export engine, key functions: `escapeHtml, evaluatePointsDeal, calculateHiddenFees, buildDealAuditExport, copyToClipboard`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
 
 ### Quick-Start Walkthrough (How to Give It a Spin & Strategy Context)
-1. Loyalty programs make 85,000 points sound like a bargain when it is barely 0.7¢ per point, while “cheap” $129 hotels and $89 flights quietly double once resort fees, parking, and carry-on bags hit checkout.
+1. Loyalty programs make 85,000 points sound like a bargain when it is barely 0.7¢ per point, while “cheap” $129 hotels and $89 flights double once resort fees, parking, and carry-on bags hit checkout.
 2. Switch between Mode 1 (Points vs. Cash Cents-Per-Point Grader with program benchmarks) and Mode 2 (Side-by-Side Hidden-Fee Stripper for hotels or flights) to uncover the real all-in winner in 15 seconds.
 3. Demonstrates consumer-first pricing transparency and crisp dual-mode UX that turns messy checkout math into an instant go/no-go decision.
-4. Travel booking sites thrive on drip pricing—showing an eye-catching headline rate up front, then layering on $45/night “destination fees,” $55 overnight parking, or $70 carry-on fees on step four of checkout.
-5. Similarly, burning credit card points without checking Cents Per Point (CPP) can quietly throw away hundreds of dollars in value. This auditor cuts through both traps in two clicks.
+4. Travel booking sites thrive on drip pricing, showing an eye-catching headline rate up front, then layering on $45/night “destination fees,” $55 overnight parking, or $70 carry-on fees on step four of checkout.
+5. Similarly, burning credit card points without checking Cents Per Point (CPP) can silently throw away hundreds of dollars in value. This auditor cuts through both traps in two clicks.
 6. Grade a Points Redemption: In Mode 1: Points vs. Cash Check , test a preset (like Hyatt Sweet Spot vs. Poor Portal Trade ) or type your own cash price, points required, and taxes to see your exact Cents Per Point (CPP) grade.
 7. Strip hidden checkout fees: Click Mode 2: Hidden-Fee Stripper to compare a “cheaper” headline listing (Option A) against a transparent all-in listing (Option B) across nights, resort fees, parking, bags, and transfers.
 8. Spot the real winner: Watch the green True All-In Winner badge flip live when hidden fees push the “budget” listing past the honest option.
@@ -60,8 +60,8 @@ As you move top-to-bottom (or across panels), the interactive workspace is organ
 * **How This Started**
 * **Quick Way to Test It**
 * **Choose Your Deal Audit**
-* **Points vs. Cash — Cents-Per-Point (CPP) Grader**
-* **Hidden-Fee Stripper — Side-by-Side True Price**
+* **Points vs. Cash, Cents-Per-Point (CPP) Grader**
+* **Hidden-Fee Stripper, Side-by-Side True Price**
 
 **3. Mode, Tab & Preset Switchers**
 Click any of these view/preset buttons to instantly switch modes or load realistic sample scenarios without refreshing the page:
@@ -86,11 +86,11 @@ Use these controls to run checks, add/remove custom rows, reset defaults, copy f
 
 ## 5. Key Jargon Decoded (Live Hover/Tap Tooltips Inside This Tool)
 
-Every specialized term below is automatically underlined with a dotted accent inside the live tool—hover (desktop) or tap (mobile) any of them for a quick plain-English explanation:
+Every specialized term below is automatically underlined with a dotted accent inside the live tool, hover (desktop) or tap (mobile) any of them for a quick explanation:
 
-| Term | Plain-English Meaning | Why It Matters |
+| Term | What It Means | Why It Matters |
 | :--- | :--- | :--- |
-| **UX (User Experience)** | How effortless, clear, and enjoyable it feels for a real person to actually use a website or tool from start to finish. | Good UX removes friction so people focus on the answer instead of fighting the interface. |
+| **UX (User Experience)** | How smooth, clear, and enjoyable it feels for a real person to actually use a website or tool from start to finish. | Good UX removes friction so people focus on the answer instead of fighting the interface. |
 
 ## 6. Tips, URL Parameters & Local Preview
 

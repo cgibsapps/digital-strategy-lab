@@ -1,6 +1,6 @@
-# The Praise & Monologue X-Ray — Plain-English User Guide
+# The Praise & Monologue X-Ray, User Guide
 
-## 1. What the Project Is (Plain-English Overview)
+## 1. What the Project Is (Overview)
 An interactive Fixed-to-Growth language studio with 32 curated real-life X-ray cards across 4 life contexts, a live custom-sentence decoder, and a printable Household Scripting Sheet.
 
 ## 2. Why It Works

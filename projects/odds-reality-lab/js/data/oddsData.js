@@ -1,11 +1,11 @@
 export const LOTTERY_BENCHMARKS = [
-    { id: 'coin', name: 'Flipping a Fair Coin (Heads)', prob: 0.50, oneIn: 2, note: 'True 50/50 — no sportsbook house cut.' },
+    { id: 'coin', name: 'Flipping a Fair Coin (Heads)', prob: 0.50, oneIn: 2, note: 'True 50/50, no sportsbook house cut.' },
     { id: 'scratch', name: 'Winning Any Prize on a $2 Scratch-Off', prob: 0.24, oneIn: 4.17, note: 'Usually wins your $2 back; big prizes are far rarer.' },
     { id: 'die', name: 'Rolling a Specific Number on a 6-Sided Die', prob: 1 / 6, oneIn: 6, note: 'About equivalent to a +500 underdog.' },
-    { id: 'pbAny', name: 'Winning Any Powerball Prize (Starts at $4)', prob: 1 / 24.87, oneIn: 24.87, note: 'Roughly a 4% hit rate—similar to a 5-leg coin-flip parlay.' },
+    { id: 'pbAny', name: 'Winning Any Powerball Prize (Starts at $4)', prob: 1 / 24.87, oneIn: 24.87, note: 'Roughly a 4% hit rate, similar to a 5-leg coin-flip parlay.' },
     { id: 'pb3', name: 'Powerball: Match 3 White Balls ($7)', prob: 1 / 579.76, oneIn: 579.76, note: 'Comparable to hitting a 9-to-10 leg -110 parlay.' },
     { id: 'pb4', name: 'Powerball: Match 4 White Balls ($100)', prob: 1 / 36525.17, oneIn: 36525.17, note: 'Comparable to a 15-leg coin-flip parlay.' },
-    { id: 'pb5', name: 'Powerball: Match 5 White Balls ($1M)', prob: 1 / 11688054, oneIn: 11688054, note: 'Roughly 1 in 11.7 million — like a 23-leg coin-flip parlay.' },
+    { id: 'pb5', name: 'Powerball: Match 5 White Balls ($1M)', prob: 1 / 11688054, oneIn: 11688054, note: 'Roughly 1 in 11.7 million, like a 23-leg coin-flip parlay.' },
     { id: 'pbJackpot', name: 'Powerball Grand Jackpot', prob: 1 / 292201338, oneIn: 292201338, note: '1 in 292.2 million (0.00000034%).' },
     { id: 'mmJackpot', name: 'Mega Millions Grand Jackpot', prob: 1 / 290472336, oneIn: 290472336, note: '1 in 290.5 million (updated 2025/2026 matrix).' }
 ];

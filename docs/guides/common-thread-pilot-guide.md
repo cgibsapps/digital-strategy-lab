@@ -1,14 +1,14 @@
-# Common Thread: Live DC Pilot Companion MVP — Complete Guide & Step-by-Step User Manual
+# Common Thread: Live DC Pilot Companion MVP, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 07 — Social Connection & Human-Centered Experiments  
+**Track:** Track 07, Social Connection & Human-Centered Experiments  
 **Category Tag:** Common Thread • Part 3 of 4 • Live Host MVP  
 **Live Tool:** `https://cgibsonlab.com/projects/common-thread-pilot/`  
 **Source Folder:** `/projects/common-thread-pilot/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/common-thread-pilot))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 A working browser run-of-show companion for a 16-person DC test night: attendee intake & vault check-in, zero-repeat round-robin seating, live timer with 3-point phone cards, mystery clues, and morning-after Spark/Friend matching.
 
@@ -37,18 +37,18 @@ A working browser tool to run a real 16- or 24-person Thursday night in Washingt
 | `js/components/liveNightDeck.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/components/matchEnginePanel.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/data/pilotSeedData.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: Weekend Pace, Talk Style, Social Battery, Plans vs. Flow, Curiosity & Play). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/services/pilotStore.js` | Calculation, formatting, scoring, or export engine — key functions: `loadPilotState, createFreshState, savePilotState`. |
-| `js/services/roundRobinEngine.js` | Calculation, formatting, scoring, or export engine — key functions: `computePairScore, buildBondingPoints, pickDcDateSpot, buildRoundRobinSchedule, computeMutualMatches, simulateRealisticVotes`. |
-| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine — key functions: `escapeHtml, formatClock, playSoftChime, copyToClipboard, downloadJson`. |
-| `js/utils/themeSync.js` | Calculation, formatting, scoring, or export engine — key functions: `getInitialTheme, applySharedTheme, initThemeToggle`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/services/pilotStore.js` | Calculation, formatting, scoring, or export engine, key functions: `loadPilotState, createFreshState, savePilotState`. |
+| `js/services/roundRobinEngine.js` | Calculation, formatting, scoring, or export engine, key functions: `computePairScore, buildBondingPoints, pickDcDateSpot, buildRoundRobinSchedule, computeMutualMatches, simulateRealisticVotes`. |
+| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine, key functions: `escapeHtml, formatClock, playSoftChime, copyToClipboard, downloadJson`. |
+| `js/utils/themeSync.js` | Calculation, formatting, scoring, or export engine, key functions: `getInitialTheme, applySharedTheme, initThemeToggle`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
 
 ### Quick-Start Workflow
 1. Open `https://cgibsonlab.com/projects/common-thread-pilot/`—everything loads instantly in your browser with sample data pre-filled so you can see how the tool behaves right away.
-2. Hover or tap any **dotted-underline term** anywhere on the page if you ever want a quick plain-English refresher on industry jargon.
+2. Hover or tap any **dotted-underline term** anywhere on the page if you ever want a quick refresher on industry jargon.
 3. Adjust the controls below to match your real-world scenario, inspect the live updated outputs, and copy or export your finished result.
 
 ### Segment-by-Segment & Element Guide
@@ -75,7 +75,7 @@ Start fast by selecting from the pre-loaded options baked into this tool (then c
 **4. Dropdown Menus**
 * **DC Neighborhood:** Choose the category or baseline that matches your situation.
 * **Seating Rotation Track:** Choose the category or baseline that matches your situation *(options include: Track A (Stationary Tables), Track B (Rotating Seats))*.
-* **Connection Intent (Honest, Zero Pressure):** Choose the category or baseline that matches your situation *(options include: Romance-First, Romance + Open to Friends, Curious & Testing It Out)*.
+* **Connection Intent (Honest, Low pressure):** Choose the category or baseline that matches your situation *(options include: Romance-First, Romance + Open to Friends, Curious & Testing It Out)*.
 * **Preview Phone Screen As Attendee::** Choose the category or baseline that matches your situation.
 * **Cast Next-Morning Private Votes As::** Choose the category or baseline that matches your situation.
 
@@ -84,8 +84,8 @@ Drag any slider left or right to watch every metric, verdict, and visual update 
 * **dim_** *(range: 10 to 90)*
 
 **6. Text, Number, Date & Paste Inputs**
-* **First Name (Shown Live on Table Cards)** (`text` input) — e.g. *"e.g., Taylor"*
-* **One Fun Fact for the Day-Before Room Tease & Post-Date Clue Game** (`text` input) — e.g. *"e.g., once biked the entire C&O Canal towpath"*
+* **First Name (Shown Live on Table Cards)** (`text` input), e.g. *"e.g., Taylor"*
+* **One Fun Fact for the Day-Before Room Tease & Post-Date Clue Game** (`text` input), e.g. *"e.g., once biked the entire C&O Canal towpath"*
 * **pilotPhotoInput** (`file` input)
 
 **7. Toggle Switches & Checkboxes**
@@ -98,12 +98,12 @@ Use these controls to run checks, add/remove custom rows, reset defaults, copy f
 
 ## 5. Key Jargon Decoded (Live Hover/Tap Tooltips Inside This Tool)
 
-Every specialized term below is automatically underlined with a dotted accent inside the live tool—hover (desktop) or tap (mobile) any of them for a quick plain-English explanation:
+Every specialized term below is automatically underlined with a dotted accent inside the live tool, hover (desktop) or tap (mobile) any of them for a quick explanation:
 
-| Term | Plain-English Meaning | Why It Matters |
+| Term | What It Means | Why It Matters |
 | :--- | :--- | :--- |
-| **Browser localStorage** | A small private storage locker built right inside your own web browser so a tool remembers your notes or progress without sending personal data to any server. | Gives you instant saving with zero logins and zero privacy leakage. |
-| **PII (Personally Identifiable Information)** | Private details that can identify a real person—like full legal name, phone number, home address, email, or face photo. | Zero-PII web prototypes let anyone test an idea safely without risking real people’s privacy. |
+| **Browser localStorage** | A small private storage locker built right inside your own web browser so a tool remembers your notes or progress without sending personal data to any server. | Gives you instant saving with no logins and no privacy leakage. |
+| **PII (Personally Identifiable Information)** | Private details that can identify a real person, like full legal name, phone number, home address, email, or face photo. | Zero-PII web prototypes let anyone test an idea safely without risking real people’s privacy. |
 
 ## 6. Tips, URL Parameters & Local Preview
 

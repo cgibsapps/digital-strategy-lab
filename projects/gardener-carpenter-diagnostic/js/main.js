@@ -13,7 +13,7 @@ function loadState() {
   return {
     answers: {},
     surrenders: [
-      { control: 'Expecting my child to mirror my exact career or hobbies', soil: 'Keep varied books, tools, and curiosity visible with zero pressure.' }
+      { control: 'Expecting my child to mirror my exact career or hobbies', soil: 'Keep varied books, tools, and curiosity visible with low pressure.' }
     ],
     stewardships: [
       { habit: 'Monthly neighborhood park cleanup & native tree learning walk', rhythm: 'First Saturday of each month' }
@@ -74,7 +74,7 @@ function renderQuestion() {
       } else {
         renderQuestion();
         switchTab('results');
-        showToast('Diagnostic complete — check your Archetype Matrix!');
+        showToast('Diagnostic complete, check your Archetype Matrix!');
       }
       renderMatrix();
     });
@@ -211,7 +211,7 @@ document.getElementById('copyGardenBtn').addEventListener('click', () => {
   const { soil, commons } = computeScores();
   const arch = getArchetype(soil, commons);
   const md = [
-    `# Gardener vs. Carpenter Diagnostic — ${arch.name}`,
+    `# Gardener vs. Carpenter Diagnostic, ${arch.name}`,
     `> ${arch.summary}`,
     '',
     '## The Surrender List (Letting Go of Outcomes)',

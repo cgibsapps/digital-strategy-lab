@@ -1,5 +1,5 @@
 /**
- * The Pairing Table — Layer 1 Curated Aesthetic DNA Anchor Graph
+ * The Pairing Table, Layer 1 Curated Aesthetic DNA Anchor Graph
  * 80 cross-media cultural anchors (20 Books · 20 Films · 20 Music · 20 Fine Art)
  *
  * 8 Universal Aesthetic DNA Axes (0–100):
@@ -284,7 +284,7 @@ export const ANCHOR_WORKS = [
         movement: 'Dutch Golden Age',
         dna: { luminosity: 48, tempo: 14, warmth: 64, density: 28, reality: 16, friction: 22, texture: 14, scale: 14 },
         tags: ['portrait', 'chiaroscuro', 'intimate', 'gaze', 'pearl', 'silence', 'luminous', 'dutch', 'stillness'],
-        essence: 'A fleeting turn over the shoulder caught in soft window light—radiant, quiet, and impossibly close.',
+        essence: 'A fleeting turn over the shoulder caught in soft window light, radiant, quiet, and impossibly close.',
         imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/800px-1665_Girl_with_a_Pearl_Earring.jpg',
         wikiTitle: 'Girl_with_a_Pearl_Earring',
         museumUrl: 'https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring/',
@@ -431,7 +431,7 @@ export const ANCHOR_WORKS = [
         wikiTitle: 'Sky_Above_Clouds',
         museumUrl: 'https://www.artic.edu/artworks/100858',
         plaqueOnly: true,
-        plaqueNote: 'Copyrighted post-1930 artwork — displayed as an archival gallery plaque with direct Art Institute catalog link.',
+        plaqueNote: 'Copyrighted post-1930 artwork, displayed as an archival gallery plaque with direct Art Institute catalog link.',
         lineage: {
             roots: ['art-water-lilies', 'art-wanderer-sea-fog'],
             ripples: ['music-ambient-1', 'film-2001', 'book-left-hand-of-darkness']
@@ -453,7 +453,7 @@ export const ANCHOR_WORKS = [
         wikiTitle: 'Starry_Night_and_the_Astronauts',
         museumUrl: 'https://www.artic.edu/artworks/129884',
         plaqueOnly: true,
-        plaqueNote: 'Copyrighted post-1930 artwork — displayed as an archival gallery plaque with direct Art Institute catalog link.',
+        plaqueNote: 'Copyrighted post-1930 artwork, displayed as an archival gallery plaque with direct Art Institute catalog link.',
         lineage: {
             roots: ['art-starry-night', 'art-sunday-grande-jatte'],
             ripples: ['music-time-moves-slow', 'book-psalm-for-the-wild-built', 'film-spirited-away']
@@ -469,12 +469,12 @@ export const ANCHOR_WORKS = [
         movement: 'Harlem Renaissance / Dynamic Cubism',
         dna: { luminosity: 54, tempo: 72, warmth: 62, density: 64, reality: 26, friction: 68, texture: 22, scale: 78 },
         tags: ['history', 'movement', 'crowd', 'dc', 'narrative', 'train', 'resilience', 'geometric', 'american'],
-        essence: 'Angular color blocks surging toward Chicago, New York, and St. Louis—turning epic American history into visual jazz.',
+        essence: 'Angular color blocks surging toward Chicago, New York, and St. Louis, turning epic American history into visual jazz.',
         imageUrl: '',
         wikiTitle: 'The_Migration_Series',
         museumUrl: 'https://www.phillipscollection.org/collection/migration-series',
         plaqueOnly: true,
-        plaqueNote: 'Copyrighted post-1930 artwork — displayed as an archival gallery plaque with direct Phillips Collection link.',
+        plaqueNote: 'Copyrighted post-1930 artwork, displayed as an archival gallery plaque with direct Phillips Collection link.',
         lineage: {
             roots: ['art-calling-st-matthew'],
             ripples: ['music-alright', 'book-kindred', 'film-do-the-right-thing']
@@ -495,7 +495,7 @@ export const ANCHOR_WORKS = [
         wikiTitle: 'No._61_(Rust_and_Blue)',
         museumUrl: 'https://www.moca.org/collection/work/no-61-rust-and-blue',
         plaqueOnly: true,
-        plaqueNote: 'Copyrighted post-1930 artwork — displayed as an archival gallery plaque with direct museum catalog link.',
+        plaqueNote: 'Copyrighted post-1930 artwork, displayed as an archival gallery plaque with direct museum catalog link.',
         lineage: {
             roots: ['art-water-lilies'],
             ripples: ['music-ambient-1', 'music-kind-of-blue', 'film-stalker', 'book-piranesi']
@@ -516,7 +516,7 @@ export const ANCHOR_WORKS = [
         wikiTitle: 'The_Persistence_of_Memory',
         museumUrl: 'https://www.moma.org/collection/works/79018',
         plaqueOnly: true,
-        plaqueNote: 'Copyrighted post-1930 artwork — displayed as an archival gallery plaque with direct MoMA catalog link.',
+        plaqueNote: 'Copyrighted post-1930 artwork, displayed as an archival gallery plaque with direct MoMA catalog link.',
         lineage: {
             roots: ['art-wanderer-sea-fog'],
             ripples: ['book-invisible-cities', 'film-eternal-sunshine', 'film-2001', 'music-paranoid-android']
@@ -557,7 +557,7 @@ export const ANCHOR_WORKS = [
         wikiTitle: 'Untitled_(Basquiat,_1981)',
         museumUrl: 'https://www.thebroad.org/art/jean-michel-basquiat/untitled',
         plaqueOnly: true,
-        plaqueNote: 'Copyrighted post-1930 artwork — displayed as an archival gallery plaque with direct museum catalog link.',
+        plaqueNote: 'Copyrighted post-1930 artwork, displayed as an archival gallery plaque with direct museum catalog link.',
         lineage: {
             roots: ['art-saturn-devouring', 'art-the-migration-series'],
             ripples: ['music-alright', 'film-do-the-right-thing', 'music-paranoid-android']
@@ -578,7 +578,7 @@ export const ANCHOR_WORKS = [
         wikiTitle: 'A_Bigger_Splash',
         museumUrl: 'https://www.tate.org.uk/art/artworks/hockney-a-bigger-splash-t03254',
         plaqueOnly: true,
-        plaqueNote: 'Copyrighted post-1930 artwork — displayed as an archival gallery plaque with direct Tate catalog link.',
+        plaqueNote: 'Copyrighted post-1930 artwork, displayed as an archival gallery plaque with direct Tate catalog link.',
         lineage: {
             roots: ['art-sunday-grande-jatte'],
             ripples: ['music-blonde', 'film-grand-budapest', 'music-nightcall']
@@ -1416,7 +1416,7 @@ export const ANCHOR_WORKS = [
         movement: 'Musical Impressionism',
         dna: { luminosity: 62, tempo: 54, warmth: 52, density: 86, reality: 58, friction: 42, texture: 14, scale: 96 },
         tags: ['ocean', 'orchestra', 'swell', 'waves', 'dawn', 'sweeping', 'brass', 'sublime', 'nature'],
-        essence: 'Swell after orchestral swell rising from predawn hush to blinding midday ocean spray—inspired directly by Hokusai’s Great Wave.',
+        essence: 'Swell after orchestral swell rising from predawn hush to blinding midday ocean spray, inspired directly by Hokusai’s Great Wave.',
         itunesQuery: 'Debussy La Mer',
         wikiTitle: 'La_mer_(Debussy)',
         lineage: {
@@ -1560,7 +1560,7 @@ export const ANCHOR_WORKS = [
         movement: 'Global Psychedelic Funk',
         dna: { luminosity: 76, tempo: 42, warmth: 80, density: 38, reality: 56, friction: 16, texture: 34, scale: 40 },
         tags: ['groove', 'reverb', 'warm', 'sunlit', 'desert', 'velvet', 'guitar', 'breezy', 'hypnotic'],
-        essence: 'Sun-warmed reverb guitar and velvety bass rolling effortlessly across a golden late-afternoon horizon.',
+        essence: 'Sun-warmed reverb guitar and velvety bass rolling smoothly across a golden late-afternoon horizon.',
         itunesQuery: 'Khruangbin White Gloves',
         wikiTitle: 'Khruangbin',
         lineage: {
@@ -1650,7 +1650,7 @@ export const ANCHOR_WORKS = [
         movement: 'Tintinnabuli / Holy Minimalism',
         dna: { luminosity: 56, tempo: 8, warmth: 68, density: 12, reality: 50, friction: 14, texture: 6, scale: 30 },
         tags: ['violin', 'piano', 'mirror', 'minimal', 'stillness', 'sacred', 'clear', 'gentle', 'pure'],
-        essence: 'Pure triad bells on piano cradling a single sustained violin line—infinite reflection in complete calm.',
+        essence: 'Pure triad bells on piano cradling a single sustained violin line, infinite reflection in complete calm.',
         itunesQuery: 'Arvo Part Spiegel im Spiegel',
         wikiTitle: 'Spiegel_im_Spiegel',
         lineage: {
@@ -1694,7 +1694,7 @@ export const ANCHOR_WORKS = [
         wikiTitle: 'Whaam!',
         museumUrl: 'https://www.tate.org.uk/art/artworks/lichtenstein-whaam-t00897',
         plaqueOnly: true,
-        plaqueNote: 'Copyrighted post-1930 artwork — displayed as an archival gallery plaque with direct Tate catalog link.',
+        plaqueNote: 'Copyrighted post-1930 artwork, displayed as an archival gallery plaque with direct Tate catalog link.',
         lineage: {
             roots: ['art-hockney-bigger-splash'],
             ripples: ['film-pulp-fiction', 'music-rock-lobster', 'book-hitchhikers-guide']
@@ -1715,7 +1715,7 @@ export const ANCHOR_WORKS = [
         wikiTitle: 'Keith_Haring',
         museumUrl: 'https://www.haring.com/',
         plaqueOnly: true,
-        plaqueNote: 'Copyrighted contemporary artwork — displayed as an archival gallery plaque with direct artist archive link.',
+        plaqueNote: 'Copyrighted contemporary artwork, displayed as an archival gallery plaque with direct artist archive link.',
         lineage: {
             roots: ['art-lichtenstein-whaam', 'art-basquiat-skull'],
             ripples: ['music-rock-lobster', 'film-ferris-bueller']
@@ -1736,7 +1736,7 @@ export const ANCHOR_WORKS = [
         wikiTitle: 'Campbell%27s_Soup_Cans',
         museumUrl: 'https://www.moma.org/collection/works/79809',
         plaqueOnly: true,
-        plaqueNote: 'Copyrighted post-1930 artwork — displayed as an archival gallery plaque with direct MoMA catalog link.',
+        plaqueNote: 'Copyrighted post-1930 artwork, displayed as an archival gallery plaque with direct MoMA catalog link.',
         lineage: {
             roots: ['art-hockney-bigger-splash'],
             ripples: ['art-lichtenstein-whaam', 'film-pulp-fiction']
@@ -1842,7 +1842,7 @@ export const ANCHOR_WORKS = [
         movement: '1980s American Comedy',
         dna: { luminosity: 90, tempo: 84, warmth: 86, density: 52, reality: 28, friction: 14, texture: 42, scale: 44 },
         tags: ['comedy', 'sunlit', 'chicago', 'parade', 'joyful', 'playful', 'upbeat', 'party', 'mischief'],
-        essence: 'Playing hooky across sunlit Chicago—from the Art Institute galleries to a full-blown downtown parade float.',
+        essence: 'Playing hooky across sunlit Chicago, from the Art Institute galleries to a full-blown downtown parade float.',
         wikiTitle: 'Ferris_Bueller%27s_Day_Off',
         tmdbQuery: 'Ferris Buellers Day Off',
         lineage: {
@@ -1917,7 +1917,7 @@ export const ANCHOR_WORKS = [
         movement: 'Victorian Decadence / Gothic',
         dna: { luminosity: 26, tempo: 42, warmth: 30, density: 76, reality: 62, friction: 74, texture: 18, scale: 38 },
         tags: ['victorian', 'gothic', 'obsession', 'london', 'double', 'vanity', 'mystery', 'secret', 'decadent', 'portrait'],
-        essence: 'Gas-lit Victorian London, glittering epigrams, and a locked attic portrait rotting quietly with its owner’s sins.',
+        essence: 'Gas-lit Victorian London, glittering epigrams, and a locked attic portrait rotting silently with its owner’s sins.',
         openLibraryIsbn: '9780141439570',
         wikiTitle: 'The_Picture_of_Dorian_Gray',
         lineage: {
@@ -2187,7 +2187,7 @@ export const ANCHOR_WORKS = [
         movement: 'Contemporary Indie Singer-Songwriter',
         dna: { luminosity: 48, tempo: 56, warmth: 66, density: 42, reality: 22, friction: 52, texture: 26, scale: 22 },
         tags: ['indie', 'coming of age', 'heartbreak', 'bittersweet', 'guitar', 'youth', 'melancholy', 'honest', 'tender'],
-        essence: 'Wry, devastating lyricism wrapped in driving indie guitars—turning emotional wreckage into a sing-along.',
+        essence: 'Wry, devastating lyricism wrapped in driving indie guitars, turning emotional wreckage into a sing-along.',
         itunesQuery: 'Phoebe Bridgers Motion Sickness',
         wikiTitle: 'Motion_Sickness_(Phoebe_Bridgers_song)',
         lineage: {
@@ -2295,7 +2295,7 @@ export const ANCHOR_WORKS = [
         movement: 'Belle Époque / Society Portraiture',
         dna: { luminosity: 32, tempo: 24, warmth: 42, density: 54, reality: 16, friction: 52, texture: 16, scale: 46 },
         tags: ['glamour', 'portrait', 'scandal', 'black gown', 'fame', 'paris', 'dramatic', 'elegance', 'high society'],
-        essence: 'A razor-sharp profile in black satin against dark shadow—the portrait that electrified and scandalized Belle Époque Paris.',
+        essence: 'A razor-sharp profile in black satin against dark shadow, the portrait that electrified and scandalized Belle Époque Paris.',
         imageUrl: 'https://images.metmuseum.org/CRDImages/ad/web-large/DT1970.jpg',
         metId: 12127,
         wikiTitle: 'Portrait_of_Madame_X',
@@ -2316,7 +2316,7 @@ export const ANCHOR_WORKS = [
         movement: 'Tonalism / Aestheticism',
         dna: { luminosity: 16, tempo: 38, warmth: 36, density: 52, reality: 60, friction: 46, texture: 16, scale: 54 },
         tags: ['victorian', 'london', 'night', 'sparks', 'fireworks', 'nocturne', 'mist', 'illusion', 'gold', 'mystery'],
-        essence: 'Golden sparks cascading through misty Victorian London darkness—half spectacle, half vanishing illusion.',
+        essence: 'Golden sparks cascading through misty Victorian London darkness, half spectacle, half vanishing illusion.',
         imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Whistler-Nocturne_in_black_and_gold.jpg/800px-Whistler-Nocturne_in_black_and_gold.jpg',
         wikiTitle: 'Nocturne_in_Black_and_Gold_%E2%80%93_The_Falling_Rocket',
         museumUrl: 'https://dia.org/collection/nocturne-black-and-gold-falling-rocket-64931',
@@ -2336,12 +2336,12 @@ export const ANCHOR_WORKS = [
         movement: 'American Magic Realism',
         dna: { luminosity: 58, tempo: 18, warmth: 52, density: 36, reality: 30, friction: 48, texture: 14, scale: 62 },
         tags: ['field', 'longing', 'american', 'solitude', 'rural', 'melancholy', 'coming of age', 'quiet', 'house', 'grass'],
-        essence: 'A solitary figure gazing across dry Maine grass toward a distant weathered farmhouse—quietly ache-filled and unforgettable.',
+        essence: 'A solitary figure gazing across dry Maine grass toward a distant weathered farmhouse, silently ache-filled and unforgettable.',
         imageUrl: '',
         wikiTitle: 'Christina%27s_World',
         museumUrl: 'https://www.moma.org/collection/works/78455',
         plaqueOnly: true,
-        plaqueNote: 'Copyrighted post-1930 artwork — displayed as an archival gallery plaque with direct MoMA catalog link.',
+        plaqueNote: 'Copyrighted post-1930 artwork, displayed as an archival gallery plaque with direct MoMA catalog link.',
         lineage: {
             roots: ['art-nighthawks'],
             ripples: ['book-perks-of-wallflower', 'film-lady-bird', 'music-motion-sickness']
@@ -2402,7 +2402,7 @@ export const ANCHOR_WORKS = [
         wikiTitle: 'The_Son_of_Man',
         museumUrl: 'https://en.wikipedia.org/wiki/The_Son_of_Man',
         plaqueOnly: true,
-        plaqueNote: 'Copyrighted post-1930 artwork — displayed as an archival gallery plaque with direct reference link.',
+        plaqueNote: 'Copyrighted post-1930 artwork, displayed as an archival gallery plaque with direct reference link.',
         lineage: {
             roots: ['art-persistence-of-memory'],
             ripples: ['film-the-prestige', 'book-invisible-cities']
@@ -2423,7 +2423,7 @@ export const ANCHOR_WORKS = [
         wikiTitle: 'Past_Times',
         museumUrl: 'https://en.wikipedia.org/wiki/Past_Times',
         plaqueOnly: true,
-        plaqueNote: 'Copyrighted contemporary artwork — displayed as an archival gallery plaque with direct reference link.',
+        plaqueNote: 'Copyrighted contemporary artwork, displayed as an archival gallery plaque with direct reference link.',
         lineage: {
             roots: ['art-sunday-grande-jatte', 'art-the-migration-series'],
             ripples: ['film-moonlight', 'book-between-the-world-and-me']

@@ -67,7 +67,7 @@ async function handleCsvFile(file) {
     try {
         const text = await file.text();
         state.redirectText = normalizeUploadedRedirectCsv(text);
-        state.uploadStatus = `Loaded "${file.name}" — scanned immediately!`;
+        state.uploadStatus = `Loaded "${file.name}", scanned immediately!`;
         renderWorkspace();
     } catch {
         state.uploadStatus = 'Could not read that CSV file.';

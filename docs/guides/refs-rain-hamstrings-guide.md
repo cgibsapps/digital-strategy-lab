@@ -1,24 +1,24 @@
-# “Refs, Rain & Hamstrings” Visualizer — Complete Guide & Step-by-Step User Manual
+# “Refs, Rain & Hamstrings” Visualizer, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 01 — Clear Stories & Everyday Explainers  
+**Track:** Track 01, Clear Stories & Everyday Explainers  
 **Category Tag:** Sports Myths • Chart.js  
 **Live Tool:** `https://cgibsonlab.com/projects/refs-rain-hamstrings/`  
 **Source Folder:** `/projects/refs-rain-hamstrings/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/refs-rain-hamstrings))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 We all blame the refs and the weather when our team loses. Guess how much each factor swings real game outcomes, then compare your gut instinct against the actual numbers.
 
-Every fan swears the referees, a bad hamstring, or pouring rain ruined their whole season. Guess how often those three factors actually flip games across the NFL, NBA, MLB, and NHL—then compare your gut against what league data actually shows.
+Every fan swears the referees, a bad hamstring, or pouring rain ruined their whole season. Guess how often those three factors actually flip games across the NFL, NBA, MLB, and NHL, then compare your gut against what league data actually shows.
 
 ## 2. Why It Works (The Problem, Logic & Takeaway)
 
 * **The Real-World Problem It Solves:** Sports conversations run on loud emotions and memorable highlights, making fans wildly overestimate how often referee calls or cold rain decide games while underestimating subtle forces like high wind or superstar injuries.
 * **Why This Approach Works:** Pick a league, drag three quick sliders to log your gut guess, then click Reveal Reality to compare Your Guess vs. Fan Perception vs. League Data across Chart.js visuals and accessible data tables.
-* **The Bigger Takeaway:** Demonstrates interactive data journalism: using a “guess first, reveal second” UX pattern that makes complex statistical evidence genuinely stick with everyday readers.
+* **The Bigger Takeaway:** Demonstrates interactive data journalism: using a “guess first, reveal second” UX pattern that makes complex statistical evidence stick with everyday readers.
 
 ## 3. How It Works Under the Hood (Architecture & Capabilities)
 
@@ -35,8 +35,8 @@ Every fan swears the referees, a bad hamstring, or pouring rain ruined their who
 | `js/components/guessPanel.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/components/realityPanel.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/data/impactData.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: NFL (Football), Referee Calls, Key Player Injuries, Severe Weather, NBA (Basketball)). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine — key functions: `escapeHtml, buildRealitySummary, copyToClipboard`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine, key functions: `escapeHtml, buildRealitySummary, copyToClipboard`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
@@ -44,9 +44,9 @@ Every fan swears the referees, a bad hamstring, or pouring rain ruined their who
 ### Quick-Start Walkthrough (Quick Test Drive & Behind-the-Scenes Notes)
 1. Sports conversations run on loud emotions and memorable highlights, making fans wildly overestimate how often referee calls or cold rain decide games while underestimating subtle forces like high wind or superstar injuries.
 2. Pick a league, drag three quick sliders to log your gut guess, then click Reveal Reality to compare Your Guess vs. Fan Perception vs. League Data across Chart.js visuals and accessible data tables.
-3. Demonstrates interactive data journalism: using a “guess first, reveal second” UX pattern that makes complex statistical evidence genuinely stick with everyday readers.
+3. Demonstrates interactive data journalism: using a “guess first, reveal second” UX pattern that makes complex statistical evidence stick with everyday readers.
 4. One of the sharpest tricks in digital storytelling (used by outlets like The New York Times ) is letting readers draw their own guess before showing the real data. When you see how far your intuition sits from reality, you actually remember the insight.
-5. This visualizer puts three classic sports excuses— Officiating , Key Injuries , and Severe Weather —on trial across four leagues, complete with Chart.js charts and full WCAG table parity.
+5. This visualizer puts three classic sports excuses, Officiating , Key Injuries , and Severe Weather, on trial across four leagues, complete with Chart.js charts and full WCAG table parity.
 6. Lock in your gut guess: Start in the NFL and drag the three sliders to estimate what percentage of games are meaningfully swung by Referee Calls , Key Injuries , and Severe Weather .
 7. Reveal Perception vs. Reality: Click Reveal Data Reality to render the grouped Chart.js comparison showing Your Guess , Average Fan Belief , and Empirical League Reality .
 8. Compare across sports: Switch to NBA , MLB , or NHL to see why wind wrecks baseball/football passing far more than snow, why NBA officiating is ~90% accurate overall yet magnified in the final 2 minutes, and why indoor sports sit at 0% weather impact.
@@ -78,12 +78,12 @@ Use these controls to run checks, add/remove custom rows, reset defaults, copy f
 
 ## 5. Key Jargon Decoded (Live Hover/Tap Tooltips Inside This Tool)
 
-Every specialized term below is automatically underlined with a dotted accent inside the live tool—hover (desktop) or tap (mobile) any of them for a quick plain-English explanation:
+Every specialized term below is automatically underlined with a dotted accent inside the live tool, hover (desktop) or tap (mobile) any of them for a quick explanation:
 
-| Term | Plain-English Meaning | Why It Matters |
+| Term | What It Means | Why It Matters |
 | :--- | :--- | :--- |
-| **WCAG (Web Content Accessibility Guidelines)** | The international rulebook for making websites usable by everyone—including people using screen readers, keyboards, or needing strong color contrast. | Accessible pages aren’t just the right thing to build; they are cleaner, faster, and easier for everyone to read. |
-| **UX (User Experience)** | How effortless, clear, and enjoyable it feels for a real person to actually use a website or tool from start to finish. | Good UX removes friction so people focus on the answer instead of fighting the interface. |
+| **WCAG (Web Content Accessibility Guidelines)** | The international rulebook for making websites usable by everyone, including people using screen readers, keyboards, or needing strong color contrast. | Accessible pages aren’t just the right thing to build; they are cleaner, faster, and easier for everyone to read. |
+| **UX (User Experience)** | How smooth, clear, and enjoyable it feels for a real person to actually use a website or tool from start to finish. | Good UX removes friction so people focus on the answer instead of fighting the interface. |
 
 ## 6. Tips, URL Parameters & Local Preview
 

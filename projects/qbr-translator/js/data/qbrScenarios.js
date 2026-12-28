@@ -50,7 +50,7 @@ export const QBR_SCENARIOS = {
         slackUpdate: `Hey team! Quick mid-sprint update ahead of Thursday's bi-weekly call:
 
 • NSM Pacing: We are at 112% of our Q3 qualified pipeline target ($1.12M vs. $1.00M goal) with 46 organic SQLs.
-• Context on GA4 Traffic: You may notice total blog sessions dipped ~14% this month from Google AI Overviews answering basic glossary terms. Zero impact on revenue—our 6 new comparison pages drove +34% more qualified demos.
+• Context on GA4 Traffic: You may notice total blog sessions dipped ~14% this month from Google AI Overviews answering basic glossary terms. Zero impact on revenue, our 6 new comparison pages drove +34% more qualified demos.
 • Shipped This Week: Live "Kubernetes Cost Control" solution page + 2 creative briefs ready in Asana for Q4.
 • Need From Your Team: 10-minute sign-off on the Pricing FAQ copy in Asana by Wednesday EOD so designers can lock layout.`
     },
@@ -77,8 +77,8 @@ export const QBR_SCENARIOS = {
             { url: '/resources/soc2-guide', sessions: '2,310', delta: '-9%', bounce: '62%', sqls: '3' },
             { url: '/pricing', sessions: '980', delta: '-5%', bounce: '48%', sqls: '6' }
         ],
-        executiveHeadline: 'We finished Q2 at 78% of our SQL target ($624k vs. $800k goal) due to unmapped CMS redirect breaks after April\'s site relaunch—and we have a 60-day recovery sprint underway.',
-        executiveSub: 'Why this matters: Leading transparently with root causes builds trust. Technical crawl losses—not weak demand—caused the dip, and our comparison pages still converted at 3.1%.',
+        executiveHeadline: 'We finished Q2 at 78% of our SQL target ($624k vs. $800k goal) due to unmapped CMS redirect breaks after April\'s site relaunch, and we have a 60-day recovery sprint underway.',
+        executiveSub: 'Why this matters: Leading transparently with root causes builds trust. Technical crawl losses, not weak demand, caused the dip, and our comparison pages still converted at 3.1%.',
         qbrKpis: [
             { label: 'Q2 Qualified Pipeline', value: '$624K', sub: '78% of $800K NSM target' },
             { label: 'Redirect Errors Fixed', value: '340 / 412', sub: '83% resolved in last 14 days' },
@@ -102,11 +102,11 @@ export const QBR_SCENARIOS = {
             sessions: [10800, 11100, 11400, 9900, 9150, 9400],
             pipelineK: [265, 280, 295, 220, 194, 210]
         },
-        slackUpdate: `Hi team — sharing a transparent pre-QBR check-in ahead of Friday's call:
+        slackUpdate: `Hi team, sharing a transparent pre-QBR check-in ahead of Friday's call:
 
 • Honest Pacing Update: Q2 closed at 78% of our pipeline goal ($624K vs. $800K). The primary driver was 412 broken redirects following April's CMS launch, which hit our integration pages.
 • Recovery Already Underway: Working with Dev, we've already patched 340 of those 412 URLs (83% complete), and non-brand clicks stabilized in June.
-• What's Next: On Friday we'll walk through our 60-day Q3 recovery sprint—prioritizing our top 8 integration pages + 4 comparison briefs to make up the gap.
+• What's Next: On Friday we'll walk through our 60-day Q3 recovery sprint, prioritizing our top 8 integration pages + 4 comparison briefs to make up the gap.
 • Action Needed: Quick engineering sign-off on the final 72 redirect rows linked in Asana.`
     },
 
@@ -132,7 +132,7 @@ export const QBR_SCENARIOS = {
             { url: '/guides/saas-ltv-cac-benchmarks', sessions: '4,980', delta: '+47%', bounce: '44%', sqls: '9' },
             { url: '/customers/series-c-case-study', sessions: '1,640', delta: '+39%', bounce: '29%', sqls: '11' }
         ],
-        executiveHeadline: 'Exceeded Q4 pipeline goal at 118% ($1.65M) while cutting organic CAC by 27%—creating a high-confidence case to expand into Paid Search in Q1.',
+        executiveHeadline: 'Exceeded Q4 pipeline goal at 118% ($1.65M) while cutting organic CAC by 27%, creating a high-confidence case to expand into Paid Search in Q1.',
         executiveSub: 'Why this matters: We proved which comparison and template messages convert B2B buyers organically, removing guesswork before scaling paid ad spend.',
         qbrKpis: [
             { label: 'Q4 Qualified Pipeline', value: '$1.65M', sub: '118% of $1.40M NSM target' },

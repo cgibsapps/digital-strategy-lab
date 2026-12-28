@@ -70,7 +70,7 @@ export function renderDailyBoardView(rootEl, state, callbacks) {
                 <p class="terminal-kicker">MODULE_02 // DAILY TACTICAL SETUPS &amp; ACTIVE SECTOR LEADERS</p>
                 <h2 class="section-title">Best Setups to Look At Today (${escapeHtml(strat.name)} Lens)</h2>
                 <p class="section-sub">
-                    Nobody can legitimately guarantee which stock rises today—so instead of fake day-trading tips, this board combines your <strong>${escapeHtml(strat.name)}</strong> score with today&rsquo;s ${jt('pullback', 'pullback vs. 50-day average')}, ${jt('rsi', 'RSI momentum')}, and upcoming ${jt('catalyst stack', 'catalyst proximity')} to surface calm, high-conviction entry windows.
+                    Nobody can legitimately guarantee which stock rises today, so instead of fake day-trading tips, this board combines your <strong>${escapeHtml(strat.name)}</strong> score with today&rsquo;s ${jt('pullback', 'pullback vs. 50-day average')}, ${jt('rsi', 'RSI momentum')}, and upcoming ${jt('catalyst stack', 'catalyst proximity')} to surface calm, high-conviction entry windows.
                 </p>
             </div>
             <div class="honest-guardrail-box">
@@ -127,7 +127,7 @@ export function renderDailyBoardView(rootEl, state, callbacks) {
                                 </div>
                                 <div class="score-pill-box">
                                     <span>PLANET &amp; HUMAN</span>
-                                    <strong class="${t.envScore?.grade?.tone || 'is-cyan'}">${t.envScore?.overall ?? '—'}/100</strong>
+                                    <strong class="${t.envScore?.grade?.tone || 'is-cyan'}">${t.envScore?.overall ?? ', '}/100</strong>
                                 </div>
                             </div>
 
@@ -191,7 +191,7 @@ export function renderDailyBoardView(rootEl, state, callbacks) {
                         <option value="ALL" ${envFilter === 'ALL' ? 'selected' : ''}>All Impact Scores</option>
                         <option value="NO_HARM" ${envFilter === 'NO_HARM' ? 'selected' : ''}>Skip Heavy Harm (45+)</option>
                         <option value="CLEAN_ONLY" ${envFilter === 'CLEAN_ONLY' ? 'selected' : ''}>Clean &amp; Human-Positive (70+)</option>
-                        <option value="STRICT_75" ${envFilter === 'STRICT_75' ? 'selected' : ''}>Strictly Above 75 (&gt;75 Only — Global)</option>
+                        <option value="STRICT_75" ${envFilter === 'STRICT_75' ? 'selected' : ''}>Strictly Above 75 (&gt;75 Only, Global)</option>
                     </select>
                     <label for="boardSortSelect" class="control-label-inline">SORT BY:</label>
                     <select id="boardSortSelect" class="matrix-select">
@@ -241,8 +241,8 @@ export function renderDailyBoardView(rootEl, state, callbacks) {
                                 <div><span>TODAY SETUP</span><strong class="is-good">${t.dailyEntryScore}/100</strong></div>
                                 <div><span>${jt('forward p/e', 'FWD P/E')}</span><strong>${formatMultiple(t.forwardPE)}</strong></div>
                                 <div><span>${jt('market cap', 'MKT CAP')}</span><strong>${formatMarketCapB(t.marketCapB)}</strong></div>
-                                <div><span>${jt('roic', 'ROIC')}</span><strong>${t.roicPct !== null ? t.roicPct.toFixed(1) + '%' : '—'}</strong></div>
-                                <div><span>${jt('debt-to-equity', 'DEBT/EQ')}</span><strong>${t.debtToEquity !== null ? t.debtToEquity.toFixed(2) + 'x' : '—'}</strong></div>
+                                <div><span>${jt('roic', 'ROIC')}</span><strong>${t.roicPct !== null ? t.roicPct.toFixed(1) + '%' : ', '}</strong></div>
+                                <div><span>${jt('debt-to-equity', 'DEBT/EQ')}</span><strong>${t.debtToEquity !== null ? t.debtToEquity.toFixed(2) + 'x' : ', '}</strong></div>
                                 <div><span>VS ${jt('50-day moving average', '50-DMA')}</span><strong class="${t.vsMa50Pct <= 0 ? 'is-good' : 'is-warn'}">${formatSignedPct(t.vsMa50Pct, 1)}</strong></div>
                             </div>
 

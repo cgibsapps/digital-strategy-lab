@@ -30,7 +30,7 @@ export function calculateMoneyBreakdown({ countryObj, localAmount, ratePerUsd, d
 
 export function buildMoneyCheatSheet(countryObj, calc, sourceLabel) {
     return [
-        `TRAVEL MONEY CHEAT SHEET — ${countryObj.country.toUpperCase()} (${countryObj.code})`,
+        `TRAVEL MONEY CHEAT SHEET, ${countryObj.country.toUpperCase()} (${countryObj.code})`,
         `Exchange Rate: $1 USD = ${calc.safeRate.toFixed(2)} ${countryObj.code} (${sourceLabel})`,
         '==================================================',
         `Sample Bill: ${countryObj.symbol}${calc.safeAmt.toLocaleString('en-US')}`,

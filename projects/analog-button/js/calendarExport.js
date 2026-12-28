@@ -1,5 +1,5 @@
 /**
- * The Analog Button — Exact-Now Calendar Memory Stamp (.ics + Google Calendar)
+ * The Analog Button, Exact-Now Calendar Memory Stamp (.ics + Google Calendar)
  * Captures the exact current minute, computes End = Start + durationMins,
  * builds an RFC 5545 .ics Blob or Google Calendar template link, and logs to the Memory Shelf.
  */
@@ -79,7 +79,7 @@ export function buildIcsContent(activity, startDate, durationMins) {
     `Category: ${activity.category} (${durationMins} min)`,
     "",
     "Memory check-in (add a note afterward): What actually happened? Would you do it again?",
-    "Logged via The Analog Button — cgibsonlab.com/analog"
+    "Logged via The Analog Button, cgibsonlab.com/analog"
   ].join("\n");
 
   const rawLines = [
@@ -137,7 +137,7 @@ export function buildGoogleCalendarUrl(activity, durationMins, startDate = getEx
     `Vibe Profile: ${buildCoreSummaryLine(activity)}`,
     "",
     "Memory check-in: What actually happened? Jot 1 sentence here so you remember this moment later.",
-    "— The Analog Button (cgibsonlab.com/analog)"
+    ", The Analog Button (cgibsonlab.com/analog)"
   ].join("\n");
 
   const params = new URLSearchParams({
@@ -207,7 +207,7 @@ export function deleteMemoryEntry(logId) {
 export function exportMemoryJournalMarkdown() {
   const log = loadMemoryLog();
   const lines = [
-    "# My Offline Memory Log — The Analog Button",
+    "# My Offline Memory Log, The Analog Button",
     `Exported ${new Date().toLocaleString()} · ${log.length} screen-free moments logged`,
     ""
   ];

@@ -6,11 +6,11 @@
   "parentTitle": "Civic Transparency & Accountability Desk",
   "track": "Track 01 • Clear Stories & Explainers",
   "oneLiner": "Enter one verified research finding and primary receipt to draft a web explainer, 60-second video script, social thread, and donor email at once, with an automatic check for charged language.",
-  "problem": "When a watchdog group drops breaking research or files a lawsuit, the web writer, video producer, social manager, and fundraiser often scramble in separate docs—losing hours and drifting off message.",
-  "analogy": "Think of it like a friendly copy editor sitting beside you with a highlighter—spotting tangled sentences, missing answers, or buried facts before anyone else reads your draft.",
+  "problem": "When a watchdog group drops breaking research or files a lawsuit, the web writer, video producer, social manager, and fundraiser often scramble in separate docs, losing hours and drifting off message.",
+  "analogy": "Think of it like a friendly copy editor sitting beside you with a highlighter, spotting tangled sentences, missing answers, or buried facts before anyone else reads your draft.",
   "ingredients": {
     "staticData": "Separate data file(s) (js/data/presetsData.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
-    "liveFeeds": "None — runs 100% offline inside your browser using zero external servers or API keys.",
+    "liveFeeds": "None: runs 100% offline inside your browser using no external servers or API keys.",
     "storagePrivacy": "100% private in browser memory: nothing is sent to a server or stored in an account. Refreshing gives you a clean slate."
   },
   "howItWorksSteps": [
@@ -19,8 +19,8 @@
       "detail": "When Rapid-Response Launch Kit opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
     },
     {
-      "title": "Step 2: Translate your inputs through plain-English rules",
-      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like auditNonpartisanTone, buildFullPackExport) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+      "title": "Step 2: Translate your inputs through the underlying rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like auditNonpartisanTone, buildFullPackExport) converts your choices into clean numbers, percentages, or categories using transparent formulas, no mystery black box."
     },
     {
       "title": "Step 3: Check thresholds & build verdicts",
@@ -31,7 +31,7 @@
       "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
     }
   ],
-  "workedExample": "Walkthrough in action: When a watchdog group drops breaking research or files a lawsuit, the web writer, video producer, social manager, and fundraiser often scramble in separate docs—losing hours and drifting off message. Load a realistic watchdog scenario (or type your own finding, primary receipt, and legal status), run an automatic nonpartisan & factual tone check, and generate synchronized channel drafts for all four team roles in one click.",
+  "workedExample": "Walkthrough in action: When a watchdog group drops breaking research or files a lawsuit, the web writer, video producer, social manager, and fundraiser often scramble in separate docs, losing hours and drifting off message. Load a realistic watchdog scenario (or type your own finding, primary receipt, and legal status), run an automatic nonpartisan & factual tone check, and generate synchronized channel drafts for all four team roles in one click.",
   "keyFormulas": [],
   "elements": [
     {
@@ -80,7 +80,7 @@
     "Create a new folder named rapid-response-kit/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
     "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
     "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/presetsData.js) so changing words or weights never risks breaking code.",
-    "Write one clean calculation function modeled after auditNonpartisanTone() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Write one clean calculation function modeled after auditNonpartisanTone() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).",
     "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
     "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
   ],

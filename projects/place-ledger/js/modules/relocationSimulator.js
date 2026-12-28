@@ -16,7 +16,7 @@ export function mountRelocationSimulator(container, getState, updateState) {
         <span class="pl-kicker">Module 10 &bull; Final Synthesis Capstone</span>
         <h2>Relocation Reality Simulator ("Should I Actually Move?")</h2>
         <p class="pl-lead">
-          Pulls your shared profile and city math into one executive <strong>Stay vs. Move</strong> decision brief—layering real ${jargonTag("State Tax Mirage", "state &amp; local tax shifts")}, upfront ${jargonTag("Moving Friction", "moving &amp; car-buying friction")}, ${jargonTag("Career Optionality", "career-switching optionality")}, and the 12&ndash;24 month ${jargonTag("Social Rebuild Lag", "Social Rebuild Lag")}.
+          Pulls your shared profile and city math into one executive <strong>Stay vs. Move</strong> decision brief, layering real ${jargonTag("State Tax Mirage", "state &amp; local tax shifts")}, upfront ${jargonTag("Moving Friction", "moving &amp; car-buying friction")}, ${jargonTag("Career Optionality", "career-switching optionality")}, and the 12&ndash;24 month ${jargonTag("Social Rebuild Lag", "Social Rebuild Lag")}.
         </p>
       </div>
       <div class="pl-chip-row" role="group" aria-label="Relocation test scenarios">
@@ -179,7 +179,7 @@ export function mountRelocationSimulator(container, getState, updateState) {
   q("#relCopyBriefBtn").addEventListener("click", () => {
     const res = computeRelocationSimulation(getState());
     const lines = [
-      `THE PLACE LEDGER — Executive Stay vs. Move Brief (${res.years}-Year Horizon)`,
+      `THE PLACE LEDGER, Executive Stay vs. Move Brief (${res.years}-Year Horizon)`,
       `Route: ${res.origin.name} -> ${res.target.name}`,
       `Decision: ${res.decision} (Composite Move Score: ${res.compositeMoveScore}/100)`,
       `Upfront Moving & Switching Friction: -${fmtMoney(res.totalUpfrontFriction)}`,

@@ -56,7 +56,7 @@ function computeTour() {
     const verdict = netTourProfit < 0
         ? `Tour Loses $${Math.abs(netTourProfit).toLocaleString('en-US')} — Unsustainable Without Cuts or Higher Merch`
         : perMemberPerDay < 100
-            ? `Barely Breaks Even ($${perMemberPerDay}/day per Musician — Below Living Wage)`
+            ? `Barely Breaks Even ($${perMemberPerDay}/day per Musician, Below Living Wage)`
             : `Healthy Indie Tour ($${perMemberPerDay}/day Net Per Musician)`;
 
     return {

@@ -1,5 +1,5 @@
 /**
- * Shared Workbench State & Persistence (v3.0 — Complete 3-Wing, 10-Module Suite)
+ * Shared Workbench State & Persistence (v3.0, Complete 3-Wing, 10-Module Suite)
  * Backwards-compatible with Sprint 1 & Sprint 2 localStorage key: cgibsonlab_suite_ctx_place-ledger_v1
  */
 
@@ -29,7 +29,7 @@ export const WINGS = [
 ];
 
 export const MODULE_LIST = [
-  // Wing 01 — Money, Cars & City Math (01–03)
+  // Wing 01, Money, Cars & City Math (01–03)
   {
     id: "worth-it-grader",
     wing: "wing-1",
@@ -54,7 +54,7 @@ export const MODULE_LIST = [
     tabLabel: "Car vs. Transit",
     tagline: "AAA 2026 & mobility wallet"
   },
-  // Wing 02 — Space, Blocks & Belonging (04–08)
+  // Wing 02, Space, Blocks & Belonging (04–08)
   {
     id: "spatial-sandbox",
     wing: "wing-2",
@@ -95,7 +95,7 @@ export const MODULE_LIST = [
     tabLabel: "Parking Tax X-Ray",
     tagline: "How 'free' parking eats blocks"
   },
-  // Wing 03 — Time & Decision Capstones (09–10)
+  // Wing 03, Time & Decision Capstones (09–10)
   {
     id: "commute-time-thief",
     wing: "wing-3",

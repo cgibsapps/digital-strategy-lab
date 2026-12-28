@@ -80,7 +80,7 @@ export const SERP_DATASETS = {
                 dominantCompetitor: 'SentinelCloud',
                 surfaces: { aiOverview: 'competitor', organic: 'brand', comparison: 'thirdParty', reviews: 'thirdParty', community: 'competitor' },
                 competitorGap: 'Regalata Themall ranks #4 organically, but SentinelCloud wins the AI Overview and Reddit threads with a downloadable evidence checklist.',
-                recommendedFormat: 'Actionable Playbook + Automated Audit Readiness Checklist',
+                recommendedFormat: 'Practical Playbook + Automated Audit Readiness Checklist',
                 recommendedAngle: 'Step-by-step cloud evidence map tied directly to AWS/GCP controls, paired with a native community AMA recap.',
                 h2Outline: [
                     'The 5 Cloud Misconfigurations That Stall SOC 2 Audits',
@@ -121,7 +121,7 @@ export const SERP_DATASETS = {
                 recommendedFormat: 'Definitive Pillar Refresh + Embedded Conversion Callouts',
                 recommendedAngle: 'Maintain #1 AI Overview citation while inserting contextual mid-page links to CSPM buyer guides.',
                 h2Outline: [
-                    'Plain-English Definition of CNAPP (In Under 60 Seconds)',
+                    'Clear Definition of CNAPP (In Under 60 Seconds)',
                     'How CNAPP Unifies CSPM, CWPP, and CIEM Tools',
                     'Signs Your Team Has Outgrown Point Security Tools',
                     'Next Step: Evaluating Enterprise CNAPP Vendors'
@@ -167,7 +167,7 @@ export const SERP_DATASETS = {
                 surfaces: { aiOverview: 'competitor', organic: 'thirdParty', comparison: 'competitor', reviews: 'competitor', community: 'thirdParty' },
                 competitorGap: 'RevPulse captures AI Overviews and G2 comparison cards while PipelineOS has no dedicated attribution buyer guide.',
                 recommendedFormat: 'Category Buyer Guide + Interactive Attribution Model Explainer',
-                recommendedAngle: 'Compare W-shaped, self-reported, and revenue-weighted models in plain English for CFO and CMO alignment.',
+                recommendedAngle: 'Compare W-shaped, self-reported, and revenue-weighted models directly for CFO and CMO alignment.',
                 h2Outline: [
                     'Why Standard CRM Attribution Breaks Down in Complex B2B Deals',
                     'Top 7 B2B Multi-Touch Attribution Platforms Reviewed',
@@ -205,7 +205,7 @@ export const SERP_DATASETS = {
                 surfaces: { aiOverview: 'brand', organic: 'brand', comparison: 'thirdParty', reviews: 'thirdParty', community: 'thirdParty' },
                 competitorGap: 'Strong TOFU visibility; opportunity to embed an interactive calculator and link to BOFU attribution pages.',
                 recommendedFormat: 'Interactive Formula Guide + CFO Benchmarks',
-                recommendedAngle: 'Pair plain-English formula with channel-level CAC breakdowns for Paid vs. Content.',
+                recommendedAngle: 'Pair clear formula with channel-level CAC breakdowns for Paid vs. Content.',
                 h2Outline: [
                     'The Exact SaaS LTV:CAC Formula (With Worked Example)',
                     '2026 B2B SaaS Benchmarks by ACV Tier',

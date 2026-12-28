@@ -30,7 +30,7 @@ function renderTabs() {
     dom.tabsRoot.innerHTML = `
         <div class="panel-title-row" style="margin-bottom:0.75rem;">
             <h2 id="fmCtrlHead" class="panel-title">1. Choose a Political Money Pathway to Decode</h2>
-            <span class="badge badge-slate">Zero Jargon &bull; Real U.S. Disclosure Rules</span>
+            <span class="badge badge-slate">No jargon &bull; Real U.S. Disclosure Rules</span>
         </div>
         <div class="channel-pills" role="group" aria-label="Political money channels">
             ${MONEY_CHANNELS.map(c => `
@@ -57,7 +57,7 @@ function renderDetail() {
     dom.detRoot.innerHTML = `
         <div class="panel-title-row">
             <h2 id="fmDetHead" class="panel-title">2. How ${escapeHtml(ch.label)} Actually Works</h2>
-            <button type="button" class="btn-primary" id="copyExplainerBtn">Copy Plain-English Explainer</button>
+            <button type="button" class="btn-primary" id="copyExplainerBtn">Copy Explainer</button>
         </div>
 
         <div class="fm-hero">
@@ -161,7 +161,7 @@ dom.detRoot.addEventListener('click', async (e) => {
     if (!btn) return;
     const ch = getChannel();
     const text = [
-        `FOLLOW THE MONEY EXPLAINER — ${ch.label.toUpperCase()}`,
+        `FOLLOW THE MONEY EXPLAINER, ${ch.label.toUpperCase()}`,
         `Legal Limit: ${ch.limitLabel} | Filing: ${ch.filingForm} | Transparency Score: ${ch.transparencyScore}/100`,
         '==================================================',
         `Summary: ${ch.summary}`,
@@ -174,7 +174,7 @@ dom.detRoot.addEventListener('click', async (e) => {
     try {
         await navigator.clipboard.writeText(text);
         btn.textContent = 'Copied Explainer ✓';
-        setTimeout(() => { btn.textContent = 'Copy Plain-English Explainer'; }, 2200);
+        setTimeout(() => { btn.textContent = 'Copy Explainer'; }, 2200);
     } catch {
         btn.textContent = 'Copy unavailable';
     }

@@ -1,6 +1,6 @@
 window.ESSAY_04_DATA = {
     youtubeId: 'QtcrAzpNvNw',
-    trackLabel: 'Mike Posner & Matthew Schuler — "Perfect" (Official Audio)',
+    trackLabel: 'Mike Posner & Matthew Schuler, "Perfect" (Official Audio)',
     stages: [
         {
             id: 'cliff',
@@ -30,17 +30,17 @@ window.ESSAY_04_DATA = {
             playheadSec: 14,
             dynamicRange: 0.24,
             mode: 'algo',
-            caption: 'The 0:30 wall acts like gravity—pulling vocals to 0:01 and flattening dynamic valleys into a brickwall of loud.'
+            caption: 'The 0:30 wall acts like gravity, pulling vocals to 0:01 and flattening dynamic valleys into a brickwall of loud.'
         },
         {
             id: 'perfect',
-            eraLabel: 'LIVE EXHIBIT · MIKE POSNER — "PERFECT" (6:24)',
+            eraLabel: 'LIVE EXHIBIT · MIKE POSNER, "PERFECT" (6:24)',
             title: 'Refusing to Beg for Your Attention',
             introSec: 28,
             playheadSec: 36,
             dynamicRange: 0.96,
             mode: 'perfect',
-            caption: 'Listen as "Perfect" opens on A Real Good Kid—unhurried, atmospheric, and willing to let silence breathe past the 0:30 cliff before blooming.'
+            caption: 'Listen as "Perfect" opens on A Real Good Kid, unhurried, atmospheric, and willing to let silence breathe past the 0:30 cliff before blooming.'
         },
         {
             id: 'contrast',
@@ -56,15 +56,15 @@ window.ESSAY_04_DATA = {
     audioModes: {
         patient: {
             label: 'Patient Album Pacing (Slow Build)',
-            skipRate: '34% of impatient scroll-listeners skip before 0:20 — yet 82% of those who stay save the track.',
+            skipRate: '34% of impatient scroll-listeners skip before 0:20, yet 82% of those who stay save the track.',
             contrastScore: '9.4 / 10 Dynamic Contrast',
             desc: 'Opens with warm sparse space, lets chords breathe across 18 seconds, then blooms into a full harmonic drop past the 0:20 mark.'
         },
         algo: {
             label: '2026 Algorithm Edit (Instant Hook Slam)',
-            skipRate: 'Only 14% skip before 0:20 — yet repeat-memory & emotional resonance fade fast.',
+            skipRate: 'Only 14% skip before 0:20, yet repeat-memory & emotional resonance fade fast.',
             contrastScore: '3.1 / 10 Dynamic Contrast',
-            desc: 'Slams straight into maximum density at 0:01 so nobody hits skip—sacrificing tension, buildup, and surprise.'
+            desc: 'Slams straight into maximum density at 0:01 so nobody hits skip, sacrificing tension, buildup, and surprise.'
         }
     }
 };

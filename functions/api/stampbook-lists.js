@@ -1,5 +1,5 @@
 /**
- * Stampbook Stage 2 — Cloudflare Pages Function + D1 Community Directory API
+ * Stampbook Stage 2, Cloudflare Pages Function + D1 Community Directory API
  * Endpoint: /api/stampbook-lists
  *
  * Free Stage 2 Capabilities ($0/month on Cloudflare D1 Free Tier):
@@ -206,7 +206,7 @@ async function checkAndIncrementRateLimit(db, bucketKey, maxHits) {
             return { allowed: true, count: Number(existing.hit_count) + 1 };
         }
         await db
-            .prepare('INSERT INTO stampbook_rate_limits (bucket_key, hit_count) VALUES (?, 1)')
+            .prepare('INSERT INTO stampbook_rate_limits (bucket_key, hit_count) VALUES (? 1)')
             .bind(bucketKey)
             .run();
         return { allowed: true, count: 1 };
@@ -376,7 +376,7 @@ export async function onRequest(context) {
             await db.prepare(
                 `INSERT INTO stampbook_public_lists
                  (id, title, theme, icon, creator, description, items_json, pin_salt, edit_pin_hash, adoptions_count, upvotes_count, reports_count, status)
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 0, 0, 'active')`
+                 VALUES (? ? ? ? ? ? ? ? ? 1, 0, 0, 'active')`
             ).bind(
                 id,
                 cleaned.title,
@@ -450,7 +450,7 @@ export async function onRequest(context) {
         try {
             await db.prepare(
                 `UPDATE stampbook_public_lists
-                 SET title = ?, theme = ?, icon = ?, creator = ?, description = ?, items_json = ?, updated_at = datetime('now')
+                 SET title = ? theme = ? icon = ? creator = ? description = ? items_json = ? updated_at = datetime('now')
                  WHERE id = ?`
             ).bind(
                 cleaned.title,
@@ -553,11 +553,11 @@ export async function onRequest(context) {
                     .bind(reactionKey)
                     .first();
                 if (already) {
-                    return jsonResp({ ok: true, alreadyReported: true, message: 'Already reported — thank you for helping keep the Community Hub clean.' }, 200);
+                    return jsonResp({ ok: true, alreadyReported: true, message: 'Already reported, thank you for helping keep the Community Hub clean.' }, 200);
                 }
 
                 await db
-                    .prepare('INSERT INTO stampbook_reactions (reaction_key, list_id, action, reason) VALUES (?, ?, ?, ?)')
+                    .prepare('INSERT INTO stampbook_reactions (reaction_key, list_id, action, reason) VALUES (? ? ? ?)')
                     .bind(reactionKey, listId, 'report', reason)
                     .run();
 
@@ -565,7 +565,7 @@ export async function onRequest(context) {
                 const nextStatus = nextReports >= AUTO_HIDE_REPORT_THRESHOLD ? 'flagged' : existingRow.status;
 
                 await db
-                    .prepare('UPDATE stampbook_public_lists SET reports_count = ?, status = ? WHERE id = ?')
+                    .prepare('UPDATE stampbook_public_lists SET reports_count = ? status = ? WHERE id = ?')
                     .bind(nextReports, nextStatus, listId)
                     .run();
 
@@ -573,8 +573,8 @@ export async function onRequest(context) {
                     ok: true,
                     hidden: nextStatus === 'flagged',
                     message: nextStatus === 'flagged'
-                        ? 'Thanks — this list reached the community review threshold and has been hidden from the feed.'
-                        : 'Report recorded — thank you for helping keep Stampbook clean.'
+                        ? 'Thanks, this list reached the community review threshold and has been hidden from the feed.'
+                        : 'Report recorded, thank you for helping keep Stampbook clean.'
                 }, 200);
             } catch (err) {
                 return jsonResp({ ok: false, error: err.message || 'Could not record report.' }, 500);

@@ -2,7 +2,7 @@
  * Cloudflare Pages Function: /api/red-handed-prose
  *
  * Uses your existing free Cloudflare Workers AI binding (`env.AI`) strictly as a
- * prose stylist—never as the game-logic engine—to weave optional group inside jokes
+ * prose stylist, never as the game-logic engine, to weave optional group inside jokes
  * and personal details into smooth, atmospheric, murder-free dossier paragraphs.
  *
  * Strict Guardrails:

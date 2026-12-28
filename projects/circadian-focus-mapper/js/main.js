@@ -152,7 +152,7 @@
 
         verdictBox.className = `hb-verdict ${frClass === 'is-bad' ? 'is-bad' : (frClass === 'is-warn' ? 'is-warn' : '')}`;
         verdictBox.innerHTML = scored.frictionScore >= 45
-            ? `<strong>High Biological Drag (${scored.frictionScore}/100): You're spending peak hours on inbox chores.</strong><p>Hit <em>Optimize My Day</em> or drag Deep Strategy into ${HB.formatTime(wave.peakWindow.start)}&ndash;${HB.formatTime(wave.peakWindow.end)} and slide Admin into your ${HB.formatTime(wave.troughWindow.start)} trough to reclaim effortless focus without working longer.</p>`
+            ? `<strong>High Biological Drag (${scored.frictionScore}/100): You're spending peak hours on inbox chores.</strong><p>Hit <em>Optimize My Day</em> or drag Deep Strategy into ${HB.formatTime(wave.peakWindow.start)}&ndash;${HB.formatTime(wave.peakWindow.end)} and slide Admin into your ${HB.formatTime(wave.troughWindow.start)} trough to reclaim smooth focus without working longer.</p>`
             : (scored.frictionScore >= 22
                 ? `<strong>Moderate Alignment (${scored.frictionScore}/100): Close, with 1&ndash;2 easy wins left.</strong><p>Adding 15&ndash;20 minutes of outdoor morning light and dimming overhead LEDs after 9 PM sharpens your peak and pulls Melatonin onset earlier.</p>`
                 : `<strong>Clean Circadian Alignment (${scored.frictionScore}/100): Your calendar works with your clock.</strong><p>High-cognitive strategy runs during your morning peak, low-stakes admin absorbs the afternoon dip, and physical training lands near your late-day core temperature crest.</p>`);
@@ -247,7 +247,7 @@
     document.getElementById('circCopyBtn').addEventListener('click', (e) => {
         if (!lastWave || !lastScore) return;
         const lines = [
-            'OUR HUMAN BATTERIES — CIRCADIAN FOCUS BLUEPRINT',
+            'OUR HUMAN BATTERIES, CIRCADIAN FOCUS BLUEPRINT',
             `Wake: ${HB.formatTime(profile.wakeTimeMin)} | Chronotype: ${profile.chronotype} | Morning Outdoor Light: ${morningLuxMin}m | Evening Light: ${eveningLux}`,
             `Calendar Friction Score: ${lastScore.frictionScore}/100`,
             `Analytical Peak: ${HB.formatTime(lastWave.peakWindow.start)} – ${HB.formatTime(lastWave.peakWindow.end)}`,

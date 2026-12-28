@@ -7,10 +7,10 @@
   "track": "Track 07 • Social & Human Experiments",
   "oneLiner": "Run a guided 3-step weekly couple’s seminar across all 8 curriculum books (or any custom topic) with a pacing clock, Blind Debrief privacy notes, Hypothetical Test cards, and a printable Master Family Values Notebook.",
   "problem": "Turns a messy, hard-to-visualize decision into clear, interactive numbers you can test in seconds inside The Monday Seminar & Values Playbook Engine.",
-  "analogy": "Think of it like a calm flight simulator for everyday human life—letting you practice tough conversations, fairer group gatherings, or better daily habits in a zero-stakes sandbox before real life happens.",
+  "analogy": "Think of it like a calm flight simulator for everyday human life, letting you practice tough conversations, fairer group gatherings, or better daily habits in a zero-stakes sandbox before real life happens.",
   "ingredients": {
     "staticData": "Separate data file(s) (js/data/curriculumData.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
-    "liveFeeds": "None — runs 100% offline inside your browser using zero external servers or API keys.",
+    "liveFeeds": "None: runs 100% offline inside your browser using no external servers or API keys.",
     "storagePrivacy": "100% private in browser memory: nothing is sent to a server or stored in an account. Refreshing gives you a clean slate."
   },
   "howItWorksSteps": [
@@ -19,8 +19,8 @@
       "detail": "When The Monday Seminar & Values Playbook Engine opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
     },
     {
-      "title": "Step 2: Translate your inputs through plain-English rules",
-      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like buildNotebookMd) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+      "title": "Step 2: Translate your inputs through the underlying rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like buildNotebookMd) converts your choices into clean numbers, percentages, or categories using transparent formulas, no mystery black box."
     },
     {
       "title": "Step 3: Check thresholds & build verdicts",
@@ -31,7 +31,7 @@
       "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
     }
   ],
-  "workedExample": "Walkthrough in action: Select Module & Pacing Clock: Pick any of the 8 curriculum books (Frankl through Coates/Hudson) or *Custom Topic*, then click a pacing preset (5m Debrief, 15m Hypothetical, 10m Action & Log) and hit *Start Clock*. Step 1 — Blind 5-Minute Debrief: Partner A types their takeaway and clicks *Hide Note*, passes the device to Partner B to type theirs, then click *Reveal Both Notes Together*.",
+  "workedExample": "Walkthrough in action: Select Module & Pacing Clock: Pick any of the 8 curriculum books (Frankl through Coates/Hudson) or *Custom Topic*, then click a pacing preset (5m Debrief, 15m Hypothetical, 10m Action & Log) and hit *Start Clock*. Step 1, Blind 5-Minute Debrief: Partner A types their takeaway and clicks *Hide Note*, passes the device to Partner B to type theirs, then click *Reveal Both Notes Together*.",
   "keyFormulas": [],
   "elements": [
     {
@@ -101,7 +101,7 @@
       "selector": "#nbCount",
       "name": "2. Master Family Values Notebook ( 0 )",
       "kind": "Button",
-      "whatItDoes": "Triggers \"2. Master Family Values Notebook ( 0 )\"—loading a preset scenario, running a check, or switching views.",
+      "whatItDoes": "Triggers \"2. Master Family Values Notebook ( 0 )\", loading a preset scenario, running a check, or switching views.",
       "behindTheScenes": "Clicking #nbCount updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
       "howToBuild": "Create <button type=\"button\" id=\"nbCount\">2. Master Family Values Notebook ( 0 )</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
       "whereItLives": "index.html (#nbCount) → wired in js/main.js"
@@ -110,7 +110,7 @@
       "selector": "#toggleClockBtn",
       "name": "Start Clock",
       "kind": "Button",
-      "whatItDoes": "Triggers \"Start Clock\"—loading a preset scenario, running a check, or switching views.",
+      "whatItDoes": "Triggers \"Start Clock\", loading a preset scenario, running a check, or switching views.",
       "behindTheScenes": "Clicking #toggleClockBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
       "howToBuild": "Create <button type=\"button\" id=\"toggleClockBtn\">Start Clock</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
       "whereItLives": "index.html (#toggleClockBtn) → wired in js/main.js"
@@ -119,7 +119,7 @@
       "selector": "#hideABtn",
       "name": "Hide Note",
       "kind": "Button",
-      "whatItDoes": "Triggers \"Hide Note\"—loading a preset scenario, running a check, or switching views.",
+      "whatItDoes": "Triggers \"Hide Note\", loading a preset scenario, running a check, or switching views.",
       "behindTheScenes": "Clicking #hideABtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
       "howToBuild": "Create <button type=\"button\" id=\"hideABtn\">Hide Note</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
       "whereItLives": "index.html (#hideABtn) → wired in js/main.js"
@@ -128,7 +128,7 @@
       "selector": "#hideBBtn",
       "name": "Hide Note",
       "kind": "Button",
-      "whatItDoes": "Triggers \"Hide Note\"—loading a preset scenario, running a check, or switching views.",
+      "whatItDoes": "Triggers \"Hide Note\", loading a preset scenario, running a check, or switching views.",
       "behindTheScenes": "Clicking #hideBBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
       "howToBuild": "Create <button type=\"button\" id=\"hideBBtn\">Hide Note</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
       "whereItLives": "index.html (#hideBBtn) → wired in js/main.js"
@@ -165,7 +165,7 @@
     "Create a new folder named monday-seminar-engine/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
     "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
     "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/curriculumData.js) so changing words or weights never risks breaking code.",
-    "Write one clean calculation function modeled after buildNotebookMd() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Write one clean calculation function modeled after buildNotebookMd() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).",
     "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
     "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
   ],

@@ -14,7 +14,7 @@ function loadState() {
     shortRatio: 40,
     longFormOnly: true,
     notes: [
-      { id: 'n1', title: 'Dan Siegel — Hand Model of the Brain', category: 'Early Child Development & Brain Integration', thesis: 'When emotions flood the brain, the prefrontal cortex goes offline; connection must precede logic.', date: 'Starter Example' }
+      { id: 'n1', title: 'Dan Siegel, Hand Model of the Brain', category: 'Early Child Development & Brain Integration', thesis: 'When emotions flood the brain, the prefrontal cortex goes offline; connection must precede logic.', date: 'Starter Example' }
     ]
   };
 }
@@ -69,7 +69,7 @@ function renderPlate() {
     diag.innerHTML = `<strong>High Algorithmic Drift (${state.shortRatio}% short-form):</strong> You're feeding passive dopamine loops. Cut shorts in half this week by bookmarking 2 long-form playlists below.`;
   } else if (deepCount > 0 && restCount === 0) {
     diag.className = 'callout ochre';
-    diag.innerHTML = `<strong>High Theory / Zero Play — Burnout Risk:</strong> Every heavy study diet needs a pressure valve. Add 1–2 <em>Active Rest</em> categories (Domains 7–9) so learning stays joyful.`;
+    diag.innerHTML = `<strong>High Theory / Zero Play, Burnout Risk:</strong> Every heavy study diet needs a pressure valve. Add 1–2 <em>Active Rest</em> categories (Domains 7–9) so learning stays joyful.`;
   } else if (deepCount > 7) {
     diag.className = 'callout ochre';
     diag.innerHTML = `<strong>Playlist Overload (${deepCount} deep topics):</strong> Trim down to 3–5 focus categories for this 90-day season so you actually finish videos.`;

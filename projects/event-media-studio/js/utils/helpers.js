@@ -33,8 +33,8 @@ export function buildDrupalMediaBlock(state, heroContrast) {
         `  ${state.caption.trim()}`,
         '',
         `Photo Credit / Source: ${state.credit.trim()}`,
-        `Hero Text Overlay Contrast: ${heroContrast ? `${heroContrast}:1 (${heroContrast >= 4.5 ? 'PASS WCAG AA' : 'FAIL — Increase Scrim'})` : 'N/A'}`,
-        `Event Photo Release / Consent Verified: ${state.consentVerified ? 'YES — Cleared for public web, email & social' : 'PENDING — Confirm release before publishing featured portraits'}`
+        `Hero Text Overlay Contrast: ${heroContrast ? `${heroContrast}:1 (${heroContrast >= 4.5 ? 'PASS WCAG AA' : 'FAIL, Increase Scrim'})` : 'N/A'}`,
+        `Event Photo Release / Consent Verified: ${state.consentVerified ? 'YES, Cleared for public web, email & social' : 'PENDING, Confirm release before publishing featured portraits'}`
     ].join('\n');
 }
 

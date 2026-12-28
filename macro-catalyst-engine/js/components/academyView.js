@@ -1,5 +1,5 @@
 /**
- * MODULE 01: PLAIN-ENGLISH PLAYBOOK ("WHAT / WHY / HOW" + PRINCIPLES + JARGON DICTIONARY)
+ * MODULE 01: CLEAR PLAYBOOK ("WHAT / WHY / HOW" + PRINCIPLES + JARGON DICTIONARY)
  * Translates the entire 7-Skill Macro & Asymmetric Intelligence Stack into clear,
  * everyday conversational English with interactive tooltips everywhere.
  */
@@ -26,11 +26,11 @@ export function renderAcademyView(rootEl, state, callbacks) {
     rootEl.innerHTML = `
         <div class="module-hero-card">
             <div>
-                <p class="terminal-kicker">MODULE_01 // PLAIN-ENGLISH PLAYBOOK &amp; SYSTEM GUIDE</p>
+                <p class="terminal-kicker">MODULE_01 // CLEAR PLAYBOOK &amp; SYSTEM GUIDE</p>
                 <h2 class="section-title">${escapeHtml(ACADEMY_CONTENT.whatItMeans.title)}</h2>
                 <p class="section-sub">${autoJargon(ACADEMY_CONTENT.whatItMeans.lead)}</p>
                 <p class="tip-hint-strip">
-                    <strong>Tip:</strong> Anywhere you see a <span class="jargon-tip" tabindex="0" role="button" data-jargon-key="asymmetry">dotted green word</span> in this workbench, hover or tap it for an instant plain-English definition.
+                    <strong>Tip:</strong> Anywhere you see a <span class="jargon-tip" tabindex="0" role="button" data-jargon-key="asymmetry">dotted green word</span> in this workbench, hover or tap it for an instant clear definition.
                 </p>
             </div>
             <div class="hero-quick-actions">
@@ -116,7 +116,7 @@ export function renderAcademyView(rootEl, state, callbacks) {
                 <span class="meta-chip is-good">PHYSICAL + MENTAL + CIVIC</span>
             </div>
             <p class="panel-lead">
-                Paid Wall Street ${autoJargon('ESG')} scores are locked behind paywalls—and worse, they usually only measure financial risk <em>to the company</em>, often giving oil giants or addictive social-media companies flattering ratings. Our transparent <strong>0–100 Planet &amp; Human Environment Score</strong> audits every ticker across <strong>16 explained factors</strong> (and enforces a <strong>Severe Harm Cap</strong> so heavy harm in any one area can never be hidden). Flip on <strong>MODE_07 // PLANET &amp; HUMAN FIRST</strong> to weight this score at 40% of all rankings, or toggle <strong>&gt;75 ENV ONLY</strong> in the top bar to hide every ticker scoring 75 or below everywhere:
+                Paid Wall Street ${autoJargon('ESG')} scores are locked behind paywalls, and worse, they usually only measure financial risk <em>to the company</em>, often giving oil giants or addictive social-media companies flattering ratings. Our transparent <strong>0–100 Planet &amp; Human Environment Score</strong> audits every ticker across <strong>16 explained factors</strong> (and enforces a <strong>Severe Harm Cap</strong> so heavy harm in any one area can never be hidden). Flip on <strong>MODE_07 // PLANET &amp; HUMAN FIRST</strong> to weight this score at 40% of all rankings, or toggle <strong>&gt;75 ENV ONLY</strong> in the top bar to hide every ticker scoring 75 or below everywhere:
             </p>
             <div class="three-col-grid">
                 <article class="sub-card is-accent-left">
@@ -158,7 +158,7 @@ export function renderAcademyView(rootEl, state, callbacks) {
         <!-- THE 11 INVESTMENT PRINCIPLES -->
         <section class="panel-card">
             <h3 class="panel-heading">&gt; 05. THE 11 INVESTMENT PRINCIPLES POWERING THIS WORKBENCH</h3>
-            <p class="panel-lead">Great investors often clash because they prioritize different principles. Inside the Daily Board and Ticker X-Ray, you will always see a <strong>Principle Conflict Resolver</strong> telling you which rule is winning right now—and why.</p>
+            <p class="panel-lead">Great investors often clash because they prioritize different principles. Inside the Daily Board and Ticker X-Ray, you will always see a <strong>Principle Conflict Resolver</strong> telling you which rule is winning right now, and why.</p>
             <div class="principles-grid">
                 ${CORE_PRINCIPLES.map(pr => `
                     <article class="principle-card">
@@ -170,10 +170,10 @@ export function renderAcademyView(rootEl, state, callbacks) {
             </div>
         </section>
 
-        <!-- SEARCHABLE PLAIN-ENGLISH JARGON DICTIONARY -->
+        <!-- SEARCHABLE CLEAR JARGON DICTIONARY -->
         <section class="panel-card">
             <div class="panel-head-row">
-                <h3 class="panel-heading">&gt; 06. SEARCHABLE PLAIN-ENGLISH JARGON DICTIONARY (${allTerms.length} TERMS)</h3>
+                <h3 class="panel-heading">&gt; 06. SEARCHABLE CLEAR JARGON DICTIONARY (${allTerms.length} TERMS)</h3>
                 <input
                     type="search"
                     id="glossarySearchInput"
@@ -184,7 +184,7 @@ export function renderAcademyView(rootEl, state, callbacks) {
                 >
             </div>
             <div class="glossary-grid">
-                ${filteredTerms.length === 0 ? '<p class="muted-note">No matching term found—try clearing your filter.</p>' : filteredTerms.map(([, item]) => `
+                ${filteredTerms.length === 0 ? '<p class="muted-note">No matching term found, try clearing your filter.</p>' : filteredTerms.map(([, item]) => `
                     <article class="glossary-item">
                         <h4>${escapeHtml(item.title)}</h4>
                         <p class="gl-plain">${escapeHtml(item.plain)}</p>

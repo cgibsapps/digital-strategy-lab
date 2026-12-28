@@ -1,24 +1,24 @@
-# Sample DNA & Missing Mixtapes — Complete Guide & Step-by-Step User Manual
+# Sample DNA & Missing Mixtapes, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 01 — Clear Stories & Everyday Explainers  
+**Track:** Track 01, Clear Stories & Everyday Explainers  
 **Category Tag:** Music History • Copyright Math  
 **Live Tool:** `https://cgibsonlab.com/projects/sample-dna-explainer/`  
 **Source Folder:** `/projects/sample-dna-explainer/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/sample-dna-explainer))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Trace famous breakbeats from 1969 soul B-sides to modern records, then compare Master Samples vs. Interpolations to see why clearing one loop keeps classic mixtapes off streaming.
 
-Trace famous musical lineage chains from 1960s/70s soul and funk breakbeats into hip-hop, R&B, and electronic classics—then test how Master Sample vs. Interpolation clearances split royalties and keep beloved mixtapes off streaming platforms.
+Trace famous musical lineage chains from 1960s/70s soul and funk breakbeats into hip-hop, R&B, and electronic classics, then test how Master Sample vs. Interpolation clearances split royalties and keep beloved mixtapes off streaming platforms.
 
 ## 2. Why It Works (The Problem, Logic & Takeaway)
 
-* **The Real-World Problem It Solves:** Music fans constantly wonder why iconic mixtapes or classic 1990s tracks are missing from Spotify or sound slightly re-recorded—because music copyright splits every song into two separate legal rights that rarely get explained in plain English.
+* **The Real-World Problem It Solves:** Music fans constantly wonder why iconic mixtapes or classic 1990s tracks are missing from Spotify or sound slightly re-recorded, because music copyright splits every song into two separate legal rights that rarely get explained directly.
 * **Why This Approach Works:** Explore 5 legendary musical DNA chains, compare Master Sample vs. Interpolation vs. Original Composition side-by-side, and use the interactive Royalty Split Simulator to see how clearing 1–3 samples affects an artist’s actual take-home percentage.
-* **The Bigger Takeaway:** Turns notoriously dense intellectual-property and publishing law into an engaging, plain-English cultural explainer anyone can understand in 30 seconds.
+* **The Bigger Takeaway:** Turns notoriously dense intellectual-property and publishing law into an engaging, cultural explainer anyone can understand in 30 seconds.
 
 ## 3. How It Works Under the Hood (Architecture & Capabilities)
 
@@ -32,19 +32,19 @@ Trace famous musical lineage chains from 1960s/70s soul and funk breakbeats into
 | :--- | :--- |
 | `index.html` | Semantic page structure, onboarding framing, walkthrough drawer, and live workspace containers (+ automatic Lab Jargon Tooltips). |
 | `js/data/sampleChainsData.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: The , James Brown , Labi Siffre , The Honey Drippers , Why Classic 2000s Mixtapes Disappear). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
 
 ### Quick-Start Walkthrough (How to Give It a Spin & Strategy Context)
-1. Music fans constantly wonder why iconic mixtapes or classic 1990s tracks are missing from Spotify or sound slightly re-recorded—because music copyright splits every song into two separate legal rights that rarely get explained in plain English.
+1. Music fans constantly wonder why iconic mixtapes or classic 1990s tracks are missing from Spotify or sound slightly re-recorded, because music copyright splits every song into two separate legal rights that rarely get explained directly.
 2. Explore 5 legendary musical DNA chains, compare Master Sample vs. Interpolation vs. Original Composition side-by-side, and use the interactive Royalty Split Simulator to see how clearing 1–3 samples affects an artist’s actual take-home percentage.
-3. Turns notoriously dense intellectual-property and publishing law into an engaging, plain-English cultural explainer anyone can understand in 30 seconds.
+3. Turns notoriously dense intellectual-property and publishing law into an engaging, cultural explainer anyone can understand in 30 seconds.
 4. Every recorded song actually has two separate copyrights : the Master Recording (the actual audio file, usually owned by a label) and the Publishing / Composition (the melody and lyrics, owned by songwriters).
-5. Using a 4-second audio clip requires permission and fees from both owners—which is why an artist who re-plays the melody with studio musicians (an Interpolation ) skips the Master fee, and why sample-heavy mixtapes can take a decade to clear for streaming.
-6. Trace a famous Sample DNA chain: Click any lineage pill—like The “Amen Break” (1969) , James Brown “Funky Drummer” (1970) , or Labi Siffre “I Got The...” (1975) —to follow how one 6-second groove shaped decades of genres.
-7. Compare Master Sample vs. Interpolation: Read the plain-English legal decoder showing which copyright owners have to say “yes” for each approach.
+5. Using a 4-second audio clip requires permission and fees from both owners, which is why an artist who re-plays the melody with studio musicians (an Interpolation ) skips the Master fee, and why sample-heavy mixtapes can take a decade to clear for streaming.
+6. Trace a famous Sample DNA chain: Click any lineage pill, like The “Amen Break” (1969) , James Brown “Funky Drummer” (1970) , or Labi Siffre “I Got The...” (1975), to follow how one 6-second groove shaped decades of genres.
+7. Compare Master Sample vs. Interpolation: Read the clear legal decoder showing which copyright owners have to say “yes” for each approach.
 8. Test the Clearance Royalty Simulator: Toggle Direct Audio Sample vs. Re-Played Interpolation and slide Number of Samples in Track (1 to 3) to see how fast the new artist’s royalty share shrinks (and why mixtapes get blocked).
 9. Share the explainer: Click Copy Sample DNA Summary to share the lineage and clearance math.
 
@@ -76,11 +76,11 @@ Use these controls to run checks, add/remove custom rows, reset defaults, copy f
 
 ## 5. Key Jargon Decoded (Live Hover/Tap Tooltips Inside This Tool)
 
-Every specialized term below is automatically underlined with a dotted accent inside the live tool—hover (desktop) or tap (mobile) any of them for a quick plain-English explanation:
+Every specialized term below is automatically underlined with a dotted accent inside the live tool, hover (desktop) or tap (mobile) any of them for a quick explanation:
 
-| Term | Plain-English Meaning | Why It Matters |
+| Term | What It Means | Why It Matters |
 | :--- | :--- | :--- |
-| **Master Rights (Sound Recording)** | Ownership of the actual recorded audio track you hear (usually owned by a record label or an independent artist)—separate from the underlying written lyrics and melody ('publishing'). | This is why Taylor Swift re-recorded her albums: owning the publishing let her record brand-new masters. |
+| **Master Rights (Sound Recording)** | Ownership of the actual recorded audio track you hear (usually owned by a record label or an independent artist), separate from the underlying written lyrics and melody ('publishing'). | This is why Taylor Swift re-recorded her albums: owning the publishing let her record brand-new masters. |
 | **Interpolation vs. Sample** | A 'sample' lifts a piece of the original audio recording (requiring two licenses: master + publishing). An 'interpolation' re-records or re-sings the melody from scratch (requiring only publishing clearance). | Often much cheaper to clear legally than sampling the original track. |
 
 ## 6. Tips, URL Parameters & Local Preview

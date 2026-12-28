@@ -10,7 +10,7 @@ export const SOP_PLAYBOOKS = {
                 title: '1. Local Environment & Repo Setup',
                 steps: [
                     `Spin up a fresh local WordPress instance matching ${v.hostName}'s active PHP 8.2+ and MySQL versions.`,
-                    `Create a dedicated child theme folder (wp-content/themes/${v.clientSlug}-child/) with style.css and functions.php — NEVER edit parent theme files.`,
+                    `Create a dedicated child theme folder (wp-content/themes/${v.clientSlug}-child/) with style.css and functions.php, NEVER edit parent theme files.`,
                     `Initialize GitHub repository under ${v.agencyName} org with a clean .gitignore excluding wp-config.php, uploads/, cache/, and .DS_Store.`
                 ]
             },
@@ -18,7 +18,7 @@ export const SOP_PLAYBOOKS = {
                 title: '2. Branching & Clean Coding Standards',
                 steps: [
                     'Keep main synced to production and staging synced to the online staging server; do all feature/bug work in short-lived feature/* branches.',
-                    'Enqueue child styles/scripts cleanly via wp_enqueue_scripts() with version cache-busting — zero inline CSS hacks.',
+                    'Enqueue child styles/scripts cleanly via wp_enqueue_scripts() with version cache-busting, zero inline CSS hacks.',
                     'Sanitize/escape all PHP template outputs, read the actual error message before rewriting ten files over a missing semicolon, and verify any outside contractor lets you speak directly to the person who built their portfolio work.'
                 ]
             },
@@ -86,7 +86,7 @@ export const SOP_PLAYBOOKS = {
         label: 'Post-Launch Client Divi Editing Guide',
         audience: 'Client Staff & Non-Technical Editors (Offboarding)',
         cadence: 'Delivered With Every Site Launch',
-        summary: (v) => `Plain-English welcome guide empowering the ${v.clientName} team to safely edit text, photos, and posts on ${v.domain} using ${v.builderName}.`,
+        summary: (v) => `Clear welcome guide empowering the ${v.clientName} team to safely edit text, photos, and posts on ${v.domain} using ${v.builderName}.`,
         sections: (v) => [
             {
                 title: '1. Logging In & Editing Text Safely',
@@ -106,7 +106,7 @@ export const SOP_PLAYBOOKS = {
             {
                 title: '3. What NOT to Click (Leave to Your Care Plan)',
                 steps: [
-                    `Please do NOT click "Update Now" on WordPress core, ${v.builderName}, or plugins — ${v.agencyName} tests every update safely on ${v.hostName} Staging first so your live site never breaks.`,
+                    `Please do NOT click "Update Now" on WordPress core, ${v.builderName}, or plugins, ${v.agencyName} tests every update safely on ${v.hostName} Staging first so your live site never breaks.`,
                     'Avoid adding new random third-party plugins without checking with your Account Executive first.'
                 ]
             },

@@ -239,7 +239,7 @@
     document.getElementById('ultCopyBtn').addEventListener('click', (e) => {
         if (!lastSim) return;
         const txt = [
-            'OUR HUMAN BATTERIES — ULTRADIAN FOCUS CADENCE',
+            'OUR HUMAN BATTERIES, ULTRADIAN FOCUS CADENCE',
             `Wave: ${workMin} min work / ${breakMin} min break (${DATA.breakTypes[breakQuality].label})`,
             `Task Type: ${taskDepth === 'deep' ? 'Deep Analytical / Creative' : 'Modular Admin'}`,
             `Projected Deep Output (6h): ${lastSim.activeRun.deepOutputHrs} hrs | End Battery: ${lastSim.activeRun.endBattery}%`,

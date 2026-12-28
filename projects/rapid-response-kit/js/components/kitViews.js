@@ -19,7 +19,7 @@ export function renderKitInputs(container, state) {
 
         <div class="rr-form-grid">
             <div>
-                <label class="field-label" for="rrHeadline">Plain-English Headline</label>
+                <label class="field-label" for="rrHeadline">Clear Headline</label>
                 <input id="rrHeadline" class="field-input" value="${escapeHtml(state.headline)}">
             </div>
             <div>
@@ -55,7 +55,7 @@ export function renderToneInner(tone) {
         parts.push(`Charged term(s) flagged: ${tone.hits.map(h => `"${escapeHtml(h.word)}" → try ${escapeHtml(h.suggestion)}`).join('; ')}.`);
     }
     if (tone.missingReceipt) {
-        parts.push('Missing primary source receipt — add the exact document or filing date before publishing.');
+        parts.push('Missing primary source receipt, add the exact document or filing date before publishing.');
     }
     return `<strong>⚠ Fact-First Tone Check:</strong> ${parts.join(' ')}`;
 }

@@ -72,17 +72,17 @@ export function mountStockMarket(root, appState, onRegisterScenario) {
             const bestAsk = local.asks[0].price;
             const bestBid = local.bids[0].price;
             if (local.orderSide === 'buy' && lp >= bestAsk) {
-                local.lastTape = `LIMIT BUY at $${lp.toFixed(2)} crossed the Ask ($${bestAsk.toFixed(2)}) — filled immediately at $${bestAsk.toFixed(2)} with $0 unwanted slippage!`;
+                local.lastTape = `LIMIT BUY at $${lp.toFixed(2)} crossed the Ask ($${bestAsk.toFixed(2)}), filled immediately at $${bestAsk.toFixed(2)} with $0 unwanted slippage!`;
                 rebuildBookAround(bestAsk);
             } else if (local.orderSide === 'sell' && lp <= bestBid) {
-                local.lastTape = `LIMIT SELL at $${lp.toFixed(2)} met the Bid ($${bestBid.toFixed(2)}) — filled cleanly at $${bestBid.toFixed(2)}!`;
+                local.lastTape = `LIMIT SELL at $${lp.toFixed(2)} met the Bid ($${bestBid.toFixed(2)}), filled cleanly at $${bestBid.toFixed(2)}!`;
                 rebuildBookAround(bestBid);
             } else {
                 const targetBook = local.orderSide === 'buy' ? local.bids : local.asks;
                 targetBook.push({ price: Number(lp.toFixed(2)), qty });
                 targetBook.sort((a, b) => local.orderSide === 'buy' ? b.price - a.price : a.price - b.price);
                 if (targetBook.length > 6) targetBook.pop();
-                local.lastTape = `LIMIT ${local.orderSide.toUpperCase()} ${qty.toLocaleString()} shares @ $${lp.toFixed(2)} is now resting on the order book — waiting for a counterparty without moving the market!`;
+                local.lastTape = `LIMIT ${local.orderSide.toUpperCase()} ${qty.toLocaleString()} shares @ $${lp.toFixed(2)} is now resting on the order book, waiting for a counterparty without moving the market!`;
             }
             local.priceHistory.push({ x: local.tick, y: local.midPrice });
         }
@@ -92,14 +92,14 @@ export function mountStockMarket(root, appState, onRegisterScenario) {
         local.tick++;
         if (kind === 'beat') {
             rebuildBookAround(local.midPrice * 1.12);
-            local.lastTape = `HEADLINE: Earnings Beat +24%! Sellers instantly yanked cheap Ask orders higher — price gapped up to $${local.midPrice.toFixed(2)} before retail traders could react.`;
+            local.lastTape = `HEADLINE: Earnings Beat +24%! Sellers instantly yanked cheap Ask orders higher, price gapped up to $${local.midPrice.toFixed(2)} before retail traders could react.`;
         } else if (kind === 'scandal') {
             rebuildBookAround(local.midPrice * 0.84);
-            local.lastTape = `HEADLINE: CFO Resigns Unexpectedly! Buyers pulled Bids downward — market price gapped down -16% to $${local.midPrice.toFixed(2)}.`;
+            local.lastTape = `HEADLINE: CFO Resigns Unexpectedly! Buyers pulled Bids downward, market price gapped down -16% to $${local.midPrice.toFixed(2)}.`;
         } else if (kind === 'split') {
             local.sharesOutM *= 4;
             rebuildBookAround(local.midPrice / 4);
-            local.lastTape = `4-FOR-1 STOCK SPLIT: Share price cut to $${local.midPrice.toFixed(2)}, share count quadrupled to ${local.sharesOutM}M — notice total Market Cap stayed 100% IDENTICAL!`;
+            local.lastTape = `4-FOR-1 STOCK SPLIT: Share price cut to $${local.midPrice.toFixed(2)}, share count quadrupled to ${local.sharesOutM}M, notice total Market Cap stayed 100% IDENTICAL!`;
         }
         local.priceHistory.push({ x: local.tick, y: local.midPrice });
     }
@@ -132,7 +132,7 @@ export function mountStockMarket(root, appState, onRegisterScenario) {
         root.innerHTML = `
             <div class="ftm-sim-card">
                 <div class="ftm-sim-head">
-                    <h3>Live Exchange Order Book — Apex Robotics (APX)</h3>
+                    <h3>Live Exchange Order Book, Apex Robotics (APX)</h3>
                     <div class="ftm-preset-row">
                         <button type="button" class="ftm-preset-btn" data-shock="beat">News: Earnings Beat (+12%)</button>
                         <button type="button" class="ftm-preset-btn" data-shock="scandal">News: Exec Exit (-16%)</button>
@@ -176,7 +176,7 @@ export function mountStockMarket(root, appState, onRegisterScenario) {
                             <h4>Share Price Illusion Check</h4>
                             <p class="ftm-muted-sm" style="margin:0;">
                                 <strong>APX:</strong> $${local.midPrice.toFixed(2)} &times; ${local.sharesOutM}M shares = <strong>${fmtMoney(marketCap)} Market Cap</strong>.<br>
-                                <strong>Compare:</strong> A rival at <strong>$400/sh</strong> with only 25M shares is only worth <strong>$10.00B</strong>—half the size despite a higher sticker price!
+                                <strong>Compare:</strong> A rival at <strong>$400/sh</strong> with only 25M shares is only worth <strong>$10.00B</strong>: half the size despite a higher sticker price!
                             </p>
                         </div>
                     </div>
@@ -396,7 +396,7 @@ export function mountWallStreetZoo(root, appState, onRegisterScenario) {
                                 <strong>Your Short P/L: ${shortPL >= 0 ? '+' : ''}${fmtExactMoney(shortPL)}</strong>
                                 ${local.shortMovePct < 0
                                     ? ` — The stock dropped ${Math.abs(local.shortMovePct)}%, so you buy shares back cheaper and pocket the difference. Even if it goes bankrupt (-100%), max profit is capped at +$10,000.`
-                                    : ` — The stock rallied +${local.shortMovePct}%! Because you MUST buy shares back at $${(100 + local.shortMovePct).toFixed(0)} to return them, your loss (${fmtExactMoney(shortPL)}) can exceed 100% of your bet—forcing panicked short-covering that fuels a <strong>Short Squeeze</strong>!`}
+                                    : ` — The stock rallied +${local.shortMovePct}%! Because you MUST buy shares back at $${(100 + local.shortMovePct).toFixed(0)} to return them, your loss (${fmtExactMoney(shortPL)}) can exceed 100% of your bet, forcing panicked short-covering that fuels a <strong>Short Squeeze</strong>!`}
                             </div>
                         </div>
                     </div>
@@ -555,7 +555,7 @@ export function mountBondsOptionsLeverage(root, appState, onRegisterScenario) {
                         <div class="ftm-kpi-sub">Loss on your cash: ${Math.max(-100, equityLossPct).toFixed(0)}% (Debt owed: ${fmtMoney(debt)})</div>
                     </div>
                     <div class="ftm-verdict-box ${isWiped ? 'is-danger' : (isMarginCall ? 'is-warn' : 'is-good')}" style="margin-top:0.65rem;">
-                        <strong>${isWiped ? '100% WIPED OUT!' : (isMarginCall ? 'FORCED MARGIN CALL!' : 'Surviving — For Now')}</strong><br>
+                        <strong>${isWiped ? '100% WIPED OUT!' : (isMarginCall ? 'FORCED MARGIN CALL!' : 'Surviving, For Now')}</strong><br>
                         At <strong>${local.leverage}x leverage</strong>, a routine <strong>-${wipeoutDrop.toFixed(0)}% drop</strong> wipes out 100% of your cash (and brokers liquidate you even earlier around 25% maintenance margin!).
                     </div>
                 </div>

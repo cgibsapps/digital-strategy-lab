@@ -1,14 +1,14 @@
-# Support Ticket Translator & Router — Complete Guide & Step-by-Step User Manual
+# Support Ticket Translator & Router, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 06 — Building & Checking Better Websites and Emails  
+**Track:** Track 06, Building & Checking Better Websites and Emails  
 **Category Tag:** Support Triage • Dev Alignment  
 **Live Tool:** `https://cgibsonlab.com/projects/agency-support-router/`  
 **Source Folder:** `/projects/agency-support-router/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/agency-support-router))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Turn vague “the site looks weird” client emails into reproducible, developer-ready tickets routed to the right person.
 
@@ -34,8 +34,8 @@ Turn vague client emails (“our site looks weird on my phone!”) into instant 
 | `js/components/outputCards.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/components/ticketPicker.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/data/supportCases.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit. |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine — key functions: `escapeHtml, buildMondayTicket, buildAeReply, copyToClipboard`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine, key functions: `escapeHtml, buildMondayTicket, buildAeReply, copyToClipboard`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
@@ -62,7 +62,7 @@ As you move top-to-bottom (or across panels), the interactive workspace is organ
 * **Why I Built This**
 * **Quick 30-Second Test Drive**
 * **2A. Structured Monday.com Dev Ticket**
-* **2B. 3-Question Plain-English AE Reply**
+* **2B. 3-Question Clear AE Reply**
 * **1. Incoming Client Support Email**
 
 **3. Action, Calculation & Export Buttons**
@@ -71,11 +71,11 @@ Use these controls to run checks, add/remove custom rows, reset defaults, copy f
 
 ## 5. Key Jargon Decoded (Live Hover/Tap Tooltips Inside This Tool)
 
-Every specialized term below is automatically underlined with a dotted accent inside the live tool—hover (desktop) or tap (mobile) any of them for a quick plain-English explanation:
+Every specialized term below is automatically underlined with a dotted accent inside the live tool, hover (desktop) or tap (mobile) any of them for a quick explanation:
 
-| Term | Plain-English Meaning | Why It Matters |
+| Term | What It Means | Why It Matters |
 | :--- | :--- | :--- |
-| **DNS (Domain Name System)** | The internet’s master phonebook—translating human website names (like cgibsonlab.com) into the computer server IP addresses that load the site and deliver email. | One sloppy DNS edit during a website launch can accidentally break company email overnight. |
+| **DNS (Domain Name System)** | The internet’s master phonebook, translating human website names (like cgibsonlab.com) into the computer server IP addresses that load the site and deliver email. | One sloppy DNS edit during a website launch can accidentally break company email overnight. |
 | **SMTP (Simple Mail Transfer Protocol)** | The behind-the-scenes postal delivery engine that hands outgoing emails from one mail server to another across the internet. | Misconfigured SMTP settings are a top reason website contact forms silently stop sending notifications. |
 
 ## 6. Tips, URL Parameters & Local Preview

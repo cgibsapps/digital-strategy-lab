@@ -1,14 +1,14 @@
-# Content Ops Capacity & Triage Simulator — Complete Guide & Step-by-Step User Manual
+# Content Ops Capacity & Triage Simulator, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 05 — Running Teams, Deadlines & Big Campaigns  
+**Track:** Track 05, Running Teams, Deadlines & Big Campaigns  
 **Category Tag:** Team Bandwidth • Intake  
 **Live Tool:** `https://cgibsonlab.com/projects/ops-triage/`  
 **Source Folder:** `/projects/ops-triage/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/ops-triage))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Visualize what happens when urgent requests pile onto a lean content team, and show clear trade-offs before burnout hits.
 
@@ -18,7 +18,7 @@ Interactive operational governance sandbox demonstrating intake prioritization, 
 
 * **The Real-World Problem It Solves:** When Advancement, Admissions, Academic Affairs, Legal, and Executive Comms all treat their requests as urgent, unstructured intake leads to missed deadlines, skipped QA checks, and team burnout.
 * **Why This Approach Works:** Pick an institutional crunch scenario, adjust internal team and freelancer hours, toggle Legal and WCAG/Editorial QA buffers, and route each request (In-House, Freelance, or Defer) to balance the sprint.
-* **The Bigger Takeaway:** This models how I turn chaotic stakeholder requests into transparent capacity trade-offs—protecting rapid-response agility and review quality while giving leadership a clear prioritization brief.
+* **The Bigger Takeaway:** This models how I turn chaotic stakeholder requests into transparent capacity trade-offs, protecting rapid-response agility and review quality while giving leadership a clear prioritization brief.
 
 ## 3. How It Works Under the Hood (Architecture & Capabilities)
 
@@ -35,8 +35,8 @@ Interactive operational governance sandbox demonstrating intake prioritization, 
 | `js/components/resourceControls.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/components/warRoomDashboard.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/data/scenarios.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: Tier 1 • Rapid Response, Tier 2 • Priority Campaign, Tier 3 • Evergreen / Routine, University Giving Day + Breaking News, Breaking Federal Research Grant Landing Page & Press Kit). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine — key functions: `escapeHtml, buildTriageBrief, copyToClipboard`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine, key functions: `escapeHtml, buildTriageBrief, copyToClipboard`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
@@ -44,10 +44,10 @@ Interactive operational governance sandbox demonstrating intake prioritization, 
 ### Quick-Start Walkthrough (Guide, Walkthrough & What Prompted This Tool)
 1. When Advancement, Admissions, Academic Affairs, Legal, and Executive Comms all treat their requests as urgent, unstructured intake leads to missed deadlines, skipped QA checks, and team burnout.
 2. Pick an institutional crunch scenario, adjust internal team and freelancer hours, toggle Legal and WCAG/Editorial QA buffers, and route each request (In-House, Freelance, or Defer) to balance the sprint.
-3. This models how I turn chaotic stakeholder requests into transparent capacity trade-offs—protecting rapid-response agility and review quality while giving leadership a clear prioritization brief.
-4. Most content teams don’t have a talent problem—they have a volume and priority problem. Inside a busy university or national nonprofit, Admissions, Advancement, Legal, and Executive Comms all have real deadlines, and every single one feels urgent to the person asking.
+3. This models how I turn chaotic stakeholder requests into transparent capacity trade-offs, protecting rapid-response agility and review quality while giving leadership a clear prioritization brief.
+4. Most content teams don’t have a talent problem, they have a volume and priority problem. Inside a busy university or national nonprofit, Admissions, Advancement, Legal, and Executive Comms all have real deadlines, and every single one feels urgent to the person asking.
 5. Without a clear way to measure team bandwidth, “yes” becomes the default answer. That is how people end up working nights, skipping accessibility checks, or scrambling when breaking news drops. This simulator turns gut-feel debates into simple capacity math so leadership can see the real trade-offs before committing the team.
-6. Spot the initial crunch: The tool opens on University Giving Day + Breaking News with all six requests piled onto the core team—putting utilization at 155% (60 hours over capacity).
+6. Spot the initial crunch: The tool opens on University Giving Day + Breaking News with all six requests piled onto the core team, putting utilization at 155% (60 hours over capacity).
 7. Test cutting corners: Toggle the Legal or Editorial & WCAG QA buffers to Bypassed . Utilization drops on paper, but the Risk Index spikes because high-stakes pages ship without review. Turn both buffers back to Protected .
 8. Route the work: Keep Tier-1 items In-House , route the Giving Day Appeal to a Freelancer (notice how review hours still stay in-house), keep the Financial Aid Guide in-house, and click Defer on the two Tier-3 evergreen requests.
 9. Grab the brief: Core utilization lands right at the 85% sustainable ceiling (leaving a 17-hour rapid-response cushion), and the Leadership Prioritization Brief updates automatically to copy and share. (Or click Auto-Balance Sprint to see it in one click.)
@@ -81,12 +81,12 @@ Use these controls to run checks, add/remove custom rows, reset defaults, copy f
 
 ## 5. Key Jargon Decoded (Live Hover/Tap Tooltips Inside This Tool)
 
-Every specialized term below is automatically underlined with a dotted accent inside the live tool—hover (desktop) or tap (mobile) any of them for a quick plain-English explanation:
+Every specialized term below is automatically underlined with a dotted accent inside the live tool, hover (desktop) or tap (mobile) any of them for a quick explanation:
 
-| Term | Plain-English Meaning | Why It Matters |
+| Term | What It Means | Why It Matters |
 | :--- | :--- | :--- |
-| **WCAG (Web Content Accessibility Guidelines)** | The international rulebook for making websites usable by everyone—including people using screen readers, keyboards, or needing strong color contrast. | Accessible pages aren’t just the right thing to build; they are cleaner, faster, and easier for everyone to read. |
-| **QA (Quality Assurance)** | Systematically testing a website, email, or app before launch—checking links, mobile screens, dark mode, and forms—so real users don’t hit bugs. | Five minutes of disciplined QA saves hours of frantic post-launch apologies. |
+| **WCAG (Web Content Accessibility Guidelines)** | The international rulebook for making websites usable by everyone, including people using screen readers, keyboards, or needing strong color contrast. | Accessible pages aren’t just the right thing to build; they are cleaner, faster, and easier for everyone to read. |
+| **QA (Quality Assurance)** | Systematically testing a website, email, or app before launch, checking links, mobile screens, dark mode, and forms, so real users don’t hit bugs. | Five minutes of disciplined QA saves hours of frantic post-launch apologies. |
 | **Higher-Ed Advancement** | The combined umbrella of university fundraising, alumni relations, and donor communications that builds long-term financial support for a school. | Every click of friction on an advancement page costs real scholarship and research dollars. |
 
 ## 6. Tips, URL Parameters & Local Preview

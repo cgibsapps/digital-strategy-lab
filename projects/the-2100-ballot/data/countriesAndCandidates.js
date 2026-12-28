@@ -1,5 +1,5 @@
 /**
- * The 2100 Ballot — Countries, Eras, and Non-Partisan Policy Archetypes
+ * The 2100 Ballot, Countries, Eras, and Non-Partisan Policy Archetypes
  * Calibrated to EDGAR 2026 (2025 global inventory: 55.0 GtCO2e incl. LULUCF / 54.1 Gt excl. LULUCF),
  * UNEP Emissions Gap Report 2026 ("The Point of Return"), and Climate Action Tracker Nov 2026 (COP31).
  */
@@ -84,7 +84,7 @@ export const ARCHETYPES = [
         capexIntensity: 40,
         summary: 'Keeps climate pledges on paper and lets renewables grow organically, but avoids politically risky coal closures, carbon pricing, or permitting fights.',
         upside: 'Lowest immediate voter pushback and minimal near-term disruption to incumbent utilities or automakers.',
-        tradeoff: 'Mirrors the stalled 2021–2026 global path (~2.7°C), quietly pushing trillions in adaptation bills onto homeowners and taxpayers.'
+        tradeoff: 'Mirrors the stalled 2021–2026 global path (~2.7°C), silently pushing trillions in adaptation bills onto homeowners and taxpayers.'
     },
     {
         code: 2,
@@ -101,7 +101,7 @@ export const ARCHETYPES = [
         cdrContribution: 0.30,
         backlashScore: 34,
         capexIntensity: 82,
-        summary: 'Treats solar, batteries, modern grids, nuclear baseload, and EVs as national security and industrial dominance—investing heavily to make clean power the cheapest choice.',
+        summary: 'Treats solar, batteries, modern grids, nuclear baseload, and EVs as national security and industrial dominance, investing heavily to make clean power the cheapest choice.',
         upside: 'Triggers Wright’s Law cost drops that spill across borders, letting clean energy win on pure economics even in reluctant nations.',
         tradeoff: 'Requires large upfront public/private capital, faster grid permitting, and managing critical-mineral supply chains.'
     },
@@ -144,7 +144,7 @@ export const COUNTRIES = [
         roleSummary: 'Largest emitter (~29.5%) and the manufacturing engine slashing global solar, battery, and EV prices.',
         contextNotes: {
             0: 'Extends domestic coal fleets and slows grid integration, stalling the clean-tech cost curve.',
-            1: 'Keeps building record solar/EVs while continuing to permit backup coal plants—flat emissions through 2030.',
+            1: 'Keeps building record solar/EVs while continuing to permit backup coal plants, flat emissions through 2030.',
             2: 'Pairs grid storage and UHV transmission with clean-tech export dominance, peaking coal sharply.',
             3: 'Rapid coal phase-down, industrial steel/cement electrification, and heavy methane & carbon removal rollout.'
         }

@@ -1,18 +1,18 @@
-# Multivariate & Segment Metrics Lab — Complete Guide & Step-by-Step User Manual
+# Multivariate & Segment Metrics Lab, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 02 — Honest Money, Odds & Deal Calculators  
+**Track:** Track 02, Honest Money, Odds & Deal Calculators  
 **Category Tag:** BYO A/B Calc • 95% Confidence • MPP  
 **Live Tool:** `https://cgibsonlab.com/projects/multivariate-segment-lab/`  
 **Source Folder:** `/projects/multivariate-segment-lab/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/multivariate-segment-lab))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Drop in your own A/B test sends, clicks, and conversions for instant 95% z-test confidence and sample-size guidance, or test how Apple Mail Privacy Protection skews open rates.
 
-Enter or paste your own real A/B or Multivariate test numbers (Sends, Clicks, Conversions from Braze, Mailchimp, or Excel) for instant 95% statistical significance and sample-size guidance—or explore our 500,000-subscriber Apple MPP media benchmark lab.
+Enter or paste your own real A/B or Multivariate test numbers (Sends, Clicks, Conversions from Braze, Mailchimp, or Excel) for instant 95% statistical significance and sample-size guidance, or explore our 500,000-subscriber Apple MPP media benchmark lab.
 
 ## 2. Why It Works (The Problem, Logic & Takeaway)
 
@@ -34,8 +34,8 @@ Enter or paste your own real A/B or Multivariate test numbers (Sends, Clicks, Co
 | `index.html` | Semantic page structure, onboarding framing, walkthrough drawer, and live workspace containers (+ automatic Lab Jargon Tooltips). |
 | `js/components/segmentViews.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/data/segmentsData.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: All 500k Subscribers, Cell A (Control): Generic Subject + Standard CTA, Cell B: Curiosity Subject + Standard CTA, Cell C: Generic Subject + Field-Photo Hero & Benefit CTA, Active Print+Digital (160k)). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/utils/statsMath.js` | Calculation, formatting, scoring, or export engine — key functions: `escapeHtml, computeSignificance, evaluateCustomVariants, parseByoPaste, buildStrategyMemo, buildCustomCampaignMemo`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/utils/statsMath.js` | Calculation, formatting, scoring, or export engine, key functions: `escapeHtml, computeSignificance, evaluateCustomVariants, parseByoPaste, buildStrategyMemo, buildCustomCampaignMemo`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
@@ -44,10 +44,10 @@ Enter or paste your own real A/B or Multivariate test numbers (Sends, Clicks, Co
 1. Teams routinely declare fake A/B winners on tiny sample sizes (or Apple MPP-inflated open rates), rolling out losing copy to hundreds of thousands of subscribers.
 2. Switch between Test Your Own Campaign (type or paste real Sends, Clicks, and Conversions across Control + Variants B/C/D for exact z-scores and needed sample size) and the 500k Media Segment Lab with Apple MPP filtering.
 3. Combines real-world statistical significance testing (two-proportion z-test + power-based sample-size estimator) with clear executive rollout memos.
-4. Seeing Variant B hit 3.4% CTR vs. Control’s 2.9% feels exciting—but if you only sent 1,200 test emails per cell, that gap is easily random noise. Worse, Apple Mail Privacy Protection inflates raw opens by ~20 points, hiding real click behavior.
+4. Seeing Variant B hit 3.4% CTR vs. Control’s 2.9% feels exciting, but if you only sent 1,200 test emails per cell, that gap is easily random noise. Worse, Apple Mail Privacy Protection inflates raw opens by ~20 points, hiding real click behavior.
 5. Now upgraded with a Test Your Own Campaign workspace so marketers can drop in their actual ESP results, verify 95% statistical confidence, see exactly how many more sends are needed if a test is inconclusive, and copy a clean rollout memo.
 6. Run your own real A/B or Multivariate test: Click Test Your Own Campaign in Section 1, edit the Control & Variant B/C/D rows (or paste CSV/tab data straight from Excel/Braze), and choose whether to test Click Rate (CTR) or Conversion Rate .
-7. Check significance & needed sample size: Read the instant 95% Statistical Confidence verdict—if a lift isn’t significant yet, the calculator tells you the exact Additional Sends Needed Per Cell .
+7. Check significance & needed sample size: Read the instant 95% Statistical Confidence verdict, if a lift isn’t significant yet, the calculator tells you the exact Additional Sends Needed Per Cell .
 8. Or explore the 500k Media Segments & Apple MPP: Switch to 500k Media Segment Lab and toggle Filter Apple MPP Bot Opens to see raw vs. human opens across 5 segments.
 9. Export your rollout memo: Click Copy Strategy Memo to paste a clear, statistically grounded recommendation for leadership.
 
@@ -82,16 +82,16 @@ Use these controls to run checks, add/remove custom rows, reset defaults, copy f
 
 ## 5. Key Jargon Decoded (Live Hover/Tap Tooltips Inside This Tool)
 
-Every specialized term below is automatically underlined with a dotted accent inside the live tool—hover (desktop) or tap (mobile) any of them for a quick plain-English explanation:
+Every specialized term below is automatically underlined with a dotted accent inside the live tool, hover (desktop) or tap (mobile) any of them for a quick explanation:
 
-| Term | Plain-English Meaning | Why It Matters |
+| Term | What It Means | Why It Matters |
 | :--- | :--- | :--- |
 | **CTR (Click-Through Rate)** | The percentage of people who actually click your link or button out of everyone who saw it. | High impressions with a tiny CTR means your headline or preview text isn’t convincing people to click. |
 | **ESP (Email Service Provider)** | The specialized platform (like Mailchimp, Klaviyo, or Braze) organizations use to send newsletters, donor appeals, and automated lifecycle emails. | Handles list hygiene, unsubscribes, and inbox authentication far better than sending blasts from regular Gmail. |
-| **MPP (Apple Mail Privacy Protection)** | An Apple privacy feature that pre-loads email tracking pixels automatically—making emails look 'opened' even if the person never actually read them. | Because of MPP, raw email Open Rates are inflated; smart marketers measure real clicks and conversions instead. |
-| **Z-Test (Statistical Significance Check)** | A math check that tells you whether Version B truly beat Version A in an A/B test—or if the difference was just lucky coin-flip noise. | Prevents teams from declaring a fake winner after only 50 clicks. |
+| **MPP (Apple Mail Privacy Protection)** | An Apple privacy feature that pre-loads email tracking pixels automatically, making emails look 'opened' even if the person never actually read them. | Because of MPP, raw email Open Rates are inflated; smart marketers measure real clicks and conversions instead. |
+| **Z-Test (Statistical Significance Check)** | A math check that tells you whether Version B truly beat Version A in an A/B test, or if the difference was just lucky coin-flip noise. | Prevents teams from declaring a fake winner after only 50 clicks. |
 | **Multivariate Test** | Testing multiple page or email ingredients at the same time (like 2 headlines × 2 buttons) to see which combination works best together. | Powerful when you have huge traffic, but requires far more visitors than a simple A/B test. |
-| **CSV (Comma-Separated Values)** | A universal plain-text spreadsheet format that opens cleanly in Excel, Google Sheets, and web tools everywhere. | Makes moving data into and out of lab tools effortless with zero vendor lock-in. |
+| **CSV (Comma-Separated Values)** | A universal plain-text spreadsheet format that opens cleanly in Excel, Google Sheets, and web tools everywhere. | Makes moving data into and out of lab tools smooth with no vendor lock-in. |
 
 ## 6. Tips, URL Parameters & Local Preview
 

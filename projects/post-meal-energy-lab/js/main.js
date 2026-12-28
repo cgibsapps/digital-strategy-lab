@@ -164,7 +164,7 @@
                 fiber: Number(fiberSl.value),
                 protein: Number(protSl.value),
                 fat: Number(fatSl.value),
-                note: 'Custom meal composition — watch how adding fiber/protein or a brief walk blunts the afternoon crash.'
+                note: 'Custom meal composition, watch how adding fiber/protein or a brief walk blunts the afternoon crash.'
             };
             renderAll();
         });
@@ -185,7 +185,7 @@
     document.getElementById('pmCopyBtn').addEventListener('click', (e) => {
         if (!lastRes) return;
         const txt = [
-            'OUR HUMAN BATTERIES — POST-MEAL ENERGY PROTOCOL',
+            'OUR HUMAN BATTERIES, POST-MEAL ENERGY PROTOCOL',
             `Meal: ${meal.label} at ${HB.formatTime(mealTimeMin)}`,
             `Levers: ${fiberFirst ? 'Fiber & Protein First (ON)' : 'Standard Order'} | Post-Meal Walk: ${walkMin} min`,
             `Afternoon Clarity Floor: ${lastRes.active.minEnergy}/100 (${lastRes.floorGain > 0 ? `+${lastRes.floorGain} pts rescued` : 'baseline'})`,

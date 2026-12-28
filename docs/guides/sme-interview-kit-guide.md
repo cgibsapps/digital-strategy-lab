@@ -1,14 +1,14 @@
-# 15-Minute SME Interview & Nudge Kit — Complete Guide & Step-by-Step User Manual
+# 15-Minute SME Interview & Nudge Kit, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 05 — Running Teams, Deadlines & Big Campaigns  
+**Track:** Track 05, Running Teams, Deadlines & Big Campaigns  
 **Category Tag:** 15-Min Interviews • Follow-Ups  
 **Live Tool:** `https://cgibsonlab.com/projects/sme-interview-kit/`  
 **Source Folder:** `/projects/sme-interview-kit/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/sme-interview-kit))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Get busy engineers, lawyers, or researchers to share great quotes in 15 minutes flat, plus polite review nudges that actually get replies.
 
@@ -35,8 +35,8 @@ Unstick B2B technical content faster: generate 5 sharp, voice-memo-ready intervi
 | `js/components/nudgeScripts.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/components/smeControls.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/data/smeTemplates.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: Security / Solutions Architect, Product Manager, VP of Sales / Account Exec, Founder / C-Suite Leader, BOFU Comparison / Solution). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine — key functions: `escapeHtml, buildInviteMessage, buildFullInterviewKit, copyToClipboard`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine, key functions: `escapeHtml, buildInviteMessage, buildFullInterviewKit, copyToClipboard`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
@@ -45,11 +45,11 @@ Unstick B2B technical content faster: generate 5 sharp, voice-memo-ready intervi
 1. Expert articles stall for weeks when busy engineers, product managers, or sales leaders ignore long Google Docs asking for open-ended feedback.
 2. Pick the expert's role and article topic to generate five sharp questions built for a 15-minute call or voice memo, plus polite Day 3, Day 7, and Day 10+ follow-up scripts.
 3. Keeps publishing calendars moving on time while capturing genuine expert insights writers cannot fake.
-4. In B2B tech, writers cannot fake deep product expertise—buyers spot generic AI fluff in three seconds. But engineers and sales VPs rarely have an hour to edit a Google Doc. That mismatch is the #1 reason content calendars fall behind.
-5. Instead of asking an expert to “review this draft when you have time,” this kit gives you 5 specific questions they can answer in a quick 15-minute call or Slack voice memo—and friendly, zero-awkwardness follow-up scripts if a review stalls.
+4. In B2B tech, writers cannot fake deep product expertise, buyers spot generic AI fluff in three seconds. But engineers and sales VPs rarely have an hour to edit a Google Doc. That mismatch is the #1 reason content calendars fall behind.
+5. Instead of asking an expert to “review this draft when you have time,” this kit gives you 5 specific questions they can answer in a quick 15-minute call or Slack voice memo, and friendly, zero-awkwardness follow-up scripts if a review stalls.
 6. Pick an expert persona: The tool opens on Security / Solutions Architect writing a BOFU Comparison piece. Click Product Manager or VP of Sales / AE to see the questions shift from architecture trade-offs to buyer objections.
 7. Customize the topic: Type any B2B subject into the Article / Page Topic box (like SOC 2 Automation ) and watch every question and Slack invite update live.
-8. Grab the right review nudge: On the right side under Stalled Draft Nudge Scripts , click Day 3 (Gentle) , Day 7 (Frictionless) , or Day 10+ (Auto-Publish Option) to see how to unblock a silent reviewer without sounding pushy.
+8. Grab the right review nudge: On the right side under Stalled Draft Nudge Scripts , click Day 3 (Gentle) , Day 7 (Smooth) , or Day 10+ (Auto-Publish Option) to see how to unblock a silent reviewer without sounding pushy.
 9. Copy & send: Click Copy 15-Min Interview Kit or Copy Nudge Script to paste straight into Slack or a calendar invite.
 
 ### Segment-by-Segment & Element Guide
@@ -68,12 +68,12 @@ As you move top-to-bottom (or across panels), the interactive workspace is organ
 
 **3. Built-In Scenarios, Presets & Reference Datasets**
 Start fast by selecting from the pre-loaded options baked into this tool (then customize with your own numbers or text):
-* **Security / Solutions Architect**, **Product Manager**, **VP of Sales / Account Exec**, **Founder / C-Suite Leader**, **BOFU Comparison / Solution**, **MOFU Technical Playbook**, **TOFU Executive POV**, **Day 3 (Gentle)**, **Day 7 (Frictionless)**, **Day 10+ (Auto-Publish Option)**
+* **Security / Solutions Architect**, **Product Manager**, **VP of Sales / Account Exec**, **Founder / C-Suite Leader**, **BOFU Comparison / Solution**, **MOFU Technical Playbook**, **TOFU Executive POV**, **Day 3 (Gentle)**, **Day 7 (Smooth)**, **Day 10+ (Auto-Publish Option)**
 
 **4. Text, Number, Date & Paste Inputs**
-* **Article / Page Topic** (`text` input) — e.g. *"e.g., Agentless Cloud Security vs. Legacy Agents"*
-* **Expert First Name** (`text` input) — e.g. *"e.g., Jordan"*
-* **Target Review Deadline** (`text` input) — e.g. *"e.g., Thursday"*
+* **Article / Page Topic** (`text` input), e.g. *"e.g., Agentless Cloud Security vs. Legacy Agents"*
+* **Expert First Name** (`text` input), e.g. *"e.g., Jordan"*
+* **Target Review Deadline** (`text` input), e.g. *"e.g., Thursday"*
 
 **5. Action, Calculation & Export Buttons**
 Use these controls to run checks, add/remove custom rows, reset defaults, copy formatted summaries, or download files:
@@ -81,13 +81,13 @@ Use these controls to run checks, add/remove custom rows, reset defaults, copy f
 
 ## 5. Key Jargon Decoded (Live Hover/Tap Tooltips Inside This Tool)
 
-Every specialized term below is automatically underlined with a dotted accent inside the live tool—hover (desktop) or tap (mobile) any of them for a quick plain-English explanation:
+Every specialized term below is automatically underlined with a dotted accent inside the live tool, hover (desktop) or tap (mobile) any of them for a quick explanation:
 
-| Term | Plain-English Meaning | Why It Matters |
+| Term | What It Means | Why It Matters |
 | :--- | :--- | :--- |
-| **BOFU (Bottom of the Funnel)** | Content written for someone who is almost ready to buy—like pricing comparisons, vs.-pages, or real ROI calculators. | BOFU pages get fewer total clicks than broad blog posts, but convert into real customers at much higher rates. |
+| **BOFU (Bottom of the Funnel)** | Content written for someone who is almost ready to buy, like pricing comparisons, vs.-pages, or real ROI calculators. | BOFU pages get fewer total clicks than broad blog posts, but convert into real customers at much higher rates. |
 | **B2B (Business-to-Business)** | Companies that sell products or services to other companies rather than to everyday individual shoppers. | B2B deals usually take longer, involve multiple decision-makers, and carry much bigger contract sizes. |
-| **SME (Subject Matter Expert)** | The real-world specialist inside an organization (like a scientist, engineer, doctor, or founder) who knows the topic deeply—even if they hate writing. | A sharp 15-minute SME interview beats hours of generic internet research. |
+| **SME (Subject Matter Expert)** | The real-world specialist inside an organization (like a scientist, engineer, doctor, or founder) who knows the topic deeply, even if they hate writing. | A sharp 15-minute SME interview beats hours of generic internet research. |
 | **API (Application Programming Interface)** | A structured digital waiter that lets one app safely request live data (like weather, sports scores, or stock quotes) from another server. | Lets lightweight static web tools pull live real-world data without maintaining giant databases. |
 
 ## 6. Tips, URL Parameters & Local Preview

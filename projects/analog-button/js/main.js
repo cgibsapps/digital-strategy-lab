@@ -1,5 +1,5 @@
 /**
- * The Analog Button — Application Controller (Traffic Cop)
+ * The Analog Button, Application Controller (Traffic Cop)
  * Coordinates 1,290+ curated activities + community pool, 21-axis filters,
  * Fisher-Yates zero-repeat deck, exact-now calendar stamping, and 3-step submissions.
  */
@@ -156,7 +156,7 @@ function updateFilterChrome() {
   } else if (analysis.exactUnseenCount > 0) {
     els.bigBtnSub.textContent = `${analysis.exactUnseenCount.toLocaleString()} exact unseen matches ready`;
   } else {
-    els.bigBtnSub.textContent = `Strict filter — will serve your closest nearest-match`;
+    els.bigBtnSub.textContent = `Strict filter, will serve your closest nearest-match`;
   }
 }
 
@@ -220,7 +220,7 @@ function handleCardAction(e) {
 
   if (action === "reset-seen") {
     state.seenIds = clearSeenIds();
-    showToast("Seen history cleared — full deck restored.", "success");
+    showToast("Seen history cleared, full deck restored.", "success");
     dealCard();
     return;
   }
@@ -348,7 +348,7 @@ async function handlePublishSubmission() {
   const check = validateSubmission(payload, getAllActivities());
   if (!check.ok) {
     els.submitErrorBox.hidden = false;
-    els.submitErrorBox.innerHTML = `<strong>Hold up — quick fix needed:</strong><ul>${check.errors.map(err => `<li>${err}</li>`).join("")}</ul>`;
+    els.submitErrorBox.innerHTML = `<strong>Hold up, quick fix needed:</strong><ul>${check.errors.map(err => `<li>${err}</li>`).join("")}</ul>`;
     return;
   }
 

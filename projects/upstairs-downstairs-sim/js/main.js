@@ -60,7 +60,7 @@ function updateGauge(heat, explainText) {
   if (clamped >= 65) {
     badge.className = 'badge danger';
     badge.textContent = 'Downstairs Brain Driving';
-    heading.textContent = 'Lid Flipped — Logic Offline';
+    heading.textContent = 'Lid Flipped, Logic Offline';
     fill.style.background = '#d95d39';
   } else if (clamped >= 45) {
     badge.className = 'badge ochre';

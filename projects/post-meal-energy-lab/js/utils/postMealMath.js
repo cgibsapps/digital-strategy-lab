@@ -82,20 +82,20 @@ window.PostMealMath = (function () {
             : 0;
 
         let tier = 'good';
-        let verdictTitle = `Steady Afternoon Curve — Clarity Floor Holds at ${active.minEnergy}/100.`;
+        let verdictTitle = `Steady Afternoon Curve, Clarity Floor Holds at ${active.minEnergy}/100.`;
         let verdictBody = (fiberFirst || walkMin > 0)
             ? `Your sequencing and ${walkMin}-minute walk shaved ~${peakReductionPct}% off the post-meal swing and lifted your afternoon energy floor by +${Math.max(0, floorGain)} points.`
             : 'Protein, fiber, and moderate healthy fats keep fuel delivery smooth without triggering a sharp insulin rebound.';
 
         if (active.minEnergy < 48) {
             tier = 'bad';
-            verdictTitle = `Steep Brain-Fog Cliff (${active.minEnergy}/100 floor) — Double-Dip Warning.`;
+            verdictTitle = `Steep Brain-Fog Cliff (${active.minEnergy}/100 floor), Double-Dip Warning.`;
             verdictBody = meal.fat > 68
                 ? 'Heavy greasy fats slow stomach emptying right through your biological afternoon dip. Lightening the fat load and adding a 12-minute walk clears the fog fast.'
                 : 'A fast refined-carb spike triggers an overshoot dip right as your circadian trough hits. Toggle "Fiber & Protein First" and slide a 12-minute walk to watch the cliff flatten.';
         } else if (active.minEnergy < 64) {
             tier = 'warn';
-            verdictTitle = `Noticeable Afternoon Dip (${active.minEnergy}/100 floor) — Easy to Smooth Out.`;
+            verdictTitle = `Noticeable Afternoon Dip (${active.minEnergy}/100 floor), Easy to Smooth Out.`;
             verdictBody = 'You are close to a steady afternoon. Eating greens/protein before starches or taking a brief 10–15 minute post-lunch walk absorbs excess blood glucose straight into working muscles.';
         }
 

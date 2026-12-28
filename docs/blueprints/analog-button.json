@@ -1,17 +1,17 @@
 {
   "slug": "analog-button",
-  "title": "The Analog Button — Put Your Phone Down",
+  "title": "The Analog Button, Put Your Phone Down",
   "kind": "standalone",
   "parentWorkbench": null,
   "parentTitle": "Standalone Lab Tool",
   "track": "Track 03 • Smart Matchers & Discovery",
   "oneLiner": "One-tap real-world activity engine pre-loaded with 1,292 screen-free missions across 21 'This vs. That' qualifiers, instant exact-now calendar blocking (.ics & Google Calendar), and a moderated community pool.",
-  "problem": "Most boredom generators spit out generic clichés ('go for a walk', 'read a book') and die on the phone screen—leaving people still doomscrolling with zero memory of how they spent their afternoon.",
+  "problem": "Most boredom generators spit out generic clichés ('go for a walk', 'read a book') and die on the phone screen, leaving people still doomscrolling with zero memory of how they spent their afternoon.",
   "analogy": "Think of The Analog Button like a giant tabletop box of 1,292 color-coded adventure index cards paired with an ink date-stamper: pull a card matched to your exact mood, stamp it straight onto today's planner page, and leave your phone in another room.",
   "ingredients": {
     "staticData": "Separate data modules (data/qualifiers.js for the 21 'This vs. That' axes and mismatch weights, data/activities-catalog.js for 1,292 compact 21-char mission tuples, and data/blocklist.js for normalized safety & anti-spam rules).",
     "liveFeeds": "Zero external APIs required in Stage 1 (runs 100% offline in your browser). Optional Stage 2 automatically connects to /api/analog-pool (Cloudflare Pages Function + D1 database) for live global User-Created missions.",
-    "storagePrivacy": "100% private in browser localStorage: your zero-repeat seen deck (cgibsonlab_analog_seen_v1), Offline Memory Shelf (cgibsonlab_analog_log_v1), and local submissions stay on your device with zero logins."
+    "storagePrivacy": "100% private in browser localStorage: your zero-repeat seen deck (cgibsonlab_analog_seen_v1), Offline Memory Shelf (cgibsonlab_analog_log_v1), and local submissions stay on your device with no logins."
   },
   "howItWorksSteps": [
     {
@@ -90,7 +90,7 @@
       "selector": "#openSubmitBtn",
       "name": "Add to the Pool (3-Step Community Studio)",
       "kind": "User-Created Pool",
-      "whatItDoes": "Lets visitors submit a non-vulgar, screen-free mission—unlocking Publish only once all 21 'This vs. That' markers are tagged.",
+      "whatItDoes": "Lets visitors submit a non-vulgar, screen-free mission, unlocking Publish only once all 21 'This vs. That' markers are tagged.",
       "behindTheScenes": "Runs Leetspeak Normalization, blocklist/URL/PII/screen-activity checks, and Jaccard Similarity duplicate detection in js/moderation.js before saving via js/poolAdapter.js.",
       "howToBuild": "Build a 4-panel modal wizard that keeps Publish disabled until Object.keys(draft.markers).length === 21, backed by a Storage Adapter (localStorage → Cloudflare D1).",
       "whereItLives": "projects/analog-button/js/moderation.js & js/poolAdapter.js"

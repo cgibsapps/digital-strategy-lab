@@ -253,7 +253,7 @@ dom.outRoot.addEventListener('click', async (e) => {
     if (!btn) return;
     const m = computeModel();
     const text = [
-        `WHERE DOES YOUR $${m.plat.subPrice.toFixed(2)} GO? — ${m.plat.label.toUpperCase()}`,
+        `WHERE DOES YOUR $${m.plat.subPrice.toFixed(2)} GO? ${m.plat.label.toUpperCase()}`,
         `Model: ${state.poolModel === 'prorata' ? 'Pro-Rata Pool' : 'User-Centric'} | Listening: ${state.hoursPerMonth} hrs/mo (${m.totalStreams} streams) | Indie Share: ${state.indieSharePct}%`,
         '==================================================',
         `• Platform Keeps: $${m.platformKeeps.toFixed(2)}`,

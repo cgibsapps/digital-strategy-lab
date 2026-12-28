@@ -1,10 +1,10 @@
 /**
  * 4-Tier Experience Level Configuration (v2.4)
  * Adapts the exact same cached morning slate across 4 distinct UX views (0 extra API credits):
- *   1. novice  — "I Know Nothing"      (Interactive Training Construct + Play-Money Reality Sim)
- *   2. casual  — "I Know Some"         (Guided 4-Tab Plain-English View incl. 2-25L Best Parlay)
- *   3. avid    — "I Am an Avid Bettor" (Full v2.4 6-Module Operator Command Center)
- *   4. sharp   — "I Know Everything"   (Dense Quant Terminal + 2-25L Optimal Builder + Exposure Matrix)
+ *   1. novice, "I Know Nothing"      (Interactive Training Construct + Play-Money Reality Sim)
+ *   2. casual, "I Know Some"         (Guided 4-Tab Clear View incl. 2-25L Best Parlay)
+ *   3. avid, "I Am an Avid Bettor" (Full v2.4 6-Module Operator Command Center)
+ *   4. sharp, "I Know Everything"   (Dense Quant Terminal + 2-25L Optimal Builder + Exposure Matrix)
  */
 
 export const TIER_STORAGE_KEY = 'upe_experience_tier_v1';
@@ -29,7 +29,7 @@ export const TIER_CONFIG = {
         step: 'LVL_02',
         buttonLabel: 'I Know Some',
         shortBadge: 'GUIDED CASUAL',
-        tagline: 'Plain-English labels, 2–25 leg Most Probable/Lucrative builder, 3 easy presets, and automatic trap guardrails.',
+        tagline: 'Clear labels, 2–25 leg Most Probable/Lucrative builder, 3 easy presets, and automatic trap guardrails.',
         tabs: ['upsets', 'optimal', 'parlays', 'sandbox', 'vault'],
         tabLabels: {
             upsets: 'TOP UPSETS',
@@ -68,7 +68,7 @@ export const TIER_CONFIG = {
         step: 'LVL_04',
         buttonLabel: 'I Know Everything',
         shortBadge: 'QUANT TERMINAL',
-        tagline: 'Zero fluff: dense sortable scanner, 2–25L Optimal Builder, Power/Prop/Additive devig switcher, Kelly & exposure matrix.',
+        tagline: 'No fluff: dense sortable scanner, 2–25L Optimal Builder, Power/Prop/Additive devig switcher, Kelly & exposure matrix.',
         tabs: ['upsets', 'optimal', 'parlays', 'sandbox', 'math', 'vault'],
         tabLabels: {
             upsets: 'QUANT SCANNER',

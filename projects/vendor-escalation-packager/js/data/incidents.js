@@ -19,7 +19,7 @@ export const INCIDENT_SCENARIOS = {
         severity: 'p2',
         severityLabel: 'P2 High • Brand & Mobile UX',
         ownerLane: 'Central Comms (OUC) -> Web Vendor CSS Queue',
-        ownerSummary: 'Shared Drupal Hero Paragraph component overlaps the sticky navigation bar on mobile screens — outside DAR editor permissions and requires shared theme CSS update.',
+        ownerSummary: 'Shared Drupal Hero Paragraph component overlaps the sticky navigation bar on mobile screens, outside DAR editor permissions and requires shared theme CSS update.',
         url: 'https://events.savlantabananas.com/founders-gala',
         browserEnv: 'iPhone Safari & Android Chrome (< 480px viewport)',
         symptom: 'Hero headline and "Reserve Seats" CTA slide underneath the fixed top header, making the top half of the button unclickable on small screens.',
@@ -61,12 +61,12 @@ export const INCIDENT_SCENARIOS = {
         severity: 'inhouse',
         severityLabel: 'Resolved In-House • No Escalation Needed',
         ownerLane: 'DAR Digital & Web Strategy (Self-Service Fix)',
-        ownerSummary: 'Routine broken anchor link, typo, or oversized photo inside an existing Drupal content block — DAR solves directly in 10 minutes without consuming OUC or vendor tickets.',
+        ownerSummary: 'Routine broken anchor link, typo, or oversized photo inside an existing Drupal content block, DAR solves directly in 10 minutes without consuming OUC or vendor tickets.',
         url: 'https://giving.doomeristconsumerist.org/first-gen-scholarships',
         browserEnv: 'All browsers',
         symptom: 'Scholarship impact banner photo is 4.2MB and takes 5 seconds to load on mobile; footer FAQ link points to last year\'s PDF.',
         workaround: 'Compressed banner to 140KB WebP/JPG, added WCAG alt text, updated FAQ anchor link, and verified live on mobile in 10 minutes.',
-        reproSteps: 'No vendor escalation required — verified fixed directly in Drupal and confirmed in Incognito window.',
+        reproSteps: 'No vendor escalation required, verified fixed directly in Drupal and confirmed in Incognito window.',
         eta: 'Completed immediately in-house'
     }
 };

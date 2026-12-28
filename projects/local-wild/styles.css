@@ -804,7 +804,7 @@ body.strategist-mode .strat-tag {
 }
 
 /* =========================================================
-   Plain-English Guide & Walkthrough Panel (Lab Standard)
+   Guide & Walkthrough Panel (Lab Standard)
    ========================================================= */
 .panel.guide-panel {
     background: var(--surface);

@@ -17,7 +17,7 @@ export function resolveApprovalRoute({ changeType, brandTouch, visibility }) {
             title: 'Pause & Submit to Office of University Communications (OUC)',
             summary: 'Any modification to shared templates, navigation menus, official logos, or brand color palettes requires Central Comms review (and potentially web vendor coordination) before going live.',
             steps: [
-                'Draft the page in Drupal staging or wireframe—do NOT publish directly to production.',
+                'Draft the page in Drupal staging or wireframe, do NOT publish directly to production.',
                 'Submit brand/template rationale to OUC with target launch date (allow 5–10 business days).',
                 'Coordinate with DAR Web Lead to manage any external vendor CSS/template tickets.'
             ]

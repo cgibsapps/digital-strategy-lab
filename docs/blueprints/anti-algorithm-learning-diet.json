@@ -5,12 +5,12 @@
   "parentWorkbench": "human-os-workbench",
   "parentTitle": "Human Operating System Workbench",
   "track": "Track 07 • Social & Human Experiments",
-  "oneLiner": "Balance 25 deep-growth domains with 10 active-rest pressure valves on a live Intellectual Nutrition Plate—launching 105 long-form YouTube queries in one click and saving theses to a local Action Archive.",
+  "oneLiner": "Balance 25 deep-growth domains with 10 active-rest pressure valves on a live Intellectual Nutrition Plate, launching 105 long-form YouTube queries in one click and saving theses to a local Action Archive.",
   "problem": "Turns a messy, hard-to-visualize decision into clear, interactive numbers you can test in seconds inside The Anti-Algorithm Learning Diet Studio.",
-  "analogy": "Think of it like a calm flight simulator for everyday human life—letting you practice tough conversations, fairer group gatherings, or better daily habits in a zero-stakes sandbox before real life happens.",
+  "analogy": "Think of it like a calm flight simulator for everyday human life, letting you practice tough conversations, fairer group gatherings, or better daily habits in a zero-stakes sandbox before real life happens.",
   "ingredients": {
     "staticData": "Separate data file(s) (js/data/learningDietData.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
-    "liveFeeds": "None — runs 100% offline inside your browser using zero external servers or API keys.",
+    "liveFeeds": "None: runs 100% offline inside your browser using no external servers or API keys.",
     "storagePrivacy": "100% private in browser memory: nothing is sent to a server or stored in an account. Refreshing gives you a clean slate."
   },
   "howItWorksSteps": [
@@ -19,8 +19,8 @@
       "detail": "When The Anti-Algorithm Learning Diet Studio opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
     },
     {
-      "title": "Step 2: Translate your inputs through plain-English rules",
-      "detail": "The moment you click a preset or move a control, the calculator engine converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+      "title": "Step 2: Translate your inputs through the underlying rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine converts your choices into clean numbers, percentages, or categories using transparent formulas, no mystery black box."
     },
     {
       "title": "Step 3: Check thresholds & build verdicts",
@@ -31,7 +31,7 @@
       "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
     }
   ],
-  "workedExample": "Walkthrough in action: Tab 1 — Intellectual Nutrition Plate: Drag the short-form watching % slider to see your live media balance diagnosis, toggle the *20-Minute Minimum Rule*, and launch any YouTube query pill directly from your active lineup. Tab 2 — 35-Category Playlist Builder: Filter by Domain (Domains 1–6 Deep Growth, Domains 7–9 Active Rest) or keyword search, toggle categories onto your plate, or click any of the 105 pre-engineered query pills.",
+  "workedExample": "Walkthrough in action: Tab 1, Intellectual Nutrition Plate: Drag the short-form watching % slider to see your live media balance diagnosis, toggle the *20-Minute Minimum Rule*, and launch any YouTube query pill directly from your active lineup. Tab 2, 35-Category Playlist Builder: Filter by Domain (Domains 1–6 Deep Growth, Domains 7–9 Active Rest) or keyword search, toggle categories onto your plate, or click any of the 105 pre-engineered query pills.",
   "keyFormulas": [],
   "elements": [
     {
@@ -48,7 +48,7 @@
       "name": "Long Form Only",
       "kind": "Toggle",
       "whatItDoes": "Switches \"Long Form Only\" ON or OFF (a true/false boolean) to compare how that rule changes the outcome.",
-      "behindTheScenes": "Reads #longFormOnly.checked inside an if/else branch—turning that modifier, guardrail, or filter on or off and redrawing results.",
+      "behindTheScenes": "Reads #longFormOnly.checked inside an if/else branch, turning that modifier, guardrail, or filter on or off and redrawing results.",
       "howToBuild": "Use <input type=\"checkbox\" id=\"longFormOnly\"> in HTML and check if (el.checked) in JavaScript. Spreadsheet twin: a checkbox paired with =IF(A1=TRUE, ..., ...).",
       "whereItLives": "index.html (#longFormOnly) → wired in js/main.js"
     },
@@ -99,9 +99,9 @@
     },
     {
       "selector": "#noteThesis",
-      "name": "Core Thesis & 1 Actionable Takeaway",
+      "name": "Core Thesis & 1 Practical Takeaway",
       "kind": "Text Box",
-      "whatItDoes": "Lets you type or paste your own custom value into \"Core Thesis & 1 Actionable Takeaway\" so the tool evaluates your real situation.",
+      "whatItDoes": "Lets you type or paste your own custom value into \"Core Thesis & 1 Practical Takeaway\" so the tool evaluates your real situation.",
       "behindTheScenes": "Reads #noteThesis.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
       "howToBuild": "Use <textarea id=\"noteThesis\"> in HTML and read .value inside an input or click event listener.",
       "whereItLives": "index.html (#noteThesis) → wired in js/main.js"
@@ -110,7 +110,7 @@
       "selector": "#archiveCount",
       "name": "3. My Action Archive ( 0 )",
       "kind": "Button",
-      "whatItDoes": "Triggers \"3. My Action Archive ( 0 )\"—loading a preset scenario, running a check, or switching views.",
+      "whatItDoes": "Triggers \"3. My Action Archive ( 0 )\", loading a preset scenario, running a check, or switching views.",
       "behindTheScenes": "Clicking #archiveCount updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
       "howToBuild": "Create <button type=\"button\" id=\"archiveCount\">3. My Action Archive ( 0 )</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
       "whereItLives": "index.html (#archiveCount) → wired in js/main.js"
@@ -119,7 +119,7 @@
       "selector": "#goCatalogBtn",
       "name": "Pick From All 35 Categories →",
       "kind": "Button",
-      "whatItDoes": "Triggers \"Pick From All 35 Categories →\"—loading a preset scenario, running a check, or switching views.",
+      "whatItDoes": "Triggers \"Pick From All 35 Categories →\", loading a preset scenario, running a check, or switching views.",
       "behindTheScenes": "Clicking #goCatalogBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
       "howToBuild": "Create <button type=\"button\" id=\"goCatalogBtn\">Pick From All 35 Categories →</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
       "whereItLives": "index.html (#goCatalogBtn) → wired in js/main.js"
@@ -129,7 +129,7 @@
       "name": "Copy Playlist Plan (Markdown)",
       "kind": "Button",
       "whatItDoes": "Packages your live results via \"Copy Playlist Plan (Markdown)\" so you can paste or save them in one click.",
-      "behindTheScenes": "Gathers the current state object into a clean plain-English summary (or CSV text) and calls navigator.clipboard.writeText() or triggers a browser Blob download.",
+      "behindTheScenes": "Gathers the current state object into a clean summary (or CSV text) and calls navigator.clipboard.writeText() or triggers a browser Blob download.",
       "howToBuild": "Create <button id=\"copyPlanBtn\">Copy Playlist Plan (Markdown)</button> and attach a click listener calling navigator.clipboard.writeText(summaryText).",
       "whereItLives": "index.html (#copyPlanBtn) → wired in js/main.js"
     },
@@ -137,7 +137,7 @@
       "selector": "#addNoteBtn",
       "name": "+ Save to Action Archive",
       "kind": "Button",
-      "whatItDoes": "Triggers \"+ Save to Action Archive\"—loading a preset scenario, running a check, or switching views.",
+      "whatItDoes": "Triggers \"+ Save to Action Archive\", loading a preset scenario, running a check, or switching views.",
       "behindTheScenes": "Clicking #addNoteBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
       "howToBuild": "Create <button type=\"button\" id=\"addNoteBtn\">+ Save to Action Archive</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
       "whereItLives": "index.html (#addNoteBtn) → wired in js/main.js"
@@ -174,7 +174,7 @@
     "Create a new folder named anti-algorithm-learning-diet/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
     "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
     "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/learningDietData.js) so changing words or weights never risks breaking code.",
-    "Write one clean calculation function that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Write one clean calculation function that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).",
     "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
     "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
   ],

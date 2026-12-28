@@ -1,14 +1,14 @@
-# The Mind Game — Starter Aptitude Labyrinth — Complete Guide & Step-by-Step User Manual
+# The Mind Game, Starter Aptitude Labyrinth, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 03 — Smart Matchers & Discovery Guides  
+**Track:** Track 03, Smart Matchers & Discovery Guides  
 **Category Tag:** Ender’s Game Inspired • Top 10 Free Tests  
 **Live Tool:** `https://cgibsonlab.com/projects/mind-game/`  
 **Source Folder:** `/projects/mind-game/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/mind-game))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 A dreamlike, non-leading aptitude fable distilled from the top 10 free career and personality tests. Play pure immersion or open the live right-hand Observer Sidebar to decode every choice the instant you make it.
 
@@ -37,12 +37,12 @@ A dreamlike, non-leading aptitude fable distilled from the top 10 free career an
 | `js/data/archetypes.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: The Pattern Alchemist, The Bridge-Builder in the Fog, The Zero-G Strategist, The Unbound Architect, The Horizon Cartographer). |
 | `js/data/chambers.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: The Mousehole & The Threshold, The Giant, The Clearing Beyond the Giant, The Bridge of Two Voices, The Clockwork Orchard). |
 | `js/data/topTenFrameworks.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: O*NET Interest Profiler (My Next Move), Big Five Personality Test (IPIP-NEO-120), VIA Character Strengths Survey, CareerExplorer (formerly Sokanu), HIGH5 Strengths & Career Test). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/services/pdfExporter.js` | Calculation, formatting, scoring, or export engine — key functions: `pdfSafe, slugify, exportMindGamePdf, paintPageBackdrop, addNewPage, ensureSpace`. |
-| `js/services/psychometricEngine.js` | Calculation, formatting, scoring, or export engine — key functions: `shuffleOptions, computeProfile, resolveOrderedArchetype, buildTopTenCrosswalk, buildMirrorExportText`. |
-| `js/services/radarRenderer.js` | Calculation, formatting, scoring, or export engine — key functions: `drawConstellationRadar, renderRadarToDataUrl`. |
-| `js/services/summaryCardExporter.js` | Calculation, formatting, scoring, or export engine — key functions: `drawRoundedRect, wrapCanvasText, slugify, exportShareableSummaryCardPng`. |
-| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine — key functions: `escapeHtml, copyToClipboard`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/services/pdfExporter.js` | Calculation, formatting, scoring, or export engine, key functions: `pdfSafe, slugify, exportMindGamePdf, paintPageBackdrop, addNewPage, ensureSpace`. |
+| `js/services/psychometricEngine.js` | Calculation, formatting, scoring, or export engine, key functions: `shuffleOptions, computeProfile, resolveOrderedArchetype, buildTopTenCrosswalk, buildMirrorExportText`. |
+| `js/services/radarRenderer.js` | Calculation, formatting, scoring, or export engine, key functions: `drawConstellationRadar, renderRadarToDataUrl`. |
+| `js/services/summaryCardExporter.js` | Calculation, formatting, scoring, or export engine, key functions: `drawRoundedRect, wrapCanvasText, slugify, exportShareableSummaryCardPng`. |
+| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine, key functions: `escapeHtml, copyToClipboard`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element

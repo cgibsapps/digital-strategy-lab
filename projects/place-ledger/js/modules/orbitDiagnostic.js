@@ -90,7 +90,7 @@ export function mountOrbitDiagnostic(container, getState, updateState) {
     const res = evaluateOrbit(o.days, o.activeSwaps);
     const activeSwapTitles = ROUTINE_SWAPS.filter(sw => (o.activeSwaps || []).includes(sw.id)).map(sw => `- ${sw.title}`);
     const txt = [
-      `THE PLACE LEDGER — Third-Place & Orbit Diagnostic`,
+      `THE PLACE LEDGER, Third-Place & Orbit Diagnostic`,
       `Diagnosis: ${res.diagnosis} (Porosity Score: ${res.porosityScore}/100)`,
       `Weekly Snapshot: ${res.windshieldHrsWk} hrs windshield | ${res.thirdPlaceVisitsWk} third-place stops | ${res.walkMinWk} walk min | ~${res.weakTouchpointsWk} casual neighborhood touchpoints`,
       activeSwapTitles.length ? `Active Routine Swaps:\n${activeSwapTitles.join("\n")}` : `Active Routine Swaps: None toggled yet`,
@@ -264,7 +264,7 @@ export function mountOrbitDiagnostic(container, getState, updateState) {
       </div>
       ${buildOrbitRadarSvg(res)}
       <div class="pl-callout-note">
-        <strong>Why Repetition Beats Heroic Planning:</strong> Sociologists call it <em>propinquity</em>—showing up at the same coffee counter or park at roughly the same hour once a week turns awkward strangers into familiar friends without a single networking event.
+        <strong>Why Repetition Beats Heroic Planning:</strong> Sociologists call it <em>propinquity</em>, showing up at the same coffee counter or park at roughly the same hour once a week turns awkward strangers into familiar friends without a single networking event.
       </div>
     `;
   }

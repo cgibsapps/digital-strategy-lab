@@ -33,7 +33,7 @@ export const CORRIDORS = [
         metroOrigin: 'WMATA Red Line to Union Station ($3) or Yellow/Blue Line to DCA ($3)',
         metroDest: 'NYC Subway (1/2/3/A/C/E) from Penn Station ($2.90) or AirTrain + Subway from JFK/EWR ($11.40)',
         driveStops: [
-            { name: 'Philadelphia Reading Terminal Market (PA)', note: 'Right off I-95 around the halfway mark — grab roast pork sandwiches, Amish pretzels, and local coffee in 40 minutes.' },
+            { name: 'Philadelphia Reading Terminal Market (PA)', note: 'Right off I-95 around the halfway mark, grab roast pork sandwiches, Amish pretzels, and local coffee in 40 minutes.' },
             { name: 'Princeton University & Palmer Square (NJ)', note: 'Quick 10-minute detour off the Turnpike for gothic stone quads, indie bookshops, and small-town ice cream.' }
         ]
     },
@@ -71,7 +71,7 @@ export const CORRIDORS = [
         metroOrigin: 'WMATA Blue/Yellow Line to DCA ($3) or Silver Line to IAD ($5)',
         metroDest: 'MBTA Silver Line Bus Rapid Transit from Logan BOS (Free inbound!) or Red/Orange Line from South/Back Bay Station ($2.40)',
         driveStops: [
-            { name: 'New Haven Pizza Corridor — Wooster Street (CT)', note: 'Home to legendary coal-fired apizza (Pepe\'s & Sally\'s) right off I-95 for an unbeatable lunch break.' },
+            { name: 'New Haven Pizza Corridor, Wooster Street (CT)', note: 'Home to legendary coal-fired apizza (Pepe\'s & Sally\'s) right off I-95 for an unbeatable lunch break.' },
             { name: 'Mystic Seaport & Downtown Drawbridge (CT)', note: 'Historic coastal harbor village with warm cider donuts and waterfront boardwalk views.' }
         ]
     },
@@ -91,7 +91,7 @@ export const CORRIDORS = [
         metroDest: 'MARTA Red/Gold Rail directly inside ATL Domestic Terminal to Midtown/Downtown ($2.50, 20 mins)',
         driveStops: [
             { name: 'Downtown Charlottesville & Monticello Overlook (VA)', note: 'Brick pedestrian mall with independent bookshops, local coffee roasters, and Blue Ridge views.' },
-            { name: 'Falls Park on the Reedy, Greenville (SC)', note: 'A dramatic pedestrian suspension bridge right over a downtown waterfall — one of the best road-trip lunch breaks in the South.' }
+            { name: 'Falls Park on the Reedy, Greenville (SC)', note: 'A dramatic pedestrian suspension bridge right over a downtown waterfall, one of the best road-trip lunch breaks in the South.' }
         ]
     },
     {
@@ -110,7 +110,7 @@ export const CORRIDORS = [
         metroDest: 'CTA Blue Line directly from O\'Hare ($5) or Orange Line from Midway ($2.50) to The Loop',
         driveStops: [
             { name: 'Strip District & Duquesne Incline, Pittsburgh (PA)', note: 'Historic market street full of Italian grocers, pierogies, and skyline views from the 1877 funicular.' },
-            { name: 'Cuyahoga Valley National Park — Brandywine Falls (OH)', note: 'Free 65-foot waterfall boardwalk just 10 minutes off I-80/I-77 to stretch your legs in real forest.' }
+            { name: 'Cuyahoga Valley National Park, Brandywine Falls (OH)', note: 'Free 65-foot waterfall boardwalk just 10 minutes off I-80/I-77 to stretch your legs in real forest.' }
         ]
     },
     {
@@ -204,7 +204,7 @@ export const CORRIDORS = [
         metroOrigin: 'Local Metro/Subway rail to airport or central train station (~$3–$10)',
         metroDest: 'Destination Metro/Light Rail into downtown (~$3–$10)',
         driveStops: [
-            { name: 'One-Third Mark: Historic Main Street Coffee & Lunch', note: 'Skip interstate fast-food exits — pull 5 minutes off the highway into a college town or county-seat main street for local food.' },
+            { name: 'One-Third Mark: Historic Main Street Coffee & Lunch', note: 'Skip interstate fast-food exits, pull 5 minutes off the highway into a college town or county-seat main street for local food.' },
             { name: 'Two-Thirds Mark: State Park Overlook or Roadside Trailhead', note: 'Take a 25-minute scenic overlook walk to reset driving fatigue before the final urban approach.' }
         ]
     }

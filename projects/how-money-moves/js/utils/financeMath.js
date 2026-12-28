@@ -1,6 +1,6 @@
 /**
  * Shared Financial Math & SVG Visualization Engine for How Money Moves
- * Pure deterministic formulas — zero external libraries required.
+ * Pure deterministic formulas, zero external libraries required.
  */
 
 export function fmtMoney(n, decimals = 0) {

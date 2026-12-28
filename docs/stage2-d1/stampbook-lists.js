@@ -1,5 +1,5 @@
 /**
- * Stampbook Stage 2 — Optional Cloudflare Pages Function (`/api/stampbook-lists`)
+ * Stampbook Stage 2, Optional Cloudflare Pages Function (`/api/stampbook-lists`)
  *
  * TO ACTIVATE GLOBAL "USER-CREATED" COMMUNITY LISTS LATER:
  * 1. Create a D1 database in Cloudflare (`stampbook-db`) and run `docs/stampbook-d1-schema.sql`.
@@ -92,7 +92,7 @@ export async function onRequestPost(context) {
     try {
         await db.prepare(
             `INSERT INTO stampbook_public_lists (id, title, category, icon, creator, description, items_json)
-             VALUES (?, ?, ?, ?, ?, ?, ?)`
+             VALUES (? ? ? ? ? ? ?)`
         ).bind(id, title, category, icon, creator, description, JSON.stringify(items)).run();
 
         return jsonResponse({

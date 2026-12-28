@@ -22,7 +22,7 @@ export function renderAuditorBody(container, state) {
 
         container.innerHTML = `
             <div class="panel-title-row">
-                <h2 id="audBodyHead" class="panel-title">Points vs. Cash &mdash; Cents-Per-Point (CPP) Grader</h2>
+                <h2 id="audBodyHead" class="panel-title">Points vs. Cash, Cents-Per-Point (CPP) Grader</h2>
                 <button type="button" class="btn-primary" id="copyAuditBtn">Copy Deal Audit Summary</button>
             </div>
 
@@ -74,7 +74,7 @@ export function renderAuditorBody(container, state) {
             </div>
 
             <div class="verdict-strip ${res.tone}">
-                <strong>Plain-English Takeaway:</strong> ${escapeHtml(res.advice)}
+                <strong>Clear Takeaway:</strong> ${escapeHtml(res.advice)}
             </div>
         `;
         return;
@@ -126,7 +126,7 @@ export function renderAuditorBody(container, state) {
     container.innerHTML = `
         <div class="panel-title-row">
             <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
-                <h2 id="audBodyHead" class="panel-title">Hidden-Fee Stripper &mdash; Side-by-Side True Price</h2>
+                <h2 id="audBodyHead" class="panel-title">Hidden-Fee Stripper, Side-by-Side True Price</h2>
                 <label for="nightsInput" style="font-size:0.8rem;font-weight:700;">Nights:</label>
                 <input id="nightsInput" type="number" min="1" max="30" class="field-input" style="width:72px;" value="${state.nights}">
             </div>
@@ -139,7 +139,7 @@ export function renderAuditorBody(container, state) {
         </div>
 
         <div class="verdict-strip ${savings > 0 ? 'steal' : 'fair'}">
-            <strong>All-In Verdict:</strong> <strong>${escapeHtml(aWins ? state.optA.name : state.optB.name)}</strong> is actually <strong>$${savings.toFixed(0)} cheaper</strong> once mandatory resort fees, parking, bags, and transfers are counted&mdash;even if the other option had a flashier headline rate.
+            <strong>All-In Verdict:</strong> <strong>${escapeHtml(aWins ? state.optA.name : state.optB.name)}</strong> is actually <strong>$${savings.toFixed(0)} cheaper</strong> once mandatory resort fees, parking, bags, and transfers are counted, even if the other option had a flashier headline rate.
         </div>
     `;
 }

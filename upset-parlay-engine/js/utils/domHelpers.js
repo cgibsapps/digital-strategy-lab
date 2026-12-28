@@ -29,7 +29,7 @@ export function formatParlayTicketText(parlay, stake, mode) {
     const modeLabel = mode === 'bonus' ? 'Bonus Bet (Stake Not Returned)' : 'Cash Wager';
     const header = `[UPSET PARLAY ENGINE] ${parlay.legCount}-Leg Parlay | Odds: ${parlay.americanOdds > 0 ? '+' : ''}${parlay.americanOdds.toLocaleString('en-US')} | Stake: $${stake.toFixed(2)} (${modeLabel}) | Payout: $${parlay.payout.toFixed(2)}`;
     const stats = `True Hit Prob (${parlay.legs?.[0]?.devigMethod || 'power'} devig): ${(parlay.trueProb * 100).toFixed(2)}% | Hold: ${(parlay.combinedHold * 100).toFixed(2)}% | Conv: ${(parlay.conversionRate * 100).toFixed(2)}% | Sweet Spot: ${(parlay.sweetSpotScore || 0).toFixed(3)}`;
-    const legs = parlay.legs.map((l, i) => `  ${i + 1}. [${l.subLeague || l.sport}] ${l.teamName} (${(l.ml ?? l.lockedMl) > 0 ? '+' : ''}${l.ml ?? l.lockedMl}) — ${l.matchup} (${l.kickoffLabel || ''})`).join('\n');
+    const legs = parlay.legs.map((l, i) => `  ${i + 1}. [${l.subLeague || l.sport}] ${l.teamName} (${(l.ml ?? l.lockedMl) > 0 ? '+' : ''}${l.ml ?? l.lockedMl}), ${l.matchup} (${l.kickoffLabel || ''})`).join('\n');
     return `${header}\n${stats}\n${legs}`;
 }
 

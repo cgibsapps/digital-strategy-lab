@@ -6,7 +6,7 @@ import {
 
 /**
  * Auth-gated Placed Ticket Vault & Bonus Bet Budget persistence in PARLAY_KV.
- * Syncs logged tickets seamlessly across phone & laptop.
+ * Syncs logged tickets smoothly across phone & laptop.
  * If PARLAY_KV is not bound locally, returns kvConfigured: false so the client uses localStorage cleanly.
  */
 

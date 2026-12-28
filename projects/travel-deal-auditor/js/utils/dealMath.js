@@ -21,18 +21,18 @@ export function evaluatePointsDeal({ cash, points, fees, baseline }) {
 
     let grade = 'Fair Redemption';
     let tone = 'fair';
-    let advice = 'Solid everyday value — comfortable to book with points if you want to save cash today.';
+    let advice = 'Solid everyday value, comfortable to book with points if you want to save cash today.';
 
     if (cpp >= 1.8) {
-        grade = 'Steal — Burn Your Points!';
+        grade = 'Steal, Burn Your Points!';
         tone = 'steal';
         advice = `At ${cpp.toFixed(2)}¢/point, you are beating the ${baseline.toFixed(1)}¢ baseline by a wide margin. Great use of points.`;
     } else if (cpp < 1.0) {
-        grade = 'Poor Trade — Pay Cash Instead';
+        grade = 'Poor Trade, Pay Cash Instead';
         tone = 'poor';
         advice = `At only ${cpp.toFixed(2)}¢/point (below 1.0¢), you are getting less than basic cash-back value. Pay cash and save those points for a better trip.`;
     } else if (cpp < baseline - 0.15) {
-        grade = 'Below Average — Consider Cash';
+        grade = 'Below Average, Consider Cash';
         tone = 'poor';
         advice = `At ${cpp.toFixed(2)}¢/point, this sits below your program's typical ~${baseline.toFixed(1)}¢ target. Only use points if keeping cash is your top priority.`;
     }
@@ -60,9 +60,9 @@ export function buildDealAuditExport(state) {
     if (state.mode === 'points') {
         const res = evaluatePointsDeal(state.points);
         return [
-            'TRAVEL DEAL AUDIT — POINTS VS. CASH CHECK',
+            'TRAVEL DEAL AUDIT, POINTS VS. CASH CHECK',
             `Cash Price: $${state.points.cash} | Points: ${state.points.points.toLocaleString('en-US')} | Taxes/Fees: $${state.points.fees}`,
-            `Result: ${res.cpp.toFixed(2)}¢ per point — ${res.grade}`,
+            `Result: ${res.cpp.toFixed(2)}¢ per point, ${res.grade}`,
             `Takeaway: ${res.advice}`,
             '(Audited via cgibsonlab.com/projects/travel-deal-auditor/)'
         ].join('\n');
@@ -73,7 +73,7 @@ export function buildDealAuditExport(state) {
     const winner = a.allIn <= b.allIn ? state.optA.name : state.optB.name;
     const diff = Math.abs(a.allIn - b.allIn);
     return [
-        `TRAVEL DEAL AUDIT — HIDDEN-FEE STRIPPER (${state.nights} NIGHTS)`,
+        `TRAVEL DEAL AUDIT, HIDDEN-FEE STRIPPER (${state.nights} NIGHTS)`,
         `Option A (${state.optA.name}): Base $${a.baseTotal} + Hidden Fees $${a.mandatoryExtras} = $${a.allIn} ALL-IN`,
         `Option B (${state.optB.name}): Base $${b.baseTotal} + Hidden Fees $${b.mandatoryExtras} = $${b.allIn} ALL-IN`,
         `TRUE WINNER: ${winner} (Saves $${diff.toFixed(0)} after stripping hidden fees)`,

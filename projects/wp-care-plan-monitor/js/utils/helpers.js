@@ -10,7 +10,7 @@ export function escapeHtml(str = '') {
 export function buildMonthlyCareReport(site) {
     const isResolved = site.status === 'green';
     return [
-        `MONTHLY WEBSITE CARE PLAN & SECURITY REPORT — ${site.name.toUpperCase()}`,
+        `MONTHLY WEBSITE CARE PLAN & SECURITY REPORT, ${site.name.toUpperCase()}`,
         `Domain: https://${site.domain} | Managed Host: ${site.host}`,
         `Overall Health Status: ${isResolved ? 'HEALTHY & PROTECTED' : site.issueBadge.toUpperCase() + ' (IN PROGRESS)'}`,
         '==================================================',
@@ -24,7 +24,7 @@ export function buildMonthlyCareReport(site) {
         '',
         'CURRENT ENGINEERING NOTE:',
         isResolved
-            ? '• All security patches, SSL certificates, and form tests passed cleanly after staging verification — zero downtime experienced.'
+            ? '• All security patches, SSL certificates, and form tests passed cleanly after staging verification, zero downtime experienced.'
             : `• Actively resolving: ${site.issueDetail} Following our Backup -> Staging QA -> Production protocol so live visitors experience zero disruption.`,
         '',
         'Questions or have an upcoming campaign page to schedule? Reply here or ping your Account Executive anytime!'

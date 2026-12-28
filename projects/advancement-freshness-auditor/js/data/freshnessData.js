@@ -25,7 +25,7 @@ export const AUDIT_PAGES = [
         giftClicks: 'Low (0.6%)',
         lastUpdated: '14 months ago',
         finding: 'High organic search traffic from alumni, but dense legal jargon and a buried phone-only CTA cause 71% mobile bounce.',
-        recommendedFix: 'Add a plain-English 3-path summary (Wills, IRA QCD, Beneficiary), lift "Request a 15-Min Conversation" above the fold, and add FAQ schema.'
+        recommendedFix: 'Add a clear 3-path summary (Wills, IRA QCD, Beneficiary), lift "Request a 15-Min Conversation" above the fold, and add FAQ schema.'
     },
     {
         id: 'p3',
@@ -46,7 +46,7 @@ export const AUDIT_PAGES = [
         subdomain: 'alumni',
         subdomainLabel: 'Alumni',
         url: 'alumni.doomeristconsumerist.org/leadership-board',
-        owner: 'Maya Lin (Alumni Relations)',
+        owner: 'Nadia Okafor (Alumni Relations)',
         risk: 'red',
         issueType: 'Departed Board Members',
         bounceRate: '44%',
@@ -60,7 +60,7 @@ export const AUDIT_PAGES = [
         subdomain: 'alumni',
         subdomainLabel: 'Alumni',
         url: 'alumni.doomeristconsumerist.org/regional-chapters',
-        owner: 'Maya Lin (Alumni Relations)',
+        owner: 'Nadia Okafor (Alumni Relations)',
         risk: 'amber',
         issueType: 'Missing SEO Metadata',
         bounceRate: '53%',
@@ -95,7 +95,7 @@ export const AUDIT_PAGES = [
         giftClicks: 'Strong (5.8%)',
         lastUpdated: '3 weeks ago',
         finding: 'Fresh student quotes, fast mobile load (<1.2s), verified UTMs, and strong GA4 click-to-gift conversion.',
-        recommendedFix: 'No urgent edits needed — protect layout and schedule routine pre-Fiscal-Year-Close review in May.'
+        recommendedFix: 'No urgent edits needed, protect layout and schedule routine pre-Fiscal-Year-Close review in May.'
     },
     {
         id: 'p8',

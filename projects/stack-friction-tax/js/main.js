@@ -94,7 +94,7 @@
             fBox.innerHTML = '<strong>Deployed Skill: 92%.</strong> Leadership stepped up, negotiated tiered staging/admin permissions with central IT, and unlocked full modern CMS output in-house.';
         } else {
             fBox.className = 'wp-callout is-good';
-            fBox.innerHTML = '<strong>Deployed Skill: 95% (Strategic Pivot).</strong> Even with rigid central IT rules, leadership formally expanded the builder’s purview into digital strategy and owning the underused software stack—turning a locked seat into high-leverage platform leadership.';
+            fBox.innerHTML = '<strong>Deployed Skill: 95% (Strategic Pivot).</strong> Even with rigid central IT rules, leadership formally expanded the builder’s purview into digital strategy and owning the underused software stack, turning a locked seat into high-leverage platform leadership.';
         }
 
         const pill = document.getElementById('sfVerdictPill');
@@ -120,7 +120,7 @@
             rBox.innerHTML = `<strong>The “No Budget” Illusion:</strong> Idle software and redundant contractor burn (${fmtMoney(wastedSpend)}/yr) could fund 4% raises for the entire ${ctx.teamSize}-person team <strong>${raiseMultiples}× over</strong>.`;
         } else {
             rBox.className = 'wp-callout is-good';
-            rBox.innerHTML = `<strong>Reclaimed Stewardship:</strong> By cutting shelfware and empowering internal practitioners, wasted spend dropped to ${fmtMoney(wastedSpend)}/yr—freeing real budget for people and tools the team actually asked for.`;
+            rBox.innerHTML = `<strong>Reclaimed Stewardship:</strong> By cutting shelfware and empowering internal practitioners, wasted spend dropped to ${fmtMoney(wastedSpend)}/yr, freeing real budget for people and tools the team actually asked for.`;
         }
 
         document.getElementById('sfGovSwitches').innerHTML = GOV_RULES.map(r => {
@@ -164,7 +164,7 @@
             {
                 title: '5-Question Software Purchase Gate',
                 note: 'Stops $100K shelfware before a contract is ever signed.',
-                body: `BEFORE SIGNING ANY NEW TOOL OR RETAINER:\n1. Which frontline practitioner asked for this—and did they confirm we actually need it?\n2. Who is the single named internal owner responsible for operating it on Day 1?\n3. What existing tool or contractor retainer can we CANCEL to pay for this?\n4. Do our staff have the technical permissions required to actually use its core features?\n5. What measurable 90-day utilization check triggers cancellation if unused?`
+                body: `BEFORE SIGNING ANY NEW TOOL OR RETAINER:\n1. Which frontline practitioner asked for this, and did they confirm we actually need it?\n2. Who is the single named internal owner responsible for operating it on Day 1?\n3. What existing tool or contractor retainer can we CANCEL to pay for this?\n4. Do our staff have the technical permissions required to actually use its core features?\n5. What measurable 90-day utilization check triggers cancellation if unused?`
             },
             {
                 title: 'Locked-Keys Advocacy OR Scope-Pivot Memo',

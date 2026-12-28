@@ -124,11 +124,11 @@ export function renderStoryView(container, {
             ${dataTableHtml}
         </div>
 
-        <h4 class="section-subhead">2. Plain-Language Takeaways</h4>
+        <h4 class="section-subhead">2. Key Takeaways</h4>
         <ul class="takeaway-list">
             <li class="takeaway-item">
                 <strong>Averages hide local risk</strong>
-                <span>Ward 3 sits at 52% canopy while Wards 1, 2, and 6 sit between 22% and 26%—making citywide averages misleading.</span>
+                <span>Ward 3 sits at 52% canopy while Wards 1, 2, and 6 sit between 22% and 26%, making citywide averages misleading.</span>
             </li>
             <li class="takeaway-item">
                 <strong>Trees are health infrastructure</strong>
@@ -311,7 +311,7 @@ export function renderCustomStoryView(container, { report, activeChapterIdx = 0,
         ${chartSectionHtml}
 
         ${report.takeaways?.length ? `
-            <h4 class="section-subhead">2. Plain-Language Takeaways</h4>
+            <h4 class="section-subhead">2. Key Takeaways</h4>
             <ul class="takeaway-list">
                 ${report.takeaways.map(tk => `
                     <li class="takeaway-item">

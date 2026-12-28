@@ -1,5 +1,5 @@
 /**
- * Stampbook — Interactive Editorial World Atlas SVG
+ * Stampbook, Interactive Editorial World Atlas SVG
  * Styled in warm cartographic paper-and-ink tones matching cgibsonlab.com.
  * Clicking any continent filters lists & recommendations to that region.
  */

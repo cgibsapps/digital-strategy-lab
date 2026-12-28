@@ -1,14 +1,14 @@
-# Indie Signal & Scout — Complete Guide & Step-by-Step User Manual
+# Indie Signal & Scout, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 03 — Smart Matchers & Discovery Guides  
+**Track:** Track 03, Smart Matchers & Discovery Guides  
 **Category Tag:** Live Edge APIs • 135+ Labels  
 **Live Tool:** `https://cgibsonlab.com/projects/indie-signal/`  
 **Source Folder:** `/projects/indie-signal/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/indie-signal))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Drop in your favorite artists to discover underground bands via ListenBrainz and MusicBrainz, complete with transparent major-label backing detection and 30-second previews.
 
@@ -16,7 +16,7 @@ A dual-lens music discovery and market-intelligence prototype pairing multi-seed
 
 ## 2. Why It Works (The Problem, Logic & Takeaway)
 
-* **The Real-World Problem It Solves:** Streaming algorithms obscure corporate label backing behind opaque playlists—making it hard for listeners to support independent artists and for A&R scouts to spot under-marketed organic momentum.
+* **The Real-World Problem It Solves:** Streaming algorithms obscure corporate label backing behind opaque playlists, making it hard for listeners to support independent artists and for A&R scouts to spot under-marketed organic momentum.
 * **Why This Approach Works:** Input up to 10 seed artists or verified songs, run overlap-weighted discovery via ListenBrainz and MusicBrainz, audit recent releases across 135+ major imprints and distributors, and switch between Listener and A&R Scout lenses.
 * **The Bigger Takeaway:** Demonstrates multi-persona product architecture, transparent scoring methodologies, and rate-limited serverless orchestration built entirely on $0 open-data APIs.
 
@@ -38,20 +38,20 @@ A dual-lens music discovery and market-intelligence prototype pairing multi-seed
 | `js/components/seedControls.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/data/majorLabels.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: The Orchard, AWAL, RED Distribution, Sony RED, Sony Music Distribution). |
 | `js/data/sampleProfiles.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: Indie Folk & Roots, Big Thief, Fleet Foxes, Waxahatchee, Phoebe Bridgers). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/services/musicApi.js` | Calculation, formatting, scoring, or export engine — key functions: `sleep, normalizeArtistKey, matchesArtistName, fetchJsonCached, fetchMusicBrainzPaced, fetchItunesJsonp`. |
-| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine — key functions: `escapeHtml, normalizeTitle, buildTrackLinks, getFallbackAvatarSvg, buildListenerExportText, buildScoutBriefText`. |
-| `js/utils/scoring.js` | Calculation, formatting, scoring, or export engine — key functions: `escapeRegex, matchesTerm, classifyArtistBacking, calculateNichenessScore, evaluateScoutSignal`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/services/musicApi.js` | Calculation, formatting, scoring, or export engine, key functions: `sleep, normalizeArtistKey, matchesArtistName, fetchJsonCached, fetchMusicBrainzPaced, fetchItunesJsonp`. |
+| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine, key functions: `escapeHtml, normalizeTitle, buildTrackLinks, getFallbackAvatarSvg, buildListenerExportText, buildScoutBriefText`. |
+| `js/utils/scoring.js` | Calculation, formatting, scoring, or export engine, key functions: `escapeRegex, matchesTerm, classifyArtistBacking, calculateNichenessScore, evaluateScoutSignal`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
 
 ### Quick-Start Walkthrough (Backstory, 30-Second Tour & Context)
-1. Streaming algorithms obscure corporate label backing behind opaque playlists—making it hard for listeners to support independent artists and for A&R scouts to spot under-marketed organic momentum.
+1. Streaming algorithms obscure corporate label backing behind opaque playlists, making it hard for listeners to support independent artists and for A&R scouts to spot under-marketed organic momentum.
 2. Input up to 10 seed artists or verified songs, run overlap-weighted discovery via ListenBrainz and MusicBrainz, audit recent releases across 135+ major imprints and distributors, and switch between Listener and A&R Scout lenses.
 3. Demonstrates multi-persona product architecture, transparent scoring methodologies, and rate-limited serverless orchestration built entirely on $0 open-data APIs.
 4. Music recommendation feeds rarely tell you whether an emerging artist is truly independent or backed by one of the Big Three label groups (Universal, Sony, or Warner). Listeners wanting to support independent musicians and A&R teams scouting organic traction both need clear, verifiable market signals.
-5. This tool stitches together live open data from MusicBrainz, ListenBrainz, and iTunes through a Cloudflare Pages edge proxy—delivering overlap-weighted discovery, auditable label receipts, and a calibrated 0–100 Nicheness Score with zero paid API keys.
+5. This tool stitches together live open data from MusicBrainz, ListenBrainz, and iTunes through a Cloudflare Pages edge proxy, delivering overlap-weighted discovery, auditable label receipts, and a calibrated 0–100 Nicheness Score with zero paid API keys.
 6. Load a taste profile or add seeds: Click one of the 3 sample profiles ( Indie Folk & Roots , Left-Field Electronic , or Alt-R&B & Neo-Soul ), or toggle Artist | Song to search and verify up to 10 seeds.
 7. Dial in your Nicheness floor: Leave the Minimum Nicheness Score at 0+ for a full mix, or jump to 25+ (Skip Mainstream) or 50+ (Cult & Rising) before clicking Discover Artists to pull deeper matches with 30-second previews and Spotify/YouTube links.
 8. Verify backing receipts & filter: Expand Inspect Label Receipt on any card to inspect the 3–5 most recent official releases audited, or click Indie & Unsigned Only above the results.
@@ -80,9 +80,9 @@ Use these controls to run checks, add/remove custom rows, reset defaults, copy f
 
 ## 5. Key Jargon Decoded (Live Hover/Tap Tooltips Inside This Tool)
 
-Every specialized term below is automatically underlined with a dotted accent inside the live tool—hover (desktop) or tap (mobile) any of them for a quick plain-English explanation:
+Every specialized term below is automatically underlined with a dotted accent inside the live tool, hover (desktop) or tap (mobile) any of them for a quick explanation:
 
-| Term | Plain-English Meaning | Why It Matters |
+| Term | What It Means | Why It Matters |
 | :--- | :--- | :--- |
 | **API (Application Programming Interface)** | A structured digital waiter that lets one app safely request live data (like weather, sports scores, or stock quotes) from another server. | Lets lightweight static web tools pull live real-world data without maintaining giant databases. |
 

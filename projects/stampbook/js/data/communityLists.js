@@ -1,5 +1,5 @@
 /**
- * Stampbook — Pre-Seeded Community ('User-Created') Bucket Lists & High-Leverage Trip Combos
+ * Stampbook, Pre-Seeded Community ('User-Created') Bucket Lists & High-Leverage Trip Combos
  */
 export const SEEDED_COMMUNITY_LISTS = [
   {

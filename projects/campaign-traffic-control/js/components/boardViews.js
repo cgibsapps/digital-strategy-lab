@@ -70,7 +70,7 @@ export function renderBoardSummary(container, { campaigns, showAddForm, savedLoc
             </div>
         ` : `
             <div style="background:var(--success-bg);border:1px solid var(--success-border);border-radius:8px;padding:0.65rem 0.9rem;font-size:0.81rem;color:var(--success);font-weight:600;">
-                Send calendar clear &mdash; zero audience-overlap collisions across all ${campaigns.length} active campaigns (QA Queue: ${qaCnt}).
+                Send calendar clear, zero audience-overlap collisions across all ${campaigns.length} active campaigns (QA Queue: ${qaCnt}).
             </div>
         `}
     `;
@@ -114,7 +114,7 @@ export function renderTicketInspector(container, { ticket, collisions }) {
 
     container.innerHTML = `
         <div class="panel-title-row">
-            <h2 id="bInspHead" class="panel-title">3. Active Ticket Inspector &mdash; ${escapeHtml(ticket.id)}</h2>
+            <h2 id="bInspHead" class="panel-title">3. Active Ticket Inspector, ${escapeHtml(ticket.id)}</h2>
             <span class="badge ${ticket.blocked ? 'badge-red' : isReady ? 'badge-green' : 'badge-blue'}">
                 ${ticket.blocked ? 'Blocked' : isReady ? 'Cleared for Send' : 'In Progress'}
             </span>

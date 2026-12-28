@@ -1,5 +1,5 @@
 /**
- * The Pairing Engine v3 — 4-Stage Production Recommender Core
+ * The Pairing Engine v3, 4-Stage Production Recommender Core
  *   Stage 1: Multi-Source Parallel Retrieval (Cloudflare Vectorize ANN + Collab Graphs + Starter Corpus)
  *   Stage 2: Neural Cross-Encoder (@cf/baai/bge-reranker-base) + 5-Signal Multi-Objective Ranker
  *   Stage 3: Maximal Marginal Relevance (MMR) Diversity Re-Ranking + Lens Steering + 5-Color Swatch
@@ -51,7 +51,7 @@ export function cosineSimilarity(a, b) {
 }
 
 /**
- * Rocchio Algorithm for Real-Time Session Adaptation (Zero Login):
+ * Rocchio Algorithm for Real-Time Session Adaptation (No logins):
  *   v_session = normalize(v_seed + alpha * mean(v_liked) - beta * mean(v_disliked))
  */
 export function applyRocchioUpdate(seedVec, likedVecs = [], dislikedVecs = [], alpha = 0.35, beta = 0.45) {
@@ -121,7 +121,7 @@ export function computePopularityFit(candidatePop = 55, discoverySpectrum = 50) 
     const pop = Math.max(5, Math.min(98, Number(candidatePop ?? 55)));
     const target = Math.max(0, Math.min(100, Number(discoverySpectrum ?? 50)));
     // Smooth bell curve: Balanced (40-65) doesn't harshly punish iconic classics (pop 80-90),
-    // while Deep Cuts (0-25) genuinely favors underground/indie items and Mainstream (80-100) favors icons!
+    // while Deep Cuts (0-25) favors underground/indie items and Mainstream (80-100) favors icons!
     if (target >= 40 && target <= 65) {
         const dist = Math.max(0, Math.abs(pop - 68) - 18) / 80;
         return Math.max(0.45, Math.min(1.0, 1 - dist * 0.6));
@@ -140,7 +140,7 @@ const normalizeBpm01 = (bpm) => Math.max(0, Math.min(1, (Number(bpm) - 50) / 160
 /**
  * Mender-Inspired Weighted Euclidean Audio-Feature Matcher (0..1)
  * Compares real ReccoBeats DSP features (energy, valence, tempo, acousticness, danceability)
- * between the seed track and a candidate track—inverting valence/energy for Counterpoint!
+ * between the seed track and a candidate track, inverting valence/energy for Counterpoint!
  */
 export function computeAudioFeatureSimilarity(seedAf, candAf, lens = 'echo') {
     if (!seedAf || !candAf) return null;
@@ -220,7 +220,7 @@ export function computeVibeMismatchPenalty(seed, cand, lens = 'echo') {
 }
 
 /**
- * Multi-Objective Linear Ranker (Stage 2 — v3.1 Mender DSP + Vibe Guardrail Edition)
+ * Multi-Objective Linear Ranker (Stage 2, v3.1 Mender DSP + Vibe Guardrail Edition)
  */
 export function scoreMultiObjective({
     rerankProb,      // 0..1 from @cf/baai/bge-reranker-base (or null if skipped)
@@ -505,7 +505,7 @@ const AXIS_ADJECTIVES = {
 
 /**
  * Generates a concrete, human-readable 1-sentence thematic/sonic explanation
- * whenever the LLM polish isn't available (or for Swap #3-#4 cards) — NEVER prints raw math strings!
+ * whenever the LLM polish isn't available (or for Swap #3-#4 cards), NEVER prints raw math strings!
  */
 export function buildSmartFallbackRationale(seed, cand, lens = 'echo') {
     const sDna = normalizeDna(seed?.dna);

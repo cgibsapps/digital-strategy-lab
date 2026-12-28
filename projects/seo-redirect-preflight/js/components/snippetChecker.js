@@ -50,7 +50,7 @@ export function renderSnippetChecker(container, state) {
                     <label class="field-label" for="snTitle">SEO Title Tag (Ideal: 50&ndash;60 chars)</label>
                     <input id="snTitle" class="field-input" data-sn="title" value="${escapeHtml(s.title)}">
                     <div class="meter-row">
-                        <span>${ev.titleLen <= 60 ? 'Fits cleanly without Google truncation' : 'Too long — Google will cut off the end'}</span>
+                        <span>${ev.titleLen <= 60 ? 'Fits cleanly without Google truncation' : 'Too long, Google will cut off the end'}</span>
                         <strong>${ev.titleLen} / 60 chars</strong>
                     </div>
                     <div class="meter-bar"><div class="meter-fill ${ev.titleStatus}" style="width:${titlePct}%;"></div></div>
@@ -60,7 +60,7 @@ export function renderSnippetChecker(container, state) {
                     <label class="field-label" for="snDesc">Meta Description (Ideal: 110&ndash;155 chars)</label>
                     <textarea id="snDesc" class="field-textarea" rows="3" data-sn="description">${escapeHtml(s.description)}</textarea>
                     <div class="meter-row">
-                        <span>${ev.descLen <= 155 && ev.descLen >= 110 ? 'Optimal snippet length' : ev.descLen > 155 ? 'Will truncate in search results' : 'A bit short — add clear value prop & CTA'}</span>
+                        <span>${ev.descLen <= 155 && ev.descLen >= 110 ? 'Optimal snippet length' : ev.descLen > 155 ? 'Will truncate in search results' : 'A bit short, add clear value prop & CTA'}</span>
                         <strong>${ev.descLen} / 155 chars</strong>
                     </div>
                     <div class="meter-bar"><div class="meter-fill ${ev.descStatus}" style="width:${descPct}%;"></div></div>

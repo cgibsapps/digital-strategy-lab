@@ -4,7 +4,7 @@ export const BUCKET_META = {
         label: 'Quick-Win Refresh',
         badgeClass: 'badge-green',
         cardClass: 'b-refresh',
-        desc: 'Ranks #4–#15 with slipping clicks — fastest Page 1 lift'
+        desc: 'Ranks #4–#15 with slipping clicks, fastest Page 1 lift'
     },
     rewrite: {
         id: 'rewrite',
@@ -18,14 +18,14 @@ export const BUCKET_META = {
         label: 'Merge & 301 Redirect',
         badgeClass: 'badge-red',
         cardClass: 'b-merge',
-        desc: 'Outdated, <50 clicks/mo, zero demos — consolidate equity'
+        desc: 'Outdated, <50 clicks/mo, zero demos, consolidate equity'
     },
     keep: {
         id: 'keep',
         label: 'Leave Alone',
         badgeClass: 'badge-slate',
         cardClass: 'b-keep',
-        desc: 'Top 3 rank & growing — protect and monitor only'
+        desc: 'Top 3 rank & growing, protect and monitor only'
     }
 };
 

@@ -153,7 +153,7 @@ dom.inspRoot.addEventListener('click', (e) => {
 
     if (e.target.closest('[data-action="toggle-block"]')) {
         ticket.blocked = !ticket.blocked;
-        ticket.blockerText = ticket.blocked ? 'Flagged for stakeholder review / QA fix.' : 'Blocker cleared — back on track.';
+        ticket.blockerText = ticket.blocked ? 'Flagged for stakeholder review / QA fix.' : 'Blocker cleared, back on track.';
         persistBoard();
         renderAll();
         return;

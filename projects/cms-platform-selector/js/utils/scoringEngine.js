@@ -96,13 +96,13 @@ export function scorePlatforms(f) {
         warnings.push('Scope Trap Detected: Complex CRM/API integrations conflict with a Lean (<$5K) budget. Recommend phasing the custom integration into Phase 2 or using a clean hosted portal link first.');
     }
     if (f.budget === 'lean' && f.design === 'bespoke') {
-        warnings.push('Scope Trap Detected: Bespoke interactive UI requires custom WordPress child-theme engineering that exceeds a <$5K budget. Guide client toward tailored brand modules instead.');
+        warnings.push('Scope Trap Detected: Custom interactive UI requires custom WordPress child-theme engineering that exceeds a <$5K budget. Guide client toward tailored brand modules instead.');
     }
     if (f.timeline === 'fast' && f.design === 'bespoke') {
-        warnings.push('Timeline Risk: A 2–3 week launch cannot support bespoke custom theme development plus full QA. Recommend launching a clean MVP landing page first.');
+        warnings.push('Timeline Risk: A 2–3 week launch cannot support custom custom theme development plus full QA. Recommend launching a clean MVP landing page first.');
     }
     if (f.staffComfort === 'minimal' && (f.integrations === 'complex' || f.seoScale === 'enterprise')) {
-        warnings.push('Maintenance Guardrail: This client needs WordPress power but has zero internal IT—bake a monthly Agency Flywheel Care Plan directly into the proposal.');
+        warnings.push('Maintenance Guardrail: This client needs WordPress power but has zero internal IT, bake a monthly Agency Flywheel Care Plan directly into the proposal.');
     }
 
     const ranked = Object.keys(PLATFORMS)

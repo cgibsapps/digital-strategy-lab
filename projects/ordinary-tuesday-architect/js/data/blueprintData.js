@@ -103,7 +103,7 @@ export const SAMPLE_STATE = {
     time: 'Work spills into evenings and crowds out workouts and creative hobbies.',
     passion: 'Haven\'t built something just for fun in 2 months.'
   },
-  deepWhy: 'I am building a calm, intentional home for my partner and future child—where curiosity, financial steadiness, and warmth are everyday defaults rather than rare luxuries.',
+  deepWhy: 'I am building a calm, intentional home for my partner and future child, where curiosity, financial steadiness, and warmth are everyday defaults rather than rare luxuries.',
   tueMorning: 'I wake at 6:30 AM rested, walk 25 minutes outside before checking my phone, and share coffee and breakfast unhurried.',
   tueMidday: 'I run two protected 90-minute deep-focus blocks on meaningful creative/strategic work and wrap cleanly by 5:00 PM.',
   tueEvening: 'Phones dock at 7:00 PM. We cook together, read or tinker for 30 minutes, and wind down in bed by 10:15 PM.',

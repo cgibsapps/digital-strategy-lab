@@ -1,11 +1,11 @@
-# Advancement & Mission Digital Ops Hub — Detailed Project Guide & User Manual
+# Advancement & Mission Digital Ops Hub, Detailed Project Guide & User Manual
 
 **Live Workbench URL:** `https://cgibsonlab.com/projects/advancement-mission-hub/` (Clean shortcut: `https://cgibsonlab.com/advancement-hub`)
 **Track:** Track 05 • Running Teams & Campaigns | **Modules Included:** 4
 
 ---
 
-## 1. What This Workbench Is (Plain-English Overview)
+## 1. What This Workbench Is (Overview)
 Plan annual giving campaigns, triage incoming campus and stakeholder web requests, audit stale donor-funnel pages, and prep accessible event media kits from one mission-sector hub.
 
 Instead of asking visitors to click through 4 separate pages, this flagship workbench brings every connected tool under one clean, tabbed roof with instant `?module=` deep-links and a shared workflow context bar.
@@ -18,9 +18,9 @@ Instead of asking visitors to click through 4 separate pages, this flagship work
 
 ## 3. How It Works Under the Hood
 - **Shell & Registry:** Powered by `/assets/lab-workbench-registry.js`, `/assets/lab-workbench.js`, and `/assets/lab-workbench.css` alongside `/editorial-theme.css` and `/assets/lab-jargon-tooltips.js`.
-- **Keep-Alive Tab Mounting:** Each module mounts lazily on first click and remains alive in the DOM when you switch tabs—so form entries, uploaded files, and charts are never wiped when jumping between steps.
-- **Seamless Auto-Height Sizing:** Same-origin `ResizeObserver` and `MutationObserver` listeners dynamically adjust module height to eliminate nested scrollbars.
-- **Local Privacy:** Shared Context fields are stored only in `localStorage` under `cgibsonlab_suite_ctx_advancement-mission-hub_v1` (zero servers, zero logins).
+- **Keep-Alive Tab Mounting:** Each module mounts lazily on first click and remains alive in the DOM when you switch tabs, so form entries, uploaded files, and charts are never wiped when jumping between steps.
+- **Smooth Auto-Height Sizing:** Same-origin `ResizeObserver` and `MutationObserver` listeners dynamically adjust module height to eliminate nested scrollbars.
+- **Local Privacy:** Shared Context fields are stored only in `localStorage` under `cgibsonlab_suite_ctx_advancement-mission-hub_v1` (zero servers, no logins).
 
 ## 4. Step-by-Step Instructions for Every Element
 
@@ -47,4 +47,4 @@ Click **Edit Context** to pin details across every tab:
 | 4 | **04 Event Media Kit** | `Events` | `/projects/advancement-mission-hub/?module=event-media-studio` | Crop and compress real photos under 200KB right in your browser, test WCAG overlay text contrast, and write clean alt text without opening Photoshop. |
 
 ## 5. Key Jargon Decoded
-Technical, financial, and operational terms inside both this workbench shell and its child modules are automatically highlighted with hover/tap plain-English definitions powered by `/assets/lab-jargon-tooltips.js`. For module-specific deep dives, consult each individual manual in `docs/guides/<module-slug>-guide.md`.
+Technical, financial, and operational terms inside both this workbench shell and its child modules are automatically highlighted with hover/tap quick definitions powered by `/assets/lab-jargon-tooltips.js`. For module-specific deep dives, consult each individual manual in `docs/guides/<module-slug>-guide.md`.

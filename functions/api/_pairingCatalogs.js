@@ -1,5 +1,5 @@
 /**
- * The Pairing Table v2.0 — Clean Open-Catalog Providers, Strict Quality Filters,
+ * The Pairing Table v2.0, Clean Open-Catalog Providers, Strict Quality Filters,
  * 4-Source Deep Telemetry & Bounded Weighted-Average 8-Axis DNA Engine
  *
  * Key v2.0 Architectural Fixes:
@@ -262,7 +262,7 @@ export function rankAndBalanceResults(items, rawQuery, mediumFilter = 'all', max
 }
 
 // ---------------------------------------------------------------------------
-// 1. MUSIC — Deezer + ReccoBeats DSP + MusicBrainz + ListenBrainz + iTunes
+// 1. MUSIC, Deezer + ReccoBeats DSP + MusicBrainz + ListenBrainz + iTunes
 // ---------------------------------------------------------------------------
 export async function searchDeezerMusic(query, limit = 6, includeAlbums = false, strictQuality = false) {
     const tasks = [
@@ -753,7 +753,7 @@ export async function getListenBrainzSimilarMusic(artistName, limit = 3) {
 }
 
 // ---------------------------------------------------------------------------
-// 2. BOOKS — Open Library + Google Books (Strict Anti-Textbook/Thesis Filter)
+// 2. BOOKS, Open Library + Google Books (Strict Anti-Textbook/Thesis Filter)
 // ---------------------------------------------------------------------------
 export async function searchOpenLibrary(query, limit = 6, strictQuality = false) {
     const fetchLimit = Math.max(10, limit * 2);
@@ -860,7 +860,7 @@ export async function searchGoogleBooks(query, limit = 5, strictQuality = false)
 }
 
 // ---------------------------------------------------------------------------
-// 3. FILMS & TV — TMDB /search/multi + /recommendations + iTunes Movie/TV
+// 3. FILMS & TV, TMDB /search/multi + /recommendations + iTunes Movie/TV
 //    Never puts fake "Feature Film (2015)" into creator!
 // ---------------------------------------------------------------------------
 export async function searchTmdbFilms(query, env, limit = 6) {
@@ -1043,7 +1043,7 @@ export async function getTmdbRecommendations(tmdbId, env, limit = 4, mediaType =
 }
 
 // ---------------------------------------------------------------------------
-// 4. VISUAL & FINE ART — Art Institute of Chicago + The Met + STRICT Single-Work Wikipedia
+// 4. VISUAL & FINE ART, Art Institute of Chicago + The Met + STRICT Single-Work Wikipedia
 //    NEVER leaks "Western painting" or "American Impressionism" style articles!
 // ---------------------------------------------------------------------------
 export async function searchArtInstitute(query, limit = 4, strictMuseum = false) {
@@ -1106,7 +1106,7 @@ export async function searchArtInstitute(query, limit = 4, strictMuseum = false)
                         : `Held in the Art Institute of Chicago (${a.date_display || 'Archival'}).`),
                 imageUrl: isPublic ? `https://www.artic.edu/iiif/2/${a.image_id}/full/843,/0/default.jpg` : '',
                 plaqueOnly: !isPublic,
-                plaqueNote: isPublic ? '' : 'Protected museum artwork — displayed as an archival gallery plaque with direct catalog link.',
+                plaqueNote: isPublic ? '' : 'Protected museum artwork, displayed as an archival gallery plaque with direct catalog link.',
                 museumUrl: `https://www.artic.edu/artworks/${a.id}`,
                 sourceLabel: 'Art Institute',
                 _popBoost: Math.max(0, popBoost)
@@ -1244,7 +1244,7 @@ export async function searchWikipediaCatalog(query, mediumHint = 'art', limit = 
                 essence: extract ? extract.split(/(?<=[.!?])\s+/).slice(0, 2).join(' ') : '',
                 imageUrl: sum.thumbnail?.source || '',
                 plaqueOnly: !sum.thumbnail?.source,
-                plaqueNote: !sum.thumbnail?.source ? 'Contemporary or protected artwork — displayed as an archival gallery plaque.' : '',
+                plaqueNote: !sum.thumbnail?.source ? 'Contemporary or protected artwork, displayed as an archival gallery plaque.' : '',
                 externalUrl: sum.content_urls?.desktop?.page || '',
                 museumUrl: sum.content_urls?.desktop?.page || '',
                 sourceLabel: 'Global Art Archive',
@@ -2019,7 +2019,7 @@ export function buildDnaMediumQueries(targetDna, seed, lens = 'echo') {
 }
 
 // ---------------------------------------------------------------------------
-// 8. STRICT ANTI-HALLUCINATION VERIFIER & HYDRATOR (Step 3 of Waterfall — v2.0)
+// 8. STRICT ANTI-HALLUCINATION VERIFIER & HYDRATOR (Step 3 of Waterfall, v2.0)
 // ---------------------------------------------------------------------------
 export async function verifyAndHydrateCandidate(candidate, env) {
     if (!candidate?.title || !candidate?.medium) return null;

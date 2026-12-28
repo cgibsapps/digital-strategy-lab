@@ -23,7 +23,7 @@ export function renderSerpBreakdown(container, { dataset, analysis, funnelFilter
     container.innerHTML = `
         <div class="panel-title-row">
             <h2 id="breakdownHeading" class="panel-title">
-                2. Share of SERP Ownership &mdash; ${escapeHtml(dataset.brand)} (${escapeHtml(funnelFilter === 'ALL' ? 'Full Funnel' : funnelFilter)})
+                2. Share of SERP Ownership, ${escapeHtml(dataset.brand)} (${escapeHtml(funnelFilter === 'ALL' ? 'Full Funnel' : funnelFilter)})
             </h2>
             <span class="badge ${shareBadge}">${analysis.brandSharePct}% Brand Share</span>
         </div>

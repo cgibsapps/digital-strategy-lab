@@ -170,7 +170,7 @@
         innerCore.setAttribute('r', '34');
         if (completed) {
             phaseLabel.textContent = 'Reset Complete ✓';
-            phaseSub.textContent = 'Notice your shoulders and jaw—run another cycle anytime.';
+            phaseSub.textContent = 'Notice your shoulders and jaw, run another cycle anytime.';
             vagalPill.textContent = 'Session Complete';
             vagalPill.className = 'hb-pill good';
             orbTimerText.textContent = 'Done';
@@ -281,7 +281,7 @@
         const sum = MATH.summarizePattern(pat);
         const steps = sum.phases.map(p => `${p.label}: ${p.dur}s`).join(' -> ');
         const txt = [
-            `OUR HUMAN BATTERIES — POCKET BREATH RESET (${pat.label})`,
+            `OUR HUMAN BATTERIES, POCKET BREATH RESET (${pat.label})`,
             `Cadence: ${steps} (${sum.breathsPerMin} breaths/min | Exhale:Inhale ${sum.ratio}:1)`,
             `Effect: ${sum.tilt} — ${pat.useCase}`
         ].join('\n');

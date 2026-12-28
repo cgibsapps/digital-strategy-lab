@@ -48,14 +48,14 @@ export function evaluateAthletePath(state) {
     lifeReadiness = clamp(lifeReadiness, 10, 98);
 
     let tier = 'High School / Club Standout';
-    let summary = 'Even with immense dedication, the structural funnel in pro sports is tiny—making college opportunity and life-after-sports prep the biggest real win.';
+    let summary = 'Even with immense dedication, the structural funnel in pro sports is tiny, making college opportunity and life-after-sports prep the biggest real win.';
 
     if (probPct >= 8) {
         tier = 'Legitimate Pro Prospect / Draft Radar';
-        summary = 'Rare combination of elite physical traits, smart durability decisions, and high-visibility access puts this athlete in the tiny fraction who genuinely get scouted for pro rosters.';
+        summary = 'Rare combination of elite physical traits, smart durability decisions, and high-visibility access puts this athlete in the tiny fraction who get scouted for pro rosters.';
     } else if (probPct >= 2.2) {
         tier = 'D1 / Minor-League / Overseas Pro Path';
-        summary = 'Strong trajectory for college athletics, developmental leagues, or international pro contracts—where staying healthy and finishing a degree keeps every door open.';
+        summary = 'Strong trajectory for college athletics, developmental leagues, or international pro contracts, where staying healthy and finishing a degree keeps every door open.';
     } else if (probPct >= 0.5) {
         tier = 'College Scholarship / Varsity Contender';
         summary = 'Realistic shot at college competition (D1/D2/D3/NAIA) where sports can pay for education and build lifelong leadership habits.';
@@ -78,7 +78,7 @@ export function evaluateAthletePath(state) {
 export function buildAthleteReport(state, res) {
     const pickLabel = (group, id) => (CONTEXT_OPTIONS[group].find(x => x.id === id) || {}).label || id;
     return [
-        `PRO ATHLETE ODDS & SACRIFICE SIMULATION — ${res.sport.label.toUpperCase()}`,
+        `PRO ATHLETE ODDS & SACRIFICE SIMULATION, ${res.sport.label.toUpperCase()}`,
         `Estimated Pro Odds: ${res.probPct >= 1 ? res.probPct.toFixed(2) : res.probPct.toFixed(3)}% (~1 in ${res.oneIn.toLocaleString('en-US')})`,
         `Projected Outcome Tier: ${res.tier}`,
         `Meters: Injury/Burnout Risk ${res.injuryRisk}/100 | Financial Strain ${res.financialStrain}/100 | Life-After-Sports ${res.lifeReadiness}/100`,

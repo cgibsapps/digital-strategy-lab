@@ -140,7 +140,7 @@ export function renderSegmentOutput(container, state) {
                 </div>
                 <div class="stat-card">
                     <div class="stat-lbl">Sample Needed (95% / 80% Power)</div>
-                    <div class="stat-val">${isSigWin ? 'Met ✓' : best.neededPerCell ? `${best.neededPerCell.toLocaleString('en-US')}/cell` : '—'}</div>
+                    <div class="stat-val">${isSigWin ? 'Met ✓' : best.neededPerCell ? `${best.neededPerCell.toLocaleString('en-US')}/cell` : ', '}</div>
                     <div style="font-size:0.73rem;color:var(--text-muted);">${remainingPerCell > 0 ? `Need +${remainingPerCell.toLocaleString('en-US')} more/cell` : 'Current sample evaluated'}</div>
                 </div>
             </div>
@@ -173,7 +173,7 @@ export function renderSegmentOutput(container, state) {
                                 <td>${v.sends.toLocaleString('en-US')}</td>
                                 <td>${v.ctrPct.toFixed(2)}% (${v.clicks})</td>
                                 <td>${v.convPct.toFixed(2)}% (${v.conversions})</td>
-                                <td>${idx === 0 ? '—' : `${v.liftPct >= 0 ? '+' : ''}${v.liftPct}%`}</td>
+                                <td>${idx === 0 ? ', ' : `${v.liftPct >= 0 ? '+' : ''}${v.liftPct}%`}</td>
                                 <td>${idx === 0 ? '<span class="badge badge-slate">Control</span>' : `<span class="badge ${v.significant95 && v.z > 0 ? 'badge-green' : 'badge-amber'}">${v.confidencePct}% (z=${v.z})</span>`}</td>
                             </tr>
                         `).join('')}

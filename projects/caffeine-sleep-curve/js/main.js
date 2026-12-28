@@ -73,7 +73,7 @@
 
     function renderDrinkList() {
         if (!drinks.length) {
-            drinkListEl.innerHTML = `<p class="hb-help">Zero caffeine scheduled — add a drink below to model your curve.</p>`;
+            drinkListEl.innerHTML = `<p class="hb-help">Zero caffeine scheduled, add a drink below to model your curve.</p>`;
             return;
         }
         drinkListEl.innerHTML = drinks.map(d => `
@@ -295,8 +295,8 @@
 
         debtVerdictBox.className = `hb-verdict ${res.sundayResidualDebt >= 3 ? 'is-bad' : (res.sundayResidualDebt >= 1.2 ? 'is-warn' : '')}`;
         debtVerdictBox.innerHTML = res.sundayResidualDebt >= 1.2
-            ? `<strong>The Adaptation Illusion: Monday starts ${res.sundayResidualDebt.toFixed(1)} hours in the hole.</strong><p>By Wednesday your subjective fatigue levels off, convincing you that you've "gotten used to" ${debtState.weekday.toFixed(1)} hours—while objective focus lag peaks at ${res.rows[4].objectiveImpair}/100 on Friday. Adding just 45 minutes on weeknights beats sleeping in until noon on Sunday.</p>`
-            : `<strong>Balanced Weekly Sleep Budget.</strong><p>Your weekday duration stays close enough to your ${debtState.need.toFixed(1)}h biological baseline that weekend sleep genuinely resets residual debt.</p>`;
+            ? `<strong>The Adaptation Illusion: Monday starts ${res.sundayResidualDebt.toFixed(1)} hours in the hole.</strong><p>By Wednesday your subjective fatigue levels off, convincing you that you've "gotten used to" ${debtState.weekday.toFixed(1)} hours, while objective focus lag peaks at ${res.rows[4].objectiveImpair}/100 on Friday. Adding just 45 minutes on weeknights beats sleeping in until noon on Sunday.</p>`
+            : `<strong>Balanced Weekly Sleep Budget.</strong><p>Your weekday duration stays close enough to your ${debtState.need.toFixed(1)}h biological baseline that weekend sleep resets residual debt.</p>`;
     }
 
     function renderAll() {
@@ -428,7 +428,7 @@
         if (!lastSeries) return;
         const list = drinks.map(d => `- ${HB.formatTime(d.timeMin)}: ${d.short} (${d.mg} mg)`).join('\n');
         const txt = [
-            'OUR HUMAN BATTERIES — CAFFEINE & SLEEP PROTOCOL',
+            'OUR HUMAN BATTERIES, CAFFEINE & SLEEP PROTOCOL',
             `Schedule: Wake ${HB.formatTime(profile.wakeTimeMin)} | Bed ${HB.formatTime(profile.bedTimeMin)} | Half-Life ${profile.caffeineHalfLifeHrs}h`,
             `Hard Curfew (140 mg coffee -> <35 mg at bed): ${HB.formatTime(lastSeries.curfewMin)}`,
             `Estimated Active Caffeine at Bedtime: ${Math.round(lastSeries.bedtimeCaf)} mg (${lastSeries.sleepLabel})`,

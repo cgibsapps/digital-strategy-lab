@@ -1,14 +1,14 @@
-# Creative-to-Dev Handoff Validator — Complete Guide & Step-by-Step User Manual
+# Creative-to-Dev Handoff Validator, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 06 — Building & Checking Better Websites and Emails  
+**Track:** Track 06, Building & Checking Better Websites and Emails  
 **Category Tag:** Design-to-Dev • Mobile QA  
 **Live Tool:** `https://cgibsonlab.com/projects/creative-dev-handoff/`  
 **Source Folder:** `/projects/creative-dev-handoff/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/creative-dev-handoff))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Catch missing mobile breakpoints, giant uncompressed assets, and contrast issues before Figma files hit developer build.
 
@@ -35,8 +35,8 @@ Protect design fidelity before a single line of WordPress code is written: inspe
 | `js/components/specList.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/components/visualDemo.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/data/handoffChecks.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: 1. Mobile Stacking & Breakpoints, 2. Button Hover, Active & Keyboard Focus States, 3. Low WCAG Color Contrast, 4. Dynamic CMS Text Overflow, 5. Heavy Custom Font Weights). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine — key functions: `escapeHtml, buildHandoffSpecSheet, copyToClipboard`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine, key functions: `escapeHtml, buildHandoffSpecSheet, copyToClipboard`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
@@ -45,12 +45,12 @@ Protect design fidelity before a single line of WordPress code is written: inspe
 1. Static desktop designs often break during real WordPress builds when mobile stacking, button states, text length, or color contrast are left undefined.
 2. Click through seven common design-to-build traps, switch live previews from broken to build-ready, and copy a clear handoff checklist that aligns designers and developers.
 3. Protects the creative team's visual design while cutting last-minute layout fixes and accessibility errors.
-4. Inside a creative agency, friction between designers and developers rarely happens because anyone did bad work—it happens because static design files hide real-world web behavior. A 3-word headline looks great in Adobe XD or Figma, until the client logs into WordPress and types a 14-word title that breaks the card grid on iPhone.
+4. Inside a creative agency, friction between designers and developers rarely happens because anyone did bad work, it happens because static design files hide real-world web behavior. A 3-word headline looks great in Adobe XD or Figma, until the client logs into WordPress and types a 14-word title that breaks the card grid on iPhone.
 5. This validator turns those seven predictable traps into a friendly 2-minute pre-build review that both designers and developers actually enjoy using.
 6. Inspect the 7 handoff traps: Start on 1. Mobile Stacking & Breakpoints . Look at the live visual simulator on the right showing why desktop columns crush text on a 390px phone screen.
 7. Toggle Breaks vs. Dev-Ready: Click Mark Dev-Ready on the active spec card (or click between Low WCAG Color Contrast and Dynamic CMS Text Overflow ) to watch the live visual preview snap cleanly into a production-ready component.
 8. Check the overall readiness meter: Click Approve All 7 Specs to watch the Handoff Readiness Score climb to 100% Cleared for Dev .
-9. Export for Asana / Monday.com: Click Copy Handoff Spec Sheet to drop a clear, jargon-free sign-off note into the creative handoff ticket.
+9. Export for Asana / Monday.com: Click Copy Handoff Spec Sheet to drop a clear sign-off note into the creative handoff ticket.
 
 ### Segment-by-Segment & Element Guide
 
@@ -76,11 +76,11 @@ Use these controls to run checks, add/remove custom rows, reset defaults, copy f
 
 ## 5. Key Jargon Decoded (Live Hover/Tap Tooltips Inside This Tool)
 
-Every specialized term below is automatically underlined with a dotted accent inside the live tool—hover (desktop) or tap (mobile) any of them for a quick plain-English explanation:
+Every specialized term below is automatically underlined with a dotted accent inside the live tool, hover (desktop) or tap (mobile) any of them for a quick explanation:
 
-| Term | Plain-English Meaning | Why It Matters |
+| Term | What It Means | Why It Matters |
 | :--- | :--- | :--- |
-| **WCAG (Web Content Accessibility Guidelines)** | The international rulebook for making websites usable by everyone—including people using screen readers, keyboards, or needing strong color contrast. | Accessible pages aren’t just the right thing to build; they are cleaner, faster, and easier for everyone to read. |
+| **WCAG (Web Content Accessibility Guidelines)** | The international rulebook for making websites usable by everyone, including people using screen readers, keyboards, or needing strong color contrast. | Accessible pages aren’t just the right thing to build; they are cleaner, faster, and easier for everyone to read. |
 | **CMS (Content Management System)** | The dashboard software (like WordPress, Webflow, or Drupal) that lets non-coders edit text, upload photos, and publish pages on a website. | Picking the right CMS prevents editors from needing a developer just to fix a typo. |
 
 ## 6. Tips, URL Parameters & Local Preview

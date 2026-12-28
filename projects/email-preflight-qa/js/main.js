@@ -61,7 +61,7 @@ dom.toolbarRoot.addEventListener('change', async (e) => {
         state.uploadedName = file.name;
         state.subject = titleMatch ? titleMatch[1].trim() : file.name.replace(/\.html?$/i, '');
         state.html = rawHtml;
-        state.statusMsg = `Loaded "${file.name}" (${(file.size / 1024).toFixed(1)} KB) — live QA audit updated!`;
+        state.statusMsg = `Loaded "${file.name}" (${(file.size / 1024).toFixed(1)} KB), live QA audit updated!`;
         renderAll();
     } catch {
         state.statusMsg = 'Could not read that file. Try a standard .html or .htm export.';

@@ -44,7 +44,7 @@ export function renderVisualDemo(container, { selectedId, readyMap }) {
 
     container.innerHTML = `
         <div class="panel-title-row">
-            <h2 id="visualDemoHeading" class="panel-title">2. Live Visual Preview &mdash; ${escapeHtml(item.title)}</h2>
+            <h2 id="visualDemoHeading" class="panel-title">2. Live Visual Preview, ${escapeHtml(item.title)}</h2>
             <button type="button" class="${isReady ? 'btn-ghost' : 'btn-primary'}" data-toggle-ready="${escapeHtml(item.id)}">
                 ${isReady ? 'Revert to Broken Preview' : 'Mark Dev-Ready'}
             </button>

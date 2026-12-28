@@ -1,5 +1,5 @@
 /**
- * Cloudflare Pages Edge Function — Unified Cross-Media Type-Ahead Search (v1.2)
+ * Cloudflare Pages Edge Function, Unified Cross-Media Type-Ahead Search (v1.2)
  * Route: GET /api/pairing-search?q=Khruangbin&medium=all
  *
  * Queries all 4 mediums in parallel with dedicated artist/author/director support,

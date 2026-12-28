@@ -36,7 +36,7 @@ export const COMMUTE_PRESETS = [
   {
     id: "remote-suburb",
     label: "Honest Counter-Case: 100% Remote",
-    tagline: "Zero work commute beats the Time Thief—only car errands remain",
+    tagline: "Zero work commute beats the Time Thief, only car errands remain",
     cfg: {
       oneWayMins: 0,
       officeDaysWk: 0,
@@ -49,7 +49,7 @@ export const COMMUTE_PRESETS = [
   {
     id: "super-commuter",
     label: "Super-Commuter Trap (65m Drive)",
-    tagline: "Chased cheaper housing 40 miles out—losing over a full waking month/yr",
+    tagline: "Chased cheaper housing 40 miles out, losing over a full waking month/yr",
     cfg: {
       oneWayMins: 65,
       officeDaysWk: 4,
@@ -66,19 +66,19 @@ export const MODE_INFO = {
     label: "Solo Driving (Windshield)",
     defaultReclaim: 10,
     stressFactor: 1.0,
-    note: "Eyes & hands locked on traffic—podcasts help slightly, but ~90% is dead stress time."
+    note: "Eyes & hands locked on traffic, podcasts help slightly, but ~90% is dead stress time."
   },
   transit: {
     label: "Train / Metro / Bus (Readable)",
     defaultReclaim: 55,
     stressFactor: 0.45,
-    note: "Hands-free time to read, write, decompress, or answer messages—far lower dead-time drain."
+    note: "Hands-free time to read, write, decompress, or answer messages, far lower dead-time drain."
   },
   active: {
     label: "Walk / Bike (Active)",
     defaultReclaim: 70,
     stressFactor: 0.30,
-    note: "Doubles as daily cardio & sunlight—replacing gym time instead of stealing waking hours."
+    note: "Doubles as daily cardio & sunlight, replacing gym time instead of stealing waking hours."
   }
 };
 
@@ -147,7 +147,7 @@ export function computeCommuteTimeThief(profile, cfg) {
 
   if (deadWakingDaysYr >= 22) {
     tone = "warn";
-    headline = `You lose ${deadWakingDaysYr.toFixed(1)} full waking days a year—almost an entire unpaid month.`;
+    headline = `You lose ${deadWakingDaysYr.toFixed(1)} full waking days a year, almost an entire unpaid month.`;
     summary = `Between ${Math.round(workCommuteHrsYr)} hrs of commuting, ${Math.round(errandHrsYr)} hrs of car errands, and $${Math.round(annualTransportPerWorker).toLocaleString()}/yr in transport cash, your real take-home wage drops ${wageDropPct.toFixed(1)}% (from $${nominalNetHr.toFixed(2)}/hr down to $${trueEffectiveWage.toFixed(2)}/hr). A closer or car-light neighborhood saving just half this drain is worth ~+$${Math.round(monthlyRentBreakEven * 0.55).toLocaleString()}/mo in rent.`;
   } else if (deadWakingDaysYr >= 11) {
     tone = "suburb";

@@ -595,7 +595,7 @@ function updateSlateHeader(dateRes) {
 
     if (slateData.usedFallback && slateData.fallbackReason) {
         dom.bannerNotice.hidden = false;
-        dom.bannerNotice.textContent = `> ${slateData.fallbackReason} Stake locked at ${formatMoney(state.stake)} (${state.mode === 'bonus' ? 'Bonus Bet — Stake Not Returned' : 'Cash Wager'}).`;
+        dom.bannerNotice.textContent = `> ${slateData.fallbackReason} Stake locked at ${formatMoney(state.stake)} (${state.mode === 'bonus' ? 'Bonus Bet, Stake Not Returned' : 'Cash Wager'}).`;
     } else {
         dom.bannerNotice.hidden = true;
     }

@@ -25,7 +25,7 @@ export const SEGMENTS = {
             { id: 'C', name: 'Cell C: Archive Bonus Module + Gift CTA', ctrPct: 4.82, convPct: 1.18 },
             { id: 'D', name: 'Cell D (Combo): Behind-the-Lens + Archive Bonus + Gift CTA', ctrPct: 5.45, convPct: 1.39 }
         ],
-        recommendation: 'Active members already love editorial depth — avoid hard discount language and lean into Cell D (behind-the-lens storytelling + gift-a-subscription CTA) to maximize referral/gift revenue.'
+        recommendation: 'Active members already love editorial depth, avoid hard discount language and lean into Cell D (behind-the-lens storytelling + gift-a-subscription CTA) to maximize referral/gift revenue.'
     },
     free: {
         id: 'free',
@@ -67,6 +67,6 @@ export const SEGMENTS = {
             { id: 'C', name: 'Cell C: Naturalist Guide Spotlight + Brochure CTA', ctrPct: 3.70, convPct: 0.52 },
             { id: 'D', name: 'Cell D (Combo): Destination Subject + Guide Spotlight + Brochure', ctrPct: 4.68, convPct: 0.71 }
         ],
-        recommendation: 'High-ticket travel audiences convert on trust and specificity — use Cell D (destination-matched subject + field naturalist spotlight) triggered from website click history.'
+        recommendation: 'High-ticket travel audiences convert on trust and specificity, use Cell D (destination-matched subject + field naturalist spotlight) triggered from website click history.'
     }
 };

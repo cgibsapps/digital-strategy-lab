@@ -6,8 +6,8 @@
  * custom industry/topic, or entering ANY stock ticker.
  *
  * Runs all 5 steps in order and outputs a complete, printable/downloadable report
- * written in plain conversational English that an average high schooler can understand
- * immediately—complete with interactive dotted-green tooltips on any jargon.
+ * written directly so anyone can follow along
+ * immediately, complete with interactive dotted-green tooltips on any jargon.
  */
 
 import { UNIVERSAL_INDUSTRIES } from '../../data/industryCausalEngine.js';
@@ -53,9 +53,9 @@ export function renderChainReportView(rootEl, state, callbacks) {
         <div class="module-hero-card">
             <div style="flex:1;">
                 <p class="terminal-kicker">MODULE_06 // AUTOMATIC 5-STEP SUNDAY INTELLIGENCE CHAIN</p>
-                <h2 class="section-title">One-Click Plain-English Market Report (High-School Reading Level)</h2>
+                <h2 class="section-title">One-Click Market Report</h2>
                 <p class="section-sub">
-                    Pick <strong>any industry</strong>, type <strong>any topic</strong> (like &ldquo;Airlines,&rdquo; &ldquo;Housing,&rdquo; or &ldquo;Coffee&rdquo;), or enter <strong>any stock ticker</strong>. Click run and the workbench automatically executes all 5 steps of the Sunday Intelligence Chain—plus finds that industry&rsquo;s exact &ldquo;Weather &rarr; Oil&rdquo; determining factor—and writes a clear report anyone can understand.
+                    Pick <strong>any industry</strong>, type <strong>any topic</strong> (like &ldquo;Airlines,&rdquo; &ldquo;Housing,&rdquo; or &ldquo;Coffee&rdquo;), or enter <strong>any stock ticker</strong>. Click run and the workbench automatically executes all 5 steps of the Sunday Intelligence Chain, plus finds that industry&rsquo;s exact &ldquo;Weather &rarr; Oil&rdquo; determining factor, and writes a clear report anyone can understand.
                 </p>
 
                 <!-- MODE PICKER: ANY INDUSTRY vs. ANY STOCK TICKER -->
@@ -129,7 +129,7 @@ export function renderChainReportView(rootEl, state, callbacks) {
             }).join('')}
         </section>
 
-        <!-- COMPLETE PRINTABLE PLAIN-ENGLISH REPORT -->
+        <!-- COMPLETE PRINTABLE CLEAR REPORT -->
         <article class="report-sheet" id="fiveStepReportSheet">
             <!-- REPORT HEADER & EXPLAIN-LIKE-IM-16 EXECUTIVE BOX -->
             <header class="report-sheet-head">
@@ -165,7 +165,7 @@ export function renderChainReportView(rootEl, state, callbacks) {
                 ` : ''}
 
                 <div class="eli16-box">
-                    <span class="eli16-tag">PLAIN-ENGLISH SUMMARY (EXPLAIN IT LIKE I&rsquo;M IN HIGH SCHOOL)</span>
+                    <span class="eli16-tag">QUICK SUMMARY</span>
                     <p>${autoJargon(report.highSchoolTldr)}</p>
                 </div>
             </header>
@@ -314,7 +314,7 @@ export function renderChainReportView(rootEl, state, callbacks) {
                 <section class="report-step-card ${report.envScore.overall < 45 ? 'is-danger-step' : 'is-proxy-step'}">
                     <div class="rsc-head">
                         <span class="step-pill ${report.envScore.overall < 45 ? 'is-danger-pill' : 'is-solid'}">PLANET &amp; HUMAN ENV</span>
-                        <h4>How This Affects Earth, Human Minds &amp; Society (${report.envScore.overall}/100 &mdash; ${escapeHtml(report.envScore.grade.label)})</h4>
+                        <h4>How This Affects Earth, Human Minds &amp; Society (${report.envScore.overall}/100, ${escapeHtml(report.envScore.grade.label)})</h4>
                     </div>
                     <p class="rsc-body">${autoJargon(report.envScore.summary)}</p>
                     <div class="three-col-grid" style="margin-bottom:0.75rem;">

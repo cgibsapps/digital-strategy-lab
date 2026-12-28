@@ -1,14 +1,14 @@
-# Call Prep, Recap & Asana Formatter — Complete Guide & Step-by-Step User Manual
+# Call Prep, Recap & Asana Formatter, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 05 — Running Teams, Deadlines & Big Campaigns  
+**Track:** Track 05, Running Teams, Deadlines & Big Campaigns  
 **Category Tag:** Client Recaps • Asana Tasks  
 **Live Tool:** `https://cgibsonlab.com/projects/call-recap-formatter/`  
 **Source Folder:** `/projects/call-recap-formatter/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/call-recap-formatter))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Turn rough meeting notes into a crisp client follow-up email with owners, due dates, and copy-pasteable Asana tasks in two minutes.
 
@@ -34,8 +34,8 @@ Turn messy call notes into three clean, ready-to-send outputs in one click: a fr
 | `js/components/formattedOutput.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/components/notesEditor.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/data/presets.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: Bi-Weekly NSM Check-In, Kickoff & Goal Alignment, Mid-Sprint Blocker Call). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine — key functions: `escapeHtml, splitLines, buildSlackRecap, buildEmailRecap, buildAsanaExport, buildAllFormatsBundle`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine, key functions: `escapeHtml, splitLines, buildSlackRecap, buildEmailRecap, buildAsanaExport, buildAllFormatsBundle`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
@@ -44,8 +44,8 @@ Turn messy call notes into three clean, ready-to-send outputs in one click: a fr
 1. Managing 6 to 10 client accounts eats hours every week rewriting rough meeting notes into Slack updates, follow-up emails, and project tasks.
 2. Enter quick bullet notes and action items once (or load a sample call) to instantly create a friendly Slack recap, an executive email, and copy-paste Asana task cards with clear owners and dates.
 3. Keeps agency and client teams aligned after every call while cutting repetitive admin cleanup time.
-4. When you run back-to-back client calls all day, the real bottleneck isn’t the meeting—it’s the 30 minutes of cleanup afterward. If you skip the recap, clients forget what they promised to review. If you skip updating Asana, writers and designers don’t know priorities changed.
-5. This simple formatter does the repetitive formatting for you. Write your notes once in plain English, and grab the exact version you need for Slack, Gmail, and Asana in seconds.
+4. When you run back-to-back client calls all day, the real bottleneck isn’t the meeting, it’s the 30 minutes of cleanup afterward. If you skip the recap, clients forget what they promised to review. If you skip updating Asana, writers and designers don’t know priorities changed.
+5. This simple formatter does the repetitive formatting for you. Write your notes once directly, and grab the exact version you need for Slack, Gmail, and Asana in seconds.
 6. Load a real call scenario: The tool opens on Bi-Weekly NSM Check-In for MetricStack Cloud . Click Kickoff & Goal Alignment or Mid-Sprint Blocker Call to see how tone and structure automatically adjust.
 7. Edit live or add a task: Change any line in Wins & Deliverables Shipped or click + Add Action Item to add a new task with an owner (Agency vs. Client) and due date.
 8. Switch output channels: Click between Slack Recap , Client Email , and Asana Tasks + CSV on the right to inspect all three formatted versions built from the same notes.
@@ -84,14 +84,14 @@ Use these controls to run checks, add/remove custom rows, reset defaults, copy f
 
 ## 5. Key Jargon Decoded (Live Hover/Tap Tooltips Inside This Tool)
 
-Every specialized term below is automatically underlined with a dotted accent inside the live tool—hover (desktop) or tap (mobile) any of them for a quick plain-English explanation:
+Every specialized term below is automatically underlined with a dotted accent inside the live tool, hover (desktop) or tap (mobile) any of them for a quick explanation:
 
-| Term | Plain-English Meaning | Why It Matters |
+| Term | What It Means | Why It Matters |
 | :--- | :--- | :--- |
-| **NSM (North Star Metric)** | The single most important goal a team rallies around—so everyone pulls in the same direction instead of chasing conflicting numbers. | When an NSM stalls, you trace the funnel step-by-step to find the exact broken gear. |
+| **NSM (North Star Metric)** | The single most important goal a team rallies around, so everyone pulls in the same direction instead of chasing conflicting numbers. | When an NSM stalls, you trace the funnel step-by-step to find the exact broken gear. |
 | **Sales Pipeline** | The total dollar value of active, real deals currently moving toward a signed contract. | Connecting content and marketing to pipeline proves real revenue impact to executives. |
 | **API (Application Programming Interface)** | A structured digital waiter that lets one app safely request live data (like weather, sports scores, or stock quotes) from another server. | Lets lightweight static web tools pull live real-world data without maintaining giant databases. |
-| **CSV (Comma-Separated Values)** | A universal plain-text spreadsheet format that opens cleanly in Excel, Google Sheets, and web tools everywhere. | Makes moving data into and out of lab tools effortless with zero vendor lock-in. |
+| **CSV (Comma-Separated Values)** | A universal plain-text spreadsheet format that opens cleanly in Excel, Google Sheets, and web tools everywhere. | Makes moving data into and out of lab tools smooth with no vendor lock-in. |
 
 ## 6. Tips, URL Parameters & Local Preview
 

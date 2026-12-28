@@ -1,6 +1,6 @@
 /**
- * TIER 4 ("I KNOW EVERYTHING") — HIGH-DENSITY QUANT TERMINAL
- * Zero-fluff sortable terminal table scanning every active matchup on one screen:
+ * TIER 4 ("I KNOW EVERYTHING"), HIGH-DENSITY QUANT TERMINAL
+ * No fluff sortable terminal table scanning every active matchup on one screen:
  * - Live Devig Model Switcher (Power vs. Proportional vs. Additive)
  * - Custom 0-100 Score Weight Sliders (Balance % / Hold % / Sharp Edge %)
  * - Fractional Kelly Criterion Staking Column (configurable Bankroll & Fraction)
@@ -251,7 +251,7 @@ export function renderQuantScanner(rootEl, games, state, callbacks) {
                                     <div class="q-sub">${escapeHtml(p.matchup)} &bull; ${escapeHtml(p.kickoffLabel)}</div>
                                 </td>
                                 <td class="q-num is-good"><strong>${formatAmerican(p.ml)}</strong></td>
-                                <td class="q-num">${p.sharpMl !== null ? formatAmerican(p.sharpMl) : '—'}</td>
+                                <td class="q-num">${p.sharpMl !== null ? formatAmerican(p.sharpMl) : ', '}</td>
                                 <td class="q-num ${holdTone}">${formatPct(p.hold, 2)}</td>
                                 <td class="q-num" title="Power: ${formatPct(p.fdPowerProb, 2)} | Prop: ${formatPct(p.propProb, 2)} | Add: ${formatPct(p.fdAdditiveProb, 2)} | k=${p.powerExponent.toFixed(3)}">
                                     <strong>${formatPct(p.trueProb, 2)}</strong>

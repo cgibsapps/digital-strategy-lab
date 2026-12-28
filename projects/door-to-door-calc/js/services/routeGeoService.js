@@ -33,7 +33,7 @@ export async function buildLiveCityCorridor(originQuery, destQuery) {
 
     const airMiles = haversineMiles(origin.lat, origin.lng, dest.lat, dest.lng);
     if (airMiles < 20) {
-        throw new Error('Those two cities are under 20 miles apart — try a regional or intercity trip!');
+        throw new Error('Those two cities are under 20 miles apart, try a regional or intercity trip!');
     }
 
     const roadMiles = Math.max(40, Math.round(airMiles * 1.22));

@@ -1,5 +1,5 @@
 /**
- * Red-Handed — Procedural Emergent Mystery Engine
+ * Red-Handed, Procedural Emergent Mystery Engine
  *
  * Manages:
  *  - Seeded PRNG for tens of thousands of unique, reproducible runs
@@ -306,7 +306,7 @@ function buildWitnessObservation(state, observer) {
         subjectName: ev.playerName,
         room: ev.room,
         timestamp: ev.timestamp,
-        text: `As you cross the hallway, you cross paths with ${ev.playerName} (${ev.timestamp})—you clearly see them ${ev.witnessSnippet}.`,
+        text: `As you cross the hallway, you cross paths with ${ev.playerName} (${ev.timestamp}), you clearly see them ${ev.witnessSnippet}.`,
         shortFact: `Around ${ev.timestamp}, saw ${ev.playerName} ${ev.witnessSnippet}.`
     };
 }
@@ -539,12 +539,12 @@ export function resolveCurrentTurn(state, choiceKey) {
             : state.victim.chaoticCause;
 
         outcomeHeadline = state.activeTone === 'noir'
-            ? 'YOUR HANDS ARE RED — YOU KILLED THEM'
-            : 'IT WENT HORRIBLY WRONG — YOU KILLED THEM';
+            ? 'YOUR HANDS ARE RED, YOU KILLED THEM'
+            : 'IT WENT HORRIBLY WRONG, YOU KILLED THEM';
 
         outcomeBody = state.activeTone === 'noir'
             ? `${state.victim.name} drops silently in the ${state.crimeRoom} (${causeLine}). Keep your face completely neutral when you hand the device over. From now on, your turns will turn CRIMSON so you can cover your tracks and frame someone else.`
-            : `What started as a split-second move snowballed catastrophically—${state.victim.name} is unresponsive in the ${state.crimeRoom} (${causeLine}). Do NOT react out loud! From now on, your turns will turn CRIMSON so you can cover your tracks and shift the blame.`;
+            : `What started as a split-second move snowballed catastrophically, ${state.victim.name} is unresponsive in the ${state.crimeRoom} (${causeLine}). Do NOT react out loud! From now on, your turns will turn CRIMSON so you can cover your tracks and shift the blame.`;
 
         player.publicSteps.push({
             timestamp: turn.timestamp,
@@ -693,10 +693,10 @@ export function finalizeDiscovery(state) {
         killer.publicSteps.push({
             timestamp: ts,
             room: state.crimeRoom,
-            text: `passed quietly through the ${state.crimeRoom} just before the alarm went up`
+            text: `passed silently through the ${state.crimeRoom} just before the alarm went up`
         });
         killer.coverReminders.push(
-            `SURPRISE TWIST: Your earlier choices collided with ${state.victim.name} in the ${state.crimeRoom} at ${ts}. You are the killer—improvise an alibi and deflect suspicion!`
+            `SURPRISE TWIST: Your earlier choices collided with ${state.victim.name} in the ${state.crimeRoom} at ${ts}. You are the killer, improvise an alibi and deflect suspicion!`
         );
 
         state.timeline.push({

@@ -11,7 +11,7 @@ export function renderSiteInspector(container, site) {
     container.innerHTML = `
         <div class="panel-title-row">
             <div>
-                <h2 id="siteInspectorHeading" class="panel-title">3. Site Inspector &mdash; ${escapeHtml(site.name)}</h2>
+                <h2 id="siteInspectorHeading" class="panel-title">3. Site Inspector, ${escapeHtml(site.name)}</h2>
                 <p style="font-size:0.78rem;color:var(--text-muted);margin:0.15rem 0 0;">${escapeHtml(site.domain)} &bull; ${escapeHtml(site.builder)}</p>
             </div>
             <span class="badge ${badgeClass}">${escapeHtml(site.issueBadge)}</span>
@@ -40,7 +40,7 @@ export function renderSiteInspector(container, site) {
         </div>
 
         <div class="panel-title-row" style="margin-bottom:0.55rem;">
-            <span class="field-label" style="margin:0;">Plain-English Monthly Client Care Plan Report</span>
+            <span class="field-label" style="margin:0;">Clear Monthly Client Care Plan Report</span>
             <button type="button" class="btn-primary" id="copyCareReportBtn">Copy Monthly Care Plan Report</button>
         </div>
         <pre class="output-pre">${escapeHtml(buildMonthlyCareReport(site))}</pre>

@@ -1,5 +1,5 @@
 /**
- * Time-Aware Theme Engine — Gallery Day (06:00–18:59) & Listening Night (19:00–05:59)
+ * Time-Aware Theme Engine, Gallery Day (06:00–18:59) & Listening Night (19:00–05:59)
  * Matches the inline pre-paint script in index.html so there is zero white flash at night.
  */
 

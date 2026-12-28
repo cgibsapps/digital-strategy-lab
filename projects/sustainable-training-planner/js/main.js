@@ -217,7 +217,7 @@
         if (!lastRes) return;
         const dayLines = week.map((d, i) => `- ${DATA.days[i]}: ${DATA.sessionTypes[d.type].label}${d.mins ? ` (${d.mins} min)` : ''}`).join('\n');
         const txt = [
-            'OUR HUMAN BATTERIES — SUSTAINABLE TRAINING LOAD PLAN',
+            'OUR HUMAN BATTERIES, SUSTAINABLE TRAINING LOAD PLAN',
             `Weekly Load: ${lastRes.weeklyLoad} units | ACWR: ${lastRes.w1Acwr}x | Life Stress: ${profile.lifeStressLevel}`,
             `Cardio Mix: ${lastRes.easyPct}% Easy / ${lastRes.grayPct}% Gray Zone / ${lastRes.hardPct}% Hard`,
             `Verdict: ${lastRes.verdictTitle}`,

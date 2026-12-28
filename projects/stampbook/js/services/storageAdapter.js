@@ -1,5 +1,5 @@
 /**
- * Stampbook — Stage 1 -> Stage 2 Storage Adapter (Full Cloudflare D1 Client)
+ * Stampbook, Stage 1 -> Stage 2 Storage Adapter (Full Cloudflare D1 Client)
  *
  * Stage 1 (Local Mode): LocalStorageAdapter keeps everything running offline / on localhost.
  * Stage 2 (Cloudflare D1): Auto-detects `/api/stampbook-lists?health=1` on boot and upgrades
@@ -377,7 +377,7 @@ export class StampbookStorageService {
                 this.active = this.local;
                 this.healthStatus = {
                     mode: 'd1-pending',
-                    label: 'D1 Bound — Run Schema SQL',
+                    label: 'D1 Bound, Run Schema SQL',
                     detail: data.reason || 'Cloudflare D1 binding detected, but Stage 2 schema SQL has not been applied yet.',
                     d1Bound: true,
                     schemaReady: false,

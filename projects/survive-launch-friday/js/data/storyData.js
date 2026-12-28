@@ -19,7 +19,7 @@ export const SCENES = [
             },
             {
                 label: 'Upload the 42MB file straight to the CMS to move faster',
-                hint: 'Zero pushback right now—what could possibly go wrong on cellular data?',
+                hint: 'Zero pushback right now, what could possibly go wrong on cellular data?',
                 delta: { sanity: +5, uptime: -30, calm: -10 },
                 outcome: 'The homepage now weighs more than an entire 1998 video game. Mobile visitors watch a spinning wheel until Monday.'
             },
@@ -38,7 +38,7 @@ export const SCENES = [
         story: 'Right after a hallway water fountain chat alerts you that a major Savlanta Bananas campaign launches in three weeks, you open DNS cutover. An eager contractor asks if they should wipe all the nameservers to move faster while five live MX email records sit right there.',
         choices: [
             {
-                label: 'Stop them gently—edit ONLY the A and www CNAME records, leave MX/TXT untouched',
+                label: 'Stop them gently, edit ONLY the A and www CNAME records, leave MX/TXT untouched',
                 hint: 'The golden email-safe cutover rule.',
                 delta: { sanity: -5, uptime: +5, calm: +10 },
                 outcome: 'Zero email disruption! The web site switches cleanly in 18 minutes while everyone\'s inbox keeps humming.'
@@ -47,7 +47,7 @@ export const SCENES = [
                 label: 'Approve the full nameserver wipe to save 3 minutes',
                 hint: 'Fastest click in the West. Also highest blast radius.',
                 delta: { sanity: -30, uptime: -55, calm: -45 },
-                outcome: 'The website loads—right as the entire organization stops receiving email for four hours. IT puts your photo on a dartboard.',
+                outcome: 'The website loads, right as the entire organization stops receiving email for four hours. IT puts your photo on a dartboard.',
                 flag: 'dnsDisaster'
             },
             {
@@ -72,7 +72,7 @@ export const SCENES = [
             },
             {
                 label: 'Paste the entire 47-word paragraph directly into the giant hero <h1>',
-                hint: 'Zero friction with Legal. Maximum visual carnage.',
+                hint: 'Low friction with Legal. Maximum visual carnage.',
                 delta: { sanity: -15, uptime: -10, calm: -15 },
                 outcome: 'On iPhones, the headline now takes up three full scroll screens before a visitor even sees a button.'
             },
@@ -80,7 +80,7 @@ export const SCENES = [
                 label: 'Pretend you didn\'t see the email until Monday morning',
                 hint: 'Risky stealth maneuver.',
                 delta: { sanity: +5, uptime: 0, calm: -30 },
-                outcome: 'Launch goes live—followed at 5:04 PM by an all-caps reply-all from Legal asking why the site is live without sign-off.'
+                outcome: 'Launch goes live, followed at 5:04 PM by an all-caps reply-all from Legal asking why the site is live without sign-off.'
             }
         ]
     },
@@ -88,7 +88,7 @@ export const SCENES = [
         id: 'mysteryForm',
         time: '4:52 PM • Scene 4 of 5',
         title: 'The Silent Contact Form',
-        story: 'You run a live smoke test on the new donation/contact form. It displays a cheerful green "Thank You!" message—yet zero notification email lands in the team inbox.',
+        story: 'You run a live smoke test on the new donation/contact form. It displays a cheerful green "Thank You!" message, yet zero notification email lands in the team inbox.',
         choices: [
             {
                 label: 'Check the CMS entries table (leads are safe!) and fix the SMTP sender authentication',
@@ -123,7 +123,7 @@ export const SCENES = [
                 outcome: 'Sure enough, it was still checked from staging! You uncheck it, ping Search Console, and save Q2 organic traffic.'
             },
             {
-                label: 'Close the laptop—future you can check Google Search Console next month',
+                label: 'Close the laptop, future you can check Google Search Console next month',
                 hint: 'Bold bet on the kindness of future you.',
                 delta: { sanity: +10, uptime: -25, calm: -20 },
                 outcome: 'You enjoy a lovely Friday evening, followed three weeks later by a very awkward slide titled "Why Did Organic Traffic Drop 98%?"'
@@ -145,7 +145,7 @@ export function evaluateEnding(stats, flags) {
             badge: 'Ending 1 of 4 • Crisis Mode',
             title: 'DNS Email Apocalypse',
             summary: 'The website is technically online, though nobody can email you to congratulate you because MX records vanished into the void. On the bright side, you now have an unforgettable war story for future job interviews.',
-            lesson: 'Real-World Takeaway: Never touch nameservers blindly on launch day—isolate A/CNAME web records and test backups first.'
+            lesson: 'Real-World Takeaway: Never touch nameservers blindly on launch day, isolate A/CNAME web records and test backups first.'
         };
     }
     if (stats.sanity <= 25 || stats.calm <= 30) {
@@ -163,7 +163,7 @@ export function evaluateEnding(stats, flags) {
             badge: 'Ending 3 of 4 • Legendary Run',
             title: 'Accidental Promotion',
             summary: 'Zero downtime, intact email, happy Legal, blazing-fast mobile pages, and a crystal-clear Slack wrap-up before 5:05 PM. The VP just asked if you can lead the Q3 digital roadmap too.',
-            lesson: 'Real-World Takeaway: Calm checklists, plain-English communication, and proactive guardrails make complex launches look effortless.'
+            lesson: 'Real-World Takeaway: Calm checklists, clear communication, and proactive guardrails make complex launches look smooth.'
         };
     }
     return {
@@ -171,6 +171,6 @@ export function evaluateEnding(stats, flags) {
         badge: 'Ending 4 of 4 • Solid Win',
         title: 'Survived With Your Playlist Intact',
         summary: 'You navigated 42MB photos, DNS traps, and surprise requests without breaking a sweat. You close your laptop at 5:02 PM, queue up a good record, and head straight into a peaceful DC weekend.',
-        lesson: 'Real-World Takeaway: Good operations aren\'t about avoiding surprises—they are about having calm habits ready when surprises hit.'
+        lesson: 'Real-World Takeaway: Good operations aren\'t about avoiding surprises, they are about having calm habits ready when surprises hit.'
     };
 }

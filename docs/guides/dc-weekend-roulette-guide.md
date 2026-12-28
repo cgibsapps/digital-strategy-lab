@@ -1,14 +1,14 @@
-# “Skip the National Mall” DC Roulette — Complete Guide & Step-by-Step User Manual
+# “Skip the National Mall” DC Roulette, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 03 — Smart Matchers & Discovery Guides  
+**Track:** Track 03, Smart Matchers & Discovery Guides  
 **Category Tag:** Washington, DC • Local Picks  
 **Live Tool:** `https://cgibsonlab.com/projects/dc-weekend-roulette/`  
 **Source Folder:** `/projects/dc-weekend-roulette/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/dc-weekend-roulette))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Pick a vibe, budget, and Metro line to spin up an opinionated Washington, DC neighborhood itinerary built around local parks, cafes, record shops, and good food.
 
@@ -18,7 +18,7 @@ An opinionated Washington, DC micro-itinerary spinner for days you want real nei
 
 * **The Real-World Problem It Solves:** Generic DC travel guides send everyone to the exact same five monuments, while deciding where to actually spend a Saturday afternoon with friends often turns into 20 minutes of scrolling maps.
 * **Why This Approach Works:** Pick a weekend mood and DC quadrant or Metro corridor to spin a curated 3-stop neighborhood loop with honest local notes, a Reroll button, and a one-click text-to-a-friend itinerary.
-* **The Bigger Takeaway:** Shows local curiosity, opinionated editorial curation, and clean filter-plus-randomizer UX—and doubles as a genuine Washington, DC conversation starter.
+* **The Bigger Takeaway:** Shows local curiosity, opinionated editorial curation, and clean filter-plus-randomizer UX, and doubles as a genuine Washington, DC conversation starter.
 
 ## 3. How It Works Under the Hood (Architecture & Capabilities)
 
@@ -34,8 +34,8 @@ An opinionated Washington, DC micro-itinerary spinner for days you want real nei
 | `js/components/dcControls.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/components/dcItinerary.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/data/dcRoutes.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: Any Mood, Arts & Coffee, Neighborhood Eats Under $25, Park Walk + Bakery, Rainy-Day Culture). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine — key functions: `escapeHtml, buildFriendText, copyToClipboard`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine, key functions: `escapeHtml, buildFriendText, copyToClipboard`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
@@ -43,8 +43,8 @@ An opinionated Washington, DC micro-itinerary spinner for days you want real nei
 ### Quick-Start Walkthrough (Quick Guide, 30-Second Test Drive & Why I Built This)
 1. Generic DC travel guides send everyone to the exact same five monuments, while deciding where to actually spend a Saturday afternoon with friends often turns into 20 minutes of scrolling maps.
 2. Pick a weekend mood and DC quadrant or Metro corridor to spin a curated 3-stop neighborhood loop with honest local notes, a Reroll button, and a one-click text-to-a-friend itinerary.
-3. Shows local curiosity, opinionated editorial curation, and clean filter-plus-randomizer UX—and doubles as a genuine Washington, DC conversation starter.
-4. Living in Washington, DC means realizing quickly that the best version of the city happens a few Metro stops away from the monuments—in bookshops off Connecticut Ave, shaded paths through Rock Creek, Saturday stalls at Eastern Market, and vinyl/coffee corners along H Street and Shaw.
+3. Shows local curiosity, opinionated editorial curation, and clean filter-plus-randomizer UX, and doubles as a genuine Washington, DC conversation starter.
+4. Living in Washington, DC means realizing quickly that the best version of the city happens a few Metro stops away from the monuments, in bookshops off Connecticut Ave, shaded paths through Rock Creek, Saturday stalls at Eastern Market, and vinyl/coffee corners along H Street and Shaw.
 5. This weekend roulette packages that neighborhood energy into a 10-second planner you can actually text to a friend on Saturday morning.
 6. Pick your Saturday mood: Start on Arts & Coffee , or switch to Neighborhood Eats Under $25 , Park Walk + Bakery , or Rainy-Day Culture .
 7. Narrow by DC quadrant (optional): Click All DC , NW Corridor , NE / NoMa & H St , or SE / Capitol Hill & Waterfront to match your Metro line.
@@ -74,11 +74,11 @@ Use these controls to run checks, add/remove custom rows, reset defaults, copy f
 
 ## 5. Key Jargon Decoded (Live Hover/Tap Tooltips Inside This Tool)
 
-Every specialized term below is automatically underlined with a dotted accent inside the live tool—hover (desktop) or tap (mobile) any of them for a quick plain-English explanation:
+Every specialized term below is automatically underlined with a dotted accent inside the live tool, hover (desktop) or tap (mobile) any of them for a quick explanation:
 
-| Term | Plain-English Meaning | Why It Matters |
+| Term | What It Means | Why It Matters |
 | :--- | :--- | :--- |
-| **UX (User Experience)** | How effortless, clear, and enjoyable it feels for a real person to actually use a website or tool from start to finish. | Good UX removes friction so people focus on the answer instead of fighting the interface. |
+| **UX (User Experience)** | How smooth, clear, and enjoyable it feels for a real person to actually use a website or tool from start to finish. | Good UX removes friction so people focus on the answer instead of fighting the interface. |
 
 ## 6. Tips, URL Parameters & Local Preview
 

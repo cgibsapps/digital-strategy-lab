@@ -8,7 +8,7 @@ export const JARGON_GLOSSARY = {
     'asymmetry': {
         title: 'Asymmetry (Asymmetric Bet)',
         plain: 'A setup where you stand to make a lot more money if you are right than you stand to lose if you are wrong.',
-        whyCares: 'Great macro investors do not need to be right 90% of the time—they hunt setups where being right pays 3x to 5x while being wrong costs 1x.'
+        whyCares: 'Great macro investors do not need to be right 90% of the time, they hunt setups where being right pays 3x to 5x while being wrong costs 1x.'
     },
     'backlog': {
         title: 'Order Backlog',
@@ -17,23 +17,23 @@ export const JARGON_GLOSSARY = {
     },
     'capex': {
         title: 'Capex (Capital Expenditure)',
-        plain: 'Big upfront money that companies or governments spend to build physical stuff—like factories, power plants, data centers, or ships.',
+        plain: 'Big upfront money that companies or governments spend to build physical stuff, like factories, power plants, data centers, or ships.',
         whyCares: 'Following where Big Tech and governments are spending capex shows you which suppliers are about to get flooded with orders.'
     },
     'pick-and-shovel': {
         title: 'Pick-and-Shovel Play',
         plain: 'Selling the essential tools or parts to everyone chasing a boom, instead of trying to guess which single famous brand wins.',
-        whyCares: 'During a gold rush, most miners go broke—the stores selling picks, shovels, and jeans make steady money from everyone.'
+        whyCares: 'During a gold rush, most miners go broke, the stores selling picks, shovels, and jeans make steady money from everyone.'
     },
     'economic moat': {
         title: 'Economic Moat',
-        plain: 'A hard-to-copy advantage—like a monopoly, special patents, years-long permits, or high switching costs—that protects a company from rivals.',
+        plain: 'A hard-to-copy advantage, like a monopoly, special patents, years-long permits, or high switching costs, that protects a company from rivals.',
         whyCares: 'Without a moat, high profits attract copycats who slash prices. With a moat, a company can keep raising prices for years.'
     },
     'margin of safety': {
         title: 'Margin of Safety',
         plain: 'Buying a stock well below what the business is actually worth so that even if your math is a little off, you are still protected.',
-        whyCares: 'Coined by Ben Graham and championed by Warren Buffett—it is the seatbelt that keeps a good company bought at a bad price from hurting you.'
+        whyCares: 'Coined by Ben Graham and championed by Warren Buffett, it is the seatbelt that keeps a good company bought at a bad price from hurting you.'
     },
     's-curve': {
         title: 'S-Curve (Technology Adoption Curve)',
@@ -43,7 +43,7 @@ export const JARGON_GLOSSARY = {
     "wright's law": {
         title: "Wright's Law",
         plain: 'A rule of thumb showing that every time humanity doubles how many units of a new tech it builds, the cost to make each one drops by a steady percentage.',
-        whyCares: 'It explains why solar panels and batteries got 80%+ cheaper—and helps predict when robots, small reactors, or solid-state power become affordable.'
+        whyCares: 'It explains why solar panels and batteries got 80%+ cheaper, and helps predict when robots, small reactors, or solid-state power become affordable.'
     },
     'catalyst stack': {
         title: '3-Leg Catalyst Stack',
@@ -57,13 +57,13 @@ export const JARGON_GLOSSARY = {
     },
     'pre-mortem': {
         title: 'Red-Team Pre-Mortem',
-        plain: 'Pretending it is five years from now and your investment completely flopped—then listing the three most realistic reasons why it failed.',
+        plain: 'Pretending it is five years from now and your investment completely flopped, then listing the three most realistic reasons why it failed.',
         whyCares: 'Visionary thinkers spot big ideas easily; a pre-mortem forces you to hunt your own blind spots before risking real cash.'
     },
     'p/e ratio': {
         title: 'P/E Ratio (Price-to-Earnings)',
         plain: 'How many dollars investors are paying today for every $1 of annual profit a company makes. A P/E of 20 means paying $20 for $1 of yearly profit.',
-        whyCares: 'It is the quickest yardstick for whether a stock is cheap or pricey—though fast-growing or turnaround companies can look artificially high.'
+        whyCares: 'It is the quickest yardstick for whether a stock is cheap or pricey, though fast-growing or turnaround companies can look artificially high.'
     },
     'forward p/e': {
         title: 'Forward P/E',
@@ -83,7 +83,7 @@ export const JARGON_GLOSSARY = {
     'roic': {
         title: 'ROIC (Return on Invested Capital)',
         plain: 'How much yearly profit a company generates for every dollar of cash and debt invested into the business.',
-        whyCares: 'One of the #1 metrics hedge funds check—a company earning 20%+ ROIC is a compounding machine; one earning 4% is barely treading water.'
+        whyCares: 'One of the #1 metrics hedge funds check, a company earning 20%+ ROIC is a compounding machine; one earning 4% is barely treading water.'
     },
     'debt-to-equity': {
         title: 'Debt-to-Equity Ratio',
@@ -97,12 +97,12 @@ export const JARGON_GLOSSARY = {
     },
     '50-day moving average': {
         title: '50-Day Moving Average (50-DMA)',
-        plain: 'The stock’s average closing price over the last 50 trading days (about 2.5 months)—a smooth line showing its short-term trend.',
+        plain: 'The stock’s average closing price over the last 50 trading days (about 2.5 months), a smooth line showing its short-term trend.',
         whyCares: 'Analysts watch if a stock is way stretched above its 50-DMA (overheated) or pulling back right to it (a cleaner entry window).'
     },
     '200-day moving average': {
         title: '200-Day Moving Average (200-DMA)',
-        plain: 'The stock’s average price over the last 200 trading days (almost a full year)—Wall Street’s dividing line between a long-term uptrend and downtrend.',
+        plain: 'The stock’s average price over the last 200 trading days (almost a full year), Wall Street’s dividing line between a long-term uptrend and downtrend.',
         whyCares: 'Big institutional funds often buy when strong companies dip toward their 200-DMA and get cautious when stocks stay trapped below it.'
     },
     'rsi': {
@@ -117,22 +117,22 @@ export const JARGON_GLOSSARY = {
     },
     'insider sentiment': {
         title: 'Insider Buying / Sentiment',
-        plain: 'Whether the company’s own CEO, CFO, and board members are buying shares with their own personal cash—or mostly selling.',
+        plain: 'Whether the company’s own CEO, CFO, and board members are buying shares with their own personal cash, or mostly selling.',
         whyCares: 'Executives sell stock for lots of boring reasons (taxes, buying a house), but they usually only buy with personal cash for one reason: they think it is cheap.'
     },
     'institutional ownership': {
         title: 'Institutional Ownership',
         plain: 'The slice of a company owned by giant pension funds, mutual funds, and hedge funds rather than everyday individual investors.',
-        whyCares: 'Big institutions move prices over months, not minutes. Watching when funds start quietly accumulating an overlooked sector is a major clue.'
+        whyCares: 'Big institutions move prices over months, not minutes. Watching when funds start silently accumulating an overlooked sector is a major clue.'
     },
     'barbell strategy': {
         title: 'Barbell Strategy',
-        plain: 'Splitting your money into two extremes—putting 80%–85% into rock-solid, cash-generating leaders and capping risky moonshots at 15%–20%—while skipping the fragile middle.',
+        plain: 'Splitting your money into two extremes, putting 80%–85% into rock-solid, cash-generating leaders and capping risky moonshots at 15%–20%, while skipping the fragile middle.',
         whyCares: 'Popularized by Nassim Taleb: it lets you chase massive 20-year upside without ever risking a wipeout.'
     },
     'convexity': {
         title: 'Convexity',
-        plain: 'A fancy math word for "limited downside, huge upside"—when good news helps you way more than bad news hurts you.',
+        plain: 'A fancy math word for "limited downside, huge upside", when good news helps you way more than bad news hurts you.',
         whyCares: 'If a stock is backed by government price floors on the downside but can triple if commercial scale hits, that payoff curve is convex.'
     },
     'goes': {
@@ -143,7 +143,7 @@ export const JARGON_GLOSSARY = {
     'feoc': {
         title: 'FEOC (Foreign Entity of Concern)',
         plain: 'A U.S. legal rule (mainly aimed at Chinese state-linked companies) that disqualifies supply chains using restricted materials from getting U.S. tax credits or grants.',
-        whyCares: 'Forces automakers, utilities, and defense contractors to buy non-Chinese minerals and components—even if they cost more.'
+        whyCares: 'Forces automakers, utilities, and defense contractors to buy non-Chinese minerals and components, even if they cost more.'
     },
     'dpa': {
         title: 'DPA (Defense Production Act)',
@@ -168,11 +168,11 @@ export const JARGON_GLOSSARY = {
     'dilution': {
         title: 'Share Dilution',
         plain: 'When a cash-burning company prints and sells brand-new shares to stay alive, shrinking each existing stockholder’s slice of the pie.',
-        whyCares: 'The #1 silent killer of early-stage 20-year tech bets—even if the tech succeeds, heavy dilution can wreck early investors.'
+        whyCares: 'The #1 silent killer of early-stage 20-year tech bets, even if the tech succeeds, heavy dilution can wreck early investors.'
     },
     'hyperscaler': {
         title: 'Hyperscaler',
-        plain: 'The handful of giant cloud and AI companies—like Microsoft, Amazon, Google, and Meta—that build massive football-field-sized data centers.',
+        plain: 'The handful of giant cloud and AI companies, like Microsoft, Amazon, Google, and Meta, that build massive football-field-sized data centers.',
         whyCares: 'Their $750B+ yearly capital spending wave is the primary engine driving demand for power grids, cooling, and nuclear electricity.'
     },
     'usv': {
@@ -183,7 +183,7 @@ export const JARGON_GLOSSARY = {
     'smr': {
         title: 'SMR (Small Modular Reactor)',
         plain: 'A compact, factory-built nuclear power reactor designed to be shipped and assembled faster than massive old-school nuclear plants.',
-        whyCares: 'Huge long-term potential for 24/7 data-center power—but most designs are still years from commercial revenue, making timing crucial.'
+        whyCares: 'Huge long-term potential for 24/7 data-center power, but most designs are still years from commercial revenue, making timing crucial.'
     },
     'ldes': {
         title: 'LDES (Long-Duration Energy Storage)',
@@ -192,7 +192,7 @@ export const JARGON_GLOSSARY = {
     },
     'midstream': {
         title: 'Midstream Processing',
-        plain: 'The middle step between digging raw rock out of the ground (upstream) and selling finished products (downstream)—specifically chemical refining and separation.',
+        plain: 'The middle step between digging raw rock out of the ground (upstream) and selling finished products (downstream), specifically chemical refining and separation.',
         whyCares: 'China’s real grip on critical minerals is not just mining; it controls ~90% of midstream refining, making ex-China refiners a prized chokepoint.'
     },
     'pullback': {
@@ -203,7 +203,7 @@ export const JARGON_GLOSSARY = {
     'market cap': {
         title: 'Market Cap (Market Capitalization)',
         plain: 'The total price tag to buy every single share of a company today (Share Price × Total Shares).',
-        whyCares: 'Tells you how big the boat is—a $2B small-cap can double much faster than a $200B giant, but it also bounces way harder.'
+        whyCares: 'Tells you how big the boat is, a $2B small-cap can double much faster than a $200B giant, but it also bounces way harder.'
     },
     'gross margin': {
         title: 'Gross Margin',
@@ -212,7 +212,7 @@ export const JARGON_GLOSSARY = {
     },
     'operating margin': {
         title: 'Operating Margin',
-        plain: 'The slice of revenue left as profit after paying factory costs, worker salaries, R&D, and overhead—before interest and taxes.',
+        plain: 'The slice of revenue left as profit after paying factory costs, worker salaries, R&D, and overhead, before interest and taxes.',
         whyCares: 'Shows how efficiently management actually runs the day-to-day business.'
     },
     'sector rotation': {
@@ -227,7 +227,7 @@ export const JARGON_GLOSSARY = {
     },
     'consensus': {
         title: 'Market Consensus ("What Is Priced In")',
-        plain: 'The mainstream story that almost every analyst and news anchor already agrees on—which means it is already baked into today’s stock price.',
+        plain: 'The mainstream story that almost every analyst and news anchor already agrees on, which means it is already baked into today’s stock price.',
         whyCares: 'You rarely get rich betting on what everyone already knows; big gains come when reality surprises the consensus.'
     },
     'cash runway': {
@@ -237,7 +237,7 @@ export const JARGON_GLOSSARY = {
     },
     'pricing power': {
         title: 'Pricing Power',
-        plain: 'A company’s ability to raise prices without losing customers—usually because buyers have no good alternative.',
+        plain: 'A company’s ability to raise prices without losing customers, usually because buyers have no good alternative.',
         whyCares: 'Warren Buffett calls pricing power the single most important test when evaluating a business.'
     },
     'sympathy mover': {
@@ -247,33 +247,33 @@ export const JARGON_GLOSSARY = {
     },
     'causal proxy': {
         title: 'Causal Proxy (Weather → Oil Logic)',
-        plain: 'A measurable, real-world physical signal—like Gulf hurricane tracks, winter cold snaps, shipping-lane delays, or transformer waitlists—that causes a downstream commodity or stock price to move BEFORE quarterly earnings report it.',
+        plain: 'A measurable, real-world physical signal, like Gulf hurricane tracks, winter cold snaps, shipping-lane delays, or transformer waitlists, that causes a downstream commodity or stock price to move BEFORE quarterly earnings report it.',
         whyCares: 'Popularized in pop culture by Eduardo Saverin’s weather-to-oil-futures trade in The Social Network, hedge funds use causal proxies to spot real-world supply and demand shocks weeks ahead of Wall Street.'
     },
     'alternative data': {
         title: 'Alternative Data (Alt-Data)',
-        plain: 'Non-financial real-world clues—like satellite weather maps, ship-tracking GPS, power-grid load meters, factory permit logs, or wholesale price indexes—used to predict business results before official financial reports come out.',
+        plain: 'Non-financial real-world clues, like satellite weather maps, ship-tracking GPS, power-grid load meters, factory permit logs, or wholesale price indexes, used to predict business results before official financial reports come out.',
         whyCares: 'Every investor gets the same quarterly earnings report on the same day; alternative data gives you an early look at physical reality.'
     },
     'futures contract': {
         title: 'Futures Contract (Oil / Gas / Power Futures)',
-        plain: 'A binding contract to buy or sell a physical commodity—like a barrel of crude oil, natural gas, or megawatt-hour of electricity—at a locked-in price on a specific future date.',
-        whyCares: 'When a hurricane threatens Gulf rigs or a deep freeze hits Europe, futures prices jump immediately—pulling energy and utility stocks right behind them.'
+        plain: 'A binding contract to buy or sell a physical commodity, like a barrel of crude oil, natural gas, or megawatt-hour of electricity, at a locked-in price on a specific future date.',
+        whyCares: 'When a hurricane threatens Gulf rigs or a deep freeze hits Europe, futures prices jump immediately, pulling energy and utility stocks right behind them.'
     },
     'spot price': {
         title: 'Spot Price',
         plain: 'What a physical commodity (oil, natural gas, uranium, rare earths, electricity) costs if you buy it for immediate delivery RIGHT NOW, as opposed to months from now.',
-        whyCares: 'Spiking spot prices above long-term averages signal an immediate physical shortage—often sparking sharp rallies in producers and refiners.'
+        whyCares: 'Spiking spot prices above long-term averages signal an immediate physical shortage, often sparking sharp rallies in producers and refiners.'
     },
     'degree days': {
         title: 'Heating & Cooling Degree Days (HDD / CDD)',
-        plain: 'The exact weather-math metric energy traders use to measure how much colder or hotter the weather is than a comfortable 65°F baseline—directly predicting how hard furnaces and air conditioners will run.',
+        plain: 'The exact weather-math metric energy traders use to measure how much colder or hotter the weather is than a comfortable 65°F baseline, directly predicting how hard furnaces and air conditioners will run.',
         whyCares: 'A 10-day spike in winter Heating Degree Days across Europe or Texas can drain natural gas storage and send LNG and power stocks surging.'
     },
     'crack spread': {
         title: 'Refining Crack Spread',
         plain: 'The profit margin between buying raw crude oil and selling the refined gasoline, diesel, and jet fuel made from it.',
-        whyCares: 'When storms shut down Gulf Coast refineries, crude oil might dip while gasoline/diesel jump—making refining margins explode for undamaged plants.'
+        whyCares: 'When storms shut down Gulf Coast refineries, crude oil might dip while gasoline/diesel jump, making refining margins explode for undamaged plants.'
     },
     'freight rate': {
         title: 'Ocean Freight & Container Rate Index',
@@ -282,7 +282,7 @@ export const JARGON_GLOSSARY = {
     },
     'esg': {
         title: 'ESG (Environmental, Social & Governance)',
-        plain: 'Wall Street’s standard checklist for judging corporate responsibility—though paid Wall Street ESG scores mostly measure financial risk TO the company, often missing real-world mental-health harm, propaganda, or oil lobbying.',
+        plain: 'Wall Street’s standard checklist for judging corporate responsibility, though paid Wall Street ESG scores mostly measure financial risk TO the company, often missing real-world mental-health harm, propaganda, or oil lobbying.',
         whyCares: 'That is why our workbench uses a transparent 16-Factor Planet & Human Environment Score covering physical ecology, mental/emotional harm, and civic/information impact.'
     },
     'greenwashing': {
@@ -292,12 +292,12 @@ export const JARGON_GLOSSARY = {
     },
     'attention economy': {
         title: 'Attention Economy (Attention Extraction)',
-        plain: 'Business models—like ad-driven social media—that make money by keeping your eyeballs glued to a screen as long as possible, often by pushing outrage, anxiety, or endless scrolling.',
+        plain: 'Business models, like ad-driven social media, that make money by keeping your eyeballs glued to a screen as long as possible, often by pushing outrage, anxiety, or endless scrolling.',
         whyCares: 'Even if a social-media giant has low smokestack pollution, extracting human focus and harming teen mental health is a real environmental cost.'
     },
     'dark patterns': {
         title: 'Dark Patterns (Manipulative Design)',
-        plain: 'Sneaky app, website, or marketing tricks—like impossible-to-find cancel buttons, fake countdown timers, or addictive auto-play—designed to push people into choices they wouldn’t calmly make.',
+        plain: 'Sneaky app, website, or marketing tricks, like impossible-to-find cancel buttons, fake countdown timers, or addictive auto-play, designed to push people into choices they wouldn’t calmly make.',
         whyCares: 'Companies built on dark patterns face growing consumer backlash and sudden regulatory crackdowns.'
     },
     'regulatory capture': {
@@ -307,7 +307,7 @@ export const JARGON_GLOSSARY = {
     },
     'externalities': {
         title: 'Negative Externalities (Hidden Costs)',
-        plain: 'Real-world damage caused by a company—like polluted air, teen anxiety, or disinformation—that the company doesn’t have to pay for on its own accounting sheet, leaving society to pick up the tab.',
+        plain: 'Real-world damage caused by a company, like polluted air, teen anxiety, or disinformation, that the company doesn’t have to pay for on its own accounting sheet, leaving society to pick up the tab.',
         whyCares: 'Spotting big hidden externalities helps you see both ethical trade-offs AND future lawsuit or regulation risks.'
     }
 };

@@ -22,7 +22,7 @@ export function renderDupeControls(container, state) {
             `).join('')}
         </div>
 
-        <span class="field-label">Continent (60 Niche Spots — 10 Per Livable Continent)</span>
+        <span class="field-label">Continent (60 Niche Spots, 10 Per Livable Continent)</span>
         <div class="filter-line" role="group" aria-label="Continent selector">
             ${CONTINENTS.map(c => `
                 <button type="button" class="chip-btn" data-continent="${escapeHtml(c)}" aria-pressed="${state.continent === c ? 'true' : 'false'}">${escapeHtml(c)}</button>

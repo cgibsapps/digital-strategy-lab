@@ -88,7 +88,7 @@ function runSimulation() {
     let tone = 'good';
     let advice = 'This cadence grows 90-day grassroots revenue while keeping your supporter list healthy and protecting nonpartisan credibility.';
     if (trustScore < 55 || retentionPct < 82) {
-        verdict = 'High Burnout Risk — Push Back on Agency';
+        verdict = 'High Burnout Risk, Push Back on Agency';
         tone = 'bad';
         advice = 'Readers hit Unsubscribe in under two seconds when emails hide what the organization actually did, skip where the money goes, or call them by someone else\'s name. Lead with real impact and strong imagery instead.';
     } else if (trustScore < 75 || retentionPct < 90) {
@@ -224,7 +224,7 @@ function drawChart(months) {
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: { legend: { display: false }, title: { display: true, text: 'Monthly Revenue Trajectory ($ USD — Watch Month 2–3 Decay)' } },
+            plugins: { legend: { display: false }, title: { display: true, text: 'Monthly Revenue Trajectory ($ USD, Watch Month 2–3 Decay)' } },
             scales: { y: { beginAtZero: true } }
         }
     });

@@ -167,7 +167,7 @@ export function simplifyDebts(trip) {
 }
 
 export function buildArrivalPods(roster) {
-  const flyers = (roster || []).filter(p => !p.isKid && p.airport && p.airport !== '—');
+  const flyers = (roster || []).filter(p => !p.isKid && p.airport && p.airport !== ', ');
   const map = new Map();
   for (const p of flyers) {
     const k = p.airport.toUpperCase();
@@ -212,9 +212,9 @@ export function parseRosterPaste(rawText) {
     const group = cols[1] || 'Crew';
     const typeRaw = (cols[2] || 'Adult').toLowerCase();
     const isKid = typeRaw.includes('kid') || typeRaw.includes('child') || typeRaw.includes('baby') || /\(\d+y\)/i.test(name);
-    const origin = cols[3] || '—';
+    const origin = cols[3] || ', ';
     const mode = cols[4] || (isKid ? 'With Parents' : 'Driving');
-    const airport = cols[5] || (/\b([A-Z]{3})\b/.test(mode) ? mode.match(/\b([A-Z]{3})\b/)[1] : '—');
+    const airport = cols[5] || (/\b([A-Z]{3})\b/.test(mode) ? mode.match(/\b([A-Z]{3})\b/)[1] : ', ');
     const rawTier = cols[6] || (isKid ? 'Host / Free' : 'Standard Queen');
     const matchedTier = Object.keys(ROOM_WEIGHTS).find(t => t.toLowerCase() === rawTier.toLowerCase()) || (isKid ? 'Host / Free' : 'Standard Queen');
 

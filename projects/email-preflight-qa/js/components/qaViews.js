@@ -86,7 +86,7 @@ export function renderQaPreview(container, state) {
                     <div><strong>From:</strong> Digital Strategy Lab &lt;dispatch@example.org&gt;</div>
                     <div><strong>Subject:</strong> ${escapeHtml(state.subject)}</div>
                     <div style="color:${state.preheader.trim() ? 'inherit' : '#dc2626'};opacity:0.85;">
-                        <strong>Preview:</strong> ${escapeHtml(state.preheader.trim() || '[Blank Preheader — Inbox pulls raw body text!]')}
+                        <strong>Preview:</strong> ${escapeHtml(state.preheader.trim() || '[Blank Preheader, Inbox pulls raw body text!]')}
                     </div>
                 </div>
                 <div class="email-body-render">${safePreviewHtml}</div>
@@ -101,8 +101,8 @@ export function renderQaChecklist(container, { audit }) {
     const statusBadge = audit.score === 100
         ? '<span class="badge badge-green">100% Cleared for Send ✓</span>'
         : audit.score >= 75
-            ? `<span class="badge badge-amber">${audit.score}% — Minor Fixes Needed</span>`
-            : `<span class="badge badge-red">${audit.score}% — Blocked From Send</span>`;
+            ? `<span class="badge badge-amber">${audit.score}%, Minor Fixes Needed</span>`
+            : `<span class="badge badge-red">${audit.score}%, Blocked From Send</span>`;
 
     const checksHtml = audit.checks.map(c => `
         <div class="check-item ${c.pass ? '' : 'is-fail'}">

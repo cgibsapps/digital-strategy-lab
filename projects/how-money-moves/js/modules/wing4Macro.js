@@ -106,7 +106,7 @@ export function mountTaxEngine(root, appState, onRegisterScenario) {
                         <div class="ftm-slider-group">
                             <div class="ftm-slider-top"><span>Your Test Wage Income</span><span class="ftm-slider-val">${fmtExactMoney(local.wageIncome)}/yr</span></div>
                             <input type="range" min="30000" max="600000" step="5000" value="${local.wageIncome}" data-bind="wageIncome">
-                            <span class="ftm-slider-hint">Watch how marginal brackets fill stacked buckets — a raise NEVER shrinks take-home pay.</span>
+                            <span class="ftm-slider-hint">Watch how marginal brackets fill stacked buckets, a raise NEVER shrinks take-home pay.</span>
                         </div>
 
                         <div style="border-top:1px solid var(--ftm-border);padding-top:0.7rem;">
@@ -242,7 +242,7 @@ export function mountTaxEngine(root, appState, onRegisterScenario) {
                         </div>
 
                         <div class="ftm-verdict-box">
-                            <strong>${c.name} Trade-Off:</strong> ${c.safetyNote} Notice why looking ONLY at paycheck tax rates—or ONLY at "free" public services—misses half the household math.
+                            <strong>${c.name} Trade-Off:</strong> ${c.safetyNote} Notice why looking ONLY at paycheck tax rates, or ONLY at "free" public services, misses half the household math.
                         </div>
                     </div>
                 </div>
@@ -327,7 +327,7 @@ export function mountCentralBank(root, appState, onRegisterScenario) {
         local.history.push({ x: local.q, inf: local.inf, unemp: local.unemp, rate: local.rate });
 
         if (local.inf > 5.0 && realRate < 0) {
-            local.bulletin = `Q${local.q}: Real Interest Rate is still NEGATIVE (${realRate.toFixed(1)}%) — borrowing stays cheap relative to inflation, keeping price pressures stubborn!`;
+            local.bulletin = `Q${local.q}: Real Interest Rate is still NEGATIVE (${realRate.toFixed(1)}%), borrowing stays cheap relative to inflation, keeping price pressures stubborn!`;
         } else if (local.unemp > 6.5) {
             local.bulletin = `Q${local.q}: Tight money cooled inflation to ${local.inf.toFixed(1)}%, but unemployment jumped to ${local.unemp.toFixed(1)}%. Congress and markets are demanding rate cuts!`;
         } else if (local.inf <= 2.8 && local.unemp <= 4.8) {
@@ -364,7 +364,7 @@ export function mountCentralBank(root, appState, onRegisterScenario) {
         root.innerHTML = `
             <div class="ftm-sim-card">
                 <div class="ftm-sim-head">
-                    <h3>Federal Reserve Cockpit — Quarter ${local.q} of 8</h3>
+                    <h3>Federal Reserve Cockpit, Quarter ${local.q} of 8</h3>
                     <div class="ftm-preset-row">
                         ${Object.entries(MISSIONS).map(([k, m]) => `<button type="button" class="ftm-preset-btn ${local.missionKey === k ? 'is-active' : ''}" data-mission="${k}">${m.name}</button>`).join('')}
                     </div>
@@ -438,7 +438,7 @@ export function mountCentralBank(root, appState, onRegisterScenario) {
                             <strong>End-of-Term Chair Verdict:</strong>
                             ${softLanding
                                 ? `Textbook Soft Landing! You brought inflation to <strong>${local.inf.toFixed(1)}%</strong> while keeping unemployment at <strong>${local.unemp.toFixed(1)}%</strong>. Economists will study your steady hand.`
-                                : `You finished at <strong>${local.inf.toFixed(1)}% inflation</strong> and <strong>${local.unemp.toFixed(1)}% unemployment</strong>. Notice how brutal the 2-quarter transmission lag is—even small timing mistakes overshoot one side of the Dual Mandate!`}
+                                : `You finished at <strong>${local.inf.toFixed(1)}% inflation</strong> and <strong>${local.unemp.toFixed(1)}% unemployment</strong>. Notice how brutal the 2-quarter transmission lag is, even small timing mistakes overshoot one side of the Dual Mandate!`}
                         </div>` : ''}
                     </div>
                 </div>

@@ -13,7 +13,7 @@ export function buildBriefingSummary({ activeChapterObj, metricMeta, rows, activ
     );
 
     return [
-        'PLAIN-LANGUAGE CIVIC BRIEFING: DC URBAN TREE CANOPY & HEAT EQUITY',
+        'CLEAR CIVIC BRIEFING: DC URBAN TREE CANOPY & HEAT EQUITY',
         `Active Story Lens: ${activeChapterObj.step} — ${activeChapterObj.title}`,
         `Key Insight: ${activeChapterObj.headline}`,
         activeChapterObj.body,

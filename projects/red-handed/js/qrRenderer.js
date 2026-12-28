@@ -1,5 +1,5 @@
 /**
- * Red-Handed — Zero-Dependency Standards-Compliant SVG QR Code Generator
+ * Red-Handed, Zero-Dependency Standards-Compliant SVG QR Code Generator
  * Supports Byte-mode UTF-8 URLs up to ~600 bytes (Versions 1–18, ECC Level L/M).
  * Works 100% offline with zero third-party CDNs.
  */
@@ -96,7 +96,7 @@ const ALIGN_POSITIONS = {
 
 function selectVersion(byteLen) {
     for (let v = 1; v <= 18; v++) {
-        const [, , g1n, g1d, g2n, g2d] = VERSION_SPECS_L[v];
+        const [, g1n, g1d, g2n, g2d] = VERSION_SPECS_L[v];
         const dataCap = g1n * g1d + g2n * g2d;
         const headerBits = 4 + (v < 10 ? 8 : 16);
         const maxBytes = Math.floor((dataCap * 8 - headerBits) / 8);

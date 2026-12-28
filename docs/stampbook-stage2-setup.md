@@ -1,4 +1,4 @@
-# Stampbook (Stage 2) — Free Cloudflare D1 Global Community Setup
+# Stampbook (Stage 2), Free Cloudflare D1 Global Community Setup
 
 Stampbook (`/projects/stampbook/`) works immediately in **Local Mode** with zero configuration. When you want Public (**"User-Created"**) bucket lists, community upvotes, adoption counters, 4-digit Author Edit PINs, short `?list=sb_...` share URLs, and self-moderating spam/report protection to sync globally across every visitor for **$0/month**, attach a free **Cloudflare D1** database in 3 quick steps (identical to Rollcall Live):
 
@@ -11,7 +11,7 @@ In **Cloudflare Dashboard → Storage & Databases → D1 SQL Database → Create
 ---
 
 ## Step 2: Run the Stage 2 Schema Once
-Paste the contents of `docs/stampbook-d1-schema.sql` into the Cloudflare D1 **Console** tab for `stampbook-db` and click **Execute** — OR run via Wrangler CLI from your repo root:
+Paste the contents of `docs/stampbook-d1-schema.sql` into the Cloudflare D1 **Console** tab for `stampbook-db` and click **Execute**: OR run via Wrangler CLI from your repo root:
 
 ```bash
 npx wrangler d1 execute stampbook-db --remote --file=./docs/stampbook-d1-schema.sql
@@ -19,7 +19,7 @@ npx wrangler d1 execute stampbook-db --remote --file=./docs/stampbook-d1-schema.
 
 This creates three lean tables:
 * `stampbook_public_lists` — Public ("User-Created") bucket lists, salted SHA-256 4-digit Edit PIN hashes, adoption/upvote counts, and active/flagged status.
-* `stampbook_rate_limits` — Hourly publish rate-limiting (max 8 lists/hour per daily-salted hashed IP — zero raw IPs stored).
+* `stampbook_rate_limits` — Hourly publish rate-limiting (max 8 lists/hour per daily-salted hashed IP, zero raw IPs stored).
 * `stampbook_reactions` — Duplicate-report guard so 3 unique traveler flags auto-hide spam lists cleanly.
 
 ---
@@ -37,8 +37,8 @@ Open **Cloudflare Dashboard → Workers & Pages → `digital-strategy-lab` → S
 ## How to Verify Stage 2 Is Live
 1. Hard-refresh `https://cgibsonlab.com/projects/stampbook/` (or open the **Stampbook Atlas** tab inside `/projects/travel-command-suite/`).
 2. The top-right status pill will flip automatically from amber/local **Local Mode (D1-Ready)** to green **Live Cloud Sync (Cloudflare D1)**.
-3. Open **Tab 03 — Community & Custom**, publish a test Public list with a 4-digit Edit PIN, then open an Incognito window (or your phone) to confirm it appears globally, upvotes/adoptions persist, and clicking **Share** copies a clean short `?list=sb_...` link!
+3. Open **Tab 03, Community & Custom**, publish a test Public list with a 4-digit Edit PIN, then open an Incognito window (or your phone) to confirm it appears globally, upvotes/adoptions persist, and clicking **Share** copies a clean short `?list=sb_...` link!
 
 ## Privacy Boundary (Unchanged in Stage 2)
-* **Always Local in Visitor Browser:** Personal stamps, trip years/memories, wishlists, and **Private** bucket lists never leave the visitor's device (zero accounts, zero PII).
+* **Always Local in Visitor Browser:** Personal stamps, trip years/memories, wishlists, and **Private** bucket lists never leave the visitor's device (no accounts, zero PII).
 * **Synced Globally in D1:** Strictly **Public ("User-Created")** lists, aggregate upvote/adoption counts, and daily-salted SHA-256 anti-spam hashes.

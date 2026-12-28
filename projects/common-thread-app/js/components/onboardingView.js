@@ -184,7 +184,7 @@ export function renderOnboardingView(container, state, shuffledOptions, handlers
             </div>
             <h2 class="onboard-title">Prove you&rsquo;re a real human. Stay blind to the room.</h2>
             <p class="onboard-sub">
-                Other guests <strong>never</strong> see this photo before walk-in. Only your Common Thread host checks it at the door so everyone in the room is genuinely who they say they are.
+                Other guests <strong>never</strong> see this photo before walk-in. Only your Common Thread host checks it at the door so everyone in the room is who they say they are.
             </p>
 
             <div class="vault-stage">

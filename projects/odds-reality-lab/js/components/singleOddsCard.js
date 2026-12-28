@@ -181,7 +181,7 @@ export function updateSingleOddsCard(container, state, { syncInput = true, syncS
             ? 'Winning half (50%) of your picks at this price still loses money over time.'
             : odds < -125
                 ? `You have to win more than ${Math.ceil(implied * 10)} out of every 10 picks just to stay even.`
-                : `You only need to hit ${bePct}% of picks like this to break even — because the underdog payout covers losses.`;
-        elBreakEven.innerHTML = `<strong>Break-Even Win Rate: ${bePct}%</strong> &mdash; At <strong>${formatAmerican(odds)}</strong>, ${contextNote}`;
+                : `You only need to hit ${bePct}% of picks like this to break even, because the underdog payout covers losses.`;
+        elBreakEven.innerHTML = `<strong>Break-Even Win Rate: ${bePct}%</strong>, At <strong>${formatAmerican(odds)}</strong>, ${contextNote}`;
     }
 }

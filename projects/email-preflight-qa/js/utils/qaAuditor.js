@@ -45,7 +45,7 @@ export function runEmailQaAudit({ subject, preheader, html }) {
         {
             name: 'Preheader Text Populated',
             pass: preheaderOk,
-            detail: preheaderOk ? `Strong preview snippet (${preheader.trim().length} chars).` : 'Missing or too short (<25 chars) — mobile inboxes will pull raw header text.'
+            detail: preheaderOk ? `Strong preview snippet (${preheader.trim().length} chars).` : 'Missing or too short (<25 chars), mobile inboxes will pull raw header text.'
         },
         {
             name: 'Image Alt Text (WCAG Accessibility)',
@@ -69,7 +69,7 @@ export function runEmailQaAudit({ subject, preheader, html }) {
             pass: !rawUnprotectedMerge,
             detail: !rawUnprotectedMerge
                 ? 'Personalization tokens include safe default fallbacks.'
-                : 'Found raw {{first_name}} without fallback — use {{first_name | default: \'Explorer\'}}.'
+                : 'Found raw {{first_name}} without fallback, use {{first_name | default: \'Explorer\'}}.'
         },
         {
             name: 'Dark-Mode CTA Contrast',
@@ -99,10 +99,10 @@ export function runEmailQaAudit({ subject, preheader, html }) {
 
 export function buildQaSignoffReport({ templateLabel, subject, preheader, audit }) {
     return [
-        `EMAIL PRE-FLIGHT PEER QA SIGN-OFF — ${templateLabel.toUpperCase()}`,
+        `EMAIL PRE-FLIGHT PEER QA SIGN-OFF, ${templateLabel.toUpperCase()}`,
         `Subject: ${subject}`,
         `Preheader: ${preheader || '(MISSING)'}`,
-        `QA Readiness Score: ${audit.score}% (${audit.passed}/${audit.total} Checks Passed) — ${audit.score === 100 ? 'CLEARED FOR DEPLOYMENT' : 'REVISIONS REQUIRED'}`,
+        `QA Readiness Score: ${audit.score}% (${audit.passed}/${audit.total} Checks Passed), ${audit.score === 100 ? 'CLEARED FOR DEPLOYMENT' : 'REVISIONS REQUIRED'}`,
         '==================================================',
         '',
         'AUTOMATED QA CHECKS:',

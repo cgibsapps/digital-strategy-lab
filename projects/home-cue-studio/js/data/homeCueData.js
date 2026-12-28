@@ -6,7 +6,7 @@ export const HOME_ZONES = [
     defaultVote: 'Whatever happens to be on the bestseller rack or blank walls.',
     laws: [
       { key: 'obvious', name: '1. Make It Obvious', action: 'Place 3–5 culturally rich, identity-affirming books face-out at eye level in the living room or nursery.' },
-      { key: 'attractive', name: '2. Make It Attractive', action: 'Frame artwork, photography, and family heritage maps that celebrate beauty, warmth, and joy—not only struggle.' },
+      { key: 'attractive', name: '2. Make It Attractive', action: 'Frame artwork, photography, and family heritage maps that celebrate beauty, warmth, and joy, not only struggle.' },
       { key: 'easy', name: '3. Make It Easy', action: 'Keep a 5-book rotating basket right beside the couch so diverse storytelling takes zero digging.' },
       { key: 'satisfying', name: '4. Make It Satisfying', action: 'Let everyone pick a "Book of the Month" to add to the home library with a handwritten date note inside the cover.' }
     ]
@@ -59,7 +59,7 @@ export const DEFAULT_HOME_STATE = {
     { when: 'First Saturday of each season', what: 'Visit a local cultural museum, neighborhood festival, or heritage restaurant together.' }
   ],
   manifesto: {
-    honesty: 'We will always tell you the real, age-appropriate truth about history and race—never hiding reality behind comfortable myths.',
+    honesty: 'We will always tell you the real, age-appropriate truth about history and race, never hiding reality behind comfortable myths.',
     safety: 'Our home is a judgment-free sanctuary. Any painful comment, confusion, or hard question you bring home will be met with calm presence first.',
     pride: 'Your blended heritage is a superpower, not a puzzle to explain away. Every branch of your family tree is celebrated openly in this house.',
     joy: 'Knowing hard truths will never steal our warmth, humor, or bold ambition. We expect joy, deep love, and big dreams for your life.'

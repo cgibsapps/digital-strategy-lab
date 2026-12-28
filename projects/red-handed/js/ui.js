@@ -1,6 +1,6 @@
 /**
- * Red-Handed — UI View Renderers
- * Clean, plain-English, mobile-first views for every phase of the mystery.
+ * Red-Handed, UI View Renderers
+ * Clean, clear, mobile-first views for every phase of the mystery.
  */
 
 import { THEMES, THEME_CATEGORIES } from '../data/themes.js';
@@ -79,7 +79,7 @@ export function renderSetupScreen(setup) {
             </div>
             <h1 class="hero-title">Red-Handed</h1>
             <p class="hero-lead">
-                Pass one device around the room. Nobody starts as the murderer—until one player’s seemingly harmless choices collide with the victim, their screen quietly turns crimson, and they have to cover their tracks and frame their friends before time runs out.
+                Pass one device around the room. Nobody starts as the murderer, until one player’s seemingly harmless choices collide with the victim, their screen turns crimson, and they have to cover their tracks and frame their friends before time runs out.
             </p>
         </section>
 
@@ -109,7 +109,7 @@ export function renderSetupScreen(setup) {
                     <div class="segmented-two">
                         <button type="button" class="seg-btn ${setup.hostMode === 'playing' ? 'is-active' : ''}" data-action="set-host-mode" data-mode="playing">
                             <strong>Playing Host (Zero Spoilers)</strong>
-                            <span>You are playing too. Nobody sees who the killer is—and at the end we’ll ask if this phone stays as the Board or just your dossier.</span>
+                            <span>You are playing too. Nobody sees who the killer is, and at the end we’ll ask if this phone stays as the Board or just your dossier.</span>
                         </button>
                         <button type="button" class="seg-btn ${setup.hostMode === 'gm' ? 'is-active' : ''}" data-action="set-host-mode" data-mode="gm">
                             <strong>Non-Playing Host / Game Master</strong>
@@ -138,7 +138,7 @@ export function renderSetupScreen(setup) {
                     <span class="step-tag">02</span>
                     <div>
                         <h2>Choose Your Setting (20 Themes)</h2>
-                        <p class="muted-copy">Each theme packs 8 bespoke rooms, 8 props, 6 victims, and thousands of branching overlaps.</p>
+                        <p class="muted-copy">Each theme packs 8 custom rooms, 8 props, 6 victims, and thousands of branching overlaps.</p>
                     </div>
                     <button type="button" class="rh-btn is-ghost is-sm" data-action="random-theme">Surprise Me</button>
                 </div>
@@ -284,7 +284,7 @@ export function renderGmConfirmModal(setup) {
                 </p>
                 <ul class="confirm-bullets">
                     <li>You will get a discreet <strong>Hold for GM Strip</strong> button on pass screens to check Act pacing, killer activation, and clue coverage.</li>
-                    <li>Nothing sensitive displays while handing the device to players—only while you press and hold.</li>
+                    <li>Nothing sensitive displays while handing the device to players, only while you press and hold.</li>
                     <li>When time expires, this device becomes the full-screen public <strong>Investigation Board</strong> after players scan their links.</li>
                 </ul>
                 <div class="modal-actions">
@@ -377,7 +377,7 @@ export function renderActiveTurnScreen(game, turn, secondsRemaining) {
 
             ${turn.isRedUI ? `
                 <div class="red-alert-banner">
-                    <strong>YOUR HANDS ARE RED — KEEP A COMPLETELY STRAIGHT FACE</strong>
+                    <strong>YOUR HANDS ARE RED, KEEP A COMPLETELY STRAIGHT FACE</strong>
                     <span>Nobody knows you killed ${escapeHtml(game.victim.name)} yet. Use this turn to wipe tracks, frame someone else, or build a bulletproof alibi.</span>
                 </div>
             ` : ''}
@@ -448,7 +448,7 @@ export function renderDispatchScreen(game, dispatch, uiState) {
         return `
             <section class="loading-stage">
                 <div class="spinner-ring"></div>
-                <h2>Time’s Up — Compiling Private Dossiers...</h2>
+                <h2>Time’s Up, Compiling Private Dossiers...</h2>
                 <p class="muted-copy">Writing each player’s murder-free evening recap, weaving witness overlaps, and sealing 24-hour private links.</p>
             </section>
         `;
@@ -470,7 +470,7 @@ export function renderDispatchScreen(game, dispatch, uiState) {
             </div>
             <h2>Distribute Private Dossier Links</h2>
             <p class="muted-copy">
-                Have each player tap their name and scan their QR code (or tap Share/Copy Link) on their own phone. No dossier mentions the murder—just what each person chose and witnessed.
+                Have each player tap their name and scan their QR code (or tap Share/Copy Link) on their own phone. No dossier mentions the murder, just what each person chose and witnessed.
             </p>
         </section>
 
@@ -513,7 +513,7 @@ export function renderDispatchScreen(game, dispatch, uiState) {
                         </button>
                     ` : ''}
                     <button type="button" class="rh-btn is-ghost" data-action="mark-collected" data-player-id="${activeDossier.playerId}">
-                        ${collectedSet.has(activeDossier.playerId) ? '✓ Collected — Next Player' : 'Mark Collected & Next →'}
+                        ${collectedSet.has(activeDossier.playerId) ? '✓ Collected, Next Player' : 'Mark Collected & Next →'}
                     </button>
                 </div>
                 <p class="micro-help">Zero murder spoilers inside these links. Even if someone glances over a friend’s shoulder, nobody’s cover is blown.</p>
@@ -537,7 +537,7 @@ export function renderDispatchScreen(game, dispatch, uiState) {
                     </button>
                     <button type="button" class="gate-choice-btn" data-action="open-board-cast">
                         <strong>Option 2 · Cast Board to a TV / Tablet / Laptop (Free Up My Phone)</strong>
-                        <span>Shows a public Board QR code &amp; link so another screen displays the Case File—then switches <em>this</em> phone straight into ${escapeHtml(hostPlayer.name)}’s private dossier.</span>
+                        <span>Shows a public Board QR code &amp; link so another screen displays the Case File, then switches <em>this</em> phone straight into ${escapeHtml(hostPlayer.name)}’s private dossier.</span>
                     </button>
                 </div>
             ` : `
@@ -569,13 +569,13 @@ export function renderCastBoardModal(boardUrl, hostDossier) {
             <div class="rh-modal is-centered">
                 <span class="badge-mono is-amber">PUBLIC INVESTIGATION BOARD LINK</span>
                 <h2 id="castBoardTitle">Open the Case File on Any Second Screen</h2>
-                <p class="muted-copy">Scan this from a spare tablet, laptop, or TV browser—zero player spoilers inside until the group clicks <em>Unseal the Truth</em>.</p>
+                <p class="muted-copy">Scan this from a spare tablet, laptop, or TV browser, zero player spoilers inside until the group clicks <em>Unseal the Truth</em>.</p>
                 <div class="qr-frame is-sm">${qrSvg}</div>
                 <div class="modal-actions is-stacked">
                     <button type="button" class="rh-btn is-secondary" data-action="copy-board-link" data-url="${escapeHtml(boardUrl)}">Copy Public Board Link</button>
                     ${hostDossier ? `
                         <button type="button" class="rh-btn is-primary" data-action="switch-to-host-dossier">
-                            Board Is Up — Switch This Phone to ${escapeHtml(hostDossier.playerName)}’s Dossier &rarr;
+                            Board Is Up, Switch This Phone to ${escapeHtml(hostDossier.playerName)}’s Dossier &rarr;
                         </button>
                     ` : ''}
                     <button type="button" class="rh-btn is-ghost" data-action="close-cast-modal">Back to Dispatch</button>
@@ -710,7 +710,7 @@ export function renderBoardScreen(board, uiState, hostDossier = null) {
                                     </li>
                                 `).join('')}
                             </ul>
-                        ` : '<p class="muted-copy">No direct sightings logged—pure social deduction!</p>'}
+                        ` : '<p class="muted-copy">No direct sightings logged, pure social deduction!</p>'}
                     </div>
                 </div>
 
@@ -817,12 +817,12 @@ export function renderTourModal(step) {
         {
             kicker: 'HOW RED-HANDED WORKS · 1 OF 3',
             title: 'Nobody Starts as the Killer',
-            body: 'Pass one device around the room. Every player picks A, B, C, or D in short scenes tailored to your theme. Your choices move you across rooms and quietly determine whose path collides with the victim.'
+            body: 'Pass one device around the room. Every player picks A, B, C, or D in short scenes tailored to your theme. Your choices move you across rooms and silently determine whose path collides with the victim.'
         },
         {
             kicker: 'THE EMERGENT TWIST · 2 OF 3',
             title: 'One Player’s Screen Turns Crimson',
-            body: 'Midway through the night, one player triggers the murder—either a cold-blooded noir escalation or a snowballing comedic accident. Their screen shifts to dark crimson, unlocking Cover-Up, Framing, and Alibi choices while everyone else witnesses real room overlaps.'
+            body: 'Midway through the night, one player triggers the murder, either a cold-blooded noir escalation or a snowballing comedic accident. Their screen shifts to dark crimson, unlocking Cover-Up, Framing, and Alibi choices while everyone else witnesses real room overlaps.'
         },
         {
             kicker: 'THE LIVE ROOM DEBATE · 3 OF 3',
@@ -841,7 +841,7 @@ export function renderTourModal(step) {
                     <button type="button" class="rh-btn is-ghost" data-action="close-tour">Skip Tour</button>
                     ${step < slides.length - 1
                         ? `<button type="button" class="rh-btn is-primary" data-action="next-tour">Next &rarr;</button>`
-                        : `<button type="button" class="rh-btn is-primary" data-action="close-tour">Got It — Let’s Play</button>`}
+                        : `<button type="button" class="rh-btn is-primary" data-action="close-tour">Got It, Let’s Play</button>`}
                 </div>
             </div>
         </div>

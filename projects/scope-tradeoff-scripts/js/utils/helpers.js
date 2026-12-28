@@ -49,7 +49,7 @@ export function generateThreeScripts(state) {
             recommended: recId === 'queue',
             when: 'Best when the current sprint directly drives the quarterly North Star goal and the new request can wait 2–3 weeks.',
             marginNote: 'Protects current NSM pacing',
-            text: `${opener}\n\nRight now our team is heads-down finishing ${swapTarget}, which are our biggest drivers toward this quarter's pipeline goal. Rather than rushing either piece, I'd love to slot the work to ${customAsk} right at the top of next month's sprint.\n\nI can drop a placeholder card in Asana right now so it's locked in — does next month's timeline work on your end?`
+            text: `${opener}\n\nRight now our team is heads-down finishing ${swapTarget}, which are our biggest drivers toward this quarter's pipeline goal. Rather than rushing either piece, I'd love to slot the work to ${customAsk} right at the top of next month's sprint.\n\nI can drop a placeholder card in Asana right now so it's locked in, does next month's timeline work on your end?`
         },
         {
             id: 'upsell',

@@ -2,22 +2,22 @@ export const FIVE_REASONS_NO_COWBOYS = [
     {
         num: 'Reason #1',
         title: '30-Year NFC Title Drought',
-        body: 'Dallas has not appeared in an NFC Championship Game since January 1996—before DVDs, Google, or TikTok existed.'
+        body: 'Dallas has not appeared in an NFC Championship Game since January 1996, before DVDs, Google, or TikTok existed.'
     },
     {
         num: 'Reason #2',
         title: 'Maximum Hype, Zero Underdog Credit',
-        body: 'Even at 7-10, sports talk shows spend 40 minutes a day dissecting Dallas—so you absorb all the villain hate without the Super Bowl rings.'
+        body: 'Even at 7-10, sports talk shows spend 40 minutes a day dissecting Dallas, so you absorb all the villain hate without the Super Bowl rings.'
     },
     {
         num: 'Reason #3',
         title: 'The Blinding Stadium Sun Glare',
-        body: 'A $1.3B stadium built east-to-west where late-afternoon Texas sunlight literally blinds their own receivers in the end zone—and curtains stay open.'
+        body: 'A $1.3B stadium built east-to-west where late-afternoon Texas sunlight literally blinds their own receivers in the end zone, and curtains stay open.'
     },
     {
         num: 'Reason #4',
         title: 'Inventive Playoff Heartbreaks',
-        body: 'Fumbled snaps, QB draws with 14 seconds left, Zeke at center—Dallas invents brand-new ways to ruin your January Sunday.'
+        body: 'Fumbled snaps, QB draws with 14 seconds left, Zeke at center, Dallas invents brand-new ways to ruin your January Sunday.'
     },
     {
         num: 'Reason #5',
@@ -31,7 +31,7 @@ export const QUIZ_FIELDS = {
         { id: 'hometown', label: 'Hometown Loyalty (Closest Stadium to My ZIP)' },
         { id: 'roadtrip', label: 'Road-Trip Range (Regional, Not Necessarily Next Door)' },
         { id: 'chaos', label: 'Pure Geographic Chaos (Farthest Team Possible!)' },
-        { id: 'ignore', label: 'Distance Doesn\'t Matter — Pure Vibes Only' }
+        { id: 'ignore', label: 'Distance Doesn\'t Matter, Pure Vibes Only' }
     ],
     winning: [
         { id: 'contender', label: 'Ring Chaser (Give Me a Proven Winner Now)' },
@@ -63,9 +63,9 @@ export const QUIZ_FIELDS = {
         { id: 'blackGold', label: 'Black, Steel & Gold / Silver' }
     ],
     era: [
-        { id: 'genz', label: 'Gen Z / Fresh Identity (Under 28 — New-School Swagger)' },
-        { id: 'millennial', label: 'Millennial / 2000s Grit (28–42 — Peak Defense & Rivalries)' },
-        { id: 'genx', label: 'Gen X / 80s–90s Classic (43–58 — Iconic Legends)' },
+        { id: 'genz', label: 'Gen Z / Fresh Identity (Under 28, New-School Swagger)' },
+        { id: 'millennial', label: 'Millennial / 2000s Grit (28–42, Peak Defense & Rivalries)' },
+        { id: 'genx', label: 'Gen X / 80s–90s Classic (43–58, Iconic Legends)' },
         { id: 'oldschool', label: 'Old-School Traditionalist (58+ — Historic Heritage)' }
     ],
     animal: [
@@ -102,7 +102,7 @@ export const NFL_31_TEAMS = [
         lat: 38.9076, lng: -76.8645, colors: ['#5A1414', '#FFB612'],
         colorKey: 'red', winning: 'rising', personality: 'sarcastic', hobby: 'arts', era: 'oldschool', animal: 'human', weather: 'crisp', food: 'seafood', twoMin: 'pace',
         rival: 'Dallas Cowboys (natural enemy #1!)',
-        vibeLine: 'Electric young quarterback renaissance, fresh ownership energy, and a city that genuinely despises the Cowboys.'
+        vibeLine: 'Electric young quarterback renaissance, fresh ownership energy, and a city that despises the Cowboys.'
     },
     {
         abbr: 'BAL', name: 'Baltimore Ravens', city: 'Baltimore, MD', div: 'AFC North',
@@ -144,7 +144,7 @@ export const NFL_31_TEAMS = [
         lat: 44.5013, lng: -88.0622, colors: ['#203731', '#FFB612'],
         colorKey: 'green', winning: 'contender', personality: 'grit', hobby: 'outdoors', era: 'oldschool', animal: 'human', weather: 'frozen', food: 'wings', twoMin: 'calm',
         rival: 'Chicago Bears',
-        vibeLine: 'The only community-owned, non-billionaire franchise in major U.S. pro sports—Lambeau Field in December is pure Americana.'
+        vibeLine: 'The only community-owned, non-billionaire franchise in major U.S. pro sports, Lambeau Field in December is pure Americana.'
     },
     {
         abbr: 'MIN', name: 'Minnesota Vikings', city: 'Minneapolis, MN', div: 'NFC North',
@@ -249,7 +249,7 @@ export const NFL_31_TEAMS = [
         lat: 42.0909, lng: -71.2643, colors: ['#002244', '#C60C30'],
         colorKey: 'navyOrange', winning: 'suffering', personality: 'strategist', hobby: 'arts', era: 'millennial', animal: 'human', weather: 'frozen', food: 'seafood', twoMin: 'calm',
         rival: 'New York Jets & Buffalo Bills',
-        vibeLine: 'Post-dynasty rebuild era where nobody can accuse you of bandwagoning anymore—plus crisp New England autumn games.'
+        vibeLine: 'Post-dynasty rebuild era where nobody can accuse you of bandwagoning anymore, plus crisp New England autumn games.'
     },
     {
         abbr: 'NYG', name: 'New York Giants', city: 'East Rutherford, NJ', div: 'NFC East',
@@ -263,7 +263,7 @@ export const NFL_31_TEAMS = [
         lat: 40.8128, lng: -74.0742, colors: ['#125740', '#000000'],
         colorKey: 'green', winning: 'suffering', personality: 'sarcastic', hobby: 'music', era: 'oldschool', animal: 'human', weather: 'frozen', food: 'cheesesteak', twoMin: 'change',
         rival: 'New England Patriots',
-        vibeLine: 'Elite dark-comedy fandom—when they finally break through, the celebration will register on East Coast seismographs.'
+        vibeLine: 'Elite dark-comedy fandom, when they finally break through, the celebration will register on East Coast seismographs.'
     },
     {
         abbr: 'CLE', name: 'Cleveland Browns', city: 'Cleveland, OH', div: 'AFC North',

@@ -2,15 +2,15 @@
  * 16-FACTOR PLANET & HUMAN ENVIRONMENT SCORE ENGINE (0–100)
  *
  * Why We Built This Transparent 16-Factor Model:
- * 1. Commercial ESG APIs (Finnhub ESG, MSCI, Sustainalytics) are paywalled—not free open data.
+ * 1. Commercial ESG APIs (Finnhub ESG, MSCI, Sustainalytics) are paywalled, not free open data.
  * 2. Even paid Wall Street ESG scores only measure "financial risk to the company," often giving
  *    major oil drillers or addictive social-media giants misleadingly high marks while ignoring
  *    real-world physical pollution, youth mental health harm, surveillance ads, and propaganda.
  *
  * Our Model (0–100, Higher = Cleaner & Healthier for Planet + Humans, Lower = Heavier Harm):
- *  - Pillar 1: Physical & Ecological Environment (6 factors — 45% weight)
- *  - Pillar 2: Mental, Emotional & Attention Environment (5 factors — 30% weight)
- *  - Pillar 3: Information, Civic & Social Environment (5 factors — 25% weight)
+ *  - Pillar 1: Physical & Ecological Environment (6 factors, 45% weight)
+ *  - Pillar 2: Mental, Emotional & Attention Environment (5 factors, 30% weight)
+ *  - Pillar 3: Information, Civic & Social Environment (5 factors, 25% weight)
  *
  * Cross-checks live Finnhub Senate Lobbying spend whenever FINNHUB_API_KEY is active!
  */
@@ -35,7 +35,7 @@ export const ENV_PILLARS = [
         name: 'Information, Civic & Social Environment',
         shortName: 'Info, Civic & Ethics',
         weight: 0.25,
-        plain: 'Whether the company spreads outrage/propaganda, buys political favors to block safety rules, or genuinely strengthens communities.'
+        plain: 'Whether the company spreads outrage/propaganda, buys political favors to block safety rules, or strengthens communities.'
     }
 ];
 
@@ -101,7 +101,7 @@ export const TICKER_ENV_PROFILES = {
             propaganda: 8, lobbyingCapture: 16, greenwashing: 44, conflictEthics: 58, humanUtility: 34
         },
         'Textbook mental, emotional, and information-environment harm: while Meta buys renewable energy for data centers, its core profit engine relies on addictive infinite-scroll feeds, surveillance ad targeting, documented youth mental-health harm, and algorithmic outrage/propaganda amplification.',
-        ['Large corporate buyer of clean energy to offset data-center electricity', 'WhatsApp & Marketplace offer genuinely useful communication and local resale tools'],
+        ['Large corporate buyer of clean energy to offset data-center electricity', 'WhatsApp & Marketplace offer useful communication and local resale tools'],
         ['Algorithmic dopamine traps engineered to maximize screen addiction and hijack attention', 'Extensive evidence of teen anxiety, body-image harm, and sleep disruption across Instagram/Facebook', 'Mass behavioral surveillance advertising and repeated amplification of political propaganda, scams, and polarization', 'Heavy Washington lobbying to weaken youth online-safety and federal data-privacy bills']
     ),
     'LNG': makeProfile(
@@ -142,7 +142,7 @@ export const TICKER_ENV_PROFILES = {
             addictionDesign: 92, mentalHealth: 88, surveillance: 88, manipulativeMarketing: 84, laborDignity: 76,
             propaganda: 92, lobbyingCapture: 72, greenwashing: 82, conflictEthics: 90, humanUtility: 90
         },
-        'One of the highest-scoring tickers in the workbench: utility-scale grid batteries directly replace dirty gas peaker plants and unlock wind/solar—with zero consumer addiction or propaganda harm, tempered mainly by upstream lithium battery mining.',
+        'One of the highest-scoring tickers in the workbench: utility-scale grid batteries directly replace dirty gas peaker plants and unlock wind/solar, with zero consumer addiction or propaganda harm, tempered mainly by upstream lithium battery mining.',
         ['Directly cuts grid carbon emissions by storing clean wind/solar power for peak evening hours', 'Zero consumer surveillance, addictive feeds, or manipulative marketing'],
         ['Relies on upstream lithium and battery-mineral supply chains that carry mining impacts', 'Rare grid-battery thermal fire risks require strict local safety siting']
     ),
@@ -152,7 +152,7 @@ export const TICKER_ENV_PROFILES = {
             addictionDesign: 92, mentalHealth: 86, surveillance: 86, manipulativeMarketing: 80, laborDignity: 78,
             propaganda: 88, lobbyingCapture: 54, greenwashing: 76, conflictEthics: 86, humanUtility: 90
         },
-        'America’s largest producer of 24/7 zero-carbon nuclear electricity—scoring high across both ecological and human-attention pillars, with honest deductions for long-term nuclear spent-fuel storage and utility lobbying.',
+        'America’s largest producer of 24/7 zero-carbon nuclear electricity, scoring high across both ecological and human-attention pillars, with honest deductions for long-term nuclear spent-fuel storage and utility lobbying.',
         ['Generates massive 24/7 zero-carbon baseload electricity keeping fossil plants off the grid', 'Zero psychological manipulation or consumer data harvesting'],
         ['Long-term spent nuclear fuel disposal remains an unresolved multi-century issue', 'Heavy utility lobbying around behind-the-meter AI data-center power pricing']
     ),
@@ -162,7 +162,7 @@ export const TICKER_ENV_PROFILES = {
             addictionDesign: 90, mentalHealth: 86, surveillance: 88, manipulativeMarketing: 84, laborDignity: 78,
             propaganda: 90, lobbyingCapture: 68, greenwashing: 78, conflictEthics: 68, humanUtility: 86
         },
-        'Clean electrification powerhouse: makes the switchgear, transformers, and cooling gear required to modernize electric grids and integrate renewables—with minor deductions for aerospace/defense exposure and industrial manufacturing emissions.',
+        'Clean electrification powerhouse: makes the switchgear, transformers, and cooling gear required to modernize electric grids and integrate renewables, with minor deductions for aerospace/defense exposure and industrial manufacturing emissions.',
         ['Directly enables clean grid upgrades, EV charging, and energy-efficient buildings', 'Zero consumer mental-health, surveillance, or propaganda harm'],
         ['Aerospace division includes military aircraft hydraulics/components', 'Heavy industrial manufacturing still uses copper/steel with embedded emissions']
     ),
@@ -172,7 +172,7 @@ export const TICKER_ENV_PROFILES = {
             addictionDesign: 92, mentalHealth: 88, surveillance: 90, manipulativeMarketing: 86, laborDignity: 82,
             propaganda: 92, lobbyingCapture: 74, greenwashing: 80, conflictEthics: 88, humanUtility: 88
         },
-        'Physically builds the high-voltage transmission lines that connect clean power to neighborhoods and restores grids after hurricanes—while maintaining a strong union-trained workforce and zero consumer manipulation.',
+        'Physically builds the high-voltage transmission lines that connect clean power to neighborhoods and restores grids after hurricanes, while maintaining a strong union-trained workforce and zero consumer manipulation.',
         ['Builds essential clean-energy transmission corridors and rapid storm-recovery infrastructure', 'Strong skilled union labor training and high workplace safety standards'],
         ['Also builds some legacy pipeline infrastructure alongside electric transmission', 'Heavy diesel construction fleet generates direct field emissions']
     ),
@@ -182,7 +182,7 @@ export const TICKER_ENV_PROFILES = {
             addictionDesign: 92, mentalHealth: 88, surveillance: 90, manipulativeMarketing: 86, laborDignity: 76,
             propaganda: 92, lobbyingCapture: 78, greenwashing: 82, conflictEthics: 86, humanUtility: 78
         },
-        'Zero-hype, unsexy custom electrical builder—strong on mental, civic, and honesty pillars, while mixed on physical carbon because it builds substations for both clean electric utilities and Gulf LNG/petrochemical plants.',
+        'Zero-hype, unsexy custom electrical builder, strong on mental, civic, and honesty pillars, while mixed on physical carbon because it builds substations for both clean electric utilities and Gulf LNG/petrochemical plants.',
         ['No greenwashing, no lobbying excess, and zero consumer attention exploitation', 'Growing utility and grid-modernization revenue share'],
         ['Still derives meaningful revenue from oil refining and LNG export facility electrical gear']
     ),
@@ -202,7 +202,7 @@ export const TICKER_ENV_PROFILES = {
             addictionDesign: 88, mentalHealth: 84, surveillance: 86, manipulativeMarketing: 82, laborDignity: 74,
             propaganda: 86, lobbyingCapture: 72, greenwashing: 76, conflictEthics: 82, humanUtility: 74
         },
-        'Liquid-cooling and power-efficiency gear cuts data-center electricity and water waste per server—though indirectly tied to the massive energy footprint of expanding AI campuses.',
+        'Liquid-cooling and power-efficiency gear cuts data-center electricity and water waste per server, though indirectly tied to the massive energy footprint of expanding AI campuses.',
         ['Liquid cooling significantly improves data-center energy and water efficiency vs. legacy air cooling', 'B2B infrastructure with zero consumer manipulation'],
         ['Directly expands physical AI data-center power and cooling loads worldwide']
     ),
@@ -234,7 +234,7 @@ export const TICKER_ENV_PROFILES = {
             addictionDesign: 90, mentalHealth: 86, surveillance: 88, manipulativeMarketing: 84, laborDignity: 72,
             propaganda: 88, lobbyingCapture: 58, greenwashing: 72, conflictEthics: 68, humanUtility: 74
         },
-        'Provides uranium for zero-carbon nuclear power and recycles mineral byproducts at White Mesa—offset by radioactive tailings management and local indigenous/environmental concerns near Utah mill operations.',
+        'Provides uranium for zero-carbon nuclear power and recycles mineral byproducts at White Mesa, offset by radioactive tailings management and local indigenous/environmental concerns near Utah mill operations.',
         ['Enables carbon-free nuclear electricity and circular recovery of rare earths from monazite byproducts', 'Zero consumer attention or disinformation harm'],
         ['Uranium milling produces low-level radioactive tailings requiring strict long-term containment', 'History of local community and environmental-group scrutiny around White Mesa']
     ),
@@ -254,7 +254,7 @@ export const TICKER_ENV_PROFILES = {
             addictionDesign: 92, mentalHealth: 88, surveillance: 90, manipulativeMarketing: 86, laborDignity: 80,
             propaganda: 90, lobbyingCapture: 66, greenwashing: 78, conflictEthics: 76, humanUtility: 82
         },
-        'Top-tier Canadian uranium producer operating under strict environmental and indigenous partnership agreements—directly fueling carbon-free global nuclear power, with standard mining/radiological trade-offs.',
+        'Top-tier Canadian uranium producer operating under strict environmental and indigenous partnership agreements, directly fueling carbon-free global nuclear power, with standard mining/radiological trade-offs.',
         ['Fuels zero-carbon nuclear reactors worldwide under rigorous Canadian environmental standards', 'Strong indigenous community employment and safety partnerships in Saskatchewan'],
         ['Uranium mining carries tailings and groundwater monitoring responsibilities']
     ),
@@ -264,7 +264,7 @@ export const TICKER_ENV_PROFILES = {
             addictionDesign: 92, mentalHealth: 88, surveillance: 90, manipulativeMarketing: 86, laborDignity: 78,
             propaganda: 90, lobbyingCapture: 58, greenwashing: 76, conflictEthics: 64, humanUtility: 80
         },
-        'Enriches clean nuclear fuel in modern low-energy gas centrifuges—small physical land footprint and zero consumer manipulation, balanced by nuclear-proliferation regulatory sensitivity.',
+        'Enriches clean nuclear fuel in modern low-energy gas centrifuges, small physical land footprint and zero consumer manipulation, balanced by nuclear-proliferation regulatory sensitivity.',
         ['Modern centrifuges use a fraction of the electricity of old enrichment plants while enabling zero-carbon power'],
         ['Nuclear enrichment requires airtight security and spent-fuel lifecycle planning']
     ),
@@ -274,9 +274,9 @@ export const TICKER_ENV_PROFILES = {
             addictionDesign: 90, mentalHealth: 86, surveillance: 88, manipulativeMarketing: 72, laborDignity: 76,
             propaganda: 84, lobbyingCapture: 56, greenwashing: 60, conflictEthics: 78, humanUtility: 72
         },
-        'Visionary circular-nuclear concept designed to recycle spent nuclear waste into clean electricity—though penalized slightly for hype-heavy marketing before proving a single commercial reactor.',
+        'Visionary circular-nuclear concept designed to recycle spent nuclear waste into clean electricity, though penalized slightly for hype-heavy marketing before proving a single commercial reactor.',
         ['Fast-reactor concept could dramatically shrink long-lived nuclear waste while delivering clean power'],
-        ['Unproven commercially—overly glossy future timelines risk crossing into hype/greenwashing if delayed']
+        ['Unproven commercially, overly glossy future timelines risk crossing into hype/greenwashing if delayed']
     ),
 
     // --- DEFENSE & MARITIME (HONEST CONFLICT & INDUSTRIAL SCORING) ---
@@ -328,7 +328,7 @@ export const TICKER_ENV_PROFILES = {
             addictionDesign: 90, mentalHealth: 84, surveillance: 82, manipulativeMarketing: 84, laborDignity: 66,
             propaganda: 90, lobbyingCapture: 74, greenwashing: 80, conflictEthics: 84, humanUtility: 80
         },
-        'Helps factories run cleaner with less scrap and energy waste—scoring high across ecological and information pillars, with a realistic watch-out around automation’s displacement of routine factory jobs.',
+        'Helps factories run cleaner with less scrap and energy waste, scoring high across ecological and information pillars, with a realistic watch-out around automation’s displacement of routine factory jobs.',
         ['Cuts industrial energy waste, material scrap, and dangerous repetitive factory injuries', 'Zero consumer psychological manipulation or propaganda'],
         ['Factory automation can displace routine manufacturing roles if workers aren’t retrained']
     ),
@@ -338,7 +338,7 @@ export const TICKER_ENV_PROFILES = {
             addictionDesign: 90, mentalHealth: 84, surveillance: 78, manipulativeMarketing: 84, laborDignity: 60,
             propaganda: 90, lobbyingCapture: 78, greenwashing: 80, conflictEthics: 88, humanUtility: 74
         },
-        'Robotic warehouse systems reduce heavy-lifting back injuries and cut warehouse floor-space energy use—balanced honestly against warehouse-job displacement concerns.',
+        'Robotic warehouse systems reduce heavy-lifting back injuries and cut warehouse floor-space energy use, balanced honestly against warehouse-job displacement concerns.',
         ['Eliminates dangerous repetitive pallet lifting and shrinks warehouse heating/cooling footprints'],
         ['Automating large retail warehouses raises long-term labor-displacement questions']
     ),
@@ -350,7 +350,7 @@ export const TICKER_ENV_PROFILES = {
             addictionDesign: 34, mentalHealth: 40, surveillance: 16, manipulativeMarketing: 32, laborDignity: 68,
             propaganda: 36, lobbyingCapture: 24, greenwashing: 54, conflictEthics: 62, humanUtility: 74
         },
-        'Mixed Big-Tech giant: genuinely useful everyday tools (Maps, Search, Science AI) and major clean-energy purchases—heavily offset by surveillance ad tracking, YouTube algorithmic rabbit holes, water-hungry AI data centers, and intense antitrust lobbying.',
+        'Mixed Big-Tech giant: useful everyday tools (Maps, Search, Science AI) and major clean-energy purchases, heavily offset by surveillance ad tracking, YouTube algorithmic rabbit holes, water-hungry AI data centers, and intense antitrust lobbying.',
         ['Maps, Scholar, Translate, and AlphaFold deliver huge real-world human and scientific utility', 'Major purchaser of carbon-free energy and geothermal grid innovation'],
         ['Core ad business tracks billions of users across search, YouTube, and web browsing', 'YouTube recommendation loops can amplify outrage and teen screen addiction', 'Massive AI data-center water and electricity growth strained 2030 climate pledges']
     ),
@@ -370,7 +370,7 @@ export const TICKER_ENV_PROFILES = {
             addictionDesign: 72, mentalHealth: 74, surveillance: 62, manipulativeMarketing: 68, laborDignity: 76,
             propaganda: 74, lobbyingCapture: 44, greenwashing: 62, conflictEthics: 58, humanUtility: 80
         },
-        'Stronger human/mental score than ad-driven social giants because it sells productivity software rather than outrage feeds—pulled down by surging AI data-center emissions/water use and defense cloud contracts.',
+        'Stronger human/mental score than ad-driven social giants because it sells productivity software rather than outrage feeds, pulled down by surging AI data-center emissions/water use and defense cloud contracts.',
         ['Enterprise subscription model avoids addictive outrage feeds and teen social-media harm', 'Leading buyer of nuclear baseload and permanent carbon-removal credits'],
         ['AI data-center expansion pushed total indirect emissions sharply upward vs. 2020 baseline', 'Heavy Washington lobbying and military/government cloud contracts']
     ),
@@ -380,7 +380,7 @@ export const TICKER_ENV_PROFILES = {
             addictionDesign: 52, mentalHealth: 54, surveillance: 76, manipulativeMarketing: 56, laborDignity: 52,
             propaganda: 76, lobbyingCapture: 40, greenwashing: 58, conflictEthics: 82, humanUtility: 78
         },
-        'Industry leader on personal privacy and recycled aluminum/clean supply-chain pledges—offset by locked-down repair barriers (e-waste), App Store fee lobbying, overseas factory labor pressures, and smartphone screen dependence.',
+        'Industry leader on personal privacy and recycled aluminum/clean supply-chain pledges, offset by locked-down repair barriers (e-waste), App Store fee lobbying, overseas factory labor pressures, and smartphone screen dependence.',
         ['Far stronger user privacy stance than surveillance-ad rivals like Meta and Google', 'Aggressive push toward 100% recycled rare earths and clean-energy manufacturing'],
         ['Frequent annual phone upgrades and past resistance to easy third-party repairs drive e-waste', 'Overseas assembly supply-chain labor intensity and heavy App Store antitrust lobbying']
     ),
@@ -430,7 +430,7 @@ export const TICKER_ENV_PROFILES = {
             addictionDesign: 84, mentalHealth: 82, surveillance: 84, manipulativeMarketing: 82, laborDignity: 80,
             propaganda: 84, lobbyingCapture: 70, greenwashing: 78, conflictEthics: 76, humanUtility: 78
         },
-        'Fabless chip designer pushing energy-efficient server processors—solid across all three pillars with indirect exposure to data-center power growth.',
+        'Fabless chip designer pushing energy-efficient server processors, solid across all three pillars with indirect exposure to data-center power growth.',
         ['Energy-efficient server CPUs reduce data-center watts per task vs. older chips', 'Clean workplace culture and zero consumer surveillance ad model'],
         ['Indirectly tied to global semiconductor manufacturing water/energy footprint']
     )
@@ -546,7 +546,7 @@ export function computeEnvironmentScore(symbol, industry = '', liveSovereign = n
         const usd = liveSovereign.lobbyingTotalUsd;
         if (usd >= 5000000) {
             profile.scores.lobbyingCapture = Math.max(8, Math.min(profile.scores.lobbyingCapture, 22));
-            liveLobbyNote = `Live Senate Lobbying Alert: $${(usd / 1e6).toFixed(1)}M spent in the last 12 months (${liveSovereign.lobbyingCount} filings) — lowered the Lobbying & Regulatory Capture factor.`;
+            liveLobbyNote = `Live Senate Lobbying Alert: $${(usd / 1e6).toFixed(1)}M spent in the last 12 months (${liveSovereign.lobbyingCount} filings), lowered the Lobbying & Regulatory Capture factor.`;
         } else if (usd >= 1000000) {
             profile.scores.lobbyingCapture = Math.max(15, Math.min(profile.scores.lobbyingCapture, 42));
             liveLobbyNote = `Live Senate Lobbying Check: $${(usd / 1e6).toFixed(1)}M reported in the last 12 months (${liveSovereign.lobbyingCount} filings).`;

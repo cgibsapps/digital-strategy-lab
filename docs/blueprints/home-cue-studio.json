@@ -7,10 +7,10 @@
   "track": "Track 07 • Social & Human Experiments",
   "oneLiner": "Audit 4 everyday home zones using James Clear’s Four Laws of Behavior Change, build Habit Stacks and seasonal traditions, and draft a framed 4-promise Truth Foundation Manifesto.",
   "problem": "Turns a messy, hard-to-visualize decision into clear, interactive numbers you can test in seconds inside Home Cue & Identity Studio.",
-  "analogy": "Think of it like a calm flight simulator for everyday human life—letting you practice tough conversations, fairer group gatherings, or better daily habits in a zero-stakes sandbox before real life happens.",
+  "analogy": "Think of it like a calm flight simulator for everyday human life, letting you practice tough conversations, fairer group gatherings, or better daily habits in a zero-stakes sandbox before real life happens.",
   "ingredients": {
     "staticData": "Separate data file(s) (js/data/homeCueData.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
-    "liveFeeds": "None — runs 100% offline inside your browser using zero external servers or API keys.",
+    "liveFeeds": "None: runs 100% offline inside your browser using no external servers or API keys.",
     "storagePrivacy": "100% private in browser memory: nothing is sent to a server or stored in an account. Refreshing gives you a clean slate."
   },
   "howItWorksSteps": [
@@ -19,8 +19,8 @@
       "detail": "When Home Cue & Identity Studio opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
     },
     {
-      "title": "Step 2: Translate your inputs through plain-English rules",
-      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like buildMd) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+      "title": "Step 2: Translate your inputs through the underlying rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like buildMd) converts your choices into clean numbers, percentages, or categories using transparent formulas, no mystery black box."
     },
     {
       "title": "Step 3: Check thresholds & build verdicts",
@@ -31,7 +31,7 @@
       "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
     }
   ],
-  "workedExample": "Walkthrough in action: Tab 1 — 4-Zone Home Cue Auditor: Click each home zone (*Bookshelf & Wall Art, Kitchen & Dinner Table, Screens/Media, Community & Calendar*) and toggle on any of the Four Laws switches you want active. Tab 2 — Habit Stacks & Traditions: Pair new 2-minute identity rituals onto existing daily anchors, and lock exact When/What Implementation Intentions for seasonal traditions.",
+  "workedExample": "Walkthrough in action: Tab 1, 4-Zone Home Cue Auditor: Click each home zone (*Bookshelf & Wall Art, Kitchen & Dinner Table, Screens/Media, Community & Calendar*) and toggle on any of the Four Laws switches you want active. Tab 2, Habit Stacks & Traditions: Pair new 2-minute identity rituals onto existing daily anchors, and lock exact When/What Implementation Intentions for seasonal traditions.",
   "keyFormulas": [],
   "elements": [
     {
@@ -119,7 +119,7 @@
       "selector": "#addStackBtn",
       "name": "+ Lock Habit Stack",
       "kind": "Button",
-      "whatItDoes": "Triggers \"+ Lock Habit Stack\"—loading a preset scenario, running a check, or switching views.",
+      "whatItDoes": "Triggers \"+ Lock Habit Stack\", loading a preset scenario, running a check, or switching views.",
       "behindTheScenes": "Clicking #addStackBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
       "howToBuild": "Create <button type=\"button\" id=\"addStackBtn\">+ Lock Habit Stack</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
       "whereItLives": "index.html (#addStackBtn) → wired in js/main.js"
@@ -128,7 +128,7 @@
       "selector": "#addTradBtn",
       "name": "+ Add Tradition",
       "kind": "Button",
-      "whatItDoes": "Triggers \"+ Add Tradition\"—loading a preset scenario, running a check, or switching views.",
+      "whatItDoes": "Triggers \"+ Add Tradition\", loading a preset scenario, running a check, or switching views.",
       "behindTheScenes": "Clicking #addTradBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
       "howToBuild": "Create <button type=\"button\" id=\"addTradBtn\">+ Add Tradition</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
       "whereItLives": "index.html (#addTradBtn) → wired in js/main.js"
@@ -138,7 +138,7 @@
       "name": "Copy Full Checklist & Manifesto",
       "kind": "Button",
       "whatItDoes": "Packages your live results via \"Copy Full Checklist & Manifesto\" so you can paste or save them in one click.",
-      "behindTheScenes": "Gathers the current state object into a clean plain-English summary (or CSV text) and calls navigator.clipboard.writeText() or triggers a browser Blob download.",
+      "behindTheScenes": "Gathers the current state object into a clean summary (or CSV text) and calls navigator.clipboard.writeText() or triggers a browser Blob download.",
       "howToBuild": "Create <button id=\"copyHomeBtn\">Copy Full Checklist & Manifesto</button> and attach a click listener calling navigator.clipboard.writeText(summaryText).",
       "whereItLives": "index.html (#copyHomeBtn) → wired in js/main.js"
     }
@@ -174,7 +174,7 @@
     "Create a new folder named home-cue-studio/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
     "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
     "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/homeCueData.js) so changing words or weights never risks breaking code.",
-    "Write one clean calculation function modeled after buildMd() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Write one clean calculation function modeled after buildMd() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).",
     "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
     "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
   ],

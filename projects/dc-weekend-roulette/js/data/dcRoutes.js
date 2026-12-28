@@ -49,7 +49,7 @@ export const DC_ITINERARIES = [
         vibe: 'Unhurried gallery wandering, used books, and people-watching on embassy-lined side streets.',
         stops: [
             { step: 'Stop 1 • Coffee & Pages', name: 'Kramers & Dupont Circle', note: 'Grab an espresso and browse the nonfiction tables before the afternoon brunch crowd takes over the block.', tip: 'Walk north up Massachusetts Ave for quiet embassy architecture.' },
-            { step: 'Stop 2 • Intimate Art', name: 'The Phillips Collection', note: 'America\'s first modern art museum feels like walking through a lively old townhouse instead of an echoing marble hall.', tip: 'Don\'t miss the Rothko Room—sit on the bench for five quiet minutes.' },
+            { step: 'Stop 2 • Intimate Art', name: 'The Phillips Collection', note: 'America\'s first modern art museum feels like walking through a lively old townhouse instead of an echoing marble hall.', tip: 'Don\'t miss the Rothko Room, sit on the bench for five quiet minutes.' },
             { step: 'Stop 3 • Vinyl & Stroll', name: 'Adams Morgan 18th St Side Streets', note: 'Duck into independent shops and grab a late-afternoon slice or empanada along the hill.', tip: 'Take the walk through Kalorama Park on your way over.' }
         ]
     },
@@ -75,7 +75,7 @@ export const DC_ITINERARIES = [
         vibe: 'High-energy local food stalls, rooftop views, and a lively mural-lined walking trail.',
         stops: [
             { step: 'Stop 1 • Local Food Hall', name: 'Union Market Stalls', note: 'Skip sit-down brunch markups and share Korean tacos, oysters, or fresh arepas from independent DC vendors.', tip: 'Head upstairs to the rooftop lawn if the sun is out.' },
-            { step: 'Stop 2 • Latin Market Bonus', name: 'La Cosecha', note: 'Walk two minutes over for Colombian coffee, pupusas, or empanadas inside a warm sunlit market hall.', tip: 'Check the weekend calendar—there is often live music or a pop-up market.' },
+            { step: 'Stop 2 • Latin Market Bonus', name: 'La Cosecha', note: 'Walk two minutes over for Colombian coffee, pupusas, or empanadas inside a warm sunlit market hall.', tip: 'Check the weekend calendar, there is often live music or a pop-up market.' },
             { step: 'Stop 3 • Mural Walk', name: 'Metropolitan Branch Trail', note: 'Walk off lunch north along the paved bike/pedestrian trail lined with bright DC street art.', tip: 'Great people-watching and zero street-crossing traffic.' }
         ]
     },
@@ -101,7 +101,7 @@ export const DC_ITINERARIES = [
         vibe: 'Classic Capitol Hill Saturday: warm pastries, weekend flea market stalls, and shady neighborhood parks.',
         stops: [
             { step: 'Stop 1 • Morning Market', name: 'Eastern Market & Flea Stalls', note: 'Grab blueberry buckwheat pancakes or a warm pastry and wander past local ceramics, prints, and vintage finds.', tip: 'Go before 10:30 AM to beat the tightest aisle traffic.' },
-            { step: 'Stop 2 • Neighborhood Books', name: 'Capitol Hill Books', note: 'Squeeze through narrow floor-to-ceiling stacks of used books labeled with hilariously blunt handwritten notes.', tip: 'Check the mystery room tucked into the former bathroom—yes, really.' },
+            { step: 'Stop 2 • Neighborhood Books', name: 'Capitol Hill Books', note: 'Squeeze through narrow floor-to-ceiling stacks of used books labeled with hilariously blunt handwritten notes.', tip: 'Check the mystery room tucked into the former bathroom, yes, really.' },
             { step: 'Stop 3 • Shady Park Bench', name: 'Lincoln Park', note: 'Walk east down East Capitol Street under mature trees and watch half the neighborhood\'s dogs sprint across the lawn.', tip: 'Ideal spot to read 20 pages of whatever book you just bought.' }
         ]
     },

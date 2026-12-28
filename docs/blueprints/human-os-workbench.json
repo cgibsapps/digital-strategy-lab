@@ -5,11 +5,11 @@
   "track": "Track 07 • Social & Human Experiments",
   "oneLiner": "Audit your decade, practice staying calm in heated moments, rewire fixed self-talk, design identity-affirming home habits, curate a clickbait-free learning diet, and run a weekly family seminar.",
   "problem": "Personal growth insights from great books fade fast when each exercise lives in a separate notebook or isolated web page with no unified household record.",
-  "analogy": "Think of Human Operating System Workbench like a Swiss Army knife where 8 focused tools share one sturdy handle—you can flip between parts without opening 8 browser tabs or losing your pinned context.",
+  "analogy": "Think of Human Operating System Workbench like a Swiss Army knife where 8 focused tools share one sturdy handle, you can flip between parts without opening 8 browser tabs or losing your pinned context.",
   "ingredients": {
     "staticData": "Configured centrally in assets/lab-workbench-registry.js, listing all 8 module tabs, wings, tour slides, and optional pinned context fields.",
-    "liveFeeds": "The workbench shell itself runs 100% client-side with zero external calls (individual modules inside may call free public APIs—switch scope to Active Module to inspect each part).",
-    "storagePrivacy": "Remembers your optional pinned notes in browser localStorage (key: cgibsonlab_suite_ctx_human-os-workbench_v1) and your last open tab in sessionStorage—everything stays privately on your device."
+    "liveFeeds": "The workbench shell itself runs 100% client-side with zero external calls (individual modules inside may call free public APIs, switch scope to Active Module to inspect each part).",
+    "storagePrivacy": "Remembers your optional pinned notes in browser localStorage (key: cgibsonlab_suite_ctx_human-os-workbench_v1) and your last open tab in sessionStorage, everything stays privately on your device."
   },
   "howItWorksSteps": [
     {
@@ -18,7 +18,7 @@
     },
     {
       "title": "Step 2: Switching tabs mounts keep-alive iframes",
-      "detail": "Clicking any module tab loads /projects/<module-slug>/?embed=true inside a same-origin iframe and hides—never destroys—previously opened tabs so your sliders and notes stay alive when you flip back."
+      "detail": "Clicking any module tab loads /projects/<module-slug>/?embed=true inside a same-origin iframe and hides, never destroys, previously opened tabs so your sliders and notes stay alive when you flip back."
     },
     {
       "title": "Step 3: Automatic height fitting & clean embedding",
@@ -29,7 +29,7 @@
       "detail": "Each tab switch updates the address bar (?module=<slug>) via history.replaceState so copying the URL takes someone straight to that exact part."
     }
   ],
-  "workedExample": "Click any tab in the Human Operating System Workbench switcher rail—for example, The Ordinary Tuesday Architect. Notice the URL updates to ?module=ordinary-tuesday-architect, the active module loads inside the stage, and when you click Part 2 and return to Part 1, every slider you moved is still right where you left it.",
+  "workedExample": "Click any tab in the Human Operating System Workbench switcher rail, for example, The Ordinary Tuesday Architect. Notice the URL updates to ?module=ordinary-tuesday-architect, the active module loads inside the stage, and when you click Part 2 and return to Part 1, every slider you moved is still right where you left it.",
   "modulesOverview": [
     {
       "slug": "ordinary-tuesday-architect",
@@ -39,12 +39,12 @@
     {
       "slug": "upstairs-downstairs-sim",
       "title": "Upstairs / Downstairs Conflict Flight Simulator",
-      "desc": "Practice 12 high-heat parenting and couples moments beside an animated Hand Model nervous-system gauge—comparing Manager fixes against Connect & Redirect Consultant responses and building a printable Pocket Card."
+      "desc": "Practice 12 high-heat parenting and couples moments beside an animated Hand Model nervous-system gauge, comparing Manager fixes against Connect & Redirect Consultant responses and building a printable Pocket Card."
     },
     {
       "slug": "praise-monologue-xray",
       "title": "The Praise & Monologue X-Ray",
-      "desc": "Decode hidden fixed-mindset traps inside 32 everyday compliments, critiques, and self-talk lines—or paste any custom sentence to X-ray it into Process Praise and build a household Scripting Sheet."
+      "desc": "Decode hidden fixed-mindset traps inside 32 everyday compliments, critiques, and self-talk lines, or paste any custom sentence to X-ray it into Process Praise and build a household Scripting Sheet."
     },
     {
       "slug": "stimulus-response-lab",
@@ -64,7 +64,7 @@
     {
       "slug": "anti-algorithm-learning-diet",
       "title": "The Anti-Algorithm Learning Diet Studio",
-      "desc": "Balance 25 deep-growth domains with 10 active-rest pressure valves on a live Intellectual Nutrition Plate—launching 105 long-form YouTube queries in one click and saving theses to a local Action Archive."
+      "desc": "Balance 25 deep-growth domains with 10 active-rest pressure valves on a live Intellectual Nutrition Plate, launching 105 long-form YouTube queries in one click and saving theses to a local Action Archive."
     },
     {
       "slug": "monday-seminar-engine",
@@ -104,7 +104,7 @@
       "selector": "#wbStage",
       "name": "Live Module Stage (Keep-Alive Iframes)",
       "kind": "Stage",
-      "whatItDoes": "Displays the currently selected interactive tool seamlessly inside the workbench frame.",
+      "whatItDoes": "Displays the currently selected interactive tool smoothly inside the workbench frame.",
       "behindTheScenes": "Injects #wb-embed-normalize CSS into each same-origin iframe to hide duplicate navbars and auto-fits the frame height using ResizeObserver.",
       "howToBuild": "Create an <iframe src='/projects/slug/?embed=true'>, wait for its load event, measure contentDocument.body.scrollHeight, and set iframe.style.height.",
       "whereItLives": "assets/lab-workbench.js (#wbStage)"
@@ -134,7 +134,7 @@
     {
       "path": "assets/lab-blueprint-drawer.js",
       "role": "How It's Built & X-Ray Engine",
-      "plain": "Powers this slide-over plain-English guide and live Element X-Ray inspector across every module."
+      "plain": "Powers this slide-over guide and live Element X-Ray inspector across every module."
     }
   ],
   "buildRecipe": [

@@ -32,7 +32,7 @@ export function applySharedTheme(themeId) {
         btn.classList.toggle("is-active", active);
         btn.setAttribute("aria-pressed", active ? "true" : "false");
     });
-    // Keep cross-links in series-bar carrying the active theme seamlessly
+    // Keep cross-links in series-bar carrying the active theme smoothly
     document.querySelectorAll(".series-pill[href]").forEach((link) => {
         const base = link.getAttribute("href").split("?")[0];
         link.setAttribute("href", `${base}?theme=${encodeURIComponent(valid)}`);

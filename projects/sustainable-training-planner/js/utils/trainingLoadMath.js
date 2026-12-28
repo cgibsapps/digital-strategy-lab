@@ -79,7 +79,7 @@ window.TrainingLoadMath = (function () {
 
         let statusTier = 'good';
         let statusLabel = 'Green Sweet Spot';
-        let verdictTitle = 'Sustainable Aerobic Compounding — You finish Week 12 fresher and fitter.';
+        let verdictTitle = 'Sustainable Aerobic Compounding, You finish Week 12 fresher and fitter.';
         let verdictBody = `Your starting ACWR (${w1Acwr}x) stays inside the 0.80–1.25x sweet spot and ${easyPct}% of cardio stays easy enough to build mitochondria without burying recovery.`;
 
         if (burnoutWeek && burnoutWeek <= 6) {
@@ -87,12 +87,12 @@ window.TrainingLoadMath = (function () {
             statusLabel = `Overload Risk (Wk ${burnoutWeek})`;
             verdictTitle = `Burnout Warning by Week ${burnoutWeek}: Fatigue outruns Fitness (Peak ACWR ${maxAcwr.toFixed(2)}x).`;
             verdictBody = grayPct > 30
-                ? `The "Gray Zone" Trap: ${grayPct}% of your cardio sits in moderate-hard junk miles—too tiring to absorb, too flat to spark peak gains. Hit "Bad Week Auto-Downshift" or swap two hard days for Zone 2.`
+                ? `The "Gray Zone" Trap: ${grayPct}% of your cardio sits in moderate-hard junk miles, too tiring to absorb, too flat to spark peak gains. Hit "Bad Week Auto-Downshift" or swap two hard days for Zone 2.`
                 : `Your weekly jump and ${lifeStressLevel} stress load push past your recovery ceiling. Protecting 2–3 easy Zone 2 days will actually yield higher Week 12 fitness than grinding through.`;
         } else if (burnoutWeek || grayPct > 30 || w1Acwr > 1.25) {
             statusTier = 'warn';
             statusLabel = 'Amber Caution Zone';
-            verdictTitle = `Borderline Load (Peak ACWR ${maxAcwr.toFixed(2)}x) — One bad sleep week tips this into stall.`;
+            verdictTitle = `Borderline Load (Peak ACWR ${maxAcwr.toFixed(2)}x), One bad sleep week tips this into stall.`;
             verdictBody = `Keep ${grayPct > 30 ? 'moderate-hard Gray Zone below 20% and ' : ''}weekly ramp around 5–7% so chronic fitness catches up cleanly.`;
         }
 

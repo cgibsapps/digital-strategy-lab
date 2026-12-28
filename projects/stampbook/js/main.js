@@ -245,7 +245,7 @@ function updateStorageBadge() {
             const liveCount = userPublicLists.filter(l => l.storageSource === 'd1').length;
             dom.communitySyncText.innerHTML = `<strong>Live Global Community (Cloudflare D1):</strong> ${liveCount} traveler-published list${liveCount === 1 ? '' : 's'} synced worldwide + 6 starter community decks. Your personal stamps &amp; Private lists remain strictly local.`;
         } else if (hs.mode === 'd1-pending') {
-            dom.communitySyncText.innerHTML = `<strong>D1 Bound — Action Needed:</strong> Run <code>docs/stampbook-d1-schema.sql</code> in Cloudflare D1 Console to unlock live global community sync.`;
+            dom.communitySyncText.innerHTML = `<strong>D1 Bound, Action Needed:</strong> Run <code>docs/stampbook-d1-schema.sql</code> in Cloudflare D1 Console to unlock live global community sync.`;
         } else {
             dom.communitySyncText.innerHTML = `<strong>Local Mode (D1-Ready):</strong> Public lists save locally and share via URL links until Cloudflare D1 (<code>STAMPBOOK_DB</code>) is attached.`;
         }
@@ -310,7 +310,7 @@ function syncBuilderVisibilityUi() {
             ? (storage.isCloudActive() ? 'Publish Globally to Community Hub' : 'Publish Public ("User-Created") List')
             : 'Save Private Bucket List';
         dom.cancelEditListBtn.hidden = true;
-        dom.customEditPinLabel.innerHTML = '4-Digit Author Edit PIN <small class="muted-text">(optional — lets you edit or delete this Public list later with zero account)</small>';
+        dom.customEditPinLabel.innerHTML = '4-Digit Author Edit PIN <small class="muted-text">(optional, lets you edit or delete this Public list later with no accounts)</small>';
     }
 }
 
@@ -431,7 +431,7 @@ function renderThemeBar(trackedLists, allCurated) {
                 const trackedInTheme = trackedLists.filter(l => (l.theme || l.category) === ui.activeTheme).length;
                 if (trackedInTheme === 0) {
                     ui.sidebarMode = 'catalog';
-                    showToast(`Switched to All 50 Pre-Loaded Lists`, `Showing all ${ui.activeTheme} lists — click + on any list to add it to your Tracked deck.`);
+                    showToast(`Switched to All 50 Pre-Loaded Lists`, `Showing all ${ui.activeTheme} lists, click + on any list to add it to your Tracked deck.`);
                 }
             }
             renderAll();
@@ -625,7 +625,7 @@ function renderListInspector(trackedLists, allInspectable) {
     } else if (list.id === 'curated-nba-arenas' || list.id === 'curated-nhl-arenas') {
         dom.listBonusOptions.hidden = false;
         dom.listBonusOptions.innerHTML = `
-            <span><strong>Shared Arena Sync:</strong> Buildings that host both NBA &amp; NHL (MSG, TD Garden, United Center, Scotiabank Arena, Capital One Arena, etc.) are linked—stamp once to credit both leagues!</span>
+            <span><strong>Shared Arena Sync:</strong> Buildings that host both NBA &amp; NHL (MSG, TD Garden, United Center, Scotiabank Arena, Capital One Arena, etc.) are linked, stamp once to credit both leagues!</span>
         `;
     } else {
         dom.listBonusOptions.hidden = true;
@@ -744,7 +744,7 @@ function renderRecommendations(trackedLists) {
     if (!recs.length) {
         dom.recommendationsGrid.innerHTML = `
             <div class="empty-state" style="grid-column: 1 / -1;">
-                No matching trip combos for this filter — try turning off <strong>Quick-Win Only</strong> or selecting <strong>All Continents</strong>.
+                No matching trip combos for this filter, try turning off <strong>Quick-Win Only</strong> or selecting <strong>All Continents</strong>.
             </div>
         `;
         return;
@@ -922,7 +922,7 @@ function renderCommunityAndPrivate() {
                 </div>
             </article>
         `;
-    }).join('') || '<div class="empty-state">No community lists match that filter yet — publish the first one on the left!</div>';
+    }).join('') || '<div class="empty-state">No community lists match that filter yet, publish the first one on the left!</div>';
 
     const privLists = personalState.privateLists || [];
     dom.privateListsGrid.innerHTML = privLists.map(list => {
@@ -1128,7 +1128,7 @@ function renderPassport(trackedLists) {
 
     dom.passportCompletedLists.innerHTML = snap.completedLists.length
         ? snap.completedLists.map(l => `<span class="passport-badge">🏆 ${esc(l.icon || '')} ${esc(l.title)}</span>`).join('')
-        : '<span class="muted-text small-copy">No 100% completed lists yet — try finishing the 5 US Territories, 6 Euro Microstates, or South America (12)!</span>';
+        : '<span class="muted-text small-copy">No 100% completed lists yet, try finishing the 5 US Territories, 6 Euro Microstates, or South America (12)!</span>';
 }
 
 function renderAll() {
@@ -1189,8 +1189,8 @@ function openStorageModal() {
     dom.storageModalBody.innerHTML = `
         <p><strong>Active Adapter:</strong> <code>${esc(hs.label)}</code></p>
         <p>${esc(hs.detail)}</p>
-        <p><strong>Free Stage 2 D1 Capabilities:</strong> Global Community Hub, Trending/Adopted/Upvoted/Newest sorting, salted SHA-256 4-digit Author Edit PINs, short <code>?list=sb_...</code> share URLs, zero-PII hashed-IP rate limiting, and community flag auto-moderation—all at $0/month on Cloudflare D1.</p>
-        <p><strong>Privacy Boundary:</strong> Your personal stamps, trip memories, wishlist, and <em>Private</em> bucket lists are strictly local in your browser (<code>stampbook_personal_v1</code>) — zero login, zero PII.</p>
+        <p><strong>Free Stage 2 D1 Capabilities:</strong> Global Community Hub, Trending/Adopted/Upvoted/Newest sorting, salted SHA-256 4-digit Author Edit PINs, short <code>?list=sb_...</code> share URLs, zero-PII hashed-IP rate limiting, and community flag auto-moderation, all at $0/month on Cloudflare D1.</p>
+        <p><strong>Privacy Boundary:</strong> Your personal stamps, trip memories, wishlist, and <em>Private</em> bucket lists are strictly local in your browser (<code>stampbook_personal_v1</code>), no logins, zero PII.</p>
     `;
     dom.storageModal.hidden = false;
 }
@@ -1314,7 +1314,7 @@ dom.canonicalPickerInput.addEventListener('input', () => {
 
     if (!matches.length) {
         dom.canonicalPickerResults.hidden = false;
-        dom.canonicalPickerResults.innerHTML = '<div class="muted-text small-copy" style="padding:0.4rem;">No canonical match — use the custom stop field below!</div>';
+        dom.canonicalPickerResults.innerHTML = '<div class="muted-text small-copy" style="padding:0.4rem;">No canonical match, use the custom stop field below!</div>';
         return;
     }
 
@@ -1496,7 +1496,7 @@ dom.copyPassportSummaryBtn.addEventListener('click', async () => {
     const tracked = getAllTrackedLists(personalState, getAllPublicLists());
     const snap = computePassportSnapshot(personalState, tracked);
     const lines = [
-        `STAMPBOOK PASSPORT SNAPSHOT — ${snap.archetype.title}`,
+        `STAMPBOOK PASSPORT SNAPSHOT, ${snap.archetype.title}`,
         `• Countries: ${snap.countries}/195 | Continents: ${snap.continents}/7`,
         `• US States: ${snap.usStates}/50 | US National Parks: ${snap.usParks}/63`,
         `• World Wonders: ${snap.totalWonders}/21 | Top Museums: ${snap.museums}/15`,

@@ -1,14 +1,14 @@
-# Pro Athlete Odds & Sacrifice Simulator — Complete Guide & Step-by-Step User Manual
+# Pro Athlete Odds & Sacrifice Simulator, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 02 — Honest Money, Odds & Deal Calculators  
+**Track:** Track 02, Honest Money, Odds & Deal Calculators  
 **Category Tag:** 7 Sports • Real Odds Math  
 **Live Tool:** `https://cgibsonlab.com/projects/pro-athlete-simulator/`  
 **Source Folder:** `/projects/pro-athlete-simulator/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/pro-athlete-simulator))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Compare the real funnel from youth travel leagues to a pro roster across seven sports, factoring in family costs, injury risk, and career length.
 
@@ -16,7 +16,7 @@ Explore what it actually takes to go pro across 7 sports: see how starting facto
 
 ## 2. Why It Works (The Problem, Logic & Takeaway)
 
-* **The Real-World Problem It Solves:** Highlighting pro stars on TV makes turning pro look like pure hustle—hiding the brutal ~0.03% high-school-to-pro funnel, $15K/year youth sports barriers in hockey or tennis, and the hidden cost of early injury and burnout.
+* **The Real-World Problem It Solves:** Highlighting pro stars on TV makes turning pro look like pure hustle, hiding the brutal ~0.03% high-school-to-pro funnel, $15K/year youth sports barriers in hockey or tennis, and the hidden cost of early injury and burnout.
 * **Why This Approach Works:** Pick one of 7 sports, adjust 5 starting-context factors (income, geography, family support, genetics, year-round access), and toggle 6 major sacrifice decisions to track Pro Probability, Injury/Burnout Risk, Financial Strain, and Life-After-Sports Readiness.
 * **The Bigger Takeaway:** Turns complex socioeconomic and NCAA-to-pro data into an empathetic, interactive systems model that shows both the grit and the structural realities behind elite athletics.
 
@@ -35,21 +35,21 @@ Explore what it actually takes to go pro across 7 sports: see how starting facto
 | `js/components/outcomeCard.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/components/sacrificesCard.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/data/athleteData.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: Basketball, Football, Baseball, Ice Hockey, Soccer). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/utils/athleteMath.js` | Calculation, formatting, scoring, or export engine — key functions: `escapeHtml, clamp, evaluateAthletePath, buildAthleteReport, copyToClipboard`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/utils/athleteMath.js` | Calculation, formatting, scoring, or export engine, key functions: `escapeHtml, clamp, evaluateAthletePath, buildAthleteReport, copyToClipboard`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
 
 ### Quick-Start Walkthrough (Quick Guide, 30-Second Test Drive & Why I Built This)
-1. Highlighting pro stars on TV makes turning pro look like pure hustle—hiding the brutal ~0.03% high-school-to-pro funnel, $15K/year youth sports barriers in hockey or tennis, and the hidden cost of early injury and burnout.
+1. Highlighting pro stars on TV makes turning pro look like pure hustle, hiding the brutal ~0.03% high-school-to-pro funnel, $15K/year youth sports barriers in hockey or tennis, and the hidden cost of early injury and burnout.
 2. Pick one of 7 sports, adjust 5 starting-context factors (income, geography, family support, genetics, year-round access), and toggle 6 major sacrifice decisions to track Pro Probability, Injury/Burnout Risk, Financial Strain, and Life-After-Sports Readiness.
 3. Turns complex socioeconomic and NCAA-to-pro data into an empathetic, interactive systems model that shows both the grit and the structural realities behind elite athletics.
-4. Ask ten people how someone reaches the NBA, NFL, or NHL and most will talk only about talent and work ethic. Both matter enormously—yet the path looks dramatically different depending on whether your family can afford $12,000 a year for travel hockey ice time, whether you live near top scouts, and whether a risky sacrifice boosts your exposure or tears an ACL at 16.
+4. Ask ten people how someone reaches the NBA, NFL, or NHL and most will talk only about talent and work ethic. Both matter enormously, yet the path looks dramatically different depending on whether your family can afford $12,000 a year for travel hockey ice time, whether you live near top scouts, and whether a risky sacrifice boosts your exposure or tears an ACL at 16.
 5. This simulator anchors every sport in real NCAA-to-pro funnel rates while letting you test how starting circumstances and personal sacrifices push and pull against each other.
 6. Compare cost barriers across sports: Start on Basketball , then click Ice Hockey , Tennis , or Golf to see how drastically annual youth costs and income sensitivity jump.
 7. Shift the starting playing field: Change Family Household Income , Where You Grow Up , Family & Community Support , and Physical / Genetic Profile to watch the baseline probability and financial strain respond immediately.
-8. Make 6 real sacrifice calls: Toggle decisions like Single-Sport Specialization at Age 11 (hurts durability!) or Play Through a Nagging Injury vs. D2 Full Scholarship + Playing Time to see which sacrifices genuinely help and which quietly backfire.
+8. Make 6 real sacrifice calls: Toggle decisions like Single-Sport Specialization at Age 11 (hurts durability!) or Play Through a Nagging Injury vs. D2 Full Scholarship + Playing Time to see which sacrifices help and which silently backfire.
 9. Export your journey: Click Copy Athlete Journey Report to copy the full starting profile, sacrifices made, and realistic outcome tier.
 
 ### Segment-by-Segment & Element Guide

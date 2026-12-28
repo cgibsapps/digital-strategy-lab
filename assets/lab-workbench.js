@@ -1,5 +1,5 @@
 /**
- * Digital Strategy Lab — Flagship Multi-Module Workbench Runtime (v2.0)
+ * Digital Strategy Lab, Flagship Multi-Module Workbench Runtime (v2.0)
  *
  * Upgrades all 13 workbenches centrally:
  *  - Auto-open skippable 3-slide tutorial (localStorage per suite, replay via ? Tour or ?tour=1)
@@ -281,7 +281,7 @@
                 const c = loadWposCtx();
                 const notes = loadContext();
                 const md = [
-                    '# Healthy Workplace OS — Executive Operating Playbook',
+                    '# Healthy Workplace OS, Executive Operating Playbook',
                     `Generated: ${new Date().toISOString().slice(0, 10)}`,
                     `Team Size: ${c.teamSize} | Work Mode: ${c.workMode} | Budget Mode: ${c.budgetMode} | Perspective: ${c.roleLens}`,
                     notes.orgNote ? `Department: ${notes.orgNote}` : '',
@@ -769,7 +769,7 @@
                 <div class="wb-active-inline">
                     <span class="wb-active-num" id="wbActiveNum">01</span>
                     <strong class="wb-active-name" id="wbActiveTitle"></strong>
-                    <span class="wb-active-dash" aria-hidden="true">&mdash;</span>
+                    <span class="wb-active-dash" aria-hidden="true">, </span>
                     <span class="wb-active-hint" id="wbActiveDesc"></span>
                 </div>
                 <div class="wb-active-steppers">
@@ -827,7 +827,7 @@
         const themeLabel = t.themeLabel || `${suite.modules.length}-Part Workbench`;
         const headline = t.headline || `One theme, ${suite.modules.length} connected tools.`;
         const whyCopy = t.why || `${suite.problem || ''} ${suite.howItWorks || ''}`.trim();
-        const tipCopy = t.tip || 'Switch parts anytime in the top selector—every tool keeps your work live while you move between tabs.';
+        const tipCopy = t.tip || 'Switch parts anytime in the top selector, every tool keeps your work live while you move between tabs.';
 
         tourBackdrop.innerHTML = `
             <div class="wb-tour-card" role="dialog" aria-modal="true" aria-labelledby="wbTourTitle">

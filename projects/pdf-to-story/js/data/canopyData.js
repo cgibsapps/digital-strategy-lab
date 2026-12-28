@@ -96,7 +96,7 @@ export const STORY_CHAPTERS = [
         id: 'goal',
         step: 'Chapter 1',
         title: 'The 40% Canopy Goal',
-        headline: 'DC averages 37% tree canopy overall—hiding a 30-point gap between wards.',
+        headline: 'DC averages 37% tree canopy overall, hiding a 30-point gap between wards.',
         body: 'Citywide averages look reassuring on paper, but six of DC’s eight wards sit below the 40% target. Residents in Wards 1, 2, 5, 6, and 8 carry the steepest shade deficit while Wards 3 and 4 exceed the benchmark.',
         metric: 'canopyPct',
         filter: 'all'
@@ -157,13 +157,13 @@ export const PDF_PAGES = {
             'Interagency mitigation budgets should consequently evaluate spatial targeting mechanisms rather than uniform per-ward allocation formulas.'
         ],
         footnote: '14. Thermal anomaly readings standardized to 14:00 EDT clear-sky conditions across three consecutive 92°F+ ambient days.',
-        frictionNote: 'Reader Friction: Critical public-health findings are locked inside dense statistical jargon ("inverse relationship", "diurnal anomalies") with zero visual chart or actionable next step.'
+        frictionNote: 'Reader Friction: Critical public-health findings are locked inside dense statistical jargon ("inverse relationship", "diurnal anomalies") with zero visual chart or practical next step.'
     },
     19: {
         pageNum: 'Page 19 of 20',
         runningHead: 'APPENDIX B • DISAGGREGATED WARD SUMMARY TABLE',
         title: 'Appendix B: Jurisdictional Land-Cover & Thermal Matrix (All Wards)',
-        meta: 'Table B-1: Static print matrix — non-sortable, non-filterable',
+        meta: 'Table B-1: Static print matrix, non-sortable, non-filterable',
         sectionLabel: 'Table B-1. Ward-Level Summary Metrics',
         includeTable: true,
         paragraphs: [
@@ -179,7 +179,7 @@ export const CTA_PATHS = {
         id: 'resident',
         label: 'DC Resident',
         headline: 'Request a Free Street or Yard Tree for Your Block',
-        copy: 'Living in a priority heat ward? Residents can nominate empty street tree boxes or request free native shade trees ahead of the fall planting cycle—cutting summer cooling bills within five years.',
+        copy: 'Living in a priority heat ward? Residents can nominate empty street tree boxes or request free native shade trees ahead of the fall planting cycle, cutting summer cooling bills within five years.',
         buttonLabel: 'Copy Resident Tree-Request Checklist',
         meta: 'Est. time: 3 minutes • Free via municipal & nonprofit partners',
         exportText: [
@@ -206,12 +206,12 @@ export const CTA_PATHS = {
         id: 'partner',
         label: 'Community Partner',
         headline: 'Host a Neighborhood Shade Walk & Fall Planting Day',
-        copy: 'Faith groups, schools, and neighborhood associations can pair canopy gap maps with weekend tree-care drives—turning civic data into visible, block-by-block stewardship.',
+        copy: 'Faith groups, schools, and neighborhood associations can pair canopy gap maps with weekend tree-care drives, turning civic data into visible, block-by-block stewardship.',
         buttonLabel: 'Copy Partner Outreach Blurb',
         meta: 'Ready for community newsletters & volunteer sign-up pages',
         exportText: [
             'COMMUNITY PARTNER OUTREACH BLURB',
-            'Did you know low-shade DC blocks run up to 7°F hotter than tree-lined neighborhoods? Join our neighborhood planting and tree-care morning this season to help close the shade gap, cool our sidewalks, and protect local waterways—no gardening experience required.'
+            'Did you know low-shade DC blocks run up to 7°F hotter than tree-lined neighborhoods? Join our neighborhood planting and tree-care morning this season to help close the shade gap, cool our sidewalks, and protect local waterways, no gardening experience required.'
         ].join('\n')
     }
 };

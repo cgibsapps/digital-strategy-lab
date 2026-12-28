@@ -9,7 +9,7 @@ export function escapeHtml(str) {
 
 export function formatMoney(val, decimals = 2) {
     const n = Number(val);
-    if (!Number.isFinite(n)) return '—';
+    if (!Number.isFinite(n)) return ', ';
     return new Intl.NumberFormat('en-US', {
         style: 'currency',
         currency: 'USD',
@@ -32,7 +32,7 @@ export function formatLargeUsd(val) {
 
 export function formatMarketCapB(capB) {
     const n = Number(capB);
-    if (!Number.isFinite(n) || n <= 0) return '—';
+    if (!Number.isFinite(n) || n <= 0) return ', ';
     if (n >= 1000) return `$${(n / 1000).toFixed(2)}T`;
     if (n >= 1) return `$${n.toFixed(1)}B`;
     return `$${(n * 1000).toFixed(0)}M`;
@@ -40,7 +40,7 @@ export function formatMarketCapB(capB) {
 
 export function formatSignedPct(val, decimals = 1) {
     const n = Number(val);
-    if (!Number.isFinite(n)) return '—';
+    if (!Number.isFinite(n)) return ', ';
     return `${n > 0 ? '+' : ''}${n.toFixed(decimals)}%`;
 }
 

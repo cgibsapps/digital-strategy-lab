@@ -36,7 +36,7 @@ export const MODULES = [
     "wing": 1,
     "title": "The Idle Cash Leak",
     "kicker": "Checking vs. HYSA vs. Index vs. Hedge Fund",
-    "lead": "Nobody explains compound interest and early retirement contributions in plain English when you start out, which is why so many people barely contribute to their first retirement plan because they feel too young to care. Drag the levers to watch identical dollars take four wildly different paths.",
+    "lead": "Nobody explains compound interest and early retirement contributions directly when you start out, which is why so many people barely contribute to their first retirement plan because they feel too young to care. Drag the levers to watch identical dollars take four wildly different paths.",
     "lenses": {
       "everyday": {
         "headline": "Cash feels safe, but inflation is a silent tax on standing still.",
@@ -44,7 +44,7 @@ export const MODULES = [
         "formula": "Real Growth \u2248 Account Return \u2212 Inflation \u2212 Annual Fees"
       },
       "mechanics": {
-        "headline": "Compounding works on returns\u2014and against you on fees and taxes.",
+        "headline": "Compounding works on returns, and against you on fees and taxes.",
         "body": "Using the Rule of 72 (72 \u00f7 return %), money at 8% doubles every ~9 years; at 0.05% in checking it takes 1,440 years. Notice how a 2-and-20 hedge fund charging 2% of assets + 20% of profits needs huge outperformance just to tie a 0.03% index fund after fees.",
         "formula": "Real Value = Nominal \u00d7 (1 + r)^t \u00f7 (1 + inflation)^t"
       },
@@ -62,24 +62,24 @@ export const MODULES = [
     "watchLessons": [
       {
         "title": "Compound Interest & Saving vs. Investing Basics",
-        "source": "Khan Academy \u2014 Finance & Capital Markets",
+        "source": "Khan Academy, Finance & Capital Markets",
         "duration": "10 min lesson",
         "url": "https://www.khanacademy.org/economics-finance-domain/core-finance/interest-tutorial",
-        "beforeWatch": "Notice why the curve stays stubbornly flat for the first 7\u201310 years, then suddenly goes nearly vertical\u2014most people quit right before the steep part starts.",
+        "beforeWatch": "Notice why the curve stays stubbornly flat for the first 7\u201310 years, then suddenly goes nearly vertical, most people quit right before the steep part starts.",
         "scenarioLabel": "Load 30-Yr Compounding Gap",
         "scenarioKey": "long-horizon"
       },
       {
-        "title": "Why Fees & Inflation Quietly Destroy Returns",
-        "source": "The Plain Bagel \u2014 Investing Fundamentals",
+        "title": "Why Fees & Inflation Silently Destroy Returns",
+        "source": "The Plain Bagel, Investing Fundamentals",
         "duration": "12 min",
         "url": "https://www.youtube.com/results?search_query=The+Plain+Bagel+how+fees+and+inflation+affect+investing",
-        "beforeWatch": "Watch how a seemingly tiny 2% annual fee doesn't eat 2% of your ending wealth\u2014over 30 years it eats nearly half of your total compounding gain.",
+        "beforeWatch": "Watch how a seemingly tiny 2% annual fee doesn't eat 2% of your ending wealth, over 30 years it eats nearly half of your total compounding gain.",
         "scenarioLabel": "Load High-Inflation + Fee Drag",
         "scenarioKey": "inflation-shock"
       }
     ],
-    "bsDetector": "Any savings account paying 0.05% while inflation runs at 3% isn't 'preserving your money'\u2014it is guaranteeing a ~2.95% purchasing-power loss every year.",
+    "bsDetector": "Any savings account paying 0.05% while inflation runs at 3% isn't 'preserving your money', it is guaranteeing a ~2.95% purchasing-power loss every year.",
     "instinctCheck": {
       "prompt": "You have $15,000 saved and zero other cash. You might need $6,000 for a reliable car repair or rent gap within 12 months. Where should that first $6,000 live?",
       "options": [
@@ -123,7 +123,7 @@ export const MODULES = [
     "watchLessons": [
       {
         "title": "How Credit Cards, APR & Loan Amortization Actually Work",
-        "source": "Khan Academy \u2014 Debt & Interest",
+        "source": "Khan Academy, Debt & Interest",
         "duration": "11 min",
         "url": "https://www.khanacademy.org/economics-finance-domain/core-finance/housing/mortgages-tutorial/v/introduction-to-mortgage-loans",
         "beforeWatch": "Watch how the exact same fixed monthly payment shifts from ~80% interest in Year 1 to ~95% principal near the end of the loan.",
@@ -132,7 +132,7 @@ export const MODULES = [
       },
       {
         "title": "Pay Off Debt vs. Invest: Finding the Crossover Point",
-        "source": "The Plain Bagel \u2014 Debt Strategy",
+        "source": "The Plain Bagel, Debt Strategy",
         "duration": "9 min",
         "url": "https://www.youtube.com/results?search_query=The+Plain+Bagel+pay+off+debt+or+invest",
         "beforeWatch": "Notice why comparing a guaranteed debt interest rate against a volatile stock return requires adjusting for both taxes and risk.",
@@ -140,13 +140,13 @@ export const MODULES = [
         "scenarioKey": "low-rate-spread"
       }
     ],
-    "bsDetector": "A 'low minimum monthly payment' isn't a favor from your lender\u2014it is mathematically engineered to keep your principal alive collecting interest for 15+ years.",
+    "bsDetector": "A 'low minimum monthly payment' isn't a favor from your lender, it is mathematically engineered to keep your principal alive collecting interest for 15+ years.",
     "instinctCheck": {
       "prompt": "You receive a $3,000 bonus. You carry a $3,000 credit card balance at 23% APR and also want to invest in an index fund that historically averages ~8% per year. What is the strongest financial move?",
       "options": [
         "Invest the $3,000 in the index fund because the stock market always grows over time.",
         "Split it 50/50 so you're doing a little bit of both.",
-        "Wipe out the 23% APR credit card immediately\u2014locking in a guaranteed, risk-free 23% annual return."
+        "Wipe out the 23% APR credit card immediately, locking in a guaranteed, risk-free 23% annual return."
       ],
       "correct": 2,
       "explanation": "Even the greatest investors in history struggle to average 23% a year consistently. Eliminating 23% APR debt guarantees that return with zero volatility and zero taxes."
@@ -158,21 +158,21 @@ export const MODULES = [
     "wing": 1,
     "title": "The Panic Simulator",
     "kicker": "20-year live crash replay & the cost of emotion",
-    "lead": "Most investors don't lose money because markets fail\u2014they lose because scary headlines convince them to sell at the bottom and buy back after the recovery. Play 20 years of live headlines and see if you beat a calm robot.",
+    "lead": "Most investors don't lose money because markets fail, they lose because scary headlines convince them to sell at the bottom and buy back after the recovery. Play 20 years of live headlines and see if you beat a calm robot.",
     "lenses": {
       "everyday": {
         "headline": "Volatility is the price of admission for long-term wealth.",
-        "body": "Stock markets routinely drop 15%\u201335% every few years. Those drops feel terrifying in real time, yet every major diversified market crash in US history eventually recovered\u2014meaning the only way to lock in a permanent loss was panicking into cash.",
+        "body": "Stock markets routinely drop 15%\u201335% every few years. Those drops feel terrifying in real time, yet every major diversified market crash in US history eventually recovered, meaning the only way to lock in a permanent loss was panicking into cash.",
         "formula": "Behavior Gap = Fund Return \u2212 Average Investor Return (typically 1.5%\u20133%/yr)"
       },
       "mechanics": {
         "headline": "Asset allocation (Stocks vs. Bonds) controls drawdown depth and Sequence-of-Returns Risk.",
-        "body": "Adding uncorrelated Bonds dampens crash depth so you can stay invested psychologically\u2014and gives you dry powder to rebalance by buying discounted stocks during panics.",
+        "body": "Adding uncorrelated Bonds dampens crash depth so you can stay invested psychologically, and gives you dry powder to rebalance by buying discounted stocks during panics.",
         "formula": "Portfolio Return = w_stocks \u00d7 r_stocks + w_bonds \u00d7 r_bonds + w_cash \u00d7 r_cash"
       },
       "boardroom": {
         "headline": "Risk management means designing a portfolio you won't abandon at maximum drawdown.",
-        "body": "Institutional investment committees write Investment Policy Statements (IPS) BEFORE crises hit specifically to remove human discretion at peak fear. Notice how missing just the 10 best recovery days\u2014which cluster right next to the worst crash days\u2014halves 20-year returns.",
+        "body": "Institutional investment committees write Investment Policy Statements (IPS) BEFORE crises hit specifically to remove human discretion at peak fear. Notice how missing just the 10 best recovery days, which cluster right next to the worst crash days, halves 20-year returns.",
         "formula": "Max Drawdown = (Trough \u2212 Prior Peak) \u00f7 Prior Peak"
       }
     },
@@ -184,16 +184,16 @@ export const MODULES = [
     "watchLessons": [
       {
         "title": "Behavioral Finance & Why Humans Misread Risk",
-        "source": "Yale Open Courses \u2014 Robert Shiller (Financial Markets)",
+        "source": "Yale Open Courses, Robert Shiller (Financial Markets)",
         "duration": "15 min segment",
         "url": "https://oyc.yale.edu/economics/econ-252",
-        "beforeWatch": "Pay attention to how loss aversion makes a $1,000 drop feel roughly twice as painful as a $1,000 gain feels good\u2014driving panic sales at the exact wrong moment.",
+        "beforeWatch": "Pay attention to how loss aversion makes a $1,000 drop feel roughly twice as painful as a $1,000 gain feels good, driving panic sales at the exact wrong moment.",
         "scenarioLabel": "Load 2000\u20132020 Twin Crash Replay",
         "scenarioKey": "twin-crash"
       },
       {
         "title": "Asset Allocation & Diversification Explained",
-        "source": "Khan Academy \u2014 Stocks, Bonds & Risk",
+        "source": "Khan Academy, Stocks, Bonds & Risk",
         "duration": "9 min",
         "url": "https://www.khanacademy.org/economics-finance-domain/core-finance/investment-vehicles-tutorial",
         "beforeWatch": "Watch how mixing two bumpy assets that move slightly differently creates a smoother ride than either asset alone.",
@@ -201,7 +201,7 @@ export const MODULES = [
         "scenarioKey": "balanced-mix"
       }
     ],
-    "bsDetector": "Waiting until 'things feel calmer and safer' before buying back in guarantees you will pay much higher prices\u2014markets always rally months before the headlines turn cheerful.",
+    "bsDetector": "Waiting until 'things feel calmer and safer' before buying back in guarantees you will pay much higher prices, markets always rally months before the headlines turn cheerful.",
     "instinctCheck": {
       "prompt": "A sudden recession hits and your diversified index fund drops 32% in four months. You don't need this money for 15 years. What does history say is the worst possible move?",
       "options": [
@@ -210,7 +210,7 @@ export const MODULES = [
         "Rebalance by shifting a small slice from bonds into discounted stocks."
       ],
       "correct": 1,
-      "explanation": "Selling into cash during a 32% drawdown turns temporary paper volatility into a permanent loss\u2014and almost nobody rings a bell telling you when to buy back in before the rebound."
+      "explanation": "Selling into cash during a 32% drawdown turns temporary paper volatility into a permanent loss, and almost nobody rings a bell telling you when to buy back in before the rebound."
     }
   },
   {
@@ -219,16 +219,16 @@ export const MODULES = [
     "wing": 2,
     "title": "Inside the Stock Market",
     "kicker": "Order books, market makers, IPOs & market cap",
-    "lead": "A stock ticker isn't a magic scoreboard\u2014it is simply the price of the very last handshake between a real buyer and a real seller. Submit orders into a live order book and watch price discovery happen.",
+    "lead": "A stock ticker isn't a magic scoreboard, it is simply the price of the very last handshake between a real buyer and a real seller. Submit orders into a live order book and watch price discovery happen.",
     "lenses": {
       "everyday": {
         "headline": "A share is a tiny slice of a real business, traded in a nonstop global auction.",
-        "body": "When you buy Apple stock today, Apple doesn't get your money\u2014another investor selling their shares does. Apple only raised cash at its IPO. Every second, buyers post Bids (what they'll pay) and sellers post Asks (what they want).",
+        "body": "When you buy Apple stock today, Apple doesn't get your money, another investor selling their shares does. Apple only raised cash at its IPO. Every second, buyers post Bids (what they'll pay) and sellers post Asks (what they want).",
         "formula": "Company Value (Market Cap) = Share Price \u00d7 Total Shares"
       },
       "mechanics": {
         "headline": "Market orders eat liquidity and cause slippage; Limit orders set your price boundary.",
-        "body": "Notice the Bid-Ask Spread in the order book below. Market Makers earn tiny fractions of a cent providing instant trades on both sides. When big news hits, sellers yank their Ask orders upward\u2014causing the price to gap instantly.",
+        "body": "Notice the Bid-Ask Spread in the order book below. Market Makers earn tiny fractions of a cent providing instant trades on both sides. When big news hits, sellers yank their Ask orders upward, causing the price to gap instantly.",
         "formula": "Slippage = Average Fill Price \u2212 Quoted Midpoint Price"
       },
       "boardroom": {
@@ -245,7 +245,7 @@ export const MODULES = [
     "watchLessons": [
       {
         "title": "What It Actually Means to Buy a Company's Stock",
-        "source": "Khan Academy \u2014 Stocks & Bonds",
+        "source": "Khan Academy, Stocks & Bonds",
         "duration": "10 min",
         "url": "https://www.khanacademy.org/economics-finance-domain/core-finance/stock-and-bonds/stocks-intro-tutorial/v/what-it-means-to-buy-a-company-s-stock",
         "beforeWatch": "Notice the strict difference between Primary Markets (raising cash for the business) and Secondary Markets (investors trading existing slices).",
@@ -254,7 +254,7 @@ export const MODULES = [
       },
       {
         "title": "How Stock Exchanges, Bid-Ask Spreads & Market Makers Work",
-        "source": "The Plain Bagel \u2014 Market Plumbing",
+        "source": "The Plain Bagel, Market Plumbing",
         "duration": "11 min",
         "url": "https://www.youtube.com/results?search_query=The+Plain+Bagel+how+does+the+stock+market+work+order+book",
         "beforeWatch": "Look for why 'zero-commission trading' still has a real hidden cost called the Bid-Ask Spread.",
@@ -262,7 +262,7 @@ export const MODULES = [
         "scenarioKey": "earnings-beat"
       }
     ],
-    "bsDetector": "Calling a $12 stock 'cheap' and a $400 stock 'expensive' is like calling a $3 slice of pizza cheaper than a $15 whole pie\u2014without knowing total share count (Market Cap), share price means nothing.",
+    "bsDetector": "Calling a $12 stock 'cheap' and a $400 stock 'expensive' is like calling a $3 slice of pizza cheaper than a $15 whole pie, without knowing total share count (Market Cap), share price means nothing.",
     "instinctCheck": {
       "prompt": "Company A trades at $25/share with 400 million shares. Company B trades at $250/share with 20 million shares. Which company is actually worth more in total?",
       "options": [
@@ -283,13 +283,13 @@ export const MODULES = [
     "lead": "Why do hedge fund billionaires own yachts even when their clients barely beat an index fund? Step into a $1,000,000 Fund Arena to see how 2-and-20 fees, leverage, short selling, and VC power laws actually split the money.",
     "lenses": {
       "everyday": {
-        "headline": "Wall Street has very different buckets\u2014and very different fee bills.",
-        "body": "An Index ETF charges pennies (0.03%) to own the whole market. Active Mutual Funds charge more to try to pick winners. Hedge Funds can bet on stocks falling (Short Selling) and use borrowed money\u2014charging '2-and-20' fees that often hand managers a giant slice of the gains.",
+        "headline": "Wall Street has very different buckets, and very different fee bills.",
+        "body": "An Index ETF charges pennies (0.03%) to own the whole market. Active Mutual Funds charge more to try to pick winners. Hedge Funds can bet on stocks falling (Short Selling) and use borrowed money, charging '2-and-20' fees that often hand managers a giant slice of the gains.",
         "formula": "2-and-20 Annual Fee = 2% of Total Fund + 20% of Annual Profits"
       },
       "mechanics": {
         "headline": "Fee asymmetry and Short Squeezes explain most Wall Street headlines.",
-        "body": "When a Hedge Fund earns +14% gross, 2-and-20 cuts the investor down to ~9.6% net\u2014while the manager collects the 2% fee even in a losing year! Meanwhile, Short Selling flips normal risk upside down: max profit is +100%, while losses have no ceiling.",
+        "body": "When a Hedge Fund earns +14% gross, 2-and-20 cuts the investor down to ~9.6% net, while the manager collects the 2% fee even in a losing year! Meanwhile, Short Selling flips normal risk upside down: max profit is +100%, while losses have no ceiling.",
         "formula": "Short P/L = Shares \u00d7 (Entry Price \u2212 Exit Price) \u2212 Borrow Fees"
       },
       "boardroom": {
@@ -306,16 +306,16 @@ export const MODULES = [
     "watchLessons": [
       {
         "title": "How Hedge Funds Actually Work (Long/Short, Fees & Risk)",
-        "source": "Patrick Boyle \u2014 Wall Street & Hedge Fund Mechanics",
+        "source": "Patrick Boyle, Wall Street & Hedge Fund Mechanics",
         "duration": "14 min",
         "url": "https://www.youtube.com/results?search_query=Patrick+Boyle+how+do+hedge+funds+work",
-        "beforeWatch": "Notice why most real hedge funds aren't trying to beat the S&P 500 in a roaring bull market\u2014they're trying to deliver smooth, uncorrelated returns for pensions.",
+        "beforeWatch": "Notice why most real hedge funds aren't trying to beat the S&P 500 in a roaring bull market, they're trying to deliver smooth, uncorrelated returns for pensions.",
         "scenarioLabel": "Load 2008 Crash (-32% Market)",
         "scenarioKey": "crash-arena"
       },
       {
         "title": "Short Selling & Short Squeezes Explained Clearly",
-        "source": "Khan Academy \u2014 Shorting Stock",
+        "source": "Khan Academy, Shorting Stock",
         "duration": "10 min",
         "url": "https://www.khanacademy.org/economics-finance-domain/core-finance/stock-and-bonds/shorting-stock/v/shorting-stock",
         "beforeWatch": "Watch how forced buying by panicked short sellers creates a self-feeding upward rocket (a short squeeze).",
@@ -323,7 +323,7 @@ export const MODULES = [
         "scenarioKey": "short-squeeze"
       }
     ],
-    "bsDetector": "If a fund charges '2-and-20', the manager gets rich from the 2% fee on your assets even if they underperform a simple index fund for a decade\u2014always compare returns NET of all fees.",
+    "bsDetector": "If a fund charges '2-and-20', the manager gets rich from the 2% fee on your assets even if they underperform a simple index fund for a decade, always compare returns NET of all fees.",
     "instinctCheck": {
       "prompt": "A hedge fund manages $100M under a classic '2-and-20' fee structure. It earns a 12% gross return ($12M profit) in Year 1. Roughly how much goes to the fund manager vs. the investors?",
       "options": [
@@ -332,7 +332,7 @@ export const MODULES = [
         "Manager only gets paid if they beat the S&P 500."
       ],
       "correct": 1,
-      "explanation": "Under classic 2-and-20 without a hurdle rate, the manager takes 2% of assets ($2M) plus 20% of the remaining profit ($2M)\u2014keeping a full third of the entire profit while investors bore 100% of the downside risk."
+      "explanation": "Under classic 2-and-20 without a hurdle rate, the manager takes 2% of assets ($2M) plus 20% of the remaining profit ($2M), keeping a full third of the entire profit while investors bore 100% of the downside risk."
     }
   },
   {
@@ -344,30 +344,30 @@ export const MODULES = [
     "lead": "Three tools run the machinery behind Wall Street: Bonds (the world's biggest market, larger than stocks), Options (insurance contracts often misused as lottery tickets), and Leverage (the amplifier that causes almost every financial blowup).",
     "lenses": {
       "everyday": {
-        "headline": "Why 'safe' bonds fell in 2022\u2014and why borrowed leverage turns bumps into cliffs.",
-        "body": "If you hold an older bond paying 3% interest and brand-new bonds suddenly pay 6%, nobody will pay full price for your old 3% bond\u2014so its price falls like a seesaw. Meanwhile, buying stocks with 4x borrowed leverage means a normal 25% market dip wipes out 100% of your cash.",
+        "headline": "Why 'safe' bonds fell in 2022, and why borrowed leverage turns bumps into cliffs.",
+        "body": "If you hold an older bond paying 3% interest and brand-new bonds suddenly pay 6%, nobody will pay full price for your old 3% bond, so its price falls like a seesaw. Meanwhile, buying stocks with 4x borrowed leverage means a normal 25% market dip wipes out 100% of your cash.",
         "formula": "Bond Price Change \u2248 \u2212Duration \u00d7 Change in Interest Rates"
       },
       "mechanics": {
         "headline": "Duration governs bond sensitivity; Options create asymmetric payoffs; Margin enforces liquidation.",
-        "body": "A 30-year bond has much higher Duration than a 2-year bond\u2014making it wildly sensitive to interest rate moves. A Call Option caps your max loss at the premium paid while keeping upside open, whereas Margin borrowing magnifies losses linearly until the broker forces a Margin Call.",
+        "body": "A 30-year bond has much higher Duration than a 2-year bond, making it wildly sensitive to interest rate moves. A Call Option caps your max loss at the premium paid while keeping upside open, whereas Margin borrowing magnifies losses linearly until the broker forces a Margin Call.",
         "formula": "Equity Remaining = Portfolio Value \u2212 Borrowed Margin Debt"
       },
       "boardroom": {
         "headline": "Treasury desks manage Duration mismatch, Tail-Risk Hedging, and Debt Covenants.",
-        "body": "Silicon Valley Bank collapsed in 2023 without holding bad credit\u2014it held safe US Treasuries with high Duration funded by short-term deposits, violating basic asset-liability matching when rates jumped +5%. Always stress-test interest-rate sensitivity and margin liquidity.",
+        "body": "Silicon Valley Bank collapsed in 2023 without holding bad credit, it held safe US Treasuries with high Duration funded by short-term deposits, violating basic asset-liability matching when rates jumped +5%. Always stress-test interest-rate sensitivity and margin liquidity.",
         "formula": "Modified Duration = Macaulay Duration \u00f7 (1 + y/m)"
       }
     },
     "boardroomQuestions": [
       "How did holding 'risk-free' 10-year US Treasury bonds bankrupt Silicon Valley Bank when the Fed hiked rates in 2022\u20132023?",
       "Why do 80%+ of short-dated out-of-the-money options expire worthless even when the buyer guessed the general direction right?",
-      "At 4x leverage, why does a 20% drop leave you with only 20% of your original equity\u2014triggering a forced Margin Call?"
+      "At 4x leverage, why does a 20% drop leave you with only 20% of your original equity, triggering a forced Margin Call?"
     ],
     "watchLessons": [
       {
         "title": "Relationship Between Bond Prices and Interest Rates",
-        "source": "Khan Academy \u2014 Bond Mechanics",
+        "source": "Khan Academy, Bond Mechanics",
         "duration": "12 min",
         "url": "https://www.khanacademy.org/economics-finance-domain/core-finance/stock-and-bonds/bonds-tutorial/v/relationship-between-bond-prices-and-interest-rates",
         "beforeWatch": "Watch how the seesaw flips instantaneously when new market rates move above or below your bond's fixed coupon.",
@@ -376,7 +376,7 @@ export const MODULES = [
       },
       {
         "title": "Options Explained Simply (Calls, Puts & Insurance vs. Gambling)",
-        "source": "The Plain Bagel \u2014 Derivatives",
+        "source": "The Plain Bagel, Derivatives",
         "duration": "11 min",
         "url": "https://www.youtube.com/results?search_query=The+Plain+Bagel+options+trading+explained",
         "beforeWatch": "Notice how every option buyer needs TWO things to be right: the direction AND the exact timing before expiration.",
@@ -384,16 +384,16 @@ export const MODULES = [
         "scenarioKey": "margin-wipeout"
       }
     ],
-    "bsDetector": "'Safe government bonds can't lose money' is only true if you hold them all the way to maturity\u2014if you have to sell a 30-year bond early after rates spike, you can lose 30%+ overnight.",
+    "bsDetector": "'Safe government bonds can't lose money' is only true if you hold them all the way to maturity, if you have to sell a 30-year bond early after rates spike, you can lose 30%+ overnight.",
     "instinctCheck": {
       "prompt": "You put $10,000 of your own cash into a trading account and borrow $40,000 on margin (5x total leverage = $50,000 position). The stock drops a completely routine 20% to $40,000. How much of YOUR $10,000 is left?",
       "options": [
         "$8,000 (down 20%, matching the stock).",
         "$5,000 (down 50%).",
-        "$0 \u2014 the $10,000 drop wipes out 100% of your equity while you still owe the broker $40,000 (forced Margin Call)."
+        "$0, the $10,000 drop wipes out 100% of your equity while you still owe the broker $40,000 (forced Margin Call)."
       ],
       "correct": 2,
-      "explanation": "Debt never shrinks when your assets fall. On a $50,000 position funded with $40,000 of debt, a 20% drop ($10,000) comes 100% out of your $10,000 equity cushion\u2014instant wipeout."
+      "explanation": "Debt never shrinks when your assets fall. On a $50,000 position funded with $40,000 of debt, a 20% drop ($10,000) comes 100% out of your $10,000 equity cushion, instant wipeout."
     }
   },
   {
@@ -401,17 +401,17 @@ export const MODULES = [
     "num": "07",
     "wing": 3,
     "title": "The Three-Statement X-Ray",
-    "kicker": "Income, Balance Sheet & Cash Flow \u2014 Profit \u2260 Cash",
-    "lead": "Every company on Earth tells its story through three interlocking scoreboards. Click real business events at RoastCraft Coffee Co. to watch all three update simultaneously\u2014and see how a wildly 'profitable' company can still run out of cash and die.",
+    "kicker": "Income, Balance Sheet & Cash Flow, Profit \u2260 Cash",
+    "lead": "Every company on Earth tells its story through three interlocking scoreboards. Click real business events at RoastCraft Coffee Co. to watch all three update simultaneously, and see how a wildly 'profitable' company can still run out of cash and die.",
     "lenses": {
       "everyday": {
-        "headline": "Profit on paper doesn't pay Friday's payroll\u2014cash in the bank does.",
+        "headline": "Profit on paper doesn't pay Friday's payroll, cash in the bank does.",
         "body": "The Income Statement shows if you sold things for more than they cost. The Balance Sheet is a snapshot of what you own vs. owe today. The Cash Flow Statement tracks real dollars entering and leaving the checking account.",
         "formula": "Balance Sheet Golden Rule: Assets = Liabilities + Owner's Equity"
       },
       "mechanics": {
         "headline": "Working capital traps (Accounts Receivable & Inventory) separate Net Income from Operating Cash.",
-        "body": "When RoastCraft sells $100k of coffee on 90-day payment terms, Revenue and Profit jump immediately\u2014yet Bank Cash increases by $0! Meanwhile, Depreciation cuts Net Income on paper while costing $0 in actual cash.",
+        "body": "When RoastCraft sells $100k of coffee on 90-day payment terms, Revenue and Profit jump immediately, yet Bank Cash increases by $0! Meanwhile, Depreciation cuts Net Income on paper while costing $0 in actual cash.",
         "formula": "Free Cash Flow = Operating Cash Flow \u2212 Capital Expenditures (CapEx)"
       },
       "boardroom": {
@@ -423,21 +423,21 @@ export const MODULES = [
     "boardroomQuestions": [
       "If a company reports +$50M in Net Income but \u2212$30M in Operating Cash Flow for three straight years, what accounting red flags should you inspect first?",
       "Why does buying an $80,000 coffee roaster hit the Cash Flow Statement immediately but NOT show up as an $80,000 expense on today's Income Statement?",
-      "How does Amazon achieve a negative Cash Conversion Cycle\u2014getting paid by customers weeks before paying its suppliers?"
+      "How does Amazon achieve a negative Cash Conversion Cycle, getting paid by customers weeks before paying its suppliers?"
     ],
     "watchLessons": [
       {
         "title": "Income Statement, Balance Sheet & Cash Flow Connected",
-        "source": "Khan Academy \u2014 Accounting & Financial Statements",
+        "source": "Khan Academy, Accounting & Financial Statements",
         "duration": "13 min",
         "url": "https://www.khanacademy.org/economics-finance-domain/core-finance/accounting-and-financial-stateme",
-        "beforeWatch": "Trace how a single number\u2014Net Income\u2014flows out of the Income Statement into both Retained Earnings on the Balance Sheet and the top line of the Cash Flow Statement.",
+        "beforeWatch": "Trace how a single number, Net Income, flows out of the Income Statement into both Retained Earnings on the Balance Sheet and the top line of the Cash Flow Statement.",
         "scenarioLabel": "Run 'Profitable Bankruptcy' Trap",
         "scenarioKey": "profitable-bankruptcy"
       },
       {
         "title": "How to Read Financial Statements Like an Executive",
-        "source": "The Plain Bagel \u2014 Financial Statements 101",
+        "source": "The Plain Bagel, Financial Statements 101",
         "duration": "12 min",
         "url": "https://www.youtube.com/results?search_query=The+Plain+Bagel+how+to+read+financial+statements",
         "beforeWatch": "Notice why seasoned analysts look at the Cash Flow Statement FIRST before getting excited about revenue growth.",
@@ -445,7 +445,7 @@ export const MODULES = [
         "scenarioKey": "healthy-quarter"
       }
     ],
-    "bsDetector": "'Adjusted EBITDA' removes interest, taxes, depreciation, and sometimes stock pay\u2014Charlie Munger famously called it 'bullsh*t earnings' whenever companies use it to hide real cash burn.",
+    "bsDetector": "'Adjusted EBITDA' removes interest, taxes, depreciation, and sometimes stock pay, Charlie Munger famously called it 'bullsh*t earnings' whenever companies use it to hide real cash burn.",
     "instinctCheck": {
       "prompt": "A fast-growing wholesaler ships $500,000 of goods to big-box stores that won't pay their invoices for 120 days, after paying $350,000 cash upfront to its factories. What shows up on today's statements?",
       "options": [
@@ -454,7 +454,7 @@ export const MODULES = [
         "$0 Revenue and $0 Profit until the checks clear."
       ],
       "correct": 1,
-      "explanation": "Under accrual accounting, revenue and profit are booked when goods ship\u2014even though cash hasn't arrived. If the company lacks a cash buffer or credit line to bridge those 120 days, it can go bankrupt while showing huge 'profits.'"
+      "explanation": "Under accrual accounting, revenue and profit are booked when goods ship, even though cash hasn't arrived. If the company lacks a cash buffer or credit line to bridge those 120 days, it can go bankrupt while showing huge 'profits.'"
     }
   },
   {
@@ -472,12 +472,12 @@ export const MODULES = [
       },
       "mechanics": {
         "headline": "Discounted Cash Flow (DCF) reveals why rising interest rates hammer high-growth stocks.",
-        "body": "Because future cash flows are divided by (1 + Discount Rate)^Year, raising the discount rate from 7% to 11% barely dents next year's cash\u2014but slashes cash coming in Year 10 by a third! Compare a Steady Utility against a Hype Startup below.",
+        "body": "Because future cash flows are divided by (1 + Discount Rate)^Year, raising the discount rate from 7% to 11% barely dents next year's cash, but slashes cash coming in Year 10 by a third! Compare a Steady Utility against a Hype Startup below.",
         "formula": "Present Value = FCF_t \u00f7 (1 + WACC)^t"
       },
       "boardroom": {
         "headline": "Value creation happens ONLY when Return on Invested Capital (ROIC) exceeds WACC.",
-        "body": "Growth by itself doesn't create value\u2014if a business earns 6% ROIC while its capital costs 9% (WACC), every dollar it reinvests destroys shareholder wealth. CFOs compare reinvestment ROIC against share buybacks (when Price < Intrinsic Value) and dividends.",
+        "body": "Growth by itself doesn't create value, if a business earns 6% ROIC while its capital costs 9% (WACC), every dollar it reinvests destroys shareholder wealth. CFOs compare reinvestment ROIC against share buybacks (when Price < Intrinsic Value) and dividends.",
         "formula": "Enterprise Value = \u03a3 [FCF_t / (1+WACC)^t] + [FCF_N(1+g) / (WACC\u2212g)] / (1+WACC)^N"
       }
     },
@@ -489,16 +489,16 @@ export const MODULES = [
     "watchLessons": [
       {
         "title": "Valuation in Four Lessons (DCF, Story & Numbers)",
-        "source": "Aswath Damodaran \u2014 NYU Stern Valuation Course",
+        "source": "Aswath Damodaran, NYU Stern Valuation Course",
         "duration": "15 min",
         "url": "https://www.youtube.com/results?search_query=Aswath+Damodaran+valuation+in+four+lessons",
-        "beforeWatch": "Notice Damodaran's golden rule: every valuation must connect a believable business STORY to four real levers\u2014growth, margin, reinvestment, and risk.",
+        "beforeWatch": "Notice Damodaran's golden rule: every valuation must connect a believable business STORY to four real levers, growth, margin, reinvestment, and risk.",
         "scenarioLabel": "Load High-Growth SaaS Preset",
         "scenarioKey": "saas-growth"
       },
       {
         "title": "Present Value & Discounting Future Cash Flows",
-        "source": "Khan Academy \u2014 Time Value of Money",
+        "source": "Khan Academy, Time Value of Money",
         "duration": "10 min",
         "url": "https://www.khanacademy.org/economics-finance-domain/core-finance/interest-tutorial/present-value/v/time-value-of-money",
         "beforeWatch": "Watch how the discount rate acts like gravity pulling distant promises back down to Earth.",
@@ -515,7 +515,7 @@ export const MODULES = [
         "Both drop by the exact same percentage."
       ],
       "correct": 1,
-      "explanation": "Higher discount rates compound across time (1+r)^t. Cash arriving 10 years out gets discounted far more aggressively than cash arriving this year\u2014which is why 'long-duration' growth stocks swing violently with interest rates."
+      "explanation": "Higher discount rates compound across time (1+r)^t. Cash arriving 10 years out gets discounted far more aggressively than cash arriving this year, which is why 'long-duration' growth stocks swing violently with interest rates."
     }
   },
   {
@@ -524,7 +524,7 @@ export const MODULES = [
     "wing": 3,
     "title": "Who Gets Paid First?",
     "kicker": "Debt vs. Equity, Cap Tables, Dilution & Exit Waterfalls",
-    "lead": "How a company funds itself decides who wins in a boom\u2014and who walks away with $0 in a bust. Drag the Sale Price slider to watch money pour down the corporate waterfall from Senior Banks down to Founder & Employee Common Stock.",
+    "lead": "How a company funds itself decides who wins in a boom, and who walks away with $0 in a bust. Drag the Sale Price slider to watch money pour down the corporate waterfall from Senior Banks down to Founder & Employee Common Stock.",
     "lenses": {
       "everyday": {
         "headline": "Lenders get paid FIRST (capped upside); owners get whatever is left LAST (unlimited upside).",
@@ -538,41 +538,41 @@ export const MODULES = [
       },
       "boardroom": {
         "headline": "Optimal Capital Structure balances WACC minimization against Financial Distress Risk.",
-        "body": "Adding cheap tax-deductible debt lowers WACC and boosts Return on Equity (ROE) up to an inflection point\u2014beyond which credit spreads widen, covenants tighten, and distress risk destroys Enterprise Value.",
+        "body": "Adding cheap tax-deductible debt lowers WACC and boosts Return on Equity (ROE) up to an inflection point, beyond which credit spreads widen, covenants tighten, and distress risk destroys Enterprise Value.",
         "formula": "WACC = (E/V \u00d7 r_e) + (D/V \u00d7 r_d \u00d7 (1 \u2212 Tax Rate))"
       }
     },
     "boardroomQuestions": [
-      "How can a startup sell for $60 million\u2014making headlines as a 'big exit'\u2014while employees with vested stock options receive $0?",
+      "How can a startup sell for $60 million, making headlines as a 'big exit', while employees with vested stock options receive $0?",
       "Why does Apple issue billions in corporate bonds even while sitting on tens of billions in cash?",
       "At what Debt-to-EBITDA ratio does the Debt Tax Shield stop helping and start threatening equity survival?"
     ],
     "watchLessons": [
       {
         "title": "Corporate Capital Structure, Debt vs. Equity & Bankruptcy",
-        "source": "Khan Academy \u2014 Raising Capital",
+        "source": "Khan Academy, Raising Capital",
         "duration": "11 min",
         "url": "https://www.khanacademy.org/economics-finance-domain/core-finance/stock-and-bonds/stocks-intro-tutorial/v/bonds-vs-stocks",
-        "beforeWatch": "Pay attention to why bonds carry lower risk than stocks of the exact same company\u2014they sit higher up in the repayment line.",
+        "beforeWatch": "Pay attention to why bonds carry lower risk than stocks of the exact same company, they sit higher up in the repayment line.",
         "scenarioLabel": "Load '$45M Startup Wipeout' Exit",
         "scenarioKey": "startup-trap"
       },
       {
         "title": "Venture Capital Cap Tables, Dilution & Liquidation Preferences",
-        "source": "Y Combinator / Startup School \u2014 Cap Tables",
+        "source": "Y Combinator / Startup School, Cap Tables",
         "duration": "12 min",
         "url": "https://www.youtube.com/results?search_query=Y+Combinator+cap+tables+dilution+liquidation+preference+explained",
-        "beforeWatch": "Watch how a 'participating preferred' or '2x liquidation preference' clause can quietly double-dip out of the founder/employee pool.",
+        "beforeWatch": "Watch how a 'participating preferred' or '2x liquidation preference' clause can double-dip out of the founder/employee pool.",
         "scenarioLabel": "Load '$220M Home-Run Exit'",
         "scenarioKey": "homerun-exit"
       }
     ],
-    "bsDetector": "A headline saying 'Startup X sold for $75 Million!' tells you nothing about whether employees got rich\u2014if the company raised $80M in preferred VC funding, common stockholders may get literally $0.",
+    "bsDetector": "A headline saying 'Startup X sold for $75 Million!' tells you nothing about whether employees got rich, if the company raised $80M in preferred VC funding, common stockholders may get literally $0.",
     "instinctCheck": {
       "prompt": "A company has $30M in Senior Bank Debt, $40M in VC Preferred Stock (1x preference), and Common Stock owned by founders/employees. The company sells for $65M. How much do Common Stockholders receive?",
       "options": [
         "$25M, split proportionally across all shareholders.",
-        "$0 \u2014 Senior Bank Debt takes $30M first, leaving $35M which goes entirely to VC Preferred Stock (still $5M short of their $40M preference).",
+        "$0, Senior Bank Debt takes $30M first, leaving $35M which goes entirely to VC Preferred Stock (still $5M short of their $40M preference).",
         "$35M, because founders control the board."
       ],
       "correct": 1,
@@ -585,7 +585,7 @@ export const MODULES = [
     "wing": 4,
     "title": "The Tax Engine & Social Contract",
     "kicker": "Progressive brackets, Buy-Borrow-Die & global tax models",
-    "lead": "Billionaires truly do not pay their fair share of taxes, governments quietly subsidize the wealthy at massive scale, and the self made billionaire myth collapses fast once you trace public rules and subsidies. Test the mechanics side by side to see how different public life looks when asset wealth is taxed like real work.",
+    "lead": "Billionaires truly do not pay their fair share of taxes, governments subsidize the wealthy at massive scale, and the self made billionaire myth collapses fast once you trace public rules and subsidies. Test the mechanics side by side to see how different public life looks when asset wealth is taxed like real work.",
     "lenses": {
       "everyday": {
         "headline": "Tax codes treat money earned by WORK completely differently from money earned by OWNING ASSETS.",
@@ -593,8 +593,8 @@ export const MODULES = [
         "formula": "Effective Tax Rate = Total Taxes Paid \u00f7 True Economic Income"
       },
       "mechanics": {
-        "headline": "Nations trade off lower taxes vs. broad public services\u2014funded largely via VAT & middle-class rates.",
-        "body": "Compare the US (~27% tax-to-GDP) with Denmark (~46%) or Germany (~39%). European social democracies don't fund healthcare and free college solely from billionaires\u2014they pair high top rates with a 19%\u201325% VAT consumption tax and higher middle-income brackets, while cutting household out-of-pocket medical/tuition bills dramatically.",
+        "headline": "Nations trade off lower taxes vs. broad public services, funded largely via VAT & middle-class rates.",
+        "body": "Compare the US (~27% tax-to-GDP) with Denmark (~46%) or Germany (~39%). European social democracies don't fund healthcare and free college solely from billionaires, they pair high top rates with a 19%\u201325% VAT consumption tax and higher middle-income brackets, while cutting household out-of-pocket medical/tuition bills dramatically.",
         "formula": "Net Household Welfare = Take-Home Pay \u2212 Out-of-Pocket (Health + Edu + Care)"
       },
       "boardroom": {
@@ -611,16 +611,16 @@ export const MODULES = [
     "watchLessons": [
       {
         "title": "How Marginal Tax Brackets Actually Work (Myth Busted)",
-        "source": "Khan Academy \u2014 Income Taxes",
+        "source": "Khan Academy, Income Taxes",
         "duration": "8 min",
         "url": "https://www.khanacademy.org/economics-finance-domain/core-finance/taxes-topic/taxes/v/basics-of-us-income-tax-rate-schedule",
-        "beforeWatch": "Watch how your income fills separate stacked buckets\u2014moving into a higher bracket NEVER taxes your earlier dollars at the higher rate.",
+        "beforeWatch": "Watch how your income fills separate stacked buckets, moving into a higher bracket NEVER taxes your earlier dollars at the higher rate.",
         "scenarioLabel": "Compare Surgeon vs. $10B Founder",
         "scenarioKey": "billionaire-xray"
       },
       {
         "title": "How Different Countries Tax & Spend (US vs. Europe OECD)",
-        "source": "Marginal Revolution University \u2014 Public Finance",
+        "source": "Marginal Revolution University, Public Finance",
         "duration": "11 min",
         "url": "https://mru.org/courses/principles-economics-microeconomics",
         "beforeWatch": "Look closely at the two columns: how much taxes take from a paycheck vs. how much families save on healthcare, childcare, and college.",
@@ -628,13 +628,13 @@ export const MODULES = [
         "scenarioKey": "denmark-model"
       }
     ],
-    "bsDetector": "Two opposite myths fail the math test: (1) 'Getting a raise into a higher bracket means taking home less pay' (false\u2014brackets are marginal), and (2) 'Europe pays for free college solely by taxing billionaires' (false\u2014broad 20%\u201325% VAT and middle-class taxes do the heavy lifting).",
+    "bsDetector": "Two opposite myths fail the math test: (1) 'Getting a raise into a higher bracket means taking home less pay' (false, brackets are marginal), and (2) 'Europe pays for free college solely by taxing billionaires' (false, broad 20%\u201325% VAT and middle-class taxes do the heavy lifting).",
     "instinctCheck": {
       "prompt": "A founder owns $2 billion in company stock that rises by $200 million this year. They sell $0 of stock, take a $1 salary, and borrow $15 million from a bank using their stock as collateral to fund their lifestyle. Under current US rules, how much federal income tax do they owe on that $15M loan?",
       "options": [
         "37% ordinary income tax (~$5.55M).",
         "20% long-term capital gains tax ($3.0M).",
-        "$0 \u2014 borrowed loan proceeds are not counted as taxable income, and unrealized stock gains are not taxed until sold."
+        "$0, borrowed loan proceeds are not counted as taxable income, and unrealized stock gains are not taxed until sold."
       ],
       "correct": 2,
       "explanation": "That is the heart of 'Buy, Borrow, Die': unrealized gains aren't taxed until sold, loans aren't income, and under Stepped-Up Basis at death, the estate can pay off the loans without ever paying capital gains tax on decades of growth."
@@ -646,7 +646,7 @@ export const MODULES = [
     "wing": 4,
     "title": "The Central Bank Cockpit",
     "kicker": "Pilot the Fed through inflation, recessions & QE",
-    "lead": "Take the Chair's seat at the Federal Reserve for 8 quarters. Pull the Policy Interest Rate and QE/QT levers to tame inflation without crashing the job market\u2014while wrestling with the real-world 6-to-12-month policy lag.",
+    "lead": "Take the Chair's seat at the Federal Reserve for 8 quarters. Pull the Policy Interest Rate and QE/QT levers to tame inflation without crashing the job market, while wrestling with the real-world 6-to-12-month policy lag.",
     "lenses": {
       "everyday": {
         "headline": "The Central Bank sets the price of borrowing to keep prices stable AND keep people employed.",
@@ -654,8 +654,8 @@ export const MODULES = [
         "formula": "Dual Mandate Target: ~2.0% Inflation + ~4.0%\u20134.5% Unemployment"
       },
       "mechanics": {
-        "headline": "Commercial banks create most money when they issue loans\u2014and Fed policy hits with a brutal lag.",
-        "body": "Contrary to textbook myths, private banks don't just lend out old deposits\u2014approving a $400k mortgage creates $400k of brand-new checking deposits! Hiking rates slows new loan creation, cools demand 2\u20134 quarters later, and often inverts the Yield Curve.",
+        "headline": "Commercial banks create most money when they issue loans, and Fed policy hits with a brutal lag.",
+        "body": "Contrary to textbook myths, private banks don't just lend out old deposits, approving a $400k mortgage creates $400k of brand-new checking deposits! Hiking rates slows new loan creation, cools demand 2\u20134 quarters later, and often inverts the Yield Curve.",
         "formula": "Real Policy Rate = Federal Funds Rate \u2212 Core Inflation"
       },
       "boardroom": {
@@ -672,10 +672,10 @@ export const MODULES = [
     "watchLessons": [
       {
         "title": "How The Economic Machine Works (Credit Cycles & Central Banks)",
-        "source": "Ray Dalio \u2014 30-Minute Animated Classic",
+        "source": "Ray Dalio, 30-Minute Animated Classic",
         "duration": "31 min",
         "url": "https://www.youtube.com/watch?v=PHe0bXAIuk0",
-        "beforeWatch": "Watch how credit creates spending booms\u2014and why 'one person's spending is another person's income' causes recessions to spiral when everyone stops borrowing at once.",
+        "beforeWatch": "Watch how credit creates spending booms, and why 'one person's spending is another person's income' causes recessions to spiral when everyone stops borrowing at once.",
         "scenarioLabel": "Load 2022 Inflation Surge Mission",
         "scenarioKey": "inflation-2022"
       },
@@ -689,12 +689,12 @@ export const MODULES = [
         "scenarioKey": "stagflation-70s"
       }
     ],
-    "bsDetector": "'The Fed just prints paper bills in a basement' is outdated\u2014modern money expands mostly through commercial bank loans and electronic reserves, which is why interest rates govern the entire credit faucet.",
+    "bsDetector": "'The Fed just prints paper bills in a basement' is outdated, modern money expands mostly through commercial bank loans and electronic reserves, which is why interest rates govern the entire credit faucet.",
     "instinctCheck": {
-      "prompt": "Inflation has jumped to 7.5% while unemployment is a tight 3.6%. What is the classic textbook Central Bank move\u2014and what is its unavoidable side effect?",
+      "prompt": "Inflation has jumped to 7.5% while unemployment is a tight 3.6%. What is the classic textbook Central Bank move, and what is its unavoidable side effect?",
       "options": [
         "Slash interest rates to 0% so mortgages get cheaper for families.",
-        "Raise interest rates above inflation (positive real rate) to cool borrowing and demand\u2014accepting slower growth and higher unemployment risk.",
+        "Raise interest rates above inflation (positive real rate) to cool borrowing and demand, accepting slower growth and higher unemployment risk.",
         "Launch massive Quantitative Easing to buy up corporate bonds."
       ],
       "correct": 1,
@@ -710,18 +710,18 @@ export const MODULES = [
     "lead": "Pull a single policy lever in Washington, Tokyo, or Brussels and watch shockwaves ripple across five continents. Test how interest-rate gaps, tariffs, and risk panics move exchange rates, consumer prices, and emerging-market debt.",
     "lenses": {
       "everyday": {
-        "headline": "A 'strong dollar' isn't automatically good or bad\u2014it creates instant winners and losers.",
-        "body": "When the US Dollar gets stronger, your vacation to Europe and imported TVs get cheaper\u2014but American factories selling goods overseas look more expensive to foreign buyers. Meanwhile, a Tariff acts like a border tax paid by the US importer and largely passed onto shoppers.",
+        "headline": "A 'strong dollar' isn't automatically good or bad, it creates instant winners and losers.",
+        "body": "When the US Dollar gets stronger, your vacation to Europe and imported TVs get cheaper, but American factories selling goods overseas look more expensive to foreign buyers. Meanwhile, a Tariff acts like a border tax paid by the US importer and largely passed onto shoppers.",
         "formula": "Balance of Payments: Current Account (Trade) + Capital Account (Investment) \u2248 0"
       },
       "mechanics": {
         "headline": "Interest rate differentials drive FX flows, Carry Trades, and Emerging Market debt crises.",
-        "body": "Capital chases higher interest rates. When the US Fed hikes rates far above Japan or Europe, global money floods into US Dollars\u2014powering the Yen Carry Trade and squeezing developing nations that borrowed in USD while collecting local-currency taxes.",
+        "body": "Capital chases higher interest rates. When the US Fed hikes rates far above Japan or Europe, global money floods into US Dollars, powering the Yen Carry Trade and squeezing developing nations that borrowed in USD while collecting local-currency taxes.",
         "formula": "Local Debt Burden = USD Debt \u00d7 (Local Currency per USD Exchange Rate)"
       },
       "boardroom": {
         "headline": "Multinational CFOs hedge FX translation risk, tariff pass-through, and sovereign currency mismatches.",
-        "body": "Because the US Dollar serves as the Global Reserve Currency (~58% of central bank reserves and ~88% of FX trades), the US enjoys 'Exorbitant Privilege'\u2014recycling its Trade Deficit right back into cheap Treasury financing. For multinationals, unhedged FX swings can erase an entire year's operating margin.",
+        "body": "Because the US Dollar serves as the Global Reserve Currency (~58% of central bank reserves and ~88% of FX trades), the US enjoys 'Exorbitant Privilege', recycling its Trade Deficit right back into cheap Treasury financing. For multinationals, unhedged FX swings can erase an entire year's operating margin.",
         "formula": "Real Exchange Rate = Nominal FX \u00d7 (P_domestic \u00f7 P_foreign)"
       }
     },
@@ -733,10 +733,10 @@ export const MODULES = [
     "watchLessons": [
       {
         "title": "Exchange Rates, Balance of Payments & Trade Deficits",
-        "source": "Marginal Revolution University \u2014 International Finance",
+        "source": "Marginal Revolution University, International Finance",
         "duration": "12 min",
         "url": "https://mru.org/courses/principles-economics-macroeconomics/exchange-rates",
-        "beforeWatch": "Notice why running a trade deficit does NOT mean money is vanishing out of the country\u2014watch the Capital Account mirror image.",
+        "beforeWatch": "Notice why running a trade deficit does NOT mean money is vanishing out of the country, watch the Capital Account mirror image.",
         "scenarioLabel": "Simulate 25% Broad Tariff Shock",
         "scenarioKey": "tariff-shock"
       },
@@ -745,17 +745,17 @@ export const MODULES = [
         "source": "Patrick Boyle / International Macro",
         "duration": "14 min",
         "url": "https://www.youtube.com/results?search_query=why+is+the+US+dollar+the+global+reserve+currency+explained",
-        "beforeWatch": "Watch how the dollar's reserve status lowers US borrowing costs\u2014while exporting sudden dollar squeezes to emerging economies whenever the Fed hikes.",
+        "beforeWatch": "Watch how the dollar's reserve status lowers US borrowing costs, while exporting sudden dollar squeezes to emerging economies whenever the Fed hikes.",
         "scenarioLabel": "Trigger Carry Trade & EM Debt Squeeze",
         "scenarioKey": "em-squeeze"
       }
     ],
-    "bsDetector": "'Foreign countries pay our tariffs' fails basic customs accounting\u2014the US importing company writes the check to US Customs at the port, and studies consistently show domestic businesses and shoppers absorb the bulk of the cost.",
+    "bsDetector": "'Foreign countries pay our tariffs' fails basic customs accounting, the US importing company writes the check to US Customs at the port, and studies consistently show domestic businesses and shoppers absorb the bulk of the cost.",
     "instinctCheck": {
       "prompt": "An emerging-market country borrows $10 billion in US Dollars to build power plants, while collecting taxes in its local currency. The US Fed hikes rates sharply and the local currency falls 33% against the Dollar. What happens to that country's debt burden?",
       "options": [
         "It stays unchanged because the interest rate on the loan was fixed.",
-        "It becomes 50% heavier overnight in local-currency terms\u2014creating a severe Sovereign Debt crisis even if the country didn't borrow a single extra dollar.",
+        "It becomes 50% heavier overnight in local-currency terms, creating a severe Sovereign Debt crisis even if the country didn't borrow a single extra dollar.",
         "It shrinks by 33% because the US Dollar is stronger."
       ],
       "correct": 1,

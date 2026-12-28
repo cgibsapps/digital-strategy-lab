@@ -97,7 +97,7 @@ export const TRACKED_CASES = [
         stage: 2,
         daysElapsed: 84,
         outcomeNote: 'Still waiting on federal fiscal impact memos showing how much DC residents pay in federal taxes without a single voting seat in Congress.',
-        whyItMatters: 'Washington, DC residents pay more federal taxes than multiple states while lacking full voting representation. Plain English public records show how absurd the status quo looks up close.'
+        whyItMatters: 'Washington, DC residents pay more federal taxes than multiple states while lacking full voting representation. Public records show how absurd the status quo looks up close.'
     },
     {
         id: 'CASE-110',

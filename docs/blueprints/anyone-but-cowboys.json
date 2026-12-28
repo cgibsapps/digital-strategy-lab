@@ -6,11 +6,11 @@
   "parentTitle": "Standalone Lab Tool",
   "track": "Digital Strategy Lab",
   "oneLiner": "Need a new NFL team with zero bandwagon guilt? Answer a few quick personality questions to get paired with your ideal non-Cowboys franchise and instant trash-talk starter pack.",
-  "problem": "Too many casual football fans default to rooting for the Dallas Cowboys out of 1990s inertia—signing up for endless national-TV hype, blinding stadium sun glare, and a 30-year NFC Championship drought.",
+  "problem": "Too many casual football fans default to rooting for the Dallas Cowboys out of 1990s inertia, signing up for endless national-TV hype, blinding stadium sun glare, and a 30-year NFC Championship drought.",
   "analogy": "Think of it like a knowledgeable local librarian or record-store clerk who listens to the exact mood you want and pulls three unexpectedly great matches off the shelf.",
   "ingredients": {
     "staticData": "Separate data file(s) (js/data/nfl31Teams.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
-    "liveFeeds": "None — runs 100% offline inside your browser using zero external servers or API keys.",
+    "liveFeeds": "None: runs 100% offline inside your browser using no external servers or API keys.",
     "storagePrivacy": "100% private in browser memory: nothing is sent to a server or stored in an account. Refreshing gives you a clean slate."
   },
   "howItWorksSteps": [
@@ -19,8 +19,8 @@
       "detail": "When “Anyone But the Cowboys” NFL Team Matcher opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
     },
     {
-      "title": "Step 2: Translate your inputs through plain-English rules",
-      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like resolveZipCoords, scoreAll31Teams, buildTransferCertificate) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+      "title": "Step 2: Translate your inputs through the underlying rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like resolveZipCoords, scoreAll31Teams, buildTransferCertificate) converts your choices into clean numbers, percentages, or categories using transparent formulas, no mystery black box."
     },
     {
       "title": "Step 3: Check thresholds & build verdicts",
@@ -31,7 +31,7 @@
       "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
     }
   ],
-  "workedExample": "Walkthrough in action: Too many casual football fans default to rooting for the Dallas Cowboys out of 1990s inertia—signing up for endless national-TV hype, blinding stadium sun glare, and a 30-year NFC Championship drought. Enter your ZIP code plus 9 quirky personal inputs (winning appetite, hobbies, #1 & #2 color palettes, age era, favorite animal, weather tolerance, tailgate food, and 2-minute warning nerves) to score all 31 other NFL teams and mint a Fandom Transfer Certificate.",
+  "workedExample": "Walkthrough in action: Too many casual football fans default to rooting for the Dallas Cowboys out of 1990s inertia, signing up for endless national-TV hype, blinding stadium sun glare, and a 30-year NFC Championship drought. Enter your ZIP code plus 9 quirky personal inputs (winning appetite, hobbies, #1 & #2 color palettes, age era, favorite animal, weather tolerance, tailgate food, and 2-minute warning nerves) to score all 31 other NFL teams and mint a Fandom Transfer Certificate.",
   "keyFormulas": [],
   "elements": [
     {
@@ -90,7 +90,7 @@
     "Create a new folder named anyone-but-cowboys/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
     "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
     "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/nfl31Teams.js) so changing words or weights never risks breaking code.",
-    "Write one clean calculation function modeled after resolveZipCoords() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Write one clean calculation function modeled after resolveZipCoords() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).",
     "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
     "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
   ],

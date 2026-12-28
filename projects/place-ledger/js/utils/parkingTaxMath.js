@@ -125,7 +125,7 @@ export function computeParkingTaxXray(cfg) {
   } else if (hiddenRentTaxCarFree >= 190 || parkingLandPct >= 38) {
     tone = "warn";
     verdictTitle = "Heavy Hidden Parking Tax & Asphalt Sprawl";
-    verdictCopy = `"Free" parking here is quietly costing every renter +$${hiddenRentTaxCarFree}/mo (even with zero cars), swallowing ${parkingLandPct}% of the district in parking, eliminating ~${homesLostToParking} potential homes, and stretching storefront walks to ${walkGapFeet} ft across +${heatSpikeDegF}°F hotter pavement.`;
+    verdictCopy = `"Free" parking here is silently costing every renter +$${hiddenRentTaxCarFree}/mo (even with zero cars), swallowing ${parkingLandPct}% of the district in parking, eliminating ~${homesLostToParking} potential homes, and stretching storefront walks to ${walkGapFeet} ft across +${heatSpikeDegF}°F hotter pavement.`;
   } else {
     tone = "suburb";
     verdictTitle = "Moderate Mandate Friction";

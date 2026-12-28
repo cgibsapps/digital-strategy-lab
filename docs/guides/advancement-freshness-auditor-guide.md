@@ -1,22 +1,22 @@
-# Content Freshness & Donor-Funnel Auditor — Complete Guide & Step-by-Step User Manual
+# Content Freshness & Donor-Funnel Auditor, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 06 — Building & Checking Better Websites and Emails  
+**Track:** Track 06, Building & Checking Better Websites and Emails  
 **Category Tag:** Site Hygiene • Donor Funnels  
 **Live Tool:** `https://cgibsonlab.com/projects/advancement-freshness-auditor/`  
 **Source Folder:** `/projects/advancement-freshness-auditor/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/advancement-freshness-auditor))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Spot stale event dates, broken giving links, and outdated staff pages across large nonprofit and university sites.
 
-Turn quiet CMS weeks into proactive site governance: monitor Giving, Alumni, and Signature Event subdomains for expired dates, stale scholarship cycles, and donor-funnel friction—paired with a 12-month higher-ed maintenance calendar and one-click owner check-in emails.
+Turn quiet CMS weeks into proactive site governance: monitor Giving, Alumni, and Signature Event subdomains for expired dates, stale scholarship cycles, and donor-funnel friction, paired with a 12-month higher-ed maintenance calendar and one-click owner check-in emails.
 
 ## 2. Why It Works (The Problem, Logic & Takeaway)
 
-* **The Real-World Problem It Solves:** Between major events, websites quietly collect expired gala dates, outdated scholarship numbers, departed board members, and confusing giving pages that cost real donations.
+* **The Real-World Problem It Solves:** Between major events, websites collect expired gala dates, outdated scholarship numbers, departed board members, and confusing giving pages that cost real donations.
 * **Why This Approach Works:** Filter a health audit across Giving, Alumni, and Event sites, review a 12-month higher-ed maintenance calendar, and click any flagged page to draft a friendly check-in email to its campus owner.
 * **The Bigger Takeaway:** Uses downtime proactively to keep multi-site content accurate, easy to find on Google, and ready for donors.
 
@@ -36,14 +36,14 @@ Turn quiet CMS weeks into proactive site governance: monitor Giving, Alumni, and
 | `js/components/ownerEmail.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/components/pageQueue.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/data/freshnessData.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: Founders Gala & Tax-Receipt Season, Commencement & Fiscal Year Close (June 30), Summer Governance & Homecoming Prep, Homecoming, Giving Tuesday & Year-End). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine — key functions: `escapeHtml, buildOwnerCheckInEmail, buildAuditExport, copyToClipboard`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine, key functions: `escapeHtml, buildOwnerCheckInEmail, buildAuditExport, copyToClipboard`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
 
 ### Quick-Start Walkthrough (Backstory, 30-Second Tour & Context)
-1. Between major events, websites quietly collect expired gala dates, outdated scholarship numbers, departed board members, and confusing giving pages that cost real donations.
+1. Between major events, websites collect expired gala dates, outdated scholarship numbers, departed board members, and confusing giving pages that cost real donations.
 2. Filter a health audit across Giving, Alumni, and Event sites, review a 12-month higher-ed maintenance calendar, and click any flagged page to draft a friendly check-in email to its campus owner.
 3. Uses downtime proactively to keep multi-site content accurate, easy to find on Google, and ready for donors.
 4. Between big launches like Homecoming, Year-End Giving, and Founders Gala, web queues often slow down for a week or two. That downtime is a golden opportunity to catch silent site rot before an alum clicks a broken scholarship link or sees last year’s gala date still sitting on Page 1 of Google.
@@ -76,9 +76,9 @@ Use these controls to run checks, add/remove custom rows, reset defaults, copy f
 
 ## 5. Key Jargon Decoded (Live Hover/Tap Tooltips Inside This Tool)
 
-Every specialized term below is automatically underlined with a dotted accent inside the live tool—hover (desktop) or tap (mobile) any of them for a quick plain-English explanation:
+Every specialized term below is automatically underlined with a dotted accent inside the live tool, hover (desktop) or tap (mobile) any of them for a quick explanation:
 
-| Term | Plain-English Meaning | Why It Matters |
+| Term | What It Means | Why It Matters |
 | :--- | :--- | :--- |
 | **SEO (Search Engine Optimization)** | Making your website easy for Google and other search engines to understand, trust, and show near the top when people search for answers. | Good SEO brings steady, free visitors who are actively looking for what you offer. |
 | **CMS (Content Management System)** | The dashboard software (like WordPress, Webflow, or Drupal) that lets non-coders edit text, upload photos, and publish pages on a website. | Picking the right CMS prevents editors from needing a developer just to fix a typo. |

@@ -3,13 +3,13 @@
   "title": "Civic Transparency & Accountability Desk",
   "kind": "workbench",
   "track": "Track 01 • Clear Stories & Explainers",
-  "oneLiner": "Decode campaign-finance filings in plain English, track live FOIA requests and agency deadlines, orchestrate 4-channel rapid-response launches, and stress-test grassroots email fundraising against donor fatigue.",
-  "problem": "Watchdog and democracy teams have to turn dense legal filings and FOIA documents into clear public stories within hours—without burning out their email lists.",
-  "analogy": "Think of Civic Transparency & Accountability Desk like a Swiss Army knife where 4 focused tools share one sturdy handle—you can flip between parts without opening 4 browser tabs or losing your pinned context.",
+  "oneLiner": "Decode campaign finance filings, track live FOIA requests and agency deadlines, orchestrate 4-channel rapid-response launches, and stress-test grassroots email fundraising against donor fatigue.",
+  "problem": "Watchdog and democracy teams have to turn dense legal filings and FOIA documents into clear public stories within hours, without burning out their email lists.",
+  "analogy": "Think of Civic Transparency & Accountability Desk like a Swiss Army knife where 4 focused tools share one sturdy handle, you can flip between parts without opening 4 browser tabs or losing your pinned context.",
   "ingredients": {
     "staticData": "Configured centrally in assets/lab-workbench-registry.js, listing all 4 module tabs, wings, tour slides, and optional pinned context fields.",
-    "liveFeeds": "The workbench shell itself runs 100% client-side with zero external calls (individual modules inside may call free public APIs—switch scope to Active Module to inspect each part).",
-    "storagePrivacy": "Remembers your optional pinned notes in browser localStorage (key: cgibsonlab_suite_ctx_civic-accountability-desk_v1) and your last open tab in sessionStorage—everything stays privately on your device."
+    "liveFeeds": "The workbench shell itself runs 100% client-side with zero external calls (individual modules inside may call free public APIs, switch scope to Active Module to inspect each part).",
+    "storagePrivacy": "Remembers your optional pinned notes in browser localStorage (key: cgibsonlab_suite_ctx_civic-accountability-desk_v1) and your last open tab in sessionStorage, everything stays privately on your device."
   },
   "howItWorksSteps": [
     {
@@ -18,7 +18,7 @@
     },
     {
       "title": "Step 2: Switching tabs mounts keep-alive iframes",
-      "detail": "Clicking any module tab loads /projects/<module-slug>/?embed=true inside a same-origin iframe and hides—never destroys—previously opened tabs so your sliders and notes stay alive when you flip back."
+      "detail": "Clicking any module tab loads /projects/<module-slug>/?embed=true inside a same-origin iframe and hides, never destroys, previously opened tabs so your sliders and notes stay alive when you flip back."
     },
     {
       "title": "Step 3: Automatic height fitting & clean embedding",
@@ -29,12 +29,12 @@
       "detail": "Each tab switch updates the address bar (?module=<slug>) via history.replaceState so copying the URL takes someone straight to that exact part."
     }
   ],
-  "workedExample": "Click any tab in the Civic Transparency & Accountability Desk switcher rail—for example, “Follow the Money” Filing Decoder. Notice the URL updates to ?module=follow-the-money-decoder, the active module loads inside the stage, and when you click Part 2 and return to Part 1, every slider you moved is still right where you left it.",
+  "workedExample": "Click any tab in the Civic Transparency & Accountability Desk switcher rail, for example, “Follow the Money” Filing Decoder. Notice the URL updates to ?module=follow-the-money-decoder, the active module loads inside the stage, and when you click Part 2 and return to Part 1, every slider you moved is still right where you left it.",
   "modulesOverview": [
     {
       "slug": "follow-the-money-decoder",
       "title": "“Follow the Money” Filing Decoder",
-      "desc": "Plain-English breakdown of Corporate PACs, Super PACs, Dark Money 501(c)(4)s, and foreign lobbying (FARA). Shows what voters can see, what stays hidden, and the red flags investigators watch."
+      "desc": "Breakdown of Corporate PACs, Super PACs, Dark Money 501(c)(4)s, and foreign lobbying (FARA). Shows what voters can see, what stays hidden, and the red flags investigators watch."
     },
     {
       "slug": "foia-oversight-tracker",
@@ -84,7 +84,7 @@
       "selector": "#wbStage",
       "name": "Live Module Stage (Keep-Alive Iframes)",
       "kind": "Stage",
-      "whatItDoes": "Displays the currently selected interactive tool seamlessly inside the workbench frame.",
+      "whatItDoes": "Displays the currently selected interactive tool smoothly inside the workbench frame.",
       "behindTheScenes": "Injects #wb-embed-normalize CSS into each same-origin iframe to hide duplicate navbars and auto-fits the frame height using ResizeObserver.",
       "howToBuild": "Create an <iframe src='/projects/slug/?embed=true'>, wait for its load event, measure contentDocument.body.scrollHeight, and set iframe.style.height.",
       "whereItLives": "assets/lab-workbench.js (#wbStage)"
@@ -114,7 +114,7 @@
     {
       "path": "assets/lab-blueprint-drawer.js",
       "role": "How It's Built & X-Ray Engine",
-      "plain": "Powers this slide-over plain-English guide and live Element X-Ray inspector across every module."
+      "plain": "Powers this slide-over guide and live Element X-Ray inspector across every module."
     }
   ],
   "buildRecipe": [

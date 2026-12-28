@@ -5,12 +5,12 @@
   "parentWorkbench": null,
   "parentTitle": null,
   "track": "Private Password-Gated Lab Engine",
-  "oneLiner": "Most everyday investors read markets backwards: they hear about a hot sector after it hits the front page, buy when prices are stretched, and panic-sell on the first 15% dip—or they fall in love with a futuristic 2040 technology that runs out of cash in 2028.",
+  "oneLiner": "Most everyday investors read markets backwards: they hear about a hot sector after it hits the front page, buy when prices are stretched, and panic-sell on the first 15% dip, or they fall in love with a futuristic 2040 technology that runs out of cash in 2028.",
   "problem": "Turns a messy, hard-to-visualize decision into clear, interactive numbers you can test in seconds inside MACRO_CATALYST_ENGINE // DAYLIGHT CONSTRUCT v1.4.",
-  "analogy": "Think of the Macro Catalyst Engine like a domino map for world headlines—linking a policy shift, tariff, or interest-rate move to the 1st-order industries hit today and the 2nd-order pick-and-shovel suppliers affected next quarter.",
+  "analogy": "Think of the Macro Catalyst Engine like a domino map for world headlines, linking a policy shift, tariff, or interest-rate move to the 1st-order industries hit today and the 2nd-order pick-and-shovel suppliers affected next quarter.",
   "ingredients": {
     "staticData": "Separate data file(s) (data/environmentScoreEngine.js, data/industryCausalEngine.js, data/jargonGlossary.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
-    "liveFeeds": "Pulls live data from: Private Cloudflare Edge Functions (/api/macro-*) — checks password, caches morning market slates in Cloudflare KV, and tracks scorecards.",
+    "liveFeeds": "Pulls live data from: Private Cloudflare Edge Functions (/api/macro-*), checks password, caches morning market slates in Cloudflare KV, and tracks scorecards.",
     "storagePrivacy": "Protected behind a server-side password gate (Cloudflare Pages Middleware). Daily cached slates live in Cloudflare KV; personal preferences save locally in your browser."
   },
   "howItWorksSteps": [
@@ -20,11 +20,11 @@
     },
     {
       "title": "Step 2: Fetch fresh public data with an offline safety net",
-      "detail": "Pulls live data from: Private Cloudflare Edge Functions (/api/macro-*) — checks password, caches morning market slates in Cloudflare KV, and tracks scorecards. If a live feed is ever slow or offline, the app falls back gracefully so it never breaks."
+      "detail": "Pulls live data from: Private Cloudflare Edge Functions (/api/macro-*), checks password, caches morning market slates in Cloudflare KV, and tracks scorecards. If a live feed is ever slow or offline, the app falls back gracefully so it never breaks."
     },
     {
-      "title": "Step 3: Translate your inputs through plain-English rules",
-      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like getEnvironmentGrade, computeEnvironmentScore, resolveIndustryCausalBlueprint, renderScorecardView, resolveInitialStrategy) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+      "title": "Step 3: Translate your inputs through the underlying rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like getEnvironmentGrade, computeEnvironmentScore, resolveIndustryCausalBlueprint, renderScorecardView, resolveInitialStrategy) converts your choices into clean numbers, percentages, or categories using transparent formulas, no mystery black box."
     },
     {
       "title": "Step 4: Check thresholds & build verdicts",
@@ -42,7 +42,7 @@
       "selector": "#togglePasskeyBtn",
       "name": "[SHOW]",
       "kind": "Button",
-      "whatItDoes": "Triggers \"[SHOW]\"—loading a preset scenario, running a check, or switching views.",
+      "whatItDoes": "Triggers \"[SHOW]\", loading a preset scenario, running a check, or switching views.",
       "behindTheScenes": "Clicking #togglePasskeyBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
       "howToBuild": "Create <button type=\"button\" id=\"togglePasskeyBtn\">[SHOW]</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
       "whereItLives": "index.html (#togglePasskeyBtn) → wired in js/main.js"
@@ -51,7 +51,7 @@
       "selector": "#authSubmitBtn",
       "name": "[ENTER WORKBENCH]",
       "kind": "Button",
-      "whatItDoes": "Triggers \"[ENTER WORKBENCH]\"—loading a preset scenario, running a check, or switching views.",
+      "whatItDoes": "Triggers \"[ENTER WORKBENCH]\", loading a preset scenario, running a check, or switching views.",
       "behindTheScenes": "Clicking #authSubmitBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
       "howToBuild": "Create <button type=\"button\" id=\"authSubmitBtn\">[ENTER WORKBENCH]</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
       "whereItLives": "index.html (#authSubmitBtn) → wired in js/main.js"
@@ -60,7 +60,7 @@
       "selector": "#env75ToggleBtn",
       "name": "[🛡️ >75 ENV: OFF]",
       "kind": "Button",
-      "whatItDoes": "Triggers \"[🛡️ >75 ENV: OFF]\"—loading a preset scenario, running a check, or switching views.",
+      "whatItDoes": "Triggers \"[🛡️ >75 ENV: OFF]\", loading a preset scenario, running a check, or switching views.",
       "behindTheScenes": "Clicking #env75ToggleBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
       "howToBuild": "Create <button type=\"button\" id=\"env75ToggleBtn\">[🛡️ >75 ENV: OFF]</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
       "whereItLives": "index.html (#env75ToggleBtn) → wired in js/main.js"
@@ -69,7 +69,7 @@
       "selector": "#topRunChainBtn",
       "name": "[⚡ 5-STEP REPORT]",
       "kind": "Button",
-      "whatItDoes": "Triggers \"[⚡ 5-STEP REPORT]\"—loading a preset scenario, running a check, or switching views.",
+      "whatItDoes": "Triggers \"[⚡ 5-STEP REPORT]\", loading a preset scenario, running a check, or switching views.",
       "behindTheScenes": "Clicking #topRunChainBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
       "howToBuild": "Create <button type=\"button\" id=\"topRunChainBtn\">[⚡ 5-STEP REPORT]</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
       "whereItLives": "index.html (#topRunChainBtn) → wired in js/main.js"
@@ -160,7 +160,7 @@
     "Create a new folder named macro-catalyst-engine/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
     "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
     "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like data/environmentScoreEngine.js) so changing words or weights never risks breaking code.",
-    "Write one clean calculation function modeled after getEnvironmentGrade() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Write one clean calculation function modeled after getEnvironmentGrade() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).",
     "Add an async fetch() helper to pull the live JSON feed, wrapped in a try/catch block that falls back to your built-in sample data if offline.",
     "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
     "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."

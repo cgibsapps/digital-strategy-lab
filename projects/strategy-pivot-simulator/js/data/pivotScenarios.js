@@ -54,7 +54,7 @@ export const PIVOT_SCENARIOS = {
         monthlyHours: 36,
         baselineNsmPct: 68,
         maxNsmLift: 42,
-        trigger: 'Organic sessions grew +52% since kickoff, yet CRM shows only 4 qualified demos from the blog — renewal tension is building.',
+        trigger: 'Organic sessions grew +52% since kickoff, yet CRM shows only 4 qualified demos from the blog, renewal tension is building.',
         originalStrategy: 'Traffic-first publishing calendar chasing high-volume keywords (3,000+ searches/mo) with generic "Book a Demo" buttons buried in the footer.',
         revisedStrategy: 'Stop writing net-new broad posts for 60 days; retrofit top-traffic URLs with buyer-intent paths and launch low-volume, high-intent commercial pages.',
         pause: [

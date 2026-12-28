@@ -1,18 +1,18 @@
-# Fly vs. Drive vs. Train Calculator — Complete Guide & Step-by-Step User Manual
+# Fly vs. Drive vs. Train Calculator, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 02 — Honest Money, Odds & Deal Calculators  
+**Track:** Track 02, Honest Money, Odds & Deal Calculators  
 **Category Tag:** Any Two Real Cities • EV/Gas/Diesel CO₂e  
 **Live Tool:** `https://cgibsonlab.com/projects/door-to-door-calc/`  
 **Source Folder:** `/projects/door-to-door-calc/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/door-to-door-calc))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Type any two real cities on Earth to compare true door-to-door time, group cost, and carbon footprint (including EV vs. Gas/Diesel and local metro links), plus 2 cool road-trip stops when driving wins.
 
-Type any two real cities on Earth (or pick a preset corridor up to 1,200 miles / 1,931 km) to compare true door-to-door time, group cost, and climate footprint (CO₂e) across Flying, Driving (Electric EV, Gas, or Diesel), and Train—with local metro links and 2 route stops whenever driving wins.
+Type any two real cities on Earth (or pick a preset corridor up to 1,200 miles / 1,931 km) to compare true door-to-door time, group cost, and climate footprint (CO₂e) across Flying, Driving (Electric EV, Gas, or Diesel), and Train, with local metro links and 2 route stops whenever driving wins.
 
 ## 2. Why It Works (The Problem, Logic & Takeaway)
 
@@ -35,9 +35,9 @@ Type any two real cities on Earth (or pick a preset corridor up to 1,200 miles /
 | `js/components/corridorControls.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/components/corridorOutput.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/data/corridorsData.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: Washington, DC → New York City (225 mi / 362 km), Philadelphia Reading Terminal Market (PA), Princeton University & Palmer Square (NJ), Washington, DC → Raleigh, NC (280 mi / 451 km), Carytown & Virginia Museum of Fine Arts, Richmond (VA)). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/services/routeGeoService.js` | Calculation, formatting, scoring, or export engine — key functions: `geocodeCity, haversineMiles, buildLiveCityCorridor`. |
-| `js/utils/corridorMath.js` | Calculation, formatting, scoring, or export engine — key functions: `escapeHtml, miToKm, kgToLbs, formatHrs, calculateCorridorComparison, buildCorridorExport`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/services/routeGeoService.js` | Calculation, formatting, scoring, or export engine, key functions: `geocodeCity, haversineMiles, buildLiveCityCorridor`. |
+| `js/utils/corridorMath.js` | Calculation, formatting, scoring, or export engine, key functions: `escapeHtml, miToKm, kgToLbs, formatHrs, calculateCorridorComparison, buildCorridorExport`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
@@ -67,7 +67,7 @@ As you move top-to-bottom (or across panels), the interactive workspace is organ
 
 **3. Built-In Scenarios, Presets & Reference Datasets**
 Start fast by selecting from the pre-loaded options baked into this tool (then customize with your own numbers or text):
-* **Washington, DC → New York City (225 mi / 362 km)**, **Philadelphia Reading Terminal Market (PA)**, **Princeton University & Palmer Square (NJ)**, **Washington, DC → Raleigh, NC (280 mi / 451 km)**, **Carytown & Virginia Museum of Fine Arts, Richmond (VA)**, **Occoneechee Mountain Overlook, Hillsborough (NC)**, **Washington, DC → Boston, MA (440 mi / 708 km)**, **New Haven Pizza Corridor — Wooster Street (CT)**, **Mystic Seaport & Downtown Drawbridge (CT)**, **Washington, DC → Atlanta, GA (640 mi / 1,030 km)**, **Downtown Charlottesville & Monticello Overlook (VA)**, **Falls Park on the Reedy, Greenville (SC)**
+* **Washington, DC → New York City (225 mi / 362 km)**, **Philadelphia Reading Terminal Market (PA)**, **Princeton University & Palmer Square (NJ)**, **Washington, DC → Raleigh, NC (280 mi / 451 km)**, **Carytown & Virginia Museum of Fine Arts, Richmond (VA)**, **Occoneechee Mountain Overlook, Hillsborough (NC)**, **Washington, DC → Boston, MA (440 mi / 708 km)**, **New Haven Pizza Corridor, Wooster Street (CT)**, **Mystic Seaport & Downtown Drawbridge (CT)**, **Washington, DC → Atlanta, GA (640 mi / 1,030 km)**, **Downtown Charlottesville & Monticello Overlook (VA)**, **Falls Park on the Reedy, Greenville (SC)**
 
 **4. Dropdown Menus**
 * **Active Route / Preset Corridor:** Choose the category or baseline that matches your situation.
@@ -81,8 +81,8 @@ Drag any slider left or right to watch every metric, verdict, and visual update 
 * **Custom One-Way Distance** *(range: 100 to 1200)*
 
 **6. Text, Number, Date & Paste Inputs**
-* **Starting City (Any City on Earth)** (`text` input) — e.g. *"e.g. Richmond, VA or Austin, TX"*
-* **Destination City** (`text` input) — e.g. *"e.g. Burlington, VT or New Orleans, LA"*
+* **Starting City (Any City on Earth)** (`text` input), e.g. *"e.g. Richmond, VA or Austin, TX"*
+* **Destination City** (`text` input), e.g. *"e.g. Burlington, VT or New Orleans, LA"*
 
 **7. Action, Calculation & Export Buttons**
 Use these controls to run checks, add/remove custom rows, reset defaults, copy formatted summaries, or download files:
@@ -90,12 +90,12 @@ Use these controls to run checks, add/remove custom rows, reset defaults, copy f
 
 ## 5. Key Jargon Decoded (Live Hover/Tap Tooltips Inside This Tool)
 
-Every specialized term below is automatically underlined with a dotted accent inside the live tool—hover (desktop) or tap (mobile) any of them for a quick plain-English explanation:
+Every specialized term below is automatically underlined with a dotted accent inside the live tool, hover (desktop) or tap (mobile) any of them for a quick explanation:
 
-| Term | Plain-English Meaning | Why It Matters |
+| Term | What It Means | Why It Matters |
 | :--- | :--- | :--- |
 | **API (Application Programming Interface)** | A structured digital waiter that lets one app safely request live data (like weather, sports scores, or stock quotes) from another server. | Lets lightweight static web tools pull live real-world data without maintaining giant databases. |
-| **EV (Expected Value)** | The average profit or loss you’d expect per bet if you played the exact same odds thousands of times. Positive (+EV) means the math is in your favor; Negative (-EV) favors the house. | Even a +EV bet loses plenty of individual nights—it measures long-term price quality, not a guarantee. |
+| **EV (Expected Value)** | The average profit or loss you’d expect per bet if you played the exact same odds thousands of times. Positive (+EV) means the math is in your favor; Negative (-EV) favors the house. | Even a +EV bet loses plenty of individual nights, it measures long-term price quality, not a guarantee. |
 
 ## 6. Tips, URL Parameters & Local Preview
 

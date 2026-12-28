@@ -270,7 +270,7 @@ export const LEAGUES = {
         pointsPerTie: 1,
         singleTable: true,
         draftType: 'no-draft',
-        draftNote: 'Historic 2024 NWSL CBA Note: The NWSL abolished the college draft! Bottom clubs do NOT tank for a #1 pick—they rebuild via unrestricted free agency, international signings, and top waiver-wire priority.',
+        draftNote: 'Historic 2024 NWSL CBA Note: The NWSL abolished the college draft! Bottom clubs do NOT tank for a #1 pick, they rebuild via unrestricted free agency, international signings, and top waiver-wire priority.',
         sampleTeams: [
             { abbr: 'ORL', name: 'Orlando Pride', conference: 'League', wins: 15, losses: 2, ties: 4 },
             { abbr: 'WAS', name: 'Washington Spirit', conference: 'League', wins: 14, losses: 4, ties: 3 },

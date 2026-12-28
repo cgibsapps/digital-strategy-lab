@@ -349,7 +349,7 @@ body[data-ct-theme="golden"] .ct-theme-toggle {
     margin: 0;
 }
 
-/* Panels & Plain-English Walkthrough */
+/* Panels & Walkthrough */
 .panel {
     background: var(--ct-paper);
     border: 1.5px solid var(--ct-border);

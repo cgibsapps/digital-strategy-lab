@@ -18,7 +18,7 @@ export function renderOutputCards(devContainer, aeContainer, state) {
     if (aeContainer) {
         aeContainer.innerHTML = `
             <div class="panel-title-row">
-                <h2 id="aeReplyHead" class="panel-title">2B. 3-Question Plain-English AE Reply</h2>
+                <h2 id="aeReplyHead" class="panel-title">2B. 3-Question Clear AE Reply</h2>
                 <button type="button" class="btn-primary" id="copyAeReplyBtn">Copy 3-Question AE Reply</button>
             </div>
             <p class="sub-note">Lets Account Executives respond calmly in 10 seconds without waiting on Slack.</p>

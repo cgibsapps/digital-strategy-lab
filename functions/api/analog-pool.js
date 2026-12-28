@@ -157,7 +157,7 @@ export async function onRequestPost({ request, env }) {
     .prepare(
       `INSERT INTO community_activities
          (id, title, prompt, duration_mins, markers_21, category, author_handle, status, ip_bucket, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, 'approved', ?, ?)`
+       VALUES (? ? ? ? ? ? ? 'approved', ? ?)`
     )
     .bind(id, title, prompt, durationMins, markers, category, author, ipBucket, createdAt)
     .run();

@@ -24,7 +24,7 @@ export function renderLeagueBar(container, { state, teams, sourceLabel, sourceMo
         ? `Showing real-time standings loaded from ${sourceLabel}.`
         : isLoading
             ? `Fetching current live ESPN standings for ${(LEAGUES[state.leagueId] || LEAGUES.nfl).label}...`
-            : `Live ESPN feed could not be reached right now — displaying hardcoded sample records so you can still test the calculator.`;
+            : `Live ESPN feed could not be reached right now, displaying hardcoded sample records so you can still test the calculator.`;
 
     const sortedTeams = [...teams].sort((a, b) => a.name.localeCompare(b.name));
     const optionsHtml = isLoading || !sortedTeams.length

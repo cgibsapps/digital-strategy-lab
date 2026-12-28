@@ -1,14 +1,14 @@
-# “The 30-Second Rule” Songwriting Chart — Complete Guide & Step-by-Step User Manual
+# “The 30-Second Rule” Songwriting Chart, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 01 — Clear Stories & Everyday Explainers  
+**Track:** Track 01, Clear Stories & Everyday Explainers  
 **Category Tag:** 1970s–2020s Music Data • Quiz  
 **Live Tool:** `https://cgibsonlab.com/projects/thirty-second-rule/`  
 **Source Folder:** `/projects/thirty-second-rule/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/thirty-second-rule))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Ever notice how modern songs skip the intro and wrap up in under three minutes? Guess today’s numbers first, then see how streaming’s 30-second payout clock reshaped six decades of pop songwriting.
 
@@ -18,7 +18,7 @@ Ever wonder why modern pop and hip-hop songs start with the chorus at second 5, 
 
 * **The Real-World Problem It Solves:** Most listeners feel like songs got shorter and faster recently without knowing the exact economic rule behind it: streaming platforms only count a paid stream once you listen past 30 seconds.
 * **Why This Approach Works:** Log your gut guess for 2020s intro length, average song length, and typical album track count, then click Reveal the Data to inspect 6 decades of Chart.js songwriting trends and accessible tables.
-* **The Bigger Takeaway:** Uses “guess first, reveal second” interactive data journalism to explain how platform payout algorithms quietly reshape creative culture.
+* **The Bigger Takeaway:** Uses “guess first, reveal second” interactive data journalism to explain how platform payout algorithms silently reshape creative culture.
 
 ## 3. How It Works Under the Hood (Architecture & Capabilities)
 
@@ -32,7 +32,7 @@ Ever wonder why modern pop and hip-hop songs start with the chorus at second 5, 
 | File | Role in the Project |
 | :--- | :--- |
 | `index.html` | Semantic page structure, onboarding framing, walkthrough drawer, and live workspace containers (+ automatic Lab Jargon Tooltips). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
@@ -40,9 +40,9 @@ Ever wonder why modern pop and hip-hop songs start with the chorus at second 5, 
 ### Quick-Start Walkthrough (Guide, Walkthrough & What Prompted This Tool)
 1. Most listeners feel like songs got shorter and faster recently without knowing the exact economic rule behind it: streaming platforms only count a paid stream once you listen past 30 seconds.
 2. Log your gut guess for 2020s intro length, average song length, and typical album track count, then click Reveal the Data to inspect 6 decades of Chart.js songwriting trends and accessible tables.
-3. Uses “guess first, reveal second” interactive data journalism to explain how platform payout algorithms quietly reshape creative culture.
+3. Uses “guess first, reveal second” interactive data journalism to explain how platform payout algorithms silently reshape creative culture.
 4. In the 1980s, a hit song could take 25 seconds of slow synthesizer or guitar build-up before a singer opened their mouth. Today, if a listener skips at second 24, the artist earns $0.00 .
-5. That single 30-second payout rule quietly shortened intros by ~75%, shaved nearly a full minute off hit singles, and encouraged labels to release bloated 22-track albums so one full listen counts as twice as many paid streams.
+5. That single 30-second payout rule silently shortened intros by ~75%, shaved nearly a full minute off hit singles, and encouraged labels to release bloated 22-track albums so one full listen counts as twice as many paid streams.
 6. Log your gut guesses: Drag the 3 sliders to estimate 2020s Billboard Hot 100 averages for Intro Length (seconds) , Total Song Length (seconds) , and Major-Album Track Count .
 7. Reveal 6 decades of songwriting shifts: Click Reveal 1970s–2020s Data to plot the full Chart.js decade curve alongside your guess markers.
 8. Switch metrics on the chart: Click Intro Length , Avg Song Length , or Tracks Per Album to see how vinyl, CDs, radio, and streaming each reshaped song structure.

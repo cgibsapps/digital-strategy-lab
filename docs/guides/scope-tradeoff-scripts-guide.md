@@ -1,18 +1,18 @@
-# Diplomatic Scope & Trade-Off Scripts — Complete Guide & Step-by-Step User Manual
+# Diplomatic Scope & Trade-Off Scripts, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 05 — Running Teams, Deadlines & Big Campaigns  
+**Track:** Track 05, Running Teams, Deadlines & Big Campaigns  
 **Category Tag:** Diplomatic Boundaries  
 **Live Tool:** `https://cgibsonlab.com/projects/scope-tradeoff-scripts/`  
 **Source Folder:** `/projects/scope-tradeoff-scripts/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/scope-tradeoff-scripts))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Clear, friendly wording for saying “yes, we can add that, here is what moves to next sprint” without sounding defensive.
 
-Handle casual out-of-scope Slack “quick favors” like a seasoned consultant—protecting team capacity, retainer margins, and client CSAT with three ready-to-send diplomatic options.
+Handle casual out-of-scope Slack “quick favors” like a seasoned consultant, protecting team capacity, retainer margins, and client CSAT with three ready-to-send diplomatic options.
 
 ## 2. Why It Works (The Problem, Logic & Takeaway)
 
@@ -34,8 +34,8 @@ Handle casual out-of-scope Slack “quick favors” like a seasoned consultant�
 | `js/components/scopeConfig.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/components/scriptsGrid.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/data/scopeData.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: Urgent Landing Page Rewrite, Ad-Hoc Microsite / Audit, Extra Competitor Deep Dive, Unplanned Extra Articles, Tight (< 4 hrs left)). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine — key functions: `escapeHtml, getEmpathyOpener, generateThreeScripts, copyToClipboard`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine, key functions: `escapeHtml, getEmpathyOpener, generateThreeScripts, copyToClipboard`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
@@ -44,7 +44,7 @@ Handle casual out-of-scope Slack “quick favors” like a seasoned consultant�
 1. Saying yes to every casual last-minute Slack favor burns out the creative team, while pushing back bluntly hurts client satisfaction.
 2. Pick the surprise request, remaining monthly hours, and client mood to generate three polite, ready-to-send replies: swap a planned task, schedule it next month, or offer a small add-on sprint.
 3. Protects team capacity and project margins while keeping client relationships warm and collaborative.
-4. When an agency builds a warm relationship with a client, casual Slack asks happen every week: “Quick favor—can you rewrite our webinar page by Friday?” New strategists often freeze or quietly work late to avoid awkwardness.
+4. When an agency builds a warm relationship with a client, casual Slack asks happen every week: “Quick favor, can you rewrite our webinar page by Friday?” New strategists often freeze or work late to avoid awkwardness.
 5. The secret is never saying a flat “that’s out of scope.” Instead, you give the client control over a clear, respectful choice: swap something planned, queue it for next month, or add a small fast-track sprint. This generator writes all three options for you in seconds.
 6. Pick a common Slack ask: The tool opens on Urgent Landing Page Rewrite with Tight (< 4 hrs left) bandwidth. Click Ad-Hoc Microsite / Audit or Extra Competitor Deep Dive to see the trade-offs adapt.
 7. Match the client’s mood: Toggle Client Sentiment from Warm & Collaborative to Stressed / Executive Pressure to see the opening empathy line soften while keeping your boundary firm.
@@ -78,12 +78,12 @@ Use these controls to run checks, add/remove custom rows, reset defaults, copy f
 
 ## 5. Key Jargon Decoded (Live Hover/Tap Tooltips Inside This Tool)
 
-Every specialized term below is automatically underlined with a dotted accent inside the live tool—hover (desktop) or tap (mobile) any of them for a quick plain-English explanation:
+Every specialized term below is automatically underlined with a dotted accent inside the live tool, hover (desktop) or tap (mobile) any of them for a quick explanation:
 
-| Term | Plain-English Meaning | Why It Matters |
+| Term | What It Means | Why It Matters |
 | :--- | :--- | :--- |
 | **CSAT (Customer Satisfaction Score)** | A quick rating (usually 1 to 5 stars) asking clients or users how happy they are with your work right now. | A sudden dip in CSAT is an early smoke alarm before a client cancels. |
-| **Scope Creep** | When tiny 'can we also add this real quick?' requests quietly pile up until a project blows past its budget and deadline. | Handling scope politely with clear trade-offs ('yes, if we move X to Phase 2') protects both quality and sanity. |
+| **Scope Creep** | When tiny 'can we also add this real quick?' requests pile up until a project blows past its budget and deadline. | Handling scope politely with clear trade-offs ('yes, if we move X to Phase 2') protects both quality and sanity. |
 | **API (Application Programming Interface)** | A structured digital waiter that lets one app safely request live data (like weather, sports scores, or stock quotes) from another server. | Lets lightweight static web tools pull live real-world data without maintaining giant databases. |
 
 ## 6. Tips, URL Parameters & Local Preview

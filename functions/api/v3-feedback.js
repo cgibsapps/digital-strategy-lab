@@ -1,7 +1,7 @@
 /**
- * Cloudflare Pages Edge Function — The Pairing Engine v3 Closed-Loop Feedback Logger
+ * Cloudflare Pages Edge Function, The Pairing Engine v3 Closed-Loop Feedback Logger
  * Route: POST /api/v3-feedback
- * Privacy: Zero PII, zero user IDs, zero IP addresses — logs aggregate anonymized item counts only.
+ * Privacy: Zero PII, zero user IDs, zero IP addresses, logs aggregate anonymized item counts only.
  *
  * Optional Binding:
  *   env.PAIRING_V3_DB (Cloudflare D1 database initialized with docs/pairing-v3-d1-schema.sql)

@@ -6,11 +6,11 @@
   "parentTitle": "Our Human Batteries",
   "track": "Track 04 • Everyday Life & Culture",
   "oneLiner": "Map your 7-day workouts, expose the moderate-hard 'Gray Zone' trap, scale recovery capacity by life stress, and project 12-week Fitness vs. Fatigue with ACWR guardrails.",
-  "problem": "Going hard every workout spikes fatigue faster than fitness can adapt—causing the classic Week-5 burnout stall.",
-  "analogy": "Think of aerobic training like building savings: slow Zone 2 deposits compound quietly, while constant high-intensity withdrawals overdraft your recovery account.",
+  "problem": "Going hard every workout spikes fatigue faster than fitness can adapt, causing the classic Week-5 burnout stall.",
+  "analogy": "Think of aerobic training like building savings: slow Zone 2 deposits compound silently, while constant high-intensity withdrawals overdraft your recovery account.",
   "ingredients": {
     "staticData": "js/data/trainingPresets.js holds session intensity multipliers and 3 presets (All-Out Burnout, 80/20 Polarized, Busy-Week Min Dose).",
-    "liveFeeds": "None — 100% browser-local Banister Fitness–Fatigue & ACWR projection.",
+    "liveFeeds": "None: 100% browser-local Banister Fitness–Fatigue & ACWR projection.",
     "storagePrivacy": "Syncs Life Stress modifier with your shared Energy Profile in localStorage."
   },
   "howItWorksSteps": [

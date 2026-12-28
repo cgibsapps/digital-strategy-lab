@@ -1,15 +1,15 @@
-# The Place Ledger — Detailed Project Guide & Step-by-Step User Manual (v3.0 · Complete 3-Wing, 10-Module Suite)
+# The Place Ledger, Detailed Project Guide & Step-by-Step User Manual (v3.0 · Complete 3-Wing, 10-Module Suite)
 
 **Live Workbench URL:** `https://cgibsonlab.com/projects/place-ledger/` (Clean shortcuts: `https://cgibsonlab.com/places` · `https://cgibsonlab.com/place-ledger`)  
 **Domain:** Housing, Urbanism & Physical Space | **Architecture:** 3-Wing Flagship Workbench (10 Live Modules)
 
 ---
 
-## 1. What The Place Ledger Is (Plain-English Overview)
+## 1. What The Place Ledger Is (Overview)
 **The Place Ledger** is a 100% browser-side Housing, Urbanism & Physical Space Workbench that strips away sticker-price illusions when deciding where and how to live. Instead of looking only at rent or home prices, it compares places across four honest currencies:
 1. **Total Cash (H+T + Taxes):** Housing, true vehicle ownership (depreciation, insurance, fuel, repairs, parking), transit/rideshare, state/local tax shifts, and upfront moving friction.
 2. **Waking Life-Hours:** Unpaid highway commuting, car errands, and weekend house/yard chores converted into full 16-hour waking days and your **True Effective Hourly Wage**.
-3. **Usable Physical Space:** Separating daily lived-in rooms from dusty idle overhead—and counting walkable parks, cafes, libraries, and patios as your shared neighborhood living room.
+3. **Usable Physical Space:** Separating daily lived-in rooms from dusty idle overhead, and counting walkable parks, cafes, libraries, and patios as your shared neighborhood living room.
 4. **Real-World Belonging & Urban Physics:** Testing 15-minute block geometry, contrasting online niche precision against physical third places, mapping your 7-day orbit porosity, exposing the hidden parking tax, and sizing the 12–24 month **Social Rebuild Lag** when relocating.
 
 ---
@@ -30,7 +30,7 @@ projects/place-ledger/
 ├── styles.css                           # Editorial Architectural Field-Ledger theme + responsive mobile compaction
 ├── data/
 │   ├── placeBenchmarks.js               # 20 U.S. walkable & car-dependent cities (rent, home, taxes, career density), 4 presets
-│   └── jargonAdditions.json             # 30 plain-English housing, finance, mobility & urbanism tooltips
+│   └── jargonAdditions.json             # 30 clear housing, finance, mobility & urbanism tooltips
 └── js/
     ├── main.js                          # 3-Wing switcher, ?wing=1|2|3, ?module=, ?embed=true, Shared Profile sync
     ├── state.js                         # Backwards-compatible localStorage state across all 10 modules
@@ -62,7 +62,7 @@ projects/place-ledger/
 ```
 
 ### Privacy & Persistence
-- Runs **100% locally in your browser** with zero APIs, zero servers, and zero logins.
+- Runs **100% locally in your browser** with zero APIs, zero servers, and no logins.
 - All edits persist privately under `localStorage` key `cgibsonlab_suite_ctx_place-ledger_v1`. Click **Reset** in the header anytime to restore factory late-2026 defaults.
 
 ---
@@ -71,7 +71,7 @@ projects/place-ledger/
 
 ### Shared Shell Controls
 1. **Shared Place Profile (`Edit Profile & Presets ▾`):** Pick one of 4 household presets (*DC Urban Pro*, *Growing Family*, *Quiet Remote Homebody*, *Two-Car Suburb Illusion*) or set your own income, adults, cities, and horizon. Every module updates immediately.
-2. **3-Wing Switcher:** Switch seamlessly between **Wing 01 (01–03)**, **Wing 02 (04–08)**, and **Wing 03 Capstones (09–10)**, step sequentially with **Previous / Next**, or share any direct `?module=<slug>` link via **Copy Module Link**.
+2. **3-Wing Switcher:** Switch smoothly between **Wing 01 (01–03)**, **Wing 02 (04–08)**, and **Wing 03 Capstones (09–10)**, step sequentially with **Previous / Next**, or share any direct `?module=<slug>` link via **Copy Module Link**.
 
 ### Wing 01 · Money, Cars & City Math (01–03)
 - **01 · Big City Worth-It Grader (`?module=worth-it-grader`):** Flip **Sticker Rent Only** vs. **Reveal Hidden Costs (H+T + Time)**, tune rents, car counts, commute hours, time valuation (`0%–100%`), and 10 priority sliders to see your **A+ to C** grade and SVG Quadrant pin.
@@ -89,10 +89,10 @@ projects/place-ledger/
 - **09 · Commute & Errand Time Thief (`?module=commute-time-thief`):**
   1. Tap a preset (*Suburban Car Commuter*, *Hybrid Metro / Walkable*, *100% Remote*, or *Super-Commuter Trap*) or dial your one-way commute minutes, in-office days, weekly car errands, monthly transport spend, travel mode, and reclaimable reading/exercise %.
   2. Inspect your **365-Day Waking Year Wall** (each terracotta square = one full 16-hour waking day stolen by traffic/car errands; each teal square = reclaimed reading/exercise time).
-  3. Read the **Effective Hourly Wage Waterfall** to see how unpaid travel hours and transport bills compress your nominal after-tax hourly pay—plus the exact monthly rent premium that would break even.
+  3. Read the **Effective Hourly Wage Waterfall** to see how unpaid travel hours and transport bills compress your nominal after-tax hourly pay, plus the exact monthly rent premium that would break even.
   4. Click **Copy Audit** to copy your waking-day and wage summary.
 - **10 · Relocation Reality Simulator (`?module=relocation-simulator`):**
-  1. Pick one of 4 real-world test moves (*DC → North Dallas*, *NYC → Chicago*, *DC → Raleigh Family + Roots*, or *Sunbelt Suburb → DC Career Leap*)—or click **Sync Top Profile** to pull your exact Place A & Place B cities from the Shared Profile.
+  1. Pick one of 4 real-world test moves (*DC → North Dallas*, *NYC → Chicago*, *DC → Raleigh Family + Roots*, or *Sunbelt Suburb → DC Career Leap*), or click **Sync Top Profile** to pull your exact Place A & Place B cities from the Shared Profile.
   2. Set any Origin City → Target City across all 20 curated U.S. benchmarks (each carrying real late-2026 state/local effective income tax rates and employer-density scores), expected salary change (`-20%` to `+30%`), horizon (`2–10 years`), remote portability, renter vs. home-sale move type, car-buying friction, and existing local roots (`0–100`).
   3. Read the **Stay vs. Move Break-Even Trajectory SVG** comparing Pure Cash & Tax Delta against Full Life-Adjusted Delta (factoring commute hours, career optionality, and the 12–24 month **Social Rebuild Lag**), alongside the **4-Pillar Executive Scorecard**.
   4. Click **Copy Executive Stay-vs-Move Brief** to export your full decision memo.
@@ -100,4 +100,4 @@ projects/place-ledger/
 ---
 
 ## 5. Key Jargon Decoded (30 Live Tooltips)
-Hover or tap any dotted-underline term inside the workbench for a plain-English flashcard covering all 30 built-in terms: **H+T Index**, **Phantom Costs**, **Opportunity Cost**, **Depreciation**, **15-Minute City**, **Third Place**, **Weak Ties**, **Missing Middle**, **Renter Discipline**, **Amortization**, **Closing Friction**, **Tax Productivity**, **Serendipity Dividend**, **Break-Even Mileage**, **Surface Parking Tax**, **Effective Hourly Rate**, **Filter Precision**, **Unplug Fragility**, **Ambient Presence**, **Cost per Used Sq Ft**, **Shared Living Room**, **Orbit Porosity**, **Parking Minimums**, **Unbundled Parking**, **True Effective Wage**, **Dead-Time Tax**, **Moving Friction**, **State Tax Mirage**, **Career Optionality**, and **Social Rebuild Lag**.
+Hover or tap any dotted-underline term inside the workbench for a clear flashcard covering all 30 built-in terms: **H+T Index**, **Phantom Costs**, **Opportunity Cost**, **Depreciation**, **15-Minute City**, **Third Place**, **Weak Ties**, **Missing Middle**, **Renter Discipline**, **Amortization**, **Closing Friction**, **Tax Productivity**, **Serendipity Dividend**, **Break-Even Mileage**, **Surface Parking Tax**, **Effective Hourly Rate**, **Filter Precision**, **Unplug Fragility**, **Ambient Presence**, **Cost per Used Sq Ft**, **Shared Living Room**, **Orbit Porosity**, **Parking Minimums**, **Unbundled Parking**, **True Effective Wage**, **Dead-Time Tax**, **Moving Friction**, **State Tax Mirage**, **Career Optionality**, and **Social Rebuild Lag**.

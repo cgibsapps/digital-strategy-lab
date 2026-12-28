@@ -1,5 +1,5 @@
 /**
- * The Analog Button — Cleanliness, PII, Screen-Free & Duplicate Gate
+ * The Analog Button, Cleanliness, PII, Screen-Free & Duplicate Gate
  * Runs client-side before saving to LocalStorage or posting to Cloudflare D1.
  */
 import { BLOCKED_WORDS, SCREEN_ACTIVITY_HINTS, URL_PATTERN, EMAIL_PATTERN, PHONE_PATTERN } from "../data/blocklist.js";
@@ -115,7 +115,7 @@ export function validateSubmission(draft, existingActivities = []) {
     errors.push("Links and website URLs are not allowed in community activities.");
   }
   if (EMAIL_PATTERN.test(combined) || PHONE_PATTERN.test(combined)) {
-    errors.push("Please remove email addresses or phone numbers—keep submissions anonymous.");
+    errors.push("Please remove email addresses or phone numbers, keep submissions anonymous.");
   }
 
   // Non-vulgar & safety check
@@ -128,7 +128,7 @@ export function validateSubmission(draft, existingActivities = []) {
   const lowerCombined = `${title} ${prompt}`.toLowerCase();
   const screenHit = SCREEN_ACTIVITY_HINTS.find(h => lowerCombined.includes(h));
   if (screenHit) {
-    errors.push(`"${screenHit}" sounds like a screen activity—The Analog Button is strictly phone- and screen-free.`);
+    errors.push(`"${screenHit}" sounds like a screen activity, The Analog Button is strictly phone- and screen-free.`);
   }
 
   // Near-duplicate check against existing pool

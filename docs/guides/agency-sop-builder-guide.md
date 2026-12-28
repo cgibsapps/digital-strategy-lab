@@ -1,14 +1,14 @@
-# Agency SOP & Offboarding Builder — Complete Guide & Step-by-Step User Manual
+# Agency SOP & Offboarding Builder, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 06 — Building & Checking Better Websites and Emails  
+**Track:** Track 06, Building & Checking Better Websites and Emails  
 **Category Tag:** Documentation • Offboarding  
 **Live Tool:** `https://cgibsonlab.com/projects/agency-sop-builder/`  
 **Source Folder:** `/projects/agency-sop-builder/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/agency-sop-builder))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Generate clean client handover guides, Git notes, and repeatable team SOPs so nothing lives only inside one person’s head.
 
@@ -34,8 +34,8 @@ Eliminate tribal knowledge and repetitive post-launch emails: customize four age
 | `js/components/sopConfig.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/components/sopOutput.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/data/sopPlaybooks.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: Local-to-Flywheel Git & Child Theme SOP, 1. Local Environment & Repo Setup, 2. Branching & Clean Coding Standards, 3. Staging Deploy & Creative QA, 4. Production Release Hygiene). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine — key functions: `escapeHtml, slugify, buildMarkdownSop, copyToClipboard`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine, key functions: `escapeHtml, slugify, buildMarkdownSop, copyToClipboard`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
@@ -44,7 +44,7 @@ Eliminate tribal knowledge and repetitive post-launch emails: customize four age
 1. When workflows only live in one developer's head, new hires struggle to ramp up and clients keep emailing support for basic photo or text edits after launch.
 2. Choose from four essential WordPress playbooks (Git setup, launch security, client editing guide, and monthly updates), plug in agency and client names, and copy clean Markdown docs.
 3. Turns individual good habits into repeatable team playbooks and friendly client guides that reduce support volume.
-4. In fast-moving creative agencies, documentation is usually the first thing skipped—until a developer goes on vacation or a new hire inherits 15 client WordPress sites with no written workflow. Meanwhile, clients feel way more confident after launch when you hand them a clear, jargon-free 1-page editing guide instead of just an admin login.
+4. In fast-moving creative agencies, documentation is usually the first thing skipped, until a developer goes on vacation or a new hire inherits 15 client WordPress sites with no written workflow. Meanwhile, clients feel way more confident after launch when you hand them a clear 1-page editing guide instead of just an admin login.
 5. This builder generates both internal engineering SOPs and friendly client offboarding guides customized to your exact hosting stack in seconds.
 6. Switch between 4 essential playbooks: Start on Local-to-Flywheel Git & Child Theme SOP , then click WordPress Launch Security Hardening SOP , Post-Launch Client Divi Editing Guide , and Safe Monthly Plugin Update SOP .
 7. Customize for any real client: Type a different Agency Name , Client Name , Domain , or Hosting Provider and watch every command, step, and contact note update live.
@@ -84,11 +84,11 @@ Use these controls to run checks, add/remove custom rows, reset defaults, copy f
 
 ## 5. Key Jargon Decoded (Live Hover/Tap Tooltips Inside This Tool)
 
-Every specialized term below is automatically underlined with a dotted accent inside the live tool—hover (desktop) or tap (mobile) any of them for a quick plain-English explanation:
+Every specialized term below is automatically underlined with a dotted accent inside the live tool, hover (desktop) or tap (mobile) any of them for a quick explanation:
 
-| Term | Plain-English Meaning | Why It Matters |
+| Term | What It Means | Why It Matters |
 | :--- | :--- | :--- |
-| **SOP (Standard Operating Procedure)** | A simple, step-by-step written checklist showing how a team repeats a task cleanly every time—even if someone is out sick. | Turns messy tribal knowledge into a repeatable, stress-free workflow. |
+| **SOP (Standard Operating Procedure)** | A simple, step-by-step written checklist showing how a team repeats a task cleanly every time, even if someone is out sick. | Turns messy tribal knowledge into a repeatable, stress-free workflow. |
 
 ## 6. Tips, URL Parameters & Local Preview
 

@@ -5,12 +5,12 @@
   "parentWorkbench": "our-human-batteries",
   "parentTitle": "Our Human Batteries",
   "track": "Track 04 • Everyday Life & Culture",
-  "oneLiner": "Map your biological alertness wave from chronotype, morning outdoor light, and evening screen exposure—then drag workday blocks to crush calendar friction.",
+  "oneLiner": "Map your biological alertness wave from chronotype, morning outdoor light, and evening screen exposure, then drag workday blocks to crush calendar friction.",
   "problem": "Most calendars put routine email during morning analytical peaks and schedule hard strategy inside the biological 2:30 PM dip.",
   "analogy": "Think of your workday like sailing: putting deep work inside your morning peak sails with the wind, while forcing strategy at 2:30 PM rows straight into the tide.",
   "ingredients": {
     "staticData": "js/data/circadianPresets.js defines the 4 workday block archetypes (Deep Strategy, Admin, Workout, Tough Conversation) and aligned/misaligned presets.",
-    "liveFeeds": "None — 100% browser-local Two-Process circadian simulation.",
+    "liveFeeds": "None: 100% browser-local Two-Process circadian simulation.",
     "storagePrivacy": "Syncs Wake Time and Chronotype via browser localStorage."
   },
   "howItWorksSteps": [

@@ -6,9 +6,9 @@
  * industry has 1 to 3 observable, physical, or economic "determining factors" that
  * cause revenue and stock prices to move BEFORE Wall Street's earnings report arrives.
  *
- * Pick ANY of the 16 industries below—or type ANY custom industry/topic—and this
+ * Pick ANY of the 16 industries below, or type ANY custom industry/topic, and this
  * engine identifies the exact governing determining factor, explains the strategy in
- * high-school-level plain English, shows where to check it free, and maps key tickers.
+ * direct everyday terms, shows where to check it free, and maps key tickers.
  */
 
 export const UNIVERSAL_INDUSTRIES = [
@@ -43,7 +43,7 @@ export const UNIVERSAL_INDUSTRIES = [
             'A geopolitical flare-up around Taiwan disrupts global chip shipments overnight.'
         ],
         killSwitch: 'TSMC monthly revenue growth turns negative year-over-year for 2 straight months AND two major cloud giants cut capex guidance.',
-        horizonLabel: '1–4 Years (Fast Cycles — Watch Monthly Sales Closely)',
+        horizonLabel: '1–4 Years (Fast Cycles, Watch Monthly Sales Closely)',
         sCurveStage: 'Vertical Mass Adoption (Core AI) → Early Industrial (Physical AI)'
     },
     {
@@ -53,9 +53,9 @@ export const UNIVERSAL_INDUSTRIES = [
         matchRegex: /hous|real estate|homebuild|mortgage|reit|lumber|rent|property|construct/i,
         analogyShort: '30-Year Mortgage Rates & Monthly Permits → Predicts Homebuilders & Real Estate',
         determiningFactor: 'Weekly 30-Year Fixed Mortgage Rates + Weekly MBA Mortgage Purchase Applications + Monthly U.S. Building Permits & Lumber Futures',
-        whyItWorksPlain: 'Almost nobody buys a house with cash—they buy a monthly payment. When 30-year mortgage rates climb above 7%, buyers freeze up immediately; when rates drop toward 6%, sidelined families rush back in within weeks. Watching weekly mortgage rates and monthly building permits tells you whether homebuilder profits are about to boom or stall months before quarterly earnings.',
+        whyItWorksPlain: 'Almost nobody buys a house with cash, they buy a monthly payment. When 30-year mortgage rates climb above 7%, buyers freeze up immediately; when rates drop toward 6%, sidelined families rush back in within weeks. Watching weekly mortgage rates and monthly building permits tells you whether homebuilder profits are about to boom or stall months before quarterly earnings.',
         whereToCheckFree: 'Freddie Mac PMMS (free every Thursday), U.S. Census Housing Starts/Permits (monthly), and CME Lumber Futures',
-        late2026Pulse: 'With the Fed lifting rates to 4.15% in Dec 2026, 30-year mortgages sit near 7.15%–7.32% and Nov housing starts dipped 7.1% to 1.19M—classic rate-choked squeeze.',
+        late2026Pulse: 'With the Fed lifting rates to 4.15% in Dec 2026, 30-year mortgages sit near 7.15%–7.32% and Nov housing starts dipped 7.1% to 1.19M, classic rate-choked squeeze.',
         keyTickers: { core: 'DHI', proxy: 'LEN', challenger: 'HD', hedge: 'BLDR' },
         supplyChainLayers: [
             { layer: '1. Raw Inputs', who: 'Timber/lumber mills, copper wiring, concrete, and developable zoned land.' },
@@ -65,7 +65,7 @@ export const UNIVERSAL_INDUSTRIES = [
         ],
         sovereignContext: 'Controlled indirectly by Federal Reserve interest-rate policy, local zoning/permitting laws, and tariffs on Canadian lumber and imported appliances.',
         consensusLine: 'With 7%+ mortgage rates and the Fed still fighting ~3.7% inflation, investors think housing is stuck in the mud.',
-        mispricingThesis: 'America still faces a multi-million-home physical shortage—so big builders with cheap financing programs take market share from frozen existing-home sellers and soar the moment rates ease.',
+        mispricingThesis: 'America still faces a multi-million-home physical shortage, so big builders with cheap financing programs take market share from frozen existing-home sellers and soar the moment rates ease.',
         catalysts: [
             { leg: 'Leg 1', prob: 'Medium', text: 'Inflation cools enough for the Fed to pause rate hikes, letting 30-year mortgage rates drift back toward 6.25%–6.5%.' },
             { leg: 'Leg 2', prob: 'High', text: 'Large national builders keep capturing share because existing homeowners refuse to give up their old 3% mortgages.' },
@@ -94,12 +94,12 @@ export const UNIVERSAL_INDUSTRIES = [
         supplyChainLayers: [
             { layer: '1. Fuel & Planes', who: 'Jet fuel refiners and the Boeing / Airbus aircraft duopoly (massive multi-year delivery backlogs).' },
             { layer: '2. Boring Chokepoint (★ Pick-and-Shovel)', who: 'Jet-engine maintenance & spare parts (GE Aerospace, Heico) that airlines legally MUST buy to stay flying.' },
-            { layer: '3. Carriers & Cruise Lines', who: 'Delta, United, Royal Caribbean—fighting over profitable loyalty credit-card programs.' },
+            { layer: '3. Carriers & Cruise Lines', who: 'Delta, United, Royal Caribbean, fighting over profitable loyalty credit-card programs.' },
             { layer: '4. Booking Platforms', who: 'Booking Holdings and Expedia capturing high-margin travel search fees.' }
         ],
         sovereignContext: 'Shaped by FAA aircraft safety/production caps, airport slot rules, international airspace closures, and energy sanctions driving fuel prices.',
         consensusLine: 'Investors treat airlines as risky, fuel-sensitive stocks that always get hurt when oil spikes or consumers cut back.',
-        mispricingThesis: 'Aircraft delivery backlogs at Boeing/Airbus physically cap how many seats airlines can add—preventing the old price wars—while loyalty credit cards turn top airlines into steady cash machines.',
+        mispricingThesis: 'Aircraft delivery backlogs at Boeing/Airbus physically cap how many seats airlines can add, preventing the old price wars, while loyalty credit cards turn top airlines into steady cash machines.',
         catalysts: [
             { leg: 'Leg 1', prob: 'Medium', text: 'Middle East tensions ease and crude/jet-fuel crack spreads drop 15%+, dropping straight into airline profit margins.' },
             { leg: 'Leg 2', prob: 'High', text: 'TSA daily passenger counts keep hitting record highs on business and international travel.' },
@@ -112,7 +112,7 @@ export const UNIVERSAL_INDUSTRIES = [
         ],
         killSwitch: 'TSA passenger volume drops year-over-year for 4 straight weeks WHILE jet fuel prices stay elevated.',
         horizonLabel: '3–18 Months (Tactical Fuel & Travel Cycle)',
-        sCurveStage: 'Mature Cyclical — Pick-and-Shovel Parts Outperform Carriers Long Term'
+        sCurveStage: 'Mature Cyclical, Pick-and-Shovel Parts Outperform Carriers Long Term'
     },
     {
         id: 'agriculture-food',
@@ -121,7 +121,7 @@ export const UNIVERSAL_INDUSTRIES = [
         matchRegex: /agri|farm|food|crop|grain|corn|wheat|fertilizer|grocer|coffee|cocoa|meat/i,
         analogyShort: 'Midwest/Brazil Rainfall & Fertilizer Costs → Predicts Grain, Farm Gear & Food Stocks',
         determiningFactor: 'U.S. Drought Monitor & Brazil Rainfall Maps + Natural Gas / Fertilizer Prices + Monthly USDA WASDE Crop Reports',
-        whyItWorksPlain: 'This is the cousin of Saverin’s weather-to-oil trade: weather literally grows the world’s food. A two-week drought in Iowa or Brazil shrinks corn and soybean harvests, lifting crop prices—which gives farmers extra cash to buy tractors and fertilizer, while squeezing packaged-food brands whose ingredient costs jump.',
+        whyItWorksPlain: 'This is the cousin of Saverin’s weather-to-oil trade: weather literally grows the world’s food. A two-week drought in Iowa or Brazil shrinks corn and soybean harvests, lifting crop prices, which gives farmers extra cash to buy tractors and fertilizer, while squeezing packaged-food brands whose ingredient costs jump.',
         whereToCheckFree: 'U.S. Drought Monitor (free weekly), USDA Monthly WASDE Crop Report, and CME Corn/Soybean/Wheat Futures',
         late2026Pulse: 'Tariff skirmishes create export friction for U.S. crops, while elevated energy/natural gas prices raise nitrogen fertilizer production costs.',
         keyTickers: { core: 'DE', proxy: 'NTR', challenger: 'CF', hedge: 'COST' },
@@ -155,7 +155,7 @@ export const UNIVERSAL_INDUSTRIES = [
         matchRegex: /ship|freight|truck|cargo|logist|rail|port|container|supply chain|ups|fedex/i,
         analogyShort: 'Container Freight Rates & Canal Delays → Predicts Shipping & Supply-Chain Inflation',
         determiningFactor: 'Weekly Drewry World Container Index + Baltic Dry Index + Red Sea / Panama Canal Transit Delays + Cass Freight Index',
-        whyItWorksPlain: 'Over 80% of everything you own rode on a ship or a truck. When canal droughts or Red Sea attacks force ships to sail 14 extra days around Africa, it eats up global ship supply and makes container shipping prices double or triple overnight—showing up in shipping-company profits and retail inflation months later.',
+        whyItWorksPlain: 'Over 80% of everything you own rode on a ship or a truck. When canal droughts or Red Sea attacks force ships to sail 14 extra days around Africa, it eats up global ship supply and makes container shipping prices double or triple overnight, showing up in shipping-company profits and retail inflation months later.',
         whereToCheckFree: 'Drewry World Container Index (weekly free summary), FreightWaves SONAR public briefs, and Cass Freight Index',
         late2026Pulse: 'ISM reported 13 of 14 manufacturing industries saw slower supplier deliveries (91-day lead times) amid tariffs and ongoing Middle East maritime tension.',
         keyTickers: { core: 'UNP', proxy: 'ZIM', challenger: 'UPS', hedge: 'HII' },
@@ -167,7 +167,7 @@ export const UNIVERSAL_INDUSTRIES = [
         ],
         sovereignContext: 'Directly whipsawed by U.S. Section 301 tariffs (causing pre-tariff shipping rushes followed by air pockets) and naval escort budgets.',
         consensusLine: 'Investors fear tariffs will shrink global trade volumes and hurt freight companies.',
-        mispricingThesis: 'Tariffs don’t kill trade—they reroute it across longer, messier paths (Vietnam, India, Mexico), creating higher logistics complexity and steady domestic rail/intermodal volume.',
+        mispricingThesis: 'Tariffs don’t kill trade, they reroute it across longer, messier paths (Vietnam, India, Mexico), creating higher logistics complexity and steady domestic rail/intermodal volume.',
         catalysts: [
             { leg: 'Leg 1', prob: 'High', text: 'Prolonged ISM manufacturing expansion (55%+) lifts U.S. trucking and rail carload volumes.' },
             { leg: 'Leg 2', prob: 'Medium', text: 'Canal or sea-lane bottlenecks keep ocean container spot rates well above break-even.' },
@@ -180,7 +180,7 @@ export const UNIVERSAL_INDUSTRIES = [
         ],
         killSwitch: 'Spot container freight rates and U.S. rail carloads both fall steadily for 3 consecutive months.',
         horizonLabel: '3–18 Months (Fast Freight Rate Cycles)',
-        sCurveStage: 'Mature Physical Backbone — Watch Spot Rates, Don’t Buy Peaks'
+        sCurveStage: 'Mature Physical Backbone, Watch Spot Rates, Don’t Buy Peaks'
     },
     {
         id: 'banking-credit',
@@ -191,12 +191,12 @@ export const UNIVERSAL_INDUSTRIES = [
         determiningFactor: '2-Year vs. 10-Year Treasury Yield Curve Spread + High-Yield Credit Spreads + Weekly Fed Bank Lending & Credit-Card Delinquencies',
         whyItWorksPlain: 'Banks make their core money borrowing cheap short-term money (your savings account) and lending it out at higher long-term rates (mortgages and business loans). Watch two free dials: if long-term rates sit nicely above short-term rates, bank profits widen; if credit-card and corporate loan delinquencies jump, banks have to set aside cash for bad loans.',
         whereToCheckFree: 'FRED Yield Curve (T10Y2Y), FRED High-Yield Credit Spreads (BAMLH0A0HYM2), and Fed H.8 Weekly Bank Data',
-        late2026Pulse: 'Fed pushed reserve rates to 4.15% in Dec 2026 with strong 2.9% GDP growth—keeping net interest income healthy while making credit-spread monitoring critical.',
+        late2026Pulse: 'Fed pushed reserve rates to 4.15% in Dec 2026 with strong 2.9% GDP growth, keeping net interest income healthy while making credit-spread monitoring critical.',
         keyTickers: { core: 'JPM', proxy: 'GS', challenger: 'V', hedge: 'BRK.B' },
         supplyChainLayers: [
             { layer: '1. Central Bank Gravity', who: 'Federal Reserve interest rates and global liquidity conditions.' },
             { layer: '2. Boring Chokepoint (★ Pick-and-Shovel)', who: 'Payment rails (Visa, Mastercard), credit bureaus (FICO), and exchange/clearinghouses (CME, ICE) that collect tiny toll fees with zero loan-default risk.' },
-            { layer: '3. Money-Center Banks', who: 'JPMorgan, Bank of America, Goldman Sachs—profiting from lending, trading, and M&A.' },
+            { layer: '3. Money-Center Banks', who: 'JPMorgan, Bank of America, Goldman Sachs, profiting from lending, trading, and M&A.' },
             { layer: '4. Consumer Fintechs', who: 'Digital wallets and buy-now-pay-later apps fighting for everyday users.' }
         ],
         sovereignContext: 'Tightly governed by Federal Reserve capital rules, stress tests, and deregulation vs. consumer-protection swings in Washington.',
@@ -214,7 +214,7 @@ export const UNIVERSAL_INDUSTRIES = [
         ],
         killSwitch: 'High-yield credit spreads blow out above 5.5% AND major bank loan-loss provisions jump sharply.',
         horizonLabel: '6 Months – 4 Years (Rate & Credit Cycle)',
-        sCurveStage: 'Mature Core Economy — Payment Rails & Tokenized Settlement Evolving'
+        sCurveStage: 'Mature Core Economy, Payment Rails & Tokenized Settlement Evolving'
     },
     {
         id: 'pharma-biotech',
@@ -235,7 +235,7 @@ export const UNIVERSAL_INDUSTRIES = [
         ],
         sovereignContext: 'Dominated by FDA approval standards, Medicare drug-price negotiations, and bipartisan U.S. Biosecure rules shifting drug manufacturing out of China.',
         consensusLine: 'Investors crowd into headline weight-loss winners while avoiding smaller biotechs because high interest rates make R&D expensive.',
-        mispricingThesis: 'The quiet pick-and-shovel winners—robotic surgery platforms and domestic lab/biomanufacturing suppliers—compound steadily without single-drug FDA binary gamble risk.',
+        mispricingThesis: 'The quiet pick-and-shovel winners, robotic surgery platforms and domestic lab/biomanufacturing suppliers, compound steadily without single-drug FDA binary gamble risk.',
         catalysts: [
             { leg: 'Leg 1', prob: 'High', text: 'Robotic surgery and preventative diagnostic adoption keeps growing double digits across hospitals.' },
             { leg: 'Leg 2', prob: 'Medium', text: 'Big Pharma patent cliffs force a wave of cash buyouts of proven mid-sized biotechs.' },
@@ -257,7 +257,7 @@ export const UNIVERSAL_INDUSTRIES = [
         matchRegex: /auto|car|ev\b|electric vehicle|tesla|ford|gm|mobility|robotaxi|battery/i,
         analogyShort: 'Auto Loan Rates, Dealer Inventory & Battery Spot Prices → Predicts Auto/EV Stocks',
         determiningFactor: 'Average New-Car Loan APR + Dealer Days-of-Inventory Supply + Lithium/Battery Pack Spot Prices + Weekly China EV Registrations',
-        whyItWorksPlain: 'Just like houses, most people finance cars. When auto loan rates sit high and dealer lots stack up past 75+ days of unsold cars, automakers are forced to slash prices (crushing profits). Meanwhile, falling lithium battery spot prices steadily make EVs cheaper to build—crossing the Wright’s Law cost line against gas cars.',
+        whyItWorksPlain: 'Just like houses, most people finance cars. When auto loan rates sit high and dealer lots stack up past 75+ days of unsold cars, automakers are forced to slash prices (crushing profits). Meanwhile, falling lithium battery spot prices steadily make EVs cheaper to build, crossing the Wright’s Law cost line against gas cars.',
         whereToCheckFree: 'Cox Automotive Dealer Inventory summaries, FRED Auto Loan Rates, CME Lithium Futures, and monthly U.S. SAAR auto sales',
         late2026Pulse: 'Layered U.S. tariffs shield domestic auto assembly from ultra-cheap Chinese EVs, while ~7%+ financing keeps everyday car buyers picky.',
         keyTickers: { core: 'GM', proxy: 'TSLA', challenger: 'F', hedge: 'MP' },
@@ -291,7 +291,7 @@ export const UNIVERSAL_INDUSTRIES = [
         matchRegex: /retail|consumer|shop|store|e-comm|apparel|brand|walmart|amazon|costco|restaurant/i,
         analogyShort: 'Real Wage Growth, Credit-Card Spend & Foot Traffic → Predicts Retail Winners',
         determiningFactor: 'Wage Growth Minus Inflation (Real Purchasing Power) + Monthly U.S. Retail Sales + Store Foot-Traffic & Import Tariff Schedules',
-        whyItWorksPlain: 'Retail comes down to one simple question: do regular families have extra money left after paying rent, electricity, and groceries? When inflation runs hot (like ~3.7% right now), shoppers trade DOWN to giant value clubs (Costco, Walmart) and cut back on pricey luxury or middle-tier mall brands—visible immediately in monthly retail sales and foot-traffic trackers.',
+        whyItWorksPlain: 'Retail comes down to one simple question: do regular families have extra money left after paying rent, electricity, and groceries? When inflation runs hot (like ~3.7% right now), shoppers trade DOWN to giant value clubs (Costco, Walmart) and cut back on pricey luxury or middle-tier mall brands, visible immediately in monthly retail sales and foot-traffic trackers.',
         whereToCheckFree: 'U.S. Census Monthly Retail Sales Report, BLS CPI vs. Wage Growth, and Walmart/Costco monthly comp-sales updates',
         late2026Pulse: '3.7% inflation and Section 301 import tariffs reward giant scale retailers with domestic supply chains and automated warehouses while squeezing small importers.',
         keyTickers: { core: 'WMT', proxy: 'AMZN', challenger: 'COST', hedge: 'SYM' },
@@ -303,7 +303,7 @@ export const UNIVERSAL_INDUSTRIES = [
         ],
         sovereignContext: 'Directly hit by U.S. import tariffs (10%–35% across Asian manufacturing hubs) and consumer-affordability political pressure.',
         consensusLine: 'Everyone assumes tariffs and inflation hurt all retail equally.',
-        mispricingThesis: 'Inflation actually helps giant membership/value retailers steal permanent market share from weaker chains—while high-margin digital ads and robotic warehouses silently expand their profits.',
+        mispricingThesis: 'Inflation actually helps giant membership/value retailers steal permanent market share from weaker chains, while high-margin digital ads and robotic warehouses silently expand their profits.',
         catalysts: [
             { leg: 'Leg 1', prob: 'High', text: 'Value-focused shoppers keep shifting grocery and essentials spending to scale leaders.' },
             { leg: 'Leg 2', prob: 'High', text: 'High-margin retail advertising and membership fees grow much faster than physical store sales.' },
@@ -315,7 +315,7 @@ export const UNIVERSAL_INDUSTRIES = [
             'Rich 35x–50x valuations on defensive staples like Costco/Walmart compress if rates stay elevated.'
         ],
         killSwitch: 'Same-store customer traffic turns negative AND gross margins shrink from tariff absorption.',
-        horizonLabel: '6 Months – 4 Years (Steady Compounders — Watch Valuation)',
+        horizonLabel: '6 Months – 4 Years (Steady Compounders, Watch Valuation)',
         sCurveStage: 'Mature Industry Transforming via Robotic Logistics & Retail Media'
     },
     {
@@ -325,7 +325,7 @@ export const UNIVERSAL_INDUSTRIES = [
         matchRegex: /software|saas|cyber|cloud|tech|internet|security|data|palantir|microsoft/i,
         analogyShort: 'Enterprise IT Budgets, Cyber Breach Waves & 10-Year Treasury Yield → Predicts Software Stocks',
         determiningFactor: '10-Year U.S. Treasury Yield (Valuation Gravity) + Enterprise CIO IT Budget Surveys + Major Corporate/Government Cyber Breach Events',
-        whyItWorksPlain: 'Software companies have almost zero physical factory costs (75%–85% gross margins!), so weather and oil don’t touch them. Instead, two invisible dials run the show: (1) Interest rates (higher 10-year bond yields shrink what Wall Street will pay for future software profits), and (2) Corporate IT budgets & high-profile hacks—because no CEO ever gets fired for boosting cybersecurity spend after a rival gets hacked.',
+        whyItWorksPlain: 'Software companies have almost zero physical factory costs (75%–85% gross margins!), so weather and oil don’t touch them. Instead, two invisible dials run the show: (1) Interest rates (higher 10-year bond yields shrink what Wall Street will pay for future software profits), and (2) Corporate IT budgets & high-profile hacks, because no CEO ever gets fired for boosting cybersecurity spend after a rival gets hacked.',
         whereToCheckFree: 'FRED 10-Year Treasury Yield (DGS10), CISA Known Exploited Vulnerabilities Alerts (free), and quarterly cloud hyperscaler growth',
         late2026Pulse: 'Rising Fed rates (~4.15%) punish overpriced hype software, forcing investors to demand real AI monetization, free cash flow, and mission-critical lock-in.',
         keyTickers: { core: 'MSFT', proxy: 'CRWD', challenger: 'PLTR', hedge: 'PANW' },
@@ -337,7 +337,7 @@ export const UNIVERSAL_INDUSTRIES = [
         ],
         sovereignContext: 'Driven by strict government cybersecurity rules (CISA, Pentagon Zero-Trust mandates) and defense AI software modernization.',
         consensusLine: 'Market fears AI agents will kill traditional per-seat software subscriptions.',
-        mispricingThesis: 'AI agents actually multiply cybersecurity attack surfaces and data-governance complexity—making security and core AI operating systems MORE indispensable, not less.',
+        mispricingThesis: 'AI agents actually multiply cybersecurity attack surfaces and data-governance complexity, making security and core AI operating systems MORE indispensable, not less.',
         catalysts: [
             { leg: 'Leg 1', prob: 'High', text: 'Rising AI-driven cyberattacks force boards to keep cybersecurity as the #1 protected IT budget line.' },
             { leg: 'Leg 2', prob: 'Medium', text: 'Usage-based AI agent pricing replaces stalled per-seat software billing.' },
@@ -349,7 +349,7 @@ export const UNIVERSAL_INDUSTRIES = [
             'A major software outage damages customer trust overnight.'
         ],
         killSwitch: 'Net Dollar Retention (existing customer renewal + expansion rate) drops below 100% across flagship software leaders.',
-        horizonLabel: '1–5 Years (High-Margin Compounders — Extremely Valuation Sensitive)',
+        horizonLabel: '1–5 Years (High-Margin Compounders, Extremely Valuation Sensitive)',
         sCurveStage: 'Cost-Curve Crossover (Agentic AI & Zero-Trust Security)'
     },
     {
@@ -359,7 +359,7 @@ export const UNIVERSAL_INDUSTRIES = [
         matchRegex: /oil|gas|lng|energy|weather|hurricane|petroleum|refin|power|utilit/i,
         analogyShort: 'Weather Forecasts (HDD/CDD), Hurricanes & Weekly EIA Draws → Predicts Oil, LNG & Power',
         determiningFactor: 'NOAA/ECMWF 14-Day Weather Maps (Heating/Cooling Degree Days) + Gulf Hurricane Tracks + Wednesday EIA Energy Inventories + EU Gas Storage %',
-        whyItWorksPlain: 'This is the classic Eduardo Saverin trade from The Social Network—upgraded for 2026! Physical energy runs on razor-thin storage buffers. When a polar vortex freezes Europe, a brutal heatwave roasts Texas, or a hurricane aims at Gulf refineries, real-world fuel and electricity supplies tighten instantly—moving futures and energy stocks weeks before quarterly earnings.',
+        whyItWorksPlain: 'This is the classic Eduardo Saverin trade from The Social Network, upgraded for 2026! Physical energy runs on razor-thin storage buffers. When a polar vortex freezes Europe, a brutal heatwave roasts Texas, or a hurricane aims at Gulf refineries, real-world fuel and electricity supplies tighten instantly, moving futures and energy stocks weeks before quarterly earnings.',
         whereToCheckFree: 'NOAA 14-Day Forecasts, EIA Weekly Petroleum & Gas Reports (Wed 10:30 AM / Thu 10:30 AM ET), AGSI+ EU Gas Storage, and ERCOT Live Grid',
         late2026Pulse: 'Ongoing Middle East/Iran conflict (10th month) keeps global energy risk elevated while AI data centers add brand-new baseline electricity demand underneath seasonal weather swings.',
         keyTickers: { core: 'XOM', proxy: 'LNG', challenger: 'VST', hedge: 'CEG' },
@@ -393,7 +393,7 @@ export const UNIVERSAL_INDUSTRIES = [
         matchRegex: /grid|transformer|electrical|switchgear|voltage|cooling|substation/i,
         analogyShort: 'Transformer Waitlists & Wholesale PPI → Predicts Grid Hardware Leaders',
         determiningFactor: 'U.S. Transformer Producer Price Index (FRED PPI) + 2-to-4 Year Factory Lead Times + Utility Interconnection Queues',
-        whyItWorksPlain: 'You cannot plug an AI data center or new factory into a wall outlet—it needs giant custom power transformers and switchgear. Because U.S. transformer waitlists are stuck at 2–4 years and factory prices jumped 88%, watching the free government PPI price chart and backlog updates tells you whether equipment makers still hold total pricing power.',
+        whyItWorksPlain: 'You cannot plug an AI data center or new factory into a wall outlet, it needs giant custom power transformers and switchgear. Because U.S. transformer waitlists are stuck at 2–4 years and factory prices jumped 88%, watching the free government PPI price chart and backlog updates tells you whether equipment makers still hold total pricing power.',
         whereToCheckFree: 'FRED Transformer PPI (PCU335311), EIA Grid Monitor, and quarterly backlog updates from GEV / Eaton / Powell',
         late2026Pulse: 'GE Vernova’s electrification backlog topped $42.2B (+60% YoY) while rising household electric bills became a bipartisan post-midterm political priority.',
         keyTickers: { core: 'GEV', proxy: 'POWL', challenger: 'ETN', hedge: 'CLF' },
@@ -427,13 +427,13 @@ export const UNIVERSAL_INDUSTRIES = [
         matchRegex: /mineral|rare earth|magnet|mining|lithium|cobalt|gallium|copper|metal|steel/i,
         analogyShort: 'China Export-License Approvals & Spot Oxide Prices → Predicts Western Refiners',
         determiningFactor: 'China Export-License Approval Rates + NdPr Rare-Earth Oxide Spot Prices + U.S. DOE / EU RESourceEU Offtake Awards',
-        whyItWorksPlain: 'China refines ~90% of the world’s rare-earth magnets needed for fighter jets, EVs, and robots—and uses reversible export permits as leverage. Every time Beijing slows permit approvals or Western governments announce binding non-China price floors, Western refiners and magnet plants re-rate sharply.',
+        whyItWorksPlain: 'China refines ~90% of the world’s rare-earth magnets needed for fighter jets, EVs, and robots, and uses reversible export permits as leverage. Every time Beijing slows permit approvals or Western governments announce binding non-China price floors, Western refiners and magnet plants re-rate sharply.',
         whereToCheckFree: 'Asian Metal / SMM NdPr Spot Trackers, DOE MESC Award Announcements, and EU Critical Raw Materials Act bulletins',
         late2026Pulse: '$500M+ in DOE supply-chain awards (Aug 2026), $70M PROSPECT grants (Dec 2026), and >€2B committed via EU RESourceEU are actively funding non-China midstream plants.',
         keyTickers: { core: 'MP', proxy: 'UUUU', challenger: 'USAR', hedge: 'CLF' },
         supplyChainLayers: [
             { layer: '1. Raw Mines & Industrial Waste', who: 'Existing mines (Mountain Pass) plus coal ash, mine tailings, and scrap magnets.' },
-            { layer: '2. Boring Chokepoint (★ Pick-and-Shovel)', who: 'Midstream chemical separation and refining mills (MP Materials, Energy Fuels’ White Mesa)—the real bottleneck China dominates.' },
+            { layer: '2. Boring Chokepoint (★ Pick-and-Shovel)', who: 'Midstream chemical separation and refining mills (MP Materials, Energy Fuels’ White Mesa), the real bottleneck China dominates.' },
             { layer: '3. Finished Magnets & Traceability', who: 'U.S./EU permanent-magnet factories and FEOC compliance software.' },
             { layer: '4. End Buyers', who: 'Defense primes (Lockheed), robotics builders, and automakers (GM, Tesla).' }
         ],
@@ -471,7 +471,7 @@ export const UNIVERSAL_INDUSTRIES = [
             { layer: '3. Shipyards & Drone Builders', who: 'Huntington Ingalls, General Dynamics, and Kratos attritable drones.' },
             { layer: '4. Sovereign Customers', who: 'U.S. Navy, AUKUS allies (UK/Australia), NATO, and Indo-Pacific partners.' }
         ],
-        sovereignContext: 'Bipartisan survival priority even under a divided Congress—watch actual FY27 Defense Appropriations and the $30B+ DPA request.',
+        sovereignContext: 'Bipartisan survival priority even under a divided Congress, watch actual FY27 Defense Appropriations and the $30B+ DPA request.',
         consensusLine: 'Investors dismiss shipbuilding as slow, low-margin, and perpetually behind schedule.',
         mispricingThesis: 'Legally mandating modular distributed shipbuilding and mass-produced autonomous sea drones opens a fast-growing software & fabrication lane inside an old industry.',
         catalysts: [
@@ -495,7 +495,7 @@ export const UNIVERSAL_INDUSTRIES = [
         matchRegex: /nuclear|uranium|smr|reactor|enrich|haleu|fission/i,
         analogyShort: 'Uranium & Enrichment (SWU) Spot Prices + Power Auctions → Predicts Nuclear Stocks',
         determiningFactor: 'Weekly Uranium (U3O8) & Enrichment (SWU) Spot Prices + PJM Electricity Capacity Auctions + Russian Import Ban Deadlines',
-        whyItWorksPlain: 'A nuclear plant cannot burn raw rocks—uranium has to be mined, converted, and enriched in specialized centrifuges. Because Russia used to supply a huge chunk of Western enrichment and the U.S. legal ban tightens toward 2028, watching weekly uranium/SWU spot prices and regional power-auction clearing prices shows you the exact profit pressure pushing utilities to sign 20-year contracts.',
+        whyItWorksPlain: 'A nuclear plant cannot burn raw rocks, uranium has to be mined, converted, and enriched in specialized centrifuges. Because Russia used to supply a huge chunk of Western enrichment and the U.S. legal ban tightens toward 2028, watching weekly uranium/SWU spot prices and regional power-auction clearing prices shows you the exact profit pressure pushing utilities to sign 20-year contracts.',
         whereToCheckFree: 'Numerco / TradingEconomics Uranium Spot, UxC SWU Market Summaries, and PJM Capacity Auction Results',
         late2026Pulse: 'Speculative pre-revenue SMR startups fell 50%–76% in 2026, creating a dramatic contrast with profitable operating nuclear fleets (CEG) and domestic fuel bottlenecks (LEU, CCJ).',
         keyTickers: { core: 'CEG', proxy: 'LEU', challenger: 'CCJ', hedge: 'BWXT' },
@@ -503,11 +503,11 @@ export const UNIVERSAL_INDUSTRIES = [
             { layer: '1. High-Grade Mines', who: 'Safe Western uranium reserves in Canada/Australia (Cameco).' },
             { layer: '2. Boring Chokepoint (★ Pick-and-Shovel)', who: 'Domestic uranium enrichment centrifuges (Centrus Energy) and nuclear-grade reactor parts (BWXT).' },
             { layer: '3. Operating 24/7 Fleets', who: 'Constellation Energy and Vistra selling real zero-carbon electricity today.' },
-            { layer: '4. Future Startups', who: 'Pre-revenue SMR developers (Oklo, NuScale)—watch closely, don’t confuse 2032 dreams with 2027 cash.' }
+            { layer: '4. Future Startups', who: 'Pre-revenue SMR developers (Oklo, NuScale), watch closely, don’t confuse 2032 dreams with 2027 cash.' }
         ],
         sovereignContext: 'Protected by federal Nuclear Production Tax Credits (revenue floor), Russian uranium import bans, and billions in DOE domestic enrichment funding.',
         consensusLine: 'After the 2026 SMR stock crash, skeptics assume nuclear is "always 10 years away."',
-        mispricingThesis: 'Existing nuclear fleets and U.S. uranium enrichment are NOT 10 years away—they are profitable, sold-out physical bottlenecks needed right now.',
+        mispricingThesis: 'Existing nuclear fleets and U.S. uranium enrichment are NOT 10 years away, they are profitable, sold-out physical bottlenecks needed right now.',
         catalysts: [
             { leg: 'Leg 1', prob: 'High', text: 'Additional 20-year hyperscaler nuclear power contracts lock in premium electricity pricing.' },
             { leg: 'Leg 2', prob: 'High', text: 'DOE disburses domestic enrichment funding as Russian import waivers tighten.' },
@@ -529,9 +529,9 @@ export const UNIVERSAL_INDUSTRIES = [
         matchRegex: /robot|physical ai|automat|factory|manufactur|humanoid|warehouse/i,
         analogyShort: 'ISM New Orders PMI & Skilled-Labor Wages → Predicts Robotics & Automation Stocks',
         determiningFactor: 'Monthly ISM Manufacturing New Orders Index (above 50 = growth!) + Skilled-Worker Wage Inflation + U.S. Factory Reshoring Permits',
-        whyItWorksPlain: 'Factories and warehouses buy robots for simple math: when factories get busy (ISM New Orders above 50) AND human labor stays scarce and expensive, buying a robot pays for itself fast. The monthly ISM Manufacturing report drops on the 1st business day of every month at 10 AM ET—giving you an early green light for automation orders.',
+        whyItWorksPlain: 'Factories and warehouses buy robots for simple math: when factories get busy (ISM New Orders above 50) AND human labor stays scarce and expensive, buying a robot pays for itself fast. The monthly ISM Manufacturing report drops on the 1st business day of every month at 10 AM ET, giving you an early green light for automation orders.',
         whereToCheckFree: 'ISM Manufacturing Report (1st business day monthly, 10 AM ET) & BLS Wage Inflation tracker',
-        late2026Pulse: 'November 2026 ISM Manufacturing PMI hit 55.4% with New Orders surging to 56.9%—an 11-month expansion streak pushing factories straight toward automation.',
+        late2026Pulse: 'November 2026 ISM Manufacturing PMI hit 55.4% with New Orders surging to 56.9%, an 11-month expansion streak pushing factories straight toward automation.',
         keyTickers: { core: 'ROK', proxy: 'SYM', challenger: 'TER', hedge: 'ISRG' },
         supplyChainLayers: [
             { layer: '1. Actuators, Magnets & Vision Chips', who: 'Rare-earth magnets (MP), AI simulation/edge chips (Nvidia), and precision sensors.' },
@@ -560,7 +560,7 @@ export const UNIVERSAL_INDUSTRIES = [
 
 /**
  * Matches ANY user-entered industry/topic string (or sector ID) to the best
- * Universal Industry Causal Proxy blueprint—and if it's a brand-new niche topic
+ * Universal Industry Causal Proxy blueprint, and if it's a brand-new niche topic
  * (like "Coffee", "Space", "Video Games"), builds a clean tailored Causal Proxy
  * blueprint on the fly so the user NEVER hits a dead end!
  */
@@ -596,7 +596,7 @@ export function resolveIndustryCausalBlueprint(queryOrId) {
             { layer: '3. Operators & Platforms', who: `The core businesses turning inputs into products or services in ${niceName}.` },
             { layer: '4. Famous Consumer Brands', who: `The household-name brands fighting loudly over marketing and customer attention.` }
         ],
-        sovereignContext: `Check whether federal grants (DOE, DoD, NSF, USDA), tariffs, or safety regulations are pushing real appropriated cash into—or putting friction on—${niceName}.`,
+        sovereignContext: `Check whether federal grants (DOE, DoD, NSF, USDA), tariffs, or safety regulations are pushing real appropriated cash into, or putting friction on, ${niceName}.`,
         consensusLine: `Most everyday investors only hear about ${niceName} after big headlines hit social media or TV.`,
         mispricingThesis: `Instead of guessing which headline brand wins ${niceName}, look one layer deeper for the unsexy supplier with long waitlists and high switching costs.`,
         catalysts: [
@@ -611,6 +611,6 @@ export function resolveIndustryCausalBlueprint(queryOrId) {
         ],
         killSwitch: `Leading real-world demand drops for 2 straight quarters while profit margins shrink and debt climbs.`,
         horizonLabel: '1–3 Years (Verify S-Curve Stage Before Sizing Up)',
-        sCurveStage: 'Custom Topic — Run Step 02 Forensics to Verify S-Curve Stage'
+        sCurveStage: 'Custom Topic, Run Step 02 Forensics to Verify S-Curve Stage'
     };
 }

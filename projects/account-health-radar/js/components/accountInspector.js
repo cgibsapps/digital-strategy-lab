@@ -25,7 +25,7 @@ export function renderAccountInspector(container, evalAcc) {
     container.innerHTML = `
         <div class="panel-title-row">
             <div>
-                <h2 id="inspectorHeading" class="panel-title">3. Account Simulator &mdash; ${escapeHtml(evalAcc.name)}</h2>
+                <h2 id="inspectorHeading" class="panel-title">3. Account Simulator, ${escapeHtml(evalAcc.name)}</h2>
                 <p style="font-size:0.8rem;color:var(--text-muted);margin:0.2rem 0 0;">
                     ${escapeHtml(evalAcc.vertical)} &bull; ${formatCurrency(evalAcc.mrr)}/mo &bull; Services: ${escapeHtml(evalAcc.services.join(', '))}
                 </p>

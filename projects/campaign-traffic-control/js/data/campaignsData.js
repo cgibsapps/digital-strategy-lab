@@ -33,12 +33,12 @@ export const INITIAL_CAMPAIGNS = [
         id: 'NG-405', title: 'Breaking Wildlife Photo Essay', type: 'Batch Newsletter',
         stage: 'build', sendSlot: 'Fri 2:00 PM ET', segment: 'Wildlife Readers (220k)',
         owner: 'You', blocked: true,
-        blockerText: 'Editorial swapped lead snow-leopard photo 2 hours ago — needs <200KB resize & alt-text update in HTML.'
+        blockerText: 'Editorial swapped lead snow-leopard photo 2 hours ago, needs <200KB resize & alt-text update in HTML.'
     },
     {
         id: 'NG-406', title: 'Paywall Abandonment Recovery', type: 'Triggered Sequence',
         stage: 'qa', sendSlot: 'Automated (2h Delay)', segment: 'Paywall Hitters',
-        owner: 'Teammate (You QA)', blocked: false, blockerText: 'In your Peer QA queue — verify mobile button tap target & UTMs.'
+        owner: 'Teammate (You QA)', blocked: false, blockerText: 'In your Peer QA queue, verify mobile button tap target & UTMs.'
     },
     {
         id: 'NG-407', title: 'History Podcast Launch Alert', type: 'Cross-Promo',

@@ -1,6 +1,6 @@
 {
   "slug": "shattered-glass",
-  "title": "Shattered Glass Will Glitter \u2014 The Editing Rhythm of a Goodbye Letter",
+  "title": "Shattered Glass Will Glitter, The Editing Rhythm of a Goodbye Letter",
   "track": "clear-stories",
   "elements": [
     {
@@ -22,7 +22,7 @@
     {
       "selector": "#glassSvg",
       "name": "Scroll-Fracturing & Sunlit Glass Pane SVG",
-      "whatItDoes": "Draws geometric fracture cracks outward on Beats 04\u201305, then floods the exact same shards with golden-hour light and sparkles on Beat 06.",
+      "whatItDoes": "Draws geometric fracture cracks outward on Beats 04–05, then floods the exact same shards with golden-hour light and sparkles on Beat 06.",
       "behindTheScenes": "Animates `stroke-dashoffset` along 10 SVG crack paths using `getTotalLength()`, then toggles `.is-glittering` and rotates `#sunbeamSweep`.",
       "howToBuild": "A layered inline SVG with `<polygon>` shards, `<path>` fracture lines, and twinkling star paths.",
       "file": "projects/shattered-glass/js/main.js"
@@ -39,7 +39,7 @@
   "buildRecipe": [
     "Build a sticky full-viewport stage holding a handwritten notebook sheet, a diegetic flashback card, and a full-bleed SVG glass fracture layer.",
     "Sync `ScrollCore` beat changes to progressive line highlighting, aspect framing, and bottom Sound Mix HUD bars.",
-    "Animate SVG crack paths via `stroke-dashoffset` across Beats 04\u201305, then sweep a conic-gradient golden sunbeam across the exact same shards in Beat 06.",
+    "Animate SVG crack paths via `stroke-dashoffset` across Beats 04–05, then sweep a conic-gradient golden sunbeam across the exact same shards in Beat 06.",
     "Unlock the Edit & Light Bay on the final screen to compare cut structure and lighting live."
   ]
 }

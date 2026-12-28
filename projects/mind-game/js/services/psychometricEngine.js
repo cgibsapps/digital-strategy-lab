@@ -142,7 +142,7 @@ function buildTopTenCrosswalk(scores, rankedAxes) {
         {
             test: TOP_TEN_TESTS[4].name,
             predictedSignal: `${high5Map[rankedAxes[0].id]} + ${high5Map[rankedAxes[1].id]}`,
-            note: 'Separate the strengths that genuinely recharge you from skills you are good at that quietly drain you.'
+            note: 'Separate the strengths that recharge you from skills you are good at that drain you.'
         },
         {
             test: TOP_TEN_TESTS[5].name,
@@ -180,7 +180,7 @@ function buildTopTenCrosswalk(scores, rankedAxes) {
 
 export function buildMirrorExportText(profile, choices, mode) {
     const lines = [
-        'THE MIND GAME — PERSONAL APTITUDE DOSSIER',
+        'THE MIND GAME, PERSONAL APTITUDE DOSSIER',
         `Mode Completed: ${mode === 'observer' ? 'Observer Console (Live Decoder)' : 'Pure Immersive Mode'}`,
         `Archetype (1 of ${profile.totalArchetypes} Ordered Pairings): ${profile.archetype.title} — "${profile.archetype.subtitle}"`,
         `Primary Engine: ${profile.primaryAxis.label} (${profile.primaryAxis.score}/100) -> Secondary Instrument: ${profile.secondaryAxis.label} (${profile.secondaryAxis.score}/100)`,

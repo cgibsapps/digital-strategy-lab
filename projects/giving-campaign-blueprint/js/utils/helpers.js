@@ -10,7 +10,7 @@ export function escapeHtml(str = '') {
 export function buildBlueprintExport(campaign, checkedAssets) {
     const readyCount = campaign.assets.filter(a => checkedAssets[a.id]).length;
     return [
-        `ADVANCEMENT CAMPAIGN & DONOR UX BLUEPRINT — ${campaign.label.toUpperCase()}`,
+        `ADVANCEMENT CAMPAIGN & DONOR UX BLUEPRINT, ${campaign.label.toUpperCase()}`,
         `Target URL: https://${campaign.urlPath}`,
         `Primary Audience: ${campaign.audience}`,
         `Conversion Goal: ${campaign.goal}`,

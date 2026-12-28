@@ -66,9 +66,9 @@ function renderMeters() {
 function renderScenario() {
     if (state.step >= SCENARIOS.length) {
         const finalScore = Math.round((state.reputation * 0.45) + (state.revenue * 0.30) + ((100 - state.risk) * 0.25));
-        const grade = finalScore >= 85 ? 'A — Enterprise Deliverability Pro'
-            : finalScore >= 70 ? 'B — Solid Program Steward'
-            : 'C — Needs Tighter List Guardrails';
+        const grade = finalScore >= 85 ? 'A, Enterprise Deliverability Pro'
+            : finalScore >= 70 ? 'B, Solid Program Steward'
+            : 'C, Needs Tighter List Guardrails';
 
         dom.scenRoot.innerHTML = `
             <div class="panel-title-row">
@@ -90,7 +90,7 @@ function renderScenario() {
             </div>
 
             <div class="debrief-box">
-                <strong>Key Takeaway:</strong> High-volume email success comes from pairing clear stakeholder pushback with smart compromises&mdash;protecting domain reputation, clean UTM attribution, and subscriber trust so every campaign lands in the primary inbox.
+                <strong>Key Takeaway:</strong> High-volume email success comes from pairing clear stakeholder pushback with smart compromises, protecting domain reputation, clean UTM attribution, and subscriber trust so every campaign lands in the primary inbox.
             </div>
         `;
         return;
@@ -101,7 +101,7 @@ function renderScenario() {
     if (state.lastDebrief) {
         dom.scenRoot.innerHTML = `
             <div class="panel-title-row">
-                <h2 id="scenHead" class="panel-title">ESP Debrief &mdash; Scenario ${state.step + 1}</h2>
+                <h2 id="scenHead" class="panel-title">ESP Debrief, Scenario ${state.step + 1}</h2>
                 <button type="button" class="btn-primary" data-action="next-scenario">
                     ${state.step + 1 < SCENARIOS.length ? 'Next Stakeholder Request →' : 'View Final Scorecard →'}
                 </button>
@@ -171,7 +171,7 @@ dom.scenRoot.addEventListener('click', async (e) => {
     if (copyBtn) {
         const finalScore = Math.round((state.reputation * 0.45) + (state.revenue * 0.30) + ((100 - state.risk) * 0.25));
         const text = [
-            'SEND OR SUPPRESS? — DELIVERABILITY SCORECARD',
+            'SEND OR SUPPRESS? DELIVERABILITY SCORECARD',
             `Overall Program Health: ${finalScore}/100 | Reputation: ${state.reputation} | Revenue: ${state.revenue} | Spam/Unsub Risk: ${state.risk}`,
             '==================================================',
             ...state.history,

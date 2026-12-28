@@ -1,22 +1,22 @@
-# “Beat the Crowds” Travel Finder — Complete Guide & Step-by-Step User Manual
+# “Beat the Crowds” Travel Finder, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 03 — Smart Matchers & Discovery Guides  
+**Track:** Track 03, Smart Matchers & Discovery Guides  
 **Category Tag:** Any Place on Earth • Live Open-Meteo  
 **Live Tool:** `https://cgibsonlab.com/projects/shoulder-season-finder/`  
 **Source Folder:** `/projects/shoulder-season-finder/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/shoulder-season-finder))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Type any city or island on Earth (or browse 36 curated classics and niche gems across all 6 continents) to pull real 12-month climate history and spot the best off-peak months.
 
-Type any city, town, or island on Earth —or browse 36 curated classics and niche gems across all 6 livable continents—to pull real 12-month climate data from Open-Meteo and pinpoint the exact 2–3 shoulder-season months when weather stays great and prices drop 25–40%.
+Type any city, town, or island on Earth, or browse 36 curated classics and niche gems across all 6 livable continents, to pull real 12-month climate data from Open-Meteo and pinpoint the exact 2–3 shoulder-season months when weather stays great and prices drop 25–40%.
 
 ## 2. Why It Works (The Problem, Logic & Takeaway)
 
-* **The Real-World Problem It Solves:** Most travelers book trips during peak summer or holiday weeks—paying top dollar to stand in hour-long museum lines—because it is hard to see which quiet months still have comfortable weather for their exact destination.
+* **The Real-World Problem It Solves:** Most travelers book trips during peak summer or holiday weeks, paying top dollar to stand in hour-long museum lines, because it is hard to see which quiet months still have comfortable weather for their exact destination.
 * **Why This Approach Works:** Type any place worldwide (powered by Open-Meteo Geocoding + 12-month historical Archive API) or filter 36 curated spots across all 6 continents, dial your comfort sliders, inspect the Chart.js seasonality curve, and copy your top travel window.
 * **The Bigger Takeaway:** Chains three keyless public Open-Meteo APIs (Geocoding, Archive, Forecast) with transparent Live vs. Modeled data banners and destination-marketing seasonality UX.
 
@@ -35,20 +35,20 @@ Type any city, town, or island on Earth —or browse 36 curated classics and nic
 | `js/components/controlsBar.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/components/seasonDashboard.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/data/destinationsData.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: All 6 Continents (36), North America (6), South America (6), Europe (6), Africa (6)). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/services/weatherService.js` | Calculation, formatting, scoring, or export engine — key functions: `fetchLiveWeather, searchPlaces, inferContinent, modelSeasonalityCurves, buildCustomDestination`. |
-| `js/utils/seasonMath.js` | Calculation, formatting, scoring, or export engine — key functions: `escapeHtml, fToC, scoreMonths, buildSeasonPlanExport, copyToClipboard`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/services/weatherService.js` | Calculation, formatting, scoring, or export engine, key functions: `fetchLiveWeather, searchPlaces, inferContinent, modelSeasonalityCurves, buildCustomDestination`. |
+| `js/utils/seasonMath.js` | Calculation, formatting, scoring, or export engine, key functions: `escapeHtml, fToC, scoreMonths, buildSeasonPlanExport, copyToClipboard`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
 
 ### Quick-Start Walkthrough (Quick Test Drive & Behind-the-Scenes Notes)
-1. Most travelers book trips during peak summer or holiday weeks—paying top dollar to stand in hour-long museum lines—because it is hard to see which quiet months still have comfortable weather for their exact destination.
+1. Most travelers book trips during peak summer or holiday weeks, paying top dollar to stand in hour-long museum lines, because it is hard to see which quiet months still have comfortable weather for their exact destination.
 2. Type any place worldwide (powered by Open-Meteo Geocoding + 12-month historical Archive API) or filter 36 curated spots across all 6 continents, dial your comfort sliders, inspect the Chart.js seasonality curve, and copy your top travel window.
 3. Chains three keyless public Open-Meteo APIs (Geocoding, Archive, Forecast) with transparent Live vs. Modeled data banners and destination-marketing seasonality UX.
 4. Going to Lisbon in October, Oaxaca in November, or Kotor in May feels like a completely different trip than going in July: hotel rates drop 25–40%, neighborhood restaurants have open tables, and the weather is often better than mid-summer heatwaves.
-5. Now you aren’t limited to a fixed list—type any place you want to visit (like Reykjavik , Savannah , Chiang Mai , or Bend, Oregon ) and the tool dynamically geocodes it, aggregates 365 days of real Open-Meteo temperature and rain data into 12 monthly normals, and builds your shoulder-season sweet spots on the fly.
-6. Type any destination you want: Enter any city or town into Search Any Place on Earth (try Reykjavik , Savannah , or Bariloche ) and click Search Place —the tool pulls real 12-month climate history from Open-Meteo automatically.
+5. Now you aren’t limited to a fixed list, type any place you want to visit (like Reykjavik , Savannah , Chiang Mai , or Bend, Oregon ) and the tool dynamically geocodes it, aggregates 365 days of real Open-Meteo temperature and rain data into 12 monthly normals, and builds your shoulder-season sweet spots on the fly.
+6. Type any destination you want: Enter any city or town into Search Any Place on Earth (try Reykjavik , Savannah , or Bariloche ) and click Search Place, the tool pulls real 12-month climate history from Open-Meteo automatically.
 7. Or explore 36 curated global spots: Click any continent pill (all 6 livable continents) or Niche Gems Only and pick from the dropdown.
 8. Tune your comfort sliders: Adjust Ideal High Temp , Rain Tolerance , and Crowd & Price Priority to watch your Top 3 Sweet-Spot Months and 12-month Chart.js curve recalculate live.
 9. Save your timing plan: Click Copy Shoulder-Season Plan to paste your target travel months and estimated savings into your trip notes.
@@ -78,7 +78,7 @@ Drag any slider left or right to watch every metric, verdict, and visual update 
 * **Crowd & Price Priority** *(range: 1 to 3)*
 
 **6. Text, Number, Date & Paste Inputs**
-* **Search Any Place on Earth:** (`text` input) — e.g. *"Type any city, town, or island (e.g. Reykjavik, Savannah, Chiang Mai, Bend OR)..."*
+* **Search Any Place on Earth:** (`text` input), e.g. *"Type any city, town, or island (e.g. Reykjavik, Savannah, Chiang Mai, Bend OR)..."*
 
 **7. Action, Calculation & Export Buttons**
 Use these controls to run checks, add/remove custom rows, reset defaults, copy formatted summaries, or download files:
@@ -86,11 +86,11 @@ Use these controls to run checks, add/remove custom rows, reset defaults, copy f
 
 ## 5. Key Jargon Decoded (Live Hover/Tap Tooltips Inside This Tool)
 
-Every specialized term below is automatically underlined with a dotted accent inside the live tool—hover (desktop) or tap (mobile) any of them for a quick plain-English explanation:
+Every specialized term below is automatically underlined with a dotted accent inside the live tool, hover (desktop) or tap (mobile) any of them for a quick explanation:
 
-| Term | Plain-English Meaning | Why It Matters |
+| Term | What It Means | Why It Matters |
 | :--- | :--- | :--- |
-| **UX (User Experience)** | How effortless, clear, and enjoyable it feels for a real person to actually use a website or tool from start to finish. | Good UX removes friction so people focus on the answer instead of fighting the interface. |
+| **UX (User Experience)** | How smooth, clear, and enjoyable it feels for a real person to actually use a website or tool from start to finish. | Good UX removes friction so people focus on the answer instead of fighting the interface. |
 | **API (Application Programming Interface)** | A structured digital waiter that lets one app safely request live data (like weather, sports scores, or stock quotes) from another server. | Lets lightweight static web tools pull live real-world data without maintaining giant databases. |
 | **Shoulder Season** | The sweet-spot months right before or right after peak tourist season (like May or September in Europe) when weather is still great but crowds and prices drop sharply. | Often delivers 90% of the peak-season experience for 40% less money and half the lines. |
 

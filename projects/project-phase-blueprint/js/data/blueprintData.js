@@ -85,7 +85,7 @@ export const CLIENT_ARCHETYPES = {
         clientName: 'AegisFlow AI',
         acv: '$18,000 ACV',
         nsmTarget: '25 Organic SQLs & 30% BOFU Share of SERP in 6 Months',
-        summary: 'Series A B2B tech brand with low domain authority and almost no product-led search pages — needs fast credibility and zero wasted spend.',
+        summary: 'Series A B2B tech brand with low domain authority and almost no product-led search pages, needs fast credibility and zero wasted spend.',
         bestPractices: ['Customer Generation', 'Low-Volume High-Intent SEO', 'Content Production', 'AEO / GEO Structure'],
         defaultConstraints: { missingAttribution: true, techDebt: false, longSalesCycle: false, thinSme: true },
         months: [

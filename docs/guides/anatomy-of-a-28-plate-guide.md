@@ -1,10 +1,10 @@
-# Anatomy of a $28 Plate — Why Packed Restaurants Still Close Guide
+# Anatomy of a $28 Plate, Why Packed Restaurants Still Close Guide
 
-## 1. What the Project Is (Plain-English Overview)
-A true *Neal.fun*-style proportional vertical descent (`100px = $1.00`, `2,800px` total physical tower) down an 18th Street NW pasta plate—tracing the 14-hour kitchen clock behind labor and revealing **The Cocktail Subsidy Trap** that explains why restaurants packed every Friday night still suddenly close.
+## 1. What the Project Is (Overview)
+A true *Neal.fun*-style proportional vertical descent (`100px = $1.00`, `2,800px` total physical tower) down an 18th Street NW pasta plate, tracing the 14-hour kitchen clock behind labor and revealing **The Cocktail Subsidy Trap** that explains why restaurants packed every Friday night still suddenly close.
 
 ## 2. Why It Works
-Scrolling physically past 810px of ingredients, 925px of kitchen labor, 580px of rent/utilities, and 345px of card fees before hitting a tiny 140px green strip makes a 5% margin felt in your thumb. Then exposing how two $17 cocktails quietly subsidize the entire kitchen turns restaurant math into an unforgettable story.
+Scrolling physically past 810px of ingredients, 925px of kitchen labor, 580px of rent/utilities, and 345px of card fees before hitting a tiny 140px green strip makes a 5% margin felt in your thumb. Then exposing how two $17 cocktails subsidize the entire kitchen turns restaurant math into an unforgettable story.
 
 ## 3. How It Works Under the Hood
 - `styles.css`: Exact proportional pixel heights (`810px`, `925px`, `580px`, `345px`, `140px`) totaling `2,800px`.
@@ -18,4 +18,4 @@ Scrolling physically past 810px of ingredients, 925px of kitchen labor, 580px of
 ## 5. Key Jargon Decoded
 - **Net Profit Margin:** The sliver of revenue left after every ingredient, paycheck, lease, utility bill, and card fee is paid.
 - **Cocktail Subsidy:** The restaurant economic model where high-margin bar drinks (~70% gross margin) pay for the low-margin kitchen.
-- **Delivery Commission:** The ~25% cut third-party apps deduct from food orders—while stripping away high-margin dine-in drink sales at the same time.
+- **Delivery Commission:** The ~25% cut third-party apps deduct from food orders, while stripping away high-margin dine-in drink sales at the same time.

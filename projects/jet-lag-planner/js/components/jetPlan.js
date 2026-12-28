@@ -4,9 +4,9 @@ export function renderJetPlan(container, { homeTz, destTz, plan }) {
     if (!container || !plan) return;
 
     const dirLabel = plan.direction === 'eastbound'
-        ? `Eastbound (+${plan.absShift}h Clock Advance — Harder Shift)`
+        ? `Eastbound (+${plan.absShift}h Clock Advance, Harder Shift)`
         : plan.direction === 'westbound'
-            ? `Westbound (-${plan.absShift}h Clock Delay — Easier Shift)`
+            ? `Westbound (-${plan.absShift}h Clock Delay, Easier Shift)`
             : 'Same Time Zone (0h Shift)';
 
     const cardsHtml = plan.schedule.map(day => `

@@ -1,14 +1,14 @@
-# “Touch Grass” 20-Minute Side-Quest — Complete Guide & Step-by-Step User Manual
+# “Touch Grass” 20-Minute Side-Quest, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 04 — Personal Planners & Everyday Utilities  
+**Track:** Track 04, Personal Planners & Everyday Utilities  
 **Category Tag:** Offline Timer • Anti-Burnout  
 **Live Tool:** `https://cgibsonlab.com/projects/touch-grass/`  
 **Source Folder:** `/projects/touch-grass/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/touch-grass))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Need a real reset away from Slack and tabs? Generates a quick 20-minute screen-free walk or neighborhood mini-mission with a calm countdown timer.
 
@@ -18,7 +18,7 @@ A self-aware anti-burnout utility from someone who builds web apps all week: pic
 
 * **The Real-World Problem It Solves:** When you finally get a 20-minute break between meetings, decision fatigue makes it far too easy to stay glued to your laptop or scroll your phone instead of actually resetting your brain.
 * **Why This Approach Works:** Choose how many minutes you have (10, 20, or 45), the weather outside, and your current energy level to generate a concrete screen-free side quest with a built-in countdown timer and copyable card.
-* **The Bigger Takeaway:** Reflects grounded team culture and real-world outdoor curiosity—recognizing that the best creative and strategic ideas usually show up after stepping away from the screen.
+* **The Bigger Takeaway:** Reflects grounded team culture and real-world outdoor curiosity, recognizing that the best creative and strategic ideas usually show up after stepping away from the screen.
 
 ## 3. How It Works Under the Hood (Architecture & Capabilities)
 
@@ -34,8 +34,8 @@ A self-aware anti-burnout utility from someone who builds web apps all week: pic
 | `js/components/grassControls.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/components/questCard.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/data/questsData.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: 10 Minutes, 20 Minutes, 45 Minutes, Sunny / Mild, Rainy). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine — key functions: `escapeHtml, formatSeconds, buildQuestExport, copyToClipboard`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/utils/helpers.js` | Calculation, formatting, scoring, or export engine, key functions: `escapeHtml, formatSeconds, buildQuestExport, copyToClipboard`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
@@ -43,9 +43,9 @@ A self-aware anti-burnout utility from someone who builds web apps all week: pic
 ### Quick-Start Walkthrough (Quick Test Drive & Behind-the-Scenes Notes)
 1. When you finally get a 20-minute break between meetings, decision fatigue makes it far too easy to stay glued to your laptop or scroll your phone instead of actually resetting your brain.
 2. Choose how many minutes you have (10, 20, or 45), the weather outside, and your current energy level to generate a concrete screen-free side quest with a built-in countdown timer and copyable card.
-3. Reflects grounded team culture and real-world outdoor curiosity—recognizing that the best creative and strategic ideas usually show up after stepping away from the screen.
+3. Reflects grounded team culture and real-world outdoor curiosity, recognizing that the best creative and strategic ideas usually show up after stepping away from the screen.
 4. Building a 40-tool web portfolio is a lot of screen time. I also volunteer in coastal conservation and firmly believe that sustainable creative teams know when to close the laptop and step outside for 20 minutes.
-5. Instead of vague self-care platitudes, this generator hands you one tiny, specific mission—spotting native trees on your block, catching architectural shadows, or walking without headphones—so you actually leave your desk.
+5. Instead of vague self-care platitudes, this generator hands you one tiny, specific mission, spotting native trees on your block, catching architectural shadows, or walking without headphones, so you actually leave your desk.
 6. Set your real-life window: Start on 20 Minutes + Sunny / Mild + Curious / Wandering , or switch to 10 Minutes , Rainy , or Freezing to see weather-smart indoor/outdoor quests.
 7. Spin for a new mission: Click Reroll Side Quest until a challenge sparks your curiosity, and read the Field Note / Trivia paired with it.
 8. Test the break timer: Click Start Break Timer to kick off a clean countdown right on the card (you can pause or reset anytime).

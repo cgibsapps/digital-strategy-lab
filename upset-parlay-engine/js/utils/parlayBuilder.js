@@ -171,7 +171,7 @@ export function generateBalancedParlays(games, options = {}) {
             parlays: [],
             totalEvaluated: 0,
             poolSize: pool.length,
-            note: `Only ${uniqueGameCount} eligible matchups pass your current filters—try raising Max Hold, enabling more sports, or lowering leg count.`
+            note: `Only ${uniqueGameCount} eligible matchups pass your current filters, try raising Max Hold, enabling more sports, or lowering leg count.`
         };
     }
 
@@ -195,7 +195,7 @@ export function generateBalancedParlays(games, options = {}) {
 
     let note = '';
     if (staggeredSweat && !canStagger) {
-        note = 'Staggered Sweat requires both pre-4:00 PM EST and evening games on the active slate—showing standard balanced builds instead.';
+        note = 'Staggered Sweat requires both pre-4:00 PM EST and evening games on the active slate, showing standard balanced builds instead.';
     }
 
     if (rawCombos.length < Math.min(batchSize, 4)) {
@@ -238,7 +238,7 @@ export function generateBalancedParlays(games, options = {}) {
     }
 
     if (!note && crossSportOnly && distinctSportsCount < legCount) {
-        note = `${distinctSportsCount} sports active for a ${legCount}-leg build—capped at max ${maxPerSport} picks per sport for maximum spread.`;
+        note = `${distinctSportsCount} sports active for a ${legCount}-leg build, capped at max ${maxPerSport} picks per sport for maximum spread.`;
     }
 
     return {
@@ -496,7 +496,7 @@ export function analyzeCustomMatchup(games, gameId, sideKey, options = {}) {
     if (staggeredSweat && !canStagger && !sandboxNote) {
         sandboxNote = 'No opposite-window (pre-4PM vs evening) partner games available for Staggered Sweat right now.';
     } else if (enforceDistinctSports && otherSportsCount < neededPartners && !sandboxNote) {
-        sandboxNote = `Only ${otherSportsCount} other sport${otherSportsCount === 1 ? '' : 's'} active today for ${neededPartners} partner slots—capped at max ${maxPerOtherSport} picks per sport.`;
+        sandboxNote = `Only ${otherSportsCount} other sport${otherSportsCount === 1 ? '' : 's'} active today for ${neededPartners} partner slots, capped at max ${maxPerOtherSport} picks per sport.`;
     }
 
     const sameSportAll = extractRankedUpsets(
@@ -535,7 +535,7 @@ export function analyzeCustomMatchup(games, gameId, sideKey, options = {}) {
                 ? `UPGRADE DETECTED IN ${anchorPick.sport}: ${bestSameSport.teamName} (${bestSameSport.ml > 0 ? '+' : ''}${bestSameSport.ml})`
                 : `YOUR ${anchorPick.sport} PICK IS ALREADY #1 ON THE BOARD`,
             reason: isUpgrade
-                ? `${bestSameSport.teamName} scores ${bestSameSport.upsetScore.toFixed(1)}/100 vs. ${anchorPick.upsetScore.toFixed(1)}/100 (+${scoreDelta.toFixed(1)} pts)—moving hold from ${(anchorPick.hold * 100).toFixed(2)}% to ${(bestSameSport.hold * 100).toFixed(2)}% and true win prob from ${(anchorPick.trueProb * 100).toFixed(1)}% to ${(bestSameSport.trueProb * 100).toFixed(1)}%.`
+                ? `${bestSameSport.teamName} scores ${bestSameSport.upsetScore.toFixed(1)}/100 vs. ${anchorPick.upsetScore.toFixed(1)}/100 (+${scoreDelta.toFixed(1)} pts), moving hold from ${(anchorPick.hold * 100).toFixed(2)}% to ${(bestSameSport.hold * 100).toFixed(2)}% and true win prob from ${(anchorPick.trueProb * 100).toFixed(1)}% to ${(bestSameSport.trueProb * 100).toFixed(1)}%.`
                 : `${anchorPick.teamName} (${anchorPick.upsetScore.toFixed(1)}/100) already holds the #1 Balanced Upset Score in ${anchorPick.sport} today. Next best same-sport option is ${bestSameSport.teamName} (${bestSameSport.upsetScore.toFixed(1)}/100).${vigCaveat}`
         };
     }

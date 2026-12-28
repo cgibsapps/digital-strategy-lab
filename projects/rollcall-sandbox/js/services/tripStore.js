@@ -45,7 +45,7 @@ export class LocalStorageAdapter {
 }
 
 /*
- * Stage 2 Reference Stub — Implemented live in /projects/rollcall-live/js/services/storageAdapter.js
+ * Stage 2 Reference Stub, Implemented live in /projects/rollcall-live/js/services/storageAdapter.js
  * export class CloudflareApiAdapter {
  *   constructor(baseUrl = '/api/rollcall-trips') { this.baseUrl = baseUrl; }
  *   async loadTrip(tripId) { return fetch(`${this.baseUrl}?id=${tripId}`).then(r => r.json()); }

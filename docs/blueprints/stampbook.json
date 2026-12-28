@@ -5,12 +5,12 @@
   "parentWorkbench": "travel-command-suite",
   "parentTitle": "Rollcall & Smart Travel Command Suite",
   "track": "Track 04 • Planners & Utilities",
-  "oneLiner": "Check off any of 855 destinations once and watch it ripple across 50 pre-loaded lists filterable by theme—Geography, Attractions (Wonders, Museums, Castles, Theme Parks), Nature (Parks, Ski Resorts, Hikes, Safaris), Sports (MLB, NFL, NBA, NHL & World Soccer), Culture, and Journeys—plus Private & Public (“User-Created”) lists.",
+  "oneLiner": "Check off any of 855 destinations once and watch it ripple across 50 pre-loaded lists filterable by theme, Geography, Attractions (Wonders, Museums, Castles, Theme Parks), Nature (Parks, Ski Resorts, Hikes, Safaris), Sports (MLB, NFL, NBA, NHL & World Soccer), Culture, and Journeys, plus Private & Public (“User-Created”) lists.",
   "problem": "Turns a messy, hard-to-visualize decision into clear, interactive numbers you can test in seconds inside Stampbook: Travel Bucket-List Atlas & Milestone Engine.",
-  "analogy": "Think of Stampbook like a passport crossed with a connected family tree of places—stamping 'Zion National Park' automatically checks off Utah, the United States, North America, and the U.S. National Parks list at the exact same time.",
+  "analogy": "Think of Stampbook like a passport crossed with a connected family tree of places, stamping 'Zion National Park' automatically checks off Utah, the United States, North America, and the U.S. National Parks list at the exact same time.",
   "ingredients": {
     "staticData": "Separate data file(s) (js/data/communityLists.js, js/data/curatedLists.js, js/data/placesData.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
-    "liveFeeds": "Pulls live data from: Cloudflare Edge Function (/api/stampbook-lists) — optional Stage 2 Cloudflare D1 sync for bucket lists.",
+    "liveFeeds": "Pulls live data from: Cloudflare Edge Function (/api/stampbook-lists), optional Stage 2 Cloudflare D1 sync for bucket lists.",
     "storagePrivacy": "Works locally in your browser via localStorage and optionally syncs shared records to free Cloudflare D1 (SQLite) through a clean storage adapter."
   },
   "howItWorksSteps": [
@@ -20,11 +20,11 @@
     },
     {
       "title": "Step 2: Fetch fresh public data with an offline safety net",
-      "detail": "Pulls live data from: Cloudflare Edge Function (/api/stampbook-lists) — optional Stage 2 Cloudflare D1 sync for bucket lists. If a live feed is ever slow or offline, the app falls back gracefully so it never breaks."
+      "detail": "Pulls live data from: Cloudflare Edge Function (/api/stampbook-lists), optional Stage 2 Cloudflare D1 sync for bucket lists. If a live feed is ever slow or offline, the app falls back gracefully so it never breaks."
     },
     {
-      "title": "Step 3: Translate your inputs through plain-English rules",
-      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like resolveListItems, computeListProgress, computeRegionStats, computeNextTripRecommendations, computePassportSnapshot) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+      "title": "Step 3: Translate your inputs through the underlying rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like resolveListItems, computeListProgress, computeRegionStats, computeNextTripRecommendations, computePassportSnapshot) converts your choices into clean numbers, percentages, or categories using transparent formulas, no mystery black box."
     },
     {
       "title": "Step 4: Check thresholds & build verdicts",
@@ -35,7 +35,7 @@
       "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
     }
   ],
-  "workedExample": "Check off Machu Picchu once: Stampbook follows its Place Graph links upward (Machu Picchu → Peru → South America) and adds +1 to your Wonders of the World progress bar, +1 to Countries Visited, and +1 to Continents—zero double-entry.",
+  "workedExample": "Check off Machu Picchu once: Stampbook follows its Place Graph links upward (Machu Picchu → Peru → South America) and adds +1 to your Wonders of the World progress bar, +1 to Countries Visited, and +1 to Continents, no double-entry.",
   "keyFormulas": [
     {
       "name": "Place Graph Roll-Up",
@@ -52,7 +52,7 @@
       "name": "Auto Ripple Toggle",
       "kind": "Toggle",
       "whatItDoes": "Switches \"Auto Ripple Toggle\" ON or OFF (a true/false boolean) to compare how that rule changes the outcome.",
-      "behindTheScenes": "Reads #autoRippleToggle.checked inside an if/else branch—turning that modifier, guardrail, or filter on or off and redrawing results.",
+      "behindTheScenes": "Reads #autoRippleToggle.checked inside an if/else branch, turning that modifier, guardrail, or filter on or off and redrawing results.",
       "howToBuild": "Use <input type=\"checkbox\" id=\"autoRippleToggle\"> in HTML and check if (el.checked) in JavaScript. Spreadsheet twin: a checkbox paired with =IF(A1=TRUE, ..., ...).",
       "whereItLives": "index.html (#autoRippleToggle) → wired in js/main.js"
     },
@@ -61,7 +61,7 @@
       "name": "Quick Win Only Toggle",
       "kind": "Toggle",
       "whatItDoes": "Switches \"Quick Win Only Toggle\" ON or OFF (a true/false boolean) to compare how that rule changes the outcome.",
-      "behindTheScenes": "Reads #quickWinOnlyToggle.checked inside an if/else branch—turning that modifier, guardrail, or filter on or off and redrawing results.",
+      "behindTheScenes": "Reads #quickWinOnlyToggle.checked inside an if/else branch, turning that modifier, guardrail, or filter on or off and redrawing results.",
       "howToBuild": "Use <input type=\"checkbox\" id=\"quickWinOnlyToggle\"> in HTML and check if (el.checked) in JavaScript. Spreadsheet twin: a checkbox paired with =IF(A1=TRUE, ..., ...).",
       "whereItLives": "index.html (#quickWinOnlyToggle) → wired in js/main.js"
     },
@@ -195,7 +195,7 @@
     {
       "path": "projects/stampbook/js/services/storageAdapter.js",
       "role": "Data & Sync Bridge (Service)",
-      "plain": "Handles talking to browser localStorage or free public APIs/Edge Functions—with graceful offline fallbacks."
+      "plain": "Handles talking to browser localStorage or free public APIs/Edge Functions, with graceful offline fallbacks."
     },
     {
       "path": "projects/stampbook/styles.css",
@@ -207,7 +207,7 @@
     "Create a new folder named stampbook/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
     "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
     "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/communityLists.js) so changing words or weights never risks breaking code.",
-    "Write one clean calculation function modeled after resolveListItems() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Write one clean calculation function modeled after resolveListItems() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).",
     "Add an async fetch() helper to pull the live JSON feed, wrapped in a try/catch block that falls back to your built-in sample data if offline.",
     "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
     "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."

@@ -1,4 +1,4 @@
-# Red-Handed — Drop-In Install & 3-Minute Free Cloudflare Setup
+# Red-Handed, Drop-In Install & 3-Minute Free Cloudflare Setup
 
 ## 1. Extract Into Your `digital-strategy-lab` Repo
 
@@ -7,7 +7,7 @@ cd /Users/christian_gibs/Documents/Projects/digital-strategy-lab
 unzip -o ~/Downloads/red-handed-v1.0-package.zip
 ```
 
-## 2. Test Locally Right Away (Zero Setup Required)
+## 2. Test Locally Right Away (No setup Required)
 
 ```bash
 python3 -m http.server 8000
@@ -46,7 +46,7 @@ git push origin main
 
 ### A. Add Vanity Route to `_redirects`
 ```text
-# Red-Handed — Emergent Murder Mystery Maker
+# Red-Handed, Emergent Murder Mystery Maker
 /red-handed /projects/red-handed/ 302
 /red-handed/ /projects/red-handed/ 302
 ```
@@ -58,13 +58,13 @@ git push origin main
   track: "discovery-matchers",
   badge: "Standalone Party Game • 4–20 Players",
   title: "Red-Handed: Emergent Murder Mystery Maker",
-  desc: "Pass one device across 20 themes where nobody starts as the killer—until one player's harmless choices turn crimson and everyone gets private QR dossiers to solve the night.",
+  desc: "Pass one device across 20 themes where nobody starts as the killer, until one player's harmless choices turn crimson and everyone gets private QR dossiers to solve the night.",
   cta: "Play Red-Handed",
   url: "/projects/red-handed/",
   audience: "life",
   district: "human-play",
   kindLabel: "Emergent Party Mystery",
-  cardHook: "Pass one phone across 4–20 players and 20 themes. Nobody starts as the killer—until someone's screen turns crimson.",
+  cardHook: "Pass one phone across 4–20 players and 20 themes. Nobody starts as the killer, until someone's screen turns crimson.",
   highlights: [
     "20 Themes & 4–20 Players",
     "Emergent Red-Turn Twist",
@@ -81,7 +81,7 @@ git push origin main
     "Procedural Narrative Systems",
     "Social Game UX"
   ],
-  wanderNote: "Game-night twist: pass one phone around 4–20 friends—nobody starts as the killer until one person's screen quietly turns crimson."
+  wanderNote: "Game-night twist: pass one phone around 4–20 friends, nobody starts as the killer until one person's screen turns crimson."
 }
 ```
 
@@ -89,7 +89,7 @@ git push origin main
 ```js
 "Emergent Killer": {
   title: "Emergent Killer",
-  plain: "A mystery where nobody is assigned the villain at the start—the game promotes whoever's real choices collide with the victim midway through.",
+  plain: "A mystery where nobody is assigned the villain at the start, the game promotes whoever's real choices collide with the victim midway through.",
   whyCares: "Means every game feels unpredictable and nobody spends an hour reading a static script."
 },
 "Clue Trail Floor": {

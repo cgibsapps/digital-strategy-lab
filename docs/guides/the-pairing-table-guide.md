@@ -1,4 +1,4 @@
-# The Pairing Table — Plain-English User Manual & Architecture Guide
+# The Pairing Table, User Manual & Architecture Guide
 
 **Live Route:** `/projects/the-pairing-table/`  
 **Track:** Track 03 · Smart Matchers & Discovery  
@@ -6,14 +6,14 @@
 
 ---
 
-## 1. What the Project Is (Plain-English Overview)
+## 1. What the Project Is (Overview)
 
-**The Pairing Table** is a four-medium cultural sommelier. Type any **book, movie, song, or work of fine art**, and the tool sets a curated table across all four art forms—showing real covers, posters, high-resolution museum canvases, and playable 30-second audio previews—alongside a clear one-sentence explanation of **why those works belong together**.
+**The Pairing Table** is a four-medium cultural sommelier. Type any **book, movie, song, or work of fine art**, and the tool sets a curated table across all four art forms, showing real covers, posters, high-resolution museum canvases, and playable 30-second audio previews, alongside a clear one-sentence explanation of **why those works belong together**.
 
 Most recommendation engines lock you inside a single silo (movies recommend movies; songs recommend songs) and hide their reasoning behind an opaque “users also liked” black box. The Pairing Table breaks across mediums and hands the steering wheel back to you: flip between **Echo** (same soul), **Counterpoint** (balancing tension), or **Lineage** (creative ancestry), or open the **8-Axis Room Equalizer** to nudge the mood yourself.
 
 **The Core “Aha” Moment:**  
-Start with Edward Hopper’s *Nighthawks* (1942). Under **Echo**, the table pulls Raymond Chandler’s *The Big Sleep*, Sofia Coppola’s *Lost in Translation*, and Chet Baker’s *“Almost Blue.”* Flip one switch to **Counterpoint**, and the board keeps the exact same quiet, intimate scale while flipping the light, warmth, and emotional tension—answering Hopper’s midnight diner with *Paterson*, Mary Oliver’s *Devotions*, and Bill Withers’ *“Lovely Day.”*
+Start with Edward Hopper’s *Nighthawks* (1942). Under **Echo**, the table pulls Raymond Chandler’s *The Big Sleep*, Sofia Coppola’s *Lost in Translation*, and Chet Baker’s *“Almost Blue.”* Flip one switch to **Counterpoint**, and the board keeps the exact same quiet, intimate scale while flipping the light, warmth, and emotional tension, answering Hopper’s midnight diner with *Paterson*, Mary Oliver’s *Devotions*, and Bill Withers’ *“Lovely Day.”*
 
 ---
 
@@ -32,7 +32,7 @@ To connect all four art forms honestly, The Pairing Table translates every work 
 7. **Texture** (`Organic` ↔ `Synthetic`)
 8. **Scale** (`Intimate` ↔ `Sweeping`)
 
-*(Notice that release year is tracked separately rather than treated as a vibe axis—allowing a 1665 Vermeer portrait to score a 95% match with a 1972 acoustic folk song that shares its exact handcrafted stillness.)*
+*(Notice that release year is tracked separately rather than treated as a vibe axis, allowing a 1665 Vermeer portrait to score a 95% match with a 1972 acoustic folk song that shares its exact handcrafted stillness.)*
 
 ### Powered by Real 4-Source Deep Telemetry (v1.5)
 Rather than guessing an 8-axis profile from a title alone, the engine pulls free, measured signals across all four art forms and displays them in a live **Signals Read** strip under the active seed:
@@ -44,10 +44,10 @@ Rather than guessing an 8-axis profile from a title alone, the engine pulls free
 ### Honest Guardrails Built Into the Design
 * **Zero Hallucinated Cards:** Whenever Cloudflare Workers AI suggests pairings for an unfamiliar title, every candidate is cross-checked against live public catalogs (Open Library, TMDB, iTunes, Art Institute of Chicago, The Met, Wikipedia) before it can render. Unverified inventions are silently dropped.
 * **Respectful Fine Art Framing:** Public-domain (CC0) museum canvases render inside uniform archival museum mat frames so portrait book covers, square vinyl sleeves, and landscape paintings sit calmly side by side. Post-1930 copyrighted artworks (such as Basquiat, O’Keeffe, Alma Thomas, or Dalí) display as debossed **Archival Gallery Plaques** with direct links to the holding museum’s official catalog.
-* **Zero-Flash Time-Aware Lighting:** An inline script checks your browser’s local clock before the first pixel paints—opening in **Gallery Day** (`06:00–18:59`) or **Listening Night** (`19:00–05:59`), while manual flips stick until the next 6:00 AM / 7:00 PM transition.
+* **Zero-Flash Time-Aware Lighting:** An inline script checks your browser’s local clock before the first pixel paints, opening in **Gallery Day** (`06:00–18:59`) or **Listening Night** (`19:00–05:59`), while manual flips stick until the next 6:00 AM / 7:00 PM transition.
 
 ### Strategic Takeaway
-The Pairing Table demonstrates **explainable recommendation UX, cross-domain taxonomy engineering, and resilient $0/month edge architecture**—proving how to pair lightweight AI reasoning with deterministic math and verified public data without fragile third-party lock-in.
+The Pairing Table demonstrates **explainable recommendation UX, cross-domain taxonomy engineering, and resilient $0/month edge architecture**: proving how to pair lightweight AI reasoning with deterministic math and verified public data without fragile third-party lock-in.
 
 ---
 
@@ -71,17 +71,17 @@ projects/the-pairing-table/
 
 functions/api/
 ├── _pairingCatalogs.js    # Shared Open Library, TMDB, iTunes, ListenBrainz/MusicBrainz, AIC, Met & Wikipedia helpers
-├── pairing-search.js      # GET /api/pairing-search — unified live type-ahead
-└── pairing-board.js       # POST /api/pairing-board — 3-Layer Waterfall + KV cache + live verification
+├── pairing-search.js      # GET /api/pairing-search, unified live type-ahead
+└── pairing-board.js       # POST /api/pairing-board, 3-Layer Waterfall + KV cache + live verification
 ```
 
 ### The Self-Healing 3-Layer Waterfall
-1. **Layer 1 — Curated Anchor Graph & Cloudflare KV Cache (Instant · 0 Neurons):** Hits for our 120 curated works or any title previously searched within the past 30 days return immediately without spending AI quota.
-2. **Layer 2 — Cloudflare Workers AI Semantic Bridge + Live Verification:** For any unfamiliar book, film, song, or artwork, Cloudflare Workers AI scores its 8 DNA axes and proposes cross-medium pairings and rationales for the active lens; Step 3 verifies and hydrates real covers, posters, CC0 museum art, and 30-second previews before caching in `PAIRING_KV`.
-3. **Layer 3 — Durable Native Catalog Fallback (Never-Fail Safety Net):** If Workers AI is unbound, offline, or hits its daily 10,000-Neuron free ceiling, the engine seamlessly uses native catalog endpoints (TMDB `/recommendations`, keyless ListenBrainz + MusicBrainz similar-artists graph, Open Library subjects, Art Institute & Met collections) plus deterministic keyword-to-DNA projection.
+1. **Layer 1, Curated Anchor Graph & Cloudflare KV Cache (Instant · 0 Neurons):** Hits for our 120 curated works or any title previously searched within the past 30 days return immediately without spending AI quota.
+2. **Layer 2, Cloudflare Workers AI Semantic Bridge + Live Verification:** For any unfamiliar book, film, song, or artwork, Cloudflare Workers AI scores its 8 DNA axes and proposes cross-medium pairings and rationales for the active lens; Step 3 verifies and hydrates real covers, posters, CC0 museum art, and 30-second previews before caching in `PAIRING_KV`.
+3. **Layer 3, Durable Native Catalog Fallback (Never-Fail Safety Net):** If Workers AI is unbound, offline, or hits its daily 10,000-Neuron free ceiling, the engine smoothly uses native catalog endpoints (TMDB `/recommendations`, keyless ListenBrainz + MusicBrainz similar-artists graph, Open Library subjects, Art Institute & Met collections) plus deterministic keyword-to-DNA projection.
 
 ### Privacy Boundaries
-* **Zero Accounts & Zero PII:** No logins, no tracking cookies, and no personal data sent to any server.
+* **No accounts & Zero PII:** No logins, no tracking cookies, and no personal data sent to any server.
 * **Local-Only Persistence:** Your theme override and Saved Weekend Culture Menus live exclusively in your browser’s `localStorage`.
 
 ---
@@ -92,9 +92,9 @@ functions/api/
    * Check the **Engine Status Pill** to see whether you are running in Local Keyless Mode or full 3-Layer Cloud Mode.
    * Click the **Gallery Day / Listening Night** button anytime to flip lighting manually. An **Auto** button appears beside it whenever a manual override is active so you can hand control back to your local clock immediately.
 2. **How to Use This in 30 Seconds Drawer:**
-   * Expand this top collapsible panel for a quick plain-English refresher on the problem, architecture, and three-step workflow.
+   * Expand this top collapsible panel for a quick refresher on the problem, architecture, and three-step workflow.
 3. **Unified Search Deck & Medium Filters:**
-   * Use the **All Mediums / Books / Films / Music / Visual Art** pills to narrow live search results—or leave it on **All Mediums** to search everywhere at once.
+   * Use the **All Mediums / Books / Films / Music / Visual Art** pills to narrow live search results, or leave it on **All Mediums** to search everywhere at once.
    * Type at least 2 characters (book title, author, film, TV show, director, musical artist, song, album, painting, or visual artist) to see thumbnail-equipped live results balanced across all four mediums (`Curated Anchor`, `Deezer Artist`, `MusicBrainz`, `Open Library`, `Google Books`, `TMDB`, `Apple Film`, `Art Institute`, `The Met`, `Global Art Archive`). If an obscure title isn’t listed, use the **“Not listed? Pair directly as…”** bar at the bottom of the dropdown to pick its exact medium and send it straight to the 3-Layer Engine.
    * Tap any **Opening Salon** chip for an instant showcase, or click **✦ Surprise Me** to draw a random anchor work.
 4. **Pairing Lens Switcher (`Echo` · `Counterpoint` · `Lineage`):**
@@ -121,9 +121,9 @@ functions/api/
 ## 5. Key Jargon Decoded
 
 * **Aesthetic DNA (8 Universal Axes):** A shared 0-to-100 mood and craft ruler (Luminosity, Tempo, Warmth, Density, Reality, Friction, Texture, Scale) that lets books, films, songs, and paintings be compared directly.
-* **Echo Lens:** Standard affinity matching—minimizes distance across all 8 DNA axes to find works with the same emotional soul.
-* **Counterpoint Lens:** Intentional contrast—keeps scale and structural realism aligned while inverting light, warmth, and tension so the pairing balances the seed.
-* **Lineage Lens:** Historical kinship—highlights earlier influences and later works inspired by the seed across different art forms.
+* **Echo Lens:** Standard affinity matching, minimizes distance across all 8 DNA axes to find works with the same emotional soul.
+* **Counterpoint Lens:** Intentional contrast, keeps scale and structural realism aligned while inverting light, warmth, and tension so the pairing balances the seed.
+* **Lineage Lens:** Historical kinship, highlights earlier influences and later works inspired by the seed across different art forms.
 * **CC0 (Public Domain):** Museum artwork images released free of copyright restrictions so they can be displayed directly in high resolution.
 * **Archival Gallery Plaque:** A clean museum wall-label card used when a modern artwork (typically post-1930) is still under copyright, preserving full metadata and linking straight to the museum’s official page.
 * **3-Layer Waterfall:** A resilient backend sequence that checks instant cache first (Layer 1), uses edge AI plus live catalog verification second (Layer 2), and automatically falls back to native open catalogs third (Layer 3) so the tool never breaks.

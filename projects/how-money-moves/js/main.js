@@ -26,7 +26,7 @@ const MODULE_MOUNTERS = {
 const DEPTH_META = {
     everyday: {
         badge: 'EVERYDAY LENS',
-        copy: 'Plain-English analogies, real dollar outcomes, and zero unexplained acronyms. Hover or tap any dotted word to decode it.'
+        copy: 'Clear analogies, real dollar outcomes, and zero unexplained acronyms. Hover or tap any dotted word to decode it.'
     },
     mechanics: {
         badge: 'UNDER THE HOOD LENS',
@@ -316,7 +316,7 @@ function renderActiveModule() {
 
                 ${answeredIdx !== undefined ? `
                     <div class="ftm-quiz-feedback ${answeredIdx === mod.instinctCheck.correct ? 'ftm-verdict-box is-good' : 'ftm-verdict-box is-warn'}" style="margin-top:0.5rem;">
-                        <strong>${answeredIdx === mod.instinctCheck.correct ? 'Sharp Instinct ✓' : 'Good Catch — Here Is the Key:'}</strong>
+                        <strong>${answeredIdx === mod.instinctCheck.correct ? 'Sharp Instinct ✓' : 'Good Catch, Here Is the Key:'}</strong>
                         ${escapeHtml(mod.instinctCheck.explanation)}
                     </div>
                 ` : '<p class="ftm-muted-sm">Pick the strongest financial move above to unlock your module mastery check.</p>'}
@@ -421,7 +421,7 @@ function renderMasteryModal() {
 function exportCheatSheetMarkdown() {
     const p = appState.profile;
     const lines = [
-        '# How Money Moves — Personal Finance & Macro Masterclass Cheat Sheet',
+        '# How Money Moves, Personal Finance & Macro Masterclass Cheat Sheet',
         '',
         `Baseline Profile: Income ${fmtExactMoney(p.income)} | Starting Cash ${fmtExactMoney(p.cash)} | Monthly Savings ${fmtExactMoney(p.monthly)} | Horizon ${p.horizon} Years`,
         `Mastery Progress: ${appState.masteredIds.length} / ${MODULES.length} Modules Completed`,

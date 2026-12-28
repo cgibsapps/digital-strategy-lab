@@ -1,23 +1,23 @@
-# Playoff Path & Tank-a-Thon Calculator — Complete Guide & Step-by-Step User Manual
+# Playoff Path & Tank-a-Thon Calculator, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 02 — Honest Money, Odds & Deal Calculators  
+**Track:** Track 02, Honest Money, Odds & Deal Calculators  
 **Category Tag:** 7 Pro Leagues • Live ESPN API  
 **Live Tool:** `https://cgibsonlab.com/projects/playoff-tank-calculator/`  
 **Source Folder:** `/projects/playoff-tank-calculator/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/playoff-tank-calculator))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Pulls live standings across NFL, NBA, NHL, MLB, WNBA, MLS, and NWSL to test whether your team should push for a wild card or start eyeing draft lottery odds.
 
-Pick any team across the NFL, NBA, NHL, MLB, WNBA, MLS, or NWSL to see in plain English what they must do in their remaining games to make the playoffs—or how hard they need to tank for the #1 draft pick (with live offseason detection).
+Pick any team across the NFL, NBA, NHL, MLB, WNBA, MLS, or NWSL to see directly what they must do in their remaining games to make the playoffs, or how hard they need to tank for the #1 draft pick (with live offseason detection).
 
 ## 2. Why It Works (The Problem, Logic & Takeaway)
 
 * **The Real-World Problem It Solves:** Sports standings tables throw raw win-loss numbers at fans without telling them the two things they actually want to know: how many games their team has to win to make the playoffs, or whether it is time to root for the #1 draft pick.
-* **Why This Approach Works:** Choose one of 7 North American pro leagues and pick any team to check live season status, see exact Playoff vs. #1 Pick scenarios, toggle remaining games Win or Loss, and copy a plain-English stretch-run summary.
+* **Why This Approach Works:** Choose one of 7 North American pro leagues and pick any team to check live season status, see exact Playoff vs. #1 Pick scenarios, toggle remaining games Win or Loss, and copy a clear stretch-run summary.
 * **The Bigger Takeaway:** Shows live serverless API integration (/api/sports), real calendar-aware state handling for offseason leagues, and clear rule-based scenario modeling across seven distinct league formats.
 
 ## 3. How It Works Under the Hood (Architecture & Capabilities)
@@ -35,16 +35,16 @@ Pick any team across the NFL, NBA, NHL, MLB, WNBA, MLS, or NWSL to see in plain 
 | `js/components/leagueBar.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/components/teamDashboard.js` | Dedicated UI rendering module for an interactive section, panel, or visual display. |
 | `js/data/leaguesData.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: NFL, Kansas City Chiefs, Buffalo Bills, Pittsburgh Steelers, Baltimore Ravens). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/services/sportsService.js` | Calculation, formatting, scoring, or export engine — key functions: `getStatClient, parseOverallClient, parseEspnClientStandings, walk, fetchLeagueStandings`. |
-| `js/utils/playoffMath.js` | Calculation, formatting, scoring, or export engine — key functions: `escapeHtml, isLeagueInSeason, computeTeamScore, analyzeTeamPaths, buildStretchReport, copyToClipboard`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/services/sportsService.js` | Calculation, formatting, scoring, or export engine, key functions: `getStatClient, parseOverallClient, parseEspnClientStandings, walk, fetchLeagueStandings`. |
+| `js/utils/playoffMath.js` | Calculation, formatting, scoring, or export engine, key functions: `escapeHtml, isLeagueInSeason, computeTeamScore, analyzeTeamPaths, buildStretchReport, copyToClipboard`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
 
 ### Quick-Start Walkthrough (How to Give It a Spin & Strategy Context)
 1. Sports standings tables throw raw win-loss numbers at fans without telling them the two things they actually want to know: how many games their team has to win to make the playoffs, or whether it is time to root for the #1 draft pick.
-2. Choose one of 7 North American pro leagues and pick any team to check live season status, see exact Playoff vs. #1 Pick scenarios, toggle remaining games Win or Loss, and copy a plain-English stretch-run summary.
+2. Choose one of 7 North American pro leagues and pick any team to check live season status, see exact Playoff vs. #1 Pick scenarios, toggle remaining games Win or Loss, and copy a clear stretch-run summary.
 3. Shows live serverless API integration (/api/sports), real calendar-aware state handling for offseason leagues, and clear rule-based scenario modeling across seven distinct league formats.
 4. Late in a sports season, every fan splits into one of two camps: doing frantic playoff math on napkins or checking Tankathon to see how many losses lock up the #1 overall draft pick.
 5. This calculator pulls live ESPN standings through our free /api/sports edge function, automatically recognizes which leagues are currently in-season versus in their offseason (including MLS, WNBA, MLB, and NWSL), and translates complicated tiebreakers and cut-lines into a 10-second game plan.
@@ -81,9 +81,9 @@ Use these controls to run checks, add/remove custom rows, reset defaults, copy f
 
 ## 5. Key Jargon Decoded (Live Hover/Tap Tooltips Inside This Tool)
 
-Every specialized term below is automatically underlined with a dotted accent inside the live tool—hover (desktop) or tap (mobile) any of them for a quick plain-English explanation:
+Every specialized term below is automatically underlined with a dotted accent inside the live tool, hover (desktop) or tap (mobile) any of them for a quick explanation:
 
-| Term | Plain-English Meaning | Why It Matters |
+| Term | What It Means | Why It Matters |
 | :--- | :--- | :--- |
 | **API (Application Programming Interface)** | A structured digital waiter that lets one app safely request live data (like weather, sports scores, or stock quotes) from another server. | Lets lightweight static web tools pull live real-world data without maintaining giant databases. |
 

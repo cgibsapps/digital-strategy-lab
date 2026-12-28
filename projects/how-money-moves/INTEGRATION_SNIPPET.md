@@ -15,7 +15,7 @@ unzip -o ~/Downloads/how-money-moves-masterclass-v1.zip
 ```
 This adds:
 - `projects/how-money-moves/` — Complete 4-Wing, 12-Module interactive finance masterclass
-- `docs/guides/how-money-moves-guide.md` — Complete 5-section plain-English manual
+- `docs/guides/how-money-moves-guide.md` — Complete 5-section user manual
 - `docs/blueprints/how-money-moves.json` — Reproducible "How It's Built" & Element X-Ray blueprint
 
 ## 3. Optional Vanity Redirects in `_redirects`

@@ -290,7 +290,7 @@ export function renderSeedSpotlight(container, boardState, customDna, isTunerOpe
         <div class="tuner-drawer" id="roomTunerDrawer" ${isTunerOpen ? '' : 'hidden'}>
             <div class="tuner-drawer-head">
                 <div>
-                    <h4>Tune the Room — Steer All Four Art Forms Live</h4>
+                    <h4>Tune the Room, Steer All Four Art Forms Live</h4>
                     <p>Nudge any axis below to shift the room’s mood, lighting, pacing, or scale without changing your starting work.</p>
                 </div>
                 <button type="button" class="btn-editorial btn-ghost" data-action="reset-dna">Reset to Original Seed</button>
@@ -495,7 +495,7 @@ export function buildCultureMenuMarkdown(boardState, altOffsets, trail) {
     const { seed, lens, quadrants } = boardState;
     const lensMeta = LENS_CONFIG[lens] || LENS_CONFIG.echo;
     const lines = [
-        `# Weekend Culture Menu — Seeded by *${seed.title}*`,
+        `# Weekend Culture Menu, Seeded by *${seed.title}*`,
         `**Starting Work:** ${seed.title} — ${seed.creator || 'Unknown'}${seed.year ? ` (${seed.year})` : ''}`,
         `**Pairing Lens:** ${lensMeta.label} (${lensMeta.subtitle})`,
         `**Engine Layer:** ${boardState.engineLayer}`,
@@ -522,6 +522,6 @@ export function buildCultureMenuMarkdown(boardState, altOffsets, trail) {
         lines.push('', `**Rabbit-Hole Trail:** ${trail.map(t => t.title).join(' → ')}`);
     }
 
-    lines.push('', '---', '*Curated with The Pairing Table — cgibsonlab.com/projects/the-pairing-table/*');
+    lines.push('', '---', '*Curated with The Pairing Table, cgibsonlab.com/projects/the-pairing-table/*');
     return lines.join('\n');
 }

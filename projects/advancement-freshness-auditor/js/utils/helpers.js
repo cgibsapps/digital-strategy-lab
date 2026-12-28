@@ -10,7 +10,7 @@ export function escapeHtml(str = '') {
 export function buildOwnerCheckInEmail(page) {
     const firstName = (page.owner || 'there').split(' ')[0];
     return [
-        `Subject: Quick 5-Min Refresh Check — ${page.url}`,
+        `Subject: Quick 5-Min Refresh Check, ${page.url}`,
         '',
         `Hi ${firstName},`,
         '',
@@ -23,7 +23,7 @@ export function buildOwnerCheckInEmail(page) {
         'PROPOSED REFRESH (WE CAN HANDLE THE DRUPAL BUILD FOR YOU):',
         `• ${page.recommendedFix}`,
         '',
-        'No need to rewrite the whole page — just reply with any updated dates, names, or stats (or say "looks good!") and I will update it in Drupal and send you a staging preview link.',
+        'No need to rewrite the whole page, just reply with any updated dates, names, or stats (or say "looks good!") and I will update it in Drupal and send you a staging preview link.',
         '',
         'Best,',
         'DAR Digital & Web Strategy'

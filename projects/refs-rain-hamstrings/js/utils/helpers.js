@@ -9,7 +9,7 @@ export function escapeHtml(str = '') {
 
 export function buildRealitySummary(leagueObj, guesses) {
     return [
-        `REFS, RAIN & HAMSTRINGS — PERCEPTION VS. REALITY (${leagueObj.label.toUpperCase()})`,
+        `REFS, RAIN & HAMSTRINGS, PERCEPTION VS. REALITY (${leagueObj.label.toUpperCase()})`,
         '==================================================',
         ...leagueObj.factors.map(f => {
             const g = guesses[f.key];

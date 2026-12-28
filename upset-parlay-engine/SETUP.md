@@ -1,4 +1,4 @@
-# Upset Parlay Engine v2.5.1 — Deployment & Feature Guide
+# Upset Parlay Engine v2.5.1, Deployment & Feature Guide
 
 Private Matrix-themed route: **`https://cgibsonlab.com/upset-parlay-engine`**
 Unlisted from every public page on `cgibsonlab.com`, protected by server-side HMAC-SHA256 cookies + `noindex, nofollow` middleware, and backed by 18-hour per-sport `PARLAY_KV` daily caching (1 Odds API pull per day unless manually refreshed).
@@ -34,6 +34,6 @@ git push origin main
   * Date-window selection persists for the rest of the current Eastern day and automatically resets to `ALL UPCOMING` the next morning.
 
 * **Strict 18-Hour Daily KV Lock & Per-Sport Freshness Badges (v2.5.1):**
-  * All sports remain locked to the strict 18-hour `PARLAY_KV` TTL (strictly 1 automatic pull per day—empty or not—so credits are never spent automatically in the background).
+  * All sports remain locked to the strict 18-hour `PARLAY_KV` TTL (strictly 1 automatic pull per day, empty or not, so credits are never spent automatically in the background).
   * Every `1-CR REFRESH` button now displays that sport's exact future-game count and last-synced Eastern time (e.g., `↻ NBA · 0 fut · 9:10 AM`), and when `FUTURE DAYS ONLY` detects 0 future games in daily leagues (`NBA`, `NHL`, `NCAAB`), an optional 1-click button lets you refresh just those missing daily leagues without re-fetching NFL or Soccer.
   * Fixed the midnight `hour === 24` formatting edge case (`hourCycle: 'h23'`) so `Auto-skip today after 8 PM EST` never accidentally triggers between 12:00 AM and 12:59 AM EST.

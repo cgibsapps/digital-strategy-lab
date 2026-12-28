@@ -21,7 +21,7 @@
 - **Three-Stage Event Arc:**
   1. **Wed 6 PM Day-Before Tease:** Real DC venue + 3 lighthearted anonymized pool facts (zero memorization homework, zero mystery-alley stress).
   2. **Thu 7 PM Live 1-on-1 Rounds:** Match scores stay hidden; phone cards show **3 app-curated bonding points** tailored to each pair's shared answers + optional private 1-line memory note.
-  3. **Thu 8:15 PM Group Activity & Mystery Clue Deck:** Pre-arranged neighborhood activity (trivia, board games, wine & vinyl) with unlocked match/mismatch mystery clue cards as an effortless social icebreaker.
+  3. **Thu 8:15 PM Group Activity & Mystery Clue Deck:** Pre-arranged neighborhood activity (trivia, board games, wine & vinyl) with unlocked match/mismatch mystery clue cards as an smooth social icebreaker.
 - **Fri 9 AM Follow-Through:** Private double-opt-in **Spark / Friend / Pass** votes; mutual Sparks unlock a **72-hour expiring chat** pre-loaded with a tailored DC date spot, and mutual Friends can opt into a Saturday coffee walk pod.
 
 ---

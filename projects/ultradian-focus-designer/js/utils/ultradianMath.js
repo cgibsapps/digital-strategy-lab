@@ -93,13 +93,13 @@ window.UltradianMath = (function () {
         const batteryDelta = offlineRun.endBattery - fakeRun.endBattery;
 
         let verdictTier = 'good';
-        let verdictTitle = `${activeRun.deepOutputHrs} hrs of real deep output — finishing with ${activeRun.endBattery}% brain battery left.`;
+        let verdictTitle = `${activeRun.deepOutputHrs} hrs of real deep output, finishing with ${activeRun.endBattery}% brain battery left.`;
         let verdictBody = `Pairing ${workMin}-minute waves with ${breakMin}-minute offline breaks saves ~${Math.max(0, hoursDelta)} hours of usable focus compared to phone-scroll "fake rest."`;
 
         if (breakQuality === 'fake') {
             verdictTier = 'bad';
             verdictTitle = `"Fake Rest" Tax: Phone & inbox breaks leave you with ${activeRun.endBattery}% battery (losing ${hoursDelta} hrs of deep output).`;
-            verdictBody = 'Scrolling feeds feels effortless, but novel headlines flood working memory and prevent neural consolidation—so Wave 2 and Wave 3 start half-drained.';
+            verdictBody = 'Scrolling feeds feels smooth, but novel headlines flood working memory and prevent neural consolidation, so Wave 2 and Wave 3 start half-drained.';
         } else if (workMin >= 150) {
             verdictTier = 'warn';
             verdictTitle = `Nonstop Grind Trap: Pushing past 90 minutes drains reserve down to ${activeRun.endBattery}%.`;

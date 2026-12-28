@@ -146,7 +146,7 @@ export function renderTicketVault(rootEl, games, state, callbacks) {
                     </div>
                     <div class="sim-kpi">
                         <span class="sim-lbl">REALIZED CONVERSION</span>
-                        <strong class="${realizedConv >= 0.75 ? 'is-good' : 'is-cyan'}">${settledStake > 0 ? formatPct(realizedConv) : '—'}</strong>
+                        <strong class="${realizedConv >= 0.75 ? 'is-good' : 'is-cyan'}">${settledStake > 0 ? formatPct(realizedConv) : ', '}</strong>
                         <small>On ${formatMoney(settledStake)} settled</small>
                     </div>
                     <div class="sim-kpi">
@@ -156,7 +156,7 @@ export function renderTicketVault(rootEl, games, state, callbacks) {
                     </div>
                     <div class="sim-kpi">
                         <span class="sim-lbl">AVG LIVE CLV EDGE</span>
-                        <strong class="${avgClv !== null && avgClv >= 0 ? 'is-good' : 'is-warn'}">${avgClv !== null ? `${avgClv >= 0 ? '+' : ''}${(avgClv * 100).toFixed(2)}%` : '—'}</strong>
+                        <strong class="${avgClv !== null && avgClv >= 0 ? 'is-good' : 'is-warn'}">${avgClv !== null ? `${avgClv >= 0 ? '+' : ''}${(avgClv * 100).toFixed(2)}%` : ', '}</strong>
                         <small>${clvVals.length ? `Across ${clvVals.length} active legs` : 'Refresh odds to track CLV'}</small>
                     </div>
                 </div>

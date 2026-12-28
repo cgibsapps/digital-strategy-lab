@@ -1,16 +1,16 @@
 {
   "slug": "our-human-batteries",
-  "title": "Our Human Batteries — Everyday Physiology & Energy Mechanics",
+  "title": "Our Human Batteries, Everyday Physiology & Energy Mechanics",
   "kind": "workbench",
   "parentWorkbench": null,
   "parentTitle": "Flagship Workbench",
   "track": "Track 04 • Everyday Life & Culture",
-  "oneLiner": "Eight interactive physiology and energy mechanics simulators across two wings (4 + 4): Clocks, Fuel & Focus and Load, Stress & Sleep Architecture—all synced to one shared Energy Profile.",
+  "oneLiner": "Eight interactive physiology and energy mechanics simulators across two wings (4 + 4): Clocks, Fuel & Focus and Load, Stress & Sleep Architecture, all synced to one shared Energy Profile.",
   "problem": "Most wellness advice is vague and fragmented, hiding how afternoon coffee, evening screens, lunch spikes, hard workouts, daily stress, and nightcaps draw from one biological battery.",
-  "analogy": "Think of Our Human Batteries like a transparent electrical schematic for your body—split cleanly into two wings (Daytime Clocks & Fuel vs. Load, Stress & Sleep) so you can drag one lever and watch the physics ripple across your day.",
+  "analogy": "Think of Our Human Batteries like a transparent electrical schematic for your body, split cleanly into two wings (Daytime Clocks & Fuel vs. Load, Stress & Sleep) so you can drag one lever and watch the physics ripple across your day.",
   "ingredients": {
     "staticData": "Configured centrally in assets/lab-workbench-registry.js across two balanced 4-module wings, with shared Clinical Field Notebook CSS (assets/human-batteries-shared.css) and synced EnergyProfile state (assets/human-batteries-shared.js).",
-    "liveFeeds": "None — runs 100% offline inside your browser using transparent mathematical equations and zero external servers or wearable logins.",
+    "liveFeeds": "None: runs 100% offline inside your browser using transparent mathematical equations and no external servers or wearable logins.",
     "storagePrivacy": "Saves your optional Shared Energy Profile (wake time, bedtime, chronotype, caffeine half-life, life stress) privately in browser localStorage (our_human_batteries_profile_v1 and cgibsonlab_suite_ctx_our-human-batteries_v1)."
   },
   "howItWorksSteps": [
@@ -79,7 +79,7 @@
   "buildSteps": [
     "Register all 8 modules split 4+4 into two groups inside assets/lab-workbench-registry.js.",
     "Share wake/bed/chronotype/metabolism/stress settings via assets/human-batteries-shared.js.",
-    "Link each module's blueprint JSON and high-school jargon definitions."
+    "Link each module's blueprint JSON and glossary definitions."
   ],
   "spreadsheetEquivalent": "An 8-tab workbook organized into 2 chapters (Daytime Clocks & Fuel + Load, Stress & Sleep) all linked to one master Baseline Profile tab.",
   "jargonTerms": [

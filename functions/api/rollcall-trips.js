@@ -1,5 +1,5 @@
 /**
- * Rollcall Live (Stage 2) — Cloudflare D1 Trip CRUD Endpoint
+ * Rollcall Live (Stage 2), Cloudflare D1 Trip CRUD Endpoint
  * - POST   /api/rollcall-trips         : Mints server-generated unguessable trip ID + hashes 6-digit Host PIN & 4-digit Guest PIN.
  * - GET    /api/rollcall-trips?id=...  : Returns trip payload; strips Private Host Notes & financial admin metadata unless Host token is valid.
  * - PUT    /api/rollcall-trips?id=...  : Host-only full trip save.
@@ -95,7 +95,7 @@ export async function onRequest(context) {
     const payloadStr = JSON.stringify(body.tripData || {});
 
     await env.ROLLCALL_DB
-      .prepare('INSERT INTO rollcall_trips (trip_id, salt, host_pin_hash, guest_pin_hash, payload_json) VALUES (?, ?, ?, ?, ?)')
+      .prepare('INSERT INTO rollcall_trips (trip_id, salt, host_pin_hash, guest_pin_hash, payload_json) VALUES (? ? ? ? ?)')
       .bind(newId, salt, hostPinHash, guestPinHash, payloadStr)
       .run();
 
@@ -131,7 +131,7 @@ export async function onRequest(context) {
     let body;
     try { body = await request.json(); } catch { return jsonResp({ error: 'Invalid JSON' }, 400); }
     await env.ROLLCALL_DB
-      .prepare("UPDATE rollcall_trips SET payload_json = ?, updated_at = datetime('now') WHERE trip_id = ?")
+      .prepare("UPDATE rollcall_trips SET payload_json = ? updated_at = datetime('now') WHERE trip_id = ?")
       .bind(JSON.stringify(body.tripData || storedData), tripId)
       .run();
     return jsonResp({ ok: true });
@@ -164,7 +164,7 @@ export async function onRequest(context) {
     }
 
     await env.ROLLCALL_DB
-      .prepare("UPDATE rollcall_trips SET payload_json = ?, updated_at = datetime('now') WHERE trip_id = ?")
+      .prepare("UPDATE rollcall_trips SET payload_json = ? updated_at = datetime('now') WHERE trip_id = ?")
       .bind(JSON.stringify(storedData), tripId)
       .run();
 

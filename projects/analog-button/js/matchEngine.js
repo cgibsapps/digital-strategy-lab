@@ -1,5 +1,5 @@
 /**
- * The Analog Button — Zero-Repeat Deck & Weighted Hamming Distance Matcher
+ * The Analog Button, Zero-Repeat Deck & Weighted Hamming Distance Matcher
  * Unpacks compact 21-char vectors, tracks seen IDs in localStorage,
  * shuffles via Fisher-Yates, and relaxes gracefully when strict filters hit 0 exact matches.
  */

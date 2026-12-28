@@ -1,5 +1,5 @@
 /**
- * Module 05: Screens vs. Sidewalks — Virtual Friends vs. Urban Presence
+ * Module 05: Screens vs. Sidewalks, Virtual Friends vs. Urban Presence
  * 1-Year Friendship & Serendipity Simulator with SVG 12-Month Trajectory + Resilience Radar.
  */
 
@@ -13,7 +13,7 @@ export function mountScreensVsSidewalks(container, getState, updateState) {
         <span class="pl-kicker">Module 05 &bull; Wing 02: Space, Blocks &amp; Belonging</span>
         <h2>Screens vs. Sidewalks</h2>
         <p class="pl-lead">
-          Online communities win on ${jargonTag("Filter Precision", "Filter Precision")} (finding 50 people worldwide who share your exact niche in five minutes), while walkable cities compound through ${jargonTag("Weak Ties", "Weak Ties")} and ${jargonTag("Ambient Presence", "Ambient Presence")}. Test 12 months of both—and check your ${jargonTag("Unplug Fragility", "Unplug Fragility")}.
+          Online communities win on ${jargonTag("Filter Precision", "Filter Precision")} (finding 50 people worldwide who share your exact niche in five minutes), while walkable cities compound through ${jargonTag("Weak Ties", "Weak Ties")} and ${jargonTag("Ambient Presence", "Ambient Presence")}. Test 12 months of both, and check your ${jargonTag("Unplug Fragility", "Unplug Fragility")}.
         </p>
       </div>
       <div class="pl-chip-row" role="group" aria-label="Social life presets">
@@ -126,7 +126,7 @@ export function mountScreensVsSidewalks(container, getState, updateState) {
     const s = getState().screensSidewalks;
     const res = computeSocialSimulation(s);
     const txt = [
-      `THE PLACE LEDGER — Screens vs. Sidewalks (12-Month Simulation)`,
+      `THE PLACE LEDGER, Screens vs. Sidewalks (12-Month Simulation)`,
       `Diagnosis: ${res.diagnosis}`,
       `Year-End Active Weak Ties: ${res.end.weakTies} | Close 'Airport-Pickup' Circle: ${res.end.airportCircle}`,
       `12-Month Hours: ${res.end.inPersonHrsCumulative} hrs in-person vs. ${res.end.onlineHrsCumulative} hrs online`,
@@ -311,7 +311,7 @@ export function mountScreensVsSidewalks(container, getState, updateState) {
     q("#ssMeters").innerHTML = `
       <h4 class="pl-mini-head">The Two Distinct Social Mechanics</h4>
       ${meter(`${jargonTag("Filter Precision", "Filter Precision")} (Online Strength)`, res.filterPrecision, "#334E68", "Speed of finding exact niche peers regardless of geography")}
-      ${meter(`${jargonTag("Ambient Presence", "Ambient Presence")} (Urban Strength)`, res.ambientPresence, "#236B59", "Effortless belonging from recurring neighborhood spaces")}
+      ${meter(`${jargonTag("Ambient Presence", "Ambient Presence")} (Urban Strength)`, res.ambientPresence, "#236B59", "Smooth belonging from recurring neighborhood spaces")}
       ${meter(`${jargonTag("Unplug Fragility", "Unplug Fragility")} (Lower is Stronger)`, res.unplugFragility, "#C24E32", "How fast connection drops if you log off screens for a month")}
     `;
 
@@ -319,7 +319,7 @@ export function mountScreensVsSidewalks(container, getState, updateState) {
       <div class="pl-card-head">
         <div>
           <h3>12-Month Friendship &amp; Weak-Tie Compounding</h3>
-          <p class="pl-micro-note">In late-2026 U.S. surveys, 44% say virtual chats don't substitute for in-person presence—distance &amp; effort are the #1 silent killers.</p>
+          <p class="pl-micro-note">In late-2026 U.S. surveys, 44% say virtual chats don't substitute for in-person presence, distance &amp; effort are the #1 silent killers.</p>
         </div>
       </div>
       ${buildTrajectorySvg(res)}

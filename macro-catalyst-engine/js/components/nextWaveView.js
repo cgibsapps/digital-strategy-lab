@@ -1,8 +1,8 @@
 /**
  * MODULE 03: PREDICTING THE NEXT SECTORS (2027–2046 EMERGENCE RADAR)
  * Uses a transparent, interactive 4-Factor Emergence Index to rank which
- * under-the-radar industries are next to break out—plus shows S-Curve stage,
- * realistic payoff clocks, and explicit "Too Early — Watchlist Only" guardrails.
+ * under-the-radar industries are next to break out, plus shows S-Curve stage,
+ * realistic payoff clocks, and explicit "Too Early, Watchlist Only" guardrails.
  */
 
 import { SECTORS, CURATED_TICKERS } from '../../data/sectorsAndTickers.js';
@@ -36,7 +36,7 @@ export function renderNextWaveView(rootEl, state, callbacks) {
                 <p class="terminal-kicker">MODULE_03 // 2027–2046 NEXT-SECTOR PREDICTIVE RADAR</p>
                 <h2 class="section-title">How We Predict Which Sectors Break Out Next (Without Guessing Buzzwords)</h2>
                 <p class="section-sub">
-                    Real emerging winners leave physical footprints years before Wall Street talks about them. Adjust the four ${jt('s-curve', 'S-Curve')} &amp; ${jt('sovereign money', 'Sovereign Money')} sliders below to see how our <strong>Emergence Score</strong> ranks tomorrow&rsquo;s household-name industries—and flags which ones are still too early to buy.
+                    Real emerging winners leave physical footprints years before Wall Street talks about them. Adjust the four ${jt('s-curve', 'S-Curve')} &amp; ${jt('sovereign money', 'Sovereign Money')} sliders below to see how our <strong>Emergence Score</strong> ranks tomorrow&rsquo;s household-name industries, and flags which ones are still too early to buy.
                 </p>
             </div>
         </div>
@@ -138,7 +138,7 @@ export function renderNextWaveView(rootEl, state, callbacks) {
                                         </button>
                                     `).join('')}
                                 ` : `
-                                    <span class="warn-inline-tag">GUARDRAIL ACTIVE: Stay in Grant-Tracking Mode — Do NOT chase pre-profit bio penny stocks yet!</span>
+                                    <span class="warn-inline-tag">GUARDRAIL ACTIVE: Stay in Grant-Tracking Mode, Do NOT chase pre-profit bio penny stocks yet!</span>
                                 `}
                             </div>
                         </article>

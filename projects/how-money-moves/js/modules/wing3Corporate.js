@@ -57,7 +57,7 @@ export function mountThreeStatements(root, appState, onRegisterScenario) {
             b.inventory += 45000;
             b.cfo -= 45000;
             b.changed = ['cash', 'inventory', 'cfo'];
-            b.log = 'BOUGHT $45k COFFEE BEANS (CASH): Bank Cash dropped -$45k right away, yet Income Statement Profit changed by $0 — inventory only becomes an expense when you actually sell it!';
+            b.log = 'BOUGHT $45k COFFEE BEANS (CASH): Bank Cash dropped -$45k right away, yet Income Statement Profit changed by $0, inventory only becomes an expense when you actually sell it!';
         } else if (id === 'buy-capex') {
             b.cash -= 60000;
             b.equipment += 60000;
@@ -81,13 +81,13 @@ export function mountThreeStatements(root, appState, onRegisterScenario) {
             b.debt += 50000;
             b.cff += 50000;
             b.changed = ['cash', 'debt', 'cff'];
-            b.log = 'BORROWED $50k BANK LOAN: Cash jumped +$50k (Financing Cash Flow) and Liabilities rose +$50k — zero impact on Revenue or Profit.';
+            b.log = 'BORROWED $50k BANK LOAN: Cash jumped +$50k (Financing Cash Flow) and Liabilities rose +$50k, zero impact on Revenue or Profit.';
         } else if (id === 'dividend') {
             b.cash -= 15000;
             b.dividendsPaid += 15000;
             b.cff -= 15000;
             b.changed = ['cash', 'retained', 'cff'];
-            b.log = 'PAID $15k OWNER DIVIDEND: Reduces Bank Cash and Owner Equity via Financing Cash Flow — NOT an expense on the Income Statement.';
+            b.log = 'PAID $15k OWNER DIVIDEND: Reduces Bank Cash and Owner Equity via Financing Cash Flow, NOT an expense on the Income Statement.';
         }
     }
 
@@ -97,7 +97,7 @@ export function mountThreeStatements(root, appState, onRegisterScenario) {
             applyEvent('credit-sale');
             applyEvent('buy-inv');
             applyEvent('payroll');
-            b.log = 'PROFITABLE BANKRUPTCY TRAP LOADED: Look at the two headlines — Net Income is a booming +$40,000 Profit, yet Bank Cash crashed to -$20,000 (OVERDRAWN)! Growth ate all the cash before customers paid.';
+            b.log = 'PROFITABLE BANKRUPTCY TRAP LOADED: Look at the two headlines, Net Income is a booming +$40,000 Profit, yet Bank Cash crashed to -$20,000 (OVERDRAWN)! Growth ate all the cash before customers paid.';
         } else if (key === 'healthy-quarter') {
             applyEvent('credit-sale');
             applyEvent('collect-ar');
@@ -151,7 +151,7 @@ export function mountThreeStatements(root, appState, onRegisterScenario) {
                     <div class="ftm-kpi ${b.cash < 0 ? 'is-danger' : 'is-accent'}">
                         <div class="ftm-kpi-label">Actual Bank Cash</div>
                         <div class="ftm-kpi-val">${fmtExactMoney(b.cash)}</div>
-                        <div class="ftm-kpi-sub">${b.cash < 0 ? 'INSOLVENT — Cannot make payroll!' : 'Real spendable cash'}</div>
+                        <div class="ftm-kpi-sub">${b.cash < 0 ? 'INSOLVENT, Cannot make payroll!' : 'Real spendable cash'}</div>
                     </div>
                     <div class="ftm-kpi ${fcf >= 0 ? 'is-good' : 'is-warn'}">
                         <div class="ftm-kpi-label">Free Cash Flow (FCF)</div>
@@ -316,7 +316,7 @@ export function mountValuationEngine(root, appState, onRegisterScenario) {
         root.innerHTML = `
             <div class="ftm-sim-card">
                 <div class="ftm-sim-head">
-                    <h3>Interactive DCF &amp; Multiples Valuation Lab — ${escapeHtml(local.name)}</h3>
+                    <h3>Interactive DCF &amp; Multiples Valuation Lab, ${escapeHtml(local.name)}</h3>
                     <div class="ftm-preset-row">
                         ${Object.entries(PRESETS).map(([k, p]) => `<button type="button" class="ftm-preset-btn ${local.preset === k ? 'is-active' : ''}" data-preset="${k}">${p.name}</button>`).join('')}
                     </div>
@@ -462,10 +462,10 @@ export function mountCapitalStructure(root, appState, onRegisterScenario) {
         const wacc = eqWeight * costOfEquity + debtWeight * afterTaxDebtCost;
 
         const rows = [
-            { name: '1. Senior Bank Loan (Secured)', claim: local.seniorDebtM, paid: paidSenior, color: '#15803d', note: 'First in line — backed by hard assets' },
+            { name: '1. Senior Bank Loan (Secured)', claim: local.seniorDebtM, paid: paidSenior, color: '#15803d', note: 'First in line, backed by hard assets' },
             { name: '2. Unsecured Corporate Bonds', claim: local.unsecuredBondsM, paid: paidBonds, color: '#0369a1', note: 'Paid after banks, before all equity' },
             { name: `3. VC Preferred Stock (${local.liqPrefMult}x Pref)`, claim: prefClaim, paid: paidVC, color: '#b45309', note: vcConverted ? `Converted to ${local.vcOwnershipPct}% equity for bigger upside!` : `Took ${local.liqPrefMult}x preference before common` },
-            { name: '4. Founders & Employee Common', claim: null, paid: paidCommon, color: '#9a4a12', note: paidCommon <= 0 ? 'WIPED OUT ($0) — nothing left in bucket!' : 'Gets all remaining upside after senior claims' }
+            { name: '4. Founders & Employee Common', claim: null, paid: paidCommon, color: '#9a4a12', note: paidCommon <= 0 ? 'WIPED OUT ($0), nothing left in bucket!' : 'Gets all remaining upside after senior claims' }
         ];
         const maxBar = Math.max(local.exitValueM, 60);
 
@@ -546,7 +546,7 @@ export function mountCapitalStructure(root, appState, onRegisterScenario) {
                         <div class="ftm-verdict-box ${paidCommon <= 0 ? 'is-danger' : 'is-good'}">
                             <strong>${paidCommon <= 0 ? 'Common Equity Wiped Out:' : 'Waterfall Debrief:'}</strong>
                             ${paidCommon <= 0
-                                ? `Even though this company sold for <strong>$${local.exitValueM}M</strong>, senior lenders ($${totalDebt}M) and Preferred VCs ($${local.vcInvestedM * local.liqPrefMult}M preference) absorbed every single dollar—leaving employee stock options worth literally <strong>$0</strong>.`
+                                ? `Even though this company sold for <strong>$${local.exitValueM}M</strong>, senior lenders ($${totalDebt}M) and Preferred VCs ($${local.vcInvestedM * local.liqPrefMult}M preference) absorbed every single dollar, leaving employee stock options worth literally <strong>$0</strong>.`
                                 : `After paying off $${totalDebt}M in lenders, VC Preferred ${vcConverted ? 'converted to common stock to share in the huge upside' : 'claimed its liquidation preference'}, leaving <strong>$${paidCommon.toFixed(1)}M</strong> for founders and employees. Meanwhile, holding $${totalDebt}M of debt saves the company <strong>$${taxShieldM.toFixed(2)}M/yr</strong> via the Debt Tax Shield!`}
                         </div>
                     </div>

@@ -55,7 +55,7 @@ export function buildExportPlanText({ location, ecoregion, spaceMeta, selectedPl
         lines.push(
             ``,
             `==================================================`,
-            `STRATEGIST MODE — FULL-FUNNEL ATTRIBUTION NOTES`,
+            `STRATEGIST MODE, FULL-FUNNEL ATTRIBUTION NOTES`,
             `Context: ${funnelData.contextSummary}`,
             `- Target SEO / AEO Query: ${spaceBlueprint.seoQuery}`,
             `- GA4 Plan Event: ${spaceBlueprint.gaEvent}`,

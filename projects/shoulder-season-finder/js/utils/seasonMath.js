@@ -56,7 +56,7 @@ export function scoreMonths(dest, prefs) {
 
 export function buildSeasonPlanExport(dest, top3, prefs) {
     return [
-        `SHOULDER-SEASON SWEET SPOT PLAN — ${dest.name.toUpperCase()}`,
+        `SHOULDER-SEASON SWEET SPOT PLAN, ${dest.name.toUpperCase()}`,
         `Continent: ${dest.continent} | Category: ${dest.tier === 'niche' ? 'Cool Niche Gem' : 'Iconic Classic'}`,
         `Preferences: Ideal High ${prefs.idealTempF}°F (${fToC(prefs.idealTempF)}°C) | Crowd Sensitivity ${prefs.crowdSensitivity}/3`,
         '==================================================',

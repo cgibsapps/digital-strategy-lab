@@ -190,7 +190,7 @@
         const loads = lastRes.activeLoads.map(s => `+${s.load} ${s.label}`).join(', ');
         const drains = lastRes.activeDrains.map(d => `-${d.drain} ${d.label}`).join(', ');
         const txt = [
-            'OUR HUMAN BATTERIES — ALLOSTATIC STRESS BUCKET AUDIT',
+            'OUR HUMAN BATTERIES, ALLOSTATIC STRESS BUCKET AUDIT',
             `Net Bucket Fill: ${lastRes.netFill}% (${lastRes.statusLabel}) | Margin Before Overflow: ${lastRes.marginLeft} pts`,
             `Loads (+${lastRes.grossLoad}): ${loads || 'None'}${tinyEmail ? ', +8 5:30 PM Email' : ''}`,
             `Recovery Valves (-${lastRes.totalDrain}): ${drains || 'None open'}`,

@@ -42,7 +42,7 @@ export function buildThreeCampaignAssets(state) {
 
 export function buildCampaignBriefText(preset, state, assets) {
     return [
-        `CUSTOMER GENERATION CAMPAIGN BRIEF — ${preset.campaignName.toUpperCase()}`,
+        `CUSTOMER GENERATION CAMPAIGN BRIEF, ${preset.campaignName.toUpperCase()}`,
         `Target ICP: ${state.icp}`,
         '==================================================',
         '',

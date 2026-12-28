@@ -1,5 +1,5 @@
 /**
- * Digital Strategy Lab — Semantic Concierge Reranker (/api/lab-concierge)
+ * Digital Strategy Lab, Semantic Concierge Reranker (/api/lab-concierge)
  *
  * Accepts a visitor's free-form sentence (problem, job skill, mood, or curiosity)
  * plus up to 36 short candidate passages from the client registry, and ranks them

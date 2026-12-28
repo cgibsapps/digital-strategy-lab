@@ -18,7 +18,7 @@ export function mountCityLivingRoom(container, getState, updateState) {
         <span class="pl-kicker">Module 06 &bull; Wing 02: Space, Blocks &amp; Belonging</span>
         <h2>The "City as Your Living Room" Space Audit</h2>
         <p class="pl-lead">
-          The #1 knock on cities is tiny apartments. Click individual rooms inside a late-2026 average suburban house (2,455 sq ft) to mark what you <em>actually</em> use daily—then toggle the walkable ${jargonTag("Shared Living Room", "shared neighborhood rooms")} outside a city front door to see your true ${jargonTag("Cost per Used Sq Ft", "Cost per Actually Used Sq Ft")}.
+          The #1 knock on cities is tiny apartments. Click individual rooms inside a late-2026 average suburban house (2,455 sq ft) to mark what you <em>actually</em> use daily, then toggle the walkable ${jargonTag("Shared Living Room", "shared neighborhood rooms")} outside a city front door to see your true ${jargonTag("Cost per Used Sq Ft", "Cost per Actually Used Sq Ft")}.
         </p>
       </div>
       <div class="pl-chip-row" role="group" aria-label="Space audit presets">
@@ -139,7 +139,7 @@ export function mountCityLivingRoom(container, getState, updateState) {
   q("#lrCopyBtn").addEventListener("click", () => {
     const res = computeLivingRoomAudit(getState().livingRoom);
     const txt = [
-      `THE PLACE LEDGER — City as Your Living Room Space Audit`,
+      `THE PLACE LEDGER, City as Your Living Room Space Audit`,
       `Suburban House (${res.suburbTotalSqft} sq ft): ${res.suburbUtilPct}% used daily (${res.suburbUsedSqft} sq ft) -> $${res.suburbUsedPerSqft.toFixed(2)}/used sq ft (Idle room overhead: ~${fmtMoney(res.suburbUnusedMonthlyCost)}/mo)`,
       `Urban Apt (${res.aptSqft} sq ft) + ${res.activeSharedCount} Shared City Rooms (+${res.sharedEquivSqft} equiv sq ft) -> ${res.aptFunctionalSqft} functional sq ft @ $${res.aptFunctionalPerSqft.toFixed(2)}/functional sq ft`,
       `Annual Upkeep Saved in City: ${Math.max(0, res.suburbUpkeepHrsYr - res.aptUpkeepHrsYr)} hrs/yr (~${Math.max(0, res.upkeepDaysSavedYr)} full waking days)`,

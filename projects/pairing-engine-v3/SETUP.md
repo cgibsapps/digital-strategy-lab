@@ -1,4 +1,4 @@
-# Pairing Engine v3 & Audio & Culture Curation Studio — Setup & Cloudflare Guide
+# Pairing Engine v3 & Audio & Culture Curation Studio, Setup & Cloudflare Guide
 
 ## 1. Zero-Overwrite Drop-In Install
 Unzip directly into your `digital-strategy-lab/` repo root:
@@ -55,7 +55,7 @@ export TMDB_API_KEY="your_free_tmdb_v3_key"
 node scripts/seed-pairing-v3-vectorize.mjs --target=1500
 npx wrangler vectorize upsert pairing-v3-index --file=scripts/pairing-v3-vectors.ndjson
 ```
-*(You can pass `--target=4500` anytime to scale up to 4,500 verified works—still well inside Cloudflare Vectorize's 5M-dimension free tier.)*
+*(You can pass `--target=4500` anytime to scale up to 4,500 verified works, still well inside Cloudflare Vectorize's 5M-dimension free tier.)*
 
 Then in **Cloudflare Dashboard → Workers & Pages → `digital-strategy-lab` → Settings → Bindings → Add → Vectorize index**:
 * Variable name: `PAIRING_V3_INDEX` → Index: `pairing-v3-index`

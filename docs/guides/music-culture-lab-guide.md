@@ -1,11 +1,11 @@
-# Music Industry, Craft & Live-Show Lab — Detailed Project Guide & User Manual
+# Music Industry, Craft & Live-Show Lab, Detailed Project Guide & User Manual
 
 **Live Workbench URL:** `https://cgibsonlab.com/projects/music-culture-lab/` (Clean shortcut: `https://cgibsonlab.com/music-lab`)
 **Track:** Track 02 • Honest Money, Odds & Deals | **Modules Included:** 8
 
 ---
 
-## 1. What This Workbench Is (Plain-English Overview)
+## 1. What This Workbench Is (Overview)
 Decode how streaming pools pay artists, stress-test indie tour P&L, dissect songwriting hooks and sample clearances, discover verified indie bands, map festival clashes, and audit ticket fees.
 
 Instead of asking visitors to click through 8 separate pages, this flagship workbench brings every connected tool under one clean, tabbed roof with instant `?module=` deep-links and a shared workflow context bar.
@@ -18,9 +18,9 @@ Instead of asking visitors to click through 8 separate pages, this flagship work
 
 ## 3. How It Works Under the Hood
 - **Shell & Registry:** Powered by `/assets/lab-workbench-registry.js`, `/assets/lab-workbench.js`, and `/assets/lab-workbench.css` alongside `/editorial-theme.css` and `/assets/lab-jargon-tooltips.js`.
-- **Keep-Alive Tab Mounting:** Each module mounts lazily on first click and remains alive in the DOM when you switch tabs—so form entries, uploaded files, and charts are never wiped when jumping between steps.
-- **Seamless Auto-Height Sizing:** Same-origin `ResizeObserver` and `MutationObserver` listeners dynamically adjust module height to eliminate nested scrollbars.
-- **Local Privacy:** Shared Context fields are stored only in `localStorage` under `cgibsonlab_suite_ctx_music-culture-lab_v1` (zero servers, zero logins).
+- **Keep-Alive Tab Mounting:** Each module mounts lazily on first click and remains alive in the DOM when you switch tabs, so form entries, uploaded files, and charts are never wiped when jumping between steps.
+- **Smooth Auto-Height Sizing:** Same-origin `ResizeObserver` and `MutationObserver` listeners dynamically adjust module height to eliminate nested scrollbars.
+- **Local Privacy:** Shared Context fields are stored only in `localStorage` under `cgibsonlab_suite_ctx_music-culture-lab_v1` (zero servers, no logins).
 
 ## 4. Step-by-Step Instructions for Every Element
 
@@ -51,4 +51,4 @@ Click **Edit Context** to pin details across every tab:
 | 8 | **Ticket Fee Auditor** | `Live & Discovery` | `/projects/music-culture-lab/?module=concert-fee-auditor` | Expose hidden ticketing and resale markups on single shows, or paste a real festival poster and check off only the bands you care about to get your honest Cost Per Act. |
 
 ## 5. Key Jargon Decoded
-Technical, financial, and operational terms inside both this workbench shell and its child modules are automatically highlighted with hover/tap plain-English definitions powered by `/assets/lab-jargon-tooltips.js`. For module-specific deep dives, consult each individual manual in `docs/guides/<module-slug>-guide.md`.
+Technical, financial, and operational terms inside both this workbench shell and its child modules are automatically highlighted with hover/tap quick definitions powered by `/assets/lab-jargon-tooltips.js`. For module-specific deep dives, consult each individual manual in `docs/guides/<module-slug>-guide.md`.

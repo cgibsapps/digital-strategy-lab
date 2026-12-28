@@ -251,12 +251,12 @@ dom.seedControls.addEventListener('input', (e) => {
             const options = await searchMusicBrainz(query, state.searchMode);
             state.autocompleteOptions = options;
             if (options.length === 0) {
-                renderAutocompleteResults(dropdown, [], 'No matches found — try another spelling.');
+                renderAutocompleteResults(dropdown, [], 'No matches found, try another spelling.');
             } else {
                 renderAutocompleteResults(dropdown, options);
             }
         } catch {
-            renderAutocompleteResults(dropdown, [], 'Search unavailable — ensure /api/music is running.');
+            renderAutocompleteResults(dropdown, [], 'Search unavailable, ensure /api/music is running.');
         }
     }, 350);
 });

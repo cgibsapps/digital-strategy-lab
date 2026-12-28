@@ -1,5 +1,5 @@
 /**
- * The Analog Button — Screen Painters
+ * The Analog Button, Screen Painters
  * Renders Core 5 pills, 16-More collapsible drawer, Active Mission Card,
  * Offline Memory Shelf, 3-Step Community Submission Studio, and 3-Slide Tour.
  */
@@ -99,7 +99,7 @@ export function renderPoolSummary(el, analysis, poolMode, userCount) {
   } else if (exactUnseenCount > 0) {
     matchText = `<strong>${exactUnseenCount.toLocaleString()}</strong> unseen exact matches for your ${activeFilterCount} active ${activeFilterCount === 1 ? "filter" : "filters"}`;
   } else {
-    matchText = `<strong>0 exact unseen</strong> — tapping the button will serve the <strong>closest nearest-match</strong> automatically`;
+    matchText = `<strong>0 exact unseen</strong>: tapping the button will serve the <strong>closest nearest-match</strong> automatically`;
   }
 
   el.innerHTML = `
@@ -121,7 +121,7 @@ export function renderActiveCard(container, dealResult, selectedDurationMins) {
       <div class="mission-empty-state">
         <div class="empty-badge">READY WHEN YOU ARE</div>
         <h2>Put the phone down for the next 15–60 minutes.</h2>
-        <p>Tap <strong>Give Me Something Offline</strong> above for a concrete, screen-free mission—or tune any of the 21 "This vs. That" dials below first.</p>
+        <p>Tap <strong>Give Me Something Offline</strong> above for a concrete, screen-free mission, or tune any of the 21 "This vs. That" dials below first.</p>
       </div>
     `;
     return;
@@ -132,7 +132,7 @@ export function renderActiveCard(container, dealResult, selectedDurationMins) {
       <div class="mission-empty-state is-exhausted">
         <div class="empty-badge">DECK COMPLETE</div>
         <h2>You cleared every unseen activity in the entire pool.</h2>
-        <p>That is genuinely impressive offline living. Reset your seen history to deal fresh again, or add your own new mission to the pool.</p>
+        <p>That is impressive offline living. Reset your seen history to deal fresh again, or add your own new mission to the pool.</p>
         <button type="button" class="btn-secondary" data-action="reset-seen">Reset Seen History</button>
       </div>
     `;

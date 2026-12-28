@@ -35,18 +35,18 @@ export function buildSlackRecap(data) {
     }
 
     lines.push(
-        `*Action Items — ${data.clientName} Team:*`,
+        `*Action Items, ${data.clientName} Team:*`,
         ...(clientActions.length
             ? clientActions.map(a => `• [ ] ${a.task} — *${a.owner}* (Due: ${a.due || 'TBD'})`)
             : ['• None needed from your side right now!']),
         '',
-        '*Action Items — Agency Pod:*',
+        '*Action Items, Agency Pod:*',
         ...(agencyActions.length
             ? agencyActions.map(a => `• [ ] ${a.task} — *${a.owner}* (Due: ${a.due || 'TBD'})`)
             : ['• None listed']),
         '',
         `*Next 14-Day Focus:* ${data.nextFocus}`,
-        'All tasks are synced in Asana — drop a note here if anything shifts before our next call!'
+        'All tasks are synced in Asana, drop a note here if anything shifts before our next call!'
     );
 
     return lines.join('\n');

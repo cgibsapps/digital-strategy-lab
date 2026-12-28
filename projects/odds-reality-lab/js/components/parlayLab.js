@@ -62,7 +62,7 @@ export function renderParlayLab(container, { state, parlay, slateGames = [], cus
                             <button type="button" class="btn-secondary" data-action="apply-safer-slate" style="padding:0.35rem 0.75rem;font-size:0.78rem;">Try This Safer ${saferAlt.usableCount}-Leg Slate Parlay</button>
                         </div>
                         <p class="advisor-body" style="margin-bottom:0.5rem;">
-                            Even combining the highest-probability favorite from all <strong>${saferAlt.usableCount}</strong> games on the current ${leagueUpper} slate only reaches <strong>${formatProbabilityPct(saferAlt.parlay.trueFairProb)}</strong> (${formatOneIn(saferAlt.parlay.trueFairProb)}) for a ${formatMoney(saferAlt.parlay.payout)} payout&mdash;showing how quickly stacking ${saferAlt.targetCount} legs turns any slip into a steep longshot.
+                            Even combining the highest-probability favorite from all <strong>${saferAlt.usableCount}</strong> games on the current ${leagueUpper} slate only reaches <strong>${formatProbabilityPct(saferAlt.parlay.trueFairProb)}</strong> (${formatOneIn(saferAlt.parlay.trueFairProb)}) for a ${formatMoney(saferAlt.parlay.payout)} payout, showing how quickly stacking ${saferAlt.targetCount} legs turns any slip into a steep longshot.
                         </p>
                         <div class="safer-picks-row">${pillsHtml}</div>
                     </div>
@@ -197,7 +197,7 @@ export function renderParlayLab(container, { state, parlay, slateGames = [], cus
                         Your real chance of winning this slip is <span style="color:#f87171;">${state.legs.length ? formatProbabilityPct(parlay.trueFairProb) : '0%'}</span> (${state.legs.length ? formatOneIn(parlay.trueFairProb) : 'add legs above'}).
                     </div>
                     <p style="font-size:0.83rem;line-height:1.5;margin:0;color:#e2e8f0;">
-                        That means roughly <strong>${state.legs.length ? (100 - parlay.trueFairProb * 100).toFixed(1) : '100'}% of the time</strong>, this $${state.stake} ticket turns into $0 while the sportsbook pockets an estimated <strong>${state.legs.length ? parlay.vigLossPct.toFixed(1) : '0.0'}% compounded house cut</strong>. Parlays are designed to look fun while quietly functioning like a rigged lottery ticket.
+                        That means roughly <strong>${state.legs.length ? (100 - parlay.trueFairProb * 100).toFixed(1) : '100'}% of the time</strong>, this $${state.stake} ticket turns into $0 while the sportsbook pockets an estimated <strong>${state.legs.length ? parlay.vigLossPct.toFixed(1) : '0.0'}% compounded house cut</strong>. Parlays are designed to look fun while functioning like a rigged lottery ticket.
                     </p>
                 </div>
             ` : ''}
@@ -217,7 +217,7 @@ export function renderParlayLab(container, { state, parlay, slateGames = [], cus
         </div>
 
         <p class="section-disclaimer">
-            <strong>Not Gambling Advice (Parlay Mirage Warning):</strong> Multi-leg parlays and any &ldquo;Safer Slate&rdquo; math comparisons above are strictly hypothetical education&mdash;not pick recommendations. Flashy parlay payouts hide rapidly shrinking win odds and a compounding house edge. Free, confidential 24/7 support: <a href="tel:18004262537">1-800-GAMBLER</a> (<a href="#gamblingHelpSection">help resources</a>).
+            <strong>Not Gambling Advice (Parlay Mirage Warning):</strong> Multi-leg parlays and any &ldquo;Safer Slate&rdquo; math comparisons above are strictly hypothetical education, not pick recommendations. Flashy parlay payouts hide rapidly shrinking win odds and a compounding house edge. Free, confidential 24/7 support: <a href="tel:18004262537">1-800-GAMBLER</a> (<a href="#gamblingHelpSection">help resources</a>).
         </p>
     `;
 }

@@ -13,7 +13,7 @@ export function mountCarVsTransit(container, getState, updateState) {
         <span class="pl-kicker">Module 03 &bull; AAA 2026 Mobility Reality</span>
         <h2>True Car vs. Transit / Rideshare Decoder</h2>
         <p class="pl-lead">
-          Most drivers only feel the gas pump, missing the silent ${jargonTag("Depreciation", "depreciation")}, insurance, and garage fees draining ~$1,072/month on an average new car. See what going car-free (or dropping from 2 cars to 1) buys every month—and the exact weekly mileage where a used car actually wins.
+          Most drivers only feel the gas pump, missing the silent ${jargonTag("Depreciation", "depreciation")}, insurance, and garage fees draining ~$1,072/month on an average new car. See what going car-free (or dropping from 2 cars to 1) buys every month, and the exact weekly mileage where a used car actually wins.
         </p>
       </div>
       <div class="pl-chip-row" role="group" aria-label="Vehicle ownership presets">
@@ -164,7 +164,7 @@ export function mountCarVsTransit(container, getState, updateState) {
     const s = getState();
     const res = computeCarVsTransit(s.carTransit);
     const txt = [
-      `THE PLACE LEDGER — Car vs. Transit / Rideshare Decoder`,
+      `THE PLACE LEDGER, Car vs. Transit / Rideshare Decoder`,
       `True Car Cost: ${fmtMoney(res.carTotalMonthly)}/mo (${fmtMoney(res.carTotalAnnual)}/yr • $${res.costPerMile.toFixed(2)}/mile)`,
       `Mobility Allowance Wallet: ${fmtMoney(res.walletTotalMonthly)}/mo (${fmtMoney(res.walletTotalAnnual)}/yr)`,
       `Net Monthly Difference: ${fmtMoney(res.monthlySavings, { signed: true })}/mo (${fmtMoney(res.annualSavings, { signed: true })}/yr)`,
@@ -333,7 +333,7 @@ export function mountCarVsTransit(container, getState, updateState) {
       <div class="pl-card-head">
         <div>
           <h3>Honest ${jargonTag("Break-Even Mileage", "Break-Even Mileage")} Curve</h3>
-          <p class="pl-micro-note">When does owning a car genuinely beat transit + rideshare? Right around <strong>${res.breakEvenUsedWeeklyMi} miles/week</strong> for a paid-off used sedan (or <strong>${res.breakEvenCurrentWeeklyMi} mi/wk</strong> for your current car).</p>
+          <p class="pl-micro-note">When does owning a car beat transit + rideshare? Right around <strong>${res.breakEvenUsedWeeklyMi} miles/week</strong> for a paid-off used sedan (or <strong>${res.breakEvenCurrentWeeklyMi} mi/wk</strong> for your current car).</p>
         </div>
       </div>
       ${buildBreakEvenSvg(res, ct.weeklyMiles)}

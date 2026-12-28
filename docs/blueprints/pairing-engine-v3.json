@@ -1,30 +1,30 @@
 {
   "slug": "pairing-engine-v3",
-  "title": "Pairing Engine v3 — 4-Stage Neural Recommender",
+  "title": "Pairing Engine v3, 4-Stage Neural Recommender",
   "kind": "module",
   "parentWorkbench": "audio-culture-studio",
   "parentTitle": "Audio & Culture Curation Studio",
   "track": "Track 03 • Smart Matchers & Discovery",
   "oneLiner": "Meta/Spotify-style 4-stage funnel: multi-source retrieval, neural Cross-Encoder reranking, MMR diversity, 5-color hex swatch palette, Discovery Spectrum slider, and live 👍/👎 Rocchio feedback.",
-  "problem": "Turns a messy, hard-to-visualize decision into clear, interactive numbers you can test in seconds inside Pairing Engine v3 — 4-Stage Neural Recommender.",
+  "problem": "Turns a messy, hard-to-visualize decision into clear, interactive numbers you can test in seconds inside Pairing Engine v3, 4-Stage Neural Recommender.",
   "analogy": "Think of Pairing Engine v3 like a four-person curation panel working in relay: first a wide net grabs hundreds of candidates by vibe, then a sharper reader compares meaning, a diversity guard stops repeats, and a final explainability pass tells you WHY the book, movie, and album belong together.",
   "ingredients": {
     "staticData": "Separate data file(s) (data/starter-corpus.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
-    "liveFeeds": "Pulls live data from: Cloudflare Edge Function (/api/pairing-search) — searches books, films, albums, and art across free catalogs; Cloudflare Edge Function (/api/v3-feedback) — logs optional thumbs-up/down pairing ratings to Cloudflare D1; Cloudflare Edge Function (/api/v3-recommend) — runs Pairing Engine v3's 4-stage neural vector + Rerank pipeline; Apple iTunes Search API (free 30-second song previews and album artwork).",
+    "liveFeeds": "Pulls live data from: Cloudflare Edge Function (/api/pairing-search), searches books, films, albums, and art across free catalogs; Cloudflare Edge Function (/api/v3-feedback), logs optional thumbs-up/down pairing ratings to Cloudflare D1; Cloudflare Edge Function (/api/v3-recommend), runs Pairing Engine v3's 4-stage neural vector + Rerank pipeline; Apple iTunes Search API (free 30-second song previews and album artwork).",
     "storagePrivacy": "Works locally in your browser via localStorage and optionally syncs shared records to free Cloudflare D1 (SQLite) through a clean storage adapter."
   },
   "howItWorksSteps": [
     {
       "title": "Step 1: Load built-in defaults & listen for your choices",
-      "detail": "When Pairing Engine v3 — 4-Stage Neural Recommender opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
+      "detail": "When Pairing Engine v3, 4-Stage Neural Recommender opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
     },
     {
       "title": "Step 2: Fetch fresh public data with an offline safety net",
-      "detail": "Pulls live data from: Cloudflare Edge Function (/api/pairing-search) — searches books, films, albums, and art across free catalogs; Cloudflare Edge Function (/api/v3-feedback) — logs optional thumbs-up/down pairing ratings to Cloudflare D1; Cloudflare Edge Function (/api/v3-recommend) — runs Pairing Engine v3's 4-stage neural vector + Rerank pipeline; Apple iTunes Search API (free 30-second song previews and album artwork). If a live feed is ever slow or offline, the app falls back gracefully so it never breaks."
+      "detail": "Pulls live data from: Cloudflare Edge Function (/api/pairing-search), searches books, films, albums, and art across free catalogs; Cloudflare Edge Function (/api/v3-feedback), logs optional thumbs-up/down pairing ratings to Cloudflare D1; Cloudflare Edge Function (/api/v3-recommend), runs Pairing Engine v3's 4-stage neural vector + Rerank pipeline; Apple iTunes Search API (free 30-second song previews and album artwork). If a live feed is ever slow or offline, the app falls back gracefully so it never breaks."
     },
     {
-      "title": "Step 3: Translate your inputs through plain-English rules",
-      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like runRanker, buildCultureMenuMarkdown, buildTasteDoc, lexicalSimilarity, buildCounterpointTarget) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+      "title": "Step 3: Translate your inputs through the underlying rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like runRanker, buildCultureMenuMarkdown, buildTasteDoc, lexicalSimilarity, buildCounterpointTarget) converts your choices into clean numbers, percentages, or categories using transparent formulas, no mystery black box."
     },
     {
       "title": "Step 4: Check thresholds & build verdicts",
@@ -35,7 +35,7 @@
       "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
     }
   ],
-  "workedExample": "Type 'rainy autumn mystery in an old coastal town': Stage 1 converts your words into a meaning vector (embedding), Stage 2 computes cosine similarity against thousands of indexed books, films, and albums, Stage 3 boosts cross-medium balance so you don't just get 5 books, and Stage 4 returns ranked pairings with plain-English match explanations.",
+  "workedExample": "Type 'rainy autumn mystery in an old coastal town': Stage 1 converts your words into a meaning vector (embedding), Stage 2 computes cosine similarity against thousands of indexed books, films, and albums, Stage 3 boosts cross-medium balance so you don't just get 5 books, and Stage 4 returns ranked pairings with clear match explanations.",
   "keyFormulas": [],
   "elements": [
     {
@@ -60,7 +60,7 @@
       "selector": "#themeToggleBtn",
       "name": "☀ Gallery Day",
       "kind": "Button",
-      "whatItDoes": "Triggers \"☀ Gallery Day\"—loading a preset scenario, running a check, or switching views.",
+      "whatItDoes": "Triggers \"☀ Gallery Day\", loading a preset scenario, running a check, or switching views.",
       "behindTheScenes": "Clicking #themeToggleBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
       "howToBuild": "Create <button type=\"button\" id=\"themeToggleBtn\">☀ Gallery Day</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
       "whereItLives": "index.html (#themeToggleBtn) → wired in js/main.js"
@@ -69,7 +69,7 @@
       "selector": "#themeResetBtn",
       "name": "Auto",
       "kind": "Button",
-      "whatItDoes": "Triggers \"Auto\"—loading a preset scenario, running a check, or switching views.",
+      "whatItDoes": "Triggers \"Auto\", loading a preset scenario, running a check, or switching views.",
       "behindTheScenes": "Clicking #themeResetBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
       "howToBuild": "Create <button type=\"button\" id=\"themeResetBtn\">Auto</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
       "whereItLives": "index.html (#themeResetBtn) → wired in js/main.js"
@@ -78,7 +78,7 @@
       "selector": "#surpriseBtn",
       "name": "✦ Surprise Seed",
       "kind": "Button",
-      "whatItDoes": "Triggers \"✦ Surprise Seed\"—loading a preset scenario, running a check, or switching views.",
+      "whatItDoes": "Triggers \"✦ Surprise Seed\", loading a preset scenario, running a check, or switching views.",
       "behindTheScenes": "Clicking #surpriseBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
       "howToBuild": "Create <button type=\"button\" id=\"surpriseBtn\">✦ Surprise Seed</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
       "whereItLives": "index.html (#surpriseBtn) → wired in js/main.js"
@@ -87,7 +87,7 @@
       "selector": "#searchSubmitBtn",
       "name": "Run 4-Stage Ranker",
       "kind": "Button",
-      "whatItDoes": "Triggers \"Run 4-Stage Ranker\"—loading a preset scenario, running a check, or switching views.",
+      "whatItDoes": "Triggers \"Run 4-Stage Ranker\", loading a preset scenario, running a check, or switching views.",
       "behindTheScenes": "Clicking #searchSubmitBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
       "howToBuild": "Create <button type=\"button\" id=\"searchSubmitBtn\">Run 4-Stage Ranker</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
       "whereItLives": "index.html (#searchSubmitBtn) → wired in js/main.js"
@@ -112,7 +112,7 @@
     {
       "path": "projects/pairing-engine-v3/js/apiClient.js",
       "role": "Data & Sync Bridge (Service)",
-      "plain": "Handles talking to browser localStorage or free public APIs/Edge Functions—with graceful offline fallbacks."
+      "plain": "Handles talking to browser localStorage or free public APIs/Edge Functions, with graceful offline fallbacks."
     },
     {
       "path": "projects/pairing-engine-v3/js/main.js",
@@ -139,7 +139,7 @@
     "Create a new folder named pairing-engine-v3/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
     "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
     "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like data/starter-corpus.js) so changing words or weights never risks breaking code.",
-    "Write one clean calculation function modeled after runRanker() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Write one clean calculation function modeled after runRanker() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).",
     "Add an async fetch() helper to pull the live JSON feed, wrapped in a try/catch block that falls back to your built-in sample data if offline.",
     "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
     "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."

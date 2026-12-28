@@ -211,7 +211,7 @@ function renderChaos() {
   const activeGoals = state.goals.filter((g) => g.title.trim());
   const goalList = activeGoals.length
     ? activeGoals.map((g, i) => `
-        <li><strong>Goal #${i + 1} (${escapeHtml(g.area)}):</strong> If your week explodes, drop to the <strong>50% Minimum Version</strong>—do half the reps or a 5-minute check-in, log it as data, and carry the rest into next week with zero guilt.</li>
+        <li><strong>Goal #${i + 1} (${escapeHtml(g.area)}):</strong> If your week explodes, drop to the <strong>50% Minimum Version</strong>: do half the reps or a 5-minute check-in, log it as data, and carry the rest into next week with zero guilt.</li>
       `).join('')
     : `<li><strong>Lead Domino Fallback (${escapeHtml(domino.name)}):</strong> ${escapeHtml(domino.microPivot)}</li>`;
 
@@ -223,7 +223,7 @@ function renderChaos() {
     <ul style="margin:8px 0 10px 18px;font-size:0.9rem;">
       ${goalList}
       <li><strong>Lead Domino Micro-Habit:</strong> ${escapeHtml(domino.microPivot)}</li>
-      <li><strong>Automatic Guardrail:</strong> Protect your Not-To-Do list first—cancel low-value commitments before canceling recovery.</li>
+      <li><strong>Automatic Guardrail:</strong> Protect your Not-To-Do list first, cancel low-value commitments before canceling recovery.</li>
     </ul>
   `;
 }
@@ -234,7 +234,7 @@ function buildMarkdown() {
     `# The Horizon Blueprint (Ordinary Tuesday Architect)`,
     ``,
     `## 1. 360° Life Audit & Lead Domino`,
-    `- **Lead Domino:** ${domino.name} (${domScore}/10) — ripples into ${domino.ripple.join(', ')}`,
+    `- **Lead Domino:** ${domino.name} (${domScore}/10), ripples into ${domino.ripple.join(', ')}`,
     ...AUDIT_DOMAINS.map((d) => `- ${d.name}: ${state.scores[d.id] ?? 5}/10`),
     ``,
     `## 2. 2036 Ordinary Tuesday Vision`,
@@ -255,7 +255,7 @@ function buildMarkdown() {
     `## 4. Guardrails & Anti-Fragility`,
     `- **Not-To-Do List:** ${state.notToDo || '(List 2-3 current eliminations)'}`,
     `- **If-Then Chaos Fallback:** ${domino.microPivot}`,
-    `- **50% Rule:** Half-completed goals are data points, not failures—carry the remaining 50% forward without guilt.`
+    `- **50% Rule:** Half-completed goals are data points, not failures, carry the remaining 50% forward without guilt.`
   ];
   return lines.join('\n');
 }
@@ -295,7 +295,7 @@ function buildSundayPivotIcs() {
     `DTSTART:${fmt(sun)}`,
     `DTEND:${fmt(end)}`,
     'RRULE:FREQ=WEEKLY;BYDAY=SU',
-    `SUMMARY:The Sunday Pivot — ${state.yearTheme || 'Horizon Blueprint Check-In'}`,
+    `SUMMARY:The Sunday Pivot, ${state.yearTheme || 'Horizon Blueprint Check-In'}`,
     `DESCRIPTION:Review your 3 quarterly goals before work fills the week: ${goalsText}. If a goal has no calendar block, schedule it now.`,
     'END:VEVENT',
     'END:VCALENDAR'

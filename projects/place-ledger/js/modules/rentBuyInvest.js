@@ -16,7 +16,7 @@ export function mountRentBuyInvest(container, getState, updateState) {
         <span class="pl-kicker">Module 02 &bull; Housing Wealth Reality Engine</span>
         <h2>Rent vs. Buy vs. Invest</h2>
         <p class="pl-lead">
-          At late-2026 mortgage rates (~7.15%), buying in a high-cost city carries steep ${jargonTag("Phantom Costs", "unrecoverable phantom costs")}. Compare Buying against Renting + Investing the difference—and test honestly whether you'd actually invest the spread or spend it.
+          At late-2026 mortgage rates (~7.15%), buying in a high-cost city carries steep ${jargonTag("Phantom Costs", "unrecoverable phantom costs")}. Compare Buying against Renting + Investing the difference, and test honestly whether you'd actually invest the spread or spend it.
         </p>
       </div>
       <div class="pl-chip-row" id="rbCityChips" role="group" aria-label="City housing presets">
@@ -149,7 +149,7 @@ export function mountRentBuyInvest(container, getState, updateState) {
     const s = getState();
     const res = computeRentBuySimulation(s.rentBuy, s.profile.horizonYears);
     const lines = [
-      `THE PLACE LEDGER — Rent vs. Buy vs. Invest (${res.years}-Yr Horizon)`,
+      `THE PLACE LEDGER, Rent vs. Buy vs. Invest (${res.years}-Yr Horizon)`,
       `Home Price: ${fmtMoney(s.rentBuy.homePrice)} (${s.rentBuy.downPaymentPct}% down @ ${s.rentBuy.mortgageRate}%) vs. Rent: ${fmtMoney(s.rentBuy.monthlyRent)}/mo`,
       `Year-1 Monthly Outflow: Owner ${fmtMoney(res.yr1OwnerCashOutflow)} vs. Renter ${fmtMoney(res.yr1RenterOutflow)} (Spread: ${fmtMoney(res.yr1MonthlySpread, { signed: true })}/mo)`,
       `Year-1 Unrecoverable Phantom Costs: Owner ${fmtMoney(res.yr1OwnerPhantom)}/mo vs. Renter ${fmtMoney(res.yr1RenterOutflow)}/mo`,

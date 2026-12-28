@@ -64,7 +64,7 @@
             <text x="${P.left - 8}" y="${(stageY[r.key] + 4).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="${stageColor[r.key]}">${r.label}</text>
         `).join('');
 
-        // Shade second half of the night (Hours 4..8 — REM-critical rebound zone)
+        // Shade second half of the night (Hours 4..8, REM-critical rebound zone)
         const midX = P.left + pw * 0.5;
         const secondHalfShade = `
             <rect x="${midX.toFixed(1)}" y="${P.top}" width="${(pw * 0.5).toFixed(1)}" height="${ph}" fill="rgba(194,125,40,0.06)" />
@@ -169,7 +169,7 @@
     document.getElementById('sxCopyBtn').addEventListener('click', (e) => {
         if (!lastRes) return;
         const txt = [
-            'OUR HUMAN BATTERIES — SLEEP ARCHITECTURE SETUP',
+            'OUR HUMAN BATTERIES, SLEEP ARCHITECTURE SETUP',
             `Bedtime Anchor: ${HB.formatTime(profile.bedTimeMin)} | Room Temp: ${cfg.roomTempF}°F | Warm Shower 90m Pre-Bed: ${cfg.warmShower ? 'Yes' : 'No'}`,
             `Evening Drinks: ${cfg.drinks} (finished ${cfg.drinkHrsPreBed}h pre-bed) | Late Heavy Meal: ${cfg.lateMeal ? 'Yes' : 'No'}`,
             `Projected Architecture: Restorative Score ${lastRes.qualityScore}/100 | Deep ${lastRes.deepPct}% | REM ${lastRes.remPct}% | Mid-Night Wakes: ${lastRes.midNightWakes}`,

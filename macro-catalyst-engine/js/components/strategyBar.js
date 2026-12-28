@@ -24,7 +24,7 @@ export function renderStrategyBar(rootEl, state, callbacks) {
         <div class="strategy-bar-head">
             <div>
                 <span class="terminal-kicker">&gt; INVESTMENT_STRATEGY_LENS // SWITCH ANYTIME (INSTANT RE-RANKING)</span>
-                <p class="strategy-bar-sub">Flip between the seven investing mindsets below (including Mode_07 Planet &amp; Human First)—every ticker ranking, warning badge, principle conflict, and 5-Step Report updates live.</p>
+                <p class="strategy-bar-sub">Flip between the seven investing mindsets below (including Mode_07 Planet &amp; Human First), every ticker ranking, warning badge, principle conflict, and 5-Step Report updates live.</p>
             </div>
             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
                 <button
@@ -84,7 +84,7 @@ export function renderStrategyBar(rootEl, state, callbacks) {
                     </p>
                 </div>
                 <button type="button" id="planetStripEnv75Btn" class="matrix-btn is-sm ${state.strictEnv75Only ? 'is-env75-active' : 'is-primary'}">
-                    ${state.strictEnv75Only ? '[✓ SHOWING ONLY >75 TICKERS — TURN OFF]' : '[🛡️ ENABLE >75 TICKERS ONLY]'}
+                    ${state.strictEnv75Only ? '[✓ SHOWING ONLY >75 TICKERS, TURN OFF]' : '[🛡️ ENABLE >75 TICKERS ONLY]'}
                 </button>
             </div>
         ` : ''}

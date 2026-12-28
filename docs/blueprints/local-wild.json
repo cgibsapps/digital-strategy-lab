@@ -23,8 +23,8 @@
       "detail": "Pulls live data from: iNaturalist Open Biodiversity API (free community wildlife & native plant sightings near your ZIP code); Zippopotam.us (free ZIP-code-to-latitude/longitude lookup). If a live feed is ever slow or offline, the app falls back gracefully so it never breaks."
     },
     {
-      "title": "Step 3: Translate your inputs through plain-English rules",
-      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like buildStrategistBlueprint, buildMacroFunnelData, buildEditorialKit, resolveZipCode) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+      "title": "Step 3: Translate your inputs through the underlying rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like buildStrategistBlueprint, buildMacroFunnelData, buildEditorialKit, resolveZipCode) converts your choices into clean numbers, percentages, or categories using transparent formulas, no mystery black box."
     },
     {
       "title": "Step 4: Check thresholds & build verdicts",
@@ -51,7 +51,7 @@
       "selector": "#searchBtn",
       "name": "Generate Story Kit",
       "kind": "Button",
-      "whatItDoes": "Triggers \"Generate Story Kit\"—loading a preset scenario, running a check, or switching views.",
+      "whatItDoes": "Triggers \"Generate Story Kit\", loading a preset scenario, running a check, or switching views.",
       "behindTheScenes": "Clicking #searchBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
       "howToBuild": "Create <button type=\"button\" id=\"searchBtn\">Generate Story Kit</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
       "whereItLives": "index.html (#searchBtn) → wired in js/main.js"
@@ -60,7 +60,7 @@
       "selector": "#strategistToggleBtn",
       "name": "Strategist Mode: OFF",
       "kind": "Button",
-      "whatItDoes": "Triggers \"Strategist Mode: OFF\"—loading a preset scenario, running a check, or switching views.",
+      "whatItDoes": "Triggers \"Strategist Mode: OFF\", loading a preset scenario, running a check, or switching views.",
       "behindTheScenes": "Clicking #strategistToggleBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
       "howToBuild": "Create <button type=\"button\" id=\"strategistToggleBtn\">Strategist Mode: OFF</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
       "whereItLives": "index.html (#strategistToggleBtn) → wired in js/main.js"
@@ -70,7 +70,7 @@
       "name": "Copy Full 3-Species Kit",
       "kind": "Button",
       "whatItDoes": "Packages your live results via \"Copy Full 3-Species Kit\" so you can paste or save them in one click.",
-      "behindTheScenes": "Gathers the current state object into a clean plain-English summary (or CSV text) and calls navigator.clipboard.writeText() or triggers a browser Blob download.",
+      "behindTheScenes": "Gathers the current state object into a clean summary (or CSV text) and calls navigator.clipboard.writeText() or triggers a browser Blob download.",
       "howToBuild": "Create <button id=\"copyAllBtn\">Copy Full 3-Species Kit</button> and attach a click listener calling navigator.clipboard.writeText(summaryText).",
       "whereItLives": "index.html (#copyAllBtn) → wired in js/main.js"
     }
@@ -109,7 +109,7 @@
     {
       "path": "projects/local-wild/js/services/wildlifeApi.js",
       "role": "Data & Sync Bridge (Service)",
-      "plain": "Handles talking to browser localStorage or free public APIs/Edge Functions—with graceful offline fallbacks."
+      "plain": "Handles talking to browser localStorage or free public APIs/Edge Functions, with graceful offline fallbacks."
     },
     {
       "path": "projects/local-wild/js/utils/helpers.js",
@@ -126,7 +126,7 @@
     "Create a new folder named local-wild/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
     "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
     "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/editorialTemplates.js) so changing words or weights never risks breaking code.",
-    "Write one clean calculation function modeled after buildStrategistBlueprint() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Write one clean calculation function modeled after buildStrategistBlueprint() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).",
     "Add an async fetch() helper to pull the live JSON feed, wrapped in a try/catch block that falls back to your built-in sample data if offline.",
     "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
     "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."

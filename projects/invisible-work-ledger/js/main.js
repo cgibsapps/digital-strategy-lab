@@ -10,9 +10,9 @@
             sub: 'Pitched proactively, praised externally, absorbed as furniture internally.',
             surface: '“Oh nice, the campaign site looks clean this year. Thanks!”',
             layers: [
-                { threshold: 20, label: 'Proactive Pitch', text: 'Refused to recycle a tired legacy layout for the organization’s most important annual campaign—pitched and architected a full redesign unprompted.' },
+                { threshold: 20, label: 'Proactive Pitch', text: 'Refused to recycle a tired legacy layout for the organization’s most important annual campaign, pitched and architected a full redesign unprompted.' },
                 { threshold: 50, label: 'Constraint Navigation', text: 'Pulled off modern UX and visual hierarchy inside rigid CMS limits, tight bandwidth, and locked technical permissions.' },
-                { threshold: 80, label: 'External Acclaim vs. Internal Silence', text: 'Drew genuine applause from outside partners and audiences—yet zero formal recognition, credit, or advancement inside the org.' }
+                { threshold: 80, label: 'External Acclaim vs. Internal Silence', text: 'Drew genuine applause from outside partners and audiences, yet zero formal recognition, credit, or advancement inside the org.' }
             ],
             amnesia: {
                 1: 'Launch Week: External partners rave about the redesign; internal leadership drops a quick “looks great!” in passing.',
@@ -26,17 +26,17 @@
             num: 'Exhibit 02',
             title: 'The “Quick Tech Fix”',
             sub: 'Fast, wise execution written off as “just pushing buttons.”',
-            surface: '“You knocked that out in two hours—must have been pretty simple tech work.”',
+            surface: '“You knocked that out in two hours, must have been pretty simple tech work.”',
             layers: [
-                { threshold: 20, label: 'The Competence Penalty', text: 'Speed came from years of hard-won pattern recognition—not because the problem was trivial.' },
+                { threshold: 20, label: 'The Competence Penalty', text: 'Speed came from years of hard-won pattern recognition, not because the problem was trivial.' },
                 { threshold: 50, label: 'Judgment Under Restrictions', text: 'Weighed hardware, software, accessibility, and capacity limits in real time to avoid a brittle hack that would break next week.' },
                 { threshold: 80, label: 'Thinking Outside the Box', text: 'Invented a clean workaround for something leadership assumed was “over the team’s head.”' }
             ],
             amnesia: {
-                1: 'Launch Week: Problem quietly disappears without drama—so leadership barely notices a crisis was prevented.',
+                1: 'Launch Week: Problem silently disappears without drama, so leadership barely notices a crisis was prevented.',
                 4: 'Month 4: Fast turnaround sets an unrealistic expectation that complex builds are always “quick favors.”',
                 8: 'Month 8: Role is casually minimized as “tech support” by managers who don’t understand the underlying architecture.',
-                12: 'Month 12: Zero growth trajectory—efficiency was rewarded with invisibility.'
+                12: 'Month 12: Zero growth trajectory, efficiency was rewarded with invisibility.'
             }
         },
         {
@@ -52,7 +52,7 @@
             ],
             amnesia: {
                 1: 'Launch Week: Executive room praises the presenter; the builder reads about the applause secondhand.',
-                4: 'Month 4: Decision-makers associate strategic innovation with the middle layer—not the person who built it.',
+                4: 'Month 4: Decision-makers associate strategic innovation with the middle layer, not the person who built it.',
                 8: 'Month 8: Builder stops volunteering bold proactive pitches because the upside flows upward anyway.',
                 12: 'Month 12: Leadership wonders why the team seems “less enthusiastic” this year.'
             }
@@ -62,7 +62,7 @@
             num: 'Exhibit 04',
             title: 'The Begging Tax',
             sub: 'Operating above superiors while raises only happen if you beg.',
-            surface: '“We really appreciate everything you do—budgets are just tight right now.”',
+            surface: '“We really appreciate everything you do, budgets are just tight right now.”',
             layers: [
                 { threshold: 20, label: 'Hollow Currency', text: 'Verbal thank-yous paired with zero trust, zero expanded authority, and superiors who cannot explain what the role does.' },
                 { threshold: 50, label: 'No Predictable Cadence', text: 'Unlike healthy peers with scheduled review cycles, every raise requires building an exhausting self-advocacy case.' },
@@ -72,19 +72,19 @@
                 1: 'Month 1: You absorb extra scope hoping consistent excellence will naturally be noticed.',
                 4: 'Month 4: Still only the quiet expectation that you will show up and deliver no matter what.',
                 8: 'Month 8: Friends at peer orgs receive scheduled COLA/merit reviews while your org offers silence.',
-                12: 'Month 12: Zero horizon left—the builder starts looking for an org that actually invests back.'
+                12: 'Month 12: Zero horizon left, the builder starts looking for an org that actually invests back.'
             }
         }
     ];
 
     const CURRENCIES = [
         { id: 'hollow-thanks', kind: 'hollow', cash: false, title: 'Vague “Thanks, Great Job!”', desc: 'From a leader who can’t describe what you actually solved.', hope: -2, trust: -3 },
-        { id: 'pizza', kind: 'hollow', cash: false, title: 'Pizza / Birthday Card Only', desc: 'Nice gesture—insulting when paired with 0% trust or growth.', hope: 1, trust: -1 },
+        { id: 'pizza', kind: 'hollow', cash: false, title: 'Pizza / Birthday Card Only', desc: 'Nice gesture, insulting when paired with 0% trust or growth.', hope: 1, trust: -1 },
         { id: 'mic-access', kind: 'real', cash: false, title: 'Mic Access & Direct Attribution', desc: 'Builder presents their own work in the executive room ($0 cost).', hope: 22, trust: 24 },
         { id: 'before-after', kind: 'real', cash: false, title: 'Permanent Before/After Receipt', desc: 'Log baseline vs. rebuilt state in annual records so amnesia can’t erase it ($0 cost).', hope: 16, trust: 18 },
         { id: 'trust-scope', kind: 'real', cash: false, title: 'Real Trust & Decision Authority', desc: 'Stop micromanaging and let proven builders steer strategy & tooling ($0 cost).', hope: 24, trust: 26 },
         { id: 'dev-time', kind: 'real', cash: false, title: 'Protected Upskilling & Growth Path', desc: 'Carve out paid learning hours, conferences, or stretch portfolio lanes.', hope: 18, trust: 16 },
-        { id: 'scheduled-comp', kind: 'real', cash: true, title: 'Scheduled Comp & COLA Cadence', desc: 'Predictable annual review calendar—ending the humiliating begging tax.', hope: 26, trust: 22 }
+        { id: 'scheduled-comp', kind: 'real', cash: true, title: 'Scheduled Comp & COLA Cadence', desc: 'Predictable annual review calendar, ending the humiliating begging tax.', hope: 26, trust: 22 }
     ];
 
     let activeExhibitId = 'campaign-redesign';
@@ -186,7 +186,7 @@
             return `
                 <button type="button" class="iw-cur-btn ${cls}" data-cur="${c.id}" ${disabled ? 'disabled style="opacity:0.48;cursor:not-allowed;"' : ''}>
                     <strong>${escapeHtml(c.title)} ${c.cash ? '<span class="wp-pill">Cash</span>' : '<span class="wp-pill is-good">$0 Cash</span>'}</strong>
-                    <span>${disabled ? 'Locked in Lean ($0 Payroll) Mode—use real non-cash currencies above.' : escapeHtml(c.desc)}</span>
+                    <span>${disabled ? 'Locked in Lean ($0 Payroll) Mode, use real non-cash currencies above.' : escapeHtml(c.desc)}</span>
                 </button>
             `;
         }).join('');
@@ -202,10 +202,10 @@
         const vBox = document.getElementById('iwCurrencyVerdict');
         if (realCount >= 3) {
             vBox.className = 'wp-callout is-good';
-            vBox.innerHTML = `<strong>Authentic Appreciation Active (${bMode === 'lean' ? '$0 Extra Payroll Spent' : 'Funded Org'}).</strong> Even when cash is genuinely tight, giving builders mic access, permanent credit, decision trust, and real growth paths completely changes retention.`;
+            vBox.innerHTML = `<strong>Authentic Appreciation Active (${bMode === 'lean' ? '$0 Extra Payroll Spent' : 'Funded Org'}).</strong> Even when cash is tight, giving builders mic access, permanent credit, decision trust, and real growth paths completely changes retention.`;
         } else if (hollowOnly) {
             vBox.className = 'wp-callout is-bad';
-            vBox.innerHTML = '<strong>Hollow Currency Trap:</strong> Saying “thanks!” while withholding mic access, trust, and growth makes strong contributors feel patronized—not valued. Turn on at least 3 structural currencies above.';
+            vBox.innerHTML = '<strong>Hollow Currency Trap:</strong> Saying “thanks!” while withholding mic access, trust, and growth makes strong contributors feel patronized, not valued. Turn on at least 3 structural currencies above.';
         } else {
             vBox.className = 'wp-callout is-warn';
             vBox.innerHTML = '<strong>Good start, incomplete loop:</strong> Add <em>Mic Access</em>, <em>Before/After Receipts</em>, or <em>Real Trust</em> so recognition actually translates into future trajectory.';
@@ -235,12 +235,12 @@
             {
                 title: 'Permanent Before/After Impact Receipt',
                 note: 'Archive right after launch so nobody says “wasn’t it always like this?” a year later.',
-                body: `IMPACT RECEIPT — [Project / Redesign Name] ([Month/Year])\n• Builder / Lead Architect: [Name]\n• Baseline ("Before") State: [Screenshot link + old metrics/friction]\n• Rebuilt ("After") State: [Live link + measurable improvements]\n• Constraints Navigated: [CMS limits, permissions, timeline, $0 budget]\n• External & Audience Response: [Quotes, engagement lift, partner praise]`
+                body: `IMPACT RECEIPT, [Project / Redesign Name] ([Month/Year])\n• Builder / Lead Architect: [Name]\n• Baseline ("Before") State: [Screenshot link + old metrics/friction]\n• Rebuilt ("After") State: [Live link + measurable improvements]\n• Constraints Navigated: [CMS limits, permissions, timeline, $0 budget]\n• External & Audience Response: [Quotes, engagement lift, partner praise]`
             },
             {
                 title: 'Zero-Budget Recognition Menu (When Payroll Truly Is Frozen)',
                 note: 'Honest non-cash currencies that actually prove respect.',
-                body: `WHAT TO OFFER WHEN PAYROLL IS GENUINELY FROZEN:\n1. Put the builder on the mic in front of executives (never absorb credit).\n2. Expand real decision authority over strategy or underused tools.\n3. Protect 4 hours/week for paid upskilling or portfolio-grade R&D.\n4. Give written, scheduled comp review dates—never make staff beg.`
+                body: `WHAT TO OFFER WHEN PAYROLL IS FROZEN:\n1. Put the builder on the mic in front of executives (never absorb credit).\n2. Expand real decision authority over strategy or underused tools.\n3. Protect 4 hours/week for paid upskilling or portfolio-grade R&D.\n4. Give written, scheduled comp review dates, never make staff beg.`
             }
         ]);
 

@@ -69,7 +69,7 @@ function renderMeters() {
                     ${savedLocally ? '<span class="badge badge-green">Auto-Saved Locally ✓</span>' : ''}
                 </div>
                 <p style="font-size:0.79rem;color:var(--text-muted);margin:0.15rem 0 0;">
-                    ${overloaded.length ? `⚠ ${overloaded.length} team member(s) overloaded (>100%) — pause evergreen work below to protect quality.` : '✓ All 4 specialists sit in a sustainable, high-quality range.'}
+                    ${overloaded.length ? `⚠ ${overloaded.length} team member(s) overloaded (>100%), pause evergreen work below to protect quality.` : '✓ All 4 specialists sit in a sustainable, high-quality range.'}
                 </p>
             </div>
             <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
@@ -279,7 +279,7 @@ dom.tasksRoot.addEventListener('click', async (e) => {
             ...active.map(t => `  • [${t.priority}] ${t.title}`),
             '',
             'VISIBLE TRADE-OFFS (PAUSED → NEXT WEEK TO PROTECT QUALITY):',
-            ...(paused.length ? paused.map(t => `  • ${t.title}`) : ['  • None — full baseline plan active.']),
+            ...(paused.length ? paused.map(t => `  • ${t.title}`) : ['  • None: full baseline plan active.']),
             '',
             '4-PERSON POD BANDWIDTH:',
             ...loads.map(r => `  • ${r.label}: ${r.used}h/${r.capHrs}h (${r.pct}%)`),

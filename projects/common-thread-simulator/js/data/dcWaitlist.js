@@ -52,7 +52,7 @@ const QUIRKS = [
 const MISMATCH_TAKES = [
     "thinks getting to the airport 3 hours early is deeply relaxing",
     "will happily eat breakfast food for dinner four nights a week",
-    "believes pineapple on pizza is genuinely underrated",
+    "believes pineapple on pizza is underrated",
     "prefers winter layering over DC August humidity every time",
     "never skips movie trailers and arrives 20 minutes early",
     "reads the last page of a mystery novel first sometimes",

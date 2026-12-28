@@ -87,7 +87,7 @@
         }
         if (stressVerdict) {
             if (net >= 12.0) {
-                stressVerdict.textContent = 'This is how a neighborhood spot survives: the two pasta plates barely cleared $2.80, while the two $17 cocktails quietly subsidized the entire kitchen.';
+                stressVerdict.textContent = 'This is how a neighborhood spot survives: the two pasta plates barely cleared $2.80, while the two $17 cocktails silently subsidized the entire kitchen.';
             } else if (net >= 0) {
                 stressVerdict.textContent = 'Living on fumes: the dining room looks packed on Friday night, yet without the cocktail subsidy the restaurant barely clears enough to replace a broken oven.';
             } else {

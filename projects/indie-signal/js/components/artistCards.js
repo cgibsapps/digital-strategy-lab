@@ -36,7 +36,7 @@ export function renderArtistCards(container, { artists, lens, totalSeeds }) {
         const receiptsMarkup = artist.receipts.length > 0
             ? `<ul class="receipt-list">
                 ${artist.receipts.map(r => `
-                    <li><strong>${escapeHtml(r.title)}</strong> (${escapeHtml(r.date)}) — ${escapeHtml(r.labelText)}</li>
+                    <li><strong>${escapeHtml(r.title)}</strong> (${escapeHtml(r.date)}), ${escapeHtml(r.labelText)}</li>
                 `).join('')}
                </ul>`
             : `<p style="margin-top:0.4rem;">No official MusicBrainz release labels found.${artist.copyrightBackup ? ` iTunes copyright: ${escapeHtml(artist.copyrightBackup)}` : ''}</p>`;

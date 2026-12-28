@@ -1,5 +1,5 @@
 /**
- * The Pairing Engine v3 — UI Renderers
+ * The Pairing Engine v3, UI Renderers
  * Renders the 4-Stage Pipeline Bar, Active Seed Spotlight, 3 Media Cards with
  * Expandable "Algorithm X-Ray" (5-signal breakdown) + 👍/👎 Rocchio Feedback,
  * 5-Color Hex Swatch Mood Board, and Rabbit-Hole Trail.
@@ -426,7 +426,7 @@ export function buildCultureMenuMarkdown(boardState, altOffsets, trail) {
     const { seed, lens, quadrants } = boardState;
     const lensMeta = LENS_CONFIG[lens] || LENS_CONFIG.echo;
     const lines = [
-        `# Pairing Engine v3 Menu — Seeded by *${seed.title}*`,
+        `# Pairing Engine v3 Menu, Seeded by *${seed.title}*`,
         `**Lens:** ${lensMeta.label} (${lensMeta.subtitle}) · **Discovery Spectrum:** ${boardState.discoverySpectrum}/100`,
         '',
         '## Ranked Recommendations'
@@ -444,6 +444,6 @@ export function buildCultureMenuMarkdown(boardState, altOffsets, trail) {
         lines.push(`- **5-Color Palette (${lensMeta.label}):** ${palette.map(s => `${s.hex} (${s.name})`).join(' · ')}`);
     }
     if (trail.length > 1) lines.push('', `**Trail:** ${trail.map(t => t.title).join(' → ')}`);
-    lines.push('', '---', '*Generated with Pairing Engine v3 — cgibsonlab.com/curation-studio*');
+    lines.push('', '---', '*Generated with Pairing Engine v3, cgibsonlab.com/curation-studio*');
     return lines.join('\n');
 }

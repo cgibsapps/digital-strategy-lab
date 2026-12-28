@@ -79,7 +79,7 @@ export function analyzeTeamPaths(leagueCfg, allTeams, selectedTeam, simResults) 
         playoffBadge = `Currently #${confRank} Seed`;
         playoffHeadline = projRemaining === 0
             ? 'Clinched Playoff Position'
-            : `Controls Destiny — Win ${targetWinsNeeded} of Remaining ${projRemaining} to Stay Safe`;
+            : `Controls Destiny, Win ${targetWinsNeeded} of Remaining ${projRemaining} to Stay Safe`;
         playoffAdvice = projRemaining === 0
             ? `Finished inside the top ${leagueCfg.playoffSpotsPerConf} (${selectedTeam.conference}). No help needed.`
             : `Sitting #${confRank} of ${confPeers.length} in ${selectedTeam.conference}. They can afford roughly ${Math.max(1, projRemaining - targetWinsNeeded)} loss(es) down the stretch and still stay above ${nextOutTeam.name}.`;
@@ -108,23 +108,23 @@ export function analyzeTeamPaths(leagueCfg, allTeams, selectedTeam, simResults) 
 
     if (leagueCfg.draftType === 'no-draft') {
         tankBadge = `Table Pos #${allSortedAsc.length - draftPos + 1} of ${allSortedAsc.length}`;
-        tankHeadline = 'No College Draft in NWSL — Rebuild via Free Agency';
+        tankHeadline = 'No College Draft in NWSL, Rebuild via Free Agency';
         tankAdvice = `${leagueCfg.draftNote} Currently #${draftPos} from the bottom, which puts ${selectedTeam.name} near the top of league waiver-wire priority rather than tanking for a rookie pick.`;
     } else if (draftPos === 1) {
         tankBadge = leagueCfg.draftType === 'lottery' ? '#1 Lottery Odds Leader' : 'Holds #1 Overall Pick';
         tankHeadline = leagueCfg.draftType === 'lottery'
             ? 'In Prime Position for Top #1 Lottery Balls'
-            : 'Controls #1 Overall Pick — Keep Losing to Lock It';
+            : 'Controls #1 Overall Pick, Keep Losing to Lock It';
         tankAdvice = `${selectedTeam.name} sits at the very bottom of the ${leagueCfg.label} table. ${leagueCfg.draftNote}`;
     } else if (draftPos <= 5) {
         const winsAboveWorst = Math.max(1, projWins - worstTeam.wins);
         tankBadge = `Top-5 Draft Range (#${draftPos})`;
-        tankHeadline = `In Tank Range — Needs ${winsAboveWorst}+ Fewer Wins Than ${worstTeam.abbr}`;
+        tankHeadline = `In Tank Range, Needs ${winsAboveWorst}+ Fewer Wins Than ${worstTeam.abbr}`;
         tankAdvice = `Only ${winsAboveWorst} win(s) ahead of ${worstTeam.name} for the bottom spot. To chase the #1 pick, they need to lose at least ${Math.min(projRemaining, Math.max(1, Math.ceil(projRemaining * 0.8)))} of their remaining ${projRemaining} game(s). ${leagueCfg.draftNote}`;
     } else {
         tankBadge = `Out of #1 Pick Race (#${draftPos})`;
         tankHeadline = 'Too Many Wins to Tank for #1';
-        tankAdvice = `Sitting ${Math.max(1, projWins - worstTeam.wins)} wins ahead of ${worstTeam.name} (${worstTeam.wins}-${worstTeam.losses}). Even a full losing streak won't catch the bottom tier—push for playoffs or winning culture instead.`;
+        tankAdvice = `Sitting ${Math.max(1, projWins - worstTeam.wins)} wins ahead of ${worstTeam.name} (${worstTeam.wins}-${worstTeam.losses}). Even a full losing streak won't catch the bottom tier, push for playoffs or winning culture instead.`;
     }
 
     return {
@@ -153,7 +153,7 @@ export function buildStretchReport(leagueCfg, team, analysis, sourceLabel) {
         : `${analysis.projectedTeam.wins}-${analysis.projectedTeam.losses}${analysis.projectedTeam.ties ? '-' + analysis.projectedTeam.ties : ''}`;
 
     return [
-        `PLAYOFF PATH & TANK-A-THON REPORT — ${team.name.toUpperCase()} (${leagueCfg.label})`,
+        `PLAYOFF PATH & TANK-A-THON REPORT, ${team.name.toUpperCase()} (${leagueCfg.label})`,
         `Projected Record: ${recStr} | Games Left: ${analysis.projRemaining} | Data: ${sourceLabel}`,
         '==================================================',
         '',

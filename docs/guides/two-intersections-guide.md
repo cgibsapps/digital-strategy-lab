@@ -1,7 +1,7 @@
-# Two Intersections — Can You Walk to Dinner or Groceries? Guide
+# Two Intersections, Can You Walk to Dinner or Groceries? Guide
 
-## 1. What the Project Is (Plain-English Overview)
-A real-geography physical-scale visual essay comparing two actual residential intersections: **Calvert St turning onto 18th St NW in Adams Morgan, DC** versus **FM 1385 & Winn Ridge Blvd heading toward Hashtag India** in North Dallas, TX—before zooming out to grocery-store scale.
+## 1. What the Project Is (Overview)
+A real-geography physical-scale visual essay comparing two actual residential intersections: **Calvert St turning onto 18th St NW in Adams Morgan, DC** versus **FM 1385 & Winn Ridge Blvd heading toward Hashtag India** in North Dallas, TX, before zooming out to grocery-store scale.
 
 ## 2. Why It Works
 Instead of strawmanning an empty highway, this essay tests two real everyday errands: walking to the *nearest restaurant* (Hashtag India vs. 18th Street's dining corridor) and reaching the *closest full grocery store* (Harris Teeter on Kalorama Rd ~5 minutes on foot vs. a ~2-hour walk with barely any sidewalks).

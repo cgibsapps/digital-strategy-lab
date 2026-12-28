@@ -1,5 +1,5 @@
 /**
- * Red-Handed — Dossier Compiler, Workers AI Stylist & Zero-Spoiler Link Dispatcher
+ * Red-Handed, Dossier Compiler, Workers AI Stylist & Zero-Spoiler Link Dispatcher
  *
  * 1. Deterministic Narrative Builder (100% client-side, guaranteed murder-free prose)
  * 2. Optional Workers AI Polish via POST /api/red-handed-prose (graceful local fallback)
@@ -18,7 +18,7 @@ function joinNaturally(items) {
 
 /**
  * Compile a clean, murder-free narrative paragraph for one player.
- * Never reveals murder details—even for the killer!
+ * Never reveals murder details, even for the killer!
  */
 export function buildDeterministicParagraph(state, player) {
     const first = player.publicSteps[0];
@@ -64,7 +64,7 @@ export function buildAllDossiers(state) {
                 `Your timeline stayed clean. Key rooms visited: ${[...new Set([player.startRoom, ...player.publicSteps.map(s => s.room)])].join(' → ')}.`,
                 ...(player.witnessed.length > 0
                     ? player.witnessed.map(w => `Double-check: ${w.shortFact}`)
-                    : ['You saw nothing unusual directly—listen closely for timeline gaps in other players’ stories!'])
+                    : ['You saw nothing unusual directly, listen closely for timeline gaps in other players’ stories!'])
             ];
 
         return {
@@ -76,7 +76,7 @@ export function buildAllDossiers(state) {
             paragraph,
             facts: [
                 ...player.publicSteps.map(s => `${s.timestamp} · ${s.room} — ${player.name} ${s.text}.`),
-                ...player.witnessed.map(w => `Witnessed (${w.timestamp}) — ${w.shortFact}`)
+                ...player.witnessed.map(w => `Witnessed (${w.timestamp}), ${w.shortFact}`)
             ],
             privateNotes,
             // Notice: we NEVER include an `isKiller` boolean inside the player's dossier payload!
@@ -241,10 +241,10 @@ export async function dispatchAllLinks(state, boardPayload) {
             }
         }
     } catch {
-        // Offline or local dev server — seamlessly fall back below
+        // Offline or local dev server, smoothly fall back below
     }
 
-    // Fallback: Zero-Backend Compressed Self-Contained URL Hashes (#d= and #b=)
+    // Fallback: No backend Compressed Self-Contained URL Hashes (#d= and #b=)
     const linksByPlayer = {};
     for (const d of dossiers) {
         const token = await encodeHashPayload(d);

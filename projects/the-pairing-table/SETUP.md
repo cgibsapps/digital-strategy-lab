@@ -1,6 +1,6 @@
-# The Pairing Table — Drop-In Setup & Cloudflare Pages Deployment
+# The Pairing Table, Drop-In Setup & Cloudflare Pages Deployment
 
-This drop-in overlay adds **The Pairing Table** (`/projects/the-pairing-table/`), its three Cloudflare Pages Edge Functions (`functions/api/`), and its companion plain-English manual (`docs/guides/the-pairing-table-guide.md`) without modifying any existing files in your `digital-strategy-lab` repository.
+This drop-in overlay adds **The Pairing Table** (`/projects/the-pairing-table/`), its three Cloudflare Pages Edge Functions (`functions/api/`), and its companion user manual (`docs/guides/the-pairing-table-guide.md`) without modifying any existing files in your `digital-strategy-lab` repository.
 
 ---
 
@@ -45,12 +45,12 @@ git push origin main
 
 Then attach these free bindings in **Cloudflare Dashboard → Workers & Pages → `digital-strategy-lab` → Settings**:
 
-### A. Workers AI Binding (Powers Layer 2 — Type Literally Anything on Earth)
+### A. Workers AI Binding (Powers Layer 2, Type Literally Anything on Earth)
 * **Settings → Bindings → Add → Workers AI**
 * **Variable name:** `AI`
 * *(Free tier: 10,000 Neurons/day, resets 00:00 UTC.)*
 
-### B. Workers KV Namespace (Powers Layer 1 — 30-Day Cache at 0 Neurons)
+### B. Workers KV Namespace (Powers Layer 1, 30-Day Cache at 0 Neurons)
 1. In the main Cloudflare left sidebar, go to **Storage & Databases → Workers KV → Create instance** and name it `pairing-table-cache`.
 2. Return to **Workers & Pages → `digital-strategy-lab` → Settings → Bindings → Add → KV namespace**:
    * **Variable name:** `PAIRING_KV`
@@ -74,7 +74,7 @@ Open the **Deployments** tab, click `•••` on the latest deploy, and select
     <div>
         <span class="card-tag">4-Medium Cultural Sommelier &bull; 8-Axis Aesthetic DNA</span>
         <h3>The Pairing Table</h3>
-        <p>Type any book, film, song, or work of fine art to decode its 8-axis Aesthetic DNA and curate a four-medium pairing board across Echo, Counterpoint, and Lineage lenses—with 30-second audio previews and museum CC0 art.</p>
+        <p>Type any book, film, song, or work of fine art to decode its 8-axis Aesthetic DNA and curate a four-medium pairing board across Echo, Counterpoint, and Lineage lenses, with 30-second audio previews and museum CC0 art.</p>
     </div>
     <div class="card-actions">
         <a href="/projects/the-pairing-table/" class="btn primary">Launch Tool &#8599;</a>
@@ -130,8 +130,8 @@ Open the **Deployments** tab, click `•••` on the latest deploy, and select
 ---
 
 ## 7. What’s New in v1.4 (Real Song Telemetry, Anti-Repetition & Unmistakable Loading UX)
-* **Real Deezer Acoustic & Genre Telemetry:** Every music seed now pulls real **BPM**, **loudness gain**, **release year**, **official album genres**, and **16 Deezer related artists** automatically—anchoring Tempo, Friction, Density, and Genre DNA before pairing begins and displaying a crisp telemetry pill (`124 BPM · Electronic · 2016`).
-* **Anti-Cliché & Session Anti-Repeat Diversity:** Adds an explicit anti-cliché guardrail in Layer 2 Workers AI, expands Layer 3 into 24+ fine-grained cultural query pools per medium (fetching 8–12 candidates per medium), passes `excludeTitles` across consecutive searches so recommendations stay genuinely unique from song to song, and bumps KV cache keys to `pt:v4:`.
+* **Real Deezer Acoustic & Genre Telemetry:** Every music seed now pulls real **BPM**, **loudness gain**, **release year**, **official album genres**, and **16 Deezer related artists** automatically, anchoring Tempo, Friction, Density, and Genre DNA before pairing begins and displaying a crisp telemetry pill (`124 BPM · Electronic · 2016`).
+* **Anti-Cliché & Session Anti-Repeat Diversity:** Adds an explicit anti-cliché guardrail in Layer 2 Workers AI, expands Layer 3 into 24+ fine-grained cultural query pools per medium (fetching 8–12 candidates per medium), passes `excludeTitles` across consecutive searches so recommendations stay unique from song to song, and bumps KV cache keys to `pt:v4:`.
 * **High-Visibility Loading Screen & Completion Feedback:** Adds a fixed top sweep progress bar, a live 3-step **Active Loading Stage** showing the exact work being curated, a `Curating…` busy button state, staggered card reveal animations, and a timed green completion banner (`✓ Table ready for “…” in 1.4s`).
 
 
@@ -148,7 +148,7 @@ Open the **Deployments** tab, click `•••` on the latest deploy, and select
 ---
 
 ## 9. What’s New in v1.6 (Rabbit-Hole Pivot DNA Contamination & Speed Fix)
-* **Zero DNA Carryover on Pivots:** Clicking **“Make This the Seed →”** strips inherited `dna`, `rationale`, `bridges`, and `matchScore` from the previous board before running fresh 4-source telemetry enrichment and `{ forceRecompute: true }` DNA scoring—stopping dark seeds earlier in a trail from contaminating bright, high-tempo pivots like *Surfin’ Bird*.
+* **Zero DNA Carryover on Pivots:** Clicking **“Make This the Seed →”** strips inherited `dna`, `rationale`, `bridges`, and `matchScore` from the previous board before running fresh 4-source telemetry enrichment and `{ forceRecompute: true }` DNA scoring, stopping dark seeds earlier in a trail from contaminating bright, high-tempo pivots like *Surfin’ Bird*.
 * **3x Faster Edge Response (Zero 16s Silent Timeouts):** Caps Workers AI to 2 fast timeout-guarded models (`9.5s` / `6s`), trims sequential enrichment timeouts, raises the client Edge timeout from `16s` → `26s`, and bumps KV cache keys to `pt:v6:`.
 * **Surf/Garage/Pop-Art/Cult Comedy Coverage (+12 Anchors → 92 Total):** Adds upbeat, frantic, surf-rock, garage, novelty, pop-art, and cult-comedy DNA rules and 12 curated anchors (*Whaam!*, *Campbell’s Soup Cans*, *Keith Haring*, *Pulp Fiction*, *Shaun of the Dead*, *Ferris Bueller*, *The Hitchhiker’s Guide*, *Fear and Loathing*, *Slaughterhouse-Five*, *Rock Lobster*, *Misirlou*, *Blitzkrieg Bop*).
 

@@ -66,7 +66,7 @@ export function renderObserverSidebar(root, { choices, latestChoice, profile, sh
                 <div class="meter-head">
                     <span class="meter-label">${ax.shortLabel} ${rankBadge}</span>
                     <span class="meter-val">
-                        ${val > 0 ? `${val}` : '&mdash;'}
+                        ${val > 0 ? `${val}` : ', '}
                         ${delta ? `<em class="meter-delta" style="color:${ax.color}">+${delta}</em>` : ''}
                     </span>
                 </div>

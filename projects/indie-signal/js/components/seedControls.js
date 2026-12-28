@@ -38,7 +38,7 @@ export function renderSeedControls(container, {
                 <button type="button" data-remove-seed="${idx}" aria-label="Remove ${escapeHtml(seed.chipLabel)}">&times;</button>
             </span>
         `).join('')
-        : `<span class="seed-empty-hint">No seeds added yet — click a sample taste profile above or search up to 10 artists/songs.</span>`;
+        : `<span class="seed-empty-hint">No seeds added yet, click a sample taste profile above or search up to 10 artists/songs.</span>`;
 
     const placeholder = searchMode === 'song'
         ? 'Search a song to verify artist (e.g., Simulation Swarm, Redbone, Ribbons)...'

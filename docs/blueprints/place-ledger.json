@@ -1,17 +1,17 @@
 {
   "slug": "place-ledger",
-  "title": "The Place Ledger \u2014 Complete 10-Module Housing, Urbanism & Physical Space Workbench",
+  "title": "The Place Ledger, Complete 10-Module Housing, Urbanism & Physical Space Workbench",
   "kind": "standalone",
   "parentWorkbench": null,
   "parentTitle": "Flagship Housing & Urbanism Workbench",
   "track": "planners-utilities",
   "oneLiner": "A complete 3-wing, 10-module workbench comparing walkable cities vs. car-dependent towns across true H+T cash, Rent vs. Buy vs. Invest, AAA 2026 car costs, a 6x6 15-minute block sandbox, virtual vs. urban belonging, functional living-room space, 7-day orbit porosity, the hidden parking tax, waking days lost to commuting, and a 5-year Stay vs. Move relocation simulator.",
-  "problem": "Most cost-of-living and housing calculators only look at sticker rent or mortgage payments\u2014hiding $1,072/mo car ownership costs, unpaid highway hours, unrecoverable homeownership phantom costs, and the physical trade-offs of walkable vs. car-dependent blocks.",
-  "analogy": "Think of it like reading the full nutritional label on two restaurants instead of just comparing the appetizer price\u2014putting money, waking time, space, and real-world community on one honest receipt.",
+  "problem": "Most cost-of-living and housing calculators only look at sticker rent or mortgage payments, hiding $1,072/mo car ownership costs, unpaid highway hours, unrecoverable homeownership phantom costs, and the physical trade-offs of walkable vs. car-dependent blocks.",
+  "analogy": "Think of it like reading the full nutritional label on two restaurants instead of just comparing the appetizer price, putting money, waking time, space, and real-world community on one honest receipt.",
   "ingredients": {
     "staticData": "projects/place-ledger/data/placeBenchmarks.js stores 12 walkable cities, 8 car-dependent benchmarks, 4 household presets (including honest suburb/remote counter-cases), and late-2026 AAA car and 7.15% mortgage baselines.",
-    "liveFeeds": "None \u2014 runs 100% offline inside your browser with zero external API keys, zero server costs, and instant response.",
-    "storagePrivacy": "100% private in browser localStorage under key cgibsonlab_suite_ctx_place-ledger_v1. Zero logins, zero tracking, 1-click Reset."
+    "liveFeeds": "None: runs 100% offline inside your browser with zero external API keys, zero server costs, and instant response.",
+    "storagePrivacy": "100% private in browser localStorage under key cgibsonlab_suite_ctx_place-ledger_v1. No logins, no tracking, 1-click Reset."
   },
   "howItWorksSteps": [
     {
@@ -31,7 +31,7 @@
       "detail": "Every chart (Worth-It Quadrant, 3-Line Net Worth Curve, Break-Even Mileage Curve, and 36-tile Spatial Grid) renders in lightweight inline SVG with zero external chart libraries and instant clipboard exports."
     }
   ],
-  "workedExample": "Default DC Urban Pro ($105k income): Washington, DC 1BR ($2,550/mo, 0 cars, $260/mo transit+Uber) vs. North Dallas Exurb 2BR ($1,960/mo, 1 new car @ ~$1,115/mo adjusted). On sticker rent, the exurb looks $590/mo cheaper. Flipping 'Reveal Hidden Costs' adds the car, driving hours, and event friction\u2014flipping DC into a net savings while delivering ~110 more walkable social/cultural touchpoints a year (Grade: A+ Urban Bargain).",
+  "workedExample": "Default DC Urban Pro ($105k income): Washington, DC 1BR ($2,550/mo, 0 cars, $260/mo transit+Uber) vs. North Dallas Exurb 2BR ($1,960/mo, 1 new car @ ~$1,115/mo adjusted). On sticker rent, the exurb looks $590/mo cheaper. Flipping 'Reveal Hidden Costs' adds the car, driving hours, and event friction, flipping DC into a net savings while delivering ~110 more walkable social/cultural touchpoints a year (Grade: A+ Urban Bargain).",
   "keyFormulas": [
     {
       "name": "True Monthly Place Cost (H+T + Time)",
@@ -95,7 +95,7 @@
       "selector": "#rbDiscipline",
       "name": "Renter Discipline Rate Slider",
       "kind": "Behavioral Input",
-      "whatItDoes": "Tests what happens if you only invest a realistic percentage (e.g., 25%\u201375%) of monthly rent savings instead of 100%.",
+      "whatItDoes": "Tests what happens if you only invest a realistic percentage (e.g., 25%–75%) of monthly rent savings instead of 100%.",
       "behindTheScenes": "Re-runs computeRentBuySimulation() and binary-searches the exact percentage needed to tie buying."
     },
     {
@@ -123,7 +123,7 @@
       "selector": "#orbSwapsList",
       "name": "3 Low-Friction Routine Swap Simulators",
       "kind": "Behavioral Toggles",
-      "whatItDoes": "Simulates swapping 1\u20133 weekly car/WFH habits into recurring third-place anchors directly on the 7-day Concentric Orbit Radar.",
+      "whatItDoes": "Simulates swapping 1–3 weekly car/WFH habits into recurring third-place anchors directly on the 7-day Concentric Orbit Radar.",
       "behindTheScenes": "Applies active swap overrides inside evaluateOrbit() and morphs the 7-vertex radar polygon live."
     },
     {
@@ -145,37 +145,37 @@
       "name": "5-Year Stay vs. Move Break-Even Trajectory",
       "kind": "Synthesis Chart",
       "whatItDoes": "Plots pure cash/tax break-even alongside full life-adjusted value including commute time, career optionality, and Social Rebuild Lag.",
-      "behindTheScenes": "Runs computeRelocationSimulation() across 2\u201310 years, subtracting Year-0 switching friction and Year-1/2 social rebuild lag."
+      "behindTheScenes": "Runs computeRelocationSimulation() across 2–10 years, subtracting Year-0 switching friction and Year-1/2 social rebuild lag."
     }
   ],
   "files": [
     {
       "path": "projects/place-ledger/index.html",
-      "role": "The Skeleton \u2014 3-Wing shell, Shared Profile bar, 10 keep-alive panels & ? Tour"
+      "role": "The Skeleton, 3-Wing shell, Shared Profile bar, 10 keep-alive panels & ? Tour"
     },
     {
       "path": "projects/place-ledger/styles.css",
-      "role": "Paint & Layout \u2014 Architectural field-ledger theme, floor-plan & calendar styles"
+      "role": "Paint & Layout, Architectural field-ledger theme, floor-plan & calendar styles"
     },
     {
       "path": "projects/place-ledger/data/placeBenchmarks.js",
-      "role": "Fact Sheets \u2014 20 U.S. city/suburb benchmarks (housing, cars, state taxes, employer density) & 4 presets"
+      "role": "Fact Sheets, 20 U.S. city/suburb benchmarks (housing, cars, state taxes, employer density) & 4 presets"
     },
     {
       "path": "projects/place-ledger/data/jargonAdditions.json",
-      "role": "Plain-English Glossary \u2014 30 urbanism, finance, mobility & relocation tooltips"
+      "role": "Glossary, 30 urbanism, finance, mobility & relocation tooltips"
     },
     {
       "path": "projects/place-ledger/js/utils/*.js",
-      "role": "10 Pure Math Engines \u2014 Worth-It, Rent vs. Buy, Car vs. Transit, Sandbox, Screens vs. Sidewalks, Living Room, Orbit, Parking Tax, Commute Time Thief & Relocation Simulator"
+      "role": "10 Pure Math Engines, Worth-It, Rent vs. Buy, Car vs. Transit, Sandbox, Screens vs. Sidewalks, Living Room, Orbit, Parking Tax, Commute Time Thief & Relocation Simulator"
     },
     {
       "path": "projects/place-ledger/js/modules/*.js",
-      "role": "10 Screen Painters \u2014 Interactive controls + inline SVGs across all 3 wings"
+      "role": "10 Screen Painters, Interactive controls + inline SVGs across all 3 wings"
     },
     {
       "path": "projects/place-ledger/js/main.js",
-      "role": "Traffic Cop \u2014 3-Wing routing, ?wing=1|2|3, ?module=, ?embed=true, localStorage sync & Tour"
+      "role": "Traffic Cop, 3-Wing routing, ?wing=1|2|3, ?module=, ?embed=true, localStorage sync & Tour"
     }
   ],
   "buildRecipe": [

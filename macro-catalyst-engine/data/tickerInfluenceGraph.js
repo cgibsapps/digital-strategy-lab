@@ -12,9 +12,9 @@ export const EXTRA_TICKER_GRAPH = {
         name: 'Meta Platforms, Inc.',
         sectorName: 'Social Media, Behavioral Advertising & AI',
         connectedSectors: ['Digital Advertising & Attention Economy', 'AI Data Centers (Power Pull-Through)', 'VR / AR Hardware', 'Youth Online Safety & Antitrust Policy'],
-        plainSummary: 'The owner of Facebook, Instagram, and WhatsApp—an extraordinarily profitable behavioral-advertising machine ($160B+ sales) that scores low on our Planet & Human Environment Audit due to addictive feed mechanics, youth mental-health harm, surveillance tracking, and outrage/propaganda amplification.',
+        plainSummary: 'The owner of Facebook, Instagram, and WhatsApp, an extraordinarily profitable behavioral-advertising machine ($160B+ sales) that scores low on our Planet & Human Environment Audit due to addictive feed mechanics, youth mental-health harm, surveillance tracking, and outrage/propaganda amplification.',
         snapshot: { price: 618.40, changePct: -0.45, ma50: 604.20, ma200: 552.80, high52w: 654.00, low52w: 442.10, marketCapB: 1560, peTTM: 28.4, forwardPE: 24.6, evEbitda: 17.8, revGrowthPct: 19.2, grossMarginPct: 81.4, opMarginPct: 41.8, roicPct: 29.4, debtToEquity: 0.24, beta: 1.34, shortInterestPct: 1.1 },
-        horizonLabel: '1–5 Years (High-Margin Ad Giant — Heavy Regulatory & Ethical Risk)',
+        horizonLabel: '1–5 Years (High-Margin Ad Giant, Heavy Regulatory & Ethical Risk)',
         influencedBy: [
             { symbol: 'NVDA', relation: 'AI Capex Supplier', why: 'Meta spends $50B+/yr buying Nvidia AI clusters to train ad-targeting and Llama models.' },
             { symbol: 'GOOGL', relation: 'Digital Ad Duopoly Peer', why: 'Advertising budgets shifting across digital platforms move Meta and Alphabet together.' },
@@ -31,7 +31,7 @@ export const EXTRA_TICKER_GRAPH = {
         causalProxy: {
             signal: 'Global Digital Ad-Price (CPM) Surveys + Hyperscaler Capex Guidance + U.S./EU Online Safety & Antitrust Rulings',
             whereToCheck: 'Quarterly digital-ad agency CPM trackers, FTC antitrust docket, and EU Digital Services Act (DSA) fines',
-            causalChain: 'Rising ad prices + AI-driven time-spent boosts revenue fast—while EU/U.S. privacy or youth-safety laws threaten the behavioral-targeting engine.'
+            causalChain: 'Rising ad prices + AI-driven time-spent boosts revenue fast, while EU/U.S. privacy or youth-safety laws threaten the behavioral-targeting engine.'
         },
         sovereignNote: 'Faces active FTC antitrust scrutiny, bipartisan U.S. youth mental-health lawsuits, and strict EU Digital Services Act penalties for disinformation and behavioral tracking.',
         bullCase: '1) AI ad-ranking keeps raising ad prices and 40%+ operating margins; 2) WhatsApp business messaging scales globally; 3) Trades at a modest ~24.6x forward P/E relative to Big Tech peers.',
@@ -41,9 +41,9 @@ export const EXTRA_TICKER_GRAPH = {
         name: 'Alphabet Inc. (Google)',
         sectorName: 'Search, YouTube, Cloud & AI',
         connectedSectors: ['Search & Digital Advertising', 'Cloud Infrastructure (GCP)', 'Autonomous Robotaxis (Waymo)', 'Quantum & Scientific AI'],
-        plainSummary: 'The parent company of Google Search, YouTube, Android, Google Cloud, and Waymo—combining high-utility everyday tools with a massive surveillance-ad business facing antitrust and AI-search disruption.',
+        plainSummary: 'The parent company of Google Search, YouTube, Android, Google Cloud, and Waymo, combining high-utility everyday tools with a massive surveillance-ad business facing antitrust and AI-search disruption.',
         snapshot: { price: 194.20, changePct: 0.88, ma50: 186.50, ma200: 174.10, high52w: 206.80, low52w: 148.20, marketCapB: 2380, peTTM: 24.8, forwardPE: 21.4, evEbitda: 15.6, revGrowthPct: 14.2, grossMarginPct: 58.1, opMarginPct: 32.4, roicPct: 26.8, debtToEquity: 0.09, beta: 1.06, shortInterestPct: 0.8 },
-        horizonLabel: '2–5 Years (Reasonably Priced Tech Giant — Watch AI Search & Antitrust)',
+        horizonLabel: '2–5 Years (Reasonably Priced Tech Giant, Watch AI Search & Antitrust)',
         influencedBy: [
             { symbol: 'MSFT', relation: 'Cloud & AI Search Rival', why: 'Azure and OpenAI search adoption test Google’s traditional search ad monopoly.' },
             { symbol: 'META', relation: 'Digital Ad Market Pulse', why: 'Macro ad-spend strength moves Meta and Google together.' }
@@ -70,11 +70,11 @@ export const EXTRA_TICKER_GRAPH = {
         name: 'NVIDIA Corporation',
         sectorName: 'AI Semiconductors & Compute Infrastructure',
         connectedSectors: ['AI Compute & Data Centers', 'Grid Bottleneck Hardware (Power Pull-Through)', 'Physical AI & Robotics', 'Autonomous Vehicles'],
-        plainSummary: 'The undisputed picks-and-shovels king of AI computing—designing the GPU chips and CUDA software platform that virtually every AI lab and cloud giant depends on.',
+        plainSummary: 'The undisputed picks-and-shovels king of AI computing, designing the GPU chips and CUDA software platform that virtually every AI lab and cloud giant depends on.',
         snapshot: { price: 148.60, changePct: 1.42, ma50: 141.20, ma200: 126.50, high52w: 164.80, low52w: 98.40, marketCapB: 3640, peTTM: 48.2, forwardPE: 31.5, evEbitda: 38.4, revGrowthPct: 58.0, grossMarginPct: 73.5, opMarginPct: 61.2, roicPct: 74.0, debtToEquity: 0.14, beta: 1.72, shortInterestPct: 1.1 },
-        horizonLabel: '1–5 Years (Secular AI Platform — Watch Capex Cycles)',
+        horizonLabel: '1–5 Years (Secular AI Platform, Watch Capex Cycles)',
         influencedBy: [
-            { symbol: 'TSM', relation: 'Sole Advanced Foundry', why: 'TSMC physically manufactures Nvidia’s top chips—any Taiwan geopolitics or wafer bottleneck hits NVDA instantly.' },
+            { symbol: 'TSM', relation: 'Sole Advanced Foundry', why: 'TSMC physically manufactures Nvidia’s top chips, any Taiwan geopolitics or wafer bottleneck hits NVDA instantly.' },
             { symbol: 'MSFT', relation: 'Top Hyperscaler Buyer', why: 'Microsoft’s quarterly capex guidance tells Wall Street whether AI chip spending is still accelerating.' },
             { symbol: 'META', relation: 'Mega GPU Customer', why: 'Meta’s AI cluster budgets directly confirm hyperscaler demand.' },
             { symbol: 'ASML', relation: 'Lithography Chokepoint', why: 'ASML builds the extreme-ultraviolet machines TSMC needs to print Nvidia chips.' }
@@ -103,7 +103,7 @@ export const EXTRA_TICKER_GRAPH = {
         name: 'Microsoft Corporation',
         sectorName: 'Cloud Hyperscaler & Enterprise Software',
         connectedSectors: ['Cloud Infrastructure & AI', 'Nuclear Baseload Power (Buyer)', 'Cybersecurity', 'Enterprise Productivity'],
-        plainSummary: 'The fortress operating system of global business—combining Azure cloud infrastructure, Office/Copilot enterprise software, and massive AI data-center buildouts.',
+        plainSummary: 'The fortress operating system of global business, combining Azure cloud infrastructure, Office/Copilot enterprise software, and massive AI data-center buildouts.',
         snapshot: { price: 462.30, changePct: 0.55, ma50: 451.00, ma200: 434.20, high52w: 489.50, low52w: 385.10, marketCapB: 3435, peTTM: 33.4, forwardPE: 28.9, evEbitda: 23.1, revGrowthPct: 14.8, grossMarginPct: 69.2, opMarginPct: 44.5, roicPct: 27.8, debtToEquity: 0.24, beta: 0.94, shortInterestPct: 0.7 },
         horizonLabel: '3–7+ Years (Ultra-Durable Fortress Compounder)',
         influencedBy: [
@@ -133,7 +133,7 @@ export const EXTRA_TICKER_GRAPH = {
         name: 'Apple Inc.',
         sectorName: 'Consumer Ecosystem & Edge AI Devices',
         connectedSectors: ['Consumer Hardware & Services', 'Edge AI Semiconductors', 'China/India Supply-Chain Rerouting'],
-        plainSummary: 'The world’s stickiest consumer hardware and services ecosystem—over 2.2 billion active devices throwing off high-margin recurring services cash flow.',
+        plainSummary: 'The world’s stickiest consumer hardware and services ecosystem, over 2.2 billion active devices throwing off high-margin recurring services cash flow.',
         snapshot: { price: 244.80, changePct: 0.38, ma50: 238.90, ma200: 221.40, high52w: 258.40, low52w: 184.20, marketCapB: 3680, peTTM: 33.8, forwardPE: 29.6, evEbitda: 25.4, revGrowthPct: 6.4, grossMarginPct: 46.5, opMarginPct: 31.8, roicPct: 54.0, debtToEquity: 1.45, beta: 1.18, shortInterestPct: 0.8 },
         horizonLabel: '3–7 Years (Ecosystem Cash Compounder)',
         influencedBy: [
@@ -153,7 +153,7 @@ export const EXTRA_TICKER_GRAPH = {
         causalProxy: {
             signal: "Foxconn (Hon Hai) Monthly Revenue Reports + India/China Smartphone Export Customs Data",
             whereToCheck: "Hon Hai monthly sales releases (5th of each month) & App Store global spending trackers",
-            causalChain: "Foxconn builds the vast majority of iPhones—its monthly factory shipment numbers preview Apple’s holiday/quarterly volume weeks early."
+            causalChain: "Foxconn builds the vast majority of iPhones, its monthly factory shipment numbers preview Apple’s holiday/quarterly volume weeks early."
         },
         sovereignNote: 'Heavily exposed to U.S.–China tariff crossfire and EU Digital Markets Act rules, pushing rapid assembly diversification into India and Vietnam.',
         bullCase: '1) Services revenue crosses $115B+ at 70%+ gross margins; 2) Edge-AI features trigger a multi-year iPhone/Mac upgrade cycle; 3) Massive share buybacks lift EPS steadily.',
@@ -163,7 +163,7 @@ export const EXTRA_TICKER_GRAPH = {
         name: 'Tesla, Inc.',
         sectorName: 'EVs, Grid Battery Storage & Autonomous Physical AI',
         connectedSectors: ['Electric Vehicles', 'Grid-Scale Energy Storage (Megapack)', 'Physical AI & Humanoid Robotics', 'Autonomous Mobility'],
-        plainSummary: 'No longer just a carmaker—Tesla is a volatile three-headed bet on electric vehicles, booming Megapack utility grid batteries, and future autonomous robotaxis & Optimus humanoid robots.',
+        plainSummary: 'No longer just a carmaker, Tesla is a volatile three-headed bet on electric vehicles, booming Megapack utility grid batteries, and future autonomous robotaxis & Optimus humanoid robots.',
         snapshot: { price: 382.50, changePct: 2.65, ma50: 364.00, ma200: 312.00, high52w: 448.00, low52w: 214.00, marketCapB: 1225, peTTM: 112.0, forwardPE: 88.0, evEbitda: 68.0, revGrowthPct: 11.5, grossMarginPct: 18.4, opMarginPct: 8.6, roicPct: 11.5, debtToEquity: 0.17, beta: 2.28, shortInterestPct: 2.9 },
         horizonLabel: '3–10+ Years (High-Volatility Visionary Option)',
         influencedBy: [
@@ -172,7 +172,7 @@ export const EXTRA_TICKER_GRAPH = {
             { symbol: 'BYDDY', relation: 'Global EV Competitor', why: 'Chinese EV pricing wars set global car margin pressure.' }
         ],
         influences: [
-            { symbol: 'FLNC', relation: 'Grid-Storage Competitor', why: 'Tesla Megapack deployment growth signals utility battery demand—and competitive pressure—for Fluence.' },
+            { symbol: 'FLNC', relation: 'Grid-Storage Competitor', why: 'Tesla Megapack deployment growth signals utility battery demand, and competitive pressure, for Fluence.' },
             { symbol: 'MP', relation: 'Rare-Earth Magnet Debate', why: 'Tesla’s commentary on rare-earth-free motors swings magnet-maker stocks.' },
             { symbol: 'UBER', relation: 'Robotaxi Threat', why: 'Tesla autonomous ride-hail milestones immediately move rideshare stocks.' }
         ],
@@ -225,12 +225,12 @@ export const EXTRA_TICKER_GRAPH = {
         sectorId: 'allied-maritime',
         sectorName: 'Prime Aerospace, Missile Defense & Space Systems',
         connectedSectors: ['Defense & Deterrence', 'Hypersonics & Missile Defense', 'Space Logistics', 'Allied Maritime Systems'],
-        plainSummary: 'The world’s largest defense contractor—maker of the F-35 jet, Aegis naval combat systems, and Patriot/PAC-3 interceptor missiles backed by a ~$165B+ backlog.',
+        plainSummary: 'The world’s largest defense contractor, maker of the F-35 jet, Aegis naval combat systems, and Patriot/PAC-3 interceptor missiles backed by a ~$165B+ backlog.',
         snapshot: { price: 486.20, changePct: 0.35, ma50: 498.40, ma200: 512.00, high52w: 618.95, low52w: 448.10, marketCapB: 114.8, peTTM: 17.6, forwardPE: 16.4, evEbitda: 13.8, revGrowthPct: 5.2, grossMarginPct: 12.6, opMarginPct: 11.4, roicPct: 19.2, debtToEquity: 2.85, beta: 0.52, shortInterestPct: 1.2 },
         horizonLabel: '1–5 Years (Defensive Income & Backlog Compounder)',
         influencedBy: [
             { symbol: 'RTX', relation: 'Defense Prime Peer', why: 'Pentagon budget and missile-restocking trends move defense primes together.' },
-            { symbol: 'MP', relation: 'Rare-Earth Magnet Supply', why: 'Every F-35 uses ~900 lbs of rare-earth materials—making ex-China mineral supply vital.' }
+            { symbol: 'MP', relation: 'Rare-Earth Magnet Supply', why: 'Every F-35 uses ~900 lbs of rare-earth materials, making ex-China mineral supply vital.' }
         ],
         influences: [
             { symbol: 'HII', relation: 'Naval Combat Integration', why: 'Lockheed’s Aegis combat systems go directly onto HII and GD destroyers.' },
@@ -244,7 +244,7 @@ export const EXTRA_TICKER_GRAPH = {
             whereToCheck: "Defense.gov Daily Contracts feed & DSCA Foreign Military Sales announcements",
             causalChain: "Foreign military sales notices publish publicly months before revenue hits Lockheed’s income statement."
         },
-        sovereignNote: 'Literally tied to U.S. and NATO defense budgets—strong bipartisan missile-restocking tailwind, offset by Pentagon scrutiny on legacy fighter cost overruns.',
+        sovereignNote: 'Literally tied to U.S. and NATO defense budgets, strong bipartisan missile-restocking tailwind, offset by Pentagon scrutiny on legacy fighter cost overruns.',
         bullCase: '1) Allied missile restocking fills multi-year factory lines; 2) Cheap ~16.4x forward P/E + ~2.7% dividend offer defensive shelter; 3) Low 0.52 beta cushions market drops.',
         bearCase: 'Pre-Mortem: Shift toward cheap autonomous drones eats into legacy manned-aircraft budgets over the next decade. Kill Switch: F-35 production rates get permanently slashed in appropriations.'
     },
@@ -252,9 +252,9 @@ export const EXTRA_TICKER_GRAPH = {
         name: 'Taiwan Semiconductor (TSMC)',
         sectorName: 'Global Leading-Edge Semiconductor Foundry',
         connectedSectors: ['AI Semiconductors', 'Geopolitical Supply-Chain Chokepoint', 'U.S. CHIPS Reshoring'],
-        plainSummary: 'The single most important factory company on Earth—manufacturing roughly 90% of the world’s most advanced AI and smartphone chips for Nvidia, Apple, and AMD.',
+        plainSummary: 'The single most important factory company on Earth, manufacturing roughly 90% of the world’s most advanced AI and smartphone chips for Nvidia, Apple, and AMD.',
         snapshot: { price: 204.50, changePct: 1.15, ma50: 196.40, ma200: 178.20, high52w: 224.80, low52w: 138.60, marketCapB: 1060, peTTM: 28.4, forwardPE: 21.8, evEbitda: 14.9, revGrowthPct: 31.0, grossMarginPct: 57.2, opMarginPct: 45.8, roicPct: 26.4, debtToEquity: 0.25, beta: 1.38, shortInterestPct: 0.6 },
-        horizonLabel: '2–5 Years (Ultimate Pick-and-Shovel — With Taiwan Geopolitical Risk)',
+        horizonLabel: '2–5 Years (Ultimate Pick-and-Shovel, With Taiwan Geopolitical Risk)',
         influencedBy: [
             { symbol: 'ASML', relation: 'Lithography Machine Supplier', why: 'TSMC depends on ASML’s EUV machines to shrink next-generation transistors.' },
             { symbol: 'NVDA', relation: 'Fastest-Growing Customer', why: 'AI GPU wafer demand drives TSMC’s highest-margin nodes.' },
@@ -271,11 +271,11 @@ export const EXTRA_TICKER_GRAPH = {
         causalProxy: {
             signal: "TSMC’s Own Official Monthly Revenue Report + ASML Lithography Tool Bookings",
             whereToCheck: "TSMC.com monthly revenue page (published ~10th of every month) & Taiwan semiconductor export figures",
-            causalChain: "Unlike U.S. firms that report every 90 days, Taiwanese law requires TSMC to publish actual monthly revenue—a built-in real-time causal proxy!"
+            causalChain: "Unlike U.S. firms that report every 90 days, Taiwanese law requires TSMC to publish actual monthly revenue, a built-in real-time causal proxy!"
         },
-        sovereignNote: 'Received $6.6B+ in U.S. CHIPS Act grants to build Arizona fabs—yet Taiwan Strait geopolitical risk remains the single biggest wildcard in global markets.',
+        sovereignNote: 'Received $6.6B+ in U.S. CHIPS Act grants to build Arizona fabs, yet Taiwan Strait geopolitical risk remains the single biggest wildcard in global markets.',
         bullCase: '1) Agnostic winner of the entire AI chip war at ~22x forward P/E; 2) Arizona and Japan fabs reduce single-island risk; 3) 57%+ gross margins reflect total monopoly pricing power.',
-        bearCase: 'Pre-Mortem: A Taiwan Strait crisis or blockade disrupts global chip shipments overnight—classic low-probability, catastrophic tail risk. Kill Switch: Sharp escalation in cross-strait military blockades.'
+        bearCase: 'Pre-Mortem: A Taiwan Strait crisis or blockade disrupts global chip shipments overnight, classic low-probability, catastrophic tail risk. Kill Switch: Sharp escalation in cross-strait military blockades.'
     },
     'AMD': {
         name: 'Advanced Micro Devices',

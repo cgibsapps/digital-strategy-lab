@@ -189,7 +189,7 @@
     if (copyBtn) {
         copyBtn.addEventListener('click', () => {
             const item = DATA.errands[currentKey];
-            const text = `Two Intersections — ${item.title}\n• Adams Morgan, DC (Calvert -> 18th St NW): ${item.dc.time} (${item.dc.target})\n• North Dallas, TX (FM 1385 & Winn Ridge Blvd): ${item.tx.time} (${item.tx.target})\nFrom cgibsonlab.com/projects/two-intersections/`;
+            const text = `Two Intersections, ${item.title}\n• Adams Morgan, DC (Calvert -> 18th St NW): ${item.dc.time} (${item.dc.target})\n• North Dallas, TX (FM 1385 & Winn Ridge Blvd): ${item.tx.time} (${item.tx.target})\nFrom cgibsonlab.com/projects/two-intersections/`;
             window.ScrollCore.copyText(text, copyBtn, 'Receipt Copied');
         });
     }

@@ -24,7 +24,7 @@ export const CRATE_PICKS = [
         activity: 'coding',
         energy: 'mid',
         weird: false,
-        linerNotes: 'An artist who genuinely deserves ten times more love. Effortless vocal pockets, rich production detail, and the exact proof that more people should listen to music while working so everyone stays a little more chill. Keep a stash of FaveRed Starbursts or Sour Mambas far out of reach if you want to keep your self control intact.'
+        linerNotes: 'An artist who really deserves ten times more love. Smooth vocal pockets, rich production detail, and the exact proof that more people should listen to music while working so everyone stays a little more chill. Keep a stash of FaveRed Starbursts or Sour Mambas far out of reach if you want to keep your self control intact.'
     },
     {
         id: 'mariah-sacrifice',
@@ -89,7 +89,7 @@ export const CRATE_PICKS = [
         activity: 'coffee',
         energy: 'mid',
         weird: false,
-        linerNotes: 'Recorded across four different studios from upstate New York to the Arizona desert, this sprawling double album somehow feels like sitting on a creaky porch with old friends. Adrianne Lenker\'s songwriting jumps effortlessly from playful fiddle tunes to gut-punch poetry. Start with "Simulation Swarm" and let the whole morning unfold.'
+        linerNotes: 'Recorded across four different studios from upstate New York to the Arizona desert, this sprawling double album somehow feels like sitting on a creaky porch with old friends. Adrianne Lenker\'s songwriting jumps smoothly from playful fiddle tunes to gut-punch poetry. Start with "Simulation Swarm" and let the whole morning unfold.'
     },
     {
         id: 'saul-williams-sault',
@@ -102,7 +102,7 @@ export const CRATE_PICKS = [
         activity: 'cooking',
         energy: 'mid',
         weird: false,
-        linerNotes: 'Mysterious UK collective SAULT never does press interviews, drops records out of nowhere, and somehow writes the tightest analog funk and soul grooves on earth. The drums sound like they were miked inside a cozy wood-paneled room—impossible not to nod along while chopping onions. Play loud enough to rattle the spice rack.'
+        linerNotes: 'Mysterious UK collective SAULT never does press interviews, drops records out of nowhere, and somehow writes the tightest analog funk and soul grooves on earth. The drums sound like they were miked inside a cozy wood-paneled room, impossible not to nod along while chopping onions. Play loud enough to rattle the spice rack.'
     },
     {
         id: 'parcel-day-night',
@@ -167,6 +167,6 @@ export const CRATE_PICKS = [
         activity: 'cooking',
         energy: 'mid',
         weird: true,
-        linerNotes: 'Melbourne quartet Hiatus Kaiyote treats time signatures like silly putty—packing jazz chords, video-game synth sparkles, and powerhouse vocals into grooves that somehow still make you dance. It is joyful, weird, deeply nerdy musicianship that rewards listening ten times in a row.'
+        linerNotes: 'Melbourne quartet Hiatus Kaiyote treats time signatures like silly putty, packing jazz chords, video-game synth sparkles, and powerhouse vocals into grooves that somehow still make you dance. It is joyful, weird, deeply nerdy musicianship that rewards listening ten times in a row.'
     }
 ];

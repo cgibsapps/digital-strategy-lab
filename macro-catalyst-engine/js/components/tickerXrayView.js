@@ -2,7 +2,7 @@
  * MODULE 04: ANY-TICKER HEDGE FUND & ANALYST X-RAY
  * Type ANY stock ticker (e.g., GEV, NVDA, AAPL, CLF, MP, HII, TSLA, COST, LMT, etc.)
  * and get:
- *  - Plain-English company overview & live/curated hedge-fund financial grid
+ *  - Clear company overview & live/curated hedge-fund financial grid
  *  - Active Strategy Verdict + Principle Conflict Override (updates live when strategy changes!)
  *  - Expected Return-Horizon Clock
  *  - 6-Pillar Hedge Fund & Wall Street Analyst Audit Checklist
@@ -54,7 +54,7 @@ export function renderTickerXrayView(rootEl, state, callbacks) {
                 <p class="terminal-kicker">MODULE_04 // ANY-TICKER HEDGE FUND &amp; ANALYST X-RAY</p>
                 <h2 class="section-title">Type Any Stock Ticker for a Full Multi-Angle Breakdown</h2>
                 <p class="section-sub">
-                    See everything hedge funds and Wall Street analysts look at—translated into plain English with interactive tooltips—plus <strong>which tickers move this stock</strong>, <strong>which tickers it moves</strong>, connected sectors, federal contracts, and related 2046 emerging fields.
+                    See everything hedge funds and Wall Street analysts look at, translated into everyday words with interactive tooltips, plus <strong>which tickers move this stock</strong>, <strong>which tickers it moves</strong>, connected sectors, federal contracts, and related 2046 emerging fields.
                 </p>
 
                 <form id="xraySearchForm" class="xray-search-row" autocomplete="off">
@@ -119,13 +119,13 @@ export function renderTickerXrayView(rootEl, state, callbacks) {
                         </div>
                         <div class="sync-row" style="display:flex; flex-wrap:wrap; align-items:center; gap:0.6rem;">
                             <h3 class="xray-company-name" style="margin:0;">${escapeHtml(profile.name)}</h3>
-                            <button type="button" class="matrix-btn is-sm is-primary" id="xrayRunChainBtn">[⚡ RUN 5-STEP PLAIN-ENGLISH REPORT]</button>
+                            <button type="button" class="matrix-btn is-sm is-primary" id="xrayRunChainBtn">[⚡ RUN 5-STEP CLEAR REPORT]</button>
                         </div>
                         <p class="xray-plain-summary">${autoJargon(profile.plainSummary)}</p>
                     </div>
                     <div class="xray-price-box">
                         <span class="control-label">CURRENT / REFERENCE PRICE</span>
-                        <strong class="xray-big-price">${profile.price ? formatMoney(profile.price) : '—'}</strong>
+                        <strong class="xray-big-price">${profile.price ? formatMoney(profile.price) : ', '}</strong>
                         <span class="${(profile.changePct || 0) >= 0 ? 'is-good' : 'is-danger'}">
                             ${profile.price ? formatSignedPct(profile.changePct, 2) + ' today' : ''}
                         </span>
@@ -161,14 +161,14 @@ export function renderTickerXrayView(rootEl, state, callbacks) {
                     <div class="xkpi"><span>${jt('p/e ratio', 'Trailing P/E')}</span><strong>${formatMultiple(profile.metrics.peTTM)}</strong></div>
                     <div class="xkpi"><span>${jt('forward p/e', 'Forward P/E')}</span><strong>${formatMultiple(profile.metrics.forwardPE)}</strong></div>
                     <div class="xkpi"><span>${jt('ev/ebitda', 'EV / EBITDA')}</span><strong>${formatMultiple(profile.metrics.evEbitda)}</strong></div>
-                    <div class="xkpi"><span>Sales Growth (YoY)</span><strong class="${(profile.metrics.revGrowthPct ?? 0) >= 10 ? 'is-good' : ''}">${profile.metrics.revGrowthPct !== null ? formatSignedPct(profile.metrics.revGrowthPct, 1) : '—'}</strong></div>
-                    <div class="xkpi"><span>${jt('gross margin', 'Gross Margin')}</span><strong>${profile.metrics.grossMarginPct !== null ? profile.metrics.grossMarginPct.toFixed(1) + '%' : '—'}</strong></div>
-                    <div class="xkpi"><span>${jt('operating margin', 'Operating Margin')}</span><strong>${profile.metrics.opMarginPct !== null ? profile.metrics.opMarginPct.toFixed(1) + '%' : '—'}</strong></div>
-                    <div class="xkpi"><span>${jt('roic', 'ROIC / ROI')}</span><strong>${profile.metrics.roicPct !== null ? profile.metrics.roicPct.toFixed(1) + '%' : '—'}</strong></div>
-                    <div class="xkpi"><span>${jt('debt-to-equity', 'Debt / Equity')}</span><strong class="${(profile.metrics.debtToEquity ?? 0) > 1.1 ? 'is-danger' : 'is-good'}">${profile.metrics.debtToEquity !== null ? profile.metrics.debtToEquity.toFixed(2) + 'x' : '—'}</strong></div>
-                    <div class="xkpi"><span>${jt('beta', 'Beta (Volatility)')}</span><strong>${profile.metrics.beta !== null ? profile.metrics.beta.toFixed(2) : '—'}</strong></div>
-                    <div class="xkpi"><span>52-Week Range</span><strong>${profile.metrics.low52w && profile.metrics.high52w ? `${formatMoney(profile.metrics.low52w, 0)}–${formatMoney(profile.metrics.high52w, 0)}` : '—'}</strong></div>
-                    <div class="xkpi"><span>${jt('short interest', 'Short Interest')}</span><strong>${profile.metrics.shortInterestPct !== null ? profile.metrics.shortInterestPct.toFixed(1) + '%' : '—'}</strong></div>
+                    <div class="xkpi"><span>Sales Growth (YoY)</span><strong class="${(profile.metrics.revGrowthPct ?? 0) >= 10 ? 'is-good' : ''}">${profile.metrics.revGrowthPct !== null ? formatSignedPct(profile.metrics.revGrowthPct, 1) : ', '}</strong></div>
+                    <div class="xkpi"><span>${jt('gross margin', 'Gross Margin')}</span><strong>${profile.metrics.grossMarginPct !== null ? profile.metrics.grossMarginPct.toFixed(1) + '%' : ', '}</strong></div>
+                    <div class="xkpi"><span>${jt('operating margin', 'Operating Margin')}</span><strong>${profile.metrics.opMarginPct !== null ? profile.metrics.opMarginPct.toFixed(1) + '%' : ', '}</strong></div>
+                    <div class="xkpi"><span>${jt('roic', 'ROIC / ROI')}</span><strong>${profile.metrics.roicPct !== null ? profile.metrics.roicPct.toFixed(1) + '%' : ', '}</strong></div>
+                    <div class="xkpi"><span>${jt('debt-to-equity', 'Debt / Equity')}</span><strong class="${(profile.metrics.debtToEquity ?? 0) > 1.1 ? 'is-danger' : 'is-good'}">${profile.metrics.debtToEquity !== null ? profile.metrics.debtToEquity.toFixed(2) + 'x' : ', '}</strong></div>
+                    <div class="xkpi"><span>${jt('beta', 'Beta (Volatility)')}</span><strong>${profile.metrics.beta !== null ? profile.metrics.beta.toFixed(2) : ', '}</strong></div>
+                    <div class="xkpi"><span>52-Week Range</span><strong>${profile.metrics.low52w && profile.metrics.high52w ? `${formatMoney(profile.metrics.low52w, 0)}–${formatMoney(profile.metrics.high52w, 0)}` : ', '}</strong></div>
+                    <div class="xkpi"><span>${jt('short interest', 'Short Interest')}</span><strong>${profile.metrics.shortInterestPct !== null ? profile.metrics.shortInterestPct.toFixed(1) + '%' : ', '}</strong></div>
                 </div>
             </section>
 
@@ -179,13 +179,13 @@ export function renderTickerXrayView(rootEl, state, callbacks) {
                 <section class="panel-card ${profile.envScore.overall < 45 ? 'is-env-harm-panel' : 'is-highlight-panel'}">
                     <div class="panel-head-row">
                         <div>
-                            <h3 class="panel-heading">&gt; PLANET &amp; HUMAN ENVIRONMENT SCORE (16 TRANSPARENT FACTORS &mdash; PHYSICAL + MENTAL + CIVIC)</h3>
+                            <h3 class="panel-heading">&gt; PLANET &amp; HUMAN ENVIRONMENT SCORE (16 TRANSPARENT FACTORS, PHYSICAL + MENTAL + CIVIC)</h3>
                             <p class="strategy-bar-sub" style="margin:0.15rem 0 0;">Lower score = heavier physical, emotional, mental, or propaganda harm (e.g., crude oil, addictive feeds, disinformation). Higher score = cleaner &amp; healthier for planet and people.</p>
                         </div>
                         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
                             <span class="meta-chip">${escapeHtml(profile.envScore.sourceTag)}</span>
                             <span class="status-chip ${profile.envScore.grade.tone}" style="font-size:0.84rem; padding:0.35rem 0.72rem;">
-                                ${profile.envScore.overall}/100 &mdash; ${escapeHtml(profile.envScore.grade.label)}
+                                ${profile.envScore.overall}/100, ${escapeHtml(profile.envScore.grade.label)}
                             </span>
                         </div>
                     </div>
@@ -232,7 +232,7 @@ export function renderTickerXrayView(rootEl, state, callbacks) {
                         </article>
                     </div>
 
-                    <!-- POSITIVES vs. NEGATIVES PLAIN ENGLISH -->
+                    <!-- POSITIVES vs. NEGATIVES CLEAR -->
                     <div class="two-col-grid" style="margin-bottom:0.9rem;">
                         <article class="sub-card is-good-border">
                             <span class="step-pill is-solid">HOW ${escapeHtml(profile.symbol)} CONTRIBUTES POSITIVELY</span>

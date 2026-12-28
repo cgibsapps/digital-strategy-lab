@@ -17,7 +17,7 @@ export function mountCommuteTimeThief(container, getState, updateState) {
         <span class="pl-kicker">Module 09 &bull; Wing 03: Time &amp; Relocation Capstones</span>
         <h2>The Commute &amp; Errand Time Thief</h2>
         <p class="pl-lead">
-          Translate weekly driving (work + groceries + gym + weekend errands) into <strong>full 16-hour waking days stolen per year</strong>—and see how unpaid windshield hours and car bills slash your ${jargonTag("True Effective Wage", "True Effective Hourly Wage")} versus readable transit or walking.
+          Translate weekly driving (work + groceries + gym + weekend errands) into <strong>full 16-hour waking days stolen per year</strong>: and see how unpaid windshield hours and car bills slash your ${jargonTag("True Effective Wage", "True Effective Hourly Wage")} versus readable transit or walking.
         </p>
       </div>
       <div class="pl-chip-row" role="group" aria-label="Commute presets">
@@ -266,7 +266,7 @@ export function mountCommuteTimeThief(container, getState, updateState) {
 
     q("#cmCopyBtn").addEventListener("click", () => {
       const txt = [
-        `THE PLACE LEDGER — Commute & Errand Time Thief`,
+        `THE PLACE LEDGER, Commute & Errand Time Thief`,
         `Full 16-Hour Waking Days Lost (Dead Time): ${res.deadWakingDaysYr} days/yr (${res.deadTimeHrsYr} hrs)`,
         `Reclaimed Active/Readable Travel: ${res.reclaimedWakingDaysYr} days/yr (${res.reclaimedHrsYr} hrs)`,
         `Effective Hourly Wage: ${fmtMoney(res.nominalNetHr, { decimals: 2 })}/hr nominal -> ${fmtMoney(res.trueEffectiveWage, { decimals: 2 })}/hr true (-${res.wageDropPct.toFixed(1)}%)`,
@@ -279,12 +279,12 @@ export function mountCommuteTimeThief(container, getState, updateState) {
       <div class="pl-card-head">
         <div>
           <h3>Your 365-Day Waking Year Wall</h3>
-          <p class="pl-micro-note">Each terracotta square is an entire <strong>16-hour waking day</strong> you spend locked in traffic or car errands—zero hobbies, zero rest, zero friends.</p>
+          <p class="pl-micro-note">Each terracotta square is an entire <strong>16-hour waking day</strong> you spend locked in traffic or car errands, zero hobbies, zero rest, zero friends.</p>
         </div>
       </div>
       ${buildYearCalendarSvg(res)}
       <div class="pl-callout-note">
-        <strong>The "Drive 'Til You Qualify" Trap:</strong> Moving 25 minutes farther out to save $300/month in rent sounds clever on a listing page—until you realize you just traded <strong>~12 full waking days a year</strong> (nearly two whole unpaid work-weeks) plus $250/month in extra gas and depreciation.
+        <strong>The "Drive 'Til You Qualify" Trap:</strong> Moving 25 minutes farther out to save $300/month in rent sounds clever on a listing page, until you realize you just traded <strong>~12 full waking days a year</strong> (nearly two whole unpaid work-weeks) plus $250/month in extra gas and depreciation.
       </div>
     `;
   }

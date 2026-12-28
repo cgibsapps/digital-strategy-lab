@@ -115,14 +115,14 @@ function updateDynamicChrome() {
         dom.pdfSubtext.textContent = 'Drop any .PDF or paste report text above to inspect it here';
         dom.pdfFormatBadge.textContent = 'Ready for Upload';
         dom.compOldText.textContent = 'Static PDF or raw report draft • Hard to scan on mobile';
-        dom.compNewText.textContent = 'Auto-filtered plain-language chapters • Extracted charts • WCAG tables';
+        dom.compNewText.textContent = 'Auto-filtered clear chapters • Extracted charts • WCAG tables';
     } else {
         dom.modeBtnPdf.textContent = 'Traditional 20-Page PDF';
         dom.pdfHeading.textContent = 'Traditional 20-Page Research PDF';
         dom.pdfSubtext.textContent = 'Simulated static white paper layout (common print-first workflow)';
         dom.pdfFormatBadge.textContent = 'Print-First • Static';
         dom.compOldText.textContent = 'Grade 16.4 prose • Fixed 2-column print • Buried Ward tables • No direct CTA';
-        dom.compNewText.textContent = 'Grade 8.2 plain language • Mobile-first & WCAG AA • Interactive Chart.js • Role-based CTA';
+        dom.compNewText.textContent = 'Grade 8.2 clear writing • Mobile-first & WCAG AA • Interactive Chart.js • Role-based CTA';
     }
 }
 
@@ -254,7 +254,7 @@ async function handleFileUpload(file) {
         const skipTxt = (m.skippedGarbled || m.skippedRegulatory)
             ? ` (auto-filtered ${(m.skippedGarbled || 0) + (m.skippedRegulatory || 0)} garbled/regulatory pages)`
             : '';
-        dom.byoStatusMsg.textContent = `Scanned ${m.scannedPages || extracted.pageCount} of ${extracted.pageCount} page(s) locally — built ${state.customReport.chapters.length} useful chapters${skipTxt}!`;
+        dom.byoStatusMsg.textContent = `Scanned ${m.scannedPages || extracted.pageCount} of ${extracted.pageCount} page(s) locally, built ${state.customReport.chapters.length} useful chapters${skipTxt}!`;
         renderApp();
     } catch (err) {
         dom.byoStatusMsg.textContent = err?.message || 'Could not extract PDF text.';

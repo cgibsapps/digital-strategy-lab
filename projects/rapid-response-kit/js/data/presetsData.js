@@ -4,7 +4,7 @@ export const RR_PRESETS = [
         label: 'FOIA Document Drop',
         headline: 'Newly Released Agency Emails Show Undisclosed Meetings With Regulated Contractors',
         finding: '340 pages of agency calendar records obtained through our FOIA lawsuit reveal 14 private meetings between senior procurement officials and two bidding contractors weeks before a $42M award.',
-        receipt: 'FOIA Release Batch #4 (Pages 18–29), dated Nov. 19, 2026 — agency visitor logs and calendar invites.',
+        receipt: 'FOIA Release Batch #4 (Pages 18–29), dated Nov. 19, 2026, agency visitor logs and calendar invites.',
         status: 'FOIA Records Released Today',
         whyItMatters: 'Taxpayers deserve fair, open bidding on public contracts without back-channel access for connected firms.'
     },
@@ -32,7 +32,7 @@ export const RR_PRESETS = [
         headline: 'New Public Ledger Shows Billions in Quiet Subsidies While DC Taxpayers Still Lack Voting Representation',
         finding: 'Public tax expenditure tables and state subsidy filings show billionaire backed corporations receiving nine figure tax breaks while over 700,000 Washington, DC residents still have zero voting senators.',
         receipt: 'Treasury Tax Expenditure Report + IRS Statistics of Income Federal Tax Collections by Jurisdiction.',
-        status: 'Plain English Public Brief Published',
+        status: 'Public Brief Published',
         whyItMatters: 'When you strip away the jargon, people deserve to see who actually funds the government, who receives the subsidies, and who gets a real vote.'
     }
 ];

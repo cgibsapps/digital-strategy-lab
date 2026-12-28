@@ -13,7 +13,7 @@ export function translateJargon(rawText, dialLevel = 'real') {
     const source = String(rawText || '').trim();
     if (!source) {
         return {
-            translated: 'Paste a corporate sentence on the left—or click "Generate Peak Corporate Speak"—to see the translation.',
+            translated: 'Paste a corporate sentence on the left, or click "Generate Peak Corporate Speak", to see the translation.',
             hits: [],
             densityScore: 0,
             verdict: 'Waiting for Text'
@@ -45,7 +45,7 @@ export function translateJargon(rawText, dialLevel = 'real') {
     const totalHits = hits.reduce((sum, h) => sum + h.count, 0);
     const densityScore = Math.min(100, Math.round((totalHits / Math.max(8, words / 3.5)) * 100));
 
-    let verdict = 'Clean Human English ✓';
+    let verdict = 'Reads Like a Real Person ✓';
     let tone = 'green';
     if (densityScore >= 65) {
         verdict = 'Peak Buzzword Theater';
@@ -57,8 +57,8 @@ export function translateJargon(rawText, dialLevel = 'real') {
 
     if (hits.length === 0) {
         const note = dialLevel === 'blunt'
-            ? 'Honestly? This already reads like a real human wrote it. No translation needed—ship it.'
-            : 'Zero corporate buzzwords detected! This already reads clearly in plain human English.';
+            ? 'Honestly? This already reads like a real human wrote it. No translation needed, ship it.'
+            : 'No corporate buzzwords detected. This already reads like a real person wrote it.';
         return {
             translated: source,
             noJargonNote: note,

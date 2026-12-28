@@ -3,14 +3,14 @@
   "title": "Content Decay & Refresh Triage",
   "kind": "module",
   "parentWorkbench": "editorial-search-studio",
-  "parentTitle": "Editorial, Plain-Language & Search Intelligence Studio",
+  "parentTitle": "Editorial, Clarity & Search Intelligence Studio",
   "track": "Track 01 • Clear Stories & Explainers",
   "oneLiner": "Drop a Google Search Console or GA4 CSV export to sort aging pages into four clear buckets: Quick-Win Refresh, Rewrite, Merge & 301, or Leave Alone, then download your sprint CSV.",
-  "problem": "Older blog posts quietly lose Google traffic and leads over time, yet teams waste hours sorting spreadsheets instead of knowing which existing pages to update first.",
-  "analogy": "Think of it like a friendly copy editor sitting beside you with a highlighter—spotting tangled sentences, missing answers, or buried facts before anyone else reads your draft.",
+  "problem": "Older blog posts silently lose Google traffic and leads over time, yet teams waste hours sorting spreadsheets instead of knowing which existing pages to update first.",
+  "analogy": "Think of it like a friendly copy editor sitting beside you with a highlighter, spotting tangled sentences, missing answers, or buried facts before anyone else reads your draft.",
   "ingredients": {
     "staticData": "Separate data file(s) (js/data/auditData.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
-    "liveFeeds": "None — runs 100% offline inside your browser using zero external servers or API keys.",
+    "liveFeeds": "None: runs 100% offline inside your browser using no external servers or API keys.",
     "storagePrivacy": "100% private in browser memory: nothing is sent to a server or stored in an account. Refreshing gives you a clean slate."
   },
   "howItWorksSteps": [
@@ -19,8 +19,8 @@
       "detail": "When Content Decay & Refresh Triage opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
     },
     {
-      "title": "Step 2: Translate your inputs through plain-English rules",
-      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like renderTriageSummary, renderTriageTable, parseAuditCsv, buildTriagedCsv, buildSprintPlanText) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+      "title": "Step 2: Translate your inputs through the underlying rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like renderTriageSummary, renderTriageTable, parseAuditCsv, buildTriagedCsv, buildSprintPlanText) converts your choices into clean numbers, percentages, or categories using transparent formulas, no mystery black box."
     },
     {
       "title": "Step 3: Check thresholds & build verdicts",
@@ -31,7 +31,7 @@
       "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
     }
   ],
-  "workedExample": "Walkthrough in action: Older blog posts quietly lose Google traffic and leads over time, yet teams waste hours sorting spreadsheets instead of knowing which existing pages to update first. Upload any real .csv audit file (or paste rows) to automatically sort pages into four clear action buckets, filter by sprint priority, copy a roadmap, or download a triaged .csv for Asana/Jira.",
+  "workedExample": "Walkthrough in action: Older blog posts silently lose Google traffic and leads over time, yet teams waste hours sorting spreadsheets instead of knowing which existing pages to update first. Upload any real .csv audit file (or paste rows) to automatically sort pages into four clear action buckets, filter by sprint priority, copy a roadmap, or download a triaged .csv for Asana/Jira.",
   "keyFormulas": [],
   "elements": [
     {
@@ -90,7 +90,7 @@
     "Create a new folder named content-decay-triage/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
     "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
     "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/auditData.js) so changing words or weights never risks breaking code.",
-    "Write one clean calculation function modeled after renderTriageSummary() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Write one clean calculation function modeled after renderTriageSummary() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).",
     "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
     "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
   ],

@@ -24,7 +24,7 @@ window.CAFFEINE_PRESETS = {
         },
         tuesday: {
             label: 'Ordinary Tuesday',
-            note: '8:30 AM drip + 2:45 PM iced latte — the classic afternoon pick-me-up that quietly trims deep sleep.',
+            note: '8:30 AM drip + 2:45 PM iced latte, the classic afternoon pick-me-up that trims deep sleep.',
             drinks: [
                 { uid: 'd1', type: 'drip', short: 'Drip Coffee', mg: 140, timeMin: 510 },
                 { uid: 'd2', type: 'latte', short: 'Iced Latte', mg: 150, timeMin: 885 }

@@ -21,7 +21,7 @@ export const SME_ROLES = {
             },
             {
                 tag: '4. Measurable Proof Point',
-                q: `Can you share one anonymized customer win—like latency saved, hours cut, or risk reduced—that best proves our approach to ${topic}?`,
+                q: `Can you share one anonymized customer win, like latency saved, hours cut, or risk reduced, that best proves our approach to ${topic}?`,
                 why: 'Supplies factual statistics that both buyers and AI Overviews love to cite.'
             },
             {
@@ -54,10 +54,10 @@ export const SME_ROLES = {
             {
                 tag: '4. Customer Adoption Tip',
                 q: `What separates teams who get ROI from ${topic} in 30 days versus teams who stall out?`,
-                why: 'Adds actionable practitioner advice that increases time on page.'
+                why: 'Adds practical practitioner advice that increases time on page.'
             },
             {
-                tag: '5. Plain-English Summary',
+                tag: '5. Summary',
                 q: `If you had 20 seconds in an elevator with a CFO, how would you explain why our take on ${topic} saves real budget?`,
                 why: 'Produces a crisp 40-word lead summary ideal for AI answer engines.'
             }
@@ -75,7 +75,7 @@ export const SME_ROLES = {
             },
             {
                 tag: '2. Top Skeptical Objection',
-                q: `On live discovery calls about ${topic}, what is the toughest pushback prospects throw at us—and what answer actually wins them over?`,
+                q: `On live discovery calls about ${topic}, what is the toughest pushback prospects throw at us, and what answer actually wins them over?`,
                 why: `Turns real call objections into high-converting ${stage} FAQ blocks.`
             },
             {
@@ -102,7 +102,7 @@ export const SME_ROLES = {
         questions: (topic, stage) => [
             {
                 tag: '1. The Industry Shift',
-                q: `Why does the old playbook for ${topic} no longer work in 2026—what changed in the market?`,
+                q: `Why does the old playbook for ${topic} no longer work in 2026, what changed in the market?`,
                 why: 'Establishes executive thought leadership instead of repeating Wikipedia definitions.'
             },
             {
@@ -117,7 +117,7 @@ export const SME_ROLES = {
             },
             {
                 tag: '4. Real-World Lesson',
-                q: `Tell me a quick 30-second story of a company that nailed—or botched—${topic}, and what you took away from it.`,
+                q: `Tell me a quick 30-second story of a company that nailed, or botched, ${topic}, and what you took away from it.`,
                 why: 'Human anecdotes dramatically boost reader engagement and shareability.'
             },
             {
@@ -140,23 +140,23 @@ export const NUDGE_SCRIPTS = {
         id: 'day3',
         label: 'Day 3 (Gentle)',
         tone: 'Warm, helpful, zero guilt',
-        whenToUse: 'Use 3 business days after sharing a draft—point them to just 2 specific spots so reviewing takes 4 minutes instead of 40.',
+        whenToUse: 'Use 3 business days after sharing a draft, point them to just 2 specific spots so reviewing takes 4 minutes instead of 40.',
         build: ({ smeName, topic, deadline }) =>
-            `Hey ${smeName}! Floating the "${topic}" draft back to the top of your inbox so it doesn't get buried.\n\nNo need to line-edit the whole doc—if you just have 4 minutes to double-check the technical table on page 2 and the highlighted quote in section 3, we'll handle all the polish. Aiming to lock edits by ${deadline} so we stay on track for this month's publishing sprint!`
+            `Hey ${smeName}! Floating the "${topic}" draft back to the top of your inbox so it doesn't get buried.\n\nNo need to line-edit the whole doc, if you just have 4 minutes to double-check the technical table on page 2 and the highlighted quote in section 3, we'll handle all the polish. Aiming to lock edits by ${deadline} so we stay on track for this month's publishing sprint!`
     },
     day7: {
         id: 'day7',
-        label: 'Day 7 (Frictionless)',
+        label: 'Day 7 (Smooth)',
         tone: 'Offer an easier channel (voice memo or 5-min huddle)',
-        whenToUse: 'Use after a full week of silence—remove the homework feel by offering a 5-minute verbal sanity check instead of Google Doc edits.',
+        whenToUse: 'Use after a full week of silence, remove the homework feel by offering a 5-minute verbal sanity check instead of Google Doc edits.',
         build: ({ smeName, topic, deadline }) =>
-            `Hi ${smeName} — totally know how packed your sprint is this week! Instead of making you read the full "${topic}" Google Doc, would it be easier if I sent a 2-minute Loom walking through just the 3 technical claims, or grabbed 5 minutes after standup tomorrow?\n\nHappy to do the heavy lifting on edits—just want to make sure your expertise is represented accurately before our ${deadline} target.`
+            `Hi ${smeName} — totally know how packed your sprint is this week! Instead of making you read the full "${topic}" Google Doc, would it be easier if I sent a 2-minute Loom walking through just the 3 technical claims, or grabbed 5 minutes after standup tomorrow?\n\nHappy to do the heavy lifting on edits, just want to make sure your expertise is represented accurately before our ${deadline} target.`
     },
     day10: {
         id: 'day10',
         label: 'Day 10+ (Auto-Publish Option)',
         tone: 'Calm, respectful, protects campaign timeline',
-        whenToUse: 'Use when a stalled review threatens the client\'s quarterly goal—give a clear passive sign-off window (aligned with your main marketing POC).',
+        whenToUse: 'Use when a stalled review threatens the client\'s quarterly goal, give a clear passive sign-off window (aligned with your main marketing POC).',
         build: ({ smeName, topic, deadline }) =>
             `Hey ${smeName} — quick timeline check on the "${topic}" piece so we protect our Q4 publishing goal. Our content and SEO team has completed full QA and verified all public product specs.\n\nIf you have any must-change technical corrections, drop a quick comment in the doc by ${deadline} at 3 PM. Otherwise, we'll treat it as good-to-go and schedule it live (and we can always tweak any sentence after publish in 2 minutes). Thanks again!`
     }

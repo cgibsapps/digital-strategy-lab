@@ -253,7 +253,7 @@ function togglePreview(track) {
 function swapTrackAt(idx) {
   const next = state.reserve.shift();
   if (!next) {
-    showError('No more reserve tracks in this pool—click Generate 10-Song Mix to refresh.');
+    showError('No more reserve tracks in this pool, click Generate 10-Song Mix to refresh.');
     return;
   }
   const removed = state.playlist[idx];
@@ -525,7 +525,7 @@ function init() {
   $('msCopyMdBtn').addEventListener('click', async () => {
     const md = [
       `# Mender 10-Track Mix (${new Date().toLocaleDateString()})`,
-      ...state.playlist.map((t, i) => `${i + 1}. **${t.name}** — ${t.artist} (${t.matchScore}% match)`),
+      ...state.playlist.map((t, i) => `${i + 1}. **${t.name}**: ${t.artist} (${t.matchScore}% match)`),
     ].join('\n');
     await navigator.clipboard.writeText(md);
     $('msCopyMdBtn').textContent = 'Copied!';

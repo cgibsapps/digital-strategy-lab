@@ -18,7 +18,7 @@ export function mountWorthItGrader(container, getState, updateState, onProfileCi
         <span class="pl-kicker">Module 01 &bull; H+T &amp; Experiential ROI</span>
         <h2>The Big City Worth-It Grader</h2>
         <p class="pl-lead">
-          Is a "high cost of living" city actually expensive—or is a "cheap" car-dependent town hiding a second rent check in cars, gas, and unpaid highway hours? Compare both wallets alongside what actually makes your week feel alive.
+          Is a "high cost of living" city actually expensive, or is a "cheap" car-dependent town hiding a second rent check in cars, gas, and unpaid highway hours? Compare both wallets alongside what actually makes your week feel alive.
         </p>
       </div>
       <div class="pl-hero-switch-wrap">
@@ -133,7 +133,7 @@ export function mountWorthItGrader(container, getState, updateState, onProfileCi
         </div>
 
         <p class="pl-micro-note">
-          Be ruthlessly honest. If you love quiet evenings, a big garage, and rarely go to concerts, dial down the urban sliders—the engine will reward the lower-COL town cleanly.
+          Be ruthlessly honest. If you love quiet evenings, a big garage, and rarely go to concerts, dial down the urban sliders, the engine will reward the lower-COL town cleanly.
         </p>
 
         <div class="pl-priority-group">
@@ -239,9 +239,9 @@ export function mountWorthItGrader(container, getState, updateState, onProfileCi
   q("#wiCopyVerdictBtn").addEventListener("click", () => {
     const res = computeWorthItAnalysis(getState());
     const text = [
-      `THE PLACE LEDGER — Big City Worth-It Verdict`,
+      `THE PLACE LEDGER, Big City Worth-It Verdict`,
       `${res.cityA.name} vs. ${res.cityB.name}`,
-      `Grade: ${res.grade} (${res.quadrant}) — Winner: ${res.winner}`,
+      `Grade: ${res.grade} (${res.quadrant}), Winner: ${res.winner}`,
       `Sticker Rent Gap: ${fmtMoney(res.stickerRentDelta, { signed: true })}/mo`,
       `Pure Cash H+T Gap (Housing + Cars + Transit): ${fmtMoney(res.cashHTDelta, { signed: true })}/mo`,
       `True Adjusted Ledger Gap (incl. Commute Time): ${fmtMoney(res.trueNetDelta, { signed: true })}/mo`,

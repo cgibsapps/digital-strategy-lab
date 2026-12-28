@@ -1,5 +1,5 @@
 /**
- * The Pairing Table — Main Application Orchestrator (v1.2)
+ * The Pairing Table, Main Application Orchestrator (v1.2)
  */
 
 import { ANCHOR_WORKS, ANCHOR_BY_ID, FEATURED_SEEDS, DNA_AXES } from '../data/anchor-graph.js';
@@ -640,7 +640,7 @@ function bindEvents() {
             await navigator.clipboard.writeText(md);
             showToast('Weekend Culture Menu copied (Markdown-ready).');
         } catch {
-            showToast('Could not access clipboard—check browser permissions.');
+            showToast('Could not access clipboard, check browser permissions.');
         }
     });
 

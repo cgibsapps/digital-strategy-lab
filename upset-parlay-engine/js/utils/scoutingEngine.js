@@ -19,7 +19,7 @@ function parseSplitWinPct(recordStr) {
 }
 
 function formatTeamSplitLine(teamName, stats, isHomeVenue) {
-    if (!stats) return `${teamName} (${isHomeVenue ? 'Home' : 'Away'}) — awaiting live ESPN game log.`;
+    if (!stats) return `${teamName} (${isHomeVenue ? 'Home' : 'Away'}), awaiting live ESPN game log.`;
     const bits = [];
     if (stats.record) bits.push(`Overall ${stats.record}`);
     if (isHomeVenue && stats.homeRecord) bits.push(`Home ${stats.homeRecord}`);
@@ -318,9 +318,9 @@ export function buildParlayScoutingBrief(parlay) {
 
     let pacingNote = '';
     if (earlyLegs.length > 0 && lateLegs.length > 0) {
-        pacingNote = `Staggered Sweat / Cashout Window: ${earlyLegs.map(e => e.team).join(', ')} starts before 4:00 PM EST — if the early leg cashes, you unlock live cashout leverage before evening legs (${lateLegs.map(l => l.team).join(', ')}) begin.`;
+        pacingNote = `Staggered Sweat / Cashout Window: ${earlyLegs.map(e => e.team).join(', ')} starts before 4:00 PM EST, if the early leg cashes, you unlock live cashout leverage before evening legs (${lateLegs.map(l => l.team).join(', ')}) begin.`;
     } else if (earlyLegs.length > 0) {
-        pacingNote = `Early Afternoon Slate: All legs lock before 4:00 PM EST — place early before kickoff.`;
+        pacingNote = `Early Afternoon Slate: All legs lock before 4:00 PM EST, place early before kickoff.`;
     } else {
         pacingNote = `Prime-Time / Later Slate: Zero pre-4:00 PM rush; all ${parlay.legCount} legs settle across upcoming evening/weekend windows.`;
     }

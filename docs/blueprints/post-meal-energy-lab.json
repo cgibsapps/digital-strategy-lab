@@ -10,13 +10,13 @@
   "analogy": "Think of blood sugar after lunch like pouring water into a funnel: refined carbs alone splash through all at once, while fiber/protein first acts like a strainer and a 12-minute walk opens a steady muscle drain.",
   "ingredients": {
     "staticData": "js/data/mealPresets.js defines 4 lunch archetypes (Pastry + Latte, Refined Carb Bowl, Heavy Fried, Balanced Plate) with relative macro/fiber vectors.",
-    "liveFeeds": "None — 100% client-side 4-hour post-meal energy simulation.",
+    "liveFeeds": "None: 100% client-side 4-hour post-meal energy simulation.",
     "storagePrivacy": "Reads shared Wake Time and Chronotype from browser localStorage to shade your personal circadian afternoon dip onto the chart."
   },
   "howItWorksSteps": [
     {
       "title": "Step 1: Score the meal's glycemic impulse & fat drag",
-      "detail": "Combines refined carb load buffered by fiber, protein, and moderate fats—while modeling prolonged digestive sluggishness for heavy fried meals."
+      "detail": "Combines refined carb load buffered by fiber, protein, and moderate fats, while modeling prolonged digestive sluggishness for heavy fried meals."
     },
     {
       "title": "Step 2: Apply Sequencing & GLUT4 Walking buffers",

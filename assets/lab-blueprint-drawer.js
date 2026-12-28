@@ -1,14 +1,14 @@
 /**
- * CGIBSONLAB — UNIVERSAL "HOW IT'S BUILT" BLUEPRINT DRAWER & LIVE ELEMENT X-RAY v1.0
+ * CGIBSONLAB, UNIVERSAL "HOW IT'S BUILT" BLUEPRINT DRAWER & LIVE ELEMENT X-RAY v1.0
  *
  * Gives every workbench, module, standalone tool, private engine, and the homepage:
- *   1. A 5-tab plain-English "How It's Built" drawer written so non-programmers,
- *      non-mathematicians, and curious high schoolers can understand and duplicate
+ *   1. A 5-tab clear "How It's Built" drawer written so non-programmers,
+ *      non-programmers and curious readers can inspect and rebuild
  *      every single moving piece from scratch.
  *   2. Live Element X-Ray mode: outlines real sliders, dropdowns, buttons, inputs,
  *      charts, and scorecards directly on the page (or inside the active same-origin
  *      workbench iframe) with clickable numbered beacons.
- *   3. Automatic high-school jargon tooltips inside every drawer & X-Ray card.
+ *   3. Automatic jargon tooltips inside every drawer and X-Ray card.
  */
 (function initCgibsonLabBlueprintDrawer() {
     if (window.__CGIBSONLAB_BLUEPRINT_LOADED__) return;
@@ -100,16 +100,16 @@
             kind: isWorkbenchPage ? 'module' : 'tool',
             track: 'Digital Strategy Lab',
             oneLiner: document.querySelector('meta[name="description"]')?.content || 'Interactive browser tool built with plain HTML, CSS, and JavaScript.',
-            analogy: 'Think of this tool like an interactive calculator and worksheet combined in one web page—every button or slider updates the answers right in your browser.',
+            analogy: 'Think of this tool like an interactive calculator and worksheet combined in one web page, every button or slider updates the answers right in your browser.',
             ingredients: {
                 staticData: 'Built-in lists, rules, and examples stored right inside the project folder.',
                 liveFeeds: 'Runs locally in your browser (check the page source for any optional free public APIs).',
-                storagePrivacy: 'Your inputs stay on your own device in browser memory or localStorage—no account required.'
+                storagePrivacy: 'Your inputs stay on your own device in browser memory or localStorage, no account required.'
             },
             howItWorksSteps: [
                 { title: 'Step 1: You pick an example or tweak a control', detail: 'Every slider, dropdown, text box, or button on the screen has an event listener watching for your changes.' },
-                { title: 'Step 2: JavaScript runs the plain-English rules', detail: 'The page reads your current settings, applies the formulas or decision rules in its JS files, and prepares updated results.' },
-                { title: 'Step 3: The screen redraws instantly', detail: 'JavaScript updates the DOM—refreshing scores, charts, badges, and copyable summaries without reloading the page.' }
+                { title: 'Step 2: JavaScript runs the underlying rules', detail: 'The page reads your current settings, applies the formulas or decision rules in its JS files, and prepares updated results.' },
+                { title: 'Step 3: The screen redraws instantly', detail: 'JavaScript updates the DOM, refreshing scores, charts, badges, and copyable summaries without reloading the page.' }
             ],
             workedExample: 'Try changing any single slider or preset button on screen and watch how the main output cards recalculate immediately.',
             elements: [],
@@ -125,7 +125,7 @@
                 'Write one pure calculation function that turns the current input values into a neat result object.',
                 'Attach input/click event listeners that run your calculation function and update the result boxes.'
             ],
-            spreadsheetEquivalent: 'Put your inputs in cells B2:B6, your lookup rules on a second tab, and your final formulas in a Results block—the JavaScript file is just a cleaner, clickable version of that exact sheet.',
+            spreadsheetEquivalent: 'Put your inputs in cells B2:B6, your lookup rules on a second tab, and your final formulas in a Results block, the JavaScript file is just a cleaner, clickable version of that exact sheet.',
             guidePath: `/docs/guides/${slug}-guide.md`
         };
         blueprintCache.set(slug, fallback);
@@ -182,7 +182,7 @@
             };
         }
 
-        // Plain-English auto-explanation for dynamically rendered controls
+        // Clear auto-explanation for dynamically rendered controls
         const kind = inferKind(tag, type);
         let whatItDoes = '';
         let behindTheScenes = '';
@@ -202,7 +202,7 @@
             howToBuild = `Use <select> with <option> tags in HTML and attach addEventListener("change", update). Spreadsheet twin: a Data Validation dropdown paired with VLOOKUP / XLOOKUP.`;
         } else if (tag === 'input' && (type === 'checkbox' || type === 'radio')) {
             whatItDoes = `Acts as a simple ON/OFF switch (a boolean) for "${label}".`;
-            behindTheScenes = `Clicking flips el.checked between true and false. JavaScript runs an if / else branch—turning that rule, filter, or bonus adjustment on or off and redrawing the output.`;
+            behindTheScenes = `Clicking flips el.checked between true and false. JavaScript runs an if / else branch, turning that rule, filter, or bonus adjustment on or off and redrawing the output.`;
             howToBuild = `Use <input type="${type}"> in HTML and check if (el.checked) { ... } in JavaScript. Spreadsheet twin: a checkbox cell connected to an =IF(A1=TRUE, ..., ...) formula.`;
         } else if (tag === 'textarea' || (tag === 'input' && ['text', 'number', 'search', 'email', 'url', 'date'].includes(type))) {
             whatItDoes = `Accepts your own custom ${type === 'number' ? 'number' : 'text or data'} for "${label}" so you can test real-world cases instead of only built-in examples.`;
@@ -212,7 +212,7 @@
             const txt = label.toLowerCase();
             if (/copy|export|download|csv|print|share/.test(txt)) {
                 whatItDoes = `Packages your current results ("${label}") so you can paste them into Slack, email, docs, or a spreadsheet in one click.`;
-                behindTheScenes = `Collects the latest state values into a neat text template (or CSV string) and calls navigator.clipboard.writeText()—or creates a temporary downloadable Blob file right in your browser.`;
+                behindTheScenes = `Collects the latest state values into a neat text template (or CSV string) and calls navigator.clipboard.writeText(), or creates a temporary downloadable Blob file right in your browser.`;
                 howToBuild = `Add a <button> in HTML and wire a click listener that builds a template string and calls navigator.clipboard.writeText(output).`;
             } else if (/reset|clear/.test(txt)) {
                 whatItDoes = `Resets your sliders and choices back to the clean starting defaults.`;
@@ -225,7 +225,7 @@
             }
         } else if (tag === 'table') {
             whatItDoes = `Displays structured rows and columns side-by-side so you can compare options, numbers, or breakdowns at a glance.`;
-            behindTheScenes = `JavaScript loops over an array of calculated items (.map(...)) and builds one <tr> row per item—automatically sorting or filtering rows whenever you change a control.`;
+            behindTheScenes = `JavaScript loops over an array of calculated items (.map(...)) and builds one <tr> row per item, automatically sorting or filtering rows whenever you change a control.`;
             howToBuild = `Create a <table> with a fixed <thead> header and an empty <tbody>, then fill tbody.innerHTML from your sorted JavaScript array.`;
         } else if (tag === 'canvas' || tag === 'svg') {
             whatItDoes = `Draws a live visual chart, map, or diagram that reshapes immediately when your inputs move.`;
@@ -233,7 +233,7 @@
             howToBuild = `Start with simple CSS percentage bars (<div style="width: 68%">) or inline <svg> rectangles whose width/height attributes come straight from your calculated percentages.`;
         } else {
             whatItDoes = `Live output panel showing calculated results, scores, or guidance for "${label}".`;
-            behindTheScenes = `Whenever any input changes, the render() function writes updated numbers, plain-English verdicts, and status colors (Green / Yellow / Red) directly into this container in the DOM.`;
+            behindTheScenes = `Whenever any input changes, the render() function writes updated numbers, direct verdicts, and status colors (Green / Yellow / Red) directly into this container in the DOM.`;
             howToBuild = `Place an empty <div id="outputBox"> in HTML, then set document.getElementById("outputBox").innerHTML = ... whenever your calculation runs.`;
         }
 
@@ -535,7 +535,7 @@
         ensureXrayBanner();
         const countSpan = xrayBannerEl.querySelector('#labXrayCount');
         if (countSpan) {
-            countSpan.textContent = `X-Ray Active (${liveDiscoveredElements.length} elements) — Click any orange number badge to see how it works`;
+            countSpan.textContent = `X-Ray Active (${liveDiscoveredElements.length} elements), Click any orange number badge to see how it works`;
         }
         xrayBannerEl.hidden = false;
         updateXrayToggleButtons();
@@ -558,7 +558,7 @@
     // ========================================================================
     function buildCopyableBlueprintText(bp) {
         const lines = [];
-        lines.push(`# ${bp.title} — Plain-English Build Blueprint`);
+        lines.push(`# ${bp.title} — Build Blueprint`);
         lines.push(`Slug: ${bp.slug} | Track: ${bp.track || 'Digital Strategy Lab'}`);
         lines.push('');
         lines.push('## 1. The Everyday Idea');
@@ -614,7 +614,7 @@
         xrayBannerEl.hidden = true;
         xrayBannerEl.innerHTML = `
             <span class="lab-xray-banner-dot" aria-hidden="true"></span>
-            <span id="labXrayCount">X-Ray Active — Click any orange number badge to inspect how it works</span>
+            <span id="labXrayCount">X-Ray Active, Click any orange number badge to inspect how it works</span>
             <button type="button" class="lab-xray-banner-btn" id="labXrayBannerDrawerBtn">Full Blueprint</button>
             <button type="button" class="lab-xray-banner-btn" id="labXrayBannerExitBtn">Exit X-Ray (Esc)</button>
         `;
@@ -658,7 +658,7 @@
             <header class="lab-bp-header">
                 <div class="lab-bp-head-top">
                     <div>
-                        <p class="lab-bp-eyebrow" id="labBpEyebrow">Plain-English Build Blueprint</p>
+                        <p class="lab-bp-eyebrow" id="labBpEyebrow">Build Blueprint</p>
                         <h2 class="lab-bp-title" id="labBpTitle">Loading blueprint&hellip;</h2>
                     </div>
                     <button type="button" class="lab-bp-close" id="labBpCloseBtn" aria-label="Close How It's Built drawer">&times;</button>
@@ -669,7 +669,7 @@
                             <button type="button" class="lab-bp-scope-btn is-active" data-bp-scope="module">Active Module</button>
                             <button type="button" class="lab-bp-scope-btn" data-bp-scope="suite">Whole Workbench</button>
                         </div>
-                    ` : '<span style="font-size:0.74rem;color:var(--bp-muted);font-weight:600;">Zero-jargon guide &bull; hover dotted words for definitions</span>'}
+                    ` : '<span style="font-size:0.74rem;color:var(--bp-muted);font-weight:600;">Interactive guide &bull; hover dotted words for definitions</span>'}
                     <div class="lab-bp-action-row">
                         <button type="button" class="lab-bp-btn is-primary" data-lab-xray-toggle="1" id="labBpXrayBtn">Launch Live Element X-Ray on Page</button>
                     </div>
@@ -818,11 +818,11 @@
                     </div>
                     <div class="lab-bp-ing-box">
                         <span class="lab-bp-ing-tag">Ingredient 2 &bull; Live Free Feeds vs. Offline</span>
-                        <p>${esc(bp.ingredients?.liveFeeds || '100% offline-friendly—runs directly in your browser without external API calls.')}</p>
+                        <p>${esc(bp.ingredients?.liveFeeds || '100% offline-friendly, runs directly in your browser without external API calls.')}</p>
                     </div>
                     <div class="lab-bp-ing-box">
                         <span class="lab-bp-ing-tag">Ingredient 3 &bull; Where Your Work Lives (Privacy)</span>
-                        <p>${esc(bp.ingredients?.storagePrivacy || 'Everything stays privately in your own browser—zero logins or tracking.')}</p>
+                        <p>${esc(bp.ingredients?.storagePrivacy || 'Everything stays privately in your own browser, no logins or tracking.')}</p>
                     </div>
                 </div>
                 ${bp.modulesOverview && bp.modulesOverview.length ? `
@@ -868,7 +868,7 @@
                 ` : ''}
                 ${bp.keyFormulas && bp.keyFormulas.length ? `
                     <div class="lab-bp-card">
-                        <h3>Plain-English Rule Book (Math Translated)</h3>
+                        <h3>Rule Book (How the Math Works)</h3>
                         <div class="lab-bp-el-rows">
                             ${bp.keyFormulas.map(f => `<p class="lab-bp-el-row"><strong>${esc(f.name)}:</strong> ${esc(f.plain)}</p>`).join('')}
                         </div>
@@ -886,7 +886,7 @@
             html = `
                 <div class="lab-bp-callout is-warm">
                     <span class="lab-bp-callout-label">Interactive Element X-Ray</span>
-                    Want to click directly on a slider, dropdown, chart, or button on the live tool to see how THAT exact piece works? Hit <strong>Launch Live Element X-Ray on Page</strong> above—or browse every element below.
+                    Want to click directly on a slider, dropdown, chart, or button on the live tool to see how THAT exact piece works? Hit <strong>Launch Live Element X-Ray on Page</strong> above, or browse every element below.
                 </div>
                 <div class="lab-bp-el-list">
                     ${displayList.map((item, i) => `
@@ -964,7 +964,7 @@
 
             html = `
                 <div class="lab-bp-card">
-                    <h3>Every Unfamiliar Term Decoded (High-School Level)</h3>
+                    <h3>Every Unfamiliar Term Decoded</h3>
                     <p>You can also hover or tap any dotted-underlined word anywhere in this drawer or inside the live tool to get these definitions on the spot.</p>
                 </div>
                 <div class="lab-bp-glossary-grid">
@@ -975,7 +975,7 @@
                             ${t.analogy ? `<p style="color:var(--bp-accent);"><strong>Think of it like:</strong> ${esc(t.analogy)}</p>` : ''}
                             <p style="color:var(--bp-muted);"><strong>Why it matters:</strong> ${esc(t.why)}</p>
                         </article>
-                    `).join('') : '<p>No technical jargon detected on this screen—everything is written in plain everyday English!</p>'}
+                    `).join('') : '<p>No technical jargon detected on this screen, everything is written in plain everyday English!</p>'}
                 </div>
             `;
         }

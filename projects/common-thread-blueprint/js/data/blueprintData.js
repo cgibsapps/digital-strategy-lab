@@ -124,7 +124,7 @@ export const JOURNEY_STAGES = [
         ],
         chips: [{ text: "Hidden from peers", cls: "friend" }, { text: "Door check only", cls: "" }],
         research: "Photo-blind speed dating (Eastwick & Finkel) removes snap physical filtering, but trust falls apart if people worry about catfishing or stand-ins. Separating platform verification from peer visibility solves both.",
-        uxRule: "Spell out in plain English who sees the photo (only your host at check-in), why it is needed, and when verification frames get purged.",
+        uxRule: "Spell out directly who sees the photo (only your host at check-in), why it is needed, and when verification frames get purged.",
         toneCheck: "Direct, calm safety. No sketchy fine print and no pretending verification guarantees everything.",
         kpi: "Verification time (<45 seconds) and zero stand-in or fake signups."
     },
@@ -206,7 +206,7 @@ export const TRUST_LAYERS = [
         step: "Layer 1",
         name: "Phone & 21+ Gate",
         peerView: "Completely invisible. Other guests only ever see your first name on night-of cards.",
-        platformCheck: "SMS one-time code, real day-to-day name, and age check (21+ for bar venues) mapped to a salted hash so banned accounts cannot quietly recreate profiles.",
+        platformCheck: "SMS one-time code, real day-to-day name, and age check (21+ for bar venues) mapped to a salted hash so banned accounts cannot silently recreate profiles.",
         privacyPolicy: "Phone numbers are never shared with other attendees or marketers. They are only used for one-person-one-account safety and venue alerts."
     },
     {
@@ -229,7 +229,7 @@ export const TRUST_LAYERS = [
         id: "hygiene",
         step: "Layer 4",
         name: "Vetted Venues & Honest Framing",
-        peerView: "Plain-English community norms at checkout plus a discreet 1-tap 'Need Host?' button during or after the night.",
+        peerView: "Clear community norms at checkout plus a discreet 1-tap 'Need Host?' button during or after the night.",
         platformCheck: "Paid tickets ($35 to $45) keep flake rates low, events only happen in well-lit public DC venues, and a trained host stays on-site through the group hangout.",
         privacyPolicy: "We describe verification honestly as identity and accountability proof, not a magic safety guarantee, backed by real human moderation and clear deletion rights."
     }

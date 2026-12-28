@@ -6,11 +6,11 @@
   "parentTitle": "Our Human Batteries",
   "track": "Track 04 • Everyday Life & Culture",
   "oneLiner": "Dial evening alcohol, drink timing, bedroom temperature, late meals, and a pre-bed warm shower to watch an 8-hour Sleep Stage Hypnogram expose how nightcaps shred second-half REM.",
-  "problem": "Because alcohol acts as a quick sedative, millions of people believe nightcaps help them sleep—missing the 3:30 AM rebound awakenings and REM collapse happening 4 hours later.",
+  "problem": "Because alcohol acts as a quick sedative, millions of people believe nightcaps help them sleep, missing the 3:30 AM rebound awakenings and REM collapse happening 4 hours later.",
   "analogy": "Think of a nightcap like slamming a door shut quickly with a flimsy latch: you get inside 9 minutes faster, but the door keeps rattling open from 3 AM until dawn.",
   "ingredients": {
     "staticData": "js/data/sleepXrayPresets.js provides 3 realistic night setups (Friday 2-Drink Nightcap, Warm Room + Late Dinner, Cool Dark Sanctuary).",
-    "liveFeeds": "None — 100% client-side 48-epoch (10-minute) hypnogram model.",
+    "liveFeeds": "None: 100% client-side 48-epoch (10-minute) hypnogram model.",
     "storagePrivacy": "Reads your shared Bedtime from browser localStorage to label real clock hours across the 8-hour X-axis."
   },
   "howItWorksSteps": [
@@ -24,10 +24,10 @@
     },
     {
       "title": "Step 3: Apply the Warm Bath Effect & score restoration",
-      "detail": "Toggling a warm shower 90m pre-bed simulates peripheral vasodilation dumping core heat—speeding onset and deepening Cycle 1 N3."
+      "detail": "Toggling a warm shower 90m pre-bed simulates peripheral vasodilation dumping core heat, speeding onset and deepening Cycle 1 N3."
     }
   ],
-  "workedExample": "In the Friday 2-Drink Nightcap preset (2 drinks finished 1.5h pre-bed, 70°F room), Sleep Onset drops to ~11 minutes—yet second-half REM collapses well below the 20–25% target with 3+ mid-night awakenings. Switching to Cool Sanctuary (0 drinks, 66°F, warm shower) lifts Restorative Score above 90/100.",
+  "workedExample": "In the Friday 2-Drink Nightcap preset (2 drinks finished 1.5h pre-bed, 70°F room), Sleep Onset drops to ~11 minutes, yet second-half REM collapses well below the 20–25% target with 3+ mid-night awakenings. Switching to Cool Sanctuary (0 drinks, 66°F, warm shower) lifts Restorative Score above 90/100.",
   "keyFormulas": [
     {
       "name": "Residual Alcohol Load",

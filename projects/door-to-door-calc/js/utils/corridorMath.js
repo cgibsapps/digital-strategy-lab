@@ -51,7 +51,7 @@ export const VEHICLE_PROFILES = {
         energyCostPerMile: 0.34 / 3.4, // ~3.4 mi/kWh at blended home + DC fast charge
         wearPerMile: 0.09,
         chargeStopBonusHrs: 0.20, // modest extra fast-charge buffer per stop on long trips
-        note: 'Battery EV (~3.4 mi/kWh on U.S. avg grid — ~62% lower CO₂ than gas).'
+        note: 'Battery EV (~3.4 mi/kWh on U.S. avg grid, ~62% lower CO₂ than gas).'
     }
 };
 
@@ -86,7 +86,7 @@ export function calculateCorridorComparison(corridor, state) {
     const airportTransferCo2 = isMetro ? travelers * 2.5 : 14;
     const flyCo2Kg = Math.round(travelers * miles * 0.41 + airportTransferCo2);
 
-    // 2. DRIVING (Door-to-Door — shared vehicle across all travelers!)
+    // 2. DRIVING (Door-to-Door, shared vehicle across all travelers!)
     const pureDriveHrs = miles / 62;
     const restStops = Math.floor(miles / 220);
     const stopDurationHrs = 0.33 + (veh.chargeStopBonusHrs || 0);
@@ -96,7 +96,7 @@ export function calculateCorridorComparison(corridor, state) {
     const driveTotalCost = Math.round(miles * (veh.energyCostPerMile + veh.wearPerMile) + tollsOneWay);
     const driveCo2Kg = Math.max(1, Math.round(miles * veh.kgPerMile));
 
-    // 3. TRAIN (Door-to-Door — Amtrak/Regional Rail)
+    // 3. TRAIN (Door-to-Door, Amtrak/Regional Rail)
     const railRideHrs = corridor.trainHrs ?? (miles / 56);
     const stationAccessHrs = isMetro ? 0.65 : 0.50;
     const stationBufferHrs = 0.40;
@@ -194,7 +194,7 @@ export function buildCorridorExport(corridor, state, calc) {
         : `${corridor.from} → ${corridor.to} (${calc.miles} mi / ${calc.km} km)`;
 
     return [
-        `DOOR-TO-DOOR REALITY & CLIMATE COMPARISON — ${routeName}`,
+        `DOOR-TO-DOOR REALITY & CLIMATE COMPARISON, ${routeName}`,
         `Travelers: ${state.travelers} | Vehicle: ${calc.veh.label} | Airport/Station Access: ${state.airportTransit.toUpperCase()}`,
         '==================================================',
         ...calc.modes.map(m => `• ${m.name}: ${formatHrs(m.totalHrs)} | $${m.totalCost} direct | ${m.co2Kg} kg CO₂e (${m.co2Lbs} lbs; ${m.co2PerPersonKg} kg/person) | Est. Climate Cost ~$${m.carbonCost}`),
@@ -207,7 +207,7 @@ export function buildCorridorExport(corridor, state, calc) {
         `  Destination: ${corridor.metroDest}`,
         ...(calc.driveMuchBetter ? [
             '',
-            'DRIVING WINS — 2 COOL STOPS ALONG YOUR ROUTE:',
+            'DRIVING WINS, 2 COOL STOPS ALONG YOUR ROUTE:',
             ...corridor.driveStops.map((s, i) => `  ${i + 1}. ${s.name} — ${s.note}`)
         ] : []),
         '',

@@ -95,14 +95,14 @@ function renderBody() {
         const markupPct = baseTotal > 0 ? Math.round((allExtras / baseTotal) * 100) : 0;
         const tone = markupPct <= 25 ? 'good' : markupPct <= 55 ? 'warn' : 'bad';
         const verdict = markupPct <= 25
-            ? `Fair Box-Office Pricing (+${markupPct}%): Fees stay reasonable — buying directly from the venue box office in person can often save even more.`
+            ? `Fair Box-Office Pricing (+${markupPct}%): Fees stay reasonable, buying directly from the venue box office in person can often save even more.`
             : markupPct <= 55
                 ? `Heavy Drip-Fee Inflation (+${markupPct}%): Extra fees and parking add $${allExtras.toLocaleString('en-US')} on top of face value. Check if the venue sells fee-free tickets at the window.`
-                : `Severe Markup Alert (+${markupPct}%): You are paying $${allExtras.toLocaleString('en-US')} in fees, parking, and resale markups — nearly doubling the real ticket cost.`;
+                : `Severe Markup Alert (+${markupPct}%): You are paying $${allExtras.toLocaleString('en-US')} in fees, parking, and resale markups, nearly doubling the real ticket cost.`;
 
         dom.bodyRoot.innerHTML = `
             <div class="panel-title-row">
-                <h2 id="cfBodyHead" class="panel-title">Ticket Fee Stripper &mdash; Face Value vs. Real Checkout Cost</h2>
+                <h2 id="cfBodyHead" class="panel-title">Ticket Fee Stripper, Face Value vs. Real Checkout Cost</h2>
                 <button type="button" class="btn-primary" id="copyConcertBtn">Copy Concert Math Verdict</button>
             </div>
 
@@ -158,11 +158,11 @@ function renderBody() {
         ? 'Click the artists you actually want to see from your pasted lineup above to calculate your real Cost Per Must-See Act!'
         : costPerAct <= f.avgClubShowCost
             ? `Festival Is a Genuine Deal! At $${costPerAct} per must-see artist (vs. ~$${f.avgClubShowCost} for standalone club shows), the wristband saves you ~$${Math.abs(diff).toLocaleString('en-US')} overall.`
-            : `Skip the Wristband — See Them at Local Clubs! You are paying $${costPerAct} per must-see act for shorter 45-minute festival sets, vs. ~$${standaloneTotal.toLocaleString('en-US')} total ($${f.avgClubShowCost}/show) to catch full headlining sets locally (+$${diff.toLocaleString('en-US')} extra for the festival).`;
+            : `Skip the Wristband, See Them at Local Clubs! You are paying $${costPerAct} per must-see act for shorter 45-minute festival sets, vs. ~$${standaloneTotal.toLocaleString('en-US')} total ($${f.avgClubShowCost}/show) to catch full headlining sets locally (+$${diff.toLocaleString('en-US')} extra for the festival).`;
 
     dom.bodyRoot.innerHTML = `
         <div class="panel-title-row">
-            <h2 id="cfBodyHead" class="panel-title">Festival Pass Value Check &mdash; True Cost Per Must-See Act</h2>
+            <h2 id="cfBodyHead" class="panel-title">Festival Pass Value Check, True Cost Per Must-See Act</h2>
             <button type="button" class="btn-primary" id="copyConcertBtn">Copy Concert Math Verdict</button>
         </div>
 

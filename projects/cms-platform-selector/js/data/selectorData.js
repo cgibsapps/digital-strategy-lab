@@ -39,7 +39,7 @@ export const SCOPING_FACTORS = [
         id: 'staffComfort',
         label: '5. Client Staff Tech Comfort',
         options: [
-            { id: 'minimal', label: 'Zero IT — Needs Guardrailed Visual Editing' },
+            { id: 'minimal', label: 'Zero IT, Needs Guardrailed Visual Editing' },
             { id: 'guided', label: 'Marketing Staff Comfortable With Training' },
             { id: 'dedicated', label: 'Dedicated Comms / Web Team' }
         ]
@@ -89,7 +89,7 @@ export const PLATFORMS = {
         label: 'WordPress Custom Child Theme + Git',
         hosting: 'Flywheel Managed WordPress or DigitalOcean (Staging + Production)',
         bestFor: 'High-traffic brands, custom post types, complex CRM/donor APIs, and strict performance/WCAG standards.',
-        whyPick: 'Eliminates page-builder bloat, enforces clean Git version control, and supports bespoke interactive templates that scale cleanly for years.',
+        whyPick: 'Eliminates page-builder bloat, enforces clean Git version control, and supports custom interactive templates that scale cleanly for years.',
         careNote: 'Pair with a monthly Agency Care Plan (Flywheel backups, staging plugin QA, and PHP/MySQL updates).'
     },
     wpDivi: {
@@ -97,7 +97,7 @@ export const PLATFORMS = {
         label: 'WordPress + Divi / WPBakery Child Theme',
         hosting: 'Flywheel Managed WordPress (Staging + Nightly Backups)',
         bestFor: 'Growing nonprofits and SMBs that need strong SEO, donor forms, and visual drag-and-drop editing for marketing staff.',
-        whyPick: 'The thing is, when a longtime client asks for Wix only because they already know where the buttons live, a clean WordPress build gives them far stronger customization while still staying genuinely easy to edit after a short walkthrough.',
+        whyPick: 'The thing is, when a longtime client asks for Wix only because they already know where the buttons live, a clean WordPress build gives them far stronger customization while still staying easy to edit after a short walkthrough.',
         careNote: 'Include a custom child theme for global CSS guardrails plus a Flywheel Care Plan for monthly plugin security.'
     },
     squarespace: {
@@ -105,7 +105,7 @@ export const PLATFORMS = {
         label: 'Squarespace (All-in-One Managed)',
         hosting: 'Built-In Squarespace Cloud + SSL (Zero Server Upkeep)',
         bestFor: 'Lean nonprofits, local organizations, and rapid microsites with modest budgets and zero internal IT staff.',
-        whyPick: 'Delivers crisp editorial typography, mobile responsiveness, and zero plugin-security risk—so small teams never wake up to a broken update.',
+        whyPick: 'Delivers crisp editorial typography, mobile responsiveness, and zero plugin-security risk, so small teams never wake up to a broken update.',
         careNote: 'Ideal when a client cannot afford a monthly agency maintenance retainer.'
     },
     wix: {

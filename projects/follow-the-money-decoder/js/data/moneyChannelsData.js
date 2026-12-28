@@ -9,7 +9,7 @@ export const MONEY_CHANNELS = [
         delayedPct: 20,
         hiddenPct: 65,
         summary: 'Allows wealthy donors or corporations to fund political ads or pass money into Super PACs without their names ever appearing on public FEC donor lists.',
-        whereFrom: 'Unlimited checks from individuals, corporations, or trade associations—shielded from public disclosure by IRS nonprofit privacy rules.',
+        whereFrom: 'Unlimited checks from individuals, corporations, or trade associations, shielded from public disclosure by IRS nonprofit privacy rules.',
         whatsDisclosed: 'Total annual revenue and broad spending totals appear on IRS Form 990 up to a year later, with donor names blacked out.',
         whatsHidden: 'Original donor identities, exact timing of pass-through grants to Super PACs, and pop-up shell LLC owners.',
         redFlags: 'A brand-new nonprofit or LLC with no public staff suddenly donating $1M+ to a Super PAC right before a primary election.'
@@ -23,8 +23,8 @@ export const MONEY_CHANNELS = [
         disclosedPct: 55,
         delayedPct: 25,
         hiddenPct: 20,
-        summary: 'Can raise and spend unlimited sums to support or oppose candidates—must report donors to the FEC, but loopholes let dark money or shell LLCs mask the true source.',
-        whereFrom: 'Billionaire donors, corporations, unions, and—crucially—501(c)(4) nonprofits and single-purpose LLCs.',
+        summary: 'Can raise and spend unlimited sums to support or oppose candidates, must report donors to the FEC, but loopholes let dark money or shell LLCs mask the true source.',
+        whereFrom: 'Billionaire donors, corporations, unions, and, crucially, 501(c)(4) nonprofits and single-purpose LLCs.',
         whatsDisclosed: 'Donor names, amounts, and media-buy expenditures appear on FEC Form 3X reports.',
         whatsHidden: 'When a Super PAC files right after an election ("post-election reporting window") or lists a shell LLC instead of the real human funder.',
         redFlags: 'Former campaign aides running the Super PAC ("red-boxing" messaging signals) or six-figure checks from LLCs formed days earlier.'
@@ -38,7 +38,7 @@ export const MONEY_CHANNELS = [
         disclosedPct: 85,
         delayedPct: 10,
         hiddenPct: 5,
-        summary: 'Funded by voluntary contributions from company executives and employees—strictly capped per candidate and publicly disclosed, though often paired with heavy lobbying.',
+        summary: 'Funded by voluntary contributions from company executives and employees, strictly capped per candidate and publicly disclosed, though often paired with heavy lobbying.',
         whereFrom: 'Employee and executive payroll contributions (corporations cannot legally give treasury money directly to a federal candidate PAC).',
         whatsDisclosed: 'Every candidate recipient, exact date, and contribution amount is published on FEC.gov.',
         whatsHidden: 'The behind-the-scenes legislative asks made in the same week a corporate PAC hosts a fundraiser for a committee chair.',
@@ -55,7 +55,7 @@ export const MONEY_CHANNELS = [
         hiddenPct: 20,
         summary: 'Tracks U.S. lobbyists, lawyers, and PR firms paid by foreign governments or foreign political parties to influence U.S. policy or public opinion.',
         whereFrom: 'Foreign ministries, sovereign wealth funds, state-owned enterprises, and overseas political entities.',
-        whatsDisclosed: 'Contracts, fee totals, media outreach, and lists of U.S. officials contacted—filed with the Justice Department every 6 months.',
+        whatsDisclosed: 'Contracts, fee totals, media outreach, and lists of U.S. officials contacted, filed with the Justice Department every 6 months.',
         whatsHidden: 'Lobbyists who register under the weaker domestic Lobbying Disclosure Act (LDA) instead of FARA, or unregistered back-channel advisors.',
         redFlags: 'Former senior U.S. officials advising foreign state-backed entities without filing timely FARA disclosures.'
     },
@@ -72,6 +72,6 @@ export const MONEY_CHANNELS = [
         whereFrom: 'Capital gains deferral, stepped up basis rules, carried interest, and local corporate tax abatements backed by taxpayer funds.',
         whatsDisclosed: 'High level aggregate estimates in Treasury tax expenditure tables, rarely tied to individual beneficiaries.',
         whatsHidden: 'Exact effective tax rates paid by individual billionaires and how much public infrastructure or school funding gets traded away for private subsidies.',
-        redFlags: 'A narrative claiming billionaires are purely self made while their companies quietly collect nine figure public subsidies and pay lower effective rates than teachers.'
+        redFlags: 'A narrative claiming billionaires are purely self made while their companies collect nine figure public subsidies and pay lower effective rates than teachers.'
     }
 ];

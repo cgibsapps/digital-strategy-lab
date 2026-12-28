@@ -47,7 +47,7 @@ export function renderHubView(container, state, pool, handlers) {
 
             <div class="pass-bottom-row">
                 <span class="pass-compat-note">
-                    Quietly clustered around your answers (~${avgCompat}% room avg &bull; hidden live)
+                    Silently clustered around your answers (~${avgCompat}% room avg &bull; hidden live)
                 </span>
                 <button type="button" id="enterLiveNightBtn" class="pass-cta-btn">
                     ${u.checkedIn ? "Enter Round 1 →" : "Check In &amp; Start Thursday Night →"}

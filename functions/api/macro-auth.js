@@ -35,7 +35,7 @@ export async function onRequestPost({ request, env }) {
     const passkey = String(body.passkey || '').trim();
     if (!passkey || passkey !== secret) {
         await new Promise(r => setTimeout(r, 350));
-        return jsonResponse({ ok: false, error: 'Access denied — passkey did not match.' }, 401);
+        return jsonResponse({ ok: false, error: 'Access denied, passkey did not match.' }, 401);
     }
 
     const cookie = await createSessionCookie(secret);

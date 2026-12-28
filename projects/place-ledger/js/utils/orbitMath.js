@@ -87,7 +87,7 @@ export const ORBIT_PRESETS = [
   {
     id: "porous-urban",
     label: "Porous Walkable Orbit",
-    desc: "Walkable transit, 2 regular cafe/park stops & effortless Thu/Sat hangs",
+    desc: "Walkable transit, 2 regular cafe/park stops & smooth Thu/Sat hangs",
     days: ["cafe-hybrid", "porous-social", "cafe-hybrid", "porous-social", "cafe-hybrid", "porous-social", "cafe-hybrid"]
   }
 ];
@@ -163,11 +163,11 @@ export function evaluateOrbit(rawDays, activeSwapIds = []) {
     diagnosis = "Porous Walkable Orbit";
     tone = "city";
     headline = "Your week naturally invites chance encounters and daily movement.";
-    summary = `With ~${thirdPlaceVisitsWk.toFixed(1)} weekly third-place stops and ~${weakTouchpointsWk} casual human touchpoints, your routine generates belonging automatically—not just when you remember to plan a Saturday event.`;
+    summary = `With ~${thirdPlaceVisitsWk.toFixed(1)} weekly third-place stops and ~${weakTouchpointsWk} casual human touchpoints, your routine generates belonging automatically, not just when you remember to plan a Saturday event.`;
   } else if (wfhCount >= 4 && porosityScore < 48) {
     diagnosis = "Remote Home Capsule";
     tone = "warn";
-    headline = "Zero commute—but your walls are sealing out accidental life.";
+    headline = "Zero commute, but your walls are sealing out accidental life.";
     summary = `You spend ${wfhCount} days inside a tight desk-to-couch orbit (${weakTouchpointsWk} casual neighborhood touchpoints/wk). Toggle just 1 or 2 routine swaps below to watch your Porosity Score jump without giving up remote flexibility.`;
   } else if (windshieldCount >= 4 && porosityScore < 55) {
     diagnosis = "Closed Windshield Loop";
@@ -178,7 +178,7 @@ export function evaluateOrbit(rawDays, activeSwapIds = []) {
     diagnosis = "Weekend-Only Breakout";
     tone = "suburb";
     headline = "Locked down Mon–Fri, cramming all connection into the weekend.";
-    summary = `Your orbit hits ${porosityScore}/100 porosity—better than a pure closed loop, yet vulnerable to burnout whenever a busy weekend cancels plans. Adding one mid-week third-place anchor stabilizes your whole rhythm.`;
+    summary = `Your orbit hits ${porosityScore}/100 porosity, better than a pure closed loop, yet vulnerable to burnout whenever a busy weekend cancels plans. Adding one mid-week third-place anchor stabilizes your whole rhythm.`;
   }
 
   return {

@@ -63,7 +63,7 @@ dom.mapRoot.addEventListener('click', (e) => {
     const copyBtn = e.target.closest('#copyHolisticBtn');
     if (!copyBtn) return;
     const anchor = ANCHOR_CAMPAIGNS[state.anchorId] || ANCHOR_CAMPAIGNS.benchmarkStudy;
-    copyToClipboard(buildHolisticBriefText(anchor, state.activeChannels), copyBtn, 'Copy Holistic Campaign Brief');
+    copyToClipboard(buildHolisticBriefText(anchor, state.activeChannels), copyBtn, 'Copy Unified Campaign Brief');
 });
 
 if (document.readyState === 'loading') {

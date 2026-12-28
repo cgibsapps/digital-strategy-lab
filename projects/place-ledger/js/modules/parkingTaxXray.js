@@ -17,7 +17,7 @@ export function mountParkingTaxXray(container, getState, updateState) {
         <span class="pl-kicker">Module 08 &bull; Wing 02: Space, Blocks &amp; Belonging</span>
         <h2>The Hidden Parking Tax &amp; Sprawl X-Ray</h2>
         <p class="pl-lead">
-          "Free" parking isn't free—cities hide its cost inside your apartment rent, grocery bill, walking distance, and summer pavement heat. Drag the ${jargonTag("Parking Minimums", "Parking Minimums")} slider to watch a 4-acre district physically morph between walkable storefronts and an asphalt sea.
+          "Free" parking isn't free, cities hide its cost inside your apartment rent, grocery bill, walking distance, and summer pavement heat. Drag the ${jargonTag("Parking Minimums", "Parking Minimums")} slider to watch a 4-acre district physically morph between walkable storefronts and an asphalt sea.
         </p>
       </div>
       <div class="pl-chip-row" role="group" aria-label="Parking zoning presets">
@@ -68,7 +68,7 @@ export function mountParkingTaxXray(container, getState, updateState) {
             <input id="pkUnbundled" type="checkbox">
             <span>
               <strong>${jargonTag("Unbundled Parking", "Unbundle Parking from Rent")}</strong>
-              <small>Only car owners pay for a spot—car-free tenants stop subsidizing concrete garages.</small>
+              <small>Only car owners pay for a spot, car-free tenants stop subsidizing concrete garages.</small>
             </span>
           </label>
         </div>
@@ -150,7 +150,7 @@ export function mountParkingTaxXray(container, getState, updateState) {
     const pk = getState().parkingXray;
     const res = computeParkingTaxXray(pk);
     const txt = [
-      `THE PLACE LEDGER — Hidden Parking Tax & Sprawl X-Ray (4-Acre District)`,
+      `THE PLACE LEDGER, Hidden Parking Tax & Sprawl X-Ray (4-Acre District)`,
       `Mandate: ${pk.spacesPerUnit} spaces/unit + ${pk.retailSpacesPer1k} spaces/1k SF retail (${pk.structureType}, ${pk.unbundled ? "Unbundled" : "Bundled into Rent"})`,
       `District Land Split: ${res.parkingLandPct}% Parking | ${res.buildingLandPct}% Homes & Shops | ${res.streetGreenPct}% Sidewalks & Trees`,
       `Hidden Rent Surcharge Paid by Car-Free Tenants: +${fmtMoney(res.hiddenRentTaxCarFree)}/mo (True spot cost: ${fmtMoney(res.rawParkingCostPerApt)}/mo)`,
@@ -338,7 +338,7 @@ export function mountParkingTaxXray(container, getState, updateState) {
       </div>
       ${buildDistrictSvg(res, pk)}
       <div class="pl-callout-note">
-        <strong>The Donald Shoup Principle:</strong> Parking was never free—we just hid the invoice inside apartment leases, restaurant tabs, and wider streets. Let drivers who want a space pay for it transparently, and let everyone else keep the land and lower rent.
+        <strong>The Donald Shoup Principle:</strong> Parking was never free, we just hid the invoice inside apartment leases, restaurant tabs, and wider streets. Let drivers who want a space pay for it transparently, and let everyone else keep the land and lower rent.
       </div>
     `;
   }

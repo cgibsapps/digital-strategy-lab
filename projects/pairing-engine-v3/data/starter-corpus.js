@@ -1,5 +1,5 @@
 /**
- * The Pairing Engine v3 — Verified 90-Work Starter Corpus (30 Books · 30 Films · 30 Music)
+ * The Pairing Engine v3, Verified 90-Work Starter Corpus (30 Books · 30 Films · 30 Music)
  * Runs alongside Cloudflare Vectorize (5,000+ works once seeded) and live Collaborative Graphs
  * so v3 works cleanly out of the box locally and on Day 1 of Cloudflare deployment.
  */
@@ -1814,7 +1814,7 @@ export const V3_STARTER_CORPUS = [
       "sublime",
       "nature"
     ],
-    "essence": "Swell after orchestral swell rising from predawn hush to blinding midday ocean spray—inspired directly by Hokusai’s Great Wave.",
+    "essence": "Swell after orchestral swell rising from predawn hush to blinding midday ocean spray, inspired directly by Hokusai’s Great Wave.",
     "openLibraryIsbn": null,
     "wikiTitle": "La_mer_(Debussy)",
     "itunesQuery": "Debussy La Mer",
@@ -2107,7 +2107,7 @@ export const V3_STARTER_CORPUS = [
       "breezy",
       "hypnotic"
     ],
-    "essence": "Sun-warmed reverb guitar and velvety bass rolling effortlessly across a golden late-afternoon horizon.",
+    "essence": "Sun-warmed reverb guitar and velvety bass rolling smoothly across a golden late-afternoon horizon.",
     "openLibraryIsbn": null,
     "wikiTitle": "Khruangbin",
     "itunesQuery": "Khruangbin White Gloves",
@@ -2290,7 +2290,7 @@ export const V3_STARTER_CORPUS = [
       "gentle",
       "pure"
     ],
-    "essence": "Pure triad bells on piano cradling a single sustained violin line—infinite reflection in complete calm.",
+    "essence": "Pure triad bells on piano cradling a single sustained violin line, infinite reflection in complete calm.",
     "openLibraryIsbn": null,
     "wikiTitle": "Spiegel_im_Spiegel",
     "itunesQuery": "Arvo Part Spiegel im Spiegel",
@@ -2549,7 +2549,7 @@ export const V3_STARTER_CORPUS = [
       "party",
       "mischief"
     ],
-    "essence": "Playing hooky across sunlit Chicago—from the Art Institute galleries to a full-blown downtown parade float.",
+    "essence": "Playing hooky across sunlit Chicago, from the Art Institute galleries to a full-blown downtown parade float.",
     "openLibraryIsbn": null,
     "wikiTitle": "Ferris_Bueller%27s_Day_Off",
     "itunesQuery": null,
@@ -2701,7 +2701,7 @@ export const V3_STARTER_CORPUS = [
       "decadent",
       "portrait"
     ],
-    "essence": "Gas-lit Victorian London, glittering epigrams, and a locked attic portrait rotting quietly with its owner’s sins.",
+    "essence": "Gas-lit Victorian London, glittering epigrams, and a locked attic portrait rotting silently with its owner’s sins.",
     "openLibraryIsbn": "9780141439570",
     "wikiTitle": "The_Picture_of_Dorian_Gray",
     "itunesQuery": null,
@@ -3264,7 +3264,7 @@ export const V3_STARTER_CORPUS = [
       "honest",
       "tender"
     ],
-    "essence": "Wry, devastating lyricism wrapped in driving indie guitars—turning emotional wreckage into a sing-along.",
+    "essence": "Wry, devastating lyricism wrapped in driving indie guitars, turning emotional wreckage into a sing-along.",
     "openLibraryIsbn": null,
     "wikiTitle": "Motion_Sickness_(Phoebe_Bridgers_song)",
     "itunesQuery": "Phoebe Bridgers Motion Sickness",

@@ -6,11 +6,11 @@
   "parentTitle": "Sports Reality & Probability Lab",
   "track": "Track 02 • Honest Money, Odds & Deals",
   "oneLiner": "Decode American betting lines (-2000 to +2000), strip the house cut off live games, stack up to 25 parlay legs, and run 100 simulated tickets to see how fast longshot parlays hit lottery odds.",
-  "problem": "Sportsbooks display cryptic numbers like -240 or +650 that obscure true win probabilities and hidden house cuts—while flashy multi-leg parlays disguise how fast your real chance of cashing collapses.",
-  "analogy": "Think of Odds Reality Lab like an X-ray scale for sports betting lines—peeling off the sportsbook's hidden fee (vig) and comparing flashy multi-leg parlays to everyday coin flips and lottery odds.",
+  "problem": "Sportsbooks display cryptic numbers like -240 or +650 that obscure true win probabilities and hidden house cuts, while flashy multi-leg parlays disguise how fast your real chance of cashing collapses.",
+  "analogy": "Think of Odds Reality Lab like an X-ray scale for sports betting lines, peeling off the sportsbook's hidden fee (vig) and comparing flashy multi-leg parlays to everyday coin flips and lottery odds.",
   "ingredients": {
     "staticData": "Separate data file(s) (js/data/oddsData.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
-    "liveFeeds": "Pulls live data from: Cloudflare Edge Function (/api/sports) — caches live odds and standings so free quotas stay protected; ESPN Public Scoreboard & Standings API (free live game schedules and league standings).",
+    "liveFeeds": "Pulls live data from: Cloudflare Edge Function (/api/sports), caches live odds and standings so free quotas stay protected; ESPN Public Scoreboard & Standings API (free live game schedules and league standings).",
     "storagePrivacy": "100% private in browser memory: nothing is sent to a server or stored in an account. Refreshing gives you a clean slate."
   },
   "howItWorksSteps": [
@@ -20,11 +20,11 @@
     },
     {
       "title": "Step 2: Fetch fresh public data with an offline safety net",
-      "detail": "Pulls live data from: Cloudflare Edge Function (/api/sports) — caches live odds and standings so free quotas stay protected; ESPN Public Scoreboard & Standings API (free live game schedules and league standings). If a live feed is ever slow or offline, the app falls back gracefully so it never breaks."
+      "detail": "Pulls live data from: Cloudflare Edge Function (/api/sports), caches live odds and standings so free quotas stay protected; ESPN Public Scoreboard & Standings API (free live game schedules and league standings). If a live feed is ever slow or offline, the app falls back gracefully so it never breaks."
     },
     {
-      "title": "Step 3: Translate your inputs through plain-English rules",
-      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like ensureSimResult, calculateTwoWayNoVig, calculateParlay, buildLegDecaySeries, evaluateParlayStoppingPoint) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+      "title": "Step 3: Translate your inputs through the underlying rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like ensureSimResult, calculateTwoWayNoVig, calculateParlay, buildLegDecaySeries, evaluateParlayStoppingPoint) converts your choices into clean numbers, percentages, or categories using transparent formulas, no mystery black box."
     },
     {
       "title": "Step 4: Check thresholds & build verdicts",
@@ -92,7 +92,7 @@
     {
       "path": "projects/odds-reality-lab/js/services/oddsService.js",
       "role": "Data & Sync Bridge (Service)",
-      "plain": "Handles talking to browser localStorage or free public APIs/Edge Functions—with graceful offline fallbacks."
+      "plain": "Handles talking to browser localStorage or free public APIs/Edge Functions, with graceful offline fallbacks."
     },
     {
       "path": "projects/odds-reality-lab/js/utils/oddsMath.js",
@@ -109,7 +109,7 @@
     "Create a new folder named odds-reality-lab/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
     "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
     "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/oddsData.js) so changing words or weights never risks breaking code.",
-    "Write one clean calculation function modeled after ensureSimResult() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Write one clean calculation function modeled after ensureSimResult() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).",
     "Add an async fetch() helper to pull the live JSON feed, wrapped in a try/catch block that falls back to your built-in sample data if offline.",
     "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
     "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."

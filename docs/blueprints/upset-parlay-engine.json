@@ -5,12 +5,12 @@
   "parentWorkbench": null,
   "parentTitle": null,
   "track": "Private Password-Gated Lab Engine",
-  "oneLiner": "Most sports bettors build parlays on gut feelings, favorite jerseys, or flashy +2500 lottery payouts—never realizing how steeply the sportsbook's hidden House Cut (Vig) multiplies with every added leg.",
+  "oneLiner": "Most sports bettors build parlays on gut feelings, favorite jerseys, or flashy +2500 lottery payouts, never realizing how steeply the sportsbook's hidden House Cut (Vig) multiplies with every added leg.",
   "problem": "Turns a messy, hard-to-visualize decision into clear, interactive numbers you can test in seconds inside UPSET_PARLAY_ENGINE // TERMINAL v2.5.1.",
-  "analogy": "Think of the Upset Parlay Engine like a transparent weather radar for sports odds—pulling one cached morning slate from Cloudflare KV, stripping out sportsbook fees using three devig math models, and letting beginners test play-money variance safely before anyone risks real dollars.",
+  "analogy": "Think of the Upset Parlay Engine like a transparent weather radar for sports odds, pulling one cached morning slate from Cloudflare KV, stripping out sportsbook fees using three devig math models, and letting beginners test play-money variance safely before anyone risks real dollars.",
   "ingredients": {
     "staticData": "Separate data file(s) (js/data/fallbackSlate.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
-    "liveFeeds": "Pulls live data from: Private Cloudflare Edge Functions (/api/parlay-*) — checks password, caches morning odds in Cloudflare KV, fetches ESPN intel, and saves tickets.",
+    "liveFeeds": "Pulls live data from: Private Cloudflare Edge Functions (/api/parlay-*), checks password, caches morning odds in Cloudflare KV, fetches ESPN intel, and saves tickets.",
     "storagePrivacy": "Protected behind a server-side password gate (Cloudflare Pages Middleware). Daily cached slates live in Cloudflare KV; personal preferences save locally in your browser."
   },
   "howItWorksSteps": [
@@ -20,11 +20,11 @@
     },
     {
       "title": "Step 2: Fetch fresh public data with an offline safety net",
-      "detail": "Pulls live data from: Private Cloudflare Edge Functions (/api/parlay-*) — checks password, caches morning odds in Cloudflare KV, fetches ESPN intel, and saves tickets. If a live feed is ever slow or offline, the app falls back gracefully so it never breaks."
+      "detail": "Pulls live data from: Private Cloudflare Edge Functions (/api/parlay-*), checks password, caches morning odds in Cloudflare KV, fetches ESPN intel, and saves tickets. If a live feed is ever slow or offline, the app falls back gracefully so it never breaks."
     },
     {
-      "title": "Step 3: Translate your inputs through plain-English rules",
-      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like renderCustomSlipAuditor, renderMatchupSandbox, renderSameSportUpgradeCard, renderCashoutAuditMarkup, buildFallbackSlate) converts your choices into clean numbers, percentages, or categories using transparent formulas—no mystery black box."
+      "title": "Step 3: Translate your inputs through the underlying rules",
+      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like renderCustomSlipAuditor, renderMatchupSandbox, renderSameSportUpgradeCard, renderCashoutAuditMarkup, buildFallbackSlate) converts your choices into clean numbers, percentages, or categories using transparent formulas, no mystery black box."
     },
     {
       "title": "Step 4: Check thresholds & build verdicts",
@@ -35,7 +35,7 @@
       "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
     }
   ],
-  "workedExample": "Take a 2-way game priced +220 underdog / -270 favorite. Raw implied probabilities add to 31.25% + 72.97% = 104.22% (4.05% hold). Power Devig solves for exponent k so p1^k + p2^k = 1.00, penalizing inflated longshots more honestly than naive division—then computes Expected Value, Kelly sizing, and a 4,000-trial Monte Carlo simulation.",
+  "workedExample": "Take a 2-way game priced +220 underdog / -270 favorite. Raw implied probabilities add to 31.25% + 72.97% = 104.22% (4.05% hold). Power Devig solves for exponent k so p1^k + p2^k = 1.00, penalizing inflated longshots more honestly than naive division, then computes Expected Value, Kelly sizing, and a 4,000-trial Monte Carlo simulation.",
   "keyFormulas": [],
   "elements": [
     {
@@ -43,7 +43,7 @@
       "name": "Extra Soccer Toggle",
       "kind": "Toggle",
       "whatItDoes": "Switches \"Extra Soccer Toggle\" ON or OFF (a true/false boolean) to compare how that rule changes the outcome.",
-      "behindTheScenes": "Reads #extraSoccerToggle.checked inside an if/else branch—turning that modifier, guardrail, or filter on or off and redrawing results.",
+      "behindTheScenes": "Reads #extraSoccerToggle.checked inside an if/else branch, turning that modifier, guardrail, or filter on or off and redrawing results.",
       "howToBuild": "Use <input type=\"checkbox\" id=\"extraSoccerToggle\"> in HTML and check if (el.checked) in JavaScript. Spreadsheet twin: a checkbox paired with =IF(A1=TRUE, ..., ...).",
       "whereItLives": "index.html (#extraSoccerToggle) → wired in js/main.js"
     },
@@ -52,7 +52,7 @@
       "name": "Auto Future Toggle",
       "kind": "Toggle",
       "whatItDoes": "Switches \"Auto Future Toggle\" ON or OFF (a true/false boolean) to compare how that rule changes the outcome.",
-      "behindTheScenes": "Reads #autoFutureToggle.checked inside an if/else branch—turning that modifier, guardrail, or filter on or off and redrawing results.",
+      "behindTheScenes": "Reads #autoFutureToggle.checked inside an if/else branch, turning that modifier, guardrail, or filter on or off and redrawing results.",
       "howToBuild": "Use <input type=\"checkbox\" id=\"autoFutureToggle\"> in HTML and check if (el.checked) in JavaScript. Spreadsheet twin: a checkbox paired with =IF(A1=TRUE, ..., ...).",
       "whereItLives": "index.html (#autoFutureToggle) → wired in js/main.js"
     },
@@ -69,7 +69,7 @@
       "selector": "#togglePasskeyBtn",
       "name": "[SHOW]",
       "kind": "Button",
-      "whatItDoes": "Triggers \"[SHOW]\"—loading a preset scenario, running a check, or switching views.",
+      "whatItDoes": "Triggers \"[SHOW]\", loading a preset scenario, running a check, or switching views.",
       "behindTheScenes": "Clicking #togglePasskeyBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
       "howToBuild": "Create <button type=\"button\" id=\"togglePasskeyBtn\">[SHOW]</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
       "whereItLives": "index.html (#togglePasskeyBtn) → wired in js/main.js"
@@ -78,7 +78,7 @@
       "selector": "#authSubmitBtn",
       "name": "[JACK IN]",
       "kind": "Button",
-      "whatItDoes": "Triggers \"[JACK IN]\"—loading a preset scenario, running a check, or switching views.",
+      "whatItDoes": "Triggers \"[JACK IN]\", loading a preset scenario, running a check, or switching views.",
       "behindTheScenes": "Clicking #authSubmitBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
       "howToBuild": "Create <button type=\"button\" id=\"authSubmitBtn\">[JACK IN]</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
       "whereItLives": "index.html (#authSubmitBtn) → wired in js/main.js"
@@ -87,7 +87,7 @@
       "selector": "#rainToggleBtn",
       "name": "[RAIN: ON]",
       "kind": "Button",
-      "whatItDoes": "Triggers \"[RAIN: ON]\"—loading a preset scenario, running a check, or switching views.",
+      "whatItDoes": "Triggers \"[RAIN: ON]\", loading a preset scenario, running a check, or switching views.",
       "behindTheScenes": "Clicking #rainToggleBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
       "howToBuild": "Create <button type=\"button\" id=\"rainToggleBtn\">[RAIN: ON]</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
       "whereItLives": "index.html (#rainToggleBtn) → wired in js/main.js"
@@ -96,7 +96,7 @@
       "selector": "#lockTerminalBtn",
       "name": "[LOCK TERMINAL]",
       "kind": "Button",
-      "whatItDoes": "Triggers \"[LOCK TERMINAL]\"—loading a preset scenario, running a check, or switching views.",
+      "whatItDoes": "Triggers \"[LOCK TERMINAL]\", loading a preset scenario, running a check, or switching views.",
       "behindTheScenes": "Clicking #lockTerminalBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
       "howToBuild": "Create <button type=\"button\" id=\"lockTerminalBtn\">[LOCK TERMINAL]</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
       "whereItLives": "index.html (#lockTerminalBtn) → wired in js/main.js"
@@ -187,7 +187,7 @@
     "Create a new folder named upset-parlay-engine/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
     "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
     "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/fallbackSlate.js) so changing words or weights never risks breaking code.",
-    "Write one clean calculation function modeled after renderCustomSlipAuditor() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and plain-English summary).",
+    "Write one clean calculation function modeled after renderCustomSlipAuditor() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).",
     "Add an async fetch() helper to pull the live JSON feed, wrapped in a try/catch block that falls back to your built-in sample data if offline.",
     "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
     "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."

@@ -1,11 +1,11 @@
-# Digital Strategy Lab Homepage — "City Guide & Two Doors" UX Guide
+# Digital Strategy Lab Homepage, "City Guide & Two Doors" UX Guide
 
-## 1. What This Redesign Is (Plain-English Overview)
-As **cgibsonlab.com** grew to **88 interactive tools** across **14 multi-module workbenches** and **5 standalone originals**, a single flat list of cards became overwhelming—and mixed executive workplace systems right alongside weekend music, travel, and sports tools.
+## 1. What This Redesign Is (Overview)
+As **cgibsonlab.com** grew to **88 interactive tools** across **14 multi-module workbenches** and **5 standalone originals**, a single flat list of cards became overwhelming, and mixed executive workplace systems right alongside weekend music, travel, and sports tools.
 
 The **City Guide & Two Doors** redesign transforms the homepage into a walkable Washington, DC-inspired neighborhood guide built for two distinct visitors at once:
 - **Hiring Managers & Digital Leaders:** Click **Door 01 · Downtown (For Workplaces & Teams)** or open the quiet **`For Hiring Managers`** Skills Matrix drawer in the top bar to see 6 core competencies mapped directly to live workbenches and curated Job Packs.
-- **Hobbyists, Travelers & Curious Wanderers:** Click **Door 02 · The Cultural Quarter (For Life, Vibes & Curiosity)**, type any plain-English sentence into the **Concierge Search Bar**, or tap **`Wander 🎲`** anywhere to pull a random "Postcard from the Lab."
+- **Hobbyists, Travelers & Curious Wanderers:** Click **Door 02 · The Cultural Quarter (For Life, Vibes & Curiosity)**, type any clear sentence into the **Concierge Search Bar**, or tap **`Wander 🎲`** anywhere to pull a random "Postcard from the Lab."
 
 ---
 
@@ -18,7 +18,7 @@ The **City Guide & Two Doors** redesign transforms the homepage into a walkable 
 ---
 
 ## 3. How It Works Under the Hood
-- **`assets/lab-workbench-registry.js`:** Single source of truth for all 14 workbenches, 5 standalones, and 88 unique tools—now enriched with `audience` (`work` | `life`), `district`, `cardHook`, `highlights`, `problems`, `vibes`, `skills`, `wanderNote`, and the `cityGuide` config (`districts`, `skillsMatrix`, `conciergePrompts`, `quickChips`). Remains 100% backwards-compatible with `assets/lab-workbench.js` v2.0.
+- **`assets/lab-workbench-registry.js`:** Single source of truth for all 14 workbenches, 5 standalones, and 88 unique tools, now enriched with `audience` (`work` | `life`), `district`, `cardHook`, `highlights`, `problems`, `vibes`, `skills`, `wanderNote`, and the `cityGuide` config (`districts`, `skillsMatrix`, `conciergePrompts`, `quickChips`). Remains 100% backwards-compatible with `assets/lab-workbench.js` v2.0.
 - **`index.html` & `styles.css`:** Lightweight editorial shell featuring the sticky masthead, Front Porch Concierge + Two Doors, 6-District canvas, registry-driven Full 88-Tool Street Index, and 3 accessible overlays (`#hiringDrawerBackdrop`, `#aboutDrawerBackdrop`, `#wanderModalBackdrop`).
 - **`hub.js`:**
   - Renders the 6 Districts and switches smoothly between `Both Halves`, `Workplaces Only` (`?side=work`), and `Life & Culture Only` (`?side=life`).
@@ -33,10 +33,10 @@ The **City Guide & Two Doors** redesign transforms the homepage into a walkable 
    - **Spinning Pill:** Displays live Spotify playback from `/api/now-playing` (or your fallback station).
    - **`Wander 🎲`:** Opens a tactile "Postcard from the Lab" modal. Filter by `Anywhere`, `Workplace`, `Vibe & Culture`, or `Imagination & Play`, tap **`Turn Another Corner 🎲`** for a non-repeating shuffle, or **`Step Inside →`** to launch.
    - **`For Hiring Managers`:** Opens the slide-over Skills Matrix mapping 6 executive competencies to live proof workbenches, plus 1-click launchers for all 7 Job Packs and LinkedIn/GitHub/Email.
-   - **`Meet Christian`:** Opens your photo, plain-English bio, **"Translate to Corporate Buzzwords"** toggle, "How I build these" note, and Off the Clock interests.
+   - **`Meet Christian`:** Opens your photo, real bio, **"Translate to Corporate Buzzwords"** toggle, "How I build these" note, and Off the Clock interests.
    - **`All 88`:** Jumps directly to and expands the complete 88-tool Street Index.
 2. **Concierge Search Bar:**
-   - Type any sentence describing a workplace bottleneck, a job skill, a weekend plan, or a mood—or click one of the 5 starter chips underneath.
+   - Type any sentence describing a workplace bottleneck, a job skill, a weekend plan, or a mood, or click one of the 5 starter chips underneath.
    - Review the **Closest Match** card (badged `For Workplaces` or `For Life & Culture`, linking straight into the exact workbench `?module=<slug>`) and **3 Nearby Stops** in the same neighborhood.
 3. **The Two Doors & 6 Districts:**
    - Click **Door 01 (For Workplaces & Teams)** or **Door 02 (For Life, Vibes & Curiosity)** to focus strictly on that half of the city, or toggle **`Both Halves (6 Districts)`** to stroll across all 6 neighborhoods.
@@ -46,6 +46,6 @@ The **City Guide & Two Doors** redesign transforms the homepage into a walkable 
 ---
 
 ## 5. Key Jargon Decoded
-- **Neural Cross-Encoder (`@cf/baai/bge-reranker-base`):** An AI ranking model running on Cloudflare's edge that reads your full sentence alongside candidate project descriptions to score true semantic relevance—even when your wording shares zero exact keywords with a tool's title.
+- **Neural Cross-Encoder (`@cf/baai/bge-reranker-base`):** An AI ranking model running on Cloudflare's edge that reads your full sentence alongside candidate project descriptions to score true semantic relevance, even when your wording shares zero exact keywords with a tool's title.
 - **Two-Door Information Architecture:** Separating distinct user intents (e.g., hiring managers evaluating workplace craft vs. individuals exploring culture and hobbies) at the front entrance so neither audience experiences cognitive clutter.
 - **Registry-Driven Rendering:** Generating homepage districts, job packs, and the 88-tool index directly from one JavaScript data file (`assets/lab-workbench-registry.js`) so counts and links never drift out of sync.

@@ -44,7 +44,7 @@ export const CUTOVER_STEPS = [
     { id: 'ttl', phase: '48 Hours Before', label: 'Lower A & CNAME record TTL to 300 seconds (5 mins) at registrar' },
     { id: 'backup', phase: 'Launch Morning', label: 'Take full pre-launch backup of old site + tag final release commit in GitHub' },
     { id: 'redirects', phase: 'Launch Morning', label: 'Load & QA 301 redirect map for any changed legacy URLs' },
-    { id: 'dnsSwap', phase: 'Cutover', label: 'Update ONLY A (@) and CNAME (www) — leave all MX/TXT email records untouched' },
+    { id: 'dnsSwap', phase: 'Cutover', label: 'Update ONLY A (@) and CNAME (www), leave all MX/TXT email records untouched' },
     { id: 'ssl', phase: 'Post-Cutover (+15m)', label: 'Verify HTTPS SSL padlock & force HTTP -> HTTPS redirect' },
     { id: 'indexable', phase: 'Post-Cutover (+15m)', label: 'WordPress Settings -> Reading: UNCHECK "Discourage search engines"' },
     { id: 'forms', phase: 'Post-Cutover (+30m)', label: 'Submit live test on every Contact & Donation form and verify SMTP delivery' },

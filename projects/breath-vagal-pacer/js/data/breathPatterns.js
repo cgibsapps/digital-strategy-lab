@@ -44,7 +44,7 @@ window.BREATH_PATTERNS = {
             { key: 'hold1',  label: 'Gentle Hold', dur: 7.0, dir: 'hold', from: 1.00, to: 1.00 },
             { key: 'exhale', label: 'Slow Exhale (2x)', dur: 8.0, dir: 'down', from: 1.00, to: 0.25 }
         ],
-        useCase: 'Heavily exhale-weighted ratio keeps the parasympathetic vagal brake engaged longest—ideal at lights-out.',
+        useCase: 'Heavily exhale-weighted ratio keeps the parasympathetic vagal brake engaged longest, ideal at lights-out.',
         accent: '#334E68'
     },
     custom: {

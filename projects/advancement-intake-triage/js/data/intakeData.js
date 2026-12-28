@@ -67,7 +67,7 @@ export const INTAKE_PRESETS = {
     alumniUpdate: {
         id: 'alumniUpdate',
         label: 'Alumni Chapter Quick Update',
-        requester: 'Maya Lin (Chapel Hill & Savannah Chapters)',
+        requester: 'Nadia Okafor (Chapel Hill & Savannah Chapters)',
         projectTitle: 'Update Savannah Forsyth Park Chapter Mixer Time & Venue',
         deliverableType: 'copyUpdate',
         daysRequested: 3,

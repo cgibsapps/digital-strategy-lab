@@ -360,7 +360,7 @@ export function computePassportSnapshot(state, trackedLists) {
     } else if (countries >= 10 || usStates >= 20 || usParks >= 12 || sportsVenues >= 15) {
         archetype = {
             title: 'Regional Pathfinder',
-            subtitle: 'Strong travel momentum — ripe for high-leverage combo trips that sweep 4–6 list milestones at once.'
+            subtitle: 'Strong travel momentum, ripe for high-leverage combo trips that sweep 4–6 list milestones at once.'
         };
     } else if (totalStamps >= 1) {
         archetype = {

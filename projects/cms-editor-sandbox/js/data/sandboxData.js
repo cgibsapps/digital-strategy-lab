@@ -11,8 +11,8 @@ export const CMS_MISTAKES = [
         id: 'heavyImage',
         title: '2. Uncompressed 9MB Raw Event Photo',
         category: 'Performance',
-        badSnippet: 'IMG_8492_RAW_CAMERA.JPG — 6000x4000px (9.4 MB) uploaded straight to hero banner',
-        goodSnippet: 'alumni-gala-2026-hero.jpg — 1600x900px (148 KB), cropped & compressed for web',
+        badSnippet: 'IMG_8492_RAW_CAMERA.JPG, 6000x4000px (9.4 MB) uploaded straight to hero banner',
+        goodSnippet: 'alumni-gala-2026-hero.jpg, 1600x900px (148 KB), cropped & compressed for web',
         why: 'Huge raw camera files stall mobile load times for alumni on cellular data and hurt Google Core Web Vitals. Target <= 200 KB and clean lowercase filenames.'
     },
     {
@@ -21,7 +21,7 @@ export const CMS_MISTAKES = [
         category: 'WCAG Accessibility',
         badSnippet: 'To support student scholarships, <a href="/give">click here</a>. For parking, <a href="/map">read more</a>.',
         goodSnippet: '<a href="/give">Make a gift to the First-Gen Scholarship Fund</a> or <a href="/map">view Gala parking directions</a>.',
-        why: 'Screen-reader users jump link-to-link out of context—hearing "click here" five times gives zero clue where the link goes and fails WCAG 2.1 AA.'
+        why: 'Screen-reader users jump link-to-link out of context, hearing "click here" five times gives zero clue where the link goes and fails WCAG 2.1 AA.'
     },
     {
         id: 'skippedHeadings',

@@ -104,9 +104,9 @@ Historically underserved neighborhoods average 22% less canopy cover than wealth
 
     function getVerdictLabel(score) {
         if (score >= 85) return 'Publication Ready';
-        if (score >= 70) return 'Strong — Minor Polish';
+        if (score >= 70) return 'Strong, Minor Polish';
         if (score >= 55) return 'Needs Editorial Tuning';
-        return 'High Friction — Rewrite Recommended';
+        return 'High Friction, Rewrite Recommended';
     }
 
     function updateQuickStats(rawText) {
@@ -165,7 +165,7 @@ Historically underserved neighborhoods average 22% less canopy cover than wealth
         const firstSentenceWords = (firstSentence.match(/[A-Za-z0-9'-]+/g) || []).length;
         const directLeadPass = firstSentenceWords >= 8 && firstSentenceWords <= 28;
 
-        const concreteNumbers = prose.match(/\b(\d{1,3}(?:,\d{3})*(?:\.\d+)?%?|\$\d+(?:\.\d+)?)\b/g) || [];
+        const concreteNumbers = prose.match(/\b(\d{1,3}(?:\d{3})*(?:\.\d+)?%?|\$\d+(?:\.\d+)?)\b/g) || [];
         const entityCount = concreteNumbers.length;
 
         let aeoScore = 30;
@@ -179,7 +179,7 @@ Historically underserved neighborhoods average 22% less canopy cover than wealth
         if (wordCount < 45) aeoScore -= 12;
         aeoScore = Math.max(0, Math.min(100, Math.round(aeoScore)));
 
-        // 2. Readability & Plain Language
+        // 2. Readability & Clarity
         const fkGradeRaw = 0.39 * (wordCount / sentenceCount) + 11.8 * (totalSyllables / wordCount) - 15.59;
         const fkGrade = Math.max(1, Math.min(20, Number(fkGradeRaw.toFixed(1))));
 
@@ -334,7 +334,7 @@ Historically underserved neighborhoods average 22% less canopy cover than wealth
         if (foundJargon.length > 0) {
             items.push({
                 sev: foundJargon.length >= 3 ? 'fail' : 'warn',
-                area: 'Plain Language',
+                area: 'Clarity',
                 title: `Replace ${foundJargon.length} jargon or buzzword term${foundJargon.length > 1 ? 's' : ''}`,
                 detail: `Flagged: ${escapeHtml(foundJargon.slice(0, 6).join(', '))}.`
             });
@@ -343,7 +343,7 @@ Historically underserved neighborhoods average 22% less canopy cover than wealth
         if (unexplainedAcronyms.length > 0) {
             items.push({
                 sev: 'warn',
-                area: 'Plain Language',
+                area: 'Clarity',
                 title: `Spell out ${unexplainedAcronyms.length} unexplained acronym${unexplainedAcronyms.length > 1 ? 's' : ''} on first mention`,
                 detail: `Detected: ${escapeHtml(unexplainedAcronyms.slice(0, 5).join(', '))}.`
             });
@@ -354,7 +354,7 @@ Historically underserved neighborhoods average 22% less canopy cover than wealth
                 sev: 'fail',
                 area: 'WCAG 2.4.4',
                 title: 'Replace vague link/CTA text with descriptive labels',
-                detail: `Flagged: "${escapeHtml(uniqueVagueLinks.join('", "'))}". Screen-reader users navigate by link lists—describe the destination instead (e.g., "Download the 2026 Water Report").`
+                detail: `Flagged: "${escapeHtml(uniqueVagueLinks.join('", "'))}". Screen-reader users navigate by link lists, describe the destination instead (e.g., "Download the 2026 Water Report").`
             });
         } else if (descriptiveMdLinks.length > 0) {
             items.push({
@@ -399,7 +399,7 @@ Historically underserved neighborhoods average 22% less canopy cover than wealth
         const warnCount = items.filter(i => i.sev === 'warn').length;
         let summaryText = '';
         if (failCount === 0 && warnCount <= 1) {
-            summaryText = 'Strong structure, plain language, and accessible formatting. Ready for CMS staging and publication.';
+            summaryText = 'Strong structure, clear writing, and accessible formatting. Ready for CMS staging and publication.';
         } else if (failCount === 0) {
             summaryText = `Solid foundation with ${warnCount} optional refinement${warnCount > 1 ? 's' : ''} to boost AI search extractability and scanability.`;
         } else {
@@ -410,7 +410,7 @@ Historically underserved neighborhoods average 22% less canopy cover than wealth
             'EDITORIAL QA AUDIT REPORT',
             `Overall Readiness Score: ${overallScore}/100 (${getVerdictLabel(overallScore)})`,
             `- AI Search Readiness (AEO/GEO): ${aeoScore}/100`,
-            `- Readability & Plain Language: ${readScore}/100 (Grade ${fkGrade})`,
+            `- Readability & Clarity: ${readScore}/100 (Grade ${fkGrade})`,
             `- WCAG & Copy Hygiene: ${wcagScore}/100`,
             '',
             'Action Checklist:',
@@ -436,7 +436,7 @@ Historically underserved neighborhoods average 22% less canopy cover than wealth
                     `Lists: ${hasLists ? 'Yes' : 'No'}`,
                     `Data Points: ${entityCount}`
                 ])}
-                ${renderPillar('Readability & Plain Language', readScore, [
+                ${renderPillar('Readability & Clarity', readScore, [
                     `FK Grade: ${fkGrade}`,
                     `Long Sentences: ${longSentences.length}`,
                     `Passive Voice: ${passiveMatches.length}`,

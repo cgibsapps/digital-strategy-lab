@@ -19,8 +19,8 @@ export function formatCurrency(num) {
 
 export function buildActionMemo(evalAcc) {
     const header = evalAcc.status === 'green'
-        ? `ACCOUNT EXPANSION & REFERRAL BRIEF — ${evalAcc.name.toUpperCase()}`
-        : `INTERNAL LEADERSHIP ESCALATION BRIEF — ${evalAcc.name.toUpperCase()}`;
+        ? `ACCOUNT EXPANSION & REFERRAL BRIEF, ${evalAcc.name.toUpperCase()}`
+        : `INTERNAL LEADERSHIP ESCALATION BRIEF, ${evalAcc.name.toUpperCase()}`;
 
     return [
         header,

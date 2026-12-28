@@ -1,5 +1,5 @@
 /**
- * The Pairing Engine v3 — Client-Side 4-Stage Recommender Core & Local Mirror
+ * The Pairing Engine v3, Client-Side 4-Stage Recommender Core & Local Mirror
  * Powers instant local previews (python3 -m http.server) and provides shared
  * DNA axes, Discovery Spectrum math, Rocchio session nudges, MMR diversity,
  * and 5-Color Hex Swatch normalization.
@@ -35,7 +35,7 @@ export const LENS_CONFIG = {
         id: 'lineage',
         label: 'Lineage',
         subtitle: 'Roots & Ripples',
-        desc: 'Rewards era-spanning cultural ancestry—earlier roots and later cross-medium ripples.'
+        desc: 'Rewards era-spanning cultural ancestry, earlier roots and later cross-medium ripples.'
     }
 };
 

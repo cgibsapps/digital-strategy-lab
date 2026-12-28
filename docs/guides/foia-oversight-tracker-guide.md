@@ -1,24 +1,24 @@
-# FOIA & Oversight Deadline Tracker — Complete Guide & Step-by-Step User Manual
+# FOIA & Oversight Deadline Tracker, Complete Guide & Step-by-Step User Manual
 
-**Track:** Track 01 — Clear Stories & Everyday Explainers  
+**Track:** Track 01, Clear Stories & Everyday Explainers  
 **Category Tag:** 20-Day FOIA Clock • .ics Alerts  
 **Live Tool:** `https://cgibsonlab.com/projects/foia-oversight-tracker/`  
 **Source Folder:** `/projects/foia-oversight-tracker/` ([GitHub](https://github.com/cgibsapps/digital-strategy-lab/tree/main/projects/foia-oversight-tracker))  
-**Plain-English Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
+**Hover & Tap Tooltips:** Enabled automatically across every static and dynamic screen via `/assets/lab-jargon-tooltips.js`.
 
 ---
 
-## 1. What This Project Is (In Plain English)
+## 1. What This Project Is (Overview)
 
 Log your own public-records requests to calculate the federal 20-business-day statutory deadline (skipping U.S. holidays) with calendar reminders, or browse an embeddable watchdog docket.
 
-Track your own real FOIA public-records requests with an automatic Federal 20-Business-Day Statutory Clock (skipping weekends and U.S. federal holidays), browser auto-save, and .ics calendar deadline alerts—or browse the public watchdog docket.
+Track your own real FOIA public-records requests with an automatic Federal 20-Business-Day Statutory Clock (skipping weekends and U.S. federal holidays), browser auto-save, and .ics calendar deadline alerts, or browse the public watchdog docket.
 
 ## 2. Why It Works (The Problem, Logic & Takeaway)
 
-* **The Real-World Problem It Solves:** FOIA requests take months and agencies routinely miss the 20-business-day legal deadline—leaving reporters and citizens guessing when to follow up, file an appeal, or publish an update.
+* **The Real-World Problem It Solves:** FOIA requests take months and agencies routinely miss the 20-business-day legal deadline, leaving reporters and citizens guessing when to follow up, file an appeal, or publish an update.
 * **Why This Approach Works:** Switch to Track My Own FOIA Requests to log real filings (auto-saved in browser localStorage ), calculate exact 20-business-day statutory deadlines excluding federal holidays, download .ics reminder alarms, or explore the 8-case public docket.
-* **The Bigger Takeaway:** Combines public-facing investigative storytelling with a genuinely useful reporter/citizen statutory deadline utility.
+* **The Bigger Takeaway:** Combines public-facing investigative storytelling with a useful reporter/citizen statutory deadline utility.
 
 ## 3. How It Works Under the Hood (Architecture & Capabilities)
 
@@ -34,16 +34,16 @@ Track your own real FOIA public-records requests with an automatic Federal 20-Bu
 | :--- | :--- |
 | `index.html` | Semantic page structure, onboarding framing, walkthrough drawer, and live workspace containers (+ automatic Lab Jargon Tooltips). |
 | `js/data/casesData.js` | Static data & scenario definitions separated cleanly from logic so copy/rules are easy to edit (Presets/data include: All Stages, 1. Request Filed, 2. Agency Delayed, 3. Lawsuit Filed, 4. Documents Won). |
-| `js/main.js` | Core state controller—connects user inputs, runs calculations/logic, and re-renders views smoothly. |
-| `js/utils/foiaClock.js` | Calculation, formatting, scoring, or export engine — key functions: `toIso, addBusinessDays, computeFoiaDeadlines, generateFoiaIcs`. |
+| `js/main.js` | Core state controller, connects user inputs, runs calculations/logic, and re-renders views smoothly. |
+| `js/utils/foiaClock.js` | Calculation, formatting, scoring, or export engine, key functions: `toIso, addBusinessDays, computeFoiaDeadlines, generateFoiaIcs`. |
 | `styles.css` | Scoped visual styling, responsive mobile-first layout, and interactive state styling. |
 
 ## 4. Step-by-Step Instructions: How to Use Every Segment & Element
 
 ### Quick-Start Walkthrough (Backstory, 30-Second Tour & Context)
-1. FOIA requests take months and agencies routinely miss the 20-business-day legal deadline—leaving reporters and citizens guessing when to follow up, file an appeal, or publish an update.
+1. FOIA requests take months and agencies routinely miss the 20-business-day legal deadline, leaving reporters and citizens guessing when to follow up, file an appeal, or publish an update.
 2. Switch to Track My Own FOIA Requests to log real filings (auto-saved in browser localStorage ), calculate exact 20-business-day statutory deadlines excluding federal holidays, download .ics reminder alarms, or explore the 8-case public docket.
-3. Combines public-facing investigative storytelling with a genuinely useful reporter/citizen statutory deadline utility.
+3. Combines public-facing investigative storytelling with a useful reporter/citizen statutory deadline utility.
 4. Under federal FOIA law, agencies have 20 business days (excluding weekends and federal holidays) to issue a determination on a records request. Counting business days manually across Thanksgiving, MLK Day, or Memorial Day is tedious and error-prone.
 5. Now upgraded with a private Track My Own FOIA Requests workspace: log your actual agency filings, see exact statutory due dates and overdue alerts, save locally in your browser, and download .ics follow-up calendar reminders.
 6. Track your own real FOIA clock: Click Track My Own FOIA Requests in Section 1, enter an agency, request title, and filing date, and click + Add & Calculate 20-Day Clock .
@@ -67,10 +67,10 @@ Start fast by selecting from the pre-loaded options baked into this tool (then c
 * **All Stages**, **1. Request Filed**, **2. Agency Delayed**, **3. Lawsuit Filed**, **4. Documents Won**, **Procurement Official Visitor Logs & Contractor Meetings**, **Shell LLC Pass-Through Contributions to Independent Super PACs**, **Senior Regulator Stock Waiver & Recusal Records**, **Unregistered Foreign-Backed Policy Outreach Records**, **Agency Environmental Compliance Waiver Communications**, **White House & Cabinet Travel Reimbursement Receipts**, **Dark Money Nonprofit Political Activity Threshold Audits**
 
 **4. Text, Number, Date & Paste Inputs**
-* **FOIA Request Title / Topic** (`text` input) — e.g. *"e.g. EPA Local Water Testing Emails"*
-* **Federal Agency** (`text` input) — e.g. *"e.g. EPA / DOJ / GSA"*
+* **FOIA Request Title / Topic** (`text` input), e.g. *"e.g. EPA Local Water Testing Emails"*
+* **Federal Agency** (`text` input), e.g. *"e.g. EPA / DOJ / GSA"*
 * **Date Filed** (`date` input)
-* **Search by Agency, Topic, or Keyword** (`text` input) — e.g. *"Try: FEC, Treasury, EPA, contractor, travel..."*
+* **Search by Agency, Topic, or Keyword** (`text` input), e.g. *"Try: FEC, Treasury, EPA, contractor, travel..."*
 
 **5. Action, Calculation & Export Buttons**
 Use these controls to run checks, add/remove custom rows, reset defaults, copy formatted summaries, or download files:
@@ -78,12 +78,12 @@ Use these controls to run checks, add/remove custom rows, reset defaults, copy f
 
 ## 5. Key Jargon Decoded (Live Hover/Tap Tooltips Inside This Tool)
 
-Every specialized term below is automatically underlined with a dotted accent inside the live tool—hover (desktop) or tap (mobile) any of them for a quick plain-English explanation:
+Every specialized term below is automatically underlined with a dotted accent inside the live tool, hover (desktop) or tap (mobile) any of them for a quick explanation:
 
-| Term | Plain-English Meaning | Why It Matters |
+| Term | What It Means | Why It Matters |
 | :--- | :--- | :--- |
-| **Browser localStorage** | A small private storage locker built right inside your own web browser so a tool remembers your notes or progress without sending personal data to any server. | Gives you instant saving with zero logins and zero privacy leakage. |
-| **FOIA (Freedom of Information Act)** | The U.S. federal law giving any citizen, journalist, or watchdog the legal right to request public records from federal agencies—with a 20-business-day statutory reply clock. | Knowing the exact business-day clock (excluding federal holidays) lets requesters follow up on time instead of letting requests gather dust. |
+| **Browser localStorage** | A small private storage locker built right inside your own web browser so a tool remembers your notes or progress without sending personal data to any server. | Gives you instant saving with no logins and no privacy leakage. |
+| **FOIA (Freedom of Information Act)** | The U.S. federal law giving any citizen, journalist, or watchdog the legal right to request public records from federal agencies, with a 20-business-day statutory reply clock. | Knowing the exact business-day clock (excluding federal holidays) lets requesters follow up on time instead of letting requests gather dust. |
 
 ## 6. Tips, URL Parameters & Local Preview
 

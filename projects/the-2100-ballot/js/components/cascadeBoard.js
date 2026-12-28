@@ -178,7 +178,7 @@ export function renderCascadeBoard(container, state, sim, baselineSim, pinnedSim
     container.innerHTML = `
         <div class="cascade-header">
             <div>
-                <span class="section-eyebrow">Step 2 &bull; Beyond Weather — Systems Ripple Board</span>
+                <span class="section-eyebrow">Step 2 &bull; Beyond Weather, Systems Ripple Board</span>
                 <h2 class="cascade-title">How +${rep.tempC.toFixed(2)}°C in ${horizon} Reshapes Society &amp; Markets</h2>
             </div>
             <div class="horizon-switch" role="group" aria-label="Select projection horizon year">
