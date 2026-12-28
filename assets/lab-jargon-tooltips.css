@@ -177,3 +177,98 @@ html, body {
         overflow-y: auto;
     }
 }
+
+
+/* ==========================================================================
+   SITE-WIDE CONTEXTUAL MOBILE TABLE & BADGE PROTECTION (All 138 Lab Modules)
+   Prevents mid-word vertical stacking across tables, badges, and buttons, and
+   intelligently formats action tables as stacked cards vs. wide data matrices
+   as smooth swipeable tables on phones (<= 768px).
+   ========================================================================== */
+.lab-mob-swipe-cue { display: none; }
+
+@media (max-width: 768px) {
+    th, td, button, .btn, [class*="badge"], [class*="pill"] {
+        word-break: normal !important;
+    }
+
+    /* Comparison / Numeric Matrix Tables: Smooth Horizontal Swipe, Never Crushed */
+    .lab-mob-table-scroll {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .lab-mob-table-scroll > table {
+        min-width: var(--lab-table-min-w, 540px);
+        width: 100%;
+    }
+    .lab-mob-table-scroll th,
+    .lab-mob-table-scroll td {
+        word-break: normal !important;
+        overflow-wrap: break-word;
+    }
+    .lab-mob-swipe-cue {
+        display: block;
+        font-size: 0.73rem;
+        font-weight: 700;
+        color: #64748b;
+        margin: 0.25rem 0 0.35rem;
+        letter-spacing: 0.01em;
+    }
+}
+
+/* Actionable Record Tables (4+ cols with buttons/inputs or narrative rows):
+   Clean stacked mobile record cards preserving 100% of original DOM event listeners */
+@media (max-width: 680px) {
+    table.lab-mob-card-table {
+        border: none !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        display: block !important;
+    }
+    table.lab-mob-card-table thead {
+        display: none !important;
+    }
+    table.lab-mob-card-table tbody {
+        display: flex !important;
+        flex-direction: column;
+        gap: 0.65rem;
+    }
+    table.lab-mob-card-table tr {
+        display: block !important;
+        background: var(--card-bg, var(--surface, #ffffff));
+        border: 1.5px solid var(--border-strong, #d4cbc0) !important;
+        border-radius: 10px;
+        padding: 0.65rem 0.8rem;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    table.lab-mob-card-table td {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 0.75rem;
+        padding: 0.38rem 0 !important;
+        border-bottom: 1px solid var(--border, #e5e7eb) !important;
+        text-align: right !important;
+        font-size: 0.86rem !important;
+    }
+    table.lab-mob-card-table td:last-child {
+        border-bottom: none !important;
+        padding-bottom: 0.1rem !important;
+    }
+    table.lab-mob-card-table td::before {
+        content: attr(data-label);
+        font-size: 0.71rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-muted, var(--ink-muted, #57534e));
+        text-align: left;
+        flex: 0 0 38%;
+        max-width: 38%;
+    }
+    table.lab-mob-card-table td > * {
+        max-width: 100%;
+    }
+}

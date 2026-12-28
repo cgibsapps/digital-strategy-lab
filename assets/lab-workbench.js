@@ -1157,12 +1157,23 @@
                             max-width: 100% !important;
                             height: auto;
                         }
-                        body.embed-mode table {
+                        body.embed-mode th,
+                        body.embed-mode td,
+                        body.embed-mode button,
+                        body.embed-mode .btn,
+                        body.embed-mode [class*="badge"] {
+                            word-break: normal !important;
+                        }
+                        body.embed-mode table:not(.lab-mob-card-table) {
                             display: block !important;
                             width: 100% !important;
                             max-width: 100% !important;
                             overflow-x: auto !important;
                             -webkit-overflow-scrolling: touch;
+                        }
+                        body.embed-mode table:not(.lab-mob-card-table) th,
+                        body.embed-mode table:not(.lab-mob-card-table) td {
+                            min-width: 96px;
                         }
                         body.embed-mode pre,
                         body.embed-mode code {

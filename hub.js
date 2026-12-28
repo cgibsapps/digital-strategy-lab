@@ -637,10 +637,12 @@
     const wanderBackdrop = document.getElementById('wanderModalBackdrop');
 
     function closeAllOverlays() {
-        [hiringBackdrop, aboutBackdrop, wanderBackdrop].forEach(el => {
+        const mobNav = document.getElementById('mobileNavBackdrop');
+        [hiringBackdrop, aboutBackdrop, wanderBackdrop, mobNav].forEach(el => {
             if (el) el.hidden = true;
         });
         document.body.style.overflow = '';
+        document.getElementById('openMobileNavBtn')?.setAttribute('aria-expanded', 'false');
     }
 
     function openOverlay(el) {

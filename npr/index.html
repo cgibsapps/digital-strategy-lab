@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css?v=mobile1">
-  <link rel="stylesheet" href="/projects/npr-network-portal/styles.css?v=mobile1">
+  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css?v=mobile2">
+  <link rel="stylesheet" href="/projects/npr-network-portal/styles.css?v=mobile2">
 </head>
 <body data-track="teams-campaigns">
 
@@ -107,7 +107,7 @@
               Stations reach the live library in one click from three places they already use: <strong>(1) Monthly newsletter links</strong>, <strong>(2) one saved NPR Studio bookmark</strong>, and <strong>(3) live links inside support email replies</strong>. It includes the updated <strong>Collaborative Fundraising Guidelines (FY27)</strong> with a Before vs. After comparison and tracks Month-1 access live (4 of 8 example stations = 50%).
             </p>
           </div>
-          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <div class="mob-btn-pair" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
             <a href="/projects/npr-network-portal/?view=station&amp;module=resources&amp;from=newsletter" class="btn btn-npr-red btn-sm">Try Newsletter Link &rarr;</a>
             <a href="/projects/npr-network-portal/?view=team&amp;module=resources" class="btn btn-dark btn-sm">Open 50% Tracker (Team)</a>
           </div>
@@ -124,7 +124,7 @@
             Shared tools show both buttons, station-only shows Station View, and internal tools show only NPR Team View.
           </p>
         </div>
-        <a href="/projects/npr-network-portal/?tour=1" class="btn btn-dark btn-sm">Open With 3-Step Intro</a>
+        <a href="/projects/npr-network-portal/?tour=1" class="btn btn-dark btn-sm mob-full-btn">Open With 3-Step Intro</a>
       </div>
 
       <div class="grid-3" id="nprModulesContainer"></div>
@@ -207,7 +207,7 @@
 
       <div class="grid-2" id="relatedLabGrid"></div>
 
-      <div style="margin-top:1.25rem; display:flex; gap:0.65rem; flex-wrap:wrap;">
+      <div class="mob-btn-stack" style="margin-top:1.25rem; display:flex; gap:0.65rem; flex-wrap:wrap;">
         <a href="/?pack=npr" class="btn btn-npr-red">See Full NPR Curated Pack (10 Tools)</a>
         <a href="/" class="btn btn-dark">Visit My Full Site (cgibsonlab.com)</a>
         <a href="/docs/guides/npr-network-portal-guide.md" target="_blank" rel="noopener" class="btn">Read Written User Guide</a>
@@ -238,7 +238,7 @@
     <div id="nprWhyPopText"></div>
   </div>
 
-  <script src="/assets/lab-jargon-tooltips.js?v=mobile1" defer></script>
+  <script src="/assets/lab-jargon-tooltips.js?v=mobile2" defer></script>
   <script src="/projects/npr-network-portal/data/portal-data.js?v=mobile1"></script>
   <script>
     (function () {
@@ -271,12 +271,13 @@
 
         list.innerHTML = scenarios.map(sc => {
           const isAct = sc.id === activeGateId;
-          return `<button type="button" class="check-row" data-gate-id="${esc(sc.id)}" style="width:100%; text-align:left; justify-content:space-between; align-items:center; ${isAct ? 'border-color:var(--npr-black); background:var(--npr-blue-soft);' : ''}">
-            <div>
-              <div style="font-size:0.73rem; font-weight:800; text-transform:uppercase; color:var(--ink-soft);">${esc(sc.group || 'Station Question')}</div>
-              <div style="font-size:0.9rem; font-weight:700; color:var(--npr-black); margin-top:0.1rem;">${esc(sc.label)}</div>
+          const badgeText = sc.route === 'HUMAN_CALL' ? 'Phone Call' : sc.route === 'DIRECTOR_PACKET' ? 'Director Summary' : sc.route === 'HYBRID' ? 'Guide + Call' : 'Guide / Email';
+          return `<button type="button" class="gate-option-btn ${isAct ? 'is-active' : ''}" data-gate-id="${esc(sc.id)}">
+            <div class="gate-opt-head">
+              <span class="gate-opt-cat">${esc(sc.group || 'Station Question')}</span>
+              <span class="badge ${badgeClass(sc.route)}">${esc(badgeText)}</span>
             </div>
-            <span class="badge ${badgeClass(sc.route)}">${esc(sc.route === 'HUMAN_CALL' ? 'Phone Call' : sc.route === 'DIRECTOR_PACKET' ? 'Director Summary' : sc.route === 'HYBRID' ? 'Guide + Call' : 'Guide / Email')}</span>
+            <div class="gate-opt-title">${esc(sc.label)}</div>
           </button>`;
         }).join('');
 
@@ -309,7 +310,7 @@
             <strong>Good Next Step</strong>
             ${esc(cur.nextStep || '')}
           </div>
-          <div style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">${ctas}</div>
+          <div class="mob-btn-pair" style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">${ctas}</div>
         `;
       }
 

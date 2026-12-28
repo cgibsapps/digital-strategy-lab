@@ -535,16 +535,18 @@
         <strong>How to use this page:</strong> Pick a membership tier below to see everything included, what is required if your station wants FY27 Q3 NPR Network funding, what is optional, and exactly where to click to use each benefit.
       </div>
 
-      <div class="filter-bar" style="justify-content:space-between;">
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
-          ${['Collaboration', 'Music', 'Membership'].map(tierName => `
-            <button type="button" class="pill-toggle ${activeTier === tierName ? 'is-active' : ''}" data-pick-tier="${tierName}">
-              ${esc(tierName)} Tier ${curStation.tier === tierName ? '· ' + esc(curStation.callLetters) : ''}
-            </button>
-          `).join('')}
+      <div class="benefits-control-bar">
+        <div class="tier-seg-bar" role="tablist" aria-label="Choose station tier">
+          ${['Collaboration', 'Music', 'Membership'].map(tierName => {
+            const isYours = curStation.tier === tierName;
+            return `<button type="button" class="tier-seg-btn ${activeTier === tierName ? 'is-active' : ''}" data-pick-tier="${tierName}">
+              <span>${esc(tierName)}</span>
+              ${isYours ? `<small class="tier-seg-yours">${esc(curStation.callLetters)}</small>` : `<small class="tier-seg-yours">Tier</small>`}
+            </button>`;
+          }).join('')}
         </div>
         ${stationMatchesTier ? `
-          <button type="button" class="btn btn-sm ${curStation.checklist.tierBriefed ? 'btn-npr-blue' : 'btn-npr-red'}" id="confirmTierUnderstoodBtn">
+          <button type="button" class="btn btn-sm mob-full-btn ${curStation.checklist.tierBriefed ? 'btn-npr-blue' : 'btn-npr-red'}" id="confirmTierUnderstoodBtn">
             ${curStation.checklist.tierBriefed ? '✓ Marked Understood for ' + esc(curStation.callLetters) : 'I Understand My Tier Benefits (' + esc(curStation.callLetters) + ')'}
           </button>
         ` : ''}
@@ -603,7 +605,7 @@
         <summary>Side-by-Side Comparison: All 3 Tiers</summary>
         <div class="mobile-fold-body">
           <span class="table-swipe-hint">&larr; Swipe left or right to compare all 3 tiers &rarr;</span>
-          <div class="table-wrap">
+          <div class="table-wrap is-compare-matrix">
           <table>
             <thead>
               <tr><th>Benefit or Rule</th><th>Collaboration</th><th>Music</th><th>Membership</th></tr>
@@ -714,9 +716,9 @@
             ` : `
               <div class="field-group" style="margin-bottom:0.65rem;">
                 <label for="helpCallNoteInput">Optional short note (what are you stuck on?)</label>
-                <input id="helpCallNoteInput" class="input" placeholder="Example: Waiting on our finance office to sign the Streamline form">
+                <textarea id="helpCallNoteInput" class="textarea" rows="2" style="min-height:66px;" placeholder="Example: Waiting on our finance office to sign the Streamline form"></textarea>
               </div>
-              <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+              <div class="mob-btn-stack" style="display:flex; gap:0.55rem; flex-wrap:wrap;">
                 <button type="button" class="btn btn-npr-red btn-sm" id="requestHelpCallBtn">Ask NPR for a 10-Min Help Call</button>
                 <button type="button" class="btn btn-sm" id="jumpStationBenefitsBtn">Review My Tier Benefits</button>
               </div>
@@ -856,9 +858,11 @@
       </div>
 
       <div class="filter-bar">
-        ${['All', 'Collaboration', 'Music', 'Membership'].map(t => `
-          <button type="button" class="pill-toggle ${state.stationTierFilter === t ? 'is-active' : ''}" data-tier-filter="${t}">${t === 'All' ? 'All Tiers' : t}</button>
-        `).join('')}
+        <div class="pill-grid-4">
+          ${['All', 'Collaboration', 'Music', 'Membership'].map(t => `
+            <button type="button" class="pill-toggle ${state.stationTierFilter === t ? 'is-active' : ''}" data-tier-filter="${t}">${t === 'All' ? 'All Tiers' : t}</button>
+          `).join('')}
+        </div>
         <select id="riskFilterSelect" class="select" style="width:auto; min-width:215px;">
           <option value="All" ${state.stationRiskFilter === 'All' ? 'selected' : ''}>Show All Stations</option>
           <option value="human-call" ${state.stationRiskFilter === 'human-call' ? 'selected' : ''}>Call This Station Today Only</option>
@@ -1140,7 +1144,7 @@
 
       <div class="split-layout">
         <div>
-          <div class="filter-bar">
+          <div class="filter-bar is-swipe-pills">
             ${[
               ['all', 'All Guides'],
               ['claim', 'My Benefits'],
@@ -1329,7 +1333,7 @@
 
       <div class="split-layout">
         <div>
-          <div class="filter-bar">
+          <div class="filter-bar is-swipe-pills">
             ${[
               ['all', 'All Guides'],
               ['claim', 'Benefits'],
@@ -1364,7 +1368,7 @@
         <div class="card card-accent" style="--card-accent:var(--npr-blue);">
           <h3>Month-1 Access by Station</h3>
           <p style="font-size:0.84rem; color:var(--ink-muted); margin-top:0;">Shows which example stations have opened the library and how they arrived. Click a station row’s button to preview their view.</p>
-          <div class="table-wrap">
+          <div class="table-wrap is-desktop-table">
             <table>
               <thead><tr><th>Station</th><th>Month-1 Status</th><th>How They Got Here</th></tr></thead>
               <tbody>
@@ -1379,6 +1383,25 @@
                 `).join('')}
               </tbody>
             </table>
+          </div>
+          <div class="mob-card-list" aria-label="Month-1 access by station">
+            ${state.stations.map(s => `
+              <div class="mob-rec-card ${s.repoAccessedMonth1 ? 'is-ok' : ''}">
+                <div class="mob-rec-head">
+                  <div class="mob-rec-title-row">
+                    <strong>${esc(s.callLetters)}</strong>
+                    ${tierBadgeHtml(s.tier)}
+                  </div>
+                  ${s.repoAccessedMonth1 ? '<span class="badge badge-green">Accessed</span>' : '<span class="badge badge-neutral">Not Yet</span>'}
+                </div>
+                <div class="mob-rec-foot">
+                  ${s.repoAccessedMonth1
+                    ? `<span class="mob-rec-sub"><strong>Via:</strong> ${esc(s.repoAccessVia || 'Direct link')}</span>`
+                    : `<button type="button" class="btn btn-sm mob-full-btn" data-open-as-station="${s.id}">Open Library as ${esc(s.callLetters)}</button>`
+                  }
+                </div>
+              </div>
+            `).join('')}
           </div>
         </div>
       </div>
@@ -1440,7 +1463,7 @@
             <strong style="font-family:var(--font-mono); color:var(--npr-blue);">${done} of ${total} (${pct}%)</strong>
           </div>
 
-          <div class="filter-bar">
+          <div class="pill-grid-4" style="margin-bottom:0.9rem;">
             ${Object.entries(DATA.onboardingTracks).map(([k, t]) => `
               <button type="button" class="pill-toggle ${trackKey === k ? 'is-active' : ''}" data-track-key="${k}">${esc(t.label)}</button>
             `).join('')}
@@ -1515,7 +1538,7 @@
             <strong style="font-family:var(--font-mono); font-size:0.88rem; color:var(--npr-blue);">${doneSteps} of ${totalSteps} (${pct}%)</strong>
           </div>
 
-          <div class="filter-bar">
+          <div class="pill-grid-4" style="margin-bottom:0.9rem;">
             ${Object.entries(DATA.onboardingTracks).map(([k, t]) => `
               <button type="button" class="pill-toggle ${state.activeTrackKey === k ? 'is-active' : ''}" data-track-key="${k}">${esc(t.label)}</button>
             `).join('')}
@@ -1566,7 +1589,7 @@
           <div class="card card-accent" style="--card-accent:var(--npr-red);">
             <h3>Keeping Internal NPR Teams on Time</h3>
             <p style="font-size:0.84rem; color:var(--ink-muted); margin-top:0;">Internal-only tracker (hidden from Local Station View). Click any status button to update it, or click <strong>Copy Reminder</strong>.</p>
-            <div class="table-wrap">
+            <div class="table-wrap is-desktop-table">
               <table>
                 <thead><tr><th>NPR Team &amp; File</th><th>Early Window</th><th>Status</th><th>Action</th></tr></thead>
                 <tbody>
@@ -1585,6 +1608,26 @@
                   }).join('')}
                 </tbody>
               </table>
+            </div>
+            <div class="mob-card-list" aria-label="Internal NPR team deadlines">
+              ${DATA.internalSlas.map(sla => {
+                const st = state.slaStatuses[sla.id] || sla.status;
+                const badgeCls = st === 'on-track' ? 'badge-green' : (st === 'needs-nudge' ? 'badge-amber' : 'badge-red');
+                const lbl = st === 'on-track' ? 'On Time' : (st === 'needs-nudge' ? 'Check In' : 'Running Late');
+                return `
+                  <div class="mob-rec-card ${st === 'at-risk' ? 'is-urgent' : st === 'on-track' ? 'is-ok' : 'is-warn'}">
+                    <div class="mob-rec-head">
+                      <strong>${esc(sla.team)}</strong>
+                      <span class="mob-rec-pill-meta">${esc(sla.cushion)}</span>
+                    </div>
+                    <div class="mob-rec-body">${esc(sla.asset)}</div>
+                    <div class="mob-rec-actions-2">
+                      <button type="button" class="btn btn-sm mob-status-btn ${badgeCls}" data-cycle-sla="${sla.id}">${lbl} &#8635;</button>
+                      <button type="button" class="btn btn-sm" data-nudge-sla="${sla.id}">Copy Reminder</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
             </div>
           </div>
         </div>
@@ -1734,7 +1777,7 @@
             <div class="field-group"><label for="tourHostIn">NPR Host Schedule</label><select id="tourHostIn" class="select">${['Available', 'Busy (Needs 3 Weeks)', 'Very Busy Week (Waitlist)'].map(h => `<option value="${h}" ${f.hostAvailability === h ? 'selected' : ''}>${h}</option>`).join('')}</select></div>
           </div>
           <div class="field-group"><label for="tourRationaleIn">Why This Visit Matters</label><textarea id="tourRationaleIn" class="textarea">${esc(f.rationale)}</textarea></div>
-          <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+          <div class="mob-btn-pair" style="display:flex; gap:0.55rem; flex-wrap:wrap;">
             <button type="button" class="btn btn-npr-red" id="saveTourBtn">+ Save to Tour List</button>
             <button type="button" class="btn btn-npr-blue" id="copyTourReplyBtn">Copy Station Reply</button>
           </div>
@@ -1759,7 +1802,7 @@
 
       <div class="card" style="margin-top:1.15rem;">
         <h3>Saved Tour Requests &amp; 30/90-Day Results</h3>
-        <div class="table-wrap" style="margin-top:0.65rem;">
+        <div class="table-wrap is-desktop-table" style="margin-top:0.65rem;">
           <table>
             <thead><tr><th>Station &amp; Tier</th><th>Visitor &amp; Potential Gift</th><th>Score &amp; Priority</th><th>What Happened After the Tour</th></tr></thead>
             <tbody>
@@ -1767,12 +1810,33 @@
                 <tr>
                   <td><strong>${esc(t.station)}</strong><br>${tierBadgeHtml(t.tier)}</td>
                   <td>${esc(t.prospectName)}<br><strong style="color:var(--green);">$${Number(t.prospectValue).toLocaleString()}</strong> · ${esc(t.stage)}</td>
-                  <td><strong>${t.score}/100</strong><br><span class="badge ${t.score >= 78 ? 'badge-green' : t.score >= 56 ? 'badge-blue' : 'badge-neutral'}">${esc(t.decision)}</span></td>
+                  <td><strong>${t.score}/100</strong><br><span class="badge is-wrap-ok ${t.score >= 78 ? 'badge-green' : t.score >= 56 ? 'badge-blue' : 'badge-neutral'}">${esc(t.decision)}</span></td>
                   <td style="font-size:0.85rem;">${esc(t.loggedOutcome)}</td>
                 </tr>
               `).join('')}
             </tbody>
           </table>
+        </div>
+        <div class="mob-card-list" style="margin-top:0.65rem;" aria-label="Saved tour requests">
+          ${state.tours.map(t => `
+            <div class="mob-rec-card ${t.score >= 78 ? 'is-ok' : ''}">
+              <div class="mob-rec-head">
+                <div class="mob-rec-title-row">
+                  <strong>${esc(t.station)}</strong>
+                  ${tierBadgeHtml(t.tier)}
+                </div>
+                <strong style="font-family:var(--font-mono); font-size:0.84rem; flex-shrink:0;">${t.score}/100</strong>
+              </div>
+              <div class="mob-rec-body">
+                <div><strong>${esc(t.prospectName)}</strong></div>
+                <div style="font-size:0.83rem; margin-top:0.15rem;"><strong style="color:var(--green);">$${Number(t.prospectValue).toLocaleString()}</strong> &middot; ${esc(t.stage)}</div>
+              </div>
+              <div style="margin:0.15rem 0;">
+                <span class="badge is-wrap-ok ${t.score >= 78 ? 'badge-green' : t.score >= 56 ? 'badge-blue' : 'badge-neutral'}">${esc(t.decision)}</span>
+              </div>
+              <div class="mob-rec-outcome"><strong>Outcome:</strong> ${esc(t.loggedOutcome)}</div>
+            </div>
+          `).join('')}
         </div>
       </div>
     `;
@@ -1874,7 +1938,7 @@
       <div class="howto-strip">
         <strong>NPR Team View:</strong> Toggle the 4 permission boxes to test the outreach lock, or copy/print the internal 1-page summary for Director review.
       </div>
-      <div class="filter-bar">
+      <div class="filter-bar is-case-stack">
         ${state.cases.map(c => `<button type="button" class="pill-toggle ${c.id === activeCase.id ? 'is-active' : ''}" data-case-id="${c.id}">${esc(c.title)}</button>`).join('')}
       </div>
       <div class="gate-banner ${gate.unlocked ? 'gate-unlocked' : 'gate-locked'}">
@@ -1901,7 +1965,7 @@
         <div class="card card-accent" style="--card-accent:var(--npr-blue);">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.55rem;">
             <div><span class="eyebrow-pill eyebrow-blue">Internal Only · For Director Review</span><h3 style="margin-top:0.35rem;">1-Page Disagreement Summary</h3></div>
-            <div style="display:flex; gap:0.4rem;">
+            <div class="mob-btn-pair" style="display:flex; gap:0.45rem;">
               <button type="button" class="btn btn-npr-blue btn-sm" id="copyDirectorBriefBtn">Copy 1-Page Summary</button>
               <button type="button" class="btn btn-sm" id="printBriefBtn">Print</button>
             </div>
@@ -1976,7 +2040,7 @@
             <span style="font-size:0.82rem; color:var(--ink-muted);">Asked <strong>${activeCount} times</strong> this quarter</span>
           </div>
           <div class="code-preview" style="max-height:280px;">Subject: ${esc(rendered.subject)}\n\n${esc(rendered.body)}</div>
-          <div style="display:flex; gap:0.5rem; margin-top:0.85rem; flex-wrap:wrap;">
+          <div class="mob-btn-pair" style="display:flex; gap:0.5rem; margin-top:0.85rem; flex-wrap:wrap;">
             <button type="button" class="btn btn-npr-blue btn-sm" id="copyMacroBtn">Copy Reply</button>
             <button type="button" class="btn btn-sm" id="logMacroHitBtn">+ Count Another Email</button>
           </div>
@@ -2062,7 +2126,7 @@
       <div class="card" style="margin-top:1.15rem;">
         <h3 style="margin:0 0 0.25rem;">Shared Station Call &amp; Email Notes (Salesforce Style)</h3>
         <p style="font-size:0.85rem; color:var(--ink-muted); margin:0 0 0.9rem;">Quick cross-team notes so other NPR staff know what happened before calling the same station.</p>
-        <form id="crmLogForm" class="grid-4" style="margin-bottom:0.95rem; align-items:end;">
+        <form id="crmLogForm" class="grid-4 crm-log-form" style="margin-bottom:0.95rem; align-items:end;">
           <div class="field-group" style="margin:0;"><label for="crmStationIn">Station</label><input id="crmStationIn" class="input" placeholder="Example: KSND-FM" required></div>
           <div class="field-group" style="margin:0;">
             <label for="crmTierIn">Tier &amp; Contact Type</label>
@@ -2076,21 +2140,39 @@
           <div class="field-group" style="margin:0;"><label for="crmNoteIn">What Happened &amp; Next Step</label><input id="crmNoteIn" class="input" placeholder="Short, clear note..." required></div>
           <div><button type="submit" class="btn btn-npr-red" style="width:100%;">+ Save Station Note</button></div>
         </form>
-        <div class="table-wrap">
+        <div class="table-wrap is-desktop-table">
           <table>
             <thead><tr><th>Date</th><th>Station</th><th>Type</th><th>Note for NPR Teams</th><th>Owner</th></tr></thead>
             <tbody>
               ${state.crmLogs.map(log => `
                 <tr>
-                  <td style="font-family:var(--font-mono); font-size:0.8rem;">${esc(log.date)}</td>
+                  <td style="font-family:var(--font-mono); font-size:0.8rem; white-space:nowrap;">${esc(log.date)}</td>
                   <td><strong>${esc(log.station)}</strong><br>${tierBadgeHtml(log.tier)}</td>
                   <td><span class="badge ${String(log.mode).includes('Call This Station') ? 'badge-red' : 'badge-neutral'}">${esc(log.mode)}</span></td>
                   <td style="font-size:0.86rem;">${esc(log.summary)}</td>
-                  <td style="font-size:0.81rem; color:var(--ink-muted);">${esc(log.owner)}</td>
+                  <td style="font-size:0.81rem; color:var(--ink-muted); white-space:nowrap;">${esc(log.owner)}</td>
                 </tr>
               `).join('')}
             </tbody>
           </table>
+        </div>
+        <div class="mob-card-list" aria-label="Shared station notes">
+          ${state.crmLogs.map(log => `
+            <div class="mob-rec-card ${String(log.mode).includes('Call This Station') ? 'is-urgent' : ''}">
+              <div class="mob-rec-head">
+                <div class="mob-rec-title-row">
+                  <strong>${esc(log.station)}</strong>
+                  ${tierBadgeHtml(log.tier)}
+                </div>
+                <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--ink-soft); flex-shrink:0;">${esc(log.date)}</span>
+              </div>
+              <div class="mob-rec-body">${esc(log.summary)}</div>
+              <div class="mob-rec-foot" style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                <span class="badge ${String(log.mode).includes('Call This Station') ? 'badge-red' : 'badge-neutral'}">${esc(log.mode)}</span>
+                <span style="font-size:0.78rem; color:var(--ink-soft);">Owner: ${esc(log.owner)}</span>
+              </div>
+            </div>
+          `).join('')}
         </div>
       </div>
     `;

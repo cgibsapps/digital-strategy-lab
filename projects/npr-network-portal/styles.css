@@ -1427,7 +1427,7 @@ html, body {
   min-width: 0;
   max-width: 100%;
   overflow-wrap: break-word;
-  word-break: break-word;
+  word-break: normal;
 }
 
 /* Desktop defaults for mobile-only controls */
@@ -1793,7 +1793,8 @@ details.mobile-fold[open] > summary::after {
 
   .card { padding: 0.9rem 0.95rem; }
   .howto-strip { padding: 0.68rem 0.85rem; font-size: 0.84rem; margin-bottom: 0.9rem; }
-  .badge { white-space: normal; line-height: 1.25; }
+  .badge { white-space: nowrap; flex-shrink: 0; line-height: 1.25; }
+  .badge.is-wrap-ok { white-space: normal; word-break: normal; overflow-wrap: break-word; text-align: left; }
 
   /* Filters & Inputs: Full Width + 16px Font (No iOS Auto-Zoom) */
   .filter-bar { gap: 0.45rem; }
@@ -1852,4 +1853,291 @@ details.mobile-fold[open] > summary::after {
   .fun-section-box { padding: 1.05rem; }
 
   .site-footer { padding-bottom: 4.5rem; }
+}
+
+
+/* ==========================================================================
+   MOBILE POLISH v2: Contextual Module Cards, Clean Segmented Bars, Zero Word-Splitting
+   ========================================================================== */
+th, td, .btn, button, .badge {
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.mob-card-list { display: none; }
+
+/* /npr/ Decision Gate 2-Row Card (Zero Squished Badges on Any Width) */
+.gate-option-btn {
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.78rem 0.9rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+.gate-option-btn:hover { border-color: var(--npr-black); }
+.gate-option-btn.is-active {
+  border-color: var(--npr-black);
+  background: var(--npr-blue-soft);
+}
+.gate-opt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.gate-opt-cat {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+.gate-opt-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--npr-black);
+  line-height: 1.38;
+}
+
+/* Tab 01: Clean 3-Column Tier Segmented Control */
+.benefits-control-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.tier-seg-bar {
+  display: inline-grid;
+  grid-template-columns: repeat(3, minmax(112px, auto));
+  background: var(--surface-alt);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 3px;
+}
+.tier-seg-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.84rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.15;
+}
+.tier-seg-btn .tier-seg-yours {
+  font-size: 0.68rem;
+  font-weight: 700;
+  opacity: 0.72;
+  margin-top: 2px;
+}
+.tier-seg-btn.is-active {
+  background: var(--npr-black);
+  color: #FFFFFF;
+}
+.tier-seg-btn.is-active .tier-seg-yours {
+  color: #FCA5A5;
+  opacity: 1;
+}
+
+/* 4-Option Equal Pill Grid (Desktop inline flex, Mobile crisp 2x2) */
+.pill-grid-4 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+/* Mobile Record Card Component (Used by Tabs 03, 04, 05, 08) */
+.mob-rec-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-left: 4px solid var(--npr-blue);
+  border-radius: 9px;
+  padding: 0.8rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+.mob-rec-card.is-ok { border-left-color: var(--green); }
+.mob-rec-card.is-warn { border-left-color: var(--amber); }
+.mob-rec-card.is-urgent { border-left-color: var(--npr-red); }
+.mob-rec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.mob-rec-title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.mob-rec-pill-meta {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  background: var(--surface-alt);
+  padding: 0.18rem 0.5rem;
+  border-radius: 4px;
+}
+.mob-rec-body {
+  font-size: 0.87rem;
+  color: var(--ink);
+  line-height: 1.45;
+}
+.mob-rec-sub {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+.mob-rec-outcome {
+  font-size: 0.83rem;
+  color: var(--ink-muted);
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.48rem 0.65rem;
+}
+.mob-rec-actions-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.15rem;
+}
+.mob-status-btn {
+  width: 100%;
+  min-height: 42px;
+  font-weight: 800;
+}
+
+@media (max-width: 768px) {
+  /* Hide squished multi-column record tables; show phone-native cards */
+  .table-wrap.is-desktop-table { display: none !important; }
+  .mob-card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  /* Comparison tables keep real columns with comfortable horizontal swipe (never vertical letters!) */
+  .table-wrap.is-compare-matrix table {
+    min-width: 560px;
+  }
+  .table-wrap.is-compare-matrix th,
+  .table-wrap.is-compare-matrix td {
+    white-space: normal;
+    word-break: normal;
+    min-width: 120px;
+  }
+
+  /* Tab 01: Full-width 3-col tier segmented bar + full-width confirm button */
+  .benefits-control-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .tier-seg-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+  .tier-seg-btn {
+    min-height: 46px;
+    padding: 0.42rem 0.25rem;
+    font-size: 0.8rem;
+  }
+  .claim-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .claim-row .btn { width: 100%; }
+
+  /* Tabs 02 & 04: Crisp 2x2 equal pill grid (zero 3+1 orphans) */
+  .pill-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 0.45rem;
+  }
+  .pill-grid-4 .pill-toggle {
+    width: 100%;
+    min-height: 42px;
+    text-align: center;
+    padding: 0.4rem 0.45rem;
+  }
+
+  /* Tab 03: Single-row swipeable topic pills */
+  .filter-bar.is-swipe-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .filter-bar.is-swipe-pills::-webkit-scrollbar { display: none; }
+  .filter-bar.is-swipe-pills .pill-toggle { flex-shrink: 0; }
+
+  /* Tab 06: Full-width case selector buttons */
+  .filter-bar.is-case-stack {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .filter-bar.is-case-stack .pill-toggle {
+    width: 100%;
+    text-align: left;
+  }
+
+  /* Tab 08: Stack CRM log form 1-per-row instead of 2x2 KPI grid */
+  #crmLogForm.crm-log-form {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0.7rem;
+  }
+
+  /* Clean Full-Width / 50-50 Mobile Action Rows (Fixes IMG_2402 & IMG_2405) */
+  .mob-full-btn {
+    width: 100% !important;
+  }
+  .mob-btn-stack {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100%;
+  }
+  .mob-btn-stack .btn {
+    width: 100%;
+  }
+  .mob-btn-pair {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 0.5rem !important;
+  }
+  .mob-btn-pair .btn {
+    width: 100%;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 390px) {
+  .mob-btn-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

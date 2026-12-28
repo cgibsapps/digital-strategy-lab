@@ -2730,6 +2730,79 @@
         } catch { /* ignore */ }
     }
 
+
+    function enhanceMobileTables(root) {
+        try {
+            const scope = root && root.querySelectorAll ? root : document;
+            const tables = scope.tagName === 'TABLE' ? [scope] : Array.from(scope.querySelectorAll('table'));
+            for (const tbl of tables) {
+                if (!tbl || tbl.dataset.labMobTableDone === '1') continue;
+                // Skip tables that already have bespoke mobile card renderers or live inside drawers
+                if (tbl.closest('.is-desktop-roster, .is-desktop-table, .lab-bp-drawer, .lab-jargon-popover')) continue;
+
+                const headCells = Array.from(tbl.querySelectorAll('thead th'));
+                const bodyRows = Array.from(tbl.querySelectorAll('tbody tr'));
+                const colCount = headCells.length || (bodyRows[0] ? bodyRows[0].children.length : 0);
+                if (colCount < 3 || bodyRows.length === 0) continue;
+
+                tbl.dataset.labMobTableDone = '1';
+                const headers = headCells.map(th => th.textContent.replace(/\s+/g, ' ').trim());
+
+                // Heuristic: Is this an Action/Record table or a Numeric/Comparison matrix?
+                let hasInteractive = false;
+                let numericCells = 0;
+                let totalCells = 0;
+                let longNarrativeCells = 0;
+
+                bodyRows.slice(0, 8).forEach(tr => {
+                    Array.from(tr.children).forEach(td => {
+                        totalCells += 1;
+                        if (td.querySelector('button, select, input, textarea')) hasInteractive = true;
+                        const txt = td.textContent.replace(/\s+/g, ' ').trim();
+                        if (/^[\+\-\$€£~≈]?\d[\d,\.%\/\s\-x]*$/i.test(txt) || txt.length <= 8) numericCells += 1;
+                        if (txt.length >= 65) longNarrativeCells += 1;
+                    });
+                });
+
+                const numericRatio = totalCells ? (numericCells / totalCells) : 0;
+                const isActionRecordTable = (hasInteractive || longNarrativeCells >= 2) && colCount >= 4 && numericRatio < 0.55 && headers.length === colCount;
+
+                if (isActionRecordTable && !tbl.closest('.is-compare-matrix')) {
+                    bodyRows.forEach(tr => {
+                        Array.from(tr.children).forEach((td, i) => {
+                            if (!td.hasAttribute('data-label') && headers[i]) {
+                                td.setAttribute('data-label', headers[i]);
+                            }
+                        });
+                    });
+                    tbl.classList.add('lab-mob-card-table');
+                } else {
+                    // Comparison / Numeric Matrix: preserve columns inside clean touch-scroll wrapper with safe min-width
+                    const minW = Math.min(820, Math.max(480, colCount * 128));
+                    tbl.style.setProperty('--lab-table-min-w', minW + 'px');
+                    let wrap = tbl.parentElement;
+                    if (!wrap || (!wrap.classList.contains('table-wrap') && !wrap.classList.contains('lab-mob-table-scroll') && !/table.*wrap|scroll/i.test(wrap.className || ''))) {
+                        const div = document.createElement('div');
+                        div.className = 'lab-mob-table-scroll';
+                        tbl.parentNode.insertBefore(div, tbl);
+                        div.appendChild(tbl);
+                        wrap = div;
+                    } else {
+                        wrap.classList.add('lab-mob-table-scroll');
+                    }
+                    // Add subtle swipe cue right above wrapper if none exists yet
+                    const prev = wrap.previousElementSibling;
+                    if (!prev || (!prev.classList.contains('lab-mob-swipe-cue') && !prev.classList.contains('table-swipe-hint'))) {
+                        const cue = document.createElement('span');
+                        cue.className = 'lab-mob-swipe-cue';
+                        cue.textContent = '← Swipe left or right to view all columns →';
+                        wrap.parentNode.insertBefore(cue, wrap);
+                    }
+                }
+            }
+        } catch { /* ignore */ }
+    }
+
     function boot() {
         syncThemeClass();
         ensurePopover();
@@ -2757,7 +2830,7 @@
                     observer.disconnect();
                     syncThemeClass();
                     for (const r of pendingRoots) {
-                        if (r.isConnected) annotateRoot(r);
+                        if (r.isConnected) { annotateRoot(r); enhanceMobileTables(r); }
                     }
                     pendingRoots.clear();
                     observer.observe(document.body, { childList: true, subtree: true });
@@ -2766,6 +2839,7 @@
         });
 
         annotateRoot(document.body);
+        enhanceMobileTables(document.body);
         observer.observe(document.body, { childList: true, subtree: true });
         maybeLoadBlueprintDrawer();
     }
