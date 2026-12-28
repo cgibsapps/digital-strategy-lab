@@ -162,3 +162,26 @@ footer {
     border-top: 1px solid var(--border);
     color: var(--text-muted);
 }
+
+
+/* Mobile Reflow Polish for Standalone Editorial Tools */
+@media (max-width: 768px) {
+    .tool-container,
+    .page-wrap,
+    main {
+        max-width: 100%;
+        overflow-x: clip;
+    }
+    .lab-nav {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+    .tool-notes-drawer > summary {
+        min-height: 44px;
+        padding: 0.75rem 0.95rem;
+        font-size: 0.85rem;
+    }
+    table {
+        max-width: 100%;
+    }
+}

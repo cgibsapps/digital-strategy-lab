@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
-  <link rel="stylesheet" href="/projects/hit-the-post/styles.css?v=2">
+  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css?v=mobile1">
+  <link rel="stylesheet" href="/projects/hit-the-post/styles.css?v=mobile1">
 </head>
 <body data-track="discovery-matchers">
 
@@ -31,18 +31,19 @@
           <span class="blk-black"></span>
           <span class="blk-blue"></span>
         </span>
-        <nav class="rail-crumb" aria-label="Breadcrumb">
+        <nav class="rail-crumb rail-crumb-desktop" aria-label="Breadcrumb">
           <a href="/">&larr; Lab Home</a>
           <span aria-hidden="true">/</span>
           <a href="/npr/">NPR Showcase</a>
           <span aria-hidden="true">/</span>
           <span class="rail-title">Hit the Post</span>
         </nav>
+        <nav class="rail-crumb-mobile" aria-label="Mobile breadcrumb"><a href="/npr/">&larr; NPR</a> <span>/</span> <span>Hit the Post</span></nav>
       </div>
       <div class="rail-actions">
         <button type="button" class="btn btn-sm btn-on-dark" id="toggleSoundBtn">Studio Chimes: Off</button>
         <button type="button" class="btn btn-sm btn-on-dark" id="resetShiftBtn">Reset Shift</button>
-        <a href="/projects/pack-your-tiny-desk/" class="btn btn-sm btn-npr-blue">Try Tiny Desk Maker</a>
+        <a href="/projects/pack-your-tiny-desk/" class="btn btn-sm btn-npr-blue rail-desktop-only">Try Tiny Desk Maker</a>
       </div>
     </div>
   </header>
@@ -57,6 +58,12 @@
       </div>
       <a href="/npr/" class="btn btn-sm">&larr; Back to NPR Page</a>
     </section>
+
+    <!-- Sticky Compact Mobile Clock Bar -->
+    <div class="mob-mini-clock" aria-live="polite">
+      <span class="mob-mini-time" id="mobMiniClockTime">00:41.0</span>
+      <span class="mob-mini-gap" id="mobMiniClockGap">19.0s left to fill</span>
+    </div>
 
     <div class="controls-strip">
       <div class="round-pills" id="roundPills"></div>
@@ -136,8 +143,8 @@
 
   <div class="toast" id="htpToast" role="status" aria-live="polite"></div>
 
-  <script src="/assets/lab-jargon-tooltips.js?v=8" defer></script>
+  <script src="/assets/lab-jargon-tooltips.js?v=mobile1" defer></script>
   <script src="/projects/hit-the-post/data/scenarios.js?v=2"></script>
-  <script src="/projects/hit-the-post/js/app.js?v=2"></script>
+  <script src="/projects/hit-the-post/js/app.js?v=mobile1"></script>
 </body>
 </html>

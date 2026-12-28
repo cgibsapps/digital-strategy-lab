@@ -143,3 +143,37 @@ body.lab-jargon-dark .lab-jargon-tip:focus {
     background: rgba(14, 165, 233, 0.14);
     border-left-color: #38bdf8;
 }
+
+
+/* ==========================================================================
+   SITE-WIDE MOBILE REFLOW & ACCESSIBILITY SAFETY NET (WCAG 2.2 AA)
+   Loaded across standalone tools, workbenches, and showcase pages.
+   ========================================================================== */
+html, body {
+    overflow-x: clip;
+    max-width: 100%;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding-bottom: max(68px, env(safe-area-inset-bottom));
+    }
+    img, svg, canvas, video {
+        max-width: 100%;
+    }
+    pre, code {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    select,
+    textarea {
+        font-size: max(16px, 1rem);
+        max-width: 100%;
+    }
+    .lab-jargon-popover {
+        width: min(330px, calc(100vw - 24px));
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+}

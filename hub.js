@@ -681,9 +681,35 @@
         });
     }
 
+    const mobileNavBackdrop = document.getElementById('mobileNavBackdrop');
+    const openMobileNavBtn = document.getElementById('openMobileNavBtn');
+
     document.getElementById('openHiringBtn')?.addEventListener('click', () => openOverlay(hiringBackdrop));
     document.getElementById('stripHiringBtn')?.addEventListener('click', () => openOverlay(hiringBackdrop));
     document.getElementById('openAboutBtn')?.addEventListener('click', () => openOverlay(aboutBackdrop));
+
+    openMobileNavBtn?.addEventListener('click', () => {
+        const mobNp = document.getElementById('mobileNowPlaying');
+        const mainNp = document.getElementById('nowPlayingValue');
+        if (mobNp && mainNp) mobNp.textContent = mainNp.textContent;
+        openOverlay(mobileNavBackdrop);
+        openMobileNavBtn.setAttribute('aria-expanded', 'true');
+    });
+    document.getElementById('mobNavHiring')?.addEventListener('click', () => {
+        closeAllOverlays();
+        openOverlay(hiringBackdrop);
+    });
+    document.getElementById('mobNavAbout')?.addEventListener('click', () => {
+        closeAllOverlays();
+        openOverlay(aboutBackdrop);
+    });
+    document.getElementById('mobNavIndex')?.addEventListener('click', () => {
+        closeAllOverlays();
+        document.getElementById('jumpIndexBtn')?.click();
+    });
+    mobileNavBackdrop?.addEventListener('click', (e) => {
+        if (e.target === mobileNavBackdrop) closeAllOverlays();
+    });
 
     document.querySelectorAll('[data-close-overlay]').forEach(btn => {
         btn.addEventListener('click', closeAllOverlays);

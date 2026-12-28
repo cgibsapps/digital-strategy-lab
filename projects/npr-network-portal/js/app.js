@@ -212,6 +212,7 @@
   function renderAll() {
     renderViewSwitcher();
     renderTabs();
+    renderMobileToolBar();
     renderOrientation();
     renderStage();
   }
@@ -341,6 +342,81 @@
     list.querySelectorAll('[data-mod]').forEach(btn => {
       btn.addEventListener('click', () => setActiveModule(btn.dataset.mod, true));
     });
+  }
+
+  function isMobileViewport() {
+    return window.innerWidth <= 768;
+  }
+
+  function renderMobileToolBar() {
+    const visible = getVisibleModules();
+    const idx = visible.findIndex(m => m.id === activeModuleId);
+    const mod = visible[idx] || visible[0];
+    const isStationMode = state.preferredView === 'station';
+    const posEl = document.getElementById('mobPickerPos');
+    const nameEl = document.getElementById('mobPickerName');
+    const prevBtn = document.getElementById('mobPrevToolBtn');
+    const nextBtn = document.getElementById('mobNextToolBtn');
+    if (posEl) posEl.textContent = `${String(idx + 1).padStart(2, '0')}/${String(visible.length).padStart(2, '0')}`;
+    if (nameEl && mod) nameEl.textContent = isStationMode ? (mod.stationTitle || mod.teamTitle) : mod.teamTitle;
+    if (prevBtn) prevBtn.disabled = idx <= 0;
+    if (nextBtn) nextBtn.disabled = idx >= visible.length - 1;
+  }
+
+  function openMobileToolSheet() {
+    const sheet = document.getElementById('mobToolSheet');
+    const list = document.getElementById('mobSheetList');
+    const trigger = document.getElementById('mobOpenSheetBtn');
+    if (!sheet || !list) return;
+    const isStationMode = state.preferredView === 'station';
+    const visible = getVisibleModules();
+
+    const groups = isStationMode
+      ? [{ label: 'Station Tools (6)', items: visible }]
+      : [
+          { label: 'Station Benefits Page', items: visible.filter(m => m.viewScope === 'station-only') },
+          { label: 'Shared Tools (NPR Team & Station Views)', items: visible.filter(m => m.viewScope === 'both') },
+          { label: 'NPR Team Only (Hidden From Stations)', items: visible.filter(m => m.viewScope === 'team-only') }
+        ];
+
+    list.innerHTML = groups.filter(g => g.items.length).map(g => `
+      <div class="mob-sheet-group-label">${esc(g.label)}</div>
+      ${g.items.map(m => {
+        const isAct = m.id === activeModuleId;
+        const idx = visible.findIndex(x => x.id === m.id);
+        const num = isStationMode ? String(idx + 1).padStart(2, '0') : m.number;
+        const lbl = isStationMode ? (m.stationTitle || m.teamTitle) : m.teamTitle;
+        const sub = isStationMode ? m.stationSummary : m.teamSummary;
+        return `
+          <button type="button" class="mob-sheet-item ${isAct ? 'is-active' : ''}" data-sheet-mod="${m.id}">
+            <span class="mob-sheet-num">${num}</span>
+            <span class="mob-sheet-item-text">
+              <strong>${esc(lbl)}</strong>
+              <span>${esc(String(sub || '').slice(0, 78))}${String(sub || '').length > 78 ? '...' : ''}</span>
+            </span>
+          </button>
+        `;
+      }).join('')}
+    `).join('');
+
+    list.querySelectorAll('[data-sheet-mod]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        closeMobileToolSheet();
+        setActiveModule(btn.dataset.sheetMod, true);
+        const shell = document.querySelector('.portal-shell');
+        if (shell) shell.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    sheet.hidden = false;
+    if (trigger) trigger.setAttribute('aria-expanded', 'true');
+  }
+
+  function closeMobileToolSheet() {
+    const sheet = document.getElementById('mobToolSheet');
+    const trigger = document.getElementById('mobOpenSheetBtn');
+    if (sheet) sheet.hidden = true;
+    if (trigger) trigger.setAttribute('aria-expanded', 'false');
   }
 
   function renderOrientation() {
@@ -523,9 +599,11 @@
         <p style="font-size:0.84rem; color:var(--ink-muted); margin:0.9rem 0 0;"><strong>What if a deadline slips?</strong> ${esc(t.missedDeadlineNote)}</p>
       </div>
 
-      <div class="card">
-        <h3>Side-by-Side Comparison: All 3 Tiers</h3>
-        <div class="table-wrap" style="margin-top:0.6rem;">
+      <details class="mobile-fold" ${isMobileViewport() ? '' : 'open'}>
+        <summary>Side-by-Side Comparison: All 3 Tiers</summary>
+        <div class="mobile-fold-body">
+          <span class="table-swipe-hint">&larr; Swipe left or right to compare all 3 tiers &rarr;</span>
+          <div class="table-wrap">
           <table>
             <thead>
               <tr><th>Benefit or Rule</th><th>Collaboration</th><th>Music</th><th>Membership</th></tr>
@@ -541,8 +619,9 @@
               `).join('')}
             </tbody>
           </table>
+          </div>
         </div>
-      </div>
+      </details>
     `;
 
     stage.querySelectorAll('[data-pick-tier]').forEach(btn => {
@@ -790,8 +869,8 @@
       </div>
 
       <div class="split-layout">
-        <div>
-          <div class="table-wrap">
+        <div id="stationRosterTop">
+          <div class="table-wrap is-desktop-roster">
             <table>
               <thead>
                 <tr><th>Station (Example)</th><th>Tier</th><th>Done</th><th>What To Do Next</th></tr>
@@ -813,8 +892,32 @@
             </table>
           </div>
 
-          <div class="card card-muted" style="margin-top:1.15rem;">
-            <h4>Optional Basic Donor Data Matching Estimator</h4>
+          <!-- Phone-Native Tappable Station Cards (Replaces Cramped 4-Col Table on Mobile) -->
+          <div class="mob-station-list" aria-label="Stations list">
+            ${filtered.length ? filtered.map(({ station: s, eval: ev }) => `
+              <button type="button" class="mob-st-card ${ev.risk === 'human-call' ? 'is-urgent' : ''} ${s.id === sel.id ? 'is-selected' : ''}" data-select-station="${s.id}" data-mob-jump="1">
+                <div class="mob-st-top">
+                  <div>
+                    <div class="mob-st-title">${esc(s.callLetters)} &middot; ${esc(s.name.replace(' (Example)', ''))}</div>
+                    <div class="mob-st-meta">${esc(s.devLead)} &middot; ${esc(s.staffSize)}</div>
+                    ${s.helpCallRequested ? `<span class="call-flag-pill">Requested 10-Min Call</span>` : ''}
+                  </div>
+                  <strong style="font-family:var(--font-mono); font-size:0.84rem; flex-shrink:0;">${ev.score}%</strong>
+                </div>
+                <div class="mob-st-foot">
+                  <div style="display:flex; gap:0.35rem; flex-wrap:wrap; align-items:center;">
+                    ${tierBadgeHtml(s.tier)}
+                    <span style="font-size:0.76rem; color:var(--ink-soft);">${s.daysToDeadline}d left</span>
+                  </div>
+                  ${routeBadgeHtml(ev.route, ev.routeLabel)}
+                </div>
+              </button>
+            `).join('') : `<div class="card" style="text-align:center; color:var(--ink-muted);">No stations match that filter.</div>`}
+          </div>
+
+          <details class="mobile-fold" ${isMobileViewport() ? '' : 'open'}>
+            <summary>Optional Basic Donor Data Matching Estimator</summary>
+            <div class="mobile-fold-body">
             <p style="font-size:0.86rem; color:var(--ink-muted); margin-top:0;">Move the sliders to show a station roughly how many shared supporters they might discover. Numbers are illustrative estimates.</p>
             <div class="grid-3">
               <div class="field-group">
@@ -837,10 +940,12 @@
               <div class="kpi-tile"><div class="kpi-label">Good Joint Matches</div><div class="kpi-value">${lift.collaborativePool}</div><div class="kpi-sub">Only contacted with station "yes"</div></div>
               <div class="kpi-tile"><div class="kpi-label">Rough Extra Giving</div><div class="kpi-value" style="color:var(--green);">~$${lift.conservativeLift.toLocaleString()}</div><div class="kpi-sub">Illustrative range</div></div>
             </div>
-          </div>
+            </div>
+          </details>
         </div>
 
-        <div class="card card-accent" style="--card-accent:${selEval.risk === 'human-call' ? 'var(--npr-red)' : 'var(--npr-blue)'};">
+        <div class="card card-accent" id="selectedStationDetailCard" style="--card-accent:${selEval.risk === 'human-call' ? 'var(--npr-red)' : 'var(--npr-blue)'};">
+          <button type="button" class="btn btn-sm mob-back-list-btn" id="mobBackToStationsBtn">&larr; Back to All Stations</button>
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.6rem; flex-wrap:wrap;">
             <div>
               <span class="eyebrow-pill">${esc(sel.callLetters)} · ${esc(sel.tier)} Tier</span>
@@ -909,7 +1014,20 @@
       if (ref) { ref.focus(); ref.setSelectionRange(ref.value.length, ref.value.length); }
     });
     stage.querySelectorAll('[data-select-station]').forEach(row => {
-      row.addEventListener('click', () => { state.selectedStationId = row.dataset.selectStation; persist(); renderTeamReadinessView(stage); });
+      row.addEventListener('click', () => {
+        const shouldScroll = row.dataset.mobJump === '1';
+        state.selectedStationId = row.dataset.selectStation;
+        persist();
+        renderTeamReadinessView(stage);
+        if (shouldScroll) {
+          const det = document.getElementById('selectedStationDetailCard');
+          if (det) det.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+    const backListBtn = document.getElementById('mobBackToStationsBtn');
+    if (backListBtn) backListBtn.addEventListener('click', () => {
+      document.getElementById('stationRosterTop')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     stage.querySelectorAll('[data-toggle-check]').forEach(cb => {
       cb.addEventListener('change', () => {
@@ -955,8 +1073,9 @@
   function renderAccessPathsBlock(isStation) {
     const st = getActiveStation();
     return `
-      <div class="card card-muted" style="margin-bottom:1.15rem;">
-        <h3 style="margin-bottom:0.25rem;">How Stations Access the Shared Resource Library (No Login Needed)</h3>
+      <details class="mobile-fold" style="margin-top:0; margin-bottom:1.1rem;" ${isMobileViewport() ? '' : 'open'}>
+        <summary>How Stations Access the Library (3 Entry Paths)</summary>
+        <div class="mobile-fold-body">
         <p style="font-size:0.86rem; color:var(--ink-muted); margin:0;">Stations reach the library in one click from three places they already use. Test any path below to open the updated Collaborative Fundraising Guidelines:</p>
 
         <div class="access-paths-grid">
@@ -1001,7 +1120,8 @@
           </div>
         </div>
         ${isStation ? `<p style="font-size:0.8rem; color:var(--ink-muted); margin:0;">Clicking any button above opens the updated <strong>Collaborative Fundraising Guidelines</strong> and logs <strong>${esc(st.callLetters)}</strong> as having accessed the library this month.</p>` : `<p style="font-size:0.8rem; color:var(--ink-muted); margin:0;">Switch to <strong>Local Station View</strong> as an unvisited station (like <strong>KSND-FM</strong> or <strong>KPLN-FM</strong>) and open any guide to watch the 50% Month-1 counter update live.</p>`}
-      </div>
+        </div>
+      </details>
     `;
   }
 
@@ -2058,6 +2178,50 @@
       markStationRepoAccessed(st, 'Monthly newsletter link');
     }
 
+    const stepPrev = () => {
+      const vis = getVisibleModules();
+      const idx = vis.findIndex(m => m.id === activeModuleId);
+      if (idx > 0) setActiveModule(vis[idx - 1].id, true);
+    };
+    const stepNext = () => {
+      const vis = getVisibleModules();
+      const idx = vis.findIndex(m => m.id === activeModuleId);
+      if (idx < vis.length - 1) setActiveModule(vis[idx + 1].id, true);
+    };
+    document.getElementById('mobPrevToolBtn')?.addEventListener('click', stepPrev);
+    document.getElementById('mobNextToolBtn')?.addEventListener('click', stepNext);
+    document.getElementById('mobOpenSheetBtn')?.addEventListener('click', openMobileToolSheet);
+    document.getElementById('closeMobSheetBtn')?.addEventListener('click', closeMobileToolSheet);
+    document.getElementById('mobToolSheet')?.addEventListener('click', e => { if (e.target.id === 'mobToolSheet') closeMobileToolSheet(); });
+
+    const mobMoreBtn = document.getElementById('mobMoreMenuBtn');
+    const mobMoreDrop = document.getElementById('mobMoreDropdown');
+    if (mobMoreBtn && mobMoreDrop) {
+      mobMoreBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        const open = mobMoreDrop.hidden;
+        mobMoreDrop.hidden = !open;
+        mobMoreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.addEventListener('click', e => {
+        if (!mobMoreDrop.hidden && !mobMoreDrop.contains(e.target) && e.target !== mobMoreBtn) {
+          mobMoreDrop.hidden = true;
+          mobMoreBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+    document.getElementById('mobCopyLinkBtn')?.addEventListener('click', () => {
+      if (mobMoreDrop) mobMoreDrop.hidden = true;
+      copyText(window.location.href, 'Direct link copied!');
+    });
+    document.getElementById('mobResetDemoBtn')?.addEventListener('click', () => {
+      if (mobMoreDrop) mobMoreDrop.hidden = true;
+      ENGINE.resetState();
+      state = ENGINE.loadState(DEFAULT_STATE);
+      renderAll();
+      showToast('All example data reset');
+    });
+
     document.getElementById('prevModuleBtn')?.addEventListener('click', () => {
       const vis = getVisibleModules();
       const idx = vis.findIndex(m => m.id === activeModuleId);
@@ -2087,6 +2251,7 @@
     document.getElementById('guideModal')?.addEventListener('click', e => { if (e.target.id === 'guideModal') closeGuideModal(); });
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
+        const ms = document.getElementById('mobToolSheet'); if (ms && !ms.hidden) { closeMobileToolSheet(); return; }
         const tm = document.getElementById('tourModal');
         const gm = document.getElementById('guideModal');
         if (gm && !gm.hidden) closeGuideModal();

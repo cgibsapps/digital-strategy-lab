@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
-  <link rel="stylesheet" href="/projects/npr-network-portal/styles.css?v=7">
+  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css?v=mobile1">
+  <link rel="stylesheet" href="/projects/npr-network-portal/styles.css?v=mobile1">
 </head>
 <body data-track="teams-campaigns">
 
@@ -31,18 +31,32 @@
           <span class="blk-black"></span>
           <span class="blk-blue"></span>
         </span>
-        <nav class="rail-crumb" aria-label="Breadcrumb">
+        <nav class="rail-crumb rail-crumb-desktop" aria-label="Breadcrumb">
           <a href="/">&larr; Lab Home</a>
           <span aria-hidden="true">/</span>
           <a href="/npr/">NPR Overview</a>
           <span aria-hidden="true">/</span>
           <span class="rail-title">Station Portal</span>
         </nav>
+        <nav class="rail-crumb-mobile" aria-label="Mobile breadcrumb">
+          <a href="/npr/">&larr; NPR</a>
+          <span aria-hidden="true">/</span>
+          <span>Station Portal</span>
+        </nav>
       </div>
       <div class="rail-actions">
-        <button type="button" class="btn btn-sm btn-on-dark" id="copyDeepLinkBtn">Copy Tool Link</button>
-        <button type="button" class="btn btn-sm btn-on-dark" id="resetDemoBtn">Reset Examples</button>
-        <button type="button" class="btn btn-sm btn-npr-red" id="openTourBtn">? Quick Intro</button>
+        <button type="button" class="btn btn-sm btn-on-dark rail-desktop-only" id="copyDeepLinkBtn">Copy Tool Link</button>
+        <button type="button" class="btn btn-sm btn-on-dark rail-desktop-only" id="resetDemoBtn">Reset Examples</button>
+        <button type="button" class="btn btn-sm btn-npr-red" id="openTourBtn">? Intro</button>
+        <div class="rail-mobile-menu-wrap">
+          <button type="button" class="btn btn-sm btn-on-dark" id="mobMoreMenuBtn" aria-haspopup="menu" aria-expanded="false" aria-label="More portal actions">&ctdot;</button>
+          <div class="rail-mobile-dropdown" id="mobMoreDropdown" role="menu" hidden>
+            <button type="button" class="rail-drop-item" role="menuitem" id="mobCopyLinkBtn">Copy Direct Tool Link</button>
+            <button type="button" class="rail-drop-item" role="menuitem" id="mobResetDemoBtn">Reset Example Data</button>
+            <a href="/npr/" class="rail-drop-item" role="menuitem">NPR Overview Page</a>
+            <a href="/" class="rail-drop-item" role="menuitem">Main Lab Home</a>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -56,7 +70,7 @@
             <strong>01 Tier Benefits</strong> is for stations, <strong>02 to 06</strong> serve both NPR staff and stations, and <strong>07 to 08</strong> stay internal for the NPR team. All station names and numbers are examples.
           </p>
         </div>
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <div class="portal-header-links" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
           <a href="/npr/" class="btn btn-sm btn-dark">NPR Overview</a>
           <a href="/" class="btn btn-sm">Back to Main Lab</a>
         </div>
@@ -66,6 +80,17 @@
     <section class="view-switcher-bar" id="viewSwitcherBar" aria-label="View scope and switcher"></section>
 
     <section class="portal-shell" aria-label="NPR Station Fundraising Portal">
+      <!-- Sticky Phone Tool Switcher (Opens Native Bottom Sheet) -->
+      <div class="mob-tool-bar" id="mobToolBar" aria-label="Switch portal tool">
+        <button type="button" class="mob-step-btn" id="mobPrevToolBtn" aria-label="Previous tool">&lsaquo;</button>
+        <button type="button" class="mob-picker-btn" id="mobOpenSheetBtn" aria-haspopup="dialog" aria-expanded="false">
+          <span class="mob-picker-pos" id="mobPickerPos">02/08</span>
+          <span class="mob-picker-name" id="mobPickerName">Station Deadline Tracker</span>
+          <span class="mob-picker-caret" aria-hidden="true">&#9662;</span>
+        </button>
+        <button type="button" class="mob-step-btn" id="mobNextToolBtn" aria-label="Next tool">&rsaquo;</button>
+      </div>
+
       <div class="tab-rail">
         <div class="tab-rail-meta">
           <span class="tab-rail-label" id="tabRailCounter">NPR TEAM VIEW &middot; 1 OF 8 TOOLS</span>
@@ -134,11 +159,23 @@
     </div>
   </div>
 
+  <!-- Mobile Bottom-Sheet Tool Picker -->
+  <div class="mob-sheet-backdrop" id="mobToolSheet" role="dialog" aria-modal="true" aria-labelledby="mobSheetTitle" hidden>
+    <div class="mob-sheet-card">
+      <div class="mob-sheet-handle" aria-hidden="true"></div>
+      <div class="mob-sheet-head">
+        <h3 id="mobSheetTitle">Switch Portal Tool</h3>
+        <button type="button" class="btn btn-sm" id="closeMobSheetBtn" aria-label="Close tool list">&times; Close</button>
+      </div>
+      <div class="mob-sheet-list" id="mobSheetList"></div>
+    </div>
+  </div>
+
   <div class="toast" id="portalToast" role="status" aria-live="polite"></div>
 
-  <script src="/assets/lab-jargon-tooltips.js?v=8" defer></script>
-  <script src="/projects/npr-network-portal/data/portal-data.js?v=6"></script>
-  <script src="/projects/npr-network-portal/js/engine.js?v=6"></script>
-  <script src="/projects/npr-network-portal/js/app.js?v=6"></script>
+  <script src="/assets/lab-jargon-tooltips.js?v=mobile1" defer></script>
+  <script src="/projects/npr-network-portal/data/portal-data.js?v=mobile1"></script>
+  <script src="/projects/npr-network-portal/js/engine.js?v=mobile1"></script>
+  <script src="/projects/npr-network-portal/js/app.js?v=mobile1"></script>
 </body>
 </html>

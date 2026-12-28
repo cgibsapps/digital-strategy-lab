@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
-  <link rel="stylesheet" href="/projects/pack-your-tiny-desk/styles.css?v=2">
+  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css?v=mobile1">
+  <link rel="stylesheet" href="/projects/pack-your-tiny-desk/styles.css?v=mobile1">
 </head>
 <body data-track="discovery-matchers">
 
@@ -31,18 +31,19 @@
           <span class="blk-black"></span>
           <span class="blk-blue"></span>
         </span>
-        <nav class="rail-crumb" aria-label="Breadcrumb">
+        <nav class="rail-crumb rail-crumb-desktop" aria-label="Breadcrumb">
           <a href="/">&larr; Lab Home</a>
           <span aria-hidden="true">/</span>
           <a href="/npr/">NPR Showcase</a>
           <span aria-hidden="true">/</span>
           <span class="rail-title">Pack Your Tiny Desk</span>
         </nav>
+        <nav class="rail-crumb-mobile" aria-label="Mobile breadcrumb"><a href="/npr/">&larr; NPR</a> <span>/</span> <span>Tiny Desk</span></nav>
       </div>
       <div class="rail-actions">
-        <button type="button" class="btn btn-sm btn-on-dark" id="copyCardBtn">Copy Text Card</button>
+        <button type="button" class="btn btn-sm btn-on-dark rail-desktop-only" id="copyCardBtn">Copy Text Card</button>
         <button type="button" class="btn btn-sm btn-npr-red" id="downloadPosterBtn">Download Poster PNG</button>
-        <a href="/projects/hit-the-post/" class="btn btn-sm btn-npr-blue">Try Hit the Post</a>
+        <a href="/projects/hit-the-post/" class="btn btn-sm btn-npr-blue rail-desktop-only">Try Hit the Post</a>
       </div>
     </div>
   </header>
@@ -143,7 +144,7 @@
 
   <div class="toast" id="ptdToast" role="status" aria-live="polite"></div>
 
-  <script src="/assets/lab-jargon-tooltips.js?v=8" defer></script>
+  <script src="/assets/lab-jargon-tooltips.js?v=mobile1" defer></script>
   <script src="/projects/pack-your-tiny-desk/data/desk-data.js?v=2"></script>
   <script src="/projects/pack-your-tiny-desk/js/app.js?v=2"></script>
 </body>

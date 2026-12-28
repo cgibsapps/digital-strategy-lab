@@ -283,6 +283,17 @@
       ledTimeEl.classList.toggle('is-over', total > DATA.winMax);
     }
 
+    const mobTimeEl = document.getElementById('mobMiniClockTime');
+    const mobGapEl = document.getElementById('mobMiniClockGap');
+    if (mobTimeEl) {
+      mobTimeEl.textContent = formatClock(total);
+      mobTimeEl.classList.toggle('is-perfect', total >= DATA.winMin && total <= DATA.winMax);
+      mobTimeEl.classList.toggle('is-over', total > DATA.winMax);
+    }
+    if (mobGapEl) {
+      mobGapEl.textContent = (total >= DATA.winMin && total <= DATA.winMax) ? 'SWEET SPOT!' : (gap > 0 ? `${gap.toFixed(1)}s left` : `+${Math.abs(gap).toFixed(1)}s OVER`);
+    }
+
     if (ledDeltaEl) {
       if (total >= DATA.winMin && total <= DATA.winMax) {
         ledDeltaEl.textContent = 'IN THE SWEET SPOT (59.0s – 60.0s)';

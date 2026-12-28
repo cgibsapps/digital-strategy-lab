@@ -297,3 +297,41 @@ a:hover { text-decoration: underline; }
   gap: 0.4rem;
   margin-top: 0.4rem;
 }
+
+
+/* ---------- Pack Your Tiny Desk Mobile Polish (Zero Overflow + 44px Targets) ---------- */
+html, body { overflow-x: clip; max-width: 100%; }
+.rail-crumb-mobile { display: none; }
+.builder-grid > * { min-width: 0; max-width: 100%; }
+
+@media (max-width: 768px) {
+  .container { width: 100%; padding: 0 0.85rem; }
+  .top-rail-inner { min-height: 50px; padding: 0.3rem 0; flex-wrap: nowrap; }
+  .rail-crumb-desktop { display: none; }
+  .rail-crumb-mobile { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.86rem; font-weight: 700; color: #FFFFFF; }
+  .rail-crumb-mobile a { color: #DCE2E8; }
+  .rail-desktop-only { display: none !important; }
+  .rail-actions .btn { min-height: 38px; padding: 0.32rem 0.62rem; font-size: 0.76rem; }
+
+  .intro-header { padding: 0.95rem 0 0.7rem; }
+  .intro-header h1 { font-size: 1.5rem; }
+  .intro-sub { font-size: 0.88rem; }
+
+  .preset-bar { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .preset-pill { flex-shrink: 0; min-height: 38px; }
+
+  .desk-svg-wrap { padding: 0.6rem 0.5rem 0.35rem; }
+  .shelf-story-bar { padding: 0.75rem 0.85rem; }
+  .shelf-story-text { min-width: 0; width: 100%; font-size: 0.85rem; }
+
+  .builder-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 0.9rem; }
+  .panel { padding: 0.95rem; }
+  .shelf-picker-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 0.45rem; }
+  .shelf-obj-btn { min-height: 76px; padding: 0.45rem 0.3rem; }
+  .input { font-size: 16px !important; min-height: 44px; }
+  .search-row { flex-direction: column; }
+  .search-row .btn { width: 100%; min-height: 44px; }
+  .song-slot { flex-wrap: wrap; }
+  .btn { min-height: 42px; }
+  .site-footer { padding-bottom: 4.5rem; }
+}

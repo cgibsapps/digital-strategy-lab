@@ -2719,12 +2719,12 @@
                 const link = document.createElement('link');
                 link.id = 'lab-blueprint-css';
                 link.rel = 'stylesheet';
-                link.href = '/assets/lab-blueprint-drawer.css';
+                link.href = '/assets/lab-blueprint-drawer.css?v=mobile1';
                 document.head.appendChild(link);
             }
             const script = document.createElement('script');
             script.id = 'lab-blueprint-script';
-            script.src = '/assets/lab-blueprint-drawer.js?v=5';
+            script.src = '/assets/lab-blueprint-drawer.js?v=mobile1';
             script.defer = true;
             document.head.appendChild(script);
         } catch { /* ignore */ }

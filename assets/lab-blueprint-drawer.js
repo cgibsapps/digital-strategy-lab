@@ -1030,7 +1030,7 @@
         wrap.className = 'lab-bp-fab-wrap no-jargon-tips';
         wrap.innerHTML = `
             <button type="button" class="lab-bp-fab is-xray-fab" data-lab-xray-toggle="1" data-lab-xray-label="short" aria-label="Inspect elements on this page">X-Ray</button>
-            <button type="button" class="lab-bp-fab" id="labBpFabBtn" aria-label="Open How It's Built plain-English guide">How It's Built</button>
+            <button type="button" class="lab-bp-fab" id="labBpFabBtn" aria-label="Open How It's Built and X-Ray guide"><span class="lab-bp-fab-icon" aria-hidden="true">i</span><span class="lab-bp-fab-text">How It's Built</span></button>
         `;
         document.body.appendChild(wrap);
 

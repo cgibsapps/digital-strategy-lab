@@ -1913,3 +1913,284 @@ body {
         padding: 0.34rem 0.5rem;
     }
 }
+
+
+/* ==========================================================================
+   MOBILE-FIRST REFLOW & ACCESSIBILITY OVERHAUL (WCAG 2.2 AA / 320px–768px)
+   ========================================================================== */
+html, body {
+    overflow-x: clip;
+    max-width: 100%;
+}
+
+.is-mobile-menu-btn {
+    display: none;
+}
+
+.mobile-nav-sheet {
+    width: min(460px, 100%);
+    background: var(--card-bg);
+    border-radius: 18px 18px 0 0;
+    border-top: 3px solid var(--accent);
+    box-shadow: 0 -14px 40px rgba(24, 23, 21, 0.25);
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+    max-height: 86vh;
+    overflow-y: auto;
+}
+
+.mobile-sheet-handle {
+    width: 40px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--border-strong);
+    margin: 0.6rem auto 0.2rem;
+}
+
+.mobile-nav-body {
+    padding: 0.35rem 1rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.mobile-nav-row {
+    appearance: none;
+    width: 100%;
+    min-height: 54px;
+    padding: 0.7rem 0.95rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-strong);
+    background: var(--card-bg);
+    color: var(--text-primary);
+    font-family: inherit;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    cursor: pointer;
+}
+
+.mobile-nav-row.is-primary {
+    background: #181715;
+    color: #fffefb;
+    border-color: #181715;
+}
+
+.mobile-nav-row strong {
+    display: block;
+    font-size: 0.94rem;
+    font-weight: 800;
+}
+
+.mobile-nav-row small {
+    display: block;
+    font-size: 0.78rem;
+    opacity: 0.78;
+    margin-top: 0.1rem;
+}
+
+.mobile-nav-spotify {
+    margin-top: 0.35rem;
+    padding: 0.75rem 0.95rem;
+    border-radius: 10px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+}
+
+.mobile-nav-spotify strong {
+    font-size: 0.88rem;
+    color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 0.95rem;
+        max-width: 100%;
+    }
+
+    /* Single-row 54px masthead: zero horizontal collision or clipping */
+    .masthead-inner {
+        padding: 0.45rem 0.85rem;
+        gap: 0.5rem;
+        min-height: 54px;
+        max-width: 100%;
+    }
+    .masthead-left {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+    }
+    .brand-lockup {
+        min-width: 0;
+        flex-shrink: 1;
+        overflow: hidden;
+    }
+    .brand-copy {
+        min-width: 0;
+        overflow: hidden;
+    }
+    .brand-copy strong {
+        font-size: 0.92rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: block;
+    }
+    .masthead-actions {
+        gap: 0.4rem;
+        flex-shrink: 0;
+    }
+    .mast-btn.is-desktop-only {
+        display: none !important;
+    }
+    .mast-btn.is-mobile-menu-btn {
+        display: inline-flex;
+        min-height: 40px;
+        padding: 0.42rem 0.75rem;
+        font-size: 0.82rem;
+        background: #181715;
+        color: #fffefb;
+        border-color: #181715;
+    }
+    .mast-btn.is-wander {
+        min-height: 40px;
+        padding: 0.42rem 0.72rem;
+        font-size: 0.82rem;
+    }
+
+    /* Tight, readable Front Porch */
+    .front-porch {
+        padding: 1.15rem 0 0.85rem;
+    }
+    .porch-kicker {
+        font-size: 0.66rem;
+        line-height: 1.45;
+        letter-spacing: 0.05em;
+    }
+    .porch-header h1 {
+        font-size: clamp(1.65rem, 7.2vw, 2.15rem);
+        line-height: 1.14;
+        overflow-wrap: break-word;
+    }
+    .porch-sub {
+        font-size: 0.94rem;
+        line-height: 1.5;
+    }
+
+    /* Concierge search: 16px input stops iOS auto-zoom, clean 44px button */
+    .concierge-form {
+        padding: 0.35rem 0.35rem 0.35rem 0.7rem;
+        gap: 0.35rem;
+        max-width: 100%;
+    }
+    .concierge-input {
+        font-size: 16px !important;
+        min-height: 40px;
+    }
+    .concierge-submit {
+        min-height: 40px;
+        padding: 0.5rem 0.78rem;
+        font-size: 0.82rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+    .concierge-clear {
+        min-width: 34px;
+        min-height: 34px;
+    }
+
+    /* Single-row swipeable prompt chips instead of 4-row wrapped wall */
+    .concierge-prompts {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        justify-content: flex-start;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 4px;
+        margin-left: -0.95rem;
+        margin-right: -0.95rem;
+        padding-left: 0.95rem;
+        padding-right: 0.95rem;
+    }
+    .concierge-prompts::-webkit-scrollbar {
+        display: none;
+    }
+    .prompt-chip {
+        flex-shrink: 0;
+        min-height: 36px;
+        padding: 0.42rem 0.82rem;
+        font-size: 0.8rem;
+    }
+
+    /* Two Doors segmented toggle & cards */
+    .door-view-pills {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 100%;
+    }
+    .door-pill {
+        min-height: 40px;
+        padding: 0.4rem 0.35rem;
+        font-size: 0.74rem;
+        text-align: center;
+        white-space: normal;
+        line-height: 1.2;
+    }
+
+    /* Force minmax(0, 1fr) on ALL homepage grids to eliminate right-edge overflow */
+    .two-doors-grid,
+    .district-grid,
+    .index-grid,
+    .concierge-nearby-grid,
+    .drawer-packs-grid,
+    .off-clock-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+    .two-doors-grid > *,
+    .district-grid > *,
+    .index-grid > *,
+    .concierge-nearby-grid > *,
+    .landmark-card,
+    .idx-card,
+    .concierge-results,
+    .job-pack-banner,
+    .wander-strip,
+    .index-bar {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .door-card {
+        padding: 1rem 1.05rem;
+    }
+    .landmark-card {
+        padding: 1rem 1.05rem;
+    }
+    .landmark-actions .btn,
+    .wander-strip-actions .btn,
+    .index-bar-actions .btn,
+    .job-pack-actions .btn {
+        min-height: 44px;
+    }
+    .index-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+    }
+    .idx-pill {
+        flex-shrink: 0;
+        min-height: 38px;
+    }
+    .index-filter-input {
+        font-size: 16px !important;
+        min-height: 44px;
+    }
+    .lab-footer {
+        padding-bottom: 5.5rem;
+    }
+}

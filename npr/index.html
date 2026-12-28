@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
-  <link rel="stylesheet" href="/projects/npr-network-portal/styles.css?v=7">
+  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css?v=mobile1">
+  <link rel="stylesheet" href="/projects/npr-network-portal/styles.css?v=mobile1">
 </head>
 <body data-track="teams-campaigns">
 
@@ -31,15 +31,20 @@
           <span class="blk-black"></span>
           <span class="blk-blue"></span>
         </span>
-        <nav class="rail-crumb" aria-label="Breadcrumb">
+        <nav class="rail-crumb rail-crumb-desktop" aria-label="Breadcrumb">
           <a href="/">&larr; Christian&rsquo;s Main Lab</a>
           <span aria-hidden="true">/</span>
           <span class="rail-title">NPR Station Fundraising Tools</span>
         </nav>
+        <nav class="rail-crumb-mobile" aria-label="Mobile breadcrumb">
+          <a href="/">&larr; Lab</a>
+          <span aria-hidden="true">/</span>
+          <span>NPR</span>
+        </nav>
       </div>
       <div class="rail-actions">
-        <a href="/projects/npr-network-portal/?view=team&amp;module=readiness" class="btn btn-sm btn-on-dark">NPR Team View</a>
-        <a href="/projects/npr-network-portal/?view=station&amp;module=benefits" class="btn btn-sm btn-npr-blue">Station View</a>
+        <a href="/projects/npr-network-portal/?view=team&amp;module=readiness" class="btn btn-sm btn-on-dark rail-desktop-only">NPR Team View</a>
+        <a href="/projects/npr-network-portal/?view=station&amp;module=benefits" class="btn btn-sm btn-npr-blue">Open Portal</a>
       </div>
     </div>
   </header>
@@ -233,8 +238,8 @@
     <div id="nprWhyPopText"></div>
   </div>
 
-  <script src="/assets/lab-jargon-tooltips.js?v=8" defer></script>
-  <script src="/projects/npr-network-portal/data/portal-data.js?v=6"></script>
+  <script src="/assets/lab-jargon-tooltips.js?v=mobile1" defer></script>
+  <script src="/projects/npr-network-portal/data/portal-data.js?v=mobile1"></script>
   <script>
     (function () {
       const DATA = window.NPR_PORTAL_DATA;
@@ -276,7 +281,7 @@
         }).join('');
 
         list.querySelectorAll('[data-gate-id]').forEach(btn => {
-          btn.addEventListener('click', () => { activeGateId = btn.dataset.gateId; renderGate(); });
+          btn.addEventListener('click', () => { activeGateId = btn.dataset.gateId; renderGate(); if (window.innerWidth <= 768) { document.getElementById('gateVerdictCard')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } });
         });
 
         const cur = scenarios.find(x => x.id === activeGateId) || scenarios[0];

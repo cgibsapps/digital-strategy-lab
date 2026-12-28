@@ -788,3 +788,50 @@ html.lab-jargon-dark .lab-bp-fab.is-xray-fab.is-active {
         display: none !important;
     }
 }
+
+
+/* ---------- Mobile Unobtrusive FAB (44x44 WCAG Touch Target, Never Blocks Content) ---------- */
+.lab-bp-fab-icon {
+    display: none;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: 800;
+    font-size: 1.05rem;
+    line-height: 1;
+}
+
+@media (max-width: 768px) {
+    .lab-bp-drawer {
+        width: 100vw;
+        max-width: 100vw;
+    }
+    .lab-bp-fab-wrap {
+        right: 12px;
+        bottom: calc(14px + env(safe-area-inset-bottom));
+        gap: 0;
+    }
+    .lab-bp-fab.is-xray-fab {
+        display: none !important;
+    }
+    .lab-bp-fab#labBpFabBtn {
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border-radius: 50%;
+        justify-content: center;
+        opacity: 0.90;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.28);
+    }
+    .lab-bp-fab#labBpFabBtn .lab-bp-fab-text {
+        display: none;
+    }
+    .lab-bp-fab#labBpFabBtn .lab-bp-fab-icon {
+        display: inline-block;
+    }
+    .lab-xray-banner {
+        width: calc(100vw - 20px);
+        max-width: calc(100vw - 20px);
+        font-size: 0.76rem;
+        padding: 0.5rem 0.7rem;
+    }
+}

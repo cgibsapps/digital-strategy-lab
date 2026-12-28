@@ -1117,11 +1117,59 @@
                         }
                         body.embed-mode h1 { font-size: 1.3rem !important; line-height: 1.2 !important; }
                         body.embed-mode h2 { font-size: 1.1rem !important; line-height: 1.25 !important; }
+                        html, body, body.embed-mode {
+                            overflow-x: clip !important;
+                            max-width: 100% !important;
+                        }
+                        body.embed-mode .grid-2,
+                        body.embed-mode .grid-3,
+                        body.embed-mode .grid-4,
+                        body.embed-mode .split-layout,
+                        body.embed-mode .two-col,
+                        body.embed-mode .two-column,
+                        body.embed-mode .main-grid,
+                        body.embed-mode .workspace-grid,
+                        body.embed-mode .app-grid,
+                        body.embed-mode .dashboard-grid,
+                        body.embed-mode .tool-grid {
+                            grid-template-columns: minmax(0, 1fr) !important;
+                        }
+                        body.embed-mode [class*="grid"] > *,
+                        body.embed-mode [class*="layout"] > *,
+                        body.embed-mode .panel,
+                        body.embed-mode .card {
+                            min-width: 0 !important;
+                            max-width: 100% !important;
+                        }
+                        body.embed-mode input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+                        body.embed-mode select,
+                        body.embed-mode textarea {
+                            font-size: 16px !important;
+                            max-width: 100% !important;
+                        }
+                        body.embed-mode button,
+                        body.embed-mode .btn {
+                            min-height: 40px;
+                        }
+                        body.embed-mode img,
+                        body.embed-mode svg,
+                        body.embed-mode canvas {
+                            max-width: 100% !important;
+                            height: auto;
+                        }
                         body.embed-mode table {
                             display: block !important;
                             width: 100% !important;
+                            max-width: 100% !important;
                             overflow-x: auto !important;
                             -webkit-overflow-scrolling: touch;
+                        }
+                        body.embed-mode pre,
+                        body.embed-mode code {
+                            max-width: 100% !important;
+                            overflow-x: auto !important;
+                            white-space: pre-wrap !important;
+                            word-break: break-word !important;
                         }
                     }
                 `;

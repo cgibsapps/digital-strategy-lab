@@ -55,12 +55,12 @@
     }
     </script>
 
-    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/styles.css?v=mobile1">
     <script src="/job-packs.js" defer></script>
     <script src="/assets/lab-workbench-registry.js" defer></script>
-    <script src="/hub.js" defer></script>
-    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
-    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <script src="/hub.js?v=mobile1" defer></script>
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css?v=mobile1">
+    <script src="/assets/lab-jargon-tooltips.js?v=mobile1" defer></script>
 </head>
 <body>
     <!-- Compact Sticky Masthead -->
@@ -85,14 +85,17 @@
                 <button type="button" class="mast-btn is-wander" id="openWanderBtn" aria-haspopup="dialog">
                     <span aria-hidden="true">&#127922;</span> <span>Wander</span>
                 </button>
-                <button type="button" class="mast-btn is-hiring" id="openHiringBtn" aria-haspopup="dialog">
+                <button type="button" class="mast-btn is-hiring is-desktop-only" id="openHiringBtn" aria-haspopup="dialog">
                     For Hiring Managers
                 </button>
-                <button type="button" class="mast-btn" id="openAboutBtn" aria-haspopup="dialog">
+                <button type="button" class="mast-btn is-desktop-only" id="openAboutBtn" aria-haspopup="dialog">
                     Meet Christian
                 </button>
-                <button type="button" class="mast-btn is-quiet" id="jumpIndexBtn">
-                    All 101
+                <button type="button" class="mast-btn is-quiet is-desktop-only" id="jumpIndexBtn">
+                    All Tools
+                </button>
+                <button type="button" class="mast-btn is-mobile-menu-btn" id="openMobileNavBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobileNavBackdrop" aria-label="Open menu">
+                    <span aria-hidden="true">&#9776;</span> <span>Menu</span>
                 </button>
             </nav>
         </div>
@@ -397,6 +400,42 @@
             <div class="postcard-footer">
                 <button type="button" class="btn secondary" id="wanderNextBtn">&#127922; Turn Another Corner</button>
                 <a href="#" class="btn primary" id="wanderGoLink">Step Inside &rarr;</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- OVERLAY 4: Mobile Navigation Bottom Sheet (Phone Viewports) -->
+    <div id="mobileNavBackdrop" class="overlay-backdrop is-modal" hidden>
+        <div class="mobile-nav-sheet" role="dialog" aria-modal="true" aria-labelledby="mobileNavTitle">
+            <div class="mobile-sheet-handle" aria-hidden="true"></div>
+            <div class="drawer-head" style="padding:0.75rem 1.15rem;">
+                <div>
+                    <span class="street-label">DIGITAL STRATEGY LAB</span>
+                    <h2 id="mobileNavTitle" style="font-size:1.15rem; margin:0.15rem 0 0;">Quick Navigation</h2>
+                </div>
+                <button type="button" class="icon-close-btn" data-close-overlay="mobile-nav" aria-label="Close menu">&times;</button>
+            </div>
+            <div class="mobile-nav-body">
+                <button type="button" class="mobile-nav-row is-primary" id="mobNavHiring">
+                    <span><strong>For Hiring Managers</strong><small>Skills Matrix, Proof of Work &amp; Curated Packs</small></span>
+                    <span aria-hidden="true">&rarr;</span>
+                </button>
+                <button type="button" class="mobile-nav-row" id="mobNavAbout">
+                    <span><strong>Meet Christian</strong><small>Bio, Washington DC &amp; How I Build</small></span>
+                    <span aria-hidden="true">&rarr;</span>
+                </button>
+                <button type="button" class="mobile-nav-row" id="mobNavIndex">
+                    <span><strong>Browse Full Tool Index</strong><small>Filter every individual tool by topic</small></span>
+                    <span aria-hidden="true">&rarr;</span>
+                </button>
+                <a href="/npr/" class="mobile-nav-row" style="text-decoration:none; color:inherit;">
+                    <span><strong>NPR Network Philanthropy Showcase</strong><small>Station Portal, Hit the Post &amp; Pack Your Tiny Desk</small></span>
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
+                <div class="mobile-nav-spotify">
+                    <span class="street-label">CURRENTLY SPINNING</span>
+                    <strong id="mobileNowPlaying">Swangin&rsquo; On Westheimer Radio</strong>
+                </div>
             </div>
         </div>
     </div>

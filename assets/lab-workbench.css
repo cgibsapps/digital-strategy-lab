@@ -1352,3 +1352,51 @@ body.workbench-page #wbContextMount {
         font-size: 0.70rem;
     }
 }
+
+
+/* ---------- Workbench Mobile Overhaul (WCAG 44px Targets + Zero Overflow) ---------- */
+html, body {
+    overflow-x: clip;
+    max-width: 100%;
+}
+
+@media (max-width: 768px) {
+    .wb-nav {
+        height: 48px;
+        padding: 0 0.65rem;
+    }
+    .wb-nav-btn {
+        min-height: 36px;
+        padding: 0.32rem 0.56rem;
+        font-size: 0.75rem;
+    }
+    .wb-mobile-switcher {
+        top: 48px;
+        height: 54px;
+        padding: 0.35rem 0.6rem;
+    }
+    .wb-mob-step {
+        width: 44px;
+        height: 44px;
+        font-size: 1.25rem;
+    }
+    .wb-mob-picker-btn {
+        height: 44px;
+        font-size: 0.85rem;
+    }
+    .wb-sheet-item {
+        min-height: 48px;
+    }
+    /* Move Jump Pill to bottom-left so it never collides with bottom-right Info FAB */
+    .wb-mobile-jump-pill {
+        left: 12px !important;
+        right: auto !important;
+        bottom: calc(14px + env(safe-area-inset-bottom)) !important;
+        min-height: 44px;
+        padding: 0.55rem 0.95rem;
+        font-size: 0.82rem;
+    }
+    .wb-frame {
+        max-width: 100% !important;
+    }
+}

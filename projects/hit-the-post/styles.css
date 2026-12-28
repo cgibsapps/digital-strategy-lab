@@ -548,3 +548,56 @@ a:hover { text-decoration: underline; }
 @media (max-width: 520px) {
   .producer-cards-grid { grid-template-columns: 1fr; }
 }
+
+
+/* ---------- Hit the Post Mobile Polish (Slim 52px Header + Sticky Mini-Clock) ---------- */
+html, body { overflow-x: clip; max-width: 100%; }
+.mob-mini-clock { display: none; }
+.rail-crumb-mobile { display: none; }
+
+@media (max-width: 768px) {
+  .container { width: 100%; padding: 0 0.85rem; }
+  .top-rail-inner { min-height: 50px; padding: 0.3rem 0; flex-wrap: nowrap; }
+  .rail-crumb-desktop { display: none; }
+  .rail-crumb-mobile { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.86rem; font-weight: 700; color: #FFFFFF; }
+  .rail-crumb-mobile a { color: #DCE2E8; }
+  .rail-desktop-only { display: none !important; }
+  .rail-actions .btn { min-height: 38px; padding: 0.32rem 0.62rem; font-size: 0.76rem; }
+
+  .intro-header { padding: 0.95rem 0 0.7rem; }
+  .intro-header h1 { font-size: 1.5rem; }
+  .intro-sub { font-size: 0.88rem; }
+
+  /* Sticky compact mini LED clock while scrolling down to tap producer cards */
+  .mob-mini-clock {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    position: sticky;
+    top: 50px;
+    z-index: 45;
+    background: #141619;
+    color: #FFFFFF;
+    border-bottom: 2px solid var(--npr-red);
+    padding: 0.45rem 0.85rem;
+    margin: 0 -0.85rem 0.85rem;
+    font-family: var(--font-mono);
+  }
+  .mob-mini-time { font-size: 1.05rem; font-weight: 800; color: #FF4B4C; }
+  .mob-mini-time.is-perfect { color: #38E089; }
+  .mob-mini-time.is-over { color: #FFB020; }
+  .mob-mini-gap { font-size: 0.76rem; color: #DCE2E8; font-weight: 700; }
+
+  .studio-deck { padding: 1rem; }
+  .clock-grid, .play-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .producer-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0.55rem; }
+  .prod-card { padding: 0.68rem 0.7rem; min-height: 78px; }
+  .pc-title { font-size: 0.82rem; }
+  .round-pills { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 3px; -webkit-overflow-scrolling: touch; }
+  .round-pill { flex-shrink: 0; min-height: 40px; }
+  .mode-toggle { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+  .mode-btn { min-height: 40px; }
+  .btn { min-height: 44px; }
+  .site-footer { padding-bottom: 4.5rem; }
+}
