@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screen-Time Swap &amp; Interest Prober | The 168 Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/editorial-theme.css">
+    <link rel="stylesheet" href="/projects/the-168-lab/shared/168-theme.css">
+    <link rel="stylesheet" href="/projects/screen-swap-prober/styles.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+</head>
+<body>
+    <nav class="standalone-nav">
+        <a href="/projects/the-168-lab/">&larr; Back to The 168 Lab</a>
+        <span class="standalone-badge">Module 02 of 08 · Wing 01</span>
+    </nav>
+
+    <main class="lab-wrap">
+        <header class="mod-header">
+            <div>
+                <p class="mod-eyebrow">Wing 01 · Audit &amp; Rebalance · Replace Drift, Not Willpower</p>
+                <h1 class="mod-title">Screen-Time Swap &amp; Interest Prober</h1>
+                <p class="mod-subtitle">Nobody quits doomscrolling by staring at a blank wall. Pick one of your real scroll windows below, tap what actually sounds appealing at that energy level, and swap those hours straight onto your 168-hour week.</p>
+            </div>
+            <div class="sync-pill"><span class="sync-dot"></span> Live Sync With Tab 01 Canvas</div>
+        </header>
+
+        <!-- Annual Reclaimed Dividend Banner -->
+        <section class="dividend-banner" aria-label="Annual screen time impact">
+            <div>
+                <div style="font-family:var(--font-mono);font-size:0.74rem;text-transform:uppercase;color:var(--sage);font-weight:700;">Annual Screen-Drift X-Ray</div>
+                <div class="dividend-big" id="dividendHeadline">0 hrs/wk currently in passive screens</div>
+                <div style="font-size:0.86rem;color:var(--ink-muted);margin-top:4px;" id="dividendSub"></div>
+            </div>
+            <div id="dividendSvgWrap"></div>
+        </section>
+
+        <div class="split-grid">
+            <!-- Left: Screen Windows Pulled From WeekStore -->
+            <section class="panel" aria-label="Your passive screen-time windows">
+                <div class="panel-head">
+                    <div>
+                        <h2>1. Pick a Screen Window to Reclaim</h2>
+                        <p class="panel-note">Pulled live from your 168-Hour Canvas. Click one to target it, or tag when it happens.</p>
+                    </div>
+                    <button type="button" class="btn sm" id="quickAddScreenBtn">+ Add Screen Block</button>
+                </div>
+                <div class="scroll-window-list" id="screenWindowList"></div>
+                <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span class="panel-note">Prefer to upgrade screen time to deep curiosity instead of going offline?</span>
+                    <button type="button" class="btn sm" id="jumpDietBtn">Open Learning Diet (Tab 07) &rarr;</button>
+                </div>
+            </section>
+
+            <!-- Right: Anti-Cliché Interest Prober -->
+            <section class="panel" aria-label="Interest and energy prober">
+                <div class="panel-head">
+                    <div>
+                        <h2>2. Probe Your Real Interests</h2>
+                        <p class="panel-note">Be honest about how tired you actually feel during that window.</p>
+                    </div>
+                </div>
+
+                <div class="prober-group">
+                    <div class="prober-label">Realistic Energy During This Window</div>
+                    <div class="chip-row" id="energyChips">
+                        <button type="button" class="chip active" data-energy="low">Low / Tired After Work</button>
+                        <button type="button" class="chip" data-energy="medium">Medium / Steady</button>
+                        <button type="button" class="chip" data-energy="high">High / Weekend</button>
+                    </div>
+                </div>
+
+                <div class="prober-group">
+                    <div class="prober-label">What Mode Feels Good?</div>
+                    <div class="chip-row" id="modeChips">
+                        <button type="button" class="chip active" data-mode="any">Any Mode</button>
+                        <button type="button" class="chip" data-mode="making">Hands-On Making</button>
+                        <button type="button" class="chip" data-mode="exploring">Quiet Exploring</button>
+                        <button type="button" class="chip" data-mode="moving">Moving / Outside</button>
+                        <button type="button" class="chip" data-mode="social">Social / Together</button>
+                    </div>
+                </div>
+
+                <div class="prober-group">
+                    <div class="prober-label">Budget Ceiling</div>
+                    <div class="chip-row" id="costChips">
+                        <button type="button" class="chip active" data-cost="any">Any ($0–$20)</button>
+                        <button type="button" class="chip" data-cost="free">$0 Free Only</button>
+                    </div>
+                </div>
+
+                <div class="prober-group" style="margin-bottom:0;">
+                    <div class="prober-label">Curiosity Pulls (Pick 1–3)</div>
+                    <div class="chip-row" id="domainChips"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Matched Replacements -->
+        <section class="panel" aria-label="Matched offline replacements">
+            <div class="panel-head">
+                <div>
+                    <h2>3. Best-Fit Swaps for Your Selected Window</h2>
+                    <p class="panel-note" id="targetWindowBanner">Select a screen block above to swap it 1-for-1 onto your calendar.</p>
+                </div>
+                <button type="button" class="btn sm" id="jumpCanvasBtn">&larr; View Updated 168h Grid</button>
+            </div>
+            <div class="match-grid" id="matchGrid"></div>
+        </section>
+    </main>
+
+    <script type="module" src="/projects/screen-swap-prober/js/main.js"></script>
+</body>
+</html>

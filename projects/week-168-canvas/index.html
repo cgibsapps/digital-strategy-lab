@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>168-Hour Week Canvas &amp; Busyness Gauge | The 168 Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/editorial-theme.css">
+    <link rel="stylesheet" href="/projects/the-168-lab/shared/168-theme.css">
+    <link rel="stylesheet" href="/projects/week-168-canvas/styles.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+</head>
+<body>
+    <nav class="standalone-nav">
+        <a href="/projects/the-168-lab/">&larr; Back to The 168 Lab</a>
+        <span class="standalone-badge">Module 01 of 08 · Wing 01</span>
+    </nav>
+
+    <main class="lab-wrap">
+        <header class="mod-header">
+            <div>
+                <p class="mod-eyebrow">Wing 01 · Audit &amp; Rebalance · 168-Hour Physics</p>
+                <h1 class="mod-title">The 168-Hour Week Canvas &amp; Busyness Gauge</h1>
+                <p class="mod-subtitle">Drop in your sleep, work, screen time, and weekly commitments. See instantly if your week is <strong>Over-Packed</strong>, <strong>Screen-Leaking</strong>, <strong>Under-Scheduled</strong>, or in the <strong>Goldilocks Zone</strong>—then fix it right on the grid.</p>
+            </div>
+            <div class="sync-pill"><span class="sync-dot"></span> Synced Across All 168 Lab Tabs</div>
+        </header>
+
+        <!-- Presets + Sleep Baseline -->
+        <section class="panel" aria-label="Week presets and sleep baseline">
+            <div class="controls-bar">
+                <div>
+                    <div style="font-size:0.76rem;font-weight:700;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Try a Realistic Week Preset</div>
+                    <div class="chip-row" id="presetChips">
+                        <button type="button" class="chip" data-preset="screen-leaking">Screen-Leaking Drift</button>
+                        <button type="button" class="chip" data-preset="over-packed">Burned-Out Over-Scheduler</button>
+                        <button type="button" class="chip" data-preset="under-scheduled">Quiet Under-Scheduled</button>
+                        <button type="button" class="chip" data-preset="goldilocks">Balanced Goldilocks</button>
+                    </div>
+                </div>
+                <div class="sleep-control">
+                    <label for="sleepSlider"><strong>Sleep / Night:</strong></label>
+                    <input type="range" id="sleepSlider" min="5" max="10" step="0.5" value="7.5">
+                    <span class="mono" id="sleepVal">7.5h (52.5h/wk)</span>
+                </div>
+            </div>
+
+            <!-- Live Busyness Gauge & Verdict -->
+            <div class="gauge-hero">
+                <div>
+                    <div class="kpi-grid" id="kpiGrid"></div>
+                    <div class="stacked-bar-wrap">
+                        <div class="stacked-bar" id="stackedBar" role="img" aria-label="168-hour weekly allocation breakdown"></div>
+                        <div class="legend-row" id="legendRow"></div>
+                    </div>
+                </div>
+                <div class="verdict-box" id="verdictBox">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                        <span class="status-pill" id="zonePill">Diagnosing...</span>
+                        <span class="mono" style="font-size:0.78rem;color:var(--ink-muted);" id="loadRatioLabel"></span>
+                    </div>
+                    <p id="zoneHeadline"></p>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                        <button type="button" class="btn primary sm" id="zoneActionBtn"></button>
+                        <button type="button" class="btn sm" id="exportAnalogBtn">Export Analog Blocks (.ics)</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive 7-Day Schedule Canvas -->
+        <section class="panel" aria-label="Interactive 7-day weekly grid">
+            <div class="panel-head">
+                <div>
+                    <h2>Your 7-Day Weekly Blocks</h2>
+                    <p class="panel-note">Click any block to edit day, time, duration, or export it straight to Google Calendar / Apple Calendar (.ics).</p>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn primary sm" id="openAddModalBtn">+ Add Activity Block</button>
+                    <button type="button" class="btn sm" id="toggleAnalogDrawerBtn">+ Add Analog Ideas</button>
+                </div>
+            </div>
+
+            <div class="mobile-day-tabs" id="mobileDayTabs" role="tablist" aria-label="Select day of week"></div>
+            <div class="week-grid-desktop" id="weekGrid"></div>
+        </section>
+
+        <!-- Built-In Analog Week Builder (auto-highlights when Under-Scheduled) -->
+        <section class="panel" id="analogDrawer" aria-label="Analog activity library">
+            <div class="panel-head">
+                <div>
+                    <h2>Under-Busy? Drop Analog Anchors Straight Onto Your Week</h2>
+                    <p class="panel-note">Pick any screen-free rhythm below to add it to your 7-day grid (editable by day/time), or jump to <strong>Tab 04 · The Analog Button</strong> for 1,292+ ideas.</p>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn sm" id="jumpAnalogButtonBtn">Open 1,292-Idea Analog Button &rarr;</button>
+                    <button type="button" class="btn primary sm" id="exportAllAnalogBtn">Download All Analog (.ics)</button>
+                </div>
+            </div>
+            <div class="analog-grid" id="analogGrid"></div>
+        </section>
+    </main>
+
+    <!-- Block Editor Modal -->
+    <div class="modal-backdrop" id="blockModal" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="panel-head" style="margin-bottom:14px;">
+                <h2 id="modalTitle">Edit Weekly Block</h2>
+                <button type="button" class="btn ghost sm" id="closeModalBtn" aria-label="Close editor">&times; Close</button>
+            </div>
+            <form id="blockForm">
+                <input type="hidden" id="editBlockId">
+                <div class="field" style="margin-bottom:10px;">
+                    <label for="editTitle">Activity Name</label>
+                    <input type="text" id="editTitle" required placeholder="e.g., Evening Walk, Workday, Phone Scroll, Rec Soccer">
+                </div>
+                <div class="form-grid-2" style="margin-bottom:10px;">
+                    <div class="field">
+                        <label for="editCategory">Bucket</label>
+                        <select id="editCategory">
+                            <option value="work">Work &amp; Focus</option>
+                            <option value="admin">Commute &amp; Life Admin</option>
+                            <option value="commitment">Commitments &amp; Social</option>
+                            <option value="screen">Passive Screen Time</option>
+                            <option value="analog">Intentional Analog</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="editDay">Day of Week</label>
+                        <select id="editDay">
+                            <option value="0">Monday</option>
+                            <option value="1">Tuesday</option>
+                            <option value="2">Wednesday</option>
+                            <option value="3">Thursday</option>
+                            <option value="4">Friday</option>
+                            <option value="5">Saturday</option>
+                            <option value="6">Sunday</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-grid-2" style="margin-bottom:10px;">
+                    <div class="field">
+                        <label for="editStart">Start Time</label>
+                        <select id="editStart"></select>
+                    </div>
+                    <div class="field">
+                        <label for="editDuration">Duration (Hours)</label>
+                        <input type="number" id="editDuration" min="0.5" max="14" step="0.5" value="1.5" required>
+                    </div>
+                </div>
+                <div class="form-grid-2" style="margin-bottom:10px;">
+                    <div class="field">
+                        <label for="editJoy">Joy / Energy Return (1–5)</label>
+                        <input type="range" id="editJoy" min="1" max="5" step="1" value="3">
+                    </div>
+                    <div class="field">
+                        <label for="editConsequence">Cost of Dropping It (1–5)</label>
+                        <input type="range" id="editConsequence" min="1" max="5" step="1" value="3">
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="editNotes">Notes (included in calendar export)</label>
+                    <input type="text" id="editNotes" placeholder="Optional detail or location">
+                </div>
+                <div class="modal-actions">
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        <button type="submit" class="btn primary sm">Save Block</button>
+                        <button type="button" class="btn sm" id="modalIcsBtn">Download .ics</button>
+                        <a href="#" target="_blank" rel="noopener" class="btn sm" id="modalGcalBtn">Google Cal &#8599;</a>
+                    </div>
+                    <button type="button" class="btn terra sm" id="deleteBlockBtn">Delete</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="/projects/week-168-canvas/js/main.js"></script>
+</body>
+</html>

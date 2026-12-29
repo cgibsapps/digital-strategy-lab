@@ -1,0 +1,57 @@
+{
+  "slug": "open-tabs-batcher",
+  "title": "Open Tabs Clutter Triager & Errand Batcher",
+  "oneLiner": "Clears nagging unscheduled mental tasks into 4 trays with a 10-minute blitz timer and collapses fragmented weekly chores into one batched Power Block.",
+  "ingredients": {
+    "staticData": [
+      "10 relatable open-tab seeds and 6 recurring weekly errands in js/data/clutterSeeds.js"
+    ],
+    "liveFeeds": [
+      "None — 100% client-side"
+    ],
+    "storagePrivacy": "Saves open tabs in localStorage['the_168_lab_open_tabs_v1'] and writes your Power Block to the_168_lab_week_v1."
+  },
+  "howItWorksSteps": [
+    "Computes Background Mental RAM Drag from the ratio of unsorted tasks to total tasks.",
+    "Lets you assign each tab to 10m Blitz, Batch, Park, or Honest Delete—automatically promoting Batch items into Panel B.",
+    "Compares fragmented errand time (Raw Mins + 18 min switching tax × days spread) against one Batched Power Block (Raw Mins + 15 min once).",
+    "Slots the bundled Power Block onto your 168-Hour Canvas and downloads a recurring weekly .ics file containing your full checklist."
+  ],
+  "keyFormulas": [
+    "Fragmented Total Mins = Raw Errand Mins + (Fragmented Days × 18 min context-switch tax)",
+    "Batched Total Mins = Raw Errand Mins + 15 min single-session setup",
+    "Monthly Hours Saved = ((Fragmented Total - Batched Total) × 4.33) / 60"
+  ],
+  "elements": [
+    {
+      "selector": "#ramFill",
+      "label": "Background Mental RAM Meter",
+      "kind": "scorecard",
+      "whereItLives": "projects/open-tabs-batcher/js/main.js",
+      "explanation": "Drops live as you assign unsorted mental loops to concrete trays."
+    },
+    {
+      "selector": "#blitzBar",
+      "label": "10-Minute Blitz Countdown Timer",
+      "kind": "utility",
+      "whereItLives": "projects/open-tabs-batcher/js/main.js",
+      "explanation": "Built-in client-side sprint clock for clearing sub-10-minute tasks immediately."
+    },
+    {
+      "selector": "#switchSvgWrap",
+      "label": "Fragmented vs. Batched Switching-Cost SVG",
+      "kind": "chart",
+      "whereItLives": "projects/open-tabs-batcher/js/main.js",
+      "explanation": "Visualizes the hidden transition tax saved by bundling chores into one weekly Power Block."
+    }
+  ],
+  "files": [
+    "projects/open-tabs-batcher/index.html",
+    "projects/open-tabs-batcher/styles.css",
+    "projects/open-tabs-batcher/js/main.js",
+    "projects/open-tabs-batcher/js/data/clutterSeeds.js"
+  ],
+  "buildRecipe": "Build a 4-tray task state machine paired with a switching-cost comparator and an .ics calendar exporter.",
+  "spreadsheetEquivalent": "A checklist with a Category column (Blitz/Batch/Park/Delete) plus two SUM formulas comparing (Raw + Days*18) vs. (Raw + 15).",
+  "guidePath": "/docs/guides/open-tabs-batcher-guide.md"
+}

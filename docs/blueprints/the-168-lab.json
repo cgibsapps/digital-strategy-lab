@@ -1,0 +1,55 @@
+{
+  "slug": "the-168-lab",
+  "title": "The 168 Lab",
+  "oneLiner": "An 8-module, 2-wing life organization workbench that maps your 168-hour week, swaps screen drift for real interests, prunes low-joy clutter, and exports analog blocks to your calendar.",
+  "ingredients": {
+    "staticData": [
+      "4 realistic weekly presets",
+      "12 curated analog anchors",
+      "24 energy-matched screen replacements",
+      "8 realistic 'New Yes' presets",
+      "10 open-tab clutter seeds & 6 errand presets"
+    ],
+    "liveFeeds": [
+      "None — runs 100% offline in the browser for $0/mo"
+    ],
+    "storagePrivacy": "All weekly blocks and open tabs stay in localStorage (the_168_lab_week_v1 and the_168_lab_open_tabs_v1). Nothing is sent to a server."
+  },
+  "howItWorksSteps": [
+    "The workbench shell loads assets/lab-workbench.js (v2.0), which reads the-168-lab from assets/lab-workbench-registry.js and builds a 2-Wing Switcher (Wing 01: 4 Audit & Rebalance modules · Wing 02: 4 Rhythm & Clear Headspace modules).",
+    "All 5 new modules share one live store (/projects/the-168-lab/shared/week-store.js) so edits in one tab instantly update every other tab via browser storage events.",
+    "Three existing lab tools (analog-button, anti-algorithm-learning-diet, ordinary-tuesday-architect) are co-mounted directly from their existing /projects/<slug>/ folders with zero code duplication.",
+    "calendar-export.js generates valid RFC 5545 .ics calendar files and Google Calendar URLs entirely client-side."
+  ],
+  "keyFormulas": [
+    "Waking Hours = 168 - (Sleep Hours / Night × 7)",
+    "Committed Load % = (Work + Admin + Commitments) / Waking Hours × 100",
+    "Annual Screen Waking Days = (Weekly Screen Hours × 52) / 16",
+    "Open Margin = max(0, 168 - Sleep - Work - Admin - Commitments - Screen - Analog)"
+  ],
+  "elements": [
+    {
+      "selector": "#wbModuleNav",
+      "label": "2-Wing Module Switcher",
+      "kind": "navigation",
+      "whereItLives": "projects/the-168-lab/index.html + assets/lab-workbench.js",
+      "explanation": "Switches cleanly between Wing 01 (Audit & Rebalance) and Wing 02 (Rhythm & Clear Headspace) while keeping each iframe alive."
+    },
+    {
+      "selector": "#wbStage",
+      "label": "Live Keep-Alive Module Stage",
+      "kind": "stage",
+      "whereItLives": "projects/the-168-lab/index.html",
+      "explanation": "Hosts the active module iframe and auto-resizes height with ResizeObserver so there are zero double scrollbars."
+    }
+  ],
+  "files": [
+    "projects/the-168-lab/index.html",
+    "projects/the-168-lab/shared/week-store.js",
+    "projects/the-168-lab/shared/calendar-export.js",
+    "projects/the-168-lab/shared/168-theme.css"
+  ],
+  "buildRecipe": "1) Define one shared JSON state contract for a 168-hour week. 2) Build modular vanilla HTML/CSS/JS pages that import the shared store. 3) Register all 8 modules (5 new + 3 co-mounted) in assets/lab-workbench-registry.js.",
+  "spreadsheetEquivalent": "A 7-column weekly timetable sheet with a SUMIF table totaling hours per category, an IF formula classifying your Busyness Zone, and a separate sheet ranking commitments by Joy vs. Drop Cost.",
+  "guidePath": "/docs/guides/the-168-lab-guide.md"
+}

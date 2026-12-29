@@ -1,0 +1,65 @@
+{
+  "slug": "week-168-canvas",
+  "title": "168-Hour Week Canvas & Busyness Gauge",
+  "oneLiner": "Interactive 7-day time mapper that diagnoses Over-Packed, Screen-Leaking, Under-Scheduled, or Goldilocks weeks and exports analog blocks to your calendar.",
+  "ingredients": {
+    "staticData": [
+      "4 weekly archetype presets in week-store.js",
+      "12 curated analog anchors in js/data/presets.js"
+    ],
+    "liveFeeds": [
+      "None — 100% client-side"
+    ],
+    "storagePrivacy": "Saves your weekly blocks locally in localStorage['the_168_lab_week_v1']."
+  },
+  "howItWorksSteps": [
+    "Loads your saved blocks (or default Screen-Leaking preset) from week-store.js.",
+    "Sums durations across 5 waking categories plus sleep to calculate Committed Load %, Screen Share %, and Open Margin.",
+    "Classifies your week into 1 of 4 honest states and sets a direct workbench jump button to the matching remedy tab.",
+    "Lets you click any block to edit day, start time, duration, joy, and drop cost, or export recurring .ics / Google Calendar events."
+  ],
+  "keyFormulas": [
+    "Over-Packed if Committed Load >= 72% OR Open Margin < 12h (when Screen < 14h)",
+    "Screen-Leaking if Passive Screen >= 14h/wk OR >= 34% of free waking hours",
+    "Under-Scheduled if Committed Load < 48% AND Analog < 8h AND Open Margin >= 28h"
+  ],
+  "elements": [
+    {
+      "selector": "#presetChips",
+      "label": "4 Realistic Week Presets",
+      "kind": "control",
+      "whereItLives": "projects/week-168-canvas/js/main.js",
+      "explanation": "Loads four contrasting 168-hour archetypes in one tap so visitors feel the diagnostic immediately."
+    },
+    {
+      "selector": "#stackedBar",
+      "label": "168-Hour Stacked Physics Bar",
+      "kind": "chart",
+      "whereItLives": "projects/week-168-canvas/js/main.js",
+      "explanation": "Visualizes every hour of the 168-hour budget as proportional color-coded segments."
+    },
+    {
+      "selector": "#verdictBox",
+      "label": "Busyness Compass & Action Router",
+      "kind": "scorecard",
+      "whereItLives": "projects/week-168-canvas/js/main.js",
+      "explanation": "Declares your current state and routes you directly to the workbench tab built to fix it."
+    },
+    {
+      "selector": "#weekGrid",
+      "label": "Interactive 7-Day Schedule Grid",
+      "kind": "canvas",
+      "whereItLives": "projects/week-168-canvas/js/main.js",
+      "explanation": "Displays Mon–Sun blocks chronologically (switching to Day Tabs on phones) with click-to-edit and calendar export."
+    }
+  ],
+  "files": [
+    "projects/week-168-canvas/index.html",
+    "projects/week-168-canvas/styles.css",
+    "projects/week-168-canvas/js/main.js",
+    "projects/week-168-canvas/js/data/presets.js"
+  ],
+  "buildRecipe": "Store weekly blocks as an array of {day, startHour, duration, category, joy, consequence} objects; compute sums on every change; render day columns and a modal editor.",
+  "spreadsheetEquivalent": "A table of weekly blocks feeding SUMIF formulas for each category and a stacked 100% horizontal bar chart.",
+  "guidePath": "/docs/guides/week-168-canvas-guide.md"
+}

@@ -68,3 +68,11 @@ Each flagship workbench unites related individual tools under one tabbed roof wi
 - **NPR Station Fundraising Portal (8 Tools · Selective Views):** [Guide](./npr-network-portal-guide.md) · [NPR Overview Page](/npr/) · [NPR Team View](/projects/npr-network-portal/?view=team&module=readiness) · [Station Benefits Page](/projects/npr-network-portal/?view=station&module=benefits)
 - **Hit the Post (Public Radio Clock Game):** [Guide](./hit-the-post-guide.md) · [Play Game](/projects/hit-the-post/)
 - **Pack Your Tiny Desk (Shelf & 3-Song Set Maker):** [Guide](./pack-your-tiny-desk-guide.md) · [Pack Your Desk](/projects/pack-your-tiny-desk/)
+
+### The 168 Lab (Life Organization & Time-Balance Workbench)
+- [The 168 Lab (8-Module Suite Guide)](./the-168-lab-guide.md)
+  - [01 · 168-Hour Week Canvas & Busyness Gauge](./week-168-canvas-guide.md)
+  - [02 · Screen-Time Swap & Interest Prober](./screen-swap-prober-guide.md)
+  - [03 · Priority Ranker & Joy Pruner](./priority-joy-pruner-guide.md)
+  - [05 · The "Yes" Trade-Off Simulator](./yes-tradeoff-sim-guide.md)
+  - [06 · Open Tabs Clutter Triager & Errand Batcher](./open-tabs-batcher-guide.md)

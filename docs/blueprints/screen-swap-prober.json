@@ -1,0 +1,57 @@
+{
+  "slug": "screen-swap-prober",
+  "title": "Screen-Time Swap & Interest Prober",
+  "oneLiner": "Audits passive screen windows from your week, probes your real energy and curiosity, and swaps phone hours 1-for-1 onto your calendar.",
+  "ingredients": {
+    "staticData": [
+      "24 energy-matched anti-cliché replacements in js/data/replacements.js",
+      "5 scroll-trigger labels & 8 curiosity domains"
+    ],
+    "liveFeeds": [
+      "None — 100% client-side"
+    ],
+    "storagePrivacy": "Reads and updates screen/analog blocks inside localStorage['the_168_lab_week_v1']."
+  },
+  "howItWorksSteps": [
+    "Filters your shared WeekStore for passive screen blocks and plots annual waking days lost on a 52-tile SVG chart.",
+    "Lets you pick a target screen window and tag why it happens (e.g., Late-Night Rabbit Hole vs. Post-Work Decompression).",
+    "Scores 24 curated offline swaps against your selected energy level, mode, budget, domains, and trigger window.",
+    "Clicking Swap Into Window trims or replaces the screen block live in WeekStore and generates instant .ics / Google Calendar links."
+  ],
+  "keyFormulas": [
+    "Annual Waking Days Lost = (Weekly Screen Hours × 52) / 16",
+    "Window Fit Score = Energy Match (35) + Mode (20) + Domain (22) + Trigger Match (18) + Cost (15)"
+  ],
+  "elements": [
+    {
+      "selector": "#dividendSvgWrap",
+      "label": "52-Tile Annual Waking Days Chart",
+      "kind": "chart",
+      "whereItLives": "projects/screen-swap-prober/js/main.js",
+      "explanation": "Turns abstract weekly screen hours into tangible 16-hour waking days spent per year."
+    },
+    {
+      "selector": "#screenWindowList",
+      "label": "Live Screen-Window Selector",
+      "kind": "input",
+      "whereItLives": "projects/screen-swap-prober/js/main.js",
+      "explanation": "Pulls your actual screen blocks from Tab 01 and lets you tag the exact trigger moment."
+    },
+    {
+      "selector": "#matchGrid",
+      "label": "Energy-Matched Swap Cards",
+      "kind": "results",
+      "whereItLives": "projects/screen-swap-prober/js/main.js",
+      "explanation": "Ranks realistic offline replacements and swaps them straight onto your weekly grid."
+    }
+  ],
+  "files": [
+    "projects/screen-swap-prober/index.html",
+    "projects/screen-swap-prober/styles.css",
+    "projects/screen-swap-prober/js/main.js",
+    "projects/screen-swap-prober/js/data/replacements.js"
+  ],
+  "buildRecipe": "Maintain a tagged catalog of offline swaps; compute a weighted match score whenever preference chips or target windows change; mutate the shared week array on swap.",
+  "spreadsheetEquivalent": "A filtered VLOOKUP / weighted-score table matching activity attributes against your selected energy and time window.",
+  "guidePath": "/docs/guides/screen-swap-prober-guide.md"
+}

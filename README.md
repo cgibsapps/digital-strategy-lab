@@ -302,3 +302,8 @@ Then open [http://localhost:8000/](http://localhost:8000/) in Chrome or Safari. 
 * **Curated NPR & Nonprofit Pack (8 Tools):** https://cgibsonlab.com/?pack=npr *(or `/npr-pack`)*
 * **Just for Fun, Hit the Post (60-Second Studio Clock Game):** https://cgibsonlab.com/projects/hit-the-post/ *(or `/hit-the-post`)*
 * **Just for Fun, Pack Your Tiny Desk (Bookshelf & 3-Song Set Maker):** https://cgibsonlab.com/projects/pack-your-tiny-desk/ *(or `/tiny-desk`)*
+
+### The 168 Lab
+| Suite | Path | Vanity URL | Modules | Guide |
+| :--- | :--- | :--- | :--- | :--- |
+| **The 168 Lab** | `/projects/the-168-lab/` | `/168` | 8-module, 2-wing life organization workbench (5 new + 3 co-mounted): 168-Hour Week Canvas, Screen-Time Swap Prober, Priority & Joy Pruner, The Analog Button, "Yes" Trade-Off Simulator, Open Tabs & Errand Batcher, Anti-Algorithm Learning Diet, Ordinary Tuesday Architect | [Guide](/docs/guides/the-168-lab-guide.md) |

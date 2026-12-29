@@ -1,0 +1,87 @@
+.scroll-window-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.scroll-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--amber);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: border-color 0.14s ease, background 0.14s ease;
+}
+.scroll-item.selected {
+    background: var(--amber-bg);
+    border-color: var(--amber);
+}
+.scroll-item-title { font-weight: 700; font-size: 0.9rem; }
+.scroll-item-meta { font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-muted); }
+
+.prober-group {
+    margin-bottom: 14px;
+}
+.prober-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+}
+
+.match-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 10px;
+}
+.match-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--sage);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.match-card h4 { margin: 0; font-size: 0.94rem; font-weight: 700; }
+.match-card p { margin: 0; font-size: 0.82rem; color: var(--ink-muted); }
+.match-score {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--sage);
+    font-weight: 600;
+}
+
+.dividend-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: var(--sage-bg);
+    border: 1px solid #C2DCD3;
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+}
+.dividend-big {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--sage);
+    line-height: 1.1;
+}
+.year-blocks-svg {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    display: block;
+}

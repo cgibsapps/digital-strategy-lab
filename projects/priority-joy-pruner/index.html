@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Priority Ranker &amp; Joy Pruner | The 168 Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/editorial-theme.css">
+    <link rel="stylesheet" href="/projects/the-168-lab/shared/168-theme.css">
+    <link rel="stylesheet" href="/projects/priority-joy-pruner/styles.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+</head>
+<body>
+    <nav class="standalone-nav">
+        <a href="/projects/the-168-lab/">&larr; Back to The 168 Lab</a>
+        <span class="standalone-badge">Module 03 of 08 · Wing 01</span>
+    </nav>
+
+    <main class="lab-wrap">
+        <header class="mod-header">
+            <div>
+                <p class="mod-eyebrow">Wing 01 · Audit &amp; Rebalance · Cut Low-Joy Clutter</p>
+                <h1 class="mod-title">Priority Ranker &amp; Joy-vs.-Obligation Pruner</h1>
+                <p class="mod-subtitle">If everything on your calendar is a "priority," nothing is. Run quick head-to-head matchups, spot <strong>Zombie Commitments</strong> (low joy + low real cost of quitting), reclaim hours live on your 168-hour grid, and copy a polite exit text.</p>
+            </div>
+            <div class="sync-pill"><span class="sync-dot"></span> Live Sync With Tab 01 Canvas</div>
+        </header>
+
+        <!-- Live Summary Strip -->
+        <section class="panel" aria-label="Pruning status summary">
+            <div class="kpi-grid" id="pruneKpis"></div>
+        </section>
+
+        <div class="split-grid">
+            <!-- Step 1: Forced-Choice Head-to-Head Tournament -->
+            <section class="panel" aria-label="Forced-choice priority tournament">
+                <div class="panel-head">
+                    <div>
+                        <h2>1. Forced-Choice Priority Duel</h2>
+                        <p class="panel-note" id="duelProgress">Click whichever commitment you would keep if you had to drop the other this month.</p>
+                    </div>
+                    <button type="button" class="btn sm" id="resetDuelBtn">Restart Duels</button>
+                </div>
+                <div id="duelStage"></div>
+                <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                    <input type="text" id="newCommitTitle" placeholder="Add another commitment to rank (e.g., Weekly Board Call)" style="flex:1;min-width:180px;padding:7px 10px;border:1px solid var(--line-strong);border-radius:8px;font-size:0.85rem;">
+                    <input type="number" id="newCommitHrs" value="2" min="0.5" max="15" step="0.5" style="width:74px;padding:7px 8px;border:1px solid var(--line-strong);border-radius:8px;font-size:0.85rem;" aria-label="Hours per week">
+                    <button type="button" class="btn sm" id="addCommitBtn">+ Add</button>
+                </div>
+            </section>
+
+            <!-- Step 2: Live 2x2 Joy vs Consequence Matrix -->
+            <section class="panel" aria-label="Joy versus consequence 2x2 matrix">
+                <div class="panel-head">
+                    <div>
+                        <h2>2. Joy vs. Cost-of-Quitting Map</h2>
+                        <p class="panel-note">Bottom-left dots are <strong>Zombie Commitments</strong> — prime cut targets.</p>
+                    </div>
+                </div>
+                <div id="matrixWrap"></div>
+            </section>
+        </div>
+
+        <!-- Step 3: Prune Table + Live Exit Script Generator -->
+        <section class="panel" aria-label="Ranked commitment pruner">
+            <div class="panel-head">
+                <div>
+                    <h2>3. Rank, Rate &amp; Prune Your Commitments</h2>
+                    <p class="panel-note">Sorted by your tournament rank (lowest-priority &amp; zombie items highlighted first). Clicking Shrink or Drop updates Tab 01 immediately.</p>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn sm" id="loadOverpackedBtn">Load Over-Packed Example</button>
+                    <button type="button" class="btn primary sm" id="backToCanvasBtn">&larr; Check Updated Busyness Gauge</button>
+                </div>
+            </div>
+            <div class="prune-list" id="pruneList"></div>
+
+            <!-- Polite Exit Script Box -->
+            <div class="script-card" id="scriptBox" hidden>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                    <strong style="font-size:0.9rem;">Ready-to-Send Boundary / Exit Text</strong>
+                    <div class="chip-row" id="toneChips">
+                        <button type="button" class="chip active" data-tone="warm">Warm &amp; Direct</button>
+                        <button type="button" class="chip" data-tone="pro">Professional</button>
+                        <button type="button" class="chip" data-tone="short">Short &amp; Firm</button>
+                    </div>
+                </div>
+                <blockquote id="scriptText"></blockquote>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn primary sm" id="copyScriptBtn">Copy Script</button>
+                    <span class="panel-note" id="scriptContext" style="align-self:center;"></span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="/projects/priority-joy-pruner/js/main.js"></script>
+</body>
+</html>

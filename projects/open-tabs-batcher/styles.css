@@ -1,0 +1,107 @@
+.ram-bar-wrap {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    margin-bottom: 14px;
+}
+.ram-track {
+    height: 16px;
+    background: #EFE9DD;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    margin: 6px 0;
+}
+.ram-fill {
+    height: 100%;
+    transition: width 0.22s ease, background 0.22s ease;
+}
+
+.tab-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 9px 11px;
+    margin-bottom: 7px;
+}
+.tab-item-text { font-size: 0.88rem; font-weight: 600; }
+.tab-item-mins { font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-soft); }
+
+.tray-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+}
+.tray-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--slate);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+}
+.tray-card.blitz { border-top-color: var(--sage); }
+.tray-card.batch { border-top-color: var(--amber); }
+.tray-card.park { border-top-color: var(--slate); }
+.tray-card.delete { border-top-color: var(--terra); }
+.tray-card h3 { margin: 0 0 6px; font-size: 0.86rem; display: flex; justify-content: space-between; }
+.tray-mini-item {
+    font-size: 0.78rem;
+    padding: 4px 0;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    align-items: center;
+}
+
+.blitz-timer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--sage-bg);
+    border: 1px solid #C2DCD3;
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    margin-top: 10px;
+}
+.timer-digits {
+    font-family: var(--font-mono);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--sage);
+}
+
+.errand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 10px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+}
+.switch-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    margin: 12px 0;
+}
+
+@media (max-width: 720px) {
+    .tray-grid { grid-template-columns: 1fr; }
+}

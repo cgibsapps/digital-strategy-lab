@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The "Yes" Trade-Off Simulator | The 168 Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/editorial-theme.css">
+    <link rel="stylesheet" href="/projects/the-168-lab/shared/168-theme.css">
+    <link rel="stylesheet" href="/projects/yes-tradeoff-sim/styles.css">
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+</head>
+<body>
+    <nav class="standalone-nav">
+        <a href="/projects/the-168-lab/">&larr; Back to The 168 Lab</a>
+        <span class="standalone-badge">Module 05 of 08 · Wing 02</span>
+    </nav>
+
+    <main class="lab-wrap">
+        <header class="mod-header">
+            <div>
+                <p class="mod-eyebrow">Wing 02 · Rhythm &amp; Clear Headspace · Zero-Sum Calendar Physics</p>
+                <h1 class="mod-title">The &ldquo;Yes&rdquo; Trade-Off Simulator</h1>
+                <p class="mod-subtitle">Every new &ldquo;yes&rdquo; steals hours from somewhere else—whether you admit it or not. Test a tempting new commitment below. <strong>You cannot save it to your week until you explicitly fund 100% of its real hours</strong> out of your existing 168-hour buckets.</p>
+            </div>
+            <div class="sync-pill"><span class="sync-dot"></span> Live Sync With Tab 01 Canvas</div>
+        </header>
+
+        <div class="split-grid">
+            <!-- Left: Pick or Enter the Tempting "Yes" -->
+            <section class="panel" aria-label="Configure new commitment">
+                <div class="panel-head">
+                    <h2>1. What Are You Tempted to Say &ldquo;Yes&rdquo; To?</h2>
+                </div>
+                <div class="chip-row" id="yesPresetChips" style="margin-bottom:14px;"></div>
+
+                <div class="field" style="margin-bottom:10px;">
+                    <label for="yesTitle">New Commitment Name</label>
+                    <input type="text" id="yesTitle" value="Join a Local Nonprofit Board">
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+                    <div class="field">
+                        <label for="yesStated">Stated Hours / Week: <strong class="mono" id="yesStatedVal">3.5h</strong></label>
+                        <input type="range" id="yesStated" min="1" max="16" step="0.5" value="3.5">
+                    </div>
+                    <div class="field">
+                        <label for="yesOverhead">Hidden Prep/Transit Tax: <strong class="mono" id="yesOverheadVal">+25%</strong></label>
+                        <input type="range" id="yesOverhead" min="0" max="50" step="5" value="25">
+                    </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                    <div class="field">
+                        <label for="yesDay">Primary Day</label>
+                        <select id="yesDay">
+                            <option value="0">Monday</option>
+                            <option value="1" selected>Tuesday</option>
+                            <option value="2">Wednesday</option>
+                            <option value="3">Thursday</option>
+                            <option value="4">Friday</option>
+                            <option value="5">Saturday</option>
+                            <option value="6">Sunday</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="yesCategory">Save As Bucket</label>
+                        <select id="yesCategory">
+                            <option value="commitment">Commitments &amp; Social</option>
+                            <option value="analog">Intentional Analog</option>
+                            <option value="work">Work / Side Project</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Before / After 168h Bar -->
+                <div class="compare-bar-wrap" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);">
+                    <div class="compare-label"><span>Before (Current Week)</span><span class="mono" id="beforeSummary"></span></div>
+                    <div class="compare-bar" id="beforeBar"></div>
+                    <div class="compare-label"><span>After This &ldquo;Yes&rdquo; + Your Trade-Offs</span><span class="mono" id="afterSummary"></span></div>
+                    <div class="compare-bar" id="afterBar"></div>
+                </div>
+            </section>
+
+            <!-- Right: Zero-Sum Funding Ledger -->
+            <section class="panel" aria-label="Zero-sum hour funding ledger">
+                <div class="panel-head">
+                    <div>
+                        <h2>2. Pay for It Honestly (Zero-Sum Ledger)</h2>
+                        <p class="panel-note">Drag hours out of your live buckets until the commitment is 100% funded.</p>
+                    </div>
+                </div>
+
+                <div class="funding-meter">
+                    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;">
+                        <strong style="font-size:0.9rem;">True Weekly Cost: <span class="mono" id="trueCostLabel">4.5h</span></strong>
+                        <span class="mono" id="fundedStatus" style="font-size:0.84rem;font-weight:700;"></span>
+                    </div>
+                    <div class="meter-track"><div class="meter-fill" id="meterFill"></div></div>
+                    <div id="tradeVerdict" style="font-size:0.84rem;color:var(--ink-muted);"></div>
+                </div>
+
+                <div id="fundingSliders"></div>
+
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+                    <button type="button" class="btn primary" id="commitYesBtn" disabled>Lock In Trade &amp; Add to Week</button>
+                    <button type="button" class="btn" id="autoFundSmartBtn">Auto-Fund Cleanest Trade</button>
+                    <button type="button" class="btn ghost sm" id="copyNoBtn">Copy Polite &ldquo;No&rdquo;</button>
+                </div>
+
+                <div class="no-script-box" id="noScriptBox"></div>
+            </section>
+        </div>
+    </main>
+
+    <script type="module" src="/projects/yes-tradeoff-sim/js/main.js"></script>
+</body>
+</html>

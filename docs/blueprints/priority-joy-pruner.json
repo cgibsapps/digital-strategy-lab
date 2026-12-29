@@ -1,0 +1,56 @@
+{
+  "slug": "priority-joy-pruner",
+  "title": "Priority Ranker & Joy-vs.-Obligation Pruner",
+  "oneLiner": "Forced-choice priority tournament and 2x2 Joy vs. Drop-Cost map that exposes Zombie Commitments and writes polite exit scripts.",
+  "ingredients": {
+    "staticData": [
+      "3-tone exit and scale-back script templates in js/data/exitScripts.js"
+    ],
+    "liveFeeds": [
+      "None — 100% client-side"
+    ],
+    "storagePrivacy": "Edits and deletes pruned blocks directly inside localStorage['the_168_lab_week_v1']."
+  },
+  "howItWorksSteps": [
+    "Pulls every non-core commitment and admin block from WeekStore and generates up to 10 randomized pairwise matchups.",
+    "Tracks tournament wins alongside live Joy (1–5) and Drop-Cost (1–5) sliders on an inline SVG 2x2 matrix.",
+    "Flags bottom-left items (Joy <= 2 and Drop Cost <= 2) as Zombie Commitments and sorts lowest-value obligations to the top.",
+    "Shrinking, pausing, or dropping an item immediately reclaims hours in Tab 01 and drafts a copyable boundary message."
+  ],
+  "keyFormulas": [
+    "Zombie Commitment = (Joy <= 2) AND (Cost of Dropping <= 2)",
+    "Sort Priority = Zombie First, then ascending (Duel Wins × 2 + Joy)"
+  ],
+  "elements": [
+    {
+      "selector": "#duelStage",
+      "label": "Forced-Choice Duel Arena",
+      "kind": "input",
+      "whereItLives": "projects/priority-joy-pruner/js/main.js",
+      "explanation": "Prevents score inflation by asking you to keep only one of two real commitments."
+    },
+    {
+      "selector": "#matrixWrap",
+      "label": "Joy vs. Drop-Cost 2x2 SVG Map",
+      "kind": "chart",
+      "whereItLives": "projects/priority-joy-pruner/js/main.js",
+      "explanation": "Plots every commitment by bubble size (hours/week) across four decision quadrants."
+    },
+    {
+      "selector": "#scriptBox",
+      "label": "Zero-Guilt Exit Script Drawer",
+      "kind": "output",
+      "whereItLives": "projects/priority-joy-pruner/js/main.js",
+      "explanation": "Drafts a concise 2-sentence text in Warm, Professional, or Short tone whenever you prune a block."
+    }
+  ],
+  "files": [
+    "projects/priority-joy-pruner/index.html",
+    "projects/priority-joy-pruner/styles.css",
+    "projects/priority-joy-pruner/js/main.js",
+    "projects/priority-joy-pruner/js/data/exitScripts.js"
+  ],
+  "buildRecipe": "Generate unique pairs from commitments; increment winner tallies; plot Joy vs. Consequence on a 2D SVG coordinate plane; wire Shrink/Drop buttons to WeekStore.",
+  "spreadsheetEquivalent": "A scatter plot of Joy (Y-axis) vs. Consequence (X-axis) paired with a simple IF formula highlighting items where both are <= 2.",
+  "guidePath": "/docs/guides/priority-joy-pruner-guide.md"
+}

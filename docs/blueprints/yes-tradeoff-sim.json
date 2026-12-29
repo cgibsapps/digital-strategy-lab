@@ -1,0 +1,56 @@
+{
+  "slug": "yes-tradeoff-sim",
+  "title": "The 'Yes' Trade-Off Simulator",
+  "oneLiner": "Zero-sum calendar physics simulator that requires you to explicitly fund 100% of a new commitment's true hours out of existing buckets before locking it in.",
+  "ingredients": {
+    "staticData": [
+      "8 realistic 'New Yes' presets with honest overhead taxes in js/data/yesPresets.js"
+    ],
+    "liveFeeds": [
+      "None — 100% client-side"
+    ],
+    "storagePrivacy": "Applies confirmed trade-offs locally to localStorage['the_168_lab_week_v1']."
+  },
+  "howItWorksSteps": [
+    "Multiplies stated weekly hours by a realistic prep/transit overhead percentage (0–50%) rounded to the nearest 0.5h.",
+    "Reads available hour caps from your live WeekStore across Screen Time, Open Margin, Commitments, Analog, and Sleep.",
+    "Keeps the Lock In button disabled until sliders fund 100% of the true weekly cost, flagging sleep theft or margin starvation.",
+    "On lock-in, trims lowest-joy blocks in the chosen donor buckets, adds the new commitment, and exports an .ics file."
+  ],
+  "keyFormulas": [
+    "True Weekly Cost = round_half(Stated Hours × (1 + Overhead % / 100))",
+    "Remaining Unfunded = max(0, True Weekly Cost - Sum(Bucket Cuts))"
+  ],
+  "elements": [
+    {
+      "selector": "#fundingSliders",
+      "label": "Zero-Sum Donor Bucket Sliders",
+      "kind": "control",
+      "whereItLives": "projects/yes-tradeoff-sim/js/main.js",
+      "explanation": "Forces every new hour to be paid from a real existing bucket capped at your live week's totals."
+    },
+    {
+      "selector": "#afterBar",
+      "label": "Before vs. After 168h Comparison",
+      "kind": "chart",
+      "whereItLives": "projects/yes-tradeoff-sim/js/main.js",
+      "explanation": "Shows side-by-side how the new commitment reshapes your real week."
+    },
+    {
+      "selector": "#commitYesBtn",
+      "label": "Zero-Sum Lock-In Gate",
+      "kind": "action",
+      "whereItLives": "projects/yes-tradeoff-sim/js/main.js",
+      "explanation": "Unlocks only when 100% of the commitment's true cost is honestly funded."
+    }
+  ],
+  "files": [
+    "projects/yes-tradeoff-sim/index.html",
+    "projects/yes-tradeoff-sim/styles.css",
+    "projects/yes-tradeoff-sim/js/main.js",
+    "projects/yes-tradeoff-sim/js/data/yesPresets.js"
+  ],
+  "buildRecipe": "Compute true cost with overhead; bind 5 range sliders capped to live category sums; unlock save when sum(cuts) >= trueCost.",
+  "spreadsheetEquivalent": "A budget-allocation sheet where a new expense row must be offset by negative adjustments in other rows until Net Variance equals 0.",
+  "guidePath": "/docs/guides/yes-tradeoff-sim-guide.md"
+}

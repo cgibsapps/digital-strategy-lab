@@ -1,7 +1,7 @@
 window.LAB_WORKBENCH_REGISTRY = {
   "version": "1.0.0",
   "generated": "2026-12-25",
-  "totalModules": 125,
+  "totalModules": 126,
   "workbenches": [
     {
       "id": "audio-culture-studio",
@@ -2429,6 +2429,128 @@ window.LAB_WORKBENCH_REGISTRY = {
           "desc": "Dial evening drinks, bedroom temperature, late meals, and a pre-bed warm shower to see why nightcaps speed sedation onset while shredding second-half REM sleep."
         }
       ]
+    },
+    {
+      "id": "the-168-lab",
+      "title": "The 168 Lab",
+      "shortTagline": "Audit your 168-hour week, swap screen drift for real interests, prune low-joy clutter, and schedule analog rhythm.",
+      "description": "An 8-module, 2-wing life organization workbench built on honest 168-hour math: diagnose whether your week is Over-Packed, Screen-Leaking, Under-Scheduled, or Goldilocks—then rebalance it and export directly to your calendar.",
+      "track": "social-connection",
+      "vanity": "/168",
+      "href": "/projects/the-168-lab/",
+      "guidePath": "/docs/guides/the-168-lab-guide.md",
+      "audience": "life",
+      "accent": "#2F6F5E",
+      "problems": [
+        "I don't know if I'm actually too busy or just wasting time on my phone",
+        "I have too much screen time and want real hobbies to replace it",
+        "My week feels over-packed and I need to cut low-joy commitments",
+        "I feel under-busy and want analog things to add to my calendar",
+        "I want to organize my 168-hour week and batch life admin"
+      ],
+      "vibes": [
+        "calm",
+        "practical",
+        "honest",
+        "analog",
+        "systems"
+      ],
+      "skills": [
+        "Behavioral Systems Design",
+        "Adaptive UX",
+        "Direct-Manipulation UI",
+        "Calendar .ics Engineering"
+      ],
+      "tour": {
+        "themeLabel": "8-Part Life Organization & Time-Balance Workbench",
+        "headline": "Welcome to The 168 Lab",
+        "why": "Most planners assume you're over-scheduled and need to hustle harder. The 168 Lab treats your 168 hours like honest physics—diagnosing whether you're Over-Packed, Screen-Leaking, or Under-Scheduled and routing you to the exact interactive fix.",
+        "tip": "Start on Part 01 (Week Canvas) to see your Busyness Gauge. Every swap, prune, or Power Block syncs live across Parts 01, 02, 03, 05, and 06—and exports straight to Apple or Google Calendar.",
+        "startSlug": "week-168-canvas"
+      },
+      "contextFields": [
+        {
+          "key": "sleepGoal",
+          "label": "Sleep Target (hrs/night)",
+          "placeholder": "7.5"
+        },
+        {
+          "key": "workPattern",
+          "label": "Work Rhythm",
+          "placeholder": "40h Hybrid / Mon-Fri"
+        },
+        {
+          "key": "topGoal",
+          "label": "This Month's Time Goal",
+          "placeholder": "Reclaim 6 hrs/wk from phone"
+        }
+      ],
+      "modules": [
+        {
+          "slug": "week-168-canvas",
+          "tab": "01 Week Canvas",
+          "title": "168-Hour Week Canvas & Busyness Gauge",
+          "group": "Wing 01 · Audit & Rebalance",
+          "hint": "Map your week, diagnose your busyness state, and add analog blocks",
+          "href": "/projects/week-168-canvas/"
+        },
+        {
+          "slug": "screen-swap-prober",
+          "tab": "02 Screen Swap",
+          "title": "Screen-Time Swap & Interest Prober",
+          "group": "Wing 01 · Audit & Rebalance",
+          "hint": "Probe your real energy and swap passive scroll windows for offline interests",
+          "href": "/projects/screen-swap-prober/"
+        },
+        {
+          "slug": "priority-joy-pruner",
+          "tab": "03 Joy Pruner",
+          "title": "Priority Ranker & Joy Pruner",
+          "group": "Wing 01 · Audit & Rebalance",
+          "hint": "Duel priorities head-to-head, cut Zombie Commitments, and copy exit scripts",
+          "href": "/projects/priority-joy-pruner/"
+        },
+        {
+          "slug": "analog-button",
+          "tab": "04 Analog Button",
+          "title": "The Analog Button (1,292+ Ideas)",
+          "group": "Wing 01 · Audit & Rebalance",
+          "hint": "Co-mounted 1-tap screen-free activity generator with .ics calendar blocking",
+          "href": "/projects/analog-button/"
+        },
+        {
+          "slug": "yes-tradeoff-sim",
+          "tab": "05 Yes Simulator",
+          "title": "The 'Yes' Trade-Off Simulator",
+          "group": "Wing 02 · Rhythm & Clear Headspace",
+          "hint": "Zero-sum physics: fund 100% of a new commitment before saying yes",
+          "href": "/projects/yes-tradeoff-sim/"
+        },
+        {
+          "slug": "open-tabs-batcher",
+          "tab": "06 Tabs & Errands",
+          "title": "Open Tabs & Errand Batcher",
+          "group": "Wing 02 · Rhythm & Clear Headspace",
+          "hint": "Clear nagging mental clutter and batch weekly chores into one Power Block",
+          "href": "/projects/open-tabs-batcher/"
+        },
+        {
+          "slug": "anti-algorithm-learning-diet",
+          "tab": "07 Learning Diet",
+          "title": "Anti-Algorithm Learning Diet",
+          "group": "Wing 02 · Rhythm & Clear Headspace",
+          "hint": "Co-mounted: upgrade remaining screen hours from feeds to deep curiosity",
+          "href": "/projects/anti-algorithm-learning-diet/"
+        },
+        {
+          "slug": "ordinary-tuesday-architect",
+          "tab": "08 Ordinary Tuesday",
+          "title": "The Ordinary Tuesday Architect",
+          "group": "Wing 02 · Rhythm & Clear Headspace",
+          "hint": "Co-mounted: design your aligned everyday rhythm, Not-To-Do List & Chaos Rule",
+          "href": "/projects/ordinary-tuesday-architect/"
+        }
+      ]
     }
   ],
   "standalones": [
@@ -3245,7 +3367,8 @@ window.LAB_WORKBENCH_REGISTRY = {
           {
             "kind": "standalone",
             "id": "analog-button"
-          }
+          },
+          "the-168-lab"
         ]
       }
     ],
@@ -3409,7 +3532,8 @@ window.LAB_WORKBENCH_REGISTRY = {
       "Teach me how finance actually works, from checking accounts and stocks to hedge funds, taxes, and the Fed",
       "What happens to global warming, homeowners insurance, and food prices if major countries elect different climate leaders?",
       "Show me scroll-driven visual essays with editorial art direction and zero form inputs",
-      "Help local public radio stations stay on top of fundraising deadlines and donor permission"
+      "Help local public radio stations stay on top of fundraising deadlines and donor permission",
+      "I don't know if I'm too busy or just wasting time on my phone"
     ],
     "quickChips": [
       {
