@@ -1,94 +1,99 @@
 {
   "slug": "_lab-home",
-  "title": "Digital Strategy Lab (cgibsonlab.com), Homepage & City Map",
-  "kind": "homepage",
-  "track": "Lab Architecture Overview",
-  "oneLiner": "The front door to 100 interactive web tools organized into 15 Flagship Workbenches and 5 Standalones, split cleanly between Workplaces & Teams and Life, Culture & Curiosity, powered by a natural-language Lab Concierge search.",
-  "problem": "With 100+ prototypes across strategy, travel, music, sports, email, and workplace culture, visitors need a calm way to wander like exploring a city, or type any clear question and land straight on the right tool.",
-  "analogy": "Think of cgibsonlab.com like a well-mapped museum with two clear wings (Workplaces vs. Culture & Life), an information desk concierge that understands plain sentences, and zero admission gates.",
+  "title": "Digital Strategy Lab (cgibsonlab.com) | Search Desk & Theme Rooms",
+  "kind": "workbench",
+  "track": "Lab Home",
+  "oneLiner": "A calm search desk and seven clickable themes that open into focused rooms without dumping the entire archive onto the front page.",
+  "problem": "When a personal workshop grows past a hundred tools, putting every card and count on the homepage feels overwhelming and turns a creative lab into a crowded catalog.",
+  "analogy": "Think of it like walking into a quiet studio desk where you can ask for exactly what you need, or open one labeled cabinet at a time while everything else stays neatly put away.",
   "ingredients": {
-    "staticData": "assets/lab-workbench-registry.js holds the structured master catalog of all 15 workbenches and 100 modules; job-packs.js holds curated shareable collections (like /music, /politics, /nat-geo).",
-    "liveFeeds": "Optional Cloudflare Edge Functions power /api/lab-concierge (everyday problem matcher) and /api/now-playing (Christian's live Spotify track widget).",
-    "storagePrivacy": "100% no logins static site hosted on Cloudflare Pages for $0/month. Every public tool runs privately in your own browser."
+    "staticData": "assets/lab-workbench-registry.js (all themes, workbenches, standalones, starter prompts, and skills matrix) and job-packs.js (direct shareable packs).",
+    "liveFeeds": "Optional Cloudflare Edge Functions power /api/lab-concierge (semantic search reranking) and /api/now-playing (live Spotify listening pill).",
+    "storagePrivacy": "Static site hosted on Cloudflare Pages. Every public tool runs privately in your browser with no logins or tracking."
   },
-  "howItWorksSteps": [
+  "howBrainWorks": [
     {
-      "title": "Step 1: One registry drives the entire catalog",
-      "detail": "Instead of hand-editing HTML in five places every time a tool is added, assets/lab-workbench-registry.js acts as the single source of truth read by hub.js and every workbench."
+      "title": "Step 1: Registry builds the search catalog and theme map",
+      "detail": "hub.js reads assets/lab-workbench-registry.js to index every workbench, standalone, and module into one fast client side lookup table and renders the seven theme tiles."
     },
     {
-      "title": "Step 2: Lab Concierge Search matches your intent",
-      "detail": "Typing a sentence like 'check if my DNS launch will break email' searches module tags, descriptions, and the /api/lab-concierge matcher to rank the closest tools instantly."
+      "title": "Step 2: Search desk scores intent instantly",
+      "detail": "Typing a question runs an immediate synonym and keyword matcher in the browser, then optionally asks Cloudflare Workers AI (/api/lab-concierge) to rerank the top candidates."
     },
     {
-      "title": "Step 3: Clean URL redirects & curated packs",
-      "detail": "The _redirects file turns friendly short links (like /travel-suite, /workplace-os, /music) into deep-linked views without needing a database."
+      "title": "Step 3: Clicking a theme opens one focused room",
+      "detail": "Selecting any theme tile expands only the 3 to 5 workbenches and originals in that room and updates the URL to ?theme=<slug> so you can share that exact room."
     },
     {
-      "title": "Step 4: Universal Tooltips & How It's Built Drawer everywhere",
-      "detail": "Every single page loads assets/lab-jargon-tooltips.js (265 glossary terms) and assets/lab-blueprint-drawer.js so visitors can click any tool, inspect every element with X-Ray, and learn how to build it themselves."
+      "title": "Step 4: Quiet drawers and liner note stay out of the way",
+      "detail": "Wander, Meet Christian, and For Hiring Managers open as clean overlays, while the total tool count updates automatically inside a tiny footer liner note."
     }
   ],
-  "workedExample": "Type 'split a beach house fairly with 20 friends' into the search bar: the concierge scores keyword & intent overlap across all 100 modules and surfaces Rollcall Sandbox + Travel Command Suite at the top with a 1-click deep-link.",
-  "elements": [
+  "rules": [
     {
-      "selector": "input[type='search'], #conciergeInput, #quickJumpInput",
-      "name": "Lab Search / Concierge",
-      "kind": "Input",
-      "whatItDoes": "Lets you type any everyday problem or topic directly and immediately surfaces the closest matching tool or workbench.",
-      "behindTheScenes": "Debounces your keystrokes, scores every entry in LAB_WORKBENCH_REGISTRY (and optionally calls /api/lab-concierge), and renders ranked deep-links.",
-      "howToBuild": "Put a search <input> in HTML, filter an array of project objects by matching words against title + description + tags, and render clickable cards.",
-      "whereItLives": "index.html + hub.js"
+      "name": "Progressive Disclosure",
+      "plain": "Zero project cards appear on initial load until a visitor searches or opens a single theme tile."
     },
     {
-      "selector": "#buzzwordToggleBtn",
-      "name": "Corporate Buzzword Translator Toggle",
-      "kind": "Button",
-      "whatItDoes": "Playfully flips Christian's real bio into over-the-top corporate buzzwords, and right back to human speech.",
-      "behindTheScenes": "Toggles a boolean aria-pressed state and swaps the paragraph's textContent between data-human-bio and a satirical buzzword string.",
-      "howToBuild": "Store two text strings in JavaScript and swap paragraph.textContent = isBuzz ? buzzText : humanText on button click.",
-      "whereItLives": "index.html (#buzzwordToggleBtn) + hub.js"
+      "name": "Dynamic Liner Note Count",
+      "plain": "hub.js counts unique registered tools automatically and writes the number only into the tiny footer liner note."
+    }
+  ],
+  "elements": [
+    {
+      "name": "Lab Search Bar",
+      "kind": "Search Input",
+      "selector": "#conciergeInput",
+      "whatItDoes": "Type any topic, problem, or mood to surface the closest matching tool across the lab.",
+      "behindTheScenes": "Scores your words locally in milliseconds and blends in semantic reranking from /api/lab-concierge on longer queries."
+    },
+    {
+      "name": "Seven Theme Tiles",
+      "kind": "Theme Selector",
+      "selector": "#themeTilesGrid",
+      "whatItDoes": "Click any theme tile to open a focused room showing only the workbenches and originals in that category.",
+      "behindTheScenes": "Reads cityGuide.themes from lab-workbench-registry.js, expands #themeRoomSection, and syncs ?theme=<slug> in the address bar."
+    },
+    {
+      "name": "Wander Postcard Button",
+      "kind": "Modal Trigger",
+      "selector": "#openWanderBtn",
+      "whatItDoes": "Deals a random tool or workbench filtered by mood without repeating recent picks.",
+      "behindTheScenes": "Draws from all workbenches, standalones, and curated deep links while keeping a short history of recent picks."
+    },
+    {
+      "name": "Meet Christian & Buzzword Toggle",
+      "kind": "Drawer",
+      "selector": "#openAboutBtn",
+      "whatItDoes": "Opens Christian's bio, off the clock notes, and a button that flips the bio into corporate buzzwords.",
+      "behindTheScenes": "Swaps between data-human-bio and BUZZWORD_BIO inside #aboutLabBio."
     }
   ],
   "files": [
     {
       "path": "index.html",
-      "role": "Homepage Skeleton (HTML)",
-      "plain": "Defines the masthead, concierge search, two-wing navigation, and archive containers."
+      "role": "Page Skeleton",
+      "plain": "Masthead, centered Search Desk, Theme Tiles container, collapsible Theme Room, quiet Footer liner note, and overlays."
+    },
+    {
+      "path": "styles.css",
+      "role": "Layout & Editorial Styling",
+      "plain": "Warm paper and ink design system, balanced 4+3 theme tile layout, and mobile safe responsive rules."
     },
     {
       "path": "hub.js",
-      "role": "Homepage Controller (JavaScript)",
-      "plain": "Powers search, filters, job packs (?pack=), focus views (?focus=), and live card rendering."
+      "role": "Interactive Controller",
+      "plain": "Search scorer, theme room toggle, URL routing (?theme=, ?pack=, ?q=), Wander postcard loop, and Spotify status."
     },
     {
       "path": "assets/lab-workbench-registry.js",
-      "role": "Master Lab Catalog (Data)",
-      "plain": "Single structured catalog of all 15 workbenches, 100 modules, and 5 standalones."
-    },
-    {
-      "path": "assets/lab-jargon-tooltips.js",
-      "role": "Jargon Tooltip Engine (JavaScript)",
-      "plain": "Automatically adds hover/tap quick definitions across the entire site."
-    },
-    {
-      "path": "assets/lab-blueprint-drawer.js",
-      "role": "How It's Built & X-Ray Engine",
-      "plain": "Renders the 5-tab build blueprint drawer and live Element X-Ray highlighter everywhere."
-    },
-    {
-      "path": "_redirects",
-      "role": "Friendly URL Map",
-      "plain": "Cloudflare Pages routing file turning short paths like /travel-suite into full workbench routes."
+      "role": "Central Data Registry",
+      "plain": "Single source of truth for all seven themes, workbenches, standalones, and starter prompts."
     }
   ],
-  "buildRecipe": [
-    "Start with a static site hosted free on GitHub + Cloudflare Pages.",
-    "Keep every experiment in its own clean /projects/<slug>/ folder with index.html, styles.css, and js/main.js.",
-    "Create one central registry file listing every project's slug, title, clear summary, and category.",
-    "Build a homepage that reads that registry to power instant search and category filters instead of hardcoding duplicate HTML.",
-    "Drop in shared assets (tooltips, workbench shell, and blueprint drawer) so upgrading 1 shared file upgrades 100 projects at once."
-  ],
-  "spreadsheetEquivalent": "Think of the homepage as an interactive directory sheet where Tab 1 is the Master Inventory of all 100 projects and Tab 2 is a Search & Filter dashboard pointing at Tab 1.",
-  "guidePath": "/docs/guides/how-its-built-xray-system-guide.md"
+  "buildSteps": [
+    "Define all themes and tool metadata inside assets/lab-workbench-registry.js.",
+    "Keep index.html uncluttered with only the masthead, search form, theme tile mount, hidden theme room, and quiet footer liner note.",
+    "Wire hub.js to render theme tiles on boot, open one focused room on click, and run instant plus edge semantic search."
+  ]
 }

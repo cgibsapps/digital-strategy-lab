@@ -1,51 +1,38 @@
-# Digital Strategy Lab Homepage, "City Guide & Two Doors" UX Guide
+# Digital Strategy Lab Homepage (Search Desk & Theme Rooms) | User & Architecture Guide
 
-## 1. What This Redesign Is (Overview)
-As **cgibsonlab.com** grew to **88 interactive tools** across **14 multi-module workbenches** and **5 standalone originals**, a single flat list of cards became overwhelming, and mixed executive workplace systems right alongside weekend music, travel, and sports tools.
-
-The **City Guide & Two Doors** redesign transforms the homepage into a walkable Washington, DC-inspired neighborhood guide built for two distinct visitors at once:
-- **Hiring Managers & Digital Leaders:** Click **Door 01 · Downtown (For Workplaces & Teams)** or open the quiet **`For Hiring Managers`** Skills Matrix drawer in the top bar to see 6 core competencies mapped directly to live workbenches and curated Job Packs.
-- **Hobbyists, Travelers & Curious Wanderers:** Click **Door 02 · The Cultural Quarter (For Life, Vibes & Curiosity)**, type any clear sentence into the **Concierge Search Bar**, or tap **`Wander 🎲`** anywhere to pull a random "Postcard from the Lab."
+**Live Page:** `https://cgibsonlab.com/`  
+**Core Files:** `/index.html`, `/styles.css`, `/hub.js`, `/assets/lab-workbench-registry.js`
 
 ---
+
+## 1. What This Page Is
+
+The homepage is a quiet front desk for the entire lab. Instead of displaying a wall of cards, project counters, or split "work vs. culture" gates, it puts two things front and center: a natural search bar and seven clickable themes.
+
+When you arrive, you see only the masthead, the search desk, the seven theme tiles, and a quiet footer with a tiny liner note. Clicking any theme opens a focused room showing just the workbenches and originals inside that area, and typing into the search bar immediately surfaces the closest matches from across the entire lab.
 
 ## 2. Why It Works
-- **Perfect 50/50 Architectural Clarity:** Splits the lab cleanly into **44 Workplace tools** (3 Downtown districts) and **44 Life & Culture tools** (3 Cultural Quarter districts) with zero overlap, so neither audience feels lost in the other's hallway.
-- **Wandering Without Clutter:** Replacing 19 undifferentiated cards and 90 KB of hardcoded archive HTML with 6 calm editorial districts cuts `index.html` by ~85% while keeping every single one of the 88 tools one click away.
-- **Ask Any Sentence, Not Just Exact Keywords:** A 2-layer Concierge Search pairs instant offline synonym/intent matching with Cloudflare Workers AI (`@cf/baai/bge-reranker-base`) at `/api/lab-concierge` so natural phrases like *"tell a client no on scope creep"* or *"pair a moody novel with an album and a film"* land straight on the right module.
-- **Humanity Without Above-the-Fold Bloat:** Your portrait, bio, live Spotify status, and "Translate to Corporate Buzzwords" easter egg stay immediately accessible via the compact masthead and **`Meet Christian`** drawer instead of pushing the projects below the fold.
 
----
+* **No Catalog Fatigue:** Hiding the full archive until someone searches or picks a theme keeps the first screen calm and welcoming.
+* **Natural Categories:** Seven distinct themes (*Work & Teams*, *Web, Writing & Email*, *Daily Life & Energy*, *Music, Art & Culture*, *Travel, Cities & DC*, *Money & Public Systems*, and *Sports, Odds & Games*) let visitors find what fits their mood without artificial corporate vs. fun walls.
+* **Shareable Direct Links:** Every theme updates the URL to `/?theme=<slug>`, while direct role and topic packs (`/music`, `/politics`, `/nat-geo`, `/human-os`, `/common-thread`, `/rollcall`) continue working automatically.
 
 ## 3. How It Works Under the Hood
-- **`assets/lab-workbench-registry.js`:** Single source of truth for all 14 workbenches, 5 standalones, and 88 unique tools, now enriched with `audience` (`work` | `life`), `district`, `cardHook`, `highlights`, `problems`, `vibes`, `skills`, `wanderNote`, and the `cityGuide` config (`districts`, `skillsMatrix`, `conciergePrompts`, `quickChips`). Remains 100% backwards-compatible with `assets/lab-workbench.js` v2.0.
-- **`index.html` & `styles.css`:** Lightweight editorial shell featuring the sticky masthead, Front Porch Concierge + Two Doors, 6-District canvas, registry-driven Full 88-Tool Street Index, and 3 accessible overlays (`#hiringDrawerBackdrop`, `#aboutDrawerBackdrop`, `#wanderModalBackdrop`).
-- **`hub.js`:**
-  - Renders the 6 Districts and switches smoothly between `Both Halves`, `Workplaces Only` (`?side=work`), and `Life & Culture Only` (`?side=life`).
-  - Runs **Layer 1** instant intent/synonym matching on every keystroke and **Layer 2** non-blocking neural reranking (`POST /api/lab-concierge`) on submit or 3+ word sentences, automatically falling back to Layer 1 on local static dev servers.
-  - Preserves all existing Curated Job Pack links (`/nat-geo`, `/politics`, `/crew`, `/music`, `/human-os`, `/common-thread`, `/rollcall`) and `/?focus=...` URLs dynamically straight from `LAB_JOB_PACKS` and `LAB_WORKBENCH_REGISTRY`.
-- **`functions/api/lab-concierge.js`:** Zero-cost Cloudflare Pages Function reusing your existing `env.AI` binding (`@cf/baai/bge-reranker-base`) with a 3.8-second safety timeout.
 
----
+* **`assets/lab-workbench-registry.js`:** Holds `cityGuide.themes` (the 7 theme rooms mapped to all 17 workbenches and 13 standalones), starter search chips, and skills matrix entries.
+* **`hub.js`:** Indexes every workbench, standalone, and module into one searchable corpus, powers instant local matching plus optional Cloudflare Workers AI reranking (`/api/lab-concierge`), controls the collapsible Theme Room, updates the dynamic tool count inside the footer liner note, and manages the *Wander*, *Meet Christian*, and *For Hiring Managers* overlays.
+* **`styles.css`:** Renders the seven theme tiles in a balanced 4+3 centered desktop layout, 2 columns on tablets, and a clean single column on mobile viewports.
 
-## 4. Step-by-Step Instructions for Every Element
-1. **Top Masthead:**
-   - **Spinning Pill:** Displays live Spotify playback from `/api/now-playing` (or your fallback station).
-   - **`Wander 🎲`:** Opens a tactile "Postcard from the Lab" modal. Filter by `Anywhere`, `Workplace`, `Vibe & Culture`, or `Imagination & Play`, tap **`Turn Another Corner 🎲`** for a non-repeating shuffle, or **`Step Inside →`** to launch.
-   - **`For Hiring Managers`:** Opens the slide-over Skills Matrix mapping 6 executive competencies to live proof workbenches, plus 1-click launchers for all 7 Job Packs and LinkedIn/GitHub/Email.
-   - **`Meet Christian`:** Opens your photo, real bio, **"Translate to Corporate Buzzwords"** toggle, "How I build these" note, and Off the Clock interests.
-   - **`All 88`:** Jumps directly to and expands the complete 88-tool Street Index.
-2. **Concierge Search Bar:**
-   - Type any sentence describing a workplace bottleneck, a job skill, a weekend plan, or a mood, or click one of the 5 starter chips underneath.
-   - Review the **Closest Match** card (badged `For Workplaces` or `For Life & Culture`, linking straight into the exact workbench `?module=<slug>`) and **3 Nearby Stops** in the same neighborhood.
-3. **The Two Doors & 6 Districts:**
-   - Click **Door 01 (For Workplaces & Teams)** or **Door 02 (For Life, Vibes & Curiosity)** to focus strictly on that half of the city, or toggle **`Both Halves (6 Districts)`** to stroll across all 6 neighborhoods.
-4. **Full 88-Tool Street Index:**
-   - Click **`Open All 88 Tools`** to browse every individual module directly, filter by `Workplaces (44)`, `Life & Culture (44)`, or any of the 7 classic Tracks, and narrow further with the inline text filter.
+## 4. Step by Step Guide to Every Element
 
----
+1. **Search Desk (`#conciergeForm`):** Type any problem, topic, or curiosity and press Enter (or tap one of the five starter chips underneath) to get the closest matching tool plus three related picks.
+2. **Seven Theme Tiles (`#themeTilesGrid`):** Click any tile to expand its focused Theme Room directly below. Click the same tile again or hit **← All Themes** to collapse back to the quiet front page.
+3. **Copy Theme Link (`#copyThemeLinkBtn`):** Inside any open Theme Room, copies a direct `https://cgibsonlab.com/?theme=<slug>` link to your clipboard.
+4. **Wander (`#openWanderBtn`):** Opens a random postcard from anywhere in the lab, filterable by mood without repeating recent picks.
+5. **For Hiring Managers (`#openHiringBtn`) & Meet Christian (`#openAboutBtn`):** Quiet slide over drawers for proof of work, curated role packs, Christian's bio, and the corporate buzzword toggle.
+6. **Footer Liner Note (`#footerLinerCount`):** Automatically displays the live unique tool count quietly at the bottom of the page.
 
-## 5. Key Jargon Decoded
-- **Neural Cross-Encoder (`@cf/baai/bge-reranker-base`):** An AI ranking model running on Cloudflare's edge that reads your full sentence alongside candidate project descriptions to score true semantic relevance, even when your wording shares zero exact keywords with a tool's title.
-- **Two-Door Information Architecture:** Separating distinct user intents (e.g., hiring managers evaluating workplace craft vs. individuals exploring culture and hobbies) at the front entrance so neither audience experiences cognitive clutter.
-- **Registry-Driven Rendering:** Generating homepage districts, job packs, and the 88-tool index directly from one JavaScript data file (`assets/lab-workbench-registry.js`) so counts and links never drift out of sync.
+## 5. Key Terms Decoded
+
+* **Progressive Disclosure:** Showing only the starting choices first and revealing deeper lists only when someone asks for them.
+* **Semantic Reranking:** Scoring search results by meaning rather than exact word matches alone via `/api/lab-concierge`.

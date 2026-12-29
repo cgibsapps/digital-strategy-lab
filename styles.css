@@ -2194,3 +2194,279 @@ html, body {
         padding-bottom: 5.5rem;
     }
 }
+
+
+/* ==========================================================================
+   9. Quiet Search Desk + 7 Theme Tiles + Collapsible Theme Room + Liner Note
+   ========================================================================== */
+body.lab-home-quiet {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body.lab-home-quiet .lab-main-shell {
+    flex: 1 0 auto;
+    width: 100%;
+}
+
+.front-porch.is-centered-desk {
+    padding: 3.1rem 0 2.6rem;
+}
+
+.front-porch.is-centered-desk .porch-header {
+    max-width: 680px;
+    margin: 0 auto 1.65rem;
+}
+
+.front-porch.is-centered-desk .concierge-box {
+    max-width: 740px;
+    margin: 0 auto 2.5rem;
+}
+
+/* Theme Badges (Search Results, Wander Modal, Pack Cards) */
+.theme-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.18rem 0.54rem;
+    border-radius: 999px;
+    color: var(--theme-accent, var(--accent));
+    background: color-mix(in srgb, var(--theme-accent, var(--accent)) 10%, var(--card-bg));
+    border: 1px solid color-mix(in srgb, var(--theme-accent, var(--accent)) 28%, transparent);
+    white-space: nowrap;
+}
+
+.concierge-best-card {
+    border-left: 4px solid var(--theme-accent, var(--accent));
+}
+
+/* 7 Theme Tiles Gallery (4 + 3 centered on desktop, zero awkward orphan) */
+.themes-section {
+    max-width: 1040px;
+    margin: 0 auto;
+}
+
+.themes-section-head {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.theme-tiles-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem;
+}
+
+.theme-tile {
+    appearance: none;
+    flex: 0 1 calc(25% - 0.65rem);
+    min-width: 215px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 0.38rem;
+    padding: 1.05rem 1.15rem 1.12rem;
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--text-primary);
+    box-shadow: 0 2px 10px rgba(24, 23, 21, 0.03);
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.theme-tile:hover {
+    transform: translateY(-2px);
+    border-color: var(--theme-accent, var(--border-strong));
+    box-shadow: 0 10px 24px rgba(24, 23, 21, 0.07);
+}
+
+.theme-tile:focus-visible {
+    outline: 2px solid var(--theme-accent, var(--accent));
+    outline-offset: 2px;
+}
+
+.theme-tile.is-active {
+    border-color: var(--theme-accent, var(--accent));
+    background: color-mix(in srgb, var(--theme-accent, var(--accent)) 6%, var(--card-bg));
+    box-shadow: 0 10px 26px rgba(24, 23, 21, 0.08);
+}
+
+.theme-tile-top {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.12rem;
+}
+
+.theme-tile-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--theme-accent, var(--accent));
+}
+
+.theme-tile-arrow {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    transition: transform 0.16s ease, color 0.16s ease;
+}
+
+.theme-tile:hover .theme-tile-arrow,
+.theme-tile.is-active .theme-tile-arrow {
+    color: var(--theme-accent, var(--accent));
+    transform: translateX(3px);
+}
+
+.theme-tile.is-active .theme-tile-arrow {
+    transform: rotate(90deg);
+}
+
+.theme-tile-name {
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.22;
+    letter-spacing: -0.012em;
+    color: var(--text-primary);
+}
+
+.theme-tile-hint {
+    font-size: 0.8rem;
+    line-height: 1.44;
+    color: var(--text-muted);
+}
+
+/* Focused Collapsible Theme Room */
+.theme-room {
+    max-width: 1040px;
+    margin: 1.75rem auto 0;
+    padding: 1.45rem 1.5rem 1.65rem;
+    background: var(--surface-subtle);
+    border: 1.5px solid var(--border);
+    border-top: 3.5px solid var(--theme-accent, var(--accent));
+    border-radius: 16px;
+    animation: themeRoomReveal 0.18s ease-out;
+}
+
+.theme-room[hidden] {
+    display: none;
+}
+
+@keyframes themeRoomReveal {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.theme-room-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.theme-room-title-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.72rem;
+    max-width: 660px;
+}
+
+.theme-room-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-top: 0.48rem;
+    flex-shrink: 0;
+    background: var(--theme-accent, var(--accent));
+}
+
+.theme-room-head h2 {
+    margin: 0 0 0.25rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.32rem, 2.4vw, 1.65rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+}
+
+.theme-room-desc {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+.theme-room-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.theme-room-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 0.95rem;
+}
+
+/* Quiet Footer Liner Note */
+.footer-liner-note {
+    margin: 0.65rem 0 0;
+    padding-top: 0.65rem;
+    border-top: 1px dashed var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    line-height: 1.5;
+    color: #8b857d;
+}
+
+@media (max-width: 960px) {
+    .theme-tile {
+        flex: 0 1 calc(50% - 0.45rem);
+        min-width: 0;
+    }
+}
+
+@media (max-width: 720px) {
+    .front-porch.is-centered-desk {
+        padding: 1.45rem 0 1.6rem;
+    }
+    .front-porch.is-centered-desk .concierge-box {
+        margin-bottom: 1.75rem;
+    }
+    .theme-tiles-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.65rem;
+    }
+    .theme-tile {
+        width: 100%;
+        min-width: 0;
+        padding: 0.92rem 1rem;
+    }
+    .theme-room {
+        padding: 1.1rem 1rem 1.25rem;
+        margin-top: 1.25rem;
+    }
+    .theme-room-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+    .theme-room-actions .btn {
+        min-height: 42px;
+    }
+}

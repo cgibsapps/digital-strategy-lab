@@ -1,7 +1,7 @@
 window.LAB_WORKBENCH_REGISTRY = {
   "version": "1.0.0",
   "generated": "2026-12-25",
-  "totalModules": 126,
+  "totalModules": 125,
   "workbenches": [
     {
       "id": "audio-culture-studio",
@@ -2429,128 +2429,6 @@ window.LAB_WORKBENCH_REGISTRY = {
           "desc": "Dial evening drinks, bedroom temperature, late meals, and a pre-bed warm shower to see why nightcaps speed sedation onset while shredding second-half REM sleep."
         }
       ]
-    },
-    {
-      "id": "the-168-lab",
-      "title": "The 168 Lab",
-      "shortTagline": "Audit your 168-hour week, swap screen drift for real interests, prune low-joy clutter, and schedule analog rhythm.",
-      "description": "An 8-module, 2-wing life organization workbench built on honest 168-hour math: diagnose whether your week is Over-Packed, Screen-Leaking, Under-Scheduled, or Goldilocks—then rebalance it and export directly to your calendar.",
-      "track": "social-connection",
-      "vanity": "/168",
-      "href": "/projects/the-168-lab/",
-      "guidePath": "/docs/guides/the-168-lab-guide.md",
-      "audience": "life",
-      "accent": "#2F6F5E",
-      "problems": [
-        "I don't know if I'm actually too busy or just wasting time on my phone",
-        "I have too much screen time and want real hobbies to replace it",
-        "My week feels over-packed and I need to cut low-joy commitments",
-        "I feel under-busy and want analog things to add to my calendar",
-        "I want to organize my 168-hour week and batch life admin"
-      ],
-      "vibes": [
-        "calm",
-        "practical",
-        "honest",
-        "analog",
-        "systems"
-      ],
-      "skills": [
-        "Behavioral Systems Design",
-        "Adaptive UX",
-        "Direct-Manipulation UI",
-        "Calendar .ics Engineering"
-      ],
-      "tour": {
-        "themeLabel": "8-Part Life Organization & Time-Balance Workbench",
-        "headline": "Welcome to The 168 Lab",
-        "why": "Most planners assume you're over-scheduled and need to hustle harder. The 168 Lab treats your 168 hours like honest physics—diagnosing whether you're Over-Packed, Screen-Leaking, or Under-Scheduled and routing you to the exact interactive fix.",
-        "tip": "Start on Part 01 (Week Canvas) to see your Busyness Gauge. Every swap, prune, or Power Block syncs live across Parts 01, 02, 03, 05, and 06—and exports straight to Apple or Google Calendar.",
-        "startSlug": "week-168-canvas"
-      },
-      "contextFields": [
-        {
-          "key": "sleepGoal",
-          "label": "Sleep Target (hrs/night)",
-          "placeholder": "7.5"
-        },
-        {
-          "key": "workPattern",
-          "label": "Work Rhythm",
-          "placeholder": "40h Hybrid / Mon-Fri"
-        },
-        {
-          "key": "topGoal",
-          "label": "This Month's Time Goal",
-          "placeholder": "Reclaim 6 hrs/wk from phone"
-        }
-      ],
-      "modules": [
-        {
-          "slug": "week-168-canvas",
-          "tab": "01 Week Canvas",
-          "title": "168-Hour Week Canvas & Busyness Gauge",
-          "group": "Wing 01 · Audit & Rebalance",
-          "hint": "Map your week, diagnose your busyness state, and add analog blocks",
-          "href": "/projects/week-168-canvas/"
-        },
-        {
-          "slug": "screen-swap-prober",
-          "tab": "02 Screen Swap",
-          "title": "Screen-Time Swap & Interest Prober",
-          "group": "Wing 01 · Audit & Rebalance",
-          "hint": "Probe your real energy and swap passive scroll windows for offline interests",
-          "href": "/projects/screen-swap-prober/"
-        },
-        {
-          "slug": "priority-joy-pruner",
-          "tab": "03 Joy Pruner",
-          "title": "Priority Ranker & Joy Pruner",
-          "group": "Wing 01 · Audit & Rebalance",
-          "hint": "Duel priorities head-to-head, cut Zombie Commitments, and copy exit scripts",
-          "href": "/projects/priority-joy-pruner/"
-        },
-        {
-          "slug": "analog-button",
-          "tab": "04 Analog Button",
-          "title": "The Analog Button (1,292+ Ideas)",
-          "group": "Wing 01 · Audit & Rebalance",
-          "hint": "Co-mounted 1-tap screen-free activity generator with .ics calendar blocking",
-          "href": "/projects/analog-button/"
-        },
-        {
-          "slug": "yes-tradeoff-sim",
-          "tab": "05 Yes Simulator",
-          "title": "The 'Yes' Trade-Off Simulator",
-          "group": "Wing 02 · Rhythm & Clear Headspace",
-          "hint": "Zero-sum physics: fund 100% of a new commitment before saying yes",
-          "href": "/projects/yes-tradeoff-sim/"
-        },
-        {
-          "slug": "open-tabs-batcher",
-          "tab": "06 Tabs & Errands",
-          "title": "Open Tabs & Errand Batcher",
-          "group": "Wing 02 · Rhythm & Clear Headspace",
-          "hint": "Clear nagging mental clutter and batch weekly chores into one Power Block",
-          "href": "/projects/open-tabs-batcher/"
-        },
-        {
-          "slug": "anti-algorithm-learning-diet",
-          "tab": "07 Learning Diet",
-          "title": "Anti-Algorithm Learning Diet",
-          "group": "Wing 02 · Rhythm & Clear Headspace",
-          "hint": "Co-mounted: upgrade remaining screen hours from feeds to deep curiosity",
-          "href": "/projects/anti-algorithm-learning-diet/"
-        },
-        {
-          "slug": "ordinary-tuesday-architect",
-          "tab": "08 Ordinary Tuesday",
-          "title": "The Ordinary Tuesday Architect",
-          "group": "Wing 02 · Rhythm & Clear Headspace",
-          "hint": "Co-mounted: design your aligned everyday rhythm, Not-To-Do List & Chaos Rule",
-          "href": "/projects/ordinary-tuesday-architect/"
-        }
-      ]
     }
   ],
   "standalones": [
@@ -2983,7 +2861,10 @@ window.LAB_WORKBENCH_REGISTRY = {
       ],
       "desc": "Compare walkable neighborhoods like DC, Chapel Hill, Savannah near Forsyth Park, and Vienna against car dependent suburbia and Texas strip malls across real housing, transit, and everyday life math.",
       "cardHook": "Compare a $3,000+ DC two bedroom against Chapel Hill, Forsyth Park in Savannah, Vienna, and North Dallas suburbia across real rent, cars, time, and walkable community.",
-      "wanderNote": "Why living close enough to strangers to make a random friend feels worth the rent, and how car traffic and strip malls drain your week."
+      "wanderNote": "Why living close enough to strangers to make a random friend feels worth the rent, and how car traffic and strip malls drain your week.",
+      "url": "/projects/place-ledger/",
+      "kindLabel": "Housing & Urbanism Workbench",
+      "cta": "Open Workbench"
     },
     {
       "id": "npr-network-portal",
@@ -3367,8 +3248,7 @@ window.LAB_WORKBENCH_REGISTRY = {
           {
             "kind": "standalone",
             "id": "analog-button"
-          },
-          "the-168-lab"
+          }
         ]
       }
     ],
@@ -3519,30 +3399,23 @@ window.LAB_WORKBENCH_REGISTRY = {
       }
     ],
     "conciergePrompts": [
-      "I need to tell a client no on out-of-scope work politely",
-      "My team feels unappreciated while leadership buys $100K of unused software",
-      "Pair a moody novel with an album, a film, and a painting",
-      "Check if launching my new website DNS will break company email",
-      "Plan a 12-person beach trip without messy room-split spreadsheets",
-      "I'm bored in Washington, DC this Saturday and want to skip tourist traps",
-      "Turn a dense 40-page PDF report into a clean web briefing",
-      "Build a 10-song late-night playlist with exact BPM and energy sliders",
-      "Show me tools proving email QA, CRM journeys, and deliverability skills",
-      "I'm doomscrolling and bored, give me something phone-free to do right now",
-      "Teach me how finance actually works, from checking accounts and stocks to hedge funds, taxes, and the Fed",
-      "What happens to global warming, homeowners insurance, and food prices if major countries elect different climate leaders?",
-      "Show me scroll-driven visual essays with editorial art direction and zero form inputs",
-      "Help local public radio stations stay on top of fundraising deadlines and donor permission",
-      "I don't know if I'm too busy or just wasting time on my phone"
+      "Tell a client no on surprise extra work politely",
+      "Pair The Overstory or The Prestige with a film, an album, and a painting",
+      "Check if launching a new website DNS will break company email",
+      "Plan a group beach trip without messy room split spreadsheets",
+      "I am bored in Washington, DC this Saturday and want to skip tourist traps",
+      "Turn a dense PDF report into a clean web briefing",
+      "Build a chill workday playlist with exact tempo and energy sliders",
+      "Give me something phone free to do for the next 90 minutes",
+      "Show how compound interest, billionaire tax loopholes, and the Fed actually work",
+      "Compare living in Washington, DC against Chapel Hill, Savannah, or North Dallas",
+      "Check the real win percentage behind a sports betting parlay",
+      "Play a pass the phone murder mystery game with friends tonight"
     ],
     "quickChips": [
       {
         "label": "Push back on scope creep",
-        "query": "I need to tell a client no on out-of-scope work politely"
-      },
-      {
-        "label": "Fix workplace friction & trust",
-        "query": "Fix communication leaks, invisible work, hybrid mandates, and solo onboarding"
+        "query": "Tell a client no on extra work politely"
       },
       {
         "label": "Pair a book, film & album",
@@ -3550,19 +3423,207 @@ window.LAB_WORKBENCH_REGISTRY = {
       },
       {
         "label": "Check DNS before launch",
-        "query": "Check if launching my new website DNS will break company email"
+        "query": "Check if launching a new website DNS will break company email"
       },
       {
         "label": "Plan a trip or DC weekend",
-        "query": "Plan a cheaper off-peak trip or a DC neighborhood weekend"
+        "query": "Plan a cheaper trip or a Washington DC neighborhood weekend"
       },
       {
-        "label": "Stay calm in tough moments",
-        "query": "Practice staying calm in heated family moments and build better habits"
+        "label": "Fix daily energy & sleep",
+        "query": "Compare zero caffeine energy, flatten a 3 PM lunch crash, or inspect sleep"
+      }
+    ],
+    "themes": [
+      {
+        "id": "work-teams",
+        "name": "Work & Teams",
+        "hint": "Leadership, agency delivery, growth strategy, and mission ops",
+        "description": "Tools for navigating team friction, agency client delivery, growth math, and advancement or public media operations.",
+        "accent": "#374999",
+        "mood": "work",
+        "items": [
+          {
+            "kind": "workbench",
+            "id": "workplace-culture-os"
+          },
+          {
+            "kind": "workbench",
+            "id": "agency-ops-os"
+          },
+          {
+            "kind": "workbench",
+            "id": "growth-strategy-workbench"
+          },
+          {
+            "kind": "workbench",
+            "id": "advancement-mission-hub"
+          },
+          {
+            "kind": "standalone",
+            "id": "npr-network-portal"
+          }
+        ]
       },
       {
-        "label": "Fix my daily energy & sleep",
-        "query": "Find my caffeine curfew, flatten my 3 PM lunch crash, drain my stress bucket, or X-ray nightcap sleep"
+        "id": "web-writing",
+        "name": "Web, Writing & Email",
+        "hint": "Website launches, search clarity, email QA, and visual essays",
+        "description": "Hands on tools for launching websites cleanly, stripping corporate buzzwords, catching email bugs before send, and reading scroll essays.",
+        "accent": "#6d3b7d",
+        "mood": "work",
+        "items": [
+          {
+            "kind": "workbench",
+            "id": "editorial-search-studio"
+          },
+          {
+            "kind": "workbench",
+            "id": "web-launch-care-suite"
+          },
+          {
+            "kind": "workbench",
+            "id": "email-lifecycle-studio"
+          },
+          {
+            "kind": "workbench",
+            "id": "scroll-editions"
+          }
+        ]
+      },
+      {
+        "id": "daily-life",
+        "name": "Daily Life & Energy",
+        "hint": "Sleep, focus, habits, offline resets, and real world connection",
+        "description": "Experiments for tuning daily energy and sleep, handling tricky conversations, putting the phone down, and meeting people offline.",
+        "accent": "#263b5e",
+        "mood": "life",
+        "items": [
+          {
+            "kind": "workbench",
+            "id": "our-human-batteries"
+          },
+          {
+            "kind": "workbench",
+            "id": "human-os-workbench"
+          },
+          {
+            "kind": "standalone",
+            "id": "analog-button"
+          },
+          {
+            "kind": "workbench",
+            "id": "common-thread-studio"
+          }
+        ]
+      },
+      {
+        "id": "music-culture",
+        "name": "Music, Art & Culture",
+        "hint": "Book and film pairings, playlists, live shows, and radio craft",
+        "description": "Cross media curation across books, films, music, and art, paired with live show fee math, playlist sliders, and public radio toys.",
+        "accent": "#0f6b75",
+        "mood": "culture",
+        "items": [
+          {
+            "kind": "workbench",
+            "id": "audio-culture-studio"
+          },
+          {
+            "kind": "standalone",
+            "id": "the-pairing-table"
+          },
+          {
+            "kind": "workbench",
+            "id": "music-culture-lab"
+          },
+          {
+            "kind": "standalone",
+            "id": "pack-your-tiny-desk"
+          },
+          {
+            "kind": "standalone",
+            "id": "hit-the-post"
+          }
+        ]
+      },
+      {
+        "id": "travel-cities",
+        "name": "Travel, Cities & DC",
+        "hint": "Trip math, group hosting, housing, and Washington weekends",
+        "description": "Travel calculators, friend trip hosting, housing and walkability comparisons, and local Washington, DC neighborhood loops.",
+        "accent": "#b45309",
+        "mood": "culture",
+        "items": [
+          {
+            "kind": "workbench",
+            "id": "travel-command-suite"
+          },
+          {
+            "kind": "standalone",
+            "id": "rollcall-live"
+          },
+          {
+            "kind": "standalone",
+            "id": "place-ledger"
+          },
+          {
+            "kind": "workbench",
+            "id": "dc-field-weekend-guide"
+          }
+        ]
+      },
+      {
+        "id": "money-civics",
+        "name": "Money & Public Systems",
+        "hint": "Personal finance, tax rules, civic records, and climate futures",
+        "description": "Simulators and explainers pulling back the curtain on compound interest, tax loopholes, public records, and climate policy.",
+        "accent": "#1f5c43",
+        "mood": "culture",
+        "items": [
+          {
+            "kind": "standalone",
+            "id": "how-money-moves"
+          },
+          {
+            "kind": "workbench",
+            "id": "civic-accountability-desk"
+          },
+          {
+            "kind": "standalone",
+            "id": "the-2100-ballot"
+          }
+        ]
+      },
+      {
+        "id": "sports-play",
+        "name": "Sports, Odds & Games",
+        "hint": "Betting math, sports heartbreaks, murder mysteries, and play",
+        "description": "Honest sports probability math, football team matchers, group mystery games, surreal labyrinths, and launch day comedy.",
+        "accent": "#c2410c",
+        "mood": "play",
+        "items": [
+          {
+            "kind": "workbench",
+            "id": "sports-reality-lab"
+          },
+          {
+            "kind": "standalone",
+            "id": "anyone-but-cowboys"
+          },
+          {
+            "kind": "standalone",
+            "id": "red-handed"
+          },
+          {
+            "kind": "standalone",
+            "id": "mind-game"
+          },
+          {
+            "kind": "standalone",
+            "id": "survive-launch-friday"
+          }
+        ]
       }
     ]
   }

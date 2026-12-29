@@ -1,13 +1,12 @@
 /**
- * Digital Strategy Lab (cgibsonlab.com), City Guide & Two Doors Controller
+ * Digital Strategy Lab (cgibsonlab.com) | Search Desk & Theme Rooms Controller
  *
  * Powers:
- *  1. Two-Door & 6-District walkable homepage (Downtown Workplaces vs. Cultural Quarter Life)
- *  2. 2-Layer Concierge Search (Instant Client-Side Intent/Synonym Engine + Edge Cloudflare Neural Reranker)
- *  3. Quiet "For Hiring Managers" Skills Matrix Drawer + Curated Job Pack Launcher
- *  4. "Meet Christian" Drawer + Corporate Buzzwords Toggle + Live Spotify Now Playing
- *  5. Always-Available "Wander 🎲" Postcard Micro-Loop (non-repeating mood shuffle)
- *  6. Registry-Driven Full 101-Tool Street Index + Backwards-Compatible ?pack= / ?focus= / ?side= Routing
+ *  1. Search Desk (Instant Client-Side Intent/Synonym Engine + Edge Cloudflare Neural Reranker)
+ *  2. Seven Clean Individual Theme Tiles & Collapsible Theme Rooms (?theme=<slug>)
+ *  3. Quiet "For Hiring Managers" Skills Matrix Drawer + Curated Role Packs (?pack=<slug>)
+ *  4. "Meet Christian" Drawer + Corporate Buzzword Easter Egg + Live Spotify Status
+ *  5. "Wander" Postcard Micro-Loop + Dynamic Footer Liner Note Count
  */
 (function () {
     'use strict';
@@ -17,29 +16,37 @@
     if (!registry || !Array.isArray(registry.workbenches)) return;
 
     const cityGuide = registry.cityGuide || {};
+    const themes = Array.isArray(cityGuide.themes) ? cityGuide.themes : [];
     const workbenchesById = new Map(registry.workbenches.map(w => [w.id, w]));
     const standalonesBySlug = new Map((registry.standalones || []).map(s => [s.slug, s]));
-    const districtsById = new Map((cityGuide.districts || []).map(d => [d.id, d]));
+    const themesById = new Map(themes.map(th => [th.id, th]));
 
-    const TRACK_COLORS = {
-        'clear-stories': '#c2410c',
-        'money-odds': '#1f5c43',
-        'discovery-matchers': '#0f6b75',
-        'planners-utilities': '#b45309',
-        'teams-campaigns': '#374999',
-        'web-email-checks': '#6d3b7d',
-        'social-connection': '#263b5e'
-    };
+    // Map every workbench ID and standalone slug to its parent theme
+    const themeByItemKey = new Map();
+    themes.forEach(th => {
+        (th.items || []).forEach(ref => {
+            themeByItemKey.set(`${ref.kind}:${ref.id}`, th);
+            if (!themeByItemKey.has(ref.id)) themeByItemKey.set(ref.id, th);
+        });
+    });
 
-    const FOCUS_TO_FILTER = {
-        all: 'all',
-        stories: 'clear-stories',
-        calculators: 'money-odds',
-        discovery: 'discovery-matchers',
-        planners: 'planners-utilities',
-        teams: 'teams-campaigns',
-        checks: 'web-email-checks',
-        social: 'social-connection'
+    const LEGACY_FOCUS_TO_THEME = {
+        all: '',
+        stories: 'web-writing',
+        calculators: 'money-civics',
+        discovery: 'music-culture',
+        planners: 'travel-cities',
+        teams: 'work-teams',
+        checks: 'web-writing',
+        social: 'daily-life',
+        agency: 'work-teams',
+        editorial: 'web-writing',
+        mission: 'work-teams',
+        engineering: 'web-writing',
+        fun: 'sports-play',
+        sports: 'sports-play',
+        travel: 'travel-cities',
+        email: 'web-writing'
     };
 
     function escapeHtml(str) {
@@ -51,14 +58,24 @@
             .replace(/'/g, '&#39;');
     }
 
+    function getItemTheme(kind, id, fallbackParentId = '') {
+        return (
+            themeByItemKey.get(`${kind}:${id}`) ||
+            themeByItemKey.get(id) ||
+            (fallbackParentId ? themeByItemKey.get(`workbench:${fallbackParentId}`) || themeByItemKey.get(fallbackParentId) : null) ||
+            themes[0] ||
+            { id: 'lab', name: 'Digital Strategy Lab', accent: '#c2410c', mood: 'culture' }
+        );
+    }
+
     // ------------------------------------------------------------------------
-    // 1. Build Unified Searchable Catalog (15 Workbenches + 6 Standalones + 101 Unique Tools)
+    // 1. Build Unified Searchable Catalog & Update Quiet Footer Liner Note
     // ------------------------------------------------------------------------
     const uniqueTools = [];
     const toolBySlug = new Map();
 
-    // Register modules from workbenches first (deduping shared audio/music modules cleanly)
     registry.workbenches.forEach(wb => {
+        const th = getItemTheme('workbench', wb.id);
         (wb.modules || []).forEach(mod => {
             if (toolBySlug.has(mod.slug)) return;
             const entry = {
@@ -69,9 +86,10 @@
                 shortTitle: String(mod.tab || '').replace(/^\d{2}\s+/, '').trim(),
                 hint: mod.hint || mod.desc || '',
                 desc: mod.desc || mod.hint || '',
-                audience: mod.audience || wb.audience || 'work',
-                district: mod.district || wb.district || '',
-                track: wb.track || '',
+                themeId: th.id,
+                themeName: th.name,
+                themeAccent: th.accent,
+                themeMood: th.mood,
                 parentId: wb.id,
                 parentTitle: wb.shortTitle || wb.title,
                 url: `/projects/${wb.id}/?module=${encodeURIComponent(mod.slug)}`,
@@ -86,12 +104,12 @@
         });
     });
 
-    // Register standalones (preserving standalone link for pure standalones like rollcall-live, mind-game)
     (registry.standalones || []).forEach(st => {
+        const th = getItemTheme('standalone', st.slug);
+        const targetUrl = st.url || `/projects/${st.slug}/`;
         if (toolBySlug.has(st.slug)) {
-            // Shared standalone (e.g. the-pairing-table): enrich existing entry with standalone metadata
             const existing = toolBySlug.get(st.slug);
-            existing.standaloneFlagshipUrl = st.url;
+            existing.standaloneFlagshipUrl = targetUrl;
             existing.vibes = Array.from(new Set([...(existing.vibes || []), ...(st.vibes || []), ...(st.keywords || [])]));
             return;
         }
@@ -100,16 +118,17 @@
             slug: st.slug,
             kind: 'standalone',
             title: st.title,
-            shortTitle: st.title,
+            shortTitle: st.shortTitle || st.title,
             hint: st.cardHook || st.desc || '',
             desc: st.desc || st.cardHook || '',
-            audience: st.audience || 'life',
-            district: st.district || '',
-            track: st.track || '',
+            themeId: th.id,
+            themeName: th.name,
+            themeAccent: th.accent,
+            themeMood: th.mood,
             parentId: '',
-            parentTitle: st.kindLabel || 'Standalone Original',
-            url: st.url,
-            standaloneUrl: st.url,
+            parentTitle: st.kindLabel || 'Interactive Original',
+            url: targetUrl,
+            standaloneUrl: targetUrl,
             problems: st.problems || [],
             vibes: [...(st.vibes || []), ...(st.keywords || [])],
             skills: st.skills || [],
@@ -119,75 +138,113 @@
         uniqueTools.push(entry);
     });
 
-    // Searchable Corpus includes both the 100 granular tools AND the 15 flagship workbenches
+    // Dynamic footer liner note count
+    const linerCountEl = document.getElementById('footerLinerCount');
+    if (linerCountEl) {
+        linerCountEl.textContent = `${uniqueTools.length} working tools`;
+    }
+
+    // Build searchable corpus (both workbenches and individual tools/standalones)
     const conciergeCorpus = [];
     registry.workbenches.forEach(wb => {
-        const dist = districtsById.get(wb.district);
+        const th = getItemTheme('workbench', wb.id);
         const modNames = (wb.modules || []).map(m => `${m.tab} ${m.hint}`).join('. ');
         conciergeCorpus.push({
             id: `wb:${wb.id}`,
             kind: 'workbench',
             slug: wb.id,
             title: wb.title,
-            audience: wb.audience || 'work',
-            districtName: dist ? `District ${dist.num} • ${dist.name}` : '',
-            parentLabel: `${wb.modules.length}-Part Workbench`,
+            themeId: th.id,
+            themeName: th.name,
+            themeAccent: th.accent,
+            parentLabel: 'Workbench',
             url: `/projects/${wb.id}/`,
             why: wb.cardHook || wb.shortTagline || wb.tagline || '',
-            passage: `${wb.title}. ${wb.audience === 'work' ? 'Workplace & team tool.' : 'Consumer life & culture tool.'} ${wb.cardHook || ''} Problems solved: ${(wb.problems || []).join('; ')}. Skills: ${(wb.skills || []).join(', ')}. Vibes: ${(wb.vibes || []).join(', ')}. Parts: ${modNames}`.slice(0, 380),
-            searchText: `${wb.title} ${wb.shortTitle} ${wb.cardHook} ${wb.tagline} ${(wb.problems || []).join(' ')} ${(wb.vibes || []).join(' ')} ${(wb.skills || []).join(' ')} ${modNames}`.toLowerCase()
+            passage: `${wb.title}. Theme: ${th.name}. ${wb.cardHook || ''} Problems: ${(wb.problems || []).join('; ')}. Skills: ${(wb.skills || []).join(', ')}. Vibes: ${(wb.vibes || []).join(', ')}. Parts: ${modNames}`.slice(0, 380),
+            searchText: `${wb.title} ${wb.shortTitle} ${th.name} ${th.hint} ${wb.cardHook} ${wb.tagline} ${(wb.problems || []).join(' ')} ${(wb.vibes || []).join(' ')} ${(wb.skills || []).join(' ')} ${modNames}`.toLowerCase()
         });
     });
 
     uniqueTools.forEach(t => {
-        const dist = districtsById.get(t.district);
         conciergeCorpus.push({
             id: t.id,
             kind: t.kind,
             slug: t.slug,
             title: t.title,
-            audience: t.audience,
-            districtName: dist ? `District ${dist.num} • ${dist.name}` : '',
+            themeId: t.themeId,
+            themeName: t.themeName,
+            themeAccent: t.themeAccent,
             parentLabel: t.kind === 'module' ? `Inside ${t.parentTitle}` : t.parentTitle,
             url: t.url,
             why: t.hint || t.desc,
-            passage: `${t.title} (${t.parentTitle}). ${t.audience === 'work' ? 'For workplaces.' : 'For life & culture.'} ${t.desc} ${(t.vibes || []).join(', ')}`.slice(0, 380),
-            searchText: `${t.title} ${t.shortTitle} ${t.slug.replace(/-/g, ' ')} ${t.hint} ${t.desc} ${t.parentTitle} ${(t.vibes || []).join(' ')} ${(t.skills || []).join(' ')}`.toLowerCase()
+            passage: `${t.title} (${t.parentTitle}). Theme: ${t.themeName}. ${t.desc} ${(t.vibes || []).join(', ')}`.slice(0, 380),
+            searchText: `${t.title} ${t.shortTitle} ${t.slug.replace(/-/g, ' ')} ${t.themeName} ${t.hint} ${t.desc} ${t.parentTitle} ${(t.vibes || []).join(' ')} ${(t.skills || []).join(' ')}`.toLowerCase()
         });
     });
 
     // ------------------------------------------------------------------------
-    // 2. Two-Door & 6-District Renderer
+    // 2. Seven Theme Tiles & Collapsible Theme Room
     // ------------------------------------------------------------------------
-    const districtsRoot = document.getElementById('cityDistrictsRoot');
     const frontPorchSection = document.getElementById('frontPorchSection');
-    const cityDistrictsSection = document.getElementById('cityDistrictsSection');
-    const fullIndexSection = document.getElementById('fullIndexSection');
-    const doorPills = Array.from(document.querySelectorAll('[data-door-select]'));
-    const doorCards = Array.from(document.querySelectorAll('[data-door-card]'));
+    const themeTilesGrid = document.getElementById('themeTilesGrid');
+    const themeRoomSection = document.getElementById('themeRoomSection');
+    const themeRoomDot = document.getElementById('themeRoomDot');
+    const themeRoomTitle = document.getElementById('themeRoomTitle');
+    const themeRoomDesc = document.getElementById('themeRoomDesc');
+    const themeRoomGrid = document.getElementById('themeRoomGrid');
+    const closeThemeBtn = document.getElementById('closeThemeBtn');
+    const copyThemeLinkBtn = document.getElementById('copyThemeLinkBtn');
 
-    let activeDoor = 'all'; // 'all' | 'work' | 'life'
+    let activeThemeId = '';
 
-    function renderLandmarkCard(ref, districtAccent) {
+    function renderThemeTiles() {
+        if (!themeTilesGrid) return;
+        themeTilesGrid.innerHTML = themes.map(th => `
+            <button
+                type="button"
+                class="theme-tile${activeThemeId === th.id ? ' is-active' : ''}"
+                data-theme-pick="${escapeHtml(th.id)}"
+                style="--theme-accent:${escapeHtml(th.accent)};"
+                aria-pressed="${activeThemeId === th.id ? 'true' : 'false'}"
+            >
+                <div class="theme-tile-top">
+                    <span class="theme-tile-dot" aria-hidden="true"></span>
+                    <span class="theme-tile-arrow" aria-hidden="true">&rarr;</span>
+                </div>
+                <strong class="theme-tile-name">${escapeHtml(th.name)}</strong>
+                <span class="theme-tile-hint">${escapeHtml(th.hint)}</span>
+            </button>
+        `).join('');
+
+        themeTilesGrid.querySelectorAll('[data-theme-pick]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetId = btn.dataset.themePick;
+                if (activeThemeId === targetId) {
+                    closeTheme({ syncUrl: true });
+                } else {
+                    openTheme(targetId, { syncUrl: true, scroll: true });
+                }
+            });
+        });
+    }
+
+    function renderRoomCard(ref, themeAccent) {
         if (ref.kind === 'workbench') {
             const wb = workbenchesById.get(ref.id);
             if (!wb) return '';
-            const accent = TRACK_COLORS[wb.track] || districtAccent || '#c2410c';
-            const kindText = wb.audience === 'work' ? 'Workplace Workbench' : 'Life & Culture Workbench';
             const highlights = (wb.highlights || []).slice(0, 4).join(' · ');
             return `
-                <article class="landmark-card" style="--card-accent:${accent};">
+                <article class="landmark-card" style="--card-accent:${escapeHtml(themeAccent)};">
                     <div>
                         <div class="landmark-top">
-                            <span class="landmark-kind">${escapeHtml(kindText)}</span>
-                            <span class="landmark-parts">${wb.modules.length} Parts</span>
+                            <span class="landmark-kind">Workbench</span>
                         </div>
                         <h4>${escapeHtml(wb.title)}</h4>
                         <p class="landmark-hook">${escapeHtml(wb.cardHook || wb.shortTagline || wb.tagline)}</p>
                         ${highlights ? `<div class="landmark-highlights"><strong>Inside:</strong> ${escapeHtml(highlights)}</div>` : ''}
                     </div>
                     <div class="landmark-actions">
-                        <a href="/projects/${escapeHtml(wb.id)}/" class="btn primary">Enter Workbench &rarr;</a>
+                        <a href="/projects/${escapeHtml(wb.id)}/" class="btn primary">Open &rarr;</a>
                     </div>
                 </article>
             `;
@@ -195,108 +252,111 @@
 
         const st = standalonesBySlug.get(ref.id);
         if (!st) return '';
-        const accent = TRACK_COLORS[st.track] || districtAccent || '#0f6b75';
+        const targetUrl = st.url || `/projects/${st.slug}/`;
         const highlights = (st.highlights || []).slice(0, 3).join(' · ');
         const isMind = Boolean(st.isMindGame);
+        const kindLabel = st.kindLabel || 'Interactive Original';
+        const ctaLabel = st.cta || 'Open';
         return `
-            <article class="landmark-card${isMind ? ' is-mind-game' : ''}" style="--card-accent:${accent};">
+            <article class="landmark-card${isMind ? ' is-mind' : ''}" style="--card-accent:${escapeHtml(themeAccent)};">
                 <div>
                     <div class="landmark-top">
-                        <span class="landmark-kind">${escapeHtml(st.kindLabel || 'Standalone Original')}</span>
-                        <span class="landmark-parts">Original</span>
+                        <span class="landmark-kind">${escapeHtml(kindLabel)}</span>
                     </div>
                     <h4>${escapeHtml(st.title)}</h4>
-                    <p class="landmark-hook">${escapeHtml(st.cardHook || st.desc)}</p>
-                    ${highlights ? `<div class="landmark-highlights"><strong>Features:</strong> ${escapeHtml(highlights)}</div>` : ''}
+                    <p class="landmark-hook">${escapeHtml(st.cardHook || st.desc || st.tagline || '')}</p>
+                    ${highlights ? `<div class="landmark-highlights">${escapeHtml(highlights)}</div>` : ''}
                 </div>
                 <div class="landmark-actions">
-                    <a href="${escapeHtml(st.url)}" class="btn primary">${escapeHtml(st.cta || 'Launch →')}</a>
-                    ${st.extraCta && !st.extraCta.url.endsWith('.md') ? `<a href="${escapeHtml(st.extraCta.url)}" class="btn secondary">${escapeHtml(st.extraCta.label)}</a>` : ''}
+                    <a href="${escapeHtml(targetUrl)}" class="btn primary">${escapeHtml(ctaLabel)} &rarr;</a>
                 </div>
             </article>
         `;
     }
 
-    function renderDistricts(doorMode) {
-        if (!districtsRoot) return;
-        const districts = cityGuide.districts || [];
-        const visible = doorMode === 'all' ? districts : districts.filter(d => d.audience === doorMode);
-
-        let html = '';
-        let lastAudience = '';
-
-        visible.forEach(dist => {
-            if (dist.audience !== lastAudience) {
-                lastAudience = dist.audience;
-                const isWork = dist.audience === 'work';
-                html += `
-                    <div class="city-half-divider">
-                        <span class="half-pill ${isWork ? 'is-work' : 'is-life'}">
-                            ${isWork ? 'Door 01 • Downtown, For Workplaces & Teams' : 'Door 02 • The Cultural Quarter, For Life, Vibes & Curiosity'}
-                        </span>
-                        <span class="half-rule" aria-hidden="true"></span>
-                    </div>
-                `;
-            }
-
-            html += `
-                <div class="district-block" id="district-${escapeHtml(dist.id)}" style="--district-accent:${escapeHtml(dist.accent || '#c2410c')};">
-                    <div class="district-head">
-                        <div class="district-title-row">
-                            <span class="district-num">DISTRICT ${escapeHtml(dist.num)}</span>
-                            <h3>${escapeHtml(dist.name)}</h3>
-                        </div>
-                        <p class="district-street-note">${escapeHtml(dist.streetNote)}</p>
-                    </div>
-                    <div class="district-grid">
-                        ${(dist.items || []).map(ref => renderLandmarkCard(ref, dist.accent)).join('')}
-                    </div>
-                </div>
-            `;
+    function syncThemeTileStates() {
+        if (!themeTilesGrid) return;
+        themeTilesGrid.querySelectorAll('[data-theme-pick]').forEach(btn => {
+            const on = btn.dataset.themePick === activeThemeId;
+            btn.classList.toggle('is-active', on);
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
-
-        districtsRoot.innerHTML = html;
     }
 
-    function setDoor(mode, { syncUrl = true, scroll = false } = {}) {
-        activeDoor = (mode === 'work' || mode === 'life') ? mode : 'all';
+    function openTheme(themeId, { syncUrl = false, scroll = false } = {}) {
+        const th = themesById.get(themeId);
+        if (!th || !themeRoomSection || !themeRoomGrid) return;
 
-        doorPills.forEach(p => {
-            p.setAttribute('aria-pressed', p.dataset.doorSelect === activeDoor ? 'true' : 'false');
-        });
-        doorCards.forEach(c => {
-            const isSelected = c.dataset.doorCard === activeDoor;
-            c.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-            c.classList.toggle('is-dimmed', activeDoor !== 'all' && !isSelected);
-        });
+        activeThemeId = th.id;
+        syncThemeTileStates();
 
-        renderDistricts(activeDoor);
-
-        if (scroll && cityDistrictsSection) {
-            cityDistrictsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        themeRoomSection.style.setProperty('--theme-accent', th.accent);
+        if (themeRoomDot) themeRoomDot.style.background = th.accent;
+        if (themeRoomTitle) themeRoomTitle.textContent = th.name;
+        if (themeRoomDesc) themeRoomDesc.textContent = th.description || th.hint || '';
+        themeRoomGrid.innerHTML = (th.items || []).map(ref => renderRoomCard(ref, th.accent)).join('');
+        themeRoomSection.hidden = false;
 
         if (syncUrl && window.history && typeof window.history.replaceState === 'function') {
             const url = new URL(window.location.href);
             url.searchParams.delete('pack');
-            if (activeDoor === 'all') url.searchParams.delete('side');
-            else url.searchParams.set('side', activeDoor);
+            url.searchParams.delete('focus');
+            url.searchParams.delete('side');
+            url.searchParams.set('theme', th.id);
+            window.history.replaceState({}, '', url.toString());
+        }
+
+        if (scroll) {
+            themeRoomSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    }
+
+    function closeTheme({ syncUrl = false } = {}) {
+        activeThemeId = '';
+        syncThemeTileStates();
+        if (themeRoomSection) themeRoomSection.hidden = true;
+        if (themeRoomGrid) themeRoomGrid.innerHTML = '';
+
+        if (syncUrl && window.history && typeof window.history.replaceState === 'function') {
+            const url = new URL(window.location.href);
+            url.searchParams.delete('theme');
+            url.searchParams.delete('focus');
+            url.searchParams.delete('side');
             window.history.replaceState({}, '', url.toString());
         }
     }
 
-    doorPills.forEach(btn => {
-        btn.addEventListener('click', () => setDoor(btn.dataset.doorSelect, { syncUrl: true }));
+    closeThemeBtn?.addEventListener('click', () => {
+        closeTheme({ syncUrl: true });
+        document.getElementById('themesSection')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
-    doorCards.forEach(card => {
-        card.addEventListener('click', () => {
-            const picked = card.dataset.doorCard;
-            setDoor(activeDoor === picked ? 'all' : picked, { syncUrl: true, scroll: activeDoor !== picked });
-        });
+
+    copyThemeLinkBtn?.addEventListener('click', async () => {
+        if (!activeThemeId) return;
+        const shareUrl = `https://cgibsonlab.com/?theme=${encodeURIComponent(activeThemeId)}`;
+        const orig = copyThemeLinkBtn.textContent;
+        try {
+            await navigator.clipboard.writeText(shareUrl);
+            copyThemeLinkBtn.textContent = 'Copied Theme Link ✓';
+        } catch {
+            copyThemeLinkBtn.textContent = shareUrl;
+        }
+        window.setTimeout(() => { copyThemeLinkBtn.textContent = orig; }, 2000);
+    });
+
+    document.getElementById('brandHomeLink')?.addEventListener('click', (e) => {
+        if (window.location.pathname === '/' || window.location.pathname === '/index.html') {
+            e.preventDefault();
+            exitJobPack({ syncUrl: false });
+            closeTheme({ syncUrl: true });
+            if (conciergeInput) conciergeInput.value = '';
+            runConcierge('', { triggerNeural: false });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
     });
 
     // ------------------------------------------------------------------------
-    // 3. 2-Layer Concierge Search (Instant Intent/Synonym Scorer + Edge Neural Rerank)
+    // 3. 2-Layer Search Desk (Instant Intent Scorer + Edge Neural Reranker)
     // ------------------------------------------------------------------------
     const conciergeForm = document.getElementById('conciergeForm');
     const conciergeInput = document.getElementById('conciergeInput');
@@ -311,180 +371,148 @@
         'from', 'into', 'like', 'just', 'make', 'out', 'up', 'if', 'not', 'at', 'by', 'as', 'so'
     ]);
 
-    // Everyday clear concept -> lab vocabulary bridge
     const INTENT_SYNONYMS = {
-        boss: ['qbr', 'executive', 'cfo', 'scope', 'friday', 'launch'],
+        boss: ['qbr', 'executive', 'cfo', 'scope', 'friday', 'launch', 'workplace'],
         ceo: ['friday', 'launch', 'qbr', 'executive'],
         client: ['agency', 'scope', 'handoff', 'recap', 'health', 'support', 'account'],
         creep: ['scope', 'tradeoff', 'scripts'],
         pushback: ['scope', 'tradeoff', 'scripts', 'triage'],
-        no: ['scope', 'tradeoff', 'suppress', 'triage'],
-        burnout: ['suppress', 'grassroots', 'touch', 'grass', 'pod', 'triage', 'stimulus'],
-        tired: ['touch', 'grass', 'jet', 'lag', 'tuesday'],
-        stressed: ['stimulus', 'upstairs', 'conflict', 'touch', 'grass'],
-        argue: ['upstairs', 'conflict', 'stimulus', 'praise'],
-        yell: ['upstairs', 'conflict', 'stimulus'],
-        kids: ['parenting', 'gardener', 'praise', 'upstairs', 'monday', 'rollcall'],
-        parent: ['parenting', 'gardener', 'praise', 'upstairs', 'home', 'monday'],
-        family: ['human', 'monday', 'seminar', 'home', 'rollcall', 'parenting'],
-        habits: ['home', 'cue', 'tuesday', 'learning', 'diet', 'human'],
-        doomscroll: ['learning', 'diet', 'touch', 'grass'],
-        date: ['common', 'thread', 'dating', 'dc'],
-        dating: ['common', 'thread', 'speed', 'social'],
-        friends: ['rollcall', 'common', 'thread', 'beach', 'trip'],
-        trip: ['travel', 'rollcall', 'shoulder', 'dupe', 'stampbook', 'deal', 'layover', 'jet'],
-        vacation: ['travel', 'rollcall', 'shoulder', 'dupe', 'stampbook', 'deal'],
-        beach: ['rollcall', 'travel', 'shoulder', 'dupe'],
-        flight: ['door', 'fly', 'layover', 'jet', 'deal', 'travel'],
-        airport: ['layover', 'door', 'fly', 'jet'],
-        hotel: ['deal', 'auditor', 'travel', 'dupe'],
-        money: ['fx', 'currency', 'deal', 'ltv', 'cac', 'streaming', 'tour', 'follow'],
-        currency: ['fx', 'money', 'atm', 'travel'],
-        weather: ['shoulder', 'season', 'climate', 'refs'],
-        bucket: ['stampbook', 'atlas', 'parks', 'countries', 'wonders'],
-        parks: ['stampbook', 'native', 'local', 'wild', 'touch'],
-        playlist: ['mender', 'dsp', 'indie', 'listening', 'music'],
-        song: ['mender', 'pairing', 'thirty', 'sample', 'streaming', 'indie'],
-        music: ['audio', 'music', 'mender', 'indie', 'streaming', 'festival', 'concert', 'pairing'],
-        band: ['indie', 'signal', 'tour', 'listening', 'festival'],
+        politely: ['scope', 'tradeoff', 'scripts', 'upstairs'],
+        no: ['scope', 'tradeoff', 'suppress'],
+        boring: ['jargon', 'pdf', 'story', 'aeo'],
+        buzzword: ['jargon', 'translator'],
+        jargon: ['jargon', 'translator', 'aeo'],
+        ai: ['aeo', 'serp', 'pairing', 'neural', 'seo'],
+        seo: ['aeo', 'serp', 'redirect', 'decay', 'keyword'],
+        website: ['dns', 'cms', 'redirect', 'handoff', 'wordpress', 'launch'],
+        email: ['preflight', 'lifecycle', 'suppress', 'multivariate', 'dns', 'mx'],
+        spam: ['suppress', 'preflight', 'grassroots', 'fundraising'],
+        donor: ['giving', 'advancement', 'fundraising', 'freshness', 'npr'],
+        nonprofit: ['advancement', 'giving', 'civic', 'foia', 'grassroots'],
+        politics: ['civic', 'foia', 'money', 'rapid', 'ballot'],
+        finance: ['money', 'tax', 'billionaire', 'compound', 'fed', 'ltv'],
+        taxes: ['money', 'billionaire', 'civic', 'place'],
+        housing: ['place', 'rent', 'buy', 'city', 'suburb', 'walkable'],
+        rent: ['place', 'city', 'dc', 'chapel', 'savannah'],
+        music: ['pairing', 'mender', 'indie', 'streaming', 'festival', 'concert', 'sample', 'vinyl', 'tiny'],
+        playlist: ['mender', 'indie', 'listening', 'bpm'],
         concert: ['concert', 'fee', 'festival', 'tour'],
-        tickets: ['concert', 'fee', 'festival', 'odds', 'parlay'],
-        book: ['pairing', 'table', 'engine', 'learning', 'editorial'],
-        novel: ['pairing', 'table', 'engine'],
-        movie: ['pairing', 'table', 'engine', 'film'],
-        film: ['pairing', 'table', 'engine', 'cinema'],
-        painting: ['pairing', 'table', 'engine', 'art', 'museum'],
-        art: ['pairing', 'table', 'engine', 'museum', 'culture'],
-        vibe: ['pairing', 'mender', 'dc', 'roulette', 'common', 'thread'],
-        moody: ['pairing', 'mender', 'mind'],
-        bored: ['dc', 'roulette', 'touch', 'grass', 'mind', 'game', 'pairing'],
-        weekend: ['dc', 'roulette', 'touch', 'grass', 'local', 'wild', 'festival'],
-        nature: ['local', 'wild', 'native', 'touch', 'grass', 'stampbook'],
-        birds: ['local', 'wild', 'native'],
-        plants: ['native', 'field', 'guide'],
-        website: ['dns', 'cms', 'redirect', 'wordpress', 'handoff', 'launch', 'freshness'],
-        domain: ['dns', 'redirect', 'launch'],
-        email: ['email', 'preflight', 'html', 'utm', 'lifecycle', 'suppress', 'dns', 'mx', 'spf', 'dmarc'],
-        newsletter: ['email', 'preflight', 'lifecycle', 'suppress', 'grassroots'],
-        pdf: ['pdf', 'story', 'briefing'],
-        jargon: ['jargon', 'translator', 'big', 'tent', 'plain'],
-        seo: ['aeo', 'serp', 'keyword', 'decay', 'redirect', 'editorial'],
-        ai: ['aeo', 'geo', 'pairing', 'engine'],
-        politics: ['civic', 'foia', 'follow', 'money', 'rapid', 'grassroots', 'pac'],
-        nonprofit: ['advancement', 'giving', 'donor', 'civic', 'grassroots', 'intake'],
-        university: ['advancement', 'giving', 'intake', 'freshness', 'event'],
-        donor: ['giving', 'advancement', 'freshness', 'grassroots', 'suppress'],
-        hiring: ['agency', 'editorial', 'email', 'web', 'growth', 'civic', 'audio'],
-        recruiter: ['agency', 'editorial', 'email', 'web', 'growth'],
-        bet: ['odds', 'parlay', 'sports', 'vig'],
-        betting: ['odds', 'parlay', 'sports', 'vig'],
-        sports: ['odds', 'playoff', 'tank', 'athlete', 'refs', 'global', 'cowboys'],
-        nfl: ['cowboys', 'sports', 'odds', 'playoff', 'refs'],
-        weird: ['mind', 'game', 'labyrinth', 'local', 'wild'],
-        creative: ['mind', 'game', 'pairing', 'mender', 'common', 'thread'],
-        game: ['mind', 'game', 'survive', 'launch', 'friday', 'cowboys'],
-        funny: ['survive', 'launch', 'friday', 'cowboys', 'jargon']
+        book: ['pairing', 'overstory', 'table', 'engine'],
+        movie: ['pairing', 'prestige', 'someone', 'film', 'table', 'engine'],
+        film: ['pairing', 'prestige', 'shattered', 'table', 'engine'],
+        art: ['pairing', 'table', 'museum', 'painting'],
+        travel: ['stampbook', 'dupe', 'shoulder', 'layover', 'jet', 'door', 'rollcall', 'airport'],
+        trip: ['rollcall', 'stampbook', 'dupe', 'shoulder', 'deal', 'door'],
+        vacation: ['shoulder', 'dupe', 'stampbook', 'deal', 'jet'],
+        friends: ['rollcall', 'common', 'thread', 'red', 'handed'],
+        dating: ['common', 'thread', 'dc'],
+        lonely: ['common', 'thread', 'touch', 'grass', 'analog'],
+        bored: ['dc', 'roulette', 'touch', 'grass', 'analog', 'mind', 'wander'],
+        phone: ['analog', 'button', 'touch', 'grass'],
+        offline: ['analog', 'button', 'touch', 'grass'],
+        weekend: ['dc', 'roulette', 'local', 'wild', 'touch', 'grass'],
+        nature: ['local', 'wild', 'native', 'touch', 'grass'],
+        sports: ['odds', 'parlay', 'tank', 'cowboys', 'athlete', 'refs', 'global'],
+        betting: ['odds', 'parlay', 'lottery', 'vig'],
+        gambling: ['odds', 'parlay', 'lottery'],
+        nfl: ['cowboys', 'odds', 'tank', 'refs'],
+        soccer: ['global', 'sports', 'matcher'],
+        game: ['red', 'handed', 'mind', 'survive', 'friday', 'hit', 'post', 'tiny'],
+        mystery: ['red', 'handed', 'murder'],
+        habits: ['human', 'tuesday', 'home', 'cue', 'learning', 'batteries'],
+        sleep: ['caffeine', 'sleep', 'circadian', 'batteries', 'jet'],
+        caffeine: ['caffeine', 'sleep', 'batteries'],
+        energy: ['batteries', 'caffeine', 'meal', 'stress', 'ultradian'],
+        family: ['upstairs', 'downstairs', 'stimulus', 'gardener', 'human'],
+        stress: ['stress', 'bucket', 'breath', 'vagal', 'stimulus', 'touch'],
+        workplace: ['workplace', 'signal', 'rumor', 'invisible', 'tolerance', 'flexibility', 'culture'],
+        radio: ['npr', 'hit', 'post', 'tiny', 'desk'],
+        npr: ['npr', 'hit', 'post', 'tiny', 'desk'],
+        essay: ['scroll', 'editions', 'shattered', 'plate', 'intersections', 'skip']
     };
 
-    function tokenize(text) {
-        return String(text || '')
+    function tokenize(str) {
+        return String(str || '')
             .toLowerCase()
-            .replace(/[^a-z0-9\s:-]/g, ' ')
+            .replace(/[^a-z0-9\s]/g, ' ')
             .split(/\s+/)
             .filter(w => w.length >= 2 && !STOP_WORDS.has(w));
     }
 
     function scoreLayer1(query) {
-        const cleanQ = query.trim().toLowerCase();
-        const rawTokens = tokenize(cleanQ);
-        const expanded = new Map();
-
-        rawTokens.forEach(tk => {
-            expanded.set(tk, Math.max(expanded.get(tk) || 0, 3.0));
-            const syns = INTENT_SYNONYMS[tk] || [];
-            syns.forEach(s => {
-                expanded.set(s, Math.max(expanded.get(s) || 0, 1.35));
-            });
+        const rawTokens = tokenize(query);
+        if (!rawTokens.length) return [];
+        const expanded = new Set(rawTokens);
+        rawTokens.forEach(tok => {
+            if (INTENT_SYNONYMS[tok]) {
+                INTENT_SYNONYMS[tok].forEach(s => expanded.add(s));
+            }
         });
 
-        // Detect audience tilt from query wording
-        const workSignal = /\b(client|agency|boss|ceo|cfo|team|work|workplace|company|hiring|recruiter|seo|aeo|dns|cms|wordpress|crm|utm|qbr|b2b|roi|donor|foia|nonprofit|campus|stakeholder|scope|sop|vendor)\b/i.test(cleanQ);
-        const lifeSignal = /\b(weekend|vacation|trip|beach|flight|music|playlist|song|band|concert|festival|book|novel|movie|film|art|painting|date|dating|kids|parent|family|sports|nfl|bet|parlay|bored|vibe|mood|nature|wildlife|dc)\b/i.test(cleanQ);
-
+        const phrase = query.toLowerCase().trim();
         const scored = conciergeCorpus.map(item => {
             let score = 0;
             const titleLow = item.title.toLowerCase();
-            if (cleanQ.length >= 3 && titleLow.includes(cleanQ)) score += 14;
-            if (cleanQ.length >= 4 && item.searchText.includes(cleanQ)) score += 8;
+            if (phrase.length >= 4 && item.searchText.includes(phrase)) score += 14;
+            if (phrase.length >= 4 && titleLow.includes(phrase)) score += 10;
 
-            expanded.forEach((weight, term) => {
-                if (titleLow.includes(term)) score += weight * 2.4;
-                else if (item.slug.includes(term)) score += weight * 2.1;
-                else if (item.searchText.includes(term)) score += weight;
+            rawTokens.forEach(tok => {
+                if (titleLow.includes(tok)) score += 6.5;
+                if (item.slug.includes(tok)) score += 5.5;
+                if (item.searchText.includes(tok)) score += 3.2;
             });
 
-            if (workSignal && !lifeSignal && item.audience === 'work') score += 1.2;
-            if (lifeSignal && !workSignal && item.audience === 'life') score += 1.2;
+            expanded.forEach(syn => {
+                if (rawTokens.includes(syn)) return;
+                if (titleLow.includes(syn)) score += 2.6;
+                else if (item.searchText.includes(syn)) score += 1.4;
+            });
 
-            // Slight preference for specific module over parent workbench when tokens match closely
-            if (item.kind === 'module' && score > 0) score += 0.45;
-
+            if (item.kind === 'workbench' && score > 0) score += 0.6;
             return { item, score };
         });
 
         scored.sort((a, b) => b.score - a.score);
-        return scored;
+        return scored.filter(s => s.score > 0);
     }
 
-    function pickDistinctTop(scoredList, count = 4) {
-        const picked = [];
-        const seenUrls = new Set();
-        const seenSlugs = new Set();
-        for (const entry of scoredList) {
-            if (entry.score <= 0 && picked.length > 0) break;
-            if (seenUrls.has(entry.item.url) || seenSlugs.has(entry.item.slug)) continue;
-            seenUrls.add(entry.item.url);
-            seenSlugs.add(entry.item.slug);
-            picked.push(entry);
-            if (picked.length >= count) break;
-        }
-        return picked;
-    }
-
-    function renderConciergeOutput(query, rankedEntries, { mode = 'instant', isRefining = false } = {}) {
+    function renderConciergeOutput(query, ranked, { mode = 'instant', isRefining = false } = {}) {
         if (!conciergeResults) return;
-        const top = pickDistinctTop(rankedEntries, 4);
-        if (!top.length || top[0].score <= 0) {
+        if (!ranked.length) {
             conciergeResults.innerHTML = `
                 <div class="concierge-res-head">
-                    <span class="street-label">NO DIRECT STREET MATCH YET</span>
-                    <button type="button" class="prompt-chip" id="conciergeWanderFallback">&#127922; Surprise me instead</button>
+                    <span class="street-label">NO DIRECT MATCH YET</span>
                 </div>
-                <p class="concierge-why">Try a phrase like &ldquo;push back on client scope creep&rdquo;, &ldquo;check DNS before launch&rdquo;, &ldquo;pair a movie and album&rdquo;, or &ldquo;split a beach house with friends.&rdquo;</p>
+                <p class="concierge-empty">Try describing what you want to solve (like <em>DNS email safety</em>, <em>book and album pairings</em>, or <em>sports parlay odds</em>), or pick one of the themes below.</p>
             `;
             conciergeResults.hidden = false;
-            document.getElementById('conciergeWanderFallback')?.addEventListener('click', () => openWander('any'));
             return;
         }
 
-        const best = top[0].item;
-        const nearby = top.slice(1, 4).map(e => e.item);
-        const modeLabel = mode === 'neural'
-            ? 'Edge AI Semantic Match'
-            : isRefining
-                ? 'Instant Match • Refining with Edge AI…'
-                : 'Instant Intent Match';
+        const best = ranked[0].item;
+        const seen = new Set([best.slug]);
+        const nearby = [];
+        for (let i = 1; i < ranked.length && nearby.length < 3; i++) {
+            const cand = ranked[i].item;
+            if (seen.has(cand.slug)) continue;
+            seen.add(cand.slug);
+            nearby.push(cand);
+        }
+
+        const modeLabel = isRefining
+            ? 'Instant match (refining...)'
+            : (mode === 'neural' ? 'Smart Semantic Match' : 'Instant Match');
 
         conciergeResults.innerHTML = `
             <div class="concierge-res-head">
                 <span class="street-label">CLOSEST MATCH FOR &ldquo;${escapeHtml(query.slice(0, 64))}${query.length > 64 ? '…' : ''}&rdquo;</span>
                 <span class="concierge-mode-badge${mode === 'neural' ? ' is-neural' : ''}">${escapeHtml(modeLabel)}</span>
             </div>
-            <a href="${escapeHtml(best.url)}" class="concierge-best-card is-${escapeHtml(best.audience)}">
+            <a href="${escapeHtml(best.url)}" class="concierge-best-card" style="--theme-accent:${escapeHtml(best.themeAccent)};">
                 <div class="concierge-best-copy">
                     <div class="concierge-meta-row">
-                        <span class="audience-badge is-${escapeHtml(best.audience)}">${best.audience === 'work' ? 'For Workplaces' : 'For Life & Culture'}</span>
-                        <span class="concierge-parent-tag">${escapeHtml(best.parentLabel)}${best.districtName ? ` • ${escapeHtml(best.districtName)}` : ''}</span>
+                        <span class="theme-badge" style="--theme-accent:${escapeHtml(best.themeAccent)};">${escapeHtml(best.themeName)}</span>
+                        <span class="concierge-parent-tag">${escapeHtml(best.parentLabel)}</span>
                     </div>
                     <h3>${escapeHtml(best.title)}</h3>
                     <p class="concierge-why">${escapeHtml(best.why)}</p>
@@ -492,11 +520,11 @@
                 <span class="concierge-cta-pill">Open &rarr;</span>
             </a>
             ${nearby.length ? `
-                <div class="concierge-nearby-label">ALSO IN THIS NEIGHBORHOOD</div>
+                <div class="concierge-nearby-label">ALSO WORTH A LOOK</div>
                 <div class="concierge-nearby-grid">
                     ${nearby.map(n => `
                         <a href="${escapeHtml(n.url)}" class="concierge-alt-card">
-                            <span class="audience-badge is-${escapeHtml(n.audience)}" style="align-self:flex-start;">${n.audience === 'work' ? 'Workplace' : 'Life & Culture'}</span>
+                            <span class="theme-badge" style="--theme-accent:${escapeHtml(n.themeAccent)}; align-self:flex-start;">${escapeHtml(n.themeName)}</span>
                             <strong>${escapeHtml(n.title)}</strong>
                             <span>${escapeHtml(n.why)}</span>
                         </a>
@@ -532,7 +560,6 @@
 
         if (!shouldCallNeural) return;
 
-        // Build diverse candidate pool (top 22 lexical + all 15 flagship workbenches, deduped up to 36)
         const poolMap = new Map();
         l1.slice(0, 22).forEach(e => poolMap.set(e.item.id, e));
         conciergeCorpus.filter(c => c.kind === 'workbench' || c.kind === 'standalone').forEach(c => {
@@ -576,7 +603,7 @@
         }
     }
 
-    // Populate starter chips & gentle rotating placeholder
+    // Starter prompt chips & rotating placeholder
     if (conciergeQuickChips && Array.isArray(cityGuide.quickChips)) {
         conciergeQuickChips.innerHTML = cityGuide.quickChips.map(ch => `
             <button type="button" class="prompt-chip" data-chip-query="${escapeHtml(ch.query)}">${escapeHtml(ch.label)}</button>
@@ -630,19 +657,20 @@
     });
 
     // ------------------------------------------------------------------------
-    // 4. Quiet "For Hiring Managers" Skills Matrix Drawer + Job Packs
+    // 4. Quiet Overlays: Hiring Managers Drawer, Meet Christian Drawer, Mobile Sheet
     // ------------------------------------------------------------------------
     const hiringBackdrop = document.getElementById('hiringDrawerBackdrop');
     const aboutBackdrop = document.getElementById('aboutDrawerBackdrop');
     const wanderBackdrop = document.getElementById('wanderModalBackdrop');
+    const mobileNavBackdrop = document.getElementById('mobileNavBackdrop');
+    const openMobileNavBtn = document.getElementById('openMobileNavBtn');
 
     function closeAllOverlays() {
-        const mobNav = document.getElementById('mobileNavBackdrop');
-        [hiringBackdrop, aboutBackdrop, wanderBackdrop, mobNav].forEach(el => {
+        [hiringBackdrop, aboutBackdrop, wanderBackdrop, mobileNavBackdrop].forEach(el => {
             if (el) el.hidden = true;
         });
         document.body.style.overflow = '';
-        document.getElementById('openMobileNavBtn')?.setAttribute('aria-expanded', 'false');
+        openMobileNavBtn?.setAttribute('aria-expanded', 'false');
     }
 
     function openOverlay(el) {
@@ -672,7 +700,7 @@
         drawerPacksEl.innerHTML = packEntries.map(([slug, pack]) => `
             <button type="button" class="pack-jump-btn" data-launch-pack="${escapeHtml(slug)}">
                 <strong>${escapeHtml(pack.title.split(', ')[0].trim())}</strong>
-                <span>/${escapeHtml(slug)} &bull; ${(pack.projects || []).length} tools</span>
+                <span>/${escapeHtml(slug)}</span>
             </button>
         `).join('');
         drawerPacksEl.querySelectorAll('[data-launch-pack]').forEach(btn => {
@@ -683,11 +711,7 @@
         });
     }
 
-    const mobileNavBackdrop = document.getElementById('mobileNavBackdrop');
-    const openMobileNavBtn = document.getElementById('openMobileNavBtn');
-
     document.getElementById('openHiringBtn')?.addEventListener('click', () => openOverlay(hiringBackdrop));
-    document.getElementById('stripHiringBtn')?.addEventListener('click', () => openOverlay(hiringBackdrop));
     document.getElementById('openAboutBtn')?.addEventListener('click', () => openOverlay(aboutBackdrop));
 
     openMobileNavBtn?.addEventListener('click', () => {
@@ -705,18 +729,11 @@
         closeAllOverlays();
         openOverlay(aboutBackdrop);
     });
-    document.getElementById('mobNavIndex')?.addEventListener('click', () => {
-        closeAllOverlays();
-        document.getElementById('jumpIndexBtn')?.click();
-    });
-    mobileNavBackdrop?.addEventListener('click', (e) => {
-        if (e.target === mobileNavBackdrop) closeAllOverlays();
-    });
 
     document.querySelectorAll('[data-close-overlay]').forEach(btn => {
         btn.addEventListener('click', closeAllOverlays);
     });
-    [hiringBackdrop, aboutBackdrop, wanderBackdrop].forEach(el => {
+    [hiringBackdrop, aboutBackdrop, wanderBackdrop, mobileNavBackdrop].forEach(el => {
         el?.addEventListener('click', (e) => {
             if (e.target === el) closeAllOverlays();
         });
@@ -734,37 +751,43 @@
     function getWanderPool(mood) {
         const items = [];
         registry.workbenches.forEach(wb => {
-            const dist = districtsById.get(wb.district);
+            const th = getItemTheme('workbench', wb.id);
+            const moods = ['any'];
+            if (th.mood === 'work') moods.push('work');
+            else if (th.mood === 'culture') moods.push('culture');
+            else moods.push('play');
             items.push({
                 id: `wb:${wb.id}`,
                 title: wb.title,
-                audience: wb.audience,
-                district: dist ? `District ${dist.num} • ${dist.name}` : '',
+                themeName: th.name,
+                themeAccent: th.accent,
+                kindHint: 'Workbench',
                 note: wb.wanderNote || wb.cardHook,
-                sub: `${wb.modules.length}-Part Workbench • Includes: ${(wb.highlights || []).slice(0, 3).join(', ')}`,
+                sub: (wb.highlights || []).length ? `Inside: ${(wb.highlights || []).slice(0, 3).join(', ')}` : '',
                 url: `/projects/${wb.id}/`,
-                moods: wb.audience === 'work'
-                    ? ['any', 'work']
-                    : ['any', 'vibe', ...(wb.id === 'common-thread-studio' || wb.id === 'human-os-workbench' ? ['imagination'] : [])]
-            });
-        });
-        (registry.standalones || []).forEach(st => {
-            const dist = districtsById.get(st.district);
-            const moods = ['any'];
-            if (st.audience === 'work') moods.push('work', 'imagination');
-            else moods.push('vibe', 'imagination');
-            items.push({
-                id: `st:${st.slug}`,
-                title: st.title,
-                audience: st.audience,
-                district: dist ? `District ${dist.num} • ${dist.name}` : '',
-                note: st.wanderNote || st.cardHook,
-                sub: `${st.kindLabel || 'Standalone Original'} • Ready in 1 click`,
-                url: st.url,
                 moods
             });
         });
-        // Add standout deep-link gems so wandering feels rich
+
+        (registry.standalones || []).forEach(st => {
+            const th = getItemTheme('standalone', st.slug);
+            const moods = ['any'];
+            if (th.mood === 'work') moods.push('work');
+            else if (th.mood === 'culture') moods.push('culture');
+            else moods.push('play');
+            items.push({
+                id: `st:${st.slug}`,
+                title: st.title,
+                themeName: th.name,
+                themeAccent: th.accent,
+                kindHint: st.kindLabel || 'Interactive Original',
+                note: st.wanderNote || st.cardHook || st.desc || '',
+                sub: 'Opens directly in your browser',
+                url: st.url || `/projects/${st.slug}/`,
+                moods
+            });
+        });
+
         const gemSlugs = [
             'pairing-engine-v3', 'mender-studio', 'stampbook', 'shoulder-season-finder',
             'dns-launch-preflight', 'pdf-to-story', 'scope-tradeoff-scripts', 'odds-reality-lab',
@@ -774,18 +797,18 @@
         gemSlugs.forEach(slug => {
             const t = toolBySlug.get(slug);
             if (!t) return;
-            const dist = districtsById.get(t.district);
-            const moods = ['any', t.audience === 'work' ? 'work' : 'vibe'];
-            if (['pairing-engine-v3', 'mender-studio', 'dc-weekend-roulette', 'local-wild', 'upstairs-downstairs-sim'].includes(slug)) {
-                moods.push('imagination');
-            }
+            const moods = ['any'];
+            if (t.themeMood === 'work') moods.push('work');
+            else if (t.themeMood === 'culture') moods.push('culture');
+            else moods.push('play');
             items.push({
                 id: t.id,
                 title: t.title,
-                audience: t.audience,
-                district: dist ? `District ${dist.num} • ${dist.name}` : '',
+                themeName: t.themeName,
+                themeAccent: t.themeAccent,
+                kindHint: `Inside ${t.parentTitle}`,
                 note: t.desc || t.hint,
-                sub: `Direct jump inside ${t.parentTitle}`,
+                sub: 'Direct jump inside this workbench',
                 url: t.url,
                 moods
             });
@@ -809,18 +832,18 @@
         lastWanderIds.push(chosen.id);
         if (lastWanderIds.length > Math.min(8, pool.length - 1)) lastWanderIds.shift();
 
-        const badge = document.getElementById('wanderAudienceBadge');
-        const distEl = document.getElementById('wanderDistrictName');
+        const badge = document.getElementById('wanderThemeBadge');
+        const kindEl = document.getElementById('wanderKindHint');
         const titleEl = document.getElementById('wanderTitle');
         const noteEl = document.getElementById('wanderNote');
         const subEl = document.getElementById('wanderParentHint');
         const goLink = document.getElementById('wanderGoLink');
 
         if (badge) {
-            badge.className = `audience-badge is-${chosen.audience}`;
-            badge.textContent = chosen.audience === 'work' ? 'Downtown • Workplace' : 'Cultural Quarter • Life';
+            badge.style.setProperty('--theme-accent', chosen.themeAccent);
+            badge.textContent = chosen.themeName;
         }
-        if (distEl) distEl.textContent = chosen.district;
+        if (kindEl) kindEl.textContent = chosen.kindHint;
         if (titleEl) titleEl.textContent = chosen.title;
         if (noteEl) noteEl.textContent = chosen.note;
         if (subEl) subEl.textContent = chosen.sub;
@@ -833,117 +856,14 @@
     }
 
     document.getElementById('openWanderBtn')?.addEventListener('click', () => openWander('any'));
-    document.getElementById('stripWanderBtn')?.addEventListener('click', () => openWander('any'));
     document.getElementById('wanderNextBtn')?.addEventListener('click', () => pickAndRenderWander(activeWanderMood));
     document.querySelectorAll('[data-wander-mood]').forEach(btn => {
         btn.addEventListener('click', () => pickAndRenderWander(btn.dataset.wanderMood));
     });
 
     // ------------------------------------------------------------------------
-    // 6. Full 101-Tool Street Index (Registry-Driven) & Curated Job Packs
+    // 6. Curated Job / Topic Packs (?pack=<slug> & /music, /politics, /nat-geo, etc.)
     // ------------------------------------------------------------------------
-    const indexBody = document.getElementById('indexBody');
-    const indexGrid = document.getElementById('indexGrid');
-    const toggleIndexBtn = document.getElementById('toggleIndexBtn');
-    const indexStatusText = document.getElementById('indexStatusText');
-    const indexQuickFilter = document.getElementById('indexQuickFilter');
-    const copyViewLinkBtn = document.getElementById('copyViewLinkBtn');
-    const idxPills = Array.from(document.querySelectorAll('[data-idx-filter]'));
-
-    let indexOpen = false;
-    let currentIdxFilter = 'all';
-
-    function renderToolIndexCard(t) {
-        return `
-            <article class="idx-card">
-                <div>
-                    <div class="idx-card-top">
-                        <span class="audience-badge is-${escapeHtml(t.audience)}">${t.audience === 'work' ? 'Workplace' : 'Life & Culture'}</span>
-                        <span class="idx-suite-lbl">${escapeHtml(t.parentTitle)}</span>
-                    </div>
-                    <h3>${escapeHtml(t.title)}</h3>
-                    <p>${escapeHtml(t.hint || t.desc)}</p>
-                </div>
-                <div class="idx-card-actions">
-                    <a href="${escapeHtml(t.url)}" class="idx-link-main">${t.kind === 'module' ? 'Open in Workbench →' : 'Launch Tool →'}</a>
-                    ${t.kind === 'module' ? `<a href="${escapeHtml(t.standaloneUrl)}" class="idx-link-sub">Standalone &#8599;</a>` : ''}
-                </div>
-            </article>
-        `;
-    }
-
-    function renderIndexGrid() {
-        if (!indexGrid) return;
-        const term = (indexQuickFilter?.value || '').trim().toLowerCase();
-        const filtered = uniqueTools.filter(t => {
-            if (currentIdxFilter === 'work' && t.audience !== 'work') return false;
-            if (currentIdxFilter === 'life' && t.audience !== 'life') return false;
-            if (currentIdxFilter !== 'all' && currentIdxFilter !== 'work' && currentIdxFilter !== 'life' && t.track !== currentIdxFilter) {
-                return false;
-            }
-            if (term) {
-                const hay = `${t.title} ${t.slug} ${t.hint} ${t.desc} ${t.parentTitle}`.toLowerCase();
-                return term.split(/\s+/).every(tk => hay.includes(tk));
-            }
-            return true;
-        });
-
-        indexGrid.innerHTML = filtered.length
-            ? filtered.map(renderToolIndexCard).join('')
-            : '<p class="index-note">No tools match that filter. Try clearing the search box or switching back to All 101.</p>';
-
-        if (indexStatusText) {
-            indexStatusText.textContent = `Showing ${filtered.length} of ${uniqueTools.length} tools in the complete street index.`;
-        }
-    }
-
-    function setIndexOpen(open, { scroll = false } = {}) {
-        indexOpen = Boolean(open);
-        if (indexBody) indexBody.hidden = !indexOpen;
-        if (toggleIndexBtn) {
-            toggleIndexBtn.setAttribute('aria-expanded', indexOpen ? 'true' : 'false');
-            toggleIndexBtn.textContent = indexOpen ? 'Collapse Street Index' : `Open All ${uniqueTools.length} Tools`;
-        }
-        if (indexOpen) {
-            renderIndexGrid();
-            if (scroll && fullIndexSection) {
-                fullIndexSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        }
-    }
-
-    function setIndexFilter(filterKey, { open = true } = {}) {
-        currentIdxFilter = filterKey || 'all';
-        idxPills.forEach(p => {
-            p.setAttribute('aria-pressed', p.dataset.idxFilter === currentIdxFilter ? 'true' : 'false');
-        });
-        if (open) setIndexOpen(true);
-        else if (indexOpen) renderIndexGrid();
-    }
-
-    toggleIndexBtn?.addEventListener('click', () => setIndexOpen(!indexOpen));
-    document.getElementById('jumpIndexBtn')?.addEventListener('click', () => {
-        exitJobPack({ syncUrl: false });
-        setIndexOpen(true, { scroll: true });
-    });
-    idxPills.forEach(btn => {
-        btn.addEventListener('click', () => setIndexFilter(btn.dataset.idxFilter, { open: true }));
-    });
-    indexQuickFilter?.addEventListener('input', renderIndexGrid);
-
-    copyViewLinkBtn?.addEventListener('click', async () => {
-        const url = new URL(window.location.href);
-        const orig = copyViewLinkBtn.textContent;
-        try {
-            await navigator.clipboard.writeText(url.toString());
-            copyViewLinkBtn.textContent = 'Copied Share Link ✓';
-        } catch {
-            copyViewLinkBtn.textContent = 'Copy Failed';
-        }
-        window.setTimeout(() => { copyViewLinkBtn.textContent = orig; }, 2000);
-    });
-
-    // Curated Job Packs (/?pack=nat-geo, /politics, /crew, /music, /human-os, /common-thread, /rollcall)
     const jobPackSection = document.getElementById('jobPackSection');
     const jobPackEyebrow = document.getElementById('jobPackEyebrow');
     const jobPackTitle = document.getElementById('jobPackTitle');
@@ -956,12 +876,29 @@
 
     let activePackSlug = '';
 
+    function renderPackToolCard(t) {
+        return `
+            <article class="idx-card">
+                <div>
+                    <div class="idx-card-top">
+                        <span class="theme-badge" style="--theme-accent:${escapeHtml(t.themeAccent)};">${escapeHtml(t.themeName)}</span>
+                        <span class="idx-parent">${escapeHtml(t.parentTitle)}</span>
+                    </div>
+                    <h4>${escapeHtml(t.title)}</h4>
+                    <p>${escapeHtml(t.hint || t.desc)}</p>
+                </div>
+                <div class="idx-actions">
+                    <a href="${escapeHtml(t.url)}" class="idx-link">Open &rarr;</a>
+                    ${t.kind === 'module' ? `<a href="${escapeHtml(t.standaloneUrl)}" class="idx-link-sub">Standalone</a>` : ''}
+                </div>
+            </article>
+        `;
+    }
+
     function exitJobPack({ syncUrl = true } = {}) {
         activePackSlug = '';
         if (jobPackSection) jobPackSection.hidden = true;
         if (frontPorchSection) frontPorchSection.hidden = false;
-        if (cityDistrictsSection) cityDistrictsSection.hidden = false;
-        if (fullIndexSection) fullIndexSection.hidden = false;
 
         if (syncUrl && window.history && typeof window.history.replaceState === 'function') {
             const url = new URL(window.location.href);
@@ -977,12 +914,12 @@
 
         activePackSlug = packSlug;
         const matchedTools = (pack.projects || []).map(slug => toolBySlug.get(slug)).filter(Boolean);
-        jobPackGrid.innerHTML = matchedTools.map(renderToolIndexCard).join('');
+        jobPackGrid.innerHTML = matchedTools.map(renderPackToolCard).join('');
 
-        if (jobPackEyebrow) jobPackEyebrow.textContent = pack.eyebrow || 'Curated Application Pack';
-        if (jobPackTitle) jobPackTitle.textContent = pack.title || 'Curated Portfolio Pack';
+        if (jobPackEyebrow) jobPackEyebrow.textContent = pack.eyebrow || 'Curated Pack';
+        if (jobPackTitle) jobPackTitle.textContent = pack.title || 'Curated Pack';
         if (jobPackSubtitle) jobPackSubtitle.textContent = pack.subtitle || '';
-        if (jobPackCount) jobPackCount.textContent = `${matchedTools.length} Selected Tools`;
+        if (jobPackCount) jobPackCount.textContent = `${matchedTools.length} Selected`;
 
         if (packWorkbenchBtn) {
             if (pack.workbenchUrl) {
@@ -996,11 +933,10 @@
 
         jobPackSection.hidden = false;
         if (frontPorchSection) frontPorchSection.hidden = true;
-        if (cityDistrictsSection) cityDistrictsSection.hidden = true;
-        if (fullIndexSection) fullIndexSection.hidden = true;
 
         if (syncUrl && window.history && typeof window.history.replaceState === 'function') {
             const url = new URL(window.location.href);
+            url.searchParams.delete('theme');
             url.searchParams.set('pack', packSlug);
             window.history.replaceState({}, '', url.toString());
         }
@@ -1059,7 +995,7 @@
         }
 
         function setLiveTrackState(data) {
-            const label = data.artist ? `${data.title} — ${data.artist}` : data.title;
+            const label = data.artist ? `${data.title} · ${data.artist}` : data.title;
             npPill.classList.add('is-live');
             if (npDot) npDot.hidden = false;
             npValue.textContent = '';
@@ -1099,9 +1035,12 @@
     }
 
     // ------------------------------------------------------------------------
-    // 8. Boot Routing (?pack=, ?focus=, ?side=, ?q=)
+    // 8. Boot & URL Routing (?theme=, ?pack=, ?q=, legacy ?focus= / ?side=)
     // ------------------------------------------------------------------------
+    renderThemeTiles();
+
     const params = new URLSearchParams(window.location.search);
+    const themeParam = (params.get('theme') || '').trim().toLowerCase();
     const packParam = (params.get('pack') || '').trim().toLowerCase();
     const focusParam = (params.get('focus') || '').trim().toLowerCase();
     const sideParam = (params.get('side') || '').trim().toLowerCase();
@@ -1112,12 +1051,16 @@
         : JOB_PACKS[focusParam] ? focusParam
         : JOB_PACKS[hashParam] ? hashParam : '';
 
-    setDoor(sideParam === 'work' || sideParam === 'life' ? sideParam : 'all', { syncUrl: false });
-
     if (requestedPack) {
         activateJobPack(requestedPack, { syncUrl: false });
-    } else if (focusParam && FOCUS_TO_FILTER[focusParam]) {
-        setIndexFilter(FOCUS_TO_FILTER[focusParam], { open: true });
+    } else if (themeParam && themesById.has(themeParam)) {
+        openTheme(themeParam, { syncUrl: false, scroll: false });
+    } else if (focusParam && LEGACY_FOCUS_TO_THEME[focusParam]) {
+        openTheme(LEGACY_FOCUS_TO_THEME[focusParam], { syncUrl: false, scroll: false });
+    } else if (sideParam === 'work') {
+        openTheme('work-teams', { syncUrl: false, scroll: false });
+    } else if (sideParam === 'life') {
+        openTheme('music-culture', { syncUrl: false, scroll: false });
     }
 
     if (queryParam && conciergeInput) {

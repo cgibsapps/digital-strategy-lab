@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Christian Gibson | Digital Strategy Lab</title>
-    <meta name="description" content="Working web tools split between workplace systems and everyday culture, built by Christian Gibson in Washington, DC to test ideas out in the open and see what actually works.">
+    <meta name="description" content="A personal workshop of working web tools, calculators, and small experiments built by Christian Gibson in Washington, DC.">
     <link rel="canonical" href="https://cgibsonlab.com/">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23181715'/><text x='50' y='67' font-family='Georgia,serif' font-size='50' font-weight='700' fill='%23fdba74' text-anchor='middle'>CG</text></svg>">
 
@@ -17,10 +17,10 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://cgibsonlab.com/">
     <meta property="og:title" content="Christian Gibson | Digital Strategy Lab">
-    <meta property="og:description" content="Working web tools split between workplace strategy workbenches and everyday life &amp; culture apps, built by Christian Gibson in Washington, DC to test ideas out loud.">
+    <meta property="og:description" content="A personal workshop of working web tools, calculators, and small experiments built by Christian Gibson in Washington, DC.">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Christian Gibson | Digital Strategy Lab">
-    <meta name="twitter:description" content="Explore 101 working tools for digital teams, curious weekends, music, travel, and imagination by Christian Gibson (Washington, DC).">
+    <meta name="twitter:description" content="Search or browse working tools for teams, writing, music, travel, daily habits, and play by Christian Gibson in Washington, DC.">
 
     <!-- Person Schema -->
     <script type="application/ld+json">
@@ -55,19 +55,21 @@
     }
     </script>
 
-    <link rel="stylesheet" href="/styles.css?v=mobile1">
+    <link rel="stylesheet" href="/styles.css">
     <script src="/job-packs.js" defer></script>
     <script src="/assets/lab-workbench-registry.js" defer></script>
-    <script src="/hub.js?v=mobile2" defer></script>
-    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css?v=mobile2">
-    <script src="/assets/lab-jargon-tooltips.js?v=mobile2" defer></script>
+    <script src="/hub.js" defer></script>
+    <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+    <script src="/assets/lab-jargon-tooltips.js" defer></script>
+    <link rel="stylesheet" href="/assets/lab-blueprint-drawer.css">
+    <script src="/assets/lab-blueprint-drawer.js" defer></script>
 </head>
-<body>
+<body class="lab-home-quiet">
     <!-- Compact Sticky Masthead -->
     <header class="lab-masthead">
         <div class="masthead-inner">
             <div class="masthead-left">
-                <a href="/" class="brand-lockup" aria-label="Christian Gibson Digital Strategy Lab Home">
+                <a href="/" class="brand-lockup" id="brandHomeLink" aria-label="Christian Gibson Digital Strategy Lab Home">
                     <span class="brand-monogram" aria-hidden="true">CG</span>
                     <span class="brand-copy">
                         <strong>Digital Strategy Lab</strong>
@@ -81,7 +83,7 @@
                 </span>
             </div>
 
-            <nav class="masthead-actions" aria-label="Lab quick tools">
+            <nav class="masthead-actions" aria-label="Lab navigation">
                 <button type="button" class="mast-btn is-wander" id="openWanderBtn" aria-haspopup="dialog">
                     <span aria-hidden="true">&#127922;</span> <span>Wander</span>
                 </button>
@@ -91,9 +93,6 @@
                 <button type="button" class="mast-btn is-desktop-only" id="openAboutBtn" aria-haspopup="dialog">
                     Meet Christian
                 </button>
-                <button type="button" class="mast-btn is-quiet is-desktop-only" id="jumpIndexBtn">
-                    All Tools
-                </button>
                 <button type="button" class="mast-btn is-mobile-menu-btn" id="openMobileNavBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobileNavBackdrop" aria-label="Open menu">
                     <span aria-hidden="true">&#9776;</span> <span>Menu</span>
                 </button>
@@ -101,160 +100,99 @@
         </div>
     </header>
 
-    <main class="container">
-        <!-- Curated Job Application Pack View (Auto-Shown for /politics, /crew, /nat-geo, /music, /human-os, /common-thread, /rollcall) -->
+    <main class="container lab-main-shell">
+        <!-- Curated Role / Topic Pack View (Auto-Shown for /politics, /crew, /nat-geo, /music, /human-os, /common-thread, /rollcall) -->
         <section id="jobPackSection" class="job-pack-section" aria-labelledby="jobPackTitle" hidden>
             <div class="job-pack-banner">
                 <div class="job-pack-top">
-                    <span id="jobPackEyebrow" class="pack-eyebrow">Curated Application Pack</span>
-                    <span id="jobPackCount" class="pack-count">12 Tools</span>
+                    <span id="jobPackEyebrow" class="pack-eyebrow">Curated Pack</span>
+                    <span id="jobPackCount" class="pack-count">Selected Tools</span>
                 </div>
-                <h2 id="jobPackTitle">Curated Portfolio Pack</h2>
+                <h2 id="jobPackTitle">Curated Pack</h2>
                 <p id="jobPackSubtitle" class="pack-desc"></p>
                 <div class="job-pack-actions">
                     <a href="#" id="packWorkbenchBtn" class="btn primary" hidden>Open Combined Workbench &rarr;</a>
                     <button type="button" id="copyPackUrlBtn" class="btn secondary-dark">Copy Direct Pack Link</button>
-                    <button type="button" id="exitPackBtn" class="btn secondary-dark">Explore Full Lab (City Guide)</button>
+                    <button type="button" id="exitPackBtn" class="btn secondary-dark">Back to Search &amp; Themes</button>
                 </div>
             </div>
             <div id="jobPackGrid" class="index-grid"></div>
         </section>
 
-        <!-- Front Porch: Concierge Search + Two Doors -->
-        <section id="frontPorchSection" class="front-porch" aria-labelledby="porchHeading">
+        <!-- Search Desk + 7 Theme Tiles (Primary Uncluttered Front Page) -->
+        <section id="frontPorchSection" class="front-porch is-centered-desk" aria-labelledby="porchHeading">
             <div class="porch-header">
-                <p class="porch-kicker">Christian Gibson &bull; 15 Modular Workbenches &bull; 6 Originals &bull; 101 Tools &bull; No Logins</p>
-                <h1 id="porchHeading">Wander the lab, or ask for what you need.</h1>
+                <p class="porch-kicker">Christian Gibson &bull; Washington, DC</p>
+                <h1 id="porchHeading">Search the lab, or pick a theme.</h1>
                 <p class="porch-sub">
-                    Working web apps split into two neighborhoods: practical systems built for digital teams, and everyday tools built for travel, music, culture, and late night curiosity. Everything here started as an idea I wanted out of my head to see if it actually worked or if it was just hooplah.
+                    A personal workshop of tools, calculators, and small experiments built to get ideas out of my head and see what actually works.
                 </p>
             </div>
 
-            <!-- Sentence-Level Concierge Search -->
+            <!-- Centered Search Desk -->
             <div class="concierge-box">
-                <form id="conciergeForm" class="concierge-form" role="search" aria-label="Describe a problem, skill, or mood to find the closest project">
-                    <label for="conciergeInput" class="sr-only">Describe a problem, field of work, or vibe to match with a project</label>
+                <form id="conciergeForm" class="concierge-form" role="search" aria-label="Search the lab by problem, topic, or mood">
+                    <label for="conciergeInput" class="sr-only">Describe a problem, topic, or mood to find a matching tool</label>
                     <span class="concierge-icon" aria-hidden="true">&#8981;</span>
                     <input
                         type="search"
                         id="conciergeInput"
                         class="concierge-input"
-                        placeholder="Describe a problem, job skill, or vibe (e.g., tell a client no on scope creep)..."
+                        placeholder="Describe a problem, topic, or mood (e.g., pair a book with an album)..."
                         autocomplete="off"
                     >
                     <button type="button" id="conciergeClearBtn" class="concierge-clear" aria-label="Clear search" hidden>&times;</button>
-                    <button type="submit" class="concierge-submit">Match Me &rarr;</button>
+                    <button type="submit" class="concierge-submit">Find It &rarr;</button>
                 </form>
 
-                <div class="concierge-prompts" id="conciergeQuickChips" aria-label="Example prompts"></div>
+                <div class="concierge-prompts" id="conciergeQuickChips" aria-label="Example searches"></div>
 
-                <!-- Live Concierge Results Tray -->
+                <!-- Live Search Results Tray -->
                 <div id="conciergeResults" class="concierge-results" aria-live="polite" hidden></div>
             </div>
 
-            <!-- The Two Doors: Downtown (Workplaces) vs. Cultural Quarter (Life & Culture) -->
-            <div class="two-doors-wrap" aria-label="Choose your half of the lab">
-                <div class="two-doors-head">
-                    <span class="street-label">CHOOSE A DOOR TO EXPLORE</span>
-                    <div class="door-view-pills" role="group" aria-label="Neighborhood filter">
-                        <button type="button" class="door-pill" data-door-select="all" aria-pressed="true">Both Halves (6 Districts)</button>
-                        <button type="button" class="door-pill" data-door-select="work" aria-pressed="false">Workplaces Only</button>
-                        <button type="button" class="door-pill" data-door-select="life" aria-pressed="false">Life &amp; Culture Only</button>
+            <!-- 7 Individual Theme Tiles (No Counts, No Card Wall Until Clicked) -->
+            <div id="themesSection" class="themes-section" aria-label="Explore the lab by theme">
+                <div class="themes-section-head">
+                    <span class="street-label">OR EXPLORE A THEME</span>
+                </div>
+                <div id="themeTilesGrid" class="theme-tiles-grid" role="group" aria-label="Lab themes"></div>
+            </div>
+
+            <!-- Focused Theme Room (Hidden on Initial Load; Opens Only When a Theme Tile Is Clicked) -->
+            <section id="themeRoomSection" class="theme-room" aria-live="polite" aria-labelledby="themeRoomTitle" hidden>
+                <div class="theme-room-head">
+                    <div class="theme-room-title-wrap">
+                        <span class="theme-room-dot" id="themeRoomDot" aria-hidden="true"></span>
+                        <div>
+                            <h2 id="themeRoomTitle">Theme</h2>
+                            <p id="themeRoomDesc" class="theme-room-desc"></p>
+                        </div>
+                    </div>
+                    <div class="theme-room-actions">
+                        <button type="button" id="copyThemeLinkBtn" class="btn secondary">Copy Theme Link</button>
+                        <button type="button" id="closeThemeBtn" class="btn secondary">&larr; All Themes</button>
                     </div>
                 </div>
-
-                <div class="two-doors-grid" id="twoDoorsGrid">
-                    <button type="button" class="door-card is-work" data-door-card="work" aria-pressed="false">
-                        <div class="door-top">
-                            <span class="door-eyebrow">Door 01 &bull; Downtown</span>
-                            <span class="door-count">56 Tools</span>
-                        </div>
-                        <h2>For Workplaces &amp; Teams</h2>
-                        <p>People &amp; culture leadership, strategy, agency delivery, editorial &amp; AI search, CRM email QA, live DNS launches, and civic/mission ops.</p>
-                        <div class="door-foot">
-                            <span>8 Workbenches &bull; 1 Playable Game</span>
-                            <span class="door-arrow" aria-hidden="true">Step In &rarr;</span>
-                        </div>
-                    </button>
-
-                    <button type="button" class="door-card is-life" data-door-card="life" aria-pressed="false">
-                        <div class="door-top">
-                            <span class="door-eyebrow">Door 02 &bull; The Cultural Quarter</span>
-                            <span class="door-count">44 Tools</span>
-                        </div>
-                        <h2>For Life, Vibes &amp; Curiosity</h2>
-                        <p>Cross-media curation, music &amp; sports math, smart travel, DC weekends, household habits, and surreal play.</p>
-                        <div class="door-foot">
-                            <span>7 Workbenches &bull; 4 Originals</span>
-                            <span class="door-arrow" aria-hidden="true">Step In &rarr;</span>
-                        </div>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- Walkable Neighborhoods (6 Districts Rendered Cleanly from Registry) -->
-        <section id="cityDistrictsSection" class="city-districts-section" aria-label="Lab neighborhoods and districts">
-            <div id="cityDistrictsRoot"></div>
-
-            <!-- Quiet Street-Corner Wander Nudge -->
-            <div class="wander-strip">
-                <div>
-                    <span class="street-label">NOT SURE WHERE TO TURN NEXT?</span>
-                    <p>Let the lab drop you onto a random corner, filtered to workplace craft, cultural vibes, or playful imagination.</p>
-                </div>
-                <div class="wander-strip-actions">
-                    <button type="button" class="btn primary" id="stripWanderBtn">&#127922; Turn a Corner</button>
-                    <button type="button" class="btn secondary" id="stripHiringBtn">Skills Matrix (Hiring Managers)</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- Full 101-Tool Street Index (Registry-Driven, Collapsed by Default) -->
-        <section id="fullIndexSection" class="full-index-section" aria-labelledby="fullIndexHeading">
-            <div class="index-bar">
-                <div>
-                    <span class="street-label">COMPLETE LAB DIRECTORY</span>
-                    <h2 id="fullIndexHeading">Full 101-Tool Street Index</h2>
-                    <p id="indexStatusText" class="index-note">Browse every individual module directly by audience or track without leaving the page.</p>
-                </div>
-                <div class="index-bar-actions">
-                    <button type="button" id="toggleIndexBtn" class="btn primary" aria-expanded="false">Open All 101 Tools</button>
-                    <button type="button" id="copyViewLinkBtn" class="btn secondary">Copy Share Link</button>
-                </div>
-            </div>
-
-            <div id="indexBody" class="index-body" hidden>
-                <div class="index-controls">
-                    <div class="index-pills" id="indexFilterPills" role="group" aria-label="Filter 101 tools by audience or track">
-                        <button type="button" class="idx-pill" data-idx-filter="all" aria-pressed="true">All 101</button>
-                        <button type="button" class="idx-pill" data-idx-filter="work" aria-pressed="false">Workplaces (56)</button>
-                        <button type="button" class="idx-pill" data-idx-filter="life" aria-pressed="false">Life &amp; Culture (46)</button>
-                        <span class="idx-sep" aria-hidden="true">|</span>
-                        <button type="button" class="idx-pill" data-idx-filter="clear-stories" aria-pressed="false"><span class="t-dot" style="background:#c2410c;"></span>Clear Stories</button>
-                        <button type="button" class="idx-pill" data-idx-filter="money-odds" aria-pressed="false"><span class="t-dot" style="background:#1f5c43;"></span>Money &amp; Odds</button>
-                        <button type="button" class="idx-pill" data-idx-filter="discovery-matchers" aria-pressed="false"><span class="t-dot" style="background:#0f6b75;"></span>Discovery &amp; Culture</button>
-                        <button type="button" class="idx-pill" data-idx-filter="planners-utilities" aria-pressed="false"><span class="t-dot" style="background:#b45309;"></span>Travel &amp; Planners</button>
-                        <button type="button" class="idx-pill" data-idx-filter="teams-campaigns" aria-pressed="false"><span class="t-dot" style="background:#374999;"></span>Teams &amp; Ops</button>
-                        <button type="button" class="idx-pill" data-idx-filter="web-email-checks" aria-pressed="false"><span class="t-dot" style="background:#6d3b7d;"></span>Web &amp; Email</button>
-                        <button type="button" class="idx-pill" data-idx-filter="social-connection" aria-pressed="false"><span class="t-dot" style="background:#263b5e;"></span>Human &amp; Social</button>
-                    </div>
-                    <input type="search" id="indexQuickFilter" class="index-filter-input" placeholder="Filter this list by title, topic, or workbench..." autocomplete="off">
-                </div>
-                <div id="indexGrid" class="index-grid"></div>
-            </div>
+                <div id="themeRoomGrid" class="theme-room-grid"></div>
+            </section>
         </section>
     </main>
 
-    <!-- Footer -->
+    <!-- Quiet Footer With Tiny Liner Note -->
     <footer class="lab-footer">
-        <div class="container footer-inner">
-            <p>&copy; 2026 Christian Gibson &bull; Washington, DC &bull; Vanilla HTML, CSS &amp; JS on Cloudflare Pages ($0, No Logins)</p>
-            <div class="footer-links">
-                <a href="https://www.linkedin.com/in/christiangibson1/" target="_blank" rel="noopener">LinkedIn &#8599;</a>
-                <a href="https://github.com/cgibsapps/digital-strategy-lab" target="_blank" rel="noopener">GitHub &#8599;</a>
-                <a href="mailto:christian.d.gibs@gmail.com">Email</a>
+        <div class="container">
+            <div class="footer-inner">
+                <p>&copy; 2026 Christian Gibson &bull; Washington, DC &bull; Vanilla HTML, CSS &amp; JS on Cloudflare Pages</p>
+                <div class="footer-links">
+                    <a href="https://www.linkedin.com/in/christiangibson1/" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+                    <a href="https://github.com/cgibsapps/digital-strategy-lab" target="_blank" rel="noopener">GitHub &#8599;</a>
+                    <a href="mailto:christian.d.gibs@gmail.com">Email</a>
+                </div>
             </div>
+            <p class="footer-liner-note">
+                Liner note: <span id="footerLinerCount">121 working tools</span> tucked across seven themes, built to run right in your browser with no logins.
+            </p>
         </div>
     </footer>
 
@@ -272,7 +210,7 @@
             </div>
             <div class="drawer-body">
                 <p class="drawer-lead">
-                    Deep experience across digital content strategy, content operations, web publishing, and audience growth, demonstrated through live working systems instead of slide decks. Every project below runs live in your browser with no sign-up.
+                    Deep experience across digital content strategy, content operations, web publishing, and audience growth, demonstrated through live working systems instead of slide decks. Every project below runs live in your browser with no sign up.
                 </p>
 
                 <div class="drawer-contact-bar">
@@ -339,10 +277,6 @@
                     <strong>Why I build these:</strong> Every tool here runs on vanilla HTML, CSS, and JavaScript on Cloudflare Pages with no logins. Starting from something real instead of a blank page lets me test an idea in an afternoon, keep the parts that help people, and toss the hooplah.
                 </div>
 
-                <div class="how-i-build-card">
-                    <strong>How this lab is built:</strong> Every concept and workflow here is mine, drawn from tools I&rsquo;ve programmed by hand in the past. I don&rsquo;t use AI at my day job, but on personal projects I use it to handle the setup and adapt past code so I can keep building useful things in limited free time.
-                </div>
-
                 <div class="off-clock-block">
                     <span class="street-label">OFF THE CLOCK</span>
                     <div class="off-clock-grid">
@@ -386,15 +320,15 @@
 
             <div class="wander-mood-bar" role="group" aria-label="Filter random corner by mood">
                 <button type="button" class="mood-pill" data-wander-mood="any" aria-pressed="true">Anywhere</button>
-                <button type="button" class="mood-pill" data-wander-mood="work" aria-pressed="false">Workplace</button>
-                <button type="button" class="mood-pill" data-wander-mood="vibe" aria-pressed="false">Vibe &amp; Culture</button>
-                <button type="button" class="mood-pill" data-wander-mood="imagination" aria-pressed="false">Imagination &amp; Play</button>
+                <button type="button" class="mood-pill" data-wander-mood="work" aria-pressed="false">Work &amp; Web</button>
+                <button type="button" class="mood-pill" data-wander-mood="culture" aria-pressed="false">Culture &amp; Travel</button>
+                <button type="button" class="mood-pill" data-wander-mood="play" aria-pressed="false">Life &amp; Play</button>
             </div>
 
             <div class="postcard-body" id="wanderCardBody">
                 <div class="postcard-meta">
-                    <span class="audience-badge" id="wanderAudienceBadge">For Life &amp; Culture</span>
-                    <span class="postcard-district" id="wanderDistrictName">District 04 &bull; The Listening Room</span>
+                    <span class="theme-badge" id="wanderThemeBadge">Theme</span>
+                    <span class="postcard-district" id="wanderKindHint">Interactive Tool</span>
                 </div>
                 <h2 id="wanderTitle">Loading a corner of the lab&hellip;</h2>
                 <p id="wanderNote" class="postcard-note"></p>
@@ -408,7 +342,9 @@
         </div>
     </div>
 
-    <!-- OVERLAY 4: Mobile Navigation Bottom Sheet (Phone Viewports) -->
+    <!-- ======================================================================
+         OVERLAY 4: Mobile Navigation Bottom Sheet (Phone Viewports)
+         ====================================================================== -->
     <div id="mobileNavBackdrop" class="overlay-backdrop is-modal" hidden>
         <div class="mobile-nav-sheet" role="dialog" aria-modal="true" aria-labelledby="mobileNavTitle">
             <div class="mobile-sheet-handle" aria-hidden="true"></div>
@@ -425,11 +361,7 @@
                     <span aria-hidden="true">&rarr;</span>
                 </button>
                 <button type="button" class="mobile-nav-row" id="mobNavAbout">
-                    <span><strong>Meet Christian</strong><small>Bio, Washington DC &amp; How I Build</small></span>
-                    <span aria-hidden="true">&rarr;</span>
-                </button>
-                <button type="button" class="mobile-nav-row" id="mobNavIndex">
-                    <span><strong>Browse Full Tool Index</strong><small>Filter every individual tool by topic</small></span>
+                    <span><strong>Meet Christian</strong><small>Bio, Washington DC &amp; Why I Build</small></span>
                     <span aria-hidden="true">&rarr;</span>
                 </button>
                 <a href="/npr/" class="mobile-nav-row" style="text-decoration:none; color:inherit;">
