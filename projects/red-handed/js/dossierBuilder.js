@@ -205,8 +205,22 @@ async function tryAiProsePolish(state, dossiers) {
  * Step 2: Publish isolated 24-hour short links to Cloudflare KV (/api/red-handed-dossier),
  * automatically falling back to compressed offline URL-hash links if local or KV is unbound.
  */
-export async function dispatchAllLinks(state, boardPayload) {
+export async function dispatchAllLinks(state, boardPayload, options = {}) {
     const baseDossiers = buildAllDossiers(state);
+
+    // Pure Offline Mode: zero network requests, instant on-device dossier vault!
+    if (options.offlineOnly || state.playMode === 'offline') {
+        return {
+            dossiers: baseDossiers,
+            linksByPlayer: {},
+            boardUrl: '',
+            storageMode: 'offline-vault',
+            storageLabel: '100% Offline On-Device Vault (No Internet Required)',
+            aiPolished: false,
+            aiReason: 'Offline Engine (No Network Calls)'
+        };
+    }
+
     const { dossiers, aiPolished, aiReason } = await tryAiProsePolish(state, baseDossiers);
     const baseUrl = getBasePageUrl();
 
@@ -268,6 +282,11 @@ export async function dispatchAllLinks(state, boardPayload) {
 export async function hydrateIncomingRoute() {
     const params = new URLSearchParams(window.location.search);
     const hash = window.location.hash || '';
+
+    const roomCode = (params.get('room') || '').trim().toUpperCase();
+    if (roomCode && /^[A-Z0-9]{4,8}$/.test(roomCode)) {
+        return { route: 'room', roomCode };
+    }
 
     const kvDossierCode = params.get('d');
     if (kvDossierCode) {

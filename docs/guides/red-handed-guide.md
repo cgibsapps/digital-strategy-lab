@@ -81,3 +81,13 @@ Traditional party murder mysteries break down in three predictable ways, and Red
 * **Red Herring:** A real but innocent suspicious moment (like someone hiding a note or stepping out of a side room) designed to keep the debate lively without breaking timeline truth.
 * **Cloudflare KV (Key-Value Storage):** Fast, zero-cost edge storage that turns long dossier payloads into tiny 7-character share links that automatically self-delete after 24 hours.
 * **URL-Hash Compression:** An offline backup method that compresses a player's entire dossier directly into the `#d=...` portion of a link so QR codes work even with zero server or internet connection.
+
+
+---
+
+## 6. Four Ways to Play (v2.0 Upgrade)
+
+* **One Phone (Pass & Play):** Pass one device around 4 to 20 friends, then distribute 24-hour private QR dossier links when the body is discovered.
+* **Offline Mode (No Internet After Start):** Runs 100% locally with zero network requests, auto-saves every turn to `localStorage` so locking or reloading the phone never loses progress, and uses a privacy-locked **On-Device Dossier Vault** instead of online links.
+* **Everyone on Their Own Device (Live Synced Room):** Creates a 5-letter room code and scannable Join QR powered by `/api/red-handed-room` (`RED_HANDED_KV`). Each player sees only their own turns, secret Crimson Red Turns, personal Memory Notebook, and private dossier, then votes live from their own phone before the host unseals the truth across every screen simultaneously.
+* **Solo Player Detective:** Auto-simulates 4 computer suspects through a full emergent mystery, then gives you the Case File, verified room logs and witness cross-checks, and 4 sworn statements so you can mark who is telling the truth, who is lying, and who committed the murder.

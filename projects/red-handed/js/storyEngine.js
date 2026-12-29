@@ -120,6 +120,7 @@ export function createGameState(config) {
             // Public safe timeline events + witnessed sightings
             publicSteps: [],
             witnessed: [],
+            seenEventTurns: [],
             // Private killer-only cover-up reminders
             coverReminders: [],
             usedScenarioIds: []
@@ -148,6 +149,7 @@ export function createGameState(config) {
         settingHook: theme.settingHook,
         activeTone, // 'noir' | 'chaotic'
         murderToneSetting: config.murderTone,
+        playMode: config.playMode || 'one-phone', // 'one-phone' | 'offline' | 'multi-device' | 'solo-detective'
         hostMode: config.hostMode, // 'playing' | 'gm'
         hostPlayerIndex: config.hostMode === 'playing' ? (config.hostPlayerIndex || 0) : -1,
         stealthRed: Boolean(config.stealthRed),
@@ -250,33 +252,45 @@ function shouldTriggerFatalCatalyst(state, player) {
  * balanced by innocent red herrings and any killer-planted frame clues!
  */
 function buildWitnessObservation(state, observer) {
+    if (!Array.isArray(observer.seenEventTurns)) observer.seenEventTurns = [];
+    const seenTurns = new Set(observer.seenEventTurns);
+    const currentTs = getTimestampForTurn(state, state.turnNumber);
+
     // 1. If the killer recently planted a framing clue and nobody has witnessed it yet, inject it!
     const unconsumedPlant = state.plantedClues.find(pc => !pc.seenBy && pc.targetId !== observer.id);
     if (unconsumedPlant && state.killerId && observer.id !== state.killerId) {
         unconsumedPlant.seenBy = observer.id;
         return {
             type: 'planted-frame',
+            eventTurn: null,
             subjectId: unconsumedPlant.targetId,
             subjectName: unconsumedPlant.targetName,
             room: unconsumedPlant.room,
             timestamp: unconsumedPlant.timestamp,
-            text: `Around ${unconsumedPlant.timestamp}, while passing near the ${unconsumedPlant.room}, you catch yourself ${unconsumedPlant.snippet}.`,
+            text: `Around ${unconsumedPlant.timestamp}, while passing near the ${unconsumedPlant.room}, you notice ${unconsumedPlant.snippet}.`,
             shortFact: `Around ${unconsumedPlant.timestamp}, noticed ${unconsumedPlant.snippet} near the ${unconsumedPlant.room}.`
         };
     }
 
-    // 2. If the murder has happened and we still need real Killer Trail Clues, prioritize a genuine killer sighting!
+    // 2. After the murder, prioritize an UNSEEN killer trail clue (rotating across distinct killer events)
     if (state.killerId && observer.id !== state.killerId) {
         const killer = state.players.find(p => p.id === state.killerId);
         const alreadySawKiller = state.killerWitnessIds.includes(observer.id);
         const needMoreClues = state.killerWitnessIds.length < state.minKillerCluesTarget;
-        const killerEvents = state.timeline.filter(e => e.playerId === state.killerId && (e.isFatal || e.isRedTurn || e.shadyTag));
+        const unseenKillerEvents = state.timeline.filter(
+            e => e.playerId === state.killerId && e.witnessSnippet && !seenTurns.has(e.turnNumber) && (e.isFatal || e.isRedTurn || e.shadyTag)
+        );
 
-        if (!alreadySawKiller && killerEvents.length > 0 && (needMoreClues || nextRand(state) < 0.35)) {
-            const ev = killerEvents[killerEvents.length - 1];
+        if (!alreadySawKiller && unseenKillerEvents.length > 0 && (needMoreClues || nextRand(state) < 0.38)) {
+            // Prefer least-witnessed killer event first, then most recent
+            unseenKillerEvents.sort((a, b) => ((a.witnessCount || 0) - (b.witnessCount || 0)) || (b.turnNumber - a.turnNumber));
+            const ev = unseenKillerEvents[0];
+            ev.witnessCount = (ev.witnessCount || 0) + 1;
+            observer.seenEventTurns.push(ev.turnNumber);
             state.killerWitnessIds.push(observer.id);
             return {
                 type: 'killer-clue',
+                eventTurn: ev.turnNumber,
                 subjectId: killer.id,
                 subjectName: killer.name,
                 room: ev.room,
@@ -287,14 +301,36 @@ function buildWitnessObservation(state, observer) {
         }
     }
 
-    // 3. Otherwise, pull a genuine recent action by another player (favoring shadyTag for delicious red herrings!)
-    const candidateEvents = state.timeline.filter(e => e.playerId !== observer.id && e.witnessSnippet);
-    if (candidateEvents.length === 0) return null;
+    // 3. Pull an UNSEEN event by another player (never repeat an event this player already witnessed!)
+    const unseenCandidates = state.timeline.filter(
+        e => e.playerId !== observer.id && e.witnessSnippet && !seenTurns.has(e.turnNumber)
+    );
 
-    const shadyCandidates = candidateEvents.filter(e => e.shadyTag && e.playerId !== state.killerId);
-    const pool = (shadyCandidates.length > 0 && nextRand(state) < 0.7) ? shadyCandidates : candidateEvents;
-    const recentSlice = pool.slice(-Math.min(6, pool.length));
+    if (unseenCandidates.length === 0) {
+        return {
+            type: 'quiet',
+            eventTurn: null,
+            subjectId: null,
+            subjectName: null,
+            room: observer.currentRoom,
+            timestamp: currentTs,
+            text: `Nothing new crosses your path near the ${observer.currentRoom} right now. The hallway stays quiet before your next move.`,
+            shortFact: null
+        };
+    }
+
+    // Strongly prioritize fresh events that NOBODY has witnessed yet so players stop seeing duplicate sightings!
+    const freshUnwitnessed = unseenCandidates.filter(e => (e.witnessCount || 0) === 0);
+    const tierPool = freshUnwitnessed.length > 0 ? freshUnwitnessed : unseenCandidates;
+
+    // Within the freshest tier, still keep a nice balance of shady red herrings and normal overlaps
+    const shadyInTier = tierPool.filter(e => e.shadyTag && e.playerId !== state.killerId);
+    const weightedPool = (shadyInTier.length > 0 && nextRand(state) < 0.6) ? shadyInTier : tierPool;
+    const recentSlice = weightedPool.slice(-Math.min(5, weightedPool.length));
     const ev = pickFrom(state, recentSlice);
+
+    ev.witnessCount = (ev.witnessCount || 0) + 1;
+    observer.seenEventTurns.push(ev.turnNumber);
 
     if (ev.playerId !== state.killerId && !state.redHerringWitnessIds.includes(observer.id)) {
         state.redHerringWitnessIds.push(observer.id);
@@ -302,11 +338,12 @@ function buildWitnessObservation(state, observer) {
 
     return {
         type: ev.playerId === state.killerId ? 'killer-clue' : 'innocent-overlap',
+        eventTurn: ev.turnNumber,
         subjectId: ev.playerId,
         subjectName: ev.playerName,
         room: ev.room,
         timestamp: ev.timestamp,
-        text: `As you cross the hallway, you cross paths with ${ev.playerName} (${ev.timestamp}), you clearly see them ${ev.witnessSnippet}.`,
+        text: `As you cross the hallway around ${ev.timestamp}, you cross paths with ${ev.playerName} and clearly see them ${ev.witnessSnippet}.`,
         shortFact: `Around ${ev.timestamp}, saw ${ev.playerName} ${ev.witnessSnippet}.`
     };
 }
@@ -505,8 +542,8 @@ export function resolveCurrentTurn(state, choiceKey) {
 
     player.turnsTaken += 1;
 
-    // Record any witness observation from this turn onto the player's dossier memory
-    if (turn.witnessObs) {
+    // Record any real witness observation from this turn onto the player's dossier memory
+    if (turn.witnessObs && turn.witnessObs.shortFact) {
         player.witnessed.push({
             timestamp: turn.witnessObs.timestamp,
             subjectId: turn.witnessObs.subjectId,
@@ -565,7 +602,8 @@ export function resolveCurrentTurn(state, choiceKey) {
             isRedTurn: false,
             shadyTag: true,
             summary: `Fatal turning point in the ${state.crimeRoom}: ${player.name} chose "${choice.label}".`,
-            witnessSnippet: choice.witnessSnippet
+            witnessSnippet: choice.witnessSnippet,
+            witnessCount: 0
         });
     } else if (turn.kind === 'killer-red') {
         player.currentRoom = choice.destRoom;
@@ -606,7 +644,8 @@ export function resolveCurrentTurn(state, choiceKey) {
             frameTargetName: choice.strategy === 'frame' ? turn.frameTargetName : null,
             shadyTag: true,
             summary: `Red-Turn ${choice.strategy.toUpperCase()} by ${player.name}: ${choice.coverReminder || choice.label}`,
-            witnessSnippet: choice.witnessSnippet
+            witnessSnippet: choice.witnessSnippet,
+            witnessCount: 0
         });
     } else {
         player.currentRoom = choice.destRoom;
@@ -635,7 +674,8 @@ export function resolveCurrentTurn(state, choiceKey) {
             isRedTurn: false,
             shadyTag: choice.shadyTag,
             summary: `${player.name} ${choice.publicAction}.`,
-            witnessSnippet: choice.witnessSnippet
+            witnessSnippet: choice.witnessSnippet,
+            witnessCount: 0
         });
     }
 
@@ -715,10 +755,13 @@ export function finalizeDiscovery(state) {
 
     // Guarantee Clue Trail Floor: at least 2 innocent players carry a concrete witness link to the killer
     const killer = state.players.find(p => p.id === state.killerId);
-    const killerLastEvent = [...state.timeline].reverse().find(e => e.playerId === state.killerId) || {
+    const killerEventsAll = state.timeline.filter(e => e.playerId === state.killerId && e.witnessSnippet);
+    const fallbackKillerEvent = {
+        turnNumber: state.murderTurnNumber || 999,
         timestamp: state.murderTimestamp,
         room: state.crimeRoom,
-        witnessSnippet: `hurrying out of the ${state.crimeRoom}`
+        witnessSnippet: `hurrying out of the ${state.crimeRoom}`,
+        witnessCount: 0
     };
 
     const innocentsWithoutKillerClue = state.players.filter(
@@ -727,14 +770,20 @@ export function finalizeDiscovery(state) {
 
     while (state.killerWitnessIds.length < Math.min(2, state.players.length - 1) && innocentsWithoutKillerClue.length > 0) {
         const w = innocentsWithoutKillerClue.shift();
+        if (!Array.isArray(w.seenEventTurns)) w.seenEventTurns = [];
+        const unseenK = killerEventsAll.filter(e => !w.seenEventTurns.includes(e.turnNumber));
+        unseenK.sort((a, b) => ((a.witnessCount || 0) - (b.witnessCount || 0)) || (b.turnNumber - a.turnNumber));
+        const ev = unseenK[0] || killerEventsAll[killerEventsAll.length - 1] || fallbackKillerEvent;
+        ev.witnessCount = (ev.witnessCount || 0) + 1;
+        if (ev.turnNumber) w.seenEventTurns.push(ev.turnNumber);
         state.killerWitnessIds.push(w.id);
         w.witnessed.push({
-            timestamp: killerLastEvent.timestamp,
+            timestamp: ev.timestamp,
             subjectId: killer.id,
             subjectName: killer.name,
-            room: killerLastEvent.room,
+            room: ev.room,
             type: 'killer-clue',
-            shortFact: `Around ${killerLastEvent.timestamp}, spotted ${killer.name} ${killerLastEvent.witnessSnippet}.`
+            shortFact: `Around ${ev.timestamp}, spotted ${killer.name} ${ev.witnessSnippet}.`
         });
     }
 
@@ -822,5 +871,257 @@ export function buildBoardPayload(state) {
             decisiveWitnesses,
             truthEvents
         }
+    };
+}
+
+
+/* ============================================================================
+   SOLO PLAYER DETECTIVE ENGINE (You vs. 4 Computer Suspects)
+   Auto-plays 4 computer suspects through a full emergent mystery, then builds
+   verifiable Sworn Statements (with the Killer always lying + 0 or 1 nervous
+   innocent liar) alongside Physical Evidence & Cross-Checked Sightings.
+   ============================================================================ */
+
+const SOLO_SUSPECT_POOL = [
+    { name: 'Nadia Okafor', role: 'Archivist' },
+    { name: 'Devon Brooks', role: 'Event Planner' },
+    { name: 'Tessa Morales', role: 'Sound Engineer' },
+    { name: 'Eli Park', role: 'Operations Lead' },
+    { name: 'Simone Carter', role: 'Art Curator' },
+    { name: 'Grant Alvarez', role: 'Finance Auditor' },
+    { name: 'Kenji Sato', role: 'Systems Architect' },
+    { name: 'Hannah Reed', role: 'Press Liaison' },
+    { name: 'Caleb Porter', role: 'Logistics Chief' },
+    { name: 'Naomi Cho', role: 'Design Director' },
+    { name: 'Owen Diaz', role: 'Field Producer' },
+    { name: 'Claire Bennett', role: 'Policy Analyst' }
+];
+
+export function generateSoloDetectiveCase(config = {}) {
+    const theme = getThemeById(config.themeId);
+    const seed = config.seed || (Date.now() ^ hashString(`solo:${theme.id}:${Math.random()}`));
+    const rng = createRng(seed);
+
+    const chosenCast = shuffle(rng, SOLO_SUSPECT_POOL).slice(0, 4);
+    const customPlayers = chosenCast.map((c, idx) => {
+        const provided = (config.players && config.players[idx]?.name || '').trim();
+        return {
+            name: provided || c.name,
+            detail: c.role
+        };
+    });
+
+    const state = createGameState({
+        themeId: theme.id,
+        players: customPlayers,
+        durationMinutes: 15,
+        murderTone: config.murderTone || 'theme-dependent',
+        hostMode: 'gm',
+        hostPlayerIndex: -1,
+        playMode: 'solo-detective',
+        stealthRed: false,
+        aiPolishEnabled: false,
+        customPlaces: config.customPlaces || [],
+        groupNotes: config.groupNotes || ''
+    });
+
+    // Guarantee midpoint murder on Round 2 (turn index 4..6) across 12 total turns (3 full rounds)
+    state.catalystTurnThreshold = 4 + Math.floor(nextRand(state) * 2);
+    const totalTurns = 12;
+
+    for (let t = 0; t < totalTurns; t++) {
+        const turn = generateCurrentTurn(state);
+        // Computer players pick realistically across choices
+        const picked = pickFrom(state, turn.choices);
+        resolveCurrentTurn(state, picked.key);
+    }
+
+    finalizeDiscovery(state);
+    const board = buildBoardPayload(state);
+    const killer = state.players.find(p => p.id === state.killerId);
+    const murderTs = state.murderTimestamp || state.timeWindow[3];
+
+    // Pick 0 or 1 nervous innocent liar (~65% chance of 1 nervous innocent liar so "lying" != automatic killer!)
+    const innocents = state.players.filter(p => p.id !== state.killerId);
+    const nervousInnocent = nextRand(state) < 0.68 ? pickFrom(state, innocents) : null;
+
+    const evidenceLog = [];
+    let evIdx = 1;
+    const addEvidence = (category, timestamp, text, linkedSuspectIds = []) => {
+        evidenceLog.push({
+            id: `EV-${String(evIdx++).padStart(2, '0')}`,
+            category,
+            timestamp,
+            text,
+            linkedSuspectIds
+        });
+    };
+
+    // Forensics anchor
+    addEvidence(
+        'Scene Forensics',
+        murderTs,
+        `${state.victim.name} was found in the ${state.crimeRoom} around ${murderTs}. Investigators recovered the ${state.weapon} at the scene (${state.activeTone === 'noir' ? state.victim.noirCause : state.victim.chaoticCause}).`,
+        []
+    );
+
+    const suspects = state.players.map((p, idx) => {
+        const role = chosenCast[idx]?.role || 'Guest';
+        const steps = p.publicSteps;
+        const firstStep = steps[0] || { timestamp: state.timeWindow[0], room: p.startRoom, text: `arrived in the ${p.startRoom}` };
+        const murderStep = steps.find(s => s.timestamp === murderTs) || steps[Math.min(1, steps.length - 1)] || firstStep;
+        const lastStep = steps[steps.length - 1] || murderStep;
+        const otherRooms = state.rooms.filter(r => r !== state.crimeRoom && r !== murderStep.room && r !== firstStep.room);
+        const fakeAlibiRoom = otherRooms[0] || state.rooms[0];
+
+        let truthStatus = 'truth';
+        let statement = '';
+        let claimedAlibi = '';
+        let actualTruth = '';
+        let contradictionNote = '';
+
+        if (p.isKiller) {
+            truthStatus = 'lie';
+            claimedAlibi = `Claims they stayed in the ${fakeAlibiRoom} around ${murderTs} and never went near the ${state.crimeRoom}.`;
+            statement = `I started in the ${p.startRoom}, and around ${murderTs} I was nowhere near the ${state.crimeRoom}. I stayed over in the ${fakeAlibiRoom} the entire time and only heard the commotion afterward when I walked into the ${lastStep.room}.`;
+            actualTruth = `Actually confronted ${state.victim.name} inside the ${state.crimeRoom} around ${murderTs} (${state.activeTone === 'noir' ? state.motive : state.chaoticTrigger}).`;
+            contradictionNote = `Multiple verified records place ${p.name} right at the ${state.crimeRoom} around ${murderTs}, directly contradicting their ${fakeAlibiRoom} alibi.`;
+
+            // Guarantee 2 clear verifiable contradictions for the killer in the evidence log
+            const killerWitnesses = state.players.filter(w => w.id !== p.id && w.witnessed.some(obs => obs.subjectId === p.id));
+            if (killerWitnesses.length > 0) {
+                killerWitnesses.slice(0, 2).forEach(w => {
+                    const obs = w.witnessed.find(o => o.subjectId === p.id);
+                    addEvidence(
+                        'Witness Sighting',
+                        obs.timestamp,
+                        `${w.name} reported: "${obs.shortFact}"`,
+                        [p.id, w.id]
+                    );
+                });
+            }
+            addEvidence(
+                'Access & Room Log',
+                murderTs,
+                `Door sensor / corridor log recorded ${p.name} exiting the ${state.crimeRoom} right around ${murderTs} (zero activity from ${p.name} in the ${fakeAlibiRoom}).`,
+                [p.id]
+            );
+        } else if (nervousInnocent && p.id === nervousInnocent.id) {
+            truthStatus = 'lie';
+            const fakeEarlyRoom = otherRooms[1] || otherRooms[0] || state.rooms[1 % state.rooms.length];
+            const safeMurderRoom = murderStep.room === state.crimeRoom ? (otherRooms[0] || p.startRoom) : murderStep.room;
+            claimedAlibi = `Claims they never entered the ${firstStep.room} at ${firstStep.timestamp} (and was in the ${safeMurderRoom} at ${murderTs}).`;
+            statement = `Look, I was in the ${safeMurderRoom} around ${murderTs}, so I had nothing to do with ${state.victim.name}. Earlier around ${firstStep.timestamp}, I was just grabbing air in the ${fakeEarlyRoom}. I definitely never stepped into the ${firstStep.room}.`;
+            actualTruth = `Innocent of the murder (verified in the ${safeMurderRoom} at ${murderTs}), but lied about ${firstStep.timestamp} because they ${firstStep.text} in the ${firstStep.room} and panicked about looking shady.`;
+            contradictionNote = `Caught in a smaller lie about ${firstStep.timestamp} (verified in the ${firstStep.room}, not the ${fakeEarlyRoom}), yet their ${murderTs} alibi in the ${safeMurderRoom} is completely solid.`;
+
+            addEvidence(
+                'Corridor Log (Early)',
+                firstStep.timestamp,
+                `Independent badge / hallway check places ${p.name} inside the ${firstStep.room} at ${firstStep.timestamp} (${firstStep.text}), not the ${fakeEarlyRoom}.`,
+                [p.id]
+            );
+            addEvidence(
+                'Verified Alibi Check',
+                murderTs,
+                `Two neutral staff members confirmed ${p.name} remained in plain sight inside the ${safeMurderRoom} during the ${murderTs} murder window.`,
+                [p.id]
+            );
+        } else {
+            truthStatus = 'truth';
+            const safeMurderRoom = murderStep.room === state.crimeRoom ? (otherRooms[0] || p.startRoom) : murderStep.room;
+            const witnessExtra = p.witnessed.length > 0
+                ? ` I also remember this clearly: ${p.witnessed[0].shortFact}`
+                : '';
+            claimedAlibi = `Started in the ${p.startRoom}, stayed in the ${safeMurderRoom} around ${murderTs}, and ended near the ${lastStep.room}.`;
+            statement = `I started the evening in the ${p.startRoom} around ${firstStep.timestamp}, then moved to the ${safeMurderRoom} where I stayed through ${murderTs}. Later I headed to the ${lastStep.room}.${witnessExtra}`;
+            actualTruth = `Told the complete truth. Both their early movements and their ${murderTs} alibi in the ${safeMurderRoom} line up with verified logs.`;
+            contradictionNote = `Zero contradictions found. Every room and timestamp in ${p.name}'s statement checks out.`;
+
+            addEvidence(
+                'Verified Alibi Check',
+                murderTs,
+                `Corridor check confirms ${p.name} was in the ${safeMurderRoom} at ${murderTs} and never entered the ${state.crimeRoom}.`,
+                [p.id]
+            );
+        }
+
+        return {
+            id: p.id,
+            name: p.name,
+            role,
+            statement,
+            claimedAlibi,
+            truthStatus, // 'truth' | 'lie'
+            isKiller: p.isKiller,
+            actualTruth,
+            contradictionNote,
+            witnessNotes: p.witnessed.map(w => w.shortFact)
+        };
+    });
+
+    // Shuffle evidence log (keeping Forensics first) so order doesn't give away killer slot
+    const forensicsFirst = evidenceLog[0];
+    const restEvidence = shuffle(rng, evidenceLog.slice(1));
+    const finalEvidence = [forensicsFirst, ...restEvidence];
+
+    const hintText = nervousInnocent
+        ? `Careful, Detective: ${suspects.filter(s => s.truthStatus === 'lie').length} suspects are lying in their statements, but only ONE of them lied about where they were during the ${murderTs} murder window inside the ${state.crimeRoom}.`
+        : `Compare every suspect's claimed location at ${murderTs} against the Access & Room Log and Witness Sightings — only one statement breaks down under scrutiny.`;
+
+    return {
+        gameId: state.gameId,
+        themeId: state.themeId,
+        themeName: state.themeName,
+        themeIcon: state.themeIcon,
+        settingHook: state.settingHook,
+        caseFile: board.caseFile,
+        suspects,
+        evidenceLog: finalEvidence,
+        hintText,
+        truth: board.truth
+    };
+}
+
+export function gradeSoloDeduction(soloCase, accusedId, veracityGuesses = {}) {
+    const killerCorrect = accusedId === soloCase.truth.killerId;
+    let truthCallsCorrect = 0;
+
+    const breakdown = soloCase.suspects.map(s => {
+        const guessed = veracityGuesses[s.id] || 'unmarked';
+        const isCorrect = guessed === s.truthStatus;
+        if (isCorrect) truthCallsCorrect += 1;
+        return {
+            id: s.id,
+            name: s.name,
+            role: s.role,
+            isKiller: s.isKiller,
+            actualStatus: s.truthStatus,
+            guessedStatus: guessed,
+            isCorrect,
+            claimedAlibi: s.claimedAlibi,
+            actualTruth: s.actualTruth,
+            contradictionNote: s.contradictionNote
+        };
+    });
+
+    let rankTitle = 'Case Cold';
+    if (killerCorrect && truthCallsCorrect === soloCase.suspects.length) {
+        rankTitle = 'Master Detective (Perfect Sweep)';
+    } else if (killerCorrect && truthCallsCorrect >= 3) {
+        rankTitle = 'Lead Investigator (Killer Caught)';
+    } else if (killerCorrect) {
+        rankTitle = 'Right Killer, Shaky Notes';
+    } else if (truthCallsCorrect >= 3) {
+        rankTitle = 'Sharp Lie Detector, Wrong Accusation';
+    }
+
+    return {
+        killerCorrect,
+        accusedId,
+        truthCallsCorrect,
+        totalSuspects: soloCase.suspects.length,
+        rankTitle,
+        breakdown
     };
 }

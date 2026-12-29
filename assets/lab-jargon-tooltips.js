@@ -2415,17 +2415,7 @@
         "title": "Underwriting",
         "plain": "Calm, brief sponsor thank-you announcements read on public radio instead of loud commercial ads.",
         "why": "Helps fund non-commercial journalism while keeping the tone steady and uncluttered."
-    },
-    "168-Hour Budget": {"title": "168-Hour Budget", "plain": "The fixed total of hours in every seven-day week (7 days × 24 hours = 168).", "why": "Looking at your whole week instead of a single day reveals hidden breathing room—and stops you from pretending you can fit 180 hours into one week.", "analogy": "Think of it like a fixed monthly paycheck where every dollar has to go into a real envelope."},
-    "Committed Load": {"title": "Committed Load %", "plain": "The percentage of your waking hours locked into work, commuting, life admin, and scheduled obligations.", "why": "Once Committed Load climbs past ~72% of your waking week, even one surprise errand or sick day triggers instant overwhelm.", "analogy": "Think of it like highway traffic capacity—above 75% full, one tapped brake creates a five-mile jam."},
-    "Open Margin": {"title": "Open Margin", "plain": "Truly unscheduled waking hours left over after sleep, work, errands, obligations, screens, and planned hobbies.", "why": "Margin is the shock absorber that keeps life feeling spacious rather than brittle.", "analogy": "Think of it like the white margins around a book page—without them, the text feels suffocating."},
-    "Zombie Commitment": {"title": "Zombie Commitment", "plain": "A recurring meeting, group, or obligation that gives you very little joy and would cause almost no real harm if you stepped away.", "why": "Zombie commitments quietly eat 3 to 8 hours every week purely out of habit or mild guilt.", "analogy": "Think of it like an unused $15 monthly streaming subscription you keep paying because canceling feels slightly awkward."},
-    "Forced-Choice Ranking": {"title": "Forced-Choice Ranking", "plain": "Choosing between two items head-to-head instead of rating each item independently from 1 to 10.", "why": "People routinely rate ten different obligations an '8 out of 10'; head-to-head duels force an honest priority order.", "analogy": "Think of it like a tournament bracket—two teams walk in, only one advances."},
-    "Zero-Sum Trade-Off": {"title": "Zero-Sum Trade-Off", "plain": "A strict rule where gaining an hour in one activity requires explicitly taking an hour away from another.", "why": "It breaks the illusion of 'I'll just squeeze it in' by showing whether a new yes is actually stealing from your sleep.", "analogy": "Think of it like packing a carry-on suitcase that's already full—if a new jacket goes in, something else has to come out."},
-    "Context-Switching Tax": {"title": "Context-Switching Tax", "plain": "The extra startup, travel, and mental refocus time burned whenever you scatter small tasks across many separate days.", "why": "Doing six 20-minute errands on six different evenings feels twice as draining as batching them into one 2-hour Sunday block.", "analogy": "Think of it like heating up an oven six separate times to bake one cookie each night instead of baking one tray."},
-    "Zeigarnik Effect": {"title": "Zeigarnik Effect (Open Tabs)", "plain": "The brain's habit of keeping unfinished, unscheduled tasks buzzing in the back of your mind far louder than finished ones.", "why": "Writing down and assigning a tiny chore to a real tray immediately quiets the mental noise even before you do it.", "analogy": "Think of it like having 24 browser tabs open in the background draining your laptop battery."},
-    "Revenge Bedtime Procrastination": {"title": "Revenge Bedtime Scrolling", "plain": "Staying up late scrolling on your phone to claw back a feeling of personal freedom after an overly packed day.", "why": "It feels like rest in the moment, but it steals sleep and guarantees you feel even more depleted tomorrow.", "analogy": "Think of it like taking out a high-interest payday loan on tomorrow's energy."},
-    "Screen Drift": {"title": "Passive Screen Drift", "plain": "Unplanned hours spent cycling through feeds, short videos, or second-screening out of fatigue rather than intentional choice.", "why": "Distinguishing intentional movies/learning from passive drift helps you reclaim wasted hours without demonizing technology.", "analogy": "Think of it like leaving a faucet dripping—barely noticeable per minute, hundreds of gallons over a year."}
+    }
 };
 
     const KEYS = Object.keys(GLOSSARY).sort((a, b) => b.length - a.length);
@@ -2896,18 +2886,29 @@
                 if (!strongName && !hasDataSelector) continue;
                 if (activeIndices.length > 1) continue; // multi-select group -> keep as buttons
 
-                // Only convert if labels are long enough that buttons wrap awkwardly on a phone
-                const labels = btns.map(b => b.textContent.replace(/\s+/g, ' ').trim());
+                // Prefer concise data-picker-label when provided (e.g., theme names only)
+                const labels = btns.map(b => {
+                    const custom = (b.getAttribute('data-picker-label') || '').replace(/\s+/g, ' ').trim();
+                    return custom || b.textContent.replace(/\s+/g, ' ').trim();
+                });
                 const maxLen = Math.max(...labels.map(l => l.length));
                 const avgLen = labels.reduce((s, l) => s + l.length, 0) / labels.length;
-                const worthPicker = (btns.length >= 3 && (maxLen >= 18 || avgLen >= 13)) || btns.length >= 5;
+                const explicitPlaceholder = (container.getAttribute('data-picker-placeholder') || '').trim();
+                const worthPicker = Boolean(explicitPlaceholder) || (btns.length >= 3 && (maxLen >= 18 || avgLen >= 13)) || btns.length >= 5;
                 if (!worthPicker) continue;
 
-                // If already mounted for this exact DOM node, just sync active index & labels!
+                const needsPlaceholder = Boolean(explicitPlaceholder) || activeIndices.length === 0;
+                const placeholderText = explicitPlaceholder || 'Select an option...';
+
+                // If already mounted for this exact DOM node, sync active value cleanly (including empty state!)
                 if (container._labPickerWrap && container._labPickerWrap.isConnected) {
                     const selEl = container._labPickerWrap.querySelector('select');
-                    if (selEl && activeIndices.length === 1 && selEl.selectedIndex !== activeIndices[0]) {
-                        selEl.selectedIndex = activeIndices[0];
+                    if (selEl) {
+                        const hasBlank = selEl.options.length > 0 && selEl.options[0].value === '';
+                        const desiredVal = activeIndices.length === 1 ? String(activeIndices[0]) : (hasBlank ? '' : selEl.value);
+                        if (selEl.value !== desiredVal) {
+                            selEl.value = desiredVal;
+                        }
                     }
                     continue;
                 }
@@ -2929,15 +2930,31 @@
                 const select = document.createElement('select');
                 select.id = uid;
                 select.className = 'lab-mob-picker-select';
+
+                if (needsPlaceholder) {
+                    const blankOpt = document.createElement('option');
+                    blankOpt.value = '';
+                    blankOpt.textContent = placeholderText;
+                    if (activeIndices.length === 0) blankOpt.selected = true;
+                    select.appendChild(blankOpt);
+                }
+
                 labels.forEach((text, i) => {
                     const opt = document.createElement('option');
                     opt.value = String(i);
                     opt.textContent = text;
-                    if (activeIndices[0] === i) opt.selected = true;
+                    if (activeIndices.length === 1 && activeIndices[0] === i) opt.selected = true;
                     select.appendChild(opt);
                 });
 
                 select.addEventListener('change', () => {
+                    if (select.value === '') {
+                        const currentActive = btns.find(b => isBtnActive(b));
+                        if (currentActive && currentActive.isConnected) {
+                            currentActive.click();
+                        }
+                        return;
+                    }
                     const idx = Number(select.value);
                     const targetBtn = btns[idx];
                     if (targetBtn && targetBtn.isConnected) {
@@ -2993,6 +3010,10 @@
         annotateRoot(document.body);
         enhanceMobileTables(document.body);
         enhanceMobilePickers(document.body);
+        window.LAB_SYNC_MOBILE_PICKERS = () => enhanceMobilePickers(document.body);
+        document.addEventListener('click', () => {
+            setTimeout(() => enhanceMobilePickers(document.body), 0);
+        }, true);
 
         document.addEventListener('click', () => {
             setTimeout(() => {

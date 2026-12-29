@@ -204,6 +204,7 @@
                 type="button"
                 class="theme-tile${activeThemeId === th.id ? ' is-active' : ''}"
                 data-theme-pick="${escapeHtml(th.id)}"
+                data-picker-label="${escapeHtml(th.name)}"
                 style="--theme-accent:${escapeHtml(th.accent)};"
                 aria-pressed="${activeThemeId === th.id ? 'true' : 'false'}"
             >
@@ -276,11 +277,21 @@
 
     function syncThemeTileStates() {
         if (!themeTilesGrid) return;
-        themeTilesGrid.querySelectorAll('[data-theme-pick]').forEach(btn => {
+        let activeIdx = -1;
+        themeTilesGrid.querySelectorAll('[data-theme-pick]').forEach((btn, idx) => {
             const on = btn.dataset.themePick === activeThemeId;
             btn.classList.toggle('is-active', on);
             btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            if (on) activeIdx = idx;
         });
+        const selEl = themeTilesGrid._labPickerWrap?.querySelector('select');
+        if (selEl) {
+            const desiredVal = activeIdx >= 0 ? String(activeIdx) : '';
+            if (selEl.value !== desiredVal) selEl.value = desiredVal;
+        }
+        if (typeof window.LAB_SYNC_MOBILE_PICKERS === 'function') {
+            window.LAB_SYNC_MOBILE_PICKERS();
+        }
     }
 
     function openTheme(themeId, { syncUrl = false, scroll = false } = {}) {

@@ -26,8 +26,12 @@ export function formatClock(totalSeconds) {
 /* ============================================================================
    1. SETUP STUDIO
    ============================================================================ */
-export function renderSetupScreen(setup) {
+export function renderSetupScreen(setup, savedOfflineMeta = null) {
     const selectedTheme = THEMES.find(t => t.id === setup.themeId) || THEMES[0];
+    const mode = setup.playMode || 'one-phone';
+    const isSolo = mode === 'solo-detective';
+    const isOffline = mode === 'offline';
+    const isMulti = mode === 'multi-device';
     const pacing = estimateTurnPacing(setup.playerCount, setup.durationMinutes);
     const filteredThemes = setup.themeCategory === 'All'
         ? THEMES
@@ -73,19 +77,95 @@ export function renderSetupScreen(setup) {
     return `
         <section class="rh-hero" id="rhHeroSection">
             <div class="hero-eyebrow">
-                <span class="badge-mono">4–20 PLAYERS</span>
+                <span class="badge-mono">4 PLAY MODES</span>
+                <span class="badge-mono">1 TO 20 PLAYERS</span>
                 <span class="badge-mono">20 THEMES</span>
-                <span class="badge-mono">EMERGENT KILLER ENGINE</span>
             </div>
             <h1 class="hero-title">Red-Handed</h1>
             <p class="hero-lead">
-                Pass one device around the room. Nobody starts as the murderer, until one player’s seemingly harmless choices collide with the victim, their screen turns crimson, and they have to cover their tracks and frame their friends before time runs out.
+                Play pass and play on one phone, completely offline with no internet after start, live across everyone’s own devices, or solo as a detective cracking 4 computer suspects.
             </p>
         </section>
 
+        ${savedOfflineMeta ? `
+            <section class="rh-card offline-resume-banner">
+                <div>
+                    <span class="badge-mono is-emerald">SAVED OFFLINE GAME ON THIS DEVICE</span>
+                    <h3>${savedOfflineMeta.themeIcon || '🔎'} ${escapeHtml(savedOfflineMeta.themeName)} (${savedOfflineMeta.playerCount} Players · Round ${savedOfflineMeta.roundNumber})</h3>
+                    <p class="muted-copy">Saved automatically to this browser so you can pick up right where you left off with no internet connection.</p>
+                </div>
+                <div class="resume-actions">
+                    <button type="button" class="rh-btn is-primary" data-action="resume-offline">Resume Offline Game &rarr;</button>
+                    <button type="button" class="rh-btn is-ghost is-sm" data-action="discard-offline">Discard Save</button>
+                </div>
+            </section>
+        ` : ''}
+
         <div class="setup-grid">
+            <!-- STEP 0: CHOOSE HOW TO PLAY (4 MODES) -->
+            <section class="rh-card" id="setupPlayModeCard">
+                <div class="card-head">
+                    <span class="step-tag">MODE</span>
+                    <div>
+                        <h2>How Do You Want to Play?</h2>
+                        <p class="muted-copy">Pick the setup that fits your room, your signal, or whether you are flying solo.</p>
+                    </div>
+                </div>
+
+                <div class="play-mode-grid" role="group" aria-label="Choose how to play Red-Handed" data-no-mobile-picker>
+                    <button type="button" class="play-mode-card ${mode === 'one-phone' ? 'is-active' : ''}" data-action="set-play-mode" data-play-mode="one-phone">
+                        <div class="pm-top">
+                            <span class="pm-icon" aria-hidden="true">📱</span>
+                            <span class="badge-mono">CLASSIC</span>
+                        </div>
+                        <strong>One Phone (Pass &amp; Play)</strong>
+                        <span>Pass one phone around 4 to 20 friends. Generates scannable QR dossier links when the body is discovered.</span>
+                    </button>
+
+                    <button type="button" class="play-mode-card ${mode === 'offline' ? 'is-active' : ''}" data-action="set-play-mode" data-play-mode="offline">
+                        <div class="pm-top">
+                            <span class="pm-icon" aria-hidden="true">✈️</span>
+                            <span class="badge-mono is-emerald">NO INTERNET</span>
+                        </div>
+                        <strong>Offline Mode</strong>
+                        <span>Zero network calls after launch. Auto-saves every turn to this phone and uses a private On-Device Dossier Vault at the end.</span>
+                    </button>
+
+                    <button type="button" class="play-mode-card ${mode === 'multi-device' ? 'is-active' : ''}" data-action="set-play-mode" data-play-mode="multi-device">
+                        <div class="pm-top">
+                            <span class="pm-icon" aria-hidden="true">📡</span>
+                            <span class="badge-mono is-amber">LIVE SYNC</span>
+                        </div>
+                        <strong>Everyone on Their Own Device</strong>
+                        <span>Create a 5-letter room code and QR. Friends join on their own phones, take turns privately, and vote live together.</span>
+                    </button>
+
+                    <button type="button" class="play-mode-card ${mode === 'solo-detective' ? 'is-active' : ''}" data-action="set-play-mode" data-play-mode="solo-detective">
+                        <div class="pm-top">
+                            <span class="pm-icon" aria-hidden="true">🕵️</span>
+                            <span class="badge-mono is-crimson">1 PLAYER</span>
+                        </div>
+                        <strong>Solo Player Detective</strong>
+                        <span>4 computer suspects auto-play the night. Read sworn statements and evidence to spot who is lying, who is truthful, and who did it.</span>
+                    </button>
+                </div>
+
+                ${isMulti ? `
+                    <div class="join-room-bar">
+                        <div class="join-room-copy">
+                            <strong>Joining someone else’s room?</strong>
+                            <span class="muted-copy">Enter their 5-letter code to jump straight into the live lobby on your phone.</span>
+                        </div>
+                        <div class="join-room-inputs">
+                            <input type="text" id="joinRoomCodeInput" class="rh-input is-code" placeholder="ROOM CODE" maxlength="6" value="${escapeHtml(setup.joinCodeRaw || '')}">
+                            <button type="button" class="rh-btn is-secondary" data-action="open-join-room">Join Room &rarr;</button>
+                        </div>
+                    </div>
+                ` : ''}
+            </section>
+
             <!-- STEP 1: PLAYERS & HOST MODE -->
-            <section class="rh-card" id="setupPlayersCard">
+            ${!isSolo ? `<section class="rh-card" id="setupPlayersCard">` : `<section class="rh-card" id="setupPlayersCard" hidden>`}
                 <div class="card-head">
                     <span class="step-tag">01</span>
                     <div>
@@ -94,6 +174,19 @@ export function renderSetupScreen(setup) {
                     </div>
                 </div>
 
+                ${isMulti ? `
+                    <div class="multi-host-bar">
+                        <div>
+                            <label class="field-label" for="multiHostNameInput">Your Name (Room Host)</label>
+                            <input type="text" id="multiHostNameInput" class="rh-input" placeholder="e.g., Christian" maxlength="28" value="${escapeHtml(setup.players[0]?.name || '')}">
+                        </div>
+                        <div>
+                            <label class="field-label" for="multiHostDetailInput">Optional Quirk / Note</label>
+                            <input type="text" id="multiHostDetailInput" class="rh-input" placeholder="e.g., always brings snacks" maxlength="64" value="${escapeHtml(setup.players[0]?.detail || '')}">
+                        </div>
+                    </div>
+                    <p class="micro-help" style="margin-bottom:1rem;">Friends will enter their own names when they scan the room QR code on the next screen (4 to 20 total players).</p>
+                ` : `
                 <div class="player-count-bar">
                     <label class="field-label" for="playerCountSlider">Number of Players</label>
                     <div class="stepper-cluster">
@@ -103,6 +196,8 @@ export function renderSetupScreen(setup) {
                         <span class="count-readout">${setup.playerCount} Players</span>
                     </div>
                 </div>
+
+                `}
 
                 <div class="host-mode-block">
                     <span class="field-label">Who is running this device?</span>
@@ -118,7 +213,7 @@ export function renderSetupScreen(setup) {
                     </div>
                 </div>
 
-                <details class="optional-drawer" ${setup.rosterOpen ? 'open' : ''}>
+                <details class="optional-drawer" ${setup.rosterOpen ? 'open' : ''} ${isMulti ? 'hidden' : ''}>
                     <summary data-action="toggle-roster">Customize Player Names &amp; Personal Details (Optional)</summary>
                     <div class="drawer-inner">
                         <div class="quick-paste-bar">
@@ -247,22 +342,31 @@ export function renderSetupScreen(setup) {
                             <small>Uses subtle dark burgundy accents on Killer turns so a glowing red screen won’t reflect on their face.</small>
                         </span>
                     </label>
+                    ${(!isOffline && !isSolo && !isMulti) ? `
                     <label class="toggle-chip">
                         <input type="checkbox" id="aiPolishToggle" ${setup.aiPolishEnabled ? 'checked' : ''}>
                         <span>
                             <strong>Free Workers AI Prose Polish</strong>
-                            <small>Polishes final player dossiers on Cloudflare Pages; falls back cleanly to offline mode automatically.</small>
+                            <small>Polishes final player dossiers on Cloudflare Pages; falls back to offline mode automatically.</small>
                         </span>
                     </label>
+                    ` : `
+                    <div class="toggle-chip is-info-chip">
+                        <span>
+                            <strong>${isOffline ? '✈️ Airplane-Safe Offline Lock Active' : (isSolo ? '🕵️ Auto-Simulates 4 Computer Suspects' : '📡 Live KV Room Sync (24h Auto-Expire)')}</strong>
+                            <small>${isOffline ? 'Zero network requests will fire after start. Every turn auto-saves locally on this phone.' : (isSolo ? 'Runs 12 turns instantly on this device, then presents statements and evidence for you to crack.' : 'Each player gets a private turn stream and dossier strictly on their own device.')}</small>
+                        </span>
+                    </div>
+                    `}
                 </div>
 
                 <div class="launch-footer">
                     <div class="launch-meta">
-                        <span><strong>${selectedTheme.icon} ${escapeHtml(selectedTheme.name)}</strong> &middot; ${setup.playerCount} Players &middot; ${setup.durationMinutes} min</span>
-                        <span class="muted-copy">${setup.hostMode === 'gm' ? 'Non-Playing Game Master (Confirmation required next)' : 'Playing Host · Zero spoilers'}</span>
+                        <span><strong>${selectedTheme.icon} ${escapeHtml(selectedTheme.name)}</strong> &middot; ${isSolo ? 'Solo Detective vs. 4 Suspects' : (isMulti ? 'Live Multi-Device Room' : `${setup.playerCount} Players · ${setup.durationMinutes} min`)}</span>
+                        <span class="muted-copy">${isSolo ? '100% offline capable · Sworn statements & evidence desk' : (isOffline ? 'Offline Mode · Auto-saved locally · On-Device Dossier Vault' : (isMulti ? 'Creates a 5-letter room code & QR for friends to join' : (setup.hostMode === 'gm' ? 'Non-Playing Game Master (Confirmation required next)' : 'Playing Host · Zero spoilers')))}</span>
                     </div>
                     <button type="button" class="rh-btn is-primary is-lg" data-action="launch-game" id="launchGameBtn">
-                        Generate Mystery &amp; Start Turn 1 &rarr;
+                        ${isSolo ? 'Generate Solo Detective Case &rarr;' : (isMulti ? 'Create Live Room &amp; Join QR &rarr;' : (isOffline ? 'Start Offline Mystery (Turn 1) &rarr;' : 'Generate Mystery &amp; Start Turn 1 &rarr;'))}
                     </button>
                 </div>
             </section>
@@ -383,8 +487,8 @@ export function renderActiveTurnScreen(game, turn, secondsRemaining) {
             ` : ''}
 
             ${turn.witnessObs ? `
-                <div class="witness-callout">
-                    <span class="witness-kicker">WHAT YOU JUST WITNESSED</span>
+                <div class="witness-callout ${turn.witnessObs.type === 'quiet' ? 'is-quiet' : ''}">
+                    <span class="witness-kicker">${turn.witnessObs.type === 'quiet' ? 'CORRIDOR CHECK · NOTHING NEW' : 'WHAT YOU JUST WITNESSED'}</span>
                     <p>${escapeHtml(turn.witnessObs.text)}</p>
                 </div>
             ` : ''}
@@ -845,5 +949,587 @@ export function renderTourModal(step) {
                 </div>
             </div>
         </div>
+    `;
+}
+
+
+/* ============================================================================
+   11. OFFLINE MODE: ON-DEVICE PRIVATE DOSSIER VAULT (No Internet Needed)
+   ============================================================================ */
+export function renderOfflineVaultScreen(game, dispatch, uiState) {
+    const viewedSet = uiState.collectedPlayerIds;
+    const hostPlayer = game.hostMode === 'playing' ? game.players[game.hostPlayerIndex] : null;
+
+    // Sub-state A: Privacy lock before showing a single player's dossier on this shared phone
+    if (uiState.offlineVaultStage === 'lock' && uiState.offlineVaultPlayerId) {
+        const p = game.players.find(x => x.id === uiState.offlineVaultPlayerId);
+        if (p) {
+            return `
+                <section class="handoff-stage">
+                    <div class="handoff-card">
+                        <span class="badge-mono is-emerald">OFFLINE DOSSIER VAULT · PRIVACY LOCK</span>
+                        <h1 class="handoff-name">Pass Device to ${escapeHtml(p.name)}</h1>
+                        <p class="handoff-sub">Make sure nobody else is looking at the screen before opening your private evening recap.</p>
+                        <button type="button" class="rh-btn is-primary is-xl" data-action="offline-reveal-dossier">
+                            I am ${escapeHtml(p.name)} — Open My Dossier
+                        </button>
+                        <button type="button" class="rh-btn is-ghost is-sm" style="margin-top:0.85rem;" data-action="offline-back-vault">
+                            &larr; Back to Player List
+                        </button>
+                    </div>
+                </section>
+            `;
+        }
+    }
+
+    // Sub-state B: Reading one player's dossier completely offline
+    if (uiState.offlineVaultStage === 'read' && uiState.offlineVaultPlayerId && dispatch) {
+        const dossier = dispatch.dossiers.find(d => d.playerId === uiState.offlineVaultPlayerId);
+        if (dossier) {
+            return `
+                <section class="dossier-shell">
+                    <div class="dossier-top-meta">
+                        <span class="badge-mono is-emerald">OFFLINE VAULT · EYES ONLY</span>
+                        <span class="badge-mono">${dossier.themeIcon || '🔎'} ${escapeHtml(dossier.themeName)}</span>
+                    </div>
+
+                    <article class="rh-card dossier-paper">
+                        <span class="dossier-label">PERSONAL EVENING RECAP</span>
+                        <h1 class="dossier-player-title">${escapeHtml(dossier.playerName)}</h1>
+                        <p class="dossier-narrative">${escapeHtml(dossier.paragraph)}</p>
+
+                        <div class="dossier-facts-block">
+                            <h2>Rooms &amp; Sightings You Remember</h2>
+                            <ul class="dossier-fact-list">
+                                ${(dossier.facts || []).map(f => `<li>${escapeHtml(f)}</li>`).join('')}
+                            </ul>
+                        </div>
+
+                        <div class="private-hold-wrap">
+                            <button type="button" class="rh-btn is-ghost is-block" data-hold-target="dossier-notes">
+                                Hold to View Private Notes (Hides Instantly on Release)
+                            </button>
+                            <div class="private-notes-drawer ${uiState.dossierNotesVisible ? 'is-visible' : ''}" id="dossierNotesDrawer">
+                                <ul>
+                                    ${(dossier.privateNotes || []).map(n => `<li>${escapeHtml(n)}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <div style="text-align:center;margin-top:1.25rem;">
+                        <button type="button" class="rh-btn is-primary is-xl" data-action="offline-finish-dossier" data-player-id="${dossier.playerId}">
+                            Hide Screen &amp; Return to Dossier Vault &rarr;
+                        </button>
+                    </div>
+                </section>
+            `;
+        }
+    }
+
+    // Sub-state C: Main On-Device Dossier Vault Roster
+    return `
+        <section class="dispatch-header">
+            <div class="hero-eyebrow">
+                <span class="badge-mono is-crimson">BODY DISCOVERED · STORY PHASE COMPLETE</span>
+                <span class="badge-mono is-emerald">✈️ 100% OFFLINE VAULT</span>
+            </div>
+            <h2>Pass the Phone to Read Private Dossiers</h2>
+            <p class="muted-copy">
+                No internet or QR scanning needed. Tap each player’s name, pass them the phone to read their recap behind a privacy lock, then open the Investigation Board when everyone is ready to debate.
+            </p>
+        </section>
+
+        <section class="rh-card">
+            <div class="dispatch-roster-head">
+                <h3>Players (${viewedSet.size}/${game.players.length} Read)</h3>
+            </div>
+            <div class="offline-vault-grid">
+                ${game.players.map(p => {
+                    const done = viewedSet.has(p.id);
+                    const isHost = hostPlayer && hostPlayer.id === p.id;
+                    return `
+                        <button type="button" class="dispatch-player-btn ${done ? 'is-done' : ''}" data-action="offline-open-lock" data-player-id="${p.id}">
+                            <span class="dp-name">${escapeHtml(p.name)} ${isHost ? '<em class="host-mini-tag">Owner</em>' : ''}</span>
+                            <span class="dp-state">${done ? '✓ Read (Tap to Re-read)' : 'Tap to Read'}</span>
+                        </button>
+                    `;
+                }).join('')}
+            </div>
+
+            <div class="launch-footer" style="margin-top:1.5rem;">
+                <div class="launch-meta">
+                    <span><strong>Ready for the Room Debate?</strong></span>
+                    <span class="muted-copy">${hostPlayer ? `Opens the Investigation Board with a Hold-to-Peek bar for ${escapeHtml(hostPlayer.name)}.` : 'Opens the full-screen Investigation Board offline.'}</span>
+                </div>
+                <button type="button" class="rh-btn is-primary is-lg" data-action="${hostPlayer ? 'open-board-shared' : 'open-board-gm'}">
+                    Open Offline Investigation Board &rarr;
+                </button>
+            </div>
+        </section>
+    `;
+}
+
+
+/* ============================================================================
+   12. SOLO PLAYER DETECTIVE DESK (You vs. 4 Computer Suspects)
+   ============================================================================ */
+export function renderSoloDetectiveScreen(soloCase, uiState) {
+    const cf = soloCase.caseFile;
+    const guesses = uiState.soloVeracity || {};
+    const accusedId = uiState.soloAccusedId;
+    const result = uiState.soloResult;
+    const allMarked = soloCase.suspects.every(s => guesses[s.id] === 'truth' || guesses[s.id] === 'lie');
+
+    return `
+        <section class="board-header">
+            <div class="hero-eyebrow">
+                <span class="badge-mono is-crimson">SOLO DETECTIVE CASE · ${escapeHtml(soloCase.gameId)}</span>
+                <span class="badge-mono">${soloCase.themeIcon || '🔎'} ${escapeHtml(soloCase.themeName)}</span>
+                <span class="badge-mono is-emerald">4 COMPUTER SUSPECTS</span>
+            </div>
+            <h1>Crack the Case</h1>
+            <p class="muted-copy">Four computer suspects played out the night. Read their sworn statements against the verified case evidence below, mark who is telling the truth and who is lying, and accuse the killer.</p>
+        </section>
+
+        <!-- CASE FILE SUMMARY -->
+        <section class="rh-card case-file-card">
+            <div class="case-grid">
+                <div class="case-cell">
+                    <span class="case-label">Victim</span>
+                    <strong class="case-val">${escapeHtml(cf.victimName)}</strong>
+                    <span class="case-sub">${escapeHtml(cf.victimRole)}</span>
+                </div>
+                <div class="case-cell">
+                    <span class="case-label">Crime Scene</span>
+                    <strong class="case-val">${escapeHtml(cf.crimeRoom)}</strong>
+                    <span class="case-sub">Sealed at discovery</span>
+                </div>
+                <div class="case-cell">
+                    <span class="case-label">Murder Window</span>
+                    <strong class="case-val">${escapeHtml(cf.estimatedTime)}</strong>
+                    <span class="case-sub">Check every alibi here</span>
+                </div>
+                <div class="case-cell">
+                    <span class="case-label">Key Item Linked</span>
+                    <strong class="case-val">${escapeHtml(cf.weaponFound)}</strong>
+                    <span class="case-sub">${escapeHtml(cf.causeSummary)}</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- VERIFIED EVIDENCE & CROSS-CHECKS -->
+        <section class="rh-card solo-evidence-card">
+            <div class="card-head">
+                <span class="step-tag">FACTS</span>
+                <div>
+                    <h2>Verified Case Evidence &amp; Room Logs</h2>
+                    <p class="muted-copy">Every log entry below is verified fact. Cross-check these timestamps and rooms against the 4 sworn statements.</p>
+                </div>
+                ${!result ? `
+                    <button type="button" class="rh-btn is-ghost is-sm" data-action="solo-toggle-hint">
+                        ${uiState.soloShowHint ? 'Hide Hint' : 'Need a Hint?'}
+                    </button>
+                ` : ''}
+            </div>
+
+            ${uiState.soloShowHint && !result ? `
+                <div class="solo-hint-box">
+                    <strong>Detective’s Hint:</strong> ${escapeHtml(soloCase.hintText)}
+                </div>
+            ` : ''}
+
+            <ul class="solo-evidence-list">
+                ${soloCase.evidenceLog.map(ev => `
+                    <li class="solo-ev-item">
+                        <div class="solo-ev-meta">
+                            <span class="badge-mono is-soft">${escapeHtml(ev.id)}</span>
+                            <span class="badge-mono">${escapeHtml(ev.category)}</span>
+                            <span class="badge-mono is-amber">${escapeHtml(ev.timestamp)}</span>
+                        </div>
+                        <p>${escapeHtml(ev.text)}</p>
+                    </li>
+                `).join('')}
+            </ul>
+        </section>
+
+        <!-- 4 SWORN SUSPECT STATEMENTS + TRUTH/LIE & ACCUSE CONTROLS -->
+        <section class="rh-card solo-suspects-card">
+            <div class="card-head">
+                <span class="step-tag">SUSPECTS</span>
+                <div>
+                    <h2>Sworn Statements (Mark Truth vs. Lie &amp; Pick the Killer)</h2>
+                    <p class="muted-copy">Watch out: an innocent suspect may still tell a nervous lie about an earlier slip. Only the killer’s alibi breaks at ${escapeHtml(cf.estimatedTime)}.</p>
+                </div>
+            </div>
+
+            <div class="solo-suspect-grid">
+                ${soloCase.suspects.map(s => {
+                    const mark = guesses[s.id] || '';
+                    const isAccused = accusedId === s.id;
+                    return `
+                        <article class="solo-suspect-box ${isAccused ? 'is-accused' : ''}">
+                            <div class="solo-sus-head">
+                                <div>
+                                    <h3>${escapeHtml(s.name)}</h3>
+                                    <span class="muted-copy" style="font-size:0.8rem;">${escapeHtml(s.role)}</span>
+                                </div>
+                                ${isAccused ? '<span class="badge-mono is-crimson">ACCUSED</span>' : ''}
+                            </div>
+                            <blockquote class="solo-quote">“${escapeHtml(s.statement)}”</blockquote>
+
+                            ${!result ? `
+                                <div class="solo-controls-row">
+                                    <div class="veracity-pills" role="group" aria-label="Mark ${escapeHtml(s.name)} truth or lie" data-no-mobile-picker>
+                                        <button type="button" class="veracity-btn is-truth ${mark === 'truth' ? 'is-active' : ''}" data-action="solo-mark-veracity" data-suspect-id="${s.id}" data-veracity="truth">
+                                            ✓ Telling Truth
+                                        </button>
+                                        <button type="button" class="veracity-btn is-lie ${mark === 'lie' ? 'is-active' : ''}" data-action="solo-mark-veracity" data-suspect-id="${s.id}" data-veracity="lie">
+                                            ✕ Lying
+                                        </button>
+                                    </div>
+                                    <button type="button" class="rh-btn is-sm ${isAccused ? 'is-crimson' : 'is-secondary'}" data-action="solo-select-accused" data-suspect-id="${s.id}">
+                                        ${isAccused ? 'Accused as Killer' : 'Accuse as Killer'}
+                                    </button>
+                                </div>
+                            ` : ''}
+                        </article>
+                    `;
+                }).join('')}
+            </div>
+
+            ${!result ? `
+                <div class="unseal-bar" style="margin-top:1.4rem;">
+                    <button type="button" class="rh-btn is-crimson is-lg" data-action="solo-submit" ${!accusedId ? 'disabled' : ''}>
+                        ${!accusedId ? 'Accuse One Suspect Above to Submit' : (allMarked ? 'Submit Deduction &amp; Reveal Truth &rarr;' : 'Submit Accusation (Tip: Mark All 4 Truth/Lie Too) &rarr;')}
+                    </button>
+                </div>
+            ` : ''}
+        </section>
+
+        ${result ? `
+            <!-- SOLO DETECTIVE GRADE & SIDE-BY-SIDE BREAKDOWN -->
+            <section class="rh-card truth-reveal-card ${result.killerCorrect ? 'is-caught' : 'is-escaped'}">
+                <div class="hero-eyebrow">
+                    <span class="badge-mono ${result.killerCorrect ? 'is-emerald' : 'is-crimson'}">${escapeHtml(result.rankTitle)}</span>
+                    <span class="badge-mono">KILLER CALL: ${result.killerCorrect ? 'CORRECT ✓' : 'MISSED ✕'}</span>
+                    <span class="badge-mono">TRUTH / LIE CALLS: ${result.truthCallsCorrect} / ${result.totalSuspects}</span>
+                </div>
+                <h2 class="truth-headline">The Killer Was ${escapeHtml(soloCase.truth.killerName)}</h2>
+                <p class="truth-sub"><strong>${escapeHtml(soloCase.truth.toneLabel)}:</strong> ${escapeHtml(soloCase.truth.catalystDetail)}</p>
+
+                <div class="solo-grade-list">
+                    ${result.breakdown.map(b => `
+                        <div class="solo-grade-row ${b.isKiller ? 'is-killer-row' : ''}">
+                            <div class="solo-grade-top">
+                                <strong>${escapeHtml(b.name)} (${escapeHtml(b.role)}) ${b.isKiller ? '· KILLER' : ''}</strong>
+                                <div class="solo-grade-badges">
+                                    <span class="badge-mono ${b.actualStatus === 'lie' ? 'is-crimson' : 'is-emerald'}">ACTUALLY: ${b.actualStatus === 'lie' ? 'LYING' : 'TELLING TRUTH'}</span>
+                                    <span class="badge-mono is-soft">YOUR CALL: ${b.guessedStatus === 'unmarked' ? 'SKIPPED' : b.guessedStatus.toUpperCase()} ${b.isCorrect ? '✓' : '✕'}</span>
+                                </div>
+                            </div>
+                            <p class="solo-grade-detail"><strong>What Actually Happened:</strong> ${escapeHtml(b.actualTruth)}</p>
+                            <p class="muted-copy" style="margin:0.25rem 0 0;font-size:0.84rem;">${escapeHtml(b.contradictionNote)}</p>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="truth-footer" style="display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:center;">
+                    <button type="button" class="rh-btn is-primary is-lg" data-action="solo-replay-new">Generate Another Solo Case &rarr;</button>
+                    <button type="button" class="rh-btn is-ghost is-lg" data-action="new-game">Back to Play Modes</button>
+                </div>
+            </section>
+        ` : ''}
+    `;
+}
+
+
+/* ============================================================================
+   13. MULTI-DEVICE LIVE ROOM SCREENS (Everyone on Their Own Device)
+   ============================================================================ */
+export function renderMultiDeviceScreen(roomState, uiState) {
+    const view = roomState.view;
+
+    // A. Joining an existing room via ?room=CODE (no player token yet)
+    if (roomState.stage === 'join' || (view && !view.me && !view.isHost)) {
+        return `
+            <section class="handoff-stage">
+                <div class="handoff-card" style="max-width:520px;">
+                    <span class="badge-mono is-amber">LIVE MULTI-DEVICE ROOM · ${escapeHtml(roomState.roomCode)}</span>
+                    ${view ? `<h2>${view.themeIcon || '🔎'} ${escapeHtml(view.themeName)}</h2>` : '<h2>Join Live Mystery Room</h2>'}
+                    <p class="muted-copy">Enter your name to join on your own device. Your turns, clues, and private dossier will stay strictly on your screen.</p>
+
+                    ${roomState.error ? `<div class="solo-hint-box" style="border-color:var(--accent-crimson);margin-bottom:1rem;">${escapeHtml(roomState.error)}</div>` : ''}
+
+                    <div class="join-form-stack">
+                        <input type="text" id="joinPlayerNameInput" class="rh-input" placeholder="Your Name (required)" maxlength="28" value="${escapeHtml(roomState.joinName || '')}">
+                        <input type="text" id="joinPlayerDetailInput" class="rh-input" placeholder="Optional quirk / inside note" maxlength="64" value="${escapeHtml(roomState.joinDetail || '')}">
+                        <button type="button" class="rh-btn is-primary is-lg" data-action="multi-submit-join">
+                            Join Room ${escapeHtml(roomState.roomCode)} &rarr;
+                        </button>
+                        <button type="button" class="rh-btn is-ghost is-sm" data-action="new-game">Cancel &amp; Return to Setup</button>
+                    </div>
+                </div>
+            </section>
+        `;
+    }
+
+    if (!view) {
+        return `
+            <section class="loading-stage">
+                <div class="spinner-ring"></div>
+                <h2>Connecting to Live Room ${escapeHtml(roomState.roomCode || '')}...</h2>
+                ${roomState.error ? `<p class="muted-copy" style="color:#ff8a99;">${escapeHtml(roomState.error)}</p><button type="button" class="rh-btn is-secondary" data-action="new-game" style="margin-top:1rem;">Back to Setup</button>` : ''}
+            </section>
+        `;
+    }
+
+    const joinUrl = roomState.joinUrl || '';
+
+    // B. LOBBY (Waiting for players to scan QR & join)
+    if (view.status === 'lobby') {
+        const qrSvg = joinUrl ? renderQrSvg(joinUrl, { ariaLabel: `Join Red-Handed Room ${view.roomCode}` }) : '';
+        const canStart = view.isHost && view.roster.length >= 4;
+        return `
+            <section class="dispatch-header">
+                <div class="hero-eyebrow">
+                    <span class="badge-mono is-amber">LIVE ROOM · CODE ${escapeHtml(view.roomCode)}</span>
+                    <span class="badge-mono">${view.themeIcon || '🔎'} ${escapeHtml(view.themeName)}</span>
+                </div>
+                <h2>Waiting Room (${view.roster.length} / 20 Joined)</h2>
+                <p class="muted-copy">Have everyone scan this QR code or enter code <strong>${escapeHtml(view.roomCode)}</strong> on their own phone. Live syncing updates automatically every few seconds.</p>
+            </section>
+
+            <div class="dispatch-grid">
+                <section class="rh-card dispatch-qr-panel">
+                    <span class="badge-mono">ROOM CODE: ${escapeHtml(view.roomCode)}</span>
+                    <div class="qr-frame is-sm">${qrSvg}</div>
+                    <div class="dispatch-actions">
+                        <button type="button" class="rh-btn is-secondary" data-action="copy-player-link" data-url="${escapeHtml(joinUrl)}" data-name="Room ${escapeHtml(view.roomCode)}">Copy Join Link</button>
+                        <button type="button" class="rh-btn is-ghost" data-action="multi-refresh">↻ Refresh Lobby</button>
+                    </div>
+                </section>
+
+                <aside class="rh-card">
+                    <div class="dispatch-roster-head">
+                        <h3>Joined Players (${view.roster.length})</h3>
+                    </div>
+                    <ul class="dossier-fact-list" style="margin-bottom:1.25rem;">
+                        ${view.roster.map((p, i) => `<li><strong>${String(i + 1).padStart(2, '0')}.</strong> ${escapeHtml(p.name)} ${view.me && view.me.id === p.id ? '<em class="host-mini-tag">You</em>' : ''}</li>`).join('')}
+                    </ul>
+                    ${view.isHost ? `
+                        <button type="button" class="rh-btn is-primary is-lg is-block" data-action="multi-start-game" ${!canStart ? 'disabled' : ''}>
+                            ${canStart ? `Start Mystery With ${view.roster.length} Players &rarr;` : `Waiting for ${4 - view.roster.length} More Player${4 - view.roster.length === 1 ? '' : 's'} (Min 4)`}
+                        </button>
+                    ` : `
+                        <p class="muted-copy">You are in as <strong>${escapeHtml(view.me?.name || 'Player')}</strong>. Waiting for the host to start the mystery...</p>
+                    `}
+                </aside>
+            </div>
+        `;
+    }
+
+    // C. LIVE PLAYING PHASE — Either YOUR ACTIVE TURN or WAITING ROOM + MEMORY NOTEBOOK
+    if (view.status === 'playing') {
+        if (view.myActiveTurn) {
+            const turn = view.myActiveTurn;
+            const redClass = turn.isRedUI ? (view.stealthRed ? 'is-red-stealth' : 'is-red-turn') : '';
+            return `
+                <div class="play-topbar ${redClass}">
+                    <div class="topbar-pill-group">
+                        <span class="badge-mono ${turn.isRedUI ? 'is-crimson' : 'is-emerald'}">YOUR TURN · ROOM ${escapeHtml(view.roomCode)}</span>
+                        <span class="badge-mono">${escapeHtml(turn.room)}</span>
+                    </div>
+                    <div class="topbar-right">
+                        <span class="badge-mono is-soft">ROUND ${view.roundNumber} · TURN ${view.turnNumber + 1}/${view.totalTurnsTarget}</span>
+                    </div>
+                </div>
+
+                <section class="turn-stage ${redClass}">
+                    <div class="turn-header">
+                        <span class="turn-player-label">${escapeHtml(turn.playerName)}’s Perspective &middot; ${escapeHtml(turn.timestamp)}</span>
+                        ${turn.quirkNote ? `<span class="quirk-tag">${escapeHtml(turn.quirkNote)}</span>` : ''}
+                    </div>
+
+                    ${turn.isRedUI ? `
+                        <div class="red-alert-banner">
+                            <strong>YOUR HANDS ARE RED, KEEP A STRAIGHT FACE</strong>
+                            <span>Nobody else’s phone shows this. Use this turn to cover your tracks, frame someone else, or build an alibi.</span>
+                        </div>
+                    ` : ''}
+
+                    ${turn.witnessObs ? `
+                        <div class="witness-callout ${turn.witnessObs.type === 'quiet' ? 'is-quiet' : ''}">
+                            <span class="witness-kicker">${turn.witnessObs.type === 'quiet' ? 'CORRIDOR CHECK · NOTHING NEW' : 'WHAT YOU JUST WITNESSED'}</span>
+                            <p>${escapeHtml(turn.witnessObs.text)}</p>
+                        </div>
+                    ` : ''}
+
+                    <div class="scenario-prompt">
+                        <p>${escapeHtml(turn.prompt)}</p>
+                    </div>
+
+                    <div class="choices-grid" role="group" aria-label="Choose A, B, C, or D" data-no-mobile-picker>
+                        ${turn.choices.map(c => `
+                            <button type="button" class="choice-card ${turn.isRedUI ? 'is-red-choice' : ''}" data-action="multi-pick-choice" data-choice-key="${c.key}">
+                                <span class="choice-letter">${c.key}</span>
+                                <span class="choice-text">${escapeHtml(c.label)}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </section>
+            `;
+        }
+
+        // Waiting for another player's turn on their own phone
+        const myOut = view.me?.lastOutcome;
+        return `
+            <div class="play-topbar">
+                <div class="topbar-pill-group">
+                    <span class="badge-mono is-amber">LIVE ROOM ${escapeHtml(view.roomCode)}</span>
+                    <span class="badge-mono">ROUND ${view.roundNumber} · TURN ${view.turnNumber + 1}/${view.totalTurnsTarget}</span>
+                </div>
+                <div class="topbar-right">
+                    ${view.isHost ? `<button type="button" class="rh-btn is-ghost is-xs" data-action="multi-end-story">Trigger Discovery Now</button>` : ''}
+                </div>
+            </div>
+
+            <section class="rh-card" style="text-align:center;margin-bottom:1.1rem;">
+                <span class="badge-mono is-soft">WAITING FOR ANOTHER DEVICE</span>
+                <h2 style="margin:0.5rem 0 0.35rem;">${escapeHtml(view.currentTurnPlayerName || 'Next Player')} is taking their turn...</h2>
+                <p class="muted-copy">Keep this screen open — your turn will pop up automatically when it reaches you.</p>
+                <div class="multi-roster-pills">
+                    ${view.roster.map(p => `<span class="badge-mono ${p.isCurrent ? 'is-amber' : 'is-soft'}">${escapeHtml(p.name)}${p.isCurrent ? ' ●' : ''}</span>`).join('')}
+                </div>
+            </section>
+
+            ${myOut ? `
+                <section class="rh-card" style="margin-bottom:1.1rem;border-color:${myOut.flippedRedNow ? 'var(--accent-crimson)' : 'var(--border-subtle)'};">
+                    <span class="badge-mono ${myOut.flippedRedNow ? 'is-crimson' : 'is-soft'}">YOUR LAST OUTCOME</span>
+                    <h3 style="margin:0.35rem 0;">${escapeHtml(myOut.outcomeHeadline)}</h3>
+                    <p class="muted-copy" style="margin:0;">${escapeHtml(myOut.outcomeBody)}</p>
+                </section>
+            ` : ''}
+
+            ${view.me ? `
+                <section class="rh-card">
+                    <h3 style="margin-top:0;">Your Private Memory Notebook (${escapeHtml(view.me.name)})</h3>
+                    ${view.me.publicSteps.length ? `
+                        <ul class="dossier-fact-list">
+                            ${view.me.publicSteps.map(s => `<li><strong>${escapeHtml(s.timestamp)} · ${escapeHtml(s.room)}:</strong> ${escapeHtml(s.text)}</li>`).join('')}
+                            ${view.me.witnessed.map(w => `<li><strong>Witnessed (${escapeHtml(w.timestamp)}):</strong> ${escapeHtml(w.shortFact)}</li>`).join('')}
+                        </ul>
+                    ` : `<p class="muted-copy">You started in the ${escapeHtml(view.me.currentRoom)}. Your choices and sightings will build here as the night unfolds.</p>`}
+                </section>
+            ` : ''}
+        `;
+    }
+
+    // D. DISCOVERY BOARD + PERSONAL DOSSIER + LIVE VOTING + UNSEAL TRUTH
+    const cf = view.caseFile;
+    const myDossier = view.myDossier;
+    const isRevealed = view.status === 'revealed' && view.truth;
+    const caught = isRevealed && view.accusedSuspectId === view.truth.killerId;
+
+    return `
+        <section class="board-header">
+            <div class="hero-eyebrow">
+                <span class="badge-mono is-crimson">LIVE DISCOVERY · ROOM ${escapeHtml(view.roomCode)}</span>
+                <span class="badge-mono">${view.themeIcon || '🔎'} ${escapeHtml(view.themeName)}</span>
+            </div>
+            <h1>${isRevealed ? 'Truth Unsealed' : 'Case File &amp; Your Private Dossier'}</h1>
+            <p class="muted-copy">${isRevealed ? 'Every device in the room now sees the full truth replay.' : 'Compare your private recap below out loud with the room, cast your suspect vote on your phone, and have the host unseal the truth.'}</p>
+        </section>
+
+        ${cf ? `
+            <section class="rh-card case-file-card">
+                <div class="case-grid">
+                    <div class="case-cell"><span class="case-label">Victim</span><strong class="case-val">${escapeHtml(cf.victimName)}</strong><span class="case-sub">${escapeHtml(cf.victimRole)}</span></div>
+                    <div class="case-cell"><span class="case-label">Crime Scene</span><strong class="case-val">${escapeHtml(cf.crimeRoom)}</strong><span class="case-sub">Sealed at discovery</span></div>
+                    <div class="case-cell"><span class="case-label">Estimated Time</span><strong class="case-val">${escapeHtml(cf.estimatedTime)}</strong><span class="case-sub">Compare alibis here</span></div>
+                    <div class="case-cell"><span class="case-label">Key Item Linked</span><strong class="case-val">${escapeHtml(cf.weaponFound)}</strong><span class="case-sub">${escapeHtml(cf.causeSummary)}</span></div>
+                </div>
+            </section>
+        ` : ''}
+
+        ${myDossier && !isRevealed ? `
+            <article class="rh-card dossier-paper" style="margin-bottom:1.15rem;">
+                <span class="dossier-label">YOUR PRIVATE DOSSIER (${escapeHtml(myDossier.playerName.toUpperCase())})</span>
+                <p class="dossier-narrative">${escapeHtml(myDossier.paragraph)}</p>
+                <div class="private-hold-wrap">
+                    <button type="button" class="rh-btn is-ghost is-block" data-hold-target="dossier-notes">
+                        Hold to View Private Notes (Hides Instantly on Release)
+                    </button>
+                    <div class="private-notes-drawer ${uiState.dossierNotesVisible ? 'is-visible' : ''}" id="dossierNotesDrawer">
+                        <ul>${(myDossier.privateNotes || []).map(n => `<li>${escapeHtml(n)}</li>`).join('')}</ul>
+                    </div>
+                </div>
+            </article>
+        ` : ''}
+
+        ${!isRevealed ? `
+            <section class="rh-card accusation-card">
+                <div class="card-head">
+                    <span class="step-tag">VOTE</span>
+                    <div>
+                        <h2>Live Room Vote (${view.totalVotes}/${view.roster.length} Voted)</h2>
+                        <p class="muted-copy">Tap who you think did it from your own phone.</p>
+                    </div>
+                </div>
+                <div class="suspect-grid">
+                    ${view.roster.map(p => {
+                        const votesFor = view.voteCounts[p.id] || 0;
+                        const isMine = view.me?.myVote === p.id;
+                        return `
+                            <button type="button" class="suspect-btn ${isMine ? 'is-accused' : ''}" data-action="multi-vote" data-player-id="${p.id}">
+                                <span>${escapeHtml(p.name)}</span>
+                                <small>${votesFor} vote${votesFor === 1 ? '' : 's'}${isMine ? ' · Your Pick' : ''}</small>
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+                ${view.isHost ? `
+                    <div class="unseal-bar">
+                        <button type="button" class="rh-btn is-crimson is-lg" data-action="multi-unseal">
+                            Unseal the Truth on All Devices &rarr;
+                        </button>
+                    </div>
+                ` : `<p class="muted-copy" style="text-align:center;margin-top:1rem;">Waiting for the host to unseal the truth once everyone finishes voting...</p>`}
+            </section>
+        ` : `
+            <section class="rh-card truth-reveal-card ${caught ? 'is-caught' : 'is-escaped'}">
+                <span class="badge-mono ${caught ? 'is-emerald' : 'is-crimson'}">
+                    ${caught ? 'CASE SOLVED · KILLER CAUGHT RED-HANDED' : 'THE KILLER ESCAPED · WRONG SUSPECT ACCUSED'}
+                </span>
+                <h2 class="truth-headline">The Killer Was ${escapeHtml(view.truth.killerName)}</h2>
+                <p class="truth-sub"><strong>${escapeHtml(view.truth.toneLabel)}:</strong> ${escapeHtml(view.truth.catalystDetail)}</p>
+                <div class="truth-columns">
+                    <div>
+                        <h3>Chronological Truth Replay</h3>
+                        <ol class="truth-timeline">
+                            ${view.truth.truthEvents.map(ev => `
+                                <li class="${ev.isFatal ? 'is-fatal-step' : (ev.isRedTurn ? 'is-red-step' : '')}">
+                                    <span class="tl-time">${escapeHtml(ev.timestamp)} · ${escapeHtml(ev.room)}</span>
+                                    <p>${escapeHtml(ev.summary)}</p>
+                                </li>
+                            `).join('')}
+                        </ol>
+                    </div>
+                    <div>
+                        <h3>Who Held the Decisive Clues</h3>
+                        ${view.truth.decisiveWitnesses.length > 0 ? `
+                            <ul class="witness-receipts">
+                                ${view.truth.decisiveWitnesses.map(w => `
+                                    <li><strong>${escapeHtml(w.witnessName)}</strong>${w.clues.map(c => `<p>${escapeHtml(c)}</p>`).join('')}</li>
+                                `).join('')}
+                            </ul>
+                        ` : '<p class="muted-copy">No direct sightings logged, pure social deduction!</p>'}
+                    </div>
+                </div>
+                <div class="truth-footer">
+                    <button type="button" class="rh-btn is-primary is-lg" data-action="new-game">Start a Brand-New Mystery</button>
+                </div>
+            </section>
+        `}
     `;
 }

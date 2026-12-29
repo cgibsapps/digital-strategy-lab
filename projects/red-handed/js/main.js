@@ -10,8 +10,23 @@ import {
     generateCurrentTurn,
     resolveCurrentTurn,
     finalizeDiscovery,
-    buildBoardPayload
+    buildBoardPayload,
+    generateSoloDetectiveCase,
+    gradeSoloDeduction
 } from './storyEngine.js';
+import {
+    saveRoomSession,
+    loadRoomSession,
+    buildRoomJoinUrl,
+    createLiveRoom,
+    joinLiveRoom,
+    fetchLiveRoomView,
+    startLiveRoom,
+    submitLiveChoice,
+    endLiveStory,
+    castLiveVote,
+    unsealLiveRoom
+} from './roomClient.js';
 import {
     dispatchAllLinks,
     hydrateIncomingRoute
@@ -27,6 +42,9 @@ import {
     renderBoardScreen,
     renderStandaloneDossierScreen,
     renderTourModal,
+    renderOfflineVaultScreen,
+    renderSoloDetectiveScreen,
+    renderMultiDeviceScreen,
     formatClock
 } from './ui.js';
 
@@ -43,6 +61,8 @@ if (urlParams.get('embed') === 'true') {
 const app = {
     view: 'setup', // 'setup' | 'handoff' | 'turn' | 'outcome' | 'dispatch' | 'board' | 'dossier' | 'error'
     setup: {
+        playMode: 'one-phone', // 'one-phone' | 'offline' | 'multi-device' | 'solo-detective'
+        joinCodeRaw: '',
         playerCount: 6,
         players: Array.from({ length: 20 }, () => ({ name: '', detail: '' })),
         hostMode: 'playing', // 'playing' | 'gm'
@@ -82,8 +102,98 @@ const app = {
     collectedPlayerIds: new Set(),
     selectedSuspectId: null,
     boardRevealed: false,
-    scratchpadMarks: {}
+    scratchpadMarks: {},
+    // Offline Vault sub-state
+    offlineVaultStage: 'list', // 'list' | 'lock' | 'read'
+    offlineVaultPlayerId: null,
+    // Solo Detective state
+    soloCase: null,
+    soloVeracity: {},
+    soloAccusedId: null,
+    soloShowHint: false,
+    soloResult: null,
+    // Multi-Device Live Room state
+    room: {
+        roomCode: '',
+        token: '',
+        joinUrl: '',
+        stage: '', // '' | 'join' | 'active'
+        view: null,
+        error: '',
+        joinName: '',
+        joinDetail: '',
+        pollId: null
+    }
 };
+
+const OFFLINE_SAVE_KEY = 'rh_offline_autosave_v1';
+
+function saveOfflineSnapshot() {
+    if (!app.game || app.game.playMode !== 'offline') return;
+    try {
+        localStorage.setItem(OFFLINE_SAVE_KEY, JSON.stringify({
+            savedAt: Date.now(),
+            view: app.view,
+            gameSecondsLeft: app.gameSecondsLeft,
+            game: app.game,
+            currentTurn: app.currentTurn,
+            lastOutcome: app.lastOutcome,
+            dispatch: app.dispatch,
+            boardPayload: app.boardPayload,
+            collectedPlayerIds: Array.from(app.collectedPlayerIds || [])
+        }));
+    } catch { /* ignore */ }
+}
+
+function getSavedOfflineMeta() {
+    try {
+        const raw = localStorage.getItem(OFFLINE_SAVE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed?.game?.players) return null;
+        return {
+            themeName: parsed.game.themeName,
+            themeIcon: parsed.game.themeIcon,
+            playerCount: parsed.game.players.length,
+            roundNumber: parsed.game.roundNumber || 1
+        };
+    } catch {
+        return null;
+    }
+}
+
+function clearOfflineSnapshot() {
+    try { localStorage.removeItem(OFFLINE_SAVE_KEY); } catch { /* ignore */ }
+}
+
+function stopRoomPolling() {
+    if (app.room.pollId) {
+        clearInterval(app.room.pollId);
+        app.room.pollId = null;
+    }
+}
+
+function startRoomPolling() {
+    stopRoomPolling();
+    app.room.pollId = setInterval(async () => {
+        if (app.view !== 'multi-room' || !app.room.roomCode) {
+            stopRoomPolling();
+            return;
+        }
+        if (document.hidden) return;
+        const res = await fetchLiveRoomView(app.room.roomCode, app.room.token);
+        if (res.ok && res.view) {
+            const prevStamp = app.room.view?.updatedAt;
+            const prevStatus = app.room.view?.status;
+            const prevTurn = app.room.view?.turnNumber;
+            app.room.view = res.view;
+            app.room.error = '';
+            if (prevStamp !== res.view.updatedAt || prevStatus !== res.view.status || prevTurn !== res.view.turnNumber) {
+                render();
+            }
+        }
+    }, 2600);
+}
 
 let toastTimeout = null;
 function showToast(msg) {
@@ -149,19 +259,73 @@ function toggleDebateTimer() {
     render();
 }
 
-function startActualGame() {
+async function startActualGame() {
     const s = app.setup;
     const customPlaces = s.customPlacesRaw
         .split(/[\n,]+/)
         .map(x => x.trim())
         .filter(Boolean);
 
+    // MODE 4: SOLO PLAYER DETECTIVE
+    if (s.playMode === 'solo-detective') {
+        app.soloCase = generateSoloDetectiveCase({
+            themeId: s.themeId,
+            murderTone: s.murderTone,
+            customPlaces,
+            groupNotes: s.groupNotes
+        });
+        app.soloVeracity = {};
+        app.soloAccusedId = null;
+        app.soloShowHint = false;
+        app.soloResult = null;
+        app.view = 'solo-detective';
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+    }
+
+    // MODE 3: EVERYONE ON THEIR OWN DEVICE (LIVE ROOM)
+    if (s.playMode === 'multi-device') {
+        const theme = THEMES.find(t => t.id === s.themeId) || THEMES[0];
+        app.room.error = '';
+        app.room.view = null;
+        app.room.stage = 'active';
+        app.view = 'multi-room';
+        render();
+        const res = await createLiveRoom({
+            theme,
+            hostMode: s.hostMode,
+            hostName: (s.players[0]?.name || '').trim() || 'Host',
+            hostDetail: (s.players[0]?.detail || '').trim(),
+            durationMinutes: s.durationMinutes,
+            murderTone: s.murderTone,
+            stealthRed: s.stealthRed,
+            customPlaces
+        });
+        if (!res.ok) {
+            app.room.error = res.error || 'Could not create live room.';
+            render();
+            return;
+        }
+        app.room.roomCode = res.roomCode;
+        app.room.token = res.token;
+        app.room.joinUrl = buildRoomJoinUrl(res.roomCode);
+        app.room.view = res.view;
+        startRoomPolling();
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+    }
+
+    // MODE 1 (ONE PHONE) & MODE 2 (OFFLINE MODE)
     const activePlayers = s.players.slice(0, s.playerCount);
     const hostIndex = s.hostMode === 'playing'
         ? Math.min(s.hostPlayerIndex, s.playerCount - 1)
         : -1;
+    const isOffline = s.playMode === 'offline';
 
     app.game = createGameState({
+        playMode: s.playMode,
         themeId: s.themeId,
         players: activePlayers,
         durationMinutes: s.durationMinutes,
@@ -169,7 +333,7 @@ function startActualGame() {
         hostMode: s.hostMode,
         hostPlayerIndex: hostIndex,
         stealthRed: s.stealthRed,
-        aiPolishEnabled: s.aiPolishEnabled,
+        aiPolishEnabled: isOffline ? false : s.aiPolishEnabled,
         customPlaces,
         groupNotes: s.groupNotes
     });
@@ -182,7 +346,10 @@ function startActualGame() {
     app.boardRevealed = false;
     app.hostDossierForBoard = null;
     app.showGmConfirm = false;
+    app.offlineVaultStage = 'list';
+    app.offlineVaultPlayerId = null;
     app.view = 'handoff';
+    if (isOffline) saveOfflineSnapshot();
     startGameTimer();
     render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -192,6 +359,18 @@ async function triggerDiscoveryPhase() {
     stopGameTimer();
     finalizeDiscovery(app.game);
     app.boardPayload = buildBoardPayload(app.game);
+
+    if (app.game.playMode === 'offline') {
+        app.dispatch = await dispatchAllLinks(app.game, app.boardPayload, { offlineOnly: true });
+        app.offlineVaultStage = 'list';
+        app.offlineVaultPlayerId = null;
+        app.view = 'offline-vault';
+        saveOfflineSnapshot();
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+    }
+
     app.view = 'dispatch';
     app.dispatch = null;
     app.selectedDispatchPlayerId = app.game.players[0].id;
@@ -207,13 +386,19 @@ function render() {
     if (!appRoot) return;
 
     if (app.view === 'setup') {
-        appRoot.innerHTML = renderSetupScreen(app.setup);
+        appRoot.innerHTML = renderSetupScreen(app.setup, getSavedOfflineMeta());
     } else if (app.view === 'handoff') {
         appRoot.innerHTML = renderHandoffScreen(app.game, app.gameSecondsLeft, app.gmStripVisible);
     } else if (app.view === 'turn') {
         appRoot.innerHTML = renderActiveTurnScreen(app.game, app.currentTurn, app.gameSecondsLeft);
     } else if (app.view === 'outcome') {
         appRoot.innerHTML = renderOutcomeScreen(app.game, app.lastOutcome, app.gameSecondsLeft);
+    } else if (app.view === 'offline-vault') {
+        appRoot.innerHTML = renderOfflineVaultScreen(app.game, app.dispatch, app);
+    } else if (app.view === 'solo-detective') {
+        appRoot.innerHTML = renderSoloDetectiveScreen(app.soloCase, app);
+    } else if (app.view === 'multi-room') {
+        appRoot.innerHTML = renderMultiDeviceScreen(app.room, app);
     } else if (app.view === 'dispatch') {
         appRoot.innerHTML = renderDispatchScreen(app.game, app.dispatch, app);
     } else if (app.view === 'board') {
@@ -320,8 +505,171 @@ document.addEventListener('click', async e => {
     } else if (action === 'set-murder-tone') {
         app.setup.murderTone = btn.dataset.tone === 'noir' ? 'noir' : 'theme-dependent';
         render();
+    } else if (action === 'set-play-mode') {
+        app.setup.playMode = btn.dataset.playMode || 'one-phone';
+        render();
+    } else if (action === 'open-join-room') {
+        const code = (document.getElementById('joinRoomCodeInput')?.value || app.setup.joinCodeRaw || '').trim().toUpperCase();
+        if (!/^[A-Z0-9]{4,8}$/.test(code)) {
+            showToast('Enter a valid 5-letter room code.');
+            return;
+        }
+        const savedToken = loadRoomSession(code);
+        app.room.roomCode = code;
+        app.room.token = savedToken;
+        app.room.joinUrl = buildRoomJoinUrl(code);
+        app.room.stage = savedToken ? 'active' : 'join';
+        app.room.error = '';
+        app.view = 'multi-room';
+        render();
+        const res = await fetchLiveRoomView(code, savedToken);
+        if (res.ok && res.view) {
+            app.room.view = res.view;
+            if (!res.view.me && !res.view.isHost) app.room.stage = 'join';
+            else { app.room.stage = 'active'; startRoomPolling(); }
+        } else {
+            app.room.error = res.error || 'Room not found.';
+        }
+        render();
+    } else if (action === 'resume-offline') {
+        try {
+            const parsed = JSON.parse(localStorage.getItem(OFFLINE_SAVE_KEY) || 'null');
+            if (parsed && parsed.game) {
+                app.game = parsed.game;
+                app.gameSecondsLeft = parsed.gameSecondsLeft || 600;
+                app.currentTurn = parsed.currentTurn || null;
+                app.lastOutcome = parsed.lastOutcome || null;
+                app.dispatch = parsed.dispatch || null;
+                app.boardPayload = parsed.boardPayload || null;
+                app.collectedPlayerIds = new Set(parsed.collectedPlayerIds || []);
+                app.offlineVaultStage = 'list';
+                app.offlineVaultPlayerId = null;
+                app.view = parsed.view || 'handoff';
+                if (app.game.status === 'playing') startGameTimer();
+                showToast('Resumed saved offline game.');
+                render();
+            }
+        } catch {
+            clearOfflineSnapshot();
+            render();
+        }
+    } else if (action === 'discard-offline') {
+        clearOfflineSnapshot();
+        showToast('Saved offline game cleared.');
+        render();
+    } else if (action === 'offline-open-lock') {
+        app.offlineVaultPlayerId = btn.dataset.playerId;
+        app.offlineVaultStage = 'lock';
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (action === 'offline-reveal-dossier') {
+        app.offlineVaultStage = 'read';
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (action === 'offline-back-vault') {
+        app.offlineVaultStage = 'list';
+        app.offlineVaultPlayerId = null;
+        render();
+    } else if (action === 'offline-finish-dossier') {
+        const pid = btn.dataset.playerId;
+        if (pid) app.collectedPlayerIds.add(pid);
+        app.offlineVaultStage = 'list';
+        app.offlineVaultPlayerId = null;
+        saveOfflineSnapshot();
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (action === 'solo-toggle-hint') {
+        app.soloShowHint = !app.soloShowHint;
+        render();
+    } else if (action === 'solo-mark-veracity') {
+        const sid = btn.dataset.suspectId;
+        const ver = btn.dataset.veracity;
+        app.soloVeracity[sid] = app.soloVeracity[sid] === ver ? '' : ver;
+        render();
+    } else if (action === 'solo-select-accused') {
+        app.soloAccusedId = btn.dataset.suspectId;
+        render();
+    } else if (action === 'solo-submit') {
+        if (!app.soloCase || !app.soloAccusedId) return;
+        app.soloResult = gradeSoloDeduction(app.soloCase, app.soloAccusedId, app.soloVeracity);
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (action === 'solo-replay-new') {
+        app.setup.playMode = 'solo-detective';
+        startActualGame();
+    } else if (action === 'multi-submit-join') {
+        const name = (document.getElementById('joinPlayerNameInput')?.value || app.room.joinName || '').trim();
+        const detail = (document.getElementById('joinPlayerDetailInput')?.value || app.room.joinDetail || '').trim();
+        if (!name) {
+            app.room.error = 'Please enter your name to join.';
+            render();
+            return;
+        }
+        app.room.joinName = name;
+        app.room.joinDetail = detail;
+        const res = await joinLiveRoom(app.room.roomCode, name, detail);
+        if (!res.ok) {
+            app.room.error = res.error || 'Could not join room.';
+            render();
+            return;
+        }
+        app.room.token = res.token;
+        app.room.view = res.view;
+        app.room.stage = 'active';
+        app.room.error = '';
+        startRoomPolling();
+        render();
+    } else if (action === 'multi-refresh') {
+        const res = await fetchLiveRoomView(app.room.roomCode, app.room.token);
+        if (res.ok && res.view) {
+            app.room.view = res.view;
+            showToast('Lobby synced.');
+            render();
+        }
+    } else if (action === 'multi-start-game') {
+        const res = await startLiveRoom(app.room.roomCode, app.room.token);
+        if (res.ok && res.view) {
+            app.room.view = res.view;
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+            showToast(res.error || 'Could not start room.');
+        }
+    } else if (action === 'multi-pick-choice') {
+        const key = btn.dataset.choiceKey;
+        const res = await submitLiveChoice(app.room.roomCode, app.room.token, key);
+        if (res.ok && res.view) {
+            app.room.view = res.view;
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+            showToast(res.error || 'Could not submit choice.');
+        }
+    } else if (action === 'multi-end-story') {
+        const ok = window.confirm('End the story phase now and move all devices to the Investigation Board?');
+        if (!ok) return;
+        const res = await endLiveStory(app.room.roomCode, app.room.token);
+        if (res.ok && res.view) {
+            app.room.view = res.view;
+            render();
+        }
+    } else if (action === 'multi-vote') {
+        const sid = btn.dataset.playerId;
+        const res = await castLiveVote(app.room.roomCode, app.room.token, sid);
+        if (res.ok && res.view) {
+            app.room.view = res.view;
+            showToast('Vote recorded.');
+            render();
+        }
+    } else if (action === 'multi-unseal') {
+        const res = await unsealLiveRoom(app.room.roomCode, app.room.token);
+        if (res.ok && res.view) {
+            app.room.view = res.view;
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
     } else if (action === 'launch-game') {
-        if (app.setup.hostMode === 'gm') {
+        if (app.setup.playMode !== 'solo-detective' && app.setup.hostMode === 'gm') {
             app.showGmConfirm = true;
             render();
         } else {
@@ -343,12 +691,14 @@ document.addEventListener('click', async e => {
         const key = btn.dataset.choiceKey;
         app.lastOutcome = resolveCurrentTurn(app.game, key);
         app.view = 'outcome';
+        saveOfflineSnapshot();
         render();
         window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (action === 'clear-and-pass') {
         app.view = 'handoff';
         app.currentTurn = null;
         app.lastOutcome = null;
+        saveOfflineSnapshot();
         render();
         window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (action === 'prompt-early-discovery') {
@@ -435,6 +785,8 @@ document.addEventListener('click', async e => {
     } else if (action === 'new-game') {
         stopGameTimer();
         stopDebateTimer();
+        stopRoomPolling();
+        if (app.game?.playMode === 'offline' && app.boardRevealed) clearOfflineSnapshot();
         app.game = null;
         app.dispatch = null;
         app.boardPayload = null;
@@ -464,6 +816,16 @@ document.addEventListener('input', e => {
         app.setup.customPlacesRaw = t.value;
     } else if (t.id === 'groupNotesInput') {
         app.setup.groupNotes = t.value;
+    } else if (t.id === 'multiHostNameInput') {
+        app.setup.players[0] = { ...(app.setup.players[0] || { detail: '' }), name: t.value };
+    } else if (t.id === 'multiHostDetailInput') {
+        app.setup.players[0] = { ...(app.setup.players[0] || { name: '' }), detail: t.value };
+    } else if (t.id === 'joinRoomCodeInput') {
+        app.setup.joinCodeRaw = t.value.toUpperCase();
+    } else if (t.id === 'joinPlayerNameInput') {
+        app.room.joinName = t.value;
+    } else if (t.id === 'joinPlayerDetailInput') {
+        app.room.joinDetail = t.value;
     }
 });
 
@@ -511,7 +873,26 @@ window.addEventListener('blur', releaseHold);
 // Bootstrap: check if opened via ?d= / #d= (player dossier) or ?b= / #b= (public board)
 async function boot() {
     const incoming = await hydrateIncomingRoute();
-    if (incoming.route === 'dossier') {
+    if (incoming.route === 'room') {
+        const code = incoming.roomCode;
+        const savedToken = loadRoomSession(code);
+        app.room.roomCode = code;
+        app.room.token = savedToken;
+        app.room.joinUrl = buildRoomJoinUrl(code);
+        app.room.stage = savedToken ? 'active' : 'join';
+        app.view = 'multi-room';
+        render();
+        const res = await fetchLiveRoomView(code, savedToken);
+        if (res.ok && res.view) {
+            app.room.view = res.view;
+            if (!res.view.me && !res.view.isHost) app.room.stage = 'join';
+            else { app.room.stage = 'active'; startRoomPolling(); }
+        } else {
+            app.room.error = res.error || 'Could not find this live room.';
+        }
+        render();
+        return;
+    } else if (incoming.route === 'dossier') {
         app.standaloneDossier = incoming.payload;
         app.view = 'dossier';
     } else if (incoming.route === 'board') {
