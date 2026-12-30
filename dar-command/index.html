@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Digital Ops Command Workbench | Private Workspace</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230B2D52'/><text x='50' y='67' font-family='Georgia,serif' font-size='48' font-weight='700' fill='%23F8F6F1' text-anchor='middle'>DC</text></svg>">
+
+  <!-- Editorial Typography matching cgibsonlab.com -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Shared Lab Plain-English Jargon Tooltips -->
+  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+  <script src="/assets/lab-jargon-tooltips.js" defer></script>
+
+  <link rel="stylesheet" href="/dar-command/styles.css">
+</head>
+<body>
+
+  <!-- 1. PRIVATE LOCK SCREEN -->
+  <section id="lockScreen" class="lock-screen" aria-label="Private Workspace Access">
+    <div class="lock-card">
+      <div class="lock-eyebrow">Hidden Route &bull; No-Index Private Workbench</div>
+      <h1 class="lock-title">Digital Operations Command Workbench</h1>
+      <p class="lock-subtitle">
+        Personal automation hub for managing a 3-domain university advancement web ecosystem, Mailchimp newsletter lifecycle, async colleague follow-ups, and monthly executive impact reporting.
+      </p>
+
+      <form id="unlockForm" class="lock-form" autocomplete="off">
+        <label for="passcodeInput" class="field-label">Workspace Passcode</label>
+        <div class="lock-input-row">
+          <input id="passcodeInput" type="password" class="text-input" placeholder="Enter passcode..." required>
+          <button type="submit" class="btn btn-primary">Unlock Workspace</button>
+        </div>
+        <p id="lockError" class="lock-error" hidden></p>
+      </form>
+
+      <div class="lock-divider"><span>OR SHOW IN A JOB INTERVIEW</span></div>
+
+      <div class="lock-interview-box">
+        <div>
+          <strong>Enter Directly in Interview Mode</strong>
+          <p class="muted small">Opens the full interactive workbench with colleague names, emails, donor details, and internal figures scrubbed before anything renders on screen.</p>
+        </div>
+        <div class="lock-interview-actions">
+          <button type="button" id="enterInterviewBtn" class="btn btn-secondary">Launch Interview Mode</button>
+          <button type="button" id="enterWhiteLabelBtn" class="btn btn-ghost">Full White-Label Demo</button>
+        </div>
+      </div>
+
+      <p class="lock-footnote">
+        Local dev default passcode: <code>bison-ops-2027</code> &bull; Production passcode reads from Cloudflare env <code>DAR_COMMAND_PASSCODE</code>.
+      </p>
+    </div>
+  </section>
+
+  <!-- 2. MAIN WORKBENCH SHELL -->
+  <div id="appShell" class="app-shell" hidden>
+
+    <!-- Interview Mode Active Banner -->
+    <div id="interviewBanner" class="interview-banner" hidden>
+      <div class="interview-banner-inner">
+        <span class="pill pill-amber">INTERVIEW MODE ACTIVE</span>
+        <span id="interviewBannerText">Staff names, emails, specific donor details, and sensitive totals are scrubbed live.</span>
+        <label class="inline-check">
+          <input type="checkbox" id="bannerWhiteLabelToggle">
+          <span>Also white-label institution &amp; domains</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Top Command Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-mark">DC</div>
+        <div>
+          <h1 id="workspaceHeading" class="workspace-title">DAR Digital Ops Command</h1>
+          <p id="workspaceSubheading" class="workspace-sub">alum.howard.edu &bull; giving.howard.edu &bull; dar.howard.edu &bull; Mailchimp</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="date-sim-box" title="Simulate any date in the annual calendar to preview seasonal recommendations and outreach triggers">
+          <label for="simDateInput" class="mono-label">ACTIVE DATE</label>
+          <input id="simDateInput" type="date" class="date-input" value="2026-12-30">
+          <select id="quickDateJump" class="mini-select" aria-label="Jump to key calendar moment">
+            <option value="">Jump Season...</option>
+            <option value="2026-12-30">Dec 30 (Early Bird Cutoff)</option>
+            <option value="2027-01-12">Jan 12 (Charter Day + Mailchimp #1)</option>
+            <option value="2027-03-02">Mar 2 (Charter Day Week)</option>
+            <option value="2027-04-05">Apr 5 (Golden Reunion Cutoff)</option>
+            <option value="2027-06-15">Jun 15 (Fiscal Year-End Push)</option>
+            <option value="2027-07-14">Jul 14 (Summer Solo Cleanup)</option>
+            <option value="2027-10-08">Oct 8 (Homecoming + Estate Week)</option>
+            <option value="2027-11-18">Nov 18 (CYE + Giving Tuesday)</option>
+          </select>
+        </div>
+
+        <button type="button" id="interviewToggleBtn" class="btn btn-interview" aria-pressed="false">
+          <span class="dot"></span>
+          <span id="interviewToggleLabel">Interview Mode: OFF</span>
+        </button>
+
+        <span id="syncStatusPill" class="pill pill-neutral" title="Storage status">Local Saved</span>
+        <button type="button" id="lockBtn" class="btn btn-ghost btn-sm" title="Lock workspace">Lock</button>
+      </div>
+    </header>
+
+    <!-- Primary Tab Navigation -->
+    <nav class="tab-bar" aria-label="Workbench Sections">
+      <button type="button" class="tab-btn is-active" data-tab="brief">1. 9 AM Brief</button>
+      <button type="button" class="tab-btn" data-tab="ecosystem">2. Web Ecosystem &amp; Cleanup</button>
+      <button type="button" class="tab-btn" data-tab="outreach">3. Outreach &amp; Follow-Ups</button>
+      <button type="button" class="tab-btn" data-tab="mailchimp">4. Mailchimp &amp; Email</button>
+      <button type="button" class="tab-btn" data-tab="staff">5. Staff, Teams &amp; Cadence</button>
+      <button type="button" class="tab-btn" data-tab="calendar">6. Annual Calendar &amp; Playbooks</button>
+      <button type="button" class="tab-btn" data-tab="impact">7. Impact Brief &amp; Receipts</button>
+      <button type="button" class="tab-btn" data-tab="settings">8. Sync &amp; Guardrails</button>
+    </nav>
+
+    <!-- Main Dynamic Content Root -->
+    <main id="mainContent" class="main-content" aria-live="polite"></main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Printable 1-Page Executive Brief Container (shown cleanly in @media print) -->
+    <section id="printBriefSheet" class="print-only" aria-hidden="true"></section>
+  </div>
+
+  <script type="module" src="/dar-command/js/main.js"></script>
+</body>
+</html>
