@@ -1,16 +1,21 @@
-// State Store: LocalStorage Persistence + JSON Backup + Optional Cloudflare D1 Cloud Sync
+// State Store v2: Full Editable Workspace State + Dual-Role Auth (Owner vs Interview-Locked) + Cloudflare D1 Sync
 
 import { WEB_PAGES, SOLO_CLEANUP_QUEUE } from '../data/ecosystemData.js';
-import { MEETING_CADENCE } from '../data/orgData.js';
-import { MAILCHIMP_DATA } from '../data/calendarMailData.js';
+import { DAR_TEAMS, GATEKEEPERS, MEETING_CADENCE } from '../data/orgData.js';
+import { ANNUAL_CALENDAR } from '../data/calendarMailData.js';
 import { INITIAL_FRICTION_LOG, INITIAL_OUTREACH_ITEMS, GA4_BASELINE_STATS } from '../data/opsTemplatesData.js';
+import { INITIAL_KNOWLEDGE_NOTES } from '../data/tutorialsData.js';
 
-const STORAGE_KEY = 'cgibson_dar_command_state_v1';
-const TOKEN_KEY = 'cgibson_dar_command_token_v1';
+const STORAGE_KEY = 'cgibson_dar_command_state_v2';
+const SESSION_KEY = 'cgibson_dar_command_session_v2';
+
+function deepClone(obj) {
+  return JSON.parse(JSON.stringify(obj));
+}
 
 export function buildSeedState() {
   return {
-    version: 1,
+    version: 2,
     updatedAt: new Date().toISOString(),
     simDate: '2026-12-30',
     settings: {
@@ -18,11 +23,16 @@ export function buildSeedState() {
       fullWhiteLabel: false,
       polishFriction: true
     },
+    tutorialCollapsed: {},
     pages: WEB_PAGES.map(p => ({ ...p, lastUpdated: p.status === 'Healthy' ? '2026-12-15' : '2026-10-22' })),
-    cleanupQueue: SOLO_CLEANUP_QUEUE.map(c => ({ ...c })),
-    outreach: INITIAL_OUTREACH_ITEMS.map(o => ({ ...o })),
+    cleanupQueue: deepClone(SOLO_CLEANUP_QUEUE),
+    outreach: deepClone(INITIAL_OUTREACH_ITEMS),
+    gatekeepers: GATEKEEPERS.map(g => ({ ...g, interviewAlias: '' })),
+    teams: deepClone(DAR_TEAMS),
     meetings: MEETING_CADENCE.map(m => ({ ...m, convertedToAsync: false, lastCheckIn: '' })),
-    frictionLog: INITIAL_FRICTION_LOG.map(f => ({ ...f })),
+    knowledgeNotes: deepClone(INITIAL_KNOWLEDGE_NOTES),
+    annualCalendar: deepClone(ANNUAL_CALENDAR),
+    frictionLog: deepClone(INITIAL_FRICTION_LOG),
     mailchimp: {
       nextIssueTitle: 'January 2027 — Beyond the Yard',
       targetSendDate: '2027-01-20',
@@ -49,19 +59,28 @@ export function buildSeedState() {
   };
 }
 
+export function mergeWithSeed(parsed) {
+  const seed = buildSeedState();
+  if (!parsed || typeof parsed !== 'object') return seed;
+  return {
+    ...seed,
+    ...parsed,
+    settings: { ...seed.settings, ...(parsed.settings || {}) },
+    tutorialCollapsed: { ...(parsed.tutorialCollapsed || {}) },
+    gatekeepers: Array.isArray(parsed.gatekeepers) && parsed.gatekeepers.length ? parsed.gatekeepers : seed.gatekeepers,
+    teams: Array.isArray(parsed.teams) && parsed.teams.length ? parsed.teams : seed.teams,
+    knowledgeNotes: Array.isArray(parsed.knowledgeNotes) ? parsed.knowledgeNotes : seed.knowledgeNotes,
+    annualCalendar: Array.isArray(parsed.annualCalendar) && parsed.annualCalendar.length ? parsed.annualCalendar : seed.annualCalendar,
+    mailchimp: { ...seed.mailchimp, ...(parsed.mailchimp || {}) },
+    impactBrief: { ...seed.impactBrief, ...(parsed.impactBrief || {}) }
+  };
+}
+
 export function loadLocalState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('cgibson_dar_command_state_v1');
     if (!raw) return buildSeedState();
-    const parsed = JSON.parse(raw);
-    const seed = buildSeedState();
-    return {
-      ...seed,
-      ...parsed,
-      settings: { ...seed.settings, ...(parsed.settings || {}) },
-      mailchimp: { ...seed.mailchimp, ...(parsed.mailchimp || {}) },
-      impactBrief: { ...seed.impactBrief, ...(parsed.impactBrief || {}) }
-    };
+    return mergeWithSeed(JSON.parse(raw));
   } catch {
     return buildSeedState();
   }
@@ -76,64 +95,74 @@ export function saveLocalState(state) {
   }
 }
 
-export function getAuthToken() {
+export function getSession() {
   try {
-    return sessionStorage.getItem(TOKEN_KEY) || '';
+    const raw = sessionStorage.getItem(SESSION_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && parsed.token ? parsed : null;
   } catch {
-    return '';
+    return null;
   }
 }
 
-export function setAuthToken(token) {
+export function setSession(sessionObj) {
   try {
-    if (token) sessionStorage.setItem(TOKEN_KEY, token);
-    else sessionStorage.removeItem(TOKEN_KEY);
+    if (sessionObj) sessionStorage.setItem(SESSION_KEY, JSON.stringify(sessionObj));
+    else sessionStorage.removeItem(SESSION_KEY);
   } catch { /* ignore */ }
 }
 
-// Verify password via Cloudflare Pages Function (/api/dar-auth), with graceful local-dev fallback
-export async function verifyPasscode(passcode) {
+// Dual-Passcode Auth: Both Owner Mode and Interview Mode require a valid passcode
+export async function verifyPasscode(passcode, requestedMode = 'owner') {
   const clean = String(passcode || '').trim();
-  if (!clean) return { ok: false, error: 'Enter your workspace passcode.' };
+  if (!clean) return { ok: false, error: 'Please enter a passcode.' };
 
   try {
     const res = await fetch('/api/dar-auth', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ passcode: clean })
+      body: JSON.stringify({ passcode: clean, requestedMode })
     });
     if (res.status === 404 || res.status === 405) {
       throw new Error('NO_EDGE_API');
     }
     const data = await res.json();
     if (data && data.ok && data.token) {
-      setAuthToken(data.token);
-      return { ok: true, mode: 'cloudflare-edge' };
+      const role = data.role === 'owner' ? 'owner' : 'interview';
+      setSession({ token: data.token, role, mode: 'cloudflare-edge' });
+      return { ok: true, role, mode: 'cloudflare-edge' };
     }
-    return { ok: false, error: (data && data.error) || 'Invalid passcode.' };
+    return { ok: false, error: (data && data.error) || 'Incorrect passcode.' };
   } catch {
-    // Local preview fallback (python3 -m http.server) or before env secret is configured
-    const localAccepted = ['bison-ops-2027', 'dar-command', 'howard-dar'];
-    if (localAccepted.includes(clean.toLowerCase())) {
-      setAuthToken('local-preview-session');
-      return { ok: true, mode: 'local-sandbox' };
+    // Local python3 -m http.server preview fallback
+    const lower = clean.toLowerCase();
+    if (lower === 'bison-ops-2027' || lower === 'dar-command') {
+      const role = requestedMode === 'interview' ? 'interview' : 'owner';
+      setSession({ token: 'local-preview-owner', role, mode: 'local-sandbox' });
+      return { ok: true, role, mode: 'local-sandbox' };
     }
-    return { ok: false, error: 'Local preview passcode is "bison-ops-2027" (or set DAR_COMMAND_PASSCODE in Cloudflare).' };
+    if (lower === 'demo2027' || lower === 'interview') {
+      setSession({ token: 'local-preview-interview', role: 'interview', mode: 'local-sandbox' });
+      return { ok: true, role: 'interview', mode: 'local-sandbox' };
+    }
+    return { ok: false, error: 'Incorrect passcode. Check your Owner or Interview passcode and try again.' };
   }
 }
 
-// Optional Cloudflare D1 cloud sync (pull & push)
 export async function pullCloudState() {
-  const token = getAuthToken();
-  if (!token || token === 'local-preview-session') return { ok: false, mode: 'local' };
+  const sess = getSession();
+  if (!sess || sess.role !== 'owner' || sess.token.startsWith('local-preview')) {
+    return { ok: false, mode: 'local' };
+  }
   try {
     const res = await fetch('/api/dar-state', {
-      headers: { Authorization: `Bearer ${token}` }
+      headers: { Authorization: `Bearer ${sess.token}` }
     });
     if (!res.ok) return { ok: false, mode: 'local' };
     const data = await res.json();
     if (data && data.ok && data.state) {
-      return { ok: true, mode: data.storage || 'cloudflare-d1', state: data.state };
+      return { ok: true, mode: data.storage || 'cloudflare-d1', state: mergeWithSeed(data.state) };
     }
     return { ok: true, mode: data.storage || 'cloudflare-d1', state: null };
   } catch {
@@ -142,14 +171,16 @@ export async function pullCloudState() {
 }
 
 export async function pushCloudState(state) {
-  const token = getAuthToken();
-  if (!token || token === 'local-preview-session') return { ok: false, mode: 'local' };
+  const sess = getSession();
+  if (!sess || sess.role !== 'owner' || sess.token.startsWith('local-preview')) {
+    return { ok: false, mode: 'local' };
+  }
   try {
     const res = await fetch('/api/dar-state', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`
+        Authorization: `Bearer ${sess.token}`
       },
       body: JSON.stringify({ state })
     });

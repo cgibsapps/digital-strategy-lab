@@ -1,6 +1,6 @@
-// Cloudflare Pages Function: /api/dar-auth
-// Validates passcode against env.DAR_COMMAND_PASSCODE (set in Cloudflare Pages > Settings > Environment Variables)
-// Returns a signed HMAC session token so work & home browsers can sync securely via /api/dar-state
+// Cloudflare Pages Function: /api/dar-auth (v2 Dual-Tier Passcode Auth)
+// - DAR_COMMAND_PASSCODE: Full Owner Mode (live private data + D1 sync + can toggle Interview Mode on/off)
+// - DAR_INTERVIEW_PASSCODE: Easy Interview Mode passcode (hard-locked to scrubbed Interview Demo; zero live D1 access)
 
 async function signToken(secret, payload) {
   const enc = new TextEncoder();
@@ -23,16 +23,31 @@ export async function onRequestPost(context) {
   try {
     const body = await request.json();
     const submitted = String(body.passcode || '').trim();
-    const expected = String(env.DAR_COMMAND_PASSCODE || 'bison-ops-2027').trim();
+    const requestedMode = String(body.requestedMode || 'owner').toLowerCase();
 
-    if (!submitted || submitted !== expected) {
+    const ownerPass = String(env.DAR_COMMAND_PASSCODE || 'bison-ops-2027').trim();
+    const interviewPass = String(env.DAR_INTERVIEW_PASSCODE || 'demo2027').trim();
+    const signingKey = ownerPass + '::dar-session-v2';
+
+    let role = null;
+    if (submitted && submitted === ownerPass) {
+      role = requestedMode === 'interview' ? 'interview' : 'owner';
+    } else if (submitted && submitted === interviewPass) {
+      role = 'interview';
+    }
+
+    if (!role) {
       return new Response(JSON.stringify({ ok: false, error: 'Incorrect passcode.' }), { status: 401, headers });
     }
 
-    const payload = JSON.stringify({ sub: 'dar-owner', exp: Date.now() + 1000 * 60 * 60 * 24 * 14 });
-    const token = await signToken(expected + '::dar-session-v1', payload);
+    const payload = JSON.stringify({
+      sub: role === 'owner' ? 'dar-owner' : 'dar-interview-guest',
+      role,
+      exp: Date.now() + 1000 * 60 * 60 * 24 * (role === 'owner' ? 14 : 1)
+    });
+    const token = await signToken(signingKey, payload);
 
-    return new Response(JSON.stringify({ ok: true, token }), { status: 200, headers });
+    return new Response(JSON.stringify({ ok: true, role, token }), { status: 200, headers });
   } catch {
     return new Response(JSON.stringify({ ok: false, error: 'Invalid request body.' }), { status: 400, headers });
   }

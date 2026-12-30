@@ -1,46 +1,39 @@
-# DAR Digital Ops Command Workbench — Plain-English Guide & User Manual
+# DAR Digital Ops Command Workbench (v2) — Plain-English Guide & User Manual
 
 ## 1. What the Project Is (Plain-English Overview)
-The **DAR Digital Ops Command Workbench** (`/dar-command/`) is a hidden, password-gated operational dashboard built for managing a 3-domain university advancement web ecosystem (`alum.howard.edu`, `giving.howard.edu`, `dar.howard.edu`), Mailchimp alumni email campaigns, asynchronous stakeholder outreach, and monthly executive reporting from one screen.
+The **DAR Digital Ops Command Workbench** (`/dar-command/`) is a hidden, password-protected daily command center for running a 3-domain university advancement web ecosystem (`alum.howard.edu`, `giving.howard.edu`, `dar.howard.edu`), Mailchimp newsletters, async colleague requests, org/knowledge management, and monthly executive reporting.
 
-* **The Problem It Solves:** In a niche solo web role where 95% of the week is spent waiting on colleagues across seven teams, reactive inbox checking keeps work invisible and forces unnecessary hallway or in-person chasing.
-* **The Core "Aha" Moment:** Flip one switch in the top bar (or launch directly from the lock screen) to turn on **Interview Mode**, which scrubs colleague names, emails, donor names, and sensitive figures live—transforming your real daily work engine into an instant, NDA-safe portfolio demonstration.
+* **What Changed in v2:**
+  * **Every Mode Is Password-Protected:** Both **Owner Workspace** (`DAR_COMMAND_PASSCODE`) and **Interview Demo Mode** (`DAR_INTERVIEW_PASSCODE`, an easy demo password) require authentication. Signing in with the Interview passcode locks Interview Mode ON in an isolated sandbox and blocks access to your live Cloudflare D1 database.
+  * **Clean Lock/Unlock Behavior:** The login screen vanishes completely on unlock and returns instantly when clicking **Lock**.
+  * **Distinct Color Coding & Sub-View Focus Pills:** Every tab has its own signature color, every module inside a tab has a color-coded header band and section number, and multi-module pages include focus pills so you can view one section at a time.
+  * **Self-Service `+ Add / Smart Paste` Intake:** Paste raw Outlook emails, Teams messages, or Wrike requests to auto-extract colleague, page, URL, channel, and due date — zero coding required to add or edit tasks, pages, colleagues, staff, events, or non-task notes.
+  * **Per-Page Built-In Tutorials:** Every tab starts with a collapsible **? Page Guide** showing what the page is for, a color key of its sections, and a 3-step routine.
 
 ## 2. Why It Works
-* **Async-First Design (Replacing Meetings & Hallway Chasing):** Every request uses structured 2-minute fill-in-the-blank submission kits and a calm 5-stage follow-up ladder (`Day 0 Warm Request` → `Day 2 Casual Bump` → `Day 4 Friendly Bump` → `Day 8 Firm Deadline + Default Action` → `Day 12 Polite Manager CC / Blocker Log`). Colleagues get crystal-clear prompts they can answer in two minutes, and delays are objectively logged rather than silently falling on you.
-* **Zero-Waiting Productivity:** Even when colleagues are slow to reply, the **Independent Solo Cleanup Queue** (seeded from your 709-URL sitemap audit and live screenshots) always gives you high-value, visible wins you can ship solo.
-* **Executive Visibility Without Scope Creep:** The **Monthly 1-Page Impact Brief** turns GA4 snapshots, Mailchimp Open/CTR rates, solo technical fixes, and async hours saved into a calm, printable PDF or email summary that makes the business case for compensation growth and fully remote flexibility.
+* **Zero Dependency on Code Edits for Daily Work:** All operational lists (pages, solo cleanup queue, colleague requests, gatekeepers, 7-team roster, meeting cadence, annual calendar anchors, Mailchimp campaigns, and non-task Knowledge Notes) live inside editable workspace state that persists to `localStorage` and optionally syncs across devices via Cloudflare D1.
+* **Built-In Interview Safety:** Even if you hand an interviewer the easy Interview passcode during a live screen share, the backend token has `role: "interview"` — meaning it cannot turn off scrubbing or pull your private live D1 database.
 
 ## 3. How It Works Under the Hood
-* **Hidden Route Architecture:** Lives at `/dar-command/` with `<meta name="robots" content="noindex, nofollow">` and zero links in `index.html`, `hub.js`, `assets/lab-workbench-registry.js`, or `_redirects`.
-* **Modular Client-Side Files (`dar-command/js/`):**
-  * `data/ecosystemData.js` — Tracked pages across all 3 domains, Q8 team-embed checklist, Q11 709-URL sitemap cleanup queue, and Q12 missing-content matrix.
-  * `data/orgData.js` — 7 DAR teams, 26+ staff with `Profiles.Howard.edu` audit flags, key gatekeepers, meeting cadence, and Interview Mode scrubbing maps.
-  * `data/calendarMailData.js` — 12-month annual calendar anchored to real 2024–2026 sitemap campaigns and confirmed 2027 dates, Q14 lead times (24w / 10w / 8w / 4w), seasonal swap playbooks, and Mailchimp QA/segments.
-  * `data/opsTemplatesData.js` — 8 Outlook/Teams outreach templates, 5-stage escalation ladder, 4 self-serve async kits, 10-row JD scorecard, Friction Log, and FY26 GA4 baselines.
-  * `engine/privacyEngine.js` — Real-time Interview Mode anonymizer (Default: scrubs staff/leadership names, emails, donor names & dollar totals; Optional toggle: full Meridian University white-label).
-  * `engine/dailyAdvisor.js` — Date-aware daily page recommendation engine, lead-time clock calculator, and automatic Day 2/4/8/12 escalation resolver.
-  * `engine/stateStore.js` — Automatic browser `localStorage` persistence, JSON backup export/import, and Cloudflare D1/KV cloud sync adapter.
-* **Serverless Sync & Auth (`functions/api/` + `docs/`):**
-  * `functions/api/dar-auth.js` — Verifies passcode against Cloudflare env var `DAR_COMMAND_PASSCODE` (falls back to `bison-ops-2027` locally) and issues an HMAC-signed session token.
-  * `functions/api/dar-state.js` — Syncs your workspace JSON to Cloudflare D1 (`DAR_COMMAND_DB`) or KV (`DAR_COMMAND_KV`) so your work computer and home Mac stay in sync.
-  * `docs/dar-command-d1-schema.sql` — Single-table SQL schema for Cloudflare D1.
+* **Client Modules (`dar-command/js/`):**
+  * `data/orgData.js`, `data/ecosystemData.js`, `data/calendarMailData.js`, `data/opsTemplatesData.js`, `data/tutorialsData.js` — Seed data, color themes, per-page tutorials, and non-task Knowledge Vault defaults.
+  * `engine/smartParser.js` — Client-side parser that reads pasted Outlook/Teams/Wrike text and extracts titles, dates, URLs, channels, matched colleagues, and matched pages locally.
+  * `engine/modalController.js` — Drives the universal `+ Add / Smart Paste` modal plus inline editors for Pages, Key Colleagues (including custom Interview Mode aliases), Team Staff, Meetings, and Non-Task Knowledge Notes.
+  * `engine/privacyEngine.js` — Live Interview Mode scrubber covering built-in rosters plus any custom colleague aliases you add later.
+  * `engine/dailyAdvisor.js` — Date-aware daily page advisor, lead-time clock, and Day 0 → 2 → 4 → 8 → 12 escalation calculator.
+  * `engine/stateStore.js` — Dual-role session handling (`owner` vs `interview`), `localStorage` persistence, JSON export/import, and Cloudflare D1 sync.
+* **Cloudflare Pages Functions (`functions/api/`):**
+  * `dar-auth.js` — Checks `DAR_COMMAND_PASSCODE` (Owner) and `DAR_INTERVIEW_PASSCODE` (Interview Demo) and returns an HMAC-signed token carrying `role`.
+  * `dar-state.js` — Enforces `role === 'owner'` before reading or writing Cloudflare D1 (`DAR_COMMAND_DB`).
 
-## 4. Step-by-Step Instructions for Every Section
-1. **Lock Screen:** Enter your passcode to unlock your real workspace, OR click **Launch Interview Mode** / **Full White-Label Demo** to enter with sensitive details scrubbed before anything renders.
-2. **Top Command Bar:** Use **Active Date** (or **Jump Season...**) to test any week of the year. Click **Interview Mode: OFF/ON** at any moment to scrub/unscrub live.
-3. **Tab 1 — 9 AM Brief:** Your morning home screen showing (1) overdue follow-up nudges, (2) daily seasonal page suggestions, (3) Mailchimp countdown & QA progress, (4) upcoming 24w/8w outreach triggers and logged blockers, and (5) 1-click Outlook/Teams outreach launchers.
-4. **Tab 2 — Web Ecosystem & Cleanup:** Filter pages by domain or health state, check off **Team block live** as you roll out the Institutional Stewardship template across 10 key pages, click **Mark Updated** to increment your monthly counter, and work through the **Independent Solo Cleanup Queue** during downtime.
-5. **Tab 3 — Outreach & Follow-Ups:** Pick any of the 8 templates + recipient + page, then click **Open in Outlook (`mailto`)**, **Copy Short Teams Ping**, or **+ Log Sent & Start Clock** to arm the automatic Day 2/4/8/12 ladder. Use the bottom **Self-Serve Kits** to paste 2-minute intake prompts into Teams or email.
-6. **Tab 4 — Mailchimp & Email:** Track the active *Beyond the Yard* issue, complete the 8-point Pre-Flight QA Checklist, click **Mark Sent & Trigger Web Sync** to pair email sends with web archive updates, review the 7-tag cleanup plan and 5 missing email pitches, and paste any story into the **Cross-Channel Repurposing Helper** for instant Drupal + UTM-tagged Mailchimp + Sidebar copy.
-7. **Tab 5 — Staff, Teams & Cadence:** Reference gatekeeper reach playbooks, check off **Running Async** as you shift teams off in-person meetings, and audit missing `Profiles.Howard.edu` staff across all 7 DAR units.
-8. **Tab 6 — Annual Calendar & Playbooks:** Inspect all 12 months with auto-calculated "First Reach-Out" dates (based on your 24w/10w/8w/4w rules) and follow the 6 Seasonal Content Swap Playbooks.
-9. **Tab 7 — Impact Brief & Receipts:** Update monthly GA4, Mailchimp, and ops totals, then click **Print / Save 1-Page PDF** or **Copy Executive Email** to send leadership a crisp monthly brief. Use the **JD Scorecard** and **CMS Friction & OUC Ticket Log** to track permission blockers objectively.
-10. **Tab 8 — Sync & Guardrails:** Fine-tune Interview Mode options, export/import JSON backups, trigger manual cloud sync, or reset to seed data.
+## 4. Step-by-Step Instructions
+1. **Signing In:** Pick **Owner Workspace** (your main password) or **Interview Demo Mode** (your easy interview password) and unlock. Local preview defaults: Owner `bison-ops-2027`, Interview `demo2027`.
+2. **Reading Any Page's Tutorial:** Open or collapse the **? Page Guide** bar at the top of any tab for a color key and 3-step routine (remembers your preference per tab).
+3. **Adding or Smart-Pasting New Work:** Click **`+ Add / Smart Paste`** in the top bar, choose a type (or paste a Wrike/Outlook/Teams request and click **Auto-Detect Category + Fill**), verify the pre-filled fields, and save.
+4. **Updating Key Colleagues, Staff & Non-Task Details:** Open **Tab 5 (Staff, Teams & Notes)** to edit/add Gatekeepers (with custom Interview Mode aliases), toggle `On Site / Missing Profile` on team rosters, edit recurring meetings, or manage non-task reference rules inside the **Knowledge Vault**.
+5. **Locking Before Stepping Away or Interviewing:** Click **Lock** in the top-right bar to clear the session and bring back the login screen immediately.
 
 ## 5. Key Jargon Decoded
-* **UTM Parameters (`utm_source`, `utm_medium`, `utm_campaign`):** Short tracking tags added to the end of a link in Mailchimp so Google Analytics can prove how many website visits came from your newsletter.
-* **CTR (Click-Through Rate):** The percentage of email recipients who clicked at least one link—much more reliable than Open Rate, which Apple Mail Privacy Protection inflates.
-* **Canonical URL:** The single "official" web address search engines should index when duplicate pages exist across domains (such as `dar.howard.edu` vs. `giving.howard.edu`).
-* **HMAC Session Token:** A tamper-proof digital pass signed on Cloudflare's server after you enter your passcode so your browser can save updates securely without exposing your password.
-* **Cloudflare D1:** Cloudflare's free serverless SQLite database that syncs your dashboard JSON cleanly across work and home computers.
+* **Role-Enforced HMAC Token:** A signed digital pass created on Cloudflare's server that records whether you signed in as `owner` or `interview`, preventing demo sessions from ever reading private database records.
+* **Smart Paste Parser:** Lightweight browser pattern-matching code that spots names, dates, URLs, and keywords in copied emails so you don't have to retype form fields manually.
+* **Knowledge Vault (Non-Task Details):** Reference storage for persistent facts (who controls tool access, routing rules, Drupal limits, contractor contacts) that don't belong on a to-do list.

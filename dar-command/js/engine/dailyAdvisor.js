@@ -1,4 +1,4 @@
-// Date-Aware Daily Page Advisor, Lead-Time Clock & Q21 5-Stage Escalation Calculator
+// Date-Aware Daily Page Advisor, Lead-Time Clock & Q21 5-Stage Escalation Calculator v2
 
 import { ANNUAL_CALENDAR, SEASONAL_PLAYBOOKS } from '../data/calendarMailData.js';
 import { ESCALATION_STAGES } from '../data/opsTemplatesData.js';
@@ -30,7 +30,6 @@ export function subtractWeeks(isoStr, weeks) {
   return `${yyyy}-${mm}-${dd}`;
 }
 
-// Compute exact Q21 escalation stage based on days elapsed since sentDate
 export function getEscalationStatus(outreachItem, simDateIso) {
   if (outreachItem.status === 'Received' || outreachItem.status === 'Published') {
     return {
@@ -72,17 +71,16 @@ export function getEscalationStatus(outreachItem, simDateIso) {
   };
 }
 
-// Generate concrete daily page recommendations based on simulated date, active season & page backlog
 export function buildDailyBrief(state) {
   const simDate = state.simDate || '2026-12-30';
   const d = parseIsoDate(simDate);
   const month = d.getMonth() + 1;
   const day = d.getDate();
 
-  const monthObj = ANNUAL_CALENDAR.find(c => c.month === month) || ANNUAL_CALENDAR[0];
+  const calendarList = (state.annualCalendar && state.annualCalendar.length) ? state.annualCalendar : ANNUAL_CALENDAR;
+  const monthObj = calendarList.find(c => c.month === month) || calendarList[0];
 
-  // Match active seasonal playbook
-  let activePlaybook = SEASONAL_PLAYBOOKS[3]; // Quiet Weeks default
+  let activePlaybook = SEASONAL_PLAYBOOKS[3];
   if (month === 1 || month === 2 || (month === 3 && day <= 15)) activePlaybook = SEASONAL_PLAYBOOKS[0];
   else if ((month === 3 && day > 15) || month === 4 || (month === 5 && day <= 25)) activePlaybook = SEASONAL_PLAYBOOKS[1];
   else if (month === 6) activePlaybook = SEASONAL_PLAYBOOKS[2];
@@ -90,10 +88,8 @@ export function buildDailyBrief(state) {
   else if ((month === 8 && day >= 15) || month === 9 || month === 10) activePlaybook = SEASONAL_PLAYBOOKS[4];
   else if (month === 11 || (month === 12 && day <= 20)) activePlaybook = SEASONAL_PLAYBOOKS[5];
 
-  // Top 3 Daily Page Suggestions
   const suggestions = [];
 
-  // Hard real-world trigger: Dec 30–Jan 3 Charter Day $550 -> $750 Early Bird flip
   if ((month === 12 && day >= 28) || (month === 1 && day <= 5)) {
     suggestions.push({
       priority: 'URGENT',
@@ -104,7 +100,6 @@ export function buildDailyBrief(state) {
     });
   }
 
-  // Urgent backlog pages
   const urgentPages = state.pages.filter(p => p.status === 'Urgent Fix' && p.id !== 'pg-cd-home' && p.id !== 'pg-cd-dinner');
   for (const p of urgentPages.slice(0, 2)) {
     suggestions.push({
@@ -116,7 +111,6 @@ export function buildDailyBrief(state) {
     });
   }
 
-  // Seasonal peak pages for current month
   const seasonalPages = state.pages.filter(p => p.peakMonths && p.peakMonths.includes(month) && p.status !== 'Healthy');
   for (const p of seasonalPages) {
     if (suggestions.length >= 4) break;
@@ -131,7 +125,6 @@ export function buildDailyBrief(state) {
     }
   }
 
-  // Downtime solo win suggestion if quiet window
   if (monthObj.isDowntime) {
     const nextSolo = state.cleanupQueue.find(c => !c.done);
     if (nextSolo) {
@@ -145,11 +138,10 @@ export function buildDailyBrief(state) {
     }
   }
 
-  // Upcoming outreach lead-time alerts (first reach-out dates within +/- 21 days of simDate)
   const outreachTriggers = [];
-  for (const cal of ANNUAL_CALENDAR) {
-    for (const anc of cal.anchors) {
-      const firstReachOut = subtractWeeks(anc.date, anc.leadWeeks);
+  for (const cal of calendarList) {
+    for (const anc of (cal.anchors || [])) {
+      const firstReachOut = subtractWeeks(anc.date, anc.leadWeeks || 8);
       const diff = daysBetween(simDate, firstReachOut);
       if (diff >= -21 && diff <= 21) {
         outreachTriggers.push({
@@ -162,7 +154,6 @@ export function buildDailyBrief(state) {
   }
   outreachTriggers.sort((a, b) => a.daysUntilOutreach - b.daysUntilOutreach);
 
-  // Mailchimp countdown
   const mailDaysLeft = daysBetween(simDate, state.mailchimp.targetSendDate);
 
   return {

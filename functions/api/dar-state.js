@@ -1,11 +1,10 @@
-// Cloudflare Pages Function: /api/dar-state
-// Persists dashboard state in Cloudflare D1 (binding: DAR_COMMAND_DB) or KV (binding: DAR_COMMAND_KV)
-// Authenticated via the Bearer token issued by /api/dar-auth
+// Cloudflare Pages Function: /api/dar-state (v2 Role-Enforced Cloud Sync)
+// Strictly requires role === 'owner' token before reading or writing private Cloudflare D1 / KV state.
 
-async function verifyToken(secret, token) {
+async function verifyOwnerToken(secret, token) {
   try {
     const [payloadB64, sigB64] = String(token || '').split('.');
-    if (!payloadB64 || !sigB64) return false;
+    if (!payloadB64 || !sigB64) return { ok: false, role: null };
     const payloadStr = atob(payloadB64);
     const enc = new TextEncoder();
     const key = await crypto.subtle.importKey(
@@ -17,27 +16,31 @@ async function verifyToken(secret, token) {
     );
     const sigBytes = Uint8Array.from(atob(sigB64), c => c.charCodeAt(0));
     const valid = await crypto.subtle.verify('HMAC', key, sigBytes, enc.encode(payloadStr));
-    if (!valid) return false;
+    if (!valid) return { ok: false, role: null };
     const parsed = JSON.parse(payloadStr);
-    return parsed && parsed.exp > Date.now();
+    if (!parsed || parsed.exp <= Date.now()) return { ok: false, role: null };
+    return { ok: true, role: parsed.role || 'owner' };
   } catch {
-    return false;
+    return { ok: false, role: null };
   }
 }
 
 export async function onRequest(context) {
   const { request, env } = context;
   const headers = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
-  const secret = String(env.DAR_COMMAND_PASSCODE || 'bison-ops-2027').trim() + '::dar-session-v1';
+  const secret = String(env.DAR_COMMAND_PASSCODE || 'bison-ops-2027').trim() + '::dar-session-v2';
 
   const auth = request.headers.get('Authorization') || '';
   const token = auth.replace(/^Bearer\s+/i, '').trim();
-  const isAuthed = await verifyToken(secret, token);
-  if (!isAuthed) {
+  const check = await verifyOwnerToken(secret, token);
+
+  if (!check.ok) {
     return new Response(JSON.stringify({ ok: false, error: 'Unauthorized' }), { status: 401, headers });
   }
+  if (check.role !== 'owner') {
+    return new Response(JSON.stringify({ ok: false, error: 'Interview sessions run in isolated sandbox mode.' }), { status: 403, headers });
+  }
 
-  // Health / GET
   if (request.method === 'GET') {
     try {
       if (env.DAR_COMMAND_DB) {
@@ -52,7 +55,7 @@ export async function onRequest(context) {
         }), { status: 200, headers });
       }
       if (env.DAR_COMMAND_KV) {
-        const raw = await env.DAR_COMMAND_KV.get('dar_workspace_state_v1');
+        const raw = await env.DAR_COMMAND_KV.get('dar_workspace_state_v2');
         return new Response(JSON.stringify({
           ok: true,
           storage: 'cloudflare-kv',
@@ -65,7 +68,6 @@ export async function onRequest(context) {
     }
   }
 
-  // POST save
   if (request.method === 'POST') {
     try {
       const body = await request.json();
@@ -79,7 +81,7 @@ export async function onRequest(context) {
         return new Response(JSON.stringify({ ok: true, storage: 'cloudflare-d1', updatedAt: now }), { status: 200, headers });
       }
       if (env.DAR_COMMAND_KV) {
-        await env.DAR_COMMAND_KV.put('dar_workspace_state_v1', stateJson);
+        await env.DAR_COMMAND_KV.put('dar_workspace_state_v2', stateJson);
         return new Response(JSON.stringify({ ok: true, storage: 'cloudflare-kv', updatedAt: now }), { status: 200, headers });
       }
       return new Response(JSON.stringify({ ok: true, storage: 'local-only' }), { status: 200, headers });
