@@ -1,39 +1,40 @@
-# DAR Digital Ops Command Workbench (v2) — Plain-English Guide & User Manual
+# DAR Digital Ops Command Workbench (v3) — Plain-English Guide & User Manual
 
 ## 1. What the Project Is (Plain-English Overview)
-The **DAR Digital Ops Command Workbench** (`/dar-command/`) is a hidden, password-protected daily command center for running a 3-domain university advancement web ecosystem (`alum.howard.edu`, `giving.howard.edu`, `dar.howard.edu`), Mailchimp newsletters, async colleague requests, org/knowledge management, and monthly executive reporting.
+The **DAR Digital Ops Command Workbench** (`/dar-command/`) is a hidden, password-protected daily command center for running a 3-domain university advancement web ecosystem (`alum.howard.edu`, `giving.howard.edu`, `dar.howard.edu`), Mailchimp newsletters, async colleague requests, org/knowledge management, and executive proof reporting.
 
-* **What Changed in v2:**
-  * **Every Mode Is Password-Protected:** Both **Owner Workspace** (`DAR_COMMAND_PASSCODE`) and **Interview Demo Mode** (`DAR_INTERVIEW_PASSCODE`, an easy demo password) require authentication. Signing in with the Interview passcode locks Interview Mode ON in an isolated sandbox and blocks access to your live Cloudflare D1 database.
-  * **Clean Lock/Unlock Behavior:** The login screen vanishes completely on unlock and returns instantly when clicking **Lock**.
-  * **Distinct Color Coding & Sub-View Focus Pills:** Every tab has its own signature color, every module inside a tab has a color-coded header band and section number, and multi-module pages include focus pills so you can view one section at a time.
-  * **Self-Service `+ Add / Smart Paste` Intake:** Paste raw Outlook emails, Teams messages, or Wrike requests to auto-extract colleague, page, URL, channel, and due date — zero coding required to add or edit tasks, pages, colleagues, staff, events, or non-task notes.
-  * **Per-Page Built-In Tutorials:** Every tab starts with a collapsible **? Page Guide** showing what the page is for, a color key of its sections, and a 3-step routine.
+* **What's New in v3:**
+  * **Automatic Completed Work Ledger:** Checking off a Solo Cleanup fix, marking a Web Page updated, marking a Colleague Request received, flipping a Team-Contact Embed live, marking a Mailchimp issue sent, adding a staff profile to `Meet the Team`, or shifting a team meeting to Async automatically logs a timestamped entry—complete with category, domain, estimated time saved, and **Before → After** proof.
+  * **Dashboard ROI & Autonomy Telemetry:** Tracks your **Proactive Ownership Rate (%)**, **Meeting & Chasing Hours Reclaimed**, **Zero-Waiting Solo Wins**, and **Before → After Receipts** across any selected date range.
+  * **Date-Range Multi-Format Export Studio:** Pick any Start/End date + audience context (*Manager 1:1*, *Raise / Remote-Work Case*, *Division Recap*, or *Interview Portfolio Walkthrough*) and export everything completed in that window as a **Summary Email**, **Styled PDF**, **Excel/Google Sheets `.csv`**, **Plain-Text / Markdown Document (`.txt` / `.md`)**, or **Standalone `.html` Report**—all automatically respecting **Interview Mode** scrubbing.
 
 ## 2. Why It Works
-* **Zero Dependency on Code Edits for Daily Work:** All operational lists (pages, solo cleanup queue, colleague requests, gatekeepers, 7-team roster, meeting cadence, annual calendar anchors, Mailchimp campaigns, and non-task Knowledge Notes) live inside editable workspace state that persists to `localStorage` and optionally syncs across devices via Cloudflare D1.
-* **Built-In Interview Safety:** Even if you hand an interviewer the easy Interview passcode during a live screen share, the backend token has `role: "interview"` — meaning it cannot turn off scrubbing or pull your private live D1 database.
+* **Kills Institutional Amnesia:** Six months after you fix a broken event page, clean up 16 dummy URLs, or modernize a Mailchimp workflow, organizations tend to assume *"it was always like that."* Logging permanent **Before → After** receipts and exporting clean date-range reports makes your impact impossible to overlook during performance reviews, raise conversations, or remote-work requests.
+* **Proves Autonomous, Remote-Ready Execution:** Highlighting your **Proactive %** and **Meeting Hours Reclaimed** demonstrates that your system runs cleanly without hand-holding or in-person hallway chasing.
+* **Every Mode Protected:** Both **Owner Workspace** (`DAR_COMMAND_PASSCODE`) and **Interview Demo Mode** (`DAR_INTERVIEW_PASSCODE`) require a password, and Interview sessions stay hard-locked in anonymized sandbox mode away from your live Cloudflare D1 database.
 
 ## 3. How It Works Under the Hood
 * **Client Modules (`dar-command/js/`):**
-  * `data/orgData.js`, `data/ecosystemData.js`, `data/calendarMailData.js`, `data/opsTemplatesData.js`, `data/tutorialsData.js` — Seed data, color themes, per-page tutorials, and non-task Knowledge Vault defaults.
-  * `engine/smartParser.js` — Client-side parser that reads pasted Outlook/Teams/Wrike text and extracts titles, dates, URLs, channels, matched colleagues, and matched pages locally.
-  * `engine/modalController.js` — Drives the universal `+ Add / Smart Paste` modal plus inline editors for Pages, Key Colleagues (including custom Interview Mode aliases), Team Staff, Meetings, and Non-Task Knowledge Notes.
-  * `engine/privacyEngine.js` — Live Interview Mode scrubber covering built-in rosters plus any custom colleague aliases you add later.
-  * `engine/dailyAdvisor.js` — Date-aware daily page advisor, lead-time clock, and Day 0 → 2 → 4 → 8 → 12 escalation calculator.
-  * `engine/stateStore.js` — Dual-role session handling (`owner` vs `interview`), `localStorage` persistence, JSON export/import, and Cloudflare D1 sync.
+  * `data/orgData.js`, `data/ecosystemData.js`, `data/calendarMailData.js`, `data/opsTemplatesData.js`, `data/tutorialsData.js` — Seed data, color themes, per-page tutorials, and non-task Knowledge Vault entries.
+  * `engine/exportEngine.js` — Date-range ledger filtering, ROI math (`Proactive %`, `Hours Reclaimed`, category distribution), and 5 export generators (`buildSummaryEmail`, `buildStyledReportHtml`, `buildCsvExport`, `buildTextOrMarkdownDoc`).
+  * `engine/stateStore.js` — v3 workspace persistence with `completedLog`, `recordCompletion()`, `removeCompletionByRef()`, seamless v2→v3 localStorage upgrade, dual-role auth, and Cloudflare D1 sync.
+  * `engine/smartParser.js` & `engine/modalController.js` — Universal **`+ Add / Smart Paste`** modal (now including `7. Completed Win`) and inline editors for pages, colleagues, staff, meetings, non-task notes, and Before→After receipts.
+  * `engine/privacyEngine.js` & `engine/dailyAdvisor.js` — Live Interview Mode anonymizer (applied to every screen AND every exported document) + seasonal daily advisor and 5-stage escalation clock.
 * **Cloudflare Pages Functions (`functions/api/`):**
-  * `dar-auth.js` — Checks `DAR_COMMAND_PASSCODE` (Owner) and `DAR_INTERVIEW_PASSCODE` (Interview Demo) and returns an HMAC-signed token carrying `role`.
-  * `dar-state.js` — Enforces `role === 'owner'` before reading or writing Cloudflare D1 (`DAR_COMMAND_DB`).
+  * `dar-auth.js` & `dar-state.js` — Role-enforced dual-passcode authentication (`owner` vs `interview`) and Cloudflare D1 state syncing.
 
-## 4. Step-by-Step Instructions
-1. **Signing In:** Pick **Owner Workspace** (your main password) or **Interview Demo Mode** (your easy interview password) and unlock. Local preview defaults: Owner `bison-ops-2027`, Interview `demo2027`.
-2. **Reading Any Page's Tutorial:** Open or collapse the **? Page Guide** bar at the top of any tab for a color key and 3-step routine (remembers your preference per tab).
-3. **Adding or Smart-Pasting New Work:** Click **`+ Add / Smart Paste`** in the top bar, choose a type (or paste a Wrike/Outlook/Teams request and click **Auto-Detect Category + Fill**), verify the pre-filled fields, and save.
-4. **Updating Key Colleagues, Staff & Non-Task Details:** Open **Tab 5 (Staff, Teams & Notes)** to edit/add Gatekeepers (with custom Interview Mode aliases), toggle `On Site / Missing Profile` on team rosters, edit recurring meetings, or manage non-task reference rules inside the **Knowledge Vault**.
-5. **Locking Before Stepping Away or Interviewing:** Click **Lock** in the top-right bar to clear the session and bring back the login screen immediately.
+## 4. Step-by-Step Instructions for the Completed Ledger & Export Studio
+1. **Work Normally Across Tabs 1–5:** Every time you check off a Solo Cleanup item, click **Mark Updated** on a page, click **Mark Received** on a colleague request, flip **Team block live**, click **Mark Sent & Trigger Web Sync** on Mailchimp, toggle a staff profile **On Site**, or check **Running Async** on a meeting, it automatically writes a timestamped entry to **Tab 7 (Completed, Export & Impact)**.
+2. **Enrich Major Wins with Before → After Proof:** Open **Tab 7 → Section 1 (Completed Work Ledger)** and click **Edit** on any win (or click **`+ Log Completed Win`** for ad-hoc work) to record what was broken *Before* and what is live *After*.
+3. **Export Everything Handled Between Two Dates:** In **Tab 7 → Section 2 (Date-Range Export Studio)**:
+   * Pick **Start Date** and **End Date** (or click a 1-click preset like *Last 7 Days*, *Active Month*, *Q1 2027*, or *All Time*).
+   * Choose your **Audience / Context Tone** (*Manager 1:1*, *Raise / Remote-Work Case*, *Division Recap*, or *Interview Walkthrough*).
+   * Toggle **Before → After Proof**, **GA4 & Mailchimp KPIs**, and **Friction / OUC Dependencies** on or off.
+   * Preview live as Email, Styled Report, or Plain Text, then click **Print / Save Styled PDF**, **Copy Summary Email**, **Open Email in Outlook**, **Download Spreadsheet (.csv)**, **Download Text / Markdown (.txt / .md)**, or **Download Standalone HTML Report**.
+4. **Sync to Your Monthly 1-Page Brief:** Click **Sync Totals to Monthly Brief** to auto-populate Section 3's counters directly from your chosen date window.
 
 ## 5. Key Jargon Decoded
-* **Role-Enforced HMAC Token:** A signed digital pass created on Cloudflare's server that records whether you signed in as `owner` or `interview`, preventing demo sessions from ever reading private database records.
-* **Smart Paste Parser:** Lightweight browser pattern-matching code that spots names, dates, URLs, and keywords in copied emails so you don't have to retype form fields manually.
-* **Knowledge Vault (Non-Task Details):** Reference storage for persistent facts (who controls tool access, routing rules, Drupal limits, contractor contacts) that don't belong on a to-do list.
+* **Before → After Receipt:** A 2-line record capturing what a page or process looked like *before* your fix versus *after*, preventing leadership from forgetting the mess you solved.
+* **Proactive Ownership Rate (%):** The share of your completed work that you identified and shipped on your own versus waiting on someone else to submit a ticket.
+* **UTF-8 BOM CSV:** A spreadsheet format with an invisible encoding marker at the start so Microsoft Excel and Google Sheets display dashes, arrows, and accents cleanly without garbled characters.
+* **Role-Enforced HMAC Token:** A signed Cloudflare session pass that ensures Interview Mode passcodes can never unlock private live data or disable name scrubbing.

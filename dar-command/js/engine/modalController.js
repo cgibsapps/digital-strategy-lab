@@ -2,6 +2,8 @@
 
 import { escapeHtml } from './privacyEngine.js';
 import { smartParsePaste } from './smartParser.js';
+import { COMPLETED_CATEGORIES } from './exportEngine.js';
+import { recordCompletion } from './stateStore.js';
 
 export function createModalController({ getState, persistAndRender, showToast, setActiveTab }) {
   const backdrop = document.getElementById('modalBackdrop');
@@ -63,7 +65,8 @@ export function createModalController({ getState, persistAndRender, showToast, s
       { id: 'cleanup',  label: '3. Solo Cleanup Task' },
       { id: 'mailchimp',label: '4. Mailchimp Send' },
       { id: 'calendar', label: '5. Calendar Event' },
-      { id: 'note',     label: '6. Non-Task Note' }
+      { id: 'note',     label: '6. Non-Task Note' },
+      { id: 'completed',label: '7. Completed Win' }
     ];
 
     let specificFieldsHtml = '';
@@ -197,6 +200,41 @@ export function createModalController({ getState, persistAndRender, showToast, s
           <select id="spCategory" class="select-input">
             ${['Access & Tools', 'Routing & Politics', 'Drupal / Tech Rules', 'Vendors & Contractors', 'General Reference'].map(c => `<option ${c === smartFields.category ? 'selected' : ''}>${c}</option>`).join('')}
           </select>
+        </div>
+      `;
+    } else if (smartType === 'completed') {
+      specificFieldsHtml = `
+        <div class="grid-3" style="gap:10px;">
+          <div>
+            <label class="field-label">Completion Date</label>
+            <input id="spDue" type="date" class="text-input" value="${escapeHtml(smartFields.dueDate)}">
+          </div>
+          <div>
+            <label class="field-label">Work Category</label>
+            <select id="spCompCat" class="select-input">
+              ${COMPLETED_CATEGORIES.map(c => `<option>${c}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Est. Mins Saved</label>
+            <input id="spMinsSaved" type="number" min="0" max="600" class="text-input" value="30">
+          </div>
+        </div>
+        <div class="grid-2" style="gap:10px;">
+          <div>
+            <label class="field-label">Domain / Team</label>
+            <input id="spDomain" type="text" class="text-input" value="${escapeHtml(smartFields.site + '.howard.edu')}" placeholder="giving.howard.edu / Annual Giving">
+          </div>
+          <div style="display:flex;align-items:flex-end;padding-bottom:6px;">
+            <label style="display:flex;align-items:center;gap:7px;cursor:pointer;">
+              <input id="spProactive" type="checkbox" checked>
+              <span class="small"><strong>Proactive Win</strong> (self-initiated without waiting)</span>
+            </label>
+          </div>
+        </div>
+        <div>
+          <label class="field-label">Before State (Optional — Anti-Amnesia Proof)</label>
+          <input id="spBefore" type="text" class="text-input" placeholder="What was broken, stale, or manual before you fixed it?">
         </div>
       `;
     }
@@ -367,6 +405,19 @@ export function createModalController({ getState, persistAndRender, showToast, s
             updatedAt: st.simDate
           });
           setActiveTab('staff');
+        } else if (smartType === 'completed') {
+          recordCompletion(st, {
+            date: document.getElementById('spDue').value || st.simDate,
+            category: document.getElementById('spCompCat').value,
+            domain: document.getElementById('spDomain').value.trim() || 'DAR Ecosystem',
+            title,
+            beforeState: document.getElementById('spBefore').value.trim(),
+            afterOutcome: notes || 'Completed and verified live.',
+            proactive: document.getElementById('spProactive').checked,
+            minsSaved: Number(document.getElementById('spMinsSaved').value) || 25,
+            source: 'Manual / Smart Paste'
+          });
+          setActiveTab('impact');
         }
 
         closeModal();
@@ -723,6 +774,112 @@ export function createModalController({ getState, persistAndRender, showToast, s
     });
   }
 
+  function openCompletedWinEditor(winId = null) {
+    const st = getState();
+    const existing = winId ? (st.completedLog || []).find(w => w.id === winId) : null;
+    const w = existing || {
+      id: 'done-' + Date.now(),
+      refKey: '',
+      date: st.simDate || '2026-12-30',
+      category: 'Web Page Update',
+      domain: 'alum.howard.edu',
+      title: '',
+      beforeState: '',
+      afterOutcome: '',
+      proactive: true,
+      minsSaved: 30,
+      source: 'Manual Entry'
+    };
+
+    const html = `
+      <div class="modal-header">
+        <div>
+          <div class="card-kicker" style="color:var(--forest);">${existing ? 'Edit Completed Receipt' : 'Log Completed Win + Before→After Proof'}</div>
+          <h2 id="modalTitle" style="margin:0;">${existing ? escapeHtml(w.title) : 'Log a Completed Deliverable'}</h2>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal>&times; Close</button>
+      </div>
+      <form id="editWinForm" class="stack" style="gap:10px;">
+        <div>
+          <label class="field-label">Deliverable / Win Title *</label>
+          <input id="ewTitle" class="text-input" value="${escapeHtml(w.title)}" placeholder="e.g., Flipped Charter Day tickets to $750 & fixed double Sponsorship block" required>
+        </div>
+        <div class="grid-3" style="gap:10px;">
+          <div>
+            <label class="field-label">Date Completed *</label>
+            <input id="ewDate" type="date" class="text-input" value="${escapeHtml(w.date)}" required>
+          </div>
+          <div>
+            <label class="field-label">Category</label>
+            <select id="ewCat" class="select-input">
+              ${COMPLETED_CATEGORIES.map(c => `<option ${c === w.category ? 'selected' : ''}>${c}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Est. Mins Saved / Reclaimed</label>
+            <input id="ewMins" type="number" min="0" max="1200" class="text-input" value="${Number(w.minsSaved) || 0}">
+          </div>
+        </div>
+        <div class="grid-2" style="gap:10px;">
+          <div>
+            <label class="field-label">Domain or Team</label>
+            <input id="ewDomain" class="text-input" value="${escapeHtml(w.domain)}" placeholder="giving.howard.edu / Corporate Giving">
+          </div>
+          <div style="display:flex;align-items:flex-end;padding-bottom:6px;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+              <input id="ewProactive" type="checkbox" ${w.proactive !== false ? 'checked' : ''}>
+              <span class="small"><strong>Proactive / Self-Initiated</strong> (unchecked = Requested)</span>
+            </label>
+          </div>
+        </div>
+        <div>
+          <label class="field-label">BEFORE State (Optional — Prevents Institutional Amnesia)</label>
+          <textarea id="ewBefore" class="textarea-input" style="min-height:68px;" placeholder="What was broken, outdated, or slow before you stepped in?">${escapeHtml(w.beforeState || '')}</textarea>
+        </div>
+        <div>
+          <label class="field-label">AFTER / Outcome (Clear Plain-English Result)</label>
+          <textarea id="ewAfter" class="textarea-input" style="min-height:68px;" placeholder="What is live now and why does it help alumni, donors, or leadership?">${escapeHtml(w.afterOutcome || '')}</textarea>
+        </div>
+        <div class="action-row" style="justify-content:space-between;margin-top:6px;">
+          ${existing ? `<button type="button" class="btn btn-danger btn-sm" id="ewDeleteBtn">Delete Entry</button>` : `<span></span>`}
+          <div class="action-row">
+            <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
+            <button type="submit" class="btn btn-primary">Save to Completed Ledger</button>
+          </div>
+        </div>
+      </form>
+    `;
+
+    openModalHtml(html, () => {
+      document.getElementById('editWinForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        w.title = document.getElementById('ewTitle').value.trim();
+        w.date = document.getElementById('ewDate').value || st.simDate;
+        w.category = document.getElementById('ewCat').value;
+        w.minsSaved = Number(document.getElementById('ewMins').value) || 0;
+        w.domain = document.getElementById('ewDomain').value.trim() || 'DAR Ecosystem';
+        w.proactive = document.getElementById('ewProactive').checked;
+        w.beforeState = document.getElementById('ewBefore').value.trim();
+        w.afterOutcome = document.getElementById('ewAfter').value.trim();
+        if (!existing) {
+          if (!Array.isArray(st.completedLog)) st.completedLog = [];
+          st.completedLog.unshift(w);
+        }
+        closeModal();
+        persistAndRender();
+        showToast(existing ? 'Completed receipt updated' : 'Logged to Completed Work Ledger!');
+      });
+      document.getElementById('ewDeleteBtn')?.addEventListener('click', () => {
+        if (confirm(`Delete "${w.title}" from the Completed Work Ledger?`)) {
+          st.completedLog = (st.completedLog || []).filter(x => x.id !== w.id);
+          closeModal();
+          persistAndRender();
+          showToast('Completed entry removed');
+        }
+      });
+    });
+  }
+
   return {
     openSmartPasteModal,
     openPageEditor,
@@ -730,6 +887,7 @@ export function createModalController({ getState, persistAndRender, showToast, s
     openStaffEditor,
     openNoteEditor,
     openMeetingEditor,
+    openCompletedWinEditor,
     closeModal
   };
 }

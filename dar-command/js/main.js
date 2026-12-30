@@ -7,11 +7,17 @@ import { TAB_TUTORIALS } from './data/tutorialsData.js';
 import { scrubText, safeHtml, escapeHtml, scrubNumber } from './engine/privacyEngine.js';
 import {
   buildSeedState, loadLocalState, saveLocalState, getSession, setSession,
-  verifyPasscode, pullCloudState, pushCloudState
+  verifyPasscode, pullCloudState, pushCloudState,
+  recordCompletion, removeCompletionByRef, parseEffortMinutes
 } from './engine/stateStore.js';
 import {
   buildDailyBrief, getEscalationStatus, formatShortDate, subtractWeeks
 } from './engine/dailyAdvisor.js';
+import {
+  COMPLETED_CATEGORIES, EXPORT_AUDIENCES,
+  filterCompletedLog, computeLedgerStats, getDateRangeLabel,
+  buildSummaryEmail, buildTextOrMarkdownDoc, buildCsvExport, buildStyledReportHtml
+} from './engine/exportEngine.js';
 import { createModalController } from './engine/modalController.js';
 
 let state = loadLocalState();
@@ -27,6 +33,17 @@ let subViews = {
 };
 let ecoFilters = { query: '', site: 'all', status: 'all' };
 let noteFilterCat = 'all';
+let exportOpts = {
+  startDate: '2026-12-01',
+  endDate: '2027-01-31',
+  category: 'all',
+  query: '',
+  audience: 'manager-1on1',
+  includeBeforeAfter: true,
+  includeFriction: true,
+  includeKpis: true,
+  previewTab: 'email' // 'email' | 'text' | 'html'
+};
 let composerDraft = {
   templateId: OUTREACH_TEMPLATES[0].id,
   contactId: '',
@@ -94,6 +111,16 @@ async function copyText(text, label = 'Copied to clipboard') {
     ta.remove();
     showToast(label);
   }
+}
+
+function downloadFile(filename, content, mimeType = 'text/plain;charset=utf-8') {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
 }
 
 function getExtraAliases() {
@@ -330,9 +357,9 @@ function renderBriefTab() {
           <div class="stat-sub">${cleanHtml(state.mailchimp.nextIssueTitle)} &bull; QA ${qaCompleted}/${qaTotal}</div>
         </div>
         <div class="stat-card" style="--s-accent:var(--teal);">
-          <div class="stat-label">Async &amp; Solo Autonomy</div>
-          <div class="stat-val">${soloDoneCount}/${state.cleanupQueue.length}</div>
-          <div class="stat-sub">${asyncMeetings} team syncs shifted to async &bull; Remote proof</div>
+          <div class="stat-label">Completed Ledger &amp; ROI</div>
+          <div class="stat-val">${(state.completedLog || []).length} <span class="small muted">wins</span></div>
+          <div class="stat-sub">${computeLedgerStats(state.completedLog || []).proactivePct}% proactive &bull; ~${computeLedgerStats(state.completedLog || []).hoursSaved}h reclaimed &bull; <button type="button" class="btn btn-ghost btn-sm" style="padding:1px 6px;font-size:11px;" data-nav="impact">Export &rarr;</button></div>
         </div>
       </div>
 
@@ -1320,12 +1347,31 @@ function renderCalendarTab() {
 }
 
 // =========================================================================
-// TAB 7: MONTHLY 1-PAGE IMPACT BRIEF, JD SCORECARD & FRICTION LOG
+// TAB 7: COMPLETED WORK LEDGER, DATE-RANGE EXPORT STUDIO & IMPACT RECEIPTS
 // =========================================================================
+function getFilteredExportData() {
+  const entries = filterCompletedLog(state.completedLog || [], exportOpts, cleanText);
+  const stats = computeLedgerStats(entries);
+  return { entries, stats };
+}
+
 function renderImpactTab() {
   const view = subViews.impact || 'all';
   const s = state.settings;
   const ib = state.impactBrief;
+  const { entries, stats } = getFilteredExportData();
+  const rangeLabel = getDateRangeLabel(exportOpts.startDate, exportOpts.endDate);
+
+  const summaryEmail = buildSummaryEmail(entries, stats, exportOpts, state, cleanText);
+  const plainTextDoc = buildTextOrMarkdownDoc(entries, stats, exportOpts, state, cleanText, false);
+  const styledReportPreview = buildStyledReportHtml(entries, stats, exportOpts, state, cleanHtml, { standalone: false });
+
+  // Extract subject/body for Outlook mailto button
+  const emailFirstNewline = summaryEmail.indexOf('\n');
+  const emailSubj = summaryEmail.slice(0, emailFirstNewline).replace(/^Subject:\s*/i, '');
+  const emailBody = summaryEmail.slice(emailFirstNewline + 1).trim();
+  const kortneeEmail = cleanText(findGatekeeper('gk-kortnee').email || '');
+  const outlookExportHref = makeMailtoHref(kortneeEmail, emailSubj, emailBody);
 
   const execEmailText = cleanText(`Subject: DAR Monthly Web & Email Impact Brief — ${ib.monthLabel}
 
@@ -1350,25 +1396,230 @@ Best,
 Christian`);
 
   const subBar = renderSubViewBar('impact', [
-    { id: 'all', label: 'All 3 Sections' },
-    { id: 'brief', label: '1. Monthly 1-Page Impact Brief' },
-    { id: 'receipts', label: `2. JD Scorecard & Friction Receipts (${state.frictionLog.length})` }
-  ]);
+    { id: 'all', label: 'All 4 Sections' },
+    { id: 'ledger', label: `1. Completed Ledger (${entries.length})` },
+    { id: 'export', label: '2. Date-Range Export Studio (5 Formats)' },
+    { id: 'brief', label: '3. Monthly Executive Brief' },
+    { id: 'receipts', label: `4. JD & Friction Receipts (${state.frictionLog.length})` }
+  ], `
+    <button type="button" class="btn btn-primary btn-sm" id="addCompletedWinBtn">+ Log Completed Win</button>
+    <button type="button" class="btn btn-secondary btn-sm" id="quickPrintRangePdfBtn">Print / Save PDF</button>
+  `);
 
   return `
     ${renderTutorialBanner('impact')}
     ${subBar}
     <div class="stack">
+
+      <!-- Shared Date-Range & Proof Telemetry Strip -->
+      <div class="grid-4">
+        <div class="stat-card" style="--s-accent:var(--forest);">
+          <div class="stat-label">Completed In Range</div>
+          <div class="stat-val">${stats.totalDone} <span class="small muted">items</span></div>
+          <div class="stat-sub">${escapeHtml(rangeLabel)}</div>
+        </div>
+        <div class="stat-card" style="--s-accent:var(--navy);">
+          <div class="stat-label">Proactive Ownership</div>
+          <div class="stat-val">${stats.proactivePct}%</div>
+          <div class="stat-sub">${stats.proactiveCount} self-initiated vs. ${stats.totalDone - stats.proactiveCount} requested</div>
+        </div>
+        <div class="stat-card" style="--s-accent:var(--plum);">
+          <div class="stat-label">Time / Meetings Reclaimed</div>
+          <div class="stat-val">${stats.hoursSaved}h</div>
+          <div class="stat-sub">Async workflows &amp; batched solo wins</div>
+        </div>
+        <div class="stat-card" style="--s-accent:var(--amber);">
+          <div class="stat-label">Before &rarr; After Receipts</div>
+          <div class="stat-val">${stats.beforeAfterCount}</div>
+          <div class="stat-sub">Anti-amnesia proof ready for reviews</div>
+        </div>
+      </div>
+
+      ${(view === 'all' || view === 'ledger') ? `
+        <section class="card accent-green">
+          <div class="card-header">
+            <div>
+              <div class="card-kicker">Section 1 of 4 &bull; Auto-Captures Every Check-Off Across Tabs 1–5</div>
+              <h2 class="card-title">Completed Work Ledger &amp; Before &rarr; After Receipts</h2>
+            </div>
+            <div class="action-row">
+              <button type="button" class="btn btn-primary btn-sm" data-add-completed-win>+ Log Completed Win</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="syncLedgerToBriefBtn">Sync Totals to Monthly Brief</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="filter-row">
+              <div>
+                <label class="mono-label">START DATE</label>
+                <input id="ledStartInput" type="date" class="date-input" value="${escapeHtml(exportOpts.startDate)}">
+              </div>
+              <div>
+                <label class="mono-label">END DATE</label>
+                <input id="ledEndInput" type="date" class="date-input" value="${escapeHtml(exportOpts.endDate)}">
+              </div>
+              <select id="ledCatFilter" class="select-input">
+                <option value="all" ${exportOpts.category === 'all' ? 'selected' : ''}>All Categories</option>
+                ${COMPLETED_CATEGORIES.map(c => `<option value="${escapeHtml(c)}" ${exportOpts.category === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
+              </select>
+              <input id="ledSearchInput" type="search" class="text-input" placeholder="Search completed work..." value="${escapeHtml(exportOpts.query)}">
+            </div>
+
+            <div class="export-presets-row">
+              <span class="mono-label" style="align-self:center;margin-right:4px;">QUICK RANGE:</span>
+              <button type="button" class="btn btn-ghost btn-sm" data-range-preset="7d">Last 7 Days</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-range-preset="month">Active Month</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-range-preset="30d">Last 30 Days</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-range-preset="q1">Q1 2027</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-range-preset="2027">Full 2027</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-range-preset="all">All Time</button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Category &amp; Origin</th>
+                    <th>Deliverable &amp; Before &rarr; After Proof</th>
+                    <th>Domain / Team</th>
+                    <th>Saved</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${entries.map(item => `
+                    <tr>
+                      <td class="mono small" style="white-space:nowrap;">${formatShortDate(item.date)}</td>
+                      <td style="min-width:160px;">
+                        <span class="pill pill-green">${escapeHtml(item.category)}</span>
+                        <div style="margin-top:4px;">
+                          <span class="pill ${item.proactive !== false ? 'pill-navy' : 'pill-neutral'}">${item.proactive !== false ? 'Proactive' : 'Requested'}</span>
+                        </div>
+                      </td>
+                      <td style="min-width:300px;">
+                        <strong>${cleanHtml(item.title)}</strong>
+                        ${(item.beforeState || item.afterOutcome) ? `
+                          <div class="ba-stack">
+                            ${item.beforeState ? `<div class="ba-line"><span class="ba-tag is-before">BEFORE</span>${cleanHtml(item.beforeState)}</div>` : ''}
+                            ${item.afterOutcome ? `<div class="ba-line"><span class="ba-tag is-after">AFTER</span>${cleanHtml(item.afterOutcome)}</div>` : ''}
+                          </div>
+                        ` : `<div class="small muted">Tip: Click Edit to add a 1-line Before → After receipt.</div>`}
+                      </td>
+                      <td class="small muted" style="min-width:140px;">${cleanHtml(item.domain)}<br><span style="font-size:11px;">(${escapeHtml(item.source || 'Workbench')})</span></td>
+                      <td class="mono small" style="white-space:nowrap;">${Number(item.minsSaved) || 0}m</td>
+                      <td style="min-width:110px;">
+                        <div class="action-row" style="gap:5px;">
+                          <button type="button" class="btn btn-secondary btn-sm" data-edit-win="${item.id}">Edit</button>
+                          <button type="button" class="btn btn-danger btn-sm" data-delete-win="${item.id}">&times;</button>
+                        </div>
+                      </td>
+                    </tr>
+                  `).join('') || `<tr><td colspan="6" class="muted">No completed items fall between ${escapeHtml(rangeLabel)}. Check off any task on Tabs 1–5 or click "+ Log Completed Win".</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      ` : ''}
+
+      ${(view === 'all' || view === 'export') ? `
+        <section class="card accent-plum">
+          <div class="card-header">
+            <div>
+              <div class="card-kicker">Section 2 of 4 &bull; Instant Multi-Format Document Generator</div>
+              <h2 class="card-title">Date-Range Export Studio (${entries.length} Completed Items Ready)</h2>
+            </div>
+            <span class="pill pill-plum">${escapeHtml(rangeLabel)}</span>
+          </div>
+          <div class="card-body">
+            <div class="grid-3" style="margin-bottom:12px;">
+              <div>
+                <label class="field-label" for="expStartDate">Start Date</label>
+                <input id="expStartDate" type="date" class="text-input" value="${escapeHtml(exportOpts.startDate)}">
+              </div>
+              <div>
+                <label class="field-label" for="expEndDate">End Date</label>
+                <input id="expEndDate" type="date" class="text-input" value="${escapeHtml(exportOpts.endDate)}">
+              </div>
+              <div>
+                <label class="field-label" for="expAudience">Audience / Context Tone</label>
+                <select id="expAudience" class="select-input">
+                  ${EXPORT_AUDIENCES.map(a => `<option value="${a.id}" ${a.id === exportOpts.audience ? 'selected' : ''}>${escapeHtml(a.label)}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div class="action-row" style="margin-bottom:12px;">
+              <label class="small" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" id="expIncBA" ${exportOpts.includeBeforeAfter ? 'checked' : ''}>
+                <span>Include Before &rarr; After Proof</span>
+              </label>
+              <label class="small" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" id="expIncKpis" ${exportOpts.includeKpis ? 'checked' : ''}>
+                <span>Include GA4 &amp; Mailchimp KPIs</span>
+              </label>
+              <label class="small" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" id="expIncFriction" ${exportOpts.includeFriction ? 'checked' : ''}>
+                <span>Include Logged Friction / OUC Dependencies</span>
+              </label>
+            </div>
+
+            <!-- 6 Context-Ready Export Actions -->
+            <div class="export-action-grid">
+              <button type="button" class="export-action-btn is-primary" id="expPrintPdfBtn">
+                <strong>1. Print / Save Styled PDF</strong>
+                <span>Clean publication-grade executive report</span>
+              </button>
+              <button type="button" class="export-action-btn" id="expCopyEmailBtn">
+                <strong>2. Copy Summary Email</strong>
+                <span>Ready to paste into Outlook or Teams</span>
+              </button>
+              <a class="export-action-btn" href="${escapeHtml(outlookExportHref)}">
+                <strong>3. Open Email in Outlook</strong>
+                <span>Pre-filled subject, metrics &amp; itemized wins</span>
+              </a>
+              <button type="button" class="export-action-btn" id="expCsvBtn">
+                <strong>4. Download Spreadsheet (.csv)</strong>
+                <span>Opens cleanly in Excel &amp; Google Sheets</span>
+              </button>
+              <button type="button" class="export-action-btn" id="expTxtBtn">
+                <strong>5. Download Text / Markdown (.txt / .md)</strong>
+                <span>Paste into Word, Google Docs or HR forms</span>
+              </button>
+              <button type="button" class="export-action-btn" id="expHtmlBtn">
+                <strong>6. Download Standalone HTML Report</strong>
+                <span>Self-contained formatted file to email/attach</span>
+              </button>
+            </div>
+
+            <!-- Live Document Preview Switcher -->
+            <div class="action-row" style="justify-content:space-between;margin:12px 0 8px;">
+              <div class="subtab-pills">
+                <button type="button" class="subtab-pill ${exportOpts.previewTab === 'email' ? 'is-active' : ''}" data-exp-preview="email">Summary Email Preview</button>
+                <button type="button" class="subtab-pill ${exportOpts.previewTab === 'html' ? 'is-active' : ''}" data-exp-preview="html">Styled PDF / HTML Preview</button>
+                <button type="button" class="subtab-pill ${exportOpts.previewTab === 'text' ? 'is-active' : ''}" data-exp-preview="text">Plain Text Doc Preview</button>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="expMdBtn">Download .md (Markdown)</button>
+            </div>
+
+            ${exportOpts.previewTab === 'html'
+              ? `<div class="preview-frame-box">${styledReportPreview}</div>`
+              : `<div class="output-box" style="max-height:420px;overflow-y:auto;">${escapeHtml(exportOpts.previewTab === 'email' ? summaryEmail : plainTextDoc)}</div>`
+            }
+          </div>
+        </section>
+      ` : ''}
+
       ${(view === 'all' || view === 'brief') ? `
         <section class="card accent-indigo">
           <div class="card-header">
             <div>
-              <div class="card-kicker">Section 1 of 3 &bull; Raise &amp; Remote-Work Proof Engine</div>
+              <div class="card-kicker">Section 3 of 4 &bull; Monthly Executive Snapshot</div>
               <h2 class="card-title">Monthly 1-Page Web + Email Impact Brief</h2>
             </div>
             <div class="action-row">
-              <button type="button" class="btn btn-primary" id="printBriefBtn">Print / Save 1-Page PDF</button>
-              <button type="button" class="btn btn-secondary" id="copyBriefEmailBtn">Copy Executive Email</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-sync-brief>Pull Counts From Ledger</button>
+              <button type="button" class="btn btn-primary btn-sm" id="copyBriefEmailBtn">Copy Brief Email</button>
             </div>
           </div>
           <div class="card-body">
@@ -1397,7 +1648,7 @@ Christian`);
           <section class="card accent-teal">
             <div class="card-header">
               <div>
-                <div class="card-kicker">Section 2 of 3 &bull; Within-Purview Elevation Map</div>
+                <div class="card-kicker">Section 4A of 4 &bull; Within-Purview Elevation Map</div>
                 <h2 class="card-title">JD Accountability Scorecard</h2>
               </div>
             </div>
@@ -1420,7 +1671,7 @@ Christian`);
           <section class="card accent-crimson">
             <div class="card-header">
               <div>
-                <div class="card-kicker">Section 3 of 3 &bull; Objective Access &amp; Vendor Receipts</div>
+                <div class="card-kicker">Section 4B of 4 &bull; Objective Access &amp; Vendor Receipts</div>
                 <h2 class="card-title">CMS Friction &amp; OUC Ticket Log</h2>
               </div>
             </div>
@@ -1536,31 +1787,8 @@ function renderSettingsTab() {
 }
 
 function buildPrintableBriefHtml() {
-  const s = state.settings;
-  const ib = state.impactBrief;
-  return `
-    <div class="print-sheet">
-      <div style="border-bottom:2px solid #0B2D52;padding-bottom:10px;margin-bottom:14px;">
-        <div style="font-family:monospace;font-size:10px;text-transform:uppercase;color:#666;">${cleanHtml('Division of Development & Alumni Relations — Monthly Digital Operations Brief')}</div>
-        <h1 style="font-size:22px;margin:4px 0 2px;">${cleanHtml(`Web & Email Impact Summary — ${ib.monthLabel}`)}</h1>
-        <div style="font-size:12px;color:#555;">Prepared by ${cleanHtml('Christian Gibson, Web Developer')} &bull; Ecosystem: ${cleanHtml('alum.howard.edu, giving.howard.edu, dar.howard.edu & Mailchimp')}</div>
-      </div>
-      <div class="print-grid">
-        <div class="print-kpi"><div style="font-size:10px;color:#666;">GA4 TOTAL USERS</div><strong style="font-size:20px;">${scrubNumber(ib.ga4Users, s).toLocaleString()}</strong></div>
-        <div class="print-kpi"><div style="font-size:10px;color:#666;">MAILCHIMP OPEN / CTR</div><strong style="font-size:20px;">${ib.mailOpenRate}% / ${ib.mailCtr}%</strong></div>
-        <div class="print-kpi"><div style="font-size:10px;color:#666;">PAGES &amp; SOLO FIXES</div><strong style="font-size:20px;">${ib.pagesUpdatedCount} / ${ib.soloFixesCount}</strong></div>
-        <div class="print-kpi"><div style="font-size:10px;color:#666;">ASYNC OPS / HRS SAVED</div><strong style="font-size:20px;">${ib.asyncRequestsCount} / ${ib.meetingsSavedHours}h</strong></div>
-      </div>
-      <h3 style="margin-top:14px;">Headline Accomplishments</h3>
-      <p>${cleanHtml(ib.headlineWin)}</p>
-      <h3 style="margin-top:14px;">Next Month Strategic Priorities</h3>
-      <p>${cleanHtml(ib.nextMonthFocus)}</p>
-      <h3 style="margin-top:14px;">Active Technical / Permission Dependencies (Logged)</h3>
-      <ul>
-        ${state.frictionLog.slice(0, 4).map(f => `<li><strong>${cleanHtml(f.owner)}:</strong> ${cleanHtml(f.title)} (${escapeHtml(f.status)})</li>`).join('')}
-      </ul>
-    </div>
-  `;
+  const { entries, stats } = getFilteredExportData();
+  return buildStyledReportHtml(entries, stats, exportOpts, state, cleanHtml, { standalone: false });
 }
 
 // =========================================================================
@@ -1644,26 +1872,81 @@ function bindDynamicHandlers() {
   dom.mainContent.querySelectorAll('[data-toggle-embed]').forEach(cb => {
     cb.addEventListener('change', () => {
       const pg = findPage(cb.dataset.toggleEmbed);
-      if (pg) { pg.embedDone = cb.checked; persistState(); renderActiveTab(); showToast('Team embed updated'); }
+      if (pg) {
+        pg.embedDone = cb.checked;
+        const refKey = `embed-${pg.id}`;
+        if (cb.checked) {
+          recordCompletion(state, {
+            refKey,
+            date: state.simDate,
+            category: 'Team Contact Embed',
+            domain: `${pg.site}.howard.edu`,
+            title: `Published direct team contact block on ${pg.title}`,
+            beforeState: 'Public page lacked direct unit contact details (forced generic form routing).',
+            afterOutcome: `Embedded ${pg.embedTarget} contact section following the Institutional Stewardship blueprint.`,
+            proactive: true,
+            minsSaved: 25,
+            source: 'Web Ecosystem'
+          });
+        } else {
+          removeCompletionByRef(state, refKey);
+        }
+        persistState(); renderActiveTab();
+        showToast(cb.checked ? 'Team embed live — logged to Completed Ledger!' : 'Team embed unchecked');
+      }
     });
   });
   dom.mainContent.querySelectorAll('[data-mark-page-healthy]').forEach(btn => {
     btn.addEventListener('click', () => {
       const pg = findPage(btn.dataset.markPageHealthy);
       if (pg) {
+        const prevWhy = pg.whyUpdate;
         pg.status = 'Healthy';
         pg.lastUpdated = state.simDate;
         state.impactBrief.pagesUpdatedCount += 1;
+        recordCompletion(state, {
+          refKey: `page-${pg.id}-${state.simDate}`,
+          date: state.simDate,
+          category: 'Web Page Update',
+          domain: `${pg.site}.howard.edu`,
+          title: `Refreshed ${pg.title}`,
+          beforeState: prevWhy,
+          afterOutcome: pg.suggestedUpdate || 'Updated live copy, links, and media verified in Drupal.',
+          proactive: true,
+          minsSaved: 30,
+          source: 'Web Ecosystem'
+        });
         persistState();
         renderActiveTab();
-        showToast(`Logged "${pg.title}" as updated`);
+        showToast(`"${pg.title}" updated & logged to Completed Ledger!`);
       }
     });
   });
   dom.mainContent.querySelectorAll('[data-toggle-cleanup]').forEach(cb => {
     cb.addEventListener('change', () => {
       const item = state.cleanupQueue.find(c => c.id === cb.dataset.toggleCleanup);
-      if (item) { item.done = cb.checked; persistState(); renderActiveTab(); showToast(cb.checked ? 'Solo win logged!' : 'Reopened'); }
+      if (item) {
+        item.done = cb.checked;
+        const refKey = `cleanup-${item.id}`;
+        if (cb.checked) {
+          recordCompletion(state, {
+            refKey,
+            date: state.simDate,
+            category: 'Solo SEO / Cleanup',
+            domain: item.site === 'all' ? 'All 3 Domains' : `${item.site}.howard.edu`,
+            title: item.title,
+            beforeState: item.detail,
+            afterOutcome: `Shipped independently (${item.count}, ${item.effort}) with zero stakeholder wait time.`,
+            proactive: true,
+            minsSaved: parseEffortMinutes(item.effort),
+            source: 'Solo Cleanup Queue'
+          });
+        } else {
+          removeCompletionByRef(state, refKey);
+        }
+        persistState(); renderActiveTab();
+        showToast(cb.checked ? 'Solo win checked off & added to Completed Ledger!' : 'Item reopened');
+      }
     });
   });
 
@@ -1713,7 +1996,29 @@ function bindDynamicHandlers() {
     btn.addEventListener('click', () => {
       const [id, newStatus] = btn.dataset.markOutreach.split('|');
       const item = state.outreach.find(o => o.id === id);
-      if (item) { item.status = newStatus; persistState(); renderActiveTab(); showToast(`Marked ${newStatus}`); }
+      if (item) {
+        item.status = newStatus;
+        const refKey = `outreach-${item.id}`;
+        if (newStatus === 'Received' || newStatus === 'Published') {
+          const gk = findGatekeeper(item.contactId);
+          recordCompletion(state, {
+            refKey,
+            date: state.simDate,
+            category: 'Async Colleague Delivery',
+            domain: gk.name,
+            title: item.title,
+            beforeState: `Pending stakeholder assets via ${item.channel} (originally sent ${formatShortDate(item.sentDate)}).`,
+            afterOutcome: `Resolved asynchronously via escalation ladder without needing a live status meeting.`,
+            proactive: true,
+            minsSaved: 30,
+            source: 'Outreach Tracker'
+          });
+        } else {
+          removeCompletionByRef(state, refKey);
+        }
+        persistState(); renderActiveTab();
+        showToast(newStatus === 'Received' ? 'Marked Received & added to Completed Ledger!' : `Marked ${newStatus}`);
+      }
     });
   });
   dom.mainContent.querySelectorAll('[data-reset-clock]').forEach(btn => {
@@ -1745,7 +2050,19 @@ function bindDynamicHandlers() {
       btyPage.status = 'Needs Update';
       btyPage.whyUpdate = `Mailchimp issue "${state.mailchimp.nextIssueTitle}" marked sent — update Beyond the Yard web archive & ALUM Homepage promo card today.`;
     }
-    persistState(); renderActiveTab(); showToast('Marked sent & triggered Beyond the Yard web sync!');
+    recordCompletion(state, {
+      refKey: `mailchimp-${state.mailchimp.nextIssueTitle}-${state.simDate}`,
+      date: state.simDate,
+      category: 'Mailchimp & Email',
+      domain: 'Mailchimp & alum.howard.edu',
+      title: `Sent ${state.mailchimp.nextIssueTitle} & triggered web archive sync`,
+      beforeState: 'Newsletter production lacked standardized 8-point QA, UTM tracking, and same-day web archive pairing.',
+      afterOutcome: 'Completed pre-flight QA, deployed tracked campaign, and armed same-day Beyond the Yard web archive update.',
+      proactive: true,
+      minsSaved: 45,
+      source: 'Mailchimp Studio'
+    });
+    persistState(); renderActiveTab(); showToast('Sent, synced & logged to Completed Ledger!');
   });
   dom.mainContent.querySelectorAll('[data-toggle-qa]').forEach(cb => {
     cb.addEventListener('change', () => { state.mailchimp.qaDone[cb.dataset.toggleQa] = cb.checked; persistState(); renderActiveTab(); });
@@ -1788,7 +2105,28 @@ function bindDynamicHandlers() {
   dom.mainContent.querySelectorAll('[data-toggle-async-meeting]').forEach(cb => {
     cb.addEventListener('change', () => {
       const m = state.meetings.find(x => x.id === cb.dataset.toggleAsyncMeeting);
-      if (m) { m.convertedToAsync = cb.checked; persistState(); renderActiveTab(); showToast(cb.checked ? 'Marked async-first!' : 'Switched to live'); }
+      if (m) {
+        m.convertedToAsync = cb.checked;
+        const refKey = `async-meeting-${m.id}`;
+        if (cb.checked) {
+          recordCompletion(state, {
+            refKey,
+            date: state.simDate,
+            category: 'Async Workflow Win',
+            domain: m.team,
+            title: `Shifted ${m.team} (${m.cadence}) to async-first workflow`,
+            beforeState: 'Required manual hallway chasing or recurring live calendar meetings.',
+            afterOutcome: m.asyncAlternative || 'Replaced with structured 2-minute async submission kit.',
+            proactive: true,
+            minsSaved: 60,
+            source: 'Cadence Tracker'
+          });
+        } else {
+          removeCompletionByRef(state, refKey);
+        }
+        persistState(); renderActiveTab();
+        showToast(cb.checked ? 'Shifted to async & logged to Completed Ledger!' : 'Switched back to live');
+      }
     });
   });
 
@@ -1803,11 +2141,29 @@ function bindDynamicHandlers() {
     btn.addEventListener('click', () => {
       const [tid, idx] = btn.dataset.toggleProfile.split('|');
       const team = state.teams.find(t => t.id === tid);
-      if (team && team.keyStaff[Number(idx)]) {
-        team.keyStaff[Number(idx)].listedOnSite = !team.keyStaff[Number(idx)].listedOnSite;
+      const person = team && team.keyStaff[Number(idx)];
+      if (person) {
+        person.listedOnSite = !person.listedOnSite;
+        const refKey = `profile-${tid}-${person.name}`;
+        if (person.listedOnSite) {
+          recordCompletion(state, {
+            refKey,
+            date: state.simDate,
+            category: 'Governance & Directory',
+            domain: team.name,
+            title: `Added ${person.name} (${person.title}) to Meet the Team directory`,
+            beforeState: 'Active DAR staff member missing from public Meet the Team page.',
+            afterOutcome: 'Completed Profiles.Howard.edu listing and verified live display.',
+            proactive: true,
+            minsSaved: 15,
+            source: 'Staff Directory'
+          });
+        } else {
+          removeCompletionByRef(state, refKey);
+        }
         persistState();
         renderActiveTab();
-        showToast('Profiles.Howard.edu status updated');
+        showToast(person.listedOnSite ? 'Marked On Site & logged to Completed Ledger!' : 'Marked Missing Profile');
       }
     });
   });
@@ -1826,9 +2182,116 @@ function bindDynamicHandlers() {
       persistState(); renderActiveTab();
     });
   });
-  document.getElementById('printBriefBtn')?.addEventListener('click', () => {
+  // Completed Work Ledger & Date-Range Export Studio Bindings
+  const syncBriefFromLedger = () => {
+    const { entries, stats } = getFilteredExportData();
+    state.impactBrief.pagesUpdatedCount = stats.pageUpdatesCount;
+    state.impactBrief.soloFixesCount = stats.soloCount;
+    state.impactBrief.asyncRequestsCount = stats.asyncCount;
+    state.impactBrief.meetingsSavedHours = stats.hoursSaved;
+    if (entries.length) {
+      state.impactBrief.headlineWin = entries.slice(0, 3).map(e => e.title).join('; ') + '.';
+    }
+    persistState();
+    renderActiveTab();
+    showToast(`Synced ${entries.length} ledger wins into Monthly Brief!`);
+  };
+
+  document.getElementById('addCompletedWinBtn')?.addEventListener('click', () => modals.openCompletedWinEditor(null));
+  dom.mainContent.querySelectorAll('[data-add-completed-win]').forEach(btn => btn.addEventListener('click', () => modals.openCompletedWinEditor(null)));
+  dom.mainContent.querySelectorAll('[data-edit-win]').forEach(btn => btn.addEventListener('click', () => modals.openCompletedWinEditor(btn.dataset.editWin)));
+  dom.mainContent.querySelectorAll('[data-delete-win]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.completedLog = (state.completedLog || []).filter(w => w.id !== btn.dataset.deleteWin);
+      persistState(); renderActiveTab(); showToast('Completed entry removed');
+    });
+  });
+
+  document.getElementById('syncLedgerToBriefBtn')?.addEventListener('click', syncBriefFromLedger);
+  dom.mainContent.querySelectorAll('[data-sync-brief]').forEach(btn => btn.addEventListener('click', syncBriefFromLedger));
+
+  const updateRangeAndRender = (start, end) => {
+    exportOpts.startDate = start;
+    exportOpts.endDate = end;
+    renderActiveTab();
+  };
+
+  document.getElementById('ledStartInput')?.addEventListener('change', (e) => updateRangeAndRender(e.target.value, exportOpts.endDate));
+  document.getElementById('ledEndInput')?.addEventListener('change', (e) => updateRangeAndRender(exportOpts.startDate, e.target.value));
+  document.getElementById('expStartDate')?.addEventListener('change', (e) => updateRangeAndRender(e.target.value, exportOpts.endDate));
+  document.getElementById('expEndDate')?.addEventListener('change', (e) => updateRangeAndRender(exportOpts.startDate, e.target.value));
+  document.getElementById('ledCatFilter')?.addEventListener('change', (e) => { exportOpts.category = e.target.value; renderActiveTab(); });
+  document.getElementById('ledSearchInput')?.addEventListener('input', (e) => { exportOpts.query = e.target.value; renderActiveTab(); });
+
+  dom.mainContent.querySelectorAll('[data-range-preset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = btn.dataset.rangePreset;
+      const cur = state.simDate || '2026-12-30';
+      const [y, m] = cur.split('-').map(Number);
+      const pad = (n) => String(n).padStart(2, '0');
+      if (p === '7d') {
+        const d = new Date(cur + 'T12:00:00'); d.setDate(d.getDate() - 7);
+        updateRangeAndRender(`${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, cur);
+      } else if (p === '30d') {
+        const d = new Date(cur + 'T12:00:00'); d.setDate(d.getDate() - 30);
+        updateRangeAndRender(`${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, cur);
+      } else if (p === 'month') {
+        const lastDay = new Date(y, m, 0).getDate();
+        updateRangeAndRender(`${y}-${pad(m)}-01`, `${y}-${pad(m)}-${pad(lastDay)}`);
+      } else if (p === 'q1') {
+        updateRangeAndRender('2027-01-01', '2027-03-31');
+      } else if (p === '2027') {
+        updateRangeAndRender('2027-01-01', '2027-12-31');
+      } else {
+        updateRangeAndRender('', '');
+      }
+      showToast('Date range updated');
+    });
+  });
+
+  document.getElementById('expAudience')?.addEventListener('change', (e) => { exportOpts.audience = e.target.value; renderActiveTab(); });
+  document.getElementById('expIncBA')?.addEventListener('change', (e) => { exportOpts.includeBeforeAfter = e.target.checked; renderActiveTab(); });
+  document.getElementById('expIncKpis')?.addEventListener('change', (e) => { exportOpts.includeKpis = e.target.checked; renderActiveTab(); });
+  document.getElementById('expIncFriction')?.addEventListener('change', (e) => { exportOpts.includeFriction = e.target.checked; renderActiveTab(); });
+
+  dom.mainContent.querySelectorAll('[data-exp-preview]').forEach(btn => {
+    btn.addEventListener('click', () => { exportOpts.previewTab = btn.dataset.expPreview; renderActiveTab(); });
+  });
+
+  const triggerRangePrint = () => {
     dom.printBriefSheet.innerHTML = buildPrintableBriefHtml();
     window.print();
+  };
+  document.getElementById('expPrintPdfBtn')?.addEventListener('click', triggerRangePrint);
+  document.getElementById('quickPrintRangePdfBtn')?.addEventListener('click', triggerRangePrint);
+
+  document.getElementById('expCopyEmailBtn')?.addEventListener('click', () => {
+    const { entries, stats } = getFilteredExportData();
+    copyText(buildSummaryEmail(entries, stats, exportOpts, state, cleanText), 'Copied summary email to clipboard!');
+  });
+  document.getElementById('expCsvBtn')?.addEventListener('click', () => {
+    const { entries } = getFilteredExportData();
+    const fname = `dar-completed-work-${exportOpts.startDate || 'all'}_to_${exportOpts.endDate || 'now'}.csv`;
+    downloadFile(fname, buildCsvExport(entries, cleanText), 'text/csv;charset=utf-8');
+    showToast('Downloaded Excel/Sheets CSV spreadsheet!');
+  });
+  document.getElementById('expTxtBtn')?.addEventListener('click', () => {
+    const { entries, stats } = getFilteredExportData();
+    const fname = `dar-impact-report-${exportOpts.startDate || 'all'}_to_${exportOpts.endDate || 'now'}.txt`;
+    downloadFile(fname, buildTextOrMarkdownDoc(entries, stats, exportOpts, state, cleanText, false), 'text/plain;charset=utf-8');
+    showToast('Downloaded plain-text report (.txt)!');
+  });
+  document.getElementById('expMdBtn')?.addEventListener('click', () => {
+    const { entries, stats } = getFilteredExportData();
+    const fname = `dar-impact-report-${exportOpts.startDate || 'all'}_to_${exportOpts.endDate || 'now'}.md`;
+    downloadFile(fname, buildTextOrMarkdownDoc(entries, stats, exportOpts, state, cleanText, true), 'text/markdown;charset=utf-8');
+    showToast('Downloaded Markdown report (.md)!');
+  });
+  document.getElementById('expHtmlBtn')?.addEventListener('click', () => {
+    const { entries, stats } = getFilteredExportData();
+    const fname = `dar-executive-report-${exportOpts.startDate || 'all'}_to_${exportOpts.endDate || 'now'}.html`;
+    downloadFile(fname, buildStyledReportHtml(entries, stats, exportOpts, state, cleanHtml, { standalone: true }), 'text/html;charset=utf-8');
+    showToast('Downloaded standalone styled HTML report!');
   });
   document.getElementById('copyBriefEmailBtn')?.addEventListener('click', () => {
     const box = document.getElementById('execEmailPreview');

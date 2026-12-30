@@ -102,17 +102,18 @@ export const TAB_TUTORIALS = {
     ]
   },
   impact: {
-    title: 'How to Use Impact Brief & Receipts',
-    purpose: 'Turns invisible maintenance work into undeniable executive proof — built specifically to support your case for a raise, stronger title scope, and remote flexibility.',
+    title: 'How to Use Completed Work Ledger, Export Studio & Impact Receipts',
+    purpose: 'Automatically records everything you check off across the entire dashboard with dates, Before→After proof, and hours saved—then exports crisp, audience-tailored reports between any two dates.',
     sections: [
-      { color: '#374999', name: 'Section 1 — Monthly 1-Page Web + Email Impact Brief', desc: 'Editable KPI snapshot (GA4 + Mailchimp + pages refreshed + meeting hours saved) with 1-click Print PDF and Copy Executive Email.' },
-      { color: '#0F6B75', name: 'Section 2 — JD-to-Reality Elevation Scorecard', desc: 'Maps all 10 responsibilities from your original job description to concrete within-purview moves.' },
-      { color: '#B02A37', name: 'Section 3 — CMS Friction & OUC Ticket Log', desc: 'Neutral, objective receipts documenting every task constrained by missing Drupal/GA4/SEO permissions.' }
+      { color: '#1F6F54', name: 'Section 1 — Automatic Completed Work Ledger', desc: 'Every page update, solo cleanup fix, colleague turnaround, Mailchimp send, team embed, and async meeting shift auto-logs here with its date and Before→After receipt.' },
+      { color: '#6D3B7D', name: 'Section 2 — Date-Range Multi-Format Export Studio', desc: 'Pick any Start/End date + audience tone (Manager 1:1, Raise/Remote Case, Division Recap, Interview) and export a Summary Email, Styled PDF, CSV Spreadsheet, Text/Markdown Doc, or Standalone HTML report.' },
+      { color: '#374999', name: 'Section 3 — Monthly 1-Page Executive Brief', desc: '1-click sync pulls your exact ledger totals alongside GA4 + Mailchimp KPIs for leadership.' },
+      { color: '#B02A37', name: 'Section 4 — JD Scorecard & CMS Friction Receipts', desc: 'Maps your 10 job responsibilities and logs objective OUC/permission blockers so delays never fall on you.' }
     ],
     steps: [
-      'At the end of each month, drop in your latest GA4 users and Mailchimp Open/CTR numbers and update the 2-sentence Headline Win.',
-      'Click "Copy Executive Email" or "Print / Save 1-Page PDF" and send it to your manager before your Tuesday 1:1.',
-      'Whenever missing OUC or tool access slows down a project, log a 1-line receipt in the Friction Log.'
+      'Check off work normally on Tabs 1–5 — it automatically timestamps itself in Section 1 (or click "+ Log Completed Win" for ad-hoc wins).',
+      'Before a 1:1, quarterly review, or raise/remote conversation, open Section 2, pick your date range and audience tone, and export the exact format you need (Email, PDF, CSV, TXT/MD, or HTML).',
+      'Add a 1-line "Before → After" note to major wins so leadership never suffers from institutional amnesia 6 months later.'
     ]
   },
   settings: {

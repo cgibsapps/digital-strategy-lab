@@ -1,4 +1,4 @@
-// State Store v2: Full Editable Workspace State + Dual-Role Auth (Owner vs Interview-Locked) + Cloudflare D1 Sync
+// State Store v3: Full Editable State + Automatic Completed Work Ledger + Dual-Role Auth + Cloudflare D1 Sync
 
 import { WEB_PAGES, SOLO_CLEANUP_QUEUE } from '../data/ecosystemData.js';
 import { DAR_TEAMS, GATEKEEPERS, MEETING_CADENCE } from '../data/orgData.js';
@@ -6,16 +6,71 @@ import { ANNUAL_CALENDAR } from '../data/calendarMailData.js';
 import { INITIAL_FRICTION_LOG, INITIAL_OUTREACH_ITEMS, GA4_BASELINE_STATS } from '../data/opsTemplatesData.js';
 import { INITIAL_KNOWLEDGE_NOTES } from '../data/tutorialsData.js';
 
-const STORAGE_KEY = 'cgibson_dar_command_state_v2';
+const STORAGE_KEY = 'cgibson_dar_command_state_v3';
 const SESSION_KEY = 'cgibson_dar_command_session_v2';
 
 function deepClone(obj) {
   return JSON.parse(JSON.stringify(obj));
 }
 
+export const INITIAL_COMPLETED_LOG = [
+  {
+    id: 'done-seed-1',
+    refKey: 'seed-sitemap-audit',
+    date: '2026-12-30',
+    category: 'Strategic Audit',
+    domain: 'All 3 Domains (alum / giving / dar)',
+    title: 'Audited all 709 indexed Drupal URLs across 3 sitemaps & mapped cleanup backlog',
+    beforeState: 'No full URL inventory existed; 16 live lorem-ipsum/test pages, 20+ duplicate slugs, 400+ expired URLs, and site-wide http:// sitemap bug went unnoticed.',
+    afterOutcome: 'Cataloged every active 2026–2027 campaign page, isolated 16 solo-deletable dummy URLs, and packaged an objective OUC technical SEO ticket.',
+    proactive: true,
+    minsSaved: 90,
+    source: 'Web Ecosystem Audit'
+  },
+  {
+    id: 'done-seed-2',
+    refKey: 'seed-visual-audit',
+    date: '2026-12-30',
+    category: 'Strategic Audit',
+    domain: 'giving.howard.edu & alum.howard.edu',
+    title: 'Completed full visual screenshot audit across core DAR web pages',
+    beforeState: 'Page freshness relied on manual ad-hoc spot checks; Charter Day Early Bird ($550) Jan 1 expiration, double Sponsorship widget, and empty Stories of Support page were unflagged.',
+    afterOutcome: 'Documented exact fixes per page, identified Jan 1 urgent flips ahead of deadline, and modeled Institutional Stewardship as the Q8 team-embed blueprint.',
+    proactive: true,
+    minsSaved: 75,
+    source: 'Live Visual Audit'
+  },
+  {
+    id: 'done-seed-3',
+    refKey: 'seed-org-map',
+    date: '2026-12-30',
+    category: 'Governance & Directory',
+    domain: 'DAR Division (7 Teams)',
+    title: 'Mapped 7 DAR teams, 26+ staff roles, gatekeeper routing & Profiles.Howard.edu gaps',
+    beforeState: 'No central ownership map connecting public pages to DAR units; active directors were missing from Meet the Team without a repeatable HR fix.',
+    afterOutcome: 'Built editable gatekeeper directory, mapped 10 public pages for team embeds, and designed a 1-line monthly HR onboarding check-in.',
+    proactive: true,
+    minsSaved: 60,
+    source: 'Staff & Teams'
+  },
+  {
+    id: 'done-seed-4',
+    refKey: 'seed-workbench-launch',
+    date: '2026-12-30',
+    category: 'Async Workflow Win',
+    domain: 'Advancement Comms & Mailchimp',
+    title: 'Launched DAR Digital Ops Command Workbench, 5-Stage Escalation Ladder & Jan 2027 Mailchimp QA',
+    beforeState: '95% of workweek spent reactively waiting on colleagues; Mailchimp performance was never tracked and newsletters ran on 7 ad-hoc import tags.',
+    afterOutcome: 'Standardized 2-minute self-serve async kits, 24w/10w/8w/4w outreach triggers, UTM-tracked Mailchimp QA, and automated date-range executive reporting.',
+    proactive: true,
+    minsSaved: 120,
+    source: 'Digital Ops System'
+  }
+];
+
 export function buildSeedState() {
   return {
-    version: 2,
+    version: 3,
     updatedAt: new Date().toISOString(),
     simDate: '2026-12-30',
     settings: {
@@ -33,6 +88,7 @@ export function buildSeedState() {
     knowledgeNotes: deepClone(INITIAL_KNOWLEDGE_NOTES),
     annualCalendar: deepClone(ANNUAL_CALENDAR),
     frictionLog: deepClone(INITIAL_FRICTION_LOG),
+    completedLog: deepClone(INITIAL_COMPLETED_LOG),
     mailchimp: {
       nextIssueTitle: 'January 2027 — Beyond the Yard',
       targetSendDate: '2027-01-20',
@@ -65,20 +121,69 @@ export function mergeWithSeed(parsed) {
   return {
     ...seed,
     ...parsed,
+    version: 3,
     settings: { ...seed.settings, ...(parsed.settings || {}) },
     tutorialCollapsed: { ...(parsed.tutorialCollapsed || {}) },
     gatekeepers: Array.isArray(parsed.gatekeepers) && parsed.gatekeepers.length ? parsed.gatekeepers : seed.gatekeepers,
     teams: Array.isArray(parsed.teams) && parsed.teams.length ? parsed.teams : seed.teams,
     knowledgeNotes: Array.isArray(parsed.knowledgeNotes) ? parsed.knowledgeNotes : seed.knowledgeNotes,
     annualCalendar: Array.isArray(parsed.annualCalendar) && parsed.annualCalendar.length ? parsed.annualCalendar : seed.annualCalendar,
+    completedLog: Array.isArray(parsed.completedLog) ? parsed.completedLog : seed.completedLog,
     mailchimp: { ...seed.mailchimp, ...(parsed.mailchimp || {}) },
     impactBrief: { ...seed.impactBrief, ...(parsed.impactBrief || {}) }
   };
 }
 
+export function parseEffortMinutes(str = '') {
+  const s = String(str).toLowerCase();
+  const hrMatch = s.match(/(\d+(?:\.\d+)?)\s*h/);
+  if (hrMatch) return Math.round(Number(hrMatch[1]) * 60);
+  const minMatch = s.match(/(\d+)\s*m/);
+  if (minMatch) return Number(minMatch[1]);
+  return 25;
+}
+
+export function recordCompletion(state, entry) {
+  if (!Array.isArray(state.completedLog)) state.completedLog = [];
+  const refKey = entry.refKey || '';
+  if (refKey) {
+    const existing = state.completedLog.find(x => x.refKey === refKey);
+    if (existing) {
+      Object.assign(existing, {
+        date: entry.date || state.simDate,
+        title: entry.title || existing.title,
+        afterOutcome: entry.afterOutcome || existing.afterOutcome
+      });
+      return existing;
+    }
+  }
+  const item = {
+    id: 'done-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+    refKey,
+    date: entry.date || state.simDate || '2026-12-30',
+    category: entry.category || 'Web Page Update',
+    domain: entry.domain || 'DAR Ecosystem',
+    title: entry.title || 'Completed Item',
+    beforeState: entry.beforeState || '',
+    afterOutcome: entry.afterOutcome || '',
+    proactive: entry.proactive !== undefined ? Boolean(entry.proactive) : true,
+    minsSaved: Number(entry.minsSaved) || 25,
+    source: entry.source || 'Workbench'
+  };
+  state.completedLog.unshift(item);
+  return item;
+}
+
+export function removeCompletionByRef(state, refKey) {
+  if (!refKey || !Array.isArray(state.completedLog)) return;
+  state.completedLog = state.completedLog.filter(x => x.refKey !== refKey);
+}
+
 export function loadLocalState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('cgibson_dar_command_state_v1');
+    const raw = localStorage.getItem(STORAGE_KEY)
+      || localStorage.getItem('cgibson_dar_command_state_v2')
+      || localStorage.getItem('cgibson_dar_command_state_v1');
     if (!raw) return buildSeedState();
     return mergeWithSeed(JSON.parse(raw));
   } catch {
@@ -113,7 +218,6 @@ export function setSession(sessionObj) {
   } catch { /* ignore */ }
 }
 
-// Dual-Passcode Auth: Both Owner Mode and Interview Mode require a valid passcode
 export async function verifyPasscode(passcode, requestedMode = 'owner') {
   const clean = String(passcode || '').trim();
   if (!clean) return { ok: false, error: 'Please enter a passcode.' };
@@ -135,7 +239,6 @@ export async function verifyPasscode(passcode, requestedMode = 'owner') {
     }
     return { ok: false, error: (data && data.error) || 'Incorrect passcode.' };
   } catch {
-    // Local python3 -m http.server preview fallback
     const lower = clean.toLowerCase();
     if (lower === 'bison-ops-2027' || lower === 'dar-command') {
       const role = requestedMode === 'interview' ? 'interview' : 'owner';
