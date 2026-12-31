@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Zillow Academy — Scaled Agent Learning Ops Workbench | Christian Gibson</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23111116'/><rect x='12' y='24' width='24' height='52' rx='3' fill='%23006AFF'/><rect x='38' y='24' width='24' height='52' rx='3' fill='%230D4599'/><rect x='64' y='24' width='24' height='52' rx='3' fill='%232D3342'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css?v=z1">
+  <link rel="stylesheet" href="/assets/zillow-portal.css?v=z1">
+</head>
+<body data-track="teams-campaigns">
+  <div class="z-top-stripe" aria-hidden="true"><span class="s-blue"></span><span class="s-deep"></span><span class="s-charcoal"></span></div>
+  <header class="top-rail">
+    <div class="container top-rail-inner">
+      <div class="rail-left">
+        <span class="z-blocks" aria-hidden="true"><span class="z-blk-blue"></span><span class="z-blk-deep"></span><span class="z-blk-charcoal"></span></span>
+        <nav class="rail-crumb rail-crumb-desktop" aria-label="Breadcrumb"><a href="/">&larr; Lab Home</a><span>/</span><a href="/zillow-academy/">Zillow Academy Overview</a><span>/</span><span class="rail-title">Learning Ops Workbench</span></nav>
+        <nav class="rail-crumb-mobile" aria-label="Mobile breadcrumb"><a href="/zillow-academy/">&larr; Overview</a><span>/</span><span>Academy Ops</span></nav>
+      </div>
+      <div class="rail-actions">
+        <button type="button" class="btn btn-sm btn-on-dark rail-desktop-only" id="copyDeepLinkBtn">Copy Tool Link</button>
+        <button type="button" class="btn btn-sm btn-on-dark rail-desktop-only" id="resetDemoBtn">Reset Demo</button>
+        <button type="button" class="btn btn-sm btn-z-blue" id="openTourBtn">? 30s Demo Guide</button>
+        <div class="rail-mobile-menu-wrap">
+          <button type="button" class="btn btn-sm btn-on-dark" id="mobMoreMenuBtn" aria-haspopup="menu" aria-expanded="false" aria-label="More actions">&ctdot;</button>
+          <div class="rail-mobile-dropdown" id="mobMoreDropdown" role="menu" hidden>
+            <button type="button" class="rail-drop-item" role="menuitem" id="mobCopyLinkBtn">Copy Direct Tool Link</button>
+            <button type="button" class="rail-drop-item" role="menuitem" id="mobResetDemoBtn">Reset Demo State</button>
+            <a href="/zillow-academy/" class="rail-drop-item" role="menuitem">Zillow Academy Overview</a>
+            <a href="/" class="rail-drop-item" role="menuitem">Main Lab Home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="portal-header">
+      <div class="portal-header-row">
+        <div>
+          <h1>Zillow Academy &mdash; Scaled Agent Learning Ops Workbench</h1>
+          <p class="portal-subtitle"><strong>Tabs 01&ndash;02</strong> switch cleanly between <em>Agent View</em> and <em>Learning Ops View</em>. <strong>Tabs 03&ndash;06</strong> stay Learning Ops Only so agents never see SCORM gates or ticket queues.</p>
+        </div>
+        <div class="portal-header-links" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a href="/zillow-academy/" class="btn btn-sm btn-dark">Role Overview</a>
+          <a href="/" class="btn btn-sm">Main Lab</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="pulse-strip" id="livePulseStrip" aria-label="Live Zillow Academy catalog metrics"></section>
+    <section class="view-switcher-bar" id="viewSwitcherBar" aria-label="View switcher"></section>
+
+    <section class="portal-shell" aria-label="Zillow Academy Workbench">
+      <div class="mob-tool-bar" id="mobToolBar" aria-label="Switch tool">
+        <button type="button" class="mob-step-btn" id="mobPrevToolBtn" aria-label="Previous tool">&lsaquo;</button>
+        <button type="button" class="mob-picker-btn" id="mobOpenSheetBtn" aria-haspopup="dialog" aria-expanded="false">
+          <span class="mob-picker-pos" id="mobPickerPos">01/06</span>
+          <span class="mob-picker-name" id="mobPickerName">Product-Release Drift Radar</span>
+          <span class="mob-picker-caret" aria-hidden="true">&#9662;</span>
+        </button>
+        <button type="button" class="mob-step-btn" id="mobNextToolBtn" aria-label="Next tool">&rsaquo;</button>
+      </div>
+      <div class="tab-rail">
+        <div class="tab-rail-meta">
+          <span class="tab-rail-label" id="tabRailCounter">LEARNING OPS VIEW &middot; 1 OF 6 TOOLS</span>
+          <span style="font-size:0.78rem; color:var(--ink-soft);">Synthetic Zillow Academy catalog &middot; Saves in your browser</span>
+        </div>
+        <div class="tab-list" id="moduleTabList" role="tablist" aria-label="Workbench Tools"></div>
+      </div>
+      <div class="stage-orientation">
+        <div>
+          <h2 class="stage-orientation-title" id="stageTitle">01 &middot; Product-Release Drift Radar</h2>
+          <p class="stage-orientation-rule" id="stageTechRule"></p>
+        </div>
+        <div class="stage-step-btns">
+          <button type="button" class="btn btn-sm" id="prevModuleBtn">&larr; Back</button>
+          <button type="button" class="btn btn-sm btn-z-blue" id="nextModuleBtn">Next Tool &rarr;</button>
+        </div>
+      </div>
+      <div class="stage-body" id="portalStage" role="tabpanel" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>Original concept &amp; prototype by <strong>Christian Gibson</strong>. Please don&rsquo;t copy or reuse without working with me.</div>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <a href="/zillow-academy/">Overview</a>
+        <a href="/projects/zestimate-roulette/">Zestimate Roulette</a>
+        <a href="/projects/survive-open-house/">Survive the Open House</a>
+        <a href="/docs/guides/zillow-academy-guide.md" target="_blank" rel="noopener">User Guide</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="tourModal" role="dialog" aria-modal="true" aria-labelledby="tourTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-top"><span class="eyebrow-pill" id="tourKicker">Step 1 of 3</span><button type="button" class="btn btn-sm" id="closeTourBtn">&times; Close</button></div>
+      <h2 id="tourTitle" style="margin:0 0 0.45rem; font-size:1.3rem; font-weight:800; color:var(--z-charcoal);"></h2>
+      <div id="tourBody"></div>
+      <div class="modal-footer"><button type="button" class="btn btn-sm" id="skipTourBtn">Skip</button><button type="button" class="btn btn-z-blue btn-sm" id="tourNextBtn">Next</button></div>
+    </div>
+  </div>
+
+  <div class="mob-sheet-backdrop" id="mobToolSheet" role="dialog" aria-modal="true" aria-labelledby="mobSheetTitle" hidden>
+    <div class="mob-sheet-card">
+      <div class="mob-sheet-handle" aria-hidden="true"></div>
+      <div class="mob-sheet-head"><h3 id="mobSheetTitle">Switch Learning Ops Tool</h3><button type="button" class="btn btn-sm" id="closeMobSheetBtn">&times; Close</button></div>
+      <div class="mob-sheet-list" id="mobSheetList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="portalToast" role="status" aria-live="polite"></div>
+
+  <script src="/assets/lab-jargon-tooltips.js?v=z1" defer></script>
+  <script src="/projects/zillow-academy/data/academy-data.js?v=z1"></script>
+  <script src="/projects/zillow-academy/js/app.js?v=z1"></script>
+</body>
+</html>

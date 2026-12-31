@@ -398,7 +398,7 @@
         website: ['dns', 'cms', 'redirect', 'handoff', 'wordpress', 'launch'],
         email: ['preflight', 'lifecycle', 'suppress', 'multivariate', 'dns', 'mx'],
         spam: ['suppress', 'preflight', 'grassroots', 'fundraising'],
-        donor: ['giving', 'advancement', 'fundraising', 'freshness', 'npr'],
+        donor: ['giving', 'advancement', 'fundraising', 'freshness'],
         nonprofit: ['advancement', 'giving', 'civic', 'foia', 'grassroots'],
         politics: ['civic', 'foia', 'money', 'rapid', 'ballot'],
         finance: ['money', 'tax', 'billionaire', 'compound', 'fed', 'ltv'],
@@ -437,8 +437,6 @@
         family: ['upstairs', 'downstairs', 'stimulus', 'gardener', 'human'],
         stress: ['stress', 'bucket', 'breath', 'vagal', 'stimulus', 'touch'],
         workplace: ['workplace', 'signal', 'rumor', 'invisible', 'tolerance', 'flexibility', 'culture'],
-        radio: ['npr', 'hit', 'post', 'tiny', 'desk'],
-        npr: ['npr', 'hit', 'post', 'tiny', 'desk'],
         essay: ['scroll', 'editions', 'shattered', 'plate', 'intersections', 'skip']
     };
 
@@ -707,7 +705,7 @@
 
     const drawerPacksEl = document.getElementById('drawerJobPacks');
     if (drawerPacksEl) {
-        const packEntries = Object.entries(JOB_PACKS);
+        const packEntries = Object.entries(JOB_PACKS).filter(([, p]) => !p.unlisted);
         drawerPacksEl.innerHTML = packEntries.map(([slug, pack]) => `
             <button type="button" class="pack-jump-btn" data-launch-pack="${escapeHtml(slug)}">
                 <strong>${escapeHtml(pack.title.split(', ')[0].trim())}</strong>

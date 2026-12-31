@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex, nofollow">
+  <title>Zillow Rentals — Renter-to-Lease AI Prototype | Christian Gibson</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23111116'/><rect x='12' y='24' width='24' height='52' rx='3' fill='%23006AFF'/><rect x='38' y='24' width='24' height='52' rx='3' fill='%230D4599'/><rect x='64' y='24' width='24' height='52' rx='3' fill='%232D3342'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css?v=z1"><link rel="stylesheet" href="/assets/zillow-portal.css?v=z1">
+</head>
+<body data-track="decisions-math">
+  <div class="z-top-stripe" aria-hidden="true"><span class="s-blue"></span><span class="s-deep"></span><span class="s-charcoal"></span></div>
+  <header class="top-rail">
+    <div class="container top-rail-inner">
+      <div class="rail-left">
+        <span class="z-blocks" aria-hidden="true"><span class="z-blk-blue"></span><span class="z-blk-deep"></span><span class="z-blk-charcoal"></span></span>
+        <nav class="rail-crumb rail-crumb-desktop"><a href="/">&larr; Lab Home</a><span>/</span><a href="/zillow-rentals/">Zillow Rentals Overview</a><span>/</span><span class="rail-title">Renter-to-Lease Prototype</span></nav>
+        <nav class="rail-crumb-mobile"><a href="/zillow-rentals/">&larr; Overview</a><span>/</span><span>Rentals PM</span></nav>
+      </div>
+      <div class="rail-actions">
+        <button type="button" class="btn btn-sm btn-on-dark rail-desktop-only" id="copyDeepLinkBtn">Copy Tool Link</button>
+        <button type="button" class="btn btn-sm btn-on-dark" id="resetDemoBtn">Reset Demo</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="portal-header">
+      <div class="portal-header-row">
+        <div>
+          <h1>Zillow Rentals &mdash; Renter-to-Lease AI Prototype</h1>
+          <p class="portal-subtitle">Three tight Senior PM modules modeling AI Mode rental funnels, two-sided marketplace roadmap bets, and Fair Housing-aware PRDs.</p>
+        </div>
+        <div class="portal-header-links" style="display:flex; gap:0.5rem; flex-wrap:wrap;"><a href="/zillow-rentals/" class="btn btn-sm btn-dark">Role Overview</a><a href="/" class="btn btn-sm">Main Lab</a></div>
+      </div>
+    </section>
+
+    <section class="portal-shell" aria-label="Zillow Rentals Prototype">
+      <div class="mob-tool-bar" id="mobToolBar">
+        <button type="button" class="mob-step-btn" id="mobPrevToolBtn" aria-label="Previous module">&lsaquo;</button>
+        <button type="button" class="mob-picker-btn" id="mobOpenSheetBtn" aria-haspopup="dialog" aria-expanded="false">
+          <span class="mob-picker-pos" id="mobPickerPos">01/03</span><span class="mob-picker-name" id="mobPickerName">AI Rental Drop-Off Simulator</span><span class="mob-picker-caret">&#9662;</span>
+        </button>
+        <button type="button" class="mob-step-btn" id="mobNextToolBtn" aria-label="Next module">&rsaquo;</button>
+      </div>
+      <div class="tab-rail">
+        <div class="tab-rail-meta"><span class="tab-rail-label" id="tabRailCounter">SENIOR PM PROTOTYPE &middot; 1 OF 3 MODULES</span><span style="font-size:0.78rem; color:var(--ink-soft);">Illustrative funnel &amp; roadmap model &middot; Saves locally</span></div>
+        <div class="tab-list" id="moduleTabList" role="tablist"></div>
+      </div>
+      <div class="stage-orientation">
+        <div><h2 class="stage-orientation-title" id="stageTitle">01 &middot; AI Rental Drop-Off Simulator</h2><p class="stage-orientation-rule" id="stageTechRule"></p></div>
+        <div class="stage-step-btns"><button type="button" class="btn btn-sm" id="prevModuleBtn">&larr; Back</button><button type="button" class="btn btn-sm btn-z-blue" id="nextModuleBtn">Next Module &rarr;</button></div>
+      </div>
+      <div class="stage-body" id="portalStage" role="tabpanel" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>Original concept &amp; prototype by <strong>Christian Gibson</strong>. Please don&rsquo;t copy or reuse without working with me.</div>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;"><a href="/zillow-rentals/">Overview</a><a href="/projects/rental-red-flag-bingo/">Red-Flag Bingo</a><a href="/projects/studio-tetris/">580-Sq-Ft Studio Tetris</a><a href="/docs/guides/zillow-rentals-guide.md" target="_blank" rel="noopener">User Guide</a></div>
+    </div>
+  </footer>
+
+  <div class="mob-sheet-backdrop" id="mobToolSheet" role="dialog" aria-modal="true" hidden>
+    <div class="mob-sheet-card"><div class="mob-sheet-handle" aria-hidden="true"></div><div class="mob-sheet-head"><h3>Switch Rentals Module</h3><button type="button" class="btn btn-sm" id="closeMobSheetBtn">&times; Close</button></div><div class="mob-sheet-list" id="mobSheetList"></div></div>
+  </div>
+  <div class="toast" id="portalToast" role="status" aria-live="polite"></div>
+
+  <script src="/assets/lab-jargon-tooltips.js?v=z1" defer></script>
+  <script src="/projects/zillow-rentals/data/rentals-data.js?v=z1"></script>
+  <script src="/projects/zillow-rentals/js/app.js?v=z1"></script>
+</body>
+</html>

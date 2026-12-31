@@ -197,6 +197,7 @@ window.LAB_JOB_PACKS = {
         ]
     },
     'npr': {
+        unlisted: true,
         workbenchUrl: '/npr/',
         workbenchLabel: 'Open Dedicated NPR Overview Page →',
 

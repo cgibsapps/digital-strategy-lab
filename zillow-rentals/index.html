@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex, nofollow">
+  <title>Zillow Rentals — Renter-to-Lease AI Prototype | Christian Gibson</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23111116'/><rect x='12' y='24' width='24' height='52' rx='3' fill='%23006AFF'/><rect x='38' y='24' width='24' height='52' rx='3' fill='%230D4599'/><rect x='64' y='24' width='24' height='52' rx='3' fill='%232D3342'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css?v=z1"><link rel="stylesheet" href="/assets/zillow-portal.css?v=z1">
+</head>
+<body data-track="decisions-math">
+  <div class="z-top-stripe" aria-hidden="true"><span class="s-blue"></span><span class="s-deep"></span><span class="s-charcoal"></span></div>
+  <header class="top-rail"><div class="container top-rail-inner"><div class="rail-left"><span class="z-blocks" aria-hidden="true"><span class="z-blk-blue"></span><span class="z-blk-deep"></span><span class="z-blk-charcoal"></span></span><nav class="rail-crumb rail-crumb-desktop"><a href="/">&larr; Christian&rsquo;s Main Lab</a><span>/</span><span class="rail-title">Zillow Rentals &middot; Renter-to-Lease Prototype</span></nav><nav class="rail-crumb-mobile"><a href="/">&larr; Lab</a><span>/</span><span>Rentals PM</span></nav></div><div class="rail-actions"><a href="/projects/zillow-rentals/" class="btn btn-sm btn-z-blue">Open 3-Module Prototype</a></div></div></header>
+
+  <section class="hero-band">
+    <div class="container">
+      <div class="hero-tag-row"><span class="hero-chip hero-chip-zblue">Zillow Rentals &middot; Senior PM Product Prototype (3 Tight Modules)</span></div>
+      <h1>Model renter drop-off, balance two-sided marketplace trade-offs, and ship crisp PRDs fast.</h1>
+      <p class="hero-lead">A lean 3-module client-side product sandbox built for Zillow Rentals: compare traditional filter drop-off against AI Mode search, score competing renter vs. property-manager bets, and turn raw renter pain points into Fair Housing-aware PRDs.</p>
+      <div class="hero-cta-row">
+        <a href="/projects/zillow-rentals/?module=dropoff-sim" class="btn btn-z-blue">Try AI Rental Drop-Off Simulator &rarr;</a>
+        <a href="/projects/zillow-rentals/?module=roadmap-scorer" class="btn btn-z-deep">Score Two-Sided Roadmap Bets &rarr;</a>
+        <a href="/projects/zillow-rentals/?module=prd-builder" class="btn btn-on-dark">Open Problem-to-PRD Builder</a>
+        <a href="#justForFunSection" class="btn btn-on-dark">Just for Fun (2 Desk Breaks)</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="personal-note-band">
+    <div class="container personal-note-grid">
+      <div class="personal-note-box">
+        <h2>Why I built this (and what I still have to learn)</h2>
+        <p>Hi, I&rsquo;m Christian Gibson. I&rsquo;m a Washington, DC digital strategist and builder with 15 years leading complex web platforms, conversion funnels, and cross-functional launches. I&rsquo;m also a genuine housing and urbanism nerd&mdash;my personal lab already includes a 10-module suite modeling real sticker rent vs. hidden costs, commute trade-offs, and city livability.</p>
+        <p>I know stepping into a Senior PM role inside Zillow Rentals means <strong>I still have a lot to learn about your live multifamily PMS integrations, internal experimentation infra, and marketplace unit economics.</strong> Rather than writing a generic cover letter, I built three lean, interactive product artifacts to show how I frame renter friction, weigh two-sided trade-offs honestly, and write crisp v1 cutlines.</p>
+        <div class="ai-fluency-callout"><strong>How I use AI to prototype product ideas before engineering sprints:</strong> Instead of pitching an AI Mode funnel concept in static slides, I use AI directly as a prototyping multiplier to build working client-side HTML/CSS/JS models in hours&mdash;letting designers, engineers, and policy partners click through the trade-offs on Day 1 while keeping Fair Housing and two-sided marketplace guardrails front and center.</div>
+        <div class="originality-note"><strong>A quick note:</strong> I built this lean prototype because I care deeply about making apartment hunting calmer and fairer for everyday renters. Please enjoy clicking around and sharing this private link internally. I kindly ask that no one copy, reuse, or borrow these tools or ideas without working with me. Thanks!</div>
+      </div>
+      <aside class="honesty-card">
+        <h3>Intentionally Lean 3-Module Scope</h3>
+        <ul class="honesty-list">
+          <li><strong>01 AI Rental Drop-Off Simulator:</strong> Toggle hidden fees, pet-rule fog, slow replies, and repeat application fees to compare Traditional Filters vs. AI Mode conversion.</li>
+          <li><strong>02 Two-Sided Roadmap Scorer:</strong> Balances Renter Conversion, Property Manager Adoption, Engineering Effort, and Revenue with live weight sliders &amp; a 2&times;2 SVG plot.</li>
+          <li><strong>03 Problem-to-PRD Brief Builder:</strong> Outputs structured, Fair Housing-checked PRDs with explicit v1 In/Out cutlines.</li>
+          <li><strong>Synthetic funnel math only:</strong> All conversion rates and effort scores are illustrative PM modeling assumptions.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="section-block">
+      <h2 class="section-heading">3 Tight Zillow Rentals Product Modules</h2>
+      <p class="section-sub">Built to demonstrate product judgment without bloat—every module runs live in your browser with copyable outputs.</p>
+      <div class="grid-3" id="rentalsModulesContainer"></div>
+    </section>
+
+    <hr style="border:none; border-top:1px solid var(--border); margin:0;">
+
+    <section class="section-block" id="justForFunSection">
+      <div class="fun-section-box">
+        <span class="eyebrow-pill eyebrow-blue">Just for Fun &middot; 2-Minute Desk Breaks</span>
+        <h2 class="section-heading" style="margin-top:0.45rem;">Two Lighthearted Apartment-Hunting Activities</h2>
+        <p class="section-sub" style="margin-bottom:1.15rem;">Built for anyone who has ever decoded a chaotic apartment listing or measured a studio apartment twice with a tape measure.</p>
+        <div class="grid-2">
+          <article class="fun-card" style="--fun-accent:var(--z-blue);">
+            <div>
+              <div class="fun-card-top"><span class="badge badge-blue">Interactive 4&times;4 Bingo Card</span><span class="fun-mini-art" aria-hidden="true"><span style="font-family:var(--font-mono); font-size:0.72rem; font-weight:800; color:#7AB8FF;">BINGO</span></span></div>
+              <h3 style="margin:0 0 0.35rem; font-size:1.18rem;">Rental Listing Red-Flag Bingo</h3>
+              <p style="font-size:0.9rem; color:var(--ink-muted); margin:0;">Tap classic apartment euphemisms (<em>&ldquo;sun-drenched garden unit,&rdquo; &ldquo;cozy European kitchen,&rdquo; &ldquo;steps from vibrant nightlife&rdquo;</em>) to reveal blunt English translations, hit Bingo, and copy your <strong>Renter Survival Score</strong>.</p>
+            </div>
+            <div><a href="/projects/rental-red-flag-bingo/" class="btn btn-z-blue btn-sm">Play Red-Flag Bingo &rarr;</a></div>
+          </article>
+          <article class="fun-card" style="--fun-accent:var(--z-deep);">
+            <div>
+              <div class="fun-card-top"><span class="badge badge-black">Spatial Floorplan Mini-Puzzle</span><span class="fun-mini-art" style="background:var(--z-deep);" aria-hidden="true"><span style="font-family:var(--font-mono); font-size:0.72rem; font-weight:800; color:#FFFFFF;">580 SF</span></span></div>
+              <h3 style="margin:0 0 0.35rem; font-size:1.18rem;">580-Sq-Ft Studio Tetris</h3>
+              <p style="font-size:0.9rem; color:var(--ink-muted); margin:0;">Click to place and rotate a Queen Bed, WFH Desk, Couch, Dog Crate, and Dining Nook inside an oddly shaped urban apartment without blocking the closet swing, entry door, or radiator.</p>
+            </div>
+            <div><a href="/projects/studio-tetris/" class="btn btn-z-deep btn-sm">Play 580-Sq-Ft Studio Tetris &rarr;</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <hr style="border:none; border-top:1px solid var(--border); margin:0;">
+
+    <section class="section-block">
+      <h2 class="section-heading">Other Housing &amp; Product Strategy Tools on My Lab</h2>
+      <div class="grid-2" id="relatedLabGrid"></div>
+      <div class="mob-btn-stack" style="margin-top:1.25rem; display:flex; gap:0.65rem; flex-wrap:wrap;">
+        <a href="/projects/zillow-rentals/" class="btn btn-z-blue">Open Zillow Rentals Prototype</a>
+        <a href="/" class="btn btn-dark">Visit My Full Site (cgibsonlab.com)</a>
+        <a href="/docs/guides/zillow-rentals-guide.md" target="_blank" rel="noopener" class="btn">Read Plain-English User Guide</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div><strong>Christian Gibson</strong> &bull; Washington, DC &bull; <a href="mailto:christian.d.gibs@gmail.com">christian.d.gibs@gmail.com</a> &bull; <a href="https://www.linkedin.com/in/christiangibson1/" target="_blank" rel="noopener">LinkedIn &#8599;</a></div>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;"><a href="/projects/zillow-rentals/">Rentals Prototype</a><a href="/docs/guides/zillow-rentals-guide.md" target="_blank" rel="noopener">User Guide</a><a href="/">Main Lab Home</a></div>
+    </div>
+  </footer>
+
+  <script src="/assets/lab-jargon-tooltips.js?v=z1" defer></script>
+  <script src="/projects/zillow-rentals/data/rentals-data.js?v=z1"></script>
+  <script>
+    (function () {
+      const DATA = window.ZILLOW_RENTALS_DATA; if (!DATA) return;
+      const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      document.getElementById('rentalsModulesContainer').innerHTML = DATA.modules.map(m => `
+        <article class="module-showcase-card" style="--mod-accent:${esc(m.accent)};">
+          <div>
+            <div class="mod-num-row"><span class="mod-num-badge">MODULE ${esc(m.number)}</span><span class="badge badge-blue">${esc(m.tag)}</span></div>
+            <h3 style="margin:0 0 0.35rem; font-size:1.1rem; font-weight:800; color:var(--z-charcoal);">${esc(m.title)}</h3>
+            <p style="font-size:0.87rem; color:var(--ink-muted); margin:0 0 0.5rem;">${esc(m.summary)}</p>
+            <p style="font-size:0.82rem; color:var(--z-deep); margin:0;"><strong>PM Lens:</strong> ${esc(m.realWorldNote)}</p>
+          </div>
+          <div style="margin-top:0.85rem;"><a href="/projects/zillow-rentals/?module=${encodeURIComponent(m.id)}" class="btn btn-z-blue btn-sm" style="width:100%;">Open Module ${esc(m.number)} &rarr;</a></div>
+        </article>`).join('');
+      document.getElementById('relatedLabGrid').innerHTML = DATA.relatedLabTools.map(t => `<div class="card"><h3 style="margin-bottom:0.35rem;">${esc(t.title)}</h3><p style="font-size:0.9rem; color:var(--ink-muted); margin:0 0 0.85rem;">${esc(t.description)}</p><a href="${esc(t.url)}" class="btn btn-sm btn-z-deep">Open Tool</a></div>`).join('');
+    })();
+  </script>
+</body>
+</html>

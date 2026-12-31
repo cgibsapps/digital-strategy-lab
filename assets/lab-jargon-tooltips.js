@@ -14,6 +14,84 @@
     window.__CGIBSONLAB_JARGON_LOADED__ = true;
 
     const GLOSSARY = {
+    "SCORM": {
+        "caseSensitive": true,
+        "title": "SCORM (Sharable Content Object Reference Model)",
+        "plain": "A standard file package format that lets online courses (like Rise 360 lessons) report back to a learning platform so it knows when someone finished a module.",
+        "why": "If a SCORM completion trigger breaks, an agent can finish a whole training course and still show up as 'incomplete.'"
+    },
+    "LMS": {
+        "caseSensitive": true,
+        "title": "LMS (Learning Management System)",
+        "plain": "The online hub (such as Docebo) where training courses, quizzes, videos, and completion certificates live for learners.",
+        "why": "A well-organized LMS lets busy people find a 3-minute answer instead of digging through outdated folders."
+    },
+    "MAU": {
+        "caseSensitive": true,
+        "title": "MAU (Monthly Active Users)",
+        "plain": "The count of unique people who actually opened or used a tool, portal, or course at least once during a 30-day window.",
+        "why": "Shows whether people keep coming back to a resource, not just whether they clicked it once on launch day."
+    },
+    "PRD": {
+        "caseSensitive": true,
+        "title": "PRD (Product Requirements Document)",
+        "plain": "A short, clear blueprint explaining what customer problem a team is solving, what they will build first, and how they will measure success.",
+        "why": "Gets product, design, engineering, and policy aligned before anyone writes code."
+    },
+    "GA4": {
+        "caseSensitive": true,
+        "title": "GA4 (Google Analytics 4)",
+        "plain": "Google's web analytics platform that tracks how people visit pages, click buttons, read guides, or drop off along a funnel.",
+        "why": "Helps teams see what readers actually engage with instead of guessing from pageviews alone."
+    },
+    "GSC": {
+        "caseSensitive": true,
+        "title": "GSC (Google Search Console)",
+        "plain": "A free Google tool showing which exact search queries bring visitors to your site and where your pages rank.",
+        "why": "Reveals what questions people are typing in plain English so you can fix dead ends or stale content."
+    },
+    "Zestimate": {
+        "caseSensitive": false,
+        "title": "Zestimate",
+        "plain": "Zillow's automated starting estimate of a home's market value, calculated from public records, property details, and recent nearby sales.",
+        "why": "It is a helpful starting benchmark for buyers and sellers, not a formal licensed appraisal."
+    },
+    "Follow Up Boss": {
+        "caseSensitive": false,
+        "title": "Follow Up Boss (FUB)",
+        "plain": "Zillow's customer relationship management (CRM) platform that real estate agents and teams use to organize leads, texts, calls, and client follow-ups.",
+        "why": "Fast, organized follow-up keeps buyers from falling through the cracks between showings."
+    },
+    "Message Pull-Through": {
+        "caseSensitive": false,
+        "title": "Message Pull-Through",
+        "plain": "How often reporters, creators, or audiences actually repeat your core point accurately—not just mention your company name.",
+        "why": "A million views mean very little if nobody walks away remembering the message that matters."
+    },
+    "Vanity Metrics": {
+        "caseSensitive": false,
+        "title": "Vanity Metrics",
+        "plain": "Big, flashy numbers (like raw social impressions or total clicks) that look exciting in a slide deck but do not prove anyone changed their mind or took action.",
+        "why": "Spotting vanity traps keeps teams from pouring budget into noisy campaigns instead of real impact."
+    },
+    "Earned Media": {
+        "caseSensitive": false,
+        "title": "Earned Media",
+        "plain": "News stories, interviews, and organic coverage a company earns from journalists and outlets rather than paying for as an ad.",
+        "why": "Third-party journalism usually carries far more trust with readers and AI answer engines than paid promotions."
+    },
+    "Two-Sided Marketplace": {
+        "caseSensitive": false,
+        "title": "Two-Sided Marketplace",
+        "plain": "A platform (like Zillow Rentals) that must create real value for two different groups at once—such as renters looking for homes and landlords/property managers listing them.",
+        "why": "A feature that delights renters can still fail if it creates extra manual work for property managers."
+    },
+    "Fair Housing": {
+        "caseSensitive": false,
+        "title": "Fair Housing Standards",
+        "plain": "Federal and local laws (including the Fair Housing Act) ensuring housing search, listings, and screening stay objective and never discriminate against protected groups.",
+        "why": "Any AI search or rental workflow must be audited so automated suggestions stay fair, transparent, and compliant."
+    },
     "AEO": {
         "caseSensitive": true,
         "title": "AEO (Answer Engine Optimization)",
