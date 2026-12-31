@@ -17,80 +17,80 @@
     "SCORM": {
         "caseSensitive": true,
         "title": "SCORM (Sharable Content Object Reference Model)",
-        "plain": "A standard file package format that lets online courses (like Rise 360 lessons) report back to a learning platform so it knows when someone finished a module.",
-        "why": "If a SCORM completion trigger breaks, an agent can finish a whole training course and still show up as 'incomplete.'"
+        "plain": "A standard file package that lets online courses like Rise 360 lessons report back to a learning platform so it knows when someone finished a module.",
+        "why": "If a SCORM completion trigger breaks, an agent can finish an entire course and still show up as incomplete."
     },
     "LMS": {
         "caseSensitive": true,
         "title": "LMS (Learning Management System)",
-        "plain": "The online hub (such as Docebo) where training courses, quizzes, videos, and completion certificates live for learners.",
-        "why": "A well-organized LMS lets busy people find a 3-minute answer instead of digging through outdated folders."
+        "plain": "The online hub, such as Docebo, where training courses, quizzes, videos, and completion records live.",
+        "why": "A tidy LMS lets busy people grab a 3 minute answer instead of clicking through dead folders."
     },
     "MAU": {
         "caseSensitive": true,
         "title": "MAU (Monthly Active Users)",
-        "plain": "The count of unique people who actually opened or used a tool, portal, or course at least once during a 30-day window.",
-        "why": "Shows whether people keep coming back to a resource, not just whether they clicked it once on launch day."
+        "plain": "The number of unique people who opened or used a tool, portal, or course at least once during a 30 day window.",
+        "why": "Shows whether people actually come back to a resource instead of clicking once on launch day."
     },
     "PRD": {
         "caseSensitive": true,
         "title": "PRD (Product Requirements Document)",
-        "plain": "A short, clear blueprint explaining what customer problem a team is solving, what they will build first, and how they will measure success.",
-        "why": "Gets product, design, engineering, and policy aligned before anyone writes code."
+        "plain": "A short blueprint spelling out what customer problem a team is solving, what ships first, and how success gets measured.",
+        "why": "Gets product, design, engineering, and policy on the same page before anyone starts coding."
     },
     "GA4": {
         "caseSensitive": true,
         "title": "GA4 (Google Analytics 4)",
-        "plain": "Google's web analytics platform that tracks how people visit pages, click buttons, read guides, or drop off along a funnel.",
-        "why": "Helps teams see what readers actually engage with instead of guessing from pageviews alone."
+        "plain": "Google web analytics software tracking how people visit pages, click buttons, read guides, or drop off along a funnel.",
+        "why": "Shows what readers actually do on a page instead of guessing from raw traffic totals."
     },
     "GSC": {
         "caseSensitive": true,
         "title": "GSC (Google Search Console)",
-        "plain": "A free Google tool showing which exact search queries bring visitors to your site and where your pages rank.",
-        "why": "Reveals what questions people are typing in plain English so you can fix dead ends or stale content."
+        "plain": "A free Google dashboard showing which exact search queries bring visitors to your pages and where those pages rank.",
+        "why": "Reveals the exact phrasing people type so you can fix dead ends and stale guides."
     },
     "Zestimate": {
         "caseSensitive": false,
         "title": "Zestimate",
-        "plain": "Zillow's automated starting estimate of a home's market value, calculated from public records, property details, and recent nearby sales.",
-        "why": "It is a helpful starting benchmark for buyers and sellers, not a formal licensed appraisal."
+        "plain": "Zillow's automated starting estimate of a home's market value, calculated from public records, property details, and nearby sales.",
+        "why": "Helpful starting benchmark for buyers and sellers, not a licensed appraisal."
     },
     "Follow Up Boss": {
         "caseSensitive": false,
         "title": "Follow Up Boss (FUB)",
-        "plain": "Zillow's customer relationship management (CRM) platform that real estate agents and teams use to organize leads, texts, calls, and client follow-ups.",
-        "why": "Fast, organized follow-up keeps buyers from falling through the cracks between showings."
+        "plain": "Zillow's customer relationship manager that real estate agents and teams use to organize leads, texts, calls, and client updates.",
+        "why": "Fast, organized contact habits keep buyers from slipping through the cracks between showings."
     },
     "Message Pull-Through": {
         "caseSensitive": false,
-        "title": "Message Pull-Through",
-        "plain": "How often reporters, creators, or audiences actually repeat your core point accurately—not just mention your company name.",
-        "why": "A million views mean very little if nobody walks away remembering the message that matters."
+        "title": "Message Pull Through",
+        "plain": "How often reporters, creators, or readers repeat your core point accurately instead of just dropping your company name.",
+        "why": "A million views mean very little if nobody walks away remembering what you actually said."
     },
     "Vanity Metrics": {
         "caseSensitive": false,
         "title": "Vanity Metrics",
-        "plain": "Big, flashy numbers (like raw social impressions or total clicks) that look exciting in a slide deck but do not prove anyone changed their mind or took action.",
-        "why": "Spotting vanity traps keeps teams from pouring budget into noisy campaigns instead of real impact."
+        "plain": "Flashy numbers like raw social impressions or total likes that look big on a slide without proving anyone changed their mind or took action.",
+        "why": "Catching vanity traps stops teams from pouring budget into loud posts instead of useful work."
     },
     "Earned Media": {
         "caseSensitive": false,
         "title": "Earned Media",
-        "plain": "News stories, interviews, and organic coverage a company earns from journalists and outlets rather than paying for as an ad.",
-        "why": "Third-party journalism usually carries far more trust with readers and AI answer engines than paid promotions."
+        "plain": "News stories, interviews, and organic coverage a company earns from journalists rather than buying as an ad.",
+        "why": "Third party reporting carries far more weight with readers and AI answer engines than paid posts."
     },
     "Two-Sided Marketplace": {
         "caseSensitive": false,
-        "title": "Two-Sided Marketplace",
-        "plain": "A platform (like Zillow Rentals) that must create real value for two different groups at once—such as renters looking for homes and landlords/property managers listing them.",
-        "why": "A feature that delights renters can still fail if it creates extra manual work for property managers."
+        "title": "Two Sided Marketplace",
+        "plain": "A platform like Zillow Rentals that has to work well for two groups at once, such as renters looking for homes and landlords listing them.",
+        "why": "A feature that delights renters can still stall if it piles extra manual work onto leasing offices."
     },
     "Fair Housing": {
         "caseSensitive": false,
         "title": "Fair Housing Standards",
-        "plain": "Federal and local laws (including the Fair Housing Act) ensuring housing search, listings, and screening stay objective and never discriminate against protected groups.",
-        "why": "Any AI search or rental workflow must be audited so automated suggestions stay fair, transparent, and compliant."
+        "plain": "Federal and local laws, including the Fair Housing Act, making sure housing search, listings, and screening stay objective and never discriminate against protected groups.",
+        "why": "Every AI search flow and rental tool has to be audited so automated suggestions stay fair and transparent."
     },
     "AEO": {
         "caseSensitive": true,

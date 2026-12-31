@@ -1,10 +1,10 @@
 /* ==========================================================================
-   Zillow Role Workbenches — Shared Zillow Brand Shell (Reused from cgibsonlab.com/npr)
+   Zillow Role Workbenches : Shared Zillow Brand Shell (Reused from cgibsonlab.com/npr)
    Built directly around NPR's classic three-block identity:
      - Zillow Blue:  #006AFF
      - Charcoal:     #111116
      - Deep Blue:    #0D4599
-     - Crisp White (#FFFFFF) & Newsroom Cool Gray (#F4F5F6 / #E2E5E9)
+     - Clean White (#FFFFFF) & Newsroom Cool Gray (#F4F5F6 / #E2E5E9)
    High contrast, clean sans-serif type, easy to scan on desktop and phone.
    ========================================================================== */
 
@@ -1415,7 +1415,7 @@ tr.selectable-row.is-selected { background: var(--npr-blue-soft); }
 
 
 /* ==========================================================================
-   NPR SUITE PHONE-NATIVE MOBILE OVERHAUL (320px–768px, WCAG 2.2 AA)
+   NPR SUITE PHONE-NATIVE MOBILE OVERHAUL (320px to 768px, WCAG 2.2 AA)
    ========================================================================== */
 html, body {
   overflow-x: clip;
@@ -1868,7 +1868,7 @@ details.mobile-fold[open] > summary::after {
 
 
 /* ==========================================================================
-   MOBILE POLISH v2: Contextual Module Cards, Clean Segmented Bars, Zero Word-Splitting
+   MOBILE POLISH v2: Contextual Module Cards, Clean Segmented Bars, No Word Splitting
    ========================================================================== */
 th, td, .btn, button, .badge {
   word-break: normal;
@@ -1877,7 +1877,7 @@ th, td, .btn, button, .badge {
 
 .mob-card-list { display: none; }
 
-/* /npr/ Decision Gate 2-Row Card (Zero Squished Badges on Any Width) */
+/* /npr/ Decision Gate 2-Row Card (Clean Badges on Any Width) */
 .gate-option-btn {
   width: 100%;
   text-align: left;
@@ -1967,7 +1967,7 @@ th, td, .btn, button, .badge {
   opacity: 1;
 }
 
-/* 4-Option Equal Pill Grid (Desktop inline flex, Mobile crisp 2x2) */
+/* 4-Option Equal Pill Grid (Desktop inline flex, Mobile clean 2x2) */
 .pill-grid-4 {
   display: flex;
   flex-wrap: wrap;
@@ -2079,7 +2079,7 @@ th, td, .btn, button, .badge {
   }
   .claim-row .btn { width: 100%; }
 
-  /* Tabs 02 & 04: Crisp 2x2 equal pill grid (zero 3+1 orphans) */
+  /* Tabs 02 & 04: Clean 2x2 equal pill grid (zero 3+1 orphans) */
   .pill-grid-4 {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
