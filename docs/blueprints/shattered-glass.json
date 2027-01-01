@@ -1,45 +1,78 @@
 {
   "slug": "shattered-glass",
   "title": "Shattered Glass Will Glitter, The Editing Rhythm of a Goodbye Letter",
+  "kind": "module",
+  "parentWorkbench": null,
+  "parentTitle": "Digital Strategy Lab",
   "track": "clear-stories",
+  "oneLiner": "",
+  "problem": "",
+  "analogy": "",
+  "ingredients": {
+    "staticData": "Curated domain scenarios, reference tables, and examples bundled locally.",
+    "liveFeeds": "Runs 100% locally in your browser without external API calls.",
+    "storagePrivacy": "Your choices stay privately on your own device without logins or tracking."
+  },
+  "howItWorksSteps": [],
+  "workedExample": "",
+  "keyFormulas": [],
   "elements": [
     {
       "selector": "#handwrittenSheet",
       "name": "Progressive Handwritten Letter Stage",
+      "kind": "Control",
       "whatItDoes": "Illuminates Jenny's goodbye letter line by line under a warm desk lamp as you scroll.",
       "behindTheScenes": "`onBeatChange` toggles `.is-written` and `.is-focus` across 16 letter lines and dims the page during the Beat 03 flashback ambush.",
-      "howToBuild": "A sticky centered paper container styled with CSS repeating-linear-gradient notebook rules.",
-      "file": "projects/shattered-glass/js/main.js"
+      "designPattern": "Reactive UI component translating current inputs into clear, immediate feedback."
     },
     {
       "selector": "#flashbackBurst",
       "name": "Diegetic Memory Ambush Overlay",
+      "kind": "Control",
       "whatItDoes": "Interrupts the quiet voiceover letter mid-scroll with loud, handheld laughter and chaotic dialogue.",
       "behindTheScenes": "Activates inside `onScroll` when Beat 03's local `beatProgress` sits between 0.08 and 0.92 while spiking the bottom Sound Mix HUD.",
-      "howToBuild": "An absolutely positioned full-frame overlay triggered by normalized scroll progress.",
-      "file": "projects/shattered-glass/js/main.js"
+      "designPattern": "Reactive UI component translating current inputs into clear, immediate feedback."
     },
     {
       "selector": "#glassSvg",
       "name": "Scroll-Fracturing & Sunlit Glass Pane SVG",
-      "whatItDoes": "Draws geometric fracture cracks outward on Beats 04–05, then floods the exact same shards with golden-hour light and sparkles on Beat 06.",
-      "behindTheScenes": "Animates `stroke-dashoffset` along 10 SVG crack paths using `getTotalLength()`, then toggles `.is-glittering` and rotates `#sunbeamSweep`.",
-      "howToBuild": "A layered inline SVG with `<polygon>` shards, `<path>` fracture lines, and twinkling star paths.",
-      "file": "projects/shattered-glass/js/main.js"
+      "kind": "Control",
+      "whatItDoes": "Draws geometric fracture cracks outward on Beats 04, 05, then floods the exact same shards with golden-hour light and sparkles on Beat 06.",
+      "behindTheScenes": "Animates `stroke-dashoffset` along 10 SVG crack paths using `getTotalLength()`, then toggles `.is-glittering` and rotates `this control`.",
+      "designPattern": "Reactive UI component translating current inputs into clear, immediate feedback."
     },
     {
       "selector": "#payoff-letter-bay",
       "name": "The Edit & Light Bay (Final Payoff)",
+      "kind": "Control",
       "whatItDoes": "Lets visitors compare the film's diegetic flashback ambush against uninterrupted voiceover and flip the light angle on the shattered glass.",
-      "behindTheScenes": "Loops a 4-beat sequence from `js/data.js`, toggles sunlit CSS styling, and updates the live Craft Readout + Copy Craft Note button.",
-      "howToBuild": "Two pill toggle groups controlling a lightweight state machine and preview card.",
-      "file": "projects/shattered-glass/js/main.js"
+      "behindTheScenes": "Loops a 4-beat sequence from `js/the underlying logic`, toggles sunlit CSS styling, and updates the live Craft Readout + Copy Craft Note button.",
+      "designPattern": "Reactive UI component translating current inputs into clear, immediate feedback."
+    }
+  ],
+  "files": [
+    {
+      "path": "Interactive Workspace Shell",
+      "role": "Interface Layer",
+      "plain": "Arranges the controls, preset triggers, and readable result cards for Shattered Glass Will Glitter, The Editing Rhythm of a Goodbye Letter across desktop and mobile."
+    },
+    {
+      "path": "Domain Reference & Presets",
+      "role": "Data Layer",
+      "plain": "Separates curated scenarios, benchmark tables, and domain copy from the underlying scoring logic."
+    },
+    {
+      "path": "Live Visual Rendering",
+      "role": "Visualization Layer",
+      "plain": "Translates calculated figures directly into proportional charts, diagrams, or spatial graphics as controls move."
     }
   ],
   "buildRecipe": [
-    "Build a sticky full-viewport stage holding a handwritten notebook sheet, a diegetic flashback card, and a full-bleed SVG glass fracture layer.",
-    "Sync `ScrollCore` beat changes to progressive line highlighting, aspect framing, and bottom Sound Mix HUD bars.",
-    "Animate SVG crack paths via `stroke-dashoffset` across Beats 04–05, then sweep a conic-gradient golden sunbeam across the exact same shards in Beat 06.",
-    "Unlock the Edit & Light Bay on the final screen to compare cut structure and lighting live."
-  ]
+    "Start with the core real world decision Shattered Glass Will Glitter, The Editing Rhythm of a Goodbye Letter clarifies, and pick the fewest inputs needed to reveal the tradeoff honestly.",
+    "Keep sample presets, domain benchmarks, and explanatory copy cleanly separated from calculation rules so assumptions stay easy to tune.",
+    "Bind calculated outputs directly to visual cues (proportional bars, diagrams, or status shifts) so patterns jump out before reading prose.",
+    "Include realistic one click presets and a safe reset action so newcomers can experiment right away without filling blank forms."
+  ],
+  "spreadsheetEquivalent": "",
+  "guidePath": "/docs/guides/shattered-glass-guide.md"
 }

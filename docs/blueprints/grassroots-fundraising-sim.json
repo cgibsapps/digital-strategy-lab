@@ -4,7 +4,7 @@
   "kind": "module",
   "parentWorkbench": "civic-accountability-desk",
   "parentTitle": "Civic Transparency & Accountability Desk",
-  "track": "Track 01 • Clear Stories & Explainers",
+  "track": "Track 01 \u2022 Clear Stories & Explainers",
   "oneLiner": "Test how weekly email volume and tone (fact-first vs. urgent clickbait) affect 90-day small-dollar revenue, unsubscribes, and supporter trust when managing a fundraising firm.",
   "problem": "Outside fundraising agencies often chase short-term clicks with alarmist subject lines and 10+ emails a week, spiking Month 1 donations while silently burning out loyal supporters and eroding nonpartisan trust.",
   "analogy": "Think of it like a friendly copy editor sitting beside you with a highlighter, spotting tangled sentences, missing answers, or buried facts before anyone else reads your draft.",
@@ -40,34 +40,31 @@
       "kind": "Workspace",
       "whatItDoes": "Holds the dynamically rendered presets, sliders, toggles, and live results for Grassroots Fundraising vs. Donor Fatigue.",
       "behindTheScenes": "Because this module renders its interactive controls dynamically via JavaScript, turn on Live Element X-Ray above to automatically place numbered inspection badges on every button, slider, and chart currently visible on screen.",
-      "howToBuild": "Keep an empty <main id=\"app\"> shell in HTML, write a render(state) function that builds interactive controls from your data array, and attach event listeners to re-render on every change.",
-      "whereItLives": "projects/grassroots-fundraising-sim/index.html + js/main.js"
+      "designPattern": "Reactive workspace stage that updates live controls and readouts from one unified state model."
     }
   ],
   "files": [
     {
-      "path": "projects/grassroots-fundraising-sim/index.html",
-      "role": "The Skeleton (HTML)",
-      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+      "path": "Interactive Workspace Shell",
+      "role": "Interface Layer",
+      "plain": "Arranges the controls, preset triggers, and readable result cards for Grassroots Fundraising vs. Donor Fatigue across desktop and mobile."
     },
     {
-      "path": "projects/grassroots-fundraising-sim/js/main.js",
-      "role": "The Traffic Cop (Controller)",
-      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
+      "path": "Rules & Calculation Model",
+      "role": "Logic Layer",
+      "plain": "Transforms user inputs, toggles, and selections into live scores, rankings, or structured outputs."
     },
     {
-      "path": "projects/grassroots-fundraising-sim/styles.css",
-      "role": "Paint & Layout (CSS)",
-      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+      "path": "Live Visual Rendering",
+      "role": "Visualization Layer",
+      "plain": "Translates calculated figures directly into proportional charts, diagrams, or spatial graphics as controls move."
     }
   ],
   "buildRecipe": [
-    "Create a new folder named grassroots-fundraising-sim/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
-    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
-    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table so changing words or weights never risks breaking code.",
-    "Write one clean calculation function modeled after runSimulation() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).",
-    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
-    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+    "Start with the core real world decision Grassroots Fundraising vs. Donor Fatigue clarifies, and pick the fewest inputs needed to reveal the tradeoff honestly.",
+    "Define a small, explicit state model and pure scoring or formatting rules so every user action updates results predictably.",
+    "Bind calculated outputs directly to visual cues (proportional bars, diagrams, or status shifts) so patterns jump out before reading prose.",
+    "Include realistic one click presets and a safe reset action so newcomers can experiment right away without filling blank forms."
   ],
   "spreadsheetEquivalent": "In a spreadsheet, paste your text metrics (word count, sentence count, checklist ticks) into Column B and use simple =IF() and =AVERAGE() formulas in Column C to turn raw checks into a Green/Yellow/Red score.",
   "guidePath": "/docs/guides/grassroots-fundraising-sim-guide.md"

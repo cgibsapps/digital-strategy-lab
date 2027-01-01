@@ -1,0 +1,74 @@
+{
+  "slug": "narrative-prism",
+  "title": "The Narrative Prism: Housing Stat Audience Translator",
+  "kind": "standalone",
+  "parentWorkbench": null,
+  "parentTitle": "Interactive Side Quest",
+  "track": "Audience Framing Studio",
+  "oneLiner": "An interactive framing tool showing how one verified housing market statistic shifts cleanly across a metro reporter, a first time buyer on TikTok, a local policymaker, and an internal executive brief without distorting the math.",
+  "problem": "Great data dies when teams send the exact same dense spreadsheet sentence to reporters, homebuyers, and city council staffers. Seeing all four translations side by side teaches audience empathy while keeping numbers accurate.",
+  "analogy": "Think of it like telling the exact same true story four different ways depending on who pulled up a chair at the table.",
+  "ingredients": {
+    "staticData": "Verified sample housing market statistics paired with four distinct audience lenses and tone guidelines.",
+    "liveFeeds": "Runs 100% offline directly in your browser.",
+    "storagePrivacy": "Selected stat and audience view stay strictly in local browser memory."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Pick a verified housing market data point",
+      "detail": "Choose from realistic inventory, rent growth, or mortgage affordability stats."
+    },
+    {
+      "title": "Switch across four distinct reader lenses",
+      "detail": "Compare how headline framing, lead context, and callout proof shift for reporters, social buyers, policymakers, and executives."
+    },
+    {
+      "title": "Inspect the unchanged factual anchor",
+      "detail": "Highlights the exact underlying stat so tone adapts without spinning or exaggerating the math."
+    }
+  ],
+  "workedExample": "Select one mortgage rate affordability stat and flip from Housing Reporter to First Time Buyer on TikTok to compare formal context against direct monthly payment impact.",
+  "keyFormulas": [
+    {
+      "name": "Constant Fact, Variable Frame",
+      "plain": "Locks the core numeric source across every lens while adapting vocabulary, length, and reader stakes."
+    }
+  ],
+  "elements": [
+    {
+      "selector": "#prismRoot",
+      "name": "Audience Prism Selector & Copy Stage",
+      "kind": "Output Panel",
+      "whatItDoes": "Lets you pick a housing stat and flip across four audience channels to inspect tailored headlines and angles.",
+      "behindTheScenes": "Maps the active stat record through the selected audience template and updates accent styling and copy immediately.",
+      "designPattern": "Side by side framing switcher teaching disciplined multi audience communication."
+    },
+    {
+      "selector": "#prismToast",
+      "name": "Copy Confirmation Toast",
+      "kind": "Output Panel",
+      "whatItDoes": "Confirms when a selected audience angle has been copied cleanly.",
+      "behindTheScenes": "Displays a brief timed status banner after clipboard actions.",
+      "designPattern": "Subtle confirmation badge keeping the reading view clean."
+    }
+  ],
+  "files": [
+    {
+      "path": "Prism View Shell",
+      "role": "Interface Layer",
+      "plain": "Renders the centered stat selector, audience tabs, and highlighted output card."
+    },
+    {
+      "path": "Audience Matrix & Controller",
+      "role": "Data & Logic Layer",
+      "plain": "Holds sample housing stats, four channel profiles, and instant tab switching."
+    }
+  ],
+  "buildRecipe": [
+    "Start with one rock solid verified fact and design every channel view to protect that number faithfully.",
+    "Give each audience its own clear job to be done (breaking news, personal budget, policy trade off, or strategic decision).",
+    "Keep switches instant so visitors can feel the tone contrast in two clicks."
+  ],
+  "spreadsheetEquivalent": "Like a content matrix where each row is one verified statistic and four columns hold tailored angles for four distinct audiences.",
+  "guidePath": null
+}

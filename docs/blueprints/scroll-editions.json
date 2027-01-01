@@ -1,28 +1,62 @@
 {
   "slug": "scroll-editions",
   "title": "Scroll Editions, 5 Scroll-Driven Visual Essays",
+  "kind": "module",
+  "parentWorkbench": null,
+  "parentTitle": "Digital Strategy Lab",
   "track": "clear-stories",
+  "oneLiner": "",
+  "problem": "",
+  "analogy": "",
+  "ingredients": {
+    "staticData": "Curated domain scenarios, reference tables, and examples bundled locally.",
+    "liveFeeds": "Runs 100% locally in your browser without external API calls.",
+    "storagePrivacy": "Your choices stay privately on your own device without logins or tracking."
+  },
+  "howItWorksSteps": [],
+  "workedExample": "",
+  "keyFormulas": [],
   "elements": [
     {
       "selector": ".edition-card.is-flagship",
       "name": "Flagship Visual Essay Card",
+      "kind": "Control",
       "whatItDoes": "Spotlights Edition 01 (Shattered Glass Will Glitter) with custom sunlit fractured-glass SVG art.",
       "behindTheScenes": "CSS Grid full-width span collapsing cleanly on phones.",
-      "howToBuild": "An anchor card wrapping inline SVG cover art and metadata.",
-      "file": "projects/scroll-editions/index.html"
+      "designPattern": "Reactive UI component translating current inputs into clear, immediate feedback."
     },
     {
       "selector": ".editions-wrap",
       "name": "5-Edition Reading Shelf",
+      "kind": "Control",
       "whatItDoes": "Routes readers across all 5 visual essays and their distinct scroll grammars.",
       "behindTheScenes": "Auto-fit CSS Grid using per-card `--ed-accent` variables.",
-      "howToBuild": "Five semantic anchor cards linking to standalone `/projects/<slug>/` routes.",
-      "file": "projects/scroll-editions/styles.css"
+      "designPattern": "Reactive UI component translating current inputs into clear, immediate feedback."
+    }
+  ],
+  "files": [
+    {
+      "path": "Interactive Workspace Shell",
+      "role": "Interface Layer",
+      "plain": "Arranges the controls, preset triggers, and readable result cards for Scroll Editions, 5 Scroll-Driven Visual Essays across desktop and mobile."
+    },
+    {
+      "path": "Rules & Calculation Model",
+      "role": "Logic Layer",
+      "plain": "Transforms user inputs, toggles, and selections into live scores, rankings, or structured outputs."
+    },
+    {
+      "path": "Live Visual Rendering",
+      "role": "Visualization Layer",
+      "plain": "Translates calculated figures directly into proportional charts, diagrams, or spatial graphics as controls move."
     }
   ],
   "buildRecipe": [
-    "Build `assets/scroll-editions/scroll-core.js` and `scroll-core.css` for shared 60fps scroll progress, beat tracking, reduced motion, `?embed=true`, and series footer.",
-    "Pair each of the 5 essays with its natural scroll grammar (NYT Investigation, Neal.fun Physical Scale, The Pudding Sticky Stage, Proportional Pixel Descent).",
-    "Keep the narrative scroll 100% input-free and unlock one focused interactive payoff on each final screen."
-  ]
+    "Start with the core real world decision Scroll Editions, 5 Scroll-Driven Visual Essays clarifies, and pick the fewest inputs needed to reveal the tradeoff honestly.",
+    "Define a small, explicit state model and pure scoring or formatting rules so every user action updates results predictably.",
+    "Bind calculated outputs directly to visual cues (proportional bars, diagrams, or status shifts) so patterns jump out before reading prose.",
+    "Include realistic one click presets and a safe reset action so newcomers can experiment right away without filling blank forms."
+  ],
+  "spreadsheetEquivalent": "",
+  "guidePath": "/docs/guides/scroll-editions-guide.md"
 }

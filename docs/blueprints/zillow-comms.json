@@ -1,0 +1,99 @@
+{
+  "slug": "zillow-comms",
+  "title": "Zillow Corporate Affairs: Comms Impact & Signal Workbench",
+  "kind": "workbench",
+  "parentWorkbench": null,
+  "parentTitle": "Unlisted Application Prototype",
+  "track": "Corporate Affairs & Communications",
+  "hideCopyButton": true,
+  "originalityNotice": "Built by Christian Gibson as a synthetic communications impact showcase for Zillow Corporate Affairs. Please check in before reusing.",
+  "oneLiner": "A 6 tool corporate affairs workbench separating viral noise from real reputation risk, scoring Scale / Adjust / Stop communication bets, and translating housing narratives cleanly across audiences.",
+  "problem": "Corporate communications teams get pulled into reactive social media flare ups while struggling to prove which narratives actually shift policymaker, press, or consumer understanding.",
+  "analogy": "Think of it like a newsroom triage desk with a noise canceling filter: viral distractions get sorted fast so senior energy stays on stories that actually move trust.",
+  "ingredients": {
+    "staticData": "Synthetic housing media clips, viral threads, policy briefs, and decision matrix scenarios.",
+    "liveFeeds": "Runs 100% locally in your browser with synthetic scenarios and no private company or press data.",
+    "storagePrivacy": "All scenario selections and adjustments stay privately inside your browser with one click reset."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Separate viral fluff from real reputation signals",
+      "detail": "Scores incoming press and social clips on credibility, policy exposure, and audience reach before recommending action."
+    },
+    {
+      "title": "Run the Scale / Adjust / Stop decision matrix",
+      "detail": "Evaluates ongoing communication initiatives honestly against impact and team bandwidth rather than raw clip volume."
+    },
+    {
+      "title": "Adapt housing data across audiences",
+      "detail": "Translates one verified housing insight across reporters, policymakers, executives, and everyday buyers."
+    }
+  ],
+  "workedExample": "Compare a viral carpet bathroom TikTok thread against a local housing policy substack questioning property tax impacts inside the Decision Matrix to see why only one merits substantive response.",
+  "keyFormulas": [
+    {
+      "name": "Signal vs Noise Triage",
+      "plain": "Weighs institutional credibility and real consumer impact far higher than raw viral view counts."
+    },
+    {
+      "name": "Scale / Adjust / Stop Cutline",
+      "plain": "Classifies active comms programs by proven narrative shift versus ongoing team effort."
+    }
+  ],
+  "elements": [
+    {
+      "selector": "#viewSwitcherBar",
+      "name": "Executive vs Comms Team Lens",
+      "kind": "Toggle",
+      "whatItDoes": "Toggles shared modules between executive summary takeaways and hands on communications desk controls.",
+      "behindTheScenes": "Adjusts detail density on the active stage while keeping the chosen scenario loaded.",
+      "designPattern": "Audience scoped lens separating C suite summaries from operational editing."
+    },
+    {
+      "selector": "#moduleTabList",
+      "name": "6 Tool Comms Workbench Rail",
+      "kind": "Navigation",
+      "whatItDoes": "Moves smoothly across all six communications impact, signal triage, and narrative translation tools.",
+      "behindTheScenes": "Renders the selected tool stage and syncs direct shareable URL state.",
+      "designPattern": "Unified command rail grouping strategic triage with execution tools."
+    },
+    {
+      "selector": "#stageTitle",
+      "name": "Active Tool Header & Technical Rule Bar",
+      "kind": "Output Panel",
+      "whatItDoes": "Displays the active tool's title and concise operating guardrail directly above the live workspace.",
+      "behindTheScenes": "Updates dynamically on every tab change so visitors always know the tool's core rule.",
+      "designPattern": "Contextual guardrail header keeping each module self explanatory."
+    }
+  ],
+  "files": [
+    {
+      "path": "Comms Portal Shell",
+      "role": "Interface Layer",
+      "plain": "Hosts the 6 tool navigation rail, mobile sheet picker, dual lens bar, and walkthrough modal."
+    },
+    {
+      "path": "Synthetic Media & Narrative Data",
+      "role": "Data Layer",
+      "plain": "Holds sample press clips, viral threads, policy briefs, and evaluation presets."
+    },
+    {
+      "path": "Triage & Matrix Engine",
+      "role": "Logic Layer",
+      "plain": "Powers signal scoring, Scale / Adjust / Stop decisions, and audience view switches."
+    },
+    {
+      "path": "Local Session Store",
+      "role": "Storage & Privacy",
+      "plain": "Preserves demo tweaks privately in the browser with one click reset."
+    }
+  ],
+  "buildRecipe": [
+    "Build explicit criteria separating loud social media moments from real policy or consumer trust risks.",
+    "Force every ongoing communications program onto a clear Scale, Adjust, or Stop decision grid.",
+    "Keep executive summaries visually distinct from working desk notes using a lightweight view toggle.",
+    "Ground narrative tools in real housing and policy trade offs instead of generic PR slogans."
+  ],
+  "spreadsheetEquivalent": "Like a corporate affairs dashboard pairing a Media Signal Triage log, a Program Decision Matrix, and an Executive Briefing summary.",
+  "guidePath": "/docs/guides/zillow-comms-guide.md"
+}

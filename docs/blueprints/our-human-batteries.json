@@ -4,7 +4,7 @@
   "kind": "workbench",
   "parentWorkbench": null,
   "parentTitle": "Flagship Workbench",
-  "track": "Track 04 • Everyday Life & Culture",
+  "track": "Track 04 \u2022 Everyday Life & Culture",
   "oneLiner": "Eight interactive physiology and energy mechanics simulators across two wings (4 + 4): Clocks, Fuel & Focus and Load, Stress & Sleep Architecture, all synced to one shared Energy Profile.",
   "problem": "Most wellness advice is vague and fragmented, hiding how afternoon coffee, evening screens, lunch spikes, hard workouts, daily stress, and nightcaps draw from one biological battery.",
   "analogy": "Think of Our Human Batteries like a transparent electrical schematic for your body, split cleanly into two wings (Daytime Clocks & Fuel vs. Load, Stress & Sleep) so you can drag one lever and watch the physics ripple across your day.",
@@ -16,7 +16,7 @@
   "howItWorksSteps": [
     {
       "title": "Step 1: Balanced 4+4 Wings unlock the 2-tier switcher automatically",
-      "detail": "With 8 modules split 4+4 across 'Clocks, Fuel & Focus' and 'Load, Stress & Sleep Architecture', assets/lab-workbench.js automatically renders a clean Wing Switcher above 4 numbered tabs at a time."
+      "detail": "With 8 modules split 4+4 across 'Clocks, Fuel & Focus' and 'Load, Stress & Sleep Architecture', assets/the underlying model automatically renders a clean Wing Switcher above 4 numbered tabs at a time."
     },
     {
       "title": "Step 2: One shared EnergyProfile syncs all 8 modules",
@@ -27,19 +27,19 @@
       "detail": "Drag coffee chips, workday blocks, lunch walks, stress bricks, workout tiles, and sleep conditions to see transparent math respond in real time."
     }
   ],
-  "workedExample": "Set your baseline to 7:00 AM wake, 11:00 PM bed, Average (5h) half-life. Wing 01 maps your caffeine curfew, circadian focus peak, 90/20 ultradian waves, and 12-minute post-lunch walk. Flip to Wing 02 to stack today's Allostatic Stress Bucket, sync high stress to auto-downshift Training Load, run a 60-second Vagal Breath reset, and inspect how a 2-drink nightcap fragments second-half REM on your 11 PM–7 AM hypnogram.",
+  "workedExample": "Set your baseline to 7:00 AM wake, 11:00 PM bed, Average (5h) half-life. Wing 01 maps your caffeine curfew, circadian focus peak, 90/20 ultradian waves, and 12-minute post-lunch walk. Flip to Wing 02 to stack today's Allostatic Stress Bucket, sync high stress to auto-downshift Training Load, run a 60-second Vagal Breath reset, and inspect how a 2-drink nightcap fragments second-half REM on your 11 PM, 7 AM hypnogram.",
   "keyFormulas": [
     {
       "name": "Exponential Caffeine Decay",
-      "formula": "Remaining mg = Dose × (0.5 ^ (Hours Elapsed / Half-Life))"
+      "plain": ""
     },
     {
       "name": "Acute:Chronic Workload Ratio (ACWR)",
-      "formula": "ACWR = This Week's Load / (4-Week Chronic Base × Stress Capacity)"
+      "plain": ""
     },
     {
       "name": "Allostatic Bucket Net Fill",
-      "formula": "Net Fill % = max(0, Σ Stressor Points − Σ Recovery Valve Drains)"
+      "plain": ""
     }
   ],
   "elements": [
@@ -48,9 +48,8 @@
       "name": "2-Tier Wing & Switch Part Rail",
       "kind": "Navigation",
       "whatItDoes": "Switches cleanly between Wing 01 (Clocks, Fuel & Focus) and Wing 02 (Load, Stress & Sleep Architecture) with 4 numbered tabs per wing.",
-      "behindTheScenes": "assets/lab-workbench.js detects 8 modules across 2 balanced 4-module groups and enables the 2-tier switcher automatically.",
-      "howToBuild": "Group modules in lab-workbench-registry.js into two balanced 4-item groups.",
-      "whereItLives": "projects/our-human-batteries/index.html"
+      "behindTheScenes": "assets/the underlying logic detects 8 modules across 2 balanced 4-module groups and enables the 2-tier switcher automatically.",
+      "designPattern": "Binary rule toggle isolating one assumption at a time for clean side by side comparison."
     },
     {
       "selector": "#wbStage",
@@ -58,30 +57,34 @@
       "kind": "Container",
       "whatItDoes": "Displays the live interactive simulator while keeping all visited modules alive in memory.",
       "behindTheScenes": "Loads /projects/<slug>/?embed=true and auto-resizes height with ResizeObserver.",
-      "howToBuild": "Mount same-origin iframes and toggle hidden attributes.",
-      "whereItLives": "assets/lab-workbench.js"
+      "designPattern": "Reactive UI component translating current inputs into clear, immediate feedback."
     }
   ],
-  "fileMap": [
+  "files": [
     {
-      "path": "projects/our-human-batteries/index.html",
-      "role": "8-Module Two-Wing Workbench Shell"
+      "path": "Workbench Shell & Navigation",
+      "role": "Interface Layer",
+      "plain": "Coordinates module tabs, responsive mobile switching, and shared navigation across Our Human Batteries, Everyday Physiology & Energy Mechanics."
     },
     {
-      "path": "assets/human-batteries-shared.css",
-      "role": "Clinical Field Notebook Theme"
+      "path": "Shared Context & State Bridge",
+      "role": "State Layer",
+      "plain": "Keeps active module selection, URL deep links, and shared workspace settings synchronized."
     },
     {
-      "path": "assets/human-batteries-shared.js",
-      "role": "Shared EnergyProfile Sync & .ics Exporter"
+      "path": "Modular Interactive Suite",
+      "role": "Domain Modules",
+      "plain": "Isolates each specialized tool inside its own focused view so users tackle one workflow step at a time."
     }
   ],
-  "buildSteps": [
-    "Register all 8 modules split 4+4 into two groups inside assets/lab-workbench-registry.js.",
-    "Share wake/bed/chronotype/metabolism/stress settings via assets/human-batteries-shared.js.",
-    "Link each module's blueprint JSON and glossary definitions."
+  "buildRecipe": [
+    "Group related workflows around one clear operational theme so every module inside Our Human Batteries, Everyday Physiology & Energy Mechanics solves a distinct bottleneck without duplicating menus.",
+    "Keep a lightweight shared navigation shell that remembers active tabs and lets visitors deep link directly to any individual tool.",
+    "Design each inner module to work cleanly on its own while sharing common visual hierarchy, mobile ergonomics, and reset controls.",
+    "Pair interactive simulations with honest tradeoffs and readable takeaways rather than vanity metrics."
   ],
   "spreadsheetEquivalent": "An 8-tab workbook organized into 2 chapters (Daytime Clocks & Fuel + Load, Stress & Sleep) all linked to one master Baseline Profile tab.",
+  "guidePath": "/docs/guides/our-human-batteries-guide.md",
   "jargonTerms": [
     "Half-Life",
     "Adenosine",

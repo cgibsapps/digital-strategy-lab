@@ -1,0 +1,66 @@
+{
+  "slug": "zestimate-roulette",
+  "title": "Zestimate Roulette",
+  "kind": "standalone",
+  "parentWorkbench": null,
+  "parentTitle": "Interactive Side Quest",
+  "track": "Real Estate Euphemism Game",
+  "oneLiner": "A 60 second real estate euphemism and valuation guessing game where you decode cheeky listing descriptions and estimate realistic home prices across US cities.",
+  "problem": "Real estate listing prose is famous for disguising major repairs as 'historic charm.' Turning listing euphemisms into a quick valuation game highlights how location, square footage, and condition drive real prices.",
+  "analogy": "Think of it like The Price Is Right meets a real estate translator.",
+  "ingredients": {
+    "staticData": "Curated multi city home listing cards with specs, humorous listing phrasing, and grounded valuation benchmarks.",
+    "liveFeeds": "Runs 100% offline directly in your browser.",
+    "storagePrivacy": "Session scores remain strictly in browser memory with no accounts."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Read the specs and decode the listing spin",
+      "detail": "Each round gives you city, neighborhood, bed/bath count, square footage, year built, and an exaggerated listing blurb."
+    },
+    {
+      "title": "Lock in your price guess",
+      "detail": "Pick or dial your valuation estimate before the round ends."
+    },
+    {
+      "title": "See how close you landed",
+      "detail": "Compares your guess against the reference price and reveals what the listing euphemisms actually meant."
+    }
+  ],
+  "workedExample": "Decode a 1938 Heights bungalow in Houston 'brimming with vintage plumbing opportunities' and weigh neighborhood land value against renovation costs.",
+  "keyFormulas": [
+    {
+      "name": "Proximity Scoring",
+      "plain": "Awards higher points the closer your percentage error lands to the benchmark listing valuation."
+    }
+  ],
+  "elements": [
+    {
+      "selector": "#gameRoot",
+      "name": "Listing Card & Price Guessing Stage",
+      "kind": "Output Panel",
+      "whatItDoes": "Displays each city listing, countdown clock, price guess controls, and round by round reveal cards.",
+      "behindTheScenes": "Tracks active round index, computes guess accuracy, and tallies the final score across rounds.",
+      "designPattern": "Fast feedback guessing loop turning domain literacy into a playful desk break."
+    }
+  ],
+  "files": [
+    {
+      "path": "Game Container",
+      "role": "Interface Layer",
+      "plain": "Renders the centered card layout and timer framing."
+    },
+    {
+      "path": "Rounds & Scoring Engine",
+      "role": "Data & Logic Layer",
+      "plain": "Stores regional listing archetypes, timer logic, and proximity scoring."
+    }
+  ],
+  "buildRecipe": [
+    "Anchor every humorous listing clue to real physical signals (city, square footage, era) so guesses rely on real intuition.",
+    "Show immediate percentage proximity feedback after each round so players calibrate faster on the next city.",
+    "Keep rounds brisk enough to finish in one minute."
+  ],
+  "spreadsheetEquivalent": "Like a mini price guessing quiz table comparing user guesses against benchmark home values via percentage difference.",
+  "guidePath": null
+}

@@ -4,7 +4,7 @@
   "kind": "module",
   "parentWorkbench": "human-os-workbench",
   "parentTitle": "Human Operating System Workbench",
-  "track": "Track 07 • Social & Human Experiments",
+  "track": "Track 07 \u2022 Social & Human Experiments",
   "oneLiner": "Decode hidden fixed-mindset traps inside 32 everyday compliments, critiques, and self-talk lines, or paste any custom sentence to X-ray it into Process Praise and build a household Scripting Sheet.",
   "problem": "Turns a messy, hard-to-visualize decision into clear, interactive numbers you can test in seconds inside The Praise & Monologue X-Ray.",
   "analogy": "Think of it like a calm flight simulator for everyday human life, letting you practice tough conversations, fairer group gatherings, or better daily habits in a zero-stakes sandbox before real life happens.",
@@ -39,90 +39,77 @@
       "name": "Phrase to analyze",
       "kind": "Input",
       "whatItDoes": "Lets you type or paste your own custom value into \"Phrase to analyze\" so the tool evaluates your real situation.",
-      "behindTheScenes": "Reads #customInput.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
-      "howToBuild": "Use <input id=\"customInput\"> in HTML and read .value inside an input or click event listener.",
-      "whereItLives": "index.html (#customInput) → wired in js/main.js"
+      "behindTheScenes": "Reads the active control state, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "designPattern": "Validated user input field letting visitors test personal scenarios alongside starter examples."
     },
     {
       "selector": "#suiteSwitcher",
       "name": "Jump to another Human OS Suite tool",
       "kind": "Dropdown",
       "whatItDoes": "Lets you pick one preset category or option for \"Jump to another Human OS Suite tool\" from a curated list.",
-      "behindTheScenes": "Changing #suiteSwitcher fires a \"change\" event listener that looks up the matching record in the project's data list and updates all dependent outputs.",
-      "howToBuild": "Create a <select id=\"suiteSwitcher\"> with <option> items in HTML, then listen for \"change\" in JavaScript. Spreadsheet twin: a Data Validation dropdown paired with XLOOKUP.",
-      "whereItLives": "index.html (#suiteSwitcher) → wired in js/main.js"
+      "behindTheScenes": "Changing this control fires a \"change\" event listener that looks up the matching record in the project's data list and updates all dependent outputs.",
+      "designPattern": "Constrained preset selector linked to structured reference records so users avoid formatting errors."
     },
     {
       "selector": "#scanBtn",
       "name": "X-Ray Phrase",
       "kind": "Button",
       "whatItDoes": "Triggers \"X-Ray Phrase\", loading a preset scenario, running a check, or switching views.",
-      "behindTheScenes": "Clicking #scanBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
-      "howToBuild": "Create <button type=\"button\" id=\"scanBtn\">X-Ray Phrase</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
-      "whereItLives": "index.html (#scanBtn) → wired in js/main.js"
+      "behindTheScenes": "Clicking this control updates the active mode/preset in app state and calls screen refresh to refresh the screen instantly.",
+      "designPattern": "Direct action trigger wired to a single clear state transition or scenario preset."
     },
     {
       "selector": "#sheetCount",
       "name": "My Scripting Sheet ( 0 )",
       "kind": "Button",
       "whatItDoes": "Triggers \"My Scripting Sheet ( 0 )\", loading a preset scenario, running a check, or switching views.",
-      "behindTheScenes": "Clicking #sheetCount updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
-      "howToBuild": "Create <button type=\"button\" id=\"sheetCount\">My Scripting Sheet ( 0 )</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
-      "whereItLives": "index.html (#sheetCount) → wired in js/main.js"
+      "behindTheScenes": "Clicking this control updates the active mode/preset in app state and calls screen refresh to refresh the screen instantly.",
+      "designPattern": "Direct action trigger wired to a single clear state transition or scenario preset."
     },
     {
       "selector": "#flipAllBtn",
       "name": "Flip All Cards to Growth",
       "kind": "Button",
       "whatItDoes": "Triggers \"Flip All Cards to Growth\", loading a preset scenario, running a check, or switching views.",
-      "behindTheScenes": "Clicking #flipAllBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
-      "howToBuild": "Create <button type=\"button\" id=\"flipAllBtn\">Flip All Cards to Growth</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
-      "whereItLives": "index.html (#flipAllBtn) → wired in js/main.js"
+      "behindTheScenes": "Clicking this control updates the active mode/preset in app state and calls screen refresh to refresh the screen instantly.",
+      "designPattern": "Direct action trigger wired to a single clear state transition or scenario preset."
     },
     {
       "selector": "#resetFlipBtn",
       "name": "Reset Cards",
       "kind": "Button",
       "whatItDoes": "Triggers \"Reset Cards\", loading a preset scenario, running a check, or switching views.",
-      "behindTheScenes": "Clicking #resetFlipBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
-      "howToBuild": "Create <button type=\"button\" id=\"resetFlipBtn\">Reset Cards</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
-      "whereItLives": "index.html (#resetFlipBtn) → wired in js/main.js"
+      "behindTheScenes": "Clicking this control updates the active mode/preset in app state and calls screen refresh to refresh the screen instantly.",
+      "designPattern": "Safe reset escape hatch encouraging experimentation without fear of breaking the view."
     }
   ],
   "files": [
     {
-      "path": "projects/praise-monologue-xray/index.html",
-      "role": "The Skeleton (HTML)",
-      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+      "path": "Interactive Workspace Shell",
+      "role": "Interface Layer",
+      "plain": "Arranges the controls, preset triggers, and readable result cards for The Praise & Monologue X-Ray across desktop and mobile."
     },
     {
-      "path": "projects/praise-monologue-xray/js/data/phrasesData.js",
-      "role": "Built-In Fact Sheet (Data)",
-      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
+      "path": "Domain Reference & Presets",
+      "role": "Data Layer",
+      "plain": "Separates curated scenarios, benchmark tables, and domain copy from the underlying scoring logic."
     },
     {
-      "path": "projects/praise-monologue-xray/js/main.js",
-      "role": "The Traffic Cop (Controller)",
-      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
+      "path": "Rules & Calculation Model",
+      "role": "Logic Layer",
+      "plain": "Transforms user inputs, toggles, and selections into live scores, rankings, or structured outputs."
     },
     {
-      "path": "projects/praise-monologue-xray/js/utils/labShell.js",
-      "role": "The Calculator Brain (Logic)",
-      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: escapeHtml, showToast, copyText, downloadFile, initLabShell, openTip."
-    },
-    {
-      "path": "projects/praise-monologue-xray/styles.css",
-      "role": "Paint & Layout (CSS)",
-      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+      "path": "Local Browser Persistence",
+      "role": "Privacy & Storage Layer",
+      "plain": "Keeps user inputs and progress privately on your own device without accounts or server logins."
     }
   ],
   "buildRecipe": [
-    "Create a new folder named praise-monologue-xray/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
-    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
-    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/phrasesData.js) so changing words or weights never risks breaking code.",
-    "Write one clean calculation function modeled after analyzeCustomPhrase() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).",
-    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
-    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+    "Start with the core real world decision The Praise & Monologue X-Ray clarifies, and pick the fewest inputs needed to reveal the tradeoff honestly.",
+    "Keep sample presets, domain benchmarks, and explanatory copy cleanly separated from calculation rules so assumptions stay easy to tune.",
+    "Surface clear verdicts and side by side comparisons right beside controls so cause and effect feel immediate.",
+    "Include realistic one click presets and a safe reset action so newcomers can experiment right away without filling blank forms."
   ],
   "spreadsheetEquivalent": "List your habits, scenarios, or guests in rows, score alignment or friction rules in columns, and summarize the best next script or schedule on a clean Dashboard tab.",
   "guidePath": "/docs/guides/praise-monologue-xray-guide.md"

@@ -4,7 +4,7 @@
   "kind": "module",
   "parentWorkbench": "editorial-search-studio",
   "parentTitle": "Editorial, Clarity & Search Intelligence Studio",
-  "track": "Track 01 • Clear Stories & Explainers",
+  "track": "Track 01 \u2022 Clear Stories & Explainers",
   "oneLiner": "Paste any draft to check reading grade, structure, AI answer readiness, and accessibility basics in seconds. Built to make pre-publish editorial QA fast and painless.",
   "problem": "Organic discovery is shifting toward AI-generated answers, yet mission-driven teams still publish dense, jargon-heavy copy that fails both human readers and search crawlers.",
   "analogy": "Think of AEO/GEO Grader like a pre-flight spellchecker for clarity, checking whether both a busy human reader and an AI answer engine can grab your core point in the first 10 seconds.",
@@ -31,35 +31,32 @@
       "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
     }
   ],
-  "workedExample": "Paste a 300-word article with 35-word sentences and zero headings: the tool splits sentences on punctuation, estimates syllables per word for Flesch-Kincaid reading grade (e.g., Grade 15), flags missing H2 headings and buried answers, and raises your score live as you shorten sentences and add a direct opening takeaway.",
+  "workedExample": "Paste a 300-word article with 35-word sentences and no headings: the tool splits sentences on punctuation, estimates syllables per word for Flesch-Kincaid reading grade (e.g., Grade 15), flags missing H2 headings and buried answers, and raises your score live as you shorten sentences and add a direct opening takeaway.",
   "keyFormulas": [],
   "elements": [
     {
       "selector": "#contentInput",
-      "name": "Content to audit (supports plain text or Markdown headings, ",
+      "name": "Content to audit (supports plain text or Markdown headings,",
       "kind": "Text Box",
       "whatItDoes": "Lets you type or paste your own custom value into \"Content to audit (supports plain text or Markdown headings, \" so the tool evaluates your real situation.",
-      "behindTheScenes": "Reads #contentInput.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
-      "howToBuild": "Use <textarea id=\"contentInput\"> in HTML and read .value inside an input or click event listener.",
-      "whereItLives": "index.html (#contentInput) → wired in js/main.js"
+      "behindTheScenes": "Reads the active control state, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "designPattern": "Validated user input field letting visitors test personal scenarios alongside starter examples."
     },
     {
       "selector": "#clearBtn",
       "name": "Clear",
       "kind": "Button",
       "whatItDoes": "Triggers \"Clear\", loading a preset scenario, running a check, or switching views.",
-      "behindTheScenes": "Clicking #clearBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
-      "howToBuild": "Create <button type=\"button\" id=\"clearBtn\">Clear</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
-      "whereItLives": "index.html (#clearBtn) → wired in js/main.js"
+      "behindTheScenes": "Clicking this control updates the active mode/preset in app state and calls screen refresh to refresh the screen instantly.",
+      "designPattern": "Safe reset escape hatch encouraging experimentation without fear of breaking the view."
     },
     {
       "selector": "#analyzeBtn",
       "name": "Run Editorial Audit",
       "kind": "Button",
       "whatItDoes": "Triggers \"Run Editorial Audit\", loading a preset scenario, running a check, or switching views.",
-      "behindTheScenes": "Clicking #analyzeBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
-      "howToBuild": "Create <button type=\"button\" id=\"analyzeBtn\">Run Editorial Audit</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
-      "whereItLives": "index.html (#analyzeBtn) → wired in js/main.js"
+      "behindTheScenes": "Clicking this control updates the active mode/preset in app state and calls screen refresh to refresh the screen instantly.",
+      "designPattern": "Direct action trigger wired to a single clear state transition or scenario preset."
     },
     {
       "selector": "#copyReportBtn",
@@ -67,34 +64,26 @@
       "kind": "Button",
       "whatItDoes": "Packages your live results via \"Copy QA Summary\" so you can paste or save them in one click.",
       "behindTheScenes": "Gathers the current state object into a clean summary (or CSV text) and calls navigator.clipboard.writeText() or triggers a browser Blob download.",
-      "howToBuild": "Create <button id=\"copyReportBtn\">Copy QA Summary</button> and attach a click listener calling navigator.clipboard.writeText(summaryText).",
-      "whereItLives": "index.html (#copyReportBtn) → wired in js/main.js"
+      "designPattern": "Client side export control turning live interactive work into a portable summary."
     }
   ],
   "files": [
     {
-      "path": "projects/aeo-grader/app.js",
-      "role": "The Traffic Cop (Controller)",
-      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
+      "path": "Interactive Workspace Shell",
+      "role": "Interface Layer",
+      "plain": "Arranges the controls, preset triggers, and readable result cards for AEO/GEO & Clarity Grader across desktop and mobile."
     },
     {
-      "path": "projects/aeo-grader/index.html",
-      "role": "The Skeleton (HTML)",
-      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
-    },
-    {
-      "path": "projects/aeo-grader/styles.css",
-      "role": "Paint & Layout (CSS)",
-      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+      "path": "Rules & Calculation Model",
+      "role": "Logic Layer",
+      "plain": "Transforms user inputs, toggles, and selections into live scores, rankings, or structured outputs."
     }
   ],
   "buildRecipe": [
-    "Create a new folder named aeo-grader/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
-    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
-    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table so changing words or weights never risks breaking code.",
-    "Write one clean calculation function modeled after analyzeContent() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).",
-    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
-    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+    "Start with the core real world decision AEO/GEO & Clarity Grader clarifies, and pick the fewest inputs needed to reveal the tradeoff honestly.",
+    "Define a small, explicit state model and pure scoring or formatting rules so every user action updates results predictably.",
+    "Surface clear verdicts and side by side comparisons right beside controls so cause and effect feel immediate.",
+    "Include realistic one click presets and a safe reset action so newcomers can experiment right away without filling blank forms."
   ],
   "spreadsheetEquivalent": "In a spreadsheet, paste your text metrics (word count, sentence count, checklist ticks) into Column B and use simple =IF() and =AVERAGE() formulas in Column C to turn raw checks into a Green/Yellow/Red score.",
   "guidePath": "/docs/guides/aeo-grader-guide.md"

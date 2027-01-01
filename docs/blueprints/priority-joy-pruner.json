@@ -1,56 +1,66 @@
 {
   "slug": "priority-joy-pruner",
-  "title": "Priority Ranker & Joy-vs.-Obligation Pruner",
-  "oneLiner": "Forced-choice priority tournament and 2x2 Joy vs. Drop-Cost map that exposes Zombie Commitments and writes polite exit scripts.",
+  "title": "Priority & Joy Pruner",
+  "kind": "module",
+  "parentWorkbench": "the-168-lab",
+  "parentTitle": "The 168 Lab",
+  "track": "Daily Life & Energy",
+  "oneLiner": "Evaluates recurring weekly habits and obligations across genuine joy and real life necessity to spot what deserves pruning, shrinking, or protecting.",
+  "problem": "Most calendars accumulate old habits and favors that nobody enjoys anymore yet nobody formally retires. Plotting recurring items on an honest Necessity versus Joy grid surfaces painless cuts fast.",
+  "analogy": "Think of it like pruning dead branches off a garden tree in early spring so the healthy limbs actually get sunlight.",
   "ingredients": {
-    "staticData": [
-      "3-tone exit and scale-back script templates in js/data/exitScripts.js"
-    ],
-    "liveFeeds": [
-      "None — 100% client-side"
-    ],
-    "storagePrivacy": "Edits and deletes pruned blocks directly inside localStorage['the_168_lab_week_v1']."
+    "staticData": "Sample recurring weekly commitments spanning work, social life, errands, and hobbies.",
+    "liveFeeds": "Runs 100% offline directly in your browser.",
+    "storagePrivacy": "Personal ratings stay strictly on your own device."
   },
   "howItWorksSteps": [
-    "Pulls every non-core commitment and admin block from WeekStore and generates up to 10 randomized pairwise matchups.",
-    "Tracks tournament wins alongside live Joy (1–5) and Drop-Cost (1–5) sliders on an inline SVG 2x2 matrix.",
-    "Flags bottom-left items (Joy <= 2 and Drop Cost <= 2) as Zombie Commitments and sorts lowest-value obligations to the top.",
-    "Shrinking, pausing, or dropping an item immediately reclaims hours in Tab 01 and drafts a copyable boundary message."
+    {
+      "title": "Rate each recurring commitment honestly",
+      "detail": "Score every weekly block on both Necessity (must happen) and Joy (truly energizes you)."
+    },
+    {
+      "title": "Sort into four clear action buckets",
+      "detail": "Separates Protect (high joy), Streamline (high necessity, low joy), Delegate/Shrink, and Prune (low on both)."
+    },
+    {
+      "title": "Tally reclaimed hours",
+      "detail": "Sums the weekly hours freed up by retiring low joy, low necessity habits."
+    }
   ],
+  "workedExample": "Flagging two optional recurring check ins and one obligation hobby that score low on both Necessity and Joy frees up 4.5 hours every week immediately.",
   "keyFormulas": [
-    "Zombie Commitment = (Joy <= 2) AND (Cost of Dropping <= 2)",
-    "Sort Priority = Zombie First, then ascending (Duel Wins × 2 + Joy)"
+    {
+      "name": "2x2 Pruning Matrix",
+      "plain": "Classifies each habit by crossing Necessity and Joy thresholds into Protect, Streamline, Shrink, or Prune."
+    }
   ],
   "elements": [
     {
-      "selector": "#duelStage",
-      "label": "Forced-Choice Duel Arena",
-      "kind": "input",
-      "whereItLives": "projects/priority-joy-pruner/js/main.js",
-      "explanation": "Prevents score inflation by asking you to keep only one of two real commitments."
-    },
-    {
-      "selector": "#matrixWrap",
-      "label": "Joy vs. Drop-Cost 2x2 SVG Map",
-      "kind": "chart",
-      "whereItLives": "projects/priority-joy-pruner/js/main.js",
-      "explanation": "Plots every commitment by bubble size (hours/week) across four decision quadrants."
-    },
-    {
-      "selector": "#scriptBox",
-      "label": "Zero-Guilt Exit Script Drawer",
-      "kind": "output",
-      "whereItLives": "projects/priority-joy-pruner/js/main.js",
-      "explanation": "Drafts a concise 2-sentence text in Warm, Professional, or Short tone whenever you prune a block."
+      "selector": "main",
+      "name": "Necessity vs Joy Pruning Workspace",
+      "kind": "Output Panel",
+      "whatItDoes": "Lets you rate recurring obligations and automatically sorts them into Protect, Streamline, Shrink, and Prune buckets.",
+      "behindTheScenes": "Evaluates each item's two ratings and totals hours reclaimed from pruned rows live.",
+      "designPattern": "2x2 personal triage grid turning vague burnout into concrete calendar cuts."
     }
   ],
   "files": [
-    "projects/priority-joy-pruner/index.html",
-    "projects/priority-joy-pruner/styles.css",
-    "projects/priority-joy-pruner/js/main.js",
-    "projects/priority-joy-pruner/js/data/exitScripts.js"
+    {
+      "path": "Pruner Interface",
+      "role": "Interface Layer",
+      "plain": "Displays editable habit rows, rating controls, and 4 bucket summaries."
+    },
+    {
+      "path": "Pruning Rubric",
+      "role": "Data & Logic Layer",
+      "plain": "Maps Necessity and Joy scores into clear action buckets and reclaimed hour totals."
+    }
   ],
-  "buildRecipe": "Generate unique pairs from commitments; increment winner tallies; plot Joy vs. Consequence on a 2D SVG coordinate plane; wire Shrink/Drop buttons to WeekStore.",
-  "spreadsheetEquivalent": "A scatter plot of Joy (Y-axis) vs. Consequence (X-axis) paired with a simple IF formula highlighting items where both are <= 2.",
+  "buildRecipe": [
+    "Keep rating axes simple (just two honest dimensions) so people finish sorting in under three minutes.",
+    "Translate pruned items directly into reclaimed hours per week and per year so small cuts feel rewarding.",
+    "Offer a gentle 'Streamline' bucket for necessary chores that cannot simply be deleted."
+  ],
+  "spreadsheetEquivalent": "Like a commitment table with Necessity and Joy columns using an IF matrix to assign Keep, Shrink, or Cut labels.",
   "guidePath": "/docs/guides/priority-joy-pruner-guide.md"
 }

@@ -4,7 +4,7 @@
   "kind": "module",
   "parentWorkbench": "advancement-mission-hub",
   "parentTitle": "Advancement & Mission Digital Ops Hub",
-  "track": "Track 05 • Running Teams & Campaigns",
+  "track": "Track 05 \u2022 Running Teams & Campaigns",
   "oneLiner": "Spot stale event dates, broken giving links, and outdated staff pages across large nonprofit and university sites.",
   "problem": "Between major events, websites collect expired gala dates, outdated scholarship numbers, departed board members, and confusing giving pages that cost real donations.",
   "analogy": "Think of it like an airline pilot's pre-flight checklist and dashboard, turning messy team handoffs, client health signals, or workplace communication traps into clear, calm next steps.",
@@ -40,65 +40,32 @@
       "kind": "Workspace",
       "whatItDoes": "Holds the dynamically rendered presets, sliders, toggles, and live results for Content Freshness & Donor-Funnel Auditor.",
       "behindTheScenes": "Because this module renders its interactive controls dynamically via JavaScript, turn on Live Element X-Ray above to automatically place numbered inspection badges on every button, slider, and chart currently visible on screen.",
-      "howToBuild": "Keep an empty <main id=\"app\"> shell in HTML, write a render(state) function that builds interactive controls from your data array, and attach event listeners to re-render on every change.",
-      "whereItLives": "projects/advancement-freshness-auditor/index.html + js/main.js"
+      "designPattern": "Reactive workspace stage that updates live controls and readouts from one unified state model."
     }
   ],
   "files": [
     {
-      "path": "projects/advancement-freshness-auditor/index.html",
-      "role": "The Skeleton (HTML)",
-      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+      "path": "Interactive Workspace Shell",
+      "role": "Interface Layer",
+      "plain": "Arranges the controls, preset triggers, and readable result cards for Content Freshness & Donor-Funnel Auditor across desktop and mobile."
     },
     {
-      "path": "projects/advancement-freshness-auditor/js/components/freshSummary.js",
-      "role": "Screen Painter (UI Component)",
-      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+      "path": "Domain Reference & Presets",
+      "role": "Data Layer",
+      "plain": "Separates curated scenarios, benchmark tables, and domain copy from the underlying scoring logic."
     },
     {
-      "path": "projects/advancement-freshness-auditor/js/components/maintenanceCalendar.js",
-      "role": "Screen Painter (UI Component)",
-      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
-    },
-    {
-      "path": "projects/advancement-freshness-auditor/js/components/ownerEmail.js",
-      "role": "Screen Painter (UI Component)",
-      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
-    },
-    {
-      "path": "projects/advancement-freshness-auditor/js/components/pageQueue.js",
-      "role": "Screen Painter (UI Component)",
-      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
-    },
-    {
-      "path": "projects/advancement-freshness-auditor/js/data/freshnessData.js",
-      "role": "Built-In Fact Sheet (Data)",
-      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
-    },
-    {
-      "path": "projects/advancement-freshness-auditor/js/main.js",
-      "role": "The Traffic Cop (Controller)",
-      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
-    },
-    {
-      "path": "projects/advancement-freshness-auditor/js/utils/helpers.js",
-      "role": "The Calculator Brain (Logic)",
-      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: escapeHtml, buildOwnerCheckInEmail, buildAuditExport, copyToClipboard."
-    },
-    {
-      "path": "projects/advancement-freshness-auditor/styles.css",
-      "role": "Paint & Layout (CSS)",
-      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+      "path": "Rules & Calculation Model",
+      "role": "Logic Layer",
+      "plain": "Transforms user inputs, toggles, and selections into live scores, rankings, or structured outputs."
     }
   ],
   "buildRecipe": [
-    "Create a new folder named advancement-freshness-auditor/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
-    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
-    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/freshnessData.js) so changing words or weights never risks breaking code.",
-    "Write one clean calculation function modeled after buildOwnerCheckInEmail() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).",
-    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
-    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+    "Start with the core real world decision Content Freshness & Donor-Funnel Auditor clarifies, and pick the fewest inputs needed to reveal the tradeoff honestly.",
+    "Keep sample presets, domain benchmarks, and explanatory copy cleanly separated from calculation rules so assumptions stay easy to tune.",
+    "Surface clear verdicts and side by side comparisons right beside controls so cause and effect feel immediate.",
+    "Include realistic one click presets and a safe reset action so newcomers can experiment right away without filling blank forms."
   ],
-  "spreadsheetEquivalent": "Build a table with one row per account, project, or risk factor, assign 1–5 ratings in columns, multiply by importance weights, and trigger Red/Yellow/Green conditional formatting when thresholds cross.",
+  "spreadsheetEquivalent": "Build a table with one row per account, project, or risk factor, assign 1, 5 ratings in columns, multiply by importance weights, and trigger Red/Yellow/Green conditional formatting when thresholds cross.",
   "guidePath": "/docs/guides/advancement-freshness-auditor-guide.md"
 }

@@ -1,0 +1,66 @@
+{
+  "slug": "studio-tetris",
+  "title": "580 Sq Ft Studio Tetris",
+  "kind": "standalone",
+  "parentWorkbench": null,
+  "parentTitle": "Interactive Side Quest",
+  "track": "Spatial Floorplan Puzzle",
+  "oneLiner": "A tactile spatial puzzle challenging you to fit a queen bed, desk, sofa, and dining table into a real 580 square foot city studio without blocking the radiator, closet, or front door swing.",
+  "problem": "Floorplan dimensions look generous on a listing page until you try placing real furniture without blocking door clearance or walkways. Turning studio layout math into a hands on grid puzzle makes tight urban square footage click immediately.",
+  "analogy": "Think of it like moving day with graph paper and cardboard cutouts, minus the sore back.",
+  "ingredients": {
+    "staticData": "A 10 by 8 studio grid with fixed architectural obstacles (radiator, closet doors, entry swing, kitchen counter) plus rotatable furniture blocks.",
+    "liveFeeds": "Runs 100% offline directly in your browser.",
+    "storagePrivacy": "Placement state stays locally in browser memory with instant reset."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Select and rotate real scale furniture pieces",
+      "detail": "Pick a piece (Queen Bed, Work Desk, Sofa, Dining Set) and rotate its footprint to match tight corners."
+    },
+    {
+      "title": "Place blocks on the floorplan grid",
+      "detail": "Validates boundaries, collisions with other furniture, and blocked architectural clearances like door swings or radiators."
+    },
+    {
+      "title": "Score livability and walkway flow",
+      "detail": "Evaluates whether all essential pieces fit cleanly while keeping clear walking paths."
+    }
+  ],
+  "workedExample": "Try dropping the 3 by 3 Queen Bed near the window first, rotate the Work Desk along the free wall, and watch the collision detector stop you from blocking the closet door.",
+  "keyFormulas": [
+    {
+      "name": "2D Grid Collision & Clearance Rule",
+      "plain": "Checks every occupied tile coordinate against room walls, fixed hazards, and already placed furniture rectangles."
+    }
+  ],
+  "elements": [
+    {
+      "selector": "#tetrisRoot",
+      "name": "Interactive Floorplan Grid & Furniture Palette",
+      "kind": "Visual / Chart",
+      "whatItDoes": "Lets you select, rotate, place, and remove furniture pieces on a realistic 580 sq ft city studio map.",
+      "behindTheScenes": "Maintains a 2D occupancy matrix validating overlaps, door swings, and livability completion live.",
+      "designPattern": "Direct manipulation spatial sandbox turning abstract square footage into hands on feedback."
+    }
+  ],
+  "files": [
+    {
+      "path": "Puzzle Canvas Shell",
+      "role": "Interface Layer",
+      "plain": "Hosts the responsive grid board and furniture control palette."
+    },
+    {
+      "path": "Floorplan Matrix & Collision Engine",
+      "role": "Data & Logic Layer",
+      "plain": "Defines fixed room obstacles, furniture dimensions, rotation math, and placement validation."
+    }
+  ],
+  "buildRecipe": [
+    "Model real architectural constraints (door swings, radiators, closets) instead of an empty rectangle so the puzzle feels authentic.",
+    "Represent rooms and furniture on a clean coordinate grid so collision and rotation checks stay predictable.",
+    "Give immediate visual feedback when a placement conflicts with a doorway or walkway."
+  ],
+  "spreadsheetEquivalent": "Like a 10 by 8 colored spreadsheet grid where conditional formatting flags any cell claimed by two items or an obstacle.",
+  "guidePath": null
+}

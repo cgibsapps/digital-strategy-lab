@@ -1,85 +1,107 @@
 {
   "slug": "zendrop-pm",
-  "title": "Zendrop Pm",
+  "title": "Merchant Funnel & AI Experiment Sandbox (Zendrop)",
   "kind": "workbench",
   "parentWorkbench": null,
-  "parentTitle": "Digital Strategy Lab",
-  "track": "Unlisted & Special Workbenches",
-  "oneLiner": "Interactive browser workbench for Zendrop Pm, built with client-side HTML, CSS, and JavaScript.",
-  "problem": "Gives visitors a hands-on way to explore Zendrop Pm without logins or server round-trips.",
-  "analogy": "Think of it like an interactive notebook where every tab or control updates the live view right in your browser.",
+  "parentTitle": "Unlisted Application Prototype",
+  "track": "Ecommerce Product Management",
+  "hideCopyButton": true,
+  "originalityNotice": "Built by Christian Gibson specifically for a Zendrop Product Manager conversation using synthetic merchant funnel data. Please check in before reusing.",
+  "oneLiner": "A 3 module ecommerce PM sandbox modeling merchant onboarding to first sale drop off against real supplier shipping times, scoring AI feature bets on a v1 cutline, and outputting disciplined 1 week experiment specs.",
+  "problem": "Fast moving ecommerce SaaS teams can easily ship flashy AI onboarding features that fail to improve retention when physical shipping delays or broken unit margins are the real churn drivers.",
+  "analogy": "Think of it like a wind tunnel for product bets: you test how much onboarding polish helps and immediately see when a 19 day shipping delay overpowers it.",
   "ingredients": {
-    "staticData": "Built-in scenario and reference data stored inside js/data.js.",
-    "liveFeeds": "None \u2014 runs 100% client-side in the browser.",
-    "storagePrivacy": "Saved locally in your browser's localStorage with zero accounts or tracking."
+    "staticData": "Four onboarding blocker levers, five scored AI feature candidates with hypotheses and kill criteria, three viral gadget margin profiles, and five storefront trust fixes.",
+    "liveFeeds": "Runs 100% locally in your browser with synthetic funnel and unit economics data and no live Shopify or supplier APIs.",
+    "storagePrivacy": "Slider positions and checklist states save locally in your browser with instant reset."
   },
   "howItWorksSteps": [
     {
-      "title": "Load initial state",
-      "detail": "Restores saved browser state or loads the default preset."
+      "title": "Simulate merchant activation vs shipping reality",
+      "detail": "Module 01 lets you toggle onboarding fixes and slide Average Supplier Delivery Days to watch Day 7 First Order Activation and Day 30 Retention respond live."
     },
     {
-      "title": "Respond to controls",
-      "detail": "Recomputes metrics and re-renders active panels on every click or input."
+      "title": "Score AI bets across activation, retention, and effort",
+      "detail": "Module 02 reweights five candidate features across Ship in v1, Park for v2, and Cut so engineering ships highest impact bets first."
     },
     {
-      "title": "Persist & export",
-      "detail": "Saves progress locally and supports copy or reset actions."
+      "title": "Lock guardrails and kill criteria before coding",
+      "detail": "Module 03 turns any prioritized feature into a 1 week rapid prototype spec with explicit A/B guardrails and kill conditions."
     }
   ],
-  "workedExample": "Switch tabs or toggle a preset to watch counters, badges, and cards update immediately.",
+  "workedExample": "Check all four onboarding fixes in Module 01, then slide Average Supplier Delivery Days from 6 days up to 19 days to trigger the Fulfillment Reality Check showing 30 day retention dropping despite slick onboarding.",
   "keyFormulas": [
     {
-      "name": "Active State Sync",
-      "plain": "Current tab + selected preset + user toggles -> deterministic UI render."
+      "name": "Fulfillment SLA Drag",
+      "plain": "Applies a realistic retention penalty once average delivery times stretch past fast domestic warehouse norms, proving UI polish cannot hide slow shipping."
+    },
+    {
+      "name": "Weighted v1 Cutline",
+      "plain": "Balances Activation Lift and 30 Day Retention impact against Build Effort to separate Ship in v1 winners from Park or Cut ideas."
     }
   ],
   "elements": [
     {
-      "name": "Primary Navigation Tabs",
-      "kind": "Navigation",
-      "whatItDoes": "Switches between the main tools and desk-break views inside this workbench.",
-      "behindTheScenes": "Updates activeTab state, toggles panel visibility, and persists the choice.",
-      "howToBuild": "Use role='tablist' buttons with data-tab attributes and a single renderAll() dispatcher.",
-      "whereItLives": "projects/zendrop-pm/index.html + js/main.js"
+      "selector": "#slaSlider",
+      "name": "Average Supplier Delivery Days Slider",
+      "kind": "Slider",
+      "whatItDoes": "Moves average door to door shipping time from 4 days (US warehouse) to 22 days (overseas bottleneck) to test retention resilience.",
+      "behindTheScenes": "Recalculates Day 7 activation, Day 30 retention, and flips the Fulfillment Reality Check alert between healthy and warning states.",
+      "designPattern": "Operational reality slider keeping product software assumptions honest against physical logistics."
     },
     {
-      "name": "Reset Controls",
-      "kind": "Action",
-      "whatItDoes": "Clears local edits and restores the starting sample data.",
-      "behindTheScenes": "Removes the localStorage key and re-runs defaultState().",
-      "howToBuild": "Bind a click handler to localStorage.removeItem(STORAGE_KEY) followed by renderAll().",
-      "whereItLives": "projects/zendrop-pm/js/main.js"
+      "selector": "#panel-funnel",
+      "name": "Merchant Lifecycle Funnel Simulator",
+      "kind": "Visual / Chart",
+      "whatItDoes": "Visualizes Signup, Store Connected, First Import, Day 7 First Order, and Day 30 Retention as live proportional bars.",
+      "behindTheScenes": "Combines toggled onboarding lifts with shipping drag penalties and redraws the SVG funnel immediately.",
+      "designPattern": "Interactive diagnostic funnel turning abstract cohort drop off into testable levers."
+    },
+    {
+      "selector": "#panel-scorer",
+      "name": "Rapid v1 Cutline Scorer",
+      "kind": "Control",
+      "whatItDoes": "Lets you shift priority weights between Activation and 30 Day Retention to re rank five AI feature candidates live.",
+      "behindTheScenes": "Recalculates weighted priority scores, assigns Ship / Park / Cut badges, and links straight into Module 03 specs.",
+      "designPattern": "Transparent weighted roadmap matrix preventing gut feel prioritization."
+    },
+    {
+      "selector": "#panel-spec",
+      "name": "Ship It 1 Week Experiment Spec",
+      "kind": "Output Panel",
+      "whatItDoes": "Displays Hypothesis, Primary Metric, Guardrail Metrics, and explicit Kill Criteria for any selected feature bet.",
+      "behindTheScenes": "Hydrates the selected candidate's structured experiment contract and formats it for quick copying.",
+      "designPattern": "One page experiment brief pairing speed with measurable stop rules."
     }
   ],
   "files": [
     {
-      "path": "projects/zendrop-pm/index.html",
-      "role": "Structure",
-      "plain": "Page shell, tabs, panels, and tooltip/drawer hooks."
+      "path": "PM Sandbox Shell",
+      "role": "Interface Layer",
+      "plain": "Houses the 3 product tabs, Desk Break Lab, and live activation/retention counters."
     },
     {
-      "path": "projects/zendrop-pm/styles.css",
-      "role": "Styling",
-      "plain": "Scoped layout, palette, and responsive rules."
+      "path": "Funnel & Feature Dataset",
+      "role": "Data Layer",
+      "plain": "Stores synthetic onboarding levers, AI feature specs, gadget unit costs, and storefront trust checks."
     },
     {
-      "path": "projects/zendrop-pm/js/data.js",
-      "role": "Data",
-      "plain": "Synthetic scenarios, presets, and labels."
+      "path": "Funnel & Cutline Model",
+      "role": "Logic Layer",
+      "plain": "Computes SLA drag, weighted cutline ranks, and dropship unit margin slices."
     },
     {
-      "path": "projects/zendrop-pm/js/main.js",
-      "role": "Logic",
-      "plain": "State management, rendering, and event listeners."
+      "path": "Browser Session Store",
+      "role": "Storage & Privacy",
+      "plain": "Persists slider and toggle states locally with one click reset."
     }
   ],
   "buildRecipe": [
-    "Create projects/zendrop-pm/ with index.html, styles.css, js/data.js, and js/main.js.",
-    "Define scenario data in js/data.js using ES module exports.",
-    "Wire tab switching, localStorage persistence, and reset controls in js/main.js.",
-    "Include /assets/lab-jargon-tooltips.css and /assets/lab-jargon-tooltips.js in index.html."
+    "Model the entire merchant lifecycle from signup through repeat retention rather than optimizing isolated top of funnel clicks.",
+    "Bake physical business constraints (like shipping SLA and refund drag) directly into product simulations so assumptions stay honest.",
+    "Score candidate features against effort and retention impact before writing code.",
+    "Require explicit guardrail metrics and kill criteria on every rapid experiment brief."
   ],
-  "spreadsheetEquivalent": "Each tab corresponds to a worksheet, and each toggle or preset updates summary cells immediately.",
+  "spreadsheetEquivalent": "Like a product growth model linking a Funnel Assumptions tab, a Weighted Feature Backlog tab, and a Unit Economics Margin sheet.",
   "guidePath": "/docs/guides/zendrop-pm-guide.md"
 }

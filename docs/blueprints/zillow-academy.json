@@ -1,0 +1,103 @@
+{
+  "slug": "zillow-academy",
+  "title": "Zillow Academy: Scaled Agent Learning Ops Workbench",
+  "kind": "workbench",
+  "parentWorkbench": null,
+  "parentTitle": "Unlisted Application Prototype",
+  "track": "Scaled Agent Learning Ops",
+  "hideCopyButton": true,
+  "originalityNotice": "Built by Christian Gibson as a synthetic learning operations showcase for Zillow Academy. Please check in before reusing.",
+  "oneLiner": "A 6 tool learning operations workbench modeling product release drift detection, Follow Up Boss and Zillow Preferred curriculum paths, SME review governance, accessibility QA, and measurable agent performance.",
+  "problem": "Scaled real estate agent training drifts fast whenever product screens or compliance rules change. Combining release drift alerts, dual learner vs ops views, and behavior scorecards keeps training accurate across thousands of agents.",
+  "analogy": "Think of it like a flight simulator control room that automatically notices when a cockpit dial moves and updates the pilot checklist before the next takeoff.",
+  "ingredients": {
+    "staticData": "Synthetic Zillow Academy course catalog covering Follow Up Boss, Zillow Preferred, Zillow Pro, Zestimate conversations, and Fair Housing refreshers.",
+    "liveFeeds": "Runs 100% locally in your browser with synthetic scenarios and no private Zillow data.",
+    "storagePrivacy": "Demo toggles and active module state save locally inside your browser with instant reset."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Detect product release drift early",
+      "detail": "Maps product UI changes and legal review timers directly onto affected agent courses before stale screenshots cause support friction."
+    },
+    {
+      "title": "Switch between Learning Ops and Agent lenses",
+      "detail": "Shared tools toggle cleanly between what a busy real estate agent needs in 5 minutes and what learning ops tracks behind the scenes."
+    },
+    {
+      "title": "Deep link and step through all 6 tools",
+      "detail": "Desktop rail tabs and a mobile bottom sheet keep state synced with copyable direct tool links."
+    }
+  ],
+  "workedExample": "Inspect the Product Release Drift Radar to spot stale Vimeo caption checks and overdue Fair Housing sign offs, then step through the remaining 5 learning ops modules.",
+  "keyFormulas": [
+    {
+      "name": "Course Freshness Window",
+      "plain": "Flags compliance and product lessons once review age crosses 90 day or major release thresholds."
+    }
+  ],
+  "elements": [
+    {
+      "selector": "#viewSwitcherBar",
+      "name": "Dual Audience View Switcher",
+      "kind": "Toggle",
+      "whatItDoes": "Switches shared tools between Learning Ops management controls and the streamlined Agent learner experience.",
+      "behindTheScenes": "Rerenders the active stage for the chosen audience lens while preserving your active tool.",
+      "designPattern": "Selective dual view control demonstrating empathy for both operators and end learners."
+    },
+    {
+      "selector": "#moduleTabList",
+      "name": "6 Tool Learning Ops Rail",
+      "kind": "Navigation",
+      "whatItDoes": "Navigates across all six scaled learning operations tools while updating shareable URL parameters.",
+      "behindTheScenes": "Updates the active module state, redraws the workspace stage, and syncs mobile bottom sheet labels.",
+      "designPattern": "Persistent tabbed portal rail with deep link parity across desktop and mobile."
+    },
+    {
+      "selector": "#livePulseStrip",
+      "name": "Live Catalog Health Pulse Strip",
+      "kind": "Output Panel",
+      "whatItDoes": "Summarizes live course freshness, QA readiness, and active action counts across the top of the workbench.",
+      "behindTheScenes": "Recomputes summary KPIs whenever tasks, audits, or simulations change inside any module.",
+      "designPattern": "Always visible telemetry strip grounding detailed tool edits in overall catalog health."
+    },
+    {
+      "selector": "#copyDeepLinkBtn",
+      "name": "Copy Direct Tool Link",
+      "kind": "Button",
+      "whatItDoes": "Copies a shareable URL pointing straight to the currently open learning ops tool and audience view.",
+      "behindTheScenes": "Serializes the active tool and view parameters cleanly into the clipboard.",
+      "designPattern": "Deep link sharing control making multi tool workbenches easy to reference in meetings."
+    }
+  ],
+  "files": [
+    {
+      "path": "Portal Chrome & Mobile Sheet",
+      "role": "Interface Layer",
+      "plain": "Manages the 6 tool rail, responsive mobile picker, dual view toggle, and 30 second guide modal."
+    },
+    {
+      "path": "Synthetic Academy Catalog",
+      "role": "Data Layer",
+      "plain": "Stores sample agent courses, QA checks, and learning ops scenarios."
+    },
+    {
+      "path": "Workbench Controller",
+      "role": "Logic Layer",
+      "plain": "Renders each module stage, updates pulse KPIs, and synchronizes URL deep links."
+    },
+    {
+      "path": "Local Session Store",
+      "role": "Storage & Privacy",
+      "plain": "Saves demo edits privately inside browser memory with one click reset."
+    }
+  ],
+  "buildRecipe": [
+    "Tie curriculum freshness directly to product release notes and compliance review intervals.",
+    "Design shared workflows so operators see governance details while busy learners see concise task steps.",
+    "Support deep linking to individual tools so stakeholders can jump straight to the exact module under discussion.",
+    "Pair every multi tab desktop rail with a clean mobile bottom sheet picker."
+  ],
+  "spreadsheetEquivalent": "Like a 6 tab training operations tracker where course inventory, QA checks, and release impact feed one top level health strip.",
+  "guidePath": "/docs/guides/zillow-academy-guide.md"
+}

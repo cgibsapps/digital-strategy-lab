@@ -1,46 +1,97 @@
 {
   "slug": "red-handed",
-  "title": "Red-Handed, Emergent Murder Mystery Maker",
-  "oneLiner": "Emergent murder mystery game with four play modes: One Phone pass and play, Airplane-Safe Offline Mode, Live Multi-Device Rooms, and Solo Player Detective vs. 4 computer suspects.",
-  "builtFor": "Game nights, living rooms, road trips, and parties that want zero-prep social deduction where every game writes itself from the room's real choices.",
+  "title": "Red-Handed: Emergent Murder Mystery Maker",
+  "kind": "standalone",
+  "parentWorkbench": null,
+  "parentTitle": "Digital Strategy Lab",
+  "track": "Sports, Odds & Games",
+  "oneLiner": "A pass and play emergent murder mystery generator for 4 to 20 players across 20 themes where nobody starts as the killer and every alibi is mathematically consistent.",
+  "problem": "Most party mystery kits spoil the replay value after one night, or AI written mysteries contradict themselves by putting one guest in two rooms at once. Separating a deterministic story graph from optional prose polish keeps every game airtight and endlessly replayable.",
+  "analogy": "Think of it like a Swiss watch movement inside a classic Clue board: the gears guarantee every timestamp and witness sighting lines up, while the theme paints the room.",
+  "ingredients": {
+    "staticData": "20 distinct mystery themes with locations, props, character archetypes, and multi act event templates.",
+    "liveFeeds": "Optional free edge endpoints support short expiring player dossier links and light prose polishing, falling back cleanly to 100% offline play.",
+    "storagePrivacy": "Player dossiers split into separate unguessable links that auto expire after 24 hours, keeping personal details private and spoiler safe."
+  },
   "howItWorksSteps": [
-    "Pick 4–20 players, 1 of 20 themes, a story timer, and optional custom names, places, and quirks.",
-    "Pass one device around the room behind a neutral Privacy Shield. Every A/B/C/D choice updates a shared Room & Event Timeline.",
-    "Around the midpoint, the engine promotes the highest-catalyst player into the Emergent Killer, turning their interface dark crimson and unlocking Cover-Up, Framing, and Alibi moves.",
-    "Other players receive live cross-player Witness Observations guaranteed by a Clue Trail Floor (2–5 real killer clues balanced by innocent red herrings).",
-    "When time expires, isolated 24-hour Cloudflare KV links (or offline compressed URL hashes) and scannable SVG QR codes deliver each player a murder-free narrative recap for the live debate."
-  ],
-  "dataAndMath": [
-    "Seeded PRNG (mulberry32) combines 20 themes × 8 rooms × 8 props × 6 victims × 4^N player branches into tens of thousands of airtight timelines.",
-    "Turn Pace Target scales Act I / Act II / Act III thresholds automatically across 4-player and 20-player rooms.",
-    "Zero-spoiler security: individual KV keys (rh:d:<code>) never store an isKiller boolean, and the Hold-to-View Private Notes button looks identical for innocents and the killer."
-  ],
-  "stack": [
-    "Pure ES Modules (HTML/CSS/JS) with zero external JS libraries",
-    "Built-in standards-compliant Byte-mode SVG QR Code encoder (Reed-Solomon GF(256))",
-    "Cloudflare Pages Functions: /api/red-handed-dossier (RED_HANDED_KV, 24h TTL) & /api/red-handed-prose (Workers AI stylist)",
-    "Automatic offline fallback via native CompressionStream('deflate-raw') URL hashes"
-  ],
-  "xrayElements": [
     {
-      "selector": "#setupPlayersCard",
-      "label": "Roster & Host Mode Engine",
-      "plain": "Scales turn pacing from 4 to 20 players and switches between zero-spoiler Playing Host and confirmed Non-Playing Game Master modes."
+      "title": "Configure players and theme",
+      "detail": "Pick a setting from 20 themes, enter 4 to 20 player names, and optionally add custom local hangouts or harmless quirks."
     },
     {
-      "selector": "#setupThemeCard",
-      "label": "20-Theme Modular Blueprint Grid",
-      "plain": "Each theme swaps in 8 rooms, 8 props, 6 victims, motives, and chaotic triggers, and smoothly splices in custom places you type."
+      "title": "Generate a conflict free timeline",
+      "detail": "A deterministic story graph assigns movements, witness pairings, and motive beats across acts so every single clue reconciles cleanly."
     },
     {
-      "selector": "#setupRulesCard",
-      "label": "Auto-Pacing, Murder Tone & Stealth Red",
-      "plain": "Calculates round pacing from your timer, selects Theme-Dependent vs. Opportunistic Noir kills, and protects the killer in dim rooms."
-    },
-    {
-      "selector": "#launchGameBtn",
-      "label": "Story-Graph Seed Initializer",
-      "plain": "Generates a unique match seed, locks the hidden victim/room/prop graph, and enters the Privacy Handoff Shield."
+      "title": "Hand out private spoiler safe dossiers",
+      "detail": "Each player opens their own private briefing via press and hold reveal, scannable QR code, or expiring link without ever seeing another guest's secret."
     }
-  ]
+  ],
+  "workedExample": "Set up an 8 player game in the Grand Hotel theme. The engine plots three acts of room transitions and witness sightings, then generates 8 separate private dossiers plus one shared public Case File.",
+  "keyFormulas": [
+    {
+      "name": "Graph Consistent Alibis",
+      "plain": "Every player occupies exactly one room per time slot, and witness pairs always share the exact same room and timestamp."
+    },
+    {
+      "name": "Logic vs Prose Separation",
+      "plain": "Core timelines are compiled deterministically first so optional narrative polish can never alter a room, time, or culprit."
+    }
+  ],
+  "elements": [
+    {
+      "selector": "#appRoot",
+      "name": "Mystery Setup & Game Stage",
+      "kind": "Output Panel",
+      "whatItDoes": "Guides the host through theme selection, player roster setup, live round timers, and final accusation reveal.",
+      "behindTheScenes": "Advances through cleanly separated game phases while keeping the generated timeline locked in session state.",
+      "designPattern": "Multi phase party host controller built for one shared phone or tablet."
+    },
+    {
+      "selector": "#modalRoot",
+      "name": "Private Press & Hold Dossier Modal",
+      "kind": "Output Panel",
+      "whatItDoes": "Reveals one player's secret paragraph or scannable QR code safely while passing a shared device around the room.",
+      "behindTheScenes": "Requires deliberate interaction before showing private text so accidental shoulder peeks do not spoil the mystery.",
+      "designPattern": "Spoiler shield interaction pattern for shared screen party games."
+    },
+    {
+      "selector": "#rhToast",
+      "name": "Host Action Feedback Toast",
+      "kind": "Output Panel",
+      "whatItDoes": "Confirms copied player links, saved rounds, and room dispatch actions quietly at the edge of the screen.",
+      "behindTheScenes": "Displays brief timed status messages without interrupting the active room flow.",
+      "designPattern": "Non blocking status confirmation keeping party pacing smooth."
+    }
+  ],
+  "files": [
+    {
+      "path": "Theme & Beat Catalog",
+      "role": "Data Layer",
+      "plain": "Stores the 20 settings, room sets, props, and reusable story beat templates."
+    },
+    {
+      "path": "Deterministic Story Graph",
+      "role": "Logic Layer",
+      "plain": "Compiles conflict free room timelines, witness pairs, and emergent culprit paths."
+    },
+    {
+      "path": "Dossier & QR Dispatcher",
+      "role": "Distribution Layer",
+      "plain": "Formats private player cards and generates offline hashes or expiring edge links."
+    },
+    {
+      "path": "Pass & Play Host UI",
+      "role": "Interface Layer",
+      "plain": "Manages setup, round clocks, press and hold reveals, and final case resolution."
+    }
+  ],
+  "buildRecipe": [
+    "Separate mathematical continuity (who was where and when) from creative flavor text so stories never contradict themselves.",
+    "Design privacy around how groups actually pass a phone at a table using press and hold reveals or individual QR handoffs.",
+    "Make optional cloud links and AI prose strictly progressive enhancements so the game still works offline in a cabin.",
+    "Test extreme group sizes (both 4 players and 20 players) to ensure witness pairings never deadlock."
+  ],
+  "spreadsheetEquivalent": "Like a seating and schedule matrix where rows are players, columns are timestamps, and matching room numbers automatically generate witness notes.",
+  "guidePath": "/docs/guides/red-handed-guide.md"
 }

@@ -4,8 +4,8 @@
   "kind": "module",
   "parentWorkbench": "workplace-culture-os",
   "parentTitle": "The Healthy Workplace OS",
-  "track": "Track 05 • The Healthy Workplace OS",
-  "oneLiner": "Mix 6 real motivation drivers across 5 mislabeled team profiles, hit the Baseline Fairness Gate, test blanket perks failing, and unlock tailored curves with Ask, Don’t Guess.",
+  "track": "Track 05 \u2022 The Healthy Workplace OS",
+  "oneLiner": "Mix 6 real motivation drivers across 5 mislabeled team profiles, hit the Baseline Fairness Gate, test blanket perks failing, and unlock tailored curves with Ask, Don\u2019t Guess.",
   "problem": "Turns a messy, hard-to-visualize decision into clear, interactive numbers you can test in seconds inside The Motivation Equalizer, 6-Channel Team Console.",
   "analogy": "Think of it like an MRI machine for everyday office friction, letting leaders and teammates toggle realistic workplace habits ON or OFF and watch morale, wasted hours, and hidden dollar costs respond live.",
   "ingredients": {
@@ -36,21 +36,19 @@
   "elements": [
     {
       "selector": "#meAskBtn",
-      "name": "Ask, Don’t Guess (Run 1:1)",
+      "name": "Ask, Don\u2019t Guess (Run 1:1)",
       "kind": "Button",
-      "whatItDoes": "Triggers \"Ask, Don’t Guess (Run 1:1)\", loading a preset scenario, running a check, or switching views.",
-      "behindTheScenes": "Clicking #meAskBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
-      "howToBuild": "Create <button type=\"button\" id=\"meAskBtn\">Ask, Don’t Guess (Run 1:1)</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
-      "whereItLives": "index.html (#meAskBtn) → wired in js/main.js"
+      "whatItDoes": "Triggers \"Ask, Don\u2019t Guess (Run 1:1)\", loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking this control updates the active mode/preset in app state and calls screen refresh to refresh the screen instantly.",
+      "designPattern": "Direct action trigger wired to a single clear state transition or scenario preset."
     },
     {
       "selector": "#meMatchBtn",
       "name": "Auto-Dial Match",
       "kind": "Button",
       "whatItDoes": "Triggers \"Auto-Dial Match\", loading a preset scenario, running a check, or switching views.",
-      "behindTheScenes": "Clicking #meMatchBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
-      "howToBuild": "Create <button type=\"button\" id=\"meMatchBtn\">Auto-Dial Match</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
-      "whereItLives": "index.html (#meMatchBtn) → wired in js/main.js"
+      "behindTheScenes": "Clicking this control updates the active mode/preset in app state and calls screen refresh to refresh the screen instantly.",
+      "designPattern": "Direct action trigger wired to a single clear state transition or scenario preset."
     },
     {
       "selector": "main",
@@ -58,30 +56,32 @@
       "kind": "Workspace",
       "whatItDoes": "Holds the dynamically rendered presets, sliders, toggles, and live results for The Motivation Equalizer, 6-Channel Team Console.",
       "behindTheScenes": "Because this module renders its interactive controls dynamically via JavaScript, turn on Live Element X-Ray above to automatically place numbered inspection badges on every button, slider, and chart currently visible on screen.",
-      "howToBuild": "Keep an empty <main id=\"app\"> shell in HTML, write a render(state) function that builds interactive controls from your data array, and attach event listeners to re-render on every change.",
-      "whereItLives": "projects/motivation-equalizer/index.html + js/main.js"
+      "designPattern": "Reactive workspace stage that updates live controls and readouts from one unified state model."
     }
   ],
   "files": [
     {
-      "path": "projects/motivation-equalizer/index.html",
-      "role": "The Skeleton (HTML)",
-      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+      "path": "Interactive Workspace Shell",
+      "role": "Interface Layer",
+      "plain": "Arranges the controls, preset triggers, and readable result cards for The Motivation Equalizer, 6-Channel Team Console across desktop and mobile."
     },
     {
-      "path": "projects/motivation-equalizer/js/main.js",
-      "role": "The Traffic Cop (Controller)",
-      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
+      "path": "Rules & Calculation Model",
+      "role": "Logic Layer",
+      "plain": "Transforms user inputs, toggles, and selections into live scores, rankings, or structured outputs."
+    },
+    {
+      "path": "Live Visual Rendering",
+      "role": "Visualization Layer",
+      "plain": "Translates calculated figures directly into proportional charts, diagrams, or spatial graphics as controls move."
     }
   ],
   "buildRecipe": [
-    "Create a new folder named motivation-equalizer/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
-    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
-    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table so changing words or weights never risks breaking code.",
-    "Write one clean calculation function modeled after calcResonance() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).",
-    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
-    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+    "Start with the core real world decision The Motivation Equalizer, 6-Channel Team Console clarifies, and pick the fewest inputs needed to reveal the tradeoff honestly.",
+    "Define a small, explicit state model and pure scoring or formatting rules so every user action updates results predictably.",
+    "Bind calculated outputs directly to visual cues (proportional bars, diagrams, or status shifts) so patterns jump out before reading prose.",
+    "Include realistic one click presets and a safe reset action so newcomers can experiment right away without filling blank forms."
   ],
-  "spreadsheetEquivalent": "Place team size, average salary, and four ON/OFF habit checkboxes at the top of a sheet, then multiply wasted hours per week × hourly rate × 52 weeks to show the annual dollar cost of friction vs. healthy habits.",
+  "spreadsheetEquivalent": "Place team size, average salary, and four ON/OFF habit checkboxes at the top of a sheet, then multiply wasted hours per week \u00d7 hourly rate \u00d7 52 weeks to show the annual dollar cost of friction vs. healthy habits.",
   "guidePath": "/docs/guides/motivation-equalizer-guide.md"
 }

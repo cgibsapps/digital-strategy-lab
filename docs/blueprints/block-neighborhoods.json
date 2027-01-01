@@ -1,85 +1,111 @@
 {
   "slug": "block-neighborhoods",
-  "title": "Block Neighborhoods",
+  "title": "Neighborhoods Local Commerce Prototype Lab (Block)",
   "kind": "workbench",
   "parentWorkbench": null,
-  "parentTitle": "Digital Strategy Lab",
-  "track": "Unlisted & Special Workbenches",
-  "oneLiner": "Interactive browser workbench for Block Neighborhoods, built with client-side HTML, CSS, and JavaScript.",
-  "problem": "Gives visitors a hands-on way to explore Block Neighborhoods without logins or server round-trips.",
-  "analogy": "Think of it like an interactive notebook where every tab or control updates the live view right in your browser.",
+  "parentTitle": "Unlisted Application Prototype",
+  "track": "Local Commerce Product Design",
+  "hideCopyButton": true,
+  "originalityNotice": "Built by Christian Gibson specifically as a design craft exploration for Block Neighborhoods using synthetic neighborhood shops. Please check in before reusing.",
+  "oneLiner": "A restrained 3 module interactive design lab exploring Cash App local shopper flows, 20 second Square POS seller notes, transparent AI versus human design critiques, and local block economics.",
+  "problem": "Local loyalty apps often treat corner shops like cheap coupon discounters while asking solo owners to operate complex marketing software. This tight craft study tests quiet, respectful interactions across both sides of the counter.",
+  "analogy": "Think of it like an architect's tabletop street model paired with a sketchbook margin showing every line kept and every gimmick crossed out by hand.",
   "ingredients": {
-    "staticData": "Built-in scenario and reference data stored inside js/data.js.",
-    "liveFeeds": "None \u2014 runs 100% client-side in the browser.",
-    "storagePrivacy": "Saved locally in your browser's localStorage with zero accounts or tracking."
+    "staticData": "Synthetic two sided phone and Square POS flows, three street edge case stress tests, three side by side AI vs human UI critiques, a 15 tile block map, and two craft mini games.",
+    "liveFeeds": "Runs 100% locally in your browser with no live Cash App or Square payment rails.",
+    "storagePrivacy": "Prototype interactions and custom punch card designs stay locally inside your browser."
   },
   "howItWorksSteps": [
     {
-      "title": "Load initial state",
-      "detail": "Restores saved browser state or loads the default preset."
+      "title": "Walk both sides of the neighborhood counter",
+      "detail": "Module 01 lets you step through a Cash App shopper claiming $4 Local Cash and flip straight to a Square POS tablet sending a 20 second rainy day pastry note."
     },
     {
-      "title": "Respond to controls",
-      "detail": "Recomputes metrics and re-renders active panels on every click or input."
+      "title": "Inspect AI versus human design judgment",
+      "detail": "Every screen attaches a slide over AI Critique Drawer, and Module 02 compares rejected AI coupon clutter side by side against refined final UI decisions."
     },
     {
-      "title": "Persist & export",
-      "detail": "Saves progress locally and supports copy or reset actions."
+      "title": "Stress test block money circulation",
+      "detail": "Module 03 models how pooled Local Cash keeps dollars moving between neighboring independent shops compared with 30% commission delivery apps."
     }
   ],
-  "workedExample": "Switch tabs or toggle a preset to watch counters, badges, and cards update immediately.",
+  "workedExample": "Tap Walk the Block in Module 01, toggle the Busy Barista Line edge case, open the AI Critique Drawer to see why fake urgency timers were cut, then click shops in Module 03 to compare local dollars kept on the block.",
   "keyFormulas": [
     {
-      "name": "Active State Sync",
-      "plain": "Current tab + selected preset + user toggles -> deterministic UI render."
+      "name": "Local Block Retention vs Delivery Drain",
+      "plain": "Compares direct neighborhood spend plus pooled Local Cash against 30% third party delivery commissions and corporate chain leakage."
     }
   ],
   "elements": [
     {
-      "name": "Primary Navigation Tabs",
-      "kind": "Navigation",
-      "whatItDoes": "Switches between the main tools and desk-break views inside this workbench.",
-      "behindTheScenes": "Updates activeTab state, toggles panel visibility, and persists the choice.",
-      "howToBuild": "Use role='tablist' buttons with data-tab attributes and a single renderAll() dispatcher.",
-      "whereItLives": "projects/block-neighborhoods/index.html + js/main.js"
+      "selector": "#walkBlockBtn",
+      "name": "Walk the Block Stepper",
+      "kind": "Button",
+      "whatItDoes": "Advances step by step through the shopper phone discovery flow and flips smoothly into the Square POS seller broadcast.",
+      "behindTheScenes": "Progresses active screen indices and switches device hardware shells smoothly between mobile and counter tablet.",
+      "designPattern": "Guided interactive walkthrough unifying a two sided ecosystem in one canvas."
     },
     {
-      "name": "Reset Controls",
-      "kind": "Action",
-      "whatItDoes": "Clears local edits and restores the starting sample data.",
-      "behindTheScenes": "Removes the localStorage key and re-runs defaultState().",
-      "howToBuild": "Bind a click handler to localStorage.removeItem(STORAGE_KEY) followed by renderAll().",
-      "whereItLives": "projects/block-neighborhoods/js/main.js"
+      "selector": ".ecosystem-toggle",
+      "name": "Cash App Shopper vs Square Seller Toggle",
+      "kind": "Toggle",
+      "whatItDoes": "Flips the interactive hardware preview between a local customer's phone and a corner shop owner's Square POS tablet.",
+      "behindTheScenes": "Swaps device chrome, brand accent color, and screen state sequence directly on the canvas.",
+      "designPattern": "Direct canvas role toggle mirroring a two sided local commerce loop."
+    },
+    {
+      "selector": "#openCritiqueBtn",
+      "name": "AI Critique Drawer Trigger",
+      "kind": "Button",
+      "whatItDoes": "Slides open detailed annotations for the active screen showing what AI sketched fast, what got cut by hand, and why.",
+      "behindTheScenes": "Loads the active screen's structured critique notes into a dedicated slide over inspection sheet.",
+      "designPattern": "Transparent craft annotation drawer documenting human taste over automated drafts."
+    },
+    {
+      "selector": "#panel-critique",
+      "name": "AI to Human Comparison Log",
+      "kind": "Output Panel",
+      "whatItDoes": "Displays three side by side rejected AI drafts versus refined shipped interfaces with explicit Keep, Cut, and Why notes.",
+      "behindTheScenes": "Renders paired mock UI frames illustrating how coupon clutter erodes neighborhood shop trust.",
+      "designPattern": "Before and after critique matrix demonstrating product judgment visually."
+    },
+    {
+      "selector": "#panel-grid",
+      "name": "Anti Marketplace Walkable Block Grid",
+      "kind": "Visual / Chart",
+      "whatItDoes": "Lets you click neighboring shops or chain traps on a street grid to compare local dollars kept versus 30% app drain.",
+      "behindTheScenes": "Recalculates pooled Local Cash and updates a live proportional comparison bar chart on every tile tap.",
+      "designPattern": "Spatial economics toy turning abstract fee math into immediate street level intuition."
     }
   ],
   "files": [
     {
-      "path": "projects/block-neighborhoods/index.html",
-      "role": "Structure",
-      "plain": "Page shell, tabs, panels, and tooltip/drawer hooks."
+      "path": "Interactive Device Canvas",
+      "role": "Interface Layer",
+      "plain": "Renders the Cash App phone frame, Square POS tablet frame, critique drawer, and block grid."
     },
     {
-      "path": "projects/block-neighborhoods/styles.css",
-      "role": "Styling",
-      "plain": "Scoped layout, palette, and responsive rules."
+      "path": "Neighborhood Flow Scenarios",
+      "role": "Data Layer",
+      "plain": "Holds shopper and seller steps, street edge cases, AI critique comparisons, and craft game spots."
     },
     {
-      "path": "projects/block-neighborhoods/js/data.js",
-      "role": "Data",
-      "plain": "Synthetic scenarios, presets, and labels."
+      "path": "Loop & Punch Card Engine",
+      "role": "Logic Layer",
+      "plain": "Drives step transitions, local dollar math, and live customizable SVG punch card exports."
     },
     {
-      "path": "projects/block-neighborhoods/js/main.js",
-      "role": "Logic",
-      "plain": "State management, rendering, and event listeners."
+      "path": "Browser State Store",
+      "role": "Storage & Privacy",
+      "plain": "Remembers active selections locally with instant reset."
     }
   ],
   "buildRecipe": [
-    "Create projects/block-neighborhoods/ with index.html, styles.css, js/data.js, and js/main.js.",
-    "Define scenario data in js/data.js using ES module exports.",
-    "Wire tab switching, localStorage persistence, and reset controls in js/main.js.",
-    "Include /assets/lab-jargon-tooltips.css and /assets/lab-jargon-tooltips.js in index.html."
+    "Keep product design explorations tightly scoped around real human friction on both sides of a transaction rather than building sprawling dashboards.",
+    "Test physical real world edge cases (a busy morning counter line, expired rewards, notification fatigue) directly inside interactive prototypes.",
+    "Document explicitly what you kept from fast AI scaffolding and what you rejected to protect brand dignity.",
+    "Pair interface craft with simple economic models showing why the underlying ecosystem benefits small owners."
   ],
-  "spreadsheetEquivalent": "Each tab corresponds to a worksheet, and each toggle or preset updates summary cells immediately.",
+  "spreadsheetEquivalent": "Like an interactive storyboard paired with a local cash flow sheet contrasting 97% direct neighborhood retention against 70% after delivery commissions.",
   "guidePath": "/docs/guides/block-neighborhoods-guide.md"
 }

@@ -1,99 +1,137 @@
 {
   "slug": "_lab-home",
-  "title": "Digital Strategy Lab (cgibsonlab.com) | Search Desk & Theme Rooms",
-  "kind": "workbench",
-  "track": "Lab Home",
-  "oneLiner": "A calm search desk and seven clickable themes that open into focused rooms without dumping the entire archive onto the front page.",
-  "problem": "When a personal workshop grows past a hundred tools, putting every card and count on the homepage feels overwhelming and turns a creative lab into a crowded catalog.",
-  "analogy": "Think of it like walking into a quiet studio desk where you can ask for exactly what you need, or open one labeled cabinet at a time while everything else stays neatly put away.",
+  "title": "Digital Strategy Lab Front Porch",
+  "kind": "homepage",
+  "parentWorkbench": null,
+  "parentTitle": "Digital Strategy Lab",
+  "track": "Homepage & Navigation",
+  "oneLiner": "A calm search desk and seven quiet theme rooms organizing every public workbench and standalone experiment on cgibsonlab.com.",
+  "problem": "Most personal portfolios dump dozens of unrelated projects into one noisy wall. Splitting discovery into a centered search bar and progressive theme rooms lets visitors explore by curiosity or jump straight to a specific tool.",
+  "analogy": "Think of it like walking into a quiet neighborhood bookshop where the front table holds a friendly librarian and seven clearly labeled rooms sit right behind the desk.",
   "ingredients": {
-    "staticData": "assets/lab-workbench-registry.js (all themes, workbenches, standalones, starter prompts, and skills matrix) and job-packs.js (direct shareable packs).",
-    "liveFeeds": "Optional Cloudflare Edge Functions power /api/lab-concierge (semantic search reranking) and /api/now-playing (live Spotify listening pill).",
-    "storagePrivacy": "Static site hosted on Cloudflare Pages. Every public tool runs privately in your browser with no logins or tracking."
+    "staticData": "A central catalog mapping every public workbench, standalone tool, theme room, and optional shareable job pack.",
+    "liveFeeds": "Optional semantic search assistant for sentence queries and a lightweight live listening status pill in the top bar.",
+    "storagePrivacy": "Runs completely in your browser without accounts, cookies, or tracking walls."
   },
-  "howBrainWorks": [
+  "howItWorksSteps": [
     {
-      "title": "Step 1: Registry builds the search catalog and theme map",
-      "detail": "hub.js reads assets/lab-workbench-registry.js to index every workbench, standalone, and module into one fast client side lookup table and renders the seven theme tiles."
+      "title": "Start on a quiet front porch",
+      "detail": "Initial load displays only the masthead, centered search desk, starter prompt chips, and seven theme tiles so the screen stays calm."
     },
     {
-      "title": "Step 2: Search desk scores intent instantly",
-      "detail": "Typing a question runs an immediate synonym and keyword matcher in the browser, then optionally asks Cloudflare Workers AI (/api/lab-concierge) to rerank the top candidates."
+      "title": "Search by question or browse by theme",
+      "detail": "Typing a problem matches tools instantly across the catalog, while clicking any theme tile opens just that focused room directly underneath."
     },
     {
-      "title": "Step 3: Clicking a theme opens one focused room",
-      "detail": "Selecting any theme tile expands only the 3 to 5 workbenches and originals in that room and updates the URL to ?theme=<slug> so you can share that exact room."
-    },
-    {
-      "title": "Step 4: Quiet drawers and liner note stay out of the way",
-      "detail": "Wander, Meet Christian, and For Hiring Managers open as clean overlays, while the total tool count updates automatically inside a tiny footer liner note."
+      "title": "Sync shareable links automatically",
+      "detail": "Opening a theme room or curated pack updates the page address so you can send someone straight to a single theme or role view."
     }
   ],
-  "rules": [
+  "workedExample": "Click Music, Art & Culture to open only the five audio and live show tools in that room, or type 'help me say no to extra scope' in the search bar to surface the exact agency negotiation tool immediately.",
+  "keyFormulas": [
     {
       "name": "Progressive Disclosure",
-      "plain": "Zero project cards appear on initial load until a visitor searches or opens a single theme tile."
+      "plain": "No project cards load until you pick a theme room or type a search query, keeping first load uncluttered."
     },
     {
-      "name": "Dynamic Liner Note Count",
-      "plain": "hub.js counts unique registered tools automatically and writes the number only into the tiny footer liner note."
+      "name": "Hybrid Search Matching",
+      "plain": "Combines instant local keyword scoring with optional sentence level matching so casual phrasing still finds the right tool."
     }
   ],
   "elements": [
     {
-      "name": "Lab Search Bar",
-      "kind": "Search Input",
       "selector": "#conciergeInput",
-      "whatItDoes": "Type any topic, problem, or mood to surface the closest matching tool across the lab.",
-      "behindTheScenes": "Scores your words locally in milliseconds and blends in semantic reranking from /api/lab-concierge on longer queries."
+      "name": "Lab Search Desk",
+      "kind": "Input",
+      "whatItDoes": "Searches across every public workbench and module from a casual question, mood, or work problem.",
+      "behindTheScenes": "Scores your words against titles, tags, and descriptions locally and optionally enriches results with sentence level matching.",
+      "designPattern": "Single intent search bar paired with live inline results so visitors never hunt through menus."
     },
     {
-      "name": "Seven Theme Tiles",
-      "kind": "Theme Selector",
+      "selector": "#conciergeQuickChips",
+      "name": "Starter Prompt Chips",
+      "kind": "Button",
+      "whatItDoes": "Offers one click example searches so first time visitors immediately see what kinds of tools live inside the lab.",
+      "behindTheScenes": "Fills the search desk with a realistic prompt and runs matching immediately.",
+      "designPattern": "Low friction onboarding chips solving blank search box hesitation."
+    },
+    {
       "selector": "#themeTilesGrid",
-      "whatItDoes": "Click any theme tile to open a focused room showing only the workbenches and originals in that category.",
-      "behindTheScenes": "Reads cityGuide.themes from lab-workbench-registry.js, expands #themeRoomSection, and syncs ?theme=<slug> in the address bar."
+      "name": "Seven Theme Tiles",
+      "kind": "Navigation",
+      "whatItDoes": "Groups all public workbenches and standalones into seven focused rooms without showing overwhelming card walls up front.",
+      "behindTheScenes": "Tapping any tile opens that room directly beneath the grid and updates the URL query so the room link is shareable.",
+      "designPattern": "Progressive disclosure cards keeping initial screen density light while preserving full catalog access."
     },
     {
-      "name": "Wander Postcard Button",
-      "kind": "Modal Trigger",
+      "selector": "#themeRoomSection",
+      "name": "Active Theme Room Drawer",
+      "kind": "Output Panel",
+      "whatItDoes": "Displays only the workbenches and standalones belonging to the currently chosen theme along with a Copy Theme Link action.",
+      "behindTheScenes": "Renders cards dynamically from the central catalog whenever a theme tile is selected and collapses cleanly back to the front porch.",
+      "designPattern": "Contextual reveal panel keeping related tools grouped without leaving the page."
+    },
+    {
       "selector": "#openWanderBtn",
-      "whatItDoes": "Deals a random tool or workbench filtered by mood without repeating recent picks.",
-      "behindTheScenes": "Draws from all workbenches, standalones, and curated deep links while keeping a short history of recent picks."
+      "name": "Wander Postcard Button",
+      "kind": "Button",
+      "whatItDoes": "Opens a playful surprise postcard pointing to an unexpected tool somewhere across the lab.",
+      "behindTheScenes": "Picks an unseen destination from the catalog and shows a short 1 sentence invitation with a direct launch link.",
+      "designPattern": "Serendipity mechanic rewarding curious browsing alongside intentional search."
     },
     {
-      "name": "Meet Christian & Buzzword Toggle",
-      "kind": "Drawer",
       "selector": "#openAboutBtn",
-      "whatItDoes": "Opens Christian's bio, off the clock notes, and a button that flips the bio into corporate buzzwords.",
-      "behindTheScenes": "Swaps between data-human-bio and BUZZWORD_BIO inside #aboutLabBio."
+      "name": "Meet Christian & Buzzword Toggle",
+      "kind": "Button",
+      "whatItDoes": "Opens Christian's background drawer, including a satirical toggle that translates the normal bio into corporate jargon.",
+      "behindTheScenes": "Swaps the bio text between natural voice and satirical buzzword copy inside a slide over drawer.",
+      "designPattern": "Personality forward slide over drawer keeping bio content accessible without crowding the hero."
+    },
+    {
+      "selector": "#openHiringBtn",
+      "name": "For Hiring Managers Drawer",
+      "kind": "Button",
+      "whatItDoes": "Tucks skills mapping and curated role packs neatly into a side drawer for recruiters without making the front page feel like a resume.",
+      "behindTheScenes": "Populates role highlights and shareable pack links from the lab catalog.",
+      "designPattern": "Audience specific utility drawer serving two distinct visitor intents from one calm homepage."
+    },
+    {
+      "selector": "#nowPlayingPill",
+      "name": "Live Listening Pill",
+      "kind": "Output Panel",
+      "whatItDoes": "Shows what track Christian is currently spinning or most recently played.",
+      "behindTheScenes": "Reads a lightweight cached endpoint on load and falls back gracefully if offline.",
+      "designPattern": "Ambient human detail adding warmth to the masthead without slowing down page paint."
     }
   ],
   "files": [
     {
-      "path": "index.html",
-      "role": "Page Skeleton",
-      "plain": "Masthead, centered Search Desk, Theme Tiles container, collapsible Theme Room, quiet Footer liner note, and overlays."
+      "path": "Front Porch Shell",
+      "role": "Interface Layer",
+      "plain": "Defines the quiet masthead, search desk, seven theme rooms, and side drawers."
     },
     {
-      "path": "styles.css",
-      "role": "Layout & Editorial Styling",
-      "plain": "Warm paper and ink design system, balanced 4+3 theme tile layout, and mobile safe responsive rules."
+      "path": "Catalog Registry",
+      "role": "Data Layer",
+      "plain": "Acts as the single source of truth linking every public workbench, standalone tool, and theme room."
     },
     {
-      "path": "hub.js",
-      "role": "Interactive Controller",
-      "plain": "Search scorer, theme room toggle, URL routing (?theme=, ?pack=, ?q=), Wander postcard loop, and Spotify status."
+      "path": "Discovery Controller",
+      "role": "Logic Layer",
+      "plain": "Handles instant search scoring, theme room toggling, Wander postcards, and shareable URL packs."
     },
     {
-      "path": "assets/lab-workbench-registry.js",
-      "role": "Central Data Registry",
-      "plain": "Single source of truth for all seven themes, workbenches, standalones, and starter prompts."
+      "path": "Editorial Visual System",
+      "role": "Presentation Layer",
+      "plain": "Keeps spacing, typography, and mobile responsiveness calm and readable across screen sizes."
     }
   ],
-  "buildSteps": [
-    "Define all themes and tool metadata inside assets/lab-workbench-registry.js.",
-    "Keep index.html uncluttered with only the masthead, search form, theme tile mount, hidden theme room, and quiet footer liner note.",
-    "Wire hub.js to render theme tiles on boot, open one focused room on click, and run instant plus edge semantic search."
-  ]
+  "buildRecipe": [
+    "Decide what stays visible on first load versus what belongs inside drawers or progressive rooms so the homepage breathes.",
+    "Keep one structured catalog as the source of truth so theme counts, search results, and shareable links never drift out of sync.",
+    "Pair instant local text matching with clickable starter prompts so visitors see the breadth of your work within five seconds.",
+    "Keep personal bio details and recruiter summaries accessible via quiet top bar triggers instead of long scroll walls."
+  ],
+  "spreadsheetEquivalent": "Like a clean master directory tab listing every tool and its theme tag, paired with a search box that filters matching rows on the fly.",
+  "guidePath": "/docs/guides/lab-city-guide-ux-guide.md"
 }

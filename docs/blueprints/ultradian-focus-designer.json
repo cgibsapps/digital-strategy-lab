@@ -4,7 +4,7 @@
   "kind": "module",
   "parentWorkbench": "our-human-batteries",
   "parentTitle": "Our Human Batteries",
-  "track": "Track 04 • Everyday Life & Culture",
+  "track": "Track 04 \u2022 Everyday Life & Culture",
   "oneLiner": "Compare 4-hour nonstop grinds, 25/5 Pomodoro, and 90/20 Ultradian waves, and expose how phone-scroll 'Fake Rest' drains afternoon brain battery.",
   "problem": "Workers take breaks by scrolling social feeds or checking Slack, wondering why they return to their desk feeling just as mentally fried as before.",
   "analogy": "Think of phone-scrolling on a break like trying to recharge your phone while streaming 4K video at max brightness, the charger is plugged in, but the battery barely moves.",
@@ -16,7 +16,7 @@
   "howItWorksSteps": [
     {
       "title": "Step 1: Step through a 6-hour (360-minute) block",
-      "detail": "Every 5 minutes, ultradianMath.js tracks remaining attention reserve, work-wave elapsed time, and warm-up ramp."
+      "detail": "Every 5 minutes, the underlying model tracks remaining attention reserve, work-wave elapsed time, and warm-up ramp."
     },
     {
       "title": "Step 2: Apply Ultradian fatigue & Attention Residue",
@@ -31,11 +31,11 @@
   "keyFormulas": [
     {
       "name": "Break Recovery Gain",
-      "formula": "Recovered Reserve = (94 − CurrentReserve) × BreakEfficiency − ResidueTax"
+      "plain": ""
     },
     {
       "name": "Deep Output Earned",
-      "formula": "Deep Output = Σ (StepMinutes × EffectiveFocus / 100)"
+      "plain": ""
     }
   ],
   "elements": [
@@ -45,8 +45,7 @@
       "kind": "Preset Bar",
       "whatItDoes": "Instantly switches between 4-Hr Nonstop Grind, 25/5 Pomodoro, and 90/20 Ultradian.",
       "behindTheScenes": "Sets workMin and breakMin and re-runs the 360-minute simulation.",
-      "howToBuild": "Preset buttons mapping data-cadence keys to work/break numbers.",
-      "whereItLives": "projects/ultradian-focus-designer/index.html"
+      "designPattern": "Reactive UI component translating current inputs into clear, immediate feedback."
     },
     {
       "selector": "#ultBreakSeg",
@@ -54,8 +53,7 @@
       "kind": "Segmented Control",
       "whatItDoes": "Toggles break quality between Offline Rest, Quick Check, and Phone/Inbox 'Fake Rest'.",
       "behindTheScenes": "Swaps break recovery efficiency (80% vs 48% vs 19%) and residue penalty.",
-      "howToBuild": "Three segmented buttons updating breakQuality state.",
-      "whereItLives": "projects/ultradian-focus-designer/js/main.js"
+      "designPattern": "Reactive UI component translating current inputs into clear, immediate feedback."
     },
     {
       "selector": "#ultChartSvg",
@@ -63,8 +61,7 @@
       "kind": "SVG Chart",
       "whatItDoes": "Overlays the True Offline Rest curve (eucalyptus) directly against Phone Fake Rest (terracotta).",
       "behindTheScenes": "Runs both simulations in UltradianMath.simulateDay() and renders both SVG paths.",
-      "howToBuild": "Run the loop twice with different recovery constants and plot both curves.",
-      "whereItLives": "projects/ultradian-focus-designer/js/main.js"
+      "designPattern": "Data driven visual display turning raw figures into immediate spatial intuition."
     },
     {
       "selector": "#ultTimerBar",
@@ -72,34 +69,39 @@
       "kind": "Live Timer",
       "whatItDoes": "Counts down your next focus wave + break in real time, or at 60x Demo Speed.",
       "behindTheScenes": "setInterval decrements seconds by 1 (or 60 in demo mode) and flips wave/break phases.",
-      "howToBuild": "Track remaining seconds in state with a 1000ms interval.",
-      "whereItLives": "projects/ultradian-focus-designer/js/main.js"
+      "designPattern": "Reactive UI component translating current inputs into clear, immediate feedback."
     }
   ],
-  "fileMap": [
+  "files": [
     {
-      "path": "projects/ultradian-focus-designer/index.html",
-      "role": "Controls, Chart & Timer Bar"
+      "path": "Interactive Workspace Shell",
+      "role": "Interface Layer",
+      "plain": "Arranges the controls, preset triggers, and readable result cards for Ultradian Focus & 'Fake Rest' Designer across desktop and mobile."
     },
     {
-      "path": "projects/ultradian-focus-designer/js/data/ultradianPresets.js",
-      "role": "Cadences & Break Efficiencies"
+      "path": "Domain Reference & Presets",
+      "role": "Data Layer",
+      "plain": "Separates curated scenarios, benchmark tables, and domain copy from the underlying scoring logic."
     },
     {
-      "path": "projects/ultradian-focus-designer/js/utils/ultradianMath.js",
-      "role": "6-Hour Reserve & Residue Engine"
+      "path": "Rules & Calculation Model",
+      "role": "Logic Layer",
+      "plain": "Transforms user inputs, toggles, and selections into live scores, rankings, or structured outputs."
     },
     {
-      "path": "projects/ultradian-focus-designer/js/main.js",
-      "role": "Overlay Renderer & Wave Timer"
+      "path": "Live Visual Rendering",
+      "role": "Visualization Layer",
+      "plain": "Translates calculated figures directly into proportional charts, diagrams, or spatial graphics as controls move."
     }
   ],
-  "buildSteps": [
-    "Model 5-minute steps over 360 minutes tracking focus drain and break recharge.",
-    "Add a deep-task ramp-up penalty so short 25/5 cycles honestly show switching tax.",
-    "Overlay True Rest vs. Fake Rest on one SVG chart and wire the live countdown timer."
+  "buildRecipe": [
+    "Start with the core real world decision Ultradian Focus & 'Fake Rest' Designer clarifies, and pick the fewest inputs needed to reveal the tradeoff honestly.",
+    "Keep sample presets, domain benchmarks, and explanatory copy cleanly separated from calculation rules so assumptions stay easy to tune.",
+    "Bind calculated outputs directly to visual cues (proportional bars, diagrams, or status shifts) so patterns jump out before reading prose.",
+    "Include realistic one click presets and a safe reset action so newcomers can experiment right away without filling blank forms."
   ],
   "spreadsheetEquivalent": "A 72-row table (5-minute increments over 6 hours) with two columns calculating Focus Reserve under 80% vs. 19% break recovery.",
+  "guidePath": "/docs/guides/ultradian-focus-designer-guide.md",
   "jargonTerms": [
     "Ultradian Rhythm",
     "Attention Residue",

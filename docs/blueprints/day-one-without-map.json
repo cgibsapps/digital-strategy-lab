@@ -1,12 +1,12 @@
 {
   "slug": "day-one-without-map",
-  "title": "Day One Without a Map, Onboarding a “Party of One”",
+  "title": "Day One Without a Map, Onboarding a \u201cParty of One\u201d",
   "kind": "module",
   "parentWorkbench": "workplace-culture-os",
   "parentTitle": "The Healthy Workplace OS",
-  "track": "Track 05 • The Healthy Workplace OS",
+  "track": "Track 05 \u2022 The Healthy Workplace OS",
   "oneLiner": "Separate Craft (what you hired them for) from the Org Map (keys, politics, intake, norms), walk five Week-1 tripwires, and install a non-technical manager onboarding blueprint.",
-  "problem": "Turns a messy, hard-to-visualize decision into clear, interactive numbers you can test in seconds inside Day One Without a Map, Onboarding a “Party of One”.",
+  "problem": "Turns a messy, hard-to-visualize decision into clear, interactive numbers you can test in seconds inside Day One Without a Map, Onboarding a \u201cParty of One\u201d.",
   "analogy": "Think of it like an MRI machine for everyday office friction, letting leaders and teammates toggle realistic workplace habits ON or OFF and watch morale, wasted hours, and hidden dollar costs respond live.",
   "ingredients": {
     "staticData": "Built-in scenarios and options baked right into the script (including: First Web Developer in a Non-Tech Dept, Solo Digital Strategist, First Data & Ops Lead, Pre-Day-1 Keys & Gatekeeper Map) so you can click and explore immediately.",
@@ -16,7 +16,7 @@
   "howItWorksSteps": [
     {
       "title": "Step 1: Load built-in defaults & listen for your choices",
-      "detail": "When Day One Without a Map, Onboarding a “Party of One” opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
+      "detail": "When Day One Without a Map, Onboarding a \u201cParty of One\u201d opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
     },
     {
       "title": "Step 2: Translate your inputs through the underlying rules",
@@ -31,48 +31,49 @@
       "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
     }
   ],
-  "workedExample": "Start with the default scenario in Day One Without a Map, Onboarding a “Party of One”, change just ONE slider or toggle switch, and watch how the main KPI cards and verdict badge recalculate immediately, that exact cause-and-effect link is the core rule powering the tool.",
+  "workedExample": "Start with the default scenario in Day One Without a Map, Onboarding a \u201cParty of One\u201d, change just ONE slider or toggle switch, and watch how the main KPI cards and verdict badge recalculate immediately, that exact cause-and-effect link is the core rule powering the tool.",
   "keyFormulas": [],
   "elements": [
     {
       "selector": "#dmActivateAllBtn",
-      "name": "Hand Over the Map ✓",
+      "name": "Hand Over the Map \u2713",
       "kind": "Button",
-      "whatItDoes": "Triggers \"Hand Over the Map ✓\", loading a preset scenario, running a check, or switching views.",
-      "behindTheScenes": "Clicking #dmActivateAllBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
-      "howToBuild": "Create <button type=\"button\" id=\"dmActivateAllBtn\">Hand Over the Map ✓</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
-      "whereItLives": "index.html (#dmActivateAllBtn) → wired in js/main.js"
+      "whatItDoes": "Triggers \"Hand Over the Map \u2713\", loading a preset scenario, running a check, or switching views.",
+      "behindTheScenes": "Clicking this control updates the active mode/preset in app state and calls screen refresh to refresh the screen instantly.",
+      "designPattern": "Direct action trigger wired to a single clear state transition or scenario preset."
     },
     {
       "selector": "main",
       "name": "Interactive Workspace & Presets",
       "kind": "Workspace",
-      "whatItDoes": "Holds the dynamically rendered presets, sliders, toggles, and live results for Day One Without a Map, Onboarding a “Party of One”.",
+      "whatItDoes": "Holds the dynamically rendered presets, sliders, toggles, and live results for Day One Without a Map, Onboarding a \u201cParty of One\u201d.",
       "behindTheScenes": "Because this module renders its interactive controls dynamically via JavaScript, turn on Live Element X-Ray above to automatically place numbered inspection badges on every button, slider, and chart currently visible on screen.",
-      "howToBuild": "Keep an empty <main id=\"app\"> shell in HTML, write a render(state) function that builds interactive controls from your data array, and attach event listeners to re-render on every change.",
-      "whereItLives": "projects/day-one-without-map/index.html + js/main.js"
+      "designPattern": "Reactive workspace stage that updates live controls and readouts from one unified state model."
     }
   ],
   "files": [
     {
-      "path": "projects/day-one-without-map/index.html",
-      "role": "The Skeleton (HTML)",
-      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+      "path": "Interactive Workspace Shell",
+      "role": "Interface Layer",
+      "plain": "Arranges the controls, preset triggers, and readable result cards for Day One Without a Map, Onboarding a \u201cParty of One\u201d across desktop and mobile."
     },
     {
-      "path": "projects/day-one-without-map/js/main.js",
-      "role": "The Traffic Cop (Controller)",
-      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
+      "path": "Rules & Calculation Model",
+      "role": "Logic Layer",
+      "plain": "Transforms user inputs, toggles, and selections into live scores, rankings, or structured outputs."
+    },
+    {
+      "path": "Live Visual Rendering",
+      "role": "Visualization Layer",
+      "plain": "Translates calculated figures directly into proportional charts, diagrams, or spatial graphics as controls move."
     }
   ],
   "buildRecipe": [
-    "Create a new folder named day-one-without-map/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
-    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
-    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table so changing words or weights never risks breaking code.",
-    "Write one clean calculation function that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).",
-    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
-    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+    "Start with the core real world decision Day One Without a Map, Onboarding a \u201cParty of One\u201d clarifies, and pick the fewest inputs needed to reveal the tradeoff honestly.",
+    "Define a small, explicit state model and pure scoring or formatting rules so every user action updates results predictably.",
+    "Bind calculated outputs directly to visual cues (proportional bars, diagrams, or status shifts) so patterns jump out before reading prose.",
+    "Include realistic one click presets and a safe reset action so newcomers can experiment right away without filling blank forms."
   ],
-  "spreadsheetEquivalent": "Place team size, average salary, and four ON/OFF habit checkboxes at the top of a sheet, then multiply wasted hours per week × hourly rate × 52 weeks to show the annual dollar cost of friction vs. healthy habits.",
+  "spreadsheetEquivalent": "Place team size, average salary, and four ON/OFF habit checkboxes at the top of a sheet, then multiply wasted hours per week \u00d7 hourly rate \u00d7 52 weeks to show the annual dollar cost of friction vs. healthy habits.",
   "guidePath": "/docs/guides/day-one-without-map-guide.md"
 }

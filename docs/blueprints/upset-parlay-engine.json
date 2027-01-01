@@ -1,197 +1,123 @@
 {
   "slug": "upset-parlay-engine",
-  "title": "UPSET_PARLAY_ENGINE // TERMINAL v2.5.1",
-  "kind": "private-engine",
+  "title": "Upset Parlay Engine",
+  "kind": "workbench",
   "parentWorkbench": null,
-  "parentTitle": null,
-  "track": "Private Password-Gated Lab Engine",
-  "oneLiner": "Most sports bettors build parlays on gut feelings, favorite jerseys, or flashy +2500 lottery payouts, never realizing how steeply the sportsbook's hidden House Cut (Vig) multiplies with every added leg.",
-  "problem": "Turns a messy, hard-to-visualize decision into clear, interactive numbers you can test in seconds inside UPSET_PARLAY_ENGINE // TERMINAL v2.5.1.",
-  "analogy": "Think of the Upset Parlay Engine like a transparent weather radar for sports odds, pulling one cached morning slate from Cloudflare KV, stripping out sportsbook fees using three devig math models, and letting beginners test play-money variance safely before anyone risks real dollars.",
+  "parentTitle": "Digital Strategy Lab",
+  "track": "Private Probability & Odds Research",
+  "hideCopyButton": true,
+  "originalityNotice": "This private sports probability terminal was designed by Christian Gibson for personal research. Please treat the high level concepts as educational inspiration rather than copying the engine.",
+  "oneLiner": "A password protected probability workbench that strips bookmaker vig from live matchups, evaluates underdog value, and stress tests multi leg parlays honestly.",
+  "problem": "Most betting screens hide how much house margin is baked into quoted prices and make long shot parlays look far friendlier than the true math allows. This terminal puts fair implied odds, bankroll discipline, and ticket tracking in one private workspace.",
+  "analogy": "Think of it like a laboratory balance scale that strips away flashy sportsbook packaging so you see the real odds weight underneath.",
   "ingredients": {
-    "staticData": "Separate data file(s) (js/data/fallbackSlate.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
-    "liveFeeds": "Pulls live data from: Private Cloudflare Edge Functions (/api/parlay-*), checks password, caches morning odds in Cloudflare KV, fetches ESPN intel, and saves tickets.",
-    "storagePrivacy": "Protected behind a server-side password gate (Cloudflare Pages Middleware). Daily cached slates live in Cloudflare KV; personal preferences save locally in your browser."
+    "staticData": "Sport specific calibration profiles, novice walkthrough cards, and glossary explanations.",
+    "liveFeeds": "Private authenticated edge routes fetch current schedules, consensus odds snapshots, matchup intel, and ticket logs.",
+    "storagePrivacy": "Protected behind a server verified passkey gate with strict noindex and no store privacy headers."
   },
   "howItWorksSteps": [
     {
-      "title": "Step 1: Load built-in defaults & listen for your choices",
-      "detail": "When UPSET_PARLAY_ENGINE // TERMINAL v2.5.1 opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
+      "title": "Unlock the private terminal",
+      "detail": "The passkey gate verifies credentials on the edge before revealing the live command deck and slate views."
     },
     {
-      "title": "Step 2: Fetch fresh public data with an offline safety net",
-      "detail": "Pulls live data from: Private Cloudflare Edge Functions (/api/parlay-*), checks password, caches morning odds in Cloudflare KV, fetches ESPN intel, and saves tickets. If a live feed is ever slow or offline, the app falls back gracefully so it never breaks."
+      "title": "Normalize live odds into fair probabilities",
+      "detail": "Quoted American odds are converted into implied probabilities with house margin stripped out so matchups compare fairly across sports."
     },
     {
-      "title": "Step 3: Translate your inputs through the underlying rules",
-      "detail": "The moment you click a preset or move a control, the calculator engine (powered by plain helper functions like renderCustomSlipAuditor, renderMatchupSandbox, renderSameSportUpgradeCard, renderCashoutAuditMarkup, buildFallbackSlate) converts your choices into clean numbers, percentages, or categories using transparent formulas, no mystery black box."
-    },
-    {
-      "title": "Step 4: Check thresholds & build verdicts",
-      "detail": "The engine compares your calculated outputs against clear thresholds (like Green / Yellow / Red health cutoffs, break-even lines, or top-match scores) so the takeaway is obvious at a glance."
-    },
-    {
-      "title": "Step 5: Repaint the screen & prepare 1-click exports",
-      "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
+      "title": "Inspect boards, construct parlays, and log results",
+      "detail": "Switch between Novice guidance, Upsets Board, Daily Optimal picks, Parlay Lab, and the Ticket Vault to track realized outcomes honestly."
     }
   ],
-  "workedExample": "Take a 2-way game priced +220 underdog / -270 favorite. Raw implied probabilities add to 31.25% + 72.97% = 104.22% (4.05% hold). Power Devig solves for exponent k so p1^k + p2^k = 1.00, penalizing inflated longshots more honestly than naive division, then computes Expected Value, Kelly sizing, and a 4,000-trial Monte Carlo simulation.",
-  "keyFormulas": [],
-  "elements": [
+  "workedExample": "Load today's slate, toggle Future Days to inspect upcoming lines early, and compare a 3 leg parlay's compounded fair probability against its quoted payout inside the Parlay Lab.",
+  "keyFormulas": [
     {
-      "selector": "#extraSoccerToggle",
-      "name": "Extra Soccer Toggle",
-      "kind": "Toggle",
-      "whatItDoes": "Switches \"Extra Soccer Toggle\" ON or OFF (a true/false boolean) to compare how that rule changes the outcome.",
-      "behindTheScenes": "Reads #extraSoccerToggle.checked inside an if/else branch, turning that modifier, guardrail, or filter on or off and redrawing results.",
-      "howToBuild": "Use <input type=\"checkbox\" id=\"extraSoccerToggle\"> in HTML and check if (el.checked) in JavaScript. Spreadsheet twin: a checkbox paired with =IF(A1=TRUE, ..., ...).",
-      "whereItLives": "index.html (#extraSoccerToggle) → wired in js/main.js"
+      "name": "De Vigged Implied Probability",
+      "plain": "Removes the built in sportsbook overround so both sides of a matchup sum cleanly to 100%."
     },
     {
-      "selector": "#autoFutureToggle",
-      "name": "Auto Future Toggle",
-      "kind": "Toggle",
-      "whatItDoes": "Switches \"Auto Future Toggle\" ON or OFF (a true/false boolean) to compare how that rule changes the outcome.",
-      "behindTheScenes": "Reads #autoFutureToggle.checked inside an if/else branch, turning that modifier, guardrail, or filter on or off and redrawing results.",
-      "howToBuild": "Use <input type=\"checkbox\" id=\"autoFutureToggle\"> in HTML and check if (el.checked) in JavaScript. Spreadsheet twin: a checkbox paired with =IF(A1=TRUE, ..., ...).",
-      "whereItLives": "index.html (#autoFutureToggle) → wired in js/main.js"
+      "name": "Compounded Multi Leg Math",
+      "plain": "Multiplies individual leg win probabilities together to expose how quickly multi leg hit rates drop."
+    }
+  ],
+  "elements": [
+    {
+      "selector": "#commandDeckSection",
+      "name": "Slate Sync & Filter Command Deck",
+      "kind": "Control",
+      "whatItDoes": "Controls live odds refreshes, sport toggles, date window filters (All, Today, Future), and global stake sizing.",
+      "behindTheScenes": "Requests fresh edge cached matchup data and filters displayed boards without reloading the terminal.",
+      "designPattern": "Centralized control bar governing multiple downstream analytical views at once."
+    },
+    {
+      "selector": "#dateWindowStrip",
+      "name": "Date Window Filter Strip",
+      "kind": "Navigation",
+      "whatItDoes": "Switches cleanly between Today's games, Future slates, and All loaded fixtures with live matchup counters.",
+      "behindTheScenes": "Filters the hydrated fixture list by local kickoff date and updates badge totals dynamically.",
+      "designPattern": "Count badged time horizon filter preventing cluttered multi day tables."
     },
     {
       "selector": "#globalStakeInput",
-      "name": "STAKE ($)",
+      "name": "Global Stake Input",
       "kind": "Input",
-      "whatItDoes": "Lets you type or paste your own custom value into \"STAKE ($)\" so the tool evaluates your real situation.",
-      "behindTheScenes": "Reads #globalStakeInput.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
-      "howToBuild": "Use <input id=\"globalStakeInput\"> in HTML and read .value inside an input or click event listener.",
-      "whereItLives": "index.html (#globalStakeInput) → wired in js/main.js"
+      "whatItDoes": "Sets one consistent simulated unit size across every payout and expected return calculation.",
+      "behindTheScenes": "Propagates the updated stake through payout previews and parlay cards immediately.",
+      "designPattern": "Shared financial parameter keeping cross tab comparisons apples to apples."
     },
     {
-      "selector": "#togglePasskeyBtn",
-      "name": "[SHOW]",
-      "kind": "Button",
-      "whatItDoes": "Triggers \"[SHOW]\", loading a preset scenario, running a check, or switching views.",
-      "behindTheScenes": "Clicking #togglePasskeyBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
-      "howToBuild": "Create <button type=\"button\" id=\"togglePasskeyBtn\">[SHOW]</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
-      "whereItLives": "index.html (#togglePasskeyBtn) → wired in js/main.js"
+      "selector": "#moduleTabsNav",
+      "name": "Analytical Module Switcher",
+      "kind": "Navigation",
+      "whatItDoes": "Moves between the Novice overview, Upsets Board, Daily Optimal view, Parlay Lab, and Ticket Vault.",
+      "behindTheScenes": "Switches active workspace views while keeping the fetched slate and built slip intact.",
+      "designPattern": "Progressive skill tier tabs serving quick scans and deeper analysis in one shell."
     },
     {
-      "selector": "#authSubmitBtn",
-      "name": "[JACK IN]",
-      "kind": "Button",
-      "whatItDoes": "Triggers \"[JACK IN]\", loading a preset scenario, running a check, or switching views.",
-      "behindTheScenes": "Clicking #authSubmitBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
-      "howToBuild": "Create <button type=\"button\" id=\"authSubmitBtn\">[JACK IN]</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
-      "whereItLives": "index.html (#authSubmitBtn) → wired in js/main.js"
+      "selector": "#upsetsBoardRoot",
+      "name": "Underdog Value Board",
+      "kind": "Output Panel",
+      "whatItDoes": "Ranks candidate upsets alongside fair probability estimates and contextual matchup signals.",
+      "behindTheScenes": "Applies the terminal's internal value model across the active slate and highlights notable gaps.",
+      "designPattern": "Ranked opportunity board separating signal from raw headline odds."
     },
     {
-      "selector": "#rainToggleBtn",
-      "name": "[RAIN: ON]",
-      "kind": "Button",
-      "whatItDoes": "Triggers \"[RAIN: ON]\", loading a preset scenario, running a check, or switching views.",
-      "behindTheScenes": "Clicking #rainToggleBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
-      "howToBuild": "Create <button type=\"button\" id=\"rainToggleBtn\">[RAIN: ON]</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
-      "whereItLives": "index.html (#rainToggleBtn) → wired in js/main.js"
-    },
-    {
-      "selector": "#lockTerminalBtn",
-      "name": "[LOCK TERMINAL]",
-      "kind": "Button",
-      "whatItDoes": "Triggers \"[LOCK TERMINAL]\", loading a preset scenario, running a check, or switching views.",
-      "behindTheScenes": "Clicking #lockTerminalBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
-      "howToBuild": "Create <button type=\"button\" id=\"lockTerminalBtn\">[LOCK TERMINAL]</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
-      "whereItLives": "index.html (#lockTerminalBtn) → wired in js/main.js"
-    },
-    {
-      "selector": "#matrixRainCanvas",
-      "name": "Matrix Rain Canvas",
-      "kind": "Visual / Chart",
-      "whatItDoes": "Draws the live visual graphic for \"Matrix Rain Canvas\" so patterns jump off the screen without reading a spreadsheet.",
-      "behindTheScenes": "JavaScript converts your calculated scores into X/Y pixel coordinates and paints bars, lines, or animations directly onto #matrixRainCanvas.",
-      "howToBuild": "Place <canvas id=\"matrixRainCanvas\"></canvas> in HTML, grab ctx = el.getContext('2d'), and draw shapes scaled to your calculated percentages.",
-      "whereItLives": "index.html (#matrixRainCanvas) → drawn in JavaScript"
+      "selector": "#parlayLabRoot",
+      "name": "Parlay Stress Test Lab",
+      "kind": "Output Panel",
+      "whatItDoes": "Lets you combine candidate legs to inspect combined probability, variance risk, and realistic payout math.",
+      "behindTheScenes": "Compounds leg probabilities and flags correlated or high variance slips before logging.",
+      "designPattern": "Interactive scenario builder surfacing hidden tail risk visually."
     }
   ],
   "files": [
     {
-      "path": "upset-parlay-engine/SETUP.md",
-      "role": "Setup & Notes (Docs)",
-      "plain": "Plain-text instructions explaining configuration and usage."
+      "path": "Access & Privacy Gate",
+      "role": "Authentication Layer",
+      "plain": "Verifies terminal access on the edge and enforces noindex headers."
     },
     {
-      "path": "upset-parlay-engine/index.html",
-      "role": "The Skeleton (HTML)",
-      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+      "path": "Edge Data Services",
+      "role": "Live Feed Layer",
+      "plain": "Fetches and caches live odds, schedules, scores, and saved ticket logs."
     },
     {
-      "path": "upset-parlay-engine/js/components/authGate.js",
-      "role": "Screen Painter (UI Component)",
-      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+      "path": "Probability & Value Engine",
+      "role": "Logic Layer",
+      "plain": "Strips bookmaker margin, scores candidate legs, and computes multi leg compounding."
     },
     {
-      "path": "upset-parlay-engine/js/components/customSlipAuditor.js",
-      "role": "Screen Painter (UI Component)",
-      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
-    },
-    {
-      "path": "upset-parlay-engine/js/components/dailyOptimalParlay.js",
-      "role": "Screen Painter (UI Component)",
-      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
-    },
-    {
-      "path": "upset-parlay-engine/js/components/matchupSandbox.js",
-      "role": "Screen Painter (UI Component)",
-      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
-    },
-    {
-      "path": "upset-parlay-engine/js/components/mathExplainer.js",
-      "role": "The Calculator Brain (Logic)",
-      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: renderMathExplainer."
-    },
-    {
-      "path": "upset-parlay-engine/js/components/noviceTutorial.js",
-      "role": "Screen Painter (UI Component)",
-      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
-    },
-    {
-      "path": "upset-parlay-engine/js/components/parlayLab.js",
-      "role": "Screen Painter (UI Component)",
-      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
-    },
-    {
-      "path": "upset-parlay-engine/js/components/quantTable.js",
-      "role": "Screen Painter (UI Component)",
-      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
-    },
-    {
-      "path": "upset-parlay-engine/js/components/ticketVault.js",
-      "role": "Screen Painter (UI Component)",
-      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
-    },
-    {
-      "path": "upset-parlay-engine/js/components/upsetsBoard.js",
-      "role": "Screen Painter (UI Component)",
-      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
-    },
-    {
-      "path": "upset-parlay-engine/js/data/fallbackSlate.js",
-      "role": "Built-In Fact Sheet (Data)",
-      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
-    },
-    {
-      "path": "upset-parlay-engine/js/main.js",
-      "role": "The Traffic Cop (Controller)",
-      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
+      "path": "Terminal Workspace UI",
+      "role": "Interface Layer",
+      "plain": "Renders the command deck, skill tiered views, and ticket vault."
     }
   ],
   "buildRecipe": [
-    "Create a new folder named upset-parlay-engine/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
-    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
-    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/fallbackSlate.js) so changing words or weights never risks breaking code.",
-    "Write one clean calculation function modeled after renderCustomSlipAuditor() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).",
-    "Add an async fetch() helper to pull the live JSON feed, wrapped in a try/catch block that falls back to your built-in sample data if offline.",
-    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
-    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+    "Keep any private research terminal behind server verified authentication and strict non indexing headers.",
+    "Normalize raw odds into fair implied probabilities first before designing any comparison or ranking model.",
+    "Separate data fetching and caching from scoring logic so API limits never freeze the user interface.",
+    "Include a ticket or decision vault so modeled expectations can always be audited against real outcomes."
   ],
-  "spreadsheetEquivalent": "Put your inputs (price, fees, win chance, volume) in cells B2:B8, write your unit-economics or expected-value math in B10:B14, and add a small two-column sensitivity table to see what happens when assumptions move.",
+  "spreadsheetEquivalent": "Like a multi tab odds ledger where one tab converts bookmaker lines to fair probabilities, another scores candidates, and a log tab audits long term accuracy.",
   "guidePath": "/docs/guides/upset-parlay-engine-guide.md"
 }

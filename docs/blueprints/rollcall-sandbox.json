@@ -4,10 +4,10 @@
   "kind": "module",
   "parentWorkbench": "travel-command-suite",
   "parentTitle": "Rollcall & Smart Travel Command Suite",
-  "track": "Track 04 • Planners & Utilities",
-  "oneLiner": "Test 6 adaptive group-trip modes with anonymized rosters (Person 1–24, Kid 1–5): weighted room equity, solo-fronted house payback, cancel-out risk buffer, greedy debt simplifier, and airport carpool pods.",
+  "track": "Track 04 \u2022 Planners & Utilities",
+  "oneLiner": "Test 6 adaptive group-trip modes with anonymized rosters (Person 1, 24, Kid 1, 5): weighted room equity, solo-fronted house payback, cancel-out risk buffer, greedy debt simplifier, and airport carpool pods.",
   "problem": "Group trips rarely break because of bad destinations, they break over awkward money math (one host fronting $7,400+ on a credit card), unfair flat splits between oceanfront Kings and bunk rooms, duplicate grocery runs, and uncoordinated airport rides.",
-  "analogy": "Think of Rollcall Sandbox like a flight simulator for planning a big group beach house or reunion, you can test 6 different trip styles and fairness rules with fake placeholder guests (Person 1–24) before asking real friends for a dime.",
+  "analogy": "Think of Rollcall Sandbox like a flight simulator for planning a big group beach house or reunion, you can test 6 different trip styles and fairness rules with fake placeholder guests (Person 1, 24) before asking real friends for a dime.",
   "ingredients": {
     "staticData": "Separate data file(s) (js/data/tripPresets.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
     "liveFeeds": "Pulls live data from: Cloudflare Edge Function (/api/rollcall-trips), syncs live friend-group trips across phones using Cloudflare D1 SQLite.",
@@ -35,15 +35,15 @@
       "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
     }
   ],
-  "workedExample": "Suppose a 4-person beach house costs $1,000. With an equal split, everyone pays $250. Turn Weighted Room Equity ON (Primary King = 1.3 pts, Queen = 1.0 pt, Bunk = 0.7 pt, Couch = 0.5 pt; total = 3.5 pts): each point costs $1,000 ÷ 3.5 = $285.71. The King suite pays $371, Queen pays $286, Bunk pays $200, and Couch pays $143, still summing cleanly to $1,000.",
+  "workedExample": "Suppose a 4-person beach house costs $1,000. With an equal split, everyone pays $250. Turn Weighted Room Equity ON (Primary King = 1.3 pts, Queen = 1.0 pt, Bunk = 0.7 pt, Couch = 0.5 pt; total = 3.5 pts): each point costs $1,000 \u00f7 3.5 = $285.71. The King suite pays $371, Queen pays $286, Bunk pays $200, and Couch pays $143, still summing cleanly to $1,000.",
   "keyFormulas": [
     {
       "name": "Weighted Room Equity",
-      "plain": "Total House Cost ÷ Sum of All Room Weight Points × Each Guest's Room Weight."
+      "plain": "Total House Cost \u00f7 Sum of All Room Weight Points \u00d7 Each Guest's Room Weight."
     },
     {
       "name": "Cancel-Out Risk Buffer",
-      "plain": "Adds an optional cushion percentage on top of upfront deposits so if 1–2 people bail late, the organizer isn't stuck covering the gap alone."
+      "plain": "Adds an optional cushion percentage on top of upfront deposits so if 1, 2 people bail late, the organizer isn't stuck covering the gap alone."
     },
     {
       "name": "Greedy Debt Simplifier",
@@ -56,9 +56,8 @@
       "name": "Reset Demo",
       "kind": "Button",
       "whatItDoes": "Triggers \"Reset Demo\", loading a preset scenario, running a check, or switching views.",
-      "behindTheScenes": "Clicking #resetSandboxBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
-      "howToBuild": "Create <button type=\"button\" id=\"resetSandboxBtn\">Reset Demo</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
-      "whereItLives": "index.html (#resetSandboxBtn) → wired in js/main.js"
+      "behindTheScenes": "Clicking this control updates the active mode/preset in app state and calls screen refresh to refresh the screen instantly.",
+      "designPattern": "Safe reset escape hatch encouraging experimentation without fear of breaking the view."
     },
     {
       "selector": "#copyJsonBtn",
@@ -66,8 +65,7 @@
       "kind": "Button",
       "whatItDoes": "Packages your live results via \"Copy Active Trip JSON\" so you can paste or save them in one click.",
       "behindTheScenes": "Gathers the current state object into a clean summary (or CSV text) and calls navigator.clipboard.writeText() or triggers a browser Blob download.",
-      "howToBuild": "Create <button id=\"copyJsonBtn\">Copy Active Trip JSON</button> and attach a click listener calling navigator.clipboard.writeText(summaryText).",
-      "whereItLives": "index.html (#copyJsonBtn) → wired in js/main.js"
+      "designPattern": "Client side export control turning live interactive work into a portable summary."
     },
     {
       "selector": "#downloadJsonBtn",
@@ -75,50 +73,36 @@
       "kind": "Button",
       "whatItDoes": "Packages your live results via \"Download JSON Backup\" so you can paste or save them in one click.",
       "behindTheScenes": "Gathers the current state object into a clean summary (or CSV text) and calls navigator.clipboard.writeText() or triggers a browser Blob download.",
-      "howToBuild": "Create <button id=\"downloadJsonBtn\">Download JSON Backup</button> and attach a click listener calling navigator.clipboard.writeText(summaryText).",
-      "whereItLives": "index.html (#downloadJsonBtn) → wired in js/main.js"
+      "designPattern": "Client side export control turning live interactive work into a portable summary."
     }
   ],
   "files": [
     {
-      "path": "projects/rollcall-sandbox/index.html",
-      "role": "The Skeleton (HTML)",
-      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+      "path": "Interactive Workspace Shell",
+      "role": "Interface Layer",
+      "plain": "Arranges the controls, preset triggers, and readable result cards for Rollcall Sandbox (v1): Adaptive Group Trip Planner across desktop and mobile."
     },
     {
-      "path": "projects/rollcall-sandbox/js/data/tripPresets.js",
-      "role": "Built-In Fact Sheet (Data)",
-      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
+      "path": "Domain Reference & Presets",
+      "role": "Data Layer",
+      "plain": "Separates curated scenarios, benchmark tables, and domain copy from the underlying scoring logic."
     },
     {
-      "path": "projects/rollcall-sandbox/js/main.js",
-      "role": "The Traffic Cop (Controller)",
-      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
+      "path": "Rules & Calculation Model",
+      "role": "Logic Layer",
+      "plain": "Transforms user inputs, toggles, and selections into live scores, rankings, or structured outputs."
     },
     {
-      "path": "projects/rollcall-sandbox/js/services/tripStore.js",
-      "role": "Data & Sync Bridge (Service)",
-      "plain": "Handles talking to browser localStorage or free public APIs/Edge Functions, with graceful offline fallbacks."
-    },
-    {
-      "path": "projects/rollcall-sandbox/js/utils/tripMath.js",
-      "role": "The Calculator Brain (Logic)",
-      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: formatMoney, formatMoneyExact, computeRoomShares, simplifyDebts, buildArrivalPods, computeOutingPricing."
-    },
-    {
-      "path": "projects/rollcall-sandbox/styles.css",
-      "role": "Paint & Layout (CSS)",
-      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+      "path": "Local Browser Persistence",
+      "role": "Privacy & Storage Layer",
+      "plain": "Keeps user inputs and progress privately on your own device without accounts or server logins."
     }
   ],
   "buildRecipe": [
-    "Create a new folder named rollcall-sandbox/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
-    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
-    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/tripPresets.js) so changing words or weights never risks breaking code.",
-    "Write one clean calculation function modeled after computeRoomShares() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).",
-    "Add an async fetch() helper to pull the live JSON feed, wrapped in a try/catch block that falls back to your built-in sample data if offline.",
-    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
-    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+    "Start with the core real world decision Rollcall Sandbox (v1): Adaptive Group Trip Planner clarifies, and pick the fewest inputs needed to reveal the tradeoff honestly.",
+    "Keep sample presets, domain benchmarks, and explanatory copy cleanly separated from calculation rules so assumptions stay easy to tune.",
+    "Surface clear verdicts and side by side comparisons right beside controls so cause and effect feel immediate.",
+    "Include realistic one click presets and a safe reset action so newcomers can experiment right away without filling blank forms."
   ],
   "spreadsheetEquivalent": "Use one Inputs tab for dates, people, and budgets, a Reference tab for destinations or weights, and a Summary tab using SUM, weighted shares, and simple IF flags.",
   "guidePath": "/docs/guides/rollcall-sandbox-guide.md"

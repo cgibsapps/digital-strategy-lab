@@ -4,12 +4,12 @@
   "kind": "module",
   "parentWorkbench": "our-human-batteries",
   "parentTitle": "Our Human Batteries",
-  "track": "Track 04 • Everyday Life & Culture",
+  "track": "Track 04 \u2022 Everyday Life & Culture",
   "oneLiner": "Stack daily sleep loss, calls, hard workouts, commutes, and drinks into one shared physiological vessel to see why one tiny 5:30 PM email breaks you, and test which recovery valves drain fastest.",
   "problem": "People treat work stress, gym intensity, and poor sleep as separate budgets, getting blindsided when a tiny late-day annoyance sparks an outsized meltdown.",
   "analogy": "Think of your nervous system like a single 100-point bucket: if short sleep, traffic, and heavy squats already fill it to 93%, one 8-point email spills it over the rim.",
   "ingredients": {
-    "staticData": "js/data/stressBucketData.js lists 9 everyday load bricks (+9 to +22 pts), 6 recovery valves (−8 to −24 pts), and 3 day presets.",
+    "staticData": "js/data/stressBucketData.js lists 9 everyday load bricks (+9 to +22 pts), 6 recovery valves (\u22128 to \u221224 pts), and 3 day presets.",
     "liveFeeds": "None: 100% client-side interactive SVG vessel.",
     "storagePrivacy": "Can sync your calculated stress tier (calm/normal/high) directly to your browser's shared EnergyProfile so Part 05 (Training Load) updates automatically."
   },
@@ -27,15 +27,15 @@
       "detail": "Dropping one +8 snarky email visibly triggers overflow animation above 100%, and 1-click sync pushes your stress tier into the Shared Energy Profile."
     }
   ],
-  "workedExample": "Thursday Crunch loads 6h sleep (+22), calls (+17), heavy gym (+18), commute (+12), 2 drinks (+14), and 3:30 PM coffee (+10) = 93% fill. Dropping the +8 5:30 PM email pushes it to 101% Overflow, while opening just a 20m Outdoor Walk (−14) and 60s Physiological Sigh (−8) restores a healthy 21-point emotional cushion.",
+  "workedExample": "Thursday Crunch loads 6h sleep (+22), calls (+17), heavy gym (+18), commute (+12), 2 drinks (+14), and 3:30 PM coffee (+10) = 93% fill. Dropping the +8 5:30 PM email pushes it to 101% Overflow, while opening just a 20m Outdoor Walk (\u221214) and 60s Physiological Sigh (\u22128) restores a healthy 21-point emotional cushion.",
   "keyFormulas": [
     {
       "name": "Net Allostatic Fill",
-      "formula": "Net Fill % = max(0, Gross Stressors + TinyTrigger − Active Recovery Drains)"
+      "plain": ""
     },
     {
       "name": "Emotional Cushion",
-      "formula": "Margin = max(0, 100 − Net Fill %)"
+      "plain": ""
     }
   ],
   "elements": [
@@ -45,8 +45,7 @@
       "kind": "Toggle List",
       "whatItDoes": "Toggles everyday stressors across sleep, work, gym, and lifestyle into your shared bucket.",
       "behindTheScenes": "Adds/removes IDs in selectedStressors Set and redraws proportional colored layers inside the SVG bucket.",
-      "howToBuild": "Buttons toggling membership in a JS Set and re-calling renderAll().",
-      "whereItLives": "projects/allostatic-stress-bucket/index.html"
+      "designPattern": "Binary rule toggle isolating one assumption at a time for clean side by side comparison."
     },
     {
       "selector": "#sbVesselSvg",
@@ -54,8 +53,7 @@
       "kind": "Interactive SVG",
       "whatItDoes": "Visualizes stacked stress layers rising toward the 100% Overflow Line plus an active bottom drain spout.",
       "behindTheScenes": "Stacks <rect> bands from bottomY upward clipped to the vessel silhouette and draws spill arcs above 100%.",
-      "howToBuild": "Iterate active stressors accumulating Y height inside an SVG <clipPath>.",
-      "whereItLives": "projects/allostatic-stress-bucket/js/main.js"
+      "designPattern": "Data driven visual display turning raw figures into immediate spatial intuition."
     },
     {
       "selector": "#sbDrainList",
@@ -63,8 +61,7 @@
       "kind": "Toggle List",
       "whatItDoes": "Opens specific evidence-backed drains (walk, breath reset, 8h sleep, boundary) to empty the bucket.",
       "behindTheScenes": "Subtracts active valve drain totals from Gross Load and scales layer heights downward.",
-      "howToBuild": "Buttons toggling IDs in selectedDrains Set.",
-      "whereItLives": "projects/allostatic-stress-bucket/index.html"
+      "designPattern": "Binary rule toggle isolating one assumption at a time for clean side by side comparison."
     },
     {
       "selector": "#sbTinyEmailBtn",
@@ -72,34 +69,39 @@
       "kind": "Action Button",
       "whatItDoes": "Drops one +8 point snarky email to expose how pre-fill, not the email itself, causes overflow.",
       "behindTheScenes": "Flips tinyEmail boolean and triggers the contextual overflow verdict.",
-      "howToBuild": "Boolean toggle adding 8 points to Gross Load.",
-      "whereItLives": "projects/allostatic-stress-bucket/js/main.js"
+      "designPattern": "Direct action trigger wired to a single clear state transition or scenario preset."
     }
   ],
-  "fileMap": [
+  "files": [
     {
-      "path": "projects/allostatic-stress-bucket/index.html",
-      "role": "Inputs, Vessel Stage & Sync Controls"
+      "path": "Interactive Workspace Shell",
+      "role": "Interface Layer",
+      "plain": "Arranges the controls, preset triggers, and readable result cards for The Allostatic Stress Bucket across desktop and mobile."
     },
     {
-      "path": "projects/allostatic-stress-bucket/js/data/stressBucketData.js",
-      "role": "Stressor Bricks & Recovery Valves"
+      "path": "Domain Reference & Presets",
+      "role": "Data Layer",
+      "plain": "Separates curated scenarios, benchmark tables, and domain copy from the underlying scoring logic."
     },
     {
-      "path": "projects/allostatic-stress-bucket/js/utils/stressBucketMath.js",
-      "role": "Fill, Overflow & Sync Tier Engine"
+      "path": "Rules & Calculation Model",
+      "role": "Logic Layer",
+      "plain": "Transforms user inputs, toggles, and selections into live scores, rankings, or structured outputs."
     },
     {
-      "path": "projects/allostatic-stress-bucket/js/main.js",
-      "role": "Layered Vessel SVG Renderer"
+      "path": "Live Visual Rendering",
+      "role": "Visualization Layer",
+      "plain": "Translates calculated figures directly into proportional charts, diagrams, or spatial graphics as controls move."
     }
   ],
-  "buildSteps": [
-    "Assign point weights to common daily stressors and recovery habits.",
-    "Sum active loads minus drains to get Net Fill % and Margin.",
-    "Render proportional colored bands inside a clipped SVG bucket with an overflow line at 100%."
+  "buildRecipe": [
+    "Start with the core real world decision The Allostatic Stress Bucket clarifies, and pick the fewest inputs needed to reveal the tradeoff honestly.",
+    "Keep sample presets, domain benchmarks, and explanatory copy cleanly separated from calculation rules so assumptions stay easy to tune.",
+    "Bind calculated outputs directly to visual cues (proportional bars, diagrams, or status shifts) so patterns jump out before reading prose.",
+    "Include realistic one click presets and a safe reset action so newcomers can experiment right away without filling blank forms."
   ],
-  "spreadsheetEquivalent": "A checklist with SUMIF for active stressors minus SUMIF for active drains feeding a 0–100% stacked column chart.",
+  "spreadsheetEquivalent": "A checklist with SUMIF for active stressors minus SUMIF for active drains feeding a 0, 100% stacked column chart.",
+  "guidePath": "/docs/guides/allostatic-stress-bucket-guide.md",
   "jargonTerms": [
     "Allostatic Load",
     "HPA Axis",

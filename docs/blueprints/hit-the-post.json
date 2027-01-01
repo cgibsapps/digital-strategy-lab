@@ -3,25 +3,19 @@
   "title": "Hit the Post (Public Radio Clock Game)",
   "kind": "standalone",
   "parentWorkbench": null,
-  "parentTitle": "NPR Showcase · Just for Fun",
-  "track": "NPR Showcase · Just for Fun",
-  "eyebrowOverride": "NPR Showcase · Just for Fun",
-  "hiddenTabs": [
-    "brain",
-    "build"
-  ],
-  "hideCopyButton": true,
-  "hideGuideLink": true,
-  "hideBuildDetails": true,
+  "parentTitle": "NPR Showcase \u00b7 Just for Fun",
+  "track": "NPR Showcase \u00b7 Just for Fun",
   "oneLiner": "A lighthearted 60-second public radio timing mini-game where you tap producer cards to land a live segment cleanly between 00:59.0 and 01:00.0 before local stations cut away.",
   "problem": "Everyone around public radio sees the glowing red studio clocks and hears jokes about hitting the post. This turns that exact moment into a quick 3-round desk break.",
   "analogy": "Like Tetris with seconds instead of blocks, where going one second over cuts your host off mid-word in Des Moines.",
-  "originalityNotice": "Original concept and tools by Christian Gibson. Please don't reuse or copy without asking.",
   "ingredients": {
     "staticData": "Three public-radio broadcast scenarios, 9 producer timing cards (+1s to +12s plus a -3s trim), and 4 end-of-shift producer badges.",
     "liveFeeds": "Runs locally in your browser with optional muted-by-default Web Audio chimes.",
     "storagePrivacy": "No logins or tracking; nothing leaves your browser."
   },
+  "howItWorksSteps": [],
+  "workedExample": "",
+  "keyFormulas": [],
   "elements": [
     {
       "selector": "#ledClockTime",
@@ -45,11 +39,23 @@
       "behindTheScenes": "Appends each card to the active round queue and checks whether any required producer note has been met."
     }
   ],
+  "files": [],
+  "buildRecipe": [],
+  "spreadsheetEquivalent": "",
+  "guidePath": "/docs/guides/hit-the-post-guide.md",
+  "eyebrowOverride": "NPR Showcase \u00b7 Just for Fun",
+  "hiddenTabs": [
+    "brain",
+    "build"
+  ],
+  "hideCopyButton": true,
+  "hideGuideLink": true,
+  "hideBuildDetails": true,
   "jargonTerms": [
     "Hit the Post",
     "Dead Air",
     "Button Music",
     "Underwriting"
   ],
-  "guidePath": "/docs/guides/hit-the-post-guide.md"
+  "originalityNotice": "Original concept and tools by Christian Gibson. Please don't reuse or copy without asking."
 }

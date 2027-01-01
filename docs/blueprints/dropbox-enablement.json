@@ -1,85 +1,107 @@
 {
   "slug": "dropbox-enablement",
-  "title": "Dropbox Enablement",
+  "title": "GTM Enablement Onboarding & Content Hub (Dropbox)",
   "kind": "workbench",
   "parentWorkbench": null,
-  "parentTitle": "Digital Strategy Lab",
-  "track": "Unlisted & Special Workbenches",
-  "oneLiner": "Interactive browser workbench for Dropbox Enablement, built with client-side HTML, CSS, and JavaScript.",
-  "problem": "Gives visitors a hands-on way to explore Dropbox Enablement without logins or server round-trips.",
-  "analogy": "Think of it like an interactive notebook where every tab or control updates the live view right in your browser.",
+  "parentTitle": "Unlisted Application Prototype",
+  "track": "Virtual First GTM Enablement",
+  "hideCopyButton": true,
+  "originalityNotice": "Built by Christian Gibson specifically for a Dropbox GTM Enablement conversation using synthetic playbooks. Please check in before reusing.",
+  "oneLiner": "A lean Virtual First 4 tool GTM enablement hub keeping Acquisition, Growth, BDR, and Customer Success onboarding accurate across platform transitions through owner led content retirement, observed capability tracking, and human review gates.",
+  "problem": "During LMS or Highspot transitions, duplicate and outdated pricing decks linger in shared folders where AI search tools quote them to new reps, while 94% course completion rates mask real skill gaps.",
+  "analogy": "Think of it like a curated workshop library where a librarian removes expired manuals before anyone can photocopy them, and apprentices prove they can use a saw instead of just watching a video about wood.",
   "ingredients": {
-    "staticData": "Built-in scenario and reference data stored inside js/data.js.",
-    "liveFeeds": "None \u2014 runs 100% client-side in the browser.",
-    "storagePrivacy": "Saved locally in your browser's localStorage with zero accounts or tracking."
+    "staticData": "Four GTM role tracks with Day 15, 30, and 60 milestones, 14 synthetic migration files, four capability gap profiles with coaching prompts, AI playbook drafts, and two Virtual First desk break games.",
+    "liveFeeds": "Runs 100% locally in your browser with no live Highspot, LMS, or CRM data.",
+    "storagePrivacy": "Demo checks and audit states save privately in browser memory with one click reset."
   },
   "howItWorksSteps": [
     {
-      "title": "Load initial state",
-      "detail": "Restores saved browser state or loads the default preset."
+      "title": "Tailor onboarding by GTM track",
+      "detail": "Tool 01 pairs shared Dropbox Business foundations with track specific Acquisition, Growth, BDR, and Customer Success manager check ins."
     },
     {
-      "title": "Respond to controls",
-      "detail": "Recomputes metrics and re-renders active panels on every click or input."
+      "title": "Clean up legacy library clutter before AI indexes it",
+      "detail": "Tool 02 collapses 14 unsorted migration files into 6 owner verified playbooks, 4 merged duplicates, and 4 retired stale decks."
     },
     {
-      "title": "Persist & export",
-      "detail": "Saves progress locally and supports copy or reset actions."
+      "title": "Measure observed capability and gate AI drafts",
+      "detail": "Tool 03 contrasts 94% completions against 58% manager observed readiness with 5 minute coaching role plays, and Tool 04 locks AI drafted playbooks until human review passes."
     }
   ],
-  "workedExample": "Switch tabs or toggle a preset to watch counters, badges, and cards update immediately.",
+  "workedExample": "Click Run Library Transition Audit in Tool 02 to separate 6 verified playbooks from 8 duplicates and expired pricing decks, then open Tool 03 to click Pricing & Bundle Defense and inspect its 5 minute coaching role play.",
   "keyFormulas": [
     {
-      "name": "Active State Sync",
-      "plain": "Current tab + selected preset + user toggles -> deterministic UI render."
+      "name": "Readiness Gap",
+      "plain": "Measures the spread between course clicks completed and manager observed field skill to target short coaching sprints."
+    },
+    {
+      "name": "Human Judgment Publish Gate",
+      "plain": "Locks AI drafted playbooks from live library indexing until accuracy, commercial nuance, and instructional clarity all pass human sign off."
     }
   ],
   "elements": [
     {
-      "name": "Primary Navigation Tabs",
-      "kind": "Navigation",
-      "whatItDoes": "Switches between the main tools and desk-break views inside this workbench.",
-      "behindTheScenes": "Updates activeTab state, toggles panel visibility, and persists the choice.",
-      "howToBuild": "Use role='tablist' buttons with data-tab attributes and a single renderAll() dispatcher.",
-      "whereItLives": "projects/dropbox-enablement/index.html + js/main.js"
+      "selector": "#dualViewWrap",
+      "name": "Selective Ops vs Rep & Manager View",
+      "kind": "Toggle",
+      "whatItDoes": "Toggles Tabs 01 and 02 between Enablement Ops View and New Rep & Manager View while keeping Tabs 03 and 04 ops focused.",
+      "behindTheScenes": "Shows clean verified playbooks and check in guides to reps while exposing migration hygiene and ownership gaps to ops.",
+      "designPattern": "Role scoped dual view keeping everyday rep workspaces uncluttered."
     },
     {
-      "name": "Reset Controls",
-      "kind": "Action",
-      "whatItDoes": "Clears local edits and restores the starting sample data.",
-      "behindTheScenes": "Removes the localStorage key and re-runs defaultState().",
-      "howToBuild": "Bind a click handler to localStorage.removeItem(STORAGE_KEY) followed by renderAll().",
-      "whereItLives": "projects/dropbox-enablement/js/main.js"
+      "selector": "#runAuditBtn",
+      "name": "Library Transition Audit Trigger",
+      "kind": "Button",
+      "whatItDoes": "Sorts 14 unsorted legacy files into Keep & Migrate (6), Merge Duplicates (4), and Retire Stale Decks (4).",
+      "behindTheScenes": "Applies ownership and freshness status rules and updates live repository health counters immediately.",
+      "designPattern": "One click migration audit making content governance immediately tangible."
+    },
+    {
+      "selector": "#panel-readiness",
+      "name": "Observed Capability vs Completion Chart",
+      "kind": "Visual / Chart",
+      "whatItDoes": "Compares vanity course completions (94% avg) against manager observed field execution (58% avg) and maps each gap to a 5 minute coaching prompt.",
+      "behindTheScenes": "Draws paired SVG comparison bars and swaps targeted coaching role plays as you click each skill pill.",
+      "designPattern": "Diagnostic scorecard connecting observed performance gaps straight to frontline manager action."
+    },
+    {
+      "selector": "#panel-gate",
+      "name": "AI Playbook Human Review Gate",
+      "kind": "Toggle",
+      "whatItDoes": "Requires human sign off on Accuracy, Commercial Nuance, and Instructional Clarity before unlocking playbook publication.",
+      "behindTheScenes": "Tracks gate checkboxes per draft and unlocks the publish button only when all three checks pass.",
+      "designPattern": "Mandatory human in the loop checkpoint balancing AI drafting speed with commercial rigor."
     }
   ],
   "files": [
     {
-      "path": "projects/dropbox-enablement/index.html",
-      "role": "Structure",
-      "plain": "Page shell, tabs, panels, and tooltip/drawer hooks."
+      "path": "Virtual First Hub Shell",
+      "role": "Interface Layer",
+      "plain": "Hosts the 4 GTM tools, Desk Break Lab, selective dual view toggle, and live library counters."
     },
     {
-      "path": "projects/dropbox-enablement/styles.css",
-      "role": "Styling",
-      "plain": "Scoped layout, palette, and responsive rules."
+      "path": "GTM Tracks & Playbook Data",
+      "role": "Data Layer",
+      "plain": "Stores role milestones, migration docs, capability gaps, AI drafts, and Virtual First game cards."
     },
     {
-      "path": "projects/dropbox-enablement/js/data.js",
-      "role": "Data",
-      "plain": "Synthetic scenarios, presets, and labels."
+      "path": "Audit & Gate Logic",
+      "role": "Logic Layer",
+      "plain": "Drives repository classification, SVG readiness charts, publish gate locks, and game clocks."
     },
     {
-      "path": "projects/dropbox-enablement/js/main.js",
-      "role": "Logic",
-      "plain": "State management, rendering, and event listeners."
+      "path": "Browser Session Store",
+      "role": "Storage & Privacy",
+      "plain": "Persists demo toggles locally with instant reset."
     }
   ],
   "buildRecipe": [
-    "Create projects/dropbox-enablement/ with index.html, styles.css, js/data.js, and js/main.js.",
-    "Define scenario data in js/data.js using ES module exports.",
-    "Wire tab switching, localStorage persistence, and reset controls in js/main.js.",
-    "Include /assets/lab-jargon-tooltips.css and /assets/lab-jargon-tooltips.js in index.html."
+    "Design onboarding around one shared foundation plus short role specific milestones that managers can observe in 5 minute check ins.",
+    "Treat content retirement as a first class rule during platform transitions so AI search tools never surface expired pricing.",
+    "Separate completion metrics from observed field capability so coaching time targets real skill gaps.",
+    "Enforce explicit human accuracy and nuance gates whenever AI drafts enablement playbooks."
   ],
-  "spreadsheetEquivalent": "Each tab corresponds to a worksheet, and each toggle or preset updates summary cells immediately.",
+  "spreadsheetEquivalent": "Like an enablement governance workbook pairing an Asset Inventory Audit tab, a Role Milestone tab, and a Completion vs Observed Skill chart.",
   "guidePath": "/docs/guides/dropbox-enablement-guide.md"
 }

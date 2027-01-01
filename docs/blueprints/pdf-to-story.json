@@ -1,10 +1,10 @@
 {
   "slug": "pdf-to-story",
-  "title": "“PDF-to-Story” Briefing Converter",
+  "title": "\u201cPDF-to-Story\u201d Briefing Converter",
   "kind": "module",
   "parentWorkbench": "editorial-search-studio",
   "parentTitle": "Editorial, Clarity & Search Intelligence Studio",
-  "track": "Track 01 • Clear Stories & Explainers",
+  "track": "Track 01 \u2022 Clear Stories & Explainers",
   "oneLiner": "Drop any real PDF right in your browser to see its actual pages next to a clean web briefing. Automatically skips broken fonts and Form 10-K boilerplate, pulls key stats into charts, and exports HTML or Markdown.",
   "problem": "Think tanks, conservation nonprofits, and organizations invest months into vital research, only to trap it inside dense static PDFs that fail mobile readers, screen readers, and search engines.",
   "analogy": "Think of it like a friendly copy editor sitting beside you with a highlighter, spotting tangled sentences, missing answers, or buried facts before anyone else reads your draft.",
@@ -16,7 +16,7 @@
   "howItWorksSteps": [
     {
       "title": "Step 1: Load built-in defaults & listen for your choices",
-      "detail": "When “PDF-to-Story” Briefing Converter opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
+      "detail": "When \u201cPDF-to-Story\u201d Briefing Converter opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
     },
     {
       "title": "Step 2: Translate your inputs through the underlying rules",
@@ -39,110 +39,77 @@
       "name": "Report Title",
       "kind": "Input",
       "whatItDoes": "Lets you type or paste your own custom value into \"Report Title\" so the tool evaluates your real situation.",
-      "behindTheScenes": "Reads #byoTitleInput.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
-      "howToBuild": "Use <input id=\"byoTitleInput\"> in HTML and read .value inside an input or click event listener.",
-      "whereItLives": "index.html (#byoTitleInput) → wired in js/main.js"
+      "behindTheScenes": "Reads the active control state, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "designPattern": "Validated user input field letting visitors test personal scenarios alongside starter examples."
     },
     {
       "selector": "#byoTextInput",
       "name": "Extracted or Pasted Report Text",
       "kind": "Text Box",
       "whatItDoes": "Lets you type or paste your own custom value into \"Extracted or Pasted Report Text\" so the tool evaluates your real situation.",
-      "behindTheScenes": "Reads #byoTextInput.value, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
-      "howToBuild": "Use <textarea id=\"byoTextInput\"> in HTML and read .value inside an input or click event listener.",
-      "whereItLives": "index.html (#byoTextInput) → wired in js/main.js"
+      "behindTheScenes": "Reads the active control state, safely trims/validates the input so blank or unexpected text won't break anything, and passes it into the scoring or parsing function.",
+      "designPattern": "Validated user input field letting visitors test personal scenarios alongside starter examples."
     },
     {
       "selector": "#sourceDemoBtn",
       "name": "DC Canopy Demo",
       "kind": "Button",
       "whatItDoes": "Triggers \"DC Canopy Demo\", loading a preset scenario, running a check, or switching views.",
-      "behindTheScenes": "Clicking #sourceDemoBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
-      "howToBuild": "Create <button type=\"button\" id=\"sourceDemoBtn\">DC Canopy Demo</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
-      "whereItLives": "index.html (#sourceDemoBtn) → wired in js/main.js"
+      "behindTheScenes": "Clicking this control updates the active mode/preset in app state and calls screen refresh to refresh the screen instantly.",
+      "designPattern": "Direct action trigger wired to a single clear state transition or scenario preset."
     },
     {
       "selector": "#sourceCustomBtn",
       "name": "Upload Your Own .PDF / Paste Report",
       "kind": "Button",
       "whatItDoes": "Triggers \"Upload Your Own .PDF / Paste Report\", loading a preset scenario, running a check, or switching views.",
-      "behindTheScenes": "Clicking #sourceCustomBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
-      "howToBuild": "Create <button type=\"button\" id=\"sourceCustomBtn\">Upload Your Own .PDF / Paste Report</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
-      "whereItLives": "index.html (#sourceCustomBtn) → wired in js/main.js"
+      "behindTheScenes": "Clicking this control updates the active mode/preset in app state and calls screen refresh to refresh the screen instantly.",
+      "designPattern": "Direct action trigger wired to a single clear state transition or scenario preset."
     },
     {
       "selector": "#toggleUploaderBtn",
       "name": "Change File / Edit Text",
       "kind": "Button",
       "whatItDoes": "Triggers \"Change File / Edit Text\", loading a preset scenario, running a check, or switching views.",
-      "behindTheScenes": "Clicking #toggleUploaderBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
-      "howToBuild": "Create <button type=\"button\" id=\"toggleUploaderBtn\">Change File / Edit Text</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
-      "whereItLives": "index.html (#toggleUploaderBtn) → wired in js/main.js"
+      "behindTheScenes": "Clicking this control updates the active mode/preset in app state and calls screen refresh to refresh the screen instantly.",
+      "designPattern": "Direct action trigger wired to a single clear state transition or scenario preset."
     },
     {
       "selector": "#convertReportBtn",
       "name": "Convert to Side-by-Side Briefing",
       "kind": "Button",
       "whatItDoes": "Triggers \"Convert to Side-by-Side Briefing\", loading a preset scenario, running a check, or switching views.",
-      "behindTheScenes": "Clicking #convertReportBtn updates the active mode/preset in app state and calls render() to refresh the screen instantly.",
-      "howToBuild": "Create <button type=\"button\" id=\"convertReportBtn\">Convert to Side-by-Side Briefing</button> in HTML and wire addEventListener(\"click\", ...) in JavaScript.",
-      "whereItLives": "index.html (#convertReportBtn) → wired in js/main.js"
+      "behindTheScenes": "Clicking this control updates the active mode/preset in app state and calls screen refresh to refresh the screen instantly.",
+      "designPattern": "Direct action trigger wired to a single clear state transition or scenario preset."
     }
   ],
   "files": [
     {
-      "path": "projects/pdf-to-story/index.html",
-      "role": "The Skeleton (HTML)",
-      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+      "path": "Interactive Workspace Shell",
+      "role": "Interface Layer",
+      "plain": "Arranges the controls, preset triggers, and readable result cards for \u201cPDF-to-Story\u201d Briefing Converter across desktop and mobile."
     },
     {
-      "path": "projects/pdf-to-story/js/components/chartPanel.js",
-      "role": "Screen Painter (UI Component)",
-      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+      "path": "Domain Reference & Presets",
+      "role": "Data Layer",
+      "plain": "Separates curated scenarios, benchmark tables, and domain copy from the underlying scoring logic."
     },
     {
-      "path": "projects/pdf-to-story/js/components/pdfView.js",
-      "role": "Screen Painter (UI Component)",
-      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+      "path": "Rules & Calculation Model",
+      "role": "Logic Layer",
+      "plain": "Transforms user inputs, toggles, and selections into live scores, rankings, or structured outputs."
     },
     {
-      "path": "projects/pdf-to-story/js/components/storyView.js",
-      "role": "Screen Painter (UI Component)",
-      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
-    },
-    {
-      "path": "projects/pdf-to-story/js/data/canopyData.js",
-      "role": "Built-In Fact Sheet (Data)",
-      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
-    },
-    {
-      "path": "projects/pdf-to-story/js/main.js",
-      "role": "The Traffic Cop (Controller)",
-      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
-    },
-    {
-      "path": "projects/pdf-to-story/js/utils/customReportParser.js",
-      "role": "The Calculator Brain (Logic)",
-      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: isGarbledText, stripControlChars, isRegulatoryBoilerplate, isRunningHeaderOrFooter, reconstructPageLines, isTitleCaseHeading."
-    },
-    {
-      "path": "projects/pdf-to-story/js/utils/helpers.js",
-      "role": "The Calculator Brain (Logic)",
-      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: escapeHtml, buildBriefingSummary, copyToClipboard."
-    },
-    {
-      "path": "projects/pdf-to-story/styles.css",
-      "role": "Paint & Layout (CSS)",
-      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+      "path": "Live Visual Rendering",
+      "role": "Visualization Layer",
+      "plain": "Translates calculated figures directly into proportional charts, diagrams, or spatial graphics as controls move."
     }
   ],
   "buildRecipe": [
-    "Create a new folder named pdf-to-story/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
-    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
-    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/canopyData.js) so changing words or weights never risks breaking code.",
-    "Write one clean calculation function modeled after analyzeCustomReport() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).",
-    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
-    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+    "Start with the core real world decision \u201cPDF-to-Story\u201d Briefing Converter clarifies, and pick the fewest inputs needed to reveal the tradeoff honestly.",
+    "Keep sample presets, domain benchmarks, and explanatory copy cleanly separated from calculation rules so assumptions stay easy to tune.",
+    "Bind calculated outputs directly to visual cues (proportional bars, diagrams, or status shifts) so patterns jump out before reading prose.",
+    "Include realistic one click presets and a safe reset action so newcomers can experiment right away without filling blank forms."
   ],
   "spreadsheetEquivalent": "In a spreadsheet, paste your text metrics (word count, sentence count, checklist ticks) into Column B and use simple =IF() and =AVERAGE() formulas in Column C to turn raw checks into a Green/Yellow/Red score.",
   "guidePath": "/docs/guides/pdf-to-story-guide.md"

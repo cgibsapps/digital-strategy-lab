@@ -4,9 +4,9 @@
   "kind": "module",
   "parentWorkbench": "our-human-batteries",
   "parentTitle": "Our Human Batteries",
-  "track": "Track 04 • Everyday Life & Culture",
+  "track": "Track 04 \u2022 Everyday Life & Culture",
   "oneLiner": "Drag coffee and tea chips directly along a 48-hour pharmacokinetic timeline to see residual bedtime caffeine, find your clean-sleep curfew, and expose the 7-day sleep-debt adaptation illusion.",
-  "problem": "Because caffeine takes 5+ hours just to drop by half, a harmless 2:45 PM iced latte still leaves ~65–70 mg active at 11:00 PM, silently trimming deep slow-wave sleep.",
+  "problem": "Because caffeine takes 5+ hours just to drop by half, a harmless 2:45 PM iced latte still leaves ~65, 70 mg active at 11:00 PM, silently trimming deep slow-wave sleep.",
   "analogy": "Think of caffeine like ice cubes melting in a glass: even hours later, half the meltwater is still sitting at the bottom at bedtime.",
   "ingredients": {
     "staticData": "js/data/caffeinePresets.js stores standard drink milligram values and 3 daily presets (Ordinary Tuesday, Double Cold Brew, Clean Curfew).",
@@ -16,30 +16,30 @@
   "howItWorksSteps": [
     {
       "title": "Step 1: Model 45-minute absorption + exponential decay",
-      "detail": "Every 15 minutes across 48 hours, caffeineMath.js sums each drink's smooth absorption ramp times 0.5^(elapsed / halfLife), including overnight carryover from yesterday."
+      "detail": "Every 15 minutes across 48 hours, the underlying model sums each drink's smooth absorption ramp times 0.5^(elapsed / halfLife), including overnight carryover from yesterday."
     },
     {
-      "title": "Step 2: Layer Borbély homeostatic sleep pressure",
+      "title": "Step 2: Layer Borb\u00e9ly homeostatic sleep pressure",
       "detail": "Adenosine pressure rises exponentially while awake (tau ~18.2h) and drains during your shaded sleep window (tau ~4.2h)."
     },
     {
       "title": "Step 3: Flag bedtime load & calculate Hard Curfew",
-      "detail": "Evaluates active mg at bedtime (<35 mg Clean, 35–65 mg Trim Zone, >65 mg Fragmented) and solves Bedtime minus 2 half-lives for a standard 140 mg coffee."
+      "detail": "Evaluates active mg at bedtime (<35 mg Clean, 35, 65 mg Trim Zone, >65 mg Fragmented) and solves Bedtime minus 2 half-lives for a standard 140 mg coffee."
     },
     {
       "title": "Step 4: Simulate the 7-day sleep-debt blind spot",
       "detail": "In 7-Day mode, objective focus lag climbs steadily with cumulative debt while subjective tiredness plateaus around Day 3."
     }
   ],
-  "workedExample": "With an 11:00 PM bedtime and 5.0-hour half-life, a 150 mg iced latte at 2:45 PM decays over 8.25 hours: 150 × 0.5^(8.25/5) ≈ 48 mg, plus ~20 mg leftover from an 8:30 AM drip coffee = ~68 mg at lights-out. Dragging the latte to 12:15 PM drops bedtime total below 35 mg.",
+  "workedExample": "With an 11:00 PM bedtime and 5.0-hour half-life, a 150 mg iced latte at 2:45 PM decays over 8.25 hours: 150 \u00d7 0.5^(8.25/5) \u2248 48 mg, plus ~20 mg leftover from an 8:30 AM drip coffee = ~68 mg at lights-out. Dragging the latte to 12:15 PM drops bedtime total below 35 mg.",
   "keyFormulas": [
     {
       "name": "Active Bloodstream Caffeine",
-      "formula": "C(t) = Σ Dose × (1 − e^(−Δt/15)) × 0.5^(Δt / halfLife)"
+      "plain": ""
     },
     {
       "name": "Clean-Sleep Curfew (140 mg -> 35 mg)",
-      "formula": "Curfew = Bedtime − (2 × Half-Life)"
+      "plain": ""
     }
   ],
   "elements": [
@@ -48,9 +48,8 @@
       "name": "48-Hr Curve vs 7-Day Debt Toggle",
       "kind": "Segmented Control",
       "whatItDoes": "Flips between the 48-hour caffeine timeline and the 7-day sleep-debt illusion chart.",
-      "behindTheScenes": "Toggles hidden on #cafView48 and #cafViewDebt and renders the active SVG.",
-      "howToBuild": "Two buttons with data-mode attributes toggling section visibility.",
-      "whereItLives": "projects/caffeine-sleep-curve/index.html"
+      "behindTheScenes": "Toggles hidden on this control and this control and renders the active SVG.",
+      "designPattern": "Reactive UI component translating current inputs into clear, immediate feedback."
     },
     {
       "selector": "#cafMetabSeg",
@@ -58,8 +57,7 @@
       "kind": "Segmented Control",
       "whatItDoes": "Switches between Fast (3.5h), Average (5.0h), and Slow (7.5h) liver clearance speeds.",
       "behindTheScenes": "Saves caffeineHalfLifeHrs into shared EnergyProfile and recalculates all 193 chart points.",
-      "howToBuild": "Buttons writing 3.5, 5.0, or 7.5 into state and re-calling renderAll().",
-      "whereItLives": "projects/caffeine-sleep-curve/js/main.js"
+      "designPattern": "Constrained preset selector linked to structured reference records so users avoid formatting errors."
     },
     {
       "selector": "#cafChartSvg",
@@ -67,8 +65,7 @@
       "kind": "Interactive SVG",
       "whatItDoes": "Plots bloodstream caffeine (amber) vs. adenosine pressure (indigo) with draggable drink chips on the rail.",
       "behindTheScenes": "Pointer events map clientX onto SVG coordinates, snap to 15-minute increments, and repaint the paths live.",
-      "howToBuild": "Use SVG <path> strings + pointerdown/pointermove/pointerup with setPointerCapture.",
-      "whereItLives": "projects/caffeine-sleep-curve/js/main.js"
+      "designPattern": "Data driven visual display turning raw figures into immediate spatial intuition."
     },
     {
       "selector": "#cafExportIcsBtn",
@@ -76,34 +73,39 @@
       "kind": "Export Button",
       "whatItDoes": "Downloads a recurring daily calendar alert for your calculated caffeine curfew.",
       "behindTheScenes": "Formats an RFC 5545 VCALENDAR string with RRULE:FREQ=DAILY and downloads a Blob.",
-      "howToBuild": "Generate text/calendar Blob and trigger a temporary anchor click.",
-      "whereItLives": "assets/human-batteries-shared.js"
+      "designPattern": "Client side export control turning live interactive work into a portable summary."
     }
   ],
-  "fileMap": [
+  "files": [
     {
-      "path": "projects/caffeine-sleep-curve/index.html",
-      "role": "Page Skeleton & Dual Views"
+      "path": "Interactive Workspace Shell",
+      "role": "Interface Layer",
+      "plain": "Arranges the controls, preset triggers, and readable result cards for Caffeine Half-Life & Sleep-Debt Curve Simulator across desktop and mobile."
     },
     {
-      "path": "projects/caffeine-sleep-curve/js/data/caffeinePresets.js",
-      "role": "Drink Milligrams & Scenarios"
+      "path": "Domain Reference & Presets",
+      "role": "Data Layer",
+      "plain": "Separates curated scenarios, benchmark tables, and domain copy from the underlying scoring logic."
     },
     {
-      "path": "projects/caffeine-sleep-curve/js/utils/caffeineMath.js",
-      "role": "Half-Life, Adenosine & Debt Engine"
+      "path": "Rules & Calculation Model",
+      "role": "Logic Layer",
+      "plain": "Transforms user inputs, toggles, and selections into live scores, rankings, or structured outputs."
     },
     {
-      "path": "projects/caffeine-sleep-curve/js/main.js",
-      "role": "SVG Renderer & Pointer Drag Controller"
+      "path": "Live Visual Rendering",
+      "role": "Visualization Layer",
+      "plain": "Translates calculated figures directly into proportional charts, diagrams, or spatial graphics as controls move."
     }
   ],
-  "buildSteps": [
-    "List drink doses in a data file (Drip 140 mg, Cold Brew 200 mg, Matcha 70 mg).",
-    "Write a loop stepping every 15 minutes over 48 hours applying Dose * 0.5^(elapsed/halfLife).",
-    "Draw SVG paths for caffeine and adenosine plus pointer-draggable handles on the bottom rail."
+  "buildRecipe": [
+    "Start with the core real world decision Caffeine Half-Life & Sleep-Debt Curve Simulator clarifies, and pick the fewest inputs needed to reveal the tradeoff honestly.",
+    "Keep sample presets, domain benchmarks, and explanatory copy cleanly separated from calculation rules so assumptions stay easy to tune.",
+    "Bind calculated outputs directly to visual cues (proportional bars, diagrams, or status shifts) so patterns jump out before reading prose.",
+    "Include realistic one click presets and a safe reset action so newcomers can experiment right away without filling blank forms."
   ],
   "spreadsheetEquivalent": "A column of 15-minute timestamps with `=Dose * POWER(0.5, (Time - DrinkTime)/HalfLife)` summed across drinks and plotted as a line chart.",
+  "guidePath": "/docs/guides/caffeine-sleep-curve-guide.md",
   "jargonTerms": [
     "Half-Life",
     "Adenosine",

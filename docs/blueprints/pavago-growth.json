@@ -1,85 +1,107 @@
 {
   "slug": "pavago-growth",
-  "title": "Pavago Growth",
+  "title": "AI Assisted Organic Growth & Astro Ops Desk (Pavago)",
   "kind": "workbench",
   "parentWorkbench": null,
-  "parentTitle": "Digital Strategy Lab",
-  "track": "Unlisted & Special Workbenches",
-  "oneLiner": "Interactive browser workbench for Pavago Growth, built with client-side HTML, CSS, and JavaScript.",
-  "problem": "Gives visitors a hands-on way to explore Pavago Growth without logins or server round-trips.",
-  "analogy": "Think of it like an interactive notebook where every tab or control updates the live view right in your browser.",
+  "parentTitle": "Unlisted Application Prototype",
+  "track": "Organic Growth & Astro Web Ops",
+  "hideCopyButton": true,
+  "originalityNotice": "Built by Christian Gibson specifically for a Pavago organic growth conversation using synthetic SEO and pipeline data. Please check in before reusing.",
+  "oneLiner": "A 4 tool organic growth studio connecting high intent keyword gap triage, 1 to 5 multi channel repurposing with Astro frontmatter, dev and design sprint handoffs, and quarterly executive pipeline pulse.",
+  "problem": "Organic growth teams lose speed when SEO spreadsheets, social repurposing, Canva briefs, and Astro dev fixes live in scattered tools while leadership sees vanity impression charts instead of pipeline.",
+  "analogy": "Think of it like a small magazine publishing desk wired straight to a clean printing press: one researched feature story multiplies cleanly across channels without bloated filler.",
   "ingredients": {
-    "staticData": "Built-in scenario and reference data stored inside js/data.js.",
-    "liveFeeds": "None \u2014 runs 100% client-side in the browser.",
-    "storagePrivacy": "Saved locally in your browser's localStorage with zero accounts or tracking."
+    "staticData": "Five synthetic high intent keyword gaps with Astro, LinkedIn, X, and Canva payloads, four sprint handoff tickets, two quarters of organic SQL pulse figures, and two desk break games.",
+    "liveFeeds": "Runs 100% locally in your browser with synthetic SEO and CRM metrics and no external API keys.",
+    "storagePrivacy": "Filter selections and ticket status moves persist locally in browser memory with instant reset."
   },
   "howItWorksSteps": [
     {
-      "title": "Load initial state",
-      "detail": "Restores saved browser state or loads the default preset."
+      "title": "Triage keyword gaps by buyer intent",
+      "detail": "Tool 01 ranks opportunities by Search Intent, Traffic Potential, and Backlink Feasibility so content work targets pipeline instead of empty volume."
     },
     {
-      "title": "Respond to controls",
-      "detail": "Recomputes metrics and re-renders active panels on every click or input."
+      "title": "Multiply one pillar across channels with taste checks",
+      "detail": "Tool 02 generates an Astro Markdown frontmatter spec, LinkedIn carousel, X thread, and Canva brief alongside explicit Human Edit Flags showing where editorial judgment takes over."
     },
     {
-      "title": "Persist & export",
-      "detail": "Saves progress locally and supports copy or reset actions."
+      "title": "Coordinate shipping and report real pipeline",
+      "detail": "Tool 03 separates SEO, Canva, and Astro dev handoffs with clear acceptance criteria, while Tool 04 strips analytics down to non brand visits, organic SQLs, and pillar pipeline."
     }
   ],
-  "workedExample": "Switch tabs or toggle a preset to watch counters, badges, and cards update immediately.",
+  "workedExample": "Click Multiply Across Channels on the bottom funnel remote ops manager keyword in Tool 01 to jump straight into Tool 02 with its Astro frontmatter, LinkedIn slides, and Human Edit Flags preloaded.",
   "keyFormulas": [
     {
-      "name": "Active State Sync",
-      "plain": "Current tab + selected preset + user toggles -> deterministic UI render."
+      "name": "Intent Weighted Opportunity Score",
+      "plain": "Prioritizes bottom funnel commercial intent and realistic ranking feasibility ahead of raw vanity search volume."
+    },
+    {
+      "name": "Organic Pipeline Attribution",
+      "plain": "Maps non brand visits directly to qualified SQLs by content pillar so quarterly reporting stays honest."
     }
   ],
   "elements": [
     {
-      "name": "Primary Navigation Tabs",
-      "kind": "Navigation",
-      "whatItDoes": "Switches between the main tools and desk-break views inside this workbench.",
-      "behindTheScenes": "Updates activeTab state, toggles panel visibility, and persists the choice.",
-      "howToBuild": "Use role='tablist' buttons with data-tab attributes and a single renderAll() dispatcher.",
-      "whereItLives": "projects/pavago-growth/index.html + js/main.js"
+      "selector": "#panel-keywords",
+      "name": "Keyword & Intent Triage Table",
+      "kind": "Data Table",
+      "whatItDoes": "Filters and ranks keyword gaps by intent, monthly volume, difficulty, and feasibility, with one click send to Tool 02.",
+      "behindTheScenes": "Filters the keyword dataset by funnel intent and passes the selected topic straight into the channel multiplier.",
+      "designPattern": "Actionable triage table linking discovery directly to multi channel production."
     },
     {
-      "name": "Reset Controls",
-      "kind": "Action",
-      "whatItDoes": "Clears local edits and restores the starting sample data.",
-      "behindTheScenes": "Removes the localStorage key and re-runs defaultState().",
-      "howToBuild": "Bind a click handler to localStorage.removeItem(STORAGE_KEY) followed by renderAll().",
-      "whereItLives": "projects/pavago-growth/js/main.js"
+      "selector": "#panel-multiply",
+      "name": "1 to 5 Channel Multiplier & Astro Spec",
+      "kind": "Output Panel",
+      "whatItDoes": "Switches between Astro frontmatter, LinkedIn carousel, X thread, and Canva brief while flagging exactly where human taste is required.",
+      "behindTheScenes": "Formats one canonical topic record into four channel native outputs alongside human verification notes.",
+      "designPattern": "Single pillar multi channel transformer with explicit human edit boundaries."
+    },
+    {
+      "selector": "#panel-sprint",
+      "name": "Dev & Design Sprint Handoff Board",
+      "kind": "Output Panel",
+      "whatItDoes": "Organizes Marketing SEO specs, Canva creatives, and Astro / WP dev tickets with clear done criteria and clickable status progression.",
+      "behindTheScenes": "Separates work by discipline lane and advances ticket status cleanly without sprawling project overhead.",
+      "designPattern": "Lightweight three lane handoff board preventing Slack ping pong."
+    },
+    {
+      "selector": "#panel-pulse",
+      "name": "Executive Organic Pulse Chart",
+      "kind": "Visual / Chart",
+      "whatItDoes": "Toggles between quarters to show non brand visits, organic SQL share, conversion rate, and SQL pipeline by content pillar.",
+      "behindTheScenes": "Updates headline metric cards and rescales an inline SVG pillar chart per selected quarter.",
+      "designPattern": "Noise free executive pulse answering what drove real pipeline in under 10 seconds."
     }
   ],
   "files": [
     {
-      "path": "projects/pavago-growth/index.html",
-      "role": "Structure",
-      "plain": "Page shell, tabs, panels, and tooltip/drawer hooks."
+      "path": "Growth Desk Shell",
+      "role": "Interface Layer",
+      "plain": "Houses the 4 growth ops tabs, Desk Break Lab, and live top line counters."
     },
     {
-      "path": "projects/pavago-growth/styles.css",
-      "role": "Styling",
-      "plain": "Scoped layout, palette, and responsive rules."
+      "path": "SEO & Pipeline Dataset",
+      "role": "Data Layer",
+      "plain": "Stores synthetic keyword opportunities, channel drafts, sprint tickets, and quarterly pulse metrics."
     },
     {
-      "path": "projects/pavago-growth/js/data.js",
-      "role": "Data",
-      "plain": "Synthetic scenarios, presets, and labels."
+      "path": "Multiplier & Chart Engine",
+      "role": "Logic Layer",
+      "plain": "Handles cross tab topic handoff, Astro metadata formatting, sprint progression, and SVG charts."
     },
     {
-      "path": "projects/pavago-growth/js/main.js",
-      "role": "Logic",
-      "plain": "State management, rendering, and event listeners."
+      "path": "Browser Session Store",
+      "role": "Storage & Privacy",
+      "plain": "Saves active filters and game progress locally with one click reset."
     }
   ],
   "buildRecipe": [
-    "Create projects/pavago-growth/ with index.html, styles.css, js/data.js, and js/main.js.",
-    "Define scenario data in js/data.js using ES module exports.",
-    "Wire tab switching, localStorage persistence, and reset controls in js/main.js.",
-    "Include /assets/lab-jargon-tooltips.css and /assets/lab-jargon-tooltips.js in index.html."
+    "Rank organic topics by commercial intent and backlink feasibility before drafting a single paragraph.",
+    "Standardize structured publishing metadata (titles, canonicals, schema, internal links) right alongside social repurposing.",
+    "Flag explicitly where AI scaffolding ends and human domain judgment or real client data must step in.",
+    "Report quarterly organic performance in four clear pipeline metrics rather than bloated impression decks."
   ],
-  "spreadsheetEquivalent": "Each tab corresponds to a worksheet, and each toggle or preset updates summary cells immediately.",
+  "spreadsheetEquivalent": "Like a 4 tab growth workbook connecting a Keyword Prioritization sheet, a Content Distribution Matrix, a Dev Sprint tracker, and an Executive SQL chart.",
   "guidePath": "/docs/guides/pavago-growth-guide.md"
 }

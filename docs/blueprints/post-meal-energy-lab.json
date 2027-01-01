@@ -4,8 +4,8 @@
   "kind": "module",
   "parentWorkbench": "our-human-batteries",
   "parentTitle": "Our Human Batteries",
-  "track": "Track 04 • Everyday Life & Culture",
-  "oneLiner": "Pure meal-composition energy physics (zero calorie dieting): test lunch archetypes, fiber-first sequencing, and a 12-minute post-meal walk to flatten the 3:15 PM brain-fog cliff.",
+  "track": "Track 04 \u2022 Everyday Life & Culture",
+  "oneLiner": "Pure meal-composition energy physics (no calorie dieting): test lunch archetypes, fiber-first sequencing, and a 12-minute post-meal walk to flatten the 3:15 PM brain-fog cliff.",
   "problem": "People blame willpower for the 3:00 PM slump without seeing how naked refined carbs inside their circadian afternoon dip trigger a double energy crash.",
   "analogy": "Think of blood sugar after lunch like pouring water into a funnel: refined carbs alone splash through all at once, while fiber/protein first acts like a strainer and a 12-minute walk opens a steady muscle drain.",
   "ingredients": {
@@ -31,11 +31,11 @@
   "keyFormulas": [
     {
       "name": "Effective Glycemic Impulse",
-      "formula": "Spike = RawCarbLoad × (0.78 if FiberFirst) × (1 − min(0.36, WalkMin × 0.022))"
+      "plain": ""
     },
     {
       "name": "Afternoon Clarity Curve",
-      "formula": "Clarity(t) = 78 + MildLift − InsulinRebound(t) − HeavyFatDrag(t) − CircadianDip(t)"
+      "plain": ""
     }
   ],
   "elements": [
@@ -45,8 +45,7 @@
       "kind": "Preset Bar",
       "whatItDoes": "Loads 4 everyday lunches (Pastry + Latte, Refined Carb Bowl, Heavy Fried, Balanced Plate) instantly.",
       "behindTheScenes": "Copies preset macro weights into meal state and re-runs both unmodified and modified 4-hour curves.",
-      "howToBuild": "Buttons with data-meal keys reading from MEAL_PRESETS.archetypes.",
-      "whereItLives": "projects/post-meal-energy-lab/index.html"
+      "designPattern": "Reactive UI component translating current inputs into clear, immediate feedback."
     },
     {
       "selector": "#pmFiberToggle",
@@ -54,17 +53,15 @@
       "kind": "Toggle Switch",
       "whatItDoes": "Simulates eating greens or protein before starches without changing a single ingredient on the plate.",
       "behindTheScenes": "Applies a 0.78x gastric-emptying peak multiplier and shifts peak timing +14 minutes.",
-      "howToBuild": "Styled checkbox listening to change events and re-rendering the SVG.",
-      "whereItLives": "projects/post-meal-energy-lab/index.html"
+      "designPattern": "Binary rule toggle isolating one assumption at a time for clean side by side comparison."
     },
     {
       "selector": "#pmWalkSlider",
       "name": "Post-Meal Walk Slider",
       "kind": "Range Slider",
-      "whatItDoes": "Tests 0–25 minutes of light walking within 30 minutes of lunch.",
+      "whatItDoes": "Tests 0, 25 minutes of light walking within 30 minutes of lunch.",
       "behindTheScenes": "Models GLUT4 insulin-independent glucose uptake trimming both peak amplitude and rebound trough.",
-      "howToBuild": "HTML range input (0..25) feeding PostMealMath.simulateCurve().",
-      "whereItLives": "projects/post-meal-energy-lab/js/main.js"
+      "designPattern": "Continuous range input paired with immediate recalculation so trade offs feel tangible as you drag."
     },
     {
       "selector": "#pmChartSvg",
@@ -72,34 +69,39 @@
       "kind": "SVG Chart",
       "whatItDoes": "Overlays your modified clarity curve against the unmodified crash baseline and your circadian dip.",
       "behindTheScenes": "Plots 49 5-minute points for baseline clarity, modified clarity, and glycemic surge.",
-      "howToBuild": "Run computePass() twice (baseline vs. modified) and draw both SVG paths.",
-      "whereItLives": "projects/post-meal-energy-lab/js/main.js"
+      "designPattern": "Data driven visual display turning raw figures into immediate spatial intuition."
     }
   ],
-  "fileMap": [
+  "files": [
     {
-      "path": "projects/post-meal-energy-lab/index.html",
-      "role": "Controls, Toggles & 4-Hr Chart"
+      "path": "Interactive Workspace Shell",
+      "role": "Interface Layer",
+      "plain": "Arranges the controls, preset triggers, and readable result cards for Post-Meal Energy & Crash Curve Lab across desktop and mobile."
     },
     {
-      "path": "projects/post-meal-energy-lab/js/data/mealPresets.js",
-      "role": "Lunch Archetypes"
+      "path": "Domain Reference & Presets",
+      "role": "Data Layer",
+      "plain": "Separates curated scenarios, benchmark tables, and domain copy from the underlying scoring logic."
     },
     {
-      "path": "projects/post-meal-energy-lab/js/utils/postMealMath.js",
-      "role": "Glycemic & Circadian Overlap Engine"
+      "path": "Rules & Calculation Model",
+      "role": "Logic Layer",
+      "plain": "Transforms user inputs, toggles, and selections into live scores, rankings, or structured outputs."
     },
     {
-      "path": "projects/post-meal-energy-lab/js/main.js",
-      "role": "Interactive SVG Renderer & .ics Export"
+      "path": "Live Visual Rendering",
+      "role": "Visualization Layer",
+      "plain": "Translates calculated figures directly into proportional charts, diagrams, or spatial graphics as controls move."
     }
   ],
-  "buildSteps": [
-    "Define 4 lunch profiles with refined carbs, fiber, protein, and fat scores.",
-    "Compute baseline vs. sequenced/walking clarity across 240 minutes in 5-minute steps.",
-    "Shade the user's circadian dip window and wire a 1-click 12-min walk .ics reminder."
+  "buildRecipe": [
+    "Start with the core real world decision Post-Meal Energy & Crash Curve Lab clarifies, and pick the fewest inputs needed to reveal the tradeoff honestly.",
+    "Keep sample presets, domain benchmarks, and explanatory copy cleanly separated from calculation rules so assumptions stay easy to tune.",
+    "Bind calculated outputs directly to visual cues (proportional bars, diagrams, or status shifts) so patterns jump out before reading prose.",
+    "Include realistic one click presets and a safe reset action so newcomers can experiment right away without filling blank forms."
   ],
   "spreadsheetEquivalent": "A 49-row table (0 to 240 min post-lunch) calculating Gaussian spike and rebound curves before and after applying 0.78x fiber and walk multipliers.",
+  "guidePath": "/docs/guides/post-meal-energy-lab-guide.md",
   "jargonTerms": [
     "Glycemic Swing",
     "GLUT4",

@@ -1,0 +1,66 @@
+{
+  "slug": "zillow-gone-wild-or-crisis",
+  "title": "Zillow Gone Wild or Real PR Crisis?",
+  "kind": "standalone",
+  "parentWorkbench": null,
+  "parentTitle": "Interactive Side Quest",
+  "track": "Communications Triage Game",
+  "oneLiner": "A fast 10 second communications triage game where you decide whether a viral real estate headline is harmless internet amusement or a genuine reputation crisis requiring rapid response.",
+  "problem": "Under social media pressure, teams waste hours drafting legal statements for silly viral listings while reacting slowly to actual trust issues. Rapid scenario reps build calm triage instincts.",
+  "analogy": "Think of it like flashcard drills for an ER triage nurse: knowing what needs an ice pack versus an ambulance saves everyone's afternoon.",
+  "ingredients": {
+    "staticData": "Curated set of viral listing headlines and realistic PR escalation scenarios with post choice explanations.",
+    "liveFeeds": "Runs 100% offline directly in your browser.",
+    "storagePrivacy": "Scores live only in current session memory with no tracking or accounts."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Read a live viral headline under a 10 second clock",
+      "detail": "Each card presents a realistic social media or press flashpoint along with view velocity and context clues."
+    },
+    {
+      "title": "Make the triage call",
+      "detail": "Choose whether to ignore and enjoy the joke, monitor quietly, or escalate immediately to Comms and Legal."
+    },
+    {
+      "title": "Review the rationale and track accuracy",
+      "detail": "Immediate feedback explains why the scenario was harmless entertainment or a real trust threat."
+    }
+  ],
+  "workedExample": "A shag carpeted bathroom with an indoor koi pond gets 380K likes in four hours: hilarious internet fodder, no PR emergency. A leaked pricing error hitting active buyers needs immediate response.",
+  "keyFormulas": [
+    {
+      "name": "Triage Accuracy Score",
+      "plain": "Counts sharp calls made before the 10 second clock runs out to test calm judgment under urgency."
+    }
+  ],
+  "elements": [
+    {
+      "selector": "#wildRoot",
+      "name": "Timed Triage Card Stage",
+      "kind": "Output Panel",
+      "whatItDoes": "Presents each viral headline, countdown timer, decision buttons, rationale breakdown, and final triage score.",
+      "behindTheScenes": "Drives a lightweight round state machine with a 10 second interval timer and instant answer grading.",
+      "designPattern": "Timed binary judgment game teaching real comms prioritization in under two minutes."
+    }
+  ],
+  "files": [
+    {
+      "path": "Game Shell",
+      "role": "Interface Layer",
+      "plain": "Provides the minimal stage container and responsive card styling."
+    },
+    {
+      "path": "Scenario Deck & Engine",
+      "role": "Data & Logic Layer",
+      "plain": "Holds the headline cards, timer loop, grading logic, and summary verdicts."
+    }
+  ],
+  "buildRecipe": [
+    "Contrast absurd harmless examples directly against subtle high stakes risks so the decision boundary feels memorable.",
+    "Use a short countdown timer to simulate real newsroom pressure without making text unreadable.",
+    "Always follow each choice with a clear one sentence explanation of why that call protects team focus."
+  ],
+  "spreadsheetEquivalent": "Like a flashcard quiz deck pairing headline scenarios with a 3 tier severity rating and short explanation column.",
+  "guidePath": null
+}

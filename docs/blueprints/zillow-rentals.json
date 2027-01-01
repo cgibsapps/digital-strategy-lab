@@ -1,0 +1,94 @@
+{
+  "slug": "zillow-rentals",
+  "title": "Zillow Rentals: Renter to Lease AI Prototype",
+  "kind": "workbench",
+  "parentWorkbench": null,
+  "parentTitle": "Unlisted Application Prototype",
+  "track": "Two Sided Marketplace Product",
+  "hideCopyButton": true,
+  "originalityNotice": "Built by Christian Gibson as a synthetic product prototype for Zillow Rentals. Please check in before reusing.",
+  "oneLiner": "A focused 3 module product sandbox modeling renter to lease drop off, balancing two sided renter and landlord roadmap tradeoffs, and turning validated funnel leaks into tight PRD briefs.",
+  "problem": "Rental marketplaces stall when renters hit surprise fees or slow tour replies while landlords drown in unqualified inquiries. Diagnosing both sides together keeps AI feature bets grounded in signed leases.",
+  "analogy": "Think of it like tuning both sides of a two way bridge: widening the renter lane does not help if the landlord tollbooth on the far end stays backed up.",
+  "ingredients": {
+    "staticData": "Synthetic renter funnel stages, two sided feature candidates, and structured PRD brief templates.",
+    "liveFeeds": "Runs 100% locally in your browser with synthetic marketplace data and no live listing APIs.",
+    "storagePrivacy": "Toggled levers and draft briefs persist locally inside your browser with instant reset."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Pinpoint where renters drop off",
+      "detail": "Module 01 models search, inquiry, tour scheduling, application, and signed lease conversion as you toggle friction reducers."
+    },
+    {
+      "title": "Weigh two sided marketplace tradeoffs",
+      "detail": "Module 02 scores candidate roadmap bets across both renter delight and landlord adoption rather than optimizing one side blindly."
+    },
+    {
+      "title": "Package a clean Problem to PRD brief",
+      "detail": "Module 03 turns the top funnel leak into a concise product brief with clear hypotheses and guardrails."
+    }
+  ],
+  "workedExample": "Toggle transparent upfront fee display and instant tour slot confirmation in Module 01 to watch inquiry to tour conversion lift, then score its landlord impact in Module 02.",
+  "keyFormulas": [
+    {
+      "name": "Two Sided Balance Check",
+      "plain": "Flags roadmap features that lift renter clicks while creating extra manual screening burden for property managers."
+    }
+  ],
+  "elements": [
+    {
+      "selector": "#moduleTabList",
+      "name": "3 Module Rentals PM Rail",
+      "kind": "Navigation",
+      "whatItDoes": "Switches cleanly between AI Rental Drop Off Simulator, Two Sided Roadmap Tradeoff Scorer, and Problem to PRD Brief Builder.",
+      "behindTheScenes": "Updates the active workspace stage and keeps deep link URLs synced.",
+      "designPattern": "Tight 3 step PM flow moving from diagnosis to prioritization to spec."
+    },
+    {
+      "selector": "#portalStage",
+      "name": "Interactive Rentals Stage",
+      "kind": "Output Panel",
+      "whatItDoes": "Renders the active funnel simulator, tradeoff matrix, or PRD builder with live recalculation.",
+      "behindTheScenes": "Reads persisted slider and toggle choices to redraw metrics and brief outputs immediately.",
+      "designPattern": "Reactive single stage product sandbox keeping focus on one decision at a time."
+    },
+    {
+      "selector": "#prevModuleBtn",
+      "name": "Guided Step Navigation",
+      "kind": "Button",
+      "whatItDoes": "Steps smoothly backward or forward through the 3 module diagnosis to PRD sequence.",
+      "behindTheScenes": "Advances the active module index and scrolls smoothly to the top of the stage.",
+      "designPattern": "Sequential workflow controls reinforcing narrative order."
+    }
+  ],
+  "files": [
+    {
+      "path": "Rentals Sandbox Shell",
+      "role": "Interface Layer",
+      "plain": "Provides the 3 module tab rail, mobile bottom sheet, and deep link utilities."
+    },
+    {
+      "path": "Marketplace Scenarios",
+      "role": "Data Layer",
+      "plain": "Holds synthetic funnel baselines, two sided feature bets, and PRD templates."
+    },
+    {
+      "path": "Funnel & Tradeoff Engine",
+      "role": "Logic Layer",
+      "plain": "Computes conversion shifts, balance scores, and structured brief exports."
+    },
+    {
+      "path": "Local Session Store",
+      "role": "Storage & Privacy",
+      "plain": "Saves sandbox choices privately in browser storage."
+    }
+  ],
+  "buildRecipe": [
+    "Model both sides of any marketplace funnel simultaneously so gains for buyers never accidentally break seller workflows.",
+    "Keep PM sandboxes tight to three core steps: diagnose the leak, score the tradeoff, write the brief.",
+    "Pair every qualitative feature pitch with explicit guardrail metrics before engineering starts."
+  ],
+  "spreadsheetEquivalent": "Like a 3 tab PM workbook connecting a Funnel Sensitivity model, a Renter vs Landlord Impact matrix, and a 1 page PRD summary.",
+  "guidePath": "/docs/guides/zillow-rentals-guide.md"
+}

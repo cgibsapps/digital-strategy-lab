@@ -1,65 +1,79 @@
 {
   "slug": "week-168-canvas",
-  "title": "168-Hour Week Canvas & Busyness Gauge",
-  "oneLiner": "Interactive 7-day time mapper that diagnoses Over-Packed, Screen-Leaking, Under-Scheduled, or Goldilocks weeks and exports analog blocks to your calendar.",
+  "title": "168 Hour Week Canvas",
+  "kind": "module",
+  "parentWorkbench": "the-168-lab",
+  "parentTitle": "The 168 Lab",
+  "track": "Daily Life & Energy",
+  "oneLiner": "Maps every hour of your week onto one proportional 168 hour bar so sleep deficits, hidden logistics, and true free time become impossible to ignore.",
+  "problem": "Schedules feel full even when people cannot name where the week went. Seeing all 168 hours stacked side by side exposes silent time leaks immediately.",
+  "analogy": "Think of it like emptying your whole closet onto the bed so you see what actually takes up the space.",
   "ingredients": {
-    "staticData": [
-      "4 weekly archetype presets in week-store.js",
-      "12 curated analog anchors in js/data/presets.js"
-    ],
-    "liveFeeds": [
-      "None — 100% client-side"
-    ],
-    "storagePrivacy": "Saves your weekly blocks locally in localStorage['the_168_lab_week_v1']."
+    "staticData": "Four contrasting weekly lifestyle archetypes and standard life category buckets.",
+    "liveFeeds": "Runs 100% offline directly in your browser.",
+    "storagePrivacy": "Your allocated hours save privately in browser memory and sync with the rest of The 168 Lab."
   },
   "howItWorksSteps": [
-    "Loads your saved blocks (or default Screen-Leaking preset) from week-store.js.",
-    "Sums durations across 5 waking categories plus sleep to calculate Committed Load %, Screen Share %, and Open Margin.",
-    "Classifies your week into 1 of 4 honest states and sets a direct workbench jump button to the matching remedy tab.",
-    "Lets you click any block to edit day, start time, duration, joy, and drop cost, or export recurring .ics / Google Calendar events."
+    {
+      "title": "Load a realistic starting preset",
+      "detail": "Pick one of four everyday week archetypes to populate the bar immediately."
+    },
+    {
+      "title": "Adjust hours across core buckets",
+      "detail": "Drag sleep, work, commute, care, and recovery sliders while watching total allocated hours approach 168."
+    },
+    {
+      "title": "Inspect remaining margin or overdraft",
+      "detail": "Highlights honest free margin or warns immediately when commitments cross 168 hours."
+    }
   ],
+  "workedExample": "Load the Overbooked Parent archetype and trim 4 hours of fragmented errands to see true unscheduled recovery jump visibly on the stacked bar.",
   "keyFormulas": [
-    "Over-Packed if Committed Load >= 72% OR Open Margin < 12h (when Screen < 14h)",
-    "Screen-Leaking if Passive Screen >= 14h/wk OR >= 34% of free waking hours",
-    "Under-Scheduled if Committed Load < 48% AND Analog < 8h AND Open Margin >= 28h"
+    {
+      "name": "Remaining Weekly Margin",
+      "plain": "Subtracts all allocated category hours from 168 to expose hidden overdrafts or breathing room."
+    }
   ],
   "elements": [
     {
       "selector": "#presetChips",
-      "label": "4 Realistic Week Presets",
-      "kind": "control",
-      "whereItLives": "projects/week-168-canvas/js/main.js",
-      "explanation": "Loads four contrasting 168-hour archetypes in one tap so visitors feel the diagnostic immediately."
+      "name": "4 Realistic Week Presets",
+      "kind": "Button",
+      "whatItDoes": "Loads four contrasting 168 hour archetypes in one tap so visitors feel the budget physics immediately.",
+      "behindTheScenes": "Applies a pre balanced bucket profile and redraws the stacked bar and summary counters.",
+      "designPattern": "One tap scenario presets eliminating cold start friction."
     },
     {
       "selector": "#stackedBar",
-      "label": "168-Hour Stacked Physics Bar",
-      "kind": "chart",
-      "whereItLives": "projects/week-168-canvas/js/main.js",
-      "explanation": "Visualizes every hour of the 168-hour budget as proportional color-coded segments."
-    },
-    {
-      "selector": "#verdictBox",
-      "label": "Busyness Compass & Action Router",
-      "kind": "scorecard",
-      "whereItLives": "projects/week-168-canvas/js/main.js",
-      "explanation": "Declares your current state and routes you directly to the workbench tab built to fix it."
-    },
-    {
-      "selector": "#weekGrid",
-      "label": "Interactive 7-Day Schedule Grid",
-      "kind": "canvas",
-      "whereItLives": "projects/week-168-canvas/js/main.js",
-      "explanation": "Displays Mon–Sun blocks chronologically (switching to Day Tabs on phones) with click-to-edit and calendar export."
+      "name": "168 Hour Stacked Physics Bar",
+      "kind": "Visual / Chart",
+      "whatItDoes": "Visualizes every hour of the weekly budget as proportional color coded segments.",
+      "behindTheScenes": "Normalizes each bucket's hours against 168 and updates segment widths smoothly on every drag.",
+      "designPattern": "Proportional budget bar making fixed capacity constraints unmistakable."
     }
   ],
   "files": [
-    "projects/week-168-canvas/index.html",
-    "projects/week-168-canvas/styles.css",
-    "projects/week-168-canvas/js/main.js",
-    "projects/week-168-canvas/js/data/presets.js"
+    {
+      "path": "Canvas Layout",
+      "role": "Interface Layer",
+      "plain": "Pairs preset chips, category sliders, and the live stacked bar."
+    },
+    {
+      "path": "Archetype Presets",
+      "role": "Data Layer",
+      "plain": "Stores realistic weekly profiles and category colors."
+    },
+    {
+      "path": "Conservation Math",
+      "role": "Logic Layer",
+      "plain": "Enforces 168 hour math and syncs changes across sibling tools."
+    }
   ],
-  "buildRecipe": "Store weekly blocks as an array of {day, startHour, duration, category, joy, consequence} objects; compute sums on every change; render day columns and a modal editor.",
-  "spreadsheetEquivalent": "A table of weekly blocks feeding SUMIF formulas for each category and a stacked 100% horizontal bar chart.",
+  "buildRecipe": [
+    "Visualize fixed budgets proportionally so users see crowding rather than just reading raw numbers.",
+    "Include relatable starting presets so visitors can tweak a realistic baseline instead of entering 10 numbers from scratch.",
+    "Flag overdraft states clearly the moment allocations pass the physical weekly ceiling."
+  ],
+  "spreadsheetEquivalent": "Like a 100% stacked horizontal bar chart tied to a single column of weekly hours summing against 168.",
   "guidePath": "/docs/guides/week-168-canvas-guide.md"
 }

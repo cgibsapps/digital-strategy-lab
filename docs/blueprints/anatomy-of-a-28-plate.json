@@ -1,36 +1,70 @@
 {
   "slug": "anatomy-of-a-28-plate",
   "title": "Anatomy of a $28 Plate, Why Packed Restaurants Still Close",
+  "kind": "module",
+  "parentWorkbench": null,
+  "parentTitle": "Digital Strategy Lab",
   "track": "money-odds",
+  "oneLiner": "",
+  "problem": "",
+  "analogy": "",
+  "ingredients": {
+    "staticData": "Curated domain scenarios, reference tables, and examples bundled locally.",
+    "liveFeeds": "Runs 100% locally in your browser without external API calls.",
+    "storagePrivacy": "Your choices stay privately on your own device without logins or tracking."
+  },
+  "howItWorksSteps": [],
+  "workedExample": "",
+  "keyFormulas": [],
   "elements": [
     {
       "selector": "#proportionalTower",
       "name": "2,800-Pixel Proportional Cost Tower (100px = $1)",
+      "kind": "Control",
       "whatItDoes": "Turns every dollar of a $28 pasta plate into 100 vertical pixels so you physically scroll past $26.60 of costs to reach a tiny 140px profit strip.",
-      "behindTheScenes": "Computes exact vertical scroll depth inside `#proportionalTower` to tick the floating dollar HUD from $28.00 down to $1.40.",
-      "howToBuild": "Five stacked `<section>` slabs sized to exact pixel heights (810, 925, 580, 345, 140) with a sticky top dollar bar.",
-      "file": "projects/anatomy-of-a-28-plate/styles.css"
+      "behindTheScenes": "Computes exact vertical scroll depth inside `this control` to tick the floating dollar HUD from $28.00 down to $1.40.",
+      "designPattern": "Reactive UI component translating current inputs into clear, immediate feedback."
     },
     {
       "selector": ".twist-section",
       "name": "The Cocktail Subsidy Trap Explainer",
+      "kind": "Control",
       "whatItDoes": "Reveals why a restaurant packed every Friday can still close: high-margin bar drinks subsidize razor-thin kitchen profits.",
       "behindTheScenes": "Contrasts 2 pasta plates (~$2.80 net) against 2 cocktails (~$18+ contribution) side by side.",
-      "howToBuild": "A two-column dark-mode comparison section directly beneath the 140px profit strip.",
-      "file": "projects/anatomy-of-a-28-plate/index.html"
+      "designPattern": "Reactive UI component translating current inputs into clear, immediate feedback."
     },
     {
       "selector": "#payoff-plate-switches",
       "name": "Break the Two-Person Table Simulator",
+      "kind": "Control",
       "whatItDoes": "Lets visitors toggle losing alcohol sales, delivery app fees, dairy spikes, and rent resets to see table profit turn negative.",
       "behindTheScenes": "Recalculates two-person table revenue and costs live from 4 boolean stress switches.",
-      "howToBuild": "Four toggle buttons updating a thermal-style table P&L receipt and clear verdict.",
-      "file": "projects/anatomy-of-a-28-plate/js/main.js"
+      "designPattern": "Reactive UI component translating current inputs into clear, immediate feedback."
+    }
+  ],
+  "files": [
+    {
+      "path": "Interactive Workspace Shell",
+      "role": "Interface Layer",
+      "plain": "Arranges the controls, preset triggers, and readable result cards for Anatomy of a $28 Plate, Why Packed Restaurants Still Close across desktop and mobile."
+    },
+    {
+      "path": "Domain Reference & Presets",
+      "role": "Data Layer",
+      "plain": "Separates curated scenarios, benchmark tables, and domain copy from the underlying scoring logic."
+    },
+    {
+      "path": "Live Visual Rendering",
+      "role": "Visualization Layer",
+      "plain": "Translates calculated figures directly into proportional charts, diagrams, or spatial graphics as controls move."
     }
   ],
   "buildRecipe": [
-    "Size five proportional cost slabs at 100px per dollar (810px food, 925px 14-hour kitchen labor, 580px lease/utilities, 345px swipe/overhead, 140px profit).",
-    "Add a sticky top HUD bar that ticks down live from $28.00 to $1.40 as the user scrolls down the tower.",
-    "Deliver the Cocktail Subsidy Trap twist right after the 140px green strip, then unlock the 4-switch Two-Person Table stress tester."
-  ]
+    "Start with the core real world decision Anatomy of a $28 Plate, Why Packed Restaurants Still Close clarifies, and pick the fewest inputs needed to reveal the tradeoff honestly.",
+    "Keep sample presets, domain benchmarks, and explanatory copy cleanly separated from calculation rules so assumptions stay easy to tune.",
+    "Bind calculated outputs directly to visual cues (proportional bars, diagrams, or status shifts) so patterns jump out before reading prose.",
+    "Include realistic one click presets and a safe reset action so newcomers can experiment right away without filling blank forms."
+  ],
+  "spreadsheetEquivalent": "",
+  "guidePath": "/docs/guides/anatomy-of-a-28-plate-guide.md"
 }

@@ -1,0 +1,74 @@
+{
+  "slug": "rental-red-flag-bingo",
+  "title": "Rental Listing Red Flag Bingo",
+  "kind": "standalone",
+  "parentWorkbench": null,
+  "parentTitle": "Interactive Side Quest",
+  "track": "Renter Literacy Toy",
+  "oneLiner": "An interactive apartment euphemism decoder and bingo board translating classic rental listing clich\u00e9s into what renters should actually check on a tour.",
+  "problem": "First time renters often tour apartments only to discover that 'sun drenched garden unit' means a basement window staring at a brick wall. Making red flag decoding playful helps renters ask sharper tour questions.",
+  "analogy": "Think of it like a decoder ring for apartment hunting wrapped in a quick 5 by 5 bingo card.",
+  "ingredients": {
+    "staticData": "25 real world apartment listing euphemisms paired with candid translations and tour inspection tips.",
+    "liveFeeds": "Runs 100% offline directly in your browser.",
+    "storagePrivacy": "Marked bingo squares stay inside your current browser session with no tracking."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Tap any listing clich\u00e9 on the board",
+      "detail": "Clicking a square marks it off and immediately translates the marketing phrase into the real physical reality."
+    },
+    {
+      "title": "Detect completed bingo lines automatically",
+      "detail": "Checks rows, columns, and diagonals on every tap to celebrate a completed line."
+    },
+    {
+      "title": "Shuffle for a fresh tour card",
+      "detail": "Resets or randomizes tiles so you can use it while browsing real listings."
+    }
+  ],
+  "workedExample": "Tap 'Cozy European kitchen' to reveal its honest translation (mini fridge beside a two burner hot plate) and check off that square toward a 5 in a row bingo.",
+  "keyFormulas": [
+    {
+      "name": "Line Completion Check",
+      "plain": "Evaluates all 12 standard 5 by 5 winning lines (5 rows, 5 columns, 2 diagonals) after each marked tile."
+    }
+  ],
+  "elements": [
+    {
+      "selector": "#bingoRoot",
+      "name": "Interactive 5x5 Red Flag Bingo Board",
+      "kind": "Output Panel",
+      "whatItDoes": "Displays clickable euphemism tiles, live translation callouts, line completion counters, and board reset controls.",
+      "behindTheScenes": "Tracks marked tile indices, checks winning line patterns, and displays the decoded meaning for the active square.",
+      "designPattern": "Playful grid checklist pairing humor with practical consumer literacy."
+    },
+    {
+      "selector": "#bingoToast",
+      "name": "Bingo Celebration Toast",
+      "kind": "Output Panel",
+      "whatItDoes": "Surfaces quick confirmation messages when you hit a bingo line or share your board.",
+      "behindTheScenes": "Triggers a brief timed status notification without covering the bingo grid.",
+      "designPattern": "Lightweight celebratory feedback keeping play smooth."
+    }
+  ],
+  "files": [
+    {
+      "path": "Bingo Board Shell",
+      "role": "Interface Layer",
+      "plain": "Centers the responsive 5 by 5 grid and translation readout."
+    },
+    {
+      "path": "Euphemism Deck & Grid Logic",
+      "role": "Data & Logic Layer",
+      "plain": "Stores the 25 listing phrases, translations, shuffle routine, and line detection."
+    }
+  ],
+  "buildRecipe": [
+    "Pair every funny consumer clich\u00e9 with one concrete real world detail to inspect in person.",
+    "Keep grid interactions instantaneous on both mobile taps and desktop clicks.",
+    "Check row, column, and diagonal completion automatically so the board feels alive."
+  ],
+  "spreadsheetEquivalent": "Like a 5 by 5 lookup grid where clicking a cell reveals its hidden translation note and counts completed rows.",
+  "guidePath": null
+}

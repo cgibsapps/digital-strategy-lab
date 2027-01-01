@@ -4,7 +4,7 @@
   "kind": "module",
   "parentWorkbench": "our-human-batteries",
   "parentTitle": "Our Human Batteries",
-  "track": "Track 04 • Everyday Life & Culture",
+  "track": "Track 04 \u2022 Everyday Life & Culture",
   "oneLiner": "Map your biological alertness wave from chronotype, morning outdoor light, and evening screen exposure, then drag workday blocks to crush calendar friction.",
   "problem": "Most calendars put routine email during morning analytical peaks and schedule hard strategy inside the biological 2:30 PM dip.",
   "analogy": "Think of your workday like sailing: putting deep work inside your morning peak sails with the wind, while forcing strategy at 2:30 PM rows straight into the tide.",
@@ -24,22 +24,22 @@
     },
     {
       "title": "Step 3: Compute Dim-Light Melatonin Onset (DLMO)",
-      "detail": "Places natural melatonin rise ~14.25 hours after biological wake and adds 28–62 minutes of delay if bright evening LEDs are active."
+      "detail": "Places natural melatonin rise ~14.25 hours after biological wake and adds 28, 62 minutes of delay if bright evening LEDs are active."
     },
     {
-      "title": "Step 4: Score calendar block friction (0–100)",
+      "title": "Step 4: Score calendar block friction (0, 100)",
       "detail": "Evaluates where each draggable work block lands on your curve so moving Deep Strategy to Peak immediately cuts your Friction Score."
     }
   ],
-  "workedExample": "A 7:00 AM Intermediate chronotype with 5m morning light and bright evening screens has an analytical peak around 9:00 AM–12:00 PM and DLMO delayed past 10:15 PM. Hitting 'Optimize My Day' shifts Deep Strategy into Peak and Admin into the 2:00 PM trough, cutting Calendar Friction from ~78 down to ~12.",
+  "workedExample": "A 7:00 AM Intermediate chronotype with 5m morning light and bright evening screens has an analytical peak around 9:00 AM, 12:00 PM and DLMO delayed past 10:15 PM. Hitting 'Optimize My Day' shifts Deep Strategy into Peak and Admin into the 2:00 PM trough, cutting Calendar Friction from ~78 down to ~12.",
   "keyFormulas": [
     {
       "name": "Biological Anchor",
-      "formula": "BioWake = WakeTime + ChronotypeOffset − (MorningLightAdvance × 0.5)"
+      "plain": ""
     },
     {
       "name": "DLMO Timing",
-      "formula": "DLMO = BioWake + 14.25 hrs + EveningScreenDelay"
+      "plain": ""
     }
   ],
   "elements": [
@@ -47,10 +47,9 @@
       "selector": "#circMorningLux",
       "name": "Morning Outdoor Light Slider",
       "kind": "Range Slider",
-      "whatItDoes": "Adjusts minutes of outdoor daylight within 60 minutes of waking (0–45 min).",
+      "whatItDoes": "Adjusts minutes of outdoor daylight within 60 minutes of waking (0, 45 min).",
       "behindTheScenes": "Advances circadian phase up to 30 minutes and boosts daytime alertness amplitude.",
-      "howToBuild": "HTML input[type=range] bound to an input event calling renderAll().",
-      "whereItLives": "projects/circadian-focus-mapper/index.html"
+      "designPattern": "Continuous range input paired with immediate recalculation so trade offs feel tangible as you drag."
     },
     {
       "selector": "#circEveSeg",
@@ -58,8 +57,7 @@
       "kind": "Segmented Control",
       "whatItDoes": "Compares Dim/Warm evening lighting vs. Bright Overhead LEDs & Screens after 9 PM.",
       "behindTheScenes": "Adds 0m, 28m, or 62m delay to Dim-Light Melatonin Onset (DLMO).",
-      "howToBuild": "Three toggle buttons updating eveningLux state.",
-      "whereItLives": "projects/circadian-focus-mapper/js/main.js"
+      "designPattern": "Reactive UI component translating current inputs into clear, immediate feedback."
     },
     {
       "selector": "#circChartSvg",
@@ -67,8 +65,7 @@
       "kind": "Interactive SVG",
       "whatItDoes": "Displays color-coded biological zones above 4 draggable workday calendar bars.",
       "behindTheScenes": "Pointer events snap dragged block centers to 15-minute increments and recompute friction.",
-      "howToBuild": "SVG timeline with shaded zone <rect>s and pointer-captured block <g> elements.",
-      "whereItLives": "projects/circadian-focus-mapper/js/main.js"
+      "designPattern": "Data driven visual display turning raw figures into immediate spatial intuition."
     },
     {
       "selector": "#circOptimizeBtn",
@@ -76,34 +73,39 @@
       "kind": "Action Button",
       "whatItDoes": "Auto-places all 4 blocks into their ideal biological windows with 20m morning light.",
       "behindTheScenes": "Calls CircadianMath.computeOptimalStarts(wave) to minimize total drag.",
-      "howToBuild": "Assign each block's start time to its matched zone window start.",
-      "whereItLives": "projects/circadian-focus-mapper/js/main.js"
+      "designPattern": "Direct action trigger wired to a single clear state transition or scenario preset."
     }
   ],
-  "fileMap": [
+  "files": [
     {
-      "path": "projects/circadian-focus-mapper/index.html",
-      "role": "Layout & Light Controls"
+      "path": "Interactive Workspace Shell",
+      "role": "Interface Layer",
+      "plain": "Arranges the controls, preset triggers, and readable result cards for Circadian Light & Focus Window Mapper across desktop and mobile."
     },
     {
-      "path": "projects/circadian-focus-mapper/js/data/circadianPresets.js",
-      "role": "Workday Blocks & Presets"
+      "path": "Domain Reference & Presets",
+      "role": "Data Layer",
+      "plain": "Separates curated scenarios, benchmark tables, and domain copy from the underlying scoring logic."
     },
     {
-      "path": "projects/circadian-focus-mapper/js/utils/circadianMath.js",
-      "role": "Two-Process Wave & Friction Scorer"
+      "path": "Rules & Calculation Model",
+      "role": "Logic Layer",
+      "plain": "Transforms user inputs, toggles, and selections into live scores, rankings, or structured outputs."
     },
     {
-      "path": "projects/circadian-focus-mapper/js/main.js",
-      "role": "SVG Swimlane Drag Controller"
+      "path": "Live Visual Rendering",
+      "role": "Visualization Layer",
+      "plain": "Translates calculated figures directly into proportional charts, diagrams, or spatial graphics as controls move."
     }
   ],
-  "buildSteps": [
-    "Define 4 workday block types and their ideal biological zone.",
-    "Compute an alertness curve across 5 AM–Midnight using Gaussian peak/trough waves.",
-    "Score each block against the curve and wire pointer dragging + .ics export."
+  "buildRecipe": [
+    "Start with the core real world decision Circadian Light & Focus Window Mapper clarifies, and pick the fewest inputs needed to reveal the tradeoff honestly.",
+    "Keep sample presets, domain benchmarks, and explanatory copy cleanly separated from calculation rules so assumptions stay easy to tune.",
+    "Bind calculated outputs directly to visual cues (proportional bars, diagrams, or status shifts) so patterns jump out before reading prose.",
+    "Include realistic one click presets and a safe reset action so newcomers can experiment right away without filling blank forms."
   ],
   "spreadsheetEquivalent": "A 15-minute time table calculating an alertness index plus IF formulas checking whether each calendar block overlaps Peak or Trough hours.",
+  "guidePath": "/docs/guides/circadian-focus-mapper-guide.md",
   "jargonTerms": [
     "Circadian Rhythm",
     "Chronotype",

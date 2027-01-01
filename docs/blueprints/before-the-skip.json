@@ -1,28 +1,62 @@
 {
   "slug": "before-the-skip",
   "title": "Before the Skip, The 30-Second Cliff (Synced Audio)",
+  "kind": "module",
+  "parentWorkbench": null,
+  "parentTitle": "Digital Strategy Lab",
   "track": "discovery-matchers",
+  "oneLiner": "",
+  "problem": "",
+  "analogy": "",
+  "ingredients": {
+    "staticData": "Curated domain scenarios, reference tables, and examples bundled locally.",
+    "liveFeeds": "Runs 100% locally in your browser without external API calls.",
+    "storagePrivacy": "Your choices stay privately on your own device without logins or tracking."
+  },
+  "howItWorksSteps": [],
+  "workedExample": "",
+  "keyFormulas": [],
   "elements": [
     {
       "selector": ".perfect-dock",
       "name": "Synced 'Perfect' YouTube Audio Dock",
+      "kind": "Control",
       "whatItDoes": "Plays Mike Posner & Matthew Schuler's official audio for 'Perfect' and locks the waveform playhead to real elapsed song time.",
       "behindTheScenes": "Loads YouTube IFrame API (`QtcrAzpNvNw`) on click and polls `player.getCurrentTime()` inside `requestAnimationFrame`.",
-      "howToBuild": "A compact play/restart bar controlling a collapsible YouTube IFrame container.",
-      "file": "projects/before-the-skip/js/main.js"
+      "designPattern": "Reactive UI component translating current inputs into clear, immediate feedback."
     },
     {
       "selector": "#waveCanvas",
       "name": "Live 0:30 Cliff Waveform Canvas",
+      "kind": "Control",
       "whatItDoes": "Visualizes intro length compression across eras and tracks the live playhead crossing the crimson 0:30 payout wall.",
       "behindTheScenes": "Redraws 92 dynamic amplitude bars on a HiDPI HTML5 Canvas every scroll tick or audio poll frame.",
-      "howToBuild": "An HTML5 `<canvas>` driven by era data and live playhead seconds.",
-      "file": "projects/before-the-skip/js/main.js"
+      "designPattern": "Reactive UI component translating current inputs into clear, immediate feedback."
+    }
+  ],
+  "files": [
+    {
+      "path": "Interactive Workspace Shell",
+      "role": "Interface Layer",
+      "plain": "Arranges the controls, preset triggers, and readable result cards for Before the Skip, The 30-Second Cliff (Synced Audio) across desktop and mobile."
+    },
+    {
+      "path": "Domain Reference & Presets",
+      "role": "Data Layer",
+      "plain": "Separates curated scenarios, benchmark tables, and domain copy from the underlying scoring logic."
+    },
+    {
+      "path": "Live Visual Rendering",
+      "role": "Visualization Layer",
+      "plain": "Translates calculated figures directly into proportional charts, diagrams, or spatial graphics as controls move."
     }
   ],
   "buildRecipe": [
-    "Add a 1-click Play 'Perfect' & Scroll dock in the hero and sticky studio deck to respect browser autoplay rules.",
-    "Load the YouTube IFrame Player API lazily on click and sync `getCurrentTime()` directly to the Canvas waveform playhead.",
-    "Keep the optional 30-second Web Audio synth pacing contrast on the final screen as an instant zero-network comparison."
-  ]
+    "Start with the core real world decision Before the Skip, The 30-Second Cliff (Synced Audio) clarifies, and pick the fewest inputs needed to reveal the tradeoff honestly.",
+    "Keep sample presets, domain benchmarks, and explanatory copy cleanly separated from calculation rules so assumptions stay easy to tune.",
+    "Bind calculated outputs directly to visual cues (proportional bars, diagrams, or status shifts) so patterns jump out before reading prose.",
+    "Include realistic one click presets and a safe reset action so newcomers can experiment right away without filling blank forms."
+  ],
+  "spreadsheetEquivalent": "",
+  "guidePath": "/docs/guides/before-the-skip-guide.md"
 }

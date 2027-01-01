@@ -1,0 +1,66 @@
+{
+  "slug": "survive-open-house",
+  "title": "Survive the Open House",
+  "kind": "standalone",
+  "parentWorkbench": null,
+  "parentTitle": "Interactive Side Quest",
+  "track": "Agent Scenario Simulator",
+  "oneLiner": "A branching 3 round open house simulation testing how real estate agents handle tricky Fair Housing questions, awkward pricing pushback, and buyer objections with calm compliance.",
+  "problem": "Reading static Fair Housing compliance PDFs rarely prepares agents for real awkward questions whispered across a kitchen island during a crowded Sunday open house.",
+  "analogy": "Think of it like a choose your own adventure rehearsal for the exact conversations that make new agents freeze up.",
+  "ingredients": {
+    "staticData": "Three realistic open house scenarios with multiple response choices, compliance grading, and coaching takeaways.",
+    "liveFeeds": "Runs 100% offline directly in your browser.",
+    "storagePrivacy": "Choices stay strictly in temporary browser memory with no logins."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Face a live open house curveball",
+      "detail": "Each round drops you into a specific room and timestamp with a realistic buyer or neighbor question."
+    },
+    {
+      "title": "Pick how you respond in the moment",
+      "detail": "Choose between tempting risky shortcuts, stiff robotic dodges, or calm compliant answers."
+    },
+    {
+      "title": "Review compliance and trust impact",
+      "detail": "Immediate coaching feedback shows why a response protects Fair Housing standards while still helping the buyer."
+    }
+  ],
+  "workedExample": "When a buyer asks a borderline neighborhood demographic question at the kitchen island, choosing objective data pointers over subjective steering keeps you compliant and helpful.",
+  "keyFormulas": [
+    {
+      "name": "Trust & Compliance Meters",
+      "plain": "Tracks both buyer rapport and Fair Housing compliance so neither gets sacrificed for the other."
+    }
+  ],
+  "elements": [
+    {
+      "selector": "#ohRoot",
+      "name": "Branching Open House Scenario Stage",
+      "kind": "Output Panel",
+      "whatItDoes": "Walks through all three timed open house moments, response buttons, coaching breakdowns, and final summary.",
+      "behindTheScenes": "Advances round state, updates compliance and rapport scores, and renders tailored coaching feedback per answer.",
+      "designPattern": "Short scenario based micro learning game replacing passive policy slides."
+    }
+  ],
+  "files": [
+    {
+      "path": "Scenario Frame",
+      "role": "Interface Layer",
+      "plain": "Provides clean story card layout and readable choice buttons."
+    },
+    {
+      "path": "Dialogue & Coaching Engine",
+      "role": "Data & Logic Layer",
+      "plain": "Holds the three open house scenes, choice branches, and compliance coaching notes."
+    }
+  ],
+  "buildRecipe": [
+    "Write dialogue options that sound like things real people actually blurt out under pressure, not obvious textbook caricatures.",
+    "Track two realistic tensions (such as helpful rapport vs strict compliance) so players feel the real trade off.",
+    "Deliver concise coaching right after each choice while the exact question is still fresh."
+  ],
+  "spreadsheetEquivalent": "Like a 3 step branching decision tree mapping each buyer question to response options, compliance flags, and coaching notes.",
+  "guidePath": null
+}

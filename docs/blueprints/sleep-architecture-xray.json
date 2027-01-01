@@ -4,7 +4,7 @@
   "kind": "module",
   "parentWorkbench": "our-human-batteries",
   "parentTitle": "Our Human Batteries",
-  "track": "Track 04 • Everyday Life & Culture",
+  "track": "Track 04 \u2022 Everyday Life & Culture",
   "oneLiner": "Dial evening alcohol, drink timing, bedroom temperature, late meals, and a pre-bed warm shower to watch an 8-hour Sleep Stage Hypnogram expose how nightcaps shred second-half REM.",
   "problem": "Because alcohol acts as a quick sedative, millions of people believe nightcaps help them sleep, missing the 3:30 AM rebound awakenings and REM collapse happening 4 hours later.",
   "analogy": "Think of a nightcap like slamming a door shut quickly with a flimsy latch: you get inside 9 minutes faster, but the door keeps rattling open from 3 AM until dawn.",
@@ -16,7 +16,7 @@
   "howItWorksSteps": [
     {
       "title": "Step 1: Estimate residual alcohol & thermal load at lights-out",
-      "detail": "Adjusts drink count by clearance hours before bed (~0.55 drinks/hr buffer) and computes bedroom temperature excess above 68°F."
+      "detail": "Adjusts drink count by clearance hours before bed (~0.55 drinks/hr buffer) and computes bedroom temperature excess above 68\u00b0F."
     },
     {
       "title": "Step 2: Model Sleep Onset vs. 48-epoch Sleep Architecture",
@@ -27,15 +27,15 @@
       "detail": "Toggling a warm shower 90m pre-bed simulates peripheral vasodilation dumping core heat, speeding onset and deepening Cycle 1 N3."
     }
   ],
-  "workedExample": "In the Friday 2-Drink Nightcap preset (2 drinks finished 1.5h pre-bed, 70°F room), Sleep Onset drops to ~11 minutes, yet second-half REM collapses well below the 20–25% target with 3+ mid-night awakenings. Switching to Cool Sanctuary (0 drinks, 66°F, warm shower) lifts Restorative Score above 90/100.",
+  "workedExample": "In the Friday 2-Drink Nightcap preset (2 drinks finished 1.5h pre-bed, 70\u00b0F room), Sleep Onset drops to ~11 minutes, yet second-half REM collapses well below the 20, 25% target with 3+ mid-night awakenings. Switching to Cool Sanctuary (0 drinks, 66\u00b0F, warm shower) lifts Restorative Score above 90/100.",
   "keyFormulas": [
     {
       "name": "Residual Alcohol Load",
-      "formula": "Residual = max(0, Drinks − max(0, HoursPreBed − 0.5) × 0.55)"
+      "plain": ""
     },
     {
       "name": "Restorative Sleep Score",
-      "formula": "Score = 32 + DeepWeight + REMWeight − (MidNightWakes × 6.5) − OnsetPenalty"
+      "plain": ""
     }
   ],
   "elements": [
@@ -43,19 +43,17 @@
       "selector": "#sxDrinksSlider",
       "name": "Evening Alcohol Slider",
       "kind": "Range Slider",
-      "whatItDoes": "Adjusts 0–4 standard drinks to contrast faster sedation onset against second-half REM loss.",
-      "behindTheScenes": "Increases residual alcohol load, suppressing REM epochs and inserting 3–6 AM rebound wakes.",
-      "howToBuild": "Range input 0..4 updating cfg.drinks and re-running simulateNight().",
-      "whereItLives": "projects/sleep-architecture-xray/index.html"
+      "whatItDoes": "Adjusts 0, 4 standard drinks to contrast faster sedation onset against second-half REM loss.",
+      "behindTheScenes": "Increases residual alcohol load, suppressing REM epochs and inserting 3, 6 AM rebound wakes.",
+      "designPattern": "Continuous range input paired with immediate recalculation so trade offs feel tangible as you drag."
     },
     {
       "selector": "#sxTempSlider",
       "name": "Bedroom Temperature Slider",
       "kind": "Range Slider",
-      "whatItDoes": "Tests bedroom temps from 60°F to 78°F against the 65°F–68°F core-cooling sweet spot.",
-      "behindTheScenes": "Excess heat above 68°F trims early Deep N3 epochs and adds thermal micro-awakenings.",
-      "howToBuild": "Range input 60..78 feeding thermal excess penalties.",
-      "whereItLives": "projects/sleep-architecture-xray/index.html"
+      "whatItDoes": "Tests bedroom temps from 60\u00b0F to 78\u00b0F against the 65\u00b0F, 68\u00b0F core-cooling sweet spot.",
+      "behindTheScenes": "Excess heat above 68\u00b0F trims early Deep N3 epochs and adds thermal micro-awakenings.",
+      "designPattern": "Continuous range input paired with immediate recalculation so trade offs feel tangible as you drag."
     },
     {
       "selector": "#sxShowerToggle",
@@ -63,8 +61,7 @@
       "kind": "Toggle Switch",
       "whatItDoes": "Models the counterintuitive Warm Bath Effect that cools core body temp faster.",
       "behindTheScenes": "Trims sleep onset by 5 minutes and strengthens Cycle 1 Deep N3.",
-      "howToBuild": "Styled checkbox modifying onsetMin and early Deep epoch depth.",
-      "whereItLives": "projects/sleep-architecture-xray/index.html"
+      "designPattern": "Binary rule toggle isolating one assumption at a time for clean side by side comparison."
     },
     {
       "selector": "#sxHypnoSvg",
@@ -72,34 +69,39 @@
       "kind": "Interactive SVG",
       "whatItDoes": "Visualizes all 48 10-minute sleep epochs across Awake, REM, Light, and Deep N3 anchored to your bedtime.",
       "behindTheScenes": "Maps each epoch stage to a Y-level, connects a stepped path, and draws color-coded epoch bars.",
-      "howToBuild": "Loop over a 48-element stage array plotting horizontal <rect> segments.",
-      "whereItLives": "projects/sleep-architecture-xray/js/main.js"
+      "designPattern": "Data driven visual display turning raw figures into immediate spatial intuition."
     }
   ],
-  "fileMap": [
+  "files": [
     {
-      "path": "projects/sleep-architecture-xray/index.html",
-      "role": "Night Controls, Composition Bar & Hypnogram"
+      "path": "Interactive Workspace Shell",
+      "role": "Interface Layer",
+      "plain": "Arranges the controls, preset triggers, and readable result cards for Nightcap, Room Temp & Sleep Architecture X-Ray across desktop and mobile."
     },
     {
-      "path": "projects/sleep-architecture-xray/js/data/sleepXrayPresets.js",
-      "role": "3 Night Presets"
+      "path": "Domain Reference & Presets",
+      "role": "Data Layer",
+      "plain": "Separates curated scenarios, benchmark tables, and domain copy from the underlying scoring logic."
     },
     {
-      "path": "projects/sleep-architecture-xray/js/utils/sleepXrayMath.js",
-      "role": "48-Epoch Hypnogram & Score Engine"
+      "path": "Rules & Calculation Model",
+      "role": "Logic Layer",
+      "plain": "Transforms user inputs, toggles, and selections into live scores, rankings, or structured outputs."
     },
     {
-      "path": "projects/sleep-architecture-xray/js/main.js",
-      "role": "Stepped SVG Hypnogram Renderer"
+      "path": "Live Visual Rendering",
+      "role": "Visualization Layer",
+      "plain": "Translates calculated figures directly into proportional charts, diagrams, or spatial graphics as controls move."
     }
   ],
-  "buildSteps": [
-    "Represent an 8-hour night as 48 10-minute epochs across 4 sleep stages.",
-    "Apply alcohol timing, room temperature, warm shower, and late-meal rules to the epochs.",
-    "Render a stepped SVG hypnogram plus a 4-stage horizontal composition bar."
+  "buildRecipe": [
+    "Start with the core real world decision Nightcap, Room Temp & Sleep Architecture X-Ray clarifies, and pick the fewest inputs needed to reveal the tradeoff honestly.",
+    "Keep sample presets, domain benchmarks, and explanatory copy cleanly separated from calculation rules so assumptions stay easy to tune.",
+    "Bind calculated outputs directly to visual cues (proportional bars, diagrams, or status shifts) so patterns jump out before reading prose.",
+    "Include realistic one click presets and a safe reset action so newcomers can experiment right away without filling blank forms."
   ],
   "spreadsheetEquivalent": "A 48-row epoch table (10-min intervals) mapping stage labels (Deep=0, Light=1, REM=2, Awake=3) into a stepped line chart.",
+  "guidePath": "/docs/guides/sleep-architecture-xray-guide.md",
   "jargonTerms": [
     "Sleep Architecture",
     "Hypnogram",

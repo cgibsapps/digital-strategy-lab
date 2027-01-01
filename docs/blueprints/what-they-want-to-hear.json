@@ -1,28 +1,62 @@
 {
   "slug": "what-they-want-to-hear",
   "title": "What They Want to Hear, Editorial Voice Essay",
+  "kind": "module",
+  "parentWorkbench": null,
+  "parentTitle": "Digital Strategy Lab",
   "track": "clear-stories",
+  "oneLiner": "",
+  "problem": "",
+  "analogy": "",
+  "ingredients": {
+    "staticData": "Curated domain scenarios, reference tables, and examples bundled locally.",
+    "liveFeeds": "Runs 100% locally in your browser without external API calls.",
+    "storagePrivacy": "Your choices stay privately on your own device without logins or tracking."
+  },
+  "howItWorksSteps": [],
+  "workedExample": "",
+  "keyFormulas": [],
   "elements": [
     {
       "selector": "#artifactSheet",
       "name": "Sticky Live Document & Signal Gauges",
+      "kind": "Control",
       "whatItDoes": "Shows a real human draft eroding into corporate AI fog as approval-seeking prompts strip out personal voice.",
       "behindTheScenes": "`onBeatChange` swaps stage prose, toggles sterile corporate-blue styling, and animates Human Signal from 94% down to 16%.",
-      "howToBuild": "A sticky left-hand document card synced to tall narrative beat cards on the right.",
-      "file": "projects/what-they-want-to-hear/js/main.js"
+      "designPattern": "Reactive UI component translating current inputs into clear, immediate feedback."
     },
     {
       "selector": "#payoff-voice-switchboard",
       "name": "Put Yourself Back in the Draft Switchboard",
+      "kind": "Control",
       "whatItDoes": "Lets visitors flip 3 personal-voice switches (Real Detail, Actual Stand, Cut Hedges) to rescue a bland AI paragraph.",
       "behindTheScenes": "Rebuilds the preview paragraph cleanly from boolean switch states and recalculates Human Signal.",
-      "howToBuild": "Three `aria-pressed` switch buttons plus a 1-click checklist copy helper.",
-      "file": "projects/what-they-want-to-hear/js/main.js"
+      "designPattern": "Binary rule toggle isolating one assumption at a time for clean side by side comparison."
+    }
+  ],
+  "files": [
+    {
+      "path": "Interactive Workspace Shell",
+      "role": "Interface Layer",
+      "plain": "Arranges the controls, preset triggers, and readable result cards for What They Want to Hear, Editorial Voice Essay across desktop and mobile."
+    },
+    {
+      "path": "Domain Reference & Presets",
+      "role": "Data Layer",
+      "plain": "Separates curated scenarios, benchmark tables, and domain copy from the underlying scoring logic."
+    },
+    {
+      "path": "Live Visual Rendering",
+      "role": "Visualization Layer",
+      "plain": "Translates calculated figures directly into proportional charts, diagrams, or spatial graphics as controls move."
     }
   ],
   "buildRecipe": [
-    "Keep the intro and all human drafts completely free of hyphens and decorative dashes so em-dashes stand out sharply as an AI rewrite tell.",
-    "Pin the live document card and diagnostic gauges while scrolling beats narrate Pass 1, Pass 2, and the Tool-vs-Replacement fork.",
-    "Unlock the Put Yourself Back in the Draft switchboard on the final screen."
-  ]
+    "Start with the core real world decision What They Want to Hear, Editorial Voice Essay clarifies, and pick the fewest inputs needed to reveal the tradeoff honestly.",
+    "Keep sample presets, domain benchmarks, and explanatory copy cleanly separated from calculation rules so assumptions stay easy to tune.",
+    "Bind calculated outputs directly to visual cues (proportional bars, diagrams, or status shifts) so patterns jump out before reading prose.",
+    "Include realistic one click presets and a safe reset action so newcomers can experiment right away without filling blank forms."
+  ],
+  "spreadsheetEquivalent": "",
+  "guidePath": "/docs/guides/what-they-want-to-hear-guide.md"
 }

@@ -1,55 +1,101 @@
 {
   "slug": "the-168-lab",
-  "title": "The 168 Lab",
-  "oneLiner": "An 8-module, 2-wing life organization workbench that maps your 168-hour week, swaps screen drift for real interests, prunes low-joy clutter, and exports analog blocks to your calendar.",
+  "title": "The 168 Lab: Time Reality & Attention Workbench",
+  "kind": "workbench",
+  "parentWorkbench": null,
+  "parentTitle": "Digital Strategy Lab",
+  "track": "Daily Life & Energy",
+  "oneLiner": "A 5 module weekly time physics workbench where every yes, commute, open tab, and screen habit gets measured honestly against the fixed 168 hours in a week.",
+  "problem": "People try to fix overwhelmed weeks with willpower instead of arithmetic. Because every week holds exactly 168 hours, putting sleep, work, care, and attention leaks on one shared ledger turns guilt into clear choices.",
+  "analogy": "Think of it like a household checking account for hours: you cannot spend 195 hours out of a 168 hour balance without overdrafting your sleep or sanity.",
   "ingredients": {
-    "staticData": [
-      "4 realistic weekly presets",
-      "12 curated analog anchors",
-      "24 energy-matched screen replacements",
-      "8 realistic 'New Yes' presets",
-      "10 open-tab clutter seeds & 6 errand presets"
-    ],
-    "liveFeeds": [
-      "None — runs 100% offline in the browser for $0/mo"
-    ],
-    "storagePrivacy": "All weekly blocks and open tabs stay in localStorage (the_168_lab_week_v1 and the_168_lab_open_tabs_v1). Nothing is sent to a server."
+    "staticData": "Realistic weekly time archetypes, attention switching penalties, priority filters, and screen habit prompts.",
+    "liveFeeds": "Runs 100% offline directly in your browser.",
+    "storagePrivacy": "Your shared weekly hour budget persists privately inside your own browser with no accounts."
   },
   "howItWorksSteps": [
-    "The workbench shell loads assets/lab-workbench.js (v2.0), which reads the-168-lab from assets/lab-workbench-registry.js and builds a 2-Wing Switcher (Wing 01: 4 Audit & Rebalance modules · Wing 02: 4 Rhythm & Clear Headspace modules).",
-    "All 5 new modules share one live store (/projects/the-168-lab/shared/week-store.js) so edits in one tab instantly update every other tab via browser storage events.",
-    "Three existing lab tools (analog-button, anti-algorithm-learning-diet, ordinary-tuesday-architect) are co-mounted directly from their existing /projects/<slug>/ folders with zero code duplication.",
-    "calendar-export.js generates valid RFC 5545 .ics calendar files and Google Calendar URLs entirely client-side."
+    {
+      "title": "Map your real 168 hour baseline",
+      "detail": "Start in Wing 01 by allocating sleep, work, care, and logistics across the fixed 168 hour bar."
+    },
+    {
+      "title": "Test trade offs before saying yes",
+      "detail": "Simulate what a new weekly commitment actually displaces and prune low joy obligations cleanly."
+    },
+    {
+      "title": "Protect focus rhythm and attention",
+      "detail": "Move into Wing 02 to quantify context switching costs and design realistic screen swaps."
+    }
   ],
+  "workedExample": "Start with a 50 hour workweek plus 56 hours of sleep and 28 hours of household care; adding a 6 hour side project visibly squeezes remaining recovery hours on the shared ledger.",
   "keyFormulas": [
-    "Waking Hours = 168 - (Sleep Hours / Night × 7)",
-    "Committed Load % = (Work + Admin + Commitments) / Waking Hours × 100",
-    "Annual Screen Waking Days = (Weekly Screen Hours × 52) / 16",
-    "Open Margin = max(0, 168 - Sleep - Work - Admin - Commitments - Screen - Analog)"
+    {
+      "name": "Fixed 168 Hour Conservation",
+      "plain": "Every hour added to one category must come directly out of another bucket because a week cannot exceed 168 hours."
+    }
+  ],
+  "modulesOverview": [
+    {
+      "title": "168 Hour Week Canvas",
+      "desc": "Visualizes every hour of the week as a proportional physics bar with realistic archetypes."
+    },
+    {
+      "title": "Yes Tradeoff Simulator",
+      "desc": "Forces every new commitment to show what it displaces before you agree."
+    },
+    {
+      "title": "Priority & Joy Pruner",
+      "desc": "Sorts weekly commitments by genuine return versus quiet obligation drag."
+    },
+    {
+      "title": "Open Tabs Attention Batcher",
+      "desc": "Shows how frequent context switching quietly taxes deep work hours."
+    },
+    {
+      "title": "Screen Swap Prober",
+      "desc": "Replaces reflexive phone scrolling triggers with realistic low friction alternatives."
+    }
   ],
   "elements": [
     {
       "selector": "#wbModuleNav",
-      "label": "2-Wing Module Switcher",
-      "kind": "navigation",
-      "whereItLives": "projects/the-168-lab/index.html + assets/lab-workbench.js",
-      "explanation": "Switches cleanly between Wing 01 (Audit & Rebalance) and Wing 02 (Rhythm & Clear Headspace) while keeping each iframe alive."
+      "name": "2 Wing Module Switcher",
+      "kind": "Navigation",
+      "whatItDoes": "Switches smoothly between Wing 01 (Audit & Rebalance) and Wing 02 (Rhythm & Clear Headspace) without losing edits.",
+      "behindTheScenes": "Keeps each embedded module alive while syncing shared weekly context across tabs.",
+      "designPattern": "Keep alive tabbed workbench shell organizing related personal models under one roof."
     },
     {
       "selector": "#wbStage",
-      "label": "Live Keep-Alive Module Stage",
-      "kind": "stage",
-      "whereItLives": "projects/the-168-lab/index.html",
-      "explanation": "Hosts the active module iframe and auto-resizes height with ResizeObserver so there are zero double scrollbars."
+      "name": "Live Keep Alive Module Stage",
+      "kind": "Output Panel",
+      "whatItDoes": "Hosts the active time or attention tool cleanly sized to the screen without double scrollbars.",
+      "behindTheScenes": "Dynamically tracks embedded content height and preserves user inputs when switching wings.",
+      "designPattern": "Auto sizing modular host stage unifying five focused tools."
     }
   ],
   "files": [
-    "projects/the-168-lab/index.html",
-    "projects/the-168-lab/shared/week-store.js",
-    "projects/the-168-lab/shared/calendar-export.js",
-    "projects/the-168-lab/shared/168-theme.css"
+    {
+      "path": "Workbench Shell",
+      "role": "Interface Layer",
+      "plain": "Connects both wings, shared weekly context, and guided tour onboarding."
+    },
+    {
+      "path": "Shared Weekly Ledger",
+      "role": "State Layer",
+      "plain": "Keeps the 168 hour budget consistent as you jump across all five modules."
+    },
+    {
+      "path": "Five Focused Simulators",
+      "role": "Logic Layer",
+      "plain": "Each module isolates one time or attention mechanic cleanly."
+    }
   ],
-  "buildRecipe": "1) Define one shared JSON state contract for a 168-hour week. 2) Build modular vanilla HTML/CSS/JS pages that import the shared store. 3) Register all 8 modules (5 new + 3 co-mounted) in assets/lab-workbench-registry.js.",
-  "spreadsheetEquivalent": "A 7-column weekly timetable sheet with a SUMIF table totaling hours per category, an IF formula classifying your Busyness Zone, and a separate sheet ranking commitments by Joy vs. Drop Cost.",
+  "buildRecipe": [
+    "Anchor every personal productivity tool on a hard physical constraint (168 hours) rather than endless to do lists.",
+    "Share one lightweight baseline store across modules so users never re enter their weekly schedule five times.",
+    "Split complex life audits into two short wings so visitors tackle one tension at a time."
+  ],
+  "spreadsheetEquivalent": "Like a 5 tab personal time budget workbook where Tab 1 sums strictly to 168 hours and Tabs 2 to 5 test trade offs against that balance.",
   "guidePath": "/docs/guides/the-168-lab-guide.md"
 }

@@ -1,57 +1,66 @@
 {
   "slug": "screen-swap-prober",
-  "title": "Screen-Time Swap & Interest Prober",
-  "oneLiner": "Audits passive screen windows from your week, probes your real energy and curiosity, and swaps phone hours 1-for-1 onto your calendar.",
+  "title": "Screen Swap Prober",
+  "kind": "module",
+  "parentWorkbench": "the-168-lab",
+  "parentTitle": "The 168 Lab",
+  "track": "Daily Life & Energy",
+  "oneLiner": "Identifies the specific mood and time triggers behind reflexive phone scrolling and matches them with realistic, low friction offline swaps.",
+  "problem": "Generic advice like 'just delete social media' fails because scrolling fills real moments of fatigue, boredom, or transition. Matching each specific trigger to an equally easy offline alternative actually sticks.",
+  "analogy": "Think of it like keeping fresh fruit at eye level on the counter instead of lecturing yourself to ignore the cookie jar.",
   "ingredients": {
-    "staticData": [
-      "24 energy-matched anti-cliché replacements in js/data/replacements.js",
-      "5 scroll-trigger labels & 8 curiosity domains"
-    ],
-    "liveFeeds": [
-      "None — 100% client-side"
-    ],
-    "storagePrivacy": "Reads and updates screen/analog blocks inside localStorage['the_168_lab_week_v1']."
+    "staticData": "Common daily scroll triggers (post work crash, waiting in line, late night wind down) paired with realistic energy matched offline swaps.",
+    "liveFeeds": "Runs 100% offline directly in your browser.",
+    "storagePrivacy": "Selected triggers and swap plans stay locally in your browser."
   },
   "howItWorksSteps": [
-    "Filters your shared WeekStore for passive screen blocks and plots annual waking days lost on a 52-tile SVG chart.",
-    "Lets you pick a target screen window and tag why it happens (e.g., Late-Night Rabbit Hole vs. Post-Work Decompression).",
-    "Scores 24 curated offline swaps against your selected energy level, mode, budget, domains, and trigger window.",
-    "Clicking Swap Into Window trims or replaces the screen block live in WeekStore and generates instant .ics / Google Calendar links."
+    {
+      "title": "Pinpoint your real scroll triggers",
+      "detail": "Select the exact times of day and energy states when your thumb automatically reaches for a feed."
+    },
+    {
+      "title": "Match swaps to realistic energy",
+      "detail": "Pairs tired moments with truly easy offline resets rather than unrealistic chores."
+    },
+    {
+      "title": "Estimate reclaimed screen hours",
+      "detail": "Shows how swapping even two daily scroll windows adds up across a month."
+    }
   ],
+  "workedExample": "Swapping a 25 minute post work couch scroll for putting on one vinyl record or stepping outside for a 10 minute walk reclaims over 12 hours a month without willpower fights.",
   "keyFormulas": [
-    "Annual Waking Days Lost = (Weekly Screen Hours × 52) / 16",
-    "Window Fit Score = Energy Match (35) + Mode (20) + Domain (22) + Trigger Match (18) + Cost (15)"
+    {
+      "name": "Energy Matched Substitution",
+      "plain": "Filters suggested offline alternatives to match the user's current fatigue level so swaps feel inviting instead of punishing."
+    }
   ],
   "elements": [
     {
-      "selector": "#dividendSvgWrap",
-      "label": "52-Tile Annual Waking Days Chart",
-      "kind": "chart",
-      "whereItLives": "projects/screen-swap-prober/js/main.js",
-      "explanation": "Turns abstract weekly screen hours into tangible 16-hour waking days spent per year."
-    },
-    {
-      "selector": "#screenWindowList",
-      "label": "Live Screen-Window Selector",
-      "kind": "input",
-      "whereItLives": "projects/screen-swap-prober/js/main.js",
-      "explanation": "Pulls your actual screen blocks from Tab 01 and lets you tag the exact trigger moment."
-    },
-    {
-      "selector": "#matchGrid",
-      "label": "Energy-Matched Swap Cards",
-      "kind": "results",
-      "whereItLives": "projects/screen-swap-prober/js/main.js",
-      "explanation": "Ranks realistic offline replacements and swaps them straight onto your weekly grid."
+      "selector": "main",
+      "name": "Trigger & Offline Swap Matcher",
+      "kind": "Output Panel",
+      "whatItDoes": "Maps your highest friction scrolling windows to realistic offline alternatives and totals reclaimed hours.",
+      "behindTheScenes": "Filters swap ideas by trigger context and energy level, updating monthly reclaimed time live.",
+      "designPattern": "Trigger based habit replacement builder avoiding guilt driven screen limits."
     }
   ],
   "files": [
-    "projects/screen-swap-prober/index.html",
-    "projects/screen-swap-prober/styles.css",
-    "projects/screen-swap-prober/js/main.js",
-    "projects/screen-swap-prober/js/data/replacements.js"
+    {
+      "path": "Swap Prober UI",
+      "role": "Interface Layer",
+      "plain": "Presents trigger cards, energy filters, and personalized swap summaries."
+    },
+    {
+      "path": "Trigger & Swap Catalog",
+      "role": "Data & Logic Layer",
+      "plain": "Pairs realistic daily fatigue moments with low friction offline alternatives."
+    }
   ],
-  "buildRecipe": "Maintain a tagged catalog of offline swaps; compute a weighted match score whenever preference chips or target windows change; mutate the shared week array on swap.",
-  "spreadsheetEquivalent": "A filtered VLOOKUP / weighted-score table matching activity attributes against your selected energy and time window.",
+  "buildRecipe": [
+    "Focus habit tools on specific environmental triggers and energy levels rather than raw self control.",
+    "Ensure suggested alternatives take under 60 seconds to start so they truly compete with unlocking a phone.",
+    "Show realistic monthly reclaimed time to make small daily swaps feel tangible."
+  ],
+  "spreadsheetEquivalent": "Like a lookup table matching Daily Trigger + Energy Level to a tailored Offline Alternative and minutes reclaimed.",
   "guidePath": "/docs/guides/screen-swap-prober-guide.md"
 }

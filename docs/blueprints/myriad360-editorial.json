@@ -1,85 +1,115 @@
 {
   "slug": "myriad360-editorial",
-  "title": "Myriad360 Editorial",
+  "title": "Technical Story & SME Editorial Desk (Myriad360)",
   "kind": "workbench",
   "parentWorkbench": null,
-  "parentTitle": "Digital Strategy Lab",
-  "track": "Unlisted & Special Workbenches",
-  "oneLiner": "Interactive browser workbench for Myriad360 Editorial, built with client-side HTML, CSS, and JavaScript.",
-  "problem": "Gives visitors a hands-on way to explore Myriad360 Editorial without logins or server round-trips.",
-  "analogy": "Think of it like an interactive notebook where every tab or control updates the live view right in your browser.",
+  "parentTitle": "Unlisted Application Prototype",
+  "track": "Technical Storytelling & Editorial Ops",
+  "hideCopyButton": true,
+  "originalityNotice": "Built by Christian Gibson specifically for a Myriad360 technical editorial conversation using synthetic infrastructure briefs. Please check in before reusing.",
+  "oneLiner": "An unlisted 5 tool editorial command desk turning 15 minute solutions architect brain dumps across Enterprise AI, Cybersecurity, Cloud, and Modern Data Centers into accurate stories for CISOs, IT architects, and sales teams.",
+  "problem": "Technical marketing breaks when busy engineers are dragged into hour long interviews or when designers receive walls of jargon filled text. Pairing short extraction prompts, an accuracy lock, a 4 audience translator, and a live clich\u00e9 auditor solves both bottlenecks.",
+  "analogy": "Think of it like an optical prism sitting on a copy editor's desk: one verified beam of engineering facts splits cleanly into four tailored lenses without letting buzzword dust through.",
   "ingredients": {
-    "staticData": "Built-in scenario and reference data stored inside js/data.js.",
-    "liveFeeds": "None \u2014 runs 100% client-side in the browser.",
-    "storagePrivacy": "Saved locally in your browser's localStorage with zero accounts or tracking."
+    "staticData": "Four synthetic practice scenarios (Enterprise AI, Zero Trust, Cloud, Modern Data Center), four 15 minute interview kits, editorial queue items, clich\u00e9 audit rules, and two editorial desk break games.",
+    "liveFeeds": "Runs 100% locally in your browser with synthetic scenarios and no private client records or CMS credentials.",
+    "storagePrivacy": "Edits, queue stages, and interview notes stay locally inside your browser with instant reset."
   },
   "howItWorksSteps": [
     {
-      "title": "Load initial state",
-      "detail": "Restores saved browser state or loads the default preset."
+      "title": "Translate one verified dump across four readers",
+      "detail": "Tool 01 splits a single architect briefing into CISO, IT Architect, Sales Discovery, and Client Story views while stripping vendor fluff."
     },
     {
-      "title": "Respond to controls",
-      "detail": "Recomputes metrics and re-renders active panels on every click or input."
+      "title": "Lock external exports until SMEs verify claims",
+      "detail": "Technical claims remain gated behind live SME sign off checkboxes so unverified latency or cost numbers never slip into sales decks."
     },
     {
-      "title": "Persist & export",
-      "detail": "Saves progress locally and supports copy or reset actions."
+      "title": "Hand off clean visual specs and audit drafts",
+      "detail": "Tool 03 pairs word capped copy blocks with a 5 node architecture diagram spec, while Tool 05 highlights clich\u00e9s and missing numeric proof live."
     }
   ],
-  "workedExample": "Switch tabs or toggle a preset to watch counters, badges, and cards update immediately.",
+  "workedExample": "Open Enterprise AI in Tool 01, run the 4 Audience Translator, check all three SME accuracy boxes to unlock export, then jump to Tool 05 to watch the Red Pen Auditor score and clean a bloated vendor pitch.",
   "keyFormulas": [
     {
-      "name": "Active State Sync",
-      "plain": "Current tab + selected preset + user toggles -> deterministic UI render."
+      "name": "Editorial Honesty Score",
+      "plain": "Starts at 100 and deducts points for each detected corporate clich\u00e9 plus missing concrete numbers or timelines."
+    },
+    {
+      "name": "Accuracy Lock Rule",
+      "plain": "External copy export stays disabled until every flagged technical claim on the active scenario is checked off."
     }
   ],
   "elements": [
     {
-      "name": "Primary Navigation Tabs",
-      "kind": "Navigation",
-      "whatItDoes": "Switches between the main tools and desk-break views inside this workbench.",
-      "behindTheScenes": "Updates activeTab state, toggles panel visibility, and persists the choice.",
-      "howToBuild": "Use role='tablist' buttons with data-tab attributes and a single renderAll() dispatcher.",
-      "whereItLives": "projects/myriad360-editorial/index.html + js/main.js"
+      "selector": "#dualViewWrap",
+      "name": "Selective Editorial vs Buyer Switch",
+      "kind": "Toggle",
+      "whatItDoes": "Toggles Tabs 01 and 02 between Editorial Desk View and Buyer & Sales View while keeping Tabs 03 to 05 editorial only.",
+      "behindTheScenes": "Adapts visible drafting notes and accuracy locks depending on whether you are editing or presenting finished copy.",
+      "designPattern": "Dual audience editorial switch separating behind the scenes verification from finished buyer prose."
     },
     {
-      "name": "Reset Controls",
-      "kind": "Action",
-      "whatItDoes": "Clears local edits and restores the starting sample data.",
-      "behindTheScenes": "Removes the localStorage key and re-runs defaultState().",
-      "howToBuild": "Bind a click handler to localStorage.removeItem(STORAGE_KEY) followed by renderAll().",
-      "whereItLives": "projects/myriad360-editorial/js/main.js"
+      "selector": "#runPrismBtn",
+      "name": "4 Audience Story Translator",
+      "kind": "Button",
+      "whatItDoes": "Transforms one dense architect note into distinct CISO, IT Architect, Sales Discovery, and Client Story cuts.",
+      "behindTheScenes": "Activates the multi reader comparison stage while preserving shared proof points across all four tabs.",
+      "designPattern": "Single source multi audience content prism preventing drift across marketing and sales assets."
+    },
+    {
+      "selector": "#panel-interview",
+      "name": "15 Minute SME Extraction Builder",
+      "kind": "Input",
+      "whatItDoes": "Loads five targeted 3 minute questions per practice area with live note capture so engineers never face blank docs.",
+      "behindTheScenes": "Stores notes per question in browser state and formats them into a clean copyable briefing.",
+      "designPattern": "Timeboxed structured interview guide designed to respect busy technical experts."
+    },
+    {
+      "selector": "#panel-handoff",
+      "name": "Source to Design Handoff Pack",
+      "kind": "Visual / Chart",
+      "whatItDoes": "Displays a clean 5 node visual architecture flow alongside strict word capped Hero, Callout, and Proof copy blocks.",
+      "behindTheScenes": "Draws a responsive vector node diagram from the active scenario and bundles copy caps for one click designer handoff.",
+      "designPattern": "Visual first editorial spec bridging writers and graphic designers cleanly."
+    },
+    {
+      "selector": "#panel-redpen",
+      "name": "Buzzword & Proof Point Red Pen Auditor",
+      "kind": "Input",
+      "whatItDoes": "Highlights corporate clich\u00e9s, warns when concrete numeric proof is missing, and offers one click direct replacements.",
+      "behindTheScenes": "Scans live text against a curated clich\u00e9 rulebook and checks for verifiable figures before computing an honesty score.",
+      "designPattern": "Real time interactive editorial linter demonstrating editing judgment live."
     }
   ],
   "files": [
     {
-      "path": "projects/myriad360-editorial/index.html",
-      "role": "Structure",
-      "plain": "Page shell, tabs, panels, and tooltip/drawer hooks."
+      "path": "Editorial Desk Shell",
+      "role": "Interface Layer",
+      "plain": "Houses the 5 editorial tools, Desk Break Lab, accuracy status tiles, and selective dual view toggle."
     },
     {
-      "path": "projects/myriad360-editorial/styles.css",
-      "role": "Styling",
-      "plain": "Scoped layout, palette, and responsive rules."
+      "path": "Practice Scenarios & Rulebook",
+      "role": "Data Layer",
+      "plain": "Stores the four infrastructure scenarios, interview kits, queue items, and red pen audit rules."
     },
     {
-      "path": "projects/myriad360-editorial/js/data.js",
-      "role": "Data",
-      "plain": "Synthetic scenarios, presets, and labels."
+      "path": "Prism & Red Pen Engine",
+      "role": "Logic Layer",
+      "plain": "Powers multi audience switching, accuracy lock gating, SVG diagram rendering, and live text auditing."
     },
     {
-      "path": "projects/myriad360-editorial/js/main.js",
-      "role": "Logic",
-      "plain": "State management, rendering, and event listeners."
+      "path": "Local Session Store",
+      "role": "Storage & Privacy",
+      "plain": "Preserves notes and edits privately in the browser with one click reset."
     }
   ],
   "buildRecipe": [
-    "Create projects/myriad360-editorial/ with index.html, styles.css, js/data.js, and js/main.js.",
-    "Define scenario data in js/data.js using ES module exports.",
-    "Wire tab switching, localStorage persistence, and reset controls in js/main.js.",
-    "Include /assets/lab-jargon-tooltips.css and /assets/lab-jargon-tooltips.js in index.html."
+    "Center technical content ops on short structured SME extraction rather than sprawling unguided interviews.",
+    "Keep one verified set of technical facts at the root and branch audience tone outward so sales and engineering never contradict each other.",
+    "Enforce clear word count caps and node diagrams before handing copy to graphic designers.",
+    "Build simple automated checks for empty jargon and missing numeric proof so editing standards stay visible."
   ],
-  "spreadsheetEquivalent": "Each tab corresponds to a worksheet, and each toggle or preset updates summary cells immediately.",
+  "spreadsheetEquivalent": "Like an editorial production tracker paired with a 4 column audience matrix and a conditional formatting sheet flagging banned buzzwords.",
   "guidePath": "/docs/guides/myriad360-editorial-guide.md"
 }

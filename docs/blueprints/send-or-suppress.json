@@ -1,10 +1,10 @@
 {
   "slug": "send-or-suppress",
-  "title": "“Send or Suppress?” Deliverability Game",
+  "title": "\u201cSend or Suppress?\u201d Deliverability Game",
   "kind": "module",
   "parentWorkbench": "email-lifecycle-studio",
   "parentTitle": "Email & Lifecycle Marketing Studio",
-  "track": "Track 06 • Website & Email Checkers",
+  "track": "Track 06 \u2022 Website & Email Checkers",
   "oneLiner": "Six fast stakeholder scenarios protecting a 2-million-subscriber list from spam-folder traps, balancing inbox reputation, revenue, and unsubscribe risk.",
   "problem": "During big revenue pushes, stakeholders regularly ask email teams to resend to non-openers, blast dormant 3-year-old lists, or ship heavy image-only layouts, risking Gmail/Yahoo spam-folder penalties that hurt every future send.",
   "analogy": "Think of it like a home inspector walking through a website or email campaign with a flashlight before launch day, catching broken DNS records, missing redirects, or spam triggers before visitors ever see them.",
@@ -16,7 +16,7 @@
   "howItWorksSteps": [
     {
       "title": "Step 1: Load built-in defaults & listen for your choices",
-      "detail": "When “Send or Suppress?” Deliverability Game opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
+      "detail": "When \u201cSend or Suppress?\u201d Deliverability Game opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
     },
     {
       "title": "Step 2: Translate your inputs through the underlying rules",
@@ -38,41 +38,28 @@
       "selector": "main",
       "name": "Interactive Workspace & Presets",
       "kind": "Workspace",
-      "whatItDoes": "Holds the dynamically rendered presets, sliders, toggles, and live results for “Send or Suppress?” Deliverability Game.",
+      "whatItDoes": "Holds the dynamically rendered presets, sliders, toggles, and live results for \u201cSend or Suppress?\u201d Deliverability Game.",
       "behindTheScenes": "Because this module renders its interactive controls dynamically via JavaScript, turn on Live Element X-Ray above to automatically place numbered inspection badges on every button, slider, and chart currently visible on screen.",
-      "howToBuild": "Keep an empty <main id=\"app\"> shell in HTML, write a render(state) function that builds interactive controls from your data array, and attach event listeners to re-render on every change.",
-      "whereItLives": "projects/send-or-suppress/index.html + js/main.js"
+      "designPattern": "Reactive workspace stage that updates live controls and readouts from one unified state model."
     }
   ],
   "files": [
     {
-      "path": "projects/send-or-suppress/index.html",
-      "role": "The Skeleton (HTML)",
-      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+      "path": "Interactive Workspace Shell",
+      "role": "Interface Layer",
+      "plain": "Arranges the controls, preset triggers, and readable result cards for \u201cSend or Suppress?\u201d Deliverability Game across desktop and mobile."
     },
     {
-      "path": "projects/send-or-suppress/js/data/scenariosData.js",
-      "role": "Built-In Fact Sheet (Data)",
-      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
-    },
-    {
-      "path": "projects/send-or-suppress/js/main.js",
-      "role": "The Traffic Cop (Controller)",
-      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
-    },
-    {
-      "path": "projects/send-or-suppress/styles.css",
-      "role": "Paint & Layout (CSS)",
-      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+      "path": "Domain Reference & Presets",
+      "role": "Data Layer",
+      "plain": "Separates curated scenarios, benchmark tables, and domain copy from the underlying scoring logic."
     }
   ],
   "buildRecipe": [
-    "Create a new folder named send-or-suppress/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
-    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
-    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/scenariosData.js) so changing words or weights never risks breaking code.",
-    "Write one clean calculation function that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).",
-    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
-    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+    "Start with the core real world decision \u201cSend or Suppress?\u201d Deliverability Game clarifies, and pick the fewest inputs needed to reveal the tradeoff honestly.",
+    "Keep sample presets, domain benchmarks, and explanatory copy cleanly separated from calculation rules so assumptions stay easy to tune.",
+    "Surface clear verdicts and side by side comparisons right beside controls so cause and effect feel immediate.",
+    "Include realistic one click presets and a safe reset action so newcomers can experiment right away without filling blank forms."
   ],
   "spreadsheetEquivalent": "Maintain a checklist table where each technical check returns PASS/WARN/FAIL via =IF(), then sum the failed critical checks at the top to output a GO / HOLD launch verdict.",
   "guidePath": "/docs/guides/send-or-suppress-guide.md"

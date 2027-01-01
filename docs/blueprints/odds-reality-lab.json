@@ -4,7 +4,7 @@
   "kind": "module",
   "parentWorkbench": "sports-reality-lab",
   "parentTitle": "Sports Reality & Probability Lab",
-  "track": "Track 02 • Honest Money, Odds & Deals",
+  "track": "Track 02 \u2022 Honest Money, Odds & Deals",
   "oneLiner": "Decode American betting lines (-2000 to +2000), strip the house cut off live games, stack up to 25 parlay legs, and run 100 simulated tickets to see how fast longshot parlays hit lottery odds.",
   "problem": "Sportsbooks display cryptic numbers like -240 or +650 that obscure true win probabilities and hidden house cuts, while flashy multi-leg parlays disguise how fast your real chance of cashing collapses.",
   "analogy": "Think of Odds Reality Lab like an X-ray scale for sports betting lines, peeling off the sportsbook's hidden fee (vig) and comparing flashy multi-leg parlays to everyday coin flips and lottery odds.",
@@ -35,7 +35,7 @@
       "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
     }
   ],
-  "workedExample": "A -110 / -110 point spread implies 52.38% + 52.38% = 104.76% total probability. That extra 4.76% is the house's built-in vig (about 4.54% hold). Stack four -110 legs into a parlay and the true hit chance drops to 0.50⁴ = 6.25% (1 in 16), while the sportsbook fee compounds on every leg.",
+  "workedExample": "A -110 / -110 point spread implies 52.38% + 52.38% = 104.76% total probability. That extra 4.76% is the house's built-in vig (about 4.54% hold). Stack four -110 legs into a parlay and the true hit chance drops to 0.50\u2074 = 6.25% (1 in 16), while the sportsbook fee compounds on every leg.",
   "keyFormulas": [],
   "elements": [
     {
@@ -44,75 +44,41 @@
       "kind": "Workspace",
       "whatItDoes": "Holds the dynamically rendered presets, sliders, toggles, and live results for Sports Odds-to-Reality & Parlay Lab.",
       "behindTheScenes": "Because this module renders its interactive controls dynamically via JavaScript, turn on Live Element X-Ray above to automatically place numbered inspection badges on every button, slider, and chart currently visible on screen.",
-      "howToBuild": "Keep an empty <main id=\"app\"> shell in HTML, write a render(state) function that builds interactive controls from your data array, and attach event listeners to re-render on every change.",
-      "whereItLives": "projects/odds-reality-lab/index.html + js/main.js"
+      "designPattern": "Reactive workspace stage that updates live controls and readouts from one unified state model."
     }
   ],
   "files": [
     {
-      "path": "projects/odds-reality-lab/index.html",
-      "role": "The Skeleton (HTML)",
-      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+      "path": "Interactive Workspace Shell",
+      "role": "Interface Layer",
+      "plain": "Arranges the controls, preset triggers, and readable result cards for Sports Odds-to-Reality & Parlay Lab across desktop and mobile."
     },
     {
-      "path": "projects/odds-reality-lab/js/components/liveLinesCard.js",
-      "role": "Screen Painter (UI Component)",
-      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+      "path": "Domain Reference & Presets",
+      "role": "Data Layer",
+      "plain": "Separates curated scenarios, benchmark tables, and domain copy from the underlying scoring logic."
     },
     {
-      "path": "projects/odds-reality-lab/js/components/lotteryScale.js",
-      "role": "Screen Painter (UI Component)",
-      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+      "path": "Rules & Calculation Model",
+      "role": "Logic Layer",
+      "plain": "Transforms user inputs, toggles, and selections into live scores, rankings, or structured outputs."
     },
     {
-      "path": "projects/odds-reality-lab/js/components/parlayInsights.js",
-      "role": "Screen Painter (UI Component)",
-      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+      "path": "Live Visual Rendering",
+      "role": "Visualization Layer",
+      "plain": "Translates calculated figures directly into proportional charts, diagrams, or spatial graphics as controls move."
     },
     {
-      "path": "projects/odds-reality-lab/js/components/parlayLab.js",
-      "role": "Screen Painter (UI Component)",
-      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
-    },
-    {
-      "path": "projects/odds-reality-lab/js/components/singleOddsCard.js",
-      "role": "Screen Painter (UI Component)",
-      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
-    },
-    {
-      "path": "projects/odds-reality-lab/js/data/oddsData.js",
-      "role": "Built-In Fact Sheet (Data)",
-      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
-    },
-    {
-      "path": "projects/odds-reality-lab/js/main.js",
-      "role": "The Traffic Cop (Controller)",
-      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
-    },
-    {
-      "path": "projects/odds-reality-lab/js/services/oddsService.js",
-      "role": "Data & Sync Bridge (Service)",
-      "plain": "Handles talking to browser localStorage or free public APIs/Edge Functions, with graceful offline fallbacks."
-    },
-    {
-      "path": "projects/odds-reality-lab/js/utils/oddsMath.js",
-      "role": "The Calculator Brain (Logic)",
-      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: escapeHtml, normalizeAmericanOdds, formatAmerican, americanToImpliedProb, americanToDecimal, decimalToAmerican."
-    },
-    {
-      "path": "projects/odds-reality-lab/styles.css",
-      "role": "Paint & Layout (CSS)",
-      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+      "path": "Live Feed & Edge Bridge",
+      "role": "External Data Layer",
+      "plain": "Connects optional live public or edge endpoints with clean fallback defaults so the screen never stalls offline."
     }
   ],
   "buildRecipe": [
-    "Create a new folder named odds-reality-lab/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
-    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
-    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/oddsData.js) so changing words or weights never risks breaking code.",
-    "Write one clean calculation function modeled after ensureSimResult() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).",
-    "Add an async fetch() helper to pull the live JSON feed, wrapped in a try/catch block that falls back to your built-in sample data if offline.",
-    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
-    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+    "Start with the core real world decision Sports Odds-to-Reality & Parlay Lab clarifies, and pick the fewest inputs needed to reveal the tradeoff honestly.",
+    "Keep sample presets, domain benchmarks, and explanatory copy cleanly separated from calculation rules so assumptions stay easy to tune.",
+    "Bind calculated outputs directly to visual cues (proportional bars, diagrams, or status shifts) so patterns jump out before reading prose.",
+    "Treat live external data feeds as progressive enhancements backed by clean fallback data and clear loading states."
   ],
   "spreadsheetEquivalent": "Put your inputs (price, fees, win chance, volume) in cells B2:B8, write your unit-economics or expected-value math in B10:B14, and add a small two-column sensitivity table to see what happens when assumptions move.",
   "guidePath": "/docs/guides/odds-reality-lab-guide.md"

@@ -2904,7 +2904,7 @@
             }
             const script = document.createElement('script');
             script.id = 'lab-blueprint-script';
-            script.src = '/assets/lab-blueprint-drawer.js?v=mobile1';
+            script.src = '/assets/lab-blueprint-drawer.js?v=2027v2';
             script.defer = true;
             document.head.appendChild(script);
         } catch { /* ignore */ }

@@ -10,62 +10,55 @@
   "analogy": "Think of it like reading the full nutritional label on two restaurants instead of just comparing the appetizer price, putting money, waking time, space, and real-world community on one honest receipt.",
   "ingredients": {
     "staticData": "projects/place-ledger/data/placeBenchmarks.js stores 12 walkable cities, 8 car-dependent benchmarks, 4 household presets (including honest suburb/remote counter-cases), and late-2026 AAA car and 7.15% mortgage baselines.",
-    "liveFeeds": "None: runs 100% offline inside your browser with zero external API keys, zero server costs, and instant response.",
+    "liveFeeds": "None: runs 100% offline inside your browser with no external API keys, no server costs, and instant response.",
     "storagePrivacy": "100% private in browser localStorage under key cgibsonlab_suite_ctx_place-ledger_v1. No logins, no tracking, 1-click Reset."
   },
   "howItWorksSteps": [
     {
       "title": "Step 1: Load Shared Place Profile & Household Presets",
-      "detail": "On load, js/main.js hydrates your saved PlaceProfile (income, adults, walkable city, car-dependent area, planning horizon) from localStorage and checks the URL for ?module= or ?embed=true."
+      "detail": "On load, js/the underlying model hydrates your saved PlaceProfile (income, adults, walkable city, car-dependent area, planning horizon) from localStorage and checks the URL for ?module= or ?embed=true."
     },
     {
       "title": "Step 2: Run Pure Math Engines Across All 4 Modules",
-      "detail": "Moving any slider or painting any 6x6 block tile calls pure helper functions (computeWorthItAnalysis, computeRentBuySimulation, computeCarVsTransit, evaluateSandboxGrid) with zero mystery weights."
+      "detail": "Moving any slider or painting any 6x6 block tile calls pure helper functions (computeWorthItAnalysis, computeRentBuySimulation, computeCarVsTransit, evaluateSandboxGrid) with no mystery weights."
     },
     {
       "title": "Step 3: Check Honest Guardrails & Tipping Points",
       "detail": "Each engine tests candid counter-cases: computing the Renter Discipline tipping point, the paid-off used-car break-even weekly mileage, and neighborhood foot-traffic viability alerts."
     },
     {
-      "title": "Step 4: Repaint Crisp Inline SVGs & Enable 1-Click Brief Exports",
-      "detail": "Every chart (Worth-It Quadrant, 3-Line Net Worth Curve, Break-Even Mileage Curve, and 36-tile Spatial Grid) renders in lightweight inline SVG with zero external chart libraries and instant clipboard exports."
+      "title": "Step 4: Repaint Clear Inline SVGs & Enable 1-Click Brief Exports",
+      "detail": "Every chart (Worth-It Quadrant, 3-Line Net Worth Curve, Break-Even Mileage Curve, and 36-tile Spatial Grid) renders in lightweight inline SVG with no external chart libraries and instant clipboard exports."
     }
   ],
   "workedExample": "Default DC Urban Pro ($105k income): Washington, DC 1BR ($2,550/mo, 0 cars, $260/mo transit+Uber) vs. North Dallas Exurb 2BR ($1,960/mo, 1 new car @ ~$1,115/mo adjusted). On sticker rent, the exurb looks $590/mo cheaper. Flipping 'Reveal Hidden Costs' adds the car, driving hours, and event friction, flipping DC into a net savings while delivering ~110 more walkable social/cultural touchpoints a year (Grade: A+ Urban Bargain).",
   "keyFormulas": [
     {
       "name": "True Monthly Place Cost (H+T + Time)",
-      "formula": "Housing + (CarBase * InsMultiplier + Parking) + Transit + (CommuteHrsWk * 4.33 * AfterTaxHourly * TimePct) + Friction",
       "plain": "Combines real cash spent on housing and getting around with your chosen valuation of weekly commuting hours."
     },
     {
       "name": "Year-1 Owner Phantom Cost",
-      "formula": "MortgageInterest + PropertyTax + HOA + HomeInsurance + Maintenance + PMI + (UpfrontCash * IndexReturn / 12)",
       "plain": "Every dollar of homeownership cost that never becomes home equity, plus what your down payment could have earned invested."
     },
     {
       "name": "Used-Car Break-Even Weekly Miles",
-      "formula": "(UsedCarFixedMonthly - TransitBaseMonthly) / (4.333 * (TransitVarPerMile - UsedCarVarPerMile))",
       "plain": "The exact weekly driving distance where owning a paid-off used car stops costing more than transit, rideshare, and weekend rentals."
     },
     {
       "name": "Cost per Functional City Sq Ft",
-      "formula": "(ApartmentRent + SharedThirdPlaceSpend) / (ApartmentUsedSqFt + WalkableSharedEquivSqFt)",
       "plain": "Divides your monthly urban living cost by both your lived-in private apartment and the walkable parks, libraries, and cafes you actually use every week."
     },
     {
       "name": "Hidden Car-Free Renter Parking Tax",
-      "formula": "Unbundled ? 0 : RequiredSpacesPerUnit * (CostPerSpace * 0.0082 + LandOpportunityShare)",
       "plain": "Estimates how much extra rent a car-free tenant silently pays every month when zoning laws force landlords to bundle parking spaces into apartment leases."
     },
     {
       "name": "True Effective Hourly Wage",
-      "formula": "(AfterTaxAnnualIncome - AnnualTransportSpend) / (1920PaidHours + DeadTravelHoursPerYear)",
       "plain": "Divides the money you actually keep after paying for your commute by all the hours you spend working plus trapped in unpaid dead travel time."
     },
     {
       "name": "5-Year Cumulative Relocation Cash Delta",
-      "formula": "-UpfrontMovingAndCarFriction + Sum(Year 1..N: NetAfterTaxSalaryShift + StateTaxShift + H+TAnnualSavings)",
       "plain": "Starts negative in Month 0 from moving, home-selling, or car-buying friction and tracks exactly which month your recurring savings cross back into positive territory."
     }
   ],
@@ -75,116 +68,122 @@
       "name": "Shared Place Profile Drawer",
       "kind": "Context Bar",
       "whatItDoes": "Expands 4 household presets and shared income, city, and horizon sliders that stay synced across all 4 modules.",
-      "behindTheScenes": "Updates state.profile in localStorage and invokes syncAllMountedModules() so every mounted tab recalculates immediately."
+      "behindTheScenes": "Updates state.profile in localStorage and invokes syncAllMountedModules() so every mounted tab recalculates immediately.",
+      "designPattern": "Validated user input field letting visitors test personal scenarios alongside starter examples."
     },
     {
       "selector": ".pl-segmented",
       "name": "Sticker Rent vs. Reveal Hidden Costs Switch",
       "kind": "Hero Toggle",
       "whatItDoes": "Toggles Module 01 between sticker housing price alone and the full Housing + Transportation + Commute Time ledger.",
-      "behindTheScenes": "Flips state.worthIt.revealHiddenCosts and repaints the KPI strip and stacked comparison bars in place."
+      "behindTheScenes": "Flips state.worthIt.revealHiddenCosts and repaints the KPI strip and stacked comparison bars in place.",
+      "designPattern": "Binary rule toggle isolating one assumption at a time for clean side by side comparison."
     },
     {
       "selector": "#wiHeroStage",
       "name": "Worth-It Verdict & SVG Quadrant",
       "kind": "Visual / Chart",
       "whatItDoes": "Grades your city-vs-suburb fit from A+ to C and plots your exact pin across Cost Delta vs. Personal Life-Fit.",
-      "behindTheScenes": "Maps trueNetDelta (-$900..+$1,400) to X and fitAdvantageCity (-40..+40) to Y inside a 380x250 responsive SVG."
+      "behindTheScenes": "Maps trueNetDelta (-$900..+$1,400) to X and fitAdvantageCity (-40..+40) to Y inside a 380x250 responsive SVG.",
+      "designPattern": "Data driven visual display turning raw figures into immediate spatial intuition."
     },
     {
       "selector": "#rbDiscipline",
       "name": "Renter Discipline Rate Slider",
       "kind": "Behavioral Input",
-      "whatItDoes": "Tests what happens if you only invest a realistic percentage (e.g., 25%–75%) of monthly rent savings instead of 100%.",
-      "behindTheScenes": "Re-runs computeRentBuySimulation() and binary-searches the exact percentage needed to tie buying."
+      "whatItDoes": "Tests what happens if you only invest a realistic percentage (e.g., 25%, 75%) of monthly rent savings instead of 100%.",
+      "behindTheScenes": "Re-runs computeRentBuySimulation() and binary-searches the exact percentage needed to tie buying.",
+      "designPattern": "Validated user input field letting visitors test personal scenarios alongside starter examples."
     },
     {
       "selector": "#sbGrid",
       "name": "6x6 15-Minute Neighborhood Grid",
       "kind": "Direct-Manipulation Canvas",
       "whatItDoes": "Click or drag architectural tiles around Your Front Door to reshape walkability, yards, parking, and city tax yield live.",
-      "behindTheScenes": "Writes the active tile brush into state.sandbox.grid[idx] and evaluates proximity-weighted urban physics via evaluateSandboxGrid()."
+      "behindTheScenes": "Writes the active tile brush into state.sandbox.grid[idx] and evaluates proximity-weighted urban physics via evaluateSandboxGrid().",
+      "designPattern": "Data driven visual display turning raw figures into immediate spatial intuition."
     },
     {
       "selector": ".pl-wing-bar",
       "name": "2-Wing Workbench Switcher",
       "kind": "Navigation Switch",
       "whatItDoes": "Splits the 8 modules cleanly into Wing 01 (Money, Cars & City Math) and Wing 02 (Space, Blocks & Belonging).",
-      "behindTheScenes": "Updates state.activeWing, re-renders the active wing's tab rail, and mounts panels lazily on demand."
+      "behindTheScenes": "Updates state.activeWing, re-renders the active wing's tab rail, and mounts panels lazily on demand.",
+      "designPattern": "Binary rule toggle isolating one assumption at a time for clean side by side comparison."
     },
     {
       "selector": "#lrFloorplanWrap",
       "name": "Clickable 2,455 sq ft House Floor Plan",
       "kind": "Interactive SVG",
       "whatItDoes": "Click any room in a typical suburban home to toggle it between Daily Used and Idle Overhead.",
-      "behindTheScenes": "Updates state.livingRoom.suburbUsedIds and recalculates Cost per Actually Used Sq Ft via computeLivingRoomAudit()."
+      "behindTheScenes": "Updates state.livingRoom.suburbUsedIds and recalculates Cost per Actually Used Sq Ft via computeLivingRoomAudit().",
+      "designPattern": "Data driven visual display turning raw figures into immediate spatial intuition."
     },
     {
       "selector": "#orbSwapsList",
       "name": "3 Low-Friction Routine Swap Simulators",
       "kind": "Behavioral Toggles",
-      "whatItDoes": "Simulates swapping 1–3 weekly car/WFH habits into recurring third-place anchors directly on the 7-day Concentric Orbit Radar.",
-      "behindTheScenes": "Applies active swap overrides inside evaluateOrbit() and morphs the 7-vertex radar polygon live."
+      "whatItDoes": "Simulates swapping 1, 3 weekly car/WFH habits into recurring third-place anchors directly on the 7-day Concentric Orbit Radar.",
+      "behindTheScenes": "Applies active swap overrides inside evaluateOrbit() and morphs the 7-vertex radar polygon live.",
+      "designPattern": "Binary rule toggle isolating one assumption at a time for clean side by side comparison."
     },
     {
       "selector": "#pkDistrictCard",
       "name": "2D Overhead 4-Acre District X-Ray",
       "kind": "Explorable Visual",
       "whatItDoes": "Visually morphs apartments, storefronts, trees, and asphalt parking bays as you drag parking-mandate sliders.",
-      "behindTheScenes": "Solves exact residential and retail footprints remaining inside 139,392 buildable sq ft after mandatory parking stalls are carved out."
+      "behindTheScenes": "Solves exact residential and retail footprints remaining inside 139,392 buildable sq ft after mandatory parking stalls are carved out.",
+      "designPattern": "Data driven visual display turning raw figures into immediate spatial intuition."
     },
     {
       "selector": "#cmCalendarCard",
       "name": "365-Day Waking-Year Calendar Wall",
       "kind": "Explorable Visual",
       "whatItDoes": "Highlights exact full 16-hour waking days lost to traffic/car errands versus reclaimed readable/active transit days.",
-      "behindTheScenes": "Converts annual work commute + errand hours into 16-hour waking blocks and paints 365 SVG day squares live."
+      "behindTheScenes": "Converts annual work commute + errand hours into 16-hour waking blocks and paints 365 SVG day squares live.",
+      "designPattern": "Data driven visual display turning raw figures into immediate spatial intuition."
     },
     {
       "selector": "#relChartCard",
       "name": "5-Year Stay vs. Move Break-Even Trajectory",
       "kind": "Synthesis Chart",
       "whatItDoes": "Plots pure cash/tax break-even alongside full life-adjusted value including commute time, career optionality, and Social Rebuild Lag.",
-      "behindTheScenes": "Runs computeRelocationSimulation() across 2–10 years, subtracting Year-0 switching friction and Year-1/2 social rebuild lag."
+      "behindTheScenes": "Runs computeRelocationSimulation() across 2, 10 years, subtracting Year-0 switching friction and Year-1/2 social rebuild lag.",
+      "designPattern": "Data driven visual display turning raw figures into immediate spatial intuition."
     }
   ],
   "files": [
     {
-      "path": "projects/place-ledger/index.html",
-      "role": "The Skeleton, 3-Wing shell, Shared Profile bar, 10 keep-alive panels & ? Tour"
+      "path": "Workbench Shell & Navigation",
+      "role": "Interface Layer",
+      "plain": "Coordinates module tabs, responsive mobile switching, and shared navigation across The Place Ledger, Complete 10-Module Housing, Urbanism & Physical Space Workbench."
     },
     {
-      "path": "projects/place-ledger/styles.css",
-      "role": "Paint & Layout, Architectural field-ledger theme, floor-plan & calendar styles"
+      "path": "Shared Context & State Bridge",
+      "role": "State Layer",
+      "plain": "Keeps active module selection, URL deep links, and shared workspace settings synchronized."
     },
     {
-      "path": "projects/place-ledger/data/placeBenchmarks.js",
-      "role": "Fact Sheets, 20 U.S. city/suburb benchmarks (housing, cars, state taxes, employer density) & 4 presets"
+      "path": "Modular Interactive Suite",
+      "role": "Domain Modules",
+      "plain": "Isolates each specialized tool inside its own focused view so users tackle one workflow step at a time."
     },
     {
-      "path": "projects/place-ledger/data/jargonAdditions.json",
-      "role": "Glossary, 30 urbanism, finance, mobility & relocation tooltips"
+      "path": "Live Feed & Edge Bridge",
+      "role": "External Data Layer",
+      "plain": "Connects optional live public or edge endpoints with clean fallback defaults so the screen never stalls offline."
     },
     {
-      "path": "projects/place-ledger/js/utils/*.js",
-      "role": "10 Pure Math Engines, Worth-It, Rent vs. Buy, Car vs. Transit, Sandbox, Screens vs. Sidewalks, Living Room, Orbit, Parking Tax, Commute Time Thief & Relocation Simulator"
-    },
-    {
-      "path": "projects/place-ledger/js/modules/*.js",
-      "role": "10 Screen Painters, Interactive controls + inline SVGs across all 3 wings"
-    },
-    {
-      "path": "projects/place-ledger/js/main.js",
-      "role": "Traffic Cop, 3-Wing routing, ?wing=1|2|3, ?module=, ?embed=true, localStorage sync & Tour"
+      "path": "Local Browser Persistence",
+      "role": "Privacy & Storage Layer",
+      "plain": "Keeps user inputs and progress privately on your own device without accounts or server logins."
     }
   ],
   "buildRecipe": [
-    "Create data/placeBenchmarks.js with realistic U.S. walkable and car-dependent metro baselines plus AAA 2026 car costs.",
-    "Build four pure calculation engines in js/utils/ (worthItMath, rentBuyMath, carTransitMath, sandboxMath) with zero DOM dependencies.",
-    "Build persistent state.js wired to localStorage so one Shared Place Profile feeds all four modules.",
-    "Render each module's controls once on mount and repaint only output panels + inline SVGs on input events for 60fps slider dragging.",
-    "Wire the 6x6 spatial grid with pointerdown/pointerenter drag painting and Manhattan-distance walkability scoring.",
-    "Connect /assets/lab-jargon-tooltips.js (plus tooltipFallback.js) and package docs/guides/place-ledger-guide.md."
+    "Group related workflows around one clear operational theme so every module inside The Place Ledger, Complete 10-Module Housing, Urbanism & Physical Space Workbench solves a distinct bottleneck without duplicating menus.",
+    "Keep a lightweight shared navigation shell that remembers active tabs and lets visitors deep link directly to any individual tool.",
+    "Design each inner module to work cleanly on its own while sharing common visual hierarchy, mobile ergonomics, and reset controls.",
+    "Pair interactive simulations with honest tradeoffs and readable takeaways rather than vanity metrics."
   ],
   "spreadsheetEquivalent": "Four linked tabs in a master workbook (H+T Audit, 30-Yr Amortization & Index Portfolio, Vehicle TCO & Mileage Table, and a 6x6 Land-Use Matrix) all pulling income and city lookups from a single Profile tab.",
   "guidePath": "/docs/guides/place-ledger-guide.md"

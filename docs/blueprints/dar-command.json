@@ -1,0 +1,115 @@
+{
+  "slug": "dar-command",
+  "title": "Digital Operations Command Workbench",
+  "kind": "workbench",
+  "parentWorkbench": null,
+  "parentTitle": "Digital Strategy Lab",
+  "track": "Private Operations Workspace",
+  "hideCopyButton": true,
+  "originalityNotice": "This is a private operations workbench built by Christian Gibson. Please do not copy or redistribute the workspace design or underlying workflows.",
+  "oneLiner": "A password protected digital operations workspace uniting daily priority briefings, ecosystem audits, outreach planning, email ops, staff directories, and impact reporting.",
+  "problem": "Digital operations leads juggle website requests, email calendars, stakeholder outreach, and leadership metrics across five disconnected tools. Bringing them into one color coded command deck keeps daily decisions fast and organized.",
+  "analogy": "Think of it like an air traffic control desk where daily briefings, web audits, email sends, and team rosters sit side by side behind a private door.",
+  "ingredients": {
+    "staticData": "Preloaded operational templates, lead time norms, ecosystem checklists, and demo mode sandbox records.",
+    "liveFeeds": "Authenticated edge endpoints handle passcode verification and optional synced workspace state.",
+    "storagePrivacy": "Protected behind dual mode passcodes (Owner Workspace vs scrubbed Interview Demo Mode) with noindex privacy headers."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Verify access mode at the gate",
+      "detail": "The lock screen checks either the owner passcode for live workspace access or the interview passcode for a scrubbed demonstration mode."
+    },
+    {
+      "title": "Switch across eight operations tabs",
+      "detail": "Each tab applies its own visual accent while sharing one date cursor, smart intake parser, and privacy white label switch."
+    },
+    {
+      "title": "Run daily advisor and export briefs",
+      "detail": "An internal advisor surfaces overdue lead times and calendar collisions, and clean print or summary exports package updates for stakeholders."
+    }
+  ],
+  "workedExample": "Unlock in Interview Demo Mode, flip the White Label toggle to anonymize organization names automatically, and jump to the Smart Paste button to turn a raw meeting email into structured action tasks.",
+  "keyFormulas": [
+    {
+      "name": "Dual Tier Access Separation",
+      "plain": "Owner mode accesses private state while Demo mode loads scrubbed synthetic records so nothing sensitive appears during screen shares."
+    },
+    {
+      "name": "Lead Time Risk Flagging",
+      "plain": "Compares requested launch dates against standard production lead times to warn early about timeline compression."
+    }
+  ],
+  "elements": [
+    {
+      "selector": "#openSmartPasteBtn",
+      "name": "Smart Paste Intake Trigger",
+      "kind": "Button",
+      "whatItDoes": "Opens a quick intake modal that parses raw pasted notes or emails into structured workspace tasks.",
+      "behindTheScenes": "Scans pasted text for dates, channels, and action cues to prefill new tracker items cleanly.",
+      "designPattern": "Unstructured text to structured record intake removing manual form friction."
+    },
+    {
+      "selector": "#simDateInput",
+      "name": "Simulated Date Cursor",
+      "kind": "Input",
+      "whatItDoes": "Lets you step forward or backward through the calendar to preview upcoming deadlines and campaign bottlenecks.",
+      "behindTheScenes": "Recomputes the daily briefing advisor and deadline badges relative to the selected date.",
+      "designPattern": "Time travel date control for stress testing schedules ahead of busy quarters."
+    },
+    {
+      "selector": "#interviewToggleBtn",
+      "name": "Privacy & White Label Switch",
+      "kind": "Toggle",
+      "whatItDoes": "Instantly scrubs organization names and sensitive labels for safe demonstrations or screen shares.",
+      "behindTheScenes": "Routes displayed labels through a live anonymization layer without deleting underlying records.",
+      "designPattern": "Presentation safety switch protecting private organizational context on demand."
+    },
+    {
+      "selector": "#mainContent",
+      "name": "Multi Tab Operations Stage",
+      "kind": "Output Panel",
+      "whatItDoes": "Renders the active operational module across Brief, Ecosystem, Outreach, Mailchimp, Staff, Calendar, Impact, and Settings.",
+      "behindTheScenes": "Draws from one shared workspace state store so updates in one tab reflect across the rest immediately.",
+      "designPattern": "Color coded single page command center anchored by one unified state store."
+    },
+    {
+      "selector": "#lockBtn",
+      "name": "Instant Workspace Lock",
+      "kind": "Button",
+      "whatItDoes": "Immediately hides the active workspace and returns to the passcode gate.",
+      "behindTheScenes": "Clears active session authentication state and restores the lock overlay cleanly.",
+      "designPattern": "One click privacy lock for sensitive internal workspaces."
+    }
+  ],
+  "files": [
+    {
+      "path": "Access Gate Layer",
+      "role": "Authentication & Privacy",
+      "plain": "Separates Owner mode from scrubbed Demo mode and keeps search crawlers out."
+    },
+    {
+      "path": "Operations Data Layer",
+      "role": "Templates & Rosters",
+      "plain": "Holds lead time norms, ecosystem checklists, and sandbox demonstration datasets."
+    },
+    {
+      "path": "Advisor & Parser Layer",
+      "role": "Rules & Automation",
+      "plain": "Powers daily priority checks, text intake parsing, white label scrubbing, and brief exports."
+    },
+    {
+      "path": "Command UI Layer",
+      "role": "Interface & Themes",
+      "plain": "Color codes each operational area and renders modals, print sheets, and date controls."
+    }
+  ],
+  "buildRecipe": [
+    "Design dual access modes up front if a private operational tool will ever be demonstrated during interviews.",
+    "Keep one shared date and state store at the center so calendar, briefing, and outreach tabs stay aligned.",
+    "Build a white label display layer early so anonymizing names never requires duplicating datasets.",
+    "Pair every planning screen with a quick intake flow and a clean printable or copyable briefing view."
+  ],
+  "spreadsheetEquivalent": "Like a password protected workbook with eight linked operational tabs feeding one daily executive summary dashboard.",
+  "guidePath": "/docs/guides/dar-command-guide.md"
+}

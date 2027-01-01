@@ -4,9 +4,9 @@
   "kind": "module",
   "parentWorkbench": "common-thread-studio",
   "parentTitle": "Common Thread Studio, DC Social Connection",
-  "track": "Track 07 • Social & Human Experiments",
-  "oneLiner": "Take a 10-question forced-choice quiz with zero “right” answers, preview the peer-blind verification vault, watch soft-75% clustering beat random rooms across 16 or 24 DC seats, and test live 3-point date cards.",
-  "problem": "Random speed-dating rooms are total hit-or-miss, while strict hard-cutoff matching (“everyone must hit 75%+”) leaves half the waitlist stranded on a weeknight.",
+  "track": "Track 07 \u2022 Social & Human Experiments",
+  "oneLiner": "Take a 10-question forced-choice quiz with zero \u201cright\u201d answers, preview the peer-blind verification vault, watch soft-75% clustering beat random rooms across 16 or 24 DC seats, and test live 3-point date cards.",
+  "problem": "Random speed-dating rooms are total hit-or-miss, while strict hard-cutoff matching (\u201ceveryone must hit 75%+\u201d) leaves half the waitlist stranded on a weeknight.",
   "analogy": "Think of it like a calm flight simulator for everyday human life, letting you practice tough conversations, fairer group gatherings, or better daily habits in a zero-stakes sandbox before real life happens.",
   "ingredients": {
     "staticData": "Separate data file(s) (js/data/dcWaitlist.js, js/data/questions.js) hold built-in examples, lookup tables, and scoring weights so you can edit text without touching math.",
@@ -31,7 +31,7 @@
       "detail": "JavaScript updates the live DOM cards, bars, tables, and copy-to-clipboard briefs instantly without reloading the page."
     }
   ],
-  "workedExample": "Walkthrough in action: Open `https://cgibsonlab.com/projects/common-thread-simulator/`—everything loads instantly in your browser with sample data pre-filled so you can see how the tool behaves right away. Hover or tap any dotted-underline term anywhere on the page if you ever want a quick refresher on industry jargon.",
+  "workedExample": "Walkthrough in action: Open `https://cgibsonlab.com/projects/common-thread-simulator/`, everything loads instantly in your browser with sample data pre-filled so you can see how the tool behaves right away. Hover or tap any dotted-underline term anywhere on the page if you ever want a quick refresher on industry jargon.",
   "keyFormulas": [],
   "elements": [
     {
@@ -40,79 +40,41 @@
       "kind": "Workspace",
       "whatItDoes": "Holds the dynamically rendered presets, sliders, toggles, and live results for Common Thread: Compatibility Pool Simulator.",
       "behindTheScenes": "Because this module renders its interactive controls dynamically via JavaScript, turn on Live Element X-Ray above to automatically place numbered inspection badges on every button, slider, and chart currently visible on screen.",
-      "howToBuild": "Keep an empty <main id=\"app\"> shell in HTML, write a render(state) function that builds interactive controls from your data array, and attach event listeners to re-render on every change.",
-      "whereItLives": "projects/common-thread-simulator/index.html + js/main.js"
+      "designPattern": "Reactive workspace stage that updates live controls and readouts from one unified state model."
     }
   ],
   "files": [
     {
-      "path": "projects/common-thread-simulator/index.html",
-      "role": "The Skeleton (HTML)",
-      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+      "path": "Interactive Workspace Shell",
+      "role": "Interface Layer",
+      "plain": "Arranges the controls, preset triggers, and readable result cards for Common Thread: Compatibility Pool Simulator across desktop and mobile."
     },
     {
-      "path": "projects/common-thread-simulator/js/components/nightOfPreview.js",
-      "role": "Screen Painter (UI Component)",
-      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+      "path": "Domain Reference & Presets",
+      "role": "Data Layer",
+      "plain": "Separates curated scenarios, benchmark tables, and domain copy from the underlying scoring logic."
     },
     {
-      "path": "projects/common-thread-simulator/js/components/poolSimulator.js",
-      "role": "Screen Painter (UI Component)",
-      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+      "path": "Rules & Calculation Model",
+      "role": "Logic Layer",
+      "plain": "Transforms user inputs, toggles, and selections into live scores, rankings, or structured outputs."
     },
     {
-      "path": "projects/common-thread-simulator/js/components/quizRunner.js",
-      "role": "Screen Painter (UI Component)",
-      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+      "path": "Live Visual Rendering",
+      "role": "Visualization Layer",
+      "plain": "Translates calculated figures directly into proportional charts, diagrams, or spatial graphics as controls move."
     },
     {
-      "path": "projects/common-thread-simulator/js/components/vaultPreview.js",
-      "role": "Screen Painter (UI Component)",
-      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
-    },
-    {
-      "path": "projects/common-thread-simulator/js/data/dcWaitlist.js",
-      "role": "Built-In Fact Sheet (Data)",
-      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
-    },
-    {
-      "path": "projects/common-thread-simulator/js/data/questions.js",
-      "role": "Built-In Fact Sheet (Data)",
-      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
-    },
-    {
-      "path": "projects/common-thread-simulator/js/main.js",
-      "role": "The Traffic Cop (Controller)",
-      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
-    },
-    {
-      "path": "projects/common-thread-simulator/js/services/matchingEngine.js",
-      "role": "The Calculator Brain (Logic)",
-      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: scoreUserProfile, computeCompatibility, simulatePools, generateBondingPoints, suggestDcDateSpot, simulateMorningReveal."
-    },
-    {
-      "path": "projects/common-thread-simulator/js/utils/helpers.js",
-      "role": "The Calculator Brain (Logic)",
-      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: escapeHtml, shuffleArray, copyToClipboard, downloadJson."
-    },
-    {
-      "path": "projects/common-thread-simulator/js/utils/themeSync.js",
-      "role": "The Calculator Brain (Logic)",
-      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: getInitialTheme, applySharedTheme, initThemeToggle."
-    },
-    {
-      "path": "projects/common-thread-simulator/styles.css",
-      "role": "Paint & Layout (CSS)",
-      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+      "path": "Local Browser Persistence",
+      "role": "Privacy & Storage Layer",
+      "plain": "Keeps user inputs and progress privately on your own device without accounts or server logins."
     }
   ],
   "buildRecipe": [
-    "Create a new folder named common-thread-simulator/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
-    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
-    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/dcWaitlist.js) so changing words or weights never risks breaking code.",
-    "Write one clean calculation function modeled after renderPoolSimulator() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).",
-    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
-    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+    "Start with the core real world decision Common Thread: Compatibility Pool Simulator clarifies, and pick the fewest inputs needed to reveal the tradeoff honestly.",
+    "Keep sample presets, domain benchmarks, and explanatory copy cleanly separated from calculation rules so assumptions stay easy to tune.",
+    "Bind calculated outputs directly to visual cues (proportional bars, diagrams, or status shifts) so patterns jump out before reading prose.",
+    "Include realistic one click presets and a safe reset action so newcomers can experiment right away without filling blank forms."
   ],
   "spreadsheetEquivalent": "List your habits, scenarios, or guests in rows, score alignment or friction rules in columns, and summarize the best next script or schedule on a clean Dashboard tab.",
   "guidePath": "/docs/guides/common-thread-simulator-guide.md"

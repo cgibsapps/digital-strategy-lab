@@ -3,25 +3,19 @@
   "title": "NPR Station Fundraising Portal",
   "kind": "standalone",
   "parentWorkbench": null,
-  "parentTitle": "NPR Station Fundraising Portal (8 Tools · Selective Dual View)",
+  "parentTitle": "NPR Station Fundraising Portal (8 Tools \u00b7 Selective Dual View)",
   "track": "NPR Network Philanthropy Showcase",
-  "eyebrowOverride": "NPR Network Philanthropy · Tool Overview",
-  "hiddenTabs": [
-    "brain",
-    "build"
-  ],
-  "hideCopyButton": true,
-  "hideGuideLink": true,
-  "hideBuildDetails": true,
   "oneLiner": "Simple tools built for NPR Collaboration, Music, and Membership stations, showing NPR Team View and Local Station View only where both sides need one, plus a Tier Benefits page and a live 50% Month-1 Shared Resource Library example.",
   "problem": "Most station tracking, inbox replies, tour scoring, and CRM notes belong on the NPR team's desk, while busy station managers just need their tier benefits, funding checklist, short training steps, current guides, and donor permission controls.",
   "analogy": "Like a community library with a simple front counter for station visitors (Tabs 01 to 06) and a tidy staff desk in the back (Tabs 07 to 08) so neither side sees clutter meant for the other.",
-  "originalityNotice": "Original concept and tools by Christian Gibson. Please don't reuse or copy without asking.",
   "ingredients": {
     "staticData": "Eight example stations across Collaboration, Music, and Membership tiers, FY27 tier benefit tables, 90-day training checklists, and updated Collaborative Fundraising Guidelines examples.",
     "liveFeeds": "Runs locally in your browser with no logins, passwords, or external accounts needed.",
     "storagePrivacy": "Everything you click, check off, or submit saves privately in your browser (localStorage) so both NPR Team View and Local Station View stay synced during your visit."
   },
+  "howItWorksSteps": [],
+  "workedExample": "",
+  "keyFormulas": [],
   "elements": [
     {
       "selector": "#viewSwitcherBar",
@@ -32,7 +26,7 @@
     },
     {
       "selector": "#moduleTabList",
-      "name": "Tool Tab Bar (8 in Team View · 6 in Station View)",
+      "name": "Tool Tab Bar (8 in Team View \u00b7 6 in Station View)",
       "kind": "Navigation",
       "whatItDoes": "Lets you jump cleanly between all 8 tools in NPR Team View or the 6 station-facing tools in Local Station View.",
       "behindTheScenes": "Updates the page URL (?view=...&module=...) so you can share a direct link to any single tool or view."
@@ -52,6 +46,18 @@
       "behindTheScenes": "Copies the current URL parameters to your clipboard so a hiring manager can forward a specific station view directly to a station manager."
     }
   ],
+  "files": [],
+  "buildRecipe": [],
+  "spreadsheetEquivalent": "",
+  "guidePath": "/docs/guides/npr-network-portal-guide.md",
+  "eyebrowOverride": "NPR Network Philanthropy \u00b7 Tool Overview",
+  "hiddenTabs": [
+    "brain",
+    "build"
+  ],
+  "hideCopyButton": true,
+  "hideGuideLink": true,
+  "hideBuildDetails": true,
   "jargonTerms": [
     "Basic Donor Data Matching",
     "NPR+",
@@ -61,5 +67,5 @@
     "Collaborative Prospect",
     "Federated Network"
   ],
-  "guidePath": "/docs/guides/npr-network-portal-guide.md"
+  "originalityNotice": "Original concept and tools by Christian Gibson. Please don't reuse or copy without asking."
 }

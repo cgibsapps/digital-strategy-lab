@@ -1,14 +1,16 @@
 /**
- * CGIBSONLAB, UNIVERSAL "HOW IT'S BUILT" BLUEPRINT DRAWER & LIVE ELEMENT X-RAY v1.0
+ * CGIBSONLAB UNIVERSAL "HOW IT'S BUILT" BLUEPRINT DRAWER & LIVE ELEMENT X-RAY v2.0
  *
- * Gives every workbench, module, standalone tool, private engine, and the homepage:
- *   1. A 5-tab clear "How It's Built" drawer written so non-programmers,
- *      non-programmers and curious readers can inspect and rebuild
- *      every single moving piece from scratch.
- *   2. Live Element X-Ray mode: outlines real sliders, dropdowns, buttons, inputs,
- *      charts, and scorecards directly on the page (or inside the active same-origin
- *      workbench iframe) with clickable numbered beacons.
- *   3. Automatic jargon tooltips inside every drawer and X-Ray card.
+ * Covers every workbench, module, standalone tool, unlisted app, password-gated workspace,
+ * and the lab homepage:
+ *   1. Route-complete slug detection across /, /projects/<slug>/, /npr/, /dar-command/,
+ *      /zillow-academy/, /zillow-comms/, /zillow-rentals/, /upset-parlay-engine/,
+ *      and /macro-catalyst-engine/.
+ *   2. Gate-aware live Element X-Ray: highlights visible controls directly on the active
+ *      screen (or inside same-origin workbench iframes), respects locked auth gates, and
+ *      re-syncs automatically when a gate unlocks or a tab changes.
+ *   3. Concept-first "Build It Yourself": teaches architecture layers, design trade offs,
+ *      and spreadsheet mental models without dumping exact code recipes or file manifests.
  */
 (function initCgibsonLabBlueprintDrawer() {
     if (window.__CGIBSONLAB_BLUEPRINT_LOADED__) return;
@@ -33,6 +35,17 @@
     let xrayActive = false;
     let xrayCleanupFns = [];
     let liveDiscoveredElements = [];
+    let lastLockedState = null;
+
+    const TOP_LEVEL_ROUTE_MAP = {
+        '/npr': 'npr-network-portal',
+        '/dar-command': 'dar-command',
+        '/zillow-academy': 'zillow-academy',
+        '/zillow-comms': 'zillow-comms',
+        '/zillow-rentals': 'zillow-rentals',
+        '/upset-parlay-engine': 'upset-parlay-engine',
+        '/macro-catalyst-engine': 'macro-catalyst-engine'
+    };
 
     function esc(str) {
         return String(str ?? '')
@@ -47,6 +60,22 @@
         return typeof val === 'string' && val.trim().length > 0;
     }
 
+    function isAuthGateLocked(doc) {
+        const d = doc || document;
+        const gates = d.querySelectorAll('#lockScreen, #authGate, #passkeyGate, [data-auth-gate], .auth-gate, .lock-screen');
+        for (const g of gates) {
+            if (!g || g.hidden) continue;
+            const style = (d.defaultView || window).getComputedStyle(g);
+            if (style && style.display !== 'none' && style.visibility !== 'hidden' && parseFloat(style.opacity) > 0) {
+                const r = g.getBoundingClientRect();
+                if (r.width > 40 && r.height > 40) return true;
+            }
+        }
+        const shell = d.getElementById('appShell');
+        if (shell && shell.hidden) return true;
+        return false;
+    }
+
     function detectPageSlug() {
         if (isWorkbenchPage) {
             const wbApi = window.LAB_WORKBENCH_API;
@@ -57,13 +86,18 @@
             }
             return document.body.dataset.suite;
         }
-        const path = window.location.pathname.replace(/\/+$/, '');
-        if (!path || path === '' || path === '/index.html') return '_lab-home';
-        if (path === '/npr') return 'npr-network-portal';
+        const path = window.location.pathname.replace(/\/+$/, '') || '/';
+        if (path === '/' || path === '/index.html') return '_lab-home';
+
+        for (const [prefix, mappedSlug] of Object.entries(TOP_LEVEL_ROUTE_MAP)) {
+            if (path === prefix || path === prefix + '/index.html' || path.startsWith(prefix + '/')) {
+                return mappedSlug;
+            }
+        }
+
         const mProj = path.match(/^\/projects\/([^/]+)/);
         if (mProj) return mProj[1];
-        const mPriv = path.match(/^\/(macro-catalyst-engine|upset-parlay-engine)/);
-        if (mPriv) return mPriv[1];
+
         return '_lab-home';
     }
 
@@ -93,48 +127,57 @@
             }
         } catch { /* fall through */ }
 
-        // Graceful fallback if JSON is unavailable: build a helpful card from page metadata
         const fallback = {
             slug,
             title: document.title.split('|')[0].trim() || slug,
             kind: isWorkbenchPage ? 'module' : 'tool',
             track: 'Digital Strategy Lab',
-            oneLiner: document.querySelector('meta[name="description"]')?.content || 'Interactive browser tool built with plain HTML, CSS, and JavaScript.',
-            analogy: 'Think of this tool like an interactive calculator and worksheet combined in one web page, every button or slider updates the answers right in your browser.',
+            oneLiner: document.querySelector('meta[name="description"]')?.content || 'Interactive browser tool built with lightweight client side web standards.',
+            analogy: 'Think of this tool like an interactive worksheet where every toggle or slider updates the answers right in your browser.',
             ingredients: {
-                staticData: 'Built-in lists, rules, and examples stored right inside the project folder.',
-                liveFeeds: 'Runs locally in your browser (check the page source for any optional free public APIs).',
-                storagePrivacy: 'Your inputs stay on your own device in browser memory or localStorage, no account required.'
+                staticData: 'Structured reference lists, sample scenarios, and domain rules bundled locally.',
+                liveFeeds: 'Runs directly in your browser without requiring external paid accounts.',
+                storagePrivacy: 'Your choices stay private inside your browser memory without logins or tracking.'
             },
             howItWorksSteps: [
-                { title: 'Step 1: You pick an example or tweak a control', detail: 'Every slider, dropdown, text box, or button on the screen has an event listener watching for your changes.' },
-                { title: 'Step 2: JavaScript runs the underlying rules', detail: 'The page reads your current settings, applies the formulas or decision rules in its JS files, and prepares updated results.' },
-                { title: 'Step 3: The screen redraws instantly', detail: 'JavaScript updates the DOM, refreshing scores, charts, badges, and copyable summaries without reloading the page.' }
+                { title: 'Capture your inputs', detail: 'Controls on screen listen for clicks, selections, or edits and update the active state.' },
+                { title: 'Apply the domain rules', detail: 'A focused calculation layer turns your current choices into updated scores, verdicts, or summaries.' },
+                { title: 'Redraw the workspace', detail: 'Result cards, charts, and tables update immediately without reloading the page.' }
             ],
-            workedExample: 'Try changing any single slider or preset button on screen and watch how the main output cards recalculate immediately.',
+            workedExample: 'Try adjusting any single control or loading a preset to watch the summary cards recalculate right away.',
             elements: [],
             files: [
-                { path: 'index.html', role: 'The Skeleton (HTML)', plain: 'Sets up the headings, controls, and containers on the page.' },
-                { path: 'styles.css', role: 'Paint & Layout (CSS)', plain: 'Controls colors, typography, spacing, and mobile layout.' },
-                { path: 'js/main.js', role: 'The Traffic Cop (JavaScript)', plain: 'Listens for clicks and drags, runs the rules, and draws the updated results.' }
+                { path: 'Interface Layer', role: 'Structure & Styling', plain: 'Arranges headings, controls, and responsive result panels so the workflow reads cleanly.' },
+                { path: 'Data Layer', role: 'Reference Scenarios', plain: 'Keeps domain examples, presets, and copy separated from calculation logic.' },
+                { path: 'Logic Layer', role: 'Rules & State', plain: 'Translates user interactions into updated readouts and keeps browser state synced.' }
             ],
             buildRecipe: [
-                'Create a clean folder with index.html, styles.css, and js/main.js.',
-                'Build the visible inputs and empty result containers in index.html first.',
-                'Store your sample scenarios or lookup tables as plain JavaScript objects or JSON.',
-                'Write one pure calculation function that turns the current input values into a neat result object.',
-                'Attach input/click event listeners that run your calculation function and update the result boxes.'
+                'Start by defining the single real world decision or bottleneck the tool should clarify.',
+                'Separate reference facts and presets from your scoring or transformation rules so assumptions stay easy to refine.',
+                'Design one clear state model so every slider, filter, or tab change produces predictable visual feedback.',
+                'Test messy edge cases (empty inputs, extreme values, mobile layouts) before adding extra polish.'
             ],
-            spreadsheetEquivalent: 'Put your inputs in cells B2:B6, your lookup rules on a second tab, and your final formulas in a Results block, the JavaScript file is just a cleaner, clickable version of that exact sheet.',
-            guidePath: `/docs/guides/${slug}-guide.md`
+            spreadsheetEquivalent: 'Imagine one tab holding your inputs, a second tab holding reference assumptions, and a summary dashboard recalculating live whenever you edit a cell.',
+            guidePath: null
         };
         blueprintCache.set(slug, fallback);
         return fallback;
     }
 
     // ========================================================================
-    // LIVE ELEMENT X-RAY DISCOVERY & HIGHLIGHTER (Works on Static + Dynamic DOM)
+    // LIVE ELEMENT X-RAY DISCOVERY & HIGHLIGHTER (Gate-Aware & IP-Safe)
     // ========================================================================
+    function inferKind(tag, type) {
+        if (tag === 'input' && type === 'range') return 'Slider';
+        if (tag === 'input' && (type === 'checkbox' || type === 'radio')) return 'Toggle';
+        if (tag === 'input' || tag === 'textarea') return 'Input';
+        if (tag === 'select') return 'Dropdown';
+        if (tag === 'button') return 'Button';
+        if (tag === 'table') return 'Data Table';
+        if (tag === 'canvas' || tag === 'svg') return 'Visual / Chart';
+        return 'Output Panel';
+    }
+
     function humanizeElementInfo(el, matchedCurated) {
         const tag = el.tagName.toLowerCase();
         const type = (el.getAttribute('type') || '').toLowerCase();
@@ -143,8 +186,10 @@
         if (!label) {
             const id = el.id;
             if (id && el.ownerDocument) {
-                const lbl = el.ownerDocument.querySelector(`label[for="${CSS.escape(id)}"]`);
-                if (lbl) label = lbl.textContent.trim();
+                try {
+                    const lbl = el.ownerDocument.querySelector(`label[for="${CSS.escape(id)}"]`);
+                    if (lbl) label = lbl.textContent.trim();
+                } catch { /* ignore */ }
             }
             if (!label) {
                 const parentLabel = el.closest('label');
@@ -165,8 +210,8 @@
             if (tag === 'input' && type === 'range') label = 'Adjustment Slider';
             else if (tag === 'select') label = 'Option Dropdown';
             else if (tag === 'textarea') label = 'Text Input Area';
-            else if (tag === 'table') label = 'Comparison / Results Table';
-            else if (tag === 'canvas' || tag === 'svg') label = 'Live Visual Chart / Diagram';
+            else if (tag === 'table') label = 'Comparison Table';
+            else if (tag === 'canvas' || tag === 'svg') label = 'Live Visual Chart';
             else label = 'Interactive Control';
         }
 
@@ -175,66 +220,66 @@
                 el,
                 name: label,
                 kind: matchedCurated.kind || inferKind(tag, type),
-                whatItDoes: matchedCurated.whatItDoes || '',
+                whatItDoes: matchedCurated.whatItDoes || matchedCurated.explanation || '',
                 behindTheScenes: matchedCurated.behindTheScenes || '',
-                howToBuild: matchedCurated.howToBuild || '',
-                whereItLives: matchedCurated.whereItLives || ''
+                designPattern: matchedCurated.designPattern || matchedCurated.howToBuild || ''
             };
         }
 
-        // Clear auto-explanation for dynamically rendered controls
         const kind = inferKind(tag, type);
         let whatItDoes = '';
         let behindTheScenes = '';
-        let howToBuild = '';
+        let designPattern = '';
 
         if (tag === 'input' && type === 'range') {
-            const min = el.getAttribute('min') ?? '0';
-            const max = el.getAttribute('max') ?? '100';
-            const val = el.value;
-            whatItDoes = `Lets you slide "${label}" smoothly between ${min} and ${max} (currently set to ${val}) to test "what-if" scenarios live.`;
-            behindTheScenes = `Every pixel you drag fires an "input" event listener in JavaScript. The app saves the new number into its state, re-runs the calculator math, and repaints every linked score and chart immediately.`;
-            howToBuild = `Use <input type="range" min="${min}" max="${max}"> in HTML, then add addEventListener("input", recalc) in JavaScript. Spreadsheet twin: changing one input cell that every formula cell points to.`;
+            whatItDoes = `Lets you adjust "${label}" smoothly to test different scenarios live.`;
+            behindTheScenes = 'As you drag, the page updates its current state, recalculates dependent metrics, and refreshes linked readouts immediately.';
+            designPattern = 'Continuous range control paired with instant recalculation so trade offs feel tangible instead of abstract.';
         } else if (tag === 'select') {
-            const optCount = el.options ? el.options.length : 0;
-            whatItDoes = `Lets you choose one setting from ${optCount || 'several'} preset options for "${label}".`;
-            behindTheScenes = `Picking an option fires a "change" event listener. JavaScript looks up the matching row in its built-in data list (JSON/array) and swaps the numbers or rules on screen.`;
-            howToBuild = `Use <select> with <option> tags in HTML and attach addEventListener("change", update). Spreadsheet twin: a Data Validation dropdown paired with VLOOKUP / XLOOKUP.`;
+            whatItDoes = `Lets you switch "${label}" across preset choices.`;
+            behindTheScenes = 'Selecting a new option pulls the matching record from the tool reference data and updates the active view.';
+            designPattern = 'Constrained option selector paired with structured lookup data so visitors avoid typing messy inputs.';
         } else if (tag === 'input' && (type === 'checkbox' || type === 'radio')) {
-            whatItDoes = `Acts as a simple ON/OFF switch (a boolean) for "${label}".`;
-            behindTheScenes = `Clicking flips el.checked between true and false. JavaScript runs an if / else branch, turning that rule, filter, or bonus adjustment on or off and redrawing the output.`;
-            howToBuild = `Use <input type="${type}"> in HTML and check if (el.checked) { ... } in JavaScript. Spreadsheet twin: a checkbox cell connected to an =IF(A1=TRUE, ..., ...) formula.`;
-        } else if (tag === 'textarea' || (tag === 'input' && ['text', 'number', 'search', 'email', 'url', 'date'].includes(type))) {
-            whatItDoes = `Accepts your own custom ${type === 'number' ? 'number' : 'text or data'} for "${label}" so you can test real-world cases instead of only built-in examples.`;
-            behindTheScenes = `Reads el.value as you type or submit, cleans/validates it (so blank or weird entries don't crash the math), and feeds it straight into the tool's scoring or formatting engine.`;
-            howToBuild = `Use <${tag}${tag === 'input' ? ` type="${type}"` : ''}> in HTML and read el.value inside an "input" or "change" listener.`;
+            whatItDoes = `Switches "${label}" on or off to compare how that rule changes the result.`;
+            behindTheScenes = 'Flipping this control toggles a boolean rule in the active model and refreshes the display.';
+            designPattern = 'Binary rule switch that isolates one assumption at a time for clean side by side comparison.';
+        } else if (tag === 'textarea' || (tag === 'input' && ['text', 'number', 'search', 'email', 'url', 'date', 'password'].includes(type))) {
+            whatItDoes = type === 'password'
+                ? `Accepts an access code for "${label}" before unlocking the private workspace.`
+                : `Accepts your own input for "${label}" so you can test realistic cases alongside built in examples.`;
+            behindTheScenes = type === 'password'
+                ? 'Validates your entry against the server side gate before revealing the protected workspace.'
+                : 'Cleans and validates your entry locally, then feeds it straight into the active model or filter.';
+            designPattern = type === 'password'
+                ? 'Private access gate separating public static shell from authenticated workspace views.'
+                : 'Validated freeform input field designed to handle custom scenarios gracefully without breaking calculations.';
         } else if (tag === 'button') {
             const txt = label.toLowerCase();
             if (/copy|export|download|csv|print|share/.test(txt)) {
-                whatItDoes = `Packages your current results ("${label}") so you can paste them into Slack, email, docs, or a spreadsheet in one click.`;
-                behindTheScenes = `Collects the latest state values into a neat text template (or CSV string) and calls navigator.clipboard.writeText(), or creates a temporary downloadable Blob file right in your browser.`;
-                howToBuild = `Add a <button> in HTML and wire a click listener that builds a template string and calls navigator.clipboard.writeText(output).`;
+                whatItDoes = `Packages your current results ("${label}") for quick sharing or saving.`;
+                behindTheScenes = 'Formats the active state into clean text or a local download directly in your browser.';
+                designPattern = 'Client side export action turning interactive work into a portable takeaway.';
             } else if (/reset|clear/.test(txt)) {
-                whatItDoes = `Resets your sliders and choices back to the clean starting defaults.`;
-                behindTheScenes = `Restores the app's default state object, updates every input element's value, and calls render() once to refresh the display.`;
-                howToBuild = `Keep a constant DEFAULTS object in JavaScript; on click, copy it back into state and re-run render().`;
+                whatItDoes = 'Restores controls back to the starting sample configuration.';
+                behindTheScenes = 'Clears saved session overrides and redraws the default scenario.';
+                designPattern = 'Safe reset escape hatch encouraging experimentation without fear of breaking the view.';
             } else {
-                whatItDoes = `Triggers the "${label}" action, preset, or view switch on this screen.`;
-                behindTheScenes = `Listening via addEventListener("click", ...): updates which mode, preset, or tab is active in state, toggles active CSS highlight classes, and redraws the live workspace.`;
-                howToBuild = `Use a semantic <button type="button"> in HTML and attach a click handler that updates state and calls render().`;
+                whatItDoes = `Triggers "${label}" to switch views, load a preset, or run an action.`;
+                behindTheScenes = 'Updates the active state or view selection and redraws the affected panels cleanly.';
+                designPattern = 'Direct action trigger tied to a single predictable state transition.';
             }
         } else if (tag === 'table') {
-            whatItDoes = `Displays structured rows and columns side-by-side so you can compare options, numbers, or breakdowns at a glance.`;
-            behindTheScenes = `JavaScript loops over an array of calculated items (.map(...)) and builds one <tr> row per item, automatically sorting or filtering rows whenever you change a control.`;
-            howToBuild = `Create a <table> with a fixed <thead> header and an empty <tbody>, then fill tbody.innerHTML from your sorted JavaScript array.`;
+            whatItDoes = 'Displays structured rows and columns side by side for quick comparison.';
+            behindTheScenes = 'Renders sorted or filtered records from the current model state whenever controls change.';
+            designPattern = 'Structured comparison grid built for scanning differences across options quickly.';
         } else if (tag === 'canvas' || tag === 'svg') {
-            whatItDoes = `Draws a live visual chart, map, or diagram that reshapes immediately when your inputs move.`;
-            behindTheScenes = `Takes the calculated numbers, normalizes them to fit the pixel width/height of the box, and updates SVG paths/bars (or Canvas draw commands) in real time.`;
-            howToBuild = `Start with simple CSS percentage bars (<div style="width: 68%">) or inline <svg> rectangles whose width/height attributes come straight from your calculated percentages.`;
+            whatItDoes = 'Renders a live visual chart, map, or diagram that updates as inputs change.';
+            behindTheScenes = 'Maps calculated values onto proportional visual geometry in real time.';
+            designPattern = 'Data driven visual canvas translating raw numbers into immediate spatial intuition.';
         } else {
-            whatItDoes = `Live output panel showing calculated results, scores, or guidance for "${label}".`;
-            behindTheScenes = `Whenever any input changes, the render() function writes updated numbers, direct verdicts, and status colors (Green / Yellow / Red) directly into this container in the DOM.`;
-            howToBuild = `Place an empty <div id="outputBox"> in HTML, then set document.getElementById("outputBox").innerHTML = ... whenever your calculation runs.`;
+            whatItDoes = `Displays live calculated results or guidance for "${label}".`;
+            behindTheScenes = 'Updates automatically whenever upstream inputs or filters change.';
+            designPattern = 'Reactive summary panel surfacing clear verdicts alongside supporting detail.';
         }
 
         return {
@@ -243,20 +288,8 @@
             kind,
             whatItDoes,
             behindTheScenes,
-            howToBuild,
-            whereItLives: el.id ? `Element #${el.id} (rendered in DOM)` : `Dynamic <${tag}> control inside active module`
+            designPattern
         };
-    }
-
-    function inferKind(tag, type) {
-        if (tag === 'input' && type === 'range') return 'Slider';
-        if (tag === 'input' && (type === 'checkbox' || type === 'radio')) return 'Toggle';
-        if (tag === 'input' || tag === 'textarea') return 'Input';
-        if (tag === 'select') return 'Dropdown';
-        if (tag === 'button') return 'Button';
-        if (tag === 'table') return 'Data Table';
-        if (tag === 'canvas' || tag === 'svg') return 'Visual / Chart';
-        return 'Output Panel';
     }
 
     function isElementVisible(el, win) {
@@ -273,11 +306,12 @@
     function discoverLiveElements(doc, win, bp) {
         const picked = [];
         const usedEls = new Set();
+        const locked = isAuthGateLocked(doc);
 
         const addMatch = (el, curated) => {
             if (!el || usedEls.has(el)) return;
+            if (locked && el.closest('#appShell')) return;
             if (!isElementVisible(el, win)) return;
-            // Avoid nesting a child inside an already-picked small control
             for (const existing of usedEls) {
                 if (existing.contains(el) && existing.getBoundingClientRect().height < 120) return;
             }
@@ -285,8 +319,8 @@
             picked.push(humanizeElementInfo(el, curated));
         };
 
-        // 1. Match curated selectors from blueprint JSON first
-        if (bp && Array.isArray(bp.elements)) {
+        // 1. Match curated selectors from blueprint JSON first (when visible on current screen)
+        if (!locked && bp && Array.isArray(bp.elements)) {
             for (const item of bp.elements) {
                 if (!item.selector) continue;
                 try {
@@ -296,19 +330,24 @@
             }
         }
 
-        // 2. Auto-discover visible interactive controls & key readouts (handles 100% JS-rendered modules!)
-        const MAX_BEACONS = 18;
-        const scanSelectors = [
-            'main input[type="range"], input[type="range"]',
-            'main select, select',
-            'main textarea, textarea',
-            'main input[type="number"], main input[type="text"], main input[type="search"]',
-            'main input[type="checkbox"]',
-            'main button[class*="preset"], main button[class*="tab"], main button[class*="mode"], main button[class*="primary"], main button[class*="copy"], main button[class*="export"], main button[id]',
-            'main canvas, main svg[viewBox]',
-            'main table',
-            'main [class*="kpi"], main [class*="score"], main [class*="verdict"], main [class*="result"]'
-        ];
+        // 2. Auto-discover visible interactive controls & key readouts
+        const MAX_BEACONS = 16;
+        const scanSelectors = locked
+            ? [
+                '#lockScreen input, #authGate input',
+                '#lockScreen button, #authGate button'
+            ]
+            : [
+                'main input[type="range"], input[type="range"]',
+                'main select, select',
+                'main textarea, textarea',
+                'main input[type="number"], main input[type="text"], main input[type="search"]',
+                'main input[type="checkbox"]',
+                'main button[class*="preset"], main button[class*="tab"], main button[class*="mode"], main button[class*="primary"], main button[class*="copy"], main button[class*="export"], main button[id]',
+                'main canvas, main svg[viewBox]',
+                'main table',
+                'main [class*="kpi"], main [class*="score"], main [class*="verdict"], main [class*="result"]'
+            ];
 
         for (const sel of scanSelectors) {
             if (picked.length >= MAX_BEACONS) break;
@@ -319,7 +358,7 @@
                 if (picked.length >= MAX_BEACONS || addedInBucket >= 4) break;
                 if (el.tagName === 'SVG') {
                     const r = el.getBoundingClientRect();
-                    if (r.width < 90 || r.height < 60) continue; // skip tiny icons
+                    if (r.width < 90 || r.height < 60) continue;
                 }
                 const before = picked.length;
                 addMatch(el, null);
@@ -327,8 +366,7 @@
             }
         }
 
-        // Fallback: if still fewer than 3, pick visible buttons in main
-        if (picked.length < 3) {
+        if (!locked && picked.length < 3) {
             const btns = Array.from(doc.querySelectorAll('main button, section button'));
             for (const b of btns) {
                 if (picked.length >= 10) break;
@@ -406,6 +444,9 @@
             top = Math.max(62, top - 300);
         }
 
+        const hideBuild = Boolean(currentBlueprint?.hideBuildDetails);
+        const patternText = item.designPattern || item.howToBuild || '';
+
         xrayPopoverEl.innerHTML = `
             <div class="lab-xray-pop-head">
                 <div>
@@ -417,11 +458,10 @@
             <div class="lab-xray-pop-body">
                 ${hasText(item.whatItDoes) ? `<p><strong>What it does:</strong> ${esc(item.whatItDoes)}</p>` : ''}
                 ${hasText(item.behindTheScenes) ? `<p><strong>Behind the scenes:</strong> ${esc(item.behindTheScenes)}</p>` : ''}
-                ${(!currentBlueprint?.hideBuildDetails && hasText(item.howToBuild)) ? `<p><strong>How to build this piece:</strong> ${esc(item.howToBuild)}</p>` : ''}
-                ${(!currentBlueprint?.hideBuildDetails && hasText(item.whereItLives)) ? `<p style="font-size:0.76rem;color:var(--bp-muted);"><strong>Where it lives:</strong> ${esc(item.whereItLives)}</p>` : ''}
+                ${(!hideBuild && hasText(patternText)) ? `<p><strong>Design pattern:</strong> ${esc(patternText)}</p>` : ''}
             </div>
             <div class="lab-xray-pop-foot">
-                <button type="button" class="lab-bp-btn" id="labXrayOpenDrawerBtn">${currentBlueprint?.hideBuildDetails ? 'Open Overview' : 'Open Full Build Blueprint'}</button>
+                <button type="button" class="lab-bp-btn" id="labXrayOpenDrawerBtn">${hideBuild ? 'Open Overview' : 'Open Full Overview'}</button>
                 <button type="button" class="lab-bp-btn is-xray-on" id="labXrayPopExitBtn">Exit X-Ray</button>
             </div>
         `;
@@ -458,7 +498,6 @@
         currentSlug = slug;
         currentBlueprint = await fetchBlueprint(slug);
 
-        // Close drawer temporarily so the user can see the whole interactive page clearly
         if (isOpen) closeDrawer();
 
         const { doc, win, iframe } = getTargetDocumentAndWindow();
@@ -535,7 +574,8 @@
         ensureXrayBanner();
         const countSpan = xrayBannerEl.querySelector('#labXrayCount');
         if (countSpan) {
-            countSpan.textContent = `X-Ray Active (${liveDiscoveredElements.length} elements), Click any orange number badge to see how it works`;
+            const lockedNote = isAuthGateLocked(doc) ? ' (Lock screen active; unlock to inspect full workspace)' : '';
+            countSpan.textContent = `X-Ray Active (${liveDiscoveredElements.length} elements)${lockedNote}. Click any orange badge to see how it works.`;
         }
         xrayBannerEl.hidden = false;
         updateXrayToggleButtons();
@@ -554,53 +594,29 @@
     }
 
     // ========================================================================
-    // COPY COMPLETE REPRODUCIBLE BUILD BLUEPRINT (Markdown for Human or AI)
+    // IP-SAFE CONCEPT SUMMARY (High-level overview only; never an LLM clone spec)
     // ========================================================================
-    function buildCopyableBlueprintText(bp) {
+    function buildConceptSummaryText(bp) {
         const lines = [];
-        lines.push(`# ${bp.title} — Build Blueprint`);
-        lines.push(`Slug: ${bp.slug} | Track: ${bp.track || 'Digital Strategy Lab'}`);
+        lines.push(`${bp.title} (cgibsonlab.com)`);
+        lines.push(`Category: ${bp.track || 'Digital Strategy Lab'}`);
         lines.push('');
-        lines.push('## 1. The Everyday Idea');
+        lines.push('Overview:');
         lines.push(bp.oneLiner || '');
-        if (bp.analogy) lines.push(`Analogy: ${bp.analogy}`);
-        lines.push('');
-        lines.push('## 2. Ingredients List');
-        lines.push(`- Built-In Data: ${bp.ingredients?.staticData || ''}`);
-        lines.push(`- Live Free Feeds: ${bp.ingredients?.liveFeeds || ''}`);
-        lines.push(`- Where Your Work Lives (Privacy): ${bp.ingredients?.storagePrivacy || ''}`);
-        lines.push('');
-        lines.push('## 3. How the Brain Works (Step-by-Step Logic)');
-        (bp.howItWorksSteps || []).forEach((s, i) => {
-            lines.push(`${i + 1}. ${s.title}: ${s.detail}`);
-        });
-        if (bp.workedExample) {
+        if (bp.problem) {
             lines.push('');
-            lines.push(`Worked Example: ${bp.workedExample}`);
+            lines.push(`Problem solved: ${bp.problem}`);
         }
-        lines.push('');
-        lines.push('## 4. Interactive Elements Breakdown');
-        const els = (bp.elements && bp.elements.length) ? bp.elements : liveDiscoveredElements;
-        els.forEach((el, i) => {
-            lines.push(`${i + 1}. ${el.name} (${el.kind || 'Control'})`);
-            lines.push(`   - What it does: ${el.whatItDoes}`);
-            lines.push(`   - Behind the scenes: ${el.behindTheScenes}`);
-            lines.push(`   - How to build it: ${el.howToBuild}`);
-        });
-        lines.push('');
-        lines.push('## 5. File Map');
-        (bp.files || []).forEach(f => {
-            lines.push(`- ${f.path} (${f.role}): ${f.plain}`);
-        });
-        lines.push('');
-        lines.push('## 6. Step-by-Step Build Recipe (Recreate From Scratch)');
-        (bp.buildRecipe || []).forEach((step, i) => {
-            lines.push(`${i + 1}. ${step}`);
-        });
+        if (bp.analogy) {
+            lines.push('');
+            lines.push(`Mental model: ${bp.analogy}`);
+        }
         if (bp.spreadsheetEquivalent) {
             lines.push('');
-            lines.push(`Spreadsheet / No-Code Equivalent: ${bp.spreadsheetEquivalent}`);
+            lines.push(`Spreadsheet parallel: ${bp.spreadsheetEquivalent}`);
         }
+        lines.push('');
+        lines.push('Original tool created by Christian Gibson at https://cgibsonlab.com/. Shared as conceptual inspiration; please ask before copying or republishing the underlying work.');
         return lines.join('\n');
     }
 
@@ -614,8 +630,8 @@
         xrayBannerEl.hidden = true;
         xrayBannerEl.innerHTML = `
             <span class="lab-xray-banner-dot" aria-hidden="true"></span>
-            <span id="labXrayCount">X-Ray Active, Click any orange number badge to inspect how it works</span>
-            <button type="button" class="lab-xray-banner-btn" id="labXrayBannerDrawerBtn">Full Blueprint</button>
+            <span id="labXrayCount">X-Ray Active. Click any orange number badge to inspect how it works.</span>
+            <button type="button" class="lab-xray-banner-btn" id="labXrayBannerDrawerBtn">Full Overview</button>
             <button type="button" class="lab-xray-banner-btn" id="labXrayBannerExitBtn">Exit X-Ray (Esc)</button>
         `;
         document.body.appendChild(xrayBannerEl);
@@ -658,8 +674,8 @@
             <header class="lab-bp-header">
                 <div class="lab-bp-head-top">
                     <div>
-                        <p class="lab-bp-eyebrow" id="labBpEyebrow">Build Blueprint</p>
-                        <h2 class="lab-bp-title" id="labBpTitle">Loading blueprint&hellip;</h2>
+                        <p class="lab-bp-eyebrow" id="labBpEyebrow">Architecture Overview</p>
+                        <h2 class="lab-bp-title" id="labBpTitle">Loading overview&hellip;</h2>
                     </div>
                     <button type="button" class="lab-bp-close" id="labBpCloseBtn" aria-label="Close How It's Built drawer">&times;</button>
                 </div>
@@ -669,7 +685,7 @@
                             <button type="button" class="lab-bp-scope-btn is-active" data-bp-scope="module">Active Module</button>
                             <button type="button" class="lab-bp-scope-btn" data-bp-scope="suite">Whole Workbench</button>
                         </div>
-                    ` : '<span style="font-size:0.74rem;color:var(--bp-muted);font-weight:600;">Interactive guide &bull; hover dotted words for definitions</span>'}
+                    ` : '<span style="font-size:0.74rem;color:var(--bp-muted);font-weight:600;">Interactive overview &bull; hover dotted words for definitions</span>'}
                     <div class="lab-bp-action-row">
                         <button type="button" class="lab-bp-btn is-primary" data-lab-xray-toggle="1" id="labBpXrayBtn">Launch Live Element X-Ray on Page</button>
                     </div>
@@ -684,7 +700,7 @@
             </nav>
             <div class="lab-bp-body" id="labBpBody"></div>
             <footer class="lab-bp-footer">
-                <button type="button" class="lab-bp-btn" id="labBpCopyBtn">Copy Complete Build Blueprint</button>
+                <button type="button" class="lab-bp-btn" id="labBpCopyBtn">Copy Concept Summary</button>
                 <a href="#" target="_blank" rel="noopener" class="lab-bp-btn" id="labBpGuideLink">Open Written Guide &#8599;</a>
             </footer>
         `;
@@ -719,8 +735,8 @@
             const btn = e.currentTarget;
             const orig = btn.textContent;
             try {
-                await navigator.clipboard.writeText(buildCopyableBlueprintText(currentBlueprint));
-                btn.textContent = 'Copied Full Blueprint ✓';
+                await navigator.clipboard.writeText(buildConceptSummaryText(currentBlueprint));
+                btn.textContent = 'Copied Summary';
             } catch {
                 btn.textContent = 'Copy Failed';
             }
@@ -746,7 +762,7 @@
         }
 
         if (eyebrowEl) {
-            eyebrowEl.textContent = bp.eyebrowOverride || `${bp.track || 'Digital Strategy Lab'} • ${bp.kind === 'workbench' ? 'Multi-Module Workbench' : 'Interactive Module'} ${hideBuildDetails ? 'Overview' : 'Blueprint'}`;
+            eyebrowEl.textContent = bp.eyebrowOverride || `${bp.track || 'Digital Strategy Lab'} • ${bp.kind === 'workbench' ? 'Multi Module Workbench' : bp.kind === 'homepage' ? 'Lab Front Porch' : 'Interactive Module'}`;
         }
         if (titleEl) titleEl.textContent = bp.title || bp.slug;
 
@@ -790,14 +806,22 @@
             btn.setAttribute('aria-selected', on ? 'true' : 'false');
         });
 
+        const { doc, win } = getTargetDocumentAndWindow();
+        const gateLocked = isAuthGateLocked(doc);
         let html = '';
 
         if (activeTab === 'overview') {
             html = `
+                ${gateLocked ? `
+                    <div class="lab-bp-callout is-warm">
+                        <span class="lab-bp-callout-label">Protected Workspace Notice</span>
+                        This workspace is currently behind its access gate. You can read the high level overview here, and live Element X-Ray will automatically map the full interactive workspace once unlocked.
+                    </div>
+                ` : ''}
                 <div class="lab-bp-card">
-                    <h3>What This Tool Does (In Everyday English)</h3>
+                    <h3>What This Tool Does</h3>
                     <p>${esc(bp.oneLiner)}</p>
-                    ${bp.problem ? `<p><strong>The real-world headache it fixes:</strong> ${esc(bp.problem)}</p>` : ''}
+                    ${bp.problem ? `<p><strong>The real problem it tackles:</strong> ${esc(bp.problem)}</p>` : ''}
                 </div>
                 ${bp.analogy ? `
                     <div class="lab-bp-callout">
@@ -813,16 +837,16 @@
                 ` : ''}
                 <div class="lab-bp-ingredients">
                     <div class="lab-bp-ing-box">
-                        <span class="lab-bp-ing-tag">Ingredient 1 &bull; Built-In Fact Tables</span>
-                        <p>${esc(bp.ingredients?.staticData || 'Built-in lists, rules, and examples stored right inside the folder.')}</p>
+                        <span class="lab-bp-ing-tag">Ingredient 1 &bull; Reference Data</span>
+                        <p>${esc(bp.ingredients?.staticData || 'Built in reference scenarios and rules stored locally.')}</p>
                     </div>
                     <div class="lab-bp-ing-box">
-                        <span class="lab-bp-ing-tag">Ingredient 2 &bull; Live Free Feeds vs. Offline</span>
-                        <p>${esc(bp.ingredients?.liveFeeds || '100% offline-friendly, runs directly in your browser without external API calls.')}</p>
+                        <span class="lab-bp-ing-tag">Ingredient 2 &bull; Live Feeds vs. Local Mode</span>
+                        <p>${esc(bp.ingredients?.liveFeeds || 'Runs directly in your browser without requiring external API calls.')}</p>
                     </div>
                     <div class="lab-bp-ing-box">
-                        <span class="lab-bp-ing-tag">Ingredient 3 &bull; Where Your Work Lives (Privacy)</span>
-                        <p>${esc(bp.ingredients?.storagePrivacy || 'Everything stays privately in your own browser, no logins or tracking.')}</p>
+                        <span class="lab-bp-ing-tag">Ingredient 3 &bull; Where Your Work Lives</span>
+                        <p>${esc(bp.ingredients?.storagePrivacy || 'Everything stays privately in your own browser without logins or tracking.')}</p>
                     </div>
                 </div>
                 ${bp.modulesOverview && bp.modulesOverview.length ? `
@@ -846,8 +870,8 @@
             const steps = bp.howItWorksSteps || [];
             html = `
                 <div class="lab-bp-card">
-                    <h3>How the Brain Turns Your Clicks Into Answers</h3>
-                    <p>No black boxes here. Every calculation follows plain step-by-step rules you could double-check on paper or in a spreadsheet.</p>
+                    <h3>How the Logic Turns Clicks Into Answers</h3>
+                    <p>Every calculation follows transparent conceptual rules you could verify on paper or in a spreadsheet.</p>
                 </div>
                 <ol class="lab-bp-steps">
                     ${steps.map((s, i) => `
@@ -868,7 +892,7 @@
                 ` : ''}
                 ${bp.keyFormulas && bp.keyFormulas.length ? `
                     <div class="lab-bp-card">
-                        <h3>Rule Book (How the Math Works)</h3>
+                        <h3>Conceptual Rule Book</h3>
                         <div class="lab-bp-el-rows">
                             ${bp.keyFormulas.map(f => `<p class="lab-bp-el-row"><strong>${esc(f.name)}:</strong> ${esc(f.plain)}</p>`).join('')}
                         </div>
@@ -876,61 +900,68 @@
                 ` : ''}
             `;
         } else if (activeTab === 'elements') {
-            // Merge curated blueprint elements + live discovered controls on current screen
-            const { doc, win } = getTargetDocumentAndWindow();
             liveDiscoveredElements = discoverLiveElements(doc, win, bp);
-            const displayList = liveDiscoveredElements.length
+            const displayList = gateLocked
                 ? liveDiscoveredElements
-                : (bp.elements || []);
+                : (liveDiscoveredElements.length ? liveDiscoveredElements : (bp.elements || []));
 
             html = `
                 <div class="lab-bp-callout is-warm">
                     <span class="lab-bp-callout-label">Interactive Element X-Ray</span>
-                    Want to click directly on a slider, dropdown, chart, or button on the live tool to see how THAT exact piece works? Hit <strong>Launch Live Element X-Ray on Page</strong> above, or browse every element below.
+                    ${gateLocked
+                        ? 'This workspace is currently locked. Once you unlock the access gate, hit <strong>Launch Live Element X-Ray on Page</strong> to inspect every active module control.'
+                        : 'Click <strong>Launch Live Element X-Ray on Page</strong> above to highlight active controls directly on screen, or scan the interactive inventory below.'}
                 </div>
                 <div class="lab-bp-el-list">
-                    ${displayList.map((item, i) => `
-                        <article class="lab-bp-el-card">
-                            <div class="lab-bp-el-head">
-                                <div class="lab-bp-el-title-wrap">
-                                    <span class="lab-bp-el-badge">${i + 1}</span>
-                                    <span class="lab-bp-el-name">${esc(item.name)}</span>
+                    ${displayList.map((item, i) => {
+                        const patternText = item.designPattern || item.howToBuild || '';
+                        return `
+                            <article class="lab-bp-el-card">
+                                <div class="lab-bp-el-head">
+                                    <div class="lab-bp-el-title-wrap">
+                                        <span class="lab-bp-el-badge">${i + 1}</span>
+                                        <span class="lab-bp-el-name">${esc(item.name || item.label || 'Control')}</span>
+                                    </div>
+                                    <span class="lab-bp-el-kind">${esc(item.kind || 'Control')}</span>
                                 </div>
-                                <span class="lab-bp-el-kind">${esc(item.kind || 'Control')}</span>
-                            </div>
-                            <div class="lab-bp-el-rows">
-                                ${hasText(item.whatItDoes) ? `<p class="lab-bp-el-row"><strong>What it does:</strong> ${esc(item.whatItDoes)}</p>` : ''}
-                                ${hasText(item.behindTheScenes) ? `<p class="lab-bp-el-row"><strong>Behind the scenes:</strong> ${esc(item.behindTheScenes)}</p>` : ''}
-                                ${(!hideBuildDetails && hasText(item.howToBuild)) ? `<p class="lab-bp-el-row"><strong>How to build this piece:</strong> ${esc(item.howToBuild)}</p>` : ''}
-                            </div>
-                            ${(!hideBuildDetails && hasText(item.whereItLives)) ? `<div class="lab-bp-el-code">Where it lives: ${esc(item.whereItLives)}</div>` : ''}
-                        </article>
-                    `).join('')}
+                                <div class="lab-bp-el-rows">
+                                    ${hasText(item.whatItDoes) ? `<p class="lab-bp-el-row"><strong>What it does:</strong> ${esc(item.whatItDoes)}</p>` : ''}
+                                    ${hasText(item.behindTheScenes) ? `<p class="lab-bp-el-row"><strong>Behind the scenes:</strong> ${esc(item.behindTheScenes)}</p>` : ''}
+                                    ${(!hideBuildDetails && hasText(patternText)) ? `<p class="lab-bp-el-row"><strong>Design pattern:</strong> ${esc(patternText)}</p>` : ''}
+                                </div>
+                            </article>
+                        `;
+                    }).join('')}
                 </div>
             `;
         } else if (activeTab === 'build') {
-            const files = bp.files || [];
-            const recipe = bp.buildRecipe || [];
+            const layers = bp.files || [];
+            const approach = bp.buildRecipe || [];
             html = `
                 <div class="lab-bp-card">
-                    <h3>File Map (What Each File Actually Does)</h3>
-                    <p>Every project splits structure, paint, facts, and math into separate files so a beginner can tweak one part without breaking the rest.</p>
+                    <h3>Architecture Layers (Conceptual Map)</h3>
+                    <p>Rather than dumping copy paste source code, here is how the pieces separate conceptually so you can adapt the underlying thinking to your own project.</p>
                 </div>
                 <div class="lab-bp-file-list">
-                    ${files.map(f => `
-                        <div class="lab-bp-file-row">
-                            <div class="lab-bp-file-top">
-                                <span class="lab-bp-file-path">${esc(f.path)}</span>
-                                <span class="lab-bp-file-role">${esc(f.role)}</span>
+                    ${layers.map(f => {
+                        const label = typeof f === 'string' ? f : (f.path || f.layer || 'Layer');
+                        const role = typeof f === 'string' ? 'Component' : (f.role || 'Layer');
+                        const desc = typeof f === 'string' ? '' : (f.plain || f.detail || '');
+                        return `
+                            <div class="lab-bp-file-row">
+                                <div class="lab-bp-file-top">
+                                    <span class="lab-bp-file-path">${esc(label)}</span>
+                                    <span class="lab-bp-file-role">${esc(role)}</span>
+                                </div>
+                                ${hasText(desc) ? `<p class="lab-bp-file-desc">${esc(desc)}</p>` : ''}
                             </div>
-                            <p class="lab-bp-file-desc">${esc(f.plain)}</p>
-                        </div>
-                    `).join('')}
+                        `;
+                    }).join('')}
                 </div>
                 <div class="lab-bp-card">
-                    <h3>Step-by-Step Build Recipe (Duplicate It From Scratch)</h3>
+                    <h3>Build Your Own Version (Design Approach)</h3>
                     <ol class="lab-bp-steps" style="margin-top:0.55rem;margin-bottom:0;">
-                        ${recipe.map((step, i) => `
+                        ${approach.map((step, i) => `
                             <li class="lab-bp-step">
                                 <span class="lab-bp-step-num">${i + 1}</span>
                                 <div class="lab-bp-step-body">
@@ -942,10 +973,14 @@
                 </div>
                 ${bp.spreadsheetEquivalent ? `
                     <div class="lab-bp-callout">
-                        <span class="lab-bp-callout-label">No-Code / Spreadsheet Mental Model</span>
+                        <span class="lab-bp-callout-label">Spreadsheet &amp; Mental Model</span>
                         ${esc(bp.spreadsheetEquivalent)}
                     </div>
                 ` : ''}
+                <div class="lab-bp-callout is-warm">
+                    <span class="lab-bp-callout-label">Original Craft Note</span>
+                    Built by Christian Gibson for cgibsonlab.com. Take the mental models and build something fresh for your own world, and please reach out before copying or reusing the actual tools.
+                </div>
             `;
         } else if (activeTab === 'jargon') {
             const combinedText = [
@@ -953,7 +988,7 @@
                 bp.ingredients?.staticData, bp.ingredients?.liveFeeds, bp.ingredients?.storagePrivacy,
                 bp.workedExample, bp.spreadsheetEquivalent,
                 ...(bp.howItWorksSteps || []).map(s => `${s.title} ${s.detail}`),
-                ...(bp.files || []).map(f => `${f.role} ${f.plain}`),
+                ...(bp.files || []).map(f => typeof f === 'string' ? f : `${f.role || ''} ${f.plain || ''}`),
                 ...(bp.buildRecipe || []),
                 ...(bp.jargonTerms || [])
             ].join(' ');
@@ -965,7 +1000,7 @@
             html = `
                 <div class="lab-bp-card">
                     <h3>Every Unfamiliar Term Decoded</h3>
-                    <p>You can also hover or tap any dotted-underlined word anywhere in this drawer or inside the live tool to get these definitions on the spot.</p>
+                    <p>You can also hover or tap any dotted underlined word anywhere in this drawer or inside the live tool to read definitions on the spot.</p>
                 </div>
                 <div class="lab-bp-glossary-grid">
                     ${terms.length ? terms.map(t => `
@@ -975,7 +1010,7 @@
                             ${t.analogy ? `<p style="color:var(--bp-accent);"><strong>Think of it like:</strong> ${esc(t.analogy)}</p>` : ''}
                             <p style="color:var(--bp-muted);"><strong>Why it matters:</strong> ${esc(t.why)}</p>
                         </article>
-                    `).join('') : '<p>No technical jargon detected on this screen, everything is written in plain everyday English!</p>'}
+                    `).join('') : '<p>No technical jargon detected on this screen.</p>'}
                 </div>
             `;
         }
@@ -983,7 +1018,6 @@
         bodyEl.innerHTML = html;
         bodyEl.scrollTop = 0;
 
-        // Run universal high-school jargon tooltips inside the drawer!
         if (window.CGIBSONLAB_JARGON?.annotate) {
             window.CGIBSONLAB_JARGON.annotate(bodyEl);
         }
@@ -1044,7 +1078,6 @@
     function wireWorkbenchBridge() {
         if (!isWorkbenchPage) return;
 
-        // Wire workbench top-bar button & menu items (if already mounted)
         const bindWbButtons = () => {
             const topBtn = document.getElementById('wbBlueprintBtn');
             if (topBtn && !topBtn.dataset.bpWired) {
@@ -1076,7 +1109,6 @@
         window.setTimeout(bindWbButtons, 250);
         window.setTimeout(bindWbButtons, 800);
 
-        // Keep drawer & X-Ray synced whenever user switches module tabs
         const hookApi = () => {
             if (window.LAB_WORKBENCH_API && typeof window.LAB_WORKBENCH_API.onModuleChange === 'function') {
                 window.LAB_WORKBENCH_API.onModuleChange(() => {
@@ -1094,6 +1126,34 @@
         }
     }
 
+    function wireGateAndRouteSync() {
+        const resync = () => {
+            const lockedNow = isAuthGateLocked(document);
+            const slugNow = detectPageSlug();
+            const stateChanged = lockedNow !== lastLockedState || slugNow !== currentSlug;
+            lastLockedState = lockedNow;
+            if (!stateChanged) return;
+            if (xrayActive) stopXray();
+            if (isOpen) loadAndRenderActive();
+        };
+
+        lastLockedState = isAuthGateLocked(document);
+        window.addEventListener('hashchange', resync);
+        window.addEventListener('popstate', resync);
+
+        // Watch auth gate and appShell visibility transitions (dar-command, upset-parlay-engine, macro-catalyst-engine)
+        const targets = [
+            document.getElementById('lockScreen'),
+            document.getElementById('authGate'),
+            document.getElementById('appShell')
+        ].filter(Boolean);
+
+        if (targets.length && typeof MutationObserver !== 'undefined') {
+            const obs = new MutationObserver(resync);
+            targets.forEach(t => obs.observe(t, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] }));
+        }
+    }
+
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             if (xrayActive) stopXray();
@@ -1104,14 +1164,16 @@
     function boot() {
         mountStandaloneFab();
         wireWorkbenchBridge();
+        wireGateAndRouteSync();
     }
 
     window.CGIBSONLAB_BLUEPRINT = {
-        version: '1.0.0',
+        version: '2.0.0',
         open: openDrawer,
         close: closeDrawer,
         startXray,
-        stopXray
+        stopXray,
+        refreshForActiveTarget: loadAndRenderActive
     };
 
     if (document.readyState === 'loading') {

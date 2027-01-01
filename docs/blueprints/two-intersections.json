@@ -1,36 +1,70 @@
 {
   "slug": "two-intersections",
   "title": "Two Intersections, Can You Walk to Dinner or Groceries?",
+  "kind": "module",
+  "parentWorkbench": null,
+  "parentTitle": "Digital Strategy Lab",
   "track": "clear-stories",
+  "oneLiner": "",
+  "problem": "",
+  "analogy": "",
+  "ingredients": {
+    "staticData": "Curated domain scenarios, reference tables, and examples bundled locally.",
+    "liveFeeds": "Runs 100% locally in your browser without external API calls.",
+    "storagePrivacy": "Your choices stay privately on your own device without logins or tracking."
+  },
+  "howItWorksSteps": [],
+  "workedExample": "",
+  "keyFormulas": [],
   "elements": [
     {
       "selector": ".corridor-split",
       "name": "Synchronized Nearest-Restaurant Walk",
+      "kind": "Control",
       "whatItDoes": "Compares walking from FM 1385 & Winn Ridge Blvd toward Hashtag India against Calvert St -> 18th St NW in Adams Morgan.",
       "behindTheScenes": "Pans two procedural 2,460px overhead SVG street maps proportionally with scroll progress.",
-      "howToBuild": "Two overflow-hidden panels translated via `translateY` inside `ScrollCore`'s `onScroll` callback.",
-      "file": "projects/two-intersections/js/main.js"
+      "designPattern": "Reactive UI component translating current inputs into clear, immediate feedback."
     },
     {
       "selector": "#zoomoutStage",
       "name": "Grocery-Store Scale Zoom-Out Climax",
+      "kind": "Control",
       "whatItDoes": "Zooms the map out to contrast Harris Teeter (~5 min walk) against a ~2-hour walk with barely any sidewalks from Winn Ridge Blvd.",
       "behindTheScenes": "Toggles `.is-visible` once trackProgress passes 0.78 or Beat 05 becomes active.",
-      "howToBuild": "An overlaid two-column SVG zoom diagram transitioning scale and opacity.",
-      "file": "projects/two-intersections/js/main.js"
+      "designPattern": "Reactive UI component translating current inputs into clear, immediate feedback."
     },
     {
       "selector": "#payoff-errand-receipt",
       "name": "Adams Morgan Directory & 3-Trip Receipt",
+      "kind": "Control",
       "whatItDoes": "Lists real walkable Adams Morgan spots and compares Nearest Restaurant, Weekly Groceries, and Coffee+Bookshop+Dinner trips.",
-      "behindTheScenes": "Renders structured directory & trip receipt arrays from `js/data.js`.",
-      "howToBuild": "A responsive directory grid plus three pill buttons driving deterministic HTML rendering.",
-      "file": "projects/two-intersections/js/data.js"
+      "behindTheScenes": "Renders structured directory & trip receipt arrays from `js/the underlying logic`.",
+      "designPattern": "Reactive UI component translating current inputs into clear, immediate feedback."
+    }
+  ],
+  "files": [
+    {
+      "path": "Interactive Workspace Shell",
+      "role": "Interface Layer",
+      "plain": "Arranges the controls, preset triggers, and readable result cards for Two Intersections, Can You Walk to Dinner or Groceries? across desktop and mobile."
+    },
+    {
+      "path": "Domain Reference & Presets",
+      "role": "Data Layer",
+      "plain": "Separates curated scenarios, benchmark tables, and domain copy from the underlying scoring logic."
+    },
+    {
+      "path": "Live Visual Rendering",
+      "role": "Visualization Layer",
+      "plain": "Translates calculated figures directly into proportional charts, diagrams, or spatial graphics as controls move."
     }
   ],
   "buildRecipe": [
-    "Map real Adams Morgan destinations (Harris Teeter, Lapis, The Diner, Tsehay, Retrobottega, Tryst, Lost City Books, Jack Rose, Madam's Organ) against FM 1385 & Winn Ridge Blvd -> Hashtag India.",
-    "Pan both overhead SVG corridors smoothly until Beat 05, then trigger the grocery-store scale zoom-out map.",
-    "Render the full walkable Adams Morgan directory and 3-trip comparison receipt on the final screen."
-  ]
+    "Start with the core real world decision Two Intersections, Can You Walk to Dinner or Groceries? clarifies, and pick the fewest inputs needed to reveal the tradeoff honestly.",
+    "Keep sample presets, domain benchmarks, and explanatory copy cleanly separated from calculation rules so assumptions stay easy to tune.",
+    "Bind calculated outputs directly to visual cues (proportional bars, diagrams, or status shifts) so patterns jump out before reading prose.",
+    "Include realistic one click presets and a safe reset action so newcomers can experiment right away without filling blank forms."
+  ],
+  "spreadsheetEquivalent": "",
+  "guidePath": "/docs/guides/two-intersections-guide.md"
 }

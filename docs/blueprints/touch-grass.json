@@ -1,10 +1,10 @@
 {
   "slug": "touch-grass",
-  "title": "“Touch Grass” 20-Minute Side-Quest",
+  "title": "\u201cTouch Grass\u201d 20-Minute Side-Quest",
   "kind": "module",
   "parentWorkbench": "dc-field-weekend-guide",
   "parentTitle": "DC Field, Nature & Weekend Guide",
-  "track": "Track 03 • Smart Matchers & Discovery",
+  "track": "Track 03 \u2022 Smart Matchers & Discovery",
   "oneLiner": "Need a real reset away from Slack and tabs? Generates a quick 20-minute screen-free walk or neighborhood mini-mission with a calm countdown timer.",
   "problem": "When you finally get a 20-minute break between meetings, decision fatigue makes it far too easy to stay glued to your laptop or scroll your phone instead of actually resetting your brain.",
   "analogy": "Think of it like a knowledgeable local librarian or record-store clerk who listens to the exact mood you want and pulls three unexpectedly great matches off the shelf.",
@@ -16,7 +16,7 @@
   "howItWorksSteps": [
     {
       "title": "Step 1: Load built-in defaults & listen for your choices",
-      "detail": "When “Touch Grass” 20-Minute Side-Quest opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
+      "detail": "When \u201cTouch Grass\u201d 20-Minute Side-Quest opens, JavaScript loads its starting state (plus any saved browser localStorage notes) and attaches event listeners to every slider, button, dropdown, and text box on screen."
     },
     {
       "title": "Step 2: Translate your inputs through the underlying rules",
@@ -38,57 +38,34 @@
       "selector": "main",
       "name": "Interactive Workspace & Presets",
       "kind": "Workspace",
-      "whatItDoes": "Holds the dynamically rendered presets, sliders, toggles, and live results for “Touch Grass” 20-Minute Side-Quest.",
+      "whatItDoes": "Holds the dynamically rendered presets, sliders, toggles, and live results for \u201cTouch Grass\u201d 20-Minute Side-Quest.",
       "behindTheScenes": "Because this module renders its interactive controls dynamically via JavaScript, turn on Live Element X-Ray above to automatically place numbered inspection badges on every button, slider, and chart currently visible on screen.",
-      "howToBuild": "Keep an empty <main id=\"app\"> shell in HTML, write a render(state) function that builds interactive controls from your data array, and attach event listeners to re-render on every change.",
-      "whereItLives": "projects/touch-grass/index.html + js/main.js"
+      "designPattern": "Reactive workspace stage that updates live controls and readouts from one unified state model."
     }
   ],
   "files": [
     {
-      "path": "projects/touch-grass/index.html",
-      "role": "The Skeleton (HTML)",
-      "plain": "Defines every heading, button, input box, slider, and empty output area on the screen before colors or math are added."
+      "path": "Interactive Workspace Shell",
+      "role": "Interface Layer",
+      "plain": "Arranges the controls, preset triggers, and readable result cards for \u201cTouch Grass\u201d 20-Minute Side-Quest across desktop and mobile."
     },
     {
-      "path": "projects/touch-grass/js/components/grassControls.js",
-      "role": "Screen Painter (UI Component)",
-      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
+      "path": "Domain Reference & Presets",
+      "role": "Data Layer",
+      "plain": "Separates curated scenarios, benchmark tables, and domain copy from the underlying scoring logic."
     },
     {
-      "path": "projects/touch-grass/js/components/questCard.js",
-      "role": "Screen Painter (UI Component)",
-      "plain": "Turns calculated numbers into readable HTML cards, charts, tables, and interactive buttons inside the DOM."
-    },
-    {
-      "path": "projects/touch-grass/js/data/questsData.js",
-      "role": "Built-In Fact Sheet (Data)",
-      "plain": "Stores preset scenarios, lookup tables, examples, and scoring rules cleanly separate from the calculator logic so text is easy to edit."
-    },
-    {
-      "path": "projects/touch-grass/js/main.js",
-      "role": "The Traffic Cop (Controller)",
-      "plain": "Holds the app's live state, attaches event listeners to buttons and sliders, calls the calculator brain, and tells screen painters to redraw."
-    },
-    {
-      "path": "projects/touch-grass/js/utils/helpers.js",
-      "role": "The Calculator Brain (Logic)",
-      "plain": "Contains pure step-by-step math, scoring, filtering, or formatting functions that turn your inputs into clean answers. Key helper functions: escapeHtml, formatSeconds, buildQuestExport, copyToClipboard."
-    },
-    {
-      "path": "projects/touch-grass/styles.css",
-      "role": "Paint & Layout (CSS)",
-      "plain": "Controls colors, typography, spacing, cards, and how columns stack neatly on phones vs. laptops."
+      "path": "Rules & Calculation Model",
+      "role": "Logic Layer",
+      "plain": "Transforms user inputs, toggles, and selections into live scores, rankings, or structured outputs."
     }
   ],
   "buildRecipe": [
-    "Create a new folder named touch-grass/ with index.html (the skeleton), styles.css (paint & layout), and js/main.js (the traffic cop).",
-    "Sketch the visible inputs (presets, sliders, dropdowns, or text boxes) and empty result containers in index.html first so the screen makes sense before writing any math.",
-    "Store your built-in examples and scoring rules in a plain JavaScript array or JSON table (like js/data/questsData.js) so changing words or weights never risks breaking code.",
-    "Write one clean calculation function modeled after scoreQuest() that takes the current input values and returns a single tidy result object (scores, totals, status badge, and clear summary).",
-    "Connect every input with addEventListener('input' or 'click', update) so any change updates your state object and redraws the results immediately.",
-    "Test edge cases (all sliders at minimum, all at maximum, blank text) and add a 1-click Copy Summary button using navigator.clipboard.writeText()."
+    "Start with the core real world decision \u201cTouch Grass\u201d 20-Minute Side-Quest clarifies, and pick the fewest inputs needed to reveal the tradeoff honestly.",
+    "Keep sample presets, domain benchmarks, and explanatory copy cleanly separated from calculation rules so assumptions stay easy to tune.",
+    "Surface clear verdicts and side by side comparisons right beside controls so cause and effect feel immediate.",
+    "Include realistic one click presets and a safe reset action so newcomers can experiment right away without filling blank forms."
   ],
-  "spreadsheetEquivalent": "Keep a master catalog table (one item per row, trait scores 0–10 in Columns C–J), type your desired vibe in Row 2, and score every row by how small the gap is between your sliders and that item's traits.",
+  "spreadsheetEquivalent": "Keep a master catalog table (one item per row, trait scores 0, 10 in Columns C, J), type your desired vibe in Row 2, and score every row by how small the gap is between your sliders and that item's traits.",
   "guidePath": "/docs/guides/touch-grass-guide.md"
 }

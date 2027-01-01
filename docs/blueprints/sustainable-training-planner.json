@@ -4,13 +4,13 @@
   "kind": "module",
   "parentWorkbench": "our-human-batteries",
   "parentTitle": "Our Human Batteries",
-  "track": "Track 04 • Everyday Life & Culture",
+  "track": "Track 04 \u2022 Everyday Life & Culture",
   "oneLiner": "Map your 7-day workouts, expose the moderate-hard 'Gray Zone' trap, scale recovery capacity by life stress, and project 12-week Fitness vs. Fatigue with ACWR guardrails.",
   "problem": "Going hard every workout spikes fatigue faster than fitness can adapt, causing the classic Week-5 burnout stall.",
   "analogy": "Think of aerobic training like building savings: slow Zone 2 deposits compound silently, while constant high-intensity withdrawals overdraft your recovery account.",
   "ingredients": {
     "staticData": "js/data/trainingPresets.js holds session intensity multipliers and 3 presets (All-Out Burnout, 80/20 Polarized, Busy-Week Min Dose).",
-    "liveFeeds": "None: 100% browser-local Banister Fitness–Fatigue & ACWR projection.",
+    "liveFeeds": "None: 100% browser-local Banister Fitness, Fatigue & ACWR projection.",
     "storagePrivacy": "Syncs Life Stress modifier with your shared Energy Profile in localStorage."
   },
   "howItWorksSteps": [
@@ -31,15 +31,15 @@
       "detail": "Highlights any week exceeding 1.30x ACWR in red and lets visitors test converting high-stress sessions into Zone 2 / walks."
     }
   ],
-  "workedExample": "The All-Out Burnout preset packs 2 HIIT and 3 Gray-Zone sessions (500+ weekly units) on a 240-unit base: Week 1 ACWR hits >2.0x and triggers an Overload warning immediately. Clicking 'Bad Week Auto-Downshift' converts hard sessions to Zone 2 & walks, keeping ACWR inside the green 0.80–1.25x band.",
+  "workedExample": "The All-Out Burnout preset packs 2 HIIT and 3 Gray-Zone sessions (500+ weekly units) on a 240-unit base: Week 1 ACWR hits >2.0x and triggers an Overload warning immediately. Clicking 'Bad Week Auto-Downshift' converts hard sessions to Zone 2 & walks, keeping ACWR inside the green 0.80, 1.25x band.",
   "keyFormulas": [
     {
       "name": "Session Load (sRPE-min)",
-      "formula": "Load = Duration (min) × Intensity Weight"
+      "plain": ""
     },
     {
       "name": "Acute:Chronic Workload Ratio",
-      "formula": "ACWR = Weekly Load / (Chronic Base × Stress Capacity Multiplier)"
+      "plain": ""
     }
   ],
   "elements": [
@@ -49,8 +49,7 @@
       "kind": "Interactive Grid",
       "whatItDoes": "Lets you tap any weekday to cycle workout types and edit session minutes.",
       "behindTheScenes": "Updates the 7-item week array and immediately recalculates 12-week trajectories.",
-      "howToBuild": "Render 7 cards with data-cycle-day buttons and numeric minute inputs.",
-      "whereItLives": "projects/sustainable-training-planner/js/main.js"
+      "designPattern": "Reactive UI component translating current inputs into clear, immediate feedback."
     },
     {
       "selector": "#trDownshiftBtn",
@@ -58,8 +57,7 @@
       "kind": "Action Button",
       "whatItDoes": "Automatically swaps high-cortisol HIIT/Gray-Zone days into Zone 2 and recovery walks.",
       "behindTheScenes": "Calls TrainingLoadMath.autoDownshift(week) and caps ramp at 5%.",
-      "howToBuild": "Map array items where type is hiit/gray into zone2/walk.",
-      "whereItLives": "projects/sustainable-training-planner/js/utils/trainingLoadMath.js"
+      "designPattern": "Direct action trigger wired to a single clear state transition or scenario preset."
     },
     {
       "selector": "#trStressSeg",
@@ -67,8 +65,7 @@
       "kind": "Segmented Control",
       "whatItDoes": "Models how short sleep or deadline stress shrinks your safe weekly training ceiling.",
       "behindTheScenes": "Scales effective chronic capacity by 1.12x (Calm), 1.0x (Normal), or 0.78x (Deadline).",
-      "howToBuild": "Three buttons updating lifeStressLevel in shared EnergyProfile.",
-      "whereItLives": "projects/sustainable-training-planner/index.html"
+      "designPattern": "Reactive UI component translating current inputs into clear, immediate feedback."
     },
     {
       "selector": "#trChartSvg",
@@ -76,34 +73,39 @@
       "kind": "SVG Chart",
       "whatItDoes": "Plots slow-building Fitness (eucalyptus) against fast-spiking Fatigue (amber) with red overload bands.",
       "behindTheScenes": "Draws two SVG paths over 12 weekly ticks and flags the first overload week.",
-      "howToBuild": "Loop w=1..12 computing EMAs and output SVG <path> + danger <rect>s.",
-      "whereItLives": "projects/sustainable-training-planner/js/main.js"
+      "designPattern": "Data driven visual display turning raw figures into immediate spatial intuition."
     }
   ],
-  "fileMap": [
+  "files": [
     {
-      "path": "projects/sustainable-training-planner/index.html",
-      "role": "7-Day Board & Ramp Table"
+      "path": "Interactive Workspace Shell",
+      "role": "Interface Layer",
+      "plain": "Arranges the controls, preset triggers, and readable result cards for Sustainable Training Load (Zone 2 vs. Burnout) Planner across desktop and mobile."
     },
     {
-      "path": "projects/sustainable-training-planner/js/data/trainingPresets.js",
-      "role": "Intensity Weights & Presets"
+      "path": "Domain Reference & Presets",
+      "role": "Data Layer",
+      "plain": "Separates curated scenarios, benchmark tables, and domain copy from the underlying scoring logic."
     },
     {
-      "path": "projects/sustainable-training-planner/js/utils/trainingLoadMath.js",
-      "role": "12-Week Fitness-Fatigue & ACWR Engine"
+      "path": "Rules & Calculation Model",
+      "role": "Logic Layer",
+      "plain": "Transforms user inputs, toggles, and selections into live scores, rankings, or structured outputs."
     },
     {
-      "path": "projects/sustainable-training-planner/js/main.js",
-      "role": "Interactive Board & SVG Renderer"
+      "path": "Live Visual Rendering",
+      "role": "Visualization Layer",
+      "plain": "Translates calculated figures directly into proportional charts, diagrams, or spatial graphics as controls move."
     }
   ],
-  "buildSteps": [
-    "Assign numeric intensity weights to each workout type.",
-    "Build a 12-week loop updating Chronic Fitness (slow EMA) and Acute Fatigue (fast EMA).",
-    "Add an Auto-Downshift helper and render the trajectory chart + 4-week table."
+  "buildRecipe": [
+    "Start with the core real world decision Sustainable Training Load (Zone 2 vs. Burnout) Planner clarifies, and pick the fewest inputs needed to reveal the tradeoff honestly.",
+    "Keep sample presets, domain benchmarks, and explanatory copy cleanly separated from calculation rules so assumptions stay easy to tune.",
+    "Bind calculated outputs directly to visual cues (proportional bars, diagrams, or status shifts) so patterns jump out before reading prose.",
+    "Include realistic one click presets and a safe reset action so newcomers can experiment right away without filling blank forms."
   ],
   "spreadsheetEquivalent": "A 12-row table tracking Weekly Load, Rolling 4-Week Base, ACWR (`=Load/Base`), and conditional formatting turning red above 1.30.",
+  "guidePath": "/docs/guides/sustainable-training-planner-guide.md",
   "jargonTerms": [
     "Zone 2",
     "ACWR",
