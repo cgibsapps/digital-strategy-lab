@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Organic Growth &amp; Astro Ops Desk | Pavago</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+  <link rel="stylesheet" href="/projects/pavago-growth/styles.css">
+  <script src="/assets/lab-jargon-tooltips.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">PV</div>
+        <div>
+          <p class="kicker">Pavago Organic Growth &amp; Astro Ops Prototype</p>
+          <h1>AI Assisted Organic Growth &amp; Astro Ops Desk</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="personalNoteBtn" class="ghost-btn">Why I Built This</button>
+        <button type="button" id="resetDemoBtn" class="ghost-btn">Reset Desk</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="intro-strip">
+    <div class="shell intro-grid">
+      <div>
+        <p class="intro-lead">
+          Connecting high intent SEO keyword gaps, multi channel content repurposing, Astro and headless WordPress publishing hygiene, and quarterly shareholder pipeline pulse in one focused desk.
+        </p>
+        <p class="intro-sub">
+          Pick any keyword gap in Tool 01 and click Multiply Across Channels to generate an Astro Markdown frontmatter spec, LinkedIn carousel, X thread, and Canva design brief with clear human edit flags.
+        </p>
+      </div>
+      <div class="status-board">
+        <div class="stat-tile">
+          <span class="stat-label">Keyword Opportunities</span>
+          <strong>5</strong>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Active Pillar Target</span>
+          <strong id="statTargetSlug">global-payroll</strong>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Dev Sprint Ready</span>
+          <strong id="statReadyTickets">2</strong>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Organic SQL Share</span>
+          <strong id="statSqlShare">46%</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tab-bar" aria-label="Pavago growth desk modules">
+    <div class="shell tab-rail" role="tablist">
+      <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="keywords">
+        <span class="tab-num">01</span> Keyword Opportunity Triage
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="multiply">
+        <span class="tab-num">02</span> 1 to 5 Repurposing &amp; Astro
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sprint">
+        <span class="tab-num">03</span> Dev &amp; Design Handoff
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="pulse">
+        <span class="tab-num">04</span> Executive Organic Pulse
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="games">
+        <span class="tab-num">Play</span> Desk Break Lab
+      </button>
+    </div>
+  </nav>
+
+  <main class="shell main-stage">
+    <section id="panel-keywords" class="tool-panel is-active" role="tabpanel"></section>
+    <section id="panel-multiply" class="tool-panel" role="tabpanel" hidden></section>
+    <section id="panel-sprint" class="tool-panel" role="tabpanel" hidden></section>
+    <section id="panel-pulse" class="tool-panel" role="tabpanel" hidden></section>
+    <section id="panel-games" class="tool-panel" role="tabpanel" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="personal-note-card">
+        <h3>A quick note from Christian</h3>
+        <p>
+          Most organic growth dashboards drown leadership in 40 vanity impression charts while Astro frontmatter, Canva design specs, and social repurposing live in scattered Slack threads. I built this desk both as a live walkthrough of how I run AI assisted SEO workflows day to day and as a clean bridge between content strategy, design, and engineering.
+        </p>
+        <p>
+          What I still need to learn from Pavago: which exact organic search topics convert to booked hiring consultations fastest, how your Astro repository structures content collections today, and what quarterly metrics matter most to your leadership team.
+        </p>
+        <p class="originality-line">
+          Built by Christian Gibson in Washington, DC using synthetic SEO and pipeline numbers (no live Ahrefs, GSC, or HubSpot credentials). Please check in before reusing or copying this layout. Public lab tools live at <a href="https://cgibsonlab.com/" target="_blank" rel="noopener">cgibsonlab.com</a>.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="noteModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle">
+      <div class="modal-head">
+        <h2 id="noteModalTitle">Why I built this for Pavago</h2>
+        <button type="button" id="closeNoteModal" class="icon-close">Close</button>
+      </div>
+      <p>
+        I wanted something I could actually click through on screen share during a conversation to show where AI speeds up structured drafting (frontmatter, outlines, briefs) and where human editorial judgment steps in to strip bloated filler and protect pipeline quality.
+      </p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/projects/pavago-growth/js/main.js"></script>
+</body>
+</html>

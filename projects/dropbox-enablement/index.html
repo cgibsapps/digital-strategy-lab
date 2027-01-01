@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>GTM Enablement Onboarding &amp; Content Hub | Dropbox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+  <link rel="stylesheet" href="/projects/dropbox-enablement/styles.css">
+  <script src="/assets/lab-jargon-tooltips.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">DBX</div>
+        <div>
+          <p class="kicker">Dropbox Virtual First Enablement Prototype</p>
+          <h1>GTM Enablement Onboarding &amp; Content Hub</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div id="dualViewWrap" class="view-switch" role="group" aria-label="Audience lens">
+          <button type="button" class="view-btn is-active" data-view="ops" aria-pressed="true">Enablement Ops View</button>
+          <button type="button" class="view-btn" data-view="rep" aria-pressed="false">New Rep &amp; Manager View</button>
+        </div>
+        <span id="opsOnlyBadge" class="scope-pill" hidden>Enablement Ops Workspace</span>
+        <button type="button" id="personalNoteBtn" class="ghost-btn">Why I Built This</button>
+        <button type="button" id="resetDemoBtn" class="ghost-btn">Reset Hub</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="intro-strip">
+    <div class="shell intro-grid">
+      <div>
+        <p class="intro-lead">
+          Keeping Acquisition, Growth, BDR, and Customer Success onboarding accurate through a platform transition by pairing AI drafting speed with human judgment and real capability measurement.
+        </p>
+        <p class="intro-sub">
+          Jump into Tool 02 and run the Library Transition Audit to collapse 14 messy legacy files into 6 owner assigned playbooks, then compare Course Completions (94%) against Observed Readiness (58%) in Tool 03.
+        </p>
+      </div>
+      <div class="status-board">
+        <div class="stat-tile">
+          <span class="stat-label">Active Library Files</span>
+          <strong id="statLibrary">14</strong>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Retired / Merged</span>
+          <strong id="statRetired">0</strong>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Course Completions</span>
+          <strong>94%</strong>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Observed Readiness</span>
+          <strong>58%</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tab-bar" aria-label="Enablement hub modules">
+    <div class="shell tab-rail" role="tablist">
+      <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="onboarding">
+        <span class="tab-num">01</span> Role Onboarding Paths <span class="dual-dot">Dual</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="library">
+        <span class="tab-num">02</span> Library Transition Audit <span class="dual-dot">Dual</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="readiness">
+        <span class="tab-num">03</span> Capability vs. Completion
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="gate">
+        <span class="tab-num">04</span> AI Playbook Review Gate
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="games">
+        <span class="tab-num">Play</span> Desk Break Lab
+      </button>
+    </div>
+  </nav>
+
+  <main class="shell main-stage">
+    <section id="panel-onboarding" class="tool-panel is-active" role="tabpanel"></section>
+    <section id="panel-library" class="tool-panel" role="tabpanel" hidden></section>
+    <section id="panel-readiness" class="tool-panel" role="tabpanel" hidden></section>
+    <section id="panel-gate" class="tool-panel" role="tabpanel" hidden></section>
+    <section id="panel-games" class="tool-panel" role="tabpanel" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="personal-note-card">
+        <h3>A quick note from Christian</h3>
+        <p>
+          Two sentences in Dropbox's GTM Enablement role stood out right away: distinguishing observed results from assumed business impact, and keeping knowledge clean across a platform transition so AI search tools never quote stale pricing to a rep. I built this Virtual First hub to show how I keep onboarding practical for managers and disciplined under the hood.
+        </p>
+        <p>
+          What I still need to learn from your team: which exact Highspot or LMS migration milestones sit highest on this quarter's calendar, how your frontline managers prefer running Day 30 and Day 60 role plays asynchronously, and where Acquisition and Customer Success handoffs lose context today.
+        </p>
+        <p class="originality-line">
+          Built by Christian Gibson in Washington, DC with synthetic GTM playbooks (no private Dropbox files or CRM data). Please ask before reusing or copying this workbench. Public experiments live at <a href="https://cgibsonlab.com/" target="_blank" rel="noopener">cgibsonlab.com</a>.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="noteModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle">
+      <div class="modal-head">
+        <h2 id="noteModalTitle">Why I built this for Dropbox</h2>
+        <button type="button" id="closeNoteModal" class="icon-close">Close</button>
+      </div>
+      <p>
+        A lot of enablement portfolios show static slide decks. During a platform migration, slides go stale in three weeks and AI search starts serving last year's discount sheet. I wanted to demonstrate governance, capability measurement, and Virtual First respect for everyone's calendar right inside the browser.
+      </p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/projects/dropbox-enablement/js/main.js"></script>
+</body>
+</html>

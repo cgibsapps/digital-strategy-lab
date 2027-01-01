@@ -2493,6 +2493,108 @@
         "title": "Underwriting",
         "plain": "Calm, brief sponsor thank-you announcements read on public radio instead of loud commercial ads.",
         "why": "Helps fund non-commercial journalism while keeping the tone steady and uncluttered."
+    },
+    "RunMyJobs": {
+        "caseSensitive": true,
+        "title": "RunMyJobs (Redwood SaaS Orchestration)",
+        "plain": "Cloud software that automatically schedules, sequences, and monitors critical enterprise tasks like SAP financial closes and payroll runs.",
+        "why": "One broken step in a financial batch can delay paychecks or quarterly reports, so reliable automation chains matter."
+    },
+    "ActiveBatch": {
+        "caseSensitive": true,
+        "title": "ActiveBatch (Workload Automation)",
+        "plain": "Automation software that connects scripts, REST APIs, and hybrid servers into dependable workflows.",
+        "why": "Teams use it to replace fragile manual scripts with repeatable jobs that recover cleanly when a server reboots."
+    },
+    "SAP R2R": {
+        "caseSensitive": true,
+        "title": "SAP R2R (Record to Report)",
+        "plain": "The financial accounting cycle inside SAP that turns daily transactions into closed monthly and quarterly books.",
+        "why": "Every step depends on accurate upstream data, making job order and audit logs essential."
+    },
+    "iFlow": {
+        "caseSensitive": true,
+        "title": "iFlow (Integration Flow)",
+        "plain": "A mapped digital pipeline inside SAP Integration Suite that moves and transforms data between business apps.",
+        "why": "When an OAuth token or endpoint changes inside an iFlow, automated jobs fail until the credential alias updates."
+    },
+    "RBAC": {
+        "caseSensitive": true,
+        "title": "RBAC (Role Based Access Control)",
+        "plain": "A security rulebook that decides which files or tools a person can open based on their job role.",
+        "why": "Wiring AI search directly to existing access groups keeps private HR or finance files hidden from unauthorized users."
+    },
+    "SIEM": {
+        "caseSensitive": true,
+        "title": "SIEM (Security Information and Event Management)",
+        "plain": "A central security logbook that collects alerts and activity records across firewalls, servers, and cloud apps.",
+        "why": "Auditors and security analysts rely on it to trace exactly what happened during an incident."
+    },
+    "FinOps": {
+        "caseSensitive": true,
+        "title": "FinOps (Cloud Financial Operations)",
+        "plain": "The practice of tracking cloud compute, storage, and data transfer bills so engineering and finance trim waste together.",
+        "why": "Fixing idle servers and circular data transfers often frees up major budget without slowing engineers down."
+    },
+    "HCI": {
+        "caseSensitive": true,
+        "title": "HCI (Hyperconverged Infrastructure)",
+        "plain": "Compact modern data center hardware that combines compute, storage, and networking inside one managed cluster.",
+        "why": "Replacing older separate racks cuts power bills and speeds up backup recovery."
+    },
+    "Local Cash": {
+        "caseSensitive": false,
+        "title": "Local Cash",
+        "plain": "Neighborhood reward dollars earned at one independent shop that can be spent right next door at other participating local businesses.",
+        "why": "Keeping rewards pooled on the block helps nearby shops share regulars instead of paying heavy middleman commissions."
+    },
+    "Highspot": {
+        "caseSensitive": true,
+        "title": "Highspot (Sales Enablement Platform)",
+        "plain": "A central content library where sales and customer success teams find approved decks, scripts, and buyer guides.",
+        "why": "If old decks are not retired during a migration, reps and search assistants accidentally quote outdated pricing."
+    },
+    "Virtual First": {
+        "caseSensitive": false,
+        "title": "Virtual First Work",
+        "plain": "An operating model where written updates, short recorded clips, and async collaboration come first, saving live meetings for real decisions and coaching.",
+        "why": "Protects deep focus across time zones without losing human connection."
+    },
+    "Astro Frontmatter": {
+        "caseSensitive": false,
+        "title": "Astro Frontmatter",
+        "plain": "The structured metadata header at the top of an Astro Markdown file that stores the page title, meta description, canonical URL, and schema fields.",
+        "why": "Clean frontmatter keeps SEO tags consistent across hundreds of static pages automatically."
+    },
+    "JSON LD": {
+        "caseSensitive": true,
+        "title": "JSON LD (Structured Data Markup)",
+        "plain": "A hidden code block on a web page that labels articles, FAQs, and prices in a format search engines read directly.",
+        "why": "Helps Google and answer engines understand who published a guide and what questions it answers."
+    },
+    "EOR": {
+        "caseSensitive": true,
+        "title": "EOR (Employer of Record)",
+        "plain": "A local legal partner that officially hires and pays international employees on your company's behalf in compliance with local labor laws.",
+        "why": "Lets a growing startup hire global talent legally without opening a foreign subsidiary."
+    },
+    "COGS": {
+        "caseSensitive": true,
+        "title": "COGS (Cost of Goods Sold)",
+        "plain": "The direct wholesale cost of producing or purchasing each physical product unit you sell.",
+        "why": "Subtracting wholesale cost, shipping, ads, and refunds reveals whether an item actually makes money."
+    },
+    "CPA": {
+        "caseSensitive": true,
+        "title": "CPA (Cost Per Acquisition)",
+        "plain": "The average advertising spend needed to earn one completed customer purchase.",
+        "why": "A product with a big retail markup still loses money if paid social ads cost more than the leftover margin."
+    },
+    "Chargeback": {
+        "caseSensitive": false,
+        "title": "Chargeback",
+        "plain": "A forced card refund triggered when a frustrated buyer disputes an order directly with their bank.",
+        "why": "Slow hidden shipping windows spike disputes and can get an online store frozen by payment processors."
     }
 };
 

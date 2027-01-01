@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Neighborhoods Local Commerce Prototype Lab | Block</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+  <link rel="stylesheet" href="/projects/block-neighborhoods/styles.css">
+  <script src="/assets/lab-jargon-tooltips.js" defer></script>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="shell top-inner">
+      <div class="brand-row">
+        <div class="block-mark" aria-hidden="true"><span></span></div>
+        <div>
+          <p class="eyebrow">Block Neighborhoods Design Exploration</p>
+          <h1>Local Commerce Prototype Lab</h1>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="personalNoteBtn" class="outline-btn">Why I Built This</button>
+        <button type="button" id="resetDemoBtn" class="outline-btn">Reset Lab</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-band">
+    <div class="shell hero-grid">
+      <div>
+        <p class="hero-headline">
+          Sketching how Cash App regulars and corner Square shops connect on the same block without turning Main Street into a noisy coupon app.
+        </p>
+        <p class="hero-sub">
+          Tap Walk the Block in Module 01 to test the shopper phone flow, flip straight to Square Seller View, and open the AI Critique Drawer on any screen to inspect what I kept from early AI drafts and what I cut by hand.
+        </p>
+      </div>
+      <div class="hero-pills">
+        <div class="eco-pill"><span class="dot-green"></span>Cash App Local Shopper</div>
+        <div class="eco-pill"><span class="dot-blue"></span>Square Corner Shop POS</div>
+        <div class="eco-pill"><span class="dot-ink"></span>3 Restrained Design Modules</div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="mode-nav" aria-label="Design lab modules">
+    <div class="shell mode-rail" role="tablist">
+      <button type="button" class="mode-tab is-active" role="tab" aria-selected="true" data-tab="flow">
+        <span class="num">01</span> Two Sided Flow Prototype
+      </button>
+      <button type="button" class="mode-tab" role="tab" aria-selected="false" data-tab="critique">
+        <span class="num">02</span> AI to Human Critique Log
+      </button>
+      <button type="button" class="mode-tab" role="tab" aria-selected="false" data-tab="grid">
+        <span class="num">03</span> Anti Marketplace Block Test
+      </button>
+      <button type="button" class="mode-tab" role="tab" aria-selected="false" data-tab="games">
+        <span class="num">Play</span> Desk Break Lab
+      </button>
+    </div>
+  </nav>
+
+  <main class="shell stage">
+    <section id="panel-flow" class="lab-panel is-active" role="tabpanel"></section>
+    <section id="panel-critique" class="lab-panel" role="tabpanel" hidden></section>
+    <section id="panel-grid" class="lab-panel" role="tabpanel" hidden></section>
+    <section id="panel-games" class="lab-panel" role="tabpanel" hidden></section>
+  </main>
+
+  <footer class="lab-footer">
+    <div class="shell">
+      <div class="note-card">
+        <h3>A quick note from Christian</h3>
+        <p>
+          Living in Washington, DC and spending weekends around walkable blocks in Savannah and Chapel Hill made me care deeply about the small shops that give a street its personality. The thing is, most loyalty tools force a single owner running an espresso machine to act like a growth marketer, while shoppers get flooded with cheap flashing banners. I kept this lab tight and visual on purpose so you can feel the product craft directly.
+        </p>
+        <p>
+          What I still want to learn from the Block team: how Neighborhoods balances local merchant discovery with Cash App feed density, where seller onboarding stalls inside Square POS today, and how your designers run live usability tests with neighborhood owners between rushes.
+        </p>
+        <p class="originality-note">
+          Built by Christian Gibson using synthetic neighborhood shop scenarios (no live Cash App or Square payment rails). Please ask before reusing or copying this design study. Public lab work lives at <a href="https://cgibsonlab.com/" target="_blank" rel="noopener">cgibsonlab.com</a>.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <aside id="critiqueDrawer" class="drawer-backdrop" hidden>
+    <div class="drawer-sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <div>
+          <span class="mono-tag">AI vs Human Craft Inspection</span>
+          <h2 id="drawerTitle">AI Critique Drawer</h2>
+        </div>
+        <button type="button" id="closeDrawerBtn" class="outline-btn">Close</button>
+      </div>
+      <div id="drawerBody" class="drawer-body"></div>
+    </div>
+  </aside>
+
+  <div id="noteModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle">
+      <div class="drawer-head">
+        <h2 id="noteModalTitle">Why I built this for Block Neighborhoods</h2>
+        <button type="button" id="closeNoteModal" class="outline-btn">Close</button>
+      </div>
+      <p>
+        Your application specifically asks how a designer uses AI tools without handing over taste and judgment. Instead of writing an abstract paragraph about it, I built the actual Cash App and Square interactive screens and attached an AI Critique Drawer to every single state showing what AI sketched fast and what I threw out because it made corner shops feel cheap.
+      </p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/projects/block-neighborhoods/js/main.js"></script>
+</body>
+</html>

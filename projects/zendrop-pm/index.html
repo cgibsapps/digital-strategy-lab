@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Merchant Funnel &amp; AI Experiment Sandbox | Zendrop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+  <link rel="stylesheet" href="/projects/zendrop-pm/styles.css">
+  <script src="/assets/lab-jargon-tooltips.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">ZD</div>
+        <div>
+          <p class="kicker">Zendrop Merchant Product Sandbox</p>
+          <h1>Merchant Funnel &amp; AI Experiment Sandbox</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="personalNoteBtn" class="ghost-btn">Why I Built This</button>
+        <button type="button" id="resetDemoBtn" class="ghost-btn">Reset Sandbox</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="intro-strip">
+    <div class="shell intro-grid">
+      <div>
+        <p class="intro-lead">
+          Diagnosing onboarding to first sale drop off across new merchants, scoring AI feature bets against shipping reality, and turning funnel leaks into tight 1 week experiment specs.
+        </p>
+        <p class="intro-sub">
+          Toggle merchant blockers and slide Supplier Delivery Days in Module 01 to watch Day 7 First Order Activation and 30 Day Retention shift live, with an honest Fulfillment Reality Check when shipping delays drag down retention.
+        </p>
+      </div>
+      <div class="status-board">
+        <div class="stat-tile">
+          <span class="stat-label">Day 7 Activation</span>
+          <strong id="statAct">22%</strong>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">30 Day Retention</span>
+          <strong id="statRet">34%</strong>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Avg Supplier SLA</span>
+          <strong id="statSla">14 days</strong>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">v1 Cutline Winner</span>
+          <strong id="statWinner">Margin Guard</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tab-bar" aria-label="Zendrop PM sandbox modules">
+    <div class="shell tab-rail" role="tablist">
+      <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="funnel">
+        <span class="tab-num">01</span> Activation Funnel Simulator
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="scorer">
+        <span class="tab-num">02</span> Rapid v1 Cutline Scorer
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="spec">
+        <span class="tab-num">03</span> Ship It Experiment Spec
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="games">
+        <span class="tab-num">Play</span> Desk Break Lab
+      </button>
+    </div>
+  </nav>
+
+  <main class="shell main-stage">
+    <section id="panel-funnel" class="tool-panel is-active" role="tabpanel"></section>
+    <section id="panel-scorer" class="tool-panel" role="tabpanel" hidden></section>
+    <section id="panel-spec" class="tool-panel" role="tabpanel" hidden></section>
+    <section id="panel-games" class="tool-panel" role="tabpanel" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="personal-note-card">
+        <h3>A quick note from Christian</h3>
+        <p>
+          Your hiring brief asks candidates to show something real they built and shipped. In ecommerce SaaS, it is easy to slap an AI text writer on top of onboarding and call it a feature, when the real reason new merchants churn is unclear unit margin math or a surprise 19 day shipping window. I built this 3 tab sandbox to show how I think about funnels, fulfillment reality, and strict v1 experiment guardrails.
+        </p>
+        <p>
+          What I still need to learn from Zendrop: where your real Shopify sync drop off sits today, how US warehouse SKU inventory mixes against international lanes, and what experiment cadence your engineering pod prefers when shipping rapid prototypes.
+        </p>
+        <p class="originality-line">
+          Built by Christian Gibson in Washington, DC with synthetic merchant funnel numbers (no live Shopify or Zendrop supplier APIs). Please check with me before copying or reusing this sandbox. Public lab builds live at <a href="https://cgibsonlab.com/" target="_blank" rel="noopener">cgibsonlab.com</a>.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="noteModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle">
+      <div class="modal-head">
+        <h2 id="noteModalTitle">Why I built this for Zendrop</h2>
+        <button type="button" id="closeNoteModal" class="icon-close">Close</button>
+      </div>
+      <p>
+        I build working prototypes to test whether an idea actually holds up under real unit economics. Try dragging the Supplier Delivery Days slider in Module 01 or running the Dropship Margin X Ray in Desk Break Lab to see how I separate real merchant retention drivers from flashy UI polish.
+      </p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/projects/zendrop-pm/js/main.js"></script>
+</body>
+</html>

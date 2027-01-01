@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Technical Story &amp; SME Editorial Desk | Myriad360</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
+  <link rel="stylesheet" href="/projects/myriad360-editorial/styles.css">
+  <script src="/assets/lab-jargon-tooltips.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">M360</div>
+        <div>
+          <p class="kicker">Myriad360 Editorial Command Prototype</p>
+          <h1>Technical Story &amp; SME Editorial Desk</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div id="dualViewWrap" class="view-switch" role="group" aria-label="Reader lens">
+          <button type="button" class="view-btn is-active" data-view="editorial" aria-pressed="true">Editorial Desk View</button>
+          <button type="button" class="view-btn" data-view="buyer" aria-pressed="false">Buyer &amp; Sales View</button>
+        </div>
+        <span id="editorialOnlyBadge" class="scope-pill" hidden>Editorial Desk Workspace</span>
+        <button type="button" id="personalNoteBtn" class="ghost-btn">Why I Built This</button>
+        <button type="button" id="resetDemoBtn" class="ghost-btn">Reset Desk</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="intro-strip">
+    <div class="shell intro-grid">
+      <div>
+        <p class="intro-lead">
+          Turning rushed 15 minute solutions architect brain dumps across Enterprise AI, Cybersecurity, Cloud, and Modern Data Centers into stories CISOs and sales teams actually read.
+        </p>
+        <p class="intro-sub">
+          Open Tool 01 and run the 4 Audience Translator on any scenario. Every reader gets the exact angle they care about, with empty vendor fluff stripped and technical claims locked until an engineer signs off.
+        </p>
+      </div>
+      <div class="status-board">
+        <div class="stat-tile">
+          <span class="stat-label">Practice Scenarios</span>
+          <strong>4</strong>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Accuracy Lock</span>
+          <strong id="statLockState">Locked</strong>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Active Queue Items</span>
+          <strong id="statQueueCount">5</strong>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Clichés Stripped</span>
+          <strong id="statFluffCut">11</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tab-bar" aria-label="Editorial desk modules">
+    <div class="shell tab-rail" role="tablist">
+      <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="prism">
+        <span class="tab-num">01</span>
+        <span class="tab-text">4 Audience Story Prism</span>
+        <span class="dual-dot">Dual</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="interview">
+        <span class="tab-num">02</span>
+        <span class="tab-text">15 Min SME Extraction</span>
+        <span class="dual-dot">Dual</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="handoff">
+        <span class="tab-num">03</span>
+        <span class="tab-text">Design Handoff Pack</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="queue">
+        <span class="tab-num">04</span>
+        <span class="tab-text">Editorial Queue</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="redpen">
+        <span class="tab-num">05</span>
+        <span class="tab-text">Red Pen Auditor</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="games">
+        <span class="tab-num">Play</span>
+        <span class="tab-text">Desk Break Lab</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="shell main-stage">
+    <section id="panel-prism" class="tool-panel is-active" role="tabpanel"></section>
+    <section id="panel-interview" class="tool-panel" role="tabpanel" hidden></section>
+    <section id="panel-handoff" class="tool-panel" role="tabpanel" hidden></section>
+    <section id="panel-queue" class="tool-panel" role="tabpanel" hidden></section>
+    <section id="panel-redpen" class="tool-panel" role="tabpanel" hidden></section>
+    <section id="panel-games" class="tool-panel" role="tabpanel" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="personal-note-card">
+        <h3>A quick note from Christian</h3>
+        <p>
+          Writing for technical buyers fails in two predictable ways: either the copy sounds like a vague vendor brochure nobody trusts, or it stays trapped inside a dense whiteboard sketch that sales reps cannot repeat on a Tuesday morning call. I built this desk to show how I actually interview solutions architects, strip out buzzword filler, and package clean source material for designers.
+        </p>
+        <p>
+          What I still need to learn from Myriad360: which client proof points carry the most weight in late stage CISO reviews, how your Monday and Highspot boards are structured day to day, and how your graphic designers prefer architecture diagrams marked up before layout starts.
+        </p>
+        <p class="originality-line">
+          Built by Christian Gibson in Washington, DC with synthetic infrastructure briefs (no private client records or live CMS links). Please check with me before copying or reusing this layout. More public lab tools live at <a href="https://cgibsonlab.com/" target="_blank" rel="noopener">cgibsonlab.com</a>.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="noteModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle">
+      <div class="modal-head">
+        <h2 id="noteModalTitle">Why I built this for Myriad360</h2>
+        <button type="button" id="closeNoteModal" class="icon-close">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>
+          I wanted to hand you something better than static PDF writing samples. In real technical marketing, the craft happens between the 15 minute architect call and the final designer handoff: asking sharp questions, protecting technical accuracy, cutting clichés, and giving CISOs and sales teams different cuts of the exact same verified facts.
+        </p>
+        <p>
+          Try the Red Pen Auditor in Tool 05 or the architecture whiteboarding game in Desk Break Lab to see how I think about structure and editing.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/projects/myriad360-editorial/js/main.js"></script>
+</body>
+</html>
