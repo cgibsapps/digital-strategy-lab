@@ -164,8 +164,6 @@
 /studio-tetris/ /projects/studio-tetris/ 302
 
 # Unlisted application workbenches (not linked from homepage)
-/redwood-learning /projects/redwood-learning/ 302
-/redwood-learning/ /projects/redwood-learning/ 302
 /myriad360-editorial /projects/myriad360-editorial/ 302
 /myriad360-editorial/ /projects/myriad360-editorial/ 302
 /block-neighborhoods /projects/block-neighborhoods/ 302
@@ -176,3 +174,11 @@
 /pavago-growth/ /projects/pavago-growth/ 302
 /zendrop-pm /projects/zendrop-pm/ 302
 /zendrop-pm/ /projects/zendrop-pm/ 302
+
+# Unlisted Redwood Talent & Learning Studio (direct URL only, omitted from homepage)
+/redwood-talent-portal /projects/redwood-talent/ 302
+/redwood-talent-portal/ /projects/redwood-talent/ 302
+/need-a-course-or-not /projects/need-a-course-or-not/ 302
+/need-a-course-or-not/ /projects/need-a-course-or-not/ 302
+/spot-the-ai-slop /projects/spot-the-ai-slop/ 302
+/spot-the-ai-slop/ /projects/spot-the-ai-slop/ 302

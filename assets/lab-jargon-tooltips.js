@@ -2494,6 +2494,48 @@
         "plain": "Calm, brief sponsor thank-you announcements read on public radio instead of loud commercial ads.",
         "why": "Helps fund non-commercial journalism while keeping the tone steady and uncluttered."
     },
+    "360Learning": {
+        "caseSensitive": true,
+        "title": "360Learning (Collaborative Learning Platform)",
+        "plain": "A company learning platform where internal experts and instructional designers build courses, organize group spaces, and track employee onboarding and leadership training.",
+        "why": "Keeping courses accurate and synced with HR employee records lets new hires and managers find the right training on day one."
+    },
+    "HRIS": {
+        "caseSensitive": true,
+        "title": "HRIS (Human Resources Information System)",
+        "plain": "The central company database that holds official employee records like start dates, job titles, departments, and reporting managers.",
+        "why": "Learning platforms pull from the HRIS overnight to enroll new hires and new managers automatically, so a renamed field can break enrollment."
+    },
+    "Kanban": {
+        "caseSensitive": false,
+        "title": "Kanban (Visual Pull Workflow)",
+        "plain": "A board with columns showing work waiting, work actively being built, and work finished, where a team pulls the next priority only when capacity opens up.",
+        "why": "Pulling work cleanly instead of stacking ten urgent requests at once keeps courses shipping on schedule with consistent quality."
+    },
+    "WIP": {
+        "caseSensitive": true,
+        "title": "WIP (Work In Progress Limit)",
+        "plain": "A deliberate cap on how many courses or videos a person or team works on at the exact same time.",
+        "why": "Capping active builds stops constant context switching and helps finished lessons reach learners faster."
+    },
+    "WebVTT": {
+        "caseSensitive": true,
+        "title": "WebVTT (Video Caption File)",
+        "plain": "A simple timed text file ending in .vtt that displays synchronized captions on top of web training videos.",
+        "why": "Accurate captions make training accessible for deaf or hard of hearing colleagues and anyone watching silently in a shared office."
+    },
+    "Articulate Rise": {
+        "caseSensitive": true,
+        "title": "Articulate Rise (Course Authoring Tool)",
+        "plain": "A browser based course builder used by learning teams to turn outlines into clean, mobile friendly interactive lessons that export to an LMS.",
+        "why": "Its reusable blocks let designers produce polished training quickly while keeping layout and accessibility consistent."
+    },
+    "Claude Skills": {
+        "caseSensitive": true,
+        "title": "Claude Skills (Reusable AI Instructions)",
+        "plain": "Saved, tested instruction files paired with checklists and tone rules that guide Claude to produce consistent outlines, drafts, or scripts every time.",
+        "why": "Sharing tested skills across a team prevents random prompt drift and helps subject matter experts draft material that already matches company standards."
+    },
     "RunMyJobs": {
         "caseSensitive": true,
         "title": "RunMyJobs (Redwood SaaS Orchestration)",

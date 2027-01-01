@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Redwood Talent &amp; Learning Studio Workbench | Christian Gibson</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%231A1716'/><rect x='12' y='24' width='24' height='52' rx='3' fill='%23B51F29'/><rect x='38' y='24' width='24' height='52' rx='3' fill='%233D3633'/><rect x='64' y='24' width='24' height='52' rx='3' fill='%231C5C49'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css?v=rw1">
+  <link rel="stylesheet" href="/assets/redwood-portal.css?v=rw1">
+</head>
+<body data-track="teams-campaigns">
+  <div class="rw-top-stripe" aria-hidden="true"><span class="s-crimson"></span><span class="s-charcoal"></span><span class="s-pine"></span></div>
+  <header class="top-rail">
+    <div class="container top-rail-inner">
+      <div class="rail-left">
+        <span class="rw-blocks" aria-hidden="true"><span class="rw-blk-crimson"></span><span class="rw-blk-charcoal"></span><span class="rw-blk-pine"></span></span>
+        <nav class="rail-crumb rail-crumb-desktop" aria-label="Breadcrumb"><a href="/">&larr; Lab Home</a><span>/</span><a href="/redwood-talent/">Redwood Talent Overview</a><span>/</span><span class="rail-title">Talent &amp; Learning Workbench</span></nav>
+        <nav class="rail-crumb-mobile" aria-label="Mobile breadcrumb"><a href="/redwood-talent/">&larr; Overview</a><span>/</span><span>Talent Studio</span></nav>
+      </div>
+      <div class="rail-actions">
+        <button type="button" class="btn btn-sm btn-on-dark rail-desktop-only" id="copyDeepLinkBtn">Copy Tool Link</button>
+        <button type="button" class="btn btn-sm btn-on-dark rail-desktop-only" id="resetDemoBtn">Reset Demo</button>
+        <button type="button" class="btn btn-sm btn-rw-crimson" id="openTourBtn">? 30s Guide</button>
+        <div class="rail-mobile-menu-wrap">
+          <button type="button" class="btn btn-sm btn-on-dark" id="mobMoreMenuBtn" aria-haspopup="menu" aria-expanded="false" aria-label="More actions">&ctdot;</button>
+          <div class="rail-mobile-dropdown" id="mobMoreDropdown" role="menu" hidden>
+            <button type="button" class="rail-drop-item" role="menuitem" id="mobCopyLinkBtn">Copy Direct Tool Link</button>
+            <button type="button" class="rail-drop-item" role="menuitem" id="mobResetDemoBtn">Reset Demo State</button>
+            <a href="/redwood-talent/" class="rail-drop-item" role="menuitem">Redwood Talent Overview</a>
+            <a href="/" class="rail-drop-item" role="menuitem">Main Lab Home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="portal-header">
+      <div class="portal-header-row">
+        <div>
+          <h1>Redwood Software: Talent &amp; Learning Studio</h1>
+          <p class="portal-subtitle"><strong>Tabs 01 and 02</strong> switch between <em>SME / Learner View</em> and <em>Talent &amp; Learning View</em>. <strong>Tabs 03 to 06</strong> stay internal for Talent &amp; Learning.</p>
+        </div>
+        <div class="portal-header-links" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a href="/redwood-talent/" class="btn btn-sm btn-dark">Role Overview</a>
+          <a href="/" class="btn btn-sm">Main Lab</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="pulse-strip" id="livePulseStrip" aria-label="Live Talent and Learning metrics"></section>
+    <section class="view-switcher-bar" id="viewSwitcherBar" aria-label="View switcher"></section>
+
+    <section class="portal-shell" aria-label="Redwood Talent and Learning Workbench">
+      <div class="mob-tool-bar" id="mobToolBar" aria-label="Switch tool">
+        <button type="button" class="mob-step-btn" id="mobPrevToolBtn" aria-label="Previous tool">&lsaquo;</button>
+        <button type="button" class="mob-picker-btn" id="mobOpenSheetBtn" aria-haspopup="dialog" aria-expanded="false">
+          <span class="mob-picker-pos" id="mobPickerPos">01/06</span>
+          <span class="mob-picker-name" id="mobPickerName">Shared AI Skill Lab &amp; Prompt Pack</span>
+          <span class="mob-picker-caret" aria-hidden="true">&#9662;</span>
+        </button>
+        <button type="button" class="mob-step-btn" id="mobNextToolBtn" aria-label="Next tool">&rsaquo;</button>
+      </div>
+      <div class="tab-rail">
+        <div class="tab-rail-meta">
+          <span class="tab-rail-label" id="tabRailCounter">TALENT &amp; LEARNING VIEW &middot; 1 OF 6 TOOLS</span>
+          <span style="font-size:0.78rem; color:var(--ink-soft);">Sample internal learning catalog &middot; Saves in your browser</span>
+        </div>
+        <div class="tab-list" id="moduleTabList" role="tablist" aria-label="Workbench Tools"></div>
+      </div>
+      <div class="stage-orientation">
+        <div>
+          <h2 class="stage-orientation-title" id="stageTitle">01 &middot; Shared AI Skill Lab &amp; Prompt Pack</h2>
+          <p class="stage-orientation-rule" id="stageTechRule"></p>
+        </div>
+        <div class="stage-step-btns">
+          <button type="button" class="btn btn-sm" id="prevModuleBtn">Back</button>
+          <button type="button" class="btn btn-sm btn-rw-crimson" id="nextModuleBtn">Next Tool</button>
+        </div>
+      </div>
+      <div class="stage-body" id="portalStage" role="tabpanel" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>Built by <strong>Christian Gibson</strong> in Washington, DC.</div>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <a href="/redwood-talent/">Overview</a>
+        <a href="/projects/need-a-course-or-not/">Need a 45 Min Course?</a>
+        <a href="/projects/spot-the-ai-slop/">Spot the AI Slop</a>
+        <a href="/docs/guides/redwood-talent-guide.md" target="_blank" rel="noopener">User Guide</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="tourModal" role="dialog" aria-modal="true" aria-labelledby="tourTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-top"><span class="eyebrow-pill" id="tourKicker">Step 1 of 3</span><button type="button" class="btn btn-sm" id="closeTourBtn">&times; Close</button></div>
+      <h2 id="tourTitle" style="margin:0 0 0.45rem; font-size:1.3rem; font-weight:800; color:var(--rw-charcoal);"></h2>
+      <div id="tourBody"></div>
+      <div class="modal-footer"><button type="button" class="btn btn-sm" id="skipTourBtn">Skip</button><button type="button" class="btn btn-rw-crimson btn-sm" id="tourNextBtn">Next</button></div>
+    </div>
+  </div>
+
+  <div class="mob-sheet-backdrop" id="mobToolSheet" role="dialog" aria-modal="true" aria-labelledby="mobSheetTitle" hidden>
+    <div class="mob-sheet-card">
+      <div class="mob-sheet-handle" aria-hidden="true"></div>
+      <div class="mob-sheet-head"><h3 id="mobSheetTitle">Switch Talent &amp; Learning Tool</h3><button type="button" class="btn btn-sm" id="closeMobSheetBtn">&times; Close</button></div>
+      <div class="mob-sheet-list" id="mobSheetList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="portalToast" role="status" aria-live="polite"></div>
+
+  <script src="/assets/lab-jargon-tooltips.js?v=rw1" defer></script>
+  <script src="/projects/redwood-talent/data/talent-data.js?v=rw1"></script>
+  <script src="/projects/redwood-talent/js/app.js?v=rw1"></script>
+</body>
+</html>

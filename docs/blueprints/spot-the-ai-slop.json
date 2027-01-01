@@ -1,0 +1,61 @@
+{
+  "slug": "spot-the-ai-slop",
+  "title": "Spot the AI Slop Before It Hits 360Learning",
+  "kind": "standalone",
+  "parentWorkbench": "redwood-talent",
+  "parentTitle": "Redwood Talent & Learning Studio",
+  "track": "AI Quality Review Sprint",
+  "hideCopyButton": true,
+  "oneLiner": "A 5 round red pen sprint where you catch buzzwords, hallucinated HR rules, cognitive overload, and missing captions in raw AI drafts, then apply a shared Claude Skill to fix them.",
+  "problem": "When subject matter experts skip shared skills and paste unedited AI prose straight into an LMS, learners hit corporate fluff, wrong policies, and broken accessibility.",
+  "analogy": "Like a copy editor's red pen paired with a clean style guide macro.",
+  "ingredients": {
+    "staticData": "Five realistic raw AI lesson snippets paired with their cleaned, human checked shared skill outputs.",
+    "liveFeeds": "Runs 100% locally in your browser with no external calls.",
+    "storagePrivacy": "Session scores stay privately in browser memory."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Inspect the raw pasted draft",
+      "detail": "Read the short internal course card or video export note on the left pane."
+    },
+    {
+      "title": "Identify the biggest quality blocker",
+      "detail": "Pick which defect would hurt learners most if published as written."
+    },
+    {
+      "title": "Run the shared skill to compare",
+      "detail": "Click Run Shared Skill to reveal the clear, accurate, accessible version side by side."
+    }
+  ],
+  "workedExample": "Spot an invented 45 day sabbatical policy inside an HR draft, then run the shared skill to attach a Human Review Required tag and point employees to the live HRIS portal.",
+  "keyFormulas": [
+    {
+      "name": "Editor Score",
+      "plain": "Awards 20 points per correctly identified quality defect across five rounds."
+    }
+  ],
+  "elements": [
+    {
+      "selector": "#slopRoot",
+      "name": "Red Pen Review Desk",
+      "kind": "Output Panel",
+      "whatItDoes": "Displays raw AI lesson drafts beside their cleaned shared skill rewrites and scores your editorial review eye.",
+      "behindTheScenes": "Compares your chosen defect against each round's primary quality blocker and unlocks the clean rewrite pane.",
+      "designPattern": "Before and after comparison showing why shared skills and human QA belong together."
+    }
+  ],
+  "files": [
+    {
+      "path": "Review Sprint Page & Logic",
+      "role": "Interactive Mini App",
+      "plain": "Standalone browser game linked from the Redwood Talent and Learning overview page."
+    }
+  ],
+  "buildRecipe": [
+    "Always audit AI assisted drafts for buzzwords, patronizing tone, fabricated HR numbers, dense walls of text, and missing captions.",
+    "Show side by side before and after examples when coaching SME authors so quality standards feel practical rather than preachy."
+  ],
+  "spreadsheetEquivalent": "Like a 5 point editorial QA rubric paired with approved rewrite examples.",
+  "guidePath": "/docs/guides/redwood-talent-guide.md"
+}

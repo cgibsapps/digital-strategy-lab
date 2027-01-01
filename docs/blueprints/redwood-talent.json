@@ -1,0 +1,123 @@
+{
+  "slug": "redwood-talent",
+  "title": "Redwood Talent & Learning Studio",
+  "kind": "workbench",
+  "parentWorkbench": null,
+  "parentTitle": "Unlisted Application Prototype",
+  "track": "Talent & Learning Operations",
+  "hideCopyButton": true,
+  "originalityNotice": "Built by Christian Gibson specifically for a Redwood Software Talent and Learning conversation using synthetic sample data. Please do not copy or redistribute without checking in.",
+  "oneLiner": "A 6 tool internal learning studio showing how shared Claude Skills, 60 second captioned video storyboards, Kanban pull limits, a locked 360Learning QA gate, and HRIS sync triage keep employee training accurate.",
+  "problem": "Internal HR, onboarding, and leadership notes often sit scattered in rough docs while SME authors paste inconsistent AI drafts or wait on manual updates. Connecting shared Markdown skills to a locked publishing gate and HRIS payload triage removes guesswork for the whole team.",
+  "analogy": "Think of it like a test kitchen paired with a pre flight safety check: recipes are written down so any cook gets reliable results, and no dish leaves the counter until someone checks ingredients, temperature, and labels.",
+  "ingredients": {
+    "staticData": "Synthetic Redwood internal catalog with 4 exportable Markdown Claude Skills, 3 messy source dumps, 3 playable 60 second captioned video storyboards, Kanban pull cards, 4 QA gate courses, 4 HRIS and 360Learning tickets, and 5 SME author coaching cards.",
+    "liveFeeds": "Runs 100% locally in your browser with sample data and no private Redwood records or live APIs.",
+    "storagePrivacy": "Changes save privately in browser localStorage under key cgibsonlab_redwood_talent_v1 and reset in one click."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Test a shared Claude Skill on messy notes",
+      "detail": "Tool 01 takes raw HR or manager bullets, generates a structured adult learning outline and 60 second captioned video storyboard, attaches two red Human Review flags, and pushes the build straight into Tool 04."
+    },
+    {
+      "title": "Switch perspectives only where two groups share a tool",
+      "detail": "Tabs 01 and 02 flip between Talent and Learning View and SME or Learner View, while Tabs 03 through 06 stay internal for Kanban pull limits, locked 360Learning QA checks, HRIS payload diffs, and SME coaching."
+    },
+    {
+      "title": "Clear real publishing blockers before going live",
+      "detail": "Tool 04 locks the Publish button until all 6 checks pass, letting you clear missing WebVTT captions and SCORM completion settings to lift Publish Readiness from 75% to 100%."
+    }
+  ],
+  "workedExample": "Open Tool 01, click Apply Shared Skill + Preview Video Storyboard on New Manager 1 on 1 Feedback Notes, click Send to Tool 04 QA Gate, clear the WebVTT caption and SCORM completion blockers, and click Publish to watch Publish Readiness jump from 75% to 100%.",
+  "keyFormulas": [
+    {
+      "name": "Catalog Publish Readiness",
+      "plain": "Divides live published courses that passed all 6 QA checks by total active internal builds so blocked captions or SCORM triggers stay visible."
+    },
+    {
+      "name": "Kanban WIP Guardrail",
+      "plain": "Counts active cards in the In Progress column against a cap of 3 and triggers an immediate warning when a 4th active build is pulled."
+    }
+  ],
+  "elements": [
+    {
+      "selector": "#livePulseStrip",
+      "name": "Live Studio Pulse Strip",
+      "kind": "Output Panel",
+      "whatItDoes": "Tracks Shared Claude Skills, Kanban Active WIP against the cap of 3, 360Learning Publish Readiness, and SME Skill Adoption across every tab.",
+      "behindTheScenes": "Recomputes all four metrics dynamically whenever you pull a Kanban card, publish a QA verified course, or log a coaching check in.",
+      "designPattern": "Cross tab live summary strip proving cause and effect across connected learning workflows."
+    },
+    {
+      "selector": "#viewSwitcherBar",
+      "name": "Selective Dual View Switcher",
+      "kind": "Toggle",
+      "whatItDoes": "Switches Tabs 01 and 02 between Talent and Learning View and SME or Learner View while showing an internal badge on Tabs 03 through 06.",
+      "behindTheScenes": "Inspects the active tool scope and redraws only the controls relevant to that audience.",
+      "designPattern": "Context aware audience lens keeping internal ops tools clear of SME screens."
+    },
+    {
+      "selector": "#runSkillDemoBtn",
+      "name": "Shared Skill Runner",
+      "kind": "Button",
+      "whatItDoes": "Transforms raw manager or HR notes into a clean outline, 60 second captioned video summary, and two red Human Review flags.",
+      "behindTheScenes": "Links the selected raw dump to its matching Markdown skill, Tool 02 storyboard, and Tool 04 QA record.",
+      "designPattern": "Interactive 30 second proof showing structured AI guardrails instead of raw chat output."
+    },
+    {
+      "selector": "#playPauseVidBtn",
+      "name": "Playable 60 Second Captioned Video Preview",
+      "kind": "Visual / Chart",
+      "whatItDoes": "Plays a 4 scene Redwood micro lesson directly in the browser with a live timeline scrubber, CC toggle, and downloadable WebVTT caption file.",
+      "behindTheScenes": "Advances synchronized scene cards and WebVTT cue text every beat while exporting valid .vtt timestamps on demand.",
+      "designPattern": "Lightweight browser storyboard player ready to swap with a finished Claude assisted video clip."
+    },
+    {
+      "selector": "#publishCourseBtn",
+      "name": "Locked 360Learning Publish Gate",
+      "kind": "Button",
+      "whatItDoes": "Stays disabled until all 6 checks (SME accuracy, brand clarity, WCAG, WebVTT captions, SCORM trigger, and group visibility) pass.",
+      "behindTheScenes": "Validates every checklist state boolean before enabling publication and updating Kanban and Pulse Strip totals.",
+      "designPattern": "Hard publish lock preventing uncaptioned clips or broken SCORM packages from reaching learners."
+    },
+    {
+      "selector": "#copyEscalationBtn",
+      "name": "HRIS & Vendor Escalation Packet Builder",
+      "kind": "Output Panel",
+      "whatItDoes": "Packages ticket symptoms, repro steps, and side by side HRIS JSON payload diffs into a clean copyable brief.",
+      "behindTheScenes": "Combines the active ticket diagnosis and expected field mapping into a structured text report ready for HRIS or vendor support.",
+      "designPattern": "Diagnostic escalation generator cutting back and forth during integration incidents."
+    }
+  ],
+  "files": [
+    {
+      "path": "Overview Landing Page",
+      "role": "Entry Layer",
+      "plain": "Presents the candid builder note, 30 second walkthrough, decision gate, desk break links, and related lab tools."
+    },
+    {
+      "path": "6 Tool Interactive Workbench",
+      "role": "Application Layer",
+      "plain": "Runs the Shared Skill Lab, playable 60s video storyboarder, Kanban board, locked QA gate, HRIS desk, and coaching pulse."
+    },
+    {
+      "path": "Synthetic Talent Data Module",
+      "role": "Data Layer",
+      "plain": "Holds exportable Markdown skills, video scenes, Kanban cards, QA checks, HRIS payloads, and SME coaching notes."
+    },
+    {
+      "path": "Browser Persistence Layer",
+      "role": "Storage & Privacy",
+      "plain": "Stores demo state strictly inside local browser storage with one click reset."
+    }
+  ],
+  "buildRecipe": [
+    "Keep shared AI instructions in versioned Markdown files with explicit Human Review locks on every policy or timeline claim.",
+    "Use Selective Dual View so SME authors and learners see calm, friendly tools while Kanban limits and HRIS logs stay internal.",
+    "Enforce a hard publish gate for WebVTT captions, WCAG checks, and SCORM completion triggers before any build enters 360Learning.",
+    "Separate LMS settings, HRIS sync mapping changes, and vendor bugs with concrete payload diffs before opening escalation tickets."
+  ],
+  "spreadsheetEquivalent": "Like a linked Talent and Learning workbook connecting a Shared Prompt Library tab, a Kanban Pull Board tab, a 360Learning QA Checklist tab, and an HRIS Incident Log tab.",
+  "guidePath": "/docs/guides/redwood-talent-guide.md"
+}

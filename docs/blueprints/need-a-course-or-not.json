@@ -1,0 +1,61 @@
+{
+  "slug": "need-a-course-or-not",
+  "title": "Does This Really Need a 45 Minute Course?",
+  "kind": "standalone",
+  "parentWorkbench": "redwood-talent",
+  "parentTitle": "Redwood Talent & Learning Studio",
+  "track": "Instructional Design Format Game",
+  "hideCopyButton": true,
+  "oneLiner": "A 60 second instructional design triage game where you route five familiar workplace asks into the leanest format that actually changes behavior.",
+  "problem": "Well meaning stakeholders often ask for a full mandatory course whenever an employee makes a minor mistake or a software button moves, burying teams in avoidable builds.",
+  "analogy": "Like an ER triage nurse for internal training requests: match the treatment to the real issue instead of prescribing surgery for a paper cut.",
+  "ingredients": {
+    "staticData": "Five realistic workplace asks covering Reply All slips, tough manager feedback, moved expense buttons, Week 2 onboarding, and annual compliance.",
+    "liveFeeds": "Runs 100% locally in your browser with no external calls.",
+    "storagePrivacy": "Round scores stay strictly in browser memory during your session."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Read the incoming Slack or email ask",
+      "detail": "Each round drops a realistic request onto your desk with a 60 second countdown running."
+    },
+    {
+      "title": "Pick the smartest learning format",
+      "detail": "Choose between a 1 Line Slack Update, 1 Page Job Aid, 90 Second Captioned Video, Live Manager Workshop, or Full Articulate Rise Course."
+    },
+    {
+      "title": "Review your L&D Sanity Score",
+      "detail": "See the adult learning rationale after every pick and get a final recap of all five rounds."
+    }
+  ],
+  "workedExample": "Route an urgent request for a 45 minute Reply All etiquette course to a 1 Line Slack Update to save hours of build time and employee focus.",
+  "keyFormulas": [
+    {
+      "name": "L&D Sanity Score",
+      "plain": "Awards 20 points for each request matched to the leanest effective format across five rounds."
+    }
+  ],
+  "elements": [
+    {
+      "selector": "#gameRoot",
+      "name": "Format Triage Arena",
+      "kind": "Output Panel",
+      "whatItDoes": "Runs the 60 second timer, displays each stakeholder ask, grades your format choice, and renders the final sanity recap.",
+      "behindTheScenes": "Tracks remaining seconds, round index, and selected format rationale inside client side state.",
+      "designPattern": "Fast scenario quiz demonstrating adult learning judgment with lighthearted workplace humor."
+    }
+  ],
+  "files": [
+    {
+      "path": "Game Page & Logic",
+      "role": "Interactive Mini App",
+      "plain": "Standalone browser game linked from the Redwood Talent and Learning overview page."
+    }
+  ],
+  "buildRecipe": [
+    "Diagnose whether a workplace request is a reminder, a desk reference, a live practice habit, or a true compliance curriculum.",
+    "Respect employee calendars by keeping format recommendations brief and action focused."
+  ],
+  "spreadsheetEquivalent": "Like a 5 row training intake decision tree matching problem type to delivery format.",
+  "guidePath": "/docs/guides/redwood-talent-guide.md"
+}

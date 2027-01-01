@@ -43,6 +43,7 @@
         '/zillow-academy': 'zillow-academy',
         '/zillow-comms': 'zillow-comms',
         '/zillow-rentals': 'zillow-rentals',
+        '/redwood-talent': 'redwood-talent',
         '/upset-parlay-engine': 'upset-parlay-engine',
         '/macro-catalyst-engine': 'macro-catalyst-engine'
     };
