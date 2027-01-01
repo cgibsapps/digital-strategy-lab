@@ -188,5 +188,5 @@
 /jeopardy/ /projects/jeopardy-scoresheet/ 302
 /jeopardy-scoresheet /projects/jeopardy-scoresheet/ 302
 /jeopardy-scoresheet/ /projects/jeopardy-scoresheet/ 302
-/third-place /#district-third-place 302
-/third-place/ /#district-third-place 302
+/third-place /?theme=third-place 302
+/third-place/ /?theme=third-place 302

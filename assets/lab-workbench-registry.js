@@ -2733,7 +2733,10 @@ window.LAB_WORKBENCH_REGISTRY = {
         "group",
         "story",
         "play",
-        "social"
+        "social",
+        "third place",
+        "game night",
+        "living room"
       ],
       "skills": [
         "Procedural Narrative Systems",
@@ -3440,8 +3443,8 @@ window.LAB_WORKBENCH_REGISTRY = {
       {
         "id": "sports-play",
         "name": "Sports, Odds & Games",
-        "hint": "Betting math, sports heartbreaks, murder mysteries, and play",
-        "description": "Honest sports probability math, football team matchers, group mystery games, surreal labyrinths, and launch day comedy.",
+        "hint": "Betting math, sports heartbreaks, labyrinths, and launch comedy",
+        "description": "Honest sports probability math, football team matchers, surreal labyrinths, and launch day comedy.",
         "accent": "#c2410c",
         "mood": "play",
         "items": [
@@ -3455,15 +3458,29 @@ window.LAB_WORKBENCH_REGISTRY = {
           },
           {
             "kind": "standalone",
-            "id": "red-handed"
-          },
-          {
-            "kind": "standalone",
             "id": "mind-game"
           },
           {
             "kind": "standalone",
             "id": "survive-launch-friday"
+          }
+        ]
+      },
+      {
+        "id": "third-place",
+        "name": "The Third Place",
+        "hint": "Living room game nights, trivia boards, and group murder mysteries",
+        "description": "Shared table hosting boards and living room party games built for friends hanging out in the same room.",
+        "accent": "#1e40af",
+        "mood": "play",
+        "items": [
+          {
+            "kind": "standalone",
+            "id": "jeopardy-scoresheet"
+          },
+          {
+            "kind": "standalone",
+            "id": "red-handed"
           }
         ]
       }

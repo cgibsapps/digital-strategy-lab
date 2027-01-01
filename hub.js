@@ -3,7 +3,7 @@
  *
  * Powers:
  *  1. Search Desk (Instant Client-Side Intent/Synonym Engine + Edge Cloudflare Neural Reranker)
- *  2. Seven Clean Individual Theme Tiles & Collapsible Theme Rooms (?theme=<slug>)
+ *  2. Eight Clean Individual Theme Tiles & Collapsible Theme Rooms (?theme=<slug>)
  *  3. Quiet "For Hiring Managers" Skills Matrix Drawer + Curated Role Packs (?pack=<slug>)
  *  4. "Meet Christian" Drawer + Corporate Buzzword Easter Egg + Live Spotify Status
  *  5. "Wander" Postcard Micro-Loop + Dynamic Footer Liner Note Count
@@ -46,7 +46,10 @@
         fun: 'sports-play',
         sports: 'sports-play',
         travel: 'travel-cities',
-        email: 'web-writing'
+        email: 'web-writing',
+        thirdplace: 'third-place',
+        gamenight: 'third-place',
+        trivia: 'third-place'
     };
 
     function escapeHtml(str) {
@@ -183,7 +186,7 @@
     });
 
     // ------------------------------------------------------------------------
-    // 2. Seven Theme Tiles & Collapsible Theme Room
+    // 2. Eight Theme Tiles & Collapsible Theme Room
     // ------------------------------------------------------------------------
     const frontPorchSection = document.getElementById('frontPorchSection');
     const themeTilesGrid = document.getElementById('themeTilesGrid');
@@ -415,7 +418,7 @@
         travel: ['stampbook', 'dupe', 'shoulder', 'layover', 'jet', 'door', 'rollcall', 'airport'],
         trip: ['rollcall', 'stampbook', 'dupe', 'shoulder', 'deal', 'door'],
         vacation: ['shoulder', 'dupe', 'stampbook', 'deal', 'jet'],
-        friends: ['rollcall', 'common', 'thread', 'red', 'handed'],
+        friends: ['rollcall', 'common', 'thread', 'red', 'handed', 'jeopardy', 'scoresheet'],
         dating: ['common', 'thread', 'dc'],
         lonely: ['common', 'thread', 'touch', 'grass', 'analog'],
         bored: ['dc', 'roulette', 'touch', 'grass', 'analog', 'mind', 'wander'],
@@ -428,7 +431,12 @@
         gambling: ['odds', 'parlay', 'lottery'],
         nfl: ['cowboys', 'odds', 'tank', 'refs'],
         soccer: ['global', 'sports', 'matcher'],
-        game: ['red', 'handed', 'mind', 'survive', 'friday', 'hit', 'post', 'tiny'],
+        game: ['red', 'handed', 'jeopardy', 'scoresheet', 'mind', 'survive', 'friday', 'hit', 'post', 'tiny'],
+        jeopardy: ['jeopardy', 'scoresheet', 'trivia', 'third', 'place'],
+        trivia: ['jeopardy', 'scoresheet', 'third', 'place'],
+        scoresheet: ['jeopardy', 'scoresheet', 'trivia'],
+        party: ['red', 'handed', 'jeopardy', 'scoresheet', 'third', 'place'],
+        third: ['third', 'place', 'jeopardy', 'red', 'handed'],
         mystery: ['red', 'handed', 'murder'],
         habits: ['human', 'tuesday', 'home', 'cue', 'learning', 'batteries'],
         sleep: ['caffeine', 'sleep', 'circadian', 'batteries', 'jet'],
@@ -1070,6 +1078,10 @@
         openTheme('work-teams', { syncUrl: false, scroll: false });
     } else if (sideParam === 'life') {
         openTheme('music-culture', { syncUrl: false, scroll: false });
+    } else if (hashParam === 'third-place' || hashParam === 'district-third-place') {
+        openTheme('third-place', { syncUrl: false, scroll: true });
+    } else if (themesById.has(hashParam)) {
+        openTheme(hashParam, { syncUrl: false, scroll: true });
     }
 
     if (queryParam && conciergeInput) {

@@ -22,7 +22,7 @@ Most homemade trivia sheets fall apart in the same three places:
 
 The project uses vanilla HTML, CSS, and ES Modules with zero build steps, zero logins, and zero backend cost on Cloudflare Pages. Data, scoring logic, export engines, and UI renderers live in separate files so rules or presets can be tweaked safely:
 
-* `projects/jeopardy-scoresheet/index.html`: Semantic layout shell, top navigation linking back to `/#district-third-place` and sibling game Red Handed, sticky scoreboard mount, three view tabs, modal shell, and hidden print layout mount.
+* `projects/jeopardy-scoresheet/index.html`: Semantic layout shell, top navigation linking back to `/?theme=third-place` and sibling game Red Handed, sticky scoreboard mount, three view tabs, modal shell, and hidden print layout mount.
 * `projects/jeopardy-scoresheet/styles.css`: Responsive layout styling, tabular numeric formatting, `?embed=true` iframe mode, and dedicated `@media print` scorecard rules.
 * `projects/jeopardy-scoresheet/js/data/defaults.js`: Episode presets (`show5825`, `blankCustom`, `sampleGameNight`), Season 26 clue values, and fresh 60 clue grid builder.
 * `projects/jeopardy-scoresheet/js/engine/scoringEngine.js`: Pure calculation functions for clue deltas, Round 1 and Round 2 subtotals, Daily Double ceilings, Final Jeopardy eligibility, Coryat Score, competition tie ranks (1, 1, 3), Lead Gap, and Runaway Game detection.
@@ -36,7 +36,7 @@ The project uses vanilla HTML, CSS, and ES Modules with zero build steps, zero l
 
 ### Top Navigation Bar
 
-1. **Back to The Third Place:** Returns directly to the `#district-third-place` section on cgibsonlab.com.
+1. **Back to The Third Place:** Returns directly to the `/?theme=third-place` section on cgibsonlab.com.
 2. **Also in Third Place: Red Handed:** Opens the companion murder mystery maker in the same neighborhood.
 3. **Undo Button:** Reverts up to 50 recent scoring, preset, or settings actions. You can also press `Cmd + Z` or `Ctrl + Z` when not typing in a field.
 4. **Rules & Values Button:** Opens the Settings modal where you can toggle incorrect response deductions, allow players at or below $0 into Final Jeopardy with a $1,000 grace ceiling, or edit the five dollar rows for Round 1 and Round 2.
