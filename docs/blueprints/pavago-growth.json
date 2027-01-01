@@ -1,0 +1,85 @@
+{
+  "slug": "pavago-growth",
+  "title": "Pavago Growth",
+  "kind": "workbench",
+  "parentWorkbench": null,
+  "parentTitle": "Digital Strategy Lab",
+  "track": "Unlisted & Special Workbenches",
+  "oneLiner": "Interactive browser workbench for Pavago Growth, built with client-side HTML, CSS, and JavaScript.",
+  "problem": "Gives visitors a hands-on way to explore Pavago Growth without logins or server round-trips.",
+  "analogy": "Think of it like an interactive notebook where every tab or control updates the live view right in your browser.",
+  "ingredients": {
+    "staticData": "Built-in scenario and reference data stored inside js/data.js.",
+    "liveFeeds": "None \u2014 runs 100% client-side in the browser.",
+    "storagePrivacy": "Saved locally in your browser's localStorage with zero accounts or tracking."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Load initial state",
+      "detail": "Restores saved browser state or loads the default preset."
+    },
+    {
+      "title": "Respond to controls",
+      "detail": "Recomputes metrics and re-renders active panels on every click or input."
+    },
+    {
+      "title": "Persist & export",
+      "detail": "Saves progress locally and supports copy or reset actions."
+    }
+  ],
+  "workedExample": "Switch tabs or toggle a preset to watch counters, badges, and cards update immediately.",
+  "keyFormulas": [
+    {
+      "name": "Active State Sync",
+      "plain": "Current tab + selected preset + user toggles -> deterministic UI render."
+    }
+  ],
+  "elements": [
+    {
+      "name": "Primary Navigation Tabs",
+      "kind": "Navigation",
+      "whatItDoes": "Switches between the main tools and desk-break views inside this workbench.",
+      "behindTheScenes": "Updates activeTab state, toggles panel visibility, and persists the choice.",
+      "howToBuild": "Use role='tablist' buttons with data-tab attributes and a single renderAll() dispatcher.",
+      "whereItLives": "projects/pavago-growth/index.html + js/main.js"
+    },
+    {
+      "name": "Reset Controls",
+      "kind": "Action",
+      "whatItDoes": "Clears local edits and restores the starting sample data.",
+      "behindTheScenes": "Removes the localStorage key and re-runs defaultState().",
+      "howToBuild": "Bind a click handler to localStorage.removeItem(STORAGE_KEY) followed by renderAll().",
+      "whereItLives": "projects/pavago-growth/js/main.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "projects/pavago-growth/index.html",
+      "role": "Structure",
+      "plain": "Page shell, tabs, panels, and tooltip/drawer hooks."
+    },
+    {
+      "path": "projects/pavago-growth/styles.css",
+      "role": "Styling",
+      "plain": "Scoped layout, palette, and responsive rules."
+    },
+    {
+      "path": "projects/pavago-growth/js/data.js",
+      "role": "Data",
+      "plain": "Synthetic scenarios, presets, and labels."
+    },
+    {
+      "path": "projects/pavago-growth/js/main.js",
+      "role": "Logic",
+      "plain": "State management, rendering, and event listeners."
+    }
+  ],
+  "buildRecipe": [
+    "Create projects/pavago-growth/ with index.html, styles.css, js/data.js, and js/main.js.",
+    "Define scenario data in js/data.js using ES module exports.",
+    "Wire tab switching, localStorage persistence, and reset controls in js/main.js.",
+    "Include /assets/lab-jargon-tooltips.css and /assets/lab-jargon-tooltips.js in index.html."
+  ],
+  "spreadsheetEquivalent": "Each tab corresponds to a worksheet, and each toggle or preset updates summary cells immediately.",
+  "guidePath": "/docs/guides/pavago-growth-guide.md"
+}
