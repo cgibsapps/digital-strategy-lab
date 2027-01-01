@@ -1,7 +1,7 @@
 window.LAB_WORKBENCH_REGISTRY = {
   "version": "1.0.0",
   "generated": "2026-12-25",
-  "totalModules": 122,
+  "totalModules": 123,
   "workbenches": [
     {
       "id": "audio-culture-studio",
@@ -2712,7 +2712,7 @@ window.LAB_WORKBENCH_REGISTRY = {
       "cta": "Play Red-Handed",
       "url": "/projects/red-handed/",
       "audience": "life",
-      "district": "human-play",
+      "district": "third-place",
       "kindLabel": "Emergent Party Mystery",
       "cardHook": "Pass one phone across 4–20 players and 20 themes. Nobody starts as the killer, until someone's screen turns crimson.",
       "highlights": [
@@ -2865,6 +2865,48 @@ window.LAB_WORKBENCH_REGISTRY = {
       "url": "/projects/place-ledger/",
       "kindLabel": "Housing & Urbanism Workbench",
       "cta": "Open Workbench"
+    },
+    {
+      "slug": "jeopardy-scoresheet",
+      "track": "social-connection",
+      "badge": "Standalone Host Tool • The Third Place",
+      "title": "Jeopardy Scoresheet & Live Host",
+      "desc": "Reusable 6 player trivia scoresheet and live 60 clue hosting board with Daily Double helpers, Final Jeopardy reveal mode, Coryat scoring, and instant PDF, email, Excel, CSV, PNG, Markdown, and snapshot link exports.",
+      "cta": "Launch Scoresheet",
+      "url": "/projects/jeopardy-scoresheet/",
+      "audience": "life",
+      "district": "third-place",
+      "kindLabel": "Living Room Game Host",
+      "cardHook": "Host 6 player trivia nights without wrestling Excel formulas, then email or download a PDF scorecard before anyone leaves.",
+      "highlights": [
+        "60 Clue Live Board & Tracker",
+        "Daily Double & Final Reveal Mode",
+        "PDF, Email, Excel & Podium PNG Exports"
+      ],
+      "problems": [
+        "Keep score for 6 players during a Jeopardy episode or custom trivia night without broken spreadsheet formulas",
+        "Calculate Daily Double ceilings, Coryat Score, tie ranks, and Runaway Game lock math automatically",
+        "Export final standings and clue logs by email, PDF, Excel, CSV, group chat card, or shareable link"
+      ],
+      "vibes": [
+        "jeopardy",
+        "trivia",
+        "game night",
+        "third place",
+        "friends",
+        "scoresheet",
+        "hosting",
+        "living room",
+        "party game",
+        "pdf",
+        "email"
+      ],
+      "skills": [
+        "Interactive State Architecture",
+        "Client Side Export Engineering",
+        "Social Game UX"
+      ],
+      "wanderNote": "Run a 6 player Jeopardy night from one clean board, lock Final Jeopardy wagers secretly, and send out the PDF or email recap in one click."
     }
   ],
   "cityGuide": {
@@ -2881,7 +2923,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "eyebrow": "Door 02 • The Cultural Quarter",
         "title": "For Life, Vibes & Curiosity",
         "subtitle": "Cross-media curation, music & sports math, smart travel, DC weekends, household habits, and surreal play.",
-        "stats": "7 Workbenches • 6 Originals • 46 Tools"
+        "stats": "7 Workbenches • 7 Originals • 47 Tools"
       }
     ],
     "districts": [
@@ -3042,6 +3084,24 @@ window.LAB_WORKBENCH_REGISTRY = {
           {
             "kind": "standalone",
             "id": "analog-button"
+          }
+        ]
+      },
+      {
+        "id": "third-place",
+        "num": "07",
+        "audience": "life",
+        "name": "The Third Place",
+        "streetNote": "Living room game nights, shared table hosting boards, and group party tools built for friends in the same room.",
+        "accent": "#1e40af",
+        "items": [
+          {
+            "kind": "standalone",
+            "id": "jeopardy-scoresheet"
+          },
+          {
+            "kind": "standalone",
+            "id": "red-handed"
           }
         ]
       }

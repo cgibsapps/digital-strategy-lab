@@ -76,3 +76,10 @@ Each flagship workbench unites related individual tools under one tabbed roof wi
   - [03 · Priority Ranker & Joy Pruner](./priority-joy-pruner-guide.md)
   - [05 · The "Yes" Trade-Off Simulator](./yes-tradeoff-sim-guide.md)
   - [06 · Open Tabs Clutter Triager & Errand Batcher](./open-tabs-batcher-guide.md)
+
+## The Third Place: Living Room Game Nights
+
+| Project | Manual | Route | Summary |
+| :--- | :--- | :--- | :--- |
+| **Jeopardy Scoresheet & Live Host** | [`jeopardy-scoresheet-guide.md`](./jeopardy-scoresheet-guide.md) | `/projects/jeopardy-scoresheet/` | Reusable 6 player trivia hosting board with Daily Double helpers, Final Jeopardy reveal mode, and PDF, email, Excel, CSV, and PNG exports. |
+| **Red Handed: Emergent Murder Mystery Maker** | [`red-handed-guide.md`](./red-handed-guide.md) | `/projects/red-handed/` | 4 to 20 player emergent murder mystery party game across 20 themes. |

@@ -1,0 +1,63 @@
+{
+  "slug": "jeopardy-scoresheet",
+  "title": "Jeopardy Scoresheet & Live Host",
+  "kind": "standalone",
+  "parentWorkbench": null,
+  "parentTitle": "The Third Place",
+  "track": "Track 07 • Social & Human Experiments",
+  "oneLiner": "Reusable 6 player Jeopardy hosting board and 60 clue tracker with Daily Double helpers, Final Jeopardy reveal mode, Coryat scoring, and instant PDF, email, Excel, CSV, PNG, and snapshot link exports.",
+  "problem": "Tracking six players on a living room trivia night in Excel breaks down whenever multiple people buzz on the same clue, a Daily Double ceiling needs quick math, or everyone asks for the final scorecard by email and text afterward.",
+  "analogy": "Think of it like a broadcast control desk shrunk down to a single browser tab: one click updates the board, the 60 row ledger, the Final Jeopardy wagering table, and every export file at the exact same moment.",
+  "ingredients": {
+    "staticData": "Separate presets and rule defaults live in js/data/defaults.js (Show #5825 from January 1, 2010, Blank Custom Episode, and Sample Game Night).",
+    "liveFeeds": "None. Runs 100% offline inside your browser without external servers, logins, or API keys.",
+    "storagePrivacy": "Auto saves game progress in browser localStorage (key: cgibsonlab_jeopardy_scoresheet_v2) and optional recipient emails in cgibsonlab_jeopardy_email_prefs_v1. Nothing leaves your device unless you export or share a snapshot link."
+  },
+  "howItWorksSteps": [
+    {
+      "title": "Step 1: Load an episode board or resume automatically",
+      "detail": "On load, main.js checks for a shared #game= snapshot hash first, then checks localStorage, and otherwise opens a fresh Show #5825 Season 26 board."
+    },
+    {
+      "title": "Step 2: Score clues from the Live Board or 60 Clue Tracker",
+      "detail": "Both views write to the same 60 clue array in state. Every change pushes a snapshot onto a 50 step Undo stack and recalculates all totals immediately."
+    },
+    {
+      "title": "Step 3: Compute ranks, ties, Coryat, and Runaway Game math",
+      "detail": "scoringEngine.js computes Round 1, Round 2, Daily Double limits, Final Jeopardy eligibility, competition ties (1, 1, 3), Lead Gap, and safe cover wagers."
+    },
+    {
+      "title": "Step 4: Export to PDF, Email, Excel, CSV, PNG, or Snapshot Link",
+      "detail": "exportEngine.js builds a native two page PDF 1.4 binary file, styled print sheet, mailto and Gmail links, rich HTML email tables, formula backed Excel SpreadsheetML workbooks, Canvas PNG podium cards, and URL hash snapshots."
+    }
+  ],
+  "workedExample": "In the built in Sample Game Night preset, six friends play across Washington DC and lab universe categories, hit two Daily Doubles, and lock in Final Jeopardy wagers so you can test the Hide Wagers reveal and download a PDF or email recap in seconds.",
+  "keyFormulas": [
+    "Daily Double Official Max Wager = max(Player Pre Clue Score, Highest Clue Value in Active Round)",
+    "Runaway Lock Condition = First Place Pre Final Score > 2 * Second Place Pre Final Score",
+    "Coryat Score = Sum of face values for correct standard clues and correct Daily Doubles minus face values of incorrect standard clues"
+  ],
+  "elements": [
+    {
+      "selector": "#scoreboardStrip",
+      "name": "Sticky 6 Player Scoreboard",
+      "kind": "Live Scorecards",
+      "whatItDoes": "Shows live totals, competition ranks, Lead Gap, accuracy, editable player names, and quick manual adjustments.",
+      "behindTheScenes": "Re renders from computeGameAnalytics(state) on every clue save, wager edit, or manual step."
+    },
+    {
+      "selector": "#mainViewRoot",
+      "name": "Synchronized Board, Tracker & Standings Views",
+      "kind": "Interactive Workspace",
+      "whatItDoes": "Switches cleanly between the 6x5 blue hosting board, the 60 clue spreadsheet tracker, and the Standings & Final Jeopardy dashboard.",
+      "behindTheScenes": "All three views read and mutate one canonical state object persisted to localStorage."
+    },
+    {
+      "selector": "[data-action=\"open-export-hub\"]",
+      "name": "Export & Email Hub",
+      "kind": "Multi Format Exporter",
+      "whatItDoes": "Exports scoresheets to PDF, Print, Mail App, Gmail, Rich HTML Table, Excel (.xls), CSV, Markdown, JSON, Podium Card PNG, Group Text, and Shareable URL Hash.",
+      "behindTheScenes": "exportEngine.js generates binary PDF bytes, SpreadsheetML XML, and HTML5 Canvas PNG blobs entirely inside the browser."
+    }
+  ]
+}

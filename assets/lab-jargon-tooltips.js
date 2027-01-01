@@ -2637,6 +2637,41 @@
         "title": "Chargeback",
         "plain": "A forced card refund triggered when a frustrated buyer disputes an order directly with their bank.",
         "why": "Slow hidden shipping windows spike disputes and can get an online store frozen by payment processors."
+    },
+    "Daily Double": {
+        "title": "Daily Double",
+        "plain": "A hidden bonus clue where only the player who selected it answers after wagering up to their current score or the round's highest dollar value.",
+        "why": "Biggest momentum swing on the board, which is why the scoresheet computes each player's official ceiling automatically."
+    },
+    "True Daily Double": {
+        "title": "True Daily Double",
+        "plain": "Wagering every dollar allowed on a Daily Double (either your full pre clue score or the top clue value in that round, whichever is larger).",
+        "why": "High risk, high reward move that can double a leader's cushion or pull a trailing player right back into contention."
+    },
+    "Triple Stumper": {
+        "title": "Triple Stumper",
+        "plain": "A clue that nobody answers correctly before time expires, leaving the clue marked played without a winner.",
+        "why": "Tracking stumpers accurately keeps the 60 clue progress counter honest even when nobody scores positive points."
+    },
+    "Runaway Game": {
+        "title": "Runaway Game (Lock Game)",
+        "plain": "Entering Final Jeopardy with more than double second place's score, meaning first place can clinch victory with a small safe wager.",
+        "why": "Tells the host and players immediately whether Final Jeopardy is a live race or a mathematical lock."
+    },
+    "Coryat Score": {
+        "title": "Coryat Score",
+        "plain": "A player's raw clue total across the board without Daily Double or Final Jeopardy wagering swings (correct Daily Doubles count at face value, wrong ones cost zero).",
+        "why": "Separates trivia knowledge from big betting luck when comparing performances across different game nights."
+    },
+    "Lead Gap": {
+        "title": "Lead Gap",
+        "plain": "The exact dollar distance between a player's current total and first place.",
+        "why": "Shows at a glance how many clues or how large a wager someone needs to overtake the leader."
+    },
+    "Final Jeopardy": {
+        "title": "Final Jeopardy",
+        "plain": "The single closing clue where eligible players (score above $0 under official rules) lock in secret wagers before seeing the prompt.",
+        "why": "Hide Wagers mode lets everyone enter bets privately before the host flips the reveal switch."
     }
 };
 

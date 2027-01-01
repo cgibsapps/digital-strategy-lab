@@ -307,3 +307,8 @@ Then open [http://localhost:8000/](http://localhost:8000/) in Chrome or Safari. 
 | Suite | Path | Vanity URL | Modules | Guide |
 | :--- | :--- | :--- | :--- | :--- |
 | **The 168 Lab** | `/projects/the-168-lab/` | `/168` | 8-module, 2-wing life organization workbench (5 new + 3 co-mounted): 168-Hour Week Canvas, Screen-Time Swap Prober, Priority & Joy Pruner, The Analog Button, "Yes" Trade-Off Simulator, Open Tabs & Errand Batcher, Anti-Algorithm Learning Diet, Ordinary Tuesday Architect | [Guide](/docs/guides/the-168-lab-guide.md) |
+
+## The Third Place (Living Room Game Nights)
+
+* **Jeopardy Scoresheet & Live Host:** [Live](https://cgibsonlab.com/projects/jeopardy-scoresheet/) | [Guide](/docs/guides/jeopardy-scoresheet-guide.md)
+* **Red Handed: Emergent Murder Mystery Maker:** [Live](https://cgibsonlab.com/projects/red-handed/) | [Guide](/docs/guides/red-handed-guide.md)
