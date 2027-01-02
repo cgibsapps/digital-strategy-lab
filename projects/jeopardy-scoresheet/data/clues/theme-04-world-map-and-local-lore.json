@@ -1,0 +1,988 @@
+{
+  "themeId": "theme-04",
+  "themeName": "World Map & Local Lore",
+  "categories": [
+    {
+      "id": "t04-01",
+      "shortName": "Bodies of Water",
+      "fullName": "World Bodies of Water",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This is the largest and deepest ocean on Earth.",
+          "a": "What is the Pacific Ocean?"
+        },
+        {
+          "q": "By water discharge volume, this South American river is the largest in the world.",
+          "a": "What is the Amazon River?"
+        },
+        {
+          "q": "Located in southern Siberia, this is the deepest freshwater lake on Earth.",
+          "a": "What is Lake Baikal?"
+        },
+        {
+          "q": "This narrow strait separates southern Spain from northern Morocco.",
+          "a": "What is the Strait of Gibraltar?"
+        },
+        {
+          "q": "This sea between Europe and Africa connects to the Atlantic Ocean at Gibraltar.",
+          "a": "What is the Mediterranean Sea?"
+        },
+        {
+          "q": "Bordered by Jordan and Israel, this salt lake is one of the lowest land elevations on Earth.",
+          "a": "What is the Dead Sea?"
+        },
+        {
+          "q": "This North American Great Lake is the largest freshwater lake in the world by surface area.",
+          "a": "What is Lake Superior?"
+        },
+        {
+          "q": "Completed in 1869, this Egyptian waterway connects the Mediterranean Sea to the Red Sea.",
+          "a": "What is the Suez Canal?"
+        },
+        {
+          "q": "This river flows northward through Egypt into the Mediterranean Sea.",
+          "a": "What is the Nile River?"
+        },
+        {
+          "q": "Lying between Europe and Asia, this is the world's largest inland body of water.",
+          "a": "What is the Caspian Sea?"
+        }
+      ]
+    },
+    {
+      "id": "t04-02",
+      "shortName": "World Capitals",
+      "fullName": "World Capitals",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This city is the capital of Japan.",
+          "a": "What is Tokyo?"
+        },
+        {
+          "q": "Canberra, not Sydney, is the capital of this country.",
+          "a": "What is Australia?"
+        },
+        {
+          "q": "Ottawa is the capital of this country.",
+          "a": "What is Canada?"
+        },
+        {
+          "q": "This city sits on the River Thames.",
+          "a": "What is London?"
+        },
+        {
+          "q": "This capital sits on the Seine.",
+          "a": "What is Paris?"
+        },
+        {
+          "q": "Bern is the de facto capital of this Alpine nation.",
+          "a": "What is Switzerland?"
+        },
+        {
+          "q": "This city is the capital of South Korea.",
+          "a": "What is Seoul?"
+        },
+        {
+          "q": "Brasília became Brazil's capital in 1960, replacing this coastal city.",
+          "a": "What is Rio de Janeiro?"
+        },
+        {
+          "q": "This city is the capital of Egypt.",
+          "a": "What is Cairo?"
+        },
+        {
+          "q": "Wellington is the southernmost national capital in the world, located in this country.",
+          "a": "What is New Zealand?"
+        }
+      ]
+    },
+    {
+      "id": "t04-03",
+      "shortName": "Mountain Ranges",
+      "fullName": "Mountain Ranges",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This Asian range contains Mount Everest.",
+          "a": "What is the Himalayas?"
+        },
+        {
+          "q": "This South American range runs along the western edge of the continent.",
+          "a": "What is the Andes?"
+        },
+        {
+          "q": "This North American range stretches from British Columbia to New Mexico.",
+          "a": "What is the Rockies?"
+        },
+        {
+          "q": "This European range includes Mont Blanc and the Matterhorn.",
+          "a": "What is the Alps?"
+        },
+        {
+          "q": "This older eastern U.S. range runs from Maine to Georgia.",
+          "a": "What is the Appalachians?"
+        },
+        {
+          "q": "This range traditionally divides Europe from Asia in Russia.",
+          "a": "What is the Urals?"
+        },
+        {
+          "q": "This range separates Spain from France.",
+          "a": "What is the Pyrenees?"
+        },
+        {
+          "q": "Kilimanjaro stands in this region of eastern Africa.",
+          "a": "What is East Africa?"
+        },
+        {
+          "q": "This U.S. range includes Mount Rainier and Mount Shasta.",
+          "a": "What is the Cascades?"
+        },
+        {
+          "q": "This range runs along the spine of Italy.",
+          "a": "What is the Apennines?"
+        }
+      ]
+    },
+    {
+      "id": "t04-04",
+      "shortName": "Landlocked Nations",
+      "fullName": "Landlocked Nations",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This European country is landlocked and surrounded by Germany, Austria, Slovakia, and Poland.",
+          "a": "What is Czechia?"
+        },
+        {
+          "q": "This Central European nation is bordered by Germany, Czechia, Slovakia, Hungary, Slovenia, Italy, and Switzerland.",
+          "a": "What is Austria?"
+        },
+        {
+          "q": "This Alpine country shares borders with France, Italy, Austria, and Germany.",
+          "a": "What is Switzerland?"
+        },
+        {
+          "q": "This landlocked South American country lies between Brazil, Argentina, and Chile.",
+          "a": "What is Bolivia?"
+        },
+        {
+          "q": "This South American nation borders Argentina, Brazil, and Bolivia with no coastline.",
+          "a": "What is Paraguay?"
+        },
+        {
+          "q": "This East Asian nation lies between Russia and China.",
+          "a": "What is Mongolia?"
+        },
+        {
+          "q": "This Central Asian nation is one of only two doubly landlocked countries.",
+          "a": "What is Uzbekistan?"
+        },
+        {
+          "q": "This Himalayan kingdom sits between India and China.",
+          "a": "What is Nepal?"
+        },
+        {
+          "q": "This landlocked Central African country is home to Lake Chad.",
+          "a": "What is Chad?"
+        },
+        {
+          "q": "This European nation is completely enclosed by South Africa.",
+          "a": "What is Lesotho?"
+        }
+      ]
+    },
+    {
+      "id": "t04-05",
+      "shortName": "Canals & Straits",
+      "fullName": "Canals & Straits",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This canal links the Atlantic and Pacific oceans across Central America.",
+          "a": "What is the Panama Canal?"
+        },
+        {
+          "q": "This canal connects the Mediterranean Sea to the Red Sea.",
+          "a": "What is the Suez Canal?"
+        },
+        {
+          "q": "This strait separates Alaska from Siberia.",
+          "a": "What is the Bering Strait?"
+        },
+        {
+          "q": "This strait lies between the Malay Peninsula and Sumatra.",
+          "a": "What is the Strait of Malacca?"
+        },
+        {
+          "q": "This strait connects the Persian Gulf to the Gulf of Oman.",
+          "a": "What is the Strait of Hormuz?"
+        },
+        {
+          "q": "This narrow waterway links the Black Sea to the Sea of Marmara.",
+          "a": "What is the Bosphorus?"
+        },
+        {
+          "q": "This channel separates Great Britain from France at its narrowest point.",
+          "a": "What is the Strait of Dover?"
+        },
+        {
+          "q": "This German waterway links the North Sea to the Baltic Sea.",
+          "a": "What is the Kiel Canal?"
+        },
+        {
+          "q": "This strait separates southern South America from Tierra del Fuego.",
+          "a": "What is the Strait of Magellan?"
+        },
+        {
+          "q": "This strait separates Florida from Cuba.",
+          "a": "What is the Straits of Florida?"
+        }
+      ]
+    },
+    {
+      "id": "t04-06",
+      "shortName": "African Great Lakes",
+      "fullName": "African Great Lakes",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This is the largest lake in Africa by surface area.",
+          "a": "What is Lake Victoria?"
+        },
+        {
+          "q": "This Rift Valley lake is the deepest in Africa.",
+          "a": "What is Lake Tanganyika?"
+        },
+        {
+          "q": "This southern African Great Lake is also known as Lake Nyasa.",
+          "a": "What is Lake Malawi?"
+        },
+        {
+          "q": "This Kenyan lake is famous for its alkaline waters and fossils.",
+          "a": "What is Lake Turkana?"
+        },
+        {
+          "q": "This lake borders Uganda and the Democratic Republic of the Congo.",
+          "a": "What is Lake Albert?"
+        },
+        {
+          "q": "This smaller Rift Valley lake sits south of Lake Albert.",
+          "a": "What is Lake Edward?"
+        },
+        {
+          "q": "This lake sits on the border of Rwanda and DR Congo.",
+          "a": "What is Lake Kivu?"
+        },
+        {
+          "q": "Lake Victoria's outlet feeds this major river.",
+          "a": "What is the Nile?"
+        },
+        {
+          "q": "Most of the African Great Lakes lie within this tectonic feature.",
+          "a": "What is the Rift Valley?"
+        },
+        {
+          "q": "This Tanzanian city sits on the southern shore of Lake Victoria.",
+          "a": "What is Mwanza?"
+        }
+      ]
+    },
+    {
+      "id": "t04-07",
+      "shortName": "Disputed Enclaves",
+      "fullName": "Disputed Enclaves",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This territory at the southern tip of Spain is claimed by Spain and held by the UK.",
+          "a": "What is Gibraltar?"
+        },
+        {
+          "q": "This disputed region between India and Pakistan is claimed by both.",
+          "a": "What is Kashmir?"
+        },
+        {
+          "q": "This enclave on the eastern Mediterranean coast has long been the subject of conflict.",
+          "a": "What is Gaza?"
+        },
+        {
+          "q": "This city in North Africa is a Spanish exclave bordered by Morocco.",
+          "a": "What is Ceuta?"
+        },
+        {
+          "q": "This second Spanish exclave sits on the Moroccan coast.",
+          "a": "What is Melilla?"
+        },
+        {
+          "q": "This Caucasus region has been contested between Armenia and Azerbaijan.",
+          "a": "What is Nagorno-Karabakh?"
+        },
+        {
+          "q": "This island in the Mediterranean is divided between Greek and Turkish Cypriots.",
+          "a": "What is Cyprus?"
+        },
+        {
+          "q": "This South Atlantic archipelago is claimed by both the UK and Argentina.",
+          "a": "What is the Falklands?"
+        },
+        {
+          "q": "This territory in northwestern Africa has long been disputed with Morocco.",
+          "a": "What is Western Sahara?"
+        },
+        {
+          "q": "This town in Washington state is a U.S. exclave reachable by land only through Canada.",
+          "a": "What is Point Roberts?"
+        }
+      ]
+    },
+    {
+      "id": "t04-08",
+      "shortName": "Sub-Antarctic Islands",
+      "fullName": "Sub-Antarctic Islands",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This British overseas territory lies east of South Georgia in the South Atlantic.",
+          "a": "What is South Sandwich?"
+        },
+        {
+          "q": "This remote volcanic island belongs to Norway in the South Atlantic.",
+          "a": "What is Bouvet Island?"
+        },
+        {
+          "q": "This French sub-Antarctic archipelago lies in the southern Indian Ocean.",
+          "a": "What is Kerguelen?"
+        },
+        {
+          "q": "This Australian sub-Antarctic island lies southeast of Tasmania.",
+          "a": "What is Macquarie Island?"
+        },
+        {
+          "q": "This territory is administered by Britain alongside the South Sandwich Islands.",
+          "a": "What is South Georgia?"
+        },
+        {
+          "q": "This sub-Antarctic island group belongs to New Zealand south of South Island.",
+          "a": "What is Auckland Islands?"
+        },
+        {
+          "q": "This French southern territory is known for giant albatross colonies.",
+          "a": "What is Crozet Islands?"
+        },
+        {
+          "q": "This territory lies off southern Chile near Cape Horn.",
+          "a": "What is Tierra del Fuego?"
+        },
+        {
+          "q": "This sub-Antarctic island is an Australian external territory in the Indian Ocean.",
+          "a": "What is Heard Island?"
+        },
+        {
+          "q": "This Norwegian sub-Antarctic island sits in the Southern Ocean near Antarctica.",
+          "a": "What is Peter I Island?"
+        }
+      ]
+    },
+    {
+      "id": "t04-09",
+      "shortName": "Endorheic Basins",
+      "fullName": "Endorheic Basins",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "This is the largest endorheic basin on Earth by area.",
+          "a": "What is the Caspian Sea?"
+        },
+        {
+          "q": "This shrinking Central Asian lake once ranked among the world's largest.",
+          "a": "What is the Aral Sea?"
+        },
+        {
+          "q": "This Utah salt lake is the largest remnant of ancient Lake Bonneville.",
+          "a": "What is Great Salt Lake?"
+        },
+        {
+          "q": "This West African lake fluctuates dramatically across four countries.",
+          "a": "What is Lake Chad?"
+        },
+        {
+          "q": "This Dead Sea basin sits in the Jordan Rift Valley.",
+          "a": "What is the Dead Sea?"
+        },
+        {
+          "q": "This South American high-altitude lake feeds the Salar de Uyuni basin.",
+          "a": "What is Lake Titicaca?"
+        },
+        {
+          "q": "This California basin holds the lowest point in North America.",
+          "a": "What is Death Valley?"
+        },
+        {
+          "q": "This Iranian salt lake has shrunk sharply in recent decades.",
+          "a": "What is Lake Urmia?"
+        },
+        {
+          "q": "This Australian salt lake is the continent's lowest point.",
+          "a": "What is Lake Eyre?"
+        },
+        {
+          "q": "This Nevada basin lies east of the Sierra Nevada.",
+          "a": "What is the Great Basin?"
+        }
+      ]
+    },
+    {
+      "id": "t04-10",
+      "shortName": "Prominence Peaks",
+      "fullName": "Prominence Peaks",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "This peak has the highest topographic prominence on Earth.",
+          "a": "What is Mount Everest?"
+        },
+        {
+          "q": "This South American peak ranks second in global prominence.",
+          "a": "What is Aconcagua?"
+        },
+        {
+          "q": "This Alaska peak ranks third in global prominence.",
+          "a": "What is Denali?"
+        },
+        {
+          "q": "This Tanzanian volcano ranks fourth in global prominence.",
+          "a": "What is Mount Kilimanjaro?"
+        },
+        {
+          "q": "This Japanese volcano has immense prominence as a standalone cone.",
+          "a": "What is Mount Fuji?"
+        },
+        {
+          "q": "This term measures the vertical drop from a summit to the lowest contour encircling it.",
+          "a": "What is prominence?"
+        },
+        {
+          "q": "This saddle point separates a peak from higher terrain.",
+          "a": "What is a col?"
+        },
+        {
+          "q": "This Hawaiian volcano rises dramatically from the ocean floor.",
+          "a": "What is Mauna Kea?"
+        },
+        {
+          "q": "This Mexican volcano ranks among the highest in North America.",
+          "a": "What is Pico de Orizaba?"
+        },
+        {
+          "q": "This New Zealand peak is the country's highest summit.",
+          "a": "What is Aoraki? (or Mount Cook)"
+        }
+      ]
+    },
+    {
+      "id": "t04-11",
+      "shortName": "Unfortunate Towns",
+      "fullName": "Unfortunate Towns",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This Austrian village famous for its name rebranded to Fugging in 2021.",
+          "a": "What is Fucking?"
+        },
+        {
+          "q": "This Welsh village holds the longest place name in Britain.",
+          "a": "What is Llanfairpwllgwyngyll?"
+        },
+        {
+          "q": "This town in Turkey shares its name with a holiday bird.",
+          "a": "What is Batman?"
+        },
+        {
+          "q": "This Pennsylvania borough shares its name with a chocolate candy.",
+          "a": "What is Hershey?"
+        },
+        {
+          "q": "This Oregon town shares its name with a famous fictional detective.",
+          "a": "What is Boring?"
+        },
+        {
+          "q": "This Belgian town shares its name with a famous Waterloo battle.",
+          "a": "What is Waterloo?"
+        },
+        {
+          "q": "This U.S. state has a town literally named Truth or Consequences.",
+          "a": "What is New Mexico?"
+        },
+        {
+          "q": "This Texas town shares its name with a famous comedy duo's home.",
+          "a": "What is Ding Dong?"
+        },
+        {
+          "q": "This town in France translates to 'Kill the Ox.'",
+          "a": "What is Tue-Bœuf?"
+        },
+        {
+          "q": "This Ohio village shares its name with a 19th-century president's nickname.",
+          "a": "What is Tipp City?"
+        }
+      ]
+    },
+    {
+      "id": "t04-12",
+      "shortName": "Bigfoot Havens",
+      "fullName": "Bigfoot Havens",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This Pacific Northwest region is ground zero for Sasquatch sightings.",
+          "a": "What is the Pacific Northwest?"
+        },
+        {
+          "q": "This California county is famous for the 1967 Patterson-Gimlin film.",
+          "a": "What is Siskiyou?"
+        },
+        {
+          "q": "This Ohio festival celebrates Bigfoot every spring.",
+          "a": "What is Salt Fork?"
+        },
+        {
+          "q": "This Washington state county hosts an annual Sasquatch pilgrimage.",
+          "a": "What is Skamania?"
+        },
+        {
+          "q": "This Canadian province is home to Harrison Lake and Sasquatch lore.",
+          "a": "What is British Columbia?"
+        },
+        {
+          "q": "This Himalayan cryptid is the Asian cousin of Bigfoot.",
+          "a": "What is the Yeti?"
+        },
+        {
+          "q": "This Florida swamp creature is often called the Sunshine State's Bigfoot.",
+          "a": "What is Skunk Ape?"
+        },
+        {
+          "q": "This 1967 film remains the most analyzed Bigfoot footage.",
+          "a": "What is Patterson-Gimlin?"
+        },
+        {
+          "q": "This U.S. forest service agency tracks wildlife reports across public lands.",
+          "a": "What is the Forest Service?"
+        },
+        {
+          "q": "This Texas legend is the Lone Star State's answer to Bigfoot.",
+          "a": "What is Bigfoot? (or Fouke Monster)"
+        }
+      ]
+    },
+    {
+      "id": "t04-13",
+      "shortName": "Eccentric Lands",
+      "fullName": "Eccentric Lands",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This North Sea platform was declared a principality in 1967.",
+          "a": "What is Sealand?"
+        },
+        {
+          "q": "This Nevada desert property is the home of the Republic of Molossia.",
+          "a": "What is Molossia?"
+        },
+        {
+          "q": "This Italian enclave is the smallest sovereign state in the world.",
+          "a": "What is Vatican City?"
+        },
+        {
+          "q": "This tiny European principality sits on the French Riviera.",
+          "a": "What is Monaco?"
+        },
+        {
+          "q": "This enclave inside Italy is the world's oldest republic.",
+          "a": "What is San Marino?"
+        },
+        {
+          "q": "This self-proclaimed nation sits inside Copenhagen.",
+          "a": "What is Freetown Christiania?"
+        },
+        {
+          "q": "This Australian secessionist movement centered on a farm in Western Australia.",
+          "a": "What is Hutt River?"
+        },
+        {
+          "q": "This term describes a small, unrecognized self-declared state.",
+          "a": "What is a micronation?"
+        },
+        {
+          "q": "This uninhabited triangle between Egypt and Sudan is often called 'terra nullius.'",
+          "a": "What is Bir Tawil?"
+        },
+        {
+          "q": "This micronation founded by Roy Bates issues its own passports.",
+          "a": "What is Sealand?"
+        }
+      ]
+    },
+    {
+      "id": "t04-14",
+      "shortName": "Roadside Giants",
+      "fullName": "Roadside Giants",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This giant muffler-man style figure stands along Route 66 in Illinois.",
+          "a": "What is Gemini Giant?"
+        },
+        {
+          "q": "This 152-foot fiberglass fish anchors a town in Alberta.",
+          "a": "What is Vegreville? (or Big Trout)"
+        },
+        {
+          "q": "This Minnesota town celebrates Paul Bunyan and Babe the Blue Ox.",
+          "a": "What is Bemidji?"
+        },
+        {
+          "q": "This Michigan town is famous for a giant fiberglass cherry.",
+          "a": "What is Traverse City?"
+        },
+        {
+          "q": "This giant ball of twine sits in Cawker City, Kansas.",
+          "a": "What is twine?"
+        },
+        {
+          "q": "This California town features the World's Tallest Thermometer.",
+          "a": "What is Baker?"
+        },
+        {
+          "q": "This Wisconsin town honors the world's largest muskie.",
+          "a": "What is Hayward?"
+        },
+        {
+          "q": "This material is used for most giant roadside statues.",
+          "a": "What is fiberglass?"
+        },
+        {
+          "q": "This historic U.S. highway is lined with classic roadside attractions.",
+          "a": "What is Route 66?"
+        },
+        {
+          "q": "This South Dakota monument carves four presidents into granite.",
+          "a": "What is Mount Rushmore?"
+        }
+      ]
+    },
+    {
+      "id": "t04-15",
+      "shortName": "Bizarre Roundabouts",
+      "fullName": "Bizarre Roundabouts",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This famous Paris roundabout surrounds the Arc de Triomphe.",
+          "a": "What is Place Charles de Gaulle?"
+        },
+        {
+          "q": "This Swindon roundabout famously clusters smaller circles around a central ring.",
+          "a": "What is Magic Roundabout?"
+        },
+        {
+          "q": "This Malaysian city features one of the world's largest traffic circles.",
+          "a": "What is Putrajaya?"
+        },
+        {
+          "q": "This British term is used instead of 'roundabout' in many cities.",
+          "a": "What is a rotary?"
+        },
+        {
+          "q": "This U.S. capital is famous for Dupont, Logan, and Thomas these.",
+          "a": "What are circles?"
+        },
+        {
+          "q": "This New Jersey town is famous for traffic circles along Route 1.",
+          "a": "What is New Brunswick?"
+        },
+        {
+          "q": "This traffic design replaces four-way stop signs with continuous flow.",
+          "a": "What is a roundabout?"
+        },
+        {
+          "q": "This country pioneered modern turbo-roundabouts.",
+          "a": "What is the Netherlands?"
+        },
+        {
+          "q": "Drivers in a standard roundabout must yield to traffic coming from this side in the U.S.",
+          "a": "What is the left?"
+        },
+        {
+          "q": "This Scottish town's roundabout features a prominent central sculpture.",
+          "a": "What is East Kilbride?"
+        }
+      ]
+    },
+    {
+      "id": "t04-16",
+      "shortName": "Border Towns",
+      "fullName": "Border Towns",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This Belgian-Dutch patchwork town has borders running through houses.",
+          "a": "What is Baarle?"
+        },
+        {
+          "q": "This U.S.-Mexico twin-city pair spans the Rio Grande.",
+          "a": "What is El Paso-Juárez?"
+        },
+        {
+          "q": "This town sits on the Norway-Sweden border with a famous ski jump.",
+          "a": "What is Narvik?"
+        },
+        {
+          "q": "This U.S.-Canada border town is split by a library.",
+          "a": "What is Derby Line?"
+        },
+        {
+          "q": "This German-Polish border city sits on the Oder River.",
+          "a": "What is Görlitz?"
+        },
+        {
+          "q": "This Swiss-Italian border village sits on Lake Lugano.",
+          "a": "What is Campione?"
+        },
+        {
+          "q": "This Irish border town sits along the River Foyle.",
+          "a": "What is Derry?"
+        },
+        {
+          "q": "This U.S. state borders Mexico along the Colorado River delta.",
+          "a": "What is Arizona?"
+        },
+        {
+          "q": "This river forms much of the Texas-Mexico border.",
+          "a": "What is the Rio Grande?"
+        },
+        {
+          "q": "This border crossing links San Diego and Tijuana.",
+          "a": "What is San Ysidro?"
+        }
+      ]
+    },
+    {
+      "id": "t04-17",
+      "shortName": "Cheese Monsters",
+      "fullName": "Cheese Monsters",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This French cheese is famous for its pungent rind and Normandy roots.",
+          "a": "What is Camembert?"
+        },
+        {
+          "q": "This Sardinian cheese is famous for being paired with live larvae.",
+          "a": "What is Casu marzu?"
+        },
+        {
+          "q": "This Swiss mountain cheese is used in classic fondue.",
+          "a": "What is Gruyère?"
+        },
+        {
+          "q": "This blue-veined cheese originates from Roquefort, France.",
+          "a": "What is Roquefort?"
+        },
+        {
+          "q": "This Dutch cheese is coated in red wax.",
+          "a": "What is Edam?"
+        },
+        {
+          "q": "This Greek brined cheese is made from sheep or goat milk.",
+          "a": "What is feta?"
+        },
+        {
+          "q": "This Italian cheese is aged in wheels and grated over pasta.",
+          "a": "What is Parmigiano-Reggiano?"
+        },
+        {
+          "q": "This English cheese is famous for its sharp, crumbly texture.",
+          "a": "What is cheddar?"
+        },
+        {
+          "q": "This Spanish sheep's milk cheese pairs with quince paste.",
+          "a": "What is Manchego?"
+        },
+        {
+          "q": "This Austrian-German festival involves chasing a wheel of cheese down a hill.",
+          "a": "What is Cooper's Hill?"
+        }
+      ]
+    },
+    {
+      "id": "t04-18",
+      "shortName": "Geo-Lies",
+      "fullName": "Geo-Lies",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Reno, Nevada sits farther west than this California coastal city.",
+          "a": "What is Los Angeles?"
+        },
+        {
+          "q": "This country has more pyramids than Egypt.",
+          "a": "What is Sudan?"
+        },
+        {
+          "q": "Alaska is simultaneously the northernmost, westernmost, and easternmost U.S. state by this line.",
+          "a": "What is 180th meridian?"
+        },
+        {
+          "q": "This South American country shares a border with France.",
+          "a": "What is Brazil?"
+        },
+        {
+          "q": "Cairo, Egypt sits farther east than this European capital.",
+          "a": "What is Kyiv?"
+        },
+        {
+          "q": "This U.S. state has the longest coastline of any state.",
+          "a": "What is Alaska?"
+        },
+        {
+          "q": "Oxford University is older than this Aztec capital.",
+          "a": "What is Tenochtitlan?"
+        },
+        {
+          "q": "This ocean sits entirely north of the Arctic Circle.",
+          "a": "What is the Arctic Ocean?"
+        },
+        {
+          "q": "This U.S. city is the only state capital not served by an Interstate.",
+          "a": "What is Juneau?"
+        },
+        {
+          "q": "This continent contains the geographic South Pole.",
+          "a": "What is Antarctica?"
+        }
+      ]
+    },
+    {
+      "id": "t04-19",
+      "shortName": "Regrettable Ghost Towns",
+      "fullName": "Regrettable Ghost Towns",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "This Michigan copper-mining ghost town was abandoned in the 20th century.",
+          "a": "What is Fayette?"
+        },
+        {
+          "q": "This California gold-rush ghost town is preserved as a state park.",
+          "a": "What is Bodie?"
+        },
+        {
+          "q": "This Namibian diamond-mining town is slowly being reclaimed by dunes.",
+          "a": "What is Kolmanskop?"
+        },
+        {
+          "q": "This Ukrainian city was evacuated after the 1986 nuclear disaster.",
+          "a": "What is Pripyat?"
+        },
+        {
+          "q": "This Italian ghost town was evacuated after landslides.",
+          "a": "What is Craco?"
+        },
+        {
+          "q": "This Arizona silver boomtown is famous for the O.K. Corral.",
+          "a": "What is Tombstone?"
+        },
+        {
+          "q": "This Colorado mining town sits high in the San Juan Mountains.",
+          "a": "What is Animus Forks?"
+        },
+        {
+          "q": "This Japanese island coal-mining settlement is nicknamed Battleship Island.",
+          "a": "What is Hashima?"
+        },
+        {
+          "q": "This Pennsylvania coal town has an underground mine fire.",
+          "a": "What is Centralia?"
+        },
+        {
+          "q": "This West Virginia coal camp is preserved by the National Park Service.",
+          "a": "What is Nuttallburg?"
+        }
+      ]
+    },
+    {
+      "id": "t04-20",
+      "shortName": "Family Fiefdoms",
+      "fullName": "Family Fiefdoms",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "This Channel Island was ruled as a feudal fiefdom until 2008.",
+          "a": "What is Sark?"
+        },
+        {
+          "q": "This British feudal title was held by the lord of Sark.",
+          "a": "What is Seigneur?"
+        },
+        {
+          "q": "This family ruled Florence during the Renaissance.",
+          "a": "What is the Medici?"
+        },
+        {
+          "q": "This dynasty ruled Monaco for centuries.",
+          "a": "What is Grimaldi?"
+        },
+        {
+          "q": "This German noble family gave its name to a famous banking dynasty.",
+          "a": "What is Rothschild?"
+        },
+        {
+          "q": "This Scottish clan held vast estates in the Highlands.",
+          "a": "What is Clan Campbell?"
+        },
+        {
+          "q": "This Venetian family produced multiple doges.",
+          "a": "What is Dandolo?"
+        },
+        {
+          "q": "This English estate system passed land primarily to the eldest son.",
+          "a": "What is primogeniture?"
+        },
+        {
+          "q": "This Japanese shogunate ruled for over 250 years from Edo.",
+          "a": "What is Tokugawa?"
+        },
+        {
+          "q": "This island in the Firth of Forth was privately owned for centuries.",
+          "a": "What is Bass Rock?"
+        }
+      ]
+    }
+  ],
+  "number": 4,
+  "description": "Bodies of water, capitals, and borders alongside odd town names and roadside giants."
+}

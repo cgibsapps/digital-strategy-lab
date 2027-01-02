@@ -1,0 +1,939 @@
+{
+  "themeId": "theme-22",
+  "themeName": "Blueprints, Bridges & Skylines",
+  "categories": [
+    {
+      "id": "t22-01",
+      "shortName": "Skyscraper Giants",
+      "fullName": "The World's Tallest Skyscrapers",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This Dubai tower holds the world height record.",
+          "a": "What is Burj Khalifa?"
+        },
+        {
+          "q": "Structural steel frames enabled early skyscrapers.",
+          "a": "What is steel frame?"
+        },
+        {
+          "q": "Elevators made tall buildings practical.",
+          "a": "What is elevators?"
+        },
+        {
+          "q": "Wind-tunnel testing shapes supertall towers.",
+          "a": "What is wind tunnel?"
+        },
+        {
+          "q": "Tuned mass dampers reduce sway in high winds.",
+          "a": "What is damper?"
+        },
+        {
+          "q": "Taipei 101 popularized a giant pendulum damper.",
+          "a": "What is Taipei 101?"
+        },
+        {
+          "q": "Concrete cores resist lateral and gravity loads.",
+          "a": "What is core?"
+        },
+        {
+          "q": "Spire height rules spark architectural debates.",
+          "a": "What is CTBUH?"
+        },
+        {
+          "q": "Deep caissons anchor towers into bedrock.",
+          "a": "What is foundations?"
+        },
+        {
+          "q": "Curtain walls hang facades from floor slabs.",
+          "a": "What is curtain wall?"
+        }
+      ]
+    },
+    {
+      "id": "t22-02",
+      "shortName": "Ancient Wonders",
+      "fullName": "Ancient Architectural Wonders",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Only this ancient wonder still stands today.",
+          "a": "What is Great Pyramid?"
+        },
+        {
+          "q": "This Alexandria structure guided ships by fire.",
+          "a": "What is Lighthouse?"
+        },
+        {
+          "q": "This Rhodes statue spanned the harbor in lore.",
+          "a": "What is Colossus?"
+        },
+        {
+          "q": "This Ephesus temple honored Artemis.",
+          "a": "What is Temple of Artemis?"
+        },
+        {
+          "q": "Halicarnassus gave its name to this tomb type.",
+          "a": "What is mausoleum?"
+        },
+        {
+          "q": "Babylon's famed terraced gardens are legendary.",
+          "a": "What is Hanging Gardens?"
+        },
+        {
+          "q": "Phidias carved the ivory-and-gold Zeus statue.",
+          "a": "What is Statue of Zeus?"
+        },
+        {
+          "q": "Antipater and Philon compiled early lists.",
+          "a": "What is antiquity?"
+        },
+        {
+          "q": "Earthquakes felled several wonders over time.",
+          "a": "What is earthquakes?"
+        },
+        {
+          "q": "Limestone and marble built most monuments.",
+          "a": "What is stone?"
+        }
+      ]
+    },
+    {
+      "id": "t22-03",
+      "shortName": "Suspension Bridges",
+      "fullName": "Suspension Bridges of the World",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Main cables carry deck loads to tall towers.",
+          "a": "What is cables?"
+        },
+        {
+          "q": "Anchorages pin cables into rock or concrete.",
+          "a": "What is anchorages?"
+        },
+        {
+          "q": "This San Francisco bridge is famous for international orange.",
+          "a": "What is Golden Gate?"
+        },
+        {
+          "q": "This New York span links Manhattan and Brooklyn.",
+          "a": "What is Brooklyn Bridge?"
+        },
+        {
+          "q": "Suspenders hang the roadway from main cables.",
+          "a": "What is suspenders?"
+        },
+        {
+          "q": "Truss stiffeners resist torsional twisting.",
+          "a": "What is stiffening?"
+        },
+        {
+          "q": "Akashi Kaikyō spans waters in Japan.",
+          "a": "What is Akashi Kaikyō?"
+        },
+        {
+          "q": "Corrosion protection wraps steel wires.",
+          "a": "What is dehumidification?"
+        },
+        {
+          "q": "Expansion joints accommodate thermal movement.",
+          "a": "What is joints?"
+        },
+        {
+          "q": "Wind aerodynamics matter after 1940's Tacoma.",
+          "a": "What is aeroelasticity?"
+        }
+      ]
+    },
+    {
+      "id": "t22-04",
+      "shortName": "Gothic Buttresses",
+      "fullName": "Gothic Cathedrals & Flying Buttresses",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "External stone arches bracing walls are these.",
+          "a": "What is flying buttresses?"
+        },
+        {
+          "q": "Pointed arches direct thrust more steeply downward.",
+          "a": "What is pointed arch?"
+        },
+        {
+          "q": "Ribbed vaults distribute ceiling loads cleanly.",
+          "a": "What is ribbed vault?"
+        },
+        {
+          "q": "Stained glass rose windows flood naves with light.",
+          "a": "What is rose window?"
+        },
+        {
+          "q": "Chartres and Notre-Dame exemplify French Gothic.",
+          "a": "What is Gothic?"
+        },
+        {
+          "q": "Spires and pinnacles add weight to stabilize piers.",
+          "a": "What is pinnacles?"
+        },
+        {
+          "q": "Tracery frames stone window subdivisions.",
+          "a": "What is tracery?"
+        },
+        {
+          "q": "Clerestory levels sit above nave arcades.",
+          "a": "What is clerestory?"
+        },
+        {
+          "q": "Gargoyles spout rainwater clear of masonry.",
+          "a": "What is gargoyles?"
+        },
+        {
+          "q": "Centuries of guild labor built cathedrals.",
+          "a": "What is masons?"
+        }
+      ]
+    },
+    {
+      "id": "t22-05",
+      "shortName": "The Bauhaus",
+      "fullName": "The Bauhaus School & Modernism",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Walter Gropius founded this school in 1919.",
+          "a": "What is Bauhaus?"
+        },
+        {
+          "q": "Form follows function is a core modernist maxim.",
+          "a": "What is functionalism?"
+        },
+        {
+          "q": "Dessau hosted its famous glass-curtain building.",
+          "a": "What is Dessau?"
+        },
+        {
+          "q": "Primary colors and geometry shaped workshops.",
+          "a": "What is workshops?"
+        },
+        {
+          "q": "Tubular steel furniture emerged from faculty work.",
+          "a": "What is steel?"
+        },
+        {
+          "q": "Typography stripped serifs for clarity.",
+          "a": "What is sans-serif?"
+        },
+        {
+          "q": "Weimar was the school's first German home.",
+          "a": "What is Weimar?"
+        },
+        {
+          "q": "Nazi pressure forced its closure in 1933.",
+          "a": "What is 1933?"
+        },
+        {
+          "q": "Émigrés spread Bauhaus ideas worldwide.",
+          "a": "What is diaspora?"
+        },
+        {
+          "q": "Industrial mass production was embraced.",
+          "a": "What is mass production?"
+        }
+      ]
+    },
+    {
+      "id": "t22-06",
+      "shortName": "Organic Architecture",
+      "fullName": "Frank Lloyd Wright & Organic Architecture",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This Pennsylvania house cantilevers over a waterfall.",
+          "a": "What is Fallingwater?"
+        },
+        {
+          "q": "This New York museum spirals upward in concrete.",
+          "a": "What is Guggenheim?"
+        },
+        {
+          "q": "Low horizontal roofs define this Wright style.",
+          "a": "What is Prairie School?"
+        },
+        {
+          "q": "Integrating site, materials, and interior defines this.",
+          "a": "What is organic?"
+        },
+        {
+          "q": "Open floor plans replaced boxy rooms.",
+          "a": "What is open plan?"
+        },
+        {
+          "q": "Taliesin served as home and studio.",
+          "a": "What is Taliesin?"
+        },
+        {
+          "q": "Corner windows dissolved wall boundaries.",
+          "a": "What is glazing?"
+        },
+        {
+          "q": "Compression and tension balance cantilevers.",
+          "a": "What is cantilever?"
+        },
+        {
+          "q": "Built-in cabinetry unified rooms.",
+          "a": "What is millwork?"
+        },
+        {
+          "q": "Usonian homes aimed for affordable craft.",
+          "a": "What is Usonian?"
+        }
+      ]
+    },
+    {
+      "id": "t22-07",
+      "shortName": "Roman Arches",
+      "fullName": "Roman Concrete & Arch Engineering",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Volcanic ash mixed with lime created durable mortar.",
+          "a": "What is pozzolana?"
+        },
+        {
+          "q": "Keystones lock arch voussoirs in compression.",
+          "a": "What is keystone?"
+        },
+        {
+          "q": "The Pantheon's unreinforced dome uses a central oculus.",
+          "a": "What is oculus?"
+        },
+        {
+          "q": "Aqueducts carried water via gentle gravity slopes.",
+          "a": "What is aqueducts?"
+        },
+        {
+          "q": "Coffered ceilings lighten concrete domes.",
+          "a": "What is coffers?"
+        },
+        {
+          "q": "Centering frames support arches during curing.",
+          "a": "What is centering?"
+        },
+        {
+          "q": "Barrel and groin vaults span wide halls.",
+          "a": "What is vaults?"
+        },
+        {
+          "q": "Seawater reactions strengthened marine concrete.",
+          "a": "What is hydration?"
+        },
+        {
+          "q": "Bridge piers used cutwaters against currents.",
+          "a": "What is cutwaters?"
+        },
+        {
+          "q": "Brick facing often masked concrete cores.",
+          "a": "What is facing?"
+        }
+      ]
+    },
+    {
+      "id": "t22-08",
+      "shortName": "Art Deco NYC",
+      "fullName": "Art Deco Landmarks of New York",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This tower's terraced crown gleams in stainless steel.",
+          "a": "What is Chrysler Building?"
+        },
+        {
+          "q": "This Midtown skyscraper anchored the 1931 skyline.",
+          "a": "What is Empire State?"
+        },
+        {
+          "q": "Rockefeller Center blends Deco relief and plazas.",
+          "a": "What is Rockefeller Center?"
+        },
+        {
+          "q": "Zigzags, chevrons, and sunbursts typify Deco.",
+          "a": "What is motifs?"
+        },
+        {
+          "q": "Terra-cotta and aluminum clad many towers.",
+          "a": "What is cladding?"
+        },
+        {
+          "q": "Lobby murals celebrate industry and speed.",
+          "a": "What is murals?"
+        },
+        {
+          "q": "Setback zoning carved stepped silhouettes.",
+          "a": "What is setbacks?"
+        },
+        {
+          "q": "Bronze elevator doors showcase craft.",
+          "a": "What is bronze?"
+        },
+        {
+          "q": "Jazz-age optimism fueled Deco facades.",
+          "a": "What is 1920s to 1930s?"
+        },
+        {
+          "q": "Preservationists protect landmarked interiors.",
+          "a": "What is landmarks?"
+        }
+      ]
+    },
+    {
+      "id": "t22-09",
+      "shortName": "Truss Systems",
+      "fullName": "Cantilever Dynamics & Truss System Mechanics",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Triangles resist racking better than rectangles.",
+          "a": "What is triangulation?"
+        },
+        {
+          "q": "Members carry primarily tension or this.",
+          "a": "What is compression?"
+        },
+        {
+          "q": "Gusset plates bolt or weld truss joints.",
+          "a": "What is gusset?"
+        },
+        {
+          "q": "Cantilever bridges balance spans over piers.",
+          "a": "What is cantilever?"
+        },
+        {
+          "q": "Warren, Pratt, and Howe are classic trusses.",
+          "a": "What is trusses?"
+        },
+        {
+          "q": "Pin joints assume zero moment transfer in models.",
+          "a": "What is idealization?"
+        },
+        {
+          "q": "Deflection limits protect finishes and glass.",
+          "a": "What is serviceability?"
+        },
+        {
+          "q": "Buckling threatens slender compression struts.",
+          "a": "What is buckling?"
+        },
+        {
+          "q": "Space frames extend trusses into 3D grids.",
+          "a": "What is space frame?"
+        },
+        {
+          "q": "Load paths trace forces to foundations.",
+          "a": "What is load path?"
+        }
+      ]
+    },
+    {
+      "id": "t22-10",
+      "shortName": "Seismic Base Isolation",
+      "fullName": "Seismic Base Isolation Engineering in High-Rises",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Lead-rubber bearings decouple structures from ground shakes.",
+          "a": "What is bearings?"
+        },
+        {
+          "q": "Isolation lengthens a building's natural period.",
+          "a": "What is period?"
+        },
+        {
+          "q": "Flexible utility loops prevent pipe ruptures.",
+          "a": "What is utilities?"
+        },
+        {
+          "q": "Moats let isolated bases move laterally.",
+          "a": "What is moat?"
+        },
+        {
+          "q": "Friction pendulum sliders recenter after quakes.",
+          "a": "What is sliders?"
+        },
+        {
+          "q": "Dampers dissipate kinetic energy as heat.",
+          "a": "What is damping?"
+        },
+        {
+          "q": "Retrofit costs can rival new-build premiums.",
+          "a": "What is retrofit?"
+        },
+        {
+          "q": "Accelerometers record real-world responses.",
+          "a": "What is sensors?"
+        },
+        {
+          "q": "Codes pair isolation with ductile frames.",
+          "a": "What is ductility?"
+        },
+        {
+          "q": "Hospitals often lead adoption for continuity.",
+          "a": "What is resilience?"
+        }
+      ]
+    },
+    {
+      "id": "t22-11",
+      "shortName": "Architectural Fails",
+      "fullName": "Structural Mishaps & Leaning Towers",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Differential settlement tilts shallow foundations.",
+          "a": "What is settlement?"
+        },
+        {
+          "q": "Pisa's bell tower leans due to soft soil.",
+          "a": "What is Pisa?"
+        },
+        {
+          "q": "Soil borings test bearing capacity before pours.",
+          "a": "What is geotechnical?"
+        },
+        {
+          "q": "Underpinning stabilizes sinking footings.",
+          "a": "What is underpinning?"
+        },
+        {
+          "q": "Wind vortices can whistle through cladding.",
+          "a": "What is acoustics?"
+        },
+        {
+          "q": "Thermal expansion bows poorly detailed panels.",
+          "a": "What is tolerances?"
+        },
+        {
+          "q": "Value engineering can remove vital redundancy.",
+          "a": "What is cuts?"
+        },
+        {
+          "q": "Punch-list repairs fix snag items.",
+          "a": "What is punch list?"
+        },
+        {
+          "q": "Insurance covers design and build defects.",
+          "a": "What is liability?"
+        },
+        {
+          "q": "Engineers learn from every failure.",
+          "a": "What is forensics?"
+        }
+      ]
+    },
+    {
+      "id": "t22-12",
+      "shortName": "Spite Houses",
+      "fullName": "Spite Houses Built Exclusively to Annoy Neighbors",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Narrow lots force creative floor plans.",
+          "a": "What is setbacks?"
+        },
+        {
+          "q": "Zoning codes limit heights and easements.",
+          "a": "What is zoning?"
+        },
+        {
+          "q": "Light and air easements protect windows.",
+          "a": "What is easements?"
+        },
+        {
+          "q": "Property lines settle boundary disputes.",
+          "a": "What is surveys?"
+        },
+        {
+          "q": "Folklore exaggerates feud origins.",
+          "a": "What is lore?"
+        },
+        {
+          "q": "Stairs and landings eat tight interiors.",
+          "a": "What is circulation?"
+        },
+        {
+          "q": "Appraisers weigh novelty against resale.",
+          "a": "What is valuation?"
+        },
+        {
+          "q": "Historic districts review exterior changes.",
+          "a": "What is review?"
+        },
+        {
+          "q": "Local tours highlight odd facades.",
+          "a": "What is tourism?"
+        },
+        {
+          "q": "Neighbors eventually move or negotiate.",
+          "a": "What is compromises?"
+        }
+      ]
+    },
+    {
+      "id": "t22-13",
+      "shortName": "Swaying Bridges",
+      "fullName": "Bridges That Began Swaying Like Jump Ropes",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Synchronous footfalls can excite lateral modes.",
+          "a": "What is lock-in?"
+        },
+        {
+          "q": "Viscous dampers curb pedestrian-induced sway.",
+          "a": "What is dampers?"
+        },
+        {
+          "q": "Modal testing maps structural frequencies.",
+          "a": "What is modal analysis?"
+        },
+        {
+          "q": "Closures let crews retrofit bearings.",
+          "a": "What is retrofit?"
+        },
+        {
+          "q": "Aeroelastic flutter threatens thin decks.",
+          "a": "What is flutter?"
+        },
+        {
+          "q": "Cable-stayed spans use direct stay cables.",
+          "a": "What is cable-stayed?"
+        },
+        {
+          "q": "Traffic restricts loads during inspections.",
+          "a": "What is restrictions?"
+        },
+        {
+          "q": "Cameras capture dramatic deck waves.",
+          "a": "What is footage?"
+        },
+        {
+          "q": "Design codes now check crowd pacing.",
+          "a": "What is codes?"
+        },
+        {
+          "q": "Confidence returns after load tests.",
+          "a": "What is proof?"
+        }
+      ]
+    },
+    {
+      "id": "t22-14",
+      "shortName": "Elevator Freefalls",
+      "fullName": "Elevators That Dropped 50 Floors and Survived",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Elisha Otis demonstrated safety brakes in 1854.",
+          "a": "Who is Elisha Otis?"
+        },
+        {
+          "q": "Governors trip mechanical safeties on overspeed.",
+          "a": "What is governor?"
+        },
+        {
+          "q": "Counterweights balance cab mass on sheaves.",
+          "a": "What is counterweight?"
+        },
+        {
+          "q": "Oil buffers cushion pits at shaft bottoms.",
+          "a": "What is buffers?"
+        },
+        {
+          "q": "Multiple steel cables provide redundancy.",
+          "a": "What is redundancy?"
+        },
+        {
+          "q": "Inspectors certify shafts annually.",
+          "a": "What is inspections?"
+        },
+        {
+          "q": "Double-deck cabs serve high-rise cores.",
+          "a": "What is double-deck?"
+        },
+        {
+          "q": "Destination dispatch groups passengers.",
+          "a": "What is dispatch?"
+        },
+        {
+          "q": "Fire service overrides normal calls.",
+          "a": "What is recall?"
+        },
+        {
+          "q": "Modern brakes clamp rails reliably.",
+          "a": "What is brakes?"
+        }
+      ]
+    },
+    {
+      "id": "t22-15",
+      "shortName": "Secret Penthouses",
+      "fullName": "Secret Penthouse Apartments Inside Historic Monuments",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Gustave Eiffel kept a small lab atop his tower.",
+          "a": "What is Eiffel Tower?"
+        },
+        {
+          "q": "Steep spiral stairs test visitor stamina.",
+          "a": "What is stairs?"
+        },
+        {
+          "q": "Fire codes restrict modern occupancy.",
+          "a": "What is fire codes?"
+        },
+        {
+          "q": "Mannequins sometimes stage historic rooms.",
+          "a": "What is displays?"
+        },
+        {
+          "q": "Ventilation and plumbing are tricky retrofits.",
+          "a": "What is MEP?"
+        },
+        {
+          "q": "Views draw endless curiosity seekers.",
+          "a": "What is views?"
+        },
+        {
+          "q": "Curators guard archival blueprints.",
+          "a": "What is archives?"
+        },
+        {
+          "q": "Access requires permits and escorts.",
+          "a": "What is access?"
+        },
+        {
+          "q": "Structural loads cap furniture weight.",
+          "a": "What is loads?"
+        },
+        {
+          "q": "Legends grow around locked doors.",
+          "a": "What is lore?"
+        }
+      ]
+    },
+    {
+      "id": "t22-16",
+      "shortName": "Spiteful Gargoyles",
+      "fullName": "Gargoyles Carved to Look Like Hated Landlords",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Grotesques decorate without carrying water.",
+          "a": "What is grotesque?"
+        },
+        {
+          "q": "Carvers mixed satire with religious motifs.",
+          "a": "What is satire?"
+        },
+        {
+          "q": "Sandstone weathers faster than granite.",
+          "a": "What is erosion?"
+        },
+        {
+          "q": "Scaffolding wraps restoration projects.",
+          "a": "What is scaffolding?"
+        },
+        {
+          "q": "Replicas replace crumbling originals.",
+          "a": "What is casts?"
+        },
+        {
+          "q": "Guilds kept shop jokes in stone.",
+          "a": "What is craft?"
+        },
+        {
+          "q": "Binoculars reveal details high on cornices.",
+          "a": "What is cornices?"
+        },
+        {
+          "q": "Drainage protects mortar joints.",
+          "a": "What is drainage?"
+        },
+        {
+          "q": "Archival photos guide replacements.",
+          "a": "What is documentation?"
+        },
+        {
+          "q": "Humor survives centuries of weather.",
+          "a": "What is permanence?"
+        }
+      ]
+    },
+    {
+      "id": "t22-17",
+      "shortName": "Ghost City Plans",
+      "fullName": "Urban Planning Projects Abandoned Halfway Through",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Financing gaps stall mega-developments.",
+          "a": "What is funding?"
+        },
+        {
+          "q": "Transit links make or break new districts.",
+          "a": "What is transit?"
+        },
+        {
+          "q": "Zoning shifts can strand half-built shells.",
+          "a": "What is zoning?"
+        },
+        {
+          "q": "Demographic forecasts sometimes miss.",
+          "a": "What is demand?"
+        },
+        {
+          "q": "Remediation clears stalled sites.",
+          "a": "What is redevelopment?"
+        },
+        {
+          "q": "Master plans span decades of shifts.",
+          "a": "What is master plan?"
+        },
+        {
+          "q": "Public-private deals share risk.",
+          "a": "What is PPP?"
+        },
+        {
+          "q": "Empty towers draw urban explorers.",
+          "a": "What is decay?"
+        },
+        {
+          "q": "Tax incentives try to restart builds.",
+          "a": "What is incentives?"
+        },
+        {
+          "q": "Resilient cities adapt incrementally.",
+          "a": "What is infill?"
+        }
+      ]
+    },
+    {
+      "id": "t22-18",
+      "shortName": "Hollow Towers",
+      "fullName": "Skyscrapers with Massive Holes Cut Right Through Them",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Wind openings reduce vortex shedding loads.",
+          "a": "What is wind holes?"
+        },
+        {
+          "q": "Atriums bring daylight deep into floorplates.",
+          "a": "What is atrium?"
+        },
+        {
+          "q": "Transfer girders bridge above voids.",
+          "a": "What is transfer beam?"
+        },
+        {
+          "q": "Skybridges link twin towers mid-air.",
+          "a": "What is skybridge?"
+        },
+        {
+          "q": "Acoustic baffles tame wind whistles.",
+          "a": "What is acoustics?"
+        },
+        {
+          "q": "Structural steel wraps openings tightly.",
+          "a": "What is framing?"
+        },
+        {
+          "q": "Facades require custom glazing panels.",
+          "a": "What is glazing?"
+        },
+        {
+          "q": "Feng shui debates sometimes trail openings.",
+          "a": "What is symbolism?"
+        },
+        {
+          "q": "Maintenance gondolas navigate around cutouts.",
+          "a": "What is BMU?"
+        },
+        {
+          "q": "Signature profiles boost skyline identity.",
+          "a": "What is identity?"
+        }
+      ]
+    },
+    {
+      "id": "t22-19",
+      "shortName": "Botched Implosions",
+      "fullName": "Demolition Implosions That Went Spectacularly Sideways",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Blasters sever columns in timed sequences.",
+          "a": "What is sequence?"
+        },
+        {
+          "q": "Pre-weakening cuts steel and concrete.",
+          "a": "What is pre-weakening?"
+        },
+        {
+          "q": "Dust curtains suppress silica plumes.",
+          "a": "What is dust control?"
+        },
+        {
+          "q": "Exclusion zones clear nearby blocks.",
+          "a": "What is perimeter?"
+        },
+        {
+          "q": "Unsevered rebar can hang structures up.",
+          "a": "What is hang-up?"
+        },
+        {
+          "q": "Seismographs monitor ground vibration.",
+          "a": "What is vibration?"
+        },
+        {
+          "q": "Mechanical shears finish stubborn stubs.",
+          "a": "What is shears?"
+        },
+        {
+          "q": "Permits mandate utility disconnections.",
+          "a": "What is utilities?"
+        },
+        {
+          "q": "Insurance covers collateral damage.",
+          "a": "What is coverage?"
+        },
+        {
+          "q": "Debris recycling crushes concrete aggregate.",
+          "a": "What is recycling?"
+        }
+      ]
+    }
+  ],
+  "number": 22,
+  "description": "Skyscrapers, bridges, and architecture styles mixed with spite houses and leaning towers."
+}

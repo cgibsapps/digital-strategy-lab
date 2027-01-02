@@ -1,0 +1,988 @@
+{
+  "themeId": "theme-01",
+  "themeName": "History, Power & Civics",
+  "categories": [
+    {
+      "id": "t01-01",
+      "shortName": "Roman Empire",
+      "fullName": "The Roman Empire",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This river flows through the city of Rome and empties into the Tyrrhenian Sea.",
+          "a": "What is the Tiber?"
+        },
+        {
+          "q": "He became the first Roman emperor in 27 BC, ending the Roman Republic.",
+          "a": "Who is Augustus?"
+        },
+        {
+          "q": "This massive amphitheater in Rome opened in 80 AD for gladiatorial contests and public spectacles.",
+          "a": "What is the Colosseum?"
+        },
+        {
+          "q": "This Roman general crossed the Rubicon River in 49 BC, sparking a civil war.",
+          "a": "Who is Julius Caesar?"
+        },
+        {
+          "q": "Erupting in 79 AD, this volcano buried the Roman cities of Pompeii and Herculaneum.",
+          "a": "What is Mount Vesuvius?"
+        },
+        {
+          "q": "Built across northern Britain in the 2nd century AD, this defensive barrier bears an emperor's name.",
+          "a": "What is Hadrian's Wall?"
+        },
+        {
+          "q": "This 200 year period of relative peace and stability across the empire translates to 'Roman Peace.'",
+          "a": "What is the Pax Romana?"
+        },
+        {
+          "q": "This Carthaginian general led war elephants across the Alps to attack Rome during the Second Punic War.",
+          "a": "Who is Hannibal?"
+        },
+        {
+          "q": "This Eastern Roman capital founded by Constantine stood on the site of ancient Byzantium.",
+          "a": "What is Constantinople?"
+        },
+        {
+          "q": "In 44 BC, Julius Caesar was assassinated in the Senate on this calendar date in March.",
+          "a": "What are the Ides of March?"
+        }
+      ]
+    },
+    {
+      "id": "t01-02",
+      "shortName": "Presidential Milestones",
+      "fullName": "U.S. Presidential Milestones",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "He was the only U.S. president elected to four terms in office.",
+          "a": "Who is Franklin D. Roosevelt?"
+        },
+        {
+          "q": "This 1803 land deal doubled the size of the United States under Thomas Jefferson.",
+          "a": "What is the Louisiana Purchase?"
+        },
+        {
+          "q": "He became the first U.S. president to resign from office in August 1974.",
+          "a": "Who is Richard Nixon?"
+        },
+        {
+          "q": "This president delivered the Gettysburg Address in November 1863.",
+          "a": "Who is Abraham Lincoln?"
+        },
+        {
+          "q": "He was the first president to live in the White House, moving in during 1800.",
+          "a": "Who is John Adams?"
+        },
+        {
+          "q": "This former general won the 1952 election with the slogan 'I Like Ike.'",
+          "a": "Who is Dwight D. Eisenhower?"
+        },
+        {
+          "q": "He was the only person to serve two non-consecutive presidential terms as both 22nd and 24th president.",
+          "a": "Who is Grover Cleveland?"
+        },
+        {
+          "q": "This president signed the Civil Rights Act of 1964 into law.",
+          "a": "Who is Lyndon B. Johnson?"
+        },
+        {
+          "q": "He established the Peace Corps by executive order in March 1961.",
+          "a": "Who is John F. Kennedy?"
+        },
+        {
+          "q": "He was the only U.S. president to later serve as Chief Justice of the Supreme Court.",
+          "a": "Who is William Howard Taft?"
+        }
+      ]
+    },
+    {
+      "id": "t01-03",
+      "shortName": "French Revolution",
+      "fullName": "The French Revolution",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "On July 14, 1789, Parisian crowds stormed this medieval fortress and prison.",
+          "a": "What is the Bastille?"
+        },
+        {
+          "q": "This Austrian-born queen of France was executed by guillotine in October 1793.",
+          "a": "Who is Marie Antoinette?"
+        },
+        {
+          "q": "He led the Committee of Public Safety during the Reign of Terror.",
+          "a": "Who is Maximilien Robespierre?"
+        },
+        {
+          "q": "This execution device became the defining symbol of the Reign of Terror.",
+          "a": "What is the guillotine?"
+        },
+        {
+          "q": "In June 1789, the Third Estate swore a famous oath on one of these indoor sports courts.",
+          "a": "What is a tennis court?"
+        },
+        {
+          "q": "This 1789 document proclaimed that all citizens are born free and equal in rights.",
+          "a": "What is the Declaration of the Rights of Man?"
+        },
+        {
+          "q": "This French king was deposed and executed in January 1793.",
+          "a": "Who is Louis XVI?"
+        },
+        {
+          "q": "In 1799, this Corsican general seized power in the Coup of 18 Brumaire.",
+          "a": "Who is Napoleon Bonaparte?"
+        },
+        {
+          "q": "This radical newspaper publisher was assassinated in his bathtub by Charlotte Corday.",
+          "a": "Who is Jean-Paul Marat?"
+        },
+        {
+          "q": "This political club was the most influential faction during the radical phase of the revolution.",
+          "a": "What are the Jacobins?"
+        }
+      ]
+    },
+    {
+      "id": "t01-04",
+      "shortName": "Cold War Alliances",
+      "fullName": "Cold War Alliances & Treaties",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Formed in 1949, this Western military alliance includes the U.S., Canada, and European powers.",
+          "a": "What is NATO?"
+        },
+        {
+          "q": "This 1955 Soviet-led collective defense treaty served as the Eastern Bloc counterpart to NATO.",
+          "a": "What is the Warsaw Pact?"
+        },
+        {
+          "q": "This 1947 U.S. economic aid program helped rebuild Western Europe after World War II.",
+          "a": "What is the Marshall Plan?"
+        },
+        {
+          "q": "This 1972 arms control treaty limited anti-ballistic missile systems between the U.S. and USSR.",
+          "a": "What is SALT I?"
+        },
+        {
+          "q": "This 1954 Southeast Asian collective defense organization dissolved in 1977.",
+          "a": "What is SEATO?"
+        },
+        {
+          "q": "This 1968 international treaty aimed to prevent the spread of nuclear weapons.",
+          "a": "What is the Non-Proliferation Treaty?"
+        },
+        {
+          "q": "Signed in 1975 in Finland, these accords recognized postwar European borders and human rights.",
+          "a": "What are the Helsinki Accords?"
+        },
+        {
+          "q": "This 1955 conference in Indonesia helped launch the Non-Aligned Movement.",
+          "a": "What is the Bandung Conference?"
+        },
+        {
+          "q": "This 1987 treaty signed by Reagan and Gorbachev eliminated intermediate-range land missiles.",
+          "a": "What is the INF Treaty?"
+        },
+        {
+          "q": "This 1948 to 1949 airlift supplied West Berlin during the Soviet ground blockade.",
+          "a": "What is the Berlin Airlift?"
+        }
+      ]
+    },
+    {
+      "id": "t01-05",
+      "shortName": "Magna Carta",
+      "fullName": "The Magna Carta & Early Law",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "King John sealed the Magna Carta in 1215 at this meadow beside the River Thames.",
+          "a": "What is Runnymede?"
+        },
+        {
+          "q": "This legal writ, meaning 'you shall have the body,' protects against unlawful detention.",
+          "a": "What is habeas corpus?"
+        },
+        {
+          "q": "This 1215 principle states that even the monarch is subject to the law of the land.",
+          "a": "What is the rule of law?"
+        },
+        {
+          "q": "This ancient Babylonian king is famed for a stele engraved with 282 laws.",
+          "a": "Who is Hammurabi?"
+        },
+        {
+          "q": "This 1689 English act limited royal power and established parliamentary supremacy.",
+          "a": "What is the English Bill of Rights?"
+        },
+        {
+          "q": "This early Roman law code was inscribed on bronze tablets around 450 BC.",
+          "a": "What are the Twelve Tables?"
+        },
+        {
+          "q": "Byzantine Emperor Justinian ordered the compilation of this foundational civil law code.",
+          "a": "What is the Corpus Juris Civilis?"
+        },
+        {
+          "q": "This 1215 charter was originally written in this scholarly language.",
+          "a": "What is Latin?"
+        },
+        {
+          "q": "This medieval English archbishop of Canterbury helped draft the Magna Carta.",
+          "a": "Who is Stephen Langton?"
+        },
+        {
+          "q": "This French emperor's 1804 legal code unified civil law across much of Europe.",
+          "a": "What is the Napoleonic Code?"
+        }
+      ]
+    },
+    {
+      "id": "t01-06",
+      "shortName": "African Decolonization",
+      "fullName": "Decolonization of Africa",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "In 1957, this West African nation led by Kwame Nkrumah became the first sub-Saharan colony to gain independence.",
+          "a": "What is Ghana?"
+        },
+        {
+          "q": "This 1954 to 1962 war ended more than a century of French rule in North Africa.",
+          "a": "What is the Algerian War?"
+        },
+        {
+          "q": "Founded in 1963 in Addis Ababa, this organization preceded the African Union.",
+          "a": "What is the OAU?"
+        },
+        {
+          "q": "British PM Harold Macmillan's 1960 speech in Cape Town warned of the 'wind of' this.",
+          "a": "What is change?"
+        },
+        {
+          "q": "In 1960, known as the 'Year of Africa,' this many African nations gained independence.",
+          "a": "What is seventeen?"
+        },
+        {
+          "q": "He led Kenya's independence movement and became its first president in 1964.",
+          "a": "Who is Jomo Kenyatta?"
+        },
+        {
+          "q": "This southern African nation won majority rule and elected Nelson Mandela in 1994.",
+          "a": "What is South Africa?"
+        },
+        {
+          "q": "This former Belgian colony became independent in June 1960 with Patrice Lumumba as prime minister.",
+          "a": "What is the Congo?"
+        },
+        {
+          "q": "In 1975, Portugal's Carnation Revolution sped independence for Angola and this East African country.",
+          "a": "What is Mozambique?"
+        },
+        {
+          "q": "This East African leader served as Tanzania's founding president from 1964 to 1985.",
+          "a": "Who is Julius Nyerere?"
+        }
+      ]
+    },
+    {
+      "id": "t01-07",
+      "shortName": "Byzantine Bureaucracy",
+      "fullName": "The Byzantine Bureaucracy",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This Greek word for 'military district' formed the backbone of Byzantine provincial administration.",
+          "a": "What is a theme?"
+        },
+        {
+          "q": "This grand palace complex in Constantinople served as the administrative heart of the empire.",
+          "a": "What is the Great Palace?"
+        },
+        {
+          "q": "This standard Byzantine gold coin retained remarkably stable purity for centuries.",
+          "a": "What is the solidus?"
+        },
+        {
+          "q": "This court historian wrote both official panegyrics and the scandalous 'Secret History.'",
+          "a": "Who is Procopius?"
+        },
+        {
+          "q": "This title referred to the emperor's chief military governor of a Byzantine theme.",
+          "a": "What is a strategos?"
+        },
+        {
+          "q": "This incendiary naval weapon was a closely guarded state secret of Constantinople.",
+          "a": "What is Greek fire?"
+        },
+        {
+          "q": "This 10th-century manual of statecraft was compiled by Emperor Constantine VII.",
+          "a": "What is De Administrando Imperio?"
+        },
+        {
+          "q": "This elite palace guard unit was famously recruited from Norse and Anglo-Saxon warriors.",
+          "a": "What is the Varangian Guard?"
+        },
+        {
+          "q": "This administrative bureau handled foreign diplomats and intelligence in Constantinople.",
+          "a": "What is the Bureau of Barbarians?"
+        },
+        {
+          "q": "This Byzantine term denoted the chief fiscal and civil minister under later emperors.",
+          "a": "What is a logothete?"
+        }
+      ]
+    },
+    {
+      "id": "t01-08",
+      "shortName": "Amendments 11 to 27",
+      "fullName": "Constitutional Amendments 11 Through 27",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This 1865 amendment abolished slavery throughout the United States.",
+          "a": "What is the 13th Amendment?"
+        },
+        {
+          "q": "This 1920 amendment guaranteed women the right to vote.",
+          "a": "What is the 19th Amendment?"
+        },
+        {
+          "q": "This 1913 amendment established the direct popular election of U.S. senators.",
+          "a": "What is the 17th Amendment?"
+        },
+        {
+          "q": "This 1933 amendment repealed Prohibition nationwide.",
+          "a": "What is the 21st Amendment?"
+        },
+        {
+          "q": "This 1951 amendment limited U.S. presidents to two elected terms.",
+          "a": "What is the 22nd Amendment?"
+        },
+        {
+          "q": "This 1971 amendment lowered the federal voting age from 21 to 18.",
+          "a": "What is the 26th Amendment?"
+        },
+        {
+          "q": "This 1967 amendment clarified presidential succession and disability procedures.",
+          "a": "What is the 25th Amendment?"
+        },
+        {
+          "q": "This 1964 amendment banned poll taxes in federal elections.",
+          "a": "What is the 24th Amendment?"
+        },
+        {
+          "q": "This 1913 amendment authorized Congress to collect federal income taxes.",
+          "a": "What is the 16th Amendment?"
+        },
+        {
+          "q": "Ratified in 1992 after 202 years, this amendment regulates congressional pay raises.",
+          "a": "What is the 27th Amendment?"
+        }
+      ]
+    },
+    {
+      "id": "t01-09",
+      "shortName": "Congress of Vienna",
+      "fullName": "The Congress of Vienna (1815)",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "This Austrian statesman chaired the Congress of Vienna and shaped its conservative order.",
+          "a": "Who is Klemens von Metternich?"
+        },
+        {
+          "q": "This witty French diplomat represented restored Bourbon France at Vienna.",
+          "a": "Who is Talleyrand?"
+        },
+        {
+          "q": "This British foreign secretary represented the United Kingdom during the 1814 to 1815 talks.",
+          "a": "Who is Viscount Castlereagh?"
+        },
+        {
+          "q": "This Russian tsar pushed for the mystical Holy Alliance after Napoleon's defeat.",
+          "a": "Who is Alexander I?"
+        },
+        {
+          "q": "This loose confederation of 39 German states replaced the dissolved Holy Roman Empire.",
+          "a": "What is the German Confederation?"
+        },
+        {
+          "q": "The Congress united the former Austrian Netherlands and Dutch Republic into this kingdom.",
+          "a": "What is the United Kingdom of the Netherlands?"
+        },
+        {
+          "q": "This diplomatic doctrine aimed to prevent any single European power from dominating the continent.",
+          "a": "What is the balance of power?"
+        },
+        {
+          "q": "This 1815 Final Act was signed days before Napoleon's final defeat at this battle.",
+          "a": "What is Waterloo?"
+        },
+        {
+          "q": "This Prussian chancellor negotiated major territorial gains in the Rhineland at Vienna.",
+          "a": "Who is Karl August von Hardenberg?"
+        },
+        {
+          "q": "This periodic diplomatic framework established after Vienna managed European crises for decades.",
+          "a": "What is the Concert of Europe?"
+        }
+      ]
+    },
+    {
+      "id": "t01-10",
+      "shortName": "League Mandates",
+      "fullName": "Interwar League of Nations Mandates",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "The mandate system was created in Article 22 of this 1919 peace treaty.",
+          "a": "What is the Treaty of Versailles?"
+        },
+        {
+          "q": "Britain administered this Class A mandate between the Mediterranean and the Jordan River.",
+          "a": "What is Mandatory Palestine?"
+        },
+        {
+          "q": "France held the League mandate covering both Syria and this neighboring coastal nation.",
+          "a": "What is Lebanon?"
+        },
+        {
+          "q": "South Africa was granted the Class C mandate over this territory, now called Namibia.",
+          "a": "What is South West Africa?"
+        },
+        {
+          "q": "Japan received the South Seas Mandate covering islands formerly owned by this empire.",
+          "a": "What is the German Empire?"
+        },
+        {
+          "q": "Australia administered the mandate for the northeastern part of this huge Pacific island.",
+          "a": "What is New Guinea?"
+        },
+        {
+          "q": "Belgium took over this East African Class B mandate, now Rwanda and Burundi.",
+          "a": "What is Ruanda-Urundi?"
+        },
+        {
+          "q": "This Middle Eastern country became the first mandate to gain full independence in 1932.",
+          "a": "What is Iraq?"
+        },
+        {
+          "q": "New Zealand administered this South Pacific Class C mandate from 1920 to 1962.",
+          "a": "What is Western Samoa?"
+        },
+        {
+          "q": "After World War II, surviving League mandates transitioned into this United Nations system.",
+          "a": "What is the Trusteeship System?"
+        }
+      ]
+    },
+    {
+      "id": "t01-11",
+      "shortName": "Royal Inbreeding",
+      "fullName": "Very Bad Royal Inbreeding",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This European dynasty became famous for its prominent 'jaw' caused by generations of cousin marriage.",
+          "a": "What are the Habsburgs?"
+        },
+        {
+          "q": "This final Habsburg king of Spain suffered severe health issues and left no heir in 1700.",
+          "a": "Who is Charles II?"
+        },
+        {
+          "q": "This ancient Egyptian dynasty routinely practiced sibling marriage to keep royal blood pure.",
+          "a": "What is the Ptolemaic dynasty?"
+        },
+        {
+          "q": "This famous Egyptian queen married two of her younger brothers during her reign.",
+          "a": "Who is Cleopatra?"
+        },
+        {
+          "q": "This bleeding disorder passed through Queen Victoria's descendants across European royal houses.",
+          "a": "What is hemophilia?"
+        },
+        {
+          "q": "This Russian tsarevich inherited hemophilia from his great-grandmother Queen Victoria.",
+          "a": "Who is Alexei Nikolaevich?"
+        },
+        {
+          "q": "This young Egyptian pharaoh's tomb was found in 1922; DNA showed his parents were likely siblings.",
+          "a": "Who is Tutankhamun?"
+        },
+        {
+          "q": "In the 19th century, Queen Victoria and Prince Albert were first cousins who shared this maternal grandmother.",
+          "a": "Who is Princess Augusta?"
+        },
+        {
+          "q": "This English monarch's grandson George IV married his first cousin Caroline of Brunswick.",
+          "a": "Who is George III?"
+        },
+        {
+          "q": "This scientific term describes reduced biological fitness in a population due to inbreeding.",
+          "a": "What is inbreeding depression?"
+        }
+      ]
+    },
+    {
+      "id": "t01-12",
+      "shortName": "Animal Wars",
+      "fullName": "Accidental Wars Over Farm Animals",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "In 1932, Australian soldiers armed with machine guns famously lost a 'war' against these flightless birds.",
+          "a": "What are emus?"
+        },
+        {
+          "q": "An 1859 U.S.-British border standoff in the San Juan Islands began when a farmer shot this animal.",
+          "a": "What is a pig?"
+        },
+        {
+          "q": "A 1925 border clash between Greece and Bulgaria was sparked by a soldier chasing a runaway one of these pets.",
+          "a": "What is a dog?"
+        },
+        {
+          "q": "In 1325, Modena and Bologna fought a brief war that involved stealing an oak one of these water vessels.",
+          "a": "What is a bucket?"
+        },
+        {
+          "q": "In 1838, France briefly blockaded Mexico in a dispute originally involving a ruined one of these pastry shops.",
+          "a": "What is a bakery?"
+        },
+        {
+          "q": "In 1958, Mao Zedong's campaign to eliminate these grain-eating birds accidentally worsened a famine.",
+          "a": "What are sparrows?"
+        },
+        {
+          "q": "The 1950s to 1970s 'Wars' between Iceland and the UK were fought over fishing rights to this whitefish.",
+          "a": "What is cod?"
+        },
+        {
+          "q": "In 1788, the Austrian army reportedly attacked itself in the dark at Karánsebes over barrels of this drink.",
+          "a": "What is schnapps?"
+        },
+        {
+          "q": "During the 1940s, the UK and Argentina had a tense Antarctic rivalry involving weather stations and these flightless birds.",
+          "a": "What are penguins?"
+        },
+        {
+          "q": "This American general led the U.S. force sent to San Juan Island during the 1859 Pig War.",
+          "a": "Who is George Pickett?"
+        }
+      ]
+    },
+    {
+      "id": "t01-13",
+      "shortName": "Presidential Pets",
+      "fullName": "Presidential Pet Scandals",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Andrew Jackson's pet parrot Poll was reportedly kicked out of his 1845 funeral for doing this.",
+          "a": "What is swearing?"
+        },
+        {
+          "q": "This Scottish terrier belonging to FDR sparked a 1944 campaign speech defending him.",
+          "a": "Who is Fala?"
+        },
+        {
+          "q": "Lyndon B. Johnson caused an outcry in 1964 by lifting his beagles Him and Her by these body parts.",
+          "a": "What are their ears?"
+        },
+        {
+          "q": "Calvin Coolidge kept a pet raccoon named Rebecca that was originally sent to the White House for this meal.",
+          "a": "What is Thanksgiving?"
+        },
+        {
+          "q": "Joe Biden's German Shepherd Commander was rehomed in 2023 after multiple incidents of doing this.",
+          "a": "What is biting?"
+        },
+        {
+          "q": "Theodore Roosevelt's daughter Alice famously kept a pet garter snake named this.",
+          "a": "Who is Emily Spinach?"
+        },
+        {
+          "q": "Woodrow Wilson kept a flock of these grazing animals on the White House lawn to trim the grass during WWI.",
+          "a": "What are sheep?"
+        },
+        {
+          "q": "William Howard Taft kept a dairy cow named Pauline Wayne to supply fresh milk to this building.",
+          "a": "What is the White House?"
+        },
+        {
+          "q": "George H.W. Bush's springer spaniel Millie 'authored' a bestselling book that outsold his own memoir.",
+          "a": "Who is Millie?"
+        },
+        {
+          "q": "Barack Obama's Portuguese water dog Bo was given as a gift by this Massachusetts senator.",
+          "a": "Who is Ted Kennedy?"
+        }
+      ]
+    },
+    {
+      "id": "t01-14",
+      "shortName": "Coronation Mishaps",
+      "fullName": "Bizarre Coronation Mishaps",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "At King George IV's 1821 coronation, his estranged wife Queen Caroline was literally locked out of this abbey.",
+          "a": "What is Westminster Abbey?"
+        },
+        {
+          "q": "Napoleon famously grabbed the crown from Pope Pius VII and placed it on his own head in this cathedral.",
+          "a": "What is Notre-Dame?"
+        },
+        {
+          "q": "During Tsar Nicholas II's 1896 coronation, a stampede over free souvenir cups occurred on this field.",
+          "a": "What is Khodynka Field?"
+        },
+        {
+          "q": "At Charles II's 1661 coronation, the orb fell, the crown slipped, and this legendary diarist watched the chaos.",
+          "a": "Who is Samuel Pepys?"
+        },
+        {
+          "q": "At William the Conqueror's 1066 coronation, Norman guards panicked at cheering and set nearby houses on this.",
+          "a": "What is fire?"
+        },
+        {
+          "q": "Queen Victoria complained that the coronation ring was forced onto the wrong one of these digits.",
+          "a": "What is her finger?"
+        },
+        {
+          "q": "In 1953, Queen Elizabeth II's coronation was the first British one ever broadcast live on this medium.",
+          "a": "What is television?"
+        },
+        {
+          "q": "In 1603, James I's coronation suffered a severe outbreak of this disease across London.",
+          "a": "What is the plague?"
+        },
+        {
+          "q": "At King Edward VII's 1902 coronation, the ceremony had to be postponed after he developed this condition.",
+          "a": "What is appendicitis?"
+        },
+        {
+          "q": "During the 1189 coronation of Richard the Lionheart, a bat reportedly flew inside this London abbey.",
+          "a": "What is Westminster Abbey?"
+        }
+      ]
+    },
+    {
+      "id": "t01-15",
+      "shortName": "PM Phobias",
+      "fullName": "Prime Ministers with Weird Phobias",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Winston Churchill suffered from lifelong anxiety and referred to his depression as this canine nickname.",
+          "a": "What is the Black Dog?"
+        },
+        {
+          "q": "Canadian PM William Lyon Mackenzie King frequently consulted mediums and held these spirit-contact meetings.",
+          "a": "What are séances?"
+        },
+        {
+          "q": "Napoleon Bonaparte was rumored to have ailurophobia, a fear of these household pets.",
+          "a": "What are cats?"
+        },
+        {
+          "q": "According to Suetonius, Julius Caesar had an intense fear of this loud storm phenomenon.",
+          "a": "What is thunder?"
+        },
+        {
+          "q": "Former British PM Theresa May once joked that the naughtiest thing she ever did was running through fields of this grain.",
+          "a": "What is wheat?"
+        },
+        {
+          "q": "Australian PM Harold Holt famously vanished in 1967 while doing this outdoor activity.",
+          "a": "What is swimming?"
+        },
+        {
+          "q": "Peter the Great of Russia allegedly suffered from entomophobia, an intense fear of these small creatures.",
+          "a": "What are insects?"
+        },
+        {
+          "q": "Kim Jong Il reportedly avoided flying and traveled almost exclusively via this armored land transport.",
+          "a": "What is a train?"
+        },
+        {
+          "q": "Abraham Lincoln had vivid nightmares and once dreamed he saw his own funeral inside this building.",
+          "a": "What is the White House?"
+        },
+        {
+          "q": "British PM Stanley Baldwin hated this modern invention and was slow to embrace broadcast politics.",
+          "a": "What is radio?"
+        }
+      ]
+    },
+    {
+      "id": "t01-16",
+      "shortName": "Royal Bastards",
+      "fullName": "Famous Bastards of European Royalty",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Before conquering England in 1066, this Norman duke was widely known as 'William the Bastard.'",
+          "a": "Who is William the Conqueror?"
+        },
+        {
+          "q": "He was the illegitimate son of King Henry VIII and Bessie Blount, later named Duke of Richmond.",
+          "a": "Who is Henry FitzRoy?"
+        },
+        {
+          "q": "This illegitimate son of Charles II led a failed 1685 rebellion against his uncle James II.",
+          "a": "Who is the Duke of Monmouth?"
+        },
+        {
+          "q": "He was the legitimate-looking illegitimate son of Holy Roman Emperor Charles V who won Lepanto.",
+          "a": "Who is Don John of Austria?"
+        },
+        {
+          "q": "This Italian Renaissance prince was the illegitimate son of Pope Alexander VI.",
+          "a": "Who is Cesare Borgia?"
+        },
+        {
+          "q": "This French dynasty's founder Henry IV fathered dozens of illegitimate children across France.",
+          "a": "What is the House of Bourbon?"
+        },
+        {
+          "q": "In English heraldry, a diagonal line across a shield often signaled this kind of royal birth.",
+          "a": "What is illegitimate?"
+        },
+        {
+          "q": "This illegitimate half-sister of King John married Welsh prince Llywelyn the Great.",
+          "a": "Who is Joan?"
+        },
+        {
+          "q": "King Charles II fathered two sons with this famous Restoration actress and orange seller.",
+          "a": "Who is Nell Gwyn?"
+        },
+        {
+          "q": "This illegitimate son of Henry I fought his cousin Stephen during England's Anarchy.",
+          "a": "Who is Robert of Gloucester?"
+        }
+      ]
+    },
+    {
+      "id": "t01-17",
+      "shortName": "Shortest Reigns",
+      "fullName": "The Shortest Reigns in History",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Louis XIX of France reigned for roughly this many minutes in 1830 before abdicating.",
+          "a": "What is twenty?"
+        },
+        {
+          "q": "This Tudor noblewoman is famed as England's 'Nine Days' Queen' in July 1553.",
+          "a": "Who is Lady Jane Grey?"
+        },
+        {
+          "q": "Pope Urban VII reigned for just 13 days in 1590 before dying of this mosquito-borne illness.",
+          "a": "What is malaria?"
+        },
+        {
+          "q": "U.S. President William Henry Harrison died in 1841 after serving only this many days.",
+          "a": "What is 31?"
+        },
+        {
+          "q": "This 15th-century French prince reigned for only five days in 1316, known as 'the Posthumous.'",
+          "a": "Who is John I?"
+        },
+        {
+          "q": "Crown Prince Luís Filipe of Portugal was technically king for about 20 minutes in 1908 after an attack in this city.",
+          "a": "What is Lisbon?"
+        },
+        {
+          "q": "Yuan Shikai's revived Empire of China lasted just 83 days before collapsing in this year.",
+          "a": "What is 1916?"
+        },
+        {
+          "q": "The Anglo-Zanzibar War of 1896 lasted less than one hour, ousting Sultan Khalid bin Barghash.",
+          "a": "What is 38 minutes?"
+        },
+        {
+          "q": "Roman Emperor Gordian II ruled for just 21 days in 238 AD, the Year of this many Emperors.",
+          "a": "What is Six?"
+        },
+        {
+          "q": "Pope Stephen was elected in 752 AD and died of apoplexy after just three days before being consecrated.",
+          "a": "Who is Pope-elect Stephen?"
+        }
+      ]
+    },
+    {
+      "id": "t01-18",
+      "shortName": "Live TV Faints",
+      "fullName": "Politicians Fainting on Live Television",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "In 1992, President George H.W. Bush fell ill at a state dinner in this Japanese capital.",
+          "a": "What is Tokyo?"
+        },
+        {
+          "q": "In 2002, President George W. Bush briefly fainted on a couch after choking on this salty snack.",
+          "a": "What is a pretzel?"
+        },
+        {
+          "q": "Fidel Castro collapsed briefly during an outdoor rally in 2001 after speaking for hours in this heat.",
+          "a": "What is Havana?"
+        },
+        {
+          "q": "In 1988, Democratic nominee Michael Dukakis caught flak after looking awkward riding inside this military vehicle.",
+          "a": "What is a tank?"
+        },
+        {
+          "q": "In 2004, Howard Dean's energetic primary speech ended with an infamous microphone moment called this.",
+          "a": "What is the Dean Scream?"
+        },
+        {
+          "q": "In 2016, Hillary Clinton stumbled while leaving a 9/11 memorial after being diagnosed with this lung infection.",
+          "a": "What is pneumonia?"
+        },
+        {
+          "q": "Italian PM Silvio Berlusconi once fainted onstage at a 2006 political rally in this Tuscan region.",
+          "a": "What is Tuscany?"
+        },
+        {
+          "q": "In 1996, Bob Dole tumbled off a wooden stage railing during a campaign stop in this California city.",
+          "a": "What is Chico?"
+        },
+        {
+          "q": "During a 2023 press conference, Senate leader Mitch McConnell twice froze mid-sentence on camera.",
+          "a": "Who is Mitch McConnell?"
+        },
+        {
+          "q": "In 2014, UK politician Ed Miliband drew endless headlines over how awkwardly he ate this breakfast sandwich.",
+          "a": "What is a bacon sandwich?"
+        }
+      ]
+    },
+    {
+      "id": "t01-19",
+      "shortName": "Smuggled Mistresses",
+      "fullName": "Smuggled Royal Mistresses",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "This official mistress of Louis XV held enormous influence over French foreign policy and the arts.",
+          "a": "Who is Madame de Pompadour?"
+        },
+        {
+          "q": "This term designated the recognized, official chief mistress of a French monarch.",
+          "a": "What is maîtresse-en-titre?"
+        },
+        {
+          "q": "King Edward VIII abdicated the British throne in 1936 to marry this twice-divorced American socialite.",
+          "a": "Who is Wallis Simpson?"
+        },
+        {
+          "q": "This Bavarian king became politically ruined in 1848 over his infatuation with dancer Lola Montez.",
+          "a": "Who is Ludwig I?"
+        },
+        {
+          "q": "This Scottish king's mistress Jane Beaufort inspired his love poem 'The Kingis Quair.'",
+          "a": "Who is James I?"
+        },
+        {
+          "q": "Charles II's influential mistress Barbara Villiers held this elevated ducal title.",
+          "a": "What is Duchess of Cleveland?"
+        },
+        {
+          "q": "This mistress of Louis XIV later secretly married him after Queen Maria Theresa died.",
+          "a": "Who is Madame de Maintenon?"
+        },
+        {
+          "q": "This British prince, later King Edward VII, was linked to actress Lillie Langtry.",
+          "a": "Who is Albert Edward?"
+        },
+        {
+          "q": "Roman Emperor Claudius's third wife Messalina famously plotted against him while still married.",
+          "a": "Who is Messalina?"
+        },
+        {
+          "q": "This final official mistress of Louis XV was executed by guillotine during the Terror.",
+          "a": "Who is Madame du Barry?"
+        }
+      ]
+    },
+    {
+      "id": "t01-20",
+      "shortName": "Booze Bribes",
+      "fullName": "Bribes Paid Entirely in Alcohol",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Early American candidates practiced this custom of handing out free rum and cider to voters on Election Day.",
+          "a": "What is swilling the planters?"
+        },
+        {
+          "q": "In 1758, George Washington spent over £37 buying punch, wine, and rum for voters in this Virginia town.",
+          "a": "What is Winchester?"
+        },
+        {
+          "q": "This 1808 Australian uprising occurred when Governor Bligh tried to curb the New South Wales Corps' trade in this spirit.",
+          "a": "What is rum?"
+        },
+        {
+          "q": "During Prohibition, corrupt officials accepted bribes to look the other way at these illegal drinking clubs.",
+          "a": "What are speakeasies?"
+        },
+        {
+          "q": "In 1920s Chicago, this mobster reportedly paid millions in graft to police and city officials.",
+          "a": "Who is Al Capone?"
+        },
+        {
+          "q": "This 1791 to 1794 Pennsylvania tax protest erupted over Alexander Hamilton's excise tax on distilled grain.",
+          "a": "What is the Whiskey Rebellion?"
+        },
+        {
+          "q": "In 18th-century Britain, this tax-and-bribe-driven craze prompted Parliament to pass the Gin Acts.",
+          "a": "What is the Gin Craze?"
+        },
+        {
+          "q": "This Scottish smugglers' classic beverage was widely traded across the North Sea to dodge English customs.",
+          "a": "What is Scotch whisky?"
+        },
+        {
+          "q": "During the 1920s, illegal alcohol runners crossing the Atlantic stayed outside this nautical mileage limit.",
+          "a": "What is Rum Row?"
+        },
+        {
+          "q": "This federal agency was tasked with enforcing the 18th Amendment during Prohibition.",
+          "a": "What is the Bureau of Prohibition?"
+        }
+      ]
+    }
+  ],
+  "number": 1,
+  "description": "Timelines, treaties, and courts alongside cabinet oddities, scandals, and bizarre laws."
+}

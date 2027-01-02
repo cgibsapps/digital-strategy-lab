@@ -1,0 +1,988 @@
+{
+  "themeId": "theme-10",
+  "themeName": "Names, Labels & Identities",
+  "categories": [
+    {
+      "id": "t10-01",
+      "shortName": "Famous \"Christian\"s",
+      "fullName": "Famous People Named Christian",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This Welsh actor starred as Batman in Christopher Nolan's Dark Knight trilogy.",
+          "a": "Who is Christian Bale?"
+        },
+        {
+          "q": "This Danish author gave the world The Little Mermaid and The Ugly Duckling.",
+          "a": "Who is Hans Christian Andersen?"
+        },
+        {
+          "q": "This French fashion designer transformed postwar womenswear with the 1947 New Look.",
+          "a": "Who is Christian Dior?"
+        },
+        {
+          "q": "This French footwear designer is famous for luxury shoes with glossy red soles.",
+          "a": "Who is Christian Louboutin?"
+        },
+        {
+          "q": "This American actor played J.D. in Heathers and won a Golden Globe for Mr. Robot.",
+          "a": "Who is Christian Slater?"
+        },
+        {
+          "q": "This American men's soccer star is nicknamed 'Captain America.'",
+          "a": "Who is Christian Pulisic?"
+        },
+        {
+          "q": "This NFL running back starred at Stanford before joining the Panthers and 49ers.",
+          "a": "Who is Christian McCaffrey?"
+        },
+        {
+          "q": "This MLB outfielder won the 2018 NL MVP award with the Milwaukee Brewers.",
+          "a": "Who is Christian Yelich?"
+        },
+        {
+          "q": "This Danish midfielder returned to Premier League soccer after collapsing at Euro 2020.",
+          "a": "Who is Christian Eriksen?"
+        },
+        {
+          "q": "This American fashion designer won Season 4 of Project Runway in 2008.",
+          "a": "Who is Christian Siriano?"
+        }
+      ]
+    },
+    {
+      "id": "t10-02",
+      "shortName": "Middle Names",
+      "fullName": "Presidential Middle Names",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Like George Washington and Thomas Jefferson, Abraham Lincoln had this many middle names.",
+          "a": "What is none?"
+        },
+        {
+          "q": "Franklin Delano was this president's name.",
+          "a": "Who is Franklin D. Roosevelt?"
+        },
+        {
+          "q": "Ulysses S. Grant's 'S' stood for this.",
+          "a": "What is Simpson?"
+        },
+        {
+          "q": "John Fitzgerald was this president's name.",
+          "a": "Who is John F. Kennedy?"
+        },
+        {
+          "q": "Dwight David was this general-president's name.",
+          "a": "Who is Dwight D. Eisenhower?"
+        },
+        {
+          "q": "Richard Milhous was this president's name.",
+          "a": "Who is Richard Nixon?"
+        },
+        {
+          "q": "Barack Hussein is this president's name.",
+          "a": "Who is Barack Obama?"
+        },
+        {
+          "q": "Ronald Wilson was this president's name.",
+          "a": "Who is Ronald Reagan?"
+        },
+        {
+          "q": "Woodrow Wilson's first name was actually this.",
+          "a": "What is Thomas?"
+        },
+        {
+          "q": "Harry S. Truman's 'S' stood for nothing.",
+          "a": "What is no name?"
+        }
+      ]
+    },
+    {
+      "id": "t10-03",
+      "shortName": "Royal Surnames",
+      "fullName": "Royal House Surnames of Europe",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This is the current surname of the British royal family.",
+          "a": "What is Windsor?"
+        },
+        {
+          "q": "This dynasty rules Spain and Luxembourg.",
+          "a": "What is Bourbon?"
+        },
+        {
+          "q": "This European house ruled Austria-Hungary.",
+          "a": "What is Habsburg?"
+        },
+        {
+          "q": "This dynasty ruled Russia until 1917.",
+          "a": "What is Romanov?"
+        },
+        {
+          "q": "This Dutch royal house shares its name with a color.",
+          "a": "What is Orange-Nassau?"
+        },
+        {
+          "q": "This French dynasty included Napoleon.",
+          "a": "What is Bonaparte?"
+        },
+        {
+          "q": "This English royal house included Henry VIII.",
+          "a": "What is Tudor?"
+        },
+        {
+          "q": "This Scottish-English house ruled until 1714.",
+          "a": "What is Stuart?"
+        },
+        {
+          "q": "This German house ruled Prussia.",
+          "a": "What is Hohenzollern?"
+        },
+        {
+          "q": "This Swedish royal house traces to a Napoleonic marshal.",
+          "a": "What is Bernadotte?"
+        }
+      ]
+    },
+    {
+      "id": "t10-04",
+      "shortName": "Binomial Names",
+      "fullName": "Scientific Nomenclature & Binomials",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This binomial names modern humans.",
+          "a": "What is Homo sapiens?"
+        },
+        {
+          "q": "This Swedish botanist formalized binomial naming.",
+          "a": "Who is Carl Linnaeus?"
+        },
+        {
+          "q": "The first word in a binomial is the this.",
+          "a": "What is genus?"
+        },
+        {
+          "q": "The second word in a binomial is the this.",
+          "a": "What is species?"
+        },
+        {
+          "q": "Binomial names are formatted in this typeface.",
+          "a": "What is italics?"
+        },
+        {
+          "q": "Panthera tigris names this big cat.",
+          "a": "What is tiger?"
+        },
+        {
+          "q": "Canis lupus names this pack predator.",
+          "a": "What is gray wolf?"
+        },
+        {
+          "q": "Tyrannosaurus rex names this dinosaur.",
+          "a": "What is T. rex?"
+        },
+        {
+          "q": "Binomial names use this classical language.",
+          "a": "What is Latin?"
+        },
+        {
+          "q": "Quercus names this familiar tree genus.",
+          "a": "What is oak?"
+        }
+      ]
+    },
+    {
+      "id": "t10-05",
+      "shortName": "One-Name Stars",
+      "fullName": "Mononymous Celebrities",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This 'Material Girl' singer goes by one name.",
+          "a": "Who is Madonna?"
+        },
+        {
+          "q": "This Brazilian soccer icon is known as Pelé.",
+          "a": "Who is Pelé?"
+        },
+        {
+          "q": "This artist formerly known as Prince recorded Purple Rain.",
+          "a": "Who is Prince?"
+        },
+        {
+          "q": "This 'Lemonade' superstar is known as Beyoncé.",
+          "a": "Who is Beyoncé?"
+        },
+        {
+          "q": "This Portuguese footballer is known as Ronaldo.",
+          "a": "Who is Cristiano Ronaldo?"
+        },
+        {
+          "q": "This Barbados singer launched Fenty.",
+          "a": "Who is Rihanna?"
+        },
+        {
+          "q": "This reggae legend is known as Marley.",
+          "a": "Who is Bob Marley?"
+        },
+        {
+          "q": "This Italian tenor is known as Pavarotti.",
+          "a": "Who is Luciano Pavarotti?"
+        },
+        {
+          "q": "This 'Cher' goes by a single name.",
+          "a": "Who is Cher?"
+        },
+        {
+          "q": "This 'Adele' won Album of the Year twice.",
+          "a": "Who is Adele?"
+        }
+      ]
+    },
+    {
+      "id": "t10-06",
+      "shortName": "Pen Names",
+      "fullName": "Pen Names of Famous Authors",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Samuel Clemens wrote under this pen name.",
+          "a": "Who is Mark Twain?"
+        },
+        {
+          "q": "Eric Arthur Blair wrote as this dystopian author.",
+          "a": "Who is George Orwell?"
+        },
+        {
+          "q": "Theodor Seuss Geisel wrote as this.",
+          "a": "Who is Dr. Seuss?"
+        },
+        {
+          "q": "Charles Lutwidge Dodgson wrote Alice as him.",
+          "a": "Who is Lewis Carroll?"
+        },
+        {
+          "q": "Mary Ann Evans wrote Middlemarch as her.",
+          "a": "Who is George Eliot?"
+        },
+        {
+          "q": "Amantine Lucile Dupin wrote as this.",
+          "a": "Who is George Sand?"
+        },
+        {
+          "q": "Joanne Rowling used this pen name for crime novels.",
+          "a": "Who is Robert Galbraith?"
+        },
+        {
+          "q": "François-Marie Arouet used this single name.",
+          "a": "Who is Voltaire?"
+        },
+        {
+          "q": "Hector Hugh Munro wrote short stories as this.",
+          "a": "Who is Saki?"
+        },
+        {
+          "q": "Stephen King published Rage as him.",
+          "a": "Who is Richard Bachman?"
+        }
+      ]
+    },
+    {
+      "id": "t10-07",
+      "shortName": "Papal Regnal Names",
+      "fullName": "Papal Names & Regnal Numbers",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Jorge Mario Bergoglio chose this papal name in 2013.",
+          "a": "Who is Francis?"
+        },
+        {
+          "q": "Joseph Ratzinger took this name in 2005.",
+          "a": "Who is Benedict XVI?"
+        },
+        {
+          "q": "Karol Wojtyła served as this pope.",
+          "a": "Who is John Paul II?"
+        },
+        {
+          "q": "The first pope in Christian tradition was him.",
+          "a": "Who is Peter?"
+        },
+        {
+          "q": "Popes use this language for official decrees.",
+          "a": "What is Latin?"
+        },
+        {
+          "q": "No pope has yet taken this number after Peter.",
+          "a": "What is II?"
+        },
+        {
+          "q": "Angelo Roncalli called the Second Vatican Council.",
+          "a": "Who is John XXIII?"
+        },
+        {
+          "q": "Giovanni Battista Montini succeeded John XXIII.",
+          "a": "Who is Paul VI?"
+        },
+        {
+          "q": "Albino Luciani had one of the shortest papacies.",
+          "a": "Who is John Paul I?"
+        },
+        {
+          "q": "Choosing a name often signals a papal priority.",
+          "a": "What is legacy?"
+        }
+      ]
+    },
+    {
+      "id": "t10-08",
+      "shortName": "Famous Nicknames",
+      "fullName": "Historical Figures Known by Nicknames",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Honest Abe was this U.S. president.",
+          "a": "Who is Abraham Lincoln?"
+        },
+        {
+          "q": "The Iron Lady was this British prime minister.",
+          "a": "Who is Margaret Thatcher?"
+        },
+        {
+          "q": "Old Hickory was this general-president.",
+          "a": "Who is Andrew Jackson?"
+        },
+        {
+          "q": "The Sun King was this French monarch.",
+          "a": "Who is Louis XIV?"
+        },
+        {
+          "q": "The Bard of Avon was this playwright.",
+          "a": "Who is William Shakespeare?"
+        },
+        {
+          "q": "The Desert Fox was this WWII general.",
+          "a": "Who is Erwin Rommel?"
+        },
+        {
+          "q": "The Great Emancipator was this president.",
+          "a": "Who is Abraham Lincoln?"
+        },
+        {
+          "q": "The Maid of Orléans was this heroine.",
+          "a": "Who is Joan of Arc?"
+        },
+        {
+          "q": "Stonewall was this Confederate general.",
+          "a": "Who is Thomas Jackson?"
+        },
+        {
+          "q": "The Swamp Fox was this Revolutionary partisan.",
+          "a": "Who is Francis Marion?"
+        }
+      ]
+    },
+    {
+      "id": "t10-09",
+      "shortName": "Classic Orders",
+      "fullName": "Architectural Order Designations",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This is the simplest and oldest Greek order.",
+          "a": "What is Doric?"
+        },
+        {
+          "q": "This order is recognized by its scroll-like volutes.",
+          "a": "What is Ionic?"
+        },
+        {
+          "q": "This ornate order features acanthus leaves.",
+          "a": "What is Corinthian?"
+        },
+        {
+          "q": "This Roman order is a plain variant of Doric.",
+          "a": "What is Tuscan?"
+        },
+        {
+          "q": "This order blends Ionic volutes with Corinthian leaves.",
+          "a": "What is Composite?"
+        },
+        {
+          "q": "The Parthenon primarily exemplifies this order.",
+          "a": "What is Doric?"
+        },
+        {
+          "q": "Vitruvius wrote the surviving treatise on these orders.",
+          "a": "What is De Architectura?"
+        },
+        {
+          "q": "Columns sit on a stylobate and support this.",
+          "a": "What is entablature?"
+        },
+        {
+          "q": "Fluting refers to vertical grooves on these.",
+          "a": "What are columns?"
+        },
+        {
+          "q": "Triglyphs and metopes decorate this frieze.",
+          "a": "What is Doric frieze?"
+        }
+      ]
+    },
+    {
+      "id": "t10-10",
+      "shortName": "Geologic Epochs",
+      "fullName": "Geological Epoch Nomenclature",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "We currently live in this epoch.",
+          "a": "What is the Holocene?"
+        },
+        {
+          "q": "This epoch featured repeated ice ages and megafauna.",
+          "a": "What is the Pleistocene?"
+        },
+        {
+          "q": "Dinosaurs went extinct at the end of this period.",
+          "a": "What is the Cretaceous?"
+        },
+        {
+          "q": "This proposed informal term highlights human impact.",
+          "a": "What is Anthropocene?"
+        },
+        {
+          "q": "Mammals diversified rapidly in this era.",
+          "a": "What is the Cenozoic?"
+        },
+        {
+          "q": "This epoch preceded the Pleistocene.",
+          "a": "What is the Pliocene?"
+        },
+        {
+          "q": "This epoch saw early primates and warmth.",
+          "a": "What is the Eocene?"
+        },
+        {
+          "q": "The ICS ratifies official global boundaries.",
+          "a": "What is GSSP?"
+        },
+        {
+          "q": "Epochs sit inside geological this rank.",
+          "a": "What is periods?"
+        },
+        {
+          "q": "The Quaternary covers the Pleistocene and this.",
+          "a": "What is Holocene?"
+        }
+      ]
+    },
+    {
+      "id": "t10-11",
+      "shortName": "Byzantine Epithets",
+      "fullName": "Byzantine Imperial Epithets",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Basil II earned this 'slayer' epithet.",
+          "a": "Who is Bulgar-Slayer?"
+        },
+        {
+          "q": "Constantine V received this mocking iconoclast nickname.",
+          "a": "Who is Copronymus?"
+        },
+        {
+          "q": "Justinian I is often called this.",
+          "a": "Who is the Great?"
+        },
+        {
+          "q": "Anna Komnene wrote the Alexiad about her father.",
+          "a": "Who is Alexios I?"
+        },
+        {
+          "q": "This purple-born term meant born in the palace.",
+          "a": "What is porphyrogenitus?"
+        },
+        {
+          "q": "Heraclius campaigned deeply in this region.",
+          "a": "What is Mesopotamia?"
+        },
+        {
+          "q": "The title 'Autokrator' roughly translates to this.",
+          "a": "What is emperor?"
+        },
+        {
+          "q": "The Fourth Crusade sacked Constantinople in 1204.",
+          "a": "What is 1204?"
+        },
+        {
+          "q": "The last Byzantine emperor died in 1453.",
+          "a": "Who is Constantine XI?"
+        },
+        {
+          "q": "Greek replaced this as the court language.",
+          "a": "What is Latin?"
+        }
+      ]
+    },
+    {
+      "id": "t10-12",
+      "shortName": "Misspelled Bands",
+      "fullName": "Band Names That Are Just Misspelled Words",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This British quartet's name nods to beetles and beats.",
+          "a": "What is The Beatles?"
+        },
+        {
+          "q": "This 1990s grunge band spells 'nirvana' correctly.",
+          "a": "What is Nirvana?"
+        },
+        {
+          "q": "This Atlanta duo spells 'outcast' differently.",
+          "a": "What is OutKast?"
+        },
+        {
+          "q": "This British band's name alters 'def' and 'leopard.'",
+          "a": "What is Def Leppard?"
+        },
+        {
+          "q": "This Korn metal band uses a backward 'R.'",
+          "a": "What is Korn?"
+        },
+        {
+          "q": "This ska-punk band spells 'sublime' normally.",
+          "a": "What is Sublime?"
+        },
+        {
+          "q": "This British band's name spells 'oasis' normally.",
+          "a": "What is Oasis?"
+        },
+        {
+          "q": "Stylized spellings often help trademarks stand out.",
+          "a": "What is branding?"
+        },
+        {
+          "q": "This 1980s band's name is 'INXS' read as letters.",
+          "a": "What is INXS?"
+        },
+        {
+          "q": "This 'Led' rock band swapped 'lead' for clarity.",
+          "a": "What is Led Zeppelin?"
+        }
+      ]
+    },
+    {
+      "id": "t10-13",
+      "shortName": "Celebrity Rebrands",
+      "fullName": "Celebrities Who Changed Their Names from Boring Ones",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Stefani Germanotta is famous as her.",
+          "a": "Who is Lady Gaga?"
+        },
+        {
+          "q": "Reginald Dwight is famous as him.",
+          "a": "Who is Elton John?"
+        },
+        {
+          "q": "Farrokh Bulsara fronted Queen as him.",
+          "a": "Who is Freddie Mercury?"
+        },
+        {
+          "q": "Marion Morrison became this Western icon.",
+          "a": "Who is John Wayne?"
+        },
+        {
+          "q": "Norma Jeane Mortenson became this icon.",
+          "a": "Who is Marilyn Monroe?"
+        },
+        {
+          "q": "Aubrey Graham records as him.",
+          "a": "Who is Drake?"
+        },
+        {
+          "q": "Marshall Mathers is known as him.",
+          "a": "Who is Eminem?"
+        },
+        {
+          "q": "Destiny's Child alumna Robyn Fenty is her.",
+          "a": "Who is Rihanna?"
+        },
+        {
+          "q": "Carlos Irwin Estévez is known as him.",
+          "a": "Who is Charlie Sheen?"
+        },
+        {
+          "q": "Stage names often shorten hard-to-spell surnames.",
+          "a": "What is stage names?"
+        }
+      ]
+    },
+    {
+      "id": "t10-14",
+      "shortName": "Branded Babies",
+      "fullName": "Babies Named After Brand Products",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Luxury fashion houses often inspire baby names.",
+          "a": "What is brands?"
+        },
+        {
+          "q": "Regional naming laws sometimes reject trademarks.",
+          "a": "What is civil registries?"
+        },
+        {
+          "q": "Pop culture spikes follow viral product launches.",
+          "a": "What is trends?"
+        },
+        {
+          "q": "Classic virtues still outnumber brand names.",
+          "a": "What is tradition?"
+        },
+        {
+          "q": "Spelling variants try to dodge clichés.",
+          "a": "What is respellings?"
+        },
+        {
+          "q": "Automobile names occasionally cross into baby lists.",
+          "a": "What is Lexus? (or Mercedes)"
+        },
+        {
+          "q": "Botanical names overlap with cosmetics.",
+          "a": "What is flora?"
+        },
+        {
+          "q": "Editors note surname-as-first-name shifts.",
+          "a": "What is surnames?"
+        },
+        {
+          "q": "School rolls often track generational waves.",
+          "a": "What is cohorts?"
+        },
+        {
+          "q": "Privacy norms shape public naming stories.",
+          "a": "What is privacy?"
+        }
+      ]
+    },
+    {
+      "id": "t10-15",
+      "shortName": "Ruler Epithets",
+      "fullName": "Rulers Named 'The Terrible,' 'The Bald,' or 'The Fat'",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Ivan IV of Russia is known as this.",
+          "a": "Who is Ivan the Terrible?"
+        },
+        {
+          "q": "Charles II of West Francia had this hair epithet.",
+          "a": "Who is Charles the Bald?"
+        },
+        {
+          "q": "Louis VI of France earned this weight epithet.",
+          "a": "Who is Louis the Fat?"
+        },
+        {
+          "q": "Æthelred II of England is famously 'the' this.",
+          "a": "What is Unready?"
+        },
+        {
+          "q": "Vlad III inspired this vampire legend.",
+          "a": "Who is Vlad the Impaler?"
+        },
+        {
+          "q": "Richard I of England is known as this.",
+          "a": "Who is Richard the Lionheart?"
+        },
+        {
+          "q": "Cnut ruled a North Sea empire as 'the' this.",
+          "a": "What is Great?"
+        },
+        {
+          "q": "Chronicles often exaggerated rival nicknames.",
+          "a": "What is propaganda?"
+        },
+        {
+          "q": "Epithets helped distinguish kings with identical names.",
+          "a": "What is disambiguation?"
+        },
+        {
+          "q": "Edward I earned this 'Longshanks' nickname.",
+          "a": "Who is Longshanks?"
+        }
+      ]
+    },
+    {
+      "id": "t10-16",
+      "shortName": "Mafia Monikers",
+      "fullName": "Mafia Monikers That Sound Ridiculous",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Al Capone was famously nicknamed this.",
+          "a": "What is Scarface?"
+        },
+        {
+          "q": "Carlo Gambino headed a New York family.",
+          "a": "Who is Carlo Gambino?"
+        },
+        {
+          "q": "Lucky Luciano helped organize the Commission.",
+          "a": "Who is Lucky Luciano?"
+        },
+        {
+          "q": "Bugsy Siegel was tied to Las Vegas lore.",
+          "a": "Who is Bugsy Siegel?"
+        },
+        {
+          "q": "Food and clothing nicknames abound in crime histories.",
+          "a": "What is aliases?"
+        },
+        {
+          "q": "Court transcripts preserve street monikers.",
+          "a": "What is indictments?"
+        },
+        {
+          "q": "Press headlines amplified colorful nicknames.",
+          "a": "What is tabloids?"
+        },
+        {
+          "q": "Witnesses sometimes knew suspects only by aliases.",
+          "a": "What is aliases?"
+        },
+        {
+          "q": "Neighborhoods often lent geographical tags.",
+          "a": "What is origins?"
+        },
+        {
+          "q": "RICO laws targeted syndicate hierarchies.",
+          "a": "What is RICO?"
+        }
+      ]
+    },
+    {
+      "id": "t10-17",
+      "shortName": "Spiteful Species",
+      "fullName": "Animals Named Out of Scientific Spite",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Taxonomy follows strict ICZN or ICN rules.",
+          "a": "What is nomenclature?"
+        },
+        {
+          "q": "Priority dates govern competing species names.",
+          "a": "What is priority?"
+        },
+        {
+          "q": "Honorifics can celebrate or troll colleagues.",
+          "a": "What is eponyms?"
+        },
+        {
+          "q": "Museum holotypes anchor every valid species.",
+          "a": "What is holotype?"
+        },
+        {
+          "q": "Peer-reviewed papers publish new descriptions.",
+          "a": "What is taxonomy?"
+        },
+        {
+          "q": "Latinized endings adapt modern surnames.",
+          "a": "What is Latinization?"
+        },
+        {
+          "q": "Redundant tautonyms repeat genus and species.",
+          "a": "What is tautonyms?"
+        },
+        {
+          "q": "Genetic sequencing revises old groupings.",
+          "a": "What is phylogenetics?"
+        },
+        {
+          "q": "Committees can suppress offensive names.",
+          "a": "What is commissions?"
+        },
+        {
+          "q": "Humor in science still obeys code rules.",
+          "a": "What is rules?"
+        }
+      ]
+    },
+    {
+      "id": "t10-18",
+      "shortName": "Genericized Brands",
+      "fullName": "Brand Names People Use as Common Nouns",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This adhesive bandage brand became generic.",
+          "a": "What is Band-Aid?"
+        },
+        {
+          "q": "This facial tissue brand is widely genericized.",
+          "a": "What is Kleenex?"
+        },
+        {
+          "q": "This photocopier brand became a verb.",
+          "a": "What is Xerox?"
+        },
+        {
+          "q": "This vacuum cleaner brand is common in the UK.",
+          "a": "What is Hoover?"
+        },
+        {
+          "q": "This search engine name acts as a verb.",
+          "a": "What is Google?"
+        },
+        {
+          "q": "This petroleum jelly brand is ubiquitous.",
+          "a": "What is Vaseline?"
+        },
+        {
+          "q": "This polyurethane foam brand is genericized.",
+          "a": "What is Styrofoam?"
+        },
+        {
+          "q": "This hook-and-loop fastener brand is famous.",
+          "a": "What is Velcro?"
+        },
+        {
+          "q": "This legal term describes lost trademark status.",
+          "a": "What is genericide?"
+        },
+        {
+          "q": "Companies run ads to protect trademarks.",
+          "a": "What is policing?"
+        }
+      ]
+    },
+    {
+      "id": "t10-19",
+      "shortName": "Aristocratic Rock",
+      "fullName": "Rock Stars with Aristocratic Aliases",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "David Bowie used the Thin White Duke persona.",
+          "a": "Who is David Bowie?"
+        },
+        {
+          "q": "Brian Eno shaped ambient and glam aesthetics.",
+          "a": "Who is Brian Eno?"
+        },
+        {
+          "q": "Roxy Music leaned into art-school glamour.",
+          "a": "What is Roxy Music?"
+        },
+        {
+          "q": "Stage personas often borrow European titles.",
+          "a": "What is personas?"
+        },
+        {
+          "q": "Album sleeves curated theatricality.",
+          "a": "What is art direction?"
+        },
+        {
+          "q": "British music press loved dandy archetypes.",
+          "a": "What is dandies?"
+        },
+        {
+          "q": "Concept albums framed alter egos.",
+          "a": "What is concepts?"
+        },
+        {
+          "q": "Touring costumes amplified mythic framing.",
+          "a": "What is wardrobe?"
+        },
+        {
+          "q": "Session players kept lower profiles.",
+          "a": "What is credits?"
+        },
+        {
+          "q": "Later retrospectives re-read camp irony.",
+          "a": "What is camp?"
+        }
+      ]
+    },
+    {
+      "id": "t10-20",
+      "shortName": "Secret Full Names",
+      "fullName": "Fictional Characters with Secret Full Names",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "McLovin is a famous comedy alias.",
+          "a": "What is McLovin?"
+        },
+        {
+          "q": "Secret identities are a superhero staple.",
+          "a": "What is alter egos?"
+        },
+        {
+          "q": "Initials sometimes hide full birth names.",
+          "a": "What is initials?"
+        },
+        {
+          "q": "Series finales sometimes reveal middle names.",
+          "a": "What is reveals?"
+        },
+        {
+          "q": "Retcons occasionally alter canon names.",
+          "a": "What is retcons?"
+        },
+        {
+          "q": "Alias passports appear in spy thrillers.",
+          "a": "What is espionage?"
+        },
+        {
+          "q": "Nicknames can mask royal lineage in fantasy.",
+          "a": "What is lineage?"
+        },
+        {
+          "q": "Fan wikis catalog every name variant.",
+          "a": "What is canon?"
+        },
+        {
+          "q": "Courtroom twists hinge on true names.",
+          "a": "What is twists?"
+        },
+        {
+          "q": "Authors sometimes keep character sheets private.",
+          "a": "What is notes?"
+        }
+      ]
+    }
+  ],
+  "number": 10,
+  "description": "Mononyms, pen names, and royal houses alongside famous Christians and band misspellings."
+}

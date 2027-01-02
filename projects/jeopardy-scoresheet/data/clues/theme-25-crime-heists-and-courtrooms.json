@@ -1,0 +1,988 @@
+{
+  "themeId": "theme-25",
+  "themeName": "Crime, Heists & Courtrooms",
+  "categories": [
+    {
+      "id": "t25-01",
+      "shortName": "Bank Robberies",
+      "fullName": "Infamous 20th-Century Bank Robberies",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Dillinger and Barrow headlines defined the 1930s.",
+          "a": "What is 1930s?"
+        },
+        {
+          "q": "FDIC insurance calmed public bank panics.",
+          "a": "What is FDIC?"
+        },
+        {
+          "q": "Dye packs stain stolen cash with ink.",
+          "a": "What is dye packs?"
+        },
+        {
+          "q": "Sequential serial numbers aid tracking.",
+          "a": "What is serial numbers?"
+        },
+        {
+          "q": "CCTV cameras deter and document heists.",
+          "a": "What is CCTV?"
+        },
+        {
+          "q": "Time-lock vaults delay access.",
+          "a": "What is time lock?"
+        },
+        {
+          "q": "FBI investigates federal bank offenses.",
+          "a": "What is FBI?"
+        },
+        {
+          "q": "Silent alarms dispatch police quietly.",
+          "a": "What is silent alarm?"
+        },
+        {
+          "q": "Getaway planning often fails at traffic lights.",
+          "a": "What is getaway?"
+        },
+        {
+          "q": "Bank records reconstruct exact losses.",
+          "a": "What is audit?"
+        }
+      ]
+    },
+    {
+      "id": "t25-02",
+      "shortName": "Supreme Court Milestones",
+      "fullName": "Supreme Court Landmark Decisions (U.S.)",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "1803 case established judicial review.",
+          "a": "What is Marbury v. Madison?"
+        },
+        {
+          "q": "1954 ruling ended school segregation.",
+          "a": "What is Brown v. Board?"
+        },
+        {
+          "q": "1966 ruling required police rights warnings.",
+          "a": "What is Miranda v. Arizona?"
+        },
+        {
+          "q": "1963 ruling guaranteed counsel in felony trials.",
+          "a": "What is Gideon v. Wainwright?"
+        },
+        {
+          "q": "1969 ruling protected student speech.",
+          "a": "What is Tinker?"
+        },
+        {
+          "q": "Majority opinions set binding precedent.",
+          "a": "What is precedent?"
+        },
+        {
+          "q": "Dissents explain minority legal reasoning.",
+          "a": "What is dissent?"
+        },
+        {
+          "q": "Certiorari grants review of appeals.",
+          "a": "What is certiorari?"
+        },
+        {
+          "q": "Nine justices typically sit on the Court.",
+          "a": "What is nine?"
+        },
+        {
+          "q": "Oral arguments test counsel with questions.",
+          "a": "What is oral argument?"
+        }
+      ]
+    },
+    {
+      "id": "t25-03",
+      "shortName": "Fingerprint Science",
+      "fullName": "Fingerprint Classification & Forensics",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Loops, whorls, and arches are main patterns.",
+          "a": "What are loops, whorls, arches?"
+        },
+        {
+          "q": "Friction ridges form before birth.",
+          "a": "What is friction ridges?"
+        },
+        {
+          "q": "Latent prints need powder or chemicals.",
+          "a": "What is latent?"
+        },
+        {
+          "q": "AFIS matches prints against databases.",
+          "a": "What is AFIS?"
+        },
+        {
+          "q": "Minutiae include ridge endings and bifurcations.",
+          "a": "What is minutiae?"
+        },
+        {
+          "q": "Juan Vucetich and Henry shaped systems.",
+          "a": "What is classification?"
+        },
+        {
+          "q": "Non-porous glass lifts prints cleanly.",
+          "a": "What is non-porous?"
+        },
+        {
+          "q": "Second examiners verify matches.",
+          "a": "What is ACE-V?"
+        },
+        {
+          "q": "Smudges limit usable ridge detail.",
+          "a": "What is quality?"
+        },
+        {
+          "q": "Chain of custody tracks evidence integrity.",
+          "a": "What is chain of custody?"
+        }
+      ]
+    },
+    {
+      "id": "t25-04",
+      "shortName": "Prohibition Gangs",
+      "fullName": "Prohibition-Era Gangland Figures",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "18th Amendment banned alcohol sales in U.S.",
+          "a": "What is 18th Amendment?"
+        },
+        {
+          "q": "Speakeasies operated behind hidden doors.",
+          "a": "What is speakeasies?"
+        },
+        {
+          "q": "Bootlegging smuggled liquor across borders.",
+          "a": "What is bootlegging?"
+        },
+        {
+          "q": "Al Capone rose in 1920s Chicago.",
+          "a": "Who is Al Capone?"
+        },
+        {
+          "q": "Tax evasion finally convicted Capone.",
+          "a": "What is tax evasion?"
+        },
+        {
+          "q": "21st Amendment repealed Prohibition in 1933.",
+          "a": "What is 1933?"
+        },
+        {
+          "q": "Bribery corrupted local enforcement.",
+          "a": "What is graft?"
+        },
+        {
+          "q": "Rum runners worked coastal waters.",
+          "a": "What is Rum Row?"
+        },
+        {
+          "q": "Forensic accounting traced syndicate ledgers.",
+          "a": "What is accounting?"
+        },
+        {
+          "q": "Public appetite undermined enforcement.",
+          "a": "What is demand?"
+        }
+      ]
+    },
+    {
+      "id": "t25-05",
+      "shortName": "Gardner Museum Heist",
+      "fullName": "The Gardner Museum Art Heist",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Occurred in Boston in March 1990.",
+          "a": "What is 1990?"
+        },
+        {
+          "q": "Two thieves posed as police officers.",
+          "a": "What is police?"
+        },
+        {
+          "q": "Rembrandt's Storm on the Sea of Galilee was taken.",
+          "a": "What is Storm on the Sea of Galilee?"
+        },
+        {
+          "q": "Vermeer's The Concert was also stolen.",
+          "a": "What is The Concert?"
+        },
+        {
+          "q": "Empty frames still hang in the museum.",
+          "a": "What is frames?"
+        },
+        {
+          "q": "Reward funds remain active for tips.",
+          "a": "What is reward?"
+        },
+        {
+          "q": "Security guards were bound during entry.",
+          "a": "What is guards?"
+        },
+        {
+          "q": "No arrests have ever yielded recoveries.",
+          "a": "What is unsolved?"
+        },
+        {
+          "q": "Custodians guard the historic building.",
+          "a": "What is Boston?"
+        },
+        {
+          "q": "Investigators review old syndicate leads.",
+          "a": "What is leads?"
+        }
+      ]
+    },
+    {
+      "id": "t25-06",
+      "shortName": "Criminal Law Basics",
+      "fullName": "Criminal Law: Felonies, Misdemeanors & Torts",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Mens rea means criminal intent or state of mind.",
+          "a": "What is mens rea?"
+        },
+        {
+          "q": "Actus reus refers to the guilty act.",
+          "a": "What is actus reus?"
+        },
+        {
+          "q": "Felonies generally carry >1 year sentences.",
+          "a": "What is felony?"
+        },
+        {
+          "q": "Misdemeanors are lesser offenses.",
+          "a": "What is misdemeanor?"
+        },
+        {
+          "q": "Prosecution bears burden beyond reasonable doubt.",
+          "a": "What is reasonable doubt?"
+        },
+        {
+          "q": "Grand juries review indictments in many cases.",
+          "a": "What is indictment?"
+        },
+        {
+          "q": "Plea bargains resolve most criminal dockets.",
+          "a": "What is plea bargain?"
+        },
+        {
+          "q": "Double jeopardy bars retrial after acquittal.",
+          "a": "What is double jeopardy?"
+        },
+        {
+          "q": "Subpoenas compel testimony or records.",
+          "a": "What is subpoena?"
+        },
+        {
+          "q": "Appeals review legal errors, not retrials.",
+          "a": "What is appeal?"
+        }
+      ]
+    },
+    {
+      "id": "t25-07",
+      "shortName": "DNA Profiling",
+      "fullName": "DNA Profiling & The STR Analysis Revolution",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "STR stands for short tandem repeats.",
+          "a": "What is STR?"
+        },
+        {
+          "q": "CODIS stores DNA profiles for law enforcement.",
+          "a": "What is CODIS?"
+        },
+        {
+          "q": "Alec Jeffreys pioneered genetic fingerprinting.",
+          "a": "Who is Alec Jeffreys?"
+        },
+        {
+          "q": "PCR amplifies trace sample DNA.",
+          "a": "What is PCR?"
+        },
+        {
+          "q": "Mitochondrial DNA traces maternal lines.",
+          "a": "What is mtDNA?"
+        },
+        {
+          "q": "Contamination risks require sterile swabs.",
+          "a": "What is contamination?"
+        },
+        {
+          "q": "Mixtures complicate deconvolution.",
+          "a": "What is mixtures?"
+        },
+        {
+          "q": "Statistical match probabilities quantify weight.",
+          "a": "What is RMP?"
+        },
+        {
+          "q": "Post-conviction testing exonerated inmates.",
+          "a": "What is exoneration?"
+        },
+        {
+          "q": "Lab accreditation audits quality systems.",
+          "a": "What is accreditation?"
+        }
+      ]
+    },
+    {
+      "id": "t25-08",
+      "shortName": "Nuremberg Trials",
+      "fullName": "The Nuremberg Trials Proceedings",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Held in Germany starting in late 1945.",
+          "a": "What is 1945?"
+        },
+        {
+          "q": "International Military Tribunal tried leaders.",
+          "a": "What is IMT?"
+        },
+        {
+          "q": "Charges included war crimes and crimes against humanity.",
+          "a": "What is war crimes?"
+        },
+        {
+          "q": "Robert Jackson served as chief U.S. prosecutor.",
+          "a": "Who is Robert Jackson?"
+        },
+        {
+          "q": "Documentary film and paper records served as proof.",
+          "a": "What is documents?"
+        },
+        {
+          "q": "Subsequent trials covered doctors and judges.",
+          "a": "What is Subsequent trials?"
+        },
+        {
+          "q": "Principles shaped modern international law.",
+          "a": "What is international law?"
+        },
+        {
+          "q": "Simultaneous interpretation debuted there.",
+          "a": "What is interpretation?"
+        },
+        {
+          "q": "Defendants had right to legal counsel.",
+          "a": "What is defense?"
+        },
+        {
+          "q": "Verdicts included prison and executions.",
+          "a": "What is verdicts?"
+        }
+      ]
+    },
+    {
+      "id": "t25-09",
+      "shortName": "Forensic Entomology",
+      "fullName": "Forensic Entomology & Post-Mortem Intervals",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Blowflies often arrive rapidly on remains.",
+          "a": "What is blowflies?"
+        },
+        {
+          "q": "PMI estimates time since death.",
+          "a": "What is PMI?"
+        },
+        {
+          "q": "Accumulated degree hours model larval growth.",
+          "a": "What is ADH?"
+        },
+        {
+          "q": "Instars mark larval molting stages.",
+          "a": "What is instars?"
+        },
+        {
+          "q": "Temperature and weather strongly bias clocks.",
+          "a": "What is temperature?"
+        },
+        {
+          "q": "Toxins in tissues can alter insect rates.",
+          "a": "What is entomotoxicology?"
+        },
+        {
+          "q": "Indoor vs. outdoor access changes succession.",
+          "a": "What is succession?"
+        },
+        {
+          "q": "Voucher specimens preserve identifications.",
+          "a": "What is specimens?"
+        },
+        {
+          "q": "Beetles arrive in later decay waves.",
+          "a": "What is dermestids?"
+        },
+        {
+          "q": "Peer-reviewed bounds accompany estimates.",
+          "a": "What is uncertainty?"
+        }
+      ]
+    },
+    {
+      "id": "t25-10",
+      "shortName": "Admiralty & Piracy",
+      "fullName": "Maritime Piracy Jurisdictions & Admiralty Law",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "UNCLOS defines high-seas piracy jurisdiction.",
+          "a": "What is UNCLOS?"
+        },
+        {
+          "q": "Universal jurisdiction aids prosecution of pirates.",
+          "a": "What is universal jurisdiction?"
+        },
+        {
+          "q": "Territorial waters fall under coastal states.",
+          "a": "What is territorial sea?"
+        },
+        {
+          "q": "Flag states govern vessels on high seas.",
+          "a": "What is flag state?"
+        },
+        {
+          "q": "In rem actions proceed against ships themselves.",
+          "a": "What is in rem?"
+        },
+        {
+          "q": "Salvage law rewards rescuing vessels in peril.",
+          "a": "What is salvage?"
+        },
+        {
+          "q": "General average shares deliberate sacrifice costs.",
+          "a": "What is general average?"
+        },
+        {
+          "q": "Armed guards face strict weapons rules.",
+          "a": "What is security?"
+        },
+        {
+          "q": "IMB tracks global piracy incidents.",
+          "a": "What is IMB?"
+        },
+        {
+          "q": "Insurance war-risk clauses price routes.",
+          "a": "What is war risk?"
+        }
+      ]
+    },
+    {
+      "id": "t25-11",
+      "shortName": "Signed Stick-Up Notes",
+      "fullName": "Bank Robbers Who Signed Their Real Names on the Note",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Surveillance footage pairs with teller notes.",
+          "a": "What is evidence?"
+        },
+        {
+          "q": "Handwriting analysis compares stroke habits.",
+          "a": "What is forensics?"
+        },
+        {
+          "q": "Deposit slips sometimes double as scrap paper.",
+          "a": "What is deposit slip?"
+        },
+        {
+          "q": "Teller training prioritizes safety over heroics.",
+          "a": "What is safety?"
+        },
+        {
+          "q": "Serial numbers get logged by branches.",
+          "a": "What is bait money?"
+        },
+        {
+          "q": "Checklists help staff recall details.",
+          "a": "What is recall?"
+        },
+        {
+          "q": "Quick reporting narrows search perimeters.",
+          "a": "What is response?"
+        },
+        {
+          "q": "Mistaken identity checks prevent false arrests.",
+          "a": "What is verification?"
+        },
+        {
+          "q": "Court exhibits preserve original notes.",
+          "a": "What is exhibits?"
+        },
+        {
+          "q": "Bad planning shortens most careers.",
+          "a": "What is planning?"
+        }
+      ]
+    },
+    {
+      "id": "t25-12",
+      "shortName": "Snack-Break Captures",
+      "fullName": "Criminals Who Were Captured Because They Stopped for Snacks",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Receipts and cameras pinpoint stops.",
+          "a": "What is timestamps?"
+        },
+        {
+          "q": "Fingerprints linger on cups and wrappers.",
+          "a": "What is prints?"
+        },
+        {
+          "q": "DNA swabs lift from discarded items.",
+          "a": "What is DNA?"
+        },
+        {
+          "q": "Dispatchers relay real-time sightings.",
+          "a": "What is sightings?"
+        },
+        {
+          "q": "Low blood sugar makes poor decisions.",
+          "a": "What is impulse?"
+        },
+        {
+          "q": "Local clerks recognize regulars.",
+          "a": "What is witnesses?"
+        },
+        {
+          "q": "Parking lot plates aid canvass work.",
+          "a": "What is LPR?"
+        },
+        {
+          "q": "Traffic stops often close cases.",
+          "a": "What is traffic stop?"
+        },
+        {
+          "q": "Evidence bags preserve perishable clues.",
+          "a": "What is evidence?"
+        },
+        {
+          "q": "Brevity beats lingering after crimes.",
+          "a": "What is flight?"
+        }
+      ]
+    },
+    {
+      "id": "t25-13",
+      "shortName": "Absurd Legal Defenses",
+      "fullName": "Bizarre Defenses That Actually Worked in Court",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Burden of proof rests on the accuser.",
+          "a": "What is burden of proof?"
+        },
+        {
+          "q": "Statutory elements must each be proven.",
+          "a": "What is elements?"
+        },
+        {
+          "q": "Hearsay rules exclude many secondhand tales.",
+          "a": "What is hearsay?"
+        },
+        {
+          "q": "Alibis corroborate whereabouts with records.",
+          "a": "What is alibi?"
+        },
+        {
+          "q": "Suppression motions exclude tainted stops.",
+          "a": "What is suppression?"
+        },
+        {
+          "q": "Juries weigh credibility during deliberations.",
+          "a": "What is deliberations?"
+        },
+        {
+          "q": "Technicalities often mean missing statutes.",
+          "a": "What is statutes?"
+        },
+        {
+          "q": "Mistrials reset proceedings without verdict.",
+          "a": "What is mistrial?"
+        },
+        {
+          "q": "Acquittals end criminal jeopardy.",
+          "a": "What is acquittal?"
+        },
+        {
+          "q": "Good lawyering knows every exception.",
+          "a": "What is exceptions?"
+        }
+      ]
+    },
+    {
+      "id": "t25-14",
+      "shortName": "Antwerp Sandwich Clue",
+      "fullName": "The Antwerp Diamond Heist's Half-Eaten Sandwich",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "DNA from food can link suspects to scenes.",
+          "a": "What is DNA?"
+        },
+        {
+          "q": "Diamond districts use layered vaults.",
+          "a": "What is vaults?"
+        },
+        {
+          "q": "CCTV blind spots are studied ahead of jobs.",
+          "a": "What is casing?"
+        },
+        {
+          "q": "Trash bins outside scenes get canvassed.",
+          "a": "What is canvass?"
+        },
+        {
+          "q": "Serial-numbered safes track owners.",
+          "a": "What is safes?"
+        },
+        {
+          "q": "Customs checks inspect high-value couriers.",
+          "a": "What is customs?"
+        },
+        {
+          "q": "Insurance investigators audit claims.",
+          "a": "What is audit?"
+        },
+        {
+          "q": "Informants sometimes trade sentences for names.",
+          "a": "What is cooperation?"
+        },
+        {
+          "q": "Recovered stones undergo gemological checks.",
+          "a": "What is grading?"
+        },
+        {
+          "q": "Small oversights undo elaborate plans.",
+          "a": "What is oversight?"
+        }
+      ]
+    },
+    {
+      "id": "t25-15",
+      "shortName": "Butter & Spoon Escapes",
+      "fullName": "Prison Escapes Using Inflatables, Spoons, or Butter",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Perimeter fences use sensors and razor wire.",
+          "a": "What is perimeter?"
+        },
+        {
+          "q": "Headcounts verify custody across shifts.",
+          "a": "What is headcount?"
+        },
+        {
+          "q": "Tool control logs every issued utensil.",
+          "a": "What is tool control?"
+        },
+        {
+          "q": "Recapture triggers added charges.",
+          "a": "What is escape charge?"
+        },
+        {
+          "q": "Architectural audits plug blind spots.",
+          "a": "What is audits?"
+        },
+        {
+          "q": "Visiting rooms undergo searches.",
+          "a": "What is screening?"
+        },
+        {
+          "q": "Tunneling leaves spoil and noise clues.",
+          "a": "What is acoustics?"
+        },
+        {
+          "q": "Alarm response times matter most.",
+          "a": "What is response?"
+        },
+        {
+          "q": "Correctional logs reconstruct timelines.",
+          "a": "What is logs?"
+        },
+        {
+          "q": "Legends embellish odd props.",
+          "a": "What is folklore?"
+        }
+      ]
+    },
+    {
+      "id": "t25-16",
+      "shortName": "Nugget Emergencies",
+      "fullName": "People Who Called 911 Because McDonald's Ran Out of Nuggets",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "PSAP dispatchers triage non-emergencies.",
+          "a": "What is triage?"
+        },
+        {
+          "q": "311 handles municipal non-urgent issues.",
+          "a": "What is 311?"
+        },
+        {
+          "q": "Misuse statutes penalize prank calls.",
+          "a": "What is misuse?"
+        },
+        {
+          "q": "Call recordings aid public-records reviews.",
+          "a": "What is recordings?"
+        },
+        {
+          "q": "Public education campaigns curb bad calls.",
+          "a": "What is outreach?"
+        },
+        {
+          "q": "Priority lines stay open for life threats.",
+          "a": "What is 911?"
+        },
+        {
+          "q": "Officers verify welfare on arrival.",
+          "a": "What is wellness check?"
+        },
+        {
+          "q": "Late-night cravings spike odd calls.",
+          "a": "What is late night?"
+        },
+        {
+          "q": "Warnings precede citations in mild cases.",
+          "a": "What is warnings?"
+        },
+        {
+          "q": "Local news loves bizarre blotters.",
+          "a": "What is blotter?"
+        }
+      ]
+    },
+    {
+      "id": "t25-17",
+      "shortName": "Baguette Contraband",
+      "fullName": "Ridiculous Items Smuggled Inside Hollowed-Out Baguettes",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "X-ray scanners inspect parcels and bags.",
+          "a": "What is X-ray?"
+        },
+        {
+          "q": "Canine units detect organic scents.",
+          "a": "What is K9?"
+        },
+        {
+          "q": "Food packaging is a classic concealment trick.",
+          "a": "What is concealment?"
+        },
+        {
+          "q": "Customs declarations govern imports.",
+          "a": "What is customs?"
+        },
+        {
+          "q": "Secondary inspection opens flagged items.",
+          "a": "What is inspection?"
+        },
+        {
+          "q": "Density contrasts show up on scans.",
+          "a": "What is density?"
+        },
+        {
+          "q": "Mail centers log seized contraband.",
+          "a": "What is seizures?"
+        },
+        {
+          "q": "Penalties scale with substance and intent.",
+          "a": "What is penalties?"
+        },
+        {
+          "q": "Courier networks adapt to new checks.",
+          "a": "What is adaptation?"
+        },
+        {
+          "q": "Evidence photos document packaging.",
+          "a": "What is exhibits?"
+        }
+      ]
+    },
+    {
+      "id": "t25-18",
+      "shortName": "Lawyer Confessions",
+      "fullName": "Lawyers Who Accidentally Confessed to Crimes in Court",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Privilege protects confidential client talks.",
+          "a": "What is attorney-client?"
+        },
+        {
+          "q": "Excited utterances can bypass hearsay bars.",
+          "a": "What is exceptions?"
+        },
+        {
+          "q": "Judge admonitions try to cure slips.",
+          "a": "What is curative instruction?"
+        },
+        {
+          "q": "Transcripts record every spoken word.",
+          "a": "What is transcript?"
+        },
+        {
+          "q": "Bar complaints follow ethics breaches.",
+          "a": "What is ethics?"
+        },
+        {
+          "q": "Mistrial motions test prejudice severity.",
+          "a": "What is prejudice?"
+        },
+        {
+          "q": "Cross-examination probes inconsistencies.",
+          "a": "What is cross-examination?"
+        },
+        {
+          "q": "Coaching witnesses has strict boundaries.",
+          "a": "What is boundaries?"
+        },
+        {
+          "q": "Appeals review preserved objections.",
+          "a": "What is preservation?"
+        },
+        {
+          "q": "Preparation prevents courtroom surprises.",
+          "a": "What is prep?"
+        }
+      ]
+    },
+    {
+      "id": "t25-19",
+      "shortName": "Crayon Currency",
+      "fullName": "Counterfeit Money Drawn with Colored Crayons",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Denomination sizing and paper feel catch fakes.",
+          "a": "What is feel?"
+        },
+        {
+          "q": "Cashiers check under UV or pens.",
+          "a": "What is verification?"
+        },
+        {
+          "q": "Uttering forged notes is a crime.",
+          "a": "What is uttering?"
+        },
+        {
+          "q": "Secret Service leads U.S. currency probes.",
+          "a": "What is Secret Service?"
+        },
+        {
+          "q": "Serial blocks flag known batches.",
+          "a": "What is blocks?"
+        },
+        {
+          "q": "Low-effort fakes rarely pass machines.",
+          "a": "What is sensors?"
+        },
+        {
+          "q": "Confiscated bills go to lab analysis.",
+          "a": "What is forensics?"
+        },
+        {
+          "q": "Public awareness cuts acceptance rates.",
+          "a": "What is training?"
+        },
+        {
+          "q": "Bail hearings weigh prior records.",
+          "a": "What is sentencing?"
+        },
+        {
+          "q": "Comedy sketches exaggerate paper crafts.",
+          "a": "What is satire?"
+        }
+      ]
+    },
+    {
+      "id": "t25-20",
+      "shortName": "Self-Contempt Judges",
+      "fullName": "Judges Who Held Themselves in Contempt of Court",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Contempt enforces courtroom order and dignity.",
+          "a": "What is contempt?"
+        },
+        {
+          "q": "Direct contempt happens in the judge's sight.",
+          "a": "What is direct contempt?"
+        },
+        {
+          "q": "Fines and brief jail are possible sanctions.",
+          "a": "What is sanctions?"
+        },
+        {
+          "q": "Self-imposed fines are usually symbolic.",
+          "a": "What is symbolic?"
+        },
+        {
+          "q": "Court clerks docket orders formally.",
+          "a": "What is docket?"
+        },
+        {
+          "q": "Appellate courts review abuse of discretion.",
+          "a": "What is discretion?"
+        },
+        {
+          "q": "Judicial codes govern conduct on bench.",
+          "a": "What is ethics?"
+        },
+        {
+          "q": "Humor occasionally breaks tense dockets.",
+          "a": "What is levity?"
+        },
+        {
+          "q": "Recusal applies when impartiality is doubted.",
+          "a": "What is recusal?"
+        },
+        {
+          "q": "Records preserve unusual rulings.",
+          "a": "What is precedent?"
+        }
+      ]
+    }
+  ],
+  "number": 25,
+  "description": "Landmark cases, forensics, and trials paired with goofy getaway blunders and defenses."
+}

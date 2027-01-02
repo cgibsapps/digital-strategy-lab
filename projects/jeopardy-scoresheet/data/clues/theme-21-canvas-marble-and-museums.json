@@ -1,0 +1,988 @@
+{
+  "themeId": "theme-21",
+  "themeName": "Canvas, Marble & Museums",
+  "categories": [
+    {
+      "id": "t21-01",
+      "shortName": "Renaissance Masters",
+      "fullName": "Italian Renaissance Masters",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "He painted the Mona Lisa and The Last Supper.",
+          "a": "Who is Leonardo da Vinci?"
+        },
+        {
+          "q": "He sculpted David and painted the Sistine Chapel ceiling.",
+          "a": "Who is Michelangelo?"
+        },
+        {
+          "q": "He painted The School of Athens in the Vatican.",
+          "a": "Who is Raphael?"
+        },
+        {
+          "q": "He painted The Birth of Venus in Florence.",
+          "a": "Who is Sandro Botticelli?"
+        },
+        {
+          "q": "This Venetian master painted Assumption of the Virgin.",
+          "a": "Who is Titian?"
+        },
+        {
+          "q": "This early Renaissance Florentine sculptor created the first freestanding bronze David since antiquity.",
+          "a": "Who is Donatello?"
+        },
+        {
+          "q": "This technique uses soft gradations without harsh outlines.",
+          "a": "What is sfumato?"
+        },
+        {
+          "q": "This architectural dome crowns Florence Cathedral.",
+          "a": "What is Brunelleschi's dome?"
+        },
+        {
+          "q": "This Italian city was the cradle of the Renaissance.",
+          "a": "What is Florence?"
+        },
+        {
+          "q": "This fresco technique applies pigment to wet plaster.",
+          "a": "What is buon fresco?"
+        }
+      ]
+    },
+    {
+      "id": "t21-02",
+      "shortName": "Impressionism",
+      "fullName": "French Impressionism & Plein Air",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "He painted hundreds of Water Lilies canvases at Giverny.",
+          "a": "Who is Claude Monet?"
+        },
+        {
+          "q": "He painted Luncheon of the Boating Party.",
+          "a": "Who is Pierre-Auguste Renoir?"
+        },
+        {
+          "q": "He is famous for pastel paintings of ballet dancers.",
+          "a": "Who is Edgar Degas?"
+        },
+        {
+          "q": "Painting outdoors to capture shifting light is this.",
+          "a": "What is en plein air?"
+        },
+        {
+          "q": "Monet's 1872 harbor painting gave the movement its name.",
+          "a": "What is Impression, Sunrise?"
+        },
+        {
+          "q": "This American-born Impressionist painted mothers and children.",
+          "a": "Who is Mary Cassatt?"
+        },
+        {
+          "q": "This artist painted Boulevard Montmartre and rural markets.",
+          "a": "Who is Camille Pissarro?"
+        },
+        {
+          "q": "Impressionists favored short, visible strokes over this.",
+          "a": "What is blending?"
+        },
+        {
+          "q": "Paris hosted the first group exhibition in this year.",
+          "a": "What is 1874?"
+        },
+        {
+          "q": "Japanese woodblock prints heavily influenced this style.",
+          "a": "What is Japonisme?"
+        }
+      ]
+    },
+    {
+      "id": "t21-03",
+      "shortName": "Louvre Icons",
+      "fullName": "Iconic Works of the Louvre Museum",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This enigmatic portrait hangs behind glass in the Louvre.",
+          "a": "What is Mona Lisa?"
+        },
+        {
+          "q": "This headless marble Greek sculpture depicts Nike.",
+          "a": "What is Winged Victory?"
+        },
+        {
+          "q": "This armless marble statue represents Aphrodite.",
+          "a": "What is Venus de Milo?"
+        },
+        {
+          "q": "Delacroix's 1830 painting depicts Liberty leading the people.",
+          "a": "What is Liberty Leading the People?"
+        },
+        {
+          "q": "Géricault's massive canvas depicts shipwreck survivors.",
+          "a": "What is Raft of the Medusa?"
+        },
+        {
+          "q": "This glass pyramid marks the Louvre's main entrance.",
+          "a": "What is Louvre Pyramid?"
+        },
+        {
+          "q": "The Louvre originally served as a royal fortress and this.",
+          "a": "What is palace?"
+        },
+        {
+          "q": "David's Coronation of Napoleon hangs in the Denon wing.",
+          "a": "What is Denon wing?"
+        },
+        {
+          "q": "This Babylonian basalt stele lists ancient laws.",
+          "a": "What is Code of Hammurabi?"
+        },
+        {
+          "q": "The Louvre sits along the right bank of this river.",
+          "a": "What is the Seine?"
+        }
+      ]
+    },
+    {
+      "id": "t21-04",
+      "shortName": "Post-Impressionists",
+      "fullName": "Post-Impressionism (Van Gogh, Cézanne, Gauguin)",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "He painted The Starry Night in Saint-Rémy.",
+          "a": "Who is Vincent van Gogh?"
+        },
+        {
+          "q": "He painted Mont Sainte-Victoire and card players.",
+          "a": "Who is Paul Cézanne?"
+        },
+        {
+          "q": "He painted Tahitian scenes and Where Do We Come From?",
+          "a": "Who is Paul Gauguin?"
+        },
+        {
+          "q": "He pioneered pointillism in A Sunday Afternoon on La Grande Jatte.",
+          "a": "Who is Georges Seurat?"
+        },
+        {
+          "q": "He captured Parisian cabarets and posters.",
+          "a": "Who is Henri de Toulouse-Lautrec?"
+        },
+        {
+          "q": "Impasto applies paint so thickly it holds this.",
+          "a": "What is texture?"
+        },
+        {
+          "q": "Cézanne's geometry helped inspire this later movement.",
+          "a": "What is Cubism?"
+        },
+        {
+          "q": "Van Gogh's brother Theo supported him financially.",
+          "a": "Who is Theo van Gogh?"
+        },
+        {
+          "q": "Neo-Impressionism used optical mixing of tiny dots.",
+          "a": "What is divisionism?"
+        },
+        {
+          "q": "Arles in southern France hosted Van Gogh's Yellow House.",
+          "a": "What is Arles?"
+        }
+      ]
+    },
+    {
+      "id": "t21-05",
+      "shortName": "Classical Statuary",
+      "fullName": "Classical Greek & Roman Statuary",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Myron's bronze original is known through Roman copies.",
+          "a": "What is Discobolus?"
+        },
+        {
+          "q": "This pose shifts weight onto one leg for naturalism.",
+          "a": "What is contrapposto?"
+        },
+        {
+          "q": "Phidias designed the Parthenon's colossal Athena.",
+          "a": "Who is Phidias?"
+        },
+        {
+          "q": "Laocoön and His Sons exemplifies this dramatic era.",
+          "a": "What is Hellenistic?"
+        },
+        {
+          "q": "Roman copies were often cast in this material instead of bronze.",
+          "a": "What is marble?"
+        },
+        {
+          "q": "Polkleitos wrote the Canon on ideal proportions.",
+          "a": "Who is Polykleitos?"
+        },
+        {
+          "q": "Charioteer of Delphi survives from this period.",
+          "a": "What is Classical?"
+        },
+        {
+          "q": "Kouros statues were rigid youths of this earlier era.",
+          "a": "What is Archaic?"
+        },
+        {
+          "q": "Lost-wax casting produced hollow bronzes.",
+          "a": "What is lost-wax?"
+        },
+        {
+          "q": "Ancient statues were originally painted in bright colors.",
+          "a": "What is polychromy?"
+        }
+      ]
+    },
+    {
+      "id": "t21-06",
+      "shortName": "Cubism & Dada",
+      "fullName": "Modern Art Movements: Cubism & Dada",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Picasso and Braque co-founded this fragmented movement.",
+          "a": "What is Cubism?"
+        },
+        {
+          "q": "Marcel Duchamp exhibited a porcelain urinal as this.",
+          "a": "What is Fountain?"
+        },
+        {
+          "q": "This anti-war movement emerged in Zurich around 1916.",
+          "a": "What is Dada?"
+        },
+        {
+          "q": "Collage and papier collé entered fine art via this style.",
+          "a": "What is Synthetic Cubism?"
+        },
+        {
+          "q": "Picasso's 1937 mural protests the bombing of this town.",
+          "a": "What is Guernica?"
+        },
+        {
+          "q": "Ready-mades elevated everyday objects into galleries.",
+          "a": "What is readymades?"
+        },
+        {
+          "q": "Hannah Höch pioneered political photomontage in Berlin.",
+          "a": "Who is Hannah Höch?"
+        },
+        {
+          "q": "Kurt Schwitters built assemblages called Merz.",
+          "a": "What is Merz?"
+        },
+        {
+          "q": "Multiple viewpoints appear simultaneously in canvases.",
+          "a": "What is perspective?"
+        },
+        {
+          "q": "Cabaret Voltaire hosted early Dada performances.",
+          "a": "What is Cabaret Voltaire?"
+        }
+      ]
+    },
+    {
+      "id": "t21-07",
+      "shortName": "Dutch Chiaroscuro",
+      "fullName": "Dutch Golden Age Chiaroscuro",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "He mastered dramatic light and shadow in The Night Watch.",
+          "a": "Who is Rembrandt?"
+        },
+        {
+          "q": "He painted Girl with a Pearl Earring in Delft.",
+          "a": "Who is Johannes Vermeer?"
+        },
+        {
+          "q": "Strong light-dark contrast in painting is called this.",
+          "a": "What is chiaroscuro?"
+        },
+        {
+          "q": "Caravaggio brought tenebrism to Baroque Rome.",
+          "a": "Who is Caravaggio?"
+        },
+        {
+          "q": "Frans Hals painted lively civic guard portraits.",
+          "a": "Who is Frans Hals?"
+        },
+        {
+          "q": "Still lifes of skulls and candles warn of mortality.",
+          "a": "What is vanitas?"
+        },
+        {
+          "q": "Lead tin yellow and ochre lit Dutch interiors.",
+          "a": "What is pigments?"
+        },
+        {
+          "q": "Camera obscura aided studies of perspective.",
+          "a": "What is camera obscura?"
+        },
+        {
+          "q": "Guilds regulated apprenticeships in Haarlem and Delft.",
+          "a": "What is guilds?"
+        },
+        {
+          "q": "Glazing layered translucent oil over underpainting.",
+          "a": "What is glazing?"
+        }
+      ]
+    },
+    {
+      "id": "t21-08",
+      "shortName": "Abstract Expressionists",
+      "fullName": "Abstract Expressionism & New York School",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "He dripped and poured paint on floor-laid canvases.",
+          "a": "Who is Jackson Pollock?"
+        },
+        {
+          "q": "He painted luminous floating color rectangles.",
+          "a": "Who is Mark Rothko?"
+        },
+        {
+          "q": "He painted Woman I with ferocious brushwork.",
+          "a": "Who is Willem de Kooning?"
+        },
+        {
+          "q": "Action painting emphasized physical gesture.",
+          "a": "What is action painting?"
+        },
+        {
+          "q": "Franz Kline painted bold black-and-white strokes.",
+          "a": "Who is Franz Kline?"
+        },
+        {
+          "q": "Barnett Newman is known for 'zips' in large fields.",
+          "a": "Who is Barnett Newman?"
+        },
+        {
+          "q": "Lee Krasner shaped New York abstraction alongside Pollock.",
+          "a": "Who is Lee Krasner?"
+        },
+        {
+          "q": "Clement Greenberg championed modernist flatness.",
+          "a": "Who is Clement Greenberg?"
+        },
+        {
+          "q": "Color field painting focused on large expanses.",
+          "a": "What is color field?"
+        },
+        {
+          "q": "Postwar New York eclipsed Paris for many critics.",
+          "a": "What is New York School?"
+        }
+      ]
+    },
+    {
+      "id": "t21-09",
+      "shortName": "Looted Art",
+      "fullName": "Provenance Tracking & Nazi Art Restitution",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Documented ownership history of a work is its this.",
+          "a": "What is provenance?"
+        },
+        {
+          "q": "The 1998 Washington Principles address confiscated art.",
+          "a": "What is Washington Principles?"
+        },
+        {
+          "q": "Monuments Men helped recover displaced European works.",
+          "a": "What is Monuments Men?"
+        },
+        {
+          "q": "Klimt's Portrait of Adele Bloch-Bauer I was restituted.",
+          "a": "What is restitution?"
+        },
+        {
+          "q": "Databases track claims and missing inventories.",
+          "a": "What is Art Loss Register?"
+        },
+        {
+          "q": "Dealer stockbooks and stamps aid research.",
+          "a": "What is stamps?"
+        },
+        {
+          "q": "Sovereign immunity complicates some museum suits.",
+          "a": "What is immunity?"
+        },
+        {
+          "q": "Exhibition labels increasingly note provenance gaps.",
+          "a": "What is transparency?"
+        },
+        {
+          "q": "Looted antiquities also face repatriation demands.",
+          "a": "What is repatriation?"
+        },
+        {
+          "q": "Custodianship balances law, ethics, and history.",
+          "a": "What is stewardship?"
+        }
+      ]
+    },
+    {
+      "id": "t21-10",
+      "shortName": "Fresco Pigments",
+      "fullName": "Fresco Preparation & Renaissance Pigments",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Fresh lime plaster is called intonaco.",
+          "a": "What is intonaco?"
+        },
+        {
+          "q": "Earth pigments like ochre and umber survive well.",
+          "a": "What is earth pigments?"
+        },
+        {
+          "q": "Sinopia sketches lay beneath the top plaster.",
+          "a": "What is sinopia?"
+        },
+        {
+          "q": "Ultramarine came from crushed lapis lazuli.",
+          "a": "What is lapis lazuli?"
+        },
+        {
+          "q": "Carbonation bonds pigment into curing lime.",
+          "a": "What is carbonation?"
+        },
+        {
+          "q": "Dry-plaster painting is called fresco secco.",
+          "a": "What is secco?"
+        },
+        {
+          "q": "Arriccio is the rough base coat on walls.",
+          "a": "What is arriccio?"
+        },
+        {
+          "q": "Giornata marks one day's work boundary.",
+          "a": "What is giornata?"
+        },
+        {
+          "q": "Copper greens often darkened over centuries.",
+          "a": "What is verdigris?"
+        },
+        {
+          "q": "Conservation removes soot and salts carefully.",
+          "a": "What is conservation?"
+        }
+      ]
+    },
+    {
+      "id": "t21-11",
+      "shortName": "Botched Restorations",
+      "fullName": "Paintings Ruined by Well-Meaning Elderly Restorers",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Overcleaning strips delicate glazes and varnish.",
+          "a": "What is overcleaning?"
+        },
+        {
+          "q": "Varnish yellows and clouds over decades.",
+          "a": "What is yellowing?"
+        },
+        {
+          "q": "Conservators test solvents on tiny edges first.",
+          "a": "What is solubility?"
+        },
+        {
+          "q": "Reversible inpainting uses distinguishable media.",
+          "a": "What is inpainting?"
+        },
+        {
+          "q": "X-rays and IR reveal hidden layers before work.",
+          "a": "What is imaging?"
+        },
+        {
+          "q": "Amateur touch-ups can turn icons into memes.",
+          "a": "What is memes?"
+        },
+        {
+          "q": "Climate swings crack brittle oil films.",
+          "a": "What is craquelure?"
+        },
+        {
+          "q": "Documentation logs every conservation step.",
+          "a": "What is condition report?"
+        },
+        {
+          "q": "Certified conservators train in chemistry and art.",
+          "a": "What is conservation?"
+        },
+        {
+          "q": "Stabilization takes priority over cosmetic fills.",
+          "a": "What is stabilization?"
+        }
+      ]
+    },
+    {
+      "id": "t21-12",
+      "shortName": "Wheelbarrow Heists",
+      "fullName": "Art Heists Involving Disguises and Wheelbarrows",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Museum security pairs guards with cameras.",
+          "a": "What is surveillance?"
+        },
+        {
+          "q": "Alarm zones trigger on glass or frame motion.",
+          "a": "What is alarms?"
+        },
+        {
+          "q": "Insurance policies require vaults and transit guards.",
+          "a": "What is transit?"
+        },
+        {
+          "q": "Stolen icons rarely sell on open auctions.",
+          "a": "What is black market?"
+        },
+        {
+          "q": "Interpol tracks cultural property thefts.",
+          "a": "What is Interpol?"
+        },
+        {
+          "q": "High-res condition photos aid recovery.",
+          "a": "What is cataloging?"
+        },
+        {
+          "q": "Inside tips often figure in solved cases.",
+          "a": "What is informants?"
+        },
+        {
+          "q": "Climate crates protect works during moves.",
+          "a": "What is crates?"
+        },
+        {
+          "q": "Fakes sometimes circulate as decoys.",
+          "a": "What is decoys?"
+        },
+        {
+          "q": "Restored works return after court cases.",
+          "a": "What is recovery?"
+        }
+      ]
+    },
+    {
+      "id": "t21-13",
+      "shortName": "Suggestive Statues",
+      "fullName": "Modern Sculptures That Look Suspiciously Anatomical",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Abstract forms invite pareidolia from passersby.",
+          "a": "What is pareidolia?"
+        },
+        {
+          "q": "Angles and shadows shift perceived silhouettes.",
+          "a": "What is shadows?"
+        },
+        {
+          "q": "Public plazas host commission debates.",
+          "a": "What is commissions?"
+        },
+        {
+          "q": "Bronze patinas weather outdoors over time.",
+          "a": "What is patina?"
+        },
+        {
+          "q": "Maquettes preview scale before fabrication.",
+          "a": "What is maquette?"
+        },
+        {
+          "q": "Plinth height changes viewer sightlines.",
+          "a": "What is plinth?"
+        },
+        {
+          "q": "Social feeds crop photos for maximum joke.",
+          "a": "What is framing?"
+        },
+        {
+          "q": "Artists defend ambiguity as intentional.",
+          "a": "What is ambiguity?"
+        },
+        {
+          "q": "Maintenance crews wash bird droppings off.",
+          "a": "What is cleaning?"
+        },
+        {
+          "q": "Local plaques explain titles and makers.",
+          "a": "What is plaques?"
+        }
+      ]
+    },
+    {
+      "id": "t21-14",
+      "shortName": "Bodily Media",
+      "fullName": "Artists Who Used Their Own Blood or Hair",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Performance art treats the body as medium.",
+          "a": "What is performance art?"
+        },
+        {
+          "q": "Organic fluids decay without preservation.",
+          "a": "What is preservation?"
+        },
+        {
+          "q": "Gallery health codes restrict biohazards.",
+          "a": "What is compliance?"
+        },
+        {
+          "q": "Hair jewelry was common in Victorian mourning.",
+          "a": "What is mourning?"
+        },
+        {
+          "q": "Documented endurance works live in video archives.",
+          "a": "What is archives?"
+        },
+        {
+          "q": "Critics debate shock versus lasting form.",
+          "a": "What is critique?"
+        },
+        {
+          "q": "Consent and safety frame studio tests.",
+          "a": "What is safety?"
+        },
+        {
+          "q": "Conservators face unique ethical dilemmas.",
+          "a": "What is ethics?"
+        },
+        {
+          "q": "Lighting limits protect sensitive materials.",
+          "a": "What is lux?"
+        },
+        {
+          "q": "Catalog essays contextualize taboo choices.",
+          "a": "What is context?"
+        }
+      ]
+    },
+    {
+      "id": "t21-15",
+      "shortName": "Painter Brawls",
+      "fullName": "Feuds Between Rival Painters Involving Fistfights",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Academy salons fueled fierce status rivalries.",
+          "a": "What is salons?"
+        },
+        {
+          "q": "Patronage scarcity sharpened competition.",
+          "a": "What is patronage?"
+        },
+        {
+          "q": "Caricatures lampooned rivals in print.",
+          "a": "What is satire?"
+        },
+        {
+          "q": "Critics picked winners and losers publicly.",
+          "a": "What is criticism?"
+        },
+        {
+          "q": "Manifestos drew sharp ideological lines.",
+          "a": "What is manifestos?"
+        },
+        {
+          "q": "Studio gossip travels fast in art capitals.",
+          "a": "What is gossip?"
+        },
+        {
+          "q": "Exhibition hang placement signaled prestige.",
+          "a": "What is hanging?"
+        },
+        {
+          "q": "Price records settled arguments later.",
+          "a": "What is auctions?"
+        },
+        {
+          "q": "Retrospectives often reconcile old foes.",
+          "a": "What is retrospectives?"
+        },
+        {
+          "q": "Letters preserve candid grievances.",
+          "a": "What is correspondence?"
+        }
+      ]
+    },
+    {
+      "id": "t21-16",
+      "shortName": "Self-Destructing Art",
+      "fullName": "Art Pieces That Spontaneously Shredded Themselves",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Concealed mechanisms can alter auction history.",
+          "a": "What is stunt?"
+        },
+        {
+          "q": "Kinetic sculptures incorporate motors and weights.",
+          "a": "What is kinetic art?"
+        },
+        {
+          "q": "Instability is deliberate in entropy works.",
+          "a": "What is entropy?"
+        },
+        {
+          "q": "Auction houses vet lots before bidding.",
+          "a": "What is vetting?"
+        },
+        {
+          "q": "Certificates record post-event transformations.",
+          "a": "What is certificates?"
+        },
+        {
+          "q": "Press coverage spikes around viral moments.",
+          "a": "What is publicity?"
+        },
+        {
+          "q": "Collectors argue over value shifts.",
+          "a": "What is valuation?"
+        },
+        {
+          "q": "Insurance appraisers re-evaluate damage.",
+          "a": "What is appraisal?"
+        },
+        {
+          "q": "Conservation rarely reverses intentional decay.",
+          "a": "What is conservation?"
+        },
+        {
+          "q": "Performance blurs ownership boundaries.",
+          "a": "What is ownership?"
+        }
+      ]
+    },
+    {
+      "id": "t21-17",
+      "shortName": "Hidden Masterpieces",
+      "fullName": "Famous Masterpieces Hidden Under Other Paintings",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "X-radiography penetrates paint layers to reveal drafts.",
+          "a": "What is X-ray?"
+        },
+        {
+          "q": "Infrared reflectography reads underdrawings.",
+          "a": "What is infrared?"
+        },
+        {
+          "q": "Canvas shortages prompted painters to reuse panels.",
+          "a": "What is reuse?"
+        },
+        {
+          "q": "Pentimenti show changes made during painting.",
+          "a": "What is pentimenti?"
+        },
+        {
+          "q": "Cross-section samples identify pigment eras.",
+          "a": "What is stratigraphy?"
+        },
+        {
+          "q": "Curators decide whether to keep overpaint.",
+          "a": "What is ethics?"
+        },
+        {
+          "q": "Art detectives verify signatures with science.",
+          "a": "What is forensics?"
+        },
+        {
+          "q": "Auction estimates jump after discoveries.",
+          "a": "What is revaluation?"
+        },
+        {
+          "q": "Varnish removal sometimes uncovers lost details.",
+          "a": "What is cleaning?"
+        },
+        {
+          "q": "Digital reconstructions visualize hidden works.",
+          "a": "What is imaging?"
+        }
+      ]
+    },
+    {
+      "id": "t21-18",
+      "shortName": "Pretentious Manifestos",
+      "fullName": "The World's Most Pretentious Art Manifestos",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Manifestos declare breaks with the past.",
+          "a": "What is avant-garde?"
+        },
+        {
+          "q": "Typography itself often turns rebellious.",
+          "a": "What is typography?"
+        },
+        {
+          "q": "Parodies mock jargon-heavy statements.",
+          "a": "What is parody?"
+        },
+        {
+          "q": "Small presses printed early broadsides.",
+          "a": "What is broadsides?"
+        },
+        {
+          "q": "Movements define themselves by opposition.",
+          "a": "What is rejection?"
+        },
+        {
+          "q": "Translators wrestle with coined terms.",
+          "a": "What is neologisms?"
+        },
+        {
+          "q": "Anthologies preserve historical declarations.",
+          "a": "What is anthologies?"
+        },
+        {
+          "q": "Time makes bold claims look quaint.",
+          "a": "What is hindsight?"
+        },
+        {
+          "q": "Curators quote lines on gallery walls.",
+          "a": "What is wall text?"
+        },
+        {
+          "q": "Irony undercuts earnestness in later eras.",
+          "a": "What is irony?"
+        }
+      ]
+    },
+    {
+      "id": "t21-19",
+      "shortName": "Master Forgers",
+      "fullName": "Forgers Who Tricked Every Museum Curator on Earth",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Scientific provenance and pigments expose fakes.",
+          "a": "What is authentication?"
+        },
+        {
+          "q": "Anachronistic pigments date works accurately.",
+          "a": "What is pigments?"
+        },
+        {
+          "q": "Craquelure patterns can be faked or spotted.",
+          "a": "What is craquelure?"
+        },
+        {
+          "q": "Legal trials follow major gallery scandals.",
+          "a": "What is fraud?"
+        },
+        {
+          "q": "Technical art history combines chemistry and lore.",
+          "a": "What is technical art?"
+        },
+        {
+          "q": "Deaccessioning removes discredited pieces.",
+          "a": "What is removal?"
+        },
+        {
+          "q": "Catalogues raisonnés track vetted oeuvres.",
+          "a": "What is catalogue raisonné?"
+        },
+        {
+          "q": "Radiocarbon tests organic supports.",
+          "a": "What is dating?"
+        },
+        {
+          "q": "Reputations suffer when experts miss fakes.",
+          "a": "What is vetting?"
+        },
+        {
+          "q": "Curatorial humility is a hard-earned lesson.",
+          "a": "What is skepticism?"
+        }
+      ]
+    },
+    {
+      "id": "t21-20",
+      "shortName": "Animal Painters",
+      "fullName": "Animals Whose Abstract Paintings Sold for Thousands",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Novelty auctions spark media curiosity.",
+          "a": "What is novelty?"
+        },
+        {
+          "q": "Charity fundraisers often host animal art.",
+          "a": "What is charity?"
+        },
+        {
+          "q": "Brush grip and reach shape mark density.",
+          "a": "What is marks?"
+        },
+        {
+          "q": "Critics debate intent versus chance.",
+          "a": "What is intent?"
+        },
+        {
+          "q": "Certificates note the animal's name and age.",
+          "a": "What is provenance?"
+        },
+        {
+          "q": "Enrichment programs use painting for stimulation.",
+          "a": "What is enrichment?"
+        },
+        {
+          "q": "Framing elevates playful sheets to decor.",
+          "a": "What is framing?"
+        },
+        {
+          "q": "Press photos drive bidding wars.",
+          "a": "What is publicity?"
+        },
+        {
+          "q": "Galleries rarely claim canon status.",
+          "a": "What is canon?"
+        },
+        {
+          "q": "Proceeds often support sanctuaries.",
+          "a": "What is sanctuaries?"
+        }
+      ]
+    }
+  ],
+  "number": 21,
+  "description": "Renaissance icons, museums, and movements paired with art heists and master forgers."
+}

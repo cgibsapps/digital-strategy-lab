@@ -1,0 +1,988 @@
+{
+  "themeId": "theme-05",
+  "themeName": "Kitchen, Pantry & Pour",
+  "categories": [
+    {
+      "id": "t05-01",
+      "shortName": "Fizzy Sodas",
+      "fullName": "Soda Brands & Soft Drink History",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Pharmacist John Stith Pemberton invented this Atlanta soda in 1886.",
+          "a": "What is Coca Cola?"
+        },
+        {
+          "q": "Originally called 'Brad's Drink,' this rival cola was created in North Carolina in 1893.",
+          "a": "What is Pepsi?"
+        },
+        {
+          "q": "This 23 flavor Texas soda is older than both Coca Cola and Pepsi, debuting in 1885.",
+          "a": "What is Dr Pepper?"
+        },
+        {
+          "q": "Introduced by Coca Cola in 1961, this clear lemon lime soda quickly became a global staple.",
+          "a": "What is Sprite?"
+        },
+        {
+          "q": "This neon green citrus soda from PepsiCo originally started as a whiskey mixer in Tennessee.",
+          "a": "What is Mountain Dew?"
+        },
+        {
+          "q": "This Canadian ginger ale brand bears a crown and shield logo and was founded in 1904.",
+          "a": "What is Canada Dry?"
+        },
+        {
+          "q": "This root beer brand is famous for its frosty glass mug and its mascot, the Rooty Bear.",
+          "a": "What is A&W?"
+        },
+        {
+          "q": "Originally created in 1940 in Germany, this fruit flavored soda is now owned by Coca Cola.",
+          "a": "What is Fanta?"
+        },
+        {
+          "q": "This clear lemon lime soda debuted in 1929 and originally contained lithium citrate.",
+          "a": "What is 7Up?"
+        },
+        {
+          "q": "This tonic water brand founded in 1783 in Geneva is one of the oldest soft drink brands in the world.",
+          "a": "What is Schweppes?"
+        }
+      ]
+    },
+    {
+      "id": "t05-02",
+      "shortName": "Mother Sauces",
+      "fullName": "Mother Sauces",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This white sauce is made from butter, flour, and milk.",
+          "a": "What is Béchamel?"
+        },
+        {
+          "q": "This sauce combines egg yolks, melted butter, and lemon juice.",
+          "a": "What is Hollandaise?"
+        },
+        {
+          "q": "This brown sauce is traditionally made from roasted bones and mirepoix.",
+          "a": "What is Espagnole?"
+        },
+        {
+          "q": "This pale sauce uses light stock thickened with a blonde roux.",
+          "a": "What is Velouté?"
+        },
+        {
+          "q": "This classic sauce blends tomatoes, aromatics, and stock.",
+          "a": "What is Tomate?"
+        },
+        {
+          "q": "This French chef codified the classic five mother sauces.",
+          "a": "Who is Auguste Escoffier?"
+        },
+        {
+          "q": "This equal-parts butter-and-flour mixture thickens most mother sauces.",
+          "a": "What is a roux?"
+        },
+        {
+          "q": "Adding heavy cream and mustard to Béchamel creates this cheese sauce.",
+          "a": "What is Mornay?"
+        },
+        {
+          "q": "This small sauce adds capers, pickles, and herbs to Velouté.",
+          "a": "What is Ravigote?"
+        },
+        {
+          "q": "This culinary text popularized classic French sauces in 1903.",
+          "a": "What is Le Guide Culinaire?"
+        }
+      ]
+    },
+    {
+      "id": "t05-03",
+      "shortName": "World Cheeses",
+      "fullName": "World Cheeses",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This soft French cheese has a bloomy white rind.",
+          "a": "What is Brie?"
+        },
+        {
+          "q": "This hard Italian cheese is grated over pasta.",
+          "a": "What is Parmigiano-Reggiano?"
+        },
+        {
+          "q": "This sharp English cheese is often aged in caves.",
+          "a": "What is Cheddar?"
+        },
+        {
+          "q": "This Greek cheese is brined and crumbly.",
+          "a": "What is Feta?"
+        },
+        {
+          "q": "This fresh Italian cheese is central to Margherita pizza.",
+          "a": "What is Mozzarella?"
+        },
+        {
+          "q": "This Spanish sheep's milk cheese pairs with quince paste.",
+          "a": "What is Manchego?"
+        },
+        {
+          "q": "This Dutch cheese is often coated in yellow or red wax.",
+          "a": "What is Gouda?"
+        },
+        {
+          "q": "This French blue cheese is aged in caves.",
+          "a": "What is Roquefort?"
+        },
+        {
+          "q": "This Swiss cheese is famous for melting in fondue.",
+          "a": "What is Gruyère?"
+        },
+        {
+          "q": "This creamy Italian cheese is used in tiramisu.",
+          "a": "What is Mascarpone?"
+        }
+      ]
+    },
+    {
+      "id": "t05-04",
+      "shortName": "Pasta Shapes",
+      "fullName": "Pasta Shapes",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "These tube-shaped pastas are classic for baked dishes.",
+          "a": "What is Ziti?"
+        },
+        {
+          "q": "These small 'little ear' pastas come from Puglia.",
+          "a": "What is Orecchiette?"
+        },
+        {
+          "q": "These ribbon-like pastas are wider than spaghetti.",
+          "a": "What is Fettuccine?"
+        },
+        {
+          "q": "These corkscrew pastas hold chunky sauces well.",
+          "a": "What is Fusilli?"
+        },
+        {
+          "q": "These hollow Roman pastas are thicker than bucatini.",
+          "a": "What is Rigatoni?"
+        },
+        {
+          "q": "These bow-tie-shaped pastas are called 'butterflies' in Italian.",
+          "a": "What is Farfalle?"
+        },
+        {
+          "q": "These stuffed pillows are classic in Emilia-Romagna.",
+          "a": "What is Tortellini?"
+        },
+        {
+          "q": "These thin, long strands are thinner than spaghetti.",
+          "a": "What is Capellini?"
+        },
+        {
+          "q": "These shell-shaped pastas are named after seashells.",
+          "a": "What is Conchiglie?"
+        },
+        {
+          "q": "These flat sheets are layered in baked dishes.",
+          "a": "What is Lasagna?"
+        }
+      ]
+    },
+    {
+      "id": "t05-05",
+      "shortName": "Distilled Spirits",
+      "fullName": "Distilled Spirits",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This clear spirit is distilled from fermented grain and flavored with juniper.",
+          "a": "What is gin?"
+        },
+        {
+          "q": "This Mexican spirit must be made from blue Weber agave.",
+          "a": "What is tequila?"
+        },
+        {
+          "q": "This spirit is distilled from sugarcane molasses or juice.",
+          "a": "What is rum?"
+        },
+        {
+          "q": "This American whiskey must be made from at least 51% corn.",
+          "a": "What is bourbon?"
+        },
+        {
+          "q": "This grape-based spirit is distilled from wine.",
+          "a": "What is brandy?"
+        },
+        {
+          "q": "This clear spirit is distilled to high proof with neutral flavor.",
+          "a": "What is vodka?"
+        },
+        {
+          "q": "This French brandy comes from a specific region near Cognac.",
+          "a": "What is Cognac?"
+        },
+        {
+          "q": "This smoky spirit is distilled in smoky agave pits in Mexico.",
+          "a": "What is mezcal?"
+        },
+        {
+          "q": "This spirit is aged in charred oak barrels in Scotland.",
+          "a": "What is Scotch?"
+        },
+        {
+          "q": "This herbal Italian liqueur is often served as a digestif.",
+          "a": "What is amaro?"
+        }
+      ]
+    },
+    {
+      "id": "t05-06",
+      "shortName": "Michelin Stars",
+      "fullName": "Michelin Stars",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This French tire company publishes the famous restaurant guide.",
+          "a": "What is Michelin?"
+        },
+        {
+          "q": "This is the maximum number of stars a restaurant can earn.",
+          "a": "What is three?"
+        },
+        {
+          "q": "A three-star rating signifies 'exceptional cuisine, worth a special' this.",
+          "a": "What is journey?"
+        },
+        {
+          "q": "This country has more Michelin-starred restaurants per capita than most.",
+          "a": "What is Japan?"
+        },
+        {
+          "q": "This culinary term describes inspectors dining anonymously.",
+          "a": "What is anonymity?"
+        },
+        {
+          "q": "This French chef held three stars for decades in Lyon.",
+          "a": "Who is Paul Bocuse?"
+        },
+        {
+          "q": "This Spanish restaurant pioneered molecular gastronomy.",
+          "a": "What is elBulli?"
+        },
+        {
+          "q": "This award highlights sustainable gastronomy in the guide.",
+          "a": "What is Green Star?"
+        },
+        {
+          "q": "This city hosts the highest concentration of three-star spots in the U.S.",
+          "a": "What is New York?"
+        },
+        {
+          "q": "The guide originally launched in 1900 to encourage motorists to do this.",
+          "a": "What is drive?"
+        }
+      ]
+    },
+    {
+      "id": "t05-07",
+      "shortName": "Baking Leaveners",
+      "fullName": "Baking Leaveners",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This chemical leavener is sodium bicarbonate.",
+          "a": "What is baking soda?"
+        },
+        {
+          "q": "This leavener combines baking soda with an acid and starch.",
+          "a": "What is baking powder?"
+        },
+        {
+          "q": "This living fungus ferments sugars into carbon dioxide.",
+          "a": "What is yeast?"
+        },
+        {
+          "q": "This acidic byproduct of winemaking pairs with baking soda.",
+          "a": "What is cream of tartar?"
+        },
+        {
+          "q": "This sourdough starter relies on wild yeasts and these bacteria.",
+          "a": "What are lactic acid bacteria?"
+        },
+        {
+          "q": "This gas creates the rise in baked doughs.",
+          "a": "What is carbon dioxide?"
+        },
+        {
+          "q": "This physical leavener expands when water turns to vapor in ovens.",
+          "a": "What is steam?"
+        },
+        {
+          "q": "Beating egg whites traps this to leaven soufflés.",
+          "a": "What is air?"
+        },
+        {
+          "q": "This carbonate is also known as baker's ammonia.",
+          "a": "What is ammonium carbonate?"
+        },
+        {
+          "q": "This reaction happens when baking soda meets buttermilk.",
+          "a": "What is acid-base neutralization?"
+        }
+      ]
+    },
+    {
+      "id": "t05-08",
+      "shortName": "Fermentation Science",
+      "fullName": "Fermentation Science",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This mold inoculated on rice or soybeans starts miso and soy sauce.",
+          "a": "What is Koji?"
+        },
+        {
+          "q": "This yeast species drives most beer and bread fermentation.",
+          "a": "What is Saccharomyces cerevisiae?"
+        },
+        {
+          "q": "This acid gives yogurt and sauerkraut their tang.",
+          "a": "What is lactic acid?"
+        },
+        {
+          "q": "This bacteria converts ethanol into acetic acid in vinegar.",
+          "a": "What is Acetobacter?"
+        },
+        {
+          "q": "This symbiotic culture ferments sweet tea into kombucha.",
+          "a": "What is SCOBY?"
+        },
+        {
+          "q": "This process converts sugars into alcohol and CO2 without oxygen.",
+          "a": "What is alcoholic fermentation?"
+        },
+        {
+          "q": "This Korean dish relies on lacto-fermentation of vegetables.",
+          "a": "What is kimchi?"
+        },
+        {
+          "q": "This Japanese rice beverage uses koji and yeast.",
+          "a": "What is sake?"
+        },
+        {
+          "q": "This cheese-making enzyme curdles milk.",
+          "a": "What is rennet?"
+        },
+        {
+          "q": "This German law once limited beer ingredients to water, barley, and hops.",
+          "a": "What is Reinheitsgebot?"
+        }
+      ]
+    },
+    {
+      "id": "t05-09",
+      "shortName": "Native Grapes",
+      "fullName": "Native Grapes",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "This red grape is native to Burgundy and Pinot Noir's parent.",
+          "a": "What is Pinot Noir?"
+        },
+        {
+          "q": "This white grape is synonymous with Alsace and Germany.",
+          "a": "What is Riesling?"
+        },
+        {
+          "q": "This red grape anchors Rioja in Spain.",
+          "a": "What is Tempranillo?"
+        },
+        {
+          "q": "This Italian red grape defines Chianti.",
+          "a": "What is Sangiovese?"
+        },
+        {
+          "q": "This Argentine red grape originated in southwestern France.",
+          "a": "What is Malbec?"
+        },
+        {
+          "q": "This white grape dominates Chablis and Champagne blends.",
+          "a": "What is Chardonnay?"
+        },
+        {
+          "q": "This Portuguese grape is essential to Port wine.",
+          "a": "What is Touriga Nacional?"
+        },
+        {
+          "q": "This Greek white grape thrives on Santorini.",
+          "a": "What is Assyrtiko?"
+        },
+        {
+          "q": "This Austrian white grape is peppery and bright.",
+          "a": "What is Grüner Veltliner?"
+        },
+        {
+          "q": "This Georgian clay vessel is used to ferment skin-contact wines.",
+          "a": "What is Qvevri?"
+        }
+      ]
+    },
+    {
+      "id": "t05-10",
+      "shortName": "Curing Chemistry",
+      "fullName": "Curing Chemistry",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "This compound gives cured meats their pink color and prevents botulism.",
+          "a": "What is sodium nitrite?"
+        },
+        {
+          "q": "Osmosis draws out moisture when foods are packed in this.",
+          "a": "What is salt?"
+        },
+        {
+          "q": "This sugar is often paired with salt in bacon cures.",
+          "a": "What is sucrose?"
+        },
+        {
+          "q": "This preservative is added to curing salts as Prague Powder.",
+          "a": "What is sodium nitrate?"
+        },
+        {
+          "q": "Smoking deposits these compounds that add flavor and antioxidants.",
+          "a": "What are phenols?"
+        },
+        {
+          "q": "This bacterium is dangerous in improperly cured low-acid foods.",
+          "a": "What is Clostridium botulinum?"
+        },
+        {
+          "q": "This process soaks meat in a salt solution.",
+          "a": "What is brining?"
+        },
+        {
+          "q": "This Italian curing method uses salt, spices, and air-drying for pork belly.",
+          "a": "What is pancetta?"
+        },
+        {
+          "q": "This enzyme breaks down proteins during long aging.",
+          "a": "What is protease?"
+        },
+        {
+          "q": "This water-activity metric predicts microbial stability.",
+          "a": "What is Aw?"
+        }
+      ]
+    },
+    {
+      "id": "t05-11",
+      "shortName": "Smelly Cheeses",
+      "fullName": "Smelly Cheeses",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This French cheese is famous for being washed in brine and smelling intense.",
+          "a": "What is Époisses?"
+        },
+        {
+          "q": "This Belgian-Dutch cheese is notorious for its foot-like aroma.",
+          "a": "What is Limburger?"
+        },
+        {
+          "q": "This soft French cheese is often nicknamed 'stinky bishop' in lore.",
+          "a": "What is Camembert?"
+        },
+        {
+          "q": "This Norwegian whey cheese is sweet and caramel-like.",
+          "a": "What is Brunost?"
+        },
+        {
+          "q": "This Italian cheese is washed in grappa and grape skins.",
+          "a": "What is Ubriaco?"
+        },
+        {
+          "q": "This Swiss cheese is washed in white wine.",
+          "a": "What is Raclette?"
+        },
+        {
+          "q": "This French cheese has a pungent, washed orange rind.",
+          "a": "What is Munster?"
+        },
+        {
+          "q": "This process encourages surface bacteria that create strong aromas.",
+          "a": "What is rind washing?"
+        },
+        {
+          "q": "This Italian cheese is famous for its runny interior and strong smell.",
+          "a": "What is Taleggio?"
+        },
+        {
+          "q": "This British cheese is known as Stinking Bishop.",
+          "a": "What is Stinking Bishop?"
+        }
+      ]
+    },
+    {
+      "id": "t05-12",
+      "shortName": "Discontinued Cereals",
+      "fullName": "Discontinued Cereals",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This 1990s cereal featured colorful French toast crunch squares.",
+          "a": "What is French Toast Crunch?"
+        },
+        {
+          "q": "This chocolate-vanilla cereal had swirl-shaped puffs.",
+          "a": "What is Oreo O's?"
+        },
+        {
+          "q": "This cereal featured tiny waffle-shaped bites.",
+          "a": "What is Waffle Crisp?"
+        },
+        {
+          "q": "This frosted cereal had a famous 'cuckoo' bird mascot.",
+          "a": "What is Cocoa Puffs?"
+        },
+        {
+          "q": "This cereal featured rice puffs that popped.",
+          "a": "What is Rice Krispies?"
+        },
+        {
+          "q": "This frosted oat cereal used a leprechaun mascot.",
+          "a": "What is Lucky Charms?"
+        },
+        {
+          "q": "This retro cereal was marketed as 'breakfast of champions.'",
+          "a": "What is Wheaties?"
+        },
+        {
+          "q": "This cinnamon-sugar cereal uses square pillows.",
+          "a": "What is Cinnamon Toast Crunch?"
+        },
+        {
+          "q": "This cereal featured colorful fruit-flavored loops.",
+          "a": "What is Froot Loops?"
+        },
+        {
+          "q": "This bran cereal is known for raisins and flakes.",
+          "a": "What is Raisin Bran?"
+        }
+      ]
+    },
+    {
+      "id": "t05-13",
+      "shortName": "Jell-O Salads",
+      "fullName": "Jell-O Salads",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This gelatin dessert brand became synonymous with mid-century salads.",
+          "a": "What is Jell-O?"
+        },
+        {
+          "q": "This green gelatin dish often includes pineapple and cottage cheese.",
+          "a": "What is Watergate salad?"
+        },
+        {
+          "q": "This creamy whipped topping frequently binds retro gelatin molds.",
+          "a": "What is Cool Whip?"
+        },
+        {
+          "q": "This canned fruit is a staple in retro gelatin rings.",
+          "a": "What is pineapple?"
+        },
+        {
+          "q": "This dairy product is surprisingly common in 1960s gelatin salads.",
+          "a": "What is cottage cheese?"
+        },
+        {
+          "q": "This savory gelatin dish suspends meat or seafood in broth.",
+          "a": "What is aspic?"
+        },
+        {
+          "q": "This holiday gelatin side uses cranberry sauce.",
+          "a": "What is cranberry mold?"
+        },
+        {
+          "q": "This kitchen tool shapes gelatin into fluted rings.",
+          "a": "What is a Bundt pan?"
+        },
+        {
+          "q": "This condiment was once mixed into savory gelatin salads.",
+          "a": "What is mayonnaise?"
+        },
+        {
+          "q": "This decade saw peak gelatin-salad cookbooks.",
+          "a": "What is the 1970s?"
+        }
+      ]
+    },
+    {
+      "id": "t05-14",
+      "shortName": "Accidental Cocktails",
+      "fullName": "Accidental Cocktails",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This tequila-and-lime drink has multiple origin legends.",
+          "a": "What is a Margarita?"
+        },
+        {
+          "q": "This layered brunch drink mixes orange juice and sparkling wine.",
+          "a": "What is a Mimosa?"
+        },
+        {
+          "q": "This bartender-invented drink mixes gin, vermouth, and Campari.",
+          "a": "What is a Negroni?"
+        },
+        {
+          "q": "This mint, lime, rum, and soda drink hails from Cuba.",
+          "a": "What is a Mojito?"
+        },
+        {
+          "q": "This coffee-and-whiskey drink originated in Ireland.",
+          "a": "What is Irish Coffee?"
+        },
+        {
+          "q": "This vodka-and-tomato-juice drink is a brunch staple.",
+          "a": "What is a Bloody Mary?"
+        },
+        {
+          "q": "This whiskey, bitters, and sugar drink is a classic.",
+          "a": "What is an Old Fashioned?"
+        },
+        {
+          "q": "This rum, lime, and sugar cocktail is named after a mining engineer.",
+          "a": "What is a Daiquiri?"
+        },
+        {
+          "q": "This gin, lemon, and sugar cocktail is shaken over ice.",
+          "a": "What is a Tom Collins?"
+        },
+        {
+          "q": "This bourbon, mint, and sugar drink is a Derby staple.",
+          "a": "What is a Mint Julep?"
+        }
+      ]
+    },
+    {
+      "id": "t05-15",
+      "shortName": "Kitchen Screamers",
+      "fullName": "Kitchen Screamers",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This fiery British chef made kitchen yelling famous on TV.",
+          "a": "Who is Gordon Ramsay?"
+        },
+        {
+          "q": "This French callout means 'yes, chef' or 'heard.'",
+          "a": "What is oui chef?"
+        },
+        {
+          "q": "This phrase means everything is prepped and in its place.",
+          "a": "What is mise en place?"
+        },
+        {
+          "q": "This ticket rail holds orders in a busy kitchen.",
+          "a": "What is the pass?"
+        },
+        {
+          "q": "This person expedites plates and calls tickets.",
+          "a": "What is the expo?"
+        },
+        {
+          "q": "This kitchen station handles sauté pans.",
+          "a": "What is sauté?"
+        },
+        {
+          "q": "This station handles raw seafood and salads.",
+          "a": "What is garde manger?"
+        },
+        {
+          "q": "This high-pressure service window is the dinner rush.",
+          "a": "What is the rush?"
+        },
+        {
+          "q": "This term describes a kitchen running out of an item mid-service.",
+          "a": "What is 86'd?"
+        },
+        {
+          "q": "This French title means head chef.",
+          "a": "What is chef de cuisine?"
+        }
+      ]
+    },
+    {
+      "id": "t05-16",
+      "shortName": "Wild Peppers",
+      "fullName": "Wild Peppers",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This scale measures chili pepper pungency.",
+          "a": "What is Scoville?"
+        },
+        {
+          "q": "This compound causes the burning sensation in peppers.",
+          "a": "What is capsaicin?"
+        },
+        {
+          "q": "This tiny Mexican pepper packs serious heat.",
+          "a": "What is habanero?"
+        },
+        {
+          "q": "This pepper is used to make traditional Sriracha.",
+          "a": "What is jalapeño?"
+        },
+        {
+          "q": "This Indian chili was once among the world's hottest.",
+          "a": "What is ghost pepper?"
+        },
+        {
+          "q": "This super-hot cultivar was bred in South Carolina.",
+          "a": "What is Carolina Reaper?"
+        },
+        {
+          "q": "This mild pepper is stuffed or roasted whole.",
+          "a": "What is poblano?"
+        },
+        {
+          "q": "This dairy drink helps soothe capsaicin burn.",
+          "a": "What is milk?"
+        },
+        {
+          "q": "This Korean chili flake anchors kimchi.",
+          "a": "What is gochugaru?"
+        },
+        {
+          "q": "This smoked jalapeño is classic in adobo.",
+          "a": "What is chipotle?"
+        }
+      ]
+    },
+    {
+      "id": "t05-17",
+      "shortName": "State Fair Fryers",
+      "fullName": "State Fair Fryers",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This fair staple dips a hot dog in cornmeal batter and fries it.",
+          "a": "What is a corn dog?"
+        },
+        {
+          "q": "This fair dessert wraps a chocolate bar in batter.",
+          "a": "What is deep-fried Twinkie?"
+        },
+        {
+          "q": "This dairy treat is battered and fried until gooey.",
+          "a": "What is fried butter?"
+        },
+        {
+          "q": "This cookie is dipped in pancake batter and fried.",
+          "a": "What is deep-fried Oreo?"
+        },
+        {
+          "q": "This cooking method submerges food in hot oil.",
+          "a": "What is deep-frying?"
+        },
+        {
+          "q": "This neutral oil is common for high-heat frying.",
+          "a": "What is peanut oil?"
+        },
+        {
+          "q": "This fair treat spins sugar into clouds.",
+          "a": "What is cotton candy?"
+        },
+        {
+          "q": "This funnel-poured batter fries into crispy coils.",
+          "a": "What is funnel cake?"
+        },
+        {
+          "q": "This savory snack fries pickles in seasoned coating.",
+          "a": "What is fried pickles?"
+        },
+        {
+          "q": "This state fair in Dallas is famous for novelty fried foods.",
+          "a": "What is State Fair of Texas?"
+        }
+      ]
+    },
+    {
+      "id": "t05-18",
+      "shortName": "Butter Wars",
+      "fullName": "Butter Wars",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This spread was invented in France as a butter substitute.",
+          "a": "What is margarine?"
+        },
+        {
+          "q": "This yellow dye was once restricted in margarine laws.",
+          "a": "What is annatto?"
+        },
+        {
+          "q": "This dairy-fat percentage is the U.S. minimum for butter.",
+          "a": "What is 80%?"
+        },
+        {
+          "q": "This churning process separates fat from buttermilk.",
+          "a": "What is butter churning?"
+        },
+        {
+          "q": "This cultured butter is prized in French pastry.",
+          "a": "What is beurre de baratte?"
+        },
+        {
+          "q": "This clarified butter is central to Indian cooking.",
+          "a": "What is ghee?"
+        },
+        {
+          "q": "This U.S. state famously regulated margarine coloring for decades.",
+          "a": "What is Wisconsin?"
+        },
+        {
+          "q": "This oil is blended with butter in many spreads.",
+          "a": "What is canola oil?"
+        },
+        {
+          "q": "This compound gives butter its rich aroma.",
+          "a": "What is diacetyl?"
+        },
+        {
+          "q": "This French butter contains no added salt.",
+          "a": "What is beurre doux?"
+        }
+      ]
+    },
+    {
+      "id": "t05-19",
+      "shortName": "Arsenic Desserts",
+      "fullName": "Arsenic Desserts",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "This green pigment once colored candies and wallpapers.",
+          "a": "What is Paris green?"
+        },
+        {
+          "q": "This element is a toxic metalloid historically used in poisons.",
+          "a": "What is arsenic?"
+        },
+        {
+          "q": "This Victorian candy-coloring practice faced reforms in the 1800s.",
+          "a": "What is food adulteration?"
+        },
+        {
+          "q": "This 1906 U.S. law curbed unsafe food additives.",
+          "a": "What is the Pure Food and Drug Act?"
+        },
+        {
+          "q": "This copper-arsenic pigment was prized for vivid emerald shades.",
+          "a": "What is Scheele's green?"
+        },
+        {
+          "q": "This toxic metal was once used in pewter and paint.",
+          "a": "What is lead?"
+        },
+        {
+          "q": "This British chemist studied arsenic poisoning cases.",
+          "a": "What is Alfred Swaine Taylor?"
+        },
+        {
+          "q": "This Victorian baking powder substitute raised safety concerns.",
+          "a": "What is alum?"
+        },
+        {
+          "q": "This term describes deliberate tampering with food.",
+          "a": "What is adulteration?"
+        },
+        {
+          "q": "This agency regulates food safety in the United States.",
+          "a": "What is the FDA?"
+        }
+      ]
+    },
+    {
+      "id": "t05-20",
+      "shortName": "Garum Disasters",
+      "fullName": "Garum Disasters",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "This fermented fish sauce was a staple of ancient Roman kitchens.",
+          "a": "What is garum?"
+        },
+        {
+          "q": "This city was a major production center for Roman garum.",
+          "a": "What is Pompeii?"
+        },
+        {
+          "q": "This modern Southeast Asian sauce resembles garum.",
+          "a": "What is fish sauce?"
+        },
+        {
+          "q": "This Roman writer cataloged recipes using garum.",
+          "a": "Who is Apicius?"
+        },
+        {
+          "q": "These amphorae transported garum across the Mediterranean.",
+          "a": "What are amphorae?"
+        },
+        {
+          "q": "This process breaks down fish proteins using salt and enzymes.",
+          "a": "What is autolysis?"
+        },
+        {
+          "q": "This Vietnamese sauce is a close relative of garum.",
+          "a": "What is nuoc mam?"
+        },
+        {
+          "q": "This Roman province exported salted fish products.",
+          "a": "What is Hispania?"
+        },
+        {
+          "q": "This Roman naturalist wrote about garum in Naturalis Historia.",
+          "a": "Who is Pliny the Elder?"
+        },
+        {
+          "q": "This Italian condiment echoes ancient fermented fish sauces.",
+          "a": "What is colatura?"
+        }
+      ]
+    }
+  ],
+  "number": 5,
+  "description": "Sodas, cheeses, and sauces mixed with discontinued cereals, state fair fryers, and food lore."
+}

@@ -1,0 +1,988 @@
+{
+  "themeId": "theme-28",
+  "themeName": "Gardens, Dirt & Botany",
+  "categories": [
+    {
+      "id": "t28-01",
+      "shortName": "Photosynthesis",
+      "fullName": "Photosynthesis & Chlorophyll Function",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Green pigment absorbing light in chloroplasts.",
+          "a": "What is chlorophyll?"
+        },
+        {
+          "q": "Organelle where photosynthesis occurs.",
+          "a": "What is chloroplast?"
+        },
+        {
+          "q": "Inputs are CO2, water, and light.",
+          "a": "What is CO2 and water?"
+        },
+        {
+          "q": "Outputs are glucose and this gas.",
+          "a": "What is oxygen?"
+        },
+        {
+          "q": "Calvin cycle fixes carbon into sugars.",
+          "a": "What is Calvin cycle?"
+        },
+        {
+          "q": "Stomata regulate gas exchange on leaves.",
+          "a": "What is stomata?"
+        },
+        {
+          "q": "Thylakoid membranes host light reactions.",
+          "a": "What is thylakoid?"
+        },
+        {
+          "q": "ATP and NADPH power sugar synthesis.",
+          "a": "What is ATP/NADPH?"
+        },
+        {
+          "q": "Red and blue wavelengths drive rates.",
+          "a": "What is wavelengths?"
+        },
+        {
+          "q": "Autotrophs produce their own food.",
+          "a": "What is autotrophs?"
+        }
+      ]
+    },
+    {
+      "id": "t28-02",
+      "shortName": "Tree Types",
+      "fullName": "Deciduous vs. Coniferous Trees",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Trees shedding leaves seasonally.",
+          "a": "What is deciduous?"
+        },
+        {
+          "q": "Cone-bearing trees often evergreen.",
+          "a": "What is coniferous?"
+        },
+        {
+          "q": "Needles reduce water loss in winter.",
+          "a": "What is needles?"
+        },
+        {
+          "q": "Autumn colors emerge as chlorophyll fades.",
+          "a": "What is carotenoids?"
+        },
+        {
+          "q": "Oaks and maples are common hardwoods.",
+          "a": "What is hardwoods?"
+        },
+        {
+          "q": "Pines and spruces are common softwoods.",
+          "a": "What is softwoods?"
+        },
+        {
+          "q": "Cambium adds annual growth rings.",
+          "a": "What is rings?"
+        },
+        {
+          "q": "Bark protects inner phloem transport.",
+          "a": "What is bark?"
+        },
+        {
+          "q": "Resin defends conifers against pests.",
+          "a": "What is resin?"
+        },
+        {
+          "q": "Temperate forests mix both types.",
+          "a": "What is temperate?"
+        }
+      ]
+    },
+    {
+      "id": "t28-03",
+      "shortName": "Plant Parts",
+      "fullName": "The Parts of a Flowering Plant",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Anchors plants and absorbs water/minerals.",
+          "a": "What is roots?"
+        },
+        {
+          "q": "Xylem transports water upward.",
+          "a": "What is xylem?"
+        },
+        {
+          "q": "Phloem moves sugars from leaves.",
+          "a": "What is phloem?"
+        },
+        {
+          "q": "Primary site of photosynthesis.",
+          "a": "What is leaves?"
+        },
+        {
+          "q": "Reproductive structure of angiosperms.",
+          "a": "What is flower?"
+        },
+        {
+          "q": "Pollen-producing male stamen part.",
+          "a": "What is anther?"
+        },
+        {
+          "q": "Ovary matures into this structure.",
+          "a": "What is fruit?"
+        },
+        {
+          "q": "Petals attract pollinators with color/scent.",
+          "a": "What is petals?"
+        },
+        {
+          "q": "Nodes are stem points where leaves attach.",
+          "a": "What is nodes?"
+        },
+        {
+          "q": "Meristems drive ongoing growth.",
+          "a": "What is meristem?"
+        }
+      ]
+    },
+    {
+      "id": "t28-04",
+      "shortName": "Soil Horizons",
+      "fullName": "Soil Horizons: Topsoil, Subsoil & Bedrock",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Organic litter layer at the surface.",
+          "a": "What is O horizon?"
+        },
+        {
+          "q": "Dark mineral-rich topsoil layer.",
+          "a": "What is A horizon?"
+        },
+        {
+          "q": "Subsoil accumulating leached minerals.",
+          "a": "What is B horizon?"
+        },
+        {
+          "q": "Weathered parent rock material.",
+          "a": "What is C horizon?"
+        },
+        {
+          "q": "Unweathered rock beneath soil.",
+          "a": "What is bedrock?"
+        },
+        {
+          "q": "Humus holds moisture and nutrients.",
+          "a": "What is humus?"
+        },
+        {
+          "q": "Loam balances sand, silt, and clay.",
+          "a": "What is loam?"
+        },
+        {
+          "q": "Soil pH controls nutrient availability.",
+          "a": "What is pH?"
+        },
+        {
+          "q": "Earthworms and microbes aerate soil.",
+          "a": "What is aeration?"
+        },
+        {
+          "q": "Erosion strips fertile topsoil.",
+          "a": "What is erosion?"
+        }
+      ]
+    },
+    {
+      "id": "t28-05",
+      "shortName": "Carnivorous Plants",
+      "fullName": "Carnivorous Plants (Pitchers & Venus Flytraps)",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Snap-trap native to Carolinas wetlands.",
+          "a": "What is Venus flytrap?"
+        },
+        {
+          "q": "Pitfall traps digest insects in fluid.",
+          "a": "What is pitcher plant?"
+        },
+        {
+          "q": "Sticky tentacles trap prey on leaves.",
+          "a": "What is sundew?"
+        },
+        {
+          "q": "Evolution adapts to nutrient-poor bogs.",
+          "a": "What is nitrogen?"
+        },
+        {
+          "q": "Trigger hairs sense repeated touch.",
+          "a": "What is trigger hairs?"
+        },
+        {
+          "q": "Enzymes break down arthropod proteins.",
+          "a": "What is enzymes?"
+        },
+        {
+          "q": "Bladderworts use suction traps underwater.",
+          "a": "What is bladderwort?"
+        },
+        {
+          "q": "Bog acidity slows decomposition.",
+          "a": "What is peat?"
+        },
+        {
+          "q": "Pollinators are kept away from traps.",
+          "a": "What is pollination?"
+        },
+        {
+          "q": "Poaching threatens wild populations.",
+          "a": "What is conservation?"
+        }
+      ]
+    },
+    {
+      "id": "t28-06",
+      "shortName": "Seed Plants",
+      "fullName": "Gymnosperms vs. Angiosperms",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Flowering plants producing enclosed seeds.",
+          "a": "What is angiosperms?"
+        },
+        {
+          "q": "Naked-seed plants like pines and cycads.",
+          "a": "What is gymnosperms?"
+        },
+        {
+          "q": "Monocots have one seed leaf; dicots two.",
+          "a": "What is cotyledons?"
+        },
+        {
+          "q": "Double fertilization occurs in angiosperms.",
+          "a": "What is fertilization?"
+        },
+        {
+          "q": "Endosperm nourishes developing embryos.",
+          "a": "What is endosperm?"
+        },
+        {
+          "q": "Wind carries most conifer pollen.",
+          "a": "What is anemophily?"
+        },
+        {
+          "q": "Ginkgo is a sole surviving lineage.",
+          "a": "What is Ginkgo?"
+        },
+        {
+          "q": "Fruits aid seed dispersal by animals.",
+          "a": "What is dispersal?"
+        },
+        {
+          "q": "Vascular tissue enables tall growth.",
+          "a": "What is vascular?"
+        },
+        {
+          "q": "Grasses are major monocot crops.",
+          "a": "What is grasses?"
+        }
+      ]
+    },
+    {
+      "id": "t28-07",
+      "shortName": "Nitrogen Fixation",
+      "fullName": "Nitrogen Fixation & Rhizobia Bacteria",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Converts atmospheric N2 into ammonia.",
+          "a": "What is nitrogen fixation?"
+        },
+        {
+          "q": "Symbiotic bacteria in legume root nodules.",
+          "a": "What is Rhizobium?"
+        },
+        {
+          "q": "Enzyme complex requiring anaerobic care.",
+          "a": "What is nitrogenase?"
+        },
+        {
+          "q": "Industrial equivalent of fixation.",
+          "a": "What is Haber-Bosch?"
+        },
+        {
+          "q": "Nitrification converts ammonia to nitrates.",
+          "a": "What is nitrification?"
+        },
+        {
+          "q": "Legumes like clover and soy host nodules.",
+          "a": "What is legumes?"
+        },
+        {
+          "q": "Denitrification returns N2 to air.",
+          "a": "What is denitrification?"
+        },
+        {
+          "q": "Crop rotation replenishes soil nitrogen.",
+          "a": "What is rotation?"
+        },
+        {
+          "q": "Lightning also fixes trace nitrogen.",
+          "a": "What is lightning?"
+        },
+        {
+          "q": "Excess runoff fuels algal blooms.",
+          "a": "What is eutrophication?"
+        }
+      ]
+    },
+    {
+      "id": "t28-08",
+      "shortName": "Ethnobotany",
+      "fullName": "Ethnobotany & Historical Herbalism",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Study of people-plant relationships.",
+          "a": "What is ethnobotany?"
+        },
+        {
+          "q": "Willow bark inspired aspirin chemistry.",
+          "a": "What is salicin?"
+        },
+        {
+          "q": "Cinchona bark yielded antimalarial quinine.",
+          "a": "What is quinine?"
+        },
+        {
+          "q": "Voucher specimens document field claims.",
+          "a": "What is herbarium?"
+        },
+        {
+          "q": "Alkaloids and terpenes drive bioactivity.",
+          "a": "What is metabolites?"
+        },
+        {
+          "q": "Traditional knowledge guides bioprospecting.",
+          "a": "What is ethics?"
+        },
+        {
+          "q": "Domestication altered wild traits.",
+          "a": "What is selection?"
+        },
+        {
+          "q": "Dosage safety varies widely by species.",
+          "a": "What is toxicity?"
+        },
+        {
+          "q": "Dye, fiber, and food uses overlap.",
+          "a": "What is uses?"
+        },
+        {
+          "q": "Oral histories preserve local taxonomy.",
+          "a": "What is taxonomy?"
+        }
+      ]
+    },
+    {
+      "id": "t28-09",
+      "shortName": "Mycorrhizal Networks",
+      "fullName": "Mycorrhizal Fungal Networks & Forest Communication",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Symbiosis between fungi and plant roots.",
+          "a": "What is mycorrhiza?"
+        },
+        {
+          "q": "Hyphae expand nutrient absorption reach.",
+          "a": "What is hyphae?"
+        },
+        {
+          "q": "Ectomycorrhizae sheath tree roots externally.",
+          "a": "What is ectomycorrhiza?"
+        },
+        {
+          "q": "Arbuscular fungi penetrate cortical cells.",
+          "a": "What is arbuscular?"
+        },
+        {
+          "q": "Plants trade carbon for phosphorus/water.",
+          "a": "What is exchange?"
+        },
+        {
+          "q": "Chemical signals can move along networks.",
+          "a": "What is signaling?"
+        },
+        {
+          "q": "Soil carbon storage links to fungi.",
+          "a": "What is carbon?"
+        },
+        {
+          "q": "Disturbance and logging disrupt hyphae.",
+          "a": "What is disturbance?"
+        },
+        {
+          "q": "Isotope tracers test resource transfer.",
+          "a": "What is tracers?"
+        },
+        {
+          "q": "Forestry weighs fungal health in planting.",
+          "a": "What is reforestation?"
+        }
+      ]
+    },
+    {
+      "id": "t28-10",
+      "shortName": "C4 vs. CAM",
+      "fullName": "C4 vs. CAM Plant Photosynthetic Adaptations",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Separates carbon fixation spatially in cells.",
+          "a": "What is C4?"
+        },
+        {
+          "q": "Separates carbon fixation temporally by night.",
+          "a": "What is CAM?"
+        },
+        {
+          "q": "PEP carboxylase reduces photorespiration.",
+          "a": "What is PEP carboxylase?"
+        },
+        {
+          "q": "Corn and sugarcane are classic C4 crops.",
+          "a": "What is maize?"
+        },
+        {
+          "q": "Cacti and agaves use CAM pathways.",
+          "a": "What is CAM?"
+        },
+        {
+          "q": "Nighttime stomata cut desert water loss.",
+          "a": "What is transpiration?"
+        },
+        {
+          "q": "Bundle sheath cells hold Rubisco in C4.",
+          "a": "What is bundle sheath?"
+        },
+        {
+          "q": "Hot, sunny climates favor C4 advantage.",
+          "a": "What is heat?"
+        },
+        {
+          "q": "Malate stores carbon overnight in CAM.",
+          "a": "What is malate?"
+        },
+        {
+          "q": "Water-use efficiency rises in arid zones.",
+          "a": "What is WUE?"
+        }
+      ]
+    },
+    {
+      "id": "t28-11",
+      "shortName": "Corpse Flowers",
+      "fullName": "Plants That Smell Like Rotting Corpses to Attract Flies",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Titan arum blooms rarely in cultivation.",
+          "a": "What is Titan arum?"
+        },
+        {
+          "q": "Carrion scents mimic decaying flesh.",
+          "a": "What is mimicry?"
+        },
+        {
+          "q": "Heat helps volatilize pungent compounds.",
+          "a": "What is thermogenesis?"
+        },
+        {
+          "q": "Beetles and flies pollinate instead of bees.",
+          "a": "What is flies?"
+        },
+        {
+          "q": "Botanic gardens announce blooms live.",
+          "a": "What is crowds?"
+        },
+        {
+          "q": "Spadix towers above the spathe.",
+          "a": "What is spadix?"
+        },
+        {
+          "q": "Rafflesia is another famous odoriferous genus.",
+          "a": "What is Rafflesia?"
+        },
+        {
+          "q": "Ventilation tests staff endurance.",
+          "a": "What is airflow?"
+        },
+        {
+          "q": "Blooms last only a few days.",
+          "a": "What is brief?"
+        },
+        {
+          "q": "Conservation protects native forests.",
+          "a": "What is habitat?"
+        }
+      ]
+    },
+    {
+      "id": "t28-12",
+      "shortName": "Murder Trees",
+      "fullName": "Trees That Try to Murder Other Trees with Toxic Roots",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Chemical warfare among plants.",
+          "a": "What is allelopathy?"
+        },
+        {
+          "q": "Black walnut releases juglone compounds.",
+          "a": "What is juglone?"
+        },
+        {
+          "q": "Canopy shade starves understory seedlings.",
+          "a": "What is shading?"
+        },
+        {
+          "q": "Root competition claims soil moisture.",
+          "a": "What is competition?"
+        },
+        {
+          "q": "Eucalyptus oils deter some neighbors.",
+          "a": "What is oils?"
+        },
+        {
+          "q": "Gardeners check planting compatibility.",
+          "a": "What is spacing?"
+        },
+        {
+          "q": "Soil microbes degrade toxins over time.",
+          "a": "What is microbes?"
+        },
+        {
+          "q": "Forest succession shifts dominant canopies.",
+          "a": "What is succession?"
+        },
+        {
+          "q": "Invasives often wield strong allelopathy.",
+          "a": "What is invasives?"
+        },
+        {
+          "q": "Composting tests safe residue use.",
+          "a": "What is compost?"
+        }
+      ]
+    },
+    {
+      "id": "t28-13",
+      "shortName": "Fern Mania",
+      "fullName": "The Great Victorian Fern Mania (Pteridomania)",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Wardian cases kept ferns alive indoors.",
+          "a": "What is Wardian case?"
+        },
+        {
+          "q": "Spores replace seeds in fern reproduction.",
+          "a": "What is spores?"
+        },
+        {
+          "q": "Fronds unfurl from coiled fiddleheads.",
+          "a": "What is fiddlehead?"
+        },
+        {
+          "q": "Parlor decor embraced lush greenery.",
+          "a": "What is decor?"
+        },
+        {
+          "q": "Coal soot challenged urban gardens.",
+          "a": "What is pollution?"
+        },
+        {
+          "q": "Collectors pressed fronds in albums.",
+          "a": "What is albums?"
+        },
+        {
+          "q": "Botanical illustration boomed alongside.",
+          "a": "What is illustration?"
+        },
+        {
+          "q": "Shade and humidity remain essential.",
+          "a": "What is humidity?"
+        },
+        {
+          "q": "Overcollecting strained some cliffs.",
+          "a": "What is harvesting?"
+        },
+        {
+          "q": "Ferns predate flowering plants.",
+          "a": "What is ancient?"
+        }
+      ]
+    },
+    {
+      "id": "t28-14",
+      "shortName": "Stinging Plants",
+      "fullName": "Plants You Shouldn't Touch Unless You Want Intense Pain",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Silica hairs inject irritants on contact.",
+          "a": "What is trichomes?"
+        },
+        {
+          "q": "Stinging nettle is a classic example.",
+          "a": "What is nettle?"
+        },
+        {
+          "q": "Gympie-gympie delivers notorious stings.",
+          "a": "What is Dendrocnide?"
+        },
+        {
+          "q": "Gloves and long sleeves protect hikers.",
+          "a": "What is PPE?"
+        },
+        {
+          "q": "Cooking neutralizes nettle stings for soup.",
+          "a": "What is cooking?"
+        },
+        {
+          "q": "Histamine and acids trigger burning.",
+          "a": "What is irritation?"
+        },
+        {
+          "q": "Trails warn around dense patches.",
+          "a": "What is signage?"
+        },
+        {
+          "q": "Rinsing avoids spreading fibers.",
+          "a": "What is rinsing?"
+        },
+        {
+          "q": "Defense deters mammalian browsers.",
+          "a": "What is defense?"
+        },
+        {
+          "q": "Botanical ID prevents mistakes.",
+          "a": "What is ID?"
+        }
+      ]
+    },
+    {
+      "id": "t28-15",
+      "shortName": "Giant Pumpkins",
+      "fullName": "Giant Pumpkins That Weigh as Much as a Sedan",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Atlantic Giant cultivars dominate weigh-offs.",
+          "a": "What is Atlantic Giant?"
+        },
+        {
+          "q": "Pruning directs energy to one fruit.",
+          "a": "What is pruning?"
+        },
+        {
+          "q": "Hand pollination ensures clean genetics.",
+          "a": "What is pollination?"
+        },
+        {
+          "q": "Deep loam and irrigation fuel growth.",
+          "a": "What is irrigation?"
+        },
+        {
+          "q": "Crane rigging moves contest winners.",
+          "a": "What is cranes?"
+        },
+        {
+          "q": "Hollow interiors can rot if cracked.",
+          "a": "What is rot?"
+        },
+        {
+          "q": "Shade tarps prevent sunscald.",
+          "a": "What is shade?"
+        },
+        {
+          "q": "Autumn fairs host official scales.",
+          "a": "What is weigh-off?"
+        },
+        {
+          "q": "Seed lines trade among growers.",
+          "a": "What is seeds?"
+        },
+        {
+          "q": "Boat races repurpose giant shells.",
+          "a": "What is regattas?"
+        }
+      ]
+    },
+    {
+      "id": "t28-16",
+      "shortName": "Alnwick Poison Garden",
+      "fullName": "The Poison Garden of Alnwick Castle",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Caged beds highlight toxic and controlled flora.",
+          "a": "What is cages?"
+        },
+        {
+          "q": "Warning signs educate visitors on hazards.",
+          "a": "What is education?"
+        },
+        {
+          "q": "Guided tours enforce strict no-touch rules.",
+          "a": "What is rules?"
+        },
+        {
+          "q": "Nightshade and hemlock appear in collections.",
+          "a": "What is toxins?"
+        },
+        {
+          "q": "Pharmacognosy traces medicine-poison lines.",
+          "a": "What is dosage?"
+        },
+        {
+          "q": "Locks secure restricted narcotics.",
+          "a": "What is security?"
+        },
+        {
+          "q": "Northumberland estate hosts the garden.",
+          "a": "What is Northumberland?"
+        },
+        {
+          "q": "Labels note historical uses and risks.",
+          "a": "What is labels?"
+        },
+        {
+          "q": "Staff wear protective gear when pruning.",
+          "a": "What is PPE?"
+        },
+        {
+          "q": "Curiosity drives steady attendance.",
+          "a": "What is tourism?"
+        }
+      ]
+    },
+    {
+      "id": "t28-17",
+      "shortName": "Invasive Kudzu",
+      "fullName": "Invasive Weeds That Literally Ate Southern Towns",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Fast-growing vine introduced for erosion control.",
+          "a": "What is kudzu?"
+        },
+        {
+          "q": "Smothers trees by blocking sunlight.",
+          "a": "What is canopy?"
+        },
+        {
+          "q": "Goats and herbicides are used in control.",
+          "a": "What is management?"
+        },
+        {
+          "q": "Propagates via runners and rhizomes.",
+          "a": "What is rhizomes?"
+        },
+        {
+          "q": "Warm climates extend growing seasons.",
+          "a": "What is climate?"
+        },
+        {
+          "q": "Invasive species outcompete natives.",
+          "a": "What is invasive?"
+        },
+        {
+          "q": "Repeated cuts exhaust root reserves.",
+          "a": "What is persistence?"
+        },
+        {
+          "q": "Utility corridors need clearing.",
+          "a": "What is right-of-way?"
+        },
+        {
+          "q": "Ecological restoration takes years.",
+          "a": "What is restoration?"
+        },
+        {
+          "q": "Early detection prevents spread.",
+          "a": "What is biosecurity?"
+        }
+      ]
+    },
+    {
+      "id": "t28-18",
+      "shortName": "Spite Trees",
+      "fullName": "Trees Named After Historical Figures Out of Spite",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Eponyms commemorate or mock people.",
+          "a": "What is eponyms?"
+        },
+        {
+          "q": "Botanical codes govern Latin names.",
+          "a": "What is ICN?"
+        },
+        {
+          "q": "Archives trace dedication disputes.",
+          "a": "What is archives?"
+        },
+        {
+          "q": "Civic parks sometimes rename groves.",
+          "a": "What is naming?"
+        },
+        {
+          "q": "Satire appears in pamphlets and plaques.",
+          "a": "What is satire?"
+        },
+        {
+          "q": "Longevity outlasts political careers.",
+          "a": "What is time?"
+        },
+        {
+          "q": "Taxonomists weigh priority rules.",
+          "a": "What is priority?"
+        },
+        {
+          "q": "Local lore colors historic trees.",
+          "a": "What is lore?"
+        },
+        {
+          "q": "Conservation protects aging specimens.",
+          "a": "What is preservation?"
+        },
+        {
+          "q": "Context clarifies intent.",
+          "a": "What is history?"
+        }
+      ]
+    },
+    {
+      "id": "t28-19",
+      "shortName": "Seed Bombs",
+      "fullName": "Guerilla Gardeners Dropping Seed Bombs on Luxury Condos",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Clay, compost, and seeds pressed into balls.",
+          "a": "What is seed ball?"
+        },
+        {
+          "q": "Native wildflowers support pollinators.",
+          "a": "What is natives?"
+        },
+        {
+          "q": "Property laws govern unauthorized planting.",
+          "a": "What is trespassing?"
+        },
+        {
+          "q": "Rain dissolves clay to aid germination.",
+          "a": "What is germination?"
+        },
+        {
+          "q": "Avoid invasive seed mixes in bombs.",
+          "a": "What is invasives?"
+        },
+        {
+          "q": "Urban vacant lots see community drops.",
+          "a": "What is guerrilla gardening?"
+        },
+        {
+          "q": "Moisture timing shapes survival rates.",
+          "a": "What is timing?"
+        },
+        {
+          "q": "Soil prep still beats tossing.",
+          "a": "What is soil?"
+        },
+        {
+          "q": "Civic projects partner with cities.",
+          "a": "What is partnerships?"
+        },
+        {
+          "q": "Ecology rewards patience.",
+          "a": "What is ecology?"
+        }
+      ]
+    },
+    {
+      "id": "t28-20",
+      "shortName": "Zombie Fungi",
+      "fullName": "Fungi That Turn Ants into Real-Life Zombies",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Parasitic fungi alter host climbing behavior.",
+          "a": "What is Ophiocordyceps?"
+        },
+        {
+          "q": "Spore release peaks at optimal humidity.",
+          "a": "What is humidity?"
+        },
+        {
+          "q": "Hyperparasites can infect the fungus itself.",
+          "a": "What is hyperparasite?"
+        },
+        {
+          "q": "Mycelia colonize tissues before fruiting.",
+          "a": "What is fruiting body?"
+        },
+        {
+          "q": "Host specificity narrows affected species.",
+          "a": "What is specificity?"
+        },
+        {
+          "q": "Forest floors recycle insect biomass.",
+          "a": "What is decomposition?"
+        },
+        {
+          "q": "Genomics maps neuroactive compounds.",
+          "a": "What is genomics?"
+        },
+        {
+          "q": "Field studies track canopy microclimates.",
+          "a": "What is microclimate?"
+        },
+        {
+          "q": "Fiction borrows the premise widely.",
+          "a": "What is pop culture?"
+        },
+        {
+          "q": "Natural checks keep outbreaks bounded.",
+          "a": "What is balance?"
+        }
+      ]
+    }
+  ],
+  "number": 28,
+  "description": "Photosynthesis, soil, and forests mixed with corpse flowers, giant pumpkins, and kudzu."
+}

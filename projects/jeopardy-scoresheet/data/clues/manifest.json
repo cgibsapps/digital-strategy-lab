@@ -1,0 +1,578 @@
+{
+  "version": 1,
+  "themeCount": 30,
+  "categoryCount": 594,
+  "clueCount": 5940,
+  "themes": [
+    {
+      "themeId": "theme-01",
+      "number": 1,
+      "name": "History, Power & Civics",
+      "description": "Timelines, treaties, and courts alongside cabinet oddities, scandals, and bizarre laws.",
+      "shardFile": "theme-01-history-power-civics.json",
+      "categoryCount": 20,
+      "clueCount": 200,
+      "difficultyCounts": {
+        "easy": 6,
+        "medium": 6,
+        "hard": 4,
+        "very hard": 4
+      },
+      "styleCounts": {
+        "classic": 10,
+        "wildcard": 10
+      }
+    },
+    {
+      "themeId": "theme-02",
+      "number": 2,
+      "name": "Screen & Stage",
+      "description": "Actors, directors, and theater staples mixed with casting mishaps, props, and backstage lore.",
+      "shardFile": "theme-02-screen-and-stage.json",
+      "categoryCount": 20,
+      "clueCount": 200,
+      "difficultyCounts": {
+        "easy": 6,
+        "medium": 6,
+        "hard": 4,
+        "very hard": 4
+      },
+      "styleCounts": {
+        "classic": 10,
+        "wildcard": 10
+      }
+    },
+    {
+      "themeId": "theme-03",
+      "number": 3,
+      "name": "Sound, Mic & Groove",
+      "description": "Genres, charts, and legends paired with Lil rappers, one hit wonders, and misheard lyrics.",
+      "shardFile": "theme-03-sound-mic-and-groove.json",
+      "categoryCount": 20,
+      "clueCount": 200,
+      "difficultyCounts": {
+        "easy": 6,
+        "medium": 6,
+        "hard": 4,
+        "very hard": 4
+      },
+      "styleCounts": {
+        "classic": 10,
+        "wildcard": 10
+      }
+    },
+    {
+      "themeId": "theme-04",
+      "number": 4,
+      "name": "World Map & Local Lore",
+      "description": "Bodies of water, capitals, and borders alongside odd town names and roadside giants.",
+      "shardFile": "theme-04-world-map-and-local-lore.json",
+      "categoryCount": 20,
+      "clueCount": 200,
+      "difficultyCounts": {
+        "easy": 6,
+        "medium": 6,
+        "hard": 4,
+        "very hard": 4
+      },
+      "styleCounts": {
+        "classic": 10,
+        "wildcard": 10
+      }
+    },
+    {
+      "themeId": "theme-05",
+      "number": 5,
+      "name": "Kitchen, Pantry & Pour",
+      "description": "Sodas, cheeses, and sauces mixed with discontinued cereals, state fair fryers, and food lore.",
+      "shardFile": "theme-05-kitchen-pantry-and-pour.json",
+      "categoryCount": 20,
+      "clueCount": 200,
+      "difficultyCounts": {
+        "easy": 6,
+        "medium": 6,
+        "hard": 4,
+        "very hard": 4
+      },
+      "styleCounts": {
+        "classic": 10,
+        "wildcard": 10
+      }
+    },
+    {
+      "themeId": "theme-06",
+      "number": 6,
+      "name": "Science, Sky & Stuff",
+      "description": "Elements, space, and biology alongside lab mishaps, dream discoveries, and paradoxes.",
+      "shardFile": "theme-06-science-sky-and-stuff.json",
+      "categoryCount": 20,
+      "clueCount": 200,
+      "difficultyCounts": {
+        "easy": 6,
+        "medium": 6,
+        "hard": 4,
+        "very hard": 4
+      },
+      "styleCounts": {
+        "classic": 10,
+        "wildcard": 10
+      }
+    },
+    {
+      "themeId": "theme-07",
+      "number": 7,
+      "name": "Play, Courts & Odds",
+      "description": "Leagues, tournaments, and records mixed with mascots, superstitions, and rule oddities.",
+      "shardFile": "theme-07-play-courts-and-odds.json",
+      "categoryCount": 20,
+      "clueCount": 200,
+      "difficultyCounts": {
+        "easy": 6,
+        "medium": 6,
+        "hard": 4,
+        "very hard": 4
+      },
+      "styleCounts": {
+        "classic": 10,
+        "wildcard": 10
+      }
+    },
+    {
+      "themeId": "theme-08",
+      "number": 8,
+      "name": "Pages, Quotes & Grammar",
+      "description": "Authors, grammar, and classic lines paired with writer feuds, typos, and rejected hits.",
+      "shardFile": "theme-08-pages-quotes-and-grammar.json",
+      "categoryCount": 20,
+      "clueCount": 200,
+      "difficultyCounts": {
+        "easy": 6,
+        "medium": 6,
+        "hard": 4,
+        "very hard": 4
+      },
+      "styleCounts": {
+        "classic": 10,
+        "wildcard": 10
+      }
+    },
+    {
+      "themeId": "theme-09",
+      "number": 9,
+      "name": "Wordplay & Brainteasers",
+      "description": "Palindromes, roots, and puzzles mixed with 2014 slang, vanity plates, and word traps.",
+      "shardFile": "theme-09-wordplay-and-brainteasers.json",
+      "categoryCount": 20,
+      "clueCount": 200,
+      "difficultyCounts": {
+        "easy": 6,
+        "medium": 6,
+        "hard": 4,
+        "very hard": 4
+      },
+      "styleCounts": {
+        "classic": 10,
+        "wildcard": 10
+      }
+    },
+    {
+      "themeId": "theme-10",
+      "number": 10,
+      "name": "Names, Labels & Identities",
+      "description": "Mononyms, pen names, and royal houses alongside famous Christians and band misspellings.",
+      "shardFile": "theme-10-names-labels-and-identities.json",
+      "categoryCount": 20,
+      "clueCount": 200,
+      "difficultyCounts": {
+        "easy": 6,
+        "medium": 6,
+        "hard": 4,
+        "very hard": 4
+      },
+      "styleCounts": {
+        "classic": 10,
+        "wildcard": 10
+      }
+    },
+    {
+      "themeId": "theme-11",
+      "number": 11,
+      "name": "Living Room & Everyday Life",
+      "description": "Appliances, furniture, and home design mixed with junk drawers and thermostat wars.",
+      "shardFile": "theme-11-living-room-and-everyday-life.json",
+      "categoryCount": 20,
+      "clueCount": 200,
+      "difficultyCounts": {
+        "easy": 6,
+        "medium": 6,
+        "hard": 4,
+        "very hard": 4
+      },
+      "styleCounts": {
+        "classic": 10,
+        "wildcard": 10
+      }
+    },
+    {
+      "themeId": "theme-12",
+      "number": 12,
+      "name": "Wildcards & Grab Bag",
+      "description": "Records, shipwrecks, and time zones paired with elected animals and wild coincidences.",
+      "shardFile": "theme-12-wildcards-and-grab-bag.json",
+      "categoryCount": 20,
+      "clueCount": 200,
+      "difficultyCounts": {
+        "easy": 6,
+        "medium": 6,
+        "hard": 4,
+        "very hard": 4
+      },
+      "styleCounts": {
+        "classic": 10,
+        "wildcard": 10
+      }
+    },
+    {
+      "themeId": "theme-13",
+      "number": 13,
+      "name": "Money, Markets & Fine Print",
+      "description": "Currencies, central banks, and markets alongside tax write offs, scams, and loopholes.",
+      "shardFile": "theme-13-money-markets-and-fine-print.json",
+      "categoryCount": 20,
+      "clueCount": 200,
+      "difficultyCounts": {
+        "easy": 6,
+        "medium": 6,
+        "hard": 4,
+        "very hard": 4
+      },
+      "styleCounts": {
+        "classic": 10,
+        "wildcard": 10
+      }
+    },
+    {
+      "themeId": "theme-14",
+      "number": 14,
+      "name": "Pixels, Consoles & Speedruns",
+      "description": "Classic consoles, arcades, and speedruns mixed with boss tears and glitch lore.",
+      "shardFile": "theme-14-pixels-consoles-and-speedruns.json",
+      "categoryCount": 20,
+      "clueCount": 200,
+      "difficultyCounts": {
+        "easy": 6,
+        "medium": 6,
+        "hard": 4,
+        "very hard": 4
+      },
+      "styleCounts": {
+        "classic": 10,
+        "wildcard": 10
+      }
+    },
+    {
+      "themeId": "theme-15",
+      "number": 15,
+      "name": "Web, Apps & Algorithms",
+      "description": "Protocols, browsers, and cloud basics paired with dead apps and early internet chaos.",
+      "shardFile": "theme-15-web-apps-and-algorithms.json",
+      "categoryCount": 20,
+      "clueCount": 200,
+      "difficultyCounts": {
+        "easy": 6,
+        "medium": 6,
+        "hard": 4,
+        "very hard": 4
+      },
+      "styleCounts": {
+        "classic": 10,
+        "wildcard": 10
+      }
+    },
+    {
+      "themeId": "theme-16",
+      "number": 16,
+      "name": "Fashion, Threads & Closets",
+      "description": "Couture, denim, and textiles mixed with terrible trends, shoe hazards, and runway stunts.",
+      "shardFile": "theme-16-fashion-threads-and-closets.json",
+      "categoryCount": 20,
+      "clueCount": 200,
+      "difficultyCounts": {
+        "easy": 6,
+        "medium": 6,
+        "hard": 4,
+        "very hard": 4
+      },
+      "styleCounts": {
+        "classic": 10,
+        "wildcard": 10
+      }
+    },
+    {
+      "themeId": "theme-17",
+      "number": 17,
+      "name": "Wheels, Rails & Runways",
+      "description": "Muscle cars, jets, and rail lines paired with leaf delays, airline fees, and odd concepts.",
+      "shardFile": "theme-17-wheels-rails-and-runways.json",
+      "categoryCount": 20,
+      "clueCount": 200,
+      "difficultyCounts": {
+        "easy": 6,
+        "medium": 6,
+        "hard": 4,
+        "very hard": 4
+      },
+      "styleCounts": {
+        "classic": 10,
+        "wildcard": 10
+      }
+    },
+    {
+      "themeId": "theme-18",
+      "number": 18,
+      "name": "Claws, Paws & Wild Things",
+      "description": "Apex predators, marine mammals, and insects mixed with zoo escapes and thieving birds.",
+      "shardFile": "theme-18-claws-paws-and-wild-things.json",
+      "categoryCount": 20,
+      "clueCount": 200,
+      "difficultyCounts": {
+        "easy": 6,
+        "medium": 6,
+        "hard": 4,
+        "very hard": 4
+      },
+      "styleCounts": {
+        "classic": 10,
+        "wildcard": 10
+      }
+    },
+    {
+      "themeId": "theme-19",
+      "number": 19,
+      "name": "Bones, Brains & Wellness",
+      "description": "Anatomy, vaccines, and brain lobes paired with forgotten organs, reflexes, and humors.",
+      "shardFile": "theme-19-bones-brains-and-wellness.json",
+      "categoryCount": 20,
+      "clueCount": 200,
+      "difficultyCounts": {
+        "easy": 6,
+        "medium": 6,
+        "hard": 4,
+        "very hard": 4
+      },
+      "styleCounts": {
+        "classic": 10,
+        "wildcard": 10
+      }
+    },
+    {
+      "themeId": "theme-20",
+      "number": 20,
+      "name": "Beliefs, Myths & Rituals",
+      "description": "Olympians, sacred texts, and world myths mixed with patron saints and cheese rolling.",
+      "shardFile": "theme-20-beliefs-myths-and-rituals.json",
+      "categoryCount": 20,
+      "clueCount": 200,
+      "difficultyCounts": {
+        "easy": 6,
+        "medium": 6,
+        "hard": 4,
+        "very hard": 4
+      },
+      "styleCounts": {
+        "classic": 10,
+        "wildcard": 10
+      }
+    },
+    {
+      "themeId": "theme-21",
+      "number": 21,
+      "name": "Canvas, Marble & Museums",
+      "description": "Renaissance icons, museums, and movements paired with art heists and master forgers.",
+      "shardFile": "theme-21-canvas-marble-and-museums.json",
+      "categoryCount": 20,
+      "clueCount": 200,
+      "difficultyCounts": {
+        "easy": 6,
+        "medium": 6,
+        "hard": 4,
+        "very hard": 4
+      },
+      "styleCounts": {
+        "classic": 10,
+        "wildcard": 10
+      }
+    },
+    {
+      "themeId": "theme-22",
+      "number": 22,
+      "name": "Blueprints, Bridges & Skylines",
+      "description": "Skyscrapers, bridges, and architecture styles mixed with spite houses and leaning towers.",
+      "shardFile": "theme-22-blueprints-bridges-and-skylines.json",
+      "categoryCount": 19,
+      "clueCount": 190,
+      "difficultyCounts": {
+        "easy": 5,
+        "medium": 6,
+        "hard": 4,
+        "very hard": 4
+      },
+      "styleCounts": {
+        "classic": 10,
+        "wildcard": 9
+      }
+    },
+    {
+      "themeId": "theme-23",
+      "number": 23,
+      "name": "Time, Calendars & Eras",
+      "description": "Calendars, eras, and horology paired with skipped days, Y2K panic, and ghost dates.",
+      "shardFile": "theme-23-time-calendars-and-eras.json",
+      "categoryCount": 20,
+      "clueCount": 200,
+      "difficultyCounts": {
+        "easy": 6,
+        "medium": 6,
+        "hard": 4,
+        "very hard": 4
+      },
+      "styleCounts": {
+        "classic": 10,
+        "wildcard": 10
+      }
+    },
+    {
+      "themeId": "theme-24",
+      "number": 24,
+      "name": "Numbers, Shapes & Probability",
+      "description": "Geometry, primes, and game theory mixed with probability paradoxes and casino math.",
+      "shardFile": "theme-24-numbers-shapes-and-probability.json",
+      "categoryCount": 17,
+      "clueCount": 170,
+      "difficultyCounts": {
+        "easy": 4,
+        "medium": 6,
+        "hard": 4,
+        "very hard": 3
+      },
+      "styleCounts": {
+        "classic": 9,
+        "wildcard": 8
+      }
+    },
+    {
+      "themeId": "theme-25",
+      "number": 25,
+      "name": "Crime, Heists & Courtrooms",
+      "description": "Landmark cases, forensics, and trials paired with goofy getaway blunders and defenses.",
+      "shardFile": "theme-25-crime-heists-and-courtrooms.json",
+      "categoryCount": 20,
+      "clueCount": 200,
+      "difficultyCounts": {
+        "easy": 6,
+        "medium": 6,
+        "hard": 4,
+        "very hard": 4
+      },
+      "styleCounts": {
+        "classic": 10,
+        "wildcard": 10
+      }
+    },
+    {
+      "themeId": "theme-26",
+      "number": 26,
+      "name": "Spies, Secrets & Codes",
+      "description": "Ciphers, codebreakers, and Cold War agencies mixed with covert gadgets and spy slips.",
+      "shardFile": "theme-26-spies-secrets-and-codes.json",
+      "categoryCount": 18,
+      "clueCount": 180,
+      "difficultyCounts": {
+        "easy": 6,
+        "medium": 6,
+        "hard": 3,
+        "very hard": 3
+      },
+      "styleCounts": {
+        "classic": 9,
+        "wildcard": 9
+      }
+    },
+    {
+      "themeId": "theme-27",
+      "number": 27,
+      "name": "Weather, Storms & Seasons",
+      "description": "Hurricanes, clouds, and jet streams paired with frog rains, giant hail, and groundhogs.",
+      "shardFile": "theme-27-weather-storms-and-seasons.json",
+      "categoryCount": 20,
+      "clueCount": 200,
+      "difficultyCounts": {
+        "easy": 6,
+        "medium": 6,
+        "hard": 4,
+        "very hard": 4
+      },
+      "styleCounts": {
+        "classic": 10,
+        "wildcard": 10
+      }
+    },
+    {
+      "themeId": "theme-28",
+      "number": 28,
+      "name": "Gardens, Dirt & Botany",
+      "description": "Photosynthesis, soil, and forests mixed with corpse flowers, giant pumpkins, and kudzu.",
+      "shardFile": "theme-28-gardens-dirt-and-botany.json",
+      "categoryCount": 20,
+      "clueCount": 200,
+      "difficultyCounts": {
+        "easy": 6,
+        "medium": 6,
+        "hard": 4,
+        "very hard": 4
+      },
+      "styleCounts": {
+        "classic": 10,
+        "wildcard": 10
+      }
+    },
+    {
+      "themeId": "theme-29",
+      "number": 29,
+      "name": "Space, Stars & Sci-Fi Realities",
+      "description": "Apollo missions, telescopes, and black holes paired with zero gravity crumbs and space lore.",
+      "shardFile": "theme-29-space-stars-and-sci-fi-realities.json",
+      "categoryCount": 20,
+      "clueCount": 200,
+      "difficultyCounts": {
+        "easy": 6,
+        "medium": 6,
+        "hard": 4,
+        "very hard": 4
+      },
+      "styleCounts": {
+        "classic": 10,
+        "wildcard": 10
+      }
+    },
+    {
+      "themeId": "theme-30",
+      "number": 30,
+      "name": "Oceans, Coasts & Deep Blue",
+      "description": "Oceans, reefs, and deep trenches mixed with rogue waves, ghost ships, and abyssal fish.",
+      "shardFile": "theme-30-oceans-coasts-and-deep-blue.json",
+      "categoryCount": 20,
+      "clueCount": 200,
+      "difficultyCounts": {
+        "easy": 6,
+        "medium": 6,
+        "hard": 4,
+        "very hard": 4
+      },
+      "styleCounts": {
+        "classic": 10,
+        "wildcard": 10
+      }
+    }
+  ]
+}

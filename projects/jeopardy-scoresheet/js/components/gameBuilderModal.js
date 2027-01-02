@@ -1,177 +1,367 @@
 /**
- * Create Party Game Wizard (300 Categories: 100 Easy, 100 Medium, 100 Hard)
+ * Create Party Game Wizard:
+ *   Mode 1 (Default): Preloaded 30 Theme Bank (594 Hidden Categories, 5,940 Verified Clues)
+ *     - Displays themes and desired difficulty only (never reveals hidden category names beforehand)
+ *     - Deals 12 random categories across Round 1 and Round 2 with no repeats during the session
+ *   Mode 2 (Optional): Custom AI Board via Cloudflare Workers AI
+ *     - Clearly explains when and how to use it for niche custom topics
  * + Live Multiplayer Room Lobby & Inline SVG QR Code Modal
  */
 
 import { escapeHtml } from './scoreboardStrip.js';
-import { CATEGORIES_300, CATEGORY_TOPICS } from '../data/categories300.js';
+import {
+    THEME_MANIFEST,
+    BANK_TOTALS,
+    DIFFICULTY_LABELS,
+    getSessionUsedCategoryIds,
+    getThemeUsedCount,
+    estimatePoolSummary
+} from '../data/themeBank.js';
 import { renderQrSvg } from '../utils/qrRenderer.js';
+
+function diffClass(diff) {
+    return String(diff || 'medium').toLowerCase().replace(/\s+/g, '-');
+}
 
 export function renderGameBuilderModal(container, builderState) {
     if (!container) return;
 
-    const search = (builderState.search || '').trim().toLowerCase();
-    const diffFilter = builderState.difficulty || 'all';
-    const topicFilter = builderState.topic || 'all';
-    const selectedIds = builderState.selectedIds || [];
-    const selectedSet = new Set(selectedIds);
-    const selectedCats = selectedIds
-        .map(id => CATEGORIES_300.find(c => c.id === id))
-        .filter(Boolean);
+    const mode = builderState.mode === 'custom-ai' ? 'custom-ai' : 'bank';
+    const titleVal = builderState.title || 'Living Room Jeopardy Night';
+    const playerCount = builderState.playerCount || 6;
+    const createLiveRoom = Boolean(builderState.createLiveRoom);
 
-    const filtered = CATEGORIES_300.filter(c => {
-        if (diffFilter !== 'all' && c.difficulty !== diffFilter) return false;
-        if (topicFilter !== 'all' && c.topic !== topicFilter) return false;
-        if (search) {
-            const hay = `${c.title} ${c.topic} ${c.hint} ${c.difficulty}`.toLowerCase();
-            if (!hay.includes(search)) return false;
-        }
-        return true;
-    });
+    const sharedConfigHtml = `
+        <div class="builder-config-bar">
+            <label class="field-group is-grow">
+                <span>Game Night Title</span>
+                <input type="text" id="builderGameTitle" class="field-input" value="${escapeHtml(titleVal)}" placeholder="Friday Night Jeopardy">
+            </label>
+            <label class="field-group">
+                <span>Players / Teams</span>
+                <select id="builderPlayerCount" class="field-select">
+                    ${[2, 3, 4, 5, 6, 7, 8].map(n => `<option value="${n}" ${playerCount === n ? 'selected' : ''}>${n} Players</option>`).join('')}
+                </select>
+            </label>
+            <label class="toggle-chip builder-live-toggle">
+                <input type="checkbox" id="builderCreateRoomToggle" ${createLiveRoom ? 'checked' : ''}>
+                <span>Create Live Phone Buzzer Room</span>
+            </label>
+        </div>
+    `;
 
-    const topicOptions = [
-        `<option value="all" ${topicFilter === 'all' ? 'selected' : ''}>All 10 Topics (300)</option>`,
-        ...CATEGORY_TOPICS.map(t => `<option value="${escapeHtml(t)}" ${topicFilter === t ? 'selected' : ''}>${escapeHtml(t)}</option>`)
-    ].join('');
-
-    const r1Slots = [0, 1, 2, 3, 4, 5].map(i => {
-        const c = selectedCats[i];
-        return c
-            ? `<button type="button" class="picked-slot is-filled" data-action="builder-toggle-cat" data-cat-id="${c.id}" title="Click to remove">
-                   <span class="slot-num">R1.${i + 1}</span>
-                   <span class="slot-title">${escapeHtml(c.title)}</span>
-                   <span class="diff-dot is-${c.difficulty}"></span>
-               </button>`
-            : `<div class="picked-slot is-empty">R1.${i + 1} Empty</div>`;
-    }).join('');
-
-    const r2Slots = [6, 7, 8, 9, 10, 11].map(i => {
-        const c = selectedCats[i];
-        return c
-            ? `<button type="button" class="picked-slot is-filled" data-action="builder-toggle-cat" data-cat-id="${c.id}" title="Click to remove">
-                   <span class="slot-num">R2.${i - 5}</span>
-                   <span class="slot-title">${escapeHtml(c.title)}</span>
-                   <span class="diff-dot is-${c.difficulty}"></span>
-               </button>`
-            : `<div class="picked-slot is-empty">R2.${i - 5} Empty</div>`;
-    }).join('');
-
-    const catalogCards = filtered.map(c => {
-        const isPicked = selectedSet.has(c.id);
-        const disabled = !isPicked && selectedIds.length >= 12;
-        return `
+    const modeSwitcherHtml = `
+        <div class="builder-mode-tabs" role="tablist" aria-label="Board source mode">
             <button
                 type="button"
-                class="cat-pick-card ${isPicked ? 'is-selected' : ''}"
-                data-action="builder-toggle-cat"
-                data-cat-id="${c.id}"
-                ${disabled ? 'disabled' : ''}
+                class="builder-mode-tab ${mode === 'bank' ? 'is-active' : ''}"
+                data-action="builder-set-mode"
+                data-mode="bank"
+                role="tab"
+                aria-selected="${mode === 'bank'}"
             >
-                <div class="cat-pick-top">
-                    <span class="diff-badge is-${c.difficulty}">${c.difficulty.toUpperCase()}</span>
-                    <span class="cat-topic-tag">${escapeHtml(c.topic)}</span>
-                </div>
-                <strong>${escapeHtml(c.title)}</strong>
-                <span class="cat-pick-hint">${escapeHtml(c.hint)}</span>
+                <strong>Preloaded Trivia Bank</strong>
+                <span>${BANK_TOTALS.themeCount} themes &middot; ${BANK_TOTALS.clueCount.toLocaleString()} ready questions (Instant)</span>
             </button>
-        `;
-    }).join('');
+            <button
+                type="button"
+                class="builder-mode-tab ${mode === 'custom-ai' ? 'is-active' : ''}"
+                data-action="builder-set-mode"
+                data-mode="custom-ai"
+                role="tab"
+                aria-selected="${mode === 'custom-ai'}"
+            >
+                <strong>Custom AI Topics (Optional)</strong>
+                <span>Write brand new clues live for niche topics or inside jokes</span>
+            </button>
+        </div>
+    `;
 
-    const canCreate = selectedIds.length === 12 && !builderState.isGenerating;
-    const easyPicked = selectedCats.filter(c => c.difficulty === 'easy').length;
-    const medPicked = selectedCats.filter(c => c.difficulty === 'medium').length;
-    const hardPicked = selectedCats.filter(c => c.difficulty === 'hard').length;
+    let bodyHtml = '';
+
+    if (mode === 'bank') {
+        const search = (builderState.search || '').trim().toLowerCase();
+        const selectedThemeIds = builderState.selectedThemeIds || [];
+        const selectedSet = new Set(selectedThemeIds);
+        const globalDiff = builderState.globalDifficulty || 'mixed';
+        const boardVibe = builderState.boardVibe || 'all';
+        const overrides = builderState.themeDifficultyOverrides || {};
+        const usedSet = getSessionUsedCategoryIds();
+        const summary = estimatePoolSummary(selectedThemeIds, globalDiff, overrides, boardVibe);
+
+        const filteredThemes = THEME_MANIFEST.filter(t => {
+            if (!search) return true;
+            const hay = `${t.number} ${t.name} ${t.description}`.toLowerCase();
+            return hay.includes(search);
+        });
+
+        const selectedChips = selectedThemeIds
+            .map(id => THEME_MANIFEST.find(t => t.themeId === id))
+            .filter(Boolean)
+            .map(t => {
+                const ov = overrides[t.themeId] || '';
+                const usedHere = getThemeUsedCount(t.themeId, usedSet);
+                const freshHere = Math.max(0, t.categoryCount - usedHere);
+                return `
+                    <div class="selected-theme-chip">
+                        <div class="selected-theme-chip-top">
+                            <span class="slot-num">#${t.number}</span>
+                            <span class="selected-theme-name">${escapeHtml(t.name)}</span>
+                            <button type="button" class="chip-remove-btn" data-action="builder-toggle-theme" data-theme-id="${t.themeId}" title="Remove theme" aria-label="Remove ${escapeHtml(t.name)}">&times;</button>
+                        </div>
+                        <div class="selected-theme-chip-controls">
+                            <span class="muted-tiny">${freshHere} fresh hidden</span>
+                            <select class="theme-diff-select" data-action="builder-theme-diff" data-theme-id="${t.themeId}" aria-label="Desired difficulty for ${escapeHtml(t.name)}">
+                                <option value="" ${ov === '' ? 'selected' : ''}>Use board setting (${escapeHtml(DIFFICULTY_LABELS[globalDiff] || 'Balanced Mix')})</option>
+                                <option value="easy" ${ov === 'easy' ? 'selected' : ''}>Easy</option>
+                                <option value="medium" ${ov === 'medium' ? 'selected' : ''}>Medium</option>
+                                <option value="hard" ${ov === 'hard' ? 'selected' : ''}>Hard</option>
+                                <option value="very hard" ${ov === 'very hard' ? 'selected' : ''}>Very Hard</option>
+                            </select>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+        const themeCards = filteredThemes.map(t => {
+            const isPicked = selectedSet.has(t.themeId);
+            const usedHere = getThemeUsedCount(t.themeId, usedSet);
+            const freshHere = Math.max(0, t.categoryCount - usedHere);
+            const ov = overrides[t.themeId];
+            const activeDiffLabel = ov ? DIFFICULTY_LABELS[ov] : '';
+
+            return `
+                <button
+                    type="button"
+                    class="theme-pick-card ${isPicked ? 'is-selected' : ''} ${freshHere === 0 ? 'is-exhausted' : ''}"
+                    data-action="builder-toggle-theme"
+                    data-theme-id="${t.themeId}"
+                    aria-pressed="${isPicked}"
+                >
+                    <div class="cat-pick-top">
+                        <span class="theme-num-pill">Theme ${t.number}</span>
+                        <span class="fresh-count-pill ${freshHere === 0 ? 'is-empty' : ''}">
+                            ${usedHere > 0 ? `${freshHere} of ${t.categoryCount} fresh` : `${t.categoryCount} hidden`}
+                        </span>
+                    </div>
+                    <strong>${escapeHtml(t.name)}</strong>
+                    <span class="cat-pick-hint">${escapeHtml(t.description)}</span>
+                    <div class="theme-card-foot">
+                        <span>${t.clueCount} questions loaded</span>
+                        ${activeDiffLabel ? `<span class="diff-badge is-${diffClass(ov)}">${escapeHtml(activeDiffLabel)}</span>` : (isPicked ? '<span class="picked-check">Selected</span>' : '')}
+                    </div>
+                </button>
+            `;
+        }).join('');
+
+        const canLaunch = selectedThemeIds.length >= 1 && !builderState.isGenerating;
+        let poolNotice = '';
+        if (selectedThemeIds.length === 0) {
+            poolNotice = 'Pick at least 1 theme below. Categories stay hidden until the board deals at random.';
+        } else if (summary.freshInThemes < 12) {
+            poolNotice = `Only ${summary.freshInThemes} unplayed categories remain in your chosen themes this session. Add another theme or reset session history so nothing repeats.`;
+        } else if (globalDiff !== 'mixed' && summary.estimatedExactMatch < 12) {
+            poolNotice = `${summary.freshInThemes} fresh hidden categories available across ${summary.selectedThemeCount} themes. Exact ${DIFFICULTY_LABELS[globalDiff]} picks fill first, then neighboring difficulty tiers inside your chosen themes fill any remaining slots.`;
+        } else {
+            poolNotice = `${summary.freshInThemes} fresh hidden categories ready across ${summary.selectedThemeCount} themes. 12 random categories will be dealt without repeating anything played this session.`;
+        }
+
+        bodyHtml = `
+            ${sharedConfigHtml}
+
+            <div class="builder-prefs-strip">
+                <div class="prefs-group">
+                    <span class="field-label">Desired Difficulty (Applies to Selected Themes)</span>
+                    <div class="filter-row">
+                        ${['mixed', 'easy', 'medium', 'hard', 'very hard'].map(d => `
+                            <button
+                                type="button"
+                                class="filter-pill ${globalDiff === d ? 'is-active' : ''}"
+                                data-action="builder-set-diff"
+                                data-diff="${d}"
+                            >
+                                ${escapeHtml(DIFFICULTY_LABELS[d])}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+                <div class="prefs-group">
+                    <span class="field-label">Category Style Mix</span>
+                    <div class="filter-row">
+                        ${[
+                            ['all', 'All Styles'],
+                            ['classic', 'Classic Trivia'],
+                            ['wildcard', 'Wildcard & Fun']
+                        ].map(([val, label]) => `
+                            <button
+                                type="button"
+                                class="filter-pill ${boardVibe === val ? 'is-active' : ''}"
+                                data-action="builder-set-vibe"
+                                data-vibe="${val}"
+                            >
+                                ${label}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>
+
+            <div class="builder-selected-tray">
+                <div class="tray-head">
+                    <div>
+                        <strong>Selected Themes (${selectedThemeIds.length} of ${BANK_TOTALS.themeCount})</strong>
+                        <span class="tray-mix">Session used: ${summary.sessionUsedTotal}/${BANK_TOTALS.categoryCount} hidden categories</span>
+                    </div>
+                    <div class="tray-quick-btns">
+                        <button type="button" class="btn-outline btn-sm" data-action="builder-quick-themes" data-preset="all30">All 30 Themes</button>
+                        <button type="button" class="btn-outline btn-sm" data-action="builder-quick-themes" data-preset="random6">Random 6</button>
+                        <button type="button" class="btn-outline btn-sm" data-action="builder-quick-themes" data-preset="pop">Pop &amp; Culture</button>
+                        <button type="button" class="btn-outline btn-sm" data-action="builder-quick-themes" data-preset="world">World &amp; Science</button>
+                        <button type="button" class="btn-outline btn-sm" data-action="builder-quick-themes" data-preset="brainy">Brainy Mix</button>
+                        ${summary.sessionUsedTotal > 0 ? `<button type="button" class="btn-outline btn-sm" data-action="builder-reset-session" title="Allow previously dealt categories from this session again">Reset Session</button>` : ''}
+                        <button type="button" class="btn-ghost-danger btn-sm" data-action="builder-clear-themes">Clear</button>
+                    </div>
+                </div>
+                ${selectedThemeIds.length
+                    ? `<div class="selected-themes-grid">${selectedChips}</div>`
+                    : `<div class="selected-themes-empty">No themes selected yet. Click any theme card below or use a Quick Pick preset above. Individual category names stay hidden until the game starts.</div>`}
+            </div>
+
+            <div class="builder-filter-bar">
+                <input
+                    type="search"
+                    id="builderSearchInput"
+                    class="field-input"
+                    value="${escapeHtml(builderState.search || '')}"
+                    placeholder="Search 30 themes (History, Music, Space, Food, Crime, Spies, Weather)..."
+                >
+                <span class="muted-small">Categories stay hidden until deal time</span>
+            </div>
+
+            <div class="builder-catalog-grid is-theme-grid">
+                ${themeCards || '<div class="empty-cell">No themes match your search filter.</div>'}
+            </div>
+
+            ${builderState.isGenerating ? `
+                <div class="builder-loading-bar">
+                    <span class="spinner-dot"></span>
+                    <span>${escapeHtml(builderState.statusMessage || 'Loading selected theme files and dealing 12 random categories...')}</span>
+                </div>
+            ` : ''}
+
+            <div class="modal-footer-actions">
+                <span class="muted-small">${escapeHtml(poolNotice)}</span>
+                <div class="modal-footer-right">
+                    <button type="button" class="btn-outline" data-action="close-modal">Cancel</button>
+                    <button type="button" class="btn-primary" data-action="builder-launch-bank" ${canLaunch ? '' : 'disabled'}>
+                        ${builderState.isGenerating ? 'Dealing Board...' : 'Deal Random Board & Start Game'}
+                    </button>
+                </div>
+            </div>
+        `;
+    } else {
+        // Mode 2: Optional Custom AI Board
+        const aiDiff = builderState.aiDifficulty || 'mixed';
+        const aiTopicsText = builderState.aiTopicsText || '';
+        const parsedTopics = aiTopicsText
+            .split(/[\r\n,]+/)
+            .map(s => s.trim())
+            .filter(Boolean)
+            .slice(0, 12);
+        const canLaunchAi = parsedTopics.length >= 1 && !builderState.isGenerating;
+
+        bodyHtml = `
+            ${sharedConfigHtml}
+
+            <div class="ai-explainer-card">
+                <div class="ai-explainer-head">
+                    <strong>When to Use Custom AI Mode (and Why You Probably Do Not Need It)</strong>
+                    <button type="button" class="btn-outline btn-sm" data-action="builder-set-mode" data-mode="bank">Back to 30 Preloaded Themes</button>
+                </div>
+                <p>
+                    You already have <strong>${BANK_TOTALS.themeCount} themes, ${BANK_TOTALS.categoryCount} hidden categories, and ${BANK_TOTALS.clueCount.toLocaleString()} prewritten questions</strong> loaded in the Preloaded Bank. Those deal immediately with no waiting and no repeat categories during your session.
+                </p>
+                <p>
+                    <strong>Only use Custom AI Mode if you do not see enough themes you like or want a niche custom subject</strong> (such as hometown trivia, friend group inside jokes, or a specific TV show).
+                </p>
+                <div class="ai-how-box">
+                    <strong>How Custom AI Mode Works:</strong>
+                    <ol>
+                        <li>Type 1 to 12 custom topics below and pick your desired difficulty level.</li>
+                        <li>When you launch, the app sends your topics to Cloudflare Workers AI (two parallel Llama 3.3 70B calls) to invent 12 short board categories, 60 scaled clues, and a Final Jeopardy clue live.</li>
+                        <li>Live AI writing takes roughly 5 to 12 seconds on the deployed site. If you test locally offline, any slots AI cannot reach fill automatically from the local trivia bank.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="builder-prefs-strip">
+                <div class="prefs-group">
+                    <span class="field-label">Desired Difficulty for Custom AI Clues</span>
+                    <div class="filter-row">
+                        ${['mixed', 'easy', 'medium', 'hard', 'very hard'].map(d => `
+                            <button
+                                type="button"
+                                class="filter-pill ${aiDiff === d ? 'is-active' : ''}"
+                                data-action="builder-set-ai-diff"
+                                data-diff="${d}"
+                            >
+                                ${escapeHtml(DIFFICULTY_LABELS[d])}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+                <div class="prefs-group">
+                    <span class="field-label">Quick Example Starters</span>
+                    <div class="tray-quick-btns">
+                        <button type="button" class="btn-outline btn-sm" data-action="builder-ai-preset" data-preset="hometown">Hometown &amp; Travel</button>
+                        <button type="button" class="btn-outline btn-sm" data-action="builder-ai-preset" data-preset="niche">Niche Pop Culture</button>
+                        <button type="button" class="btn-ghost-danger btn-sm" data-action="builder-ai-preset" data-preset="clear">Clear</button>
+                    </div>
+                </div>
+            </div>
+
+            <label class="field-group ai-topics-field">
+                <span>Your Custom Topics (Enter 1 to 12 topics, one per line or comma separated; AI will expand fewer than 12 into a full 12 category board)</span>
+                <textarea
+                    id="builderAiTopicsInput"
+                    class="field-textarea"
+                    rows="5"
+                    placeholder="Example:&#10;Washington DC Neighborhoods&#10;2000s NBA Draft Busts&#10;90s Cartoons&#10;Coffee Shop Orders&#10;Classic Video Game Soundtracks"
+                >${escapeHtml(aiTopicsText)}</textarea>
+            </label>
+
+            ${builderState.isGenerating ? `
+                <div class="builder-loading-bar">
+                    <span class="spinner-dot"></span>
+                    <span>${escapeHtml(builderState.statusMessage || 'Asking Cloudflare Workers AI for 12 custom categories and 60 clues...')}</span>
+                </div>
+            ` : ''}
+
+            <div class="modal-footer-actions">
+                <span class="muted-small">
+                    ${parsedTopics.length ? `Detected ${parsedTopics.length} custom topic${parsedTopics.length === 1 ? '' : 's'} (target: ${escapeHtml(DIFFICULTY_LABELS[aiDiff])}).` : 'Enter at least 1 custom topic above, or switch back to the 30 preloaded themes.'}
+                </span>
+                <div class="modal-footer-right">
+                    <button type="button" class="btn-outline" data-action="close-modal">Cancel</button>
+                    <button type="button" class="btn-primary" data-action="builder-launch-ai" ${canLaunchAi ? '' : 'disabled'}>
+                        ${builderState.isGenerating ? 'Writing Custom AI Board...' : 'Generate Custom AI Board'}
+                    </button>
+                </div>
+            </div>
+        `;
+    }
 
     container.innerHTML = `
         <div class="export-modal-head">
             <div>
                 <h2>Create Jeopardy! Party Game</h2>
-                <p class="panel-sub">Pick 12 categories from 300 curated themes (100 Easy, 100 Medium, 100 Hard). Workers AI generates 60 fresh clues, answers on hover, and Final Jeopardy! with a live buzzer room link.</p>
+                <p class="panel-sub">Pick themes and your desired difficulty. Individual categories stay hidden and deal at random with no repeats during your session.</p>
             </div>
             <button type="button" class="icon-close-btn" data-action="close-modal" aria-label="Close Game Builder">&times;</button>
         </div>
 
-        <div class="builder-config-bar">
-            <label class="field-group is-grow">
-                <span>Game Night Title</span>
-                <input type="text" id="builderGameTitle" class="field-input" value="${escapeHtml(builderState.title || 'Living Room Jeopardy Night')}" placeholder="Friday Night Jeopardy">
-            </label>
-            <label class="field-group">
-                <span>Players / Teams</span>
-                <select id="builderPlayerCount" class="field-select">
-                    ${[2, 3, 4, 5, 6, 7, 8].map(n => `<option value="${n}" ${builderState.playerCount === n ? 'selected' : ''}>${n} Players</option>`).join('')}
-                </select>
-            </label>
-            <label class="toggle-chip builder-live-toggle">
-                <input type="checkbox" id="builderCreateRoomToggle" ${builderState.createLiveRoom ? 'checked' : ''}>
-                <span>Create Live Phone Buzzer Room</span>
-            </label>
-        </div>
-
-        <div class="builder-selected-tray">
-            <div class="tray-head">
-                <div>
-                    <strong>Selected Board (${selectedIds.length} / 12)</strong>
-                    <span class="tray-mix">Easy: ${easyPicked} | Medium: ${medPicked} | Hard: ${hardPicked}</span>
-                </div>
-                <div class="tray-quick-btns">
-                    <button type="button" class="btn-outline btn-sm" data-action="builder-quick-pick" data-mode="balanced">Balanced Mix (4/4/4)</button>
-                    <button type="button" class="btn-outline btn-sm" data-action="builder-quick-pick" data-mode="crowd">Crowd Pleaser</button>
-                    <button type="button" class="btn-outline btn-sm" data-action="builder-quick-pick" data-mode="brain">Brain Buster</button>
-                    <button type="button" class="btn-outline btn-sm" data-action="builder-quick-pick" data-mode="surprise">Surprise 12</button>
-                    <button type="button" class="btn-ghost-danger btn-sm" data-action="builder-clear-cats">Clear</button>
-                </div>
-            </div>
-            <div class="tray-rounds">
-                <div class="tray-round-col">
-                    <span class="tray-round-label">Round 1: Jeopardy! (Slots 1 to 6)</span>
-                    <div class="picked-slots-grid">${r1Slots}</div>
-                </div>
-                <div class="tray-round-col">
-                    <span class="tray-round-label">Round 2: Double Jeopardy! (Slots 7 to 12)</span>
-                    <div class="picked-slots-grid">${r2Slots}</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="builder-filter-bar">
-            <input
-                type="search"
-                id="builderSearchInput"
-                class="field-input"
-                value="${escapeHtml(builderState.search || '')}"
-                placeholder="Search 300 categories (e.g., Film, Music, Space, Food, Wordplay)..."
-            >
-            <div class="filter-row">
-                ${['all', 'easy', 'medium', 'hard'].map(d => `
-                    <button type="button" class="filter-pill ${diffFilter === d ? 'is-active' : ''}" data-action="builder-set-diff" data-diff="${d}">
-                        ${d === 'all' ? 'All (300)' : `${d[0].toUpperCase() + d.slice(1)} (100)`}
-                    </button>
-                `).join('')}
-            </div>
-            <select id="builderTopicSelect" class="field-select builder-topic-sel">${topicOptions}</select>
-        </div>
-
-        <div class="builder-catalog-grid">
-            ${catalogCards || '<div class="empty-cell">No categories match your search filter.</div>'}
-        </div>
-
-        ${builderState.isGenerating ? `
-            <div class="builder-loading-bar">
-                <span class="spinner-dot"></span>
-                <span>${escapeHtml(builderState.statusMessage || 'Generating 60 fresh clues and Final Jeopardy with Workers AI...')}</span>
-            </div>
-        ` : ''}
-
-        <div class="modal-footer-actions">
-            <span class="muted-small">Showing ${filtered.length} of 300 categories. Every clue stays editable after creation.</span>
-            <div class="modal-footer-right">
-                <button type="button" class="btn-outline" data-action="close-modal">Cancel</button>
-                <button type="button" class="btn-primary" data-action="builder-launch" ${canCreate ? '' : 'disabled'}>
-                    ${builderState.isGenerating ? 'Building Board...' : (selectedIds.length === 12 ? 'Generate Board & Create Game' : `Pick ${12 - selectedIds.length} More Categories`)}
-                </button>
-            </div>
-        </div>
+        ${modeSwitcherHtml}
+        ${bodyHtml}
     `;
 }
 
@@ -194,10 +384,10 @@ export function renderRoomLobbyModal(container, state, liveRoom) {
                 <button type="button" class="icon-close-btn" data-action="close-modal" aria-label="Close Room Modal">&times;</button>
             </div>
             <div class="lobby-empty-box">
-                <p>No live room is open for this board yet. Launch a live room using your current <strong>${escapeHtml(state.episodeTitle)}</strong> board, or pick 12 fresh categories in the Party Game Builder.</p>
+                <p>No live room is open for this board yet. Launch a live room using your current <strong>${escapeHtml(state.episodeTitle)}</strong> board, or deal 12 fresh random categories from the 30 theme bank.</p>
                 <div class="lobby-empty-actions">
                     <button type="button" class="btn-primary" data-action="start-room-from-current">Launch Live Room for Current Board</button>
-                    <button type="button" class="btn-outline" data-action="open-game-builder">Pick 12 Categories &amp; Generate Board</button>
+                    <button type="button" class="btn-outline" data-action="open-game-builder">Pick Themes &amp; Deal Random Board</button>
                 </div>
             </div>
         `;

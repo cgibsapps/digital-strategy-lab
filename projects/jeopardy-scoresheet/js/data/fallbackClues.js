@@ -1,6 +1,6 @@
 /**
  * Local Offline Fallback Clue Bank & Show #5825 Round 1 Clues
- * Guarantees all 300 categories generate 60 playable clues and answers
+ * Provides Show #5825 Round 1 clues and local fallback clues for Custom AI mode
  * even when running locally offline without Cloudflare Workers AI.
  */
 

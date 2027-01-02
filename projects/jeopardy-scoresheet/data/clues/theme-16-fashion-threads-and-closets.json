@@ -1,0 +1,988 @@
+{
+  "themeId": "theme-16",
+  "themeName": "Fashion, Threads & Closets",
+  "categories": [
+    {
+      "id": "t16-01",
+      "shortName": "Haute Couture",
+      "fullName": "Iconic French Haute Couture Houses",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This house introduced the 'New Look' in 1947.",
+          "a": "What is Dior?"
+        },
+        {
+          "q": "Coco founded this iconic Paris house.",
+          "a": "What is Chanel?"
+        },
+        {
+          "q": "This house is famous for the tuxedo 'Le Smoking.'",
+          "a": "What is Saint Laurent?"
+        },
+        {
+          "q": "This house is known for couture gowns and Givenchy.",
+          "a": "What is Givenchy?"
+        },
+        {
+          "q": "Cristóbal founded this Spanish-born Paris house.",
+          "a": "What is Balenciaga?"
+        },
+        {
+          "q": "This French syndicate regulates couture status.",
+          "a": "What is Chambre Syndicale?"
+        },
+        {
+          "q": "Couture garments are made largely by this.",
+          "a": "What is hand?"
+        },
+        {
+          "q": "Paris fashion weeks showcase couture twice yearly.",
+          "a": "What is biannual?"
+        },
+        {
+          "q": "Toile is a muslin prototype of a gown.",
+          "a": "What is toile?"
+        },
+        {
+          "q": "Atelier refers to a fashion house's workshop.",
+          "a": "What is atelier?"
+        }
+      ]
+    },
+    {
+      "id": "t16-02",
+      "shortName": "Denim History",
+      "fullName": "Denim History & Classic Jean Cuts",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Copper rivets reinforced pockets in 1873.",
+          "a": "What is Levi Strauss?"
+        },
+        {
+          "q": "Indigo dyes give classic denim its hue.",
+          "a": "What is indigo?"
+        },
+        {
+          "q": "Twill weaving creates denim's diagonal ribs.",
+          "a": "What is twill?"
+        },
+        {
+          "q": "Selvedge denim uses shuttle looms for clean edges.",
+          "a": "What is selvedge?"
+        },
+        {
+          "q": "Bootcut jeans flare slightly over footwear.",
+          "a": "What is bootcut?"
+        },
+        {
+          "q": "Raw denim is unwashed before first wear.",
+          "a": "What is raw denim?"
+        },
+        {
+          "q": "Ounce weight measures fabric thickness.",
+          "a": "What is oz/yd²?"
+        },
+        {
+          "q": "Sanforization reduces shrinkage after washing.",
+          "a": "What is sanforization?"
+        },
+        {
+          "q": "Straight leg offers a balanced silhouette.",
+          "a": "What is straight?"
+        },
+        {
+          "q": "Workwear roots shaped five-pocket styling.",
+          "a": "What is workwear?"
+        }
+      ]
+    },
+    {
+      "id": "t16-03",
+      "shortName": "The Three-Piece",
+      "fullName": "Evolution of the Men's Three-Piece Suit",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "The three pieces are jacket, trousers, and this.",
+          "a": "What is waistcoat? (or vest)"
+        },
+        {
+          "q": "Lapels come in notch, peak, and shawl styles.",
+          "a": "What is lapels?"
+        },
+        {
+          "q": "Canvas interlining shapes a jacket's chest.",
+          "a": "What is canvas?"
+        },
+        {
+          "q": "Venting at the back aids movement and sitting.",
+          "a": "What is vents?"
+        },
+        {
+          "q": "Bespoke tailoring drafts patterns from scratch.",
+          "a": "What is bespoke?"
+        },
+        {
+          "q": "Worsted wool is a year-round suiting staple.",
+          "a": "What is worsted wool?"
+        },
+        {
+          "q": "Suspenders are also known as these in Britain.",
+          "a": "What are braces?"
+        },
+        {
+          "q": "Pocket squares add subtle contrast.",
+          "a": "What is pocket square?"
+        },
+        {
+          "q": "Shoulder padding varies by era and cut.",
+          "a": "What is shoulders?"
+        },
+        {
+          "q": "Button stances affect perceived torso length.",
+          "a": "What is buttoning?"
+        }
+      ]
+    },
+    {
+      "id": "t16-04",
+      "shortName": "Sneakerhead Culture",
+      "fullName": "Sneakerhead Culture & Collaboration History",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Vulcanized rubber soles anchor skate shoes.",
+          "a": "What is vulcanized?"
+        },
+        {
+          "q": "Raffles and drops manage limited releases.",
+          "a": "What is drops?"
+        },
+        {
+          "q": "Midsoles often use EVA or polyurethane foam.",
+          "a": "What is midsole?"
+        },
+        {
+          "q": "Outsoles provide traction patterns.",
+          "a": "What is outsole?"
+        },
+        {
+          "q": "Deadstock means unworn with original box.",
+          "a": "What is deadstock?"
+        },
+        {
+          "q": "Collaborations pair brands with designers or artists.",
+          "a": "What is collabs?"
+        },
+        {
+          "q": "Crease guards protect toe boxes.",
+          "a": "What is toe box?"
+        },
+        {
+          "q": "Authentication checks stitching and materials.",
+          "a": "What is legit check?"
+        },
+        {
+          "q": "Retro cycles reissue archival colorways.",
+          "a": "What is retros?"
+        },
+        {
+          "q": "Breathable mesh uppers aid airflow.",
+          "a": "What is mesh?"
+        }
+      ]
+    },
+    {
+      "id": "t16-05",
+      "shortName": "Met Gala Themes",
+      "fullName": "The Met Gala Themes & Curators",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "The gala benefits the Costume Institute in NYC.",
+          "a": "What is Costume Institute?"
+        },
+        {
+          "q": "It traditionally occurs on the first Monday of May.",
+          "a": "What is May?"
+        },
+        {
+          "q": "Anna Wintour has long co-chaired the event.",
+          "a": "Who is Anna Wintour?"
+        },
+        {
+          "q": "Exhibition catalogs accompany each theme.",
+          "a": "What is catalogs?"
+        },
+        {
+          "q": "Dress codes interpret the museum show.",
+          "a": "What is dress code?"
+        },
+        {
+          "q": "Archival loans come from global collections.",
+          "a": "What is archives?"
+        },
+        {
+          "q": "Conservation teams mount delicate garments.",
+          "a": "What is conservation?"
+        },
+        {
+          "q": "Press lines capture arrivals on the steps.",
+          "a": "What is red carpet?"
+        },
+        {
+          "q": "Sponsors underwrite exhibition budgets.",
+          "a": "What is underwriters?"
+        },
+        {
+          "q": "Tickets are largely invitation-only.",
+          "a": "What is invitations?"
+        }
+      ]
+    },
+    {
+      "id": "t16-06",
+      "shortName": "Textile Weaves",
+      "fullName": "Textile Weaves: Twill, Satin & Jacquard",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Satin weaves float yarns for glossy drape.",
+          "a": "What is satin?"
+        },
+        {
+          "q": "Plain weave is the simplest over-under grid.",
+          "a": "What is plain weave?"
+        },
+        {
+          "q": "Jacquard looms program intricate patterns.",
+          "a": "What is jacquard?"
+        },
+        {
+          "q": "Warp runs lengthwise on a loom.",
+          "a": "What is warp?"
+        },
+        {
+          "q": "Weft crosses widthwise through warp.",
+          "a": "What is weft?"
+        },
+        {
+          "q": "Herringbone forms a broken zigzag twill.",
+          "a": "What is herringbone?"
+        },
+        {
+          "q": "Basketweave groups yarns in pairs or more.",
+          "a": "What is basketweave?"
+        },
+        {
+          "q": "Thread count measures yarns per square inch.",
+          "a": "What is thread count?"
+        },
+        {
+          "q": "Pile weaves add raised tufts like velvet.",
+          "a": "What is pile?"
+        },
+        {
+          "q": "Selvedge prevents raveling along edges.",
+          "a": "What is selvedge?"
+        }
+      ]
+    },
+    {
+      "id": "t16-07",
+      "shortName": "Fast Fashion Impact",
+      "fullName": "The Impact of Fast Fashion Supply Chains",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Ultra-short lead times compress design cycles.",
+          "a": "What is lead time?"
+        },
+        {
+          "q": "Synthetic blends complicate textile recycling.",
+          "a": "What is recycling?"
+        },
+        {
+          "q": "Traceability maps tiers from cotton to store.",
+          "a": "What is traceability?"
+        },
+        {
+          "q": "Dyeing and finishing consume large water volumes.",
+          "a": "What is water?"
+        },
+        {
+          "q": "Labor audits inspect factory safety conditions.",
+          "a": "What is compliance?"
+        },
+        {
+          "q": "Deadstock inventory creates markdown pressure.",
+          "a": "What is overproduction?"
+        },
+        {
+          "q": "Circular models emphasize repair and resale.",
+          "a": "What is circularity?"
+        },
+        {
+          "q": "Customs rules track origin declarations.",
+          "a": "What is tariffs?"
+        },
+        {
+          "q": "Microfiber shedding enters waterways on wash.",
+          "a": "What is microfibers?"
+        },
+        {
+          "q": "Standards bodies publish sustainability metrics.",
+          "a": "What is ESG?"
+        }
+      ]
+    },
+    {
+      "id": "t16-08",
+      "shortName": "Savile Row",
+      "fullName": "Savile Row Bespoke Tailoring Standards",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Savile Row is a famous tailoring street in London.",
+          "a": "What is Mayfair?"
+        },
+        {
+          "q": "Bespoke suits involve multiple fittings.",
+          "a": "What is fittings?"
+        },
+        {
+          "q": "Cutter drafts the chalk pattern for a client.",
+          "a": "What is master cutter?"
+        },
+        {
+          "q": "Hand-stitched buttonholes are a hallmark.",
+          "a": "What is handwork?"
+        },
+        {
+          "q": "Pattern blocks are archived for repeat orders.",
+          "a": "What is block?"
+        },
+        {
+          "q": "Hacking pockets angle slightly for utility.",
+          "a": "What is pockets?"
+        },
+        {
+          "q": "Ticket pockets sit above the right hip.",
+          "a": "What is ticket pocket?"
+        },
+        {
+          "q": "Surgeon's cuffs feature working buttonholes.",
+          "a": "What is working cuffs?"
+        },
+        {
+          "q": "Cloth books showcase British mills.",
+          "a": "What is mills?"
+        },
+        {
+          "q": "Lead times can stretch months.",
+          "a": "What is lead time?"
+        }
+      ]
+    },
+    {
+      "id": "t16-09",
+      "shortName": "Historical Corsetry",
+      "fullName": "Historical Corsetry & Silhouette Engineering",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Baleen and steel were common boning materials.",
+          "a": "What is boning?"
+        },
+        {
+          "q": "Busks fastened fronts with metal studs.",
+          "a": "What is busk?"
+        },
+        {
+          "q": "Coutils are sturdy herringbone cotton fabrics.",
+          "a": "What is coutil?"
+        },
+        {
+          "q": "Chemises protected skin beneath foundation wear.",
+          "a": "What is chemise?"
+        },
+        {
+          "q": "Silhouettes shifted from empire to hourglass.",
+          "a": "What is silhouette?"
+        },
+        {
+          "q": "Eyelet tape reinforced lacing stress.",
+          "a": "What is grommets?"
+        },
+        {
+          "q": "Gussets eased movement at bust and hips.",
+          "a": "What is gussets?"
+        },
+        {
+          "q": "Pattern grading scaled designs across sizes.",
+          "a": "What is grading?"
+        },
+        {
+          "q": "Museum conservators mount fragile corsets.",
+          "a": "What is mannequins?"
+        },
+        {
+          "q": "Dress reform movements challenged restrictions.",
+          "a": "What is reform?"
+        }
+      ]
+    },
+    {
+      "id": "t16-10",
+      "shortName": "Dye Extraction",
+      "fullName": "Dye Extraction: Tyrian Purple to Aniline",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Tyrian purple came from murex sea snails.",
+          "a": "What is murex?"
+        },
+        {
+          "q": "Cochineal insects yield carmine crimson dye.",
+          "a": "What is cochineal?"
+        },
+        {
+          "q": "Indigofera plants supply deep blue vat dye.",
+          "a": "What is indigo?"
+        },
+        {
+          "q": "Mordants bind natural dyes to fibers.",
+          "a": "What is mordant?"
+        },
+        {
+          "q": "Aniline dyes emerged from coal-tar chemistry.",
+          "a": "What is coal tar?"
+        },
+        {
+          "q": "Madder roots produce alizarin reds.",
+          "a": "What is madder?"
+        },
+        {
+          "q": "Weld plants yield historical yellow dyes.",
+          "a": "What is weld?"
+        },
+        {
+          "q": "Lightfastness measures fading under UV light.",
+          "a": "What is fastness?"
+        },
+        {
+          "q": "Vat dyeing reduces insoluble pigments first.",
+          "a": "What is vat dyeing?"
+        },
+        {
+          "q": "Alum and tannin are classic mordants.",
+          "a": "What is alum?"
+        }
+      ]
+    },
+    {
+      "id": "t16-11",
+      "shortName": "Packing Material Fashion",
+      "fullName": "Runway Outfits That Look Like Packing Material",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Sculptural volumes push editorial boundaries.",
+          "a": "What is editorial?"
+        },
+        {
+          "q": "Bubble-wrap textures play with protection motifs.",
+          "a": "What is novelty?"
+        },
+        {
+          "q": "Foam padding exaggerates shoulders and hips.",
+          "a": "What is volume?"
+        },
+        {
+          "q": "Runway lighting amplifies metallic sheen.",
+          "a": "What is sheen?"
+        },
+        {
+          "q": "Streetwear rarely translates stiff shapes daily.",
+          "a": "What is wearability?"
+        },
+        {
+          "q": "Lookbooks frame avant-garde concepts.",
+          "a": "What is lookbook?"
+        },
+        {
+          "q": "Photographers shoot from low angles for drama.",
+          "a": "What is framing?"
+        },
+        {
+          "q": "Press notes explain conceptual inspirations.",
+          "a": "What is notes?"
+        },
+        {
+          "q": "Foam sheets hold rigid pleats.",
+          "a": "What is structure?"
+        },
+        {
+          "q": "Critics debate art vs. utility.",
+          "a": "What is critique?"
+        }
+      ]
+    },
+    {
+      "id": "t16-12",
+      "shortName": "90s Hair Gel",
+      "fullName": "Horrible 1990s Hair Gel Trends",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Frosted tips defined late-'90s pop looks.",
+          "a": "What is frosted tips?"
+        },
+        {
+          "q": "Crimped hair added zig-zag volume.",
+          "a": "What is crimping?"
+        },
+        {
+          "q": "Face-framing tendrils marked red carpets.",
+          "a": "What is tendrils?"
+        },
+        {
+          "q": "Alcohol-heavy gels stiffened curls fast.",
+          "a": "What is hold?"
+        },
+        {
+          "q": "Butterfly clips anchored updos.",
+          "a": "What is clips?"
+        },
+        {
+          "q": "Salon bleach required toning to avoid brass.",
+          "a": "What is toner?"
+        },
+        {
+          "q": "Humidity tests stiffened bangs.",
+          "a": "What is humidity?"
+        },
+        {
+          "q": "Yearbooks immortalize every style swing.",
+          "a": "What is yearbooks?"
+        },
+        {
+          "q": "Conditioners help undo crunchiness.",
+          "a": "What is conditioning?"
+        },
+        {
+          "q": "Trends cycle back every 20 to 30 years.",
+          "a": "What is cycles?"
+        }
+      ]
+    },
+    {
+      "id": "t16-13",
+      "shortName": "Fake-Mud Denim",
+      "fullName": "Jeans With Fake Mud & Pre-Ripped Disasters",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Distressing mimics years of manual labor.",
+          "a": "What is distressing?"
+        },
+        {
+          "q": "Stonewashing softens rigid indigo.",
+          "a": "What is stonewash?"
+        },
+        {
+          "q": "Whiskering fades creases near pockets.",
+          "a": "What is whiskering?"
+        },
+        {
+          "q": "Laser etching replaces manual sanding.",
+          "a": "What is lasers?"
+        },
+        {
+          "q": "Price tags on distressed jeans puzzle frugal buyers.",
+          "a": "What is pricing?"
+        },
+        {
+          "q": "Hems fray faster once cut.",
+          "a": "What is fraying?"
+        },
+        {
+          "q": "Patches reinforce blowout knees.",
+          "a": "What is darning?"
+        },
+        {
+          "q": "Fit names shift between decades.",
+          "a": "What is fits?"
+        },
+        {
+          "q": "Care labels advise cold washes.",
+          "a": "What is care?"
+        },
+        {
+          "q": "Subcultures adopt uniforms quickly.",
+          "a": "What is signaling?"
+        }
+      ]
+    },
+    {
+      "id": "t16-14",
+      "shortName": "No-Sitting Dresses",
+      "fullName": "Celebrities Who Couldn't Sit Down in Their Dresses",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Rigid boning restricts hip flexion.",
+          "a": "What is structure?"
+        },
+        {
+          "q": "Long trains require handlers on stairs.",
+          "a": "What is train?"
+        },
+        {
+          "q": "Perching suits help in tight booths.",
+          "a": "What is perching?"
+        },
+        {
+          "q": "Zippers and hooks need dresser help.",
+          "a": "What is closures?"
+        },
+        {
+          "q": "Slippery linings can ride up in transit.",
+          "a": "What is lining?"
+        },
+        {
+          "q": "Custom vans have taller doorways.",
+          "a": "What is transport?"
+        },
+        {
+          "q": "Hem tape handles emergency fixes.",
+          "a": "What is hem tape?"
+        },
+        {
+          "q": "Photo pits favor standing poses.",
+          "a": "What is poses?"
+        },
+        {
+          "q": "After-parties often mean outfit swaps.",
+          "a": "What is second look?"
+        },
+        {
+          "q": "Comfort loses to spectacle on carpets.",
+          "a": "What is spectacle?"
+        }
+      ]
+    },
+    {
+      "id": "t16-15",
+      "shortName": "Torture Shoes",
+      "fullName": "Shoes Designed to Inflict Immediate Bodily Harm",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Stiletto heels concentrate weight on tiny tips.",
+          "a": "What is pressure?"
+        },
+        {
+          "q": "Blister pads live in evening clutches.",
+          "a": "What is bandages?"
+        },
+        {
+          "q": "Break-in periods test patience.",
+          "a": "What is break-in?"
+        },
+        {
+          "q": "Arch support varies widely by last.",
+          "a": "What is last?"
+        },
+        {
+          "q": "Cobblestones punish thin soles.",
+          "a": "What is cobblestones?"
+        },
+        {
+          "q": "Platform soles add height with less pitch.",
+          "a": "What is platform?"
+        },
+        {
+          "q": "Ankle straps stabilize loose heels.",
+          "a": "What is straps?"
+        },
+        {
+          "q": "Shoe trees preserve leather shape.",
+          "a": "What is shoe trees?"
+        },
+        {
+          "q": "Resoling extends quality footwear.",
+          "a": "What is cobbler?"
+        },
+        {
+          "q": "Spare flats wait in cars post-event.",
+          "a": "What is flats?"
+        }
+      ]
+    },
+    {
+      "id": "t16-16",
+      "shortName": "The Fanny Pack",
+      "fullName": "The Invention of the Fanny Pack",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Hands-free storage drove its outdoor roots.",
+          "a": "What is utility?"
+        },
+        {
+          "q": "Zippered compartments organize small gear.",
+          "a": "What is pockets?"
+        },
+        {
+          "q": "Webbing straps adjust across waists or chests.",
+          "a": "What is crossbody?"
+        },
+        {
+          "q": "Nylon ripstop resists light rain.",
+          "a": "What is nylon?"
+        },
+        {
+          "q": "Ski resorts adopted waist packs early.",
+          "a": "What is skiing?"
+        },
+        {
+          "q": "Tourists loved anti-theft accessibility.",
+          "a": "What is travel?"
+        },
+        {
+          "q": "High-fashion houses rebranded them as belt bags.",
+          "a": "What is belt bag?"
+        },
+        {
+          "q": "Buckles click behind backs or shoulders.",
+          "a": "What is buckle?"
+        },
+        {
+          "q": "Compact sizes fit phones and keys.",
+          "a": "What is capacity?"
+        },
+        {
+          "q": "Irony fueled its streetwear comeback.",
+          "a": "What is revival?"
+        }
+      ]
+    },
+    {
+      "id": "t16-17",
+      "shortName": "Meat Sweaters",
+      "fullName": "Sweaters That Looked Like Accidental Meat",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Marbled knit patterns mimic cured cuts.",
+          "a": "What is marling?"
+        },
+        {
+          "q": "Ribbed cuffs trap warmth at wrists.",
+          "a": "What is ribbing?"
+        },
+        {
+          "q": "Gauge measures stitch fineness.",
+          "a": "What is gauge?"
+        },
+        {
+          "q": "Felting shrinks wool in hot water.",
+          "a": "What is felting?"
+        },
+        {
+          "q": "Color blocking creates bold contrasts.",
+          "a": "What is color block?"
+        },
+        {
+          "q": "Novelty knits peak around holidays.",
+          "a": "What is novelty?"
+        },
+        {
+          "q": "Moths target natural keratin fibers.",
+          "a": "What is cedar?"
+        },
+        {
+          "q": "Blocking shapes wet knits flat.",
+          "a": "What is blocking?"
+        },
+        {
+          "q": "Mohair halos diffuse sharp edges.",
+          "a": "What is halo?"
+        },
+        {
+          "q": "Humor sells statement layers.",
+          "a": "What is irony?"
+        }
+      ]
+    },
+    {
+      "id": "t16-18",
+      "shortName": "Stripe Lawsuits",
+      "fullName": "Ridiculous Fashion Lawsuits Over Stripes",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Trade dress protects distinctive visual motifs.",
+          "a": "What is trade dress?"
+        },
+        {
+          "q": "Three-stripe marks are famously policed.",
+          "a": "What is Adidas?"
+        },
+        {
+          "q": "Courts weigh likelihood of confusion.",
+          "a": "What is confusion?"
+        },
+        {
+          "q": "Parallel bands complicate distinctiveness.",
+          "a": "What is distinctiveness?"
+        },
+        {
+          "q": "Settlements often re-space or re-angle lines.",
+          "a": "What is settlement?"
+        },
+        {
+          "q": "Opposition filings happen before registration.",
+          "a": "What is trademark?"
+        },
+        {
+          "q": "Decorative stripes differ from source marks.",
+          "a": "What is ornament?"
+        },
+        {
+          "q": "Global filings vary by market.",
+          "a": "What is territories?"
+        },
+        {
+          "q": "Legal fees can rival ad budgets.",
+          "a": "What is litigation?"
+        },
+        {
+          "q": "Designers study prior art carefully.",
+          "a": "What is clearance?"
+        }
+      ]
+    },
+    {
+      "id": "t16-19",
+      "shortName": "Combustible Robes",
+      "fullName": "Victorian Garments That Spontaneously Combusted",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Crinolines and wide skirts neared hearths.",
+          "a": "What is hearths?"
+        },
+        {
+          "q": "Flame retardants were rare in the 1800s.",
+          "a": "What is textiles?"
+        },
+        {
+          "q": "Cellulose fibers ignite readily near sparks.",
+          "a": "What is flammability?"
+        },
+        {
+          "q": "Ballroom candles added fire hazards.",
+          "a": "What is candles?"
+        },
+        {
+          "q": "Safety regulations evolved after tragedies.",
+          "a": "What is regulation?"
+        },
+        {
+          "q": "Wool resists ignition better than cotton.",
+          "a": "What is wool?"
+        },
+        {
+          "q": "Gas lamps replaced candles later.",
+          "a": "What is lighting?"
+        },
+        {
+          "q": "Historians track early fire codes.",
+          "a": "What is fire codes?"
+        },
+        {
+          "q": "Protective finishes carry chemical trade-offs.",
+          "a": "What is finishes?"
+        },
+        {
+          "q": "Layering trapped heat near flames.",
+          "a": "What is layers?"
+        }
+      ]
+    },
+    {
+      "id": "t16-20",
+      "shortName": "Wallet Chains",
+      "fullName": "Subcultures Identified Exclusively by Wallet Chains",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Chains clipped billfolds to belt loops.",
+          "a": "What is tethering?"
+        },
+        {
+          "q": "Punk, biker, and grunge scenes adopted them.",
+          "a": "What is subcultures?"
+        },
+        {
+          "q": "Swivel clasps prevent twisting.",
+          "a": "What is clasp?"
+        },
+        {
+          "q": "Nickel plating resists everyday tarnish.",
+          "a": "What is plating?"
+        },
+        {
+          "q": "Metal detectors flag them at venues.",
+          "a": "What is security?"
+        },
+        {
+          "q": "Pocket depth affects pickpocket risk.",
+          "a": "What is pockets?"
+        },
+        {
+          "q": "Hardware weight pulls low-rise waists.",
+          "a": "What is weight?"
+        },
+        {
+          "q": "Leather bifold edges wear against links.",
+          "a": "What is abrasion?"
+        },
+        {
+          "q": "Vintage shops stock surplus chains.",
+          "a": "What is surplus?"
+        },
+        {
+          "q": "Accessories signal tribal affiliation.",
+          "a": "What is signaling?"
+        }
+      ]
+    }
+  ],
+  "number": 16,
+  "description": "Couture, denim, and textiles mixed with terrible trends, shoe hazards, and runway stunts."
+}

@@ -1,0 +1,988 @@
+{
+  "themeId": "theme-06",
+  "themeName": "Science, Sky & Stuff",
+  "categories": [
+    {
+      "id": "t06-01",
+      "shortName": "Periodic Table",
+      "fullName": "The Periodic Table of Elements",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Chemical symbol Au represents this precious metal, from the Latin word aurum.",
+          "a": "What is gold?"
+        },
+        {
+          "q": "With atomic number 1, this is the lightest and most abundant element in the universe.",
+          "a": "What is hydrogen?"
+        },
+        {
+          "q": "Chemical symbol Na stands for this soft alkali metal found in table salt.",
+          "a": "What is sodium?"
+        },
+        {
+          "q": "Making up about 78% of Earth's atmosphere, this element has the symbol N.",
+          "a": "What is nitrogen?"
+        },
+        {
+          "q": "Known as quicksilver, this metal is the only metallic element liquid at standard room temperature.",
+          "a": "What is mercury?"
+        },
+        {
+          "q": "Chemical symbol Fe comes from ferrum, the Latin name for this common metal.",
+          "a": "What is iron?"
+        },
+        {
+          "q": "This Russian chemist published the first widely recognized periodic table in 1869.",
+          "a": "Who is Dmitri Mendeleev?"
+        },
+        {
+          "q": "With atomic number 6, this element forms the backbone of all known organic life.",
+          "a": "What is carbon?"
+        },
+        {
+          "q": "This noble gas with atomic number 2 is used in party balloons and MRI cooling magnets.",
+          "a": "What is helium?"
+        },
+        {
+          "q": "Chemical symbol K stands for this alkali metal abundant in bananas.",
+          "a": "What is potassium?"
+        }
+      ]
+    },
+    {
+      "id": "t06-02",
+      "shortName": "Solar System",
+      "fullName": "Solar System Planets & Moons",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This is the largest planet in our solar system.",
+          "a": "What is Jupiter?"
+        },
+        {
+          "q": "This planet is famous for its prominent icy ring system.",
+          "a": "What is Saturn?"
+        },
+        {
+          "q": "Known as the Red Planet, it hosts Olympus Mons.",
+          "a": "What is Mars?"
+        },
+        {
+          "q": "This is the hottest planet in our solar system due to its thick CO2 atmosphere.",
+          "a": "What is Venus?"
+        },
+        {
+          "q": "This planet orbits closest to the Sun.",
+          "a": "What is Mercury?"
+        },
+        {
+          "q": "This ice giant rotates on its side at roughly a 98-degree tilt.",
+          "a": "What is Uranus?"
+        },
+        {
+          "q": "This is the outermost major planet in our solar system.",
+          "a": "What is Neptune?"
+        },
+        {
+          "q": "This is the largest moon of Saturn and has a thick nitrogen atmosphere.",
+          "a": "What is Titan?"
+        },
+        {
+          "q": "This Galilean moon of Jupiter is the most volcanically active body in the solar system.",
+          "a": "What is Io?"
+        },
+        {
+          "q": "This asteroid belt separates Mars from Jupiter.",
+          "a": "What is the asteroid belt?"
+        }
+      ]
+    },
+    {
+      "id": "t06-03",
+      "shortName": "Laws of Physics",
+      "fullName": "Laws of Motion & Thermodynamics",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Newton's first law is also known as the law of this.",
+          "a": "What is inertia?"
+        },
+        {
+          "q": "This law states that force equals mass times this.",
+          "a": "What is acceleration?"
+        },
+        {
+          "q": "For every action, there is an equal and opposite this.",
+          "a": "What is reaction?"
+        },
+        {
+          "q": "This law of thermodynamics states energy cannot be created or destroyed.",
+          "a": "What is conservation of energy?"
+        },
+        {
+          "q": "This thermodynamic quantity measures disorder or unavailable energy.",
+          "a": "What is entropy?"
+        },
+        {
+          "q": "Absolute zero is approximately this many degrees Celsius.",
+          "a": "What is -273.15°C?"
+        },
+        {
+          "q": "This force keeps planets in orbit around the Sun.",
+          "a": "What is gravity?"
+        },
+        {
+          "q": "This SI unit measures force.",
+          "a": "What is the newton?"
+        },
+        {
+          "q": "This law relates voltage, current, and resistance in circuits.",
+          "a": "What is Ohm's law?"
+        },
+        {
+          "q": "Heat naturally flows from hotter objects to these.",
+          "a": "What are cooler objects?"
+        }
+      ]
+    },
+    {
+      "id": "t06-04",
+      "shortName": "Weather Systems",
+      "fullName": "Atmospheric Layers & Weather Systems",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This lowest layer of Earth's atmosphere contains almost all weather.",
+          "a": "What is the troposphere?"
+        },
+        {
+          "q": "This layer above the troposphere contains the ozone layer.",
+          "a": "What is the stratosphere?"
+        },
+        {
+          "q": "This rotating tropical storm system is called a typhoon in the Northwest Pacific.",
+          "a": "What is a hurricane?"
+        },
+        {
+          "q": "This instrument measures atmospheric pressure.",
+          "a": "What is a barometer?"
+        },
+        {
+          "q": "This climate pattern warms central and eastern Pacific waters.",
+          "a": "What is El Niño?"
+        },
+        {
+          "q": "These wispy high-altitude ice clouds often signal weather changes.",
+          "a": "What are cirrus clouds?"
+        },
+        {
+          "q": "This boundary separates two air masses of different densities.",
+          "a": "What is a front?"
+        },
+        {
+          "q": "This scale rates tornado damage from EF0 to EF5.",
+          "a": "What is the Enhanced Fujita?"
+        },
+        {
+          "q": "This fast-flowing air current circles the globe at high altitudes.",
+          "a": "What is the jet stream?"
+        },
+        {
+          "q": "This phenomenon deflects moving air to the right in the Northern Hemisphere.",
+          "a": "What is the Coriolis effect?"
+        }
+      ]
+    },
+    {
+      "id": "t06-05",
+      "shortName": "Cellular Mitosis",
+      "fullName": "DNA Structure & Cellular Mitosis",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This phase sees chromosomes line up along the cell's equator.",
+          "a": "What is metaphase?"
+        },
+        {
+          "q": "During this phase, sister chromatids are pulled toward opposite poles.",
+          "a": "What is anaphase?"
+        },
+        {
+          "q": "This structure holds sister chromatids together.",
+          "a": "What is the centromere?"
+        },
+        {
+          "q": "This phase follows mitosis to divide the cytoplasm.",
+          "a": "What is cytokinesis?"
+        },
+        {
+          "q": "This double-stranded molecule carries genetic instructions.",
+          "a": "What is DNA?"
+        },
+        {
+          "q": "In DNA, adenine pairs with this base.",
+          "a": "What is thymine?"
+        },
+        {
+          "q": "This phase precedes mitosis while the cell grows and copies DNA.",
+          "a": "What is interphase?"
+        },
+        {
+          "q": "Nuclear envelopes reform around separated chromosomes in this stage.",
+          "a": "What is telophase?"
+        },
+        {
+          "q": "These threadlike fibers pull chromosomes apart during division.",
+          "a": "What are spindle fibers?"
+        },
+        {
+          "q": "Unlike mitosis, this division produces haploid gametes.",
+          "a": "What is meiosis?"
+        }
+      ]
+    },
+    {
+      "id": "t06-06",
+      "shortName": "Plate Tectonics",
+      "fullName": "Plate Tectonics & Fault Lines",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This famous strike-slip fault runs through California.",
+          "a": "What is the San Andreas?"
+        },
+        {
+          "q": "This convergent boundary process pushes one plate beneath another.",
+          "a": "What is subduction?"
+        },
+        {
+          "q": "This mid-ocean feature marks a divergent boundary in the Atlantic.",
+          "a": "What is the Mid-Atlantic Ridge?"
+        },
+        {
+          "q": "This Pacific basin is rimmed by frequent earthquakes and volcanoes.",
+          "a": "What is the Ring of Fire?"
+        },
+        {
+          "q": "This supercontinent existed roughly 300 million years ago.",
+          "a": "What is Pangaea?"
+        },
+        {
+          "q": "This instrument measures ground motion during earthquakes.",
+          "a": "What is a seismograph?"
+        },
+        {
+          "q": "This scale measures earthquake magnitude on a logarithmic basis.",
+          "a": "What is the Richter scale?"
+        },
+        {
+          "q": "This continental collision formed the Himalayas.",
+          "a": "What is India-Eurasia?"
+        },
+        {
+          "q": "This point on Earth's surface lies directly above an earthquake's focus.",
+          "a": "What is the epicenter?"
+        },
+        {
+          "q": "This tectonic plate underlies most of the Pacific Ocean.",
+          "a": "What is the Pacific Plate?"
+        }
+      ]
+    },
+    {
+      "id": "t06-07",
+      "shortName": "Particle Physics",
+      "fullName": "Particle Physics & Standard Model",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "These elementary particles combine in triplets to form protons and neutrons.",
+          "a": "What are quarks?"
+        },
+        {
+          "q": "This massless gauge boson is the quantum of light.",
+          "a": "What is the photon?"
+        },
+        {
+          "q": "This particle discovered at CERN in 2012 confers mass via a field.",
+          "a": "What is the Higgs boson?"
+        },
+        {
+          "q": "These nearly massless leptons rarely interact with ordinary matter.",
+          "a": "What are neutrinos?"
+        },
+        {
+          "q": "This force binds quarks together inside hadrons.",
+          "a": "What is the strong force?"
+        },
+        {
+          "q": "This negatively charged lepton orbits atomic nuclei.",
+          "a": "What is the electron?"
+        },
+        {
+          "q": "This composite particle consists of two up quarks and one down quark.",
+          "a": "What is a proton?"
+        },
+        {
+          "q": "These bosons mediate the strong nuclear force.",
+          "a": "What are gluons?"
+        },
+        {
+          "q": "This property of quarks is called 'color' charge.",
+          "a": "What is color charge?"
+        },
+        {
+          "q": "This antimatter partner of the electron has a positive charge.",
+          "a": "What is the positron?"
+        }
+      ]
+    },
+    {
+      "id": "t06-08",
+      "shortName": "Hydrothermal Vents",
+      "fullName": "Deep-Sea Hydrothermal Vent Ecology",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Vent ecosystems rely on this process rather than sunlight for energy.",
+          "a": "What is chemosynthesis?"
+        },
+        {
+          "q": "These dark chimney vents expel iron- and sulfide-rich fluids.",
+          "a": "What are black smokers?"
+        },
+        {
+          "q": "These giant tube worms lack a mouth and gut in adulthood.",
+          "a": "What is Riftia pachyptila?"
+        },
+        {
+          "q": "This gas is commonly oxidized by vent microbes.",
+          "a": "What is hydrogen sulfide?"
+        },
+        {
+          "q": "In 1977, this submersible first observed hydrothermal vents near Galápagos.",
+          "a": "What is Alvin?"
+        },
+        {
+          "q": "These lighter chimneys emit cooler, barium- and calcium-rich fluids.",
+          "a": "What are white smokers?"
+        },
+        {
+          "q": "These heat-loving microbes thrive near extreme temperatures.",
+          "a": "What are thermophiles?"
+        },
+        {
+          "q": "This oceanographic zone contains most hydrothermal vents.",
+          "a": "What is the abyssal zone?"
+        },
+        {
+          "q": "These blind crustaceans cluster around vent chimneys.",
+          "a": "What is Rimicaris?"
+        },
+        {
+          "q": "Water at vent depths stays liquid above 100°C due to this.",
+          "a": "What is high pressure?"
+        }
+      ]
+    },
+    {
+      "id": "t06-09",
+      "shortName": "Quantum Entanglement",
+      "fullName": "Quantum Superposition & Entanglement",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Einstein famously called entanglement 'spooky action at a' this.",
+          "a": "What is distance?"
+        },
+        {
+          "q": "This 1964 theorem tests local hidden variables against quantum mechanics.",
+          "a": "What is Bell's theorem?"
+        },
+        {
+          "q": "This two-state quantum bit is the basic unit of quantum computing.",
+          "a": "What is a qubit?"
+        },
+        {
+          "q": "This phenomenon describes a particle occupying multiple states before measurement.",
+          "a": "What is superposition?"
+        },
+        {
+          "q": "Measuring one entangled particle instantly constrains its partner's this.",
+          "a": "What is state?"
+        },
+        {
+          "q": "This protocol transfers a quantum state using entanglement and classical bits.",
+          "a": "What is quantum teleportation?"
+        },
+        {
+          "q": "These four maximally entangled two-qubit states are named after a physicist.",
+          "a": "What are Bell states?"
+        },
+        {
+          "q": "Loss of quantum coherence to the environment is called this.",
+          "a": "What is decoherence?"
+        },
+        {
+          "q": "This 1935 paper co-authored by Einstein challenged quantum completeness.",
+          "a": "What is EPR?"
+        },
+        {
+          "q": "This cryptographic method uses entangled photons to detect eavesdropping.",
+          "a": "What is QKD?"
+        }
+      ]
+    },
+    {
+      "id": "t06-10",
+      "shortName": "Stellar Synthesis",
+      "fullName": "Stellar Nucleosynthesis Cycles",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Main-sequence stars fuse hydrogen into this element in their cores.",
+          "a": "What is helium?"
+        },
+        {
+          "q": "This fusion chain dominates in Sun-like stars.",
+          "a": "What is the proton-proton chain?"
+        },
+        {
+          "q": "This catalytic cycle dominates in heavier main-sequence stars.",
+          "a": "What is the CNO cycle?"
+        },
+        {
+          "q": "Massive stars stop exothermic core fusion once they build this element.",
+          "a": "What is iron?"
+        },
+        {
+          "q": "This triple-alpha process fuses helium nuclei into this element.",
+          "a": "What is carbon?"
+        },
+        {
+          "q": "Elements heavier than iron are largely forged in these events.",
+          "a": "What are supernovae?"
+        },
+        {
+          "q": "This slow neutron-capture process builds isotopes in AGB stars.",
+          "a": "What is the s-process?"
+        },
+        {
+          "q": "This rapid neutron-capture process occurs in extreme mergers.",
+          "a": "What is the r-process?"
+        },
+        {
+          "q": "Big Bang nucleosynthesis mainly produced hydrogen, helium, and trace this.",
+          "a": "What is lithium?"
+        },
+        {
+          "q": "This term describes the fraction of elements heavier than helium in a star.",
+          "a": "What is metallicity?"
+        }
+      ]
+    },
+    {
+      "id": "t06-11",
+      "shortName": "Lab Injuries",
+      "fullName": "Dumb Ways Scientists Got Injured",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Marie Curie's pioneering radiation work contributed to this illness.",
+          "a": "What is radiation sickness?"
+        },
+        {
+          "q": "Wearing these in labs is mandatory to protect eyes from splashes.",
+          "a": "What are safety goggles?"
+        },
+        {
+          "q": "This safety cabinet vents toxic or volatile fumes away from faces.",
+          "a": "What is a fume hood?"
+        },
+        {
+          "q": "Never pipette by doing this with your mouth.",
+          "a": "What is suction?"
+        },
+        {
+          "q": "This garment protects skin and clothing from chemical spills.",
+          "a": "What is a lab coat?"
+        },
+        {
+          "q": "This station rinses chemicals out of eyes after a splash.",
+          "a": "What is an eyewash station?"
+        },
+        {
+          "q": "This acid is notoriously corrosive to glass and bone.",
+          "a": "What is hydrofluoric acid?"
+        },
+        {
+          "q": "Closing a flask tightly while heating can cause this.",
+          "a": "What is an explosion?"
+        },
+        {
+          "q": "This shower douses large chemical spills on the body.",
+          "a": "What is a safety shower?"
+        },
+        {
+          "q": "Labeling unknown clear liquids prevents this common mistake.",
+          "a": "What is poisoning?"
+        }
+      ]
+    },
+    {
+      "id": "t06-12",
+      "shortName": "Creepy Parasites",
+      "fullName": "Parasites That Do Terrifying Things",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This fungus manipulates carpenter ants into climbing before fruiting.",
+          "a": "What is Ophiocordyceps?"
+        },
+        {
+          "q": "This protozoan is linked to toxoplasmosis and feline hosts.",
+          "a": "What is Toxoplasma gondii?"
+        },
+        {
+          "q": "This flatworm cycles through snails and humans in schistosomiasis.",
+          "a": "What is Schistosoma?"
+        },
+        {
+          "q": "This crustacean replaces a fish's tongue in the mouth.",
+          "a": "What is Cymothoa exigua?"
+        },
+        {
+          "q": "These blood-feeding arachnids transmit Lyme disease.",
+          "a": "What are ticks?"
+        },
+        {
+          "q": "These intestinal worms can grow meters long in hosts.",
+          "a": "What are tapeworms?"
+        },
+        {
+          "q": "This mosquito-borne parasite causes malaria.",
+          "a": "What is Plasmodium?"
+        },
+        {
+          "q": "This hairworm can alter cricket behavior near water.",
+          "a": "What is Spinochordodes?"
+        },
+        {
+          "q": "This louse infests human scalps.",
+          "a": "What is Pediculus humanus?"
+        },
+        {
+          "q": "This bird lays eggs in other species' nests to avoid parenting.",
+          "a": "What is the cuckoo?"
+        }
+      ]
+    },
+    {
+      "id": "t06-13",
+      "shortName": "Dream Discoveries",
+      "fullName": "Science Discoveries Made in Dreams",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "August Kekulé reportedly envisioned the ring structure of this molecule in a dream.",
+          "a": "What is benzene?"
+        },
+        {
+          "q": "Dmitri Mendeleev allegedly saw this chart's layout in a dream.",
+          "a": "What is the periodic table?"
+        },
+        {
+          "q": "Otto Loewi's dream experiment helped prove chemical this in nerves.",
+          "a": "What is neurotransmission?"
+        },
+        {
+          "q": "Elias Howe's nightmare involved spears with holes near the tip, aiding this.",
+          "a": "What is the sewing machine?"
+        },
+        {
+          "q": "Dreams occur most vividly during this sleep stage.",
+          "a": "What is REM sleep?"
+        },
+        {
+          "q": "This brain region plays a major role in memory consolidation.",
+          "a": "What is the hippocampus?"
+        },
+        {
+          "q": "Lucid dreaming means knowing you are in one while it happens.",
+          "a": "What is lucidity?"
+        },
+        {
+          "q": "This hormone helps regulate sleep-wake timing.",
+          "a": "What is melatonin?"
+        },
+        {
+          "q": "Srinivasa Ramanujan credited mathematical formulas to this source.",
+          "a": "What are dreams?"
+        },
+        {
+          "q": "This sleep disorder causes vivid dream enactment.",
+          "a": "What is REM behavior disorder?"
+        }
+      ]
+    },
+    {
+      "id": "t06-14",
+      "shortName": "Toxic Houseplants",
+      "fullName": "Toxic Plants You Probably Own",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This common houseplant contains calcium oxalate crystals that irritate mouths.",
+          "a": "What is Dieffenbachia?"
+        },
+        {
+          "q": "This trailing vine is toxic to cats and dogs if chewed.",
+          "a": "What is pothos?"
+        },
+        {
+          "q": "This spring bulb contains lycorine and is poisonous if eaten.",
+          "a": "What is daffodil?"
+        },
+        {
+          "q": "This holiday plant has milky sap that can irritate skin.",
+          "a": "What is poinsettia?"
+        },
+        {
+          "q": "This Mediterranean shrub is famous for cardiac glycosides.",
+          "a": "What is oleander?"
+        },
+        {
+          "q": "This lily family member is notoriously nephrotoxic to cats.",
+          "a": "What is Easter lily?"
+        },
+        {
+          "q": "This nightshade plant yields atropine and scopolamine.",
+          "a": "What is belladonna?"
+        },
+        {
+          "q": "This houseplant's latex sap causes mild irritation in some people.",
+          "a": "What is rubber plant?"
+        },
+        {
+          "q": "This autumn crocus contains colchicine.",
+          "a": "What is Colchicum?"
+        },
+        {
+          "q": "This indoor palm is generally safe compared to sago palm.",
+          "a": "What is parlor palm?"
+        }
+      ]
+    },
+    {
+      "id": "t06-15",
+      "shortName": "Space Math Typos",
+      "fullName": "Space Mission Fails Caused by Math Typos",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This 1999 NASA orbiter was lost due to metric vs. imperial unit errors.",
+          "a": "What is Mars Climate Orbiter?"
+        },
+        {
+          "q": "In 1962, a missing hyphen in guidance code doomed this Venus probe.",
+          "a": "What is Mariner 1?"
+        },
+        {
+          "q": "Converting pound-force seconds to newton-seconds is an example of this.",
+          "a": "What is unit conversion?"
+        },
+        {
+          "q": "This agency built the software using imperial units for the orbiter.",
+          "a": "What is Lockheed Martin?"
+        },
+        {
+          "q": "This unit system is standard in international science.",
+          "a": "What is SI?"
+        },
+        {
+          "q": "This unit system uses feet, pounds, and inches.",
+          "a": "What is imperial?"
+        },
+        {
+          "q": "Rounding errors in trajectory math can miss this orbital insertion.",
+          "a": "What is orbit insertion?"
+        },
+        {
+          "q": "Pre-launch code reviews catch this type of bug.",
+          "a": "What is syntax errors?"
+        },
+        {
+          "q": "This 1999 Mars mission aimed to study atmosphere and climate.",
+          "a": "What is Mars Climate Orbiter?"
+        },
+        {
+          "q": "Independent verification guards against single-team this.",
+          "a": "What is assumptions?"
+        }
+      ]
+    },
+    {
+      "id": "t06-16",
+      "shortName": "Physics Defiers",
+      "fullName": "Animals That Defy Physics",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "These insects walk on water using surface tension.",
+          "a": "What are water striders?"
+        },
+        {
+          "q": "Geckos cling to glass using these intermolecular forces.",
+          "a": "What are van der Waals?"
+        },
+        {
+          "q": "Pistol shrimp create cavitation bubbles using this action.",
+          "a": "What is snapping?"
+        },
+        {
+          "q": "This bird can hover backward in midair.",
+          "a": "What is the hummingbird?"
+        },
+        {
+          "q": "Flying squirrels actually do this rather than powered flight.",
+          "a": "What is gliding?"
+        },
+        {
+          "q": "Mantises strike with one of the fastest appendages in nature.",
+          "a": "What is mantis shrimp?"
+        },
+        {
+          "q": "Frogs absorb water through this organ instead of drinking.",
+          "a": "What is skin?"
+        },
+        {
+          "q": "Barnacles cement themselves to hulls using this.",
+          "a": "What is bioadhesive?"
+        },
+        {
+          "q": "Octopuses squeeze through gaps limited only by this hard part.",
+          "a": "What is their beak?"
+        },
+        {
+          "q": "Tardigrades survive extreme desiccation in this state.",
+          "a": "What is cryptobiosis?"
+        }
+      ]
+    },
+    {
+      "id": "t06-17",
+      "shortName": "Mad Scientists",
+      "fullName": "Scientists Who Were Utterly Unhinged",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This eccentric inventor claimed a death ray and lived in hotels.",
+          "a": "Who is Nikola Tesla?"
+        },
+        {
+          "q": "This physicist worked on Manhattan Project and played bongo drums.",
+          "a": "Who is Richard Feynman?"
+        },
+        {
+          "q": "This chemist tested poisons and gases on himself in history.",
+          "a": "Who is Fritz Haber?"
+        },
+        {
+          "q": "This biologist worked with venomous snakes and eccentric theories.",
+          "a": "Who is J.B.S. Haldane?"
+        },
+        {
+          "q": "This polymath kept notebooks in mirror writing.",
+          "a": "Who is Leonardo da Vinci?"
+        },
+        {
+          "q": "This alchemist-scientist practiced transmutation experiments.",
+          "a": "Who is Isaac Newton?"
+        },
+        {
+          "q": "This physicist had famously wild hair and pacifist activism.",
+          "a": "Who is Albert Einstein?"
+        },
+        {
+          "q": "This mathematician worked in secrecy at Bletchley Park.",
+          "a": "Who is Alan Turing?"
+        },
+        {
+          "q": "This eccentric astronomer wore a prosthetic nose from a duel.",
+          "a": "Who is Tycho Brahe?"
+        },
+        {
+          "q": "This chemist helped invent leaded gasoline and CFCs.",
+          "a": "Who is Thomas Midgley Jr.?"
+        }
+      ]
+    },
+    {
+      "id": "t06-18",
+      "shortName": "Grudge Elements",
+      "fullName": "Elements Named to Settle Bitter Grudges",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Element 101 honors this chemist who created the periodic table.",
+          "a": "What is mendelevium?"
+        },
+        {
+          "q": "Element 99 is named after this physicist.",
+          "a": "What is einsteinium?"
+        },
+        {
+          "q": "Element 100 honors this Enrico.",
+          "a": "What is fermium?"
+        },
+        {
+          "q": "Naming rights disputes over elements 104 to 106 sparked this.",
+          "a": "What is the Transfermium Wars?"
+        },
+        {
+          "q": "Element 106 is named after this nuclear chemist.",
+          "a": "What is seaborgium?"
+        },
+        {
+          "q": "Element 87 was discovered by Marguerite this.",
+          "a": "What is francium?"
+        },
+        {
+          "q": "Element 74 is also known by this German name.",
+          "a": "What is wolfram?"
+        },
+        {
+          "q": "Element 43 was the first artificially produced element.",
+          "a": "What is technetium?"
+        },
+        {
+          "q": "Element 61 honors this Greek fire-stealing Titan.",
+          "a": "What is promethium?"
+        },
+        {
+          "q": "IUPAC holds final authority over official element this.",
+          "a": "What is names?"
+        }
+      ]
+    },
+    {
+      "id": "t06-19",
+      "shortName": "Exploding Labs",
+      "fullName": "Exploding Laboratory Mishaps",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Mixing nitric acid with glycerin produces this explosive.",
+          "a": "What is nitroglycerin?"
+        },
+        {
+          "q": "Alkali metals react violently with this common liquid.",
+          "a": "What is water?"
+        },
+        {
+          "q": "This apparatus vents overpressure in steam sterilizers.",
+          "a": "What is an autoclave?"
+        },
+        {
+          "q": "Peroxides can form shock-sensitive crystals when they do this.",
+          "a": "What is evaporate?"
+        },
+        {
+          "q": "This gas forms explosive mixtures with air over a wide range.",
+          "a": "What is hydrogen?"
+        },
+        {
+          "q": "Picric acid becomes more hazardous when it dries out into these.",
+          "a": "What are crystals?"
+        },
+        {
+          "q": "This lab rule requires wearing a face shield for reactive work.",
+          "a": "What is blast shielding?"
+        },
+        {
+          "q": "Sodium azide is famous for its role in these safety bags.",
+          "a": "What are airbags?"
+        },
+        {
+          "q": "Exothermic runaway reactions occur when this fails.",
+          "a": "What is cooling?"
+        },
+        {
+          "q": "Azides and fulminates are known as primary this.",
+          "a": "What are explosives?"
+        }
+      ]
+    },
+    {
+      "id": "t06-20",
+      "shortName": "Math Paradoxes",
+      "fullName": "Math Paradoxes That Ruin Days",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "This 1901 set-theory paradox asks if a set of all sets not containing themselves contains itself.",
+          "a": "What is Russell's paradox?"
+        },
+        {
+          "q": "This probability puzzle involves three doors and switching.",
+          "a": "What is Monty Hall?"
+        },
+        {
+          "q": "This Zeno paradox says a runner can never finish a track.",
+          "a": "What is Achilles and the tortoise?"
+        },
+        {
+          "q": "This Hilbert thought experiment imagines infinite rooms.",
+          "a": "What is Hilbert's hotel?"
+        },
+        {
+          "q": "This Banach-Tarski theorem splits a sphere into pieces that reassemble into two.",
+          "a": "What is Banach-Tarski?"
+        },
+        {
+          "q": "This statement 'This sentence is false' exemplifies this.",
+          "a": "What is the liar paradox?"
+        },
+        {
+          "q": "This paradox shows a subgroup can have larger measure in some senses.",
+          "a": "What is Hausdorff?"
+        },
+        {
+          "q": "This Barber paradox mirrors Russell's paradox in prose.",
+          "a": "What is the barber paradox?"
+        },
+        {
+          "q": "This St. Petersburg game has infinite expected value.",
+          "a": "What is St. Petersburg?"
+        },
+        {
+          "q": "This Simpson's paradox reverses trends when groups combine.",
+          "a": "What is Simpson's paradox?"
+        }
+      ]
+    }
+  ],
+  "number": 6,
+  "description": "Elements, space, and biology alongside lab mishaps, dream discoveries, and paradoxes."
+}

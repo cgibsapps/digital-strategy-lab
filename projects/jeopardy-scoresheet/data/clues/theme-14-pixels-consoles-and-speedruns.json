@@ -1,0 +1,988 @@
+{
+  "themeId": "theme-14",
+  "themeName": "Pixels, Consoles & Speedruns",
+  "categories": [
+    {
+      "id": "t14-01",
+      "shortName": "Nintendo Staples",
+      "fullName": "Classic Nintendo Franchises",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This plumber stars in Nintendo's flagship platformers.",
+          "a": "Who is Mario?"
+        },
+        {
+          "q": "This elf-like hero quests across Hyrule.",
+          "a": "Who is Link?"
+        },
+        {
+          "q": "Players catch and battle creatures in this franchise.",
+          "a": "What is Pokémon?"
+        },
+        {
+          "q": "This pink puffball inhales enemies and copies powers.",
+          "a": "Who is Kirby?"
+        },
+        {
+          "q": "This bounty hunter explores alien planets in power armor.",
+          "a": "Who is Samus Aran?"
+        },
+        {
+          "q": "This kart racer pits Nintendo characters on tracks.",
+          "a": "What is Mario Kart?"
+        },
+        {
+          "q": "This crossover fighter unites gaming icons.",
+          "a": "What is Super Smash Bros.?"
+        },
+        {
+          "q": "This space-faring franchise features Fox McCloud.",
+          "a": "What is Star Fox?"
+        },
+        {
+          "q": "This life-sim series revolves around villagers and debt.",
+          "a": "What is Animal Crossing?"
+        },
+        {
+          "q": "Nintendo was founded in Kyoto in this century.",
+          "a": "What is 19th century?"
+        }
+      ]
+    },
+    {
+      "id": "t14-02",
+      "shortName": "Console Generations",
+      "fullName": "The Home Console Generations",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "The NES and Master System anchored this generation.",
+          "a": "What is third generation?"
+        },
+        {
+          "q": "The SNES and Sega Genesis defined this 16-bit era.",
+          "a": "What is fourth generation?"
+        },
+        {
+          "q": "PlayStation and Nintendo 64 led this 3D shift.",
+          "a": "What is fifth generation?"
+        },
+        {
+          "q": "PS2, GameCube, and Xbox competed in this era.",
+          "a": "What is sixth generation?"
+        },
+        {
+          "q": "Wii, PS3, and Xbox 360 defined this generation.",
+          "a": "What is seventh generation?"
+        },
+        {
+          "q": "PS4, Xbox One, and Switch anchored this era.",
+          "a": "What is eighth generation?"
+        },
+        {
+          "q": "Optical discs replaced cartridges for most home units in the 1990s.",
+          "a": "What is CD-ROM?"
+        },
+        {
+          "q": "Motion controls went mainstream with this console.",
+          "a": "What is Wii?"
+        },
+        {
+          "q": "Backward compatibility lets newer consoles play older discs.",
+          "a": "What is backward compatibility?"
+        },
+        {
+          "q": "Digital storefronts complement physical media.",
+          "a": "What is downloads?"
+        }
+      ]
+    },
+    {
+      "id": "t14-03",
+      "shortName": "Arcade Golden Age",
+      "fullName": "The Golden Age of Arcade Cabinets",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This 1980 Namco maze game features a yellow chomper.",
+          "a": "What is Pac-Man?"
+        },
+        {
+          "q": "This 1978 Taito shooter popularized high-score tables.",
+          "a": "What is Space Invaders?"
+        },
+        {
+          "q": "This 1981 Nintendo arcade hit introduced Mario.",
+          "a": "What is Donkey Kong?"
+        },
+        {
+          "q": "This Williams defender game featured wraparound scrolling.",
+          "a": "What is Defender?"
+        },
+        {
+          "q": "This Atari vector game tasks players with blasting rocks.",
+          "a": "What is Asteroids?"
+        },
+        {
+          "q": "This 1981 Konami game guides a frog across traffic.",
+          "a": "What is Frogger?"
+        },
+        {
+          "q": "Coin-operated cabinets typically ran on this currency.",
+          "a": "What is quarters?"
+        },
+        {
+          "q": "CRT monitors in cabinets used vertical or horizontal mounting.",
+          "a": "What is orientation?"
+        },
+        {
+          "q": "Joysticks and microswitch buttons defined tactile play.",
+          "a": "What is controls?"
+        },
+        {
+          "q": "High-score initials became arcade bragging rights.",
+          "a": "What is leaderboard?"
+        }
+      ]
+    },
+    {
+      "id": "t14-04",
+      "shortName": "PlayStation Launches",
+      "fullName": "Sony PlayStation Launch Lineups",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "The original PlayStation launched in Japan in this year.",
+          "a": "What is 1994?"
+        },
+        {
+          "q": "This Ridge-named racer was a prominent launch title.",
+          "a": "What is Ridge Racer?"
+        },
+        {
+          "q": "Sony's first console used this storage format.",
+          "a": "What is CD-ROM?"
+        },
+        {
+          "q": "PlayStation 2 launched with this DVD playback advantage.",
+          "a": "What is DVD?"
+        },
+        {
+          "q": "The DualShock controller added these two motors.",
+          "a": "What is rumble?"
+        },
+        {
+          "q": "Memory cards saved progress in kilobytes early on.",
+          "a": "What is memory cards?"
+        },
+        {
+          "q": "PS5 introduced SSD storage and adaptive triggers.",
+          "a": "What is SSD?"
+        },
+        {
+          "q": "Ken Kutaragi is often called the father of this brand.",
+          "a": "Who is Ken Kutaragi?"
+        },
+        {
+          "q": "Trophies serve as PlayStation's achievement system.",
+          "a": "What is trophies?"
+        },
+        {
+          "q": "PS Plus adds cloud saves and multiplayer tiers.",
+          "a": "What is subscription?"
+        }
+      ]
+    },
+    {
+      "id": "t14-05",
+      "shortName": "FPS History",
+      "fullName": "The History of First-Person Shooters",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "id Software's 1993 shooter popularized shareware distribution.",
+          "a": "What is Doom?"
+        },
+        {
+          "q": "This 1992 title is an early ancestor of modern FPS games.",
+          "a": "What is Wolfenstein 3D?"
+        },
+        {
+          "q": "This 1998 Valve game blended narrative with shooter action.",
+          "a": "What is Half-Life?"
+        },
+        {
+          "q": "This 1997 N64 shooter proved console FPS could thrive.",
+          "a": "What is GoldenEye 007?"
+        },
+        {
+          "q": "This 2001 Xbox launch title popularized regenerating shields.",
+          "a": "What is Halo?"
+        },
+        {
+          "q": "Competitive matches in arenas are often called this.",
+          "a": "What is deathmatch?"
+        },
+        {
+          "q": "Mouse-and-keyboard setups offer precision aiming.",
+          "a": "What is aiming?"
+        },
+        {
+          "q": "Frame rates heavily affect competitive responsiveness.",
+          "a": "What is FPS?"
+        },
+        {
+          "q": "Squad-based tactical shooters emphasize map control.",
+          "a": "What is utility?"
+        },
+        {
+          "q": "Level design guides sightlines and cover.",
+          "a": "What is cover?"
+        }
+      ]
+    },
+    {
+      "id": "t14-06",
+      "shortName": "DOS & PC Gaming",
+      "fullName": "PC Gaming Milestones & DOS Era",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This sound card family became the PC audio standard.",
+          "a": "What is Sound Blaster?"
+        },
+        {
+          "q": "This command-line OS dominated early IBM PC compatibles.",
+          "a": "What is MS-DOS?"
+        },
+        {
+          "q": "This 1993 adventure game featured Myst Island.",
+          "a": "What is Myst?"
+        },
+        {
+          "q": "This 1996 Blizzard RPG popularized click-loot loops.",
+          "a": "What is Diablo?"
+        },
+        {
+          "q": "This Valve storefront reshaped PC game distribution.",
+          "a": "What is Steam?"
+        },
+        {
+          "q": "3Dfx Voodoo cards helped usher in dedicated GPUs.",
+          "a": "What is GPUs?"
+        },
+        {
+          "q": "Config.sys and autoexec.bat managed memory early on.",
+          "a": "What is memory?"
+        },
+        {
+          "q": "LAN parties linked PCs over Ethernet cables.",
+          "a": "What is LAN?"
+        },
+        {
+          "q": "Modding communities extend PC games for years.",
+          "a": "What is mods?"
+        },
+        {
+          "q": "Mechanical keyboards remain popular among PC players.",
+          "a": "What is switches?"
+        }
+      ]
+    },
+    {
+      "id": "t14-07",
+      "shortName": "Speedrun Glitches",
+      "fullName": "Speedrunning Glitches & Sequence Breaks",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Skipping required bosses or items is called this.",
+          "a": "What is sequence break?"
+        },
+        {
+          "q": "Subpixel alignment exploits collision math in walls.",
+          "a": "What is clipping?"
+        },
+        {
+          "q": "TAS stands for tool-assisted this.",
+          "a": "What is speedrun?"
+        },
+        {
+          "q": "RNG manipulation controls random drops or spawns.",
+          "a": "What is RNG?"
+        },
+        {
+          "q": "Wrong warps teleport players to unintended areas.",
+          "a": "What is wrong warp?"
+        },
+        {
+          "q": "Any% allows any glitch to reach credits fastest.",
+          "a": "What is Any%?"
+        },
+        {
+          "q": "100% requires completing all tracked objectives.",
+          "a": "What is 100%?"
+        },
+        {
+          "q": "Frame-perfect inputs demand single-frame timing.",
+          "a": "What is frame-perfect?"
+        },
+        {
+          "q": "LiveSplits tracks PB pacing and gold splits.",
+          "a": "What is splits?"
+        },
+        {
+          "q": "Marathon events like GDQ raise money for charity.",
+          "a": "What is AGDQ? (or SGDQ)"
+        }
+      ]
+    },
+    {
+      "id": "t14-08",
+      "shortName": "MMO Economies",
+      "fullName": "MMORPG Mechanics & Virtual Economies",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Removing currency from circulation is called a gold this.",
+          "a": "What is sink?"
+        },
+        {
+          "q": "Auction houses enable player-driven price discovery.",
+          "a": "What is AH?"
+        },
+        {
+          "q": "Soulbound items cannot be traded to other players.",
+          "a": "What is BoP?"
+        },
+        {
+          "q": "Inflation rises when farming outpaces currency sinks.",
+          "a": "What is inflation?"
+        },
+        {
+          "q": "Real-money trading often violates game terms.",
+          "a": "What is RMT?"
+        },
+        {
+          "q": "Crafting professions convert raw nodes into gear.",
+          "a": "What is crafting?"
+        },
+        {
+          "q": "Patch notes can crash or spike item values.",
+          "a": "What is patches?"
+        },
+        {
+          "q": "Bots farm resources automatically around the clock.",
+          "a": "What is botting?"
+        },
+        {
+          "q": "Scarcity drives rare mount and cosmetic prices.",
+          "a": "What is scarcity?"
+        },
+        {
+          "q": "Economists study virtual worlds as field labs.",
+          "a": "What is economics?"
+        }
+      ]
+    },
+    {
+      "id": "t14-09",
+      "shortName": "Arcade Boards",
+      "fullName": "Arcade Board Architecture (JAMMA & Neo Geo)",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "This edge-connector standard unified arcade wiring in 1985.",
+          "a": "What is JAMMA?"
+        },
+        {
+          "q": "SNK's multi-cartridge arcade system was called this.",
+          "a": "What is MVS?"
+        },
+        {
+          "q": "Capcom's CPS-1 and CPS-2 powered classic fighters.",
+          "a": "What is CPS?"
+        },
+        {
+          "q": "DIP switches configured lives and difficulty on boards.",
+          "a": "What is DIP switches?"
+        },
+        {
+          "q": "EPROM chips stored game code and graphics ROMs.",
+          "a": "What is ROM?"
+        },
+        {
+          "q": "CRT chassis required discharge safety precautions.",
+          "a": "What is high voltage?"
+        },
+        {
+          "q": "VRAM holds sprite and tile frame data.",
+          "a": "What is VRAM?"
+        },
+        {
+          "q": "Watchdog circuits reset hung arcade CPUs.",
+          "a": "What is watchdog?"
+        },
+        {
+          "q": "Superguns let collectors play JAMMA boards on TVs.",
+          "a": "What is supergun?"
+        },
+        {
+          "q": "YM-series chips synthesized FM arcade soundtracks.",
+          "a": "What is FM synthesis?"
+        }
+      ]
+    },
+    {
+      "id": "t14-10",
+      "shortName": "Canceled Consoles",
+      "fullName": "Unreleased & Canceled Hardware Prototypes",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Nintendo and Sony briefly collaborated on this CD add-on.",
+          "a": "What is PlayStation? (or SNES-CD)"
+        },
+        {
+          "q": "Atari's Panther was eclipsed by this 64-bit unit.",
+          "a": "What is Jaguar?"
+        },
+        {
+          "q": "Sega's Neptune combined Genesis and 32X hardware.",
+          "a": "What is Neptune?"
+        },
+        {
+          "q": "Prototypes often sit in private collections or museums.",
+          "a": "What is preservation?"
+        },
+        {
+          "q": "Backward-compatibility hurdles kill many add-ons.",
+          "a": "What is compatibility?"
+        },
+        {
+          "q": "Dev kits sometimes leak years after cancellation.",
+          "a": "What is dev kits?"
+        },
+        {
+          "q": "Licensing disputes can halt hardware launches.",
+          "a": "What is licensing?"
+        },
+        {
+          "q": "Component shortages force roadmap pivots.",
+          "a": "What is supply chain?"
+        },
+        {
+          "q": "Market saturation punishes late entrants.",
+          "a": "What is timing?"
+        },
+        {
+          "q": "Homebrew scenes keep obscure specs alive.",
+          "a": "What is homebrew?"
+        }
+      ]
+    },
+    {
+      "id": "t14-11",
+      "shortName": "Tears & Bosses",
+      "fullName": "Boss Fights That Made Children Cry",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Checkpoints before bosses save players from replays.",
+          "a": "What is checkpoints?"
+        },
+        {
+          "q": "Telegraphed attacks teach dodge timing.",
+          "a": "What is patterns?"
+        },
+        {
+          "q": "Multi-phase fights surprise players with health bars.",
+          "a": "What is phases?"
+        },
+        {
+          "q": "Invincibility frames help dodge through hits.",
+          "a": "What is i-frames?"
+        },
+        {
+          "q": "Co-op summons share aggro in tough fights.",
+          "a": "What is summons?"
+        },
+        {
+          "q": "Grinding levels boosts stats before rematches.",
+          "a": "What is grinding?"
+        },
+        {
+          "q": "Music shifts signal rising boss intensity.",
+          "a": "What is score?"
+        },
+        {
+          "q": "Stagger meters reward aggressive pressure.",
+          "a": "What is poise?"
+        },
+        {
+          "q": "Memory leaks and cameras can be the real boss.",
+          "a": "What is camera?"
+        },
+        {
+          "q": "Victory screens release hours of tension.",
+          "a": "What is catharsis?"
+        }
+      ]
+    },
+    {
+      "id": "t14-12",
+      "shortName": "Awful Voice Acting",
+      "fullName": "The Worst Video Game Voice Acting",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Early CD games had tight storage limits for audio.",
+          "a": "What is compression?"
+        },
+        {
+          "q": "Literal translations often sounded stiff in dubs.",
+          "a": "What is localization?"
+        },
+        {
+          "q": "Lip-sync mismatches break immersion fast.",
+          "a": "What is lip-sync?"
+        },
+        {
+          "q": "Unscripted line reads sometimes become memes.",
+          "a": "What is memes?"
+        },
+        {
+          "q": "Audio mixing can bury dialogue under effects.",
+          "a": "What is mixing?"
+        },
+        {
+          "q": "Voice directors guide pacing and emotion.",
+          "a": "What is direction?"
+        },
+        {
+          "q": "Modern unions negotiate AI and session terms.",
+          "a": "What is SAG-AFTRA?"
+        },
+        {
+          "q": "Retakes cost money once mastering begins.",
+          "a": "What is budget?"
+        },
+        {
+          "q": "Placeholder scratch tracks occasionally slip in.",
+          "a": "What is scratch audio?"
+        },
+        {
+          "q": "Fan dubs sometimes rewrite entire scripts.",
+          "a": "What is fandubs?"
+        }
+      ]
+    },
+    {
+      "id": "t14-13",
+      "shortName": "Movie Tie-In Fails",
+      "fullName": "Terrible Movie Tie-In Video Games",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Tight deadlines often force rushed tie-in code.",
+          "a": "What is crunch?"
+        },
+        {
+          "q": "Licensing windows rarely wait for polish.",
+          "a": "What is release date?"
+        },
+        {
+          "q": "1982's E.T. cartridge became a famous cautionary tale.",
+          "a": "What is E.T.?"
+        },
+        {
+          "q": "Reskinned platformers were common in the '90s.",
+          "a": "What is reskins?"
+        },
+        {
+          "q": "Review embargoes sometimes precede launch.",
+          "a": "What is embargoes?"
+        },
+        {
+          "q": "Budget constraints limit motion capture.",
+          "a": "What is scope?"
+        },
+        {
+          "q": "Rare exceptions like GoldenEye proved tie-ins could shine.",
+          "a": "What is exceptions?"
+        },
+        {
+          "q": "Clearance fees expire after film runs.",
+          "a": "What is rights?"
+        },
+        {
+          "q": "Bargain bins collect forgotten tie-ins.",
+          "a": "What is clearance?"
+        },
+        {
+          "q": "Original IP gives studios creative control.",
+          "a": "What is IP?"
+        }
+      ]
+    },
+    {
+      "id": "t14-14",
+      "shortName": "Food Speedruns",
+      "fullName": "Speedrunners Breaking Games with Leftover Food",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Novelty categories invent wild completion rules.",
+          "a": "What is categories?"
+        },
+        {
+          "q": "Timers track real time or in-game time.",
+          "a": "What is IGT?"
+        },
+        {
+          "q": "Snacks keep streamers awake during marathons.",
+          "a": "What is endurance?"
+        },
+        {
+          "q": "Community leaderboards verify video submissions.",
+          "a": "What is moderation?"
+        },
+        {
+          "q": "Meme runs rarely aim for world records.",
+          "a": "What is novelty?"
+        },
+        {
+          "q": "Input devices can include dance pads or guitars.",
+          "a": "What is peripherals?"
+        },
+        {
+          "q": "Chat cheers fuel marathon energy.",
+          "a": "What is community?"
+        },
+        {
+          "q": "Rulebooks clarify what counts as a valid run.",
+          "a": "What is ruleset?"
+        },
+        {
+          "q": "Split resets are part of the grind.",
+          "a": "What is resets?"
+        },
+        {
+          "q": "Highlight reels condense hours into minutes.",
+          "a": "What is edits?"
+        }
+      ]
+    },
+    {
+      "id": "t14-15",
+      "shortName": "Gamer Urban Legends",
+      "fullName": "Video Game Urban Legends That Were Actually True",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Buried cartridges in New Mexico desert became real news.",
+          "a": "What is Alamogordo?"
+        },
+        {
+          "q": "Easter eggs hid developer names in early ROMs.",
+          "a": "What is Easter eggs?"
+        },
+        {
+          "q": "Unused files often survive in shipped builds.",
+          "a": "What is datamining?"
+        },
+        {
+          "q": "Hardware revisions quietly patch old exploits.",
+          "a": "What is revisions?"
+        },
+        {
+          "q": "Magazine April Fools jokes fooled readers.",
+          "a": "What is hoaxes?"
+        },
+        {
+          "q": "Urban legends thrive before wikis and patches.",
+          "a": "What is pre-internet?"
+        },
+        {
+          "q": "Secret menus sometimes require button combos.",
+          "a": "What is cheat codes?"
+        },
+        {
+          "q": "Regional censorship alters sprites and text.",
+          "a": "What is localization?"
+        },
+        {
+          "q": "Dev interviews later confirm wild stories.",
+          "a": "What is postmortems?"
+        },
+        {
+          "q": "Archive dumps preserve prototype builds.",
+          "a": "What is ROMs?"
+        }
+      ]
+    },
+    {
+      "id": "t14-16",
+      "shortName": "Controller Rage",
+      "fullName": "Controller Rage: Broken Plastic Hall of Fame",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Corded controllers once yanked consoles off shelves.",
+          "a": "What is cables?"
+        },
+        {
+          "q": "Rubber membranes wear out under mashing.",
+          "a": "What is membranes?"
+        },
+        {
+          "q": "Stick drift plagues analog thumbsticks.",
+          "a": "What is drift?"
+        },
+        {
+          "q": "Shoulder triggers snap on hard drops.",
+          "a": "What is bumpers?"
+        },
+        {
+          "q": "Multiplayer couch losses fuel trash talk.",
+          "a": "What is rivalry?"
+        },
+        {
+          "q": "Wireless pairing blinks when batteries die.",
+          "a": "What is batteries?"
+        },
+        {
+          "q": "Spare controllers are a living-room must.",
+          "a": "What is spares?"
+        },
+        {
+          "q": "Remappable buttons ease hand strain.",
+          "a": "What is accessibility?"
+        },
+        {
+          "q": "Haptic feedback adds subtle rumble cues.",
+          "a": "What is haptics?"
+        },
+        {
+          "q": "Pausing in online games is impossible.",
+          "a": "What is multiplayer?"
+        }
+      ]
+    },
+    {
+      "id": "t14-17",
+      "shortName": "Banned TV Ads",
+      "fullName": "Banned Video Game Commercials",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Broadcast standards bodies review TV spots.",
+          "a": "What is standards?"
+        },
+        {
+          "q": "Shock value boosts recall at regulatory risk.",
+          "a": "What is shock ads?"
+        },
+        {
+          "q": "Age ratings govern who can buy titles.",
+          "a": "What is ESRB? (or PEGI)"
+        },
+        {
+          "q": "Late-night slots allow edgier humor.",
+          "a": "What is late night?"
+        },
+        {
+          "q": "Regional ad laws differ from online clips.",
+          "a": "What is jurisdictions?"
+        },
+        {
+          "q": "Parody disclaimers shield some satire.",
+          "a": "What is parody?"
+        },
+        {
+          "q": "Sound effects can trigger complaint waves.",
+          "a": "What is complaints?"
+        },
+        {
+          "q": "Re-edits swap endings to pass review.",
+          "a": "What is recuts?"
+        },
+        {
+          "q": "Viral shares outlive pulled TV buys.",
+          "a": "What is Streisand effect?"
+        },
+        {
+          "q": "Brand guidelines restrict third-party promos.",
+          "a": "What is guidelines?"
+        }
+      ]
+    },
+    {
+      "id": "t14-18",
+      "shortName": "Konami Rip-Offs",
+      "fullName": "Konami Code Rip-Offs",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "The classic sequence starts with up, up, down, down.",
+          "a": "What is Konami Code?"
+        },
+        {
+          "q": "It originated in 1986's Gradius on NES.",
+          "a": "What is Gradius?"
+        },
+        {
+          "q": "Contra players used it for extra lives.",
+          "a": "What is Contra?"
+        },
+        {
+          "q": "Websites hid Easter eggs using the combo.",
+          "a": "What is Easter eggs?"
+        },
+        {
+          "q": "Left, right, left, right finishes the directional half.",
+          "a": "What is B, A?"
+        },
+        {
+          "q": "Cheat codes rewarded attentive players.",
+          "a": "What is codes?"
+        },
+        {
+          "q": "Modern live-service games rarely include them.",
+          "a": "What is servers?"
+        },
+        {
+          "q": "Controller layouts kept the D-pad central.",
+          "a": "What is D-pad?"
+        },
+        {
+          "q": "Nostalgia keeps the combo recognizable.",
+          "a": "What is pop culture?"
+        },
+        {
+          "q": "Trophies often disable cheats when active.",
+          "a": "What is achievements?"
+        }
+      ]
+    },
+    {
+      "id": "t14-19",
+      "shortName": "Brutal NPCs",
+      "fullName": "NPCs Who Had No Business Being That Difficult",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Escort missions test patience with slow AI.",
+          "a": "What is escort AI?"
+        },
+        {
+          "q": "Friendly fire can turn allies hostile.",
+          "a": "What is friendly fire?"
+        },
+        {
+          "q": "Aggro radii pull whole rooms unexpectedly.",
+          "a": "What is aggro?"
+        },
+        {
+          "q": "Pathfinding gets stuck on tiny geometry.",
+          "a": "What is navigation?"
+        },
+        {
+          "q": "Input-reading AI reacts before animations finish.",
+          "a": "What is input reading?"
+        },
+        {
+          "q": "Invincible shopkeepers punish greedy players.",
+          "a": "What is guards?"
+        },
+        {
+          "q": "Dialogue trees lock out quests on one slip.",
+          "a": "What is branching?"
+        },
+        {
+          "q": "Difficulty spikes punish under-leveled builds.",
+          "a": "What is tuning?"
+        },
+        {
+          "q": "Save scumming is a classic workaround.",
+          "a": "What is saves?"
+        },
+        {
+          "q": "Patch notes often rebalance overtuned foes.",
+          "a": "What is nerfs?"
+        }
+      ]
+    },
+    {
+      "id": "t14-20",
+      "shortName": "Cartridge Glitches",
+      "fullName": "Corrupted Cartridge Glitch Horrors",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Tilting cartridges mid-play scrambles memory.",
+          "a": "What is tilting?"
+        },
+        {
+          "q": "Dirty pins cause graphical garbage on boot.",
+          "a": "What is contacts?"
+        },
+        {
+          "q": "SRAM batteries eventually lose save files.",
+          "a": "What is battery backup?"
+        },
+        {
+          "q": "Integer overflows warp stats and levels.",
+          "a": "What is overflow?"
+        },
+        {
+          "q": "Missingno is a famous Pokémon glitch entity.",
+          "a": "What is Missingno?"
+        },
+        {
+          "q": "Audio channels screech during crashes.",
+          "a": "What is desync?"
+        },
+        {
+          "q": "Checksum checks catch bad dumps.",
+          "a": "What is checksum?"
+        },
+        {
+          "q": "PCB traces corrode in humid storage.",
+          "a": "What is corrosion?"
+        },
+        {
+          "q": "Isopropyl alcohol cleans oxidized edges.",
+          "a": "What is cleaning?"
+        },
+        {
+          "q": "Emulators let researchers inspect crashes.",
+          "a": "What is debugging?"
+        }
+      ]
+    }
+  ],
+  "number": 14,
+  "description": "Classic consoles, arcades, and speedruns mixed with boss tears and glitch lore."
+}

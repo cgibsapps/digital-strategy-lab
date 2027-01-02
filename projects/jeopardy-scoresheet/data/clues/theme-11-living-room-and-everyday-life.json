@@ -1,0 +1,988 @@
+{
+  "themeId": "theme-11",
+  "themeName": "Living Room & Everyday Life",
+  "categories": [
+    {
+      "id": "t11-01",
+      "shortName": "Appliance History",
+      "fullName": "Major Home Appliance History",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This kitchen appliance uses magnetrons to heat food via dielectric heating.",
+          "a": "What is a microwave?"
+        },
+        {
+          "q": "This household machine became common in homes in the early 20th century to preserve food.",
+          "a": "What is a refrigerator?"
+        },
+        {
+          "q": "This appliance automates dishwashing using pressurized hot water.",
+          "a": "What is a dishwasher?"
+        },
+        {
+          "q": "This invention replaced washboards and wringers for laundry.",
+          "a": "What is a washing machine?"
+        },
+        {
+          "q": "This small countertop appliance browns sliced bread.",
+          "a": "What is a toaster?"
+        },
+        {
+          "q": "This appliance uses suction to remove dust and debris from floors.",
+          "a": "What is a vacuum cleaner?"
+        },
+        {
+          "q": "This device cools indoor air by moving heat outside.",
+          "a": "What is an air conditioner?"
+        },
+        {
+          "q": "This appliance brews coffee by forcing hot water through grounds.",
+          "a": "What is an espresso machine?"
+        },
+        {
+          "q": "This household water heater supplies hot taps on demand or from a tank.",
+          "a": "What is a water heater?"
+        },
+        {
+          "q": "This appliance uses rotating blades to purée soups and smoothies.",
+          "a": "What is a blender?"
+        }
+      ]
+    },
+    {
+      "id": "t11-02",
+      "shortName": "Mid-Century Designers",
+      "fullName": "Mid-Century Modern Furniture Designers",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This husband-and-wife duo designed the iconic molded plywood lounge chair.",
+          "a": "Who are Charles and Ray Eames?"
+        },
+        {
+          "q": "This Danish-American designer is famous for the Tulip chair and Womb chair.",
+          "a": "Who is Eero Saarinen?"
+        },
+        {
+          "q": "This designer created the Barcelona chair for the 1929 Exposition.",
+          "a": "Who is Ludwig Mies van der Rohe?"
+        },
+        {
+          "q": "This Japanese-American sculptor designed a famous glass-top coffee table.",
+          "a": "Who is Isamu Noguchi?"
+        },
+        {
+          "q": "This Danish designer is celebrated for the Wishbone chair.",
+          "a": "Who is Hans Wegner?"
+        },
+        {
+          "q": "This designer created the Egg chair and Swan chair.",
+          "a": "Who is Arne Jacobsen?"
+        },
+        {
+          "q": "This mid-century textile designer shaped Knoll's woven fabrics.",
+          "a": "Who is Anni Albers?"
+        },
+        {
+          "q": "This designer is known for cantilevered tubular steel seating.",
+          "a": "Who is Marcel Breuer?"
+        },
+        {
+          "q": "This furniture company produced many Eames and Nelson classics in Michigan.",
+          "a": "What is Herman Miller?"
+        },
+        {
+          "q": "This modernist school influenced mid-century industrial design.",
+          "a": "What is the Bauhaus?"
+        }
+      ]
+    },
+    {
+      "id": "t11-03",
+      "shortName": "Household Fabrics",
+      "fullName": "Common Household Textiles",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This natural fiber comes from the boll of a plant and dominates sheets.",
+          "a": "What is cotton?"
+        },
+        {
+          "q": "This breezy bast fiber comes from the flax plant.",
+          "a": "What is linen?"
+        },
+        {
+          "q": "This protein fiber is sheared primarily from sheep.",
+          "a": "What is wool?"
+        },
+        {
+          "q": "This smooth filament fiber is produced by silkworms.",
+          "a": "What is silk?"
+        },
+        {
+          "q": "This synthetic fiber is widely used for stain-resistant rugs.",
+          "a": "What is polyester?"
+        },
+        {
+          "q": "This tightly woven fabric is common in ticking and upholstery.",
+          "a": "What is canvas?"
+        },
+        {
+          "q": "This plush fabric features cut loops for a soft pile.",
+          "a": "What is velvet?"
+        },
+        {
+          "q": "This looped fabric is standard for bath towels.",
+          "a": "What is terrycloth?"
+        },
+        {
+          "q": "This ribbed fabric is often used for durable couches.",
+          "a": "What is corduroy?"
+        },
+        {
+          "q": "This blended fill is common in affordable comforters.",
+          "a": "What is microfiber?"
+        }
+      ]
+    },
+    {
+      "id": "t11-04",
+      "shortName": "TV Displays",
+      "fullName": "Evolution of Television Displays",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This glass vacuum tube technology powered early color and CRT sets.",
+          "a": "What is CRT?"
+        },
+        {
+          "q": "This flat-panel technology uses liquid crystals backlit by LEDs.",
+          "a": "What is LCD?"
+        },
+        {
+          "q": "This emissive display technology turns off individual pixels for true blacks.",
+          "a": "What is OLED?"
+        },
+        {
+          "q": "This older flat-panel tech used ionized gas cells and largely faded out.",
+          "a": "What is plasma?"
+        },
+        {
+          "q": "This resolution standard equals roughly 3840 by 2160 pixels.",
+          "a": "What is 4K?"
+        },
+        {
+          "q": "This dynamic range standard boosts contrast and highlight brightness.",
+          "a": "What is HDR?"
+        },
+        {
+          "q": "This refresh rate metric measures frames displayed per second.",
+          "a": "What is hertz?"
+        },
+        {
+          "q": "This cable standard carries uncompressed video and audio to TVs.",
+          "a": "What is HDMI?"
+        },
+        {
+          "q": "This mini-LED enhancement uses thousands of local dimming zones.",
+          "a": "What is QLED?"
+        },
+        {
+          "q": "This early color broadcast standard was used in North America.",
+          "a": "What is NTSC?"
+        }
+      ]
+    },
+    {
+      "id": "t11-05",
+      "shortName": "Indoor Houseplants",
+      "fullName": "Indoor Houseplant Varieties",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This tropical plant is famous for fenestrated 'Swiss cheese' leaves.",
+          "a": "What is Monstera deliciosa?"
+        },
+        {
+          "q": "This tough succulent stores water in thick rosette leaves.",
+          "a": "What is snake plant?"
+        },
+        {
+          "q": "This trailing vine is nicknamed devil's ivy.",
+          "a": "What is pothos?"
+        },
+        {
+          "q": "This plant is prized for glossy dark leaves and rubbery sap.",
+          "a": "What is rubber plant?"
+        },
+        {
+          "q": "This rosette plant is famous for soothing gel inside its leaves.",
+          "a": "What is aloe vera?"
+        },
+        {
+          "q": "This fern thrives in humid bathrooms and shaded corners.",
+          "a": "What is Boston fern?"
+        },
+        {
+          "q": "This plant produces white spathes and prefers lower light.",
+          "a": "What is peace lily?"
+        },
+        {
+          "q": "This plant sends out arching runners with miniature plantlets.",
+          "a": "What is spider plant?"
+        },
+        {
+          "q": "This fiddle-shaped fig is a popular living-room focal point.",
+          "a": "What is fiddle-leaf fig?"
+        },
+        {
+          "q": "This West African plant is famous for tolerating neglect.",
+          "a": "What is ZZ plant?"
+        }
+      ]
+    },
+    {
+      "id": "t11-06",
+      "shortName": "Home Architecture",
+      "fullName": "Residential Architectural Styles",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This single-story style features low-pitched roofs and open plans.",
+          "a": "What is Ranch?"
+        },
+        {
+          "q": "This symmetrical style centers a front door with flanking windows.",
+          "a": "What is Colonial?"
+        },
+        {
+          "q": "This style features steep gables, dormers, and cozy attics.",
+          "a": "What is Cape Cod?"
+        },
+        {
+          "q": "This style emphasizes horizontal lines and cantilevered eaves.",
+          "a": "What is Prairie?"
+        },
+        {
+          "q": "This ornate 19th-century style includes turrets and gingerbread trim.",
+          "a": "What is Victorian?"
+        },
+        {
+          "q": "This style uses stucco walls, arches, and clay barrel tiles.",
+          "a": "What is Spanish Revival?"
+        },
+        {
+          "q": "This style features exposed rafters and wide front porches.",
+          "a": "What is Craftsman?"
+        },
+        {
+          "q": "This style splits living areas across staggered half-levels.",
+          "a": "What is Split-level?"
+        },
+        {
+          "q": "This urban housing type shares side walls in a row.",
+          "a": "What is townhouse?"
+        },
+        {
+          "q": "This steep-roofed style uses a double-sloped roof on all sides.",
+          "a": "What is Mansard?"
+        }
+      ]
+    },
+    {
+      "id": "t11-07",
+      "shortName": "Vacuum Tech",
+      "fullName": "Vacuum Cleaner Technology Milestones",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This inventor patented an early suction sweeper in the UK in 1901.",
+          "a": "Who is Hubert Cecil Booth?"
+        },
+        {
+          "q": "This Ohio janitor's upright design became a household brand name.",
+          "a": "Who is James Murray Spangler?"
+        },
+        {
+          "q": "This filtration method traps microscopic particles down to 0.3 microns.",
+          "a": "What is HEPA?"
+        },
+        {
+          "q": "This design separates dust using spinning air instead of bags.",
+          "a": "What is cyclonic?"
+        },
+        {
+          "q": "This unit measures airflow suction in inches of water.",
+          "a": "What is water lift?"
+        },
+        {
+          "q": "This battery chemistry powers most modern cordless stick vacuums.",
+          "a": "What is lithium-ion?"
+        },
+        {
+          "q": "This 1996 autonomous disc popularized home robot cleaning.",
+          "a": "What is Roomba?"
+        },
+        {
+          "q": "This motorized component spins brush rolls against carpets.",
+          "a": "What is agitator?"
+        },
+        {
+          "q": "This central system pipes suction from wall inlets to a basement unit.",
+          "a": "What is central vacuum?"
+        },
+        {
+          "q": "This measurement tracks volume of air moved per minute.",
+          "a": "What is CFM?"
+        }
+      ]
+    },
+    {
+      "id": "t11-08",
+      "shortName": "Wiring Codes",
+      "fullName": "Electrical Wiring Standards & Codes",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This U.S. standard governs safe residential electrical installations.",
+          "a": "What is NEC?"
+        },
+        {
+          "q": "This safety outlet trips fast to prevent shocks near water.",
+          "a": "What is GFCI?"
+        },
+        {
+          "q": "This breaker detects hazardous electrical arcing in walls.",
+          "a": "What is AFCI?"
+        },
+        {
+          "q": "In U.S. residential wiring, this color usually marks the neutral wire.",
+          "a": "What is white?"
+        },
+        {
+          "q": "In U.S. residential wiring, this color marks bare or insulated ground.",
+          "a": "What is green?"
+        },
+        {
+          "q": "This gauge system sizes copper conductors, lower numbers are thicker.",
+          "a": "What is AWG?"
+        },
+        {
+          "q": "Standard U.S. household receptacles supply roughly this voltage.",
+          "a": "What is 120 volts?"
+        },
+        {
+          "q": "This nonmetallic sheathed cable is commonly called this brand name.",
+          "a": "What is Romex?"
+        },
+        {
+          "q": "This panel distributes power across branch circuits.",
+          "a": "What is breaker box?"
+        },
+        {
+          "q": "This device protects circuits from sustained overcurrent.",
+          "a": "What is circuit breaker?"
+        }
+      ]
+    },
+    {
+      "id": "t11-09",
+      "shortName": "Central Heating",
+      "fullName": "History of Central Heating Systems",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "This ancient Roman underfloor heating system used hot air flues.",
+          "a": "What is hypocaust?"
+        },
+        {
+          "q": "This system circulates heated water through pipes and radiators.",
+          "a": "What is hydronic?"
+        },
+        {
+          "q": "This furnace blows warmed air through sheet-metal ducts.",
+          "a": "What is forced-air?"
+        },
+        {
+          "q": "This rating measures seasonal heating efficiency for furnaces.",
+          "a": "What is AFUE?"
+        },
+        {
+          "q": "This system moves heat rather than generating it from scratch.",
+          "a": "What is heat pump?"
+        },
+        {
+          "q": "This boiler safety valve releases excess pressure.",
+          "a": "What is relief valve?"
+        },
+        {
+          "q": "This Korean radiant floor system is called Ondol.",
+          "a": "What is Ondol?"
+        },
+        {
+          "q": "This pipe material uses cross-linked polyethylene for radiant loops.",
+          "a": "What is PEX?"
+        },
+        {
+          "q": "This combustion byproduct requires carbon monoxide detectors.",
+          "a": "What is carbon monoxide?"
+        },
+        {
+          "q": "This thermostat feature lowers setpoints during unoccupied hours.",
+          "a": "What is setback?"
+        }
+      ]
+    },
+    {
+      "id": "t11-10",
+      "shortName": "Upholstery Weaves",
+      "fullName": "Upholstery Weaves & Loom Methods",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "This measure counts rub cycles to test upholstery durability.",
+          "a": "What is Martindale?"
+        },
+        {
+          "q": "This heavy reversible weave uses complex jacquard patterns.",
+          "a": "What is tapestry?"
+        },
+        {
+          "q": "This fabric features raised, textured woven motifs.",
+          "a": "What is brocade?"
+        },
+        {
+          "q": "This yarn has bumpy loops that create nubby texture.",
+          "a": "What is bouclé?"
+        },
+        {
+          "q": "This stain-resistant synthetic fabric is common on outdoor cushions.",
+          "a": "What is solution-dyed acrylic?"
+        },
+        {
+          "q": "This woven pattern features diagonal ridges.",
+          "a": "What is twill?"
+        },
+        {
+          "q": "This tight plain weave is used in durable duck cloth.",
+          "a": "What is duck?"
+        },
+        {
+          "q": "This velvet-like weave uses a short, dense upright pile.",
+          "a": "What is mohair?"
+        },
+        {
+          "q": "This finishing treatment coats fabric to repel spills.",
+          "a": "What is fluorocarbon?"
+        },
+        {
+          "q": "This seam tape reinforces stress points inside cushions.",
+          "a": "What is welt cord?"
+        }
+      ]
+    },
+    {
+      "id": "t11-11",
+      "shortName": "Couch Cushions",
+      "fullName": "Things Found Trapped Between Couch Cushions",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "These small metal discs are the classic cushion discovery.",
+          "a": "What are coins?"
+        },
+        {
+          "q": "This plastic control always vanishes right before movie night.",
+          "a": "What is the remote?"
+        },
+        {
+          "q": "These round fasteners pop off shirts and hide in seams.",
+          "a": "What are buttons?"
+        },
+        {
+          "q": "These hair elastics multiply inside sofa crevices.",
+          "a": "What are hair ties?"
+        },
+        {
+          "q": "These receipt strips accumulate from grocery runs.",
+          "a": "What are receipts?"
+        },
+        {
+          "q": "These writing tools roll out of pockets and disappear.",
+          "a": "What are pens?"
+        },
+        {
+          "q": "These salty snacks leave crumbs under seat decks.",
+          "a": "What are pretzels?"
+        },
+        {
+          "q": "These small metal rings hold keys together.",
+          "a": "What are key rings?"
+        },
+        {
+          "q": "These mint wrappers crinkle whenever someone sits down.",
+          "a": "What are wrappers?"
+        },
+        {
+          "q": "These guitar picks vanish from living rooms endlessly.",
+          "a": "What are picks?"
+        }
+      ]
+    },
+    {
+      "id": "t11-12",
+      "shortName": "Infomercial Fails",
+      "fullName": "Infomercial Gadgets Nobody Ever Needed",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This late-night pitch trope uses exaggerated black-and-white clips.",
+          "a": "What is frustration?"
+        },
+        {
+          "q": "This kitchen gadget promises to dice onions with zero tears.",
+          "a": "What is chopper?"
+        },
+        {
+          "q": "This 'as seen on TV' phrase signals impulse buys.",
+          "a": "What is As Seen on TV?"
+        },
+        {
+          "q": "This adhesive tape infamously claimed to seal leaky boats.",
+          "a": "What is Flex Tape?"
+        },
+        {
+          "q": "This phrase usually precedes a 'wait, there's more' pitch.",
+          "a": "What is call now?"
+        },
+        {
+          "q": "This countertop rotisserie promised 'set it and forget it.'",
+          "a": "What is Showtime?"
+        },
+        {
+          "q": "This microfiber mop became a staple of home infomercials.",
+          "a": "What is spin mop?"
+        },
+        {
+          "q": "This storage bin system promised to conquer closets.",
+          "a": "What is organizers?"
+        },
+        {
+          "q": "This garlic peeler rolls cloves inside a silicone tube.",
+          "a": "What is silicone tube?"
+        },
+        {
+          "q": "This clearance-rack fate awaits most novelty gadgets.",
+          "a": "What is thrift stores?"
+        }
+      ]
+    },
+    {
+      "id": "t11-13",
+      "shortName": "Junk Drawer",
+      "fullName": "The Junk Drawer Hierarchy",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "These AA and AAA cells always sit loose at the back.",
+          "a": "What are batteries?"
+        },
+        {
+          "q": "These sticky paper squares lose tackiness in dust.",
+          "a": "What is sticky notes?"
+        },
+        {
+          "q": "These metal clips bind stacks of bills.",
+          "a": "What are binder clips?"
+        },
+        {
+          "q": "These tiny brass-colored fasteners hold paper sheets.",
+          "a": "What are brads?"
+        },
+        {
+          "q": "These stretchy loops snap after a decade in drawers.",
+          "a": "What are rubber bands?"
+        },
+        {
+          "q": "This tape dispenser is always empty when needed.",
+          "a": "What is Scotch tape?"
+        },
+        {
+          "q": "These mystery keys belong to locks no one remembers.",
+          "a": "What are spare keys?"
+        },
+        {
+          "q": "These takeout packets accumulate until they expire.",
+          "a": "What are sauce packets?"
+        },
+        {
+          "q": "These small blades cut boxes and packaging.",
+          "a": "What is utility knife?"
+        },
+        {
+          "q": "These measuring tapes pull out and snap back.",
+          "a": "What are tape measures?"
+        }
+      ]
+    },
+    {
+      "id": "t11-14",
+      "shortName": "80s Wallpaper",
+      "fullName": "Horrible Wallpaper Trends from the 1980s",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This repeating border ran along the top of kitchens and baths.",
+          "a": "What is wallpaper border?"
+        },
+        {
+          "q": "This textured wall finish mimics woven grass fibers.",
+          "a": "What is grasscloth?"
+        },
+        {
+          "q": "This metallic finish reflects every glare in a room.",
+          "a": "What is foil?"
+        },
+        {
+          "q": "This faux-brick pattern tried to bring patios indoors.",
+          "a": "What is brick?"
+        },
+        {
+          "q": "This geometric motif used neon triangles and squiggles.",
+          "a": "What is Memphis?"
+        },
+        {
+          "q": "This adhesive backing skips paste for quick hanging.",
+          "a": "What is peel-and-stick?"
+        },
+        {
+          "q": "This steam-powered tool helps loosen stubborn paste.",
+          "a": "What is steamer?"
+        },
+        {
+          "q": "This floral print dominated country-style bedrooms.",
+          "a": "What is Laura Ashley?"
+        },
+        {
+          "q": "This paste-activated backing wets with a water tray.",
+          "a": "What is prepasted?"
+        },
+        {
+          "q": "Scraping off old glue is the hardest part of this.",
+          "a": "What is renovation?"
+        }
+      ]
+    },
+    {
+      "id": "t11-15",
+      "shortName": "Remote Clutter",
+      "fullName": "Remote Controls with 80 Useless Buttons",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This universal device tries to replace four remotes.",
+          "a": "What is universal remote?"
+        },
+        {
+          "q": "This input button leaves viewers stuck on a blank screen.",
+          "a": "What is input?"
+        },
+        {
+          "q": "This stereo surround button adds fake echo to news.",
+          "a": "What is surround?"
+        },
+        {
+          "q": "This battery compartment door always slides off at once.",
+          "a": "What is battery cover?"
+        },
+        {
+          "q": "This mute button is the fastest reflex in living rooms.",
+          "a": "What is mute?"
+        },
+        {
+          "q": "This color-coded row rarely does anything on modern apps.",
+          "a": "What is colored buttons?"
+        },
+        {
+          "q": "This 'SAP' button switches to secondary audio.",
+          "a": "What is SAP?"
+        },
+        {
+          "q": "This sleep timer shuts off TVs mid-show.",
+          "a": "What is sleep timer?"
+        },
+        {
+          "q": "This IR emitter needs line-of-sight to work.",
+          "a": "What is infrared?"
+        },
+        {
+          "q": "This phone-app trend reduces living-room clutter.",
+          "a": "What is control apps?"
+        }
+      ]
+    },
+    {
+      "id": "t11-16",
+      "shortName": "Thermostat Rules",
+      "fullName": "Unwritten Rules of the Family Thermostat",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This setting holds a steady indoor temperature.",
+          "a": "What is hold?"
+        },
+        {
+          "q": "This mode switches automatically between heating and cooling.",
+          "a": "What is auto?"
+        },
+        {
+          "q": "This fan setting runs air constantly instead of cycling.",
+          "a": "What is on?"
+        },
+        {
+          "q": "This temperature is a classic summer compromise in degrees F.",
+          "a": "What is 72? (or 74)"
+        },
+        {
+          "q": "This sensor reads room temperature for the controller.",
+          "a": "What is thermistor?"
+        },
+        {
+          "q": "This schedule lowers energy use overnight.",
+          "a": "What is setback?"
+        },
+        {
+          "q": "This filter should be swapped every few months.",
+          "a": "What is air filter?"
+        },
+        {
+          "q": "This parental line blames heating bills on open doors.",
+          "a": "What is heating bills?"
+        },
+        {
+          "q": "This smart feature learns arrival and departure habits.",
+          "a": "What is geofencing?"
+        },
+        {
+          "q": "This 'eco' mode widens acceptable temperature swings.",
+          "a": "What is eco mode?"
+        }
+      ]
+    },
+    {
+      "id": "t11-17",
+      "shortName": "Feral Roombas",
+      "fullName": "Extremely Aggressive Robot Vacuums",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "These optical or laser sensors map rooms to avoid walls.",
+          "a": "What is LiDAR?"
+        },
+        {
+          "q": "These virtual strips keep robots out of pet bowls.",
+          "a": "What is boundary tape?"
+        },
+        {
+          "q": "This base station empties dustbins and recharges units.",
+          "a": "What is dock?"
+        },
+        {
+          "q": "These cords are the #1 enemy of autonomous sweepers.",
+          "a": "What are charging cables?"
+        },
+        {
+          "q": "This cliff sensor stops robots from tumbling down stairs.",
+          "a": "What is IR sensor?"
+        },
+        {
+          "q": "This side brush sweeps debris out of corners.",
+          "a": "What is edge brush?"
+        },
+        {
+          "q": "This bumper absorbs gentle collisions with furniture.",
+          "a": "What is tactile bumper?"
+        },
+        {
+          "q": "This app feature sets no-go zones on floor maps.",
+          "a": "What is room mapping?"
+        },
+        {
+          "q": "This roller lifts pet hair from carpets.",
+          "a": "What is extractor?"
+        },
+        {
+          "q": "This scheduling feature runs cycles while homes are empty.",
+          "a": "What is automation?"
+        }
+      ]
+    },
+    {
+      "id": "t11-18",
+      "shortName": "Basement Oddities",
+      "fullName": "Strange Things People Put in Basements",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This concrete slab forms the foundation floor.",
+          "a": "What is slab?"
+        },
+        {
+          "q": "This sump pump clears groundwater from pits.",
+          "a": "What is sump pump?"
+        },
+        {
+          "q": "This appliance pulls excess moisture from damp air.",
+          "a": "What is dehumidifier?"
+        },
+        {
+          "q": "This gas requires testing in lower-level rooms.",
+          "a": "What is radon?"
+        },
+        {
+          "q": "This egress window provides a legal bedroom exit.",
+          "a": "What is egress?"
+        },
+        {
+          "q": "This waterproofing coat seals masonry walls.",
+          "a": "What is hydraulic cement?"
+        },
+        {
+          "q": "This ceiling style leaves joists visible for access.",
+          "a": "What is drop ceiling?"
+        },
+        {
+          "q": "This chest appliance stores bulk meat and ice.",
+          "a": "What is deep freezer?"
+        },
+        {
+          "q": "This insulation material lines rim joists.",
+          "a": "What is spray foam?"
+        },
+        {
+          "q": "This French drain channels water away from footings.",
+          "a": "What is drain tile?"
+        }
+      ]
+    },
+    {
+      "id": "t11-19",
+      "shortName": "Tupperware Chaos",
+      "fullName": "The Tupperware Cabinet Avalanche Risk",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "This polymer is BPA-free and common in food tubs.",
+          "a": "What is polypropylene?"
+        },
+        {
+          "q": "This Earl founded the iconic airtight container brand.",
+          "a": "Who is Earl Tupper?"
+        },
+        {
+          "q": "This 'burp' seal lets trapped air escape lids.",
+          "a": "What is burp seal?"
+        },
+        {
+          "q": "Nesting containers saves space when lids are matched.",
+          "a": "What is nesting?"
+        },
+        {
+          "q": "Tomato sauces often leave this orange tint on plastic.",
+          "a": "What is staining?"
+        },
+        {
+          "q": "Glass containers resist odors better than this.",
+          "a": "What is plastic?"
+        },
+        {
+          "q": "This gasket ring improves liquid-tight sealing.",
+          "a": "What is silicone?"
+        },
+        {
+          "q": "Top-rack placement reduces warping in dishwashers.",
+          "a": "What is heat?"
+        },
+        {
+          "q": "This cabinet organizer holds lids upright.",
+          "a": "What is lid rack?"
+        },
+        {
+          "q": "Matching sets slowly disappear at potlucks.",
+          "a": "What is potlucks?"
+        }
+      ]
+    },
+    {
+      "id": "t11-20",
+      "shortName": "Air Fresheners",
+      "fullName": "Weird Air Freshener Scent Combinations",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "This aerosol spray masks odors with fragrance.",
+          "a": "What is deodorizer?"
+        },
+        {
+          "q": "This reed diffuser draws scent up through sticks.",
+          "a": "What is capillary action?"
+        },
+        {
+          "q": "This porous material adsorbs odors without perfume.",
+          "a": "What is activated charcoal?"
+        },
+        {
+          "q": "This citrus oil is a staple in household cleaners.",
+          "a": "What is limonene?"
+        },
+        {
+          "q": "This baking-aisle powder neutralizes fridge smells.",
+          "a": "What is baking soda?"
+        },
+        {
+          "q": "This plug-in uses heat or wicks to diffuse oil.",
+          "a": "What is warmer?"
+        },
+        {
+          "q": "This evergreen scent dominates pine car trees.",
+          "a": "What is balsam?"
+        },
+        {
+          "q": "This ozone generator is unsafe for occupied rooms.",
+          "a": "What is ozone?"
+        },
+        {
+          "q": "This enzymatic spray breaks down pet proteins.",
+          "a": "What is enzymes?"
+        },
+        {
+          "q": "Masking odors differs from this removal process.",
+          "a": "What is neutralization?"
+        }
+      ]
+    }
+  ],
+  "number": 11,
+  "description": "Appliances, furniture, and home design mixed with junk drawers and thermostat wars."
+}

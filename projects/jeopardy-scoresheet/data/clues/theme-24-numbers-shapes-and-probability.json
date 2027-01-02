@@ -1,0 +1,841 @@
+{
+  "themeId": "theme-24",
+  "themeName": "Numbers, Shapes & Probability",
+  "categories": [
+    {
+      "id": "t24-01",
+      "shortName": "Geometric Shapes & Theorems",
+      "fullName": "Basic Geometric Shapes, Theorems & Formulas",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "In a right triangle, a² + b² = c² is this theorem.",
+          "a": "What is Pythagorean?"
+        },
+        {
+          "q": "A polygon with eight sides is this.",
+          "a": "What is octagon?"
+        },
+        {
+          "q": "Area of a circle equals pi times r squared.",
+          "a": "What is πr²?"
+        },
+        {
+          "q": "Interior angles of a triangle sum to this.",
+          "a": "What is 180 degrees?"
+        },
+        {
+          "q": "A regular polyhedron with six square faces is this.",
+          "a": "What is cube?"
+        },
+        {
+          "q": "Distance around a circle is its this.",
+          "a": "What is circumference?"
+        },
+        {
+          "q": "A quadrilateral with four equal sides and right angles.",
+          "a": "What is square?"
+        },
+        {
+          "q": "Longest side of a right triangle is this.",
+          "a": "What is hypotenuse?"
+        },
+        {
+          "q": "Perimeter of a rectangle is 2(l + w).",
+          "a": "What is perimeter?"
+        },
+        {
+          "q": "Triangles with three equal sides are this.",
+          "a": "What is equilateral?"
+        }
+      ]
+    },
+    {
+      "id": "t24-02",
+      "shortName": "Prime Numbers",
+      "fullName": "Prime Numbers & Divisibility Rules",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This is the only even prime number.",
+          "a": "What is two?"
+        },
+        {
+          "q": "Numbers greater than 1 with only two factors.",
+          "a": "What is prime?"
+        },
+        {
+          "q": "1 is neither prime nor this.",
+          "a": "What is composite?"
+        },
+        {
+          "q": "A number is divisible by 3 if its digit sum is.",
+          "a": "What is divisible by 3?"
+        },
+        {
+          "q": "Euclid proved there are infinitely many primes.",
+          "a": "Who is Euclid?"
+        },
+        {
+          "q": "2, 3, 5, 7, and 11 are the first five primes.",
+          "a": "What is 11?"
+        },
+        {
+          "q": "RSA cryptography relies on factoring large numbers.",
+          "a": "What is factoring?"
+        },
+        {
+          "q": "Sieve of Eratosthenes filters primes efficiently.",
+          "a": "What is sieve?"
+        },
+        {
+          "q": "Twin primes differ by this amount.",
+          "a": "What is two?"
+        },
+        {
+          "q": "A number ending in 0 or 5 is divisible by 5.",
+          "a": "What is five?"
+        }
+      ]
+    },
+    {
+      "id": "t24-03",
+      "shortName": "Fibonacci & Gold",
+      "fullName": "The Fibonacci Sequence & The Golden Ratio",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Each Fibonacci number sums the previous two.",
+          "a": "What is Fibonacci?"
+        },
+        {
+          "q": "First six terms are 0, 1, 1, 2, 3, and this.",
+          "a": "What is 5?"
+        },
+        {
+          "q": "Phi, the golden ratio, is roughly 1.618.",
+          "a": "What is phi?"
+        },
+        {
+          "q": "Ratios of consecutive terms approach phi.",
+          "a": "What is limit?"
+        },
+        {
+          "q": "Sunflower spirals often show Fibonacci counts.",
+          "a": "What is phyllotaxis?"
+        },
+        {
+          "q": "Golden rectangles can tile with squares.",
+          "a": "What is tiling?"
+        },
+        {
+          "q": "Fibonacci lived in Pisa in the 12th to 13th centuries.",
+          "a": "What is Pisa?"
+        },
+        {
+          "q": "Continued fraction for phi is all ones.",
+          "a": "What is ones?"
+        },
+        {
+          "q": "Binet's formula gives a closed form.",
+          "a": "What is Binet's?"
+        },
+        {
+          "q": "Cassini's identity relates adjacent squares.",
+          "a": "What is identity?"
+        }
+      ]
+    },
+    {
+      "id": "t24-04",
+      "shortName": "Coin Toss Math",
+      "fullName": "Probability & Coin Toss Dynamics",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Fair coin heads probability is this fraction.",
+          "a": "What is 1/2?"
+        },
+        {
+          "q": "Independent flips have no memory of past results.",
+          "a": "What is independence?"
+        },
+        {
+          "q": "Expected heads in 100 fair flips is this.",
+          "a": "What is 50?"
+        },
+        {
+          "q": "Law of large numbers stabilizes averages.",
+          "a": "What is convergence?"
+        },
+        {
+          "q": "Probability of two heads in a row is 1/4.",
+          "a": "What is 1/4?"
+        },
+        {
+          "q": "Sample space for one flip has two outcomes.",
+          "a": "What is two?"
+        },
+        {
+          "q": "Binomial distribution models repeated flips.",
+          "a": "What is binomial?"
+        },
+        {
+          "q": "Variance of one Bernoulli(0.5) trial is 0.25.",
+          "a": "What is 0.25?"
+        },
+        {
+          "q": "Streakiness feels non-random to humans.",
+          "a": "What is clustering?"
+        },
+        {
+          "q": "Complementary probabilities sum to one.",
+          "a": "What is one?"
+        }
+      ]
+    },
+    {
+      "id": "t24-05",
+      "shortName": "Basic Calculus",
+      "fullName": "Calculus: Derivatives vs. Integrals",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Derivatives measure instantaneous rate of this.",
+          "a": "What is change?"
+        },
+        {
+          "q": "Integrals generalize area under a curve.",
+          "a": "What is area?"
+        },
+        {
+          "q": "Newton and Leibniz independently developed it.",
+          "a": "What is calculus?"
+        },
+        {
+          "q": "Derivative of a constant function is zero.",
+          "a": "What is zero?"
+        },
+        {
+          "q": "Power rule brings down the exponent.",
+          "a": "What is power rule?"
+        },
+        {
+          "q": "Fundamental theorem links differentiation and integration.",
+          "a": "What is FTC?"
+        },
+        {
+          "q": "Slope of a tangent line is a derivative.",
+          "a": "What is tangent?"
+        },
+        {
+          "q": "Definite integrals evaluate over limits.",
+          "a": "What is limits?"
+        },
+        {
+          "q": "Chain rule differentiates composite functions.",
+          "a": "What is chain rule?"
+        },
+        {
+          "q": "Indefinite integrals include constant C.",
+          "a": "What is constant?"
+        }
+      ]
+    },
+    {
+      "id": "t24-06",
+      "shortName": "Non-Euclidean Space",
+      "fullName": "Non-Euclidean Geometry (Hyperbolic & Elliptic)",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Euclid's fifth postulate concerns these lines.",
+          "a": "What is parallel lines?"
+        },
+        {
+          "q": "Sphere surfaces model this positive-curvature geometry.",
+          "a": "What is elliptic?"
+        },
+        {
+          "q": "Negative curvature characterizes this geometry.",
+          "a": "What is hyperbolic?"
+        },
+        {
+          "q": "Triangle angles exceed 180° on spheres.",
+          "a": "What is greater than 180°?"
+        },
+        {
+          "q": "Lobachevsky and Bolyai aided hyperbolic geometry.",
+          "a": "What is hyperbolic?"
+        },
+        {
+          "q": "Riemann generalized curvature to manifolds.",
+          "a": "Who is Bernhard Riemann?"
+        },
+        {
+          "q": "Poincaré disk visualizes hyperbolic planes.",
+          "a": "What is Poincaré disk?"
+        },
+        {
+          "q": "General relativity uses curved spacetime.",
+          "a": "What is spacetime?"
+        },
+        {
+          "q": "Geodesics generalize straight shortest paths.",
+          "a": "What is geodesics?"
+        },
+        {
+          "q": "Parallel transport depends on loop curvature.",
+          "a": "What is holonomy?"
+        }
+      ]
+    },
+    {
+      "id": "t24-07",
+      "shortName": "Game Theory",
+      "fullName": "Game Theory: Prisoner's Dilemma & Nash Equilibrium",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "State where no player gains by unilateral switch.",
+          "a": "What is Nash equilibrium?"
+        },
+        {
+          "q": "Classic dilemma modeling defect vs. cooperate.",
+          "a": "What is Prisoner's Dilemma?"
+        },
+        {
+          "q": "Zero-sum games have payoffs summing to zero.",
+          "a": "What is zero-sum?"
+        },
+        {
+          "q": "Dominant strategy beats rivals regardless of choice.",
+          "a": "What is dominant strategy?"
+        },
+        {
+          "q": "Repeated games enable tit-for-tat reciprocity.",
+          "a": "What is tit-for-tat?"
+        },
+        {
+          "q": "Mixed strategies randomize across actions.",
+          "a": "What is mixed strategy?"
+        },
+        {
+          "q": "John von Neumann and Oskar Morgenstern co-wrote.",
+          "a": "What is Theory of Games?"
+        },
+        {
+          "q": "Payoff matrices display strategic outcomes.",
+          "a": "What is matrix?"
+        },
+        {
+          "q": "Backward induction solves sequential games.",
+          "a": "What is induction?"
+        },
+        {
+          "q": "Auction theory applies game mechanics.",
+          "a": "What is mechanism design?"
+        }
+      ]
+    },
+    {
+      "id": "t24-08",
+      "shortName": "Riemann Hypothesis",
+      "fullName": "The Riemann Hypothesis & Millennium Problems",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Clay Mathematics Institute lists seven of these.",
+          "a": "What is Millennium Problems?"
+        },
+        {
+          "q": "Hypothesis concerns nontrivial zeros of zeta.",
+          "a": "What is zeta function?"
+        },
+        {
+          "q": "Critical strip has real part between 0 and 1.",
+          "a": "What is 1/2?"
+        },
+        {
+          "q": "Zeros connect to distribution of these numbers.",
+          "a": "What is primes?"
+        },
+        {
+          "q": "Perelman solved the Poincaré conjecture.",
+          "a": "Who is Grigori Perelman?"
+        },
+        {
+          "q": "P vs. NP remains famously unresolved.",
+          "a": "What is P vs. NP?"
+        },
+        {
+          "q": "Euler product links zeta to primes.",
+          "a": "What is Euler product?"
+        },
+        {
+          "q": "Analytic continuation extends series domains.",
+          "a": "What is continuation?"
+        },
+        {
+          "q": "Computational checks verify trillions of zeros.",
+          "a": "What is verification?"
+        },
+        {
+          "q": "Prize per solved problem is $1 million.",
+          "a": "What is $1 million?"
+        }
+      ]
+    },
+    {
+      "id": "t24-09",
+      "shortName": "Gödel Incompleteness",
+      "fullName": "Gödel's Incompleteness Theorems",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Published in 1931 by this logician.",
+          "a": "Who is Kurt Gödel?"
+        },
+        {
+          "q": "Consistent systems cannot prove all truths inside.",
+          "a": "What is incompleteness?"
+        },
+        {
+          "q": "Second theorem bars internal consistency proofs.",
+          "a": "What is consistency?"
+        },
+        {
+          "q": "Arithmetic encoding uses Gödel numbering.",
+          "a": "What is numbering?"
+        },
+        {
+          "q": "Hilbert's program sought complete foundations.",
+          "a": "What is Hilbert's program?"
+        },
+        {
+          "q": "Self-referential sentences echo liar logic.",
+          "a": "What is diagonalization?"
+        },
+        {
+          "q": "Principia Mathematica aimed to formalize math.",
+          "a": "What is Principia?"
+        },
+        {
+          "q": "Peano axioms formalize natural numbers.",
+          "a": "What is Peano?"
+        },
+        {
+          "q": "Undecidable statements are independent of axioms.",
+          "a": "What is independent?"
+        },
+        {
+          "q": "Metamathematics studies formal systems.",
+          "a": "What is metamathematics?"
+        }
+      ]
+    },
+    {
+      "id": "t24-10",
+      "shortName": "Math Paradoxes & Puzzles",
+      "fullName": "Famous Mathematical Paradoxes & Probability Brainteasers",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Three-door game show puzzle favoring switching.",
+          "a": "What is Monty Hall?"
+        },
+        {
+          "q": "Switching raises win odds from 1/3 to this.",
+          "a": "What is 2/3?"
+        },
+        {
+          "q": "23 people give >50% shared-birthday odds.",
+          "a": "What is birthday paradox?"
+        },
+        {
+          "q": "Expected value weights outcomes by odds.",
+          "a": "What is expected value?"
+        },
+        {
+          "q": "Conditional probability updates on new info.",
+          "a": "What is Bayes?"
+        },
+        {
+          "q": "Intuition often misses base rates.",
+          "a": "What is base rate?"
+        },
+        {
+          "q": "Simulations verify tricky puzzles fast.",
+          "a": "What is Monte Carlo?"
+        },
+        {
+          "q": "Tree diagrams map sequential choices.",
+          "a": "What is tree diagram?"
+        },
+        {
+          "q": "Independent events multiply probabilities.",
+          "a": "What is product rule?"
+        },
+        {
+          "q": "Clear problem wording prevents traps.",
+          "a": "What is assumptions?"
+        }
+      ]
+    },
+    {
+      "id": "t24-11",
+      "shortName": "Broke Winners",
+      "fullName": "Lottery Winners Who Lost It All Within a Year",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Lump sums vs. annuities change tax timing.",
+          "a": "What is annuity?"
+        },
+        {
+          "q": "Withholding taxes apply to large prizes.",
+          "a": "What is withholding?"
+        },
+        {
+          "q": "Financial planners urge pausing big pledges.",
+          "a": "What is pacing?"
+        },
+        {
+          "q": "Debt payoff clears high-interest drag.",
+          "a": "What is debt?"
+        },
+        {
+          "q": "Emergency funds stay liquid and safe.",
+          "a": "What is reserve?"
+        },
+        {
+          "q": "Scammers target newly public winners.",
+          "a": "What is scams?"
+        },
+        {
+          "q": "Privacy laws vary by lottery jurisdiction.",
+          "a": "What is anonymity?"
+        },
+        {
+          "q": "Lifestyle inflation erodes principal fast.",
+          "a": "What is inflation?"
+        },
+        {
+          "q": "Legal trusts structure long-term payouts.",
+          "a": "What is trusts?"
+        },
+        {
+          "q": "Odds remain steep on jackpots.",
+          "a": "What is odds?"
+        }
+      ]
+    },
+    {
+      "id": "t24-12",
+      "shortName": "Cult Numbers & Pi Lore",
+      "fullName": "Cult Numeric Memes & Legislative Math Blunders",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Irrational ratio of circumference to diameter.",
+          "a": "What is pi?"
+        },
+        {
+          "q": "Pi Day falls on March 14.",
+          "a": "What is March 14?"
+        },
+        {
+          "q": "Indiana's 1897 bill famously tangled with pi.",
+          "a": "What is Indiana?"
+        },
+        {
+          "q": "42 is famous from Douglas Adams fiction.",
+          "a": "What is 42?"
+        },
+        {
+          "q": "Tau equals two times pi.",
+          "a": "What is tau?"
+        },
+        {
+          "q": "Decimal expansions never repeat periodically.",
+          "a": "What is irrational?"
+        },
+        {
+          "q": "Approximations like 22/7 aid mental math.",
+          "a": "What is 22/7?"
+        },
+        {
+          "q": "Buffon's needle estimates pi via probability.",
+          "a": "What is Buffon?"
+        },
+        {
+          "q": "Digits of pi appear in art and music.",
+          "a": "What is culture?"
+        },
+        {
+          "q": "Legislatures cannot decree geometry.",
+          "a": "What is math?"
+        }
+      ]
+    },
+    {
+      "id": "t24-13",
+      "shortName": "Drunk Math",
+      "fullName": "Mathematicians Who Solved Problems While Totally Drunk",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Late-night proofs often need morning checks.",
+          "a": "What is verification?"
+        },
+        {
+          "q": "Paul Erdős collaborated across continents.",
+          "a": "Who is Paul Erdős?"
+        },
+        {
+          "q": "Coffee and stimulants also feature in lore.",
+          "a": "What is caffeine?"
+        },
+        {
+          "q": "Scratch paper fills bars and chalkboards.",
+          "a": "What is notes?"
+        },
+        {
+          "q": "Peer review catches algebraic slips.",
+          "a": "What is peer review?"
+        },
+        {
+          "q": "Insight sometimes follows mental rest.",
+          "a": "What is incubation?"
+        },
+        {
+          "q": "Formal proofs demand rigor regardless of mood.",
+          "a": "What is rigor?"
+        },
+        {
+          "q": "Counterexamples kill clever guesses fast.",
+          "a": "What is counterexample?"
+        },
+        {
+          "q": "LaTeX cleans up messy derivations.",
+          "a": "What is typesetting?"
+        },
+        {
+          "q": "Archives preserve famous napkin sketches.",
+          "a": "What is archives?"
+        }
+      ]
+    },
+    {
+      "id": "t24-14",
+      "shortName": "Gambler's Fallacy",
+      "fullName": "Gambler's Fallacies That Emptied Casino Vaults",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Expecting red after ten blacks is this fallacy.",
+          "a": "What is gambler's fallacy?"
+        },
+        {
+          "q": "House edge persists over long samples.",
+          "a": "What is house edge?"
+        },
+        {
+          "q": "Martingale doubling hits table limits fast.",
+          "a": "What is Martingale?"
+        },
+        {
+          "q": "Bankroll management caps ruin risk.",
+          "a": "What is bankroll?"
+        },
+        {
+          "q": "Variance swings hard in short runs.",
+          "a": "What is variance?"
+        },
+        {
+          "q": "Randomness includes streaks naturally.",
+          "a": "What is streaks?"
+        },
+        {
+          "q": "Independent trials lack memory.",
+          "a": "What is memoryless?"
+        },
+        {
+          "q": "Regression to the mean is often misread.",
+          "a": "What is regression?"
+        },
+        {
+          "q": "Casinos profit from law of large numbers.",
+          "a": "What is expectation?"
+        },
+        {
+          "q": "Stop-losses limit emotional chasing.",
+          "a": "What is discipline?"
+        }
+      ]
+    },
+    {
+      "id": "t24-15",
+      "shortName": "Margin Proofs",
+      "fullName": "Impossible Math Proofs Written in Book Margins",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Fermat's Last Theorem famously cited a margin.",
+          "a": "What is Fermat's Last Theorem?"
+        },
+        {
+          "q": "Andrew Wiles proved it in the 1990s.",
+          "a": "Who is Andrew Wiles?"
+        },
+        {
+          "q": "Elliptic curves and modularity anchored proof.",
+          "a": "What is modularity?"
+        },
+        {
+          "q": "No positive integers solve x^n + y^n = z^n for n>2.",
+          "a": "What is n > 2?"
+        },
+        {
+          "q": "Peer reviewers scrutinize every lemma.",
+          "a": "What is verification?"
+        },
+        {
+          "q": "Margins rarely hold full proofs.",
+          "a": "What is brevity?"
+        },
+        {
+          "q": "Notation evolved across centuries.",
+          "a": "What is notation?"
+        },
+        {
+          "q": "Conjectures often inspire new fields.",
+          "a": "What is breakthroughs?"
+        },
+        {
+          "q": "Computers help search counterexamples.",
+          "a": "What is computation?"
+        },
+        {
+          "q": "Proofs earn lasting fame.",
+          "a": "What is QED?"
+        }
+      ]
+    },
+    {
+      "id": "t24-16",
+      "shortName": "Legal Casino Exploits",
+      "fullName": "Casino Exploits That Were Technically 100% Legal",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Card counting tracks deck composition in blackjack.",
+          "a": "What is card counting?"
+        },
+        {
+          "q": "Hi-Lo assigns +1, 0, and -1 values.",
+          "a": "What is Hi-Lo?"
+        },
+        {
+          "q": "Advantage play uses math rather than cheating.",
+          "a": "What is advantage play?"
+        },
+        {
+          "q": "Casinos can back off skilled players.",
+          "a": "What is trespassing?"
+        },
+        {
+          "q": "Shuffle machines curb shoe penetration.",
+          "a": "What is CSM?"
+        },
+        {
+          "q": "Edge sorting sparked high-profile suits.",
+          "a": "What is edge sorting?"
+        },
+        {
+          "q": "Expected value guides bet sizing.",
+          "a": "What is Kelly criterion?"
+        },
+        {
+          "q": "Rule changes trim player edges.",
+          "a": "What is rules?"
+        },
+        {
+          "q": "Surveillance spots patterns quickly.",
+          "a": "What is surveillance?"
+        },
+        {
+          "q": "Variance still bites advantage players.",
+          "a": "What is downswings?"
+        }
+      ]
+    },
+    {
+      "id": "t24-17",
+      "shortName": "Infinite Hotels",
+      "fullName": "Infinite Hotel Paradoxes That Give People Headaches",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Hilbert's hotel has countably infinite rooms.",
+          "a": "What is Hilbert's hotel?"
+        },
+        {
+          "q": "Shifting guests n to n+1 frees room 1.",
+          "a": "What is shift?"
+        },
+        {
+          "q": "Cantor distinguished sizes of infinity.",
+          "a": "Who is Georg Cantor?"
+        },
+        {
+          "q": "Aleph-null denotes countable infinity.",
+          "a": "What is ℵ₀?"
+        },
+        {
+          "q": "Diagonalization proves reals are uncountable.",
+          "a": "What is diagonalization?"
+        },
+        {
+          "q": "Bijections compare infinite set cardinalities.",
+          "a": "What is bijection?"
+        },
+        {
+          "q": "Power sets always have larger cardinality.",
+          "a": "What is Cantor's theorem?"
+        },
+        {
+          "q": "Hotel analogies break physical intuition.",
+          "a": "What is intuition?"
+        },
+        {
+          "q": "Even numbers match all integers in size.",
+          "a": "What is countable?"
+        },
+        {
+          "q": "Set theory formalizes transfinite math.",
+          "a": "What is set theory?"
+        }
+      ]
+    }
+  ],
+  "number": 24,
+  "description": "Geometry, primes, and game theory mixed with probability paradoxes and casino math."
+}

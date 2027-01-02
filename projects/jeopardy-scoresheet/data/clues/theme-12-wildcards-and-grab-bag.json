@@ -1,0 +1,988 @@
+{
+  "themeId": "theme-12",
+  "themeName": "Wildcards & Grab Bag",
+  "categories": [
+    {
+      "id": "t12-01",
+      "shortName": "Guinness Records",
+      "fullName": "Guinness World Record Milestones",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This Irish stout brewery inspired the record book in 1955.",
+          "a": "What is Guinness?"
+        },
+        {
+          "q": "Adjudicators verify attempts using strict this.",
+          "a": "What is evidence?"
+        },
+        {
+          "q": "The book publishes annually in this format.",
+          "a": "What is encyclopedia?"
+        },
+        {
+          "q": "Speed-eating and stacking records draw crowd attention.",
+          "a": "What is endurance?"
+        },
+        {
+          "q": "Independent witnesses sign off on official logs.",
+          "a": "What is verification?"
+        },
+        {
+          "q": "Largest mosaic and longest pizza are classic categories.",
+          "a": "What is scale records?"
+        },
+        {
+          "q": "Safety rules bar hazardous stunts from certification.",
+          "a": "What is safety?"
+        },
+        {
+          "q": "Official certificates bear a unique record ID.",
+          "a": "What is certificate?"
+        },
+        {
+          "q": "Titleholders can challenge broken marks.",
+          "a": "What is challengers?"
+        },
+        {
+          "q": "Archive teams maintain historical record ledgers.",
+          "a": "What is archives?"
+        }
+      ]
+    },
+    {
+      "id": "t12-02",
+      "shortName": "Nobel Peace Prize",
+      "fullName": "Nobel Peace Prize Laureates",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Unlike other Nobels, this prize is awarded in Oslo.",
+          "a": "What is Oslo?"
+        },
+        {
+          "q": "This 19th-century Swedish inventor endowed the prizes.",
+          "a": "Who is Alfred Nobel?"
+        },
+        {
+          "q": "Martin Luther King Jr. won the Peace Prize in this year.",
+          "a": "What is 1964?"
+        },
+        {
+          "q": "Nelson Mandela shared the 1993 prize with him.",
+          "a": "Who is F.W. de Klerk?"
+        },
+        {
+          "q": "Malala Yousafzai became the youngest laureate in 2014.",
+          "a": "Who is Malala Yousafzai?"
+        },
+        {
+          "q": "Mother Teresa received the Peace Prize in 1979.",
+          "a": "Who is Mother Teresa?"
+        },
+        {
+          "q": "This five-member Norwegian committee selects the winner.",
+          "a": "What is Norwegian Nobel Committee?"
+        },
+        {
+          "q": "This UN agency won in 2020 for fighting hunger.",
+          "a": "What is World Food Programme?"
+        },
+        {
+          "q": "Albert Schweitzer won the Peace Prize in 1952.",
+          "a": "Who is Albert Schweitzer?"
+        },
+        {
+          "q": "The ceremony takes place each December.",
+          "a": "What is December?"
+        }
+      ]
+    },
+    {
+      "id": "t12-03",
+      "shortName": "Historic Shipwrecks",
+      "fullName": "Famous Shipwrecks Throughout History",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This White Star liner sank in April 1912 after hitting an iceberg.",
+          "a": "What is Titanic?"
+        },
+        {
+          "q": "This British liner was torpedoed in 1915, swaying U.S. opinion.",
+          "a": "What is Lusitania?"
+        },
+        {
+          "q": "This 1628 Swedish warship capsized on its maiden voyage.",
+          "a": "What is Vasa?"
+        },
+        {
+          "q": "Ernest Shackleton's Antarctic ship was crushed in pack ice.",
+          "a": "What is Endurance?"
+        },
+        {
+          "q": "This 1975 Lake Superior freighter inspired a Gordon Lightfoot song.",
+          "a": "What is Edmund Fitzgerald?"
+        },
+        {
+          "q": "This 1588 Spanish fleet suffered heavy storms and losses.",
+          "a": "What is Spanish Armada?"
+        },
+        {
+          "q": "This 1994 Baltic ferry disaster prompted safety overhauls.",
+          "a": "What is Estonia?"
+        },
+        {
+          "q": "This 17th-century Dutch East Indiaman wrecked off Australia.",
+          "a": "What is Batavia?"
+        },
+        {
+          "q": "Sonar and ROVs locate deep wrecks today.",
+          "a": "What is bathymetry?"
+        },
+        {
+          "q": "Maritime law governs salvage and wreck rights.",
+          "a": "What is admiralty?"
+        }
+      ]
+    },
+    {
+      "id": "t12-04",
+      "shortName": "Heritage Sites",
+      "fullName": "World Heritage Natural Sites",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This agency designates UNESCO World Heritage Sites.",
+          "a": "What is UNESCO?"
+        },
+        {
+          "q": "This Ecuadorian archipelago inspired evolutionary theory.",
+          "a": "What is Galápagos?"
+        },
+        {
+          "q": "This Australian reef is the largest coral system.",
+          "a": "What is Great Barrier Reef?"
+        },
+        {
+          "q": "This U.S. park features Old Faithful and geysers.",
+          "a": "What is Yellowstone?"
+        },
+        {
+          "q": "This African migration spans Tanzania and Kenya.",
+          "a": "What is Serengeti?"
+        },
+        {
+          "q": "This Brazilian bay features Sugarloaf and Corcovado.",
+          "a": "What is Guanabara? (or Rio)"
+        },
+        {
+          "q": "This Vietnamese bay is famed for limestone karsts.",
+          "a": "What is Ha Long Bay?"
+        },
+        {
+          "q": "This Canadian-U.S. park system spans the Rockies.",
+          "a": "What is Canadian Rockies?"
+        },
+        {
+          "q": "This Tanzanian crater hosts dense wildlife.",
+          "a": "What is Ngorongoro?"
+        },
+        {
+          "q": "This Indian delta hosts mangrove forests and tigers.",
+          "a": "What is Sundarbans?"
+        }
+      ]
+    },
+    {
+      "id": "t12-05",
+      "shortName": "Transcon Rails",
+      "fullName": "Major Transcontinental Railways",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Completed in 1869, this U.S. link joined at Promontory Summit.",
+          "a": "What is First Transcontinental?"
+        },
+        {
+          "q": "This Russian line spans from Moscow to Vladivostok.",
+          "a": "What is Trans-Siberian?"
+        },
+        {
+          "q": "This Canadian railway linked eastern and western provinces.",
+          "a": "What is Canadian Pacific?"
+        },
+        {
+          "q": "This Australian line crosses the Nullarbor Plain.",
+          "a": "What is Indian Pacific?"
+        },
+        {
+          "q": "This Swiss alpine tunnel system speeds European rail.",
+          "a": "What is Gotthard Base?"
+        },
+        {
+          "q": "Standard gauge rail measures this width in feet/inches.",
+          "a": "What is 4 ft 8.5 in?"
+        },
+        {
+          "q": "Surveyors used iron spikes to mark track completion.",
+          "a": "What is golden spike?"
+        },
+        {
+          "q": "Freight and passenger rail reshaped inland trade.",
+          "a": "What is logistics?"
+        },
+        {
+          "q": "Mountain grades required switchbacks and tunnels.",
+          "a": "What is engineering?"
+        },
+        {
+          "q": "Time zones standardized partly because of rail schedules.",
+          "a": "What is schedules?"
+        }
+      ]
+    },
+    {
+      "id": "t12-06",
+      "shortName": "Time Zones",
+      "fullName": "International Time Zones & Meridian Lines",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This 0° longitude line passes through Greenwich.",
+          "a": "What is Prime Meridian?"
+        },
+        {
+          "q": "This imaginary line roughly follows 180° longitude.",
+          "a": "What is International Date Line?"
+        },
+        {
+          "q": "Most standard time zones offset from UTC by this.",
+          "a": "What is one hour?"
+        },
+        {
+          "q": "This Indian time zone uses a 30-minute offset.",
+          "a": "What is IST?"
+        },
+        {
+          "q": "This aviation and computing standard replaced GMT.",
+          "a": "What is UTC?"
+        },
+        {
+          "q": "This Nepal offset uses 45 minutes past UTC.",
+          "a": "What is +5:45?"
+        },
+        {
+          "q": "Countries occasionally shift zones for trade.",
+          "a": "What is realignment?"
+        },
+        {
+          "q": "Solar noon varies slightly within every zone.",
+          "a": "What is longitude?"
+        },
+        {
+          "q": "China uses a single national time zone.",
+          "a": "What is CST? (or UTC+8)"
+        },
+        {
+          "q": "Crossing westward adds a calendar day.",
+          "a": "What is date line?"
+        }
+      ]
+    },
+    {
+      "id": "t12-07",
+      "shortName": "Wartime Ciphers",
+      "fullName": "Cryptographic Milestones in Wartime",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Allied codebreakers at Bletchley Park cracked this German rotor cipher.",
+          "a": "What is Enigma?"
+        },
+        {
+          "q": "This 1917 intercepted message helped draw the U.S. into WWI.",
+          "a": "What is Zimmermann Telegram?"
+        },
+        {
+          "q": "Navajo speakers provided an unbreakable tactical code in WWII.",
+          "a": "What is code talkers?"
+        },
+        {
+          "q": "This mechanical cipher device used rotors and plugboards.",
+          "a": "What is Enigma?"
+        },
+        {
+          "q": "This Polish mathematician helped lay early Enigma groundwork.",
+          "a": "Who is Marian Rejewski?"
+        },
+        {
+          "q": "This British computer scientist aided Bombe design.",
+          "a": "Who is Alan Turing?"
+        },
+        {
+          "q": "This cipher uses a repeating keyword to shift letters.",
+          "a": "What is Vigenère?"
+        },
+        {
+          "q": "Frequency analysis cracks simple monoalphabetic ciphers.",
+          "a": "What is frequency analysis?"
+        },
+        {
+          "q": "Reusing one-time pads breaks secrecy.",
+          "a": "What is key reuse?"
+        },
+        {
+          "q": "Operational security protects keys from capture.",
+          "a": "What is OPSEC?"
+        }
+      ]
+    },
+    {
+      "id": "t12-08",
+      "shortName": "World Fairs",
+      "fullName": "Historic World Fairs & Expos",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This 1889 Paris expo left behind an iron tower.",
+          "a": "What is Exposition Universelle?"
+        },
+        {
+          "q": "This 1851 London exhibition housed inside a glass hall.",
+          "a": "What is Crystal Palace?"
+        },
+        {
+          "q": "This 1893 Chicago fair is known as the White City.",
+          "a": "What is Columbian Exposition?"
+        },
+        {
+          "q": "This 1962 Seattle fair featured the Space Needle.",
+          "a": "What is Century 21?"
+        },
+        {
+          "q": "This 1964 to 1965 New York fair showcased the Unisphere.",
+          "a": "What is New York World's Fair?"
+        },
+        {
+          "q": "This 1958 Brussels expo featured the Atomium.",
+          "a": "What is Expo 58?"
+        },
+        {
+          "q": "This 1939 New York fair looked to the 'World of Tomorrow.'",
+          "a": "What is Futurama?"
+        },
+        {
+          "q": "Ferris wheels debuted at this 1893 fair.",
+          "a": "What is Chicago?"
+        },
+        {
+          "q": "BIE coordinates international expositions today.",
+          "a": "What is BIE?"
+        },
+        {
+          "q": "Pavilions showcase national tech and culture.",
+          "a": "What is pavilions?"
+        }
+      ]
+    },
+    {
+      "id": "t12-09",
+      "shortName": "Demonetized Coins",
+      "fullName": "Historical Currency Demonetizations",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Euro banknotes replaced these German marks in 2002.",
+          "a": "What is Deutsche Mark?"
+        },
+        {
+          "q": "Euro coins replaced these Italian units.",
+          "a": "What is lira?"
+        },
+        {
+          "q": "Euro coins replaced these French units.",
+          "a": "What is franc?"
+        },
+        {
+          "q": "India's 2016 demonetization targeted high-value notes.",
+          "a": "What is rupees?"
+        },
+        {
+          "q": "Decimalization in 1971 replaced UK pounds-shillings-pence.",
+          "a": "What is Decimal Day?"
+        },
+        {
+          "q": "Gold standard exits changed currency backing.",
+          "a": "What is fiat currency?"
+        },
+        {
+          "q": "Hyperinflation forces redenomination of zeros.",
+          "a": "What is redenomination?"
+        },
+        {
+          "q": "Central banks recall outdated security features.",
+          "a": "What is banknotes?"
+        },
+        {
+          "q": "Numismatists collect demonetized issues.",
+          "a": "What is numismatics?"
+        },
+        {
+          "q": "Legal tender status ends after grace periods.",
+          "a": "What is redemption?"
+        }
+      ]
+    },
+    {
+      "id": "t12-10",
+      "shortName": "Extinct Megafauna",
+      "fullName": "Extinct Megafauna of the Holocene",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "This woolly proboscidean survived on Wrangel Island into the Holocene.",
+          "a": "What is woolly mammoth?"
+        },
+        {
+          "q": "This giant flightless New Zealand bird was hunted to extinction.",
+          "a": "What is moa?"
+        },
+        {
+          "q": "This massive Australian marsupial resembled a giant wombat.",
+          "a": "What is Diprotodon?"
+        },
+        {
+          "q": "This giant deer had antlers spanning over 10 feet.",
+          "a": "What is Irish elk?"
+        },
+        {
+          "q": "This flightless Atlantic bird went extinct in the 19th century.",
+          "a": "What is great auk?"
+        },
+        {
+          "q": "This Indian Ocean bird vanished in the 17th century.",
+          "a": "What is dodo?"
+        },
+        {
+          "q": "This Tasmanian carnivorous marsupial died out in the 1930s.",
+          "a": "What is thylacine?"
+        },
+        {
+          "q": "This large Pleistocene sloth lived in the Americas.",
+          "a": "What is ground sloth?"
+        },
+        {
+          "q": "This saber-toothed cat roamed the Americas.",
+          "a": "What is Smilodon?"
+        },
+        {
+          "q": "Climate shifts and hunting both shaped extinctions.",
+          "a": "What is Quaternary extinction?"
+        }
+      ]
+    },
+    {
+      "id": "t12-11",
+      "shortName": "Microwave Crimes",
+      "fullName": "Things You Shouldn't Put in a Microwave",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This shiny wrapping sparks and arcs inside microwaves.",
+          "a": "What is aluminum foil?"
+        },
+        {
+          "q": "Whole eggs can build steam pressure and do this.",
+          "a": "What is explode?"
+        },
+        {
+          "q": "This kitchen utensil causes arcing if left in bowls.",
+          "a": "What is metal spoon?"
+        },
+        {
+          "q": "Hot chili oils can trigger coughing clouds on opening.",
+          "a": "What is pepper?"
+        },
+        {
+          "q": "Sealed jars trap pressure and risk shattering.",
+          "a": "What is glass jars?"
+        },
+        {
+          "q": "Styrofoam can melt or warp under high heat.",
+          "a": "What is foam?"
+        },
+        {
+          "q": "Grapes and plasma demos went viral online.",
+          "a": "What is plasma?"
+        },
+        {
+          "q": "Dry paper towels can ignite if overheated.",
+          "a": "What is paper?"
+        },
+        {
+          "q": "Superheated water can erupt when disturbed.",
+          "a": "What is superheating?"
+        },
+        {
+          "q": "Manufacturer manuals list prohibited items.",
+          "a": "What is user manual?"
+        }
+      ]
+    },
+    {
+      "id": "t12-12",
+      "shortName": "Elected Animals",
+      "fullName": "Times Animals Got Elected to Public Office",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Stubbs was an honorary mayor in this Alaska town.",
+          "a": "What is Talkeetna?"
+        },
+        {
+          "q": "Duke the dog served as mayor in this Minnesota town.",
+          "a": "What is Cormorant?"
+        },
+        {
+          "q": "Clay Henry III was a beer-drinking goat mayor in Texas.",
+          "a": "What is Lajitas?"
+        },
+        {
+          "q": "Honorary animal offices usually carry no veto power.",
+          "a": "What is ceremonial?"
+        },
+        {
+          "q": "Local fundraisers often turn elections into charity drives.",
+          "a": "What is fundraisers?"
+        },
+        {
+          "q": "Town charters rarely restrict write-in jokes.",
+          "a": "What is write-ins?"
+        },
+        {
+          "q": "Photos of animal mayors boost tourism.",
+          "a": "What is tourism?"
+        },
+        {
+          "q": "Staffers handle actual municipal budgets.",
+          "a": "What is council?"
+        },
+        {
+          "q": "Term limits still apply to mascot mayors.",
+          "a": "What is terms?"
+        },
+        {
+          "q": "Press coverage loves an underdog candidate.",
+          "a": "What is novelty?"
+        }
+      ]
+    },
+    {
+      "id": "t12-13",
+      "shortName": "Body Insurance",
+      "fullName": "Outrageous Celebrity Insurance Policies",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Lloyd's of London is famous for specialty policies.",
+          "a": "What is Lloyd's of London?"
+        },
+        {
+          "q": "Actuaries price risk using injury probabilities.",
+          "a": "What is underwriting?"
+        },
+        {
+          "q": "Dancers and athletes insure limbs against career-ending harm.",
+          "a": "What is disability?"
+        },
+        {
+          "q": "Singers sometimes insure vocal cords.",
+          "a": "What is voice?"
+        },
+        {
+          "q": "Studio completion bonds protect shoots from delays.",
+          "a": "What is bonds?"
+        },
+        {
+          "q": "High deductibles keep premiums manageable.",
+          "a": "What is deductibles?"
+        },
+        {
+          "q": "Publicity stunts exaggerate exact coverage figures.",
+          "a": "What is PR?"
+        },
+        {
+          "q": "Exclusions cover reckless off-set behavior.",
+          "a": "What is exclusions?"
+        },
+        {
+          "q": "Sommeliers and tasters have niche policies.",
+          "a": "What is palates?"
+        },
+        {
+          "q": "Claims require medical verification.",
+          "a": "What is documentation?"
+        }
+      ]
+    },
+    {
+      "id": "t12-14",
+      "shortName": "Made-Up Jobs",
+      "fullName": "Real Jobs That Sound Completely Made Up",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This specialist grades and pairs cheeses.",
+          "a": "What is affineur? (or cheesemonger)"
+        },
+        {
+          "q": "This professional designs theme-park rides and worlds.",
+          "a": "What is Imagineer?"
+        },
+        {
+          "q": "This expert tests golf balls or mattresses for comfort.",
+          "a": "What is tester?"
+        },
+        {
+          "q": "This linguist crafts fictional languages for media.",
+          "a": "What is conlanger?"
+        },
+        {
+          "q": "This technician repairs and tunes pipe organs.",
+          "a": "What is organ builder?"
+        },
+        {
+          "q": "This craftsperson lays mosaic tile floors.",
+          "a": "What is tessellator?"
+        },
+        {
+          "q": "This archivist preserves fragile paper documents.",
+          "a": "What is conservator?"
+        },
+        {
+          "q": "This specialist calibrates acoustic halls.",
+          "a": "What is acoustician?"
+        },
+        {
+          "q": "This surveyor maps underwater seabed contours.",
+          "a": "What is hydrographer?"
+        },
+        {
+          "q": "This role manages prop weapons safely on sets.",
+          "a": "What is armorer?"
+        }
+      ]
+    },
+    {
+      "id": "t12-15",
+      "shortName": "Molasses Floods",
+      "fullName": "Accidents Involving Large Amounts of Molasses",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "The 1919 Great Molasses Flood struck this U.S. city.",
+          "a": "What is Boston?"
+        },
+        {
+          "q": "It hit the North End neighborhood in January 1919.",
+          "a": "What is North End?"
+        },
+        {
+          "q": "Viscosity changes dramatically with temperature.",
+          "a": "What is viscosity?"
+        },
+        {
+          "q": "Molasses is a byproduct of sugar refining.",
+          "a": "What is sugarcane?"
+        },
+        {
+          "q": "Lawsuits from the disaster reshaped corporate liability.",
+          "a": "What is liability?"
+        },
+        {
+          "q": "A storage tank ruptured on Commercial Street.",
+          "a": "What is tank rupture?"
+        },
+        {
+          "q": "Cleanup took weeks of seawater flushing.",
+          "a": "What is cleanup?"
+        },
+        {
+          "q": "Civil engineering codes tightened after the flood.",
+          "a": "What is standards?"
+        },
+        {
+          "q": "It remains one of the strangest industrial disasters.",
+          "a": "What is industrial?"
+        },
+        {
+          "q": "Historical markers still note the site.",
+          "a": "What is plaque?"
+        }
+      ]
+    },
+    {
+      "id": "t12-16",
+      "shortName": "Shark Stomachs",
+      "fullName": "Items Found Inside Shark Stomachs",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Marine biologists examine contents to study diet.",
+          "a": "What is stomach contents?"
+        },
+        {
+          "q": "License plates and cans appear in old museum tales.",
+          "a": "What is debris?"
+        },
+        {
+          "q": "Non-digestible items stay inside until expelled.",
+          "a": "What is buoyancy?"
+        },
+        {
+          "q": "Plastic pollution harms marine food webs.",
+          "a": "What is marine debris?"
+        },
+        {
+          "q": "Necropsies document ingestion events.",
+          "a": "What is necropsy?"
+        },
+        {
+          "q": "Fishing gear is a common accidental swallow.",
+          "a": "What is tackle?"
+        },
+        {
+          "q": "Sharks lack a bony skeleton, using this instead.",
+          "a": "What is cartilage?"
+        },
+        {
+          "q": "Coastal runoff increases trash encounters.",
+          "a": "What is runoff?"
+        },
+        {
+          "q": "Conservationists push for reduced single-use plastics.",
+          "a": "What is conservation?"
+        },
+        {
+          "q": "Scientific records separate myth from verified finds.",
+          "a": "What is verification?"
+        }
+      ]
+    },
+    {
+      "id": "t12-17",
+      "shortName": "Suing God",
+      "fullName": "People Who Sued God",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Courts dismiss such suits for lack of jurisdiction.",
+          "a": "What is jurisdiction?"
+        },
+        {
+          "q": "Service of process is impossible on a deity.",
+          "a": "What is service?"
+        },
+        {
+          "q": "A Nebraska state senator famously filed a tongue-in-cheek suit.",
+          "a": "Who is Ernie Chambers?"
+        },
+        {
+          "q": "He argued the defendant was everywhere and thus reachable.",
+          "a": "What is omnipresence?"
+        },
+        {
+          "q": "Standing requires a traceable legal injury.",
+          "a": "What is standing?"
+        },
+        {
+          "q": "Judges cite justiciability to close cases fast.",
+          "a": "What is justiciability?"
+        },
+        {
+          "q": "Satirical filings sometimes protest real laws.",
+          "a": "What is protest?"
+        },
+        {
+          "q": "Insurance policies routinely exclude 'acts of God.'",
+          "a": "What is force majeure?"
+        },
+        {
+          "q": "Dockets occasionally record novelty pro se filings.",
+          "a": "What is pro se?"
+        },
+        {
+          "q": "Appeals rarely revive metaphysical claims.",
+          "a": "What is dismissal?"
+        }
+      ]
+    },
+    {
+      "id": "t12-18",
+      "shortName": "Helicopter Drops",
+      "fullName": "Things Dropped from Helicopters for Stunts",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Rotor wash creates strong downdrafts near the ground.",
+          "a": "What is downwash?"
+        },
+        {
+          "q": "FAA rules govern aerial drops and clearances.",
+          "a": "What is FAA?"
+        },
+        {
+          "q": "Golf ball drops fund charity tournaments.",
+          "a": "What is ball drop?"
+        },
+        {
+          "q": "Perimeter safety zones protect spectators.",
+          "a": "What is exclusion zone?"
+        },
+        {
+          "q": "Wind drift ruins accuracy from high altitudes.",
+          "a": "What is drift?"
+        },
+        {
+          "q": "Live TV stunts carry high liability premiums.",
+          "a": "What is liability?"
+        },
+        {
+          "q": "Spotters coordinate radio calls with pilots.",
+          "a": "What is spotters?"
+        },
+        {
+          "q": "Soft targets reduce bounce and ricochet.",
+          "a": "What is impact?"
+        },
+        {
+          "q": "Permits require municipal sign-off.",
+          "a": "What is permits?"
+        },
+        {
+          "q": "Post-drop cleanup is strictly enforced.",
+          "a": "What is cleanup?"
+        }
+      ]
+    },
+    {
+      "id": "t12-19",
+      "shortName": "Wild Coincidences",
+      "fullName": "Unbelievable Coincidences That Freaked People Out",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Statisticians call unlikely matches this law.",
+          "a": "What is law of large numbers?"
+        },
+        {
+          "q": "Apophenia is seeing patterns in random noise.",
+          "a": "What is apophenia?"
+        },
+        {
+          "q": "The birthday paradox surprises people with low odds.",
+          "a": "What is 23 people?"
+        },
+        {
+          "q": "Confirmation bias remembers hits and forgets misses.",
+          "a": "What is confirmation bias?"
+        },
+        {
+          "q": "Synchronicity was popularized by this psychologist.",
+          "a": "Who is Carl Jung?"
+        },
+        {
+          "q": "Base-rate neglect distorts coincidence math.",
+          "a": "What is base rate?"
+        },
+        {
+          "q": "Shared surnames among strangers happen often.",
+          "a": "What is frequency?"
+        },
+        {
+          "q": "Archival coincidences delight historians.",
+          "a": "What is serendipity?"
+        },
+        {
+          "q": "Sample size drives apparent improbability.",
+          "a": "What is sample size?"
+        },
+        {
+          "q": "Causation requires more than timing.",
+          "a": "What is correlation?"
+        }
+      ]
+    },
+    {
+      "id": "t12-20",
+      "shortName": "Giveaway Fails",
+      "fullName": "The Worst Promotional Giveaways in Corporate History",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "A 1992 Hoover UK promo offered flights for two appliances.",
+          "a": "What is Hoover?"
+        },
+        {
+          "q": "Demand vastly exceeded budget projections.",
+          "a": "What is liability?"
+        },
+        {
+          "q": "Terms and conditions try to cap exposure.",
+          "a": "What is disclaimers?"
+        },
+        {
+          "q": "Sweepstakes laws regulate odds and prizes.",
+          "a": "What is sweepstakes?"
+        },
+        {
+          "q": "Bot entries can hijack online contests.",
+          "a": "What is bots?"
+        },
+        {
+          "q": "Viral misprints turn promos into crises.",
+          "a": "What is misprints?"
+        },
+        {
+          "q": "Fulfillment delays spark public backlash.",
+          "a": "What is backlash?"
+        },
+        {
+          "q": "Legal counsel reviews contest rules pre-launch.",
+          "a": "What is compliance?"
+        },
+        {
+          "q": "Alternative entry methods avoid lotteries.",
+          "a": "What is AMOE?"
+        },
+        {
+          "q": "Reputation repair costs far more than prizes.",
+          "a": "What is PR crisis?"
+        }
+      ]
+    }
+  ],
+  "number": 12,
+  "description": "Records, shipwrecks, and time zones paired with elected animals and wild coincidences."
+}

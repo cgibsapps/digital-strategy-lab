@@ -1,0 +1,988 @@
+{
+  "themeId": "theme-30",
+  "themeName": "Oceans, Coasts & Deep Blue",
+  "categories": [
+    {
+      "id": "t30-01",
+      "shortName": "Five Oceans",
+      "fullName": "The Five Major Oceans of Earth",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Largest and deepest ocean on Earth.",
+          "a": "What is Pacific Ocean?"
+        },
+        {
+          "q": "Separates Americas from Europe and Africa.",
+          "a": "What is Atlantic Ocean?"
+        },
+        {
+          "q": "Bounded largely by Asia, Africa, and Australia.",
+          "a": "What is Indian Ocean?"
+        },
+        {
+          "q": "Smallest and shallowest ocean around the pole.",
+          "a": "What is Arctic Ocean?"
+        },
+        {
+          "q": "Encircles Antarctica below 60°S.",
+          "a": "What is Southern Ocean?"
+        },
+        {
+          "q": "IHO formally recognized five-ocean framing.",
+          "a": "What is five?"
+        },
+        {
+          "q": "Trade winds drive major surface gyres.",
+          "a": "What is gyres?"
+        },
+        {
+          "q": "Salinity varies with evaporation and ice.",
+          "a": "What is salinity?"
+        },
+        {
+          "q": "Continental shelves fringe coastlines.",
+          "a": "What is shelf?"
+        },
+        {
+          "q": "Oceans cover ~71% of Earth's surface.",
+          "a": "What is 71%?"
+        }
+      ]
+    },
+    {
+      "id": "t30-02",
+      "shortName": "Coral Reefs",
+      "fullName": "The Great Barrier Reef & Coral Biology",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Symbiotic algae living inside coral polyps.",
+          "a": "What is zooxanthellae?"
+        },
+        {
+          "q": "Heat stress expels algae causing this.",
+          "a": "What is bleaching?"
+        },
+        {
+          "q": "Calcium carbonate skeletons build reefs.",
+          "a": "What is limestone?"
+        },
+        {
+          "q": "Largest reef system lies off Queensland.",
+          "a": "What is Great Barrier Reef?"
+        },
+        {
+          "q": "Atolls ring subsided volcanic islands.",
+          "a": "What is atoll?"
+        },
+        {
+          "q": "Spawning events can synchronize by moon.",
+          "a": "What is spawning?"
+        },
+        {
+          "q": "Biodiversity rivals tropical rainforests.",
+          "a": "What is biodiversity?"
+        },
+        {
+          "q": "Ocean acidification slows calcification.",
+          "a": "What is acidification?"
+        },
+        {
+          "q": "Marine parks regulate anchoring and fishing.",
+          "a": "What is MPA?"
+        },
+        {
+          "q": "Wave attenuation protects low coasts.",
+          "a": "What is protection?"
+        }
+      ]
+    },
+    {
+      "id": "t30-03",
+      "shortName": "Ocean Trenches",
+      "fullName": "Oceanic Trench Exploration & The Mariana Trench",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Deepest known point in Earth's oceans.",
+          "a": "What is Challenger Deep?"
+        },
+        {
+          "q": "Trench hosting Challenger Deep in Pacific.",
+          "a": "What is Mariana Trench?"
+        },
+        {
+          "q": "Formed primarily at subduction zones.",
+          "a": "What is subduction?"
+        },
+        {
+          "q": "Hadal zone lies below 6,000 meters.",
+          "a": "What is hadal zone?"
+        },
+        {
+          "q": "Trieste reached the bottom in 1960.",
+          "a": "What is Trieste?"
+        },
+        {
+          "q": "Syntactic foam provides buoyant trim.",
+          "a": "What is buoyancy?"
+        },
+        {
+          "q": "Multibeam sonar maps trench floors.",
+          "a": "What is bathymetry?"
+        },
+        {
+          "q": "Extreme pressure exceeds 1,000 atmospheres.",
+          "a": "What is pressure?"
+        },
+        {
+          "q": "Trench landers deploy baited cameras.",
+          "a": "What is landers?"
+        },
+        {
+          "q": "Microbes survive in dark sediments.",
+          "a": "What is extremophiles?"
+        }
+      ]
+    },
+    {
+      "id": "t30-04",
+      "shortName": "Tidal Cycles",
+      "fullName": "Spring Tides, Neap Tides & Lunar Cycles",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Highest tidal range when Sun and Moon align.",
+          "a": "What is spring tide?"
+        },
+        {
+          "q": "Lowest tidal range at quarter moons.",
+          "a": "What is neap tide?"
+        },
+        {
+          "q": "Two high and two low tides daily.",
+          "a": "What is semidiurnal?"
+        },
+        {
+          "q": "Gravitational gradients drive tidal bulges.",
+          "a": "What is gravity?"
+        },
+        {
+          "q": "Funnel bays amplify tidal ranges.",
+          "a": "What is Bay of Fundy?"
+        },
+        {
+          "q": "Amphidromic points have near-zero tide.",
+          "a": "What is amphidromic?"
+        },
+        {
+          "q": "Tidal bores surge up select rivers.",
+          "a": "What is tidal bore?"
+        },
+        {
+          "q": "Harmonic analysis predicts tide tables.",
+          "a": "What is harmonics?"
+        },
+        {
+          "q": "Moon's orbit sets ~12h 25m cycle.",
+          "a": "What is lunar day?"
+        },
+        {
+          "q": "Coastal wetlands adapt to inundation.",
+          "a": "What is intertidal?"
+        }
+      ]
+    },
+    {
+      "id": "t30-05",
+      "shortName": "Mid-Atlantic Ridge",
+      "fullName": "The Mid-Atlantic Ridge & Seafloor Spreading",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Underwater mountain chain along divergent plates.",
+          "a": "What is Mid-Atlantic Ridge?"
+        },
+        {
+          "q": "Iceland sits astride this spreading ridge.",
+          "a": "What is Iceland?"
+        },
+        {
+          "q": "Magnetic stripes record polarity reversals.",
+          "a": "What is paleomagnetism?"
+        },
+        {
+          "q": "New basaltic crust wells up at rifts.",
+          "a": "What is seafloor spreading?"
+        },
+        {
+          "q": "Transform faults offset ridge segments.",
+          "a": "What is transform?"
+        },
+        {
+          "q": "Hydrothermal fields dot rift flanks.",
+          "a": "What is vents?"
+        },
+        {
+          "q": "Harry Hess advanced spreading ideas.",
+          "a": "Who is Harry Hess?"
+        },
+        {
+          "q": "Rift valleys run along the crest.",
+          "a": "What is rift valley?"
+        },
+        {
+          "q": "Age of crust increases away from axis.",
+          "a": "What is age?"
+        },
+        {
+          "q": "Submersibles sample fresh pillow lavas.",
+          "a": "What is basalt?"
+        }
+      ]
+    },
+    {
+      "id": "t30-06",
+      "shortName": "Marine Zones",
+      "fullName": "Pelagic vs. Benthic Marine Zones",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Open water column away from seafloor.",
+          "a": "What is pelagic?"
+        },
+        {
+          "q": "Seafloor sediments and surfaces.",
+          "a": "What is benthic?"
+        },
+        {
+          "q": "Sunlit upper layer supporting photosynthesis.",
+          "a": "What is euphotic?"
+        },
+        {
+          "q": "Twilight zone from ~200 to 1,000 meters.",
+          "a": "What is mesopelagic?"
+        },
+        {
+          "q": "Pitch-black zone below 1,000 meters.",
+          "a": "What is bathypelagic?"
+        },
+        {
+          "q": "Continental shelf slopes to abyssal plains.",
+          "a": "What is continental margin?"
+        },
+        {
+          "q": "Demersal fish live near the bottom.",
+          "a": "What is demersal?"
+        },
+        {
+          "q": "Thermocline separates warm and cold layers.",
+          "a": "What is thermocline?"
+        },
+        {
+          "q": "Kelp forests anchor cold rocky coasts.",
+          "a": "What is kelp?"
+        },
+        {
+          "q": "Intertidal zones face air twice daily.",
+          "a": "What is littoral?"
+        }
+      ]
+    },
+    {
+      "id": "t30-07",
+      "shortName": "Bioluminescence",
+      "fullName": "Bioluminescence in Deep-Sea Organisms",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Light-emitting enzyme and substrate pair.",
+          "a": "What is luciferin-luciferase?"
+        },
+        {
+          "q": "Blue-green wavelengths travel farthest in water.",
+          "a": "What is blue-green?"
+        },
+        {
+          "q": "Counterillumination hides silhouettes from below.",
+          "a": "What is camouflage?"
+        },
+        {
+          "q": "Anglerfish use glowing lures to attract prey.",
+          "a": "What is esca?"
+        },
+        {
+          "q": "Dinoflagellates glow when agitated in surf.",
+          "a": "What is dinoflagellates?"
+        },
+        {
+          "q": "Photophores house light organs in squid.",
+          "a": "What is photophores?"
+        },
+        {
+          "q": "Startle flashes deter larger predators.",
+          "a": "What is defense?"
+        },
+        {
+          "q": "Symbiotic bacteria power some light organs.",
+          "a": "What is symbiosis?"
+        },
+        {
+          "q": "Cold light wastes little thermal energy.",
+          "a": "What is chemiluminescence?"
+        },
+        {
+          "q": "Cameras use high-ISO sensors in darkness.",
+          "a": "What is imaging?"
+        }
+      ]
+    },
+    {
+      "id": "t30-08",
+      "shortName": "Sargasso Sea",
+      "fullName": "The Sargasso Sea & Gyre Dynamics",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "North Atlantic sea bounded by currents, not land.",
+          "a": "What is Sargasso Sea?"
+        },
+        {
+          "q": "Floating brown macroalgae mats define it.",
+          "a": "What is Sargassum?"
+        },
+        {
+          "q": "Subtropical gyre accumulates calm surface water.",
+          "a": "What is gyre?"
+        },
+        {
+          "q": "European and American eels spawn there.",
+          "a": "What is eels?"
+        },
+        {
+          "q": "High salinity reflects evaporation and warmth.",
+          "a": "What is salinity?"
+        },
+        {
+          "q": "Gulf Stream forms its western edge.",
+          "a": "What is Gulf Stream?"
+        },
+        {
+          "q": "Sea turtles use mats as nurseries.",
+          "a": "What is turtles?"
+        },
+        {
+          "q": "Plastic debris also gathers in gyres.",
+          "a": "What is convergence?"
+        },
+        {
+          "q": "Satellite altimetry tracks eddy heights.",
+          "a": "What is eddies?"
+        },
+        {
+          "q": "Historical sailors feared weed calms.",
+          "a": "What is doldrums?"
+        }
+      ]
+    },
+    {
+      "id": "t30-09",
+      "shortName": "Hydrothermal Vents",
+      "fullName": "Hydrothermal Chimneys & Chemosynthesis",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Sulfides precipitate into dark mineral spires.",
+          "a": "What is black smoker?"
+        },
+        {
+          "q": "Chemosynthetic microbes anchor food webs.",
+          "a": "What is chemosynthesis?"
+        },
+        {
+          "q": "Riftia tube worms lack digestive tracts.",
+          "a": "What is tube worms?"
+        },
+        {
+          "q": "Alvin visited Galápagos vents in 1977.",
+          "a": "What is 1977?"
+        },
+        {
+          "q": "Serpentinization drives alkaline vent systems.",
+          "a": "What is Lost City?"
+        },
+        {
+          "q": "Mineral deposits draw deep-sea mining debates.",
+          "a": "What is polymetallic?"
+        },
+        {
+          "q": "Vent plumes carry iron, manganese, and methane.",
+          "a": "What is plumes?"
+        },
+        {
+          "q": "Endemic species cluster around active fields.",
+          "a": "What is endemism?"
+        },
+        {
+          "q": "Fluid temperatures can exceed 350°C.",
+          "a": "What is temperature?"
+        },
+        {
+          "q": "Chemotrophic symbioses power giant clams.",
+          "a": "What is clams?"
+        }
+      ]
+    },
+    {
+      "id": "t30-10",
+      "shortName": "Ocean Acidification",
+      "fullName": "Ocean Acidification & Carbonate Saturation States",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Dissolved CO2 lowers seawater pH.",
+          "a": "What is carbonic acid?"
+        },
+        {
+          "q": "Aragonite and calcite saturation drops.",
+          "a": "What is aragonite?"
+        },
+        {
+          "q": "Pteropods and corals face shell dissolution.",
+          "a": "What is calcification?"
+        },
+        {
+          "q": "Surface waters absorb much anthropogenic CO2.",
+          "a": "What is uptake?"
+        },
+        {
+          "q": "Revelle factor governs buffer capacity.",
+          "a": "What is Revelle factor?"
+        },
+        {
+          "q": "Bicarbonate shifts relative to carbonate ions.",
+          "a": "What is speciation?"
+        },
+        {
+          "q": "Long-term mooring buoys track pH trends.",
+          "a": "What is moorings?"
+        },
+        {
+          "q": "Cold polar waters reach undersaturation first.",
+          "a": "What is polar?"
+        },
+        {
+          "q": "Shellfish hatcheries monitor water chemistry.",
+          "a": "What is aquaculture?"
+        },
+        {
+          "q": "Emissions cuts address the root driver.",
+          "a": "What is emissions?"
+        }
+      ]
+    },
+    {
+      "id": "t30-11",
+      "shortName": "Deep Sea Monsters",
+      "fullName": "Deep Sea Creatures That Look Like Terrifying Monsters",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Anglerfish females carry luminous lures.",
+          "a": "What is anglerfish?"
+        },
+        {
+          "q": "Gulper eels have huge hinged jaws.",
+          "a": "What is gulper eel?"
+        },
+        {
+          "q": "Vampire squid use bioluminescent mucus.",
+          "a": "What is vampire squid?"
+        },
+        {
+          "q": "Dragonfish have translucent fang teeth.",
+          "a": "What is dragonfish?"
+        },
+        {
+          "q": "Isopods can grow over a foot long.",
+          "a": "What is giant isopod?"
+        },
+        {
+          "q": "Oarfish inspired sea-serpent legends.",
+          "a": "What is oarfish?"
+        },
+        {
+          "q": "Barotrauma warps deep fish brought up.",
+          "a": "What is decompression?"
+        },
+        {
+          "q": "Darkness favors huge eyes or sensors.",
+          "a": "What is adaptation?"
+        },
+        {
+          "q": "ROVs film live habitats gently.",
+          "a": "What is ROV?"
+        },
+        {
+          "q": "Scavenging saves energy in scarcity.",
+          "a": "What is scavenging?"
+        }
+      ]
+    },
+    {
+      "id": "t30-12",
+      "shortName": "Deserted Ghost Ships",
+      "fullName": "The Ghost Ships Found Completely Deserted with Meals Left Out",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "1872 brigantine found adrift near Azores.",
+          "a": "What is Mary Celeste?"
+        },
+        {
+          "q": "Salvage laws govern abandoned hulls.",
+          "a": "What is salvage?"
+        },
+        {
+          "q": "Logs and manifests guide maritime probes.",
+          "a": "What is logs?"
+        },
+        {
+          "q": "EPIRBs broadcast distress beacons today.",
+          "a": "What is EPIRB?"
+        },
+        {
+          "q": "AIS transponders track commercial lanes.",
+          "a": "What is AIS?"
+        },
+        {
+          "q": "Storms and mutinies often inspire lore.",
+          "a": "What is folklore?"
+        },
+        {
+          "q": "Cargo value shapes salvage interest.",
+          "a": "What is cargo?"
+        },
+        {
+          "q": "Derelicts pose hazards to shipping.",
+          "a": "What is hazard?"
+        },
+        {
+          "q": "Coast Guards investigate empty vessels.",
+          "a": "What is inquiries?"
+        },
+        {
+          "q": "Facts often prove less spooky than tales.",
+          "a": "What is evidence?"
+        }
+      ]
+    },
+    {
+      "id": "t30-13",
+      "shortName": "Rogue Waves",
+      "fullName": "Rogue Waves That Sound Like Pure Sailor Fiction",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Waves far taller than surrounding sea state.",
+          "a": "What is rogue wave?"
+        },
+        {
+          "q": "Draupner platform measured one in 1995.",
+          "a": "What is Draupner?"
+        },
+        {
+          "q": "Wave focusing and currents can amplify crests.",
+          "a": "What is focusing?"
+        },
+        {
+          "q": "Satellite radar now documents occurrences.",
+          "a": "What is satellites?"
+        },
+        {
+          "q": "Hull design tests bow slamming loads.",
+          "a": "What is slamming?"
+        },
+        {
+          "q": "Steepness strains bridge-window glass.",
+          "a": "What is glass?"
+        },
+        {
+          "q": "Mariners once called them freak waves.",
+          "a": "What is freak wave?"
+        },
+        {
+          "q": "Nonlinear physics models wave groups.",
+          "a": "What is modulation?"
+        },
+        {
+          "q": "Routing avoids severe storm fetches.",
+          "a": "What is routing?"
+        },
+        {
+          "q": "Ocean buoys log extreme buoys.",
+          "a": "What is buoys?"
+        }
+      ]
+    },
+    {
+      "id": "t30-14",
+      "shortName": "Garbage Patch",
+      "fullName": "The Great Pacific Garbage Patch Dimensions",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Mostly microplastics suspended in water.",
+          "a": "What is microplastics?"
+        },
+        {
+          "q": "Not a solid walkable island of trash.",
+          "a": "What is myth?"
+        },
+        {
+          "q": "Ghost nets entangle marine wildlife.",
+          "a": "What is ghost gear?"
+        },
+        {
+          "q": "Gyre convergence concentrates buoyant debris.",
+          "a": "What is convergence?"
+        },
+        {
+          "q": "River runoff feeds coastal plastics.",
+          "a": "What is rivers?"
+        },
+        {
+          "q": "Trawl nets sample surface concentrations.",
+          "a": "What is manta trawl?"
+        },
+        {
+          "q": "UV breakdown fragments polymers slowly.",
+          "a": "What is photodegradation?"
+        },
+        {
+          "q": "Cleanup vessels test offshore booms.",
+          "a": "What is cleanup?"
+        },
+        {
+          "q": "Source reduction targets packaging.",
+          "a": "What is prevention?"
+        },
+        {
+          "q": "International treaties negotiate limits.",
+          "a": "What is treaties?"
+        }
+      ]
+    },
+    {
+      "id": "t30-15",
+      "shortName": "Giant Squids",
+      "fullName": "Giant Squids Attacking Submarines for No Reason",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Sperm whales are primary deep predators.",
+          "a": "What is sperm whale?"
+        },
+        {
+          "q": "Large eyes spot faint bioluminescence.",
+          "a": "What is eyes?"
+        },
+        {
+          "q": "Submersibles sometimes trigger curious passes.",
+          "a": "What is curiosity?"
+        },
+        {
+          "q": "Carcasses wash ashore after storms.",
+          "a": "What is strandings?"
+        },
+        {
+          "q": "First wild video arrived in the 2000s.",
+          "a": "What is 2000s?"
+        },
+        {
+          "q": "Beaks survive inside whale stomachs.",
+          "a": "What is beaks?"
+        },
+        {
+          "q": "Tentacles strike fast to seize prey.",
+          "a": "What is tentacles?"
+        },
+        {
+          "q": "Depth limits constrain human dives.",
+          "a": "What is depth?"
+        },
+        {
+          "q": "Museums preserve specimens in alcohol.",
+          "a": "What is specimens?"
+        },
+        {
+          "q": "Kraken myths echo cephalopod scale.",
+          "a": "What is Kraken?"
+        }
+      ]
+    },
+    {
+      "id": "t30-16",
+      "shortName": "Whiskey Wrecks",
+      "fullName": "Shipwreck Looting Scandals Involving Sunken Whiskey",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Cold, dark depths slow cask changes.",
+          "a": "What is aging?"
+        },
+        {
+          "q": "Salvage permits govern historic wrecks.",
+          "a": "What is permits?"
+        },
+        {
+          "q": "Salinity can seep through stave joints.",
+          "a": "What is seepage?"
+        },
+        {
+          "q": "Auctions test collector appetite for bottles.",
+          "a": "What is auctions?"
+        },
+        {
+          "q": "Customs checks apply on landing.",
+          "a": "What is customs?"
+        },
+        {
+          "q": "Archaeologists map sites before recovery.",
+          "a": "What is archaeology?"
+        },
+        {
+          "q": "Glass seals verify intact bottling.",
+          "a": "What is seals?"
+        },
+        {
+          "q": "Local lore celebrates lucky recoveries.",
+          "a": "What is lore?"
+        },
+        {
+          "q": "Insurance claims settle cargo ownership.",
+          "a": "What is ownership?"
+        },
+        {
+          "q": "Taste notes compare sea-aged spirits.",
+          "a": "What is tasting?"
+        }
+      ]
+    },
+    {
+      "id": "t30-17",
+      "shortName": "Bermuda Triangle",
+      "fullName": "The Bermuda Triangle Disasters That Were Just Bad Driving",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Heavy shipping and air traffic raise counts.",
+          "a": "What is traffic?"
+        },
+        {
+          "q": "Hurricanes and squalls strike swiftly.",
+          "a": "What is weather?"
+        },
+        {
+          "q": "Magnetic variation differs from true north.",
+          "a": "What is declination?"
+        },
+        {
+          "q": "Gulf Stream currents move wrecks fast.",
+          "a": "What is currents?"
+        },
+        {
+          "q": "Insurers like Lloyd's see no spike.",
+          "a": "What is statistics?"
+        },
+        {
+          "q": "Navigation errors explain many losses.",
+          "a": "What is navigation?"
+        },
+        {
+          "q": "Chart updates improve coastal safety.",
+          "a": "What is charts?"
+        },
+        {
+          "q": "Search-and-rescue covers vast waters.",
+          "a": "What is SAR?"
+        },
+        {
+          "q": "Pop books sensationalized select cases.",
+          "a": "What is books?"
+        },
+        {
+          "q": "Data beats mystery in marine safety.",
+          "a": "What is data?"
+        }
+      ]
+    },
+    {
+      "id": "t30-18",
+      "shortName": "The Bloop",
+      "fullName": "Strange Sounds Heard on Hydrophones ('The Bloop')",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Ultra-low-frequency sound recorded in 1997.",
+          "a": "What is 1997?"
+        },
+        {
+          "q": "NOAA hydrophones monitored Pacific acoustics.",
+          "a": "What is NOAA?"
+        },
+        {
+          "q": "Later linked to icequake cracking.",
+          "a": "What is icequakes?"
+        },
+        {
+          "q": "Sound travels efficiently in SOFAR channel.",
+          "a": "What is SOFAR?"
+        },
+        {
+          "q": "Spectrograms show frequency sweeps.",
+          "a": "What is spectrogram?"
+        },
+        {
+          "q": "Acoustic arrays triangulate sources.",
+          "a": "What is triangulation?"
+        },
+        {
+          "q": "Antarctic ice shelves calve loudly.",
+          "a": "What is calving?"
+        },
+        {
+          "q": "Early speculation eyed giant beasts.",
+          "a": "What is speculation?"
+        },
+        {
+          "q": "Science updates conclusions with data.",
+          "a": "What is revision?"
+        },
+        {
+          "q": "Ocean acoustics maps climate shifts.",
+          "a": "What is acoustics?"
+        }
+      ]
+    },
+    {
+      "id": "t30-19",
+      "shortName": "Melting Fish",
+      "fullName": "Abyssal Fish That Melt If Brought to the Surface",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Gelatinous tissues lack rigid bone.",
+          "a": "What is gelatinous?"
+        },
+        {
+          "q": "Depressurization ruptures cells and bladders.",
+          "a": "What is barotrauma?"
+        },
+        {
+          "q": "Blobfish look normal at high pressure.",
+          "a": "What is pressure?"
+        },
+        {
+          "q": "Collagenous skin supports low-energy drift.",
+          "a": "What is buoyancy?"
+        },
+        {
+          "q": "Sample chambers hold pressure during ascent.",
+          "a": "What is pressure chamber?"
+        },
+        {
+          "q": "Deep-sea biologists prefer in-situ video.",
+          "a": "What is video?"
+        },
+        {
+          "q": "Warm surface water accelerates decay.",
+          "a": "What is warmth?"
+        },
+        {
+          "q": "Memes distort taxonomy lessons.",
+          "a": "What is memes?"
+        },
+        {
+          "q": "Low metabolic rates fit scarce food.",
+          "a": "What is metabolism?"
+        },
+        {
+          "q": "Depth records keep expanding.",
+          "a": "What is exploration?"
+        }
+      ]
+    },
+    {
+      "id": "t30-20",
+      "shortName": "Phantom Islands",
+      "fullName": "Islands That Disappeared from Maps Overnight",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Pumice rafts mimic islands on radar/sight.",
+          "a": "What is pumice?"
+        },
+        {
+          "q": "Volcanic cones can erode below waves.",
+          "a": "What is erosion?"
+        },
+        {
+          "q": "Survey errors repeated across editions.",
+          "a": "What is charting?"
+        },
+        {
+          "q": "Hydrographic offices retire ghosts.",
+          "a": "What is corrections?"
+        },
+        {
+          "q": "Sea-ice ridges fooled early explorers.",
+          "a": "What is sea ice?"
+        },
+        {
+          "q": "GPS and satellites ended most myths.",
+          "a": "What is satellites?"
+        },
+        {
+          "q": "Archival maps preserve curious errors.",
+          "a": "What is archives?"
+        },
+        {
+          "q": "Shoals still warn mariners of hazards.",
+          "a": "What is shoals?"
+        },
+        {
+          "q": "Cartography rewards verification.",
+          "a": "What is verification?"
+        },
+        {
+          "q": "Lore outlives retracted coordinates.",
+          "a": "What is lore?"
+        }
+      ]
+    }
+  ],
+  "number": 30,
+  "description": "Oceans, reefs, and deep trenches mixed with rogue waves, ghost ships, and abyssal fish."
+}

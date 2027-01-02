@@ -1,6 +1,6 @@
 /**
  * Jeopardy Party Host & Live Scoresheet: Main Controller
- * Routes seamlessly across:
+ * Routes across:
  *   1. Host Dashboard (default)
  *   2. Player Phone View (?room=CODE)
  *   3. Spoiler Free TV / Projector Stage View (?stage=CODE)
@@ -14,7 +14,14 @@ import {
     createFreshState,
     resizeRoster
 } from './data/defaults.js';
-import { CATEGORIES_300, pickPreset12 } from './data/categories300.js';
+import {
+    BANK_TOTALS,
+    DIFFICULTY_LABELS,
+    getPresetThemeIds,
+    dealBoardFromBank,
+    resetSessionHistory,
+    getSessionUsedCategoryIds
+} from './data/themeBank.js';
 import { getFallbackCluesForCategory, getRandomFinalJeopardy } from './data/fallbackClues.js';
 import { computeGameAnalytics, formatCurrency } from './engine/scoringEngine.js';
 import {
@@ -43,7 +50,7 @@ import {
     sendPlayerBuzz,
     submitPhoneDdWager,
     submitPhoneFinalJeopardy,
-    generateAiBoard
+    generateCustomAiBoard
 } from './engine/roomClient.js';
 import {
     downloadBinaryPdf,
@@ -269,13 +276,17 @@ else {
     };
 
     const builderState = {
+        mode: 'bank',
         title: 'Living Room Jeopardy Night',
         playerCount: state.players.length || 6,
         createLiveRoom: true,
         search: '',
-        difficulty: 'all',
-        topic: 'all',
-        selectedIds: pickPreset12('balanced').map(c => c.id),
+        globalDifficulty: 'mixed',
+        boardVibe: 'all',
+        selectedThemeIds: getPresetThemeIds('random6'),
+        themeDifficultyOverrides: {},
+        aiDifficulty: 'mixed',
+        aiTopicsText: '',
         isGenerating: false,
         statusMessage: ''
     };
@@ -602,6 +613,66 @@ else {
         renderClueModalContent(document.getElementById('modalBody'), state, draftClue, liveRoom);
     }
 
+    function openHowToPlayModal() {
+        openModalShell('howto', true);
+        const body = document.getElementById('modalBody');
+        body.innerHTML = `
+            <div class="export-modal-head">
+                <div>
+                    <h2>How to Play &amp; Host Guide</h2>
+                    <p class="panel-sub">Everything you need to deal random trivia games from 30 preloaded themes, run phone buzzers, cast to a TV, or score a live episode.</p>
+                </div>
+                <button type="button" class="icon-close-btn" data-action="close-modal" aria-label="Close How to Play">&times;</button>
+            </div>
+
+            <div class="guide-steps-grid">
+                <div class="guide-step-card">
+                    <span class="guide-step-num">1</span>
+                    <h3>Pick Themes &amp; Difficulty</h3>
+                    <p>Click <strong>Create Party Game</strong> and pick any of the <strong>${BANK_TOTALS.themeCount} preloaded themes</strong> (${BANK_TOTALS.clueCount.toLocaleString()} ready questions) plus your desired difficulty. Individual categories stay hidden until the board deals at random, and nothing repeats during your session.</p>
+                </div>
+                <div class="guide-step-card">
+                    <span class="guide-step-num">2</span>
+                    <h3>Optional Custom AI Mode</h3>
+                    <p>Need inside jokes or a niche topic outside the 30 themes? Switch to <strong>Custom AI Topics</strong> inside Create Party Game. Workers AI writes 12 custom categories and 60 clues live in about 5 to 12 seconds.</p>
+                </div>
+                <div class="guide-step-card">
+                    <span class="guide-step-num">3</span>
+                    <h3>Connect Phones &amp; TV Stage</h3>
+                    <p>Open <strong>Live Room / QR</strong> to share the Player Link (<code>?room=CODE</code>) so friends join and buzz in on their phones. Cast <strong>TV Stage View</strong> (<code>?stage=CODE</code>) onto a big screen with no answer spoilers.</p>
+                </div>
+                <div class="guide-step-card">
+                    <span class="guide-step-num">4</span>
+                    <h3>Read, Unlock &amp; Buzz</h3>
+                    <p>Click any dollar tile to push the clue. Buzzers stay locked while you read aloud; press <strong>Spacebar</strong> or click <strong>Unlock Buzzers</strong> to open the millisecond queue (<code>#1 FIRST</code>, <code>+142ms</code>).</p>
+                </div>
+                <div class="guide-step-card">
+                    <span class="guide-step-num">5</span>
+                    <h3>Hover Answers &amp; Final Round</h3>
+                    <p>Hover any tile or the gold answer bar inside a clue to peek privately. Open <strong>Standings &amp; Final Jeopardy!</strong> to collect secret phone wagers, play the 30 second music timer, and reveal answers on TV one by one.</p>
+                </div>
+                <div class="guide-step-card">
+                    <span class="guide-step-num">6</span>
+                    <h3>Rematches &amp; Exports</h3>
+                    <p>Starting another game in the same session automatically skips categories you already played. Click <strong>Export &amp; Email</strong> anytime for PDF, Print, Mail, Gmail, Excel, CSV, JSON, or a Podium PNG card.</p>
+                </div>
+            </div>
+
+            <div class="guide-shortcuts-bar">
+                <strong>Host Shortcuts:</strong>
+                <span><code>Space</code> Toggle buzzers</span>
+                <span><code>Cmd/Ctrl + Z</code> Undo (up to 50 moves)</span>
+                <span><code>Esc</code> Close dialog</span>
+                <span><code>Show Clues</code> Grid hover answers</span>
+            </div>
+
+            <div class="modal-footer-actions">
+                <button type="button" class="btn-outline" data-action="open-game-builder">Open 30 Theme Party Builder</button>
+                <button type="button" class="btn-primary" data-action="close-modal">Got It, Back to Board</button>
+            </div>
+        `;
+    }
+
     function openGameBuilder() {
         builderState.playerCount = state.players.length;
         builderState.isGenerating = false;
@@ -720,6 +791,7 @@ else {
     function openNewGameModal() {
         openModalShell('newGame', false);
         const body = document.getElementById('modalBody');
+        const usedCount = getSessionUsedCategoryIds().size;
         const presetCards = Object.values(EPISODE_PRESETS).map(pr => `
             <button type="button" class="preset-choice-card" data-action="load-preset" data-preset-id="${pr.id}">
                 <strong>${escapeHtml(pr.label)}</strong>
@@ -731,14 +803,19 @@ else {
             <div class="export-modal-head">
                 <div>
                     <h2>New Game, Presets &amp; JSON Import</h2>
-                    <p class="panel-sub">Build an AI powered 12 category party game, reset to a TV episode scorecard, or load a saved JSON backup.</p>
+                    <p class="panel-sub">Deal a fresh random board from the 30 preloaded themes, switch to a TV episode scorecard, or load a saved JSON backup.</p>
                 </div>
                 <button type="button" class="icon-close-btn" data-action="close-modal" aria-label="Close New Game">&times;</button>
             </div>
 
             <button type="button" class="preset-choice-card is-featured" data-action="open-game-builder">
-                <strong>Create Party Game (Pick 12 from 300 Categories + Phone Buzzers)</strong>
-                <span>Choose Easy, Medium, and Hard categories, auto generate 60 clues with hover answers, and get a QR join link for friends.</span>
+                <strong>Create Party Game (${BANK_TOTALS.themeCount} Preloaded Themes, ${BANK_TOTALS.clueCount.toLocaleString()} Questions)</strong>
+                <span>Pick themes and desired difficulty. Individual categories stay hidden and deal at random, with optional Custom AI topics if you want something niche.</span>
+            </button>
+
+            <button type="button" class="preset-choice-card" data-action="quick-deal-rematch">
+                <strong>Quick Rematch: Deal 12 Fresh Random Categories Now</strong>
+                <span>Uses your current theme and difficulty settings and skips all ${usedCount} categories already played during this session.</span>
             </button>
 
             <div class="preset-choice-list">${presetCards}</div>
@@ -753,56 +830,7 @@ else {
         `;
     }
 
-    async function launchGeneratedPartyGame() {
-        const selectedCats = builderState.selectedIds
-            .map(id => CATEGORIES_300.find(c => c.id === id))
-            .filter(Boolean);
-        if (selectedCats.length !== 12) return;
-
-        builderState.isGenerating = true;
-        builderState.statusMessage = 'Asking Cloudflare Workers AI (Llama 3.3 70B) for 60 fresh clues and Final Jeopardy...';
-        renderGameBuilderModal(document.getElementById('modalBody'), builderState);
-
-        const fresh = createFreshState('blankCustom', builderState.playerCount);
-        fresh.episodeTitle = (builderState.title || 'Living Room Jeopardy Night').trim();
-        fresh.episodeNotes = 'Generated from 12 selected categories. Hover over any clue to peek the answer, or click any tile to push it to players\' phones.';
-        fresh.categories[1] = selectedCats.slice(0, 6).map(c => c.title);
-        fresh.categories[2] = selectedCats.slice(6, 12).map(c => c.title);
-        fresh.categoryMeta = {
-            1: selectedCats.slice(0, 6).map(c => ({ difficulty: c.difficulty, topic: c.topic })),
-            2: selectedCats.slice(6, 12).map(c => ({ difficulty: c.difficulty, topic: c.topic }))
-        };
-
-        // Try Workers AI first, automatically fill any missing slot with local offline fallback bank
-        const aiRes = await generateAiBoard(selectedCats, fresh.rules.r1Values, fresh.rules.r2Values);
-        const usedFallback = new Set();
-        let aiFilledCount = 0;
-
-        for (let round = 1; round <= 2; round++) {
-            const roundCats = round === 1 ? selectedCats.slice(0, 6) : selectedCats.slice(6, 12);
-            const aiRound = round === 1 ? aiRes?.round1 : aiRes?.round2;
-
-            roundCats.forEach((cat, colIdx) => {
-                const aiCatClues = aiRound?.[colIdx]?.clues || [];
-                const fbClues = getFallbackCluesForCategory(cat, usedFallback);
-
-                for (let rowIdx = 0; rowIdx < 5; rowIdx++) {
-                    const clue = fresh.clues.find(c => c.round === round && c.catIndex === colIdx && c.rowIndex === rowIdx);
-                    if (!clue) continue;
-                    const aiItem = aiCatClues[rowIdx];
-                    if (aiItem && aiItem.question && aiItem.answer) {
-                        clue.question = aiItem.question;
-                        clue.answer = aiItem.answer;
-                        aiFilledCount++;
-                    } else {
-                        clue.question = fbClues[rowIdx].question;
-                        clue.answer = fbClues[rowIdx].answer;
-                    }
-                }
-            });
-        }
-
-        // Plant 1 random Daily Double in Round 1 (rows 1..4) and 2 in Round 2 (rows 1..4)
+    function plantDailyDoubles(fresh) {
         const r1DdCol = Math.floor(Math.random() * 6);
         const r1DdRow = 1 + Math.floor(Math.random() * 4);
         const r1Dd = fresh.clues.find(c => c.round === 1 && c.catIndex === r1DdCol && c.rowIndex === r1DdRow);
@@ -814,20 +842,19 @@ else {
             const dd = fresh.clues.find(c => c.round === 2 && c.catIndex === col && c.rowIndex === row);
             if (dd) dd.isDailyDouble = true;
         });
+    }
 
-        // Final Jeopardy
-        const fj = aiRes?.finalJeopardy || getRandomFinalJeopardy();
-        fresh.finalJeopardy.category = fj.category;
-        fresh.finalJeopardy.clueText = fj.clueText;
-        fresh.finalJeopardy.answer = fj.answer;
-
+    async function finishBoardLaunch(fresh, successMsg, shouldCreateRoom) {
         pushUndo();
         state = fresh;
+        uiState.loadedFromHash = false;
         persistState(false);
 
-        if (builderState.createLiveRoom) {
+        if (shouldCreateRoom) {
             builderState.statusMessage = 'Creating Live Multiplayer Room & QR Join Code...';
-            renderGameBuilderModal(document.getElementById('modalBody'), builderState);
+            if (activeModal === 'builder') {
+                renderGameBuilderModal(document.getElementById('modalBody'), builderState);
+            }
             try {
                 const roomRes = await createLiveRoom(buildSyncPayload());
                 liveRoom.code = roomRes.code;
@@ -840,21 +867,190 @@ else {
                 builderState.isGenerating = false;
                 renderAll();
                 openRoomLobby();
-                showToast(aiFilledCount >= 30
-                    ? `Generated ${aiFilledCount} AI clues and opened Live Room ${roomRes.code}!`
-                    : `Board ready (offline bank) and Live Room ${roomRes.code} opened!`);
+                showToast(`${successMsg} Live Room ${roomRes.code} is open!`);
                 return;
             } catch (err) {
                 showToast(`${err.message} Board is ready in Local Host mode.`);
             }
+        } else if (liveRoom.code && liveRoom.hostToken) {
+            // If already connected to an active room during a rematch, sync the brand new board straight to phones and TV
+            liveRoom.activeClueId = null;
+            liveRoom.buzzerOpen = false;
+            liveRoom.stageShowAnswer = false;
+            liveRoom.stageShowFinalAnswer = false;
+            liveRoom.finalPhase = 'idle';
+            liveRoom.finalRevealedPlayerIds = [];
+            liveRoom.buzzes = [];
+            liveRoom.ddSubmission = null;
+            liveRoom.fjSubmissions = {};
+            pushHostSync(true);
         }
 
         builderState.isGenerating = false;
         closeModalShell();
         renderAll();
-        showToast(aiFilledCount >= 30
-            ? `Generated ${aiFilledCount} AI clues across 12 categories!`
-            : 'Generated 60 playable clues from the offline trivia bank (hover any tile for answers)!');
+        showToast(successMsg);
+    }
+
+    async function launchPreloadedPartyGame(isQuickRematch = false) {
+        if (!builderState.selectedThemeIds.length) {
+            builderState.selectedThemeIds = getPresetThemeIds('random6');
+        }
+        builderState.isGenerating = true;
+        builderState.statusMessage = 'Loading selected theme files and dealing 12 random hidden categories...';
+        if (activeModal === 'builder') {
+            renderGameBuilderModal(document.getElementById('modalBody'), builderState);
+        }
+
+        try {
+            const dealt = await dealBoardFromBank({
+                selectedThemeIds: builderState.selectedThemeIds,
+                globalDifficulty: builderState.globalDifficulty,
+                themeDifficultyOverrides: builderState.themeDifficultyOverrides,
+                boardVibe: builderState.boardVibe
+            });
+
+            const fresh = createFreshState('blankCustom', isQuickRematch ? state.players.length : builderState.playerCount);
+            if (isQuickRematch) {
+                fresh.players.forEach((p, idx) => {
+                    if (state.players[idx]) {
+                        p.name = state.players[idx].name;
+                        p.joined = state.players[idx].joined;
+                        p.avatarColor = state.players[idx].avatarColor;
+                    }
+                });
+            }
+
+            const diffLabel = DIFFICULTY_LABELS[builderState.globalDifficulty] || 'Balanced Mix';
+            fresh.episodeTitle = (builderState.title || 'Living Room Jeopardy Night').trim();
+            fresh.episodeNotes = `Dealt randomly from ${dealt.stats.themesUsed.length} preloaded themes (${diffLabel}). Hover any tile to peek the answer.`;
+
+            fresh.categories[1] = dealt.round1.map(c => c.shortName);
+            fresh.categories[2] = dealt.round2.map(c => c.shortName);
+            fresh.categoryMeta = {
+                1: dealt.round1.map(c => ({
+                    id: c.id,
+                    fullName: c.fullName,
+                    themeId: c.themeId,
+                    themeName: c.themeName,
+                    difficulty: c.difficulty,
+                    style: c.style
+                })),
+                2: dealt.round2.map(c => ({
+                    id: c.id,
+                    fullName: c.fullName,
+                    themeId: c.themeId,
+                    themeName: c.themeName,
+                    difficulty: c.difficulty,
+                    style: c.style
+                }))
+            };
+
+            [1, 2].forEach(round => {
+                const roundCats = round === 1 ? dealt.round1 : dealt.round2;
+                roundCats.forEach((cat, colIdx) => {
+                    for (let rowIdx = 0; rowIdx < 5; rowIdx++) {
+                        const clue = fresh.clues.find(c => c.round === round && c.catIndex === colIdx && c.rowIndex === rowIdx);
+                        if (!clue || !cat.clues[rowIdx]) continue;
+                        clue.question = cat.clues[rowIdx].question;
+                        clue.answer = cat.clues[rowIdx].answer;
+                    }
+                });
+            });
+
+            plantDailyDoubles(fresh);
+
+            if (dealt.finalJeopardy) {
+                fresh.finalJeopardy.category = dealt.finalJeopardy.category;
+                fresh.finalJeopardy.clueText = dealt.finalJeopardy.clueText;
+                fresh.finalJeopardy.answer = dealt.finalJeopardy.answer;
+            }
+
+            let toastMsg = `Dealt 12 fresh random categories (${dealt.stats.sessionTotalPlayed} used this session).`;
+            if (dealt.stats.recycledSession) {
+                toastMsg = 'Dealt 12 categories (your selected themes ran out of unseen categories, so fresh clue sets were recycled).';
+            } else if (dealt.stats.widenedDifficulty) {
+                toastMsg = 'Dealt 12 fresh categories (widened to nearby difficulty levels inside your chosen themes to fill all 12 slots).';
+            }
+
+            const shouldCreateRoom = !isQuickRematch && builderState.createLiveRoom;
+            await finishBoardLaunch(fresh, toastMsg, shouldCreateRoom);
+        } catch (err) {
+            builderState.isGenerating = false;
+            if (activeModal === 'builder') {
+                renderGameBuilderModal(document.getElementById('modalBody'), builderState);
+            }
+            showToast(err.message || 'Could not load preloaded theme files.');
+        }
+    }
+
+    async function launchCustomAiPartyGame() {
+        const topics = String(builderState.aiTopicsText || '')
+            .split(/[\r\n,]+/)
+            .map(s => s.trim())
+            .filter(Boolean)
+            .slice(0, 12);
+        if (!topics.length) {
+            showToast('Enter at least 1 custom topic first.');
+            return;
+        }
+
+        builderState.isGenerating = true;
+        builderState.statusMessage = 'Asking Cloudflare Workers AI (Llama 3.3 70B) to write 12 custom categories and 60 clues...';
+        renderGameBuilderModal(document.getElementById('modalBody'), builderState);
+
+        const fresh = createFreshState('blankCustom', builderState.playerCount);
+        const diffTarget = builderState.aiDifficulty || 'mixed';
+        fresh.episodeTitle = (builderState.title || 'Custom AI Jeopardy Night').trim();
+        fresh.episodeNotes = `Custom AI board built from ${topics.length} custom topic${topics.length === 1 ? '' : 's'} (${DIFFICULTY_LABELS[diffTarget] || diffTarget}).`;
+
+        const aiRes = await generateCustomAiBoard(topics, diffTarget, fresh.rules.r1Values, fresh.rules.r2Values);
+        const usedFallback = new Set();
+        let aiFilledCount = 0;
+
+        for (let round = 1; round <= 2; round++) {
+            const aiRound = round === 1 ? aiRes?.round1 : aiRes?.round2;
+            const roundTitles = [];
+            const roundMeta = [];
+
+            for (let colIdx = 0; colIdx < 6; colIdx++) {
+                const aiCat = aiRound?.[colIdx];
+                const fallbackTitle = topics[((round - 1) * 6 + colIdx) % topics.length] || `Custom ${round}.${colIdx + 1}`;
+                const title = (aiCat?.title || fallbackTitle).trim();
+                const diff = aiCat?.difficulty || (diffTarget === 'mixed' ? (round === 1 ? 'medium' : 'hard') : diffTarget);
+                roundTitles.push(title);
+                roundMeta.push({ fullName: title, themeName: 'Custom AI', difficulty: diff, style: 'custom' });
+
+                const fbClues = getFallbackCluesForCategory({ title, topic: 'Everyday Life & Wildcards', difficulty: diff, hint: title }, usedFallback);
+                for (let rowIdx = 0; rowIdx < 5; rowIdx++) {
+                    const clue = fresh.clues.find(c => c.round === round && c.catIndex === colIdx && c.rowIndex === rowIdx);
+                    if (!clue) continue;
+                    const aiItem = aiCat?.clues?.[rowIdx];
+                    if (aiItem && aiItem.question && aiItem.answer) {
+                        clue.question = aiItem.question;
+                        clue.answer = aiItem.answer;
+                        aiFilledCount++;
+                    } else {
+                        clue.question = fbClues[rowIdx].question;
+                        clue.answer = fbClues[rowIdx].answer;
+                    }
+                }
+            }
+            fresh.categories[round] = roundTitles;
+            fresh.categoryMeta[round] = roundMeta;
+        }
+
+        plantDailyDoubles(fresh);
+
+        const fj = aiRes?.finalJeopardy || getRandomFinalJeopardy();
+        fresh.finalJeopardy.category = fj.category;
+        fresh.finalJeopardy.clueText = fj.clueText;
+        fresh.finalJeopardy.answer = fj.answer;
+
+        const msg = aiFilledCount >= 30
+            ? `Workers AI wrote ${aiFilledCount} custom clues across 12 categories!`
+            : 'Workers AI was unavailable offline, so local fallback clues filled the custom board.';
+        await finishBoardLaunch(fresh, msg, builderState.createLiveRoom);
     }
 
     async function launchLiveRoomForCurrentBoard() {
@@ -916,8 +1112,16 @@ else {
                     break;
                 }
 
+                case 'open-howto':
+                    openHowToPlayModal();
+                    break;
+
                 case 'open-game-builder':
                     openGameBuilder();
+                    break;
+
+                case 'quick-deal-rematch':
+                    await launchPreloadedPartyGame(true);
                     break;
 
                 case 'open-room-lobby':
@@ -1177,38 +1381,94 @@ else {
                     break;
                 }
 
-                // GAME BUILDER ACTIONS
-                case 'builder-toggle-cat': {
-                    const id = target.dataset.catId;
-                    const idx = builderState.selectedIds.indexOf(id);
+                // GAME BUILDER ACTIONS (30 THEME BANK + OPTIONAL CUSTOM AI)
+                case 'builder-set-mode':
+                    builderState.mode = target.dataset.mode === 'custom-ai' ? 'custom-ai' : 'bank';
+                    renderGameBuilderModal(document.getElementById('modalBody'), builderState);
+                    break;
+
+                case 'builder-toggle-theme': {
+                    const tid = target.dataset.themeId;
+                    if (!tid) break;
+                    const idx = builderState.selectedThemeIds.indexOf(tid);
                     if (idx !== -1) {
-                        builderState.selectedIds.splice(idx, 1);
-                    } else if (builderState.selectedIds.length < 12) {
-                        builderState.selectedIds.push(id);
+                        builderState.selectedThemeIds.splice(idx, 1);
+                        delete builderState.themeDifficultyOverrides[tid];
+                    } else {
+                        builderState.selectedThemeIds.push(tid);
                     }
                     renderGameBuilderModal(document.getElementById('modalBody'), builderState);
                     break;
                 }
 
-                case 'builder-quick-pick': {
-                    const mode = target.dataset.mode || 'balanced';
-                    builderState.selectedIds = pickPreset12(mode).map(c => c.id);
+                case 'builder-quick-themes': {
+                    const preset = target.dataset.preset || 'random6';
+                    builderState.selectedThemeIds = getPresetThemeIds(preset);
+                    builderState.themeDifficultyOverrides = {};
                     renderGameBuilderModal(document.getElementById('modalBody'), builderState);
                     break;
                 }
 
-                case 'builder-clear-cats':
-                    builderState.selectedIds = [];
+                case 'builder-clear-themes':
+                    builderState.selectedThemeIds = [];
+                    builderState.themeDifficultyOverrides = {};
                     renderGameBuilderModal(document.getElementById('modalBody'), builderState);
                     break;
 
                 case 'builder-set-diff':
-                    builderState.difficulty = target.dataset.diff || 'all';
+                    builderState.globalDifficulty = target.dataset.diff || 'mixed';
                     renderGameBuilderModal(document.getElementById('modalBody'), builderState);
                     break;
 
-                case 'builder-launch':
-                    await launchGeneratedPartyGame();
+                case 'builder-set-vibe':
+                    builderState.boardVibe = target.dataset.vibe || 'all';
+                    renderGameBuilderModal(document.getElementById('modalBody'), builderState);
+                    break;
+
+                case 'builder-reset-session':
+                    resetSessionHistory();
+                    renderGameBuilderModal(document.getElementById('modalBody'), builderState);
+                    showToast(`Session history cleared. All ${BANK_TOTALS.categoryCount} hidden categories are fresh again.`);
+                    break;
+
+                case 'builder-set-ai-diff':
+                    builderState.aiDifficulty = target.dataset.diff || 'mixed';
+                    renderGameBuilderModal(document.getElementById('modalBody'), builderState);
+                    break;
+
+                case 'builder-ai-preset': {
+                    const preset = target.dataset.preset;
+                    if (preset === 'hometown') {
+                        builderState.aiTopicsText = [
+                            'Washington DC Streets',
+                            'Houston Food Icons',
+                            'Savannah Historic Squares',
+                            'Chapel Hill Basketball',
+                            'Airport Layover Survival',
+                            'Coffee Shop Orders'
+                        ].join('\n');
+                    } else if (preset === 'niche') {
+                        builderState.aiTopicsText = [
+                            '2000s NBA Draft Busts',
+                            '90s Saturday Cartoons',
+                            'Office Buzzword Translations',
+                            'Classic Video Game Soundtracks',
+                            'Discontinued Fast Food Items',
+                            'Weird Sports Mascots'
+                        ].join('\n');
+                    } else {
+                        builderState.aiTopicsText = '';
+                    }
+                    renderGameBuilderModal(document.getElementById('modalBody'), builderState);
+                    break;
+                }
+
+                case 'builder-launch-bank':
+                    await launchPreloadedPartyGame(false);
+                    break;
+
+                case 'builder-launch-ai':
+                    await launchCustomAiPartyGame();
                     break;
 
                 // TRACKER & FINAL JEOPARDY ACTIONS
@@ -1484,6 +1744,13 @@ else {
                 if (nextIn) { nextIn.focus(); nextIn.setSelectionRange(pos, pos); }
                 return;
             }
+            if (el.id === 'builderAiTopicsInput') {
+                builderState.aiTopicsText = el.value;
+                const count = el.value.split(/[\r\n,]+/).map(s => s.trim()).filter(Boolean).slice(0, 12).length;
+                const btn = document.querySelector('[data-action="builder-launch-ai"]');
+                if (btn) btn.disabled = count < 1 || builderState.isGenerating;
+                return;
+            }
             if (el.id === 'clueDdWager' && draftClue) {
                 draftClue.ddWager = Math.max(0, Number(el.value) || 0);
                 const posBtn = document.querySelector('[data-action="set-dd-result"][data-val="true"]');
@@ -1547,9 +1814,13 @@ else {
                 builderState.createLiveRoom = el.checked;
                 return;
             }
-            if (el.id === 'builderTopicSelect') {
-                builderState.topic = el.value || 'all';
-                renderGameBuilderModal(document.getElementById('modalBody'), builderState);
+            if (el.dataset.action === 'builder-theme-diff') {
+                const tid = el.dataset.themeId;
+                if (tid) {
+                    if (el.value) builderState.themeDifficultyOverrides[tid] = el.value;
+                    else delete builderState.themeDifficultyOverrides[tid];
+                    renderGameBuilderModal(document.getElementById('modalBody'), builderState);
+                }
                 return;
             }
             if (el.id === 'clueIsDdToggle' && draftClue) {

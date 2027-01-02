@@ -25,10 +25,16 @@ export function renderBoardView(container, state, analytics, liveRoom = null) {
     const hasAnyQuestions = roundClues.some(c => c.question && c.question.trim().length > 0);
 
     const catHeaders = cats.map((name, colIdx) => {
-        const diff = catMeta[colIdx]?.difficulty || '';
-        const diffChip = diff ? `<span class="cat-diff-chip is-${escapeHtml(diff)}">${escapeHtml(diff)}</span>` : '';
+        const meta = catMeta[colIdx] || {};
+        const diff = meta.difficulty || '';
+        const diffSlug = diff.toLowerCase().replace(/\s+/g, '-');
+        const diffChip = diff ? `<span class="cat-diff-chip is-${escapeHtml(diffSlug)}">${escapeHtml(diff)}</span>` : '';
+        const tooltipParts = [];
+        if (meta.fullName && meta.fullName !== name) tooltipParts.push(meta.fullName);
+        if (meta.themeName) tooltipParts.push(`Theme: ${meta.themeName}`);
+        const cellTitle = tooltipParts.length ? ` title="${escapeHtml(tooltipParts.join(' | '))}"` : '';
         return `
-            <div class="board-cat-cell">
+            <div class="board-cat-cell"${cellTitle}>
                 ${diffChip}
                 <input
                     type="text"
@@ -150,7 +156,7 @@ export function renderBoardView(container, state, analytics, liveRoom = null) {
         <p class="board-hint">
             ${hasAnyQuestions
                 ? 'Hover any loaded tile to peek its answer, or click any cell to push the clue to players\' phones, open buzzers, and award points.'
-                : 'Click any dollar cell to score responses, mark a Daily Double, or log a Triple Stumper. Use Create Party Game to pick 12 of 300 categories and auto generate clues.'}
+                : 'Click any dollar cell to score responses, mark a Daily Double, or log a Triple Stumper. Use Create Party Game to pick themes and difficulty from 5,940 preloaded questions.'}
         </p>
     `;
 }

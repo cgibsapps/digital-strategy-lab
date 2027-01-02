@@ -157,3 +157,23 @@ export async function generateAiBoard(selected12, r1Values, r2Values) {
         return { ok: false, fallback: true };
     }
 }
+
+export async function generateCustomAiBoard(customTopics, difficulty, r1Values, r2Values) {
+    try {
+        const res = await fetch('/api/jeopardy-generate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                customTopics,
+                difficulty,
+                r1Values,
+                r2Values
+            })
+        });
+        const data = await res.json().catch(() => ({ ok: false, fallback: true }));
+        if (!res.ok) return { ok: false, fallback: true, error: data.error || 'Workers AI unavailable.' };
+        return data;
+    } catch {
+        return { ok: false, fallback: true, error: 'Could not reach Workers AI endpoint.' };
+    }
+}

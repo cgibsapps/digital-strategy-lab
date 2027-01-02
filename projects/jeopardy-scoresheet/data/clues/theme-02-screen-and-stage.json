@@ -1,0 +1,988 @@
+{
+  "themeId": "theme-02",
+  "themeName": "Screen & Stage",
+  "categories": [
+    {
+      "id": "t02-01",
+      "shortName": "Best Picture",
+      "fullName": "Academy Award Best Picture Winners",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "At the 92nd Oscars, this South Korean film became the first non English Best Picture winner.",
+          "a": "What is Parasite?"
+        },
+        {
+          "q": "This 1997 James Cameron disaster epic tied the record with 11 Academy Awards, including Best Picture.",
+          "a": "What is Titanic?"
+        },
+        {
+          "q": "This 1972 Francis Ford Coppola crime drama about the Corleone family won Best Picture in 1973.",
+          "a": "What is The Godfather?"
+        },
+        {
+          "q": "At the 1st Academy Awards in 1929, this silent World War I aviation film won Outstanding Picture.",
+          "a": "What is Wings?"
+        },
+        {
+          "q": "This 1994 Robert Zemeckis film starring Tom Hanks swept Best Picture, Best Director, and Best Actor.",
+          "a": "What is Forrest Gump?"
+        },
+        {
+          "q": "This 1991 thriller is one of only three films to sweep the Big Five Oscars, including Best Picture.",
+          "a": "What is The Silence of the Lambs?"
+        },
+        {
+          "q": "This 2003 fantasy epic won all 11 Oscars for which it was nominated, including Best Picture.",
+          "a": "What is The Lord of the Rings: The Return of the King?"
+        },
+        {
+          "q": "This 1939 Civil War drama won eight competitive Oscars, including Best Picture for producer David O. Selznick.",
+          "a": "What is Gone with the Wind?"
+        },
+        {
+          "q": "This 1942 wartime romance starring Humphrey Bogart and Ingrid Bergman won Best Picture in 1944.",
+          "a": "What is Casablanca?"
+        },
+        {
+          "q": "This 2016 coming of age drama won Best Picture after the infamous live broadcast envelope mixup.",
+          "a": "What is Moonlight?"
+        }
+      ]
+    },
+    {
+      "id": "t02-02",
+      "shortName": "Golden Age Studios",
+      "fullName": "Golden Age Hollywood Studios",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This studio boasted 'More Stars Than There Are in Heaven' and used a roaring lion logo.",
+          "a": "What is MGM?"
+        },
+        {
+          "q": "Known for gritty gangster films and Looney Tunes, this studio sits in Burbank, California.",
+          "a": "What is Warner Bros.?"
+        },
+        {
+          "q": "This studio's logo features a snow-capped mountain ringed by stars.",
+          "a": "What is Paramount Pictures?"
+        },
+        {
+          "q": "This studio released Citizen Kane in 1941 and King Kong in 1933.",
+          "a": "What is RKO Pictures?"
+        },
+        {
+          "q": "This studio became famous for Universal Monsters like Dracula and Frankenstein.",
+          "a": "What is Universal Pictures?"
+        },
+        {
+          "q": "This studio merged in 1935 and showcased Shirley Temple and CinemaScope.",
+          "a": "What is 20th Century Fox?"
+        },
+        {
+          "q": "Headed by Harry Cohn, this 'Poverty Row' studio rose to dominate with Frank Capra comedies.",
+          "a": "What is Columbia Pictures?"
+        },
+        {
+          "q": "Founded in 1919 by Chaplin, Pickford, Fairbanks, and Griffith, this studio championed star control.",
+          "a": "What is United Artists?"
+        },
+        {
+          "q": "This 1948 Supreme Court ruling forced major studios to sell off their movie theater chains.",
+          "a": "What is U.S. v. Paramount Pictures?"
+        },
+        {
+          "q": "This self-imposed censorship rulebook governed Hollywood film content from 1934 to 1968.",
+          "a": "What is the Hays Code?"
+        }
+      ]
+    },
+    {
+      "id": "t02-03",
+      "shortName": "Broadway Musicals",
+      "fullName": "Famous Broadway Musicals",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This Andrew Lloyd Webber musical holds the record as Broadway's longest-running show.",
+          "a": "What is The Phantom of the Opera?"
+        },
+        {
+          "q": "Lin-Manuel Miranda created this 2015 hip-hop musical about the first U.S. Treasury Secretary.",
+          "a": "What is Hamilton?"
+        },
+        {
+          "q": "This 2003 musical tells the untold story of the witches of Oz.",
+          "a": "What is Wicked?"
+        },
+        {
+          "q": "Set in 1950s Manhattan, this musical retells Romeo and Juliet with rival gangs.",
+          "a": "What is West Side Story?"
+        },
+        {
+          "q": "This 1997 Disney stage adaptation features Julie Taymor's iconic animal puppetry.",
+          "a": "What is The Lion King?"
+        },
+        {
+          "q": "This 1987 musical based on Victor Hugo's novel includes the anthem 'One Day More.'",
+          "a": "What is Les Misérables?"
+        },
+        {
+          "q": "This 1996 Jonathan Larson rock musical updates La Bohème in the East Village.",
+          "a": "What is Rent?"
+        },
+        {
+          "q": "This 1943 Rodgers and Hammerstein milestone integrated song and dance seamlessly into the plot.",
+          "a": "What is Oklahoma!?"
+        },
+        {
+          "q": "This 1975 musical centers on dancers auditioning for a Broadway line.",
+          "a": "What is A Chorus Line?"
+        },
+        {
+          "q": "This 2011 satire from the creators of South Park swept nine Tony Awards.",
+          "a": "What is The Book of Mormon?"
+        }
+      ]
+    },
+    {
+      "id": "t02-04",
+      "shortName": "TV Showrunners",
+      "fullName": "Award-Winning TV Showrunners",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "He created Breaking Bad and co-created Better Call Saul for AMC.",
+          "a": "Who is Vince Gilligan?"
+        },
+        {
+          "q": "He created The Sopranos, revolutionizing the modern television antihero.",
+          "a": "Who is David Chase?"
+        },
+        {
+          "q": "This former Baltimore crime reporter created HBO's The Wire.",
+          "a": "Who is David Simon?"
+        },
+        {
+          "q": "He created Mad Men after serving as a writer-producer on The Sopranos.",
+          "a": "Who is Matthew Weiner?"
+        },
+        {
+          "q": "Known for rapid-fire walk-and-talk dialogue, he created The West Wing.",
+          "a": "Who is Aaron Sorkin?"
+        },
+        {
+          "q": "She created Grey's Anatomy, Scandal, and How to Get Away with Murder.",
+          "a": "Who is Shonda Rhimes?"
+        },
+        {
+          "q": "He created Succession, winning multiple Emmys for writing and comedy-drama satire.",
+          "a": "Who is Jesse Armstrong?"
+        },
+        {
+          "q": "This creator of Atlanta also won Grammys under the name Childish Gambino.",
+          "a": "Who is Donald Glover?"
+        },
+        {
+          "q": "He created The Twilight Zone and narrated nearly every episode.",
+          "a": "Who is Rod Serling?"
+        },
+        {
+          "q": "She created and starred in the Emmy-sweeping British series Fleabag.",
+          "a": "Who is Phoebe Waller-Bridge?"
+        }
+      ]
+    },
+    {
+      "id": "t02-05",
+      "shortName": "Shakespeare Tragedies",
+      "fullName": "Shakespearean Tragedies",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This tragedy follows the aging King of Britain dividing his realm among three daughters.",
+          "a": "What is King Lear?"
+        },
+        {
+          "q": "Iago manipulates the Moor of Venice into lethal jealousy in this tragedy.",
+          "a": "What is Othello?"
+        },
+        {
+          "q": "Three witches prophesy that a Scottish thane will become king in this short tragedy.",
+          "a": "What is Macbeth?"
+        },
+        {
+          "q": "Prince Hamlet seeks to avenge his father's murder by this usurping uncle.",
+          "a": "Who is Claudius?"
+        },
+        {
+          "q": "This tragedy features star-crossed lovers from the Montague and Capulet houses.",
+          "a": "What is Romeo and Juliet?"
+        },
+        {
+          "q": "Brutus and Cassius conspire to assassinate Rome's dictator in this play.",
+          "a": "What is Julius Caesar?"
+        },
+        {
+          "q": "This tragedy follows a Roman general and the Queen of Egypt after Caesar's death.",
+          "a": "What is Antony and Cleopatra?"
+        },
+        {
+          "q": "Often considered Shakespeare's bloodiest early tragedy, it centers on a Roman general.",
+          "a": "What is Titus Andronicus?"
+        },
+        {
+          "q": "This proud Roman general is banished and joins forces with his enemies, the Volscians.",
+          "a": "What is Coriolanus?"
+        },
+        {
+          "q": "This tragedy depicts a generous Athenian nobleman driven to bitter misanthropy.",
+          "a": "What is Timon of Athens?"
+        }
+      ]
+    },
+    {
+      "id": "t02-06",
+      "shortName": "French New Wave",
+      "fullName": "French New Wave Directors",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Jean-Luc Godard shook up editing with jump cuts in this 1960 crime film.",
+          "a": "What is Breathless?"
+        },
+        {
+          "q": "François Truffaut made his feature debut with this 1959 coming-of-age classic.",
+          "a": "What is The 400 Blows?"
+        },
+        {
+          "q": "Agnès Varda captured real-time Paris in this 1962 film following a pop singer.",
+          "a": "What is Cléo from 5 to 7?"
+        },
+        {
+          "q": "This influential Paris film magazine spawned Godard, Truffaut, and Rohmer.",
+          "a": "What is Cahiers du Cinéma?"
+        },
+        {
+          "q": "Alain Resnais directed this landmark 1959 romantic drama written by Marguerite Duras.",
+          "a": "What is Hiroshima mon amour?"
+        },
+        {
+          "q": "This French phrase translates to 'New Wave' in English.",
+          "a": "What is Nouvelle Vague?"
+        },
+        {
+          "q": "Éric Rohmer gained acclaim for a series of witty films called 'Six Moral' these.",
+          "a": "What are Tales?"
+        },
+        {
+          "q": "Jacques Demy directed this 1964 sung-through pastel romance starring Catherine Deneuve.",
+          "a": "What is The Umbrellas of Cherbourg?"
+        },
+        {
+          "q": "Jean-Pierre Melville influenced the movement with cool neo-noir films like this 1967 Alain Delon classic.",
+          "a": "What is Le Samouraï?"
+        },
+        {
+          "q": "This French film theory argued that directors are the primary creative authors of movies.",
+          "a": "What is auteur theory?"
+        }
+      ]
+    },
+    {
+      "id": "t02-07",
+      "shortName": "Method Acting",
+      "fullName": "The Actors Studio & Method Acting",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This Russian theater practitioner developed the system that inspired American Method acting.",
+          "a": "Who is Konstantin Stanislavski?"
+        },
+        {
+          "q": "He served as longtime artistic director of the Actors Studio in New York.",
+          "a": "Who is Lee Strasberg?"
+        },
+        {
+          "q": "This Broadway powerhouse revolutionized screen realism in A Streetcar Named Desire.",
+          "a": "Who is Marlon Brando?"
+        },
+        {
+          "q": "This acting teacher stressed 'living truthfully under imaginary circumstances' with repetition exercises.",
+          "a": "Who is Sanford Meisner?"
+        },
+        {
+          "q": "This rival acting teacher emphasized script analysis and imagination over emotional memory.",
+          "a": "Who is Stella Adler?"
+        },
+        {
+          "q": "This three-time Best Actor Oscar winner famously stayed in character throughout shoots.",
+          "a": "Who is Daniel Day-Lewis?"
+        },
+        {
+          "q": "Robert De Niro gained roughly 60 pounds to play boxer Jake LaMotta in this 1980 film.",
+          "a": "What is Raging Bull?"
+        },
+        {
+          "q": "This New York theater group founded in 1931 spawned Strasberg, Adler, and Clurman.",
+          "a": "What is the Group Theatre?"
+        },
+        {
+          "q": "This 1951 drama starring Brando and Vivien Leigh cemented Method acting in cinema.",
+          "a": "What is A Streetcar Named Desire?"
+        },
+        {
+          "q": "This actor portrayed both James Dean's mentor vibe and Rebel Without a Cause in 1955.",
+          "a": "Who is James Dean?"
+        }
+      ]
+    },
+    {
+      "id": "t02-08",
+      "shortName": "Palme d'Or",
+      "fullName": "Golden Palm Winners at Cannes",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This 1994 Quentin Tarantino crime film revived John Travolta's career and won the Palme d'Or.",
+          "a": "What is Pulp Fiction?"
+        },
+        {
+          "q": "This 1976 Martin Scorsese thriller starring Robert De Niro took home the Golden Palm.",
+          "a": "What is Taxi Driver?"
+        },
+        {
+          "q": "Francis Ford Coppola won twice: for The Conversation and this 1979 Vietnam epic.",
+          "a": "What is Apocalypse Now?"
+        },
+        {
+          "q": "Bong Joon-ho won both the Palme d'Or and Best Picture for this 2019 satire.",
+          "a": "What is Parasite?"
+        },
+        {
+          "q": "This 2023 French courtroom drama directed by Justine Triet won the Palme d'Or.",
+          "a": "What is Anatomy of a Fall?"
+        },
+        {
+          "q": "Jane Campion became the first woman to win the Palme d'Or for this 1993 film.",
+          "a": "What is The Piano?"
+        },
+        {
+          "q": "Michael Haneke won two Palmes d'Or, including for this 2012 film about an elderly couple.",
+          "a": "What is Amour?"
+        },
+        {
+          "q": "This 2011 Terrence Malick cosmic family drama won Cannes' top prize.",
+          "a": "What is The Tree of Life?"
+        },
+        {
+          "q": "Sean Baker won the 2024 Palme d'Or for this screwball drama starring Mikey Madison.",
+          "a": "What is Anora?"
+        },
+        {
+          "q": "This Japanese director won in 2018 for the tender family drama Shoplifters.",
+          "a": "Who is Hirokazu Kore-eda?"
+        }
+      ]
+    },
+    {
+      "id": "t02-09",
+      "shortName": "Silent Era Pioneers",
+      "fullName": "Silent Era Production Pioneers",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "This French illusionist pioneered special effects in the 1902 short A Trip to the Moon.",
+          "a": "Who is Georges Méliès?"
+        },
+        {
+          "q": "Known as 'The Great Stone Face,' he directed and starred in The General (1926).",
+          "a": "Who is Buster Keaton?"
+        },
+        {
+          "q": "This German Expressionist directed the 1927 sci-fi landmark Metropolis.",
+          "a": "Who is Fritz Lang?"
+        },
+        {
+          "q": "This Soviet theorist edited the famous Odessa Steps sequence in Battleship Potemkin.",
+          "a": "Who is Sergei Eisenstein?"
+        },
+        {
+          "q": "This female pioneer directed hundreds of silent shorts and founded Solax Studios.",
+          "a": "Who is Alice Guy-Blaché?"
+        },
+        {
+          "q": "These two French brothers patented the Cinématographe and staged public screenings in 1895.",
+          "a": "Who are the Lumière brothers?"
+        },
+        {
+          "q": "This silent vampire masterpiece of 1922 was directed by F.W. Murnau.",
+          "a": "What is Nosferatu?"
+        },
+        {
+          "q": "This 1928 Danish silent classic starred Renée Jeanne Falconetti in stark close-ups.",
+          "a": "What is The Passion of Joan of Arc?"
+        },
+        {
+          "q": "This pioneering silent star created the Tramp persona and co-founded United Artists.",
+          "a": "Who is Charlie Chaplin?"
+        },
+        {
+          "q": "This 1927 musical drama starring Al Jolson helped kill the silent era with synchronized speech.",
+          "a": "What is The Jazz Singer?"
+        }
+      ]
+    },
+    {
+      "id": "t02-10",
+      "shortName": "Scenic Designers",
+      "fullName": "Tony-Winning Scenic Designers",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "He designed the iconic floating turntable set for Broadway's Hamilton.",
+          "a": "Who is David Korins?"
+        },
+        {
+          "q": "This legendary designer won Tonys for West Side Story and My Fair Lady.",
+          "a": "Who is Oliver Smith?"
+        },
+        {
+          "q": "She won multiple Tonys for surrealist sets including The Curious Incident of the Dog in the Night-Time.",
+          "a": "Who is Bunny Christie?"
+        },
+        {
+          "q": "This British designer created the massive descending chandelier and subterranean lake for Phantom.",
+          "a": "Who is Maria Björnson?"
+        },
+        {
+          "q": "He designed the sweeping revolving barricade set for the original Les Misérables.",
+          "a": "Who is John Napier?"
+        },
+        {
+          "q": "This master scenic designer won for Death of a Salesman and Guys and Dolls.",
+          "a": "Who is Jo Mielziner?"
+        },
+        {
+          "q": "He won Tonys for designing Sweeney Todd and The Producers.",
+          "a": "Who is Robin Wagner?"
+        },
+        {
+          "q": "She designed the clockwork gear dragon stage for Wicked on Broadway.",
+          "a": "Who is Eugene Lee?"
+        },
+        {
+          "q": "This designer created the abstract geometric sets for Hadestown on Broadway.",
+          "a": "Who is Rachel Hauck?"
+        },
+        {
+          "q": "This Tony category honors the physical stage environment and sets of a production.",
+          "a": "What is Best Scenic Design?"
+        }
+      ]
+    },
+    {
+      "id": "t02-11",
+      "shortName": "Fired Mid-Production",
+      "fullName": "Actors Who Got Fired Mid-Production",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Eric Stoltz filmed weeks as Marty McFly before being replaced by this actor in Back to the Future.",
+          "a": "Who is Michael J. Fox?"
+        },
+        {
+          "q": "Stuart Townsend was cast as Aragorn in Lord of the Rings before being replaced days before shooting by him.",
+          "a": "Who is Viggo Mortensen?"
+        },
+        {
+          "q": "Ryan Gosling gained 60 pounds to play the father in The Lovely Bones before being replaced by this actor.",
+          "a": "Who is Mark Wahlberg?"
+        },
+        {
+          "q": "Jean-Claude Van Damme walked away from the original Predator costume before this actor took over.",
+          "a": "Who is Kevin Peter Hall?"
+        },
+        {
+          "q": "Harvey Keitel started filming Apocalypse Now as Captain Willard before being replaced by him.",
+          "a": "Who is Martin Sheen?"
+        },
+        {
+          "q": "Charlie Sheen was fired from this CBS sitcom in 2011 and replaced by Ashton Kutcher.",
+          "a": "What is Two and a Half Men?"
+        },
+        {
+          "q": "Megan Fox was dropped from Transformers: Dark of the Moon and replaced by this British model.",
+          "a": "Who is Rosie Huntington-Whiteley?"
+        },
+        {
+          "q": "Terrence Howard was replaced by this actor as Rhodey after the first Iron Man.",
+          "a": "Who is Don Cheadle?"
+        },
+        {
+          "q": "Samantha Morton originally voiced the AI in Her before being replaced in post by this actress.",
+          "a": "Who is Scarlett Johansson?"
+        },
+        {
+          "q": "Janet Hubert played the original Aunt Viv before being replaced on this 1990s sitcom.",
+          "a": "What is The Fresh Prince of Bel-Air?"
+        }
+      ]
+    },
+    {
+      "id": "t02-12",
+      "shortName": "Method Stunts",
+      "fullName": "Infamous Method Acting Stunts",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Leonardo DiCaprio ate raw bison liver and slept in animal carcasses while filming this 2015 movie.",
+          "a": "What is The Revenant?"
+        },
+        {
+          "q": "Jared Leto reportedly sent bizarre 'gifts' to castmates while preparing to play the Joker in this film.",
+          "a": "What is Suicide Squad?"
+        },
+        {
+          "q": "Daniel Day-Lewis refused to leave his wheelchair during filming of this 1989 Oscar winner.",
+          "a": "What is My Left Foot?"
+        },
+        {
+          "q": "Heath Ledger locked himself in a hotel room for weeks keeping a journal to prepare for this role.",
+          "a": "Who is the Joker?"
+        },
+        {
+          "q": "Dustin Hoffman stayed awake for three days on Marathon Man, prompting Laurence Olivier to ask why he didn't just try this.",
+          "a": "What is acting?"
+        },
+        {
+          "q": "Shia LaBeouf pulled out one of his own teeth and stopped bathing while filming this WWII tank drama.",
+          "a": "What is Fury?"
+        },
+        {
+          "q": "Adrien Brody sold his apartment and moved to Europe to prepare for this Roman Polanski film.",
+          "a": "What is The Pianist?"
+        },
+        {
+          "q": "Christian Bale dropped down to around 120 pounds to star in this 2004 thriller.",
+          "a": "What is The Machinist?"
+        },
+        {
+          "q": "Jim Carrey insisted everyone call him Andy on set while playing this comedian in Man on the Moon.",
+          "a": "Who is Andy Kaufman?"
+        },
+        {
+          "q": "Nicolas Cage actually had two teeth pulled without anesthesia for this 1984 Vietnam drama.",
+          "a": "What is Birdy?"
+        }
+      ]
+    },
+    {
+      "id": "t02-13",
+      "shortName": "Props From Junk",
+      "fullName": "Movie Props That Were Just Regular Junk",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "The original Luke Skywalker lightsaber handle was built from a vintage flash tube from this camera brand.",
+          "a": "What is Graflex?"
+        },
+        {
+          "q": "Qui-Gon Jinn's communicator in The Phantom Menace was actually a painted handle from one of these razors.",
+          "a": "What is a Gillette razor?"
+        },
+        {
+          "q": "In Blade Runner, Rick Deckard's famous blaster combined a Steyr Mannlicher rifle receiver with this revolver.",
+          "a": "What is a Charter Arms Bulldog?"
+        },
+        {
+          "q": "In The Terminator, the endoskeleton parts included scrap hoses and plastic pieces from this kitchen item.",
+          "a": "What is a toaster?"
+        },
+        {
+          "q": "The ghostly glowing slime in Ghostbusters was often made using colored food dye and this pantry thickener.",
+          "a": "What is methyl cellulose?"
+        },
+        {
+          "q": "In Alien, the crew's spacesuit helmets incorporated molded parts from these sports pads.",
+          "a": "What are football pads?"
+        },
+        {
+          "q": "Darth Vader's chest plate included coin slots and painted buttons from this everyday office device.",
+          "a": "What is a calculator?"
+        },
+        {
+          "q": "The Psycho shower scene blood was actually famously made from this brand of chocolate syrup.",
+          "a": "What is Bosco?"
+        },
+        {
+          "q": "The classic Star Wars AT-AT walkers' feet were partly inspired by spare metal parts and model kits of this vehicle.",
+          "a": "What is a tank?"
+        },
+        {
+          "q": "In Jurassic Park, the T-Rex roar blended tiger, alligator, and a baby sound from this largest land animal.",
+          "a": "What is an elephant?"
+        }
+      ]
+    },
+    {
+      "id": "t02-14",
+      "shortName": "Wardrobe Malfunctions",
+      "fullName": "Broadway Wardrobe Malfunctions",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Quick-change artists in Broadway wings rely heavily on these fast-opening fasteners instead of buttons.",
+          "a": "What is Velcro?"
+        },
+        {
+          "q": "Idina Menzel accidentally turned bright green on the outside of her clothes during this hit show.",
+          "a": "What is Wicked?"
+        },
+        {
+          "q": "During The Lion King, heavy animal headdresses are often built from this lightweight aerospace material.",
+          "a": "What is carbon fiber?"
+        },
+        {
+          "q": "This 2011 Broadway comic-book musical suffered repeated harness and flying-rig malfunctions.",
+          "a": "What is Spider-Man: Turn Off the Dark?"
+        },
+        {
+          "q": "This classic Broadway farce relies on slamming doors, sardines, and dropped trousers.",
+          "a": "What is Noises Off?"
+        },
+        {
+          "q": "Costume crews keep spare pairs of these footwear staples inked in matching dyes backstage.",
+          "a": "What are character shoes?"
+        },
+        {
+          "q": "Performers wear tiny skin-toned microphones taped directly into this body part near the forehead.",
+          "a": "What is the hairline?"
+        },
+        {
+          "q": "When a hoop skirt collapses onstage, stage managers sometimes call for an immediate brief stop called this.",
+          "a": "What is a hold?"
+        },
+        {
+          "q": "This theatrical tape holds down mic cables, loose hems, and slippery rug edges without leaving residue.",
+          "a": "What is gaffer tape?"
+        },
+        {
+          "q": "Actors in long runs wear moisture-wicking base layers to protect heavy period wool from this.",
+          "a": "What is sweat?"
+        }
+      ]
+    },
+    {
+      "id": "t02-15",
+      "shortName": "Horror Deaths",
+      "fullName": "Bizarre Horror Movie Deaths",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "In Final Destination 2, a pileup on Route 23 made an entire generation terrified of driving behind trucks carrying these.",
+          "a": "What are logs?"
+        },
+        {
+          "q": "In A Nightmare on Elm Street, Johnny Depp is memorably pulled into his bed and turned into a geyser of this.",
+          "a": "What is blood?"
+        },
+        {
+          "q": "In Scream (1996), Tatum is crushed while trying to escape through a flap inside this door.",
+          "a": "What is a garage door?"
+        },
+        {
+          "q": "In Jaws, Captain Quint meets his end by sliding straight down the throat of this animal.",
+          "a": "What is a great white shark?"
+        },
+        {
+          "q": "In The Ring, victims perish seven days after watching a cursed one of these.",
+          "a": "What is a videotape?"
+        },
+        {
+          "q": "In Get Out, the sunken place traps victims' consciousness inside this household teacup sound.",
+          "a": "What is a spoon?"
+        },
+        {
+          "q": "In Midsommar, guests face grim rituals during a Swedish summer festival held every how many years.",
+          "a": "What is ninety?"
+        },
+        {
+          "q": "In Hereditary, a tragic car ride involves a telephone pole and this severe food allergy.",
+          "a": "What are walnuts?"
+        },
+        {
+          "q": "In Ghost Ship, the opening scene involves a snapping steel cable crossing this ship area.",
+          "a": "What is the dance floor?"
+        },
+        {
+          "q": "In Nope, an alien predator disguises itself inside this floating sky phenomenon.",
+          "a": "What is a cloud?"
+        }
+      ]
+    },
+    {
+      "id": "t02-16",
+      "shortName": "Soap Amnesia",
+      "fullName": "Soap Opera Sudden Amnesia Tropes",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Joey Tribbiani famously starred as Dr. Drake Ramoray on this real NBC soap opera.",
+          "a": "What is Days of Our Lives?"
+        },
+        {
+          "q": "This classic soap plot twist brings back a dead character as a secret identical one of these.",
+          "a": "What is an evil twin?"
+        },
+        {
+          "q": "In 1986, Bobby Ewing's return on Dallas explained away an entire season as just this.",
+          "a": "What is a dream?"
+        },
+        {
+          "q": "This long-running ABC soap centers on Port Charles, New York.",
+          "a": "What is General Hospital?"
+        },
+        {
+          "q": "This soap queen Susan Lucci famously waited 19 nominations to win a Daytime Emmy for this show.",
+          "a": "What is All My Children?"
+        },
+        {
+          "q": "Soap characters often get trapped in sudden bouts of this condition after minor bumps on the head.",
+          "a": "What is amnesia?"
+        },
+        {
+          "q": "This CBS soap opera has set Genoa City drama running since 1973.",
+          "a": "What is The Young and the Restless?"
+        },
+        {
+          "q": "Soaps often age child characters five years overnight, a practice nicknamed SORAS for rapid this.",
+          "a": "What is aging?"
+        },
+        {
+          "q": "This dramatic organ-music chord warns viewers at home that a cliffhanger just landed.",
+          "a": "What is a sting?"
+        },
+        {
+          "q": "This CBS soap follows the Forrester family fashion empire in Los Angeles.",
+          "a": "What is The Bold and the Beautiful?"
+        }
+      ]
+    },
+    {
+      "id": "t02-17",
+      "shortName": "Hit Show Haters",
+      "fullName": "Stars Who Hated Their Own Hit Shows",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This Twilight star frequently poked fun at Edward Cullen in interviews during the franchise's peak.",
+          "a": "Who is Robert Pattinson?"
+        },
+        {
+          "q": "Harrison Ford famously asked George Lucas to kill off this character in Return of the Jedi.",
+          "a": "Who is Han Solo?"
+        },
+        {
+          "q": "Alec Guinness grew frustrated that young fans only knew him for playing this Jedi mentor.",
+          "a": "Who is Obi-Wan Kenobi?"
+        },
+        {
+          "q": "Katherine Heigl publicly declined Emmy consideration in 2008 for her writing on this medical drama.",
+          "a": "What is Grey's Anatomy?"
+        },
+        {
+          "q": "Mandy Patinkin left Criminal Minds after two seasons, calling its violent content deeply disturbing.",
+          "a": "What is Criminal Minds?"
+        },
+        {
+          "q": "Angus T. Jones urged viewers to stop watching this CBS sitcom while still starring on it.",
+          "a": "What is Two and a Half Men?"
+        },
+        {
+          "q": "Sean Connery grew weary of playing this British spy and called the producers out over pay.",
+          "a": "Who is James Bond?"
+        },
+        {
+          "q": "George Clooney still apologizes openly for wearing a rubber suit with nipples in this 1997 film.",
+          "a": "What is Batman & Robin?"
+        },
+        {
+          "q": "Mark Wahlberg has expressed regret over starring in this M. Night Shyamalan wind-thriller.",
+          "a": "What is The Happening?"
+        },
+        {
+          "q": "Halle Berry actually showed up in person to accept a Razzie award for this 2004 superhero flop.",
+          "a": "What is Catwoman?"
+        }
+      ]
+    },
+    {
+      "id": "t02-18",
+      "shortName": "CGI Replacements",
+      "fullName": "Actors Replaced by Obvious CGI",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "A digital mustache-removal error on Henry Cavill's face plagued the 2017 release of this DC film.",
+          "a": "What is Justice League?"
+        },
+        {
+          "q": "After Oliver Reed died during production, digital doubles helped finish his scenes in this 2000 epic.",
+          "a": "What is Gladiator?"
+        },
+        {
+          "q": "Peter Cushing was digitally recreated decades after his death for this 2016 Star Wars prequel.",
+          "a": "What is Rogue One?"
+        },
+        {
+          "q": "Dwayne Johnson appeared as a notoriously rubbery CGI Scorpion King in this 2001 sequel.",
+          "a": "What is The Mummy Returns?"
+        },
+        {
+          "q": "This 2019 musical flop used 'digital fur technology' that triggered widespread ridicule.",
+          "a": "What is Cats?"
+        },
+        {
+          "q": "In Furious 7, Paul Walker's brothers and CGI doubles completed his final scenes after his passing.",
+          "a": "Who is Paul Walker?"
+        },
+        {
+          "q": "Andy Serkis revolutionized motion-capture acting playing this ring-obsessed creature.",
+          "a": "Who is Gollum?"
+        },
+        {
+          "q": "This 2004 Robert Zemeckis holiday film fell squarely into the 'uncanny valley' of early motion capture.",
+          "a": "What is The Polar Express?"
+        },
+        {
+          "q": "A young de-aged Carrie Fisher appeared briefly in the closing scene of this 2016 film.",
+          "a": "What is Rogue One?"
+        },
+        {
+          "q": "Christopher Plummer replaced Kevin Spacey in reshoots for this 2017 Ridley Scott drama without CGI.",
+          "a": "What is All the Money in the World?"
+        }
+      ]
+    },
+    {
+      "id": "t02-19",
+      "shortName": "Wilhelm Scream",
+      "fullName": "The Wilhelm Scream Hall of Fame",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "The Wilhelm scream first appeared in this 1951 Gary Cooper western.",
+          "a": "What is Distant Drums?"
+        },
+        {
+          "q": "The sound effect takes its name from a soldier bit by an alligator in this 1953 film.",
+          "a": "What is The Charge at Feather River?"
+        },
+        {
+          "q": "This legendary Star Wars sound designer rediscovered the tape and named it the Wilhelm scream.",
+          "a": "Who is Ben Burtt?"
+        },
+        {
+          "q": "The scream is heard when a stormtrooper tumbles into a chasm on this Star Wars space station.",
+          "a": "What is the Death Star?"
+        },
+        {
+          "q": "It plays during the opening truck chase when a soldier is flung off the cliff in this 1981 Spielberg hit.",
+          "a": "What is Raiders of the Lost Ark?"
+        },
+        {
+          "q": "Quentin Tarantino slipped the scream into this 1992 heist debut when a cop is shot.",
+          "a": "What is Reservoir Dogs?"
+        },
+        {
+          "q": "Peter Jackson tucked it into the battle at Helm's Deep in this 2002 fantasy sequel.",
+          "a": "What is The Two Towers?"
+        },
+        {
+          "q": "Buzz Lightyear inadvertently triggers the scream in this 1995 Pixar debut.",
+          "a": "What is Toy Story?"
+        },
+        {
+          "q": "This singer-actor is believed to have originally recorded the scream in a Warner Bros. booth.",
+          "a": "Who is Sheb Wooley?"
+        },
+        {
+          "q": "The scream is so famous among editors it has appeared in over this many films and games.",
+          "a": "What is four hundred?"
+        }
+      ]
+    },
+    {
+      "id": "t02-20",
+      "shortName": "Oscar Ad-Libs",
+      "fullName": "Improvised Lines That Won Oscars",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "'Here's looking at you, kid' was improvised by Humphrey Bogart in this 1942 classic.",
+          "a": "What is Casablanca?"
+        },
+        {
+          "q": "'You talkin' to me?' was improvised by Robert De Niro looking into a mirror in this 1976 film.",
+          "a": "What is Taxi Driver?"
+        },
+        {
+          "q": "'You're gonna need a bigger boat' was ad-libbed by Roy Scheider in this 1975 thriller.",
+          "a": "What is Jaws?"
+        },
+        {
+          "q": "'I'm walkin' here!' was shouted by Dustin Hoffman at a real New York cab in this 1969 Best Picture winner.",
+          "a": "What is Midnight Cowboy?"
+        },
+        {
+          "q": "Anthony Hopkins improvised the chilling hissing sound after describing fava beans and Chianti in this film.",
+          "a": "What is The Silence of the Lambs?"
+        },
+        {
+          "q": "Harrison Ford ad-libbed 'I know' in response to Leia's 'I love you' in this 1980 sequel.",
+          "a": "What is The Empire Strikes Back?"
+        },
+        {
+          "q": "Marlon Brando improvised picking up and petting a stray cat in the opening scene of this 1972 drama.",
+          "a": "What is The Godfather?"
+        },
+        {
+          "q": "Robin Williams improvised his famous 'son of a bitch stole my line' punchline in this 1997 drama.",
+          "a": "What is Good Will Hunting?"
+        },
+        {
+          "q": "Jack Nicholson improvised 'Here's Johnny!' while chopping through a bathroom door in this film.",
+          "a": "What is The Shining?"
+        },
+        {
+          "q": "Heath Ledger improvised clapping slowly in the jail cell scene of this 2008 superhero film.",
+          "a": "What is The Dark Knight?"
+        }
+      ]
+    }
+  ],
+  "number": 2,
+  "description": "Actors, directors, and theater staples mixed with casting mishaps, props, and backstage lore."
+}

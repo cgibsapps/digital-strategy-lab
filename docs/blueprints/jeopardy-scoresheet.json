@@ -5,18 +5,18 @@
   "parentWorkbench": null,
   "parentTitle": "The Third Place",
   "track": "Track 07 • Social & Human Experiments",
-  "oneLiner": "Full living room Jeopardy party game and reusable scoresheet for 2 to 8 players featuring 300 curated Easy/Medium/Hard categories, Workers AI board generation, millisecond phone buzzers via JEOPARDY_KV, spoiler free TV Stage View, synthesized sound effects, and 10 export formats.",
-  "problem": "Running trivia night for friends usually forces a choice between fragile Excel spreadsheets with no live buzzers or tedious manual prep typing 60 questions by hand.",
-  "analogy": "Think of it like a television quiz studio packed into three synced browser links: a host control desk with hover answers, glowing phone buzzers for every guest, and a spoiler free TV Stage screen.",
+  "oneLiner": "Full living room Jeopardy party game and reusable scoresheet for 2 to 8 players featuring 30 preloaded themes (594 hidden categories and 5,940 ready questions), session repeat protection, optional Custom AI topics, millisecond phone buzzers via JEOPARDY_KV, spoiler free TV Stage View, synthesized sound effects, and 10 export formats.",
+  "problem": "Running trivia night for friends usually forces a choice between fragile spreadsheets with no live buzzers, slow manual clue prep, or repeating the same handful of trivia questions across games.",
+  "analogy": "Think of it like a television quiz studio packed into three synced browser links: a host control desk backed by a 5,940 question vault, glowing phone buzzers for every guest, and a spoiler free TV Stage screen.",
   "ingredients": {
-    "staticData": "300 curated Jeopardy categories (100 Easy, 100 Medium, 100 Hard) in js/data/categories300.js plus Show #5825 clues and an offline trivia bank in js/data/fallbackClues.js.",
-    "liveFeeds": "Cloudflare Pages Functions /api/jeopardy-room (JEOPARDY_KV 24 hour rooms & race free buzzers) and /api/jeopardy-generate (Workers AI Llama 3.3 70B clue writer), with automatic local offline fallback.",
-    "storagePrivacy": "Host boards auto save in browser localStorage (cgibsonlab_jeopardy_scoresheet_v3). Live room keys auto expire in 24 hours with no accounts or logins."
+    "staticData": "30 lazy loaded theme JSON shards totaling 594 hidden categories and 5,940 verified clues in data/clues/ managed by js/data/themeBank.js, plus Show #5825 Round 1 clues and local fallbacks in js/data/fallbackClues.js.",
+    "liveFeeds": "Cloudflare Pages Functions /api/jeopardy-room (JEOPARDY_KV 24 hour rooms and race free buzzers) and optional /api/jeopardy-generate (Workers AI Llama 3.3 70B custom topic writer).",
+    "storagePrivacy": "Host boards auto save in localStorage (cgibsonlab_jeopardy_scoresheet_v3) and played category history tracks in sessionStorage so rematches never repeat. Live room keys auto expire in 24 hours with no accounts or logins."
   },
   "howItWorksSteps": [
     {
-      "title": "Step 1: Pick 12 of 300 categories or open a TV episode scorecard",
-      "detail": "Choose Easy, Medium, and Hard categories in the Party Game Builder (or use Show #5825 in Scorecard Mode). Workers AI generates 60 scaled clues and Final Jeopardy, with instant local fallback if offline."
+      "title": "Step 1: Pick themes and desired difficulty (or open Show #5825)",
+      "detail": "Choose from 30 preloaded themes (5,940 ready questions) and pick Balanced Mix, Easy, Medium, Hard, or Very Hard. Individual categories stay hidden and deal at random without repeating during your session, or switch to the optional Custom AI tab for niche topics."
     },
     {
       "title": "Step 2: Share the QR Join Link and cast the TV Stage View",
@@ -27,11 +27,11 @@
       "detail": "Each phone buzz writes its own timestamped KV key so simultaneous buzzes sort to the exact millisecond without collisions. Hover any clue to peek the answer privately."
     },
     {
-      "title": "Step 4: Run Final Jeopardy on phones and export everything",
-      "detail": "Launch the 30 second countdown so players submit secret wagers and responses on their phones, reveal them dramatically, then export PDF, Email, Excel, CSV, PNG, or a Snapshot Link."
+      "title": "Step 4: Run Final Jeopardy, play rematches, and export everything",
+      "detail": "Launch the 30 second countdown so players submit secret wagers and responses on their phones, start a Quick Rematch with 12 brand new categories, or export PDF, Email, Excel, CSV, PNG, or a Snapshot Link."
     }
   ],
-  "workedExample": "Open Create Party Game, click Balanced Mix (4/4/4), and hit Generate Board & Create Game to build a full 60 clue game with 3 hidden Daily Doubles, hover to reveal answers, and a live QR room code in seconds.",
+  "workedExample": "Open Create Party Game, pick 6 themes or click All 30 Themes with Balanced Mix, and click Deal Random Board & Start Game to load 12 surprise categories, 60 verified clues, 3 hidden Daily Doubles, Final Jeopardy, and a live QR room code right away.",
   "keyFormulas": [
     "Daily Double Official Max Wager = max(Player Pre Clue Score, Highest Clue Value in Active Round)",
     "Buzzer Queue Order = Ascending sort of per player KV timestamp keys (deltaMs = playerTs - firstTs)",
@@ -54,10 +54,10 @@
     },
     {
       "selector": "[data-action=\"open-game-builder\"]",
-      "name": "300 Category Party Game Builder",
-      "kind": "AI Board Generator",
-      "whatItDoes": "Filters 300 Easy, Medium, and Hard categories, generates 60 fresh clues and Final Jeopardy, and creates a live QR room.",
-      "behindTheScenes": "Calls /api/jeopardy-generate in parallel rounds with automatic fallback to js/data/fallbackClues.js."
+      "name": "30 Theme Preloaded Bank & Optional Custom AI Builder",
+      "kind": "Random Board Dealer",
+      "whatItDoes": "Lets hosts pick themes and desired difficulty without spoiling category names, deals 12 random unplayed categories per session, and offers an optional Custom AI tab for niche topics.",
+      "behindTheScenes": "Lazy fetches selected shards from data/clues/ via js/data/themeBank.js with sessionStorage history, or calls /api/jeopardy-generate when Custom AI mode is chosen."
     }
   ]
 }

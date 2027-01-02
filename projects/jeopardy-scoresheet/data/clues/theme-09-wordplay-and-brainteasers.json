@@ -1,0 +1,988 @@
+{
+  "themeId": "theme-09",
+  "themeName": "Wordplay & Brainteasers",
+  "categories": [
+    {
+      "id": "t09-01",
+      "shortName": "2014 Slang",
+      "fullName": "2014 Internet & Pop Slang",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Short for 'family,' this 2014 term became a casual way to address close friends.",
+          "a": "What is fam?"
+        },
+        {
+          "q": "Throwing this meant delivering a discreet sideways insult.",
+          "a": "What is shade?"
+        },
+        {
+          "q": "Used heavily in 2014 to describe perfectly groomed eyebrows, this phrase meant flawless.",
+          "a": "What is on fleek?"
+        },
+        {
+          "q": "This five letter label mocked overly mainstream tastes like pumpkin spice lattes.",
+          "a": "What is basic?"
+        },
+        {
+          "q": "Derived from 'turned up,' this 2014 adjective described being excited or hyped for a party.",
+          "a": "What is turnt?"
+        },
+        {
+          "q": "Calling someone this word meant they were acting desperate for attention or validation.",
+          "a": "What is thirsty?"
+        },
+        {
+          "q": "Popularized widely in 2014, this verb meant to perform brilliantly or dominate.",
+          "a": "What is slay?"
+        },
+        {
+          "q": "Paired with 'and chill,' this streaming brand became a mid 2010s dating euphemism.",
+          "a": "What is Netflix?"
+        },
+        {
+          "q": "This three letter term meant honest gossip, as in 'spill the...'",
+          "a": "What is tea?"
+        },
+        {
+          "q": "This four letter acronym meaning 'You Only Live Once' peaked in the early to mid 2010s.",
+          "a": "What is YOLO?"
+        }
+      ]
+    },
+    {
+      "id": "t09-02",
+      "shortName": "Prefixes & Suffixes",
+      "fullName": "Common Prefixes & Suffixes",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This prefix means 'before' or 'in front of.'",
+          "a": "What is pre-?"
+        },
+        {
+          "q": "This prefix means 'again' or 'back.'",
+          "a": "What is re-?"
+        },
+        {
+          "q": "This prefix means 'not' or 'opposite of.'",
+          "a": "What is un-?"
+        },
+        {
+          "q": "This suffix turns adjectives into nouns of state.",
+          "a": "What is -ness?"
+        },
+        {
+          "q": "This prefix means 'between' or 'among.'",
+          "a": "What is inter-?"
+        },
+        {
+          "q": "This prefix means 'under' or 'below.'",
+          "a": "What is sub-?"
+        },
+        {
+          "q": "This suffix denotes the study of a subject.",
+          "a": "What is -ology?"
+        },
+        {
+          "q": "This prefix means 'self.'",
+          "a": "What is auto-?"
+        },
+        {
+          "q": "This prefix means 'across' or 'beyond.'",
+          "a": "What is trans-?"
+        },
+        {
+          "q": "This suffix forms adverbs from adjectives.",
+          "a": "What is -ly?"
+        }
+      ]
+    },
+    {
+      "id": "t09-03",
+      "shortName": "Number Roots",
+      "fullName": "Greek & Latin Number Roots",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This prefix means 'one' or 'single.'",
+          "a": "What is uni-? (or mono-)"
+        },
+        {
+          "q": "This prefix means 'two.'",
+          "a": "What is bi-? (or di-)"
+        },
+        {
+          "q": "This prefix means 'three.'",
+          "a": "What is tri-?"
+        },
+        {
+          "q": "This prefix means 'four.'",
+          "a": "What is quad-? (or tetra-)"
+        },
+        {
+          "q": "This prefix means 'five.'",
+          "a": "What is penta-? (or quin-)"
+        },
+        {
+          "q": "This prefix means 'eight.'",
+          "a": "What is oct-?"
+        },
+        {
+          "q": "This prefix means 'ten.'",
+          "a": "What is dec-?"
+        },
+        {
+          "q": "This prefix means 'hundred.'",
+          "a": "What is cent-? (or hecto-)"
+        },
+        {
+          "q": "This prefix means 'thousand.'",
+          "a": "What is kilo-? (or milli-)"
+        },
+        {
+          "q": "This prefix means 'many.'",
+          "a": "What is poly-? (or multi-)"
+        }
+      ]
+    },
+    {
+      "id": "t09-04",
+      "shortName": "Antonyms",
+      "fullName": "Antonyms with Distinct Meanings",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This word is the antonym of 'ascend.'",
+          "a": "What is descend?"
+        },
+        {
+          "q": "This word is the antonym of 'expand.'",
+          "a": "What is contract?"
+        },
+        {
+          "q": "This word is the antonym of 'optimistic.'",
+          "a": "What is pessimistic?"
+        },
+        {
+          "q": "This word is the antonym of 'transparent.'",
+          "a": "What is opaque?"
+        },
+        {
+          "q": "This word is the antonym of 'scarce.'",
+          "a": "What is abundant?"
+        },
+        {
+          "q": "This word is the antonym of 'fragile.'",
+          "a": "What is sturdy? (or durable)"
+        },
+        {
+          "q": "This word is the antonym of 'ancient.'",
+          "a": "What is modern?"
+        },
+        {
+          "q": "This word is the antonym of 'mandatory.'",
+          "a": "What is optional?"
+        },
+        {
+          "q": "This word is the antonym of 'amateur.'",
+          "a": "What is professional?"
+        },
+        {
+          "q": "This word is the antonym of 'accept.'",
+          "a": "What is reject?"
+        }
+      ]
+    },
+    {
+      "id": "t09-05",
+      "shortName": "Palindromes",
+      "fullName": "Palindromic Words & Phrases",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This five-letter palindrome is a fast vehicle.",
+          "a": "What is civic? (or kayak)"
+        },
+        {
+          "q": "This musical instrument is a palindrome.",
+          "a": "What is kayak? (or radar)"
+        },
+        {
+          "q": "This detection system's name is a palindrome.",
+          "a": "What is radar?"
+        },
+        {
+          "q": "This 1970s pop group's name is a palindrome.",
+          "a": "What is ABBA?"
+        },
+        {
+          "q": "This four letter palindrome marks twelve o'clock in the middle of the day.",
+          "a": "What is noon?"
+        },
+        {
+          "q": "This word for a mother is a palindrome.",
+          "a": "What is mom?"
+        },
+        {
+          "q": "This word for a father is a palindrome.",
+          "a": "What is dad?"
+        },
+        {
+          "q": "This palindrome refers to a sacred text or level.",
+          "a": "What is level?"
+        },
+        {
+          "q": "This palindrome names a type of race car.",
+          "a": "What is racecar?"
+        },
+        {
+          "q": "This palindrome names a spinning toy or film.",
+          "a": "What is tenet?"
+        }
+      ]
+    },
+    {
+      "id": "t09-06",
+      "shortName": "Portmanteaus",
+      "fullName": "Portmanteau Words & Origins",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This meal blends 'breakfast' and 'lunch.'",
+          "a": "What is brunch?"
+        },
+        {
+          "q": "This air pollution term blends 'smoke' and 'fog.'",
+          "a": "What is smog?"
+        },
+        {
+          "q": "This roadside lodging blends 'motor' and 'hotel.'",
+          "a": "What is motel?"
+        },
+        {
+          "q": "This video blend combines 'web' and 'seminar.'",
+          "a": "What is webinar?"
+        },
+        {
+          "q": "This pairing blends 'spoon' and 'fork.'",
+          "a": "What is spork?"
+        },
+        {
+          "q": "This couple label blends 'brother' and 'romance.'",
+          "a": "What is bromance?"
+        },
+        {
+          "q": "This tech blend combines 'modulator' and 'demodulator.'",
+          "a": "What is modem?"
+        },
+        {
+          "q": "This cozy word blends 'stay' and 'vacation.'",
+          "a": "What is staycation?"
+        },
+        {
+          "q": "This digital blend combines 'picture' and 'element.'",
+          "a": "What is pixel?"
+        },
+        {
+          "q": "Lewis Carroll popularized the term in Through the Looking-Glass.",
+          "a": "What is portmanteau?"
+        }
+      ]
+    },
+    {
+      "id": "t09-07",
+      "shortName": "Heteronyms",
+      "fullName": "Heteronyms & Contrasting Pronunciations",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This word means either a heavy metal or to guide.",
+          "a": "What is lead?"
+        },
+        {
+          "q": "This word means either a tear in paper or a drop from the eye.",
+          "a": "What is tear?"
+        },
+        {
+          "q": "This word means either a moving breeze or to coil.",
+          "a": "What is wind?"
+        },
+        {
+          "q": "This word means either a royal residence or to wrap.",
+          "a": "What is bow?"
+        },
+        {
+          "q": "This word means either to record or a sports achievement.",
+          "a": "What is record?"
+        },
+        {
+          "q": "This word means either a row or an argument.",
+          "a": "What is row?"
+        },
+        {
+          "q": "This word means either uncooked or an argument.",
+          "a": "What is bass?"
+        },
+        {
+          "q": "This word means either to permit or a license.",
+          "a": "What is permit?"
+        },
+        {
+          "q": "This word means either close or to shut.",
+          "a": "What is close?"
+        },
+        {
+          "q": "This word means either current or a raisin.",
+          "a": "What is present?"
+        }
+      ]
+    },
+    {
+      "id": "t09-08",
+      "shortName": "Spoonerisms",
+      "fullName": "Spoonerisms & Transposed Consonants",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This Oxford warden gave his name to consonant slips.",
+          "a": "Who is William Spooner?"
+        },
+        {
+          "q": "'Queer old dean' is a classic slip for this.",
+          "a": "What is dear old queen?"
+        },
+        {
+          "q": "'Nosy little cook' is a slip for this.",
+          "a": "What is cozy little nook?"
+        },
+        {
+          "q": "'A blushing crow' is a slip for this.",
+          "a": "What is crushing blow?"
+        },
+        {
+          "q": "Swapping initial sounds between words creates this.",
+          "a": "What is spoonerism?"
+        },
+        {
+          "q": "'Mardon me, padam' is a famous slip.",
+          "a": "What is Pardon me, madam?"
+        },
+        {
+          "q": "'Fighting a liar' flips this phrase.",
+          "a": "What is lighting a fire?"
+        },
+        {
+          "q": "Comedy sketches often weaponize these slips.",
+          "a": "What is malapropisms?"
+        },
+        {
+          "q": "'Well-boiled icicle' flips this.",
+          "a": "What is well-oiled bicycle?"
+        },
+        {
+          "q": "Radio announcers fear these live on air.",
+          "a": "What is tongue slips?"
+        }
+      ]
+    },
+    {
+      "id": "t09-09",
+      "shortName": "Oxymorons",
+      "fullName": "Oxymorons in Contemporary English",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This phrase pairs 'jumbo' with a tiny crustacean.",
+          "a": "What is jumbo shrimp?"
+        },
+        {
+          "q": "This phrase pairs 'deafening' with quiet.",
+          "a": "What is deafening silence?"
+        },
+        {
+          "q": "This phrase pairs 'bittersweet' or 'living' with death.",
+          "a": "What is living death?"
+        },
+        {
+          "q": "This phrase pairs 'exact' with an estimate.",
+          "a": "What is exact estimate?"
+        },
+        {
+          "q": "This phrase pairs 'virtual' with reality.",
+          "a": "What is virtual reality?"
+        },
+        {
+          "q": "This phrase pairs 'open' with a secret.",
+          "a": "What is open secret?"
+        },
+        {
+          "q": "This phrase pairs 'original' with a copy.",
+          "a": "What is original copy?"
+        },
+        {
+          "q": "This phrase pairs 'alone' with together.",
+          "a": "What is alone together?"
+        },
+        {
+          "q": "This phrase pairs 'awfully' with good.",
+          "a": "What is awfully good?"
+        },
+        {
+          "q": "This figure of speech joins contradictory terms.",
+          "a": "What is oxymoron?"
+        }
+      ]
+    },
+    {
+      "id": "t09-10",
+      "shortName": "Pangrams",
+      "fullName": "Pangrams & Constrained Writing",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "This classic pangram features 'quick brown fox.'",
+          "a": "What is The quick brown fox...?"
+        },
+        {
+          "q": "A pangram uses every letter of this at least once.",
+          "a": "What is the alphabet?"
+        },
+        {
+          "q": "This French movement championed constrained writing.",
+          "a": "What is Oulipo?"
+        },
+        {
+          "q": "Georges Perec wrote a novel omitting this most common letter.",
+          "a": "What is e?"
+        },
+        {
+          "q": "A pangram with no repeated letters is called this.",
+          "a": "What is heterogram?"
+        },
+        {
+          "q": "Font designers test glyphs using these sentences.",
+          "a": "What is pangrams?"
+        },
+        {
+          "q": "This 26-letter English pangram is compact.",
+          "a": "What is Sphinx of black quartz..."
+        },
+        {
+          "q": "Typing drills often use pangrams.",
+          "a": "What is touch typing?"
+        },
+        {
+          "q": "Morse code tests sometimes use pangrams.",
+          "a": "What is telegraphy?"
+        },
+        {
+          "q": "Puzzles often combine anagrams and pangrams.",
+          "a": "What is wordplay?"
+        }
+      ]
+    },
+    {
+      "id": "t09-11",
+      "shortName": "Ananyms",
+      "fullName": "Ananyms & Reverse Etymologies",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Spelled backward, 'evil' becomes this.",
+          "a": "What is live?"
+        },
+        {
+          "q": "Spelled backward, 'stressed' becomes this.",
+          "a": "What is desserts?"
+        },
+        {
+          "q": "Spelled backward, 'drawer' becomes this.",
+          "a": "What is reward?"
+        },
+        {
+          "q": "Spelled backward, 'deliver' becomes this.",
+          "a": "What is reviled?"
+        },
+        {
+          "q": "Spelled backward, 'stop' becomes this.",
+          "a": "What is pots?"
+        },
+        {
+          "q": "Spelled backward, 'straw' becomes this.",
+          "a": "What is warts?"
+        },
+        {
+          "q": "Spelled backward, 'flow' becomes this.",
+          "a": "What is wolf?"
+        },
+        {
+          "q": "Spelled backward, 'loop' becomes this.",
+          "a": "What is pool?"
+        },
+        {
+          "q": "Spelled backward, 'diaper' becomes this.",
+          "a": "What is repaid?"
+        },
+        {
+          "q": "Reversing letters to form a name is this.",
+          "a": "What is ananym?"
+        }
+      ]
+    },
+    {
+      "id": "t09-12",
+      "shortName": "Accidental Curses",
+      "fullName": "Words That Sound Like Curses But Aren't",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This feathered badminton projectile has a second syllable that makes gym classes giggle.",
+          "a": "What is a shuttlecock?"
+        },
+        {
+          "q": "This tiny orange citrus fruit is eaten skin and all, despite its awkward sounding name.",
+          "a": "What is a kumquat?"
+        },
+        {
+          "q": "This formal verb simply means to chew food thoroughly before swallowing.",
+          "a": "What is masticate?"
+        },
+        {
+          "q": "This anatomical name for the human tailbone makes middle school biology loud.",
+          "a": "What is the coccyx?"
+        },
+        {
+          "q": "This small tufted North American songbird has a completely innocent ornithological name.",
+          "a": "What is a titmouse?"
+        },
+        {
+          "q": "Pronounced too quickly, this classical musician's job title makes concert audiences snicker.",
+          "a": "What is a pianist?"
+        },
+        {
+          "q": "This tiny East African antelope is named after the whistling alarm sound it makes.",
+          "a": "What is a dik dik?"
+        },
+        {
+          "q": "This seventh planet from the Sun has survived centuries of schoolyard astronomy jokes.",
+          "a": "What is Uranus?"
+        },
+        {
+          "q": "This historic navigation instrument measures the angle between the horizon and a star.",
+          "a": "What is a sextant?"
+        },
+        {
+          "q": "This fluffy Tibetan toy dog breed's name regularly trips up careful pronunciation.",
+          "a": "What is a shih tzu?"
+        }
+      ]
+    },
+    {
+      "id": "t09-13",
+      "shortName": "Cruel Crosswords",
+      "fullName": "Crossword Clues That Make You Want to Scream",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "A clue ending in '?' usually signals this.",
+          "a": "What is wordplay?"
+        },
+        {
+          "q": "This NYT editor led puzzles for decades.",
+          "a": "Who is Will Shortz?"
+        },
+        {
+          "q": "The grid's black squares prevent unkeyed letters.",
+          "a": "What is symmetry?"
+        },
+        {
+          "q": "Sunday puzzles are typically this size.",
+          "a": "What is 21x21?"
+        },
+        {
+          "q": "Standard weekday grids are this size.",
+          "a": "What is 15x15?"
+        },
+        {
+          "q": "Across and down clues intersect at these.",
+          "a": "What are crossings?"
+        },
+        {
+          "q": "Anagrams in clues are often signaled by 'mixed' or this.",
+          "a": "What is scrambled?"
+        },
+        {
+          "q": "Cryptic clues have two parts: definition and this.",
+          "a": "What is wordplay?"
+        },
+        {
+          "q": "Filling in corners first helps finish grids.",
+          "a": "What is solving?"
+        },
+        {
+          "q": "Mini crosswords are quick daily warmups.",
+          "a": "What is the Mini?"
+        }
+      ]
+    },
+    {
+      "id": "t09-14",
+      "shortName": "Vanity Plates",
+      "fullName": "License Plates You Have to Sound Out",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "DMVs reject plates deemed too this.",
+          "a": "What is offensive?"
+        },
+        {
+          "q": "Custom plates are often called these.",
+          "a": "What are vanity plates?"
+        },
+        {
+          "q": "Character limits vary by this jurisdiction.",
+          "a": "What is state?"
+        },
+        {
+          "q": "Phonetic spellings squeeze phrases into seven letters.",
+          "a": "What is abbreviations?"
+        },
+        {
+          "q": "Numbers can stand in for syllables like '2' or '4.'",
+          "a": "What is leetspeak?"
+        },
+        {
+          "q": "Appeals boards review rejected plate requests.",
+          "a": "What is DMV?"
+        },
+        {
+          "q": "Classic cars sometimes wear vintage plates.",
+          "a": "What is YOM?"
+        },
+        {
+          "q": "Parking enforcement scans plates automatically.",
+          "a": "What is LPR?"
+        },
+        {
+          "q": "Some states charge annual renewal fees for custom plates.",
+          "a": "What is fees?"
+        },
+        {
+          "q": "Avoiding '0' vs. 'O' confusion helps readability.",
+          "a": "What is legibility?"
+        }
+      ]
+    },
+    {
+      "id": "t09-15",
+      "shortName": "Long Phobias",
+      "fullName": "Phobias with Inconveniently Long Names",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This phobia is the fear of long words.",
+          "a": "What is hippopotomonstrosesquippedaliophobia?"
+        },
+        {
+          "q": "Fear of spiders is known by this term.",
+          "a": "What is arachnophobia?"
+        },
+        {
+          "q": "Fear of enclosed spaces is this.",
+          "a": "What is claustrophobia?"
+        },
+        {
+          "q": "Fear of heights is this.",
+          "a": "What is acrophobia?"
+        },
+        {
+          "q": "Fear of open or crowded spaces is this.",
+          "a": "What is agoraphobia?"
+        },
+        {
+          "q": "Fear of flying is this.",
+          "a": "What is aerophobia?"
+        },
+        {
+          "q": "Fear of needles is this.",
+          "a": "What is trypanophobia?"
+        },
+        {
+          "q": "Fear of public speaking is this.",
+          "a": "What is glossophobia?"
+        },
+        {
+          "q": "Fear of dogs is this.",
+          "a": "What is cynophobia?"
+        },
+        {
+          "q": "Fear of thunder and lightning is this.",
+          "a": "What is astraphobia?"
+        }
+      ]
+    },
+    {
+      "id": "t09-16",
+      "shortName": "Politician Anagrams",
+      "fullName": "Anagrams of Despised Politicians",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Rearranging letters of a name creates this.",
+          "a": "What is an anagram?"
+        },
+        {
+          "q": "Satirical columns love political anagrams.",
+          "a": "What is wordplay?"
+        },
+        {
+          "q": "Digital anagram solvers test all permutations.",
+          "a": "What is permutations?"
+        },
+        {
+          "q": "Middle initials are usually dropped in anagrams.",
+          "a": "What is initials?"
+        },
+        {
+          "q": "Political nicknames sometimes yield sharper anagrams.",
+          "a": "What is nicknames?"
+        },
+        {
+          "q": "Editorial boards weigh taste on satire.",
+          "a": "What is satire?"
+        },
+        {
+          "q": "Crossword constructors hunt for clean anagrams.",
+          "a": "What is clues?"
+        },
+        {
+          "q": "Vowel counts constrain valid letter swaps.",
+          "a": "What is constraints?"
+        },
+        {
+          "q": "Short names have fewer anagram options.",
+          "a": "What is combinations?"
+        },
+        {
+          "q": "Fact-checking still applies to commentary.",
+          "a": "What is accuracy?"
+        }
+      ]
+    },
+    {
+      "id": "t09-17",
+      "shortName": "Fairy Tale Riddles",
+      "fullName": "Riddles from Creepy Fairy Tales",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This creature asks Bilbo riddles in the dark.",
+          "a": "Who is Gollum?"
+        },
+        {
+          "q": "This monster poses the famous morning-noon-evening riddle.",
+          "a": "What is the Sphinx?"
+        },
+        {
+          "q": "Riddles in folklore often carry life-or-death stakes.",
+          "a": "What is stakes?"
+        },
+        {
+          "q": "Brothers Grimm collected many German tales.",
+          "a": "What is Grimm's Fairy Tales?"
+        },
+        {
+          "q": "Trickster answers often rely on double meanings.",
+          "a": "What is puns?"
+        },
+        {
+          "q": "Oedipus answered the Sphinx's riddle as this.",
+          "a": "What is man?"
+        },
+        {
+          "q": "Fairy tales originally had darker endings.",
+          "a": "What is folklore?"
+        },
+        {
+          "q": "Magic mirrors often speak in riddles.",
+          "a": "What is prophecies?"
+        },
+        {
+          "q": "Three-part riddles are common in ballads.",
+          "a": "What is rule of three?"
+        },
+        {
+          "q": "Oral storytelling adapted riddles across regions.",
+          "a": "What is traditions?"
+        }
+      ]
+    },
+    {
+      "id": "t09-18",
+      "shortName": "Rhymeless Words",
+      "fullName": "English Words with Zero Rhymes",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This citrus color is the textbook 'no rhyme' word.",
+          "a": "What is orange?"
+        },
+        {
+          "q": "This jewel-toned color is often cited alongside orange.",
+          "a": "What is purple?"
+        },
+        {
+          "q": "This metallic shade lacks common exact rhymes.",
+          "a": "What is silver?"
+        },
+        {
+          "q": "This month's name is notoriously tricky to rhyme.",
+          "a": "What is month?"
+        },
+        {
+          "q": "Poets sometimes use slant or eye rhymes instead.",
+          "a": "What is slant rhyme?"
+        },
+        {
+          "q": "This word means 'nothing' and resists rhyme.",
+          "a": "What is zilch?"
+        },
+        {
+          "q": "Dictionaries occasionally debate obscure coinages.",
+          "a": "What is coinages?"
+        },
+        {
+          "q": "Rhyme depends on stressed vowel sounds.",
+          "a": "What is phonology?"
+        },
+        {
+          "q": "Hip-hop MCs stretch syllables to force rhymes.",
+          "a": "What is multisyllabic?"
+        },
+        {
+          "q": "Blank verse avoids end rhyme altogether.",
+          "a": "What is blank verse?"
+        }
+      ]
+    },
+    {
+      "id": "t09-19",
+      "shortName": "Tom Swifties",
+      "fullName": "Terrible Tom Swifties",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Tom Swifties rely on punning this part of speech.",
+          "a": "What is adverbs?"
+        },
+        {
+          "q": "'I dropped the sun,' Tom said, brightly, is this.",
+          "a": "What is a Tom Swifty?"
+        },
+        {
+          "q": "The trope nods to juvenile adventure novels.",
+          "a": "What is Tom Swift?"
+        },
+        {
+          "q": "Wordplay depends on double-duty modifiers.",
+          "a": "What is puns?"
+        },
+        {
+          "q": "Dad jokes share similar groan mechanics.",
+          "a": "What is groans?"
+        },
+        {
+          "q": "Delivery timing sells the pun.",
+          "a": "What is cadence?"
+        },
+        {
+          "q": "They peaked in mid-20th-century humor.",
+          "a": "What is humor?"
+        },
+        {
+          "q": "A 'swiftie' can also be a punny tag line.",
+          "a": "What is tag line?"
+        },
+        {
+          "q": "Most examples stay strictly PG.",
+          "a": "What is clean humor?"
+        },
+        {
+          "q": "Readers either love or groan at them.",
+          "a": "What is reactions?"
+        }
+      ]
+    },
+    {
+      "id": "t09-20",
+      "shortName": "Hostile Acronyms",
+      "fullName": "Secret Hostile Acronyms",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Backronyms invent meanings for existing words.",
+          "a": "What is backronyms?"
+        },
+        {
+          "q": "Military planners often test acronyms for tone.",
+          "a": "What is acronyms?"
+        },
+        {
+          "q": "Initialisms are pronounced letter by letter.",
+          "a": "What is initialisms?"
+        },
+        {
+          "q": "Software engineers love recursive acronyms like GNU.",
+          "a": "What is GNU?"
+        },
+        {
+          "q": "PR teams audit acronyms before launch.",
+          "a": "What is brand safety?"
+        },
+        {
+          "q": "Slang abbreviations spread fast in chats.",
+          "a": "What is texting?"
+        },
+        {
+          "q": "Bureaucracies stack acronyms inside acronyms.",
+          "a": "What is jargon?"
+        },
+        {
+          "q": "Tone-deaf acronyms become instant memes.",
+          "a": "What is memes?"
+        },
+        {
+          "q": "Glossaries keep technical teams aligned.",
+          "a": "What is glossaries?"
+        },
+        {
+          "q": "Context determines whether a term is polite.",
+          "a": "What is context?"
+        }
+      ]
+    }
+  ],
+  "number": 9,
+  "description": "Palindromes, roots, and puzzles mixed with 2014 slang, vanity plates, and word traps."
+}

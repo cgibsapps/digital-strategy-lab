@@ -1,0 +1,988 @@
+{
+  "themeId": "theme-18",
+  "themeName": "Claws, Paws & Wild Things",
+  "categories": [
+    {
+      "id": "t18-01",
+      "shortName": "Apex Predators",
+      "fullName": "Apex Predators of North America",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This largest North American land carnivore hunts seals and carrion.",
+          "a": "What is polar bear?"
+        },
+        {
+          "q": "This pack canine ranges across forests and tundra.",
+          "a": "What is gray wolf?"
+        },
+        {
+          "q": "This ambush feline is also called cougar or mountain lion.",
+          "a": "What is puma?"
+        },
+        {
+          "q": "This large bear has a prominent shoulder hump.",
+          "a": "What is grizzly bear?"
+        },
+        {
+          "q": "This marine apex predator hunts in pods worldwide.",
+          "a": "What is orca?"
+        },
+        {
+          "q": "This largest crocodilian in the U.S. inhabits wetlands.",
+          "a": "What is American alligator?"
+        },
+        {
+          "q": "This raptor nests in tall trees near waterways.",
+          "a": "What is bald eagle?"
+        },
+        {
+          "q": "This shark is famous for breaching near seal colonies.",
+          "a": "What is great white?"
+        },
+        {
+          "q": "Apex predators sit at the top of this web.",
+          "a": "What is food web?"
+        },
+        {
+          "q": "Removing apex predators can trigger trophic this.",
+          "a": "What is cascades?"
+        }
+      ]
+    },
+    {
+      "id": "t18-02",
+      "shortName": "Savanna Grazers",
+      "fullName": "African Savanna Herbivores",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This tallest land animal browses high acacia leaves.",
+          "a": "What is giraffe?"
+        },
+        {
+          "q": "This striped equid migrates in huge herds.",
+          "a": "What is zebra?"
+        },
+        {
+          "q": "This antelope drives the famous Serengeti migration.",
+          "a": "What is wildebeest?"
+        },
+        {
+          "q": "This heavy grazer has a square upper lip.",
+          "a": "What is white rhinoceros?"
+        },
+        {
+          "q": "This largest land mammal shapes savanna trees.",
+          "a": "What is African elephant?"
+        },
+        {
+          "q": "This nimble antelope is famous for leaping.",
+          "a": "What is impala?"
+        },
+        {
+          "q": "This stout grazer grazes mostly at night near water.",
+          "a": "What is hippopotamus?"
+        },
+        {
+          "q": "This largest antelope has spiral horns.",
+          "a": "What is eland?"
+        },
+        {
+          "q": "This herd bovid has a heavy boss of horns.",
+          "a": "What is African buffalo?"
+        },
+        {
+          "q": "Grazers vs. browsers partition savanna forage.",
+          "a": "What is niche partitioning?"
+        }
+      ]
+    },
+    {
+      "id": "t18-03",
+      "shortName": "Ocean Mammals",
+      "fullName": "Oceanic Mammals (Whales & Dolphins)",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This largest animal ever known is a baleen whale.",
+          "a": "What is blue whale?"
+        },
+        {
+          "q": "These whales use keratin plates instead of teeth.",
+          "a": "What is baleen whales?"
+        },
+        {
+          "q": "This toothed whale has the largest brain on Earth.",
+          "a": "What is sperm whale?"
+        },
+        {
+          "q": "Dolphins and whales use sound waves to navigate.",
+          "a": "What is echolocation?"
+        },
+        {
+          "q": "This Arctic whale has a long spiral tusk.",
+          "a": "What is narwhal?"
+        },
+        {
+          "q": "This whale is famous for breaching and songs.",
+          "a": "What is humpback whale?"
+        },
+        {
+          "q": "This small porpoise is critically endangered in Mexico.",
+          "a": "What is vaquita?"
+        },
+        {
+          "q": "Blubber insulates marine mammals in cold seas.",
+          "a": "What is blubber?"
+        },
+        {
+          "q": "Cetaceans breathe air through this opening.",
+          "a": "What is blowhole?"
+        },
+        {
+          "q": "This order includes whales, dolphins, and porpoises.",
+          "a": "What is Cetacea?"
+        }
+      ]
+    },
+    {
+      "id": "t18-04",
+      "shortName": "Marsupial Roots",
+      "fullName": "Marsupial Evolution in Australasia",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Marsupials carry young in this anatomical feature.",
+          "a": "What is pouch?"
+        },
+        {
+          "q": "This largest living marsupial hops across Australia.",
+          "a": "What is red kangaroo?"
+        },
+        {
+          "q": "This arboreal marsupial feeds mostly on eucalyptus.",
+          "a": "What is koala?"
+        },
+        {
+          "q": "This cube-poop marsupial burrows in Australia.",
+          "a": "What is wombat?"
+        },
+        {
+          "q": "This island gives its name to a famous carnivorous marsupial.",
+          "a": "What is Tasmania?"
+        },
+        {
+          "q": "The Americas are home to this marsupial order.",
+          "a": "What is opossums?"
+        },
+        {
+          "q": "Marsupial young are born relatively this.",
+          "a": "What is altricial?"
+        },
+        {
+          "q": "Adaptive radiation filled niches in isolation.",
+          "a": "What is isolation?"
+        },
+        {
+          "q": "This bandicoot is an omnivorous Australian marsupial.",
+          "a": "What is bandicoot?"
+        },
+        {
+          "q": "This gliding marsupial is called a sugar glider.",
+          "a": "What is glider?"
+        }
+      ]
+    },
+    {
+      "id": "t18-05",
+      "shortName": "Bird Flyways",
+      "fullName": "Bird Migration Flyways & Navigation",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Migratory routes across continents are called this.",
+          "a": "What is flyways?"
+        },
+        {
+          "q": "Birds sense Earth's magnetic field for orientation.",
+          "a": "What is magnetoreception?"
+        },
+        {
+          "q": "Stopover wetlands refuel migrating shorebirds.",
+          "a": "What is staging sites?"
+        },
+        {
+          "q": "Bandings and GPS tags track seasonal routes.",
+          "a": "What is telemetry?"
+        },
+        {
+          "q": "Light pollution can disorient night migrants.",
+          "a": "What is light pollution?"
+        },
+        {
+          "q": "Soaring raptors ride rising thermal columns.",
+          "a": "What is thermals?"
+        },
+        {
+          "q": "Bar-headed geese fly over high mountain passes.",
+          "a": "What is altitude?"
+        },
+        {
+          "q": "Photoperiod cues trigger pre-migratory restlessness.",
+          "a": "What is Zugunruhe?"
+        },
+        {
+          "q": "Arctic terns log epic pole-to-pole journeys.",
+          "a": "What is Arctic tern?"
+        },
+        {
+          "q": "Flyway treaties protect shared habitats.",
+          "a": "What is conservation?"
+        }
+      ]
+    },
+    {
+      "id": "t18-06",
+      "shortName": "Venom vs. Poison",
+      "fullName": "Venomous vs. Poisonous Amphibians & Reptiles",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Venom is delivered via bite or sting into tissue.",
+          "a": "What is injected?"
+        },
+        {
+          "q": "Poison is absorbed, inhaled, or ingested.",
+          "a": "What is ingested?"
+        },
+        {
+          "q": "Dart frogs acquire skin alkaloids from diet.",
+          "a": "What is alkaloids?"
+        },
+        {
+          "q": "This snake group uses fixed front fangs.",
+          "a": "What is elapids?"
+        },
+        {
+          "q": "Vipers use hinged fangs that fold back.",
+          "a": "What is vipers?"
+        },
+        {
+          "q": "Tetrodotoxin is a potent marine neurotoxin.",
+          "a": "What is tetrodotoxin?"
+        },
+        {
+          "q": "Aposematism advertises toxicity with bright colors.",
+          "a": "What is aposematism?"
+        },
+        {
+          "q": "Antivenom uses antibodies to neutralize toxins.",
+          "a": "What is antivenom?"
+        },
+        {
+          "q": "Komodo dragons have specialized oral glands.",
+          "a": "What is venom glands?"
+        },
+        {
+          "q": "Mimicry lets harmless species copy toxic ones.",
+          "a": "What is Batesian mimicry?"
+        }
+      ]
+    },
+    {
+      "id": "t18-07",
+      "shortName": "Cephalopod Smarts",
+      "fullName": "Cephalopod Intelligence & Physiology",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Octopuses have this many main hearts.",
+          "a": "What is three?"
+        },
+        {
+          "q": "Copper-based hemocyanin gives blood this color.",
+          "a": "What is blue?"
+        },
+        {
+          "q": "Chromatophores change skin color rapidly.",
+          "a": "What is camouflage?"
+        },
+        {
+          "q": "Most neurons in an octopus sit in its arms.",
+          "a": "What is nervous system?"
+        },
+        {
+          "q": "Cuttlefish polarize light reflections.",
+          "a": "What is polarization?"
+        },
+        {
+          "q": "Ink sacs deploy smoke screens to evade predators.",
+          "a": "What is ink?"
+        },
+        {
+          "q": "Jet propulsion expels water through a funnel.",
+          "a": "What is siphon?"
+        },
+        {
+          "q": "Cephalopods lack an internal bony spine.",
+          "a": "What is invertebrates?"
+        },
+        {
+          "q": "Maze and jar tests show problem-solving.",
+          "a": "What is cognition?"
+        },
+        {
+          "q": "Most coleoids have short, semelparous lives.",
+          "a": "What is lifespan?"
+        }
+      ]
+    },
+    {
+      "id": "t18-08",
+      "shortName": "Eusocial Insects",
+      "fullName": "Eusocial Insects & Colony Dynamics",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Ants, termites, and many bees exhibit this social tier.",
+          "a": "What is eusociality?"
+        },
+        {
+          "q": "Reproductive division creates queens and workers.",
+          "a": "What is castes?"
+        },
+        {
+          "q": "Chemical trails rely on these secretions.",
+          "a": "What is pheromones?"
+        },
+        {
+          "q": "Haplodiploidy shapes relatedness in Hymenoptera.",
+          "a": "What is haplodiploidy?"
+        },
+        {
+          "q": "Trophallaxis shares food mouth-to-mouth.",
+          "a": "What is trophallaxis?"
+        },
+        {
+          "q": "Honeybees perform this dance to share nectar spots.",
+          "a": "What is waggle dance?"
+        },
+        {
+          "q": "Fungus-farming ants cultivate crops in nests.",
+          "a": "What is leafcutters?"
+        },
+        {
+          "q": "Termite mounds regulate airflow passively.",
+          "a": "What is ventilation?"
+        },
+        {
+          "q": "Brood care is cooperative across nestmates.",
+          "a": "What is alloparenting?"
+        },
+        {
+          "q": "Colonies act like a single superorganism.",
+          "a": "What is superorganism?"
+        }
+      ]
+    },
+    {
+      "id": "t18-09",
+      "shortName": "Abyssal Invertebrates",
+      "fullName": "Extremophile Deep-Sea Invertebrates",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Giant squid inhabit deep mesopelagic and bathyal zones.",
+          "a": "What is Architeuthis?"
+        },
+        {
+          "q": "Glass sponges build silica skeletons.",
+          "a": "What is hexactinellids?"
+        },
+        {
+          "q": "Comb jellies propel with cilia rows.",
+          "a": "What is ctenophores?"
+        },
+        {
+          "q": "Yeti crabs farm bacteria on setae.",
+          "a": "What is Kiwa?"
+        },
+        {
+          "q": "Hydrostatic pressure crushes air spaces at depth.",
+          "a": "What is pressure?"
+        },
+        {
+          "q": "Marine snow delivers organic detritus downward.",
+          "a": "What is marine snow?"
+        },
+        {
+          "q": "Bioluminescent lures attract prey in darkness.",
+          "a": "What is photophores?"
+        },
+        {
+          "q": "Slow metabolisms conserve scarce energy.",
+          "a": "What is metabolism?"
+        },
+        {
+          "q": "Whale falls sustain years of deep scavengers.",
+          "a": "What is whale fall?"
+        },
+        {
+          "q": "ROV sampling avoids decompression damage.",
+          "a": "What is sampling?"
+        }
+      ]
+    },
+    {
+      "id": "t18-10",
+      "shortName": "Monotreme Biology",
+      "fullName": "Monotreme Reproductive Biology",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Monotremes are the only mammals that lay these.",
+          "a": "What is eggs?"
+        },
+        {
+          "q": "The platypus and echidnas are living monotremes.",
+          "a": "What is platypus?"
+        },
+        {
+          "q": "Electroreception helps platypuses hunt underwater.",
+          "a": "What is bill?"
+        },
+        {
+          "q": "Male platypuses have spurs on hind legs.",
+          "a": "What is venom spurs?"
+        },
+        {
+          "q": "Monotremes lack teats, secreting milk from patches.",
+          "a": "What is milk patch?"
+        },
+        {
+          "q": "Cloaca combines digestive, urinary, and reproductive ducts.",
+          "a": "What is cloaca?"
+        },
+        {
+          "q": "Echidnas have spines formed from modified hair.",
+          "a": "What is spines?"
+        },
+        {
+          "q": "Body temperatures run lower than eutherians.",
+          "a": "What is thermoregulation?"
+        },
+        {
+          "q": "Sex chromosomes in platypuses form chains.",
+          "a": "What is chromosomes?"
+        },
+        {
+          "q": "Fossil roots trace back to the Mesozoic.",
+          "a": "What is evolution?"
+        }
+      ]
+    },
+    {
+      "id": "t18-11",
+      "shortName": "Doodle Animals",
+      "fullName": "Animals That Look Like Crudely Drawn Doodles",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Blobfish look dramatic only when depressurized.",
+          "a": "What is decompression?"
+        },
+        {
+          "q": "Potoos freeze upright to mimic tree branches.",
+          "a": "What is camouflage?"
+        },
+        {
+          "q": "Shoebills have massive clog-shaped bills.",
+          "a": "What is bill?"
+        },
+        {
+          "q": "Axolotls retain larval gills into adulthood.",
+          "a": "What is neoteny?"
+        },
+        {
+          "q": "Sunfish are giant flattened swimmers.",
+          "a": "What is ocean sunfish?"
+        },
+        {
+          "q": "Capibaras are the largest living rodents.",
+          "a": "What is capybara?"
+        },
+        {
+          "q": "Tapirs have flexible proboscis snouts.",
+          "a": "What is snout?"
+        },
+        {
+          "q": "Pangolins wear overlapping keratin scales.",
+          "a": "What is scales?"
+        },
+        {
+          "q": "Proboscis monkeys sport oversized noses.",
+          "a": "What is nose?"
+        },
+        {
+          "q": "Memes turn awkward angles into icons.",
+          "a": "What is framing?"
+        }
+      ]
+    },
+    {
+      "id": "t18-12",
+      "shortName": "Laser Birds",
+      "fullName": "Birds That Sound Exactly Like Laser Blasters",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Mimicry lets some birds copy human or tech sounds.",
+          "a": "What is vocal mimicry?"
+        },
+        {
+          "q": "Syrinx is the vocal organ of birds.",
+          "a": "What is syrinx?"
+        },
+        {
+          "q": "Lyrebirds imitate chainsaws and shutters.",
+          "a": "What is lyrebird?"
+        },
+        {
+          "q": "Acoustic ecology studies soundscapes.",
+          "a": "What is bioacoustics?"
+        },
+        {
+          "q": "Calls warn flocks of aerial predators.",
+          "a": "What is alarm calls?"
+        },
+        {
+          "q": "Spectrograms visualize rapid pitch sweeps.",
+          "a": "What is spectrogram?"
+        },
+        {
+          "q": "Urban noise shifts song frequencies higher.",
+          "a": "What is Lombard effect?"
+        },
+        {
+          "q": "Courtship songs can be complex duets.",
+          "a": "What is duets?"
+        },
+        {
+          "q": "Mockingbirds cycle dozens of motifs.",
+          "a": "What is repertoire?"
+        },
+        {
+          "q": "Recording rigs use parabolic dishes.",
+          "a": "What is parabolic mic?"
+        }
+      ]
+    },
+    {
+      "id": "t18-13",
+      "shortName": "Heiress Hounds",
+      "fullName": "Dogs That Inherited Massive Real Estate Empires",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Pet trusts legally hold funds for care.",
+          "a": "What is pet trust?"
+        },
+        {
+          "q": "Executors oversee invoices and caregivers.",
+          "a": "What is trustee?"
+        },
+        {
+          "q": "Contested wills sometimes spark litigation.",
+          "a": "What is probate?"
+        },
+        {
+          "q": "Microchips verify identity for guardians.",
+          "a": "What is microchip?"
+        },
+        {
+          "q": "Veterinary care tops ongoing budgets.",
+          "a": "What is vet care?"
+        },
+        {
+          "q": "Remainder beneficiaries inherit after pets pass.",
+          "a": "What is remainder?"
+        },
+        {
+          "q": "Estate laws vary across states and nations.",
+          "a": "What is statutes?"
+        },
+        {
+          "q": "Caregivers must account for disbursements.",
+          "a": "What is accounting?"
+        },
+        {
+          "q": "Tabloids inflate headline net-worth numbers.",
+          "a": "What is headlines?"
+        },
+        {
+          "q": "Clear instructions prevent disputes.",
+          "a": "What is drafting?"
+        }
+      ]
+    },
+    {
+      "id": "t18-14",
+      "shortName": "Salaried Animals",
+      "fullName": "Animals on the Payroll of Governments",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Working dogs serve in customs and rescue.",
+          "a": "What is K9?"
+        },
+        {
+          "q": "Falcons deter gulls around airfields.",
+          "a": "What is abatement?"
+        },
+        {
+          "q": "Mouse patrols protect historic archives.",
+          "a": "What is pest control?"
+        },
+        {
+          "q": "Marine mammals assist naval ordnance recovery.",
+          "a": "What is salvage?"
+        },
+        {
+          "q": "Handlers train animals with positive reinforcement.",
+          "a": "What is operant conditioning?"
+        },
+        {
+          "q": "Retirement pensions exist for some service animals.",
+          "a": "What is retirement?"
+        },
+        {
+          "q": "Budget lines cover feed and gear.",
+          "a": "What is procurement?"
+        },
+        {
+          "q": "Uniform badges identify working teams.",
+          "a": "What is credentials?"
+        },
+        {
+          "q": "Veterinary clearances keep units fit.",
+          "a": "What is readiness?"
+        },
+        {
+          "q": "Public relations highlights mascots.",
+          "a": "What is outreach?"
+        }
+      ]
+    },
+    {
+      "id": "t18-15",
+      "shortName": "Mayoral Cats",
+      "fullName": "Cats Who Accidentally Ran for Mayor",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Write-in ballots sometimes crown locals.",
+          "a": "What is write-ins?"
+        },
+        {
+          "q": "Tourism boards embrace viral civic mascots.",
+          "a": "What is branding?"
+        },
+        {
+          "q": "Council members handle ordinances and votes.",
+          "a": "What is ordinances?"
+        },
+        {
+          "q": "Charity drives tie to inaugurations.",
+          "a": "What is charity?"
+        },
+        {
+          "q": "Press profiles boost small-town visibility.",
+          "a": "What is coverage?"
+        },
+        {
+          "q": "Term limits rarely apply to honorary seats.",
+          "a": "What is honorary?"
+        },
+        {
+          "q": "Local shelters benefit from awareness.",
+          "a": "What is adoption?"
+        },
+        {
+          "q": "Campaign posters lean on puns.",
+          "a": "What is slogans?"
+        },
+        {
+          "q": "Town clerks log official tallies.",
+          "a": "What is ballots?"
+        },
+        {
+          "q": "Community pride fuels the joke.",
+          "a": "What is camaraderie?"
+        }
+      ]
+    },
+    {
+      "id": "t18-16",
+      "shortName": "Golfing Wildlife",
+      "fullName": "Wild Animals Crashing Golf Courses",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Water hazards attract turtles and birds.",
+          "a": "What is hazards?"
+        },
+        {
+          "q": "Fairways offer open grass for grazing.",
+          "a": "What is forage?"
+        },
+        {
+          "q": "Local rules govern ball movement near wildlife.",
+          "a": "What is rules of golf?"
+        },
+        {
+          "q": "Alligators are famous course regulars in Florida.",
+          "a": "What is alligators?"
+        },
+        {
+          "q": "Geese leave mess on putting greens.",
+          "a": "What is greens?"
+        },
+        {
+          "q": "Spotters warn players to pause play.",
+          "a": "What is safety?"
+        },
+        {
+          "q": "Habitat buffers border manicured turf.",
+          "a": "What is buffers?"
+        },
+        {
+          "q": "Cameras capture viral fairway standoffs.",
+          "a": "What is broadcasts?"
+        },
+        {
+          "q": "Relocation follows strict wildlife permits.",
+          "a": "What is permits?"
+        },
+        {
+          "q": "Courses balance turf care with ecology.",
+          "a": "What is stewardship?"
+        }
+      ]
+    },
+    {
+      "id": "t18-17",
+      "shortName": "Thieving Birds",
+      "fullName": "Birds That Steal Shiny Objects with Malice",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Corvids include crows, ravens, and magpies.",
+          "a": "What is corvids?"
+        },
+        {
+          "q": "Caching hides food and trinkets from rivals.",
+          "a": "What is caching?"
+        },
+        {
+          "q": "Tool use appears in New Caledonian crows.",
+          "a": "What is tool use?"
+        },
+        {
+          "q": "Social learning spreads habits across flocks.",
+          "a": "What is learning?"
+        },
+        {
+          "q": "Mirror self-recognition tests cognitive traits.",
+          "a": "What is cognition?"
+        },
+        {
+          "q": "Bowerbirds decorate arenas with blue items.",
+          "a": "What is bowerbird?"
+        },
+        {
+          "q": "Territorial defense drives bold raids.",
+          "a": "What is territory?"
+        },
+        {
+          "q": "Secure lids thwart curious beaks.",
+          "a": "What is deterrence?"
+        },
+        {
+          "q": "Urban food scraps subsidize populations.",
+          "a": "What is scavenging?"
+        },
+        {
+          "q": "Field notes track individual birds via bands.",
+          "a": "What is banding?"
+        }
+      ]
+    },
+    {
+      "id": "t18-18",
+      "shortName": "Lethal Aussies",
+      "fullName": "Australian Wildlife Capable of Ending You Instantly",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Box jellyfish pack potent cnidocyte venom.",
+          "a": "What is box jellyfish?"
+        },
+        {
+          "q": "Blue-ringed octopuses carry tetrodotoxin.",
+          "a": "What is blue-ringed?"
+        },
+        {
+          "q": "Inland taipans have highly toxic venom.",
+          "a": "What is taipan?"
+        },
+        {
+          "q": "Saltwater crocodiles are the largest living reptiles.",
+          "a": "What is saltwater croc?"
+        },
+        {
+          "q": "Stonefish camouflage on reefs and sting.",
+          "a": "What is stonefish?"
+        },
+        {
+          "q": "Antivenom stocks sit in coastal hospitals.",
+          "a": "What is antivenom?"
+        },
+        {
+          "q": "Warning signs mark stinger and croc zones.",
+          "a": "What is signage?"
+        },
+        {
+          "q": "Distance is the best defense in the bush.",
+          "a": "What is distance?"
+        },
+        {
+          "q": "First aid for bites differs from stings.",
+          "a": "What is pressure?"
+        },
+        {
+          "q": "Ecosystems rely on every native species.",
+          "a": "What is ecology?"
+        }
+      ]
+    },
+    {
+      "id": "t18-19",
+      "shortName": "Vulgar Courtships",
+      "fullName": "Animals with Obscene Mating Rituals",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Sexual selection drives elaborate displays.",
+          "a": "What is sexual selection?"
+        },
+        {
+          "q": "Birds of paradise perform complex dances.",
+          "a": "What is displays?"
+        },
+        {
+          "q": "Leks gather males for female inspection.",
+          "a": "What is lek?"
+        },
+        {
+          "q": "Nuptial gifts transfer nutrients during mating.",
+          "a": "What is nuptial gift?"
+        },
+        {
+          "q": "Acoustic calls carry across dense jungles.",
+          "a": "What is calls?"
+        },
+        {
+          "q": "Runaway selection exaggerates traits.",
+          "a": "What is Fisherian?"
+        },
+        {
+          "q": "Rival males compete with antlers or song.",
+          "a": "What is competition?"
+        },
+        {
+          "q": "Nest building can be part of courtship.",
+          "a": "What is bowers?"
+        },
+        {
+          "q": "Hormones trigger seasonal shifts.",
+          "a": "What is hormones?"
+        },
+        {
+          "q": "Camera traps document rare behaviors.",
+          "a": "What is camera traps?"
+        }
+      ]
+    },
+    {
+      "id": "t18-20",
+      "shortName": "Zoo Houdinis",
+      "fullName": "Zoo Escape Artists Who Evaded Capture for Months",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Enrichment keeps intelligent animals engaged.",
+          "a": "What is enrichment?"
+        },
+        {
+          "q": "Moats and overhangs deter climbing.",
+          "a": "What is barriers?"
+        },
+        {
+          "q": "Primates and otters test latches cleverly.",
+          "a": "What is problem solving?"
+        },
+        {
+          "q": "Perimeter sensors alert keepers after hours.",
+          "a": "What is sensors?"
+        },
+        {
+          "q": "Humane traps prioritize animal welfare.",
+          "a": "What is welfare?"
+        },
+        {
+          "q": "Habitat redesigns close observed gaps.",
+          "a": "What is redesign?"
+        },
+        {
+          "q": "Accredited zoos share safety lessons.",
+          "a": "What is AZA?"
+        },
+        {
+          "q": "Public updates track search zones.",
+          "a": "What is advisories?"
+        },
+        {
+          "q": "Temperament shapes escape attempts.",
+          "a": "What is curiosity?"
+        },
+        {
+          "q": "Safe recovery remains the primary goal.",
+          "a": "What is recovery?"
+        }
+      ]
+    }
+  ],
+  "number": 18,
+  "description": "Apex predators, marine mammals, and insects mixed with zoo escapes and thieving birds."
+}

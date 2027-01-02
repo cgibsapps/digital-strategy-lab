@@ -1,0 +1,988 @@
+{
+  "themeId": "theme-13",
+  "themeName": "Money, Markets & Fine Print",
+  "categories": [
+    {
+      "id": "t13-01",
+      "shortName": "Currencies & Symbols",
+      "fullName": "World Currencies & Their Symbols",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This currency uses the ¥ symbol in Japan.",
+          "a": "What is the yen?"
+        },
+        {
+          "q": "This currency uses the € symbol across much of Europe.",
+          "a": "What is the euro?"
+        },
+        {
+          "q": "This currency uses the £ symbol in the United Kingdom.",
+          "a": "What is the pound sterling?"
+        },
+        {
+          "q": "This currency uses the ₹ symbol in India.",
+          "a": "What is the rupee?"
+        },
+        {
+          "q": "This currency uses the ₩ symbol in South Korea.",
+          "a": "What is the won?"
+        },
+        {
+          "q": "This currency is used in Switzerland and abbreviated CHF.",
+          "a": "What is the Swiss franc?"
+        },
+        {
+          "q": "This currency is used in Canada and Australia with a dollar sign.",
+          "a": "What is the dollar?"
+        },
+        {
+          "q": "This currency is used in Mexico and abbreviated MXN.",
+          "a": "What is the peso?"
+        },
+        {
+          "q": "This currency is used in Brazil and abbreviated BRL.",
+          "a": "What is the real?"
+        },
+        {
+          "q": "This currency is used in South Africa and abbreviated ZAR.",
+          "a": "What is the rand?"
+        }
+      ]
+    },
+    {
+      "id": "t13-02",
+      "shortName": "The Federal Reserve",
+      "fullName": "The Federal Reserve System",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "The Federal Reserve was created by an act passed in this year.",
+          "a": "What is 1913?"
+        },
+        {
+          "q": "This committee sets the Federal Reserve's target federal funds rate.",
+          "a": "What is the FOMC?"
+        },
+        {
+          "q": "The Federal Reserve System consists of this many regional Reserve Banks.",
+          "a": "What is twelve?"
+        },
+        {
+          "q": "This dual mandate targets maximum employment and price this.",
+          "a": "What is stability?"
+        },
+        {
+          "q": "This rate is the interest rate banks charge each other overnight.",
+          "a": "What is federal funds rate?"
+        },
+        {
+          "q": "Buying government securities to inject liquidity is called this.",
+          "a": "What is open market operations?"
+        },
+        {
+          "q": "The Board of Governors sits in this U.S. capital.",
+          "a": "What is Washington, D.C.?"
+        },
+        {
+          "q": "This term describes the Fed acting as a lender of last resort.",
+          "a": "What is liquidity?"
+        },
+        {
+          "q": "Raising rates is generally used to fight this.",
+          "a": "What is inflation?"
+        },
+        {
+          "q": "The Fed's discount rate is the rate charged at this window.",
+          "a": "What is discount window?"
+        }
+      ]
+    },
+    {
+      "id": "t13-03",
+      "shortName": "Market Indexes",
+      "fullName": "Stock Market Exchanges & Indexes",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This price-weighted index tracks 30 major U.S. companies.",
+          "a": "What is the Dow Jones?"
+        },
+        {
+          "q": "This market-cap-weighted index tracks 500 large U.S. stocks.",
+          "a": "What is the S&P 500?"
+        },
+        {
+          "q": "This exchange is heavily associated with technology and growth stocks.",
+          "a": "What is Nasdaq?"
+        },
+        {
+          "q": "This London index tracks the 100 largest companies on the LSE.",
+          "a": "What is the FTSE 100?"
+        },
+        {
+          "q": "This Tokyo index tracks 225 leading Japanese equities.",
+          "a": "What is the Nikkei 225?"
+        },
+        {
+          "q": "This small-cap U.S. index tracks 2,000 companies.",
+          "a": "What is the Russell 2000?"
+        },
+        {
+          "q": "This German index tracks 40 major blue-chip firms.",
+          "a": "What is the DAX?"
+        },
+        {
+          "q": "This French index tracks 40 leading Euronext Paris stocks.",
+          "a": "What is the CAC 40?"
+        },
+        {
+          "q": "This Hong Kong benchmark tracks major listed firms.",
+          "a": "What is the Hang Seng?"
+        },
+        {
+          "q": "A market drop of 20% or more from highs defines this.",
+          "a": "What is a bear market?"
+        }
+      ]
+    },
+    {
+      "id": "t13-04",
+      "shortName": "Bretton Woods",
+      "fullName": "The Bretton Woods Agreement",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "The 1944 conference took place in this New Hampshire resort.",
+          "a": "What is Bretton Woods?"
+        },
+        {
+          "q": "The system pegged major currencies to this U.S. asset.",
+          "a": "What is the U.S. dollar?"
+        },
+        {
+          "q": "This institution was created to oversee exchange-rate stability.",
+          "a": "What is the IMF?"
+        },
+        {
+          "q": "This institution was created to finance postwar reconstruction.",
+          "a": "What is the World Bank?"
+        },
+        {
+          "q": "The U.S. ended dollar-to-gold convertibility in this year.",
+          "a": "What is 1971?"
+        },
+        {
+          "q": "This British economist played a key role in the negotiations.",
+          "a": "Who is John Maynard Keynes?"
+        },
+        {
+          "q": "This U.S. Treasury official led the American delegation.",
+          "a": "Who is Harry Dexter White?"
+        },
+        {
+          "q": "The post-1971 floating system is known as this.",
+          "a": "What is fiat currency?"
+        },
+        {
+          "q": "Special Drawing Rights are a reserve asset of this fund.",
+          "a": "What is the IMF?"
+        },
+        {
+          "q": "The agreement aimed to avoid competitive this.",
+          "a": "What is devaluations?"
+        }
+      ]
+    },
+    {
+      "id": "t13-05",
+      "shortName": "Bonds & Yields",
+      "fullName": "Bonds, Yields & Interest Rates",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "When bond prices fall, their yields generally do this.",
+          "a": "What is rise?"
+        },
+        {
+          "q": "This U.S. debt security is backed by the federal government.",
+          "a": "What is a Treasury bond?"
+        },
+        {
+          "q": "The face value repaid at maturity is called this.",
+          "a": "What is par value?"
+        },
+        {
+          "q": "The periodic interest payment on a bond is its this.",
+          "a": "What is coupon?"
+        },
+        {
+          "q": "This curve plots yields across maturities from short to long.",
+          "a": "What is the yield curve?"
+        },
+        {
+          "q": "When short-term yields exceed long-term yields, it is this.",
+          "a": "What is inverted?"
+        },
+        {
+          "q": "Bonds rated below investment grade are often called this.",
+          "a": "What is high-yield?"
+        },
+        {
+          "q": "Interest from these bonds is often federally tax-exempt.",
+          "a": "What is municipal bonds?"
+        },
+        {
+          "q": "This risk reflects a borrower failing to pay on time.",
+          "a": "What is default risk?"
+        },
+        {
+          "q": "This metric estimates bond price sensitivity to rate changes.",
+          "a": "What is duration?"
+        }
+      ]
+    },
+    {
+      "id": "t13-06",
+      "shortName": "Financial Panics",
+      "fullName": "Great Depressions & Global Panics",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "The Wall Street crash of October 1929 kicked off this era.",
+          "a": "What is the Great Depression?"
+        },
+        {
+          "q": "This 2007 to 2008 crisis centered on U.S. housing and credit.",
+          "a": "What is the Great Recession?"
+        },
+        {
+          "q": "This 1997 crisis began in Thailand and spread across Asia.",
+          "a": "What is the Asian financial crisis?"
+        },
+        {
+          "q": "Bank runs occur when depositors rush to withdraw this.",
+          "a": "What is cash?"
+        },
+        {
+          "q": "This U.S. agency insures bank deposits up to a limit.",
+          "a": "What is the FDIC?"
+        },
+        {
+          "q": "The 1873 panic affected both Europe and North America.",
+          "a": "What is Long Depression?"
+        },
+        {
+          "q": "This 1907 panic helped spur creation of the Federal Reserve.",
+          "a": "What is Panic of 1907?"
+        },
+        {
+          "q": "A sudden freeze in interbank lending is a credit this.",
+          "a": "What is credit crunch?"
+        },
+        {
+          "q": "Selling assets into falling markets can trigger this spiral.",
+          "a": "What is fire sale?"
+        },
+        {
+          "q": "Central banks cut rates to restore this.",
+          "a": "What is liquidity?"
+        }
+      ]
+    },
+    {
+      "id": "t13-07",
+      "shortName": "Tort & Consideration",
+      "fullName": "Contract Law: Tort vs. Consideration",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "In contract law, this is the bargained-for exchange of value.",
+          "a": "What is consideration?"
+        },
+        {
+          "q": "A tort is primarily a civil wrong outside of this.",
+          "a": "What is contract?"
+        },
+        {
+          "q": "Negligence requires duty, breach, causation, and this.",
+          "a": "What is damages?"
+        },
+        {
+          "q": "A promise to make a gift generally lacks this element.",
+          "a": "What is consideration?"
+        },
+        {
+          "q": "Strict liability applies regardless of this mental state.",
+          "a": "What is fault?"
+        },
+        {
+          "q": "Defamation is a tort split into libel and this.",
+          "a": "What is slander?"
+        },
+        {
+          "q": "Offer, acceptance, and consideration form basic this.",
+          "a": "What is contract formation?"
+        },
+        {
+          "q": "Liquidated damages estimate harm in advance of this.",
+          "a": "What is breach?"
+        },
+        {
+          "q": "Vicarious liability holds employers for employees' acts in scope.",
+          "a": "What is respondeat superior?"
+        },
+        {
+          "q": "Equitable remedies include injunctions and specific this.",
+          "a": "What is performance?"
+        }
+      ]
+    },
+    {
+      "id": "t13-08",
+      "shortName": "Tulip Mania",
+      "fullName": "The Dutch Tulip Mania (1637)",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Tulip mania peaked in the 1630s in this country.",
+          "a": "What is the Netherlands?"
+        },
+        {
+          "q": "Bulbs were often traded using forward or this contract.",
+          "a": "What is futures?"
+        },
+        {
+          "q": "Striped 'broken' bulbs owed their look to a plant this.",
+          "a": "What is virus?"
+        },
+        {
+          "q": "The boom is a classic textbook example of a market this.",
+          "a": "What is bubble?"
+        },
+        {
+          "q": "Harlem and Amsterdam were major bulb trading centers.",
+          "a": "What is Amsterdam?"
+        },
+        {
+          "q": "Prices collapsed sharply in February of this year.",
+          "a": "What is 1637?"
+        },
+        {
+          "q": "Economists still debate how widespread the crash was.",
+          "a": "What is historiography?"
+        },
+        {
+          "q": "Charles Mackay popularized the tale in an 1841 book.",
+          "a": "What is Extraordinary Popular Delusions?"
+        },
+        {
+          "q": "Bulbs are planted in autumn to bloom in this season.",
+          "a": "What is spring?"
+        },
+        {
+          "q": "Speculative manias often pair leverage with narratives.",
+          "a": "What is euphoria?"
+        }
+      ]
+    },
+    {
+      "id": "t13-09",
+      "shortName": "High-Frequency Trading",
+      "fullName": "High-Frequency Trading & Market Making",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "HFT firms co-locate servers near exchange matching this.",
+          "a": "What is engines?"
+        },
+        {
+          "q": "Latency in HFT is often measured in these tiny units.",
+          "a": "What is microseconds?"
+        },
+        {
+          "q": "Market makers quote both bid and this price.",
+          "a": "What is ask?"
+        },
+        {
+          "q": "The spread is the difference between bid and this.",
+          "a": "What is ask?"
+        },
+        {
+          "q": "Microwave and fiber links cut signal travel this.",
+          "a": "What is latency?"
+        },
+        {
+          "q": "Spoofing and layering are examples of prohibited this.",
+          "a": "What is manipulation?"
+        },
+        {
+          "q": "Limit order books track resting buy and sell this.",
+          "a": "What is orders?"
+        },
+        {
+          "q": "Circuit breakers pause trading during extreme this.",
+          "a": "What is volatility?"
+        },
+        {
+          "q": "Adverse selection hurts liquidity providers who are slow.",
+          "a": "What is adverse selection?"
+        },
+        {
+          "q": "Reg NMS governs order routing across U.S. stock venues.",
+          "a": "What is Reg NMS?"
+        }
+      ]
+    },
+    {
+      "id": "t13-10",
+      "shortName": "Basel Accords",
+      "fullName": "Basel Accords & Capital Requirements",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "The accords are named after this Swiss city.",
+          "a": "What is Basel?"
+        },
+        {
+          "q": "They are developed under the Bank for International this.",
+          "a": "What is Settlements?"
+        },
+        {
+          "q": "Basel III raised minimum common equity tier-one this.",
+          "a": "What is capital ratios?"
+        },
+        {
+          "q": "Risk-weighted assets adjust balance sheets by this.",
+          "a": "What is risk?"
+        },
+        {
+          "q": "LCR measures short-term funding resilience.",
+          "a": "What is Liquidity Coverage Ratio?"
+        },
+        {
+          "q": "NSFR targets longer-term structural funding.",
+          "a": "What is Net Stable Funding Ratio?"
+        },
+        {
+          "q": "Stress tests evaluate banks under severe macro this.",
+          "a": "What is shocks?"
+        },
+        {
+          "q": "Leverage ratios cap exposure without risk weights.",
+          "a": "What is leverage ratio?"
+        },
+        {
+          "q": "G-SIBs face extra capital surcharges for systemic this.",
+          "a": "What is importance?"
+        },
+        {
+          "q": "National regulators implement accords via local rules.",
+          "a": "What is supervision?"
+        }
+      ]
+    },
+    {
+      "id": "t13-11",
+      "shortName": "Broke Heirs",
+      "fullName": "Rich Heirs Who Blew Everything Immediately",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "A spendthrift trust limits how fast beneficiaries access this.",
+          "a": "What is principal?"
+        },
+        {
+          "q": "Inheritance taxes vary widely by this jurisdiction.",
+          "a": "What is country?"
+        },
+        {
+          "q": "Lifestyle creep often outpaces even large payouts.",
+          "a": "What is spending?"
+        },
+        {
+          "q": "Executors manage estates during this court process.",
+          "a": "What is probate?"
+        },
+        {
+          "q": "Illiquid assets like estates can be hard to sell fast.",
+          "a": "What is liquidity?"
+        },
+        {
+          "q": "Financial advisors push budgeting after windfalls.",
+          "a": "What is windfalls?"
+        },
+        {
+          "q": "Family offices coordinate taxes and investments.",
+          "a": "What is family office?"
+        },
+        {
+          "q": "Prenups and trusts protect multigenerational plans.",
+          "a": "What is estate planning?"
+        },
+        {
+          "q": "Uninsured luxury purchases drain cash quickly.",
+          "a": "What is depreciation?"
+        },
+        {
+          "q": "Public scandals follow high-profile bankruptcies.",
+          "a": "What is bankruptcy?"
+        }
+      ]
+    },
+    {
+      "id": "t13-12",
+      "shortName": "Teen Scammers",
+      "fullName": "Financial Scams Run by Teenagers",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Social engineering exploits trust rather than code.",
+          "a": "What is social engineering?"
+        },
+        {
+          "q": "Phishing lures victims with fake login pages.",
+          "a": "What is phishing?"
+        },
+        {
+          "q": "Two-factor codes block many account takeovers.",
+          "a": "What is 2FA?"
+        },
+        {
+          "q": "SIM swapping hijacks SMS-based recovery.",
+          "a": "What is SIM swapping?"
+        },
+        {
+          "q": "Chargebacks can reverse unauthorized card payments.",
+          "a": "What is chargebacks?"
+        },
+        {
+          "q": "Law enforcement tracks digital trails via forensics.",
+          "a": "What is cybercrime?"
+        },
+        {
+          "q": "Pump-and-dump schemes inflate thin assets.",
+          "a": "What is pump and dump?"
+        },
+        {
+          "q": "Platform moderation removes fraudulent listings.",
+          "a": "What is moderation?"
+        },
+        {
+          "q": "Restitution orders aim to repay victims.",
+          "a": "What is restitution?"
+        },
+        {
+          "q": "Password managers stop credential reuse.",
+          "a": "What is password managers?"
+        }
+      ]
+    },
+    {
+      "id": "t13-13",
+      "shortName": "Tax Write-Offs",
+      "fullName": "Things People Tried to Write Off on Their Taxes",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "In the U.S., this agency audits returns.",
+          "a": "What is the IRS?"
+        },
+        {
+          "q": "Deductions lower taxable this rather than tax directly.",
+          "a": "What is income?"
+        },
+        {
+          "q": "Credits reduce the tax bill dollar for this.",
+          "a": "What is dollar?"
+        },
+        {
+          "q": "Home office rules require regular and exclusive this.",
+          "a": "What is use?"
+        },
+        {
+          "q": "Receipts back up claimed business expenses.",
+          "a": "What is documentation?"
+        },
+        {
+          "q": "Taking the standard deduction skips itemizing this.",
+          "a": "What is itemized deductions?"
+        },
+        {
+          "q": "Hobby losses generally cannot offset other income.",
+          "a": "What is hobby rules?"
+        },
+        {
+          "q": "Audits often flag outsized charitable claims.",
+          "a": "What is red flags?"
+        },
+        {
+          "q": "Filing extensions delay paperwork, not payment.",
+          "a": "What is deadlines?"
+        },
+        {
+          "q": "CPAs and EAs help taxpayers navigate codes.",
+          "a": "What is tax pros?"
+        }
+      ]
+    },
+    {
+      "id": "t13-14",
+      "shortName": "Unread Terms",
+      "fullName": "Terms of Service Agreements Nobody Ever Read",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Clicking 'I agree' without scrolling is common online.",
+          "a": "What is clickwrap?"
+        },
+        {
+          "q": "Mandatory arbitration shifts disputes out of court.",
+          "a": "What is arbitration?"
+        },
+        {
+          "q": "Class-action waivers limit group lawsuits.",
+          "a": "What is waivers?"
+        },
+        {
+          "q": "Privacy policies explain data collection and sharing.",
+          "a": "What is privacy policy?"
+        },
+        {
+          "q": "Auto-renewal clauses bill cards until canceled.",
+          "a": "What is subscriptions?"
+        },
+        {
+          "q": "Force majeure excuses delays from extreme events.",
+          "a": "What is force majeure?"
+        },
+        {
+          "q": "Choice-of-law clauses pick governing jurisdictions.",
+          "a": "What is venue?"
+        },
+        {
+          "q": "Updates often take effect after notice.",
+          "a": "What is amendments?"
+        },
+        {
+          "q": "Plain-language summaries aim to improve clarity.",
+          "a": "What is transparency?"
+        },
+        {
+          "q": "Regulators scrutinize dark patterns in sign-ups.",
+          "a": "What is dark patterns?"
+        }
+      ]
+    },
+    {
+      "id": "t13-15",
+      "shortName": "Cheap Billionaires",
+      "fullName": "Billionaires With Cheapskate Habits",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Warren Buffett is famous for living simply in Omaha.",
+          "a": "Who is Warren Buffett?"
+        },
+        {
+          "q": "Index funds keep fees low compared to active funds.",
+          "a": "What is expense ratios?"
+        },
+        {
+          "q": "Coupons and thrift habits persist across wealth tiers.",
+          "a": "What is frugality?"
+        },
+        {
+          "q": "Corporate jets vs. commercial flights spark debates.",
+          "a": "What is travel?"
+        },
+        {
+          "q": "Compound interest rewards restraint over decades.",
+          "a": "What is compounding?"
+        },
+        {
+          "q": "Philanthropy pledges shift wealth toward foundations.",
+          "a": "What is foundations?"
+        },
+        {
+          "q": "Tax strategy differs from everyday penny-pinching.",
+          "a": "What is tax planning?"
+        },
+        {
+          "q": "Modest cars sometimes become part of a brand.",
+          "a": "What is image?"
+        },
+        {
+          "q": "Overhead costs are tracked closely by CFOs.",
+          "a": "What is overhead?"
+        },
+        {
+          "q": "Wealth preservation focuses on risk management.",
+          "a": "What is preservation?"
+        }
+      ]
+    },
+    {
+      "id": "t13-16",
+      "shortName": "Livestock Ponzis",
+      "fullName": "Absurd Ponzi Schemes Involving Livestock",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Ponzi schemes pay early investors using new deposits.",
+          "a": "What is Ponzi scheme?"
+        },
+        {
+          "q": "Named after Charles Ponzi, it peaked in the 1920s.",
+          "a": "Who is Charles Ponzi?"
+        },
+        {
+          "q": "Unsustainably high guaranteed returns are a red flag.",
+          "a": "What is red flag?"
+        },
+        {
+          "q": "Auditors check physical inventory to spot fraud.",
+          "a": "What is verification?"
+        },
+        {
+          "q": "Regulators issue cease-and-desist orders to halt them.",
+          "a": "What is enforcement?"
+        },
+        {
+          "q": "Receiverships wind down seized assets.",
+          "a": "What is receivership?"
+        },
+        {
+          "q": "Tulip and cattle syndicates both face disease risk.",
+          "a": "What is mortality?"
+        },
+        {
+          "q": "Independent custodians separate client funds.",
+          "a": "What is custody?"
+        },
+        {
+          "q": "Whistleblowers often expose missing ledgers.",
+          "a": "What is tips?"
+        },
+        {
+          "q": "Clawbacks recover funds from insiders.",
+          "a": "What is clawbacks?"
+        }
+      ]
+    },
+    {
+      "id": "t13-17",
+      "shortName": "Meme Coins",
+      "fullName": "Cryptocurrencies Created Entirely as Memes",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This Shiba Inu token started as a joke in 2013.",
+          "a": "What is Dogecoin?"
+        },
+        {
+          "q": "Most meme coins lack a hard supply cap.",
+          "a": "What is tokenomics?"
+        },
+        {
+          "q": "Social media sentiment drives sharp price swings.",
+          "a": "What is volatility?"
+        },
+        {
+          "q": "Liquidity pools on DEXs enable instant swaps.",
+          "a": "What is AMM?"
+        },
+        {
+          "q": "Rug pulls drain liquidity and abandon projects.",
+          "a": "What is rug pull?"
+        },
+        {
+          "q": "Block explorers track public wallet transfers.",
+          "a": "What is blockchain?"
+        },
+        {
+          "q": "Gas fees pay validators on smart-contract chains.",
+          "a": "What is gas?"
+        },
+        {
+          "q": "Smart contracts execute code without intermediaries.",
+          "a": "What is smart contracts?"
+        },
+        {
+          "q": "Hardware wallets store private keys offline.",
+          "a": "What is cold storage?"
+        },
+        {
+          "q": "Market cap equals price times circulating supply.",
+          "a": "What is market cap?"
+        }
+      ]
+    },
+    {
+      "id": "t13-18",
+      "shortName": "Legal Loopholes",
+      "fullName": "Wild Legal Loopholes People Actually Exploited",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Tax shelters use statutory deductions and structures.",
+          "a": "What is tax avoidance?"
+        },
+        {
+          "q": "Shell companies can obscure beneficial ownership.",
+          "a": "What is beneficial owners?"
+        },
+        {
+          "q": "Jurisdiction shopping seeks favorable courts.",
+          "a": "What is forum shopping?"
+        },
+        {
+          "q": "Grandfather clauses exempt older operations.",
+          "a": "What is grandfathering?"
+        },
+        {
+          "q": "Statutory drafting gaps are patched by amendments.",
+          "a": "What is legislation?"
+        },
+        {
+          "q": "Safe harbors protect good-faith compliance.",
+          "a": "What is safe harbor?"
+        },
+        {
+          "q": "Evasion crosses the line into illegal acts.",
+          "a": "What is tax evasion?"
+        },
+        {
+          "q": "Sunset provisions expire rules automatically.",
+          "a": "What is sunset clause?"
+        },
+        {
+          "q": "Regulatory arbitrage exploits rule differences.",
+          "a": "What is arbitrage?"
+        },
+        {
+          "q": "Precedent shapes how judges read statutes.",
+          "a": "What is precedent?"
+        }
+      ]
+    },
+    {
+      "id": "t13-19",
+      "shortName": "Bad Counterfeits",
+      "fullName": "Counterfeits That Were Way Too Obvious",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Watermarks and security threads deter bill copiers.",
+          "a": "What is anti-counterfeiting?"
+        },
+        {
+          "q": "Intaglio printing gives real bills raised ink.",
+          "a": "What is intaglio?"
+        },
+        {
+          "q": "UV ink reveals hidden markings under blacklight.",
+          "a": "What is UV security?"
+        },
+        {
+          "q": "Serial number checks catch duplicated notes.",
+          "a": "What is serial numbers?"
+        },
+        {
+          "q": "Secret Service investigates U.S. currency counterfeiting.",
+          "a": "What is Secret Service?"
+        },
+        {
+          "q": "Microprinting blurs into lines on cheap copies.",
+          "a": "What is microprinting?"
+        },
+        {
+          "q": "Color-shifting ink changes hue when tilted.",
+          "a": "What is OVI?"
+        },
+        {
+          "q": "Paper cotton-linen blends feel distinct from wood pulp.",
+          "a": "What is substrate?"
+        },
+        {
+          "q": "Counterfeit detectors test conductivity or optics.",
+          "a": "What is pens?"
+        },
+        {
+          "q": "Forgery statutes carry steep federal penalties.",
+          "a": "What is felony?"
+        }
+      ]
+    },
+    {
+      "id": "t13-20",
+      "shortName": "Fat Finger Trades",
+      "fullName": "Wall Street Traders Who Lost Billions on Finger Slips",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "A 'fat finger' error enters a wrong quantity or price.",
+          "a": "What is fat finger?"
+        },
+        {
+          "q": "Pre-trade collars block orders far from market.",
+          "a": "What is price collars?"
+        },
+        {
+          "q": "Erroneous trades can sometimes be busted by venues.",
+          "a": "What is clearly erroneous?"
+        },
+        {
+          "q": "Decimal placement mistakes multiply notional size.",
+          "a": "What is decimal error?"
+        },
+        {
+          "q": "Algo kill switches halt runaway bots.",
+          "a": "What is kill switch?"
+        },
+        {
+          "q": "Confirmation prompts guard manual blotters.",
+          "a": "What is confirmation?"
+        },
+        {
+          "q": "Margin calls follow sudden losses.",
+          "a": "What is margin call?"
+        },
+        {
+          "q": "Risk limits cap exposure per trader.",
+          "a": "What is risk limits?"
+        },
+        {
+          "q": "Post-trade reconciliation catches mismatches.",
+          "a": "What is reconciliation?"
+        },
+        {
+          "q": "Audit trails reconstruct every keystroke.",
+          "a": "What is FIX logs?"
+        }
+      ]
+    }
+  ],
+  "number": 13,
+  "description": "Currencies, central banks, and markets alongside tax write offs, scams, and loopholes."
+}

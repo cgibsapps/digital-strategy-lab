@@ -1,0 +1,988 @@
+{
+  "themeId": "theme-20",
+  "themeName": "Beliefs, Myths & Rituals",
+  "categories": [
+    {
+      "id": "t20-01",
+      "shortName": "Olympian Gods",
+      "fullName": "The Greek & Roman Olympian Gods",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "King of the gods and sky in Greek myth.",
+          "a": "Who is Zeus?"
+        },
+        {
+          "q": "Goddess of wisdom and warfare strategy.",
+          "a": "Who is Athena?"
+        },
+        {
+          "q": "God of the sea and earthquakes.",
+          "a": "Who is Poseidon?"
+        },
+        {
+          "q": "Roman counterpart to Zeus.",
+          "a": "Who is Jupiter?"
+        },
+        {
+          "q": "Goddess of love and beauty in Greek myth.",
+          "a": "Who is Aphrodite?"
+        },
+        {
+          "q": "God of music, prophecy, and light.",
+          "a": "Who is Apollo?"
+        },
+        {
+          "q": "Goddess of the hunt and moon.",
+          "a": "Who is Artemis?"
+        },
+        {
+          "q": "Messenger god with winged sandals.",
+          "a": "Who is Hermes?"
+        },
+        {
+          "q": "God of war in Greek mythology.",
+          "a": "Who is Ares?"
+        },
+        {
+          "q": "Blacksmith god of fire and forge.",
+          "a": "Who is Hephaestus?"
+        }
+      ]
+    },
+    {
+      "id": "t20-02",
+      "shortName": "Sacred Texts",
+      "fullName": "Major World Religions & Holy Books",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "The Quran is the central religious text of this faith.",
+          "a": "What is Islam?"
+        },
+        {
+          "q": "The Torah forms the first five books of this.",
+          "a": "What is Hebrew Bible?"
+        },
+        {
+          "q": "The Vedas are ancient scriptures of this tradition.",
+          "a": "What is Hinduism?"
+        },
+        {
+          "q": "The Tipitaka is a major canon in this tradition.",
+          "a": "What is Buddhism?"
+        },
+        {
+          "q": "The Guru Granth Sahib is central to this faith.",
+          "a": "What is Sikhism?"
+        },
+        {
+          "q": "The New Testament accompanies the Old in this faith.",
+          "a": "What is Christianity?"
+        },
+        {
+          "q": "The Tanakh is an acronym for this scripture.",
+          "a": "What is Hebrew Bible?"
+        },
+        {
+          "q": "The Bhagavad Gita is part of the Mahabharata.",
+          "a": "What is Mahabharata?"
+        },
+        {
+          "q": "Commentaries and oral traditions interpret texts.",
+          "a": "What is exegesis?"
+        },
+        {
+          "q": "Liturgies draw readings from sacred canons.",
+          "a": "What is liturgy?"
+        }
+      ]
+    },
+    {
+      "id": "t20-03",
+      "shortName": "Norse Mythos",
+      "fullName": "Norse Mythological Realms & Figures",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "One-eyed allfather who rules Asgard.",
+          "a": "Who is Odin?"
+        },
+        {
+          "q": "Thunder god who wields Mjölnir.",
+          "a": "Who is Thor?"
+        },
+        {
+          "q": "Trickster figure tied to Ragnarok.",
+          "a": "Who is Loki?"
+        },
+        {
+          "q": "World tree connecting the nine realms.",
+          "a": "What is Yggdrasil?"
+        },
+        {
+          "q": "Hall of slain warriors in Asgard.",
+          "a": "What is Valhalla?"
+        },
+        {
+          "q": "End-of-the-world battle in Norse myth.",
+          "a": "What is Ragnarök?"
+        },
+        {
+          "q": "Rainbow bridge linking Midgard and Asgard.",
+          "a": "What is Bifröst?"
+        },
+        {
+          "q": "Realm of humans in Norse cosmology.",
+          "a": "What is Midgard?"
+        },
+        {
+          "q": "Goddess of love, fertility, and seiðr.",
+          "a": "Who is Freyja?"
+        },
+        {
+          "q": "Poetic and Prose Eddas preserve much lore.",
+          "a": "What is the Eddas?"
+        }
+      ]
+    },
+    {
+      "id": "t20-04",
+      "shortName": "Pillars of Islam",
+      "fullName": "The Five Pillars of Islam",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Declaration of faith is called this.",
+          "a": "What is Shahada?"
+        },
+        {
+          "q": "Ritual prayer performed five times daily.",
+          "a": "What is Salat?"
+        },
+        {
+          "q": "Obligatory almsgiving to support those in need.",
+          "a": "What is Zakat?"
+        },
+        {
+          "q": "Fasting during the month of Ramadan.",
+          "a": "What is Sawm?"
+        },
+        {
+          "q": "Pilgrimage to Mecca at least once if able.",
+          "a": "What is Hajj?"
+        },
+        {
+          "q": "The five pillars total this number.",
+          "a": "What is five?"
+        },
+        {
+          "q": "Direction of prayer toward the Kaaba.",
+          "a": "What is qibla?"
+        },
+        {
+          "q": "Ramadan follows this lunar calendar.",
+          "a": "What is Hijri?"
+        },
+        {
+          "q": "Community Friday congregational prayer is Jumu'ah.",
+          "a": "What is Jumu'ah?"
+        },
+        {
+          "q": "Charity also includes voluntary Sadaqah.",
+          "a": "What is Sadaqah?"
+        }
+      ]
+    },
+    {
+      "id": "t20-05",
+      "shortName": "Hindu Deities",
+      "fullName": "Hindu Deities & Avatars",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Preserver deity whose avatars include Rama and Krishna.",
+          "a": "Who is Vishnu?"
+        },
+        {
+          "q": "Deity often associated with yoga, dance, and transformation.",
+          "a": "Who is Shiva?"
+        },
+        {
+          "q": "Elephant-headed remover of obstacles.",
+          "a": "Who is Ganesha?"
+        },
+        {
+          "q": "Goddess of wisdom, music, and arts.",
+          "a": "Who is Saraswati?"
+        },
+        {
+          "q": "Goddess of wealth and fortune.",
+          "a": "Who is Lakshmi?"
+        },
+        {
+          "q": "Hero of the Ramayana and avatar of Vishnu.",
+          "a": "Who is Rama?"
+        },
+        {
+          "q": "Charioteer of Arjuna in the Bhagavad Gita.",
+          "a": "Who is Krishna?"
+        },
+        {
+          "q": "Divine feminine energy in Shaktism.",
+          "a": "What is Shakti?"
+        },
+        {
+          "q": "Devotional worship is known as this.",
+          "a": "What is bhakti?"
+        },
+        {
+          "q": "Mandirs house sacred murtis.",
+          "a": "What is temples?"
+        }
+      ]
+    },
+    {
+      "id": "t20-06",
+      "shortName": "The Reformation",
+      "fullName": "The Reformation & Martin Luther",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "In 1517, he posted 95 Theses in Wittenberg.",
+          "a": "Who is Martin Luther?"
+        },
+        {
+          "q": "Movable-type printing spread pamphlets fast.",
+          "a": "What is printing press?"
+        },
+        {
+          "q": "Sale of these certificates sparked major protest.",
+          "a": "What is indulgences?"
+        },
+        {
+          "q": "Swiss reformer associated with Geneva.",
+          "a": "Who is John Calvin?"
+        },
+        {
+          "q": "English Act of Supremacy reshaped church allegiance.",
+          "a": "What is 1534?"
+        },
+        {
+          "q": "Solus Christus and sola scriptura are core slogans.",
+          "a": "What is solae?"
+        },
+        {
+          "q": "The Council of Trent anchored Counter-Reformation.",
+          "a": "What is Trent?"
+        },
+        {
+          "q": "Peace of Augsburg eased German conflict in 1555.",
+          "a": "What is Augsburg?"
+        },
+        {
+          "q": "Vernacular translations expanded literacy.",
+          "a": "What is translations?"
+        },
+        {
+          "q": "Denominations multiplied across Europe.",
+          "a": "What is Protestantism?"
+        }
+      ]
+    },
+    {
+      "id": "t20-07",
+      "shortName": "Egyptian Funerary",
+      "fullName": "Egyptian Funerary Texts & Osiris",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "God of the afterlife and resurrection.",
+          "a": "Who is Osiris?"
+        },
+        {
+          "q": "Spells guiding souls through the underworld.",
+          "a": "What is Book of the Dead?"
+        },
+        {
+          "q": "Canopic jars stored preserved internal organs.",
+          "a": "What is canopic jars?"
+        },
+        {
+          "q": "Natron salts desiccated bodies in mummification.",
+          "a": "What is natron?"
+        },
+        {
+          "q": "Heart was weighed against Ma'at's feather.",
+          "a": "What is feather of truth?"
+        },
+        {
+          "q": "Shabti figurines served the deceased in afterlife.",
+          "a": "What is ushabti?"
+        },
+        {
+          "q": "Cartouches enclosed royal names in hieroglyphs.",
+          "a": "What is cartouche?"
+        },
+        {
+          "q": "Valley of the Kings held New Kingdom tombs.",
+          "a": "What is Valley of the Kings?"
+        },
+        {
+          "q": "Anubis guided embalming and jackal rites.",
+          "a": "Who is Anubis?"
+        },
+        {
+          "q": "Tomb murals depicted offerings and journeys.",
+          "a": "What is reliefs?"
+        }
+      ]
+    },
+    {
+      "id": "t20-08",
+      "shortName": "Council of Nicaea",
+      "fullName": "The Council of Nicaea & Early Heresies",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Convened in 325 AD under this emperor.",
+          "a": "Who is Constantine?"
+        },
+        {
+          "q": "Modern Turkey hosts the ancient site of Nicaea.",
+          "a": "What is İznik?"
+        },
+        {
+          "q": "It addressed disputes over Christ's nature and Arianism.",
+          "a": "What is Arianism?"
+        },
+        {
+          "q": "The resulting statement of faith is this creed.",
+          "a": "What is Nicene Creed?"
+        },
+        {
+          "q": "Easter calculation rules were also discussed.",
+          "a": "What is Easter?"
+        },
+        {
+          "q": "Bishops gathered from across the empire.",
+          "a": "What is synod?"
+        },
+        {
+          "q": "Homoousios describes being of one substance.",
+          "a": "What is consubstantial?"
+        },
+        {
+          "q": "Canon law set ecclesiastical standards.",
+          "a": "What is canons?"
+        },
+        {
+          "q": "Later councils refined Trinitarian language.",
+          "a": "What is Chalcedon?"
+        },
+        {
+          "q": "Creeds served as doctrinal benchmarks.",
+          "a": "What is orthodoxy?"
+        }
+      ]
+    },
+    {
+      "id": "t20-09",
+      "shortName": "Zoroastrianism",
+      "fullName": "Zoroastrian Dualism & Sacred Fires",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Supreme creator deity in Zoroastrianism.",
+          "a": "Who is Ahura Mazda?"
+        },
+        {
+          "q": "Ancient prophet who gave the faith its name.",
+          "a": "Who is Zoroaster?"
+        },
+        {
+          "q": "Collection of sacred texts in Avestan.",
+          "a": "What is Avesta?"
+        },
+        {
+          "q": "Eternal flames burn in fire temples.",
+          "a": "What is Atash?"
+        },
+        {
+          "q": "Cosmic struggle pits Asha against Druj.",
+          "a": "What is dualism?"
+        },
+        {
+          "q": "Good thoughts, good words, good deeds.",
+          "a": "What is ethics?"
+        },
+        {
+          "q": "Nowruz marks the spring equinox in traditions.",
+          "a": "What is Nowruz?"
+        },
+        {
+          "q": "Historical roots lie in ancient Persia.",
+          "a": "What is Persia?"
+        },
+        {
+          "q": "Tower of Silence traditions exist in parts of diaspora.",
+          "a": "What is funerary?"
+        },
+        {
+          "q": "Parsis live largely in India and diaspora.",
+          "a": "What is Parsis?"
+        }
+      ]
+    },
+    {
+      "id": "t20-10",
+      "shortName": "Mesoamerican Cosmos",
+      "fullName": "Comparative Mesoamerican Cosmologies",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Feathered serpent deity in Aztec and Maya lore.",
+          "a": "Who is Quetzalcoatl?"
+        },
+        {
+          "q": "260-day ritual calendar used across Mesoamerica.",
+          "a": "What is Tzolkin?"
+        },
+        {
+          "q": "Ballgames carried mythic and political stakes.",
+          "a": "What is Mesoamerican ballgame?"
+        },
+        {
+          "q": "Step pyramids anchored ceremonial centers.",
+          "a": "What is pyramids?"
+        },
+        {
+          "q": "Maize held central creation significance.",
+          "a": "What is maize?"
+        },
+        {
+          "q": "Cenotes served as sacred water portals in Yucatán.",
+          "a": "What is cenotes?"
+        },
+        {
+          "q": "Codices folded bark paper into screen books.",
+          "a": "What is codices?"
+        },
+        {
+          "q": "Obsidian and jade prized for ritual craft.",
+          "a": "What is jade?"
+        },
+        {
+          "q": "Observatories aligned with solstices and Venus.",
+          "a": "What is astronomy?"
+        },
+        {
+          "q": "Oral histories survived alongside glyphs.",
+          "a": "What is syncretism?"
+        }
+      ]
+    },
+    {
+      "id": "t20-11",
+      "shortName": "Avian Gods",
+      "fullName": "Mythological Gods Who Kept Getting Turned into Birds",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Shape-shifting myths span Greek and Norse tales.",
+          "a": "What is metamorphosis?"
+        },
+        {
+          "q": "Owls symbolize wisdom alongside Athena.",
+          "a": "What is owl?"
+        },
+        {
+          "q": "Ravens perch beside Odin in lore.",
+          "a": "What is ravens?"
+        },
+        {
+          "q": "Eagles represent sky sovereignty in many pantheons.",
+          "a": "What is eagle?"
+        },
+        {
+          "q": "Swans and doves appear in love myths.",
+          "a": "What is swan?"
+        },
+        {
+          "q": "Phoenixes renew themselves from ash.",
+          "a": "What is phoenix?"
+        },
+        {
+          "q": "Augurs read flight paths as omens.",
+          "a": "What is augury?"
+        },
+        {
+          "q": "Feather cloaks carry flight magic in tales.",
+          "a": "What is feathers?"
+        },
+        {
+          "q": "Ibis associates with Thoth in Egypt.",
+          "a": "What is Thoth?"
+        },
+        {
+          "q": "Vases depict avian transformations.",
+          "a": "What is iconography?"
+        }
+      ]
+    },
+    {
+      "id": "t20-12",
+      "shortName": "Cheese Rolling",
+      "fullName": "Rituals Involving Chasing Giant Wheels of Cheese",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Cooper's Hill in England hosts a famous race.",
+          "a": "What is Cooper's Hill?"
+        },
+        {
+          "q": "Double Gloucester is the classic wheel used.",
+          "a": "What is Double Gloucester?"
+        },
+        {
+          "q": "Steep slopes turn sprints into tumbles.",
+          "a": "What is gravity?"
+        },
+        {
+          "q": "Medics wait at the bottom for sprains.",
+          "a": "What is safety?"
+        },
+        {
+          "q": "Local customs predate modern spectators.",
+          "a": "What is tradition?"
+        },
+        {
+          "q": "Wooden barriers crowd spectators along edges.",
+          "a": "What is crowds?"
+        },
+        {
+          "q": "Mud makes footing unpredictable.",
+          "a": "What is mud?"
+        },
+        {
+          "q": "Winners chase bragging rights over cash.",
+          "a": "What is glory?"
+        },
+        {
+          "q": "Viral clips circulate every spring.",
+          "a": "What is clips?"
+        },
+        {
+          "q": "Village fairs blend sport and folklore.",
+          "a": "What is festivals?"
+        }
+      ]
+    },
+    {
+      "id": "t20-13",
+      "shortName": "Locker Superstitions",
+      "fullName": "Superstitions That Professional Athletes Refuse to Break",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Pre-game playlists lock in routines.",
+          "a": "What is routine?"
+        },
+        {
+          "q": "Avoiding jinx words keeps announcers cautious.",
+          "a": "What is jinx?"
+        },
+        {
+          "q": "Unwashed gear tests teammates' noses.",
+          "a": "What is gear?"
+        },
+        {
+          "q": "Exact sock order feels mandatory to some.",
+          "a": "What is rituals?"
+        },
+        {
+          "q": "Tap-ins before foul shots soothe nerves.",
+          "a": "What is nerves?"
+        },
+        {
+          "q": "Rally caps flip brims in late innings.",
+          "a": "What is rally cap?"
+        },
+        {
+          "q": "Chalk claps precede tipoffs and lifts.",
+          "a": "What is chalk?"
+        },
+        {
+          "q": "Control illusions ease high-stakes stress.",
+          "a": "What is psychology?"
+        },
+        {
+          "q": "Team huddles cement identity.",
+          "a": "What is huddle?"
+        },
+        {
+          "q": "Slumps end eventually with or without charms.",
+          "a": "What is variance?"
+        }
+      ]
+    },
+    {
+      "id": "t20-14",
+      "shortName": "Weird Patron Saints",
+      "fullName": "Saints Who Are Patrons of Extremely Weird Things",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Patron saint of lost items in Catholic tradition.",
+          "a": "Who is Saint Anthony?"
+        },
+        {
+          "q": "Patron saint of travelers and safe journeys.",
+          "a": "Who is Saint Christopher?"
+        },
+        {
+          "q": "Patron saint of librarians and archivists.",
+          "a": "Who is Lawrence?"
+        },
+        {
+          "q": "Feast days mark annual commemorations.",
+          "a": "What is feast day?"
+        },
+        {
+          "q": "Guilds historically chose patron saints.",
+          "a": "What is guilds?"
+        },
+        {
+          "q": "Iconography uses symbolic objects.",
+          "a": "What is attributes?"
+        },
+        {
+          "q": "Churches name parishes after patrons.",
+          "a": "What is parishes?"
+        },
+        {
+          "q": "Pilgrimage shrines draw devotees.",
+          "a": "What is shrines?"
+        },
+        {
+          "q": "Prayer cards print emblems and prayers.",
+          "a": "What is holy cards?"
+        },
+        {
+          "q": "Folklore expands official calendars.",
+          "a": "What is devotion?"
+        }
+      ]
+    },
+    {
+      "id": "t20-15",
+      "shortName": "Botched Prophecies",
+      "fullName": "Bizarre Prophecies That Missed the Mark Entirely",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Vague wording lets interpreters fit events.",
+          "a": "What is ambiguity?"
+        },
+        {
+          "q": "Missed doomsday dates prompt re-calculations.",
+          "a": "What is moving goalposts?"
+        },
+        {
+          "q": "Oracles in antiquity spoke in riddles.",
+          "a": "What is oracle?"
+        },
+        {
+          "q": "Satire mocks confident predictions.",
+          "a": "What is satire?"
+        },
+        {
+          "q": "Confirmation bias highlights lucky hits.",
+          "a": "What is bias?"
+        },
+        {
+          "q": "Almanacs and calendars frame forecasts.",
+          "a": "What is almanacs?"
+        },
+        {
+          "q": "Skeptics track long-term accuracy.",
+          "a": "What is calibration?"
+        },
+        {
+          "q": "Hindsight bias inflates perceived foresight.",
+          "a": "What is hindsight?"
+        },
+        {
+          "q": "Media cycles amplify sensational claims.",
+          "a": "What is hype?"
+        },
+        {
+          "q": "Revisionism rewrites past misses.",
+          "a": "What is revisionism?"
+        }
+      ]
+    },
+    {
+      "id": "t20-16",
+      "shortName": "Sci-Fi Cults",
+      "fullName": "Cults Started by Sci-Fi Writers",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Pulp magazines incubated speculative movements.",
+          "a": "What is pulp fiction?"
+        },
+        {
+          "q": "Charismatic founders blend lore and rules.",
+          "a": "What is recruitment?"
+        },
+        {
+          "q": "Isolation reinforces group orthodoxy.",
+          "a": "What is isolation?"
+        },
+        {
+          "q": "Journalists investigate funding and claims.",
+          "a": "What is reporting?"
+        },
+        {
+          "q": "Former members publish memoirs.",
+          "a": "What is memoirs?"
+        },
+        {
+          "q": "Legal disputes follow property claims.",
+          "a": "What is litigation?"
+        },
+        {
+          "q": "Fandom differs from coercive groups.",
+          "a": "What is boundaries?"
+        },
+        {
+          "q": "Archives preserve early pamphlets.",
+          "a": "What is pamphlets?"
+        },
+        {
+          "q": "Sociologists study new religious movements.",
+          "a": "What is NRMs?"
+        },
+        {
+          "q": "Skepticism tests extraordinary assertions.",
+          "a": "What is skepticism?"
+        }
+      ]
+    },
+    {
+      "id": "t20-17",
+      "shortName": "Chaotic Exorcisms",
+      "fullName": "Exorcisms Gone Wildly Off Script",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Formal rites require authorization in traditions.",
+          "a": "What is protocol?"
+        },
+        {
+          "q": "Cinema exaggerated theatrical effects.",
+          "a": "What is tropes?"
+        },
+        {
+          "q": "Medical conditions can mimic crises.",
+          "a": "What is differential?"
+        },
+        {
+          "q": "Sensationalized cases draw tabloid crowds.",
+          "a": "What is tabloids?"
+        },
+        {
+          "q": "Oversight bodies review abuses.",
+          "a": "What is oversight?"
+        },
+        {
+          "q": "Pastoral care emphasizes counseling.",
+          "a": "What is counseling?"
+        },
+        {
+          "q": "Folklore blends magic and theology.",
+          "a": "What is syncretism?"
+        },
+        {
+          "q": "Court records document harm claims.",
+          "a": "What is cases?"
+        },
+        {
+          "q": "Calm environments reduce panic.",
+          "a": "What is de-escalation?"
+        },
+        {
+          "q": "Histories note shifting attitudes.",
+          "a": "What is history?"
+        }
+      ]
+    },
+    {
+      "id": "t20-18",
+      "shortName": "Outsmarting Gods",
+      "fullName": "Gods Who Were Defeated by Regular Humans Being Sneaky",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Sisyphus tricked death in Greek myth.",
+          "a": "Who is Sisyphus?"
+        },
+        {
+          "q": "Odysseus used 'Nobody' to fool Polyphemus.",
+          "a": "What is Nobody?"
+        },
+        {
+          "q": "Trickster heroes bend cosmic rules.",
+          "a": "What is tricksters?"
+        },
+        {
+          "q": "Loopholes in oaths create dramatic twists.",
+          "a": "What is oaths?"
+        },
+        {
+          "q": "Hubris often blinds deities in stories.",
+          "a": "What is hubris?"
+        },
+        {
+          "q": "Mortals steal fire or knowledge in epics.",
+          "a": "What is Prometheus?"
+        },
+        {
+          "q": "Wit compensates for lacking strength.",
+          "a": "What is cunning?"
+        },
+        {
+          "q": "Fables warn against overconfidence.",
+          "a": "What is morals?"
+        },
+        {
+          "q": "Chorus commentary frames outcomes.",
+          "a": "What is tragedy?"
+        },
+        {
+          "q": "Retellings modernize classic bargains.",
+          "a": "What is bargains?"
+        }
+      ]
+    },
+    {
+      "id": "t20-19",
+      "shortName": "Dubious Relics",
+      "fullName": "Relics of Dubious Authenticity",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Medieval pilgrimage markets traded relics.",
+          "a": "What is pilgrimage?"
+        },
+        {
+          "q": "Reliquaries housed bones or cloth.",
+          "a": "What is reliquary?"
+        },
+        {
+          "q": "Radiocarbon dating tests material age.",
+          "a": "What is dating?"
+        },
+        {
+          "q": "Provenance records often have gaps.",
+          "a": "What is provenance?"
+        },
+        {
+          "q": "Duplicate claims sparked satirical remarks.",
+          "a": "What is duplicates?"
+        },
+        {
+          "q": "Churches guard treasury inventories.",
+          "a": "What is inventories?"
+        },
+        {
+          "q": "Forgeries existed in every era.",
+          "a": "What is forgeries?"
+        },
+        {
+          "q": "Art historians analyze weave and pigments.",
+          "a": "What is forensics?"
+        },
+        {
+          "q": "Veneration continues regardless of skeptics.",
+          "a": "What is devotion?"
+        },
+        {
+          "q": "Museums display many former relics.",
+          "a": "What is collections?"
+        }
+      ]
+    },
+    {
+      "id": "t20-20",
+      "shortName": "Monastic Brawls",
+      "fullName": "Feuds Between Monks That Escalated into Riots",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Scriptoria disputes over texts got heated.",
+          "a": "What is manuscripts?"
+        },
+        {
+          "q": "Order rivalries competed for royal patronage.",
+          "a": "What is patronage?"
+        },
+        {
+          "q": "Abbey boundaries sparked land suits.",
+          "a": "What is borders?"
+        },
+        {
+          "q": "Liturgical reforms divided communities.",
+          "a": "What is liturgy?"
+        },
+        {
+          "q": "Chronicles record medieval town-abbey clashes.",
+          "a": "What is chronicles?"
+        },
+        {
+          "q": "Excommunication served as a weapon.",
+          "a": "What is excommunication?"
+        },
+        {
+          "q": "Cloisters enforced silence, mostly.",
+          "a": "What is rule?"
+        },
+        {
+          "q": "Archival charters settled disputes.",
+          "a": "What is charters?"
+        },
+        {
+          "q": "Schisms left lasting institutional scars.",
+          "a": "What is schisms?"
+        },
+        {
+          "q": "Historians read polemics with care.",
+          "a": "What is source criticism?"
+        }
+      ]
+    }
+  ],
+  "number": 20,
+  "description": "Olympians, sacred texts, and world myths mixed with patron saints and cheese rolling."
+}

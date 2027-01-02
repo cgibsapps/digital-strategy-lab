@@ -1,0 +1,988 @@
+{
+  "themeId": "theme-03",
+  "themeName": "Sound, Mic & Groove",
+  "categories": [
+    {
+      "id": "t03-01",
+      "shortName": "\"Lil\" Rappers",
+      "fullName": "Rappers Named \"Lil\"",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This New Orleans rapper founded Young Money Entertainment and released Tha Carter III.",
+          "a": "Who is Lil Wayne?"
+        },
+        {
+          "q": "He broke the Billboard Hot 100 longevity record in 2019 with 'Old Town Road.'",
+          "a": "Who is Lil Nas X?"
+        },
+        {
+          "q": "This Brooklyn rapper, known as 'Queen Bee,' won a Grammy for her verse on 'Lady Marmalade.'",
+          "a": "Who is Lil' Kim?"
+        },
+        {
+          "q": "This Atlanta crunk pioneer popularized the shouted ad libs 'Yeah!' and 'Okay!'",
+          "a": "Who is Lil Jon?"
+        },
+        {
+          "q": "This Philadelphia rapper released the 2017 hit 'XO Tour Llif3.'",
+          "a": "Who is Lil Uzi Vert?"
+        },
+        {
+          "q": "This Atlanta rapper released the 2020 album My Turn and the single 'The Bigger Picture.'",
+          "a": "Who is Lil Baby?"
+        },
+        {
+          "q": "This Atlanta rapper became famous for red braids and the 2016 breakout track 'Minnesota.'",
+          "a": "Who is Lil Yachty?"
+        },
+        {
+          "q": "This Ohio born rapper scored the 2000 hit 'Bounce with Me' at age 13.",
+          "a": "Who is Lil' Bow Wow?"
+        },
+        {
+          "q": "This Miami born rapper gained fame in 2017 with the viral single 'Gucci Gang.'",
+          "a": "Who is Lil Pump?"
+        },
+        {
+          "q": "This New York rapper scored a top 10 hit in 2019 with 'Ransom.'",
+          "a": "Who is Lil Tecca?"
+        }
+      ]
+    },
+    {
+      "id": "t03-02",
+      "shortName": "Billboard #1s",
+      "fullName": "Billboard Number-One Hits",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Michael Jackson's 'Billie Jean' topped the Hot 100 in 1983 from this mega-selling album.",
+          "a": "What is Thriller?"
+        },
+        {
+          "q": "Whitney Houston spent 14 weeks at #1 in 1992 to 1993 covering this Dolly Parton song.",
+          "a": "What is I Will Always Love You?"
+        },
+        {
+          "q": "This Canadian artist's 'Blinding Lights' became the longest-charting Hot 100 song in history.",
+          "a": "Who is The Weeknd?"
+        },
+        {
+          "q": "Mariah Carey and Boyz II Men held #1 for 16 weeks in 1995 with this ballad.",
+          "a": "What is One Sweet Day?"
+        },
+        {
+          "q": "This 2014 Mark Ronson and Bruno Mars hit spent 14 weeks atop the Billboard Hot 100.",
+          "a": "What is Uptown Funk?"
+        },
+        {
+          "q": "This Beatles single holds the record as their longest-running U.S. #1 at nine weeks.",
+          "a": "What is Hey Jude?"
+        },
+        {
+          "q": "This artist became the first woman to reach #1 on the Hot 100 in four separate decades.",
+          "a": "Who is Mariah Carey?"
+        },
+        {
+          "q": "Adele topped the charts globally in 2011 with this breakup anthem.",
+          "a": "What is Rolling in the Deep?"
+        },
+        {
+          "q": "Luis Fonsi and Daddy Yankee hit #1 for 16 weeks in 2017 with this Spanish-language smash.",
+          "a": "What is Despacito?"
+        },
+        {
+          "q": "Beyoncé claimed her first solo Hot 100 #1 in 2003 with this brassy track.",
+          "a": "What is Crazy in Love?"
+        }
+      ]
+    },
+    {
+      "id": "t03-03",
+      "shortName": "Rock Hall Inductees",
+      "fullName": "Rock & Roll Hall of Fame Inductees",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "The Rock & Roll Hall of Fame museum sits on Lake Erie in this Ohio city.",
+          "a": "What is Cleveland?"
+        },
+        {
+          "q": "In 1987, she became the very first woman inducted into the Rock Hall.",
+          "a": "Who is Aretha Franklin?"
+        },
+        {
+          "q": "This 'Father of Rock and Roll' was part of the inaugural 1986 class alongside Elvis.",
+          "a": "Who is Chuck Berry?"
+        },
+        {
+          "q": "An artist becomes eligible for induction this many years after their first commercial release.",
+          "a": "What is twenty-five?"
+        },
+        {
+          "q": "This English guitarist is the only person inducted three separate times.",
+          "a": "Who is Eric Clapton?"
+        },
+        {
+          "q": "This hip-hop group became the first rap act inducted in 2007.",
+          "a": "What is Grandmaster Flash and the Furious Five?"
+        },
+        {
+          "q": "This legendary architect designed the museum's glass pyramid facade.",
+          "a": "Who is I.M. Pei?"
+        },
+        {
+          "q": "This Seattle grunge band was inducted in 2014 in their very first year of eligibility.",
+          "a": "What is Nirvana?"
+        },
+        {
+          "q": "This 'Queen of Rock 'n' Roll' was inducted twice, with Ike and as a solo act.",
+          "a": "Who is Tina Turner?"
+        },
+        {
+          "q": "In 2022, this country icon politely tried to decline before ultimately accepting induction.",
+          "a": "Who is Dolly Parton?"
+        }
+      ]
+    },
+    {
+      "id": "t03-04",
+      "shortName": "Motown Classics",
+      "fullName": "Motown Record Classics",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Berry Gordy Jr. founded Motown Records in 1959 in this Michigan city.",
+          "a": "What is Detroit?"
+        },
+        {
+          "q": "The house band that played on countless Motown hits was known by this funky nickname.",
+          "a": "What are the Funk Brothers?"
+        },
+        {
+          "q": "This trio led by Diana Ross became America's most successful vocal group of the 1960s.",
+          "a": "What are The Supremes?"
+        },
+        {
+          "q": "He recorded the 1971 protest masterpiece What's Going On for Tamla/Motown.",
+          "a": "Who is Marvin Gaye?"
+        },
+        {
+          "q": "This child prodigy signed to Motown at age 11 and won 25 Grammys.",
+          "a": "Who is Stevie Wonder?"
+        },
+        {
+          "q": "The Motown headquarters on West Grand Boulevard bore this famous motto on its sign.",
+          "a": "What is Hitsville U.S.A.?"
+        },
+        {
+          "q": "This songwriting trio wrote 'Stop! In the Name of Love' and 'I Can't Help Myself.'",
+          "a": "Who is Holland-Dozier-Holland?"
+        },
+        {
+          "q": "He fronted The Miracles and wrote 'Shop Around' and 'Tracks of My Tears.'",
+          "a": "Who is Smokey Robinson?"
+        },
+        {
+          "q": "This five-brother group from Gary, Indiana notched four straight #1 singles starting in 1969.",
+          "a": "What is the Jackson 5?"
+        },
+        {
+          "q": "The Temptations' classic 1964 hit 'My Girl' was written by Smokey Robinson and sung by him.",
+          "a": "Who is David Ruffin?"
+        }
+      ]
+    },
+    {
+      "id": "t03-05",
+      "shortName": "Jazz Standards",
+      "fullName": "Jazz Standards & Blue Note Records",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Miles Davis's 1959 modal jazz landmark opens with the cool standard 'So What.'",
+          "a": "What is Kind of Blue?"
+        },
+        {
+          "q": "This graphic designer created Blue Note Records' iconic bold typographic album covers.",
+          "a": "Who is Reid Miles?"
+        },
+        {
+          "q": "This 1959 Dave Brubeck Quartet hit is written in an unusual 5/4 time signature.",
+          "a": "What is Take Five?"
+        },
+        {
+          "q": "Duke Ellington's orchestra adopted this Billy Strayhorn subway standard as its theme song.",
+          "a": "What is Take the 'A' Train?"
+        },
+        {
+          "q": "John Coltrane recorded this soaring 1965 spiritual jazz suite in four parts.",
+          "a": "What is A Love Supreme?"
+        },
+        {
+          "q": "This jazz vocalist known as 'Lady Day' delivered the haunting 1939 recording 'Strange Fruit.'",
+          "a": "Who is Billie Holiday?"
+        },
+        {
+          "q": "This trumpeter founded the bebop revolution alongside saxophonist Charlie Parker.",
+          "a": "Who is Dizzy Gillespie?"
+        },
+        {
+          "q": "This iconic Blue Note founder captured legendary studio rehearsal photos.",
+          "a": "Who is Francis Wolff?"
+        },
+        {
+          "q": "This hard-bop standard composed by Bobby Timmons became a signature hit for Art Blakey.",
+          "a": "What is Moanin'?"
+        },
+        {
+          "q": "This pianist's offbeat angular style produced jazz standards like 'Round Midnight.'",
+          "a": "Who is Thelonious Monk?"
+        }
+      ]
+    },
+    {
+      "id": "t03-06",
+      "shortName": "Grammy Albums",
+      "fullName": "Grammy Album of the Year Winners",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This artist made history by winning Album of the Year four separate times.",
+          "a": "Who is Taylor Swift?"
+        },
+        {
+          "q": "Lauryn Hill won Album of the Year in 1999 for this groundbreaking solo release.",
+          "a": "What is The Miseducation of Lauryn Hill?"
+        },
+        {
+          "q": "OutKast took home Album of the Year in 2004 for this ambitious double album.",
+          "a": "What is Speakerboxxx/The Love Below?"
+        },
+        {
+          "q": "Fleetwood Mac won in 1978 for this blockbuster breakup album.",
+          "a": "What is Rumours?"
+        },
+        {
+          "q": "Stevie Wonder won Album of the Year three times in the 1970s, ending with this 1976 double LP.",
+          "a": "What is Songs in the Key of Life?"
+        },
+        {
+          "q": "Daft Punk swept the 2014 Grammys with this disco-tinged album.",
+          "a": "What is Random Access Memories?"
+        },
+        {
+          "q": "Adele swept both 21 and this 2015 follow-up for Album of the Year.",
+          "a": "What is 25?"
+        },
+        {
+          "q": "Bob Dylan's surprise 1998 win came for this Daniel Lanois-produced album.",
+          "a": "What is Time Out of Mind?"
+        },
+        {
+          "q": "Kacey Musgraves won in 2019 for this dreamy country-pop record.",
+          "a": "What is Golden Hour?"
+        },
+        {
+          "q": "Henry Mancini won the very first Grammy Award for Album of the Year in 1959 for this TV detective soundtrack.",
+          "a": "What is Peter Gunn?"
+        }
+      ]
+    },
+    {
+      "id": "t03-07",
+      "shortName": "British Invasion",
+      "fullName": "British Invasion Bands",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "On February 9, 1964, roughly 73 million Americans watched The Beatles perform on this TV show.",
+          "a": "What is The Ed Sullivan Show?"
+        },
+        {
+          "q": "This London band led by Mick Jagger and Keith Richards scored '(I Can't Get No) Satisfaction.'",
+          "a": "What are The Rolling Stones?"
+        },
+        {
+          "q": "This quartet fronted by Roger Daltrey defined mod rock with 'My Generation.'",
+          "a": "What is The Who?"
+        },
+        {
+          "q": "Davies brothers Ray and Dave propelled this pioneering band behind 'You Really Got Me.'",
+          "a": "What are The Kinks?"
+        },
+        {
+          "q": "This Newcastle band topped the U.S. chart in 1964 with 'The House of the Rising Sun.'",
+          "a": "What are The Animals?"
+        },
+        {
+          "q": "This London duo scored the Beatles-penned 1964 hit 'A World Without Love.'",
+          "a": "Who are Peter and Gordon?"
+        },
+        {
+          "q": "This blues-rock band launched guitarists Eric Clapton, Jeff Beck, and Jimmy Page.",
+          "a": "What are The Yardbirds?"
+        },
+        {
+          "q": "This cheerful Manchester group scored 1965 hits like 'Mrs. Brown, You've Got a Lovely Daughter.'",
+          "a": "What is Herman's Hermits?"
+        },
+        {
+          "q": "This female solo singer helped lead the wave with 'Downtown' in 1965.",
+          "a": "Who is Petula Clark?"
+        },
+        {
+          "q": "This British band scored the 1964 hit 'Glad All Over' and rivaled The Beatles briefly in the UK.",
+          "a": "What is The Dave Clark Five?"
+        }
+      ]
+    },
+    {
+      "id": "t03-08",
+      "shortName": "90s Hip-Hop Rivalry",
+      "fullName": "1990s Hip-Hop East vs. West",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This Brooklyn label founded by Sean Combs became the flagship of East Coast dominance.",
+          "a": "What is Bad Boy Records?"
+        },
+        {
+          "q": "This Los Angeles label headed by Suge Knight housed Dr. Dre, Snoop Dogg, and 2Pac.",
+          "a": "What is Death Row Records?"
+        },
+        {
+          "q": "The Notorious B.I.G. released this classic 1994 debut album.",
+          "a": "What is Ready to Die?"
+        },
+        {
+          "q": "Tupac Shakur's 1996 double album marked Death Row's commercial peak.",
+          "a": "What is All Eyez on Me?"
+        },
+        {
+          "q": "This Brooklyn-born rapper delivered the landmark 1994 debut Illmatic.",
+          "a": "Who is Nas?"
+        },
+        {
+          "q": "This Staten Island collective released Enter the Wu-Tang (36 Chambers) in 1993.",
+          "a": "What is the Wu-Tang Clan?"
+        },
+        {
+          "q": "At the 1995 Source Awards, OutKast famously declared 'The South got something to say' in this city.",
+          "a": "What is New York?"
+        },
+        {
+          "q": "Dr. Dre's 1992 classic ushered in the smooth synthesizer-driven style called this.",
+          "a": "What is G-funk?"
+        },
+        {
+          "q": "This 1996 diss track by 2Pac targeted Bad Boy Records and Mobb Deep.",
+          "a": "What is Hit 'Em Up?"
+        },
+        {
+          "q": "This East Coast magazine covered the feud intensively during the mid-1990s.",
+          "a": "What is The Source?"
+        }
+      ]
+    },
+    {
+      "id": "t03-09",
+      "shortName": "Session Bassists",
+      "fullName": "Virtuoso Session Bassists",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This Motown legend anchored 'Bernadette' and 'Ain't No Mountain High Enough' on a Precision Bass.",
+          "a": "Who is James Jamerson?"
+        },
+        {
+          "q": "This pioneering female bassist in the Wrecking Crew played on 'Good Vibrations' and 'Pet Sounds.'",
+          "a": "Who is Carol Kaye?"
+        },
+        {
+          "q": "This fretless-bass innovator revolutionized fusion with Weather Report.",
+          "a": "Who is Jaco Pastorius?"
+        },
+        {
+          "q": "He anchored Stax Records hits by Otis Redding and Sam & Dave with Booker T. & the M.G.'s.",
+          "a": "Who is Donald 'Duck' Dunn?"
+        },
+        {
+          "q": "This bassist played the iconic elastic line on Chic's 'Good Times' and David Bowie's 'Let's Dance.'",
+          "a": "Who is Bernard Edwards?"
+        },
+        {
+          "q": "This funk pioneer invented slap bass with Sly and the Family Stone.",
+          "a": "Who is Larry Graham?"
+        },
+        {
+          "q": "Nicknamed Thunder Thumbs, this Brothers Johnson bassist played the iconic bassline on Michael Jackson's 'Billie Jean.'",
+          "a": "Who is Louis Johnson?"
+        },
+        {
+          "q": "This session great anchored countless Muscle Shoals tracks including 'I Never Loved a Man.'",
+          "a": "Who is David Hood?"
+        },
+        {
+          "q": "He held down the low end for The Beatles and inspired generations with melodic counterpoint.",
+          "a": "Who is Paul McCartney?"
+        },
+        {
+          "q": "This bass guitar model introduced by Fender in 1951 became the studio standard.",
+          "a": "What is the Precision Bass?"
+        }
+      ]
+    },
+    {
+      "id": "t03-10",
+      "shortName": "Krautrock Pioneers",
+      "fullName": "1970s Krautrock & Synth Pioneers",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "This Düsseldorf electronic quartet pioneered synth-pop with Autobahn (1974).",
+          "a": "What is Kraftwerk?"
+        },
+        {
+          "q": "This Cologne experimental band featured drummer Jaki Liebezeit and producer Holger Czukay.",
+          "a": "What is Can?"
+        },
+        {
+          "q": "Michael Rother and Klaus Dinger coined the driving 4/4 pulse called 'motorik' in this duo.",
+          "a": "What is Neu!?"
+        },
+        {
+          "q": "This Berlin electronic group led by Edgar Froese scored Risky Business and Sorcerer.",
+          "a": "What is Tangerine Dream?"
+        },
+        {
+          "q": "This influential West German producer engineered Kraftwerk, Neu!, and Cluster.",
+          "a": "Who is Conny Plank?"
+        },
+        {
+          "q": "This ambient duo featuring Dieter Moebius and Hans-Joachim Roedelius recorded with Brian Eno.",
+          "a": "What is Cluster?"
+        },
+        {
+          "q": "This Bavarian band recorded Werner Herzog's haunting film scores including Aguirre.",
+          "a": "What is Popol Vuh?"
+        },
+        {
+          "q": "This hypnotic driving beat used by Neu! and Kraftwerk translates to 'motoric.'",
+          "a": "What is motorik?"
+        },
+        {
+          "q": "This Munich group recorded the influential 1971 triple-LP style psychedelic debut Yeti.",
+          "a": "What is Amon Düül II?"
+        },
+        {
+          "q": "This Berlin-born synthesizer pioneer recorded Timewind and helped shape ambient space music.",
+          "a": "Who is Klaus Schulze?"
+        }
+      ]
+    },
+    {
+      "id": "t03-11",
+      "shortName": "Avant-Garde Composers",
+      "fullName": "Microtonal & Avant-Garde Composers",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "He composed the 1952 silent piece 4'33\", instructing performers not to play.",
+          "a": "Who is John Cage?"
+        },
+        {
+          "q": "This American composer built custom instruments to play a 43-tone-per-octave scale.",
+          "a": "Who is Harry Partch?"
+        },
+        {
+          "q": "This French composer pioneered musique concrète using magnetic tape loops.",
+          "a": "Who is Pierre Schaeffer?"
+        },
+        {
+          "q": "This Hungarian composer's eerie micro-polyphony powered Kubrick's 2001 and The Shining.",
+          "a": "Who is György Ligeti?"
+        },
+        {
+          "q": "This German composer broke ground in early electronic music with Gesang der Jünglinge.",
+          "a": "Who is Karlheinz Stockhausen?"
+        },
+        {
+          "q": "This American minimalist pioneered phasing tape loops in It's Gonna Rain.",
+          "a": "Who is Steve Reich?"
+        },
+        {
+          "q": "This French-American composer introduced early electronic sirens in Ionisation (1931).",
+          "a": "Who is Edgard Varèse?"
+        },
+        {
+          "q": "This American innovator pioneered quarter-tone piano pieces and polytonality in New England.",
+          "a": "Who is Charles Ives?"
+        },
+        {
+          "q": "This Italian Futurist wrote the 1913 manifesto The Art of Noises.",
+          "a": "Who is Luigi Russolo?"
+        },
+        {
+          "q": "This Japanese composer combined avant-garde silence with orchestral timbre in November Steps.",
+          "a": "Who is Toru Takemitsu?"
+        }
+      ]
+    },
+    {
+      "id": "t03-12",
+      "shortName": "2000s One-Hitters",
+      "fullName": "One-Hit Wonders of the 2000s",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Canadian singer Daniel Powter topped the Billboard Hot 100 in 2006 with this catchy piano ballad.",
+          "a": "What is Bad Day?"
+        },
+        {
+          "q": "Baha Men asked this unforgettable dog-related question in 2000.",
+          "a": "What is Who Let the Dogs Out?"
+        },
+        {
+          "q": "This British singer topped the charts in 2005 with the earnest ballad 'You're Beautiful.'",
+          "a": "Who is James Blunt?"
+        },
+        {
+          "q": "This pop-punk band told us 'Scotty Doesn't Know' in EuroTrip.",
+          "a": "What is Lustra?"
+        },
+        {
+          "q": "Mims shouted this self-explanatory bragging hook to #1 in 2007.",
+          "a": "What is This Is Why I'm Hot?"
+        },
+        {
+          "q": "Fountains of Wayne delivered this 2003 suburban crush classic.",
+          "a": "What is Stacy's Mom?"
+        },
+        {
+          "q": "Vanessa Carlton rode a rolling piano down the street in this 2002 hit.",
+          "a": "What is A Thousand Miles?"
+        },
+        {
+          "q": "California rapper Afroman earned a Grammy nomination for this comedic 2001 hit single.",
+          "a": "What is Because I Got High?"
+        },
+        {
+          "q": "This duo made 'Crazy' a massive global smash in 2006 under CeeLo Green and Danger Mouse.",
+          "a": "Who is Gnarls Barkley?"
+        },
+        {
+          "q": "California rock band Hoobastank climbed to number 2 on the Hot 100 in 2004 with this soaring ballad.",
+          "a": "What is The Reason?"
+        }
+      ]
+    },
+    {
+      "id": "t03-13",
+      "shortName": "Tour Riders",
+      "fullName": "Ridiculous Rock Tour Rider Demands",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Van Halen famously demanded bowls of these candies backstage with every brown one removed.",
+          "a": "What are M&Ms?"
+        },
+        {
+          "q": "The real reason behind Van Halen's candy clause was to check whether venues read this safety document.",
+          "a": "What is the contract?"
+        },
+        {
+          "q": "Mariah Carey reportedly requested a room full of Cristal champagne and these bendy drinking tubes.",
+          "a": "What are bendy straws?"
+        },
+        {
+          "q": "Iggy Pop's famously sarcastic tour rider requested seven dwarfs and a copy of this comedy film.",
+          "a": "What is Bob Hope?"
+        },
+        {
+          "q": "According to tour rider lore, Beyonce once requested alkaline water chilled specifically with these sculpted ice spheres.",
+          "a": "What are hand-carved ice balls?"
+        },
+        {
+          "q": "Madonna reportedly demanded brand-new unopened ones of these bathroom fixtures at every stop.",
+          "a": "What are toilet seats?"
+        },
+        {
+          "q": "Jack White's tour rider included a detailed, strict recipe for making this avocado dip.",
+          "a": "What is guacamole?"
+        },
+        {
+          "q": "Adele reportedly banned venues from serving this popular North American citrus fruit backstage.",
+          "a": "What are citrus fruits?"
+        },
+        {
+          "q": "Kanye West allegedly requested a specific machine backstage to blend slushies made from Hennessy and this soda.",
+          "a": "What is Coke?"
+        },
+        {
+          "q": "Foo Fighters once turned their tour rider into a literal coloring book to see if promoters read it.",
+          "a": "What is a coloring book?"
+        }
+      ]
+    },
+    {
+      "id": "t03-14",
+      "shortName": "Filthy Mondegreens",
+      "fullName": "Misheard Lyrics That Sound Filthy",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "In 'Purple Haze,' Jimi Hendrix sings 'Excuse me while I kiss the sky,' often misheard as kissing this.",
+          "a": "What is this guy?"
+        },
+        {
+          "q": "Elton John's 'Hold me closer, tiny dancer' is famously misheard as holding closer this actor.",
+          "a": "Who is Tony Danza?"
+        },
+        {
+          "q": "Taylor Swift's 'Got a long list of ex-lovers' was widely misheard as referring to these coffee shops.",
+          "a": "What are Starbucks lovers?"
+        },
+        {
+          "q": "CCR's 'There's a bad moon on the rise' is classicly misheard as 'There's a' this room on the right.",
+          "a": "What is a bathroom?"
+        },
+        {
+          "q": "This term for a misheard lyric was coined by Sylvia Wright from a Scottish ballad.",
+          "a": "What is a mondegreen?"
+        },
+        {
+          "q": "In 'Blinded by the Light,' Manfred Mann's 'revved up like a deuce' is perpetually misheard as a feminine product.",
+          "a": "What is a deuce?"
+        },
+        {
+          "q": "Eiffel 65's 'I'm blue, da ba dee' spawned decades of listeners hearing 'I would beat off a guy' or 'if I was green I would' this.",
+          "a": "What is die?"
+        },
+        {
+          "q": "In ABBA's 'Dancing Queen,' listeners often mishear 'watch that' this word as 'watch that scream.'",
+          "a": "What is scene?"
+        },
+        {
+          "q": "In 'Message in a Bottle,' listeners often hear 'a year has passed since I broke my' this.",
+          "a": "What is nose?"
+        },
+        {
+          "q": "In 'Tiny Dancer' and 'Rock the Casbah,' misheard lyrics often stem from fast singing or this distortion.",
+          "a": "What is enunciation?"
+        }
+      ]
+    },
+    {
+      "id": "t03-15",
+      "shortName": "More Cowbell",
+      "fullName": "The Cowbell Canon",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Will Ferrell famously banged a cowbell in an SNL sketch spoofing this Blue Öyster Cult song.",
+          "a": "What is (Don't Fear) The Reaper?"
+        },
+        {
+          "q": "Christopher Walken delivered the immortal line 'I gotta have more' of this percussion item.",
+          "a": "What is cowbell?"
+        },
+        {
+          "q": "The Rolling Stones open their 1969 smash 'Honky Tonk Women' with a sharp beat on this instrument.",
+          "a": "What is a cowbell?"
+        },
+        {
+          "q": "War's 1975 groove 'Low Rider' features a hypnotic rhythm driven by a cowbell.",
+          "a": "What is Low Rider?"
+        },
+        {
+          "q": "Grand Funk Railroad's 'We're an American Band' starts off immediately with a four-bar cowbell intro.",
+          "a": "What is We're an American Band?"
+        },
+        {
+          "q": "Mountain's 'Mississippi Queen' blasts open with cowbell hits before Leslie West's guitar riff.",
+          "a": "What is Mississippi Queen?"
+        },
+        {
+          "q": "This fictional music producer played by Walken claimed he put his pants on one leg at a time.",
+          "a": "Who is Bruce Dickinson?"
+        },
+        {
+          "q": "The cowbell is technically classified in orchestras as this type of metallic instrument.",
+          "a": "What is an idiophone?"
+        },
+        {
+          "q": "Chambers Brothers' 'Time Has Come Today' uses a pulsing cowbell to mark ticking seconds.",
+          "a": "What is Time Has Come Today?"
+        },
+        {
+          "q": "Beastie Boys' 'Hey Ladies' drops a classic rock cowbell sample over hip-hop drums.",
+          "a": "What is Hey Ladies?"
+        }
+      ]
+    },
+    {
+      "id": "t03-16",
+      "shortName": "Banned Songs",
+      "fullName": "Songs Banned for Dumb Reasons",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "The FBI actually investigated this garage rock anthem by The Kingsmen for two years over mumbled lyrics.",
+          "a": "What is Louie Louie?"
+        },
+        {
+          "q": "The BBC famously banned this Beatles Sgt. Pepper track believing it referenced LSD.",
+          "a": "What is Lucy in the Sky with Diamonds?"
+        },
+        {
+          "q": "This 1968 Rolling Stones track was forced to change its line from 'night' to 'time' on Ed Sullivan.",
+          "a": "What is Let's Spend the Night Together?"
+        },
+        {
+          "q": "In 1971, the BBC banned Paul McCartney's 'Give Ireland Back to the Irish' and briefly questioned this 'Puff' dragon song.",
+          "a": "What is Puff, the Magic Dragon?"
+        },
+        {
+          "q": "MTV initially refused to air the music video for Queen's 'I Want to Break Free' because the band dressed in this.",
+          "a": "What is drag?"
+        },
+        {
+          "q": "The BBC banned The Kinks' 'Lola' in 1970 solely because the lyrics mentioned this soda brand.",
+          "a": "What is Coca-Cola?"
+        },
+        {
+          "q": "The Doors were told not to sing the word 'higher' during a live 1967 performance of this song.",
+          "a": "What is Light My Fire?"
+        },
+        {
+          "q": "After 9/11, Clear Channel circulated a memo listing sensitive songs including this Louis Armstrong classic.",
+          "a": "What is What a Wonderful World?"
+        },
+        {
+          "q": "The Sex Pistols' 'God Save the Queen' hit #1 on NME's chart despite being banned by this British broadcaster.",
+          "a": "What is the BBC?"
+        },
+        {
+          "q": "This 1984 Frankie Goes to Hollywood track was banned by the BBC for suggestive lyrics before hitting #1.",
+          "a": "What is Relax?"
+        }
+      ]
+    },
+    {
+      "id": "t03-17",
+      "shortName": "Sophomore Slumps",
+      "fullName": "Terrible Sophomore Slump Albums",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This industry phrase describes a disappointing second album after a blockbuster debut.",
+          "a": "What is a sophomore slump?"
+        },
+        {
+          "q": "Lauryn Hill famously never released a studio follow-up to avoid chasing Miseducation.",
+          "a": "Who is Lauryn Hill?"
+        },
+        {
+          "q": "The Stone Roses waited five long years to release this divisive 1994 follow-up.",
+          "a": "What is Second Coming?"
+        },
+        {
+          "q": "After Illmatic, Nas dropped this slicker, more commercial 1996 sophomore LP.",
+          "a": "What is It Was Written?"
+        },
+        {
+          "q": "Terence Trent D'Arby tanked his momentum with this dense 1989 follow-up.",
+          "a": "What is Neither Fish nor Flesh?"
+        },
+        {
+          "q": "Guns N' Roses arguably avoided the slump with Use Your Illusion after releasing this 1988 acoustic stopgap.",
+          "a": "What is G N' R Lies?"
+        },
+        {
+          "q": "This British indie band followed Whatever People Say I Am with the darker Favourite Worst Nightmare.",
+          "a": "What are Arctic Monkeys?"
+        },
+        {
+          "q": "Boston waited eight years to drop this 1978 follow-up to their historic debut.",
+          "a": "What is Don't Look Back?"
+        },
+        {
+          "q": "Weezer's divisive 1996 sophomore record Pinkerton later earned cult-classic status.",
+          "a": "What is Pinkerton?"
+        },
+        {
+          "q": "Cardi B famously delayed her second studio album for years after 2018's Invasion of Privacy.",
+          "a": "Who is Cardi B?"
+        }
+      ]
+    },
+    {
+      "id": "t03-18",
+      "shortName": "Boy Band Breakaways",
+      "fullName": "Boy Band Breakaway Disasters",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "While Justin Timberlake soared, this fellow NSYNC member released Schizophrenic* in 2004.",
+          "a": "Who is JC Chasez?"
+        },
+        {
+          "q": "Before *NSYNC split, Joey Fatone famously pursued acting in this indie rom-com hit.",
+          "a": "What is My Big Fat Greek Wedding?"
+        },
+        {
+          "q": "Robbie Williams exited this British boy band in 1995 and became a massive solo star.",
+          "a": "What is Take That?"
+        },
+        {
+          "q": "Zayn Malik exited this global phenomenon in March 2015 citing stress.",
+          "a": "What is One Direction?"
+        },
+        {
+          "q": "Nick Carter of the Backstreet Boys dropped this forgettable 2002 rock-pop solo debut.",
+          "a": "What is Now or Never?"
+        },
+        {
+          "q": "Brian Littrell released a Christian contemporary solo album while on break from this group.",
+          "a": "What are the Backstreet Boys?"
+        },
+        {
+          "q": "Lance Bass actually trained in Russia to become one of these space travelers before funding fell through.",
+          "a": "What is a cosmonaut?"
+        },
+        {
+          "q": "Nick Lachey became a reality-TV staple after splitting from this 1990s boy band.",
+          "a": "What is 98 Degrees?"
+        },
+        {
+          "q": "Bobby Brown broke out of this Boston R&B boy band to dominate late-'80s New Jack Swing.",
+          "a": "What is New Edition?"
+        },
+        {
+          "q": "Donnie Wahlberg shifted from New Kids on the Block into playing cops on this long-running CBS drama.",
+          "a": "What is Blue Bloods?"
+        }
+      ]
+    },
+    {
+      "id": "t03-19",
+      "shortName": "Riff Lawsuits",
+      "fullName": "Lawsuits Over Three-Note Riffs",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Led Zeppelin won a long copyright battle over the opening acoustic riff to this 1971 epic.",
+          "a": "What is Stairway to Heaven?"
+        },
+        {
+          "q": "Robin Thicke and Pharrell paid millions to Marvin Gaye's estate over this 2013 smash.",
+          "a": "What is Blurred Lines?"
+        },
+        {
+          "q": "George Harrison was ordered to pay damages for subconsciously borrowing 'He's So Fine' in this hit.",
+          "a": "What is My Sweet Lord?"
+        },
+        {
+          "q": "Sam Smith settled and gave Tom Petty songwriting credit on 'Stay With Me' for echoing this song.",
+          "a": "What is I Won't Back Down?"
+        },
+        {
+          "q": "The Verve lost all royalties to 'Bitter Sweet Symphony' for years over sampling this band's orchestral version.",
+          "a": "What are The Rolling Stones?"
+        },
+        {
+          "q": "Vanilla Ice famously claimed adding one extra note separated 'Ice Ice Baby' from this Queen/Bowie hit.",
+          "a": "What is Under Pressure?"
+        },
+        {
+          "q": "Ed Sheeran beat a copyright trial in 2023 accusing 'Thinking Out Loud' of copying this Marvin Gaye classic.",
+          "a": "What is Let's Get It On?"
+        },
+        {
+          "q": "Men at Work lost royalties on 'Down Under' over a flute riff resembling this Australian children's song.",
+          "a": "What is Kookaburra?"
+        },
+        {
+          "q": "Huey Lewis sued Ray Parker Jr. over similarities between 'I Want a New Drug' and this movie theme.",
+          "a": "What is Ghostbusters?"
+        },
+        {
+          "q": "Olivia Rodrigo added Paramore's Hayley Williams as a co-writer on this 2021 pop-punk smash.",
+          "a": "What is good 4 u?"
+        }
+      ]
+    },
+    {
+      "id": "t03-20",
+      "shortName": "Auto-Tune Glitches",
+      "fullName": "Infamous Auto-Tune Glitches",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "This 1998 Cher dance anthem made extreme pitch-correction mainstream overnight.",
+          "a": "What is Believe?"
+        },
+        {
+          "q": "This Tallahassee artist built an entire Grammy-winning career around robotic Auto-Tune vocals.",
+          "a": "Who is T-Pain?"
+        },
+        {
+          "q": "Engineers originally created Auto-Tune using seismic signal tech from this energy industry.",
+          "a": "What is oil exploration?"
+        },
+        {
+          "q": "This audio software company created and trademarked Auto-Tune in 1997.",
+          "a": "What is Antares?"
+        },
+        {
+          "q": "This engineer invented Auto-Tune after a friend joked he needed a machine to keep her in tune.",
+          "a": "Who is Andy Hildebrand?"
+        },
+        {
+          "q": "Kanye West built his stark, emotional 2008 album 808s & this around Auto-Tune.",
+          "a": "What is Heartbreak?"
+        },
+        {
+          "q": "Jay-Z released a 2009 manifesto track explicitly declaring this trend 'dead.'",
+          "a": "What is D.O.A.?"
+        },
+        {
+          "q": "Future's mumbled Auto-Tune style helped reshape Atlanta trap throughout this decade.",
+          "a": "What are the 2010s?"
+        },
+        {
+          "q": "In Believe, producers secretly hid the use of Auto-Tune by crediting a vintage Digitech one of these.",
+          "a": "What is a vocoder?"
+        },
+        {
+          "q": "Setting Auto-Tune's 'retune speed' parameter to this lowest number produces the robotic warble.",
+          "a": "What is zero?"
+        }
+      ]
+    }
+  ],
+  "number": 3,
+  "description": "Genres, charts, and legends paired with Lil rappers, one hit wonders, and misheard lyrics."
+}

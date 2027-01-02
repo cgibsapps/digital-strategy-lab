@@ -1,0 +1,988 @@
+{
+  "themeId": "theme-23",
+  "themeName": "Time, Calendars & Eras",
+  "categories": [
+    {
+      "id": "t23-01",
+      "shortName": "Days of the Week",
+      "fullName": "Days of the Week & Their Mythological Roots",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This day is named after the Moon.",
+          "a": "What is Monday?"
+        },
+        {
+          "q": "This day is named after Saturn.",
+          "a": "What is Saturday?"
+        },
+        {
+          "q": "This day is named after the Sun.",
+          "a": "What is Sunday?"
+        },
+        {
+          "q": "This Norse thunder god gives his name to Thursday.",
+          "a": "Who is Thor?"
+        },
+        {
+          "q": "This Germanic sky/war god gives his name to Tuesday.",
+          "a": "Who is Tyr?"
+        },
+        {
+          "q": "This chief Norse deity gives his name to Wednesday.",
+          "a": "Who is Odin?"
+        },
+        {
+          "q": "This goddess of love/fertility inspires Friday.",
+          "a": "Who is Frigg?"
+        },
+        {
+          "q": "In Romance languages, 'lunes' derives from this body.",
+          "a": "What is the Moon?"
+        },
+        {
+          "q": "A standard ISO week starts on this day.",
+          "a": "What is Monday?"
+        },
+        {
+          "q": "Seven-day weeks likely stem from ancient Mesopotamia.",
+          "a": "What is Mesopotamia?"
+        }
+      ]
+    },
+    {
+      "id": "t23-02",
+      "shortName": "Calendar Reform",
+      "fullName": "The Gregorian vs. Julian Calendar Reform",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Pope Gregory XIII introduced this calendar in 1582.",
+          "a": "What is the Gregorian calendar?"
+        },
+        {
+          "q": "Julius Caesar instituted this earlier calendar in 45 BC.",
+          "a": "What is the Julian calendar?"
+        },
+        {
+          "q": "Century years are leap years only if divisible by this.",
+          "a": "What is 400?"
+        },
+        {
+          "q": "Britain and its colonies adopted the Gregorian calendar in 1752.",
+          "a": "What is 1752?"
+        },
+        {
+          "q": "Leap day is added to this month.",
+          "a": "What is February?"
+        },
+        {
+          "q": "The Gregorian rule adds a leap day roughly every how many years.",
+          "a": "What is four?"
+        },
+        {
+          "q": "Drift in the equinox prompted the 1582 reform.",
+          "a": "What is equinox?"
+        },
+        {
+          "q": "Old Style dates refer to this prior calendar.",
+          "a": "What is Julian?"
+        },
+        {
+          "q": "New Style dates refer to this reformed calendar.",
+          "a": "What is Gregorian?"
+        },
+        {
+          "q": "ISO 8601 standardizes date formatting globally.",
+          "a": "What is ISO 8601?"
+        }
+      ]
+    },
+    {
+      "id": "t23-03",
+      "shortName": "Daylight Saving",
+      "fullName": "Daylight Saving Time & Time Zone Offsets",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "In the U.S., clocks 'spring forward' in this month.",
+          "a": "What is March?"
+        },
+        {
+          "q": "In the U.S., clocks 'fall back' in this month.",
+          "a": "What is November?"
+        },
+        {
+          "q": "DST shifts clocks by this many hours.",
+          "a": "What is one?"
+        },
+        {
+          "q": "Arizona (mostly) and Hawaii do not observe this.",
+          "a": "What is DST?"
+        },
+        {
+          "q": "Standard time is the baseline offset from UTC.",
+          "a": "What is standard time?"
+        },
+        {
+          "q": "Southern Hemisphere DST runs opposite to the north.",
+          "a": "What is opposite?"
+        },
+        {
+          "q": "WWI energy conservation spurred wider adoption.",
+          "a": "What is WWI?"
+        },
+        {
+          "q": "The Uniform Time Act standardized U.S. dates in 1966.",
+          "a": "What is 1966?"
+        },
+        {
+          "q": "UTC offsets can be positive or negative.",
+          "a": "What is offset?"
+        },
+        {
+          "q": "Equatorial regions rarely need DST shifts.",
+          "a": "What is daylight?"
+        }
+      ]
+    },
+    {
+      "id": "t23-04",
+      "shortName": "The Zodiac",
+      "fullName": "The Zodiac & Astrological Epochs",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "The zodiac belt contains this many traditional signs.",
+          "a": "What is twelve?"
+        },
+        {
+          "q": "This sign spans roughly late March to mid-April.",
+          "a": "What is Aries?"
+        },
+        {
+          "q": "This water sign is represented by the crab.",
+          "a": "What is Cancer?"
+        },
+        {
+          "q": "This fire sign is represented by the lion.",
+          "a": "What is Leo?"
+        },
+        {
+          "q": "This air sign is represented by the scales.",
+          "a": "What is Libra?"
+        },
+        {
+          "q": "This earth sign is represented by the goat.",
+          "a": "What is Capricorn?"
+        },
+        {
+          "q": "Axial precession shifts the vernal equinox slowly.",
+          "a": "What is precession?"
+        },
+        {
+          "q": "One full precessional cycle takes roughly 26,000 years.",
+          "a": "What is Platonic year?"
+        },
+        {
+          "q": "The ecliptic is the Sun's apparent path.",
+          "a": "What is ecliptic?"
+        },
+        {
+          "q": "Ophiuchus crosses the ecliptic astronomically.",
+          "a": "What is Ophiuchus?"
+        }
+      ]
+    },
+    {
+      "id": "t23-05",
+      "shortName": "Geologic Eras",
+      "fullName": "Geologic Eras, Periods & Epochs",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This era is the 'Age of Mammals.'",
+          "a": "What is Cenozoic?"
+        },
+        {
+          "q": "This era includes Triassic, Jurassic, and Cretaceous.",
+          "a": "What is Mesozoic?"
+        },
+        {
+          "q": "This era precedes the Mesozoic with early vertebrates.",
+          "a": "What is Paleozoic?"
+        },
+        {
+          "q": "Dinosaurs dominated during this era.",
+          "a": "What is Mesozoic?"
+        },
+        {
+          "q": "The current epoch is this.",
+          "a": "What is Holocene?"
+        },
+        {
+          "q": "Ice ages characterized this preceding epoch.",
+          "a": "What is Pleistocene?"
+        },
+        {
+          "q": "The K-Pg boundary marks a major extinction.",
+          "a": "What is K-Pg?"
+        },
+        {
+          "q": "Radiometric decay helps calibrate timescales.",
+          "a": "What is geochronology?"
+        },
+        {
+          "q": "Strata record rock layers in superposition.",
+          "a": "What is stratigraphy?"
+        },
+        {
+          "q": "The ICS manages official global charts.",
+          "a": "What is ICS?"
+        }
+      ]
+    },
+    {
+      "id": "t23-06",
+      "shortName": "Clock Mechanics",
+      "fullName": "Horology: Escapements & Pendulums",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This mechanism releases gear energy in controlled ticks.",
+          "a": "What is escapement?"
+        },
+        {
+          "q": "Galileo and Huygens advanced this regulator.",
+          "a": "What is pendulum?"
+        },
+        {
+          "q": "Balance wheels and hairsprings regulate pocket watches.",
+          "a": "What is balance wheel?"
+        },
+        {
+          "q": "Quartz crystals vibrate at 32,768 Hz in watches.",
+          "a": "What is quartz?"
+        },
+        {
+          "q": "Mainsprings store energy in coiled steel.",
+          "a": "What is mainspring?"
+        },
+        {
+          "q": "Jewel bearings reduce pivot friction.",
+          "a": "What is jewels?"
+        },
+        {
+          "q": "Compensation pendulums counter thermal expansion.",
+          "a": "What is compensation?"
+        },
+        {
+          "q": "Marine chronometers solved longitude at sea.",
+          "a": "What is chronometer?"
+        },
+        {
+          "q": "Atomic clocks use hyperfine transitions.",
+          "a": "What is cesium?"
+        },
+        {
+          "q": "Tourbillons rotate escapements in some luxury pieces.",
+          "a": "What is tourbillon?"
+        }
+      ]
+    },
+    {
+      "id": "t23-07",
+      "shortName": "Carbon Dating",
+      "fullName": "Carbon Dating & Radiometric Isotopes",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Willard Libby pioneered radiocarbon dating.",
+          "a": "Who is Willard Libby?"
+        },
+        {
+          "q": "Carbon-14 has a half-life of roughly 5,730 years.",
+          "a": "What is 5,730 years?"
+        },
+        {
+          "q": "Cosmic rays form C-14 in the upper atmosphere.",
+          "a": "What is atmosphere?"
+        },
+        {
+          "q": "Dating limits organic materials to roughly 50,000 years.",
+          "a": "What is 50,000 years?"
+        },
+        {
+          "q": "Tree-ring curves calibrate radiocarbon ages.",
+          "a": "What is dendrochronology?"
+        },
+        {
+          "q": "Potassium-argon dates ancient volcanic rocks.",
+          "a": "What is K-Ar?"
+        },
+        {
+          "q": "Uranium-lead dates zircon crystals over billions of years.",
+          "a": "What is U-Pb?"
+        },
+        {
+          "q": "Marine reservoir effects shift shell ages.",
+          "a": "What is reservoir?"
+        },
+        {
+          "q": "AMS measures isotopes directly by mass.",
+          "a": "What is AMS?"
+        },
+        {
+          "q": "Living organisms exchange carbon until death.",
+          "a": "What is equilibrium?"
+        }
+      ]
+    },
+    {
+      "id": "t23-08",
+      "shortName": "Revolutionary Months",
+      "fullName": "The French Republican Revolutionary Calendar",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "It began in September 1792 with the Republic.",
+          "a": "What is 1792?"
+        },
+        {
+          "q": "Weeks were replaced by ten-day periods called this.",
+          "a": "What is décades?"
+        },
+        {
+          "q": "Months were renamed after weather and harvests.",
+          "a": "What is nature?"
+        },
+        {
+          "q": "Vendémiaire corresponds to the grape harvest.",
+          "a": "What is Vendémiaire?"
+        },
+        {
+          "q": "Brumaire names the foggy autumn month.",
+          "a": "What is Brumaire?"
+        },
+        {
+          "q": "Thermidor names the summer heat month.",
+          "a": "What is Thermidor?"
+        },
+        {
+          "q": "Complementing days closed out the solar year.",
+          "a": "What is sansculottides?"
+        },
+        {
+          "q": "Napoleon abolished the calendar in 1805.",
+          "a": "What is 1805?"
+        },
+        {
+          "q": "Decimal time divided days into ten hours.",
+          "a": "What is decimal time?"
+        },
+        {
+          "q": "Paris Commune briefly revived it in 1871.",
+          "a": "What is 1871?"
+        }
+      ]
+    },
+    {
+      "id": "t23-09",
+      "shortName": "Leap Seconds",
+      "fullName": "Leap Seconds & Universal Coordinated Time (UTC)",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Earth's rotation varies slightly from atomic time.",
+          "a": "What is UT1?"
+        },
+        {
+          "q": "IERS announces leap seconds when drift nears 0.9s.",
+          "a": "What is IERS?"
+        },
+        {
+          "q": "Distributed systems sometimes use 'smearing' instead.",
+          "a": "What is smear?"
+        },
+        {
+          "q": "TAI is International Atomic Time without leap seconds.",
+          "a": "What is TAI?"
+        },
+        {
+          "q": "GPS time stays continuous without leap seconds.",
+          "a": "What is GPS time?"
+        },
+        {
+          "q": "Legacy software occasionally hits edge bugs on insertion.",
+          "a": "What is bugs?"
+        },
+        {
+          "q": "Metrology bodies debate retiring leap seconds.",
+          "a": "What is BIPM?"
+        },
+        {
+          "q": "Positive leap seconds insert 23:59:60.",
+          "a": "What is 23:59:60?"
+        },
+        {
+          "q": "VLBI monitors Earth's orientation via quasars.",
+          "a": "What is VLBI?"
+        },
+        {
+          "q": "NTP distributes time sync across networks.",
+          "a": "What is NTP?"
+        }
+      ]
+    },
+    {
+      "id": "t23-10",
+      "shortName": "Sidereal Ephemerides",
+      "fullName": "Astronomical Ephemerides & Sidereal Measurement",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Sidereal time measures Earth against distant stars.",
+          "a": "What is stars?"
+        },
+        {
+          "q": "A sidereal day is roughly 23 hours 56 minutes.",
+          "a": "What is 23h 56m?"
+        },
+        {
+          "q": "Ephemerides tabulate celestial positions over time.",
+          "a": "What is ephemeris?"
+        },
+        {
+          "q": "J2000.0 is a standard astronomical epoch.",
+          "a": "What is J2000.0?"
+        },
+        {
+          "q": "Right ascension parallels longitude on the sky.",
+          "a": "What is right ascension?"
+        },
+        {
+          "q": "Declination parallels latitude on the celestial sphere.",
+          "a": "What is declination?"
+        },
+        {
+          "q": "Aberration of light shifts apparent star angles.",
+          "a": "What is aberration?"
+        },
+        {
+          "q": "Nutation nods Earth's rotational axis slightly.",
+          "a": "What is nutation?"
+        },
+        {
+          "q": "JPL publishes planetary ephemeris series.",
+          "a": "What is DE?"
+        },
+        {
+          "q": "Observatories use sidereal drives for tracking.",
+          "a": "What is sidereal drive?"
+        }
+      ]
+    },
+    {
+      "id": "t23-11",
+      "shortName": "Missing Days",
+      "fullName": "The Year That Didn't Have Enough Days",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Calendar transitions skipped blocks of dates.",
+          "a": "What is jump?"
+        },
+        {
+          "q": "1752 dropped 11 days in Britain.",
+          "a": "What is September 1752?"
+        },
+        {
+          "q": "1582 dropped 10 days in Catholic states.",
+          "a": "What is October 1582?"
+        },
+        {
+          "q": "Payroll and rent contracts needed clarity.",
+          "a": "What is contracts?"
+        },
+        {
+          "q": "Riots over 'stolen days' are mostly legend.",
+          "a": "What is myth?"
+        },
+        {
+          "q": "Archivists note dual dates on letters.",
+          "a": "What is dual dating?"
+        },
+        {
+          "q": "Software parsers still trip on historic gaps.",
+          "a": "What is parsers?"
+        },
+        {
+          "q": "Astronomical calendars track continuous JD.",
+          "a": "What is Julian Day?"
+        },
+        {
+          "q": "Birthdays shifted slightly in records.",
+          "a": "What is records?"
+        },
+        {
+          "q": "Global adoption took centuries.",
+          "a": "What is gradual?"
+        }
+      ]
+    },
+    {
+      "id": "t23-12",
+      "shortName": "Y2K Freakout",
+      "fullName": "The Y2K Bug Freakout Hall of Fame",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Two-digit year fields risked rolling 99 to 00.",
+          "a": "What is Y2K?"
+        },
+        {
+          "q": "Engineers remediated mainframes for years.",
+          "a": "What is remediation?"
+        },
+        {
+          "q": "Embedded controllers needed firmware audits.",
+          "a": "What is firmware?"
+        },
+        {
+          "q": "Testing labs simulated midnight rollovers.",
+          "a": "What is testing?"
+        },
+        {
+          "q": "Supply-chain inventories saw pre-buy spikes.",
+          "a": "What is stockpiling?"
+        },
+        {
+          "q": "Smooth rollover owed much to prep work.",
+          "a": "What is preparation?"
+        },
+        {
+          "q": "Later Unix 2038 echoes integer limits.",
+          "a": "What is Y2K38?"
+        },
+        {
+          "q": "Insurance policies reviewed tech exclusions.",
+          "a": "What is coverage?"
+        },
+        {
+          "q": "News coverage amplified worst-case scenarios.",
+          "a": "What is media?"
+        },
+        {
+          "q": "Legacy COBOL systems got fresh attention.",
+          "a": "What is COBOL?"
+        }
+      ]
+    },
+    {
+      "id": "t23-13",
+      "shortName": "Skipped Days",
+      "fullName": "Countries That Swapped Time Zones Overnight to Skip a Day",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Samoa skipped December 30, 2011 for trade.",
+          "a": "What is Samoa?"
+        },
+        {
+          "q": "Crossing the Date Line flips calendar dates.",
+          "a": "What is Date Line?"
+        },
+        {
+          "q": "Pacific partners drove commerce alignment.",
+          "a": "What is trade?"
+        },
+        {
+          "q": "Flight schedules adjusted across the switch.",
+          "a": "What is airlines?"
+        },
+        {
+          "q": "Payroll cycles bridged missing dates.",
+          "a": "What is payroll?"
+        },
+        {
+          "q": "Maritime logs recorded the zone change.",
+          "a": "What is logs?"
+        },
+        {
+          "q": "Tourism boards leaned into novelty.",
+          "a": "What is tourism?"
+        },
+        {
+          "q": "Legislation set the exact cutoff hour.",
+          "a": "What is statute?"
+        },
+        {
+          "q": "Neighbors kept separate offsets at times.",
+          "a": "What is offsets?"
+        },
+        {
+          "q": "Maps updated boundaries after enactment.",
+          "a": "What is maps?"
+        }
+      ]
+    },
+    {
+      "id": "t23-14",
+      "shortName": "Three Centuries",
+      "fullName": "People Who Lived Across Three Different Centuries",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "A lifespan spanning 1899 to 2001 crosses three.",
+          "a": "What is three centuries?"
+        },
+        {
+          "q": "Demographers verify birth certificates strictly.",
+          "a": "What is verification?"
+        },
+        {
+          "q": "Supercentenarians live to 110 or older.",
+          "a": "What is supercentenarian?"
+        },
+        {
+          "q": "Census records help corroborate claims.",
+          "a": "What is census?"
+        },
+        {
+          "q": "Calendar shifts complicate 18th/19th math.",
+          "a": "What is calendars?"
+        },
+        {
+          "q": "Gerontology studies longevity factors.",
+          "a": "What is longevity?"
+        },
+        {
+          "q": "Oral histories bridge eras in families.",
+          "a": "What is memoirs?"
+        },
+        {
+          "q": "Rarity makes verified cases memorable.",
+          "a": "What is rarity?"
+        },
+        {
+          "q": "Archival parish books aid older checks.",
+          "a": "What is archives?"
+        },
+        {
+          "q": "Media profiles celebrate milestone birthdays.",
+          "a": "What is milestones?"
+        }
+      ]
+    },
+    {
+      "id": "t23-15",
+      "shortName": "Ghost Days",
+      "fullName": "Ancient Calendars That Accounted for Ghost Days",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Epagomenal days sat outside regular months.",
+          "a": "What is epagomenal?"
+        },
+        {
+          "q": "Egyptian calendars used 365 days plus five.",
+          "a": "What is five?"
+        },
+        {
+          "q": "Intercalation keeps lunar/solar cycles aligned.",
+          "a": "What is intercalation?"
+        },
+        {
+          "q": "Taboos often surrounded liminal days.",
+          "a": "What is taboos?"
+        },
+        {
+          "q": "Festivals filled extra calendar slots.",
+          "a": "What is festivals?"
+        },
+        {
+          "q": "Maya Haab used a short five-day period.",
+          "a": "What is Wayeb?"
+        },
+        {
+          "q": "Agricultural markers checked seasonal drift.",
+          "a": "What is agriculture?"
+        },
+        {
+          "q": "Priests tracked solstices and heliacal risings.",
+          "a": "What is astronomy?"
+        },
+        {
+          "q": "Leap months appear in lunisolar systems.",
+          "a": "What is lunisolar?"
+        },
+        {
+          "q": "Administrative ledgers adapted to quirks.",
+          "a": "What is ledgers?"
+        }
+      ]
+    },
+    {
+      "id": "t23-16",
+      "shortName": "Chaotic Horoscopes",
+      "fullName": "Terrible Horoscopes That Caused Real Political Chaos",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Court astrologers once advised monarchs.",
+          "a": "What is astrology?"
+        },
+        {
+          "q": "Rumors spread faster than corrections.",
+          "a": "What is rumors?"
+        },
+        {
+          "q": "Satirical columns parodied daily forecasts.",
+          "a": "What is satire?"
+        },
+        {
+          "q": "Election cycles invite fringe claims.",
+          "a": "What is elections?"
+        },
+        {
+          "q": "Skeptics distinguish astronomy from astrology.",
+          "a": "What is astronomy?"
+        },
+        {
+          "q": "Propaganda sometimes weaponized omens.",
+          "a": "What is propaganda?"
+        },
+        {
+          "q": "Newspaper syndication spread columns wide.",
+          "a": "What is syndication?"
+        },
+        {
+          "q": "Public morale reacted to eclipse lore.",
+          "a": "What is eclipses?"
+        },
+        {
+          "q": "Historians read pamphlets for context.",
+          "a": "What is pamphlets?"
+        },
+        {
+          "q": "Confirmation bias fuels viral shares.",
+          "a": "What is bias?"
+        }
+      ]
+    },
+    {
+      "id": "t23-17",
+      "shortName": "Oval Office Clocks",
+      "fullName": "The Clock in the Oval Office That Kept Ringing Late",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Historic timepieces furnish executive offices.",
+          "a": "What is timepieces?"
+        },
+        {
+          "q": "Curators maintain winding schedules.",
+          "a": "What is maintenance?"
+        },
+        {
+          "q": "Chime settings can be muted for broadcasts.",
+          "a": "What is chimes?"
+        },
+        {
+          "q": "White House Usher's office oversees upkeep.",
+          "a": "What is ushers?"
+        },
+        {
+          "q": "Diplomatic gifts include ornate clocks.",
+          "a": "What is gifts?"
+        },
+        {
+          "q": "Photos capture presidents at desks and clocks.",
+          "a": "What is archives?"
+        },
+        {
+          "q": "Pendulum regulation prevents drift.",
+          "a": "What is regulation?"
+        },
+        {
+          "q": "Acoustic mics pick up ticking in quiet rooms.",
+          "a": "What is audio?"
+        },
+        {
+          "q": "Restorations preserve original movements.",
+          "a": "What is restoration?"
+        },
+        {
+          "q": "Ceremonial rooms balance form and quiet.",
+          "a": "What is protocol?"
+        }
+      ]
+    },
+    {
+      "id": "t23-18",
+      "shortName": "Badly Named Eras",
+      "fullName": "Geologic Eras Named After Inconvenient Locations",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Cambrian comes from Cambria (Wales).",
+          "a": "What is Wales?"
+        },
+        {
+          "q": "Jurassic comes from the Jura Mountains.",
+          "a": "What is Jura?"
+        },
+        {
+          "q": "Devonian honors Devon, England.",
+          "a": "What is Devon?"
+        },
+        {
+          "q": "Permian is named after Perm, Russia.",
+          "a": "What is Perm?"
+        },
+        {
+          "q": "Ordovician and Silurian honor Welsh tribes.",
+          "a": "What is Wales?"
+        },
+        {
+          "q": "Type sections anchor stratigraphic names.",
+          "a": "What is type section?"
+        },
+        {
+          "q": "Field geologists endured rough terrain.",
+          "a": "What is fieldwork?"
+        },
+        {
+          "q": "International commissions ratify labels.",
+          "a": "What is ratification?"
+        },
+        {
+          "q": "Maps reflect 19th-century survey history.",
+          "a": "What is surveys?"
+        },
+        {
+          "q": "Translations standardize spelling in journals.",
+          "a": "What is journals?"
+        }
+      ]
+    },
+    {
+      "id": "t23-19",
+      "shortName": "Marathon Meetings",
+      "fullName": "The Longest Board Meetings Ever Recorded in History",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Filibusters stretch legislative sessions for hours.",
+          "a": "What is filibuster?"
+        },
+        {
+          "q": "Quorum rules govern when votes proceed.",
+          "a": "What is quorum?"
+        },
+        {
+          "q": "Recesses allow caucuses and coffee breaks.",
+          "a": "What is recess?"
+        },
+        {
+          "q": "Stenographers rotate to stay accurate.",
+          "a": "What is transcripts?"
+        },
+        {
+          "q": "Deadlocked boards negotiate late into nights.",
+          "a": "What is deadlock?"
+        },
+        {
+          "q": "Robert's Rules structure motions and points.",
+          "a": "What is parliamentary?"
+        },
+        {
+          "q": "Consent agendas speed routine approvals.",
+          "a": "What is consent?"
+        },
+        {
+          "q": "Time limits curb repetitive debate.",
+          "a": "What is cloture?"
+        },
+        {
+          "q": "Exhaustion clouds late-night compromises.",
+          "a": "What is fatigue?"
+        },
+        {
+          "q": "Minutes record final resolutions.",
+          "a": "What is minutes?"
+        }
+      ]
+    },
+    {
+      "id": "t23-20",
+      "shortName": "Accidental Time Travel",
+      "fullName": "Accidental Time Travelers Who Just Got Really Lost",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Crossing time zones can feel like a jump.",
+          "a": "What is jet lag?"
+        },
+        {
+          "q": "Date Line flights land 'yesterday.'",
+          "a": "What is Date Line?"
+        },
+        {
+          "q": "Temporal paradoxes remain science fiction.",
+          "a": "What is fiction?"
+        },
+        {
+          "q": "Relativity allows time dilation at high speed.",
+          "a": "What is dilation?"
+        },
+        {
+          "q": "GPS satellites correct for relativistic shifts.",
+          "a": "What is relativity?"
+        },
+        {
+          "q": "Archival photos spark pareidolia memes.",
+          "a": "What is memes?"
+        },
+        {
+          "q": "Chronology errors confuse casual readers.",
+          "a": "What is anachronism?"
+        },
+        {
+          "q": "Missing boarding passes cause real panics.",
+          "a": "What is travel?"
+        },
+        {
+          "q": "Clocks reset automatically on networks.",
+          "a": "What is NTP?"
+        },
+        {
+          "q": "Fiction loves a misplaced pocket watch.",
+          "a": "What is tropes?"
+        }
+      ]
+    }
+  ],
+  "number": 23,
+  "description": "Calendars, eras, and horology paired with skipped days, Y2K panic, and ghost dates."
+}

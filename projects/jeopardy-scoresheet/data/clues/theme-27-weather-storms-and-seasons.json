@@ -1,0 +1,988 @@
+{
+  "themeId": "theme-27",
+  "themeName": "Weather, Storms & Seasons",
+  "categories": [
+    {
+      "id": "t27-01",
+      "shortName": "Beaufort & Hurricanes",
+      "fullName": "The Beaufort Wind Scale & Hurricane Categories",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Saffir-Simpson rates hurricanes 1 to 5.",
+          "a": "What is Saffir-Simpson?"
+        },
+        {
+          "q": "Category 5 sustains winds of 157+ mph.",
+          "a": "What is 157 mph?"
+        },
+        {
+          "q": "Beaufort scale runs from 0 to 12.",
+          "a": "What is 0 to 12?"
+        },
+        {
+          "q": "Francis Beaufort devised the wind scale.",
+          "a": "Who is Francis Beaufort?"
+        },
+        {
+          "q": "Eye is the calm center of a storm.",
+          "a": "What is eye?"
+        },
+        {
+          "q": "Eyewall holds the strongest winds.",
+          "a": "What is eyewall?"
+        },
+        {
+          "q": "Storm surge pushes seawater onshore.",
+          "a": "What is storm surge?"
+        },
+        {
+          "q": "Atlantic season peaks late summer to fall.",
+          "a": "What is autumn?"
+        },
+        {
+          "q": "NHC issues advisories in the basin.",
+          "a": "What is NHC?"
+        },
+        {
+          "q": "Warm sea surface fuels tropical cyclones.",
+          "a": "What is warmth?"
+        }
+      ]
+    },
+    {
+      "id": "t27-02",
+      "shortName": "Cloud Types",
+      "fullName": "Cloud Types: Cirrus, Cumulus, Stratus",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Puffy fair-weather clouds with flat bases.",
+          "a": "What is cumulus?"
+        },
+        {
+          "q": "Low, uniform gray layers covering skies.",
+          "a": "What is stratus?"
+        },
+        {
+          "q": "High, thin ice-crystal streaks.",
+          "a": "What is cirrus?"
+        },
+        {
+          "q": "Towering storm clouds bringing thunder.",
+          "a": "What is cumulonimbus?"
+        },
+        {
+          "q": "Rain-bearing dark layered clouds.",
+          "a": "What is nimbostratus?"
+        },
+        {
+          "q": "Alto prefix marks mid-level clouds.",
+          "a": "What is alto?"
+        },
+        {
+          "q": "Fog is essentially stratus at ground level.",
+          "a": "What is fog?"
+        },
+        {
+          "q": "Condensation nuclei let droplets form.",
+          "a": "What is aerosols?"
+        },
+        {
+          "q": "Lenticular clouds form over mountains.",
+          "a": "What is lenticular?"
+        },
+        {
+          "q": "Mammatus pouches hang beneath storms.",
+          "a": "What is mammatus?"
+        }
+      ]
+    },
+    {
+      "id": "t27-03",
+      "shortName": "Tornado Scales",
+      "fullName": "Tornado Alley & The Enhanced Fujita Scale",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "EF scale rates tornadoes EF0 to EF5.",
+          "a": "What is EF scale?"
+        },
+        {
+          "q": "Ratings rely on damage indicators, not just radar.",
+          "a": "What is damage?"
+        },
+        {
+          "q": "Supercells spawn many violent tornadoes.",
+          "a": "What is supercell?"
+        },
+        {
+          "q": "Doppler radar spots rotation signatures.",
+          "a": "What is Doppler?"
+        },
+        {
+          "q": "Funnel clouds touch ground to become tornadoes.",
+          "a": "What is touchdown?"
+        },
+        {
+          "q": "Central U.S. plains see frequent outbreaks.",
+          "a": "What is Tornado Alley?"
+        },
+        {
+          "q": "Sirens and alerts warn communities.",
+          "a": "What is warnings?"
+        },
+        {
+          "q": "Basements and storm cellars offer shelter.",
+          "a": "What is shelter?"
+        },
+        {
+          "q": "Spring brings peak U.S. activity.",
+          "a": "What is spring?"
+        },
+        {
+          "q": "Debris balls show up on radar.",
+          "a": "What is debris?"
+        }
+      ]
+    },
+    {
+      "id": "t27-04",
+      "shortName": "ENSO Oscillation",
+      "fullName": "El Niño & La Niña Southern Oscillation",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Warm phase in central/eastern Pacific.",
+          "a": "What is El Niño?"
+        },
+        {
+          "q": "Cool phase strengthening trade winds.",
+          "a": "What is La Niña?"
+        },
+        {
+          "q": "Walker circulation shifts during ENSO.",
+          "a": "What is Walker circulation?"
+        },
+        {
+          "q": "Thermocline depth changes across the basin.",
+          "a": "What is thermocline?"
+        },
+        {
+          "q": "Global rainfall patterns shift seasonally.",
+          "a": "What is teleconnections?"
+        },
+        {
+          "q": "Buoys monitor sea surface temperatures.",
+          "a": "What is buoys?"
+        },
+        {
+          "q": "Upwelling off Peru weakens in El Niño.",
+          "a": "What is upwelling?"
+        },
+        {
+          "q": "Atlantic hurricane shear shifts with ENSO.",
+          "a": "What is wind shear?"
+        },
+        {
+          "q": "Forecasts use probabilistic outlooks.",
+          "a": "What is probabilities?"
+        },
+        {
+          "q": "Neutral phases sit between extremes.",
+          "a": "What is neutral?"
+        }
+      ]
+    },
+    {
+      "id": "t27-05",
+      "shortName": "Cyclogenesis",
+      "fullName": "Barometric Pressure & Cyclogenesis",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Low-pressure centers draw air inward.",
+          "a": "What is low pressure?"
+        },
+        {
+          "q": "Divergence aloft aids surface spin-up.",
+          "a": "What is divergence?"
+        },
+        {
+          "q": "Baroclinic zones have strong temperature gradients.",
+          "a": "What is baroclinic?"
+        },
+        {
+          "q": "Isobars connect equal-pressure points.",
+          "a": "What is isobars?"
+        },
+        {
+          "q": "Occlusion wraps cold fronts around warm.",
+          "a": "What is occlusion?"
+        },
+        {
+          "q": "Bombogenesis drops pressure rapidly.",
+          "a": "What is bomb cyclone?"
+        },
+        {
+          "q": "Millibars and hectopascals measure pressure.",
+          "a": "What is hPa?"
+        },
+        {
+          "q": "Anticyclones associate with sinking high pressure.",
+          "a": "What is high pressure?"
+        },
+        {
+          "q": "Friction turns winds across isobars.",
+          "a": "What is friction?"
+        },
+        {
+          "q": "Surface analysis maps fronts daily.",
+          "a": "What is synoptic?"
+        }
+      ]
+    },
+    {
+      "id": "t27-06",
+      "shortName": "Jet Stream",
+      "fullName": "The Jet Stream & Polar Vortex Dynamics",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Fast ribbon of air near the tropopause.",
+          "a": "What is jet stream?"
+        },
+        {
+          "q": "Polar and subtropical jets are primary.",
+          "a": "What is polar jet?"
+        },
+        {
+          "q": "Rossby waves meander north and south.",
+          "a": "What is Rossby waves?"
+        },
+        {
+          "q": "Thermal gradients drive jet speeds.",
+          "a": "What is temperature gradient?"
+        },
+        {
+          "q": "Stratospheric warming can disrupt the vortex.",
+          "a": "What is SSW?"
+        },
+        {
+          "q": "Eastbound flights save fuel in tail-jets.",
+          "a": "What is tailwind?"
+        },
+        {
+          "q": "Blocking highs stall weather patterns.",
+          "a": "What is blocking?"
+        },
+        {
+          "q": "Winter amplifies northern jet strength.",
+          "a": "What is winter?"
+        },
+        {
+          "q": "Radiosondes sample upper-air winds.",
+          "a": "What is radiosonde?"
+        },
+        {
+          "q": "Clear-air turbulence rides jet edges.",
+          "a": "What is turbulence?"
+        }
+      ]
+    },
+    {
+      "id": "t27-07",
+      "shortName": "Monsoon Depressions",
+      "fullName": "Monsoonal Patterns & Tropical Depressions",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Seasonal wind reversals driven by land-sea heating.",
+          "a": "What is monsoon?"
+        },
+        {
+          "q": "South Asian summer rains feed agriculture.",
+          "a": "What is South Asia?"
+        },
+        {
+          "q": "Depressions track inland bringing heavy rain.",
+          "a": "What is depressions?"
+        },
+        {
+          "q": "Orographic lift boosts mountain rainfall.",
+          "a": "What is orographic?"
+        },
+        {
+          "q": "ITCZ migrates with solar heating.",
+          "a": "What is ITCZ?"
+        },
+        {
+          "q": "Break periods pause rains mid-season.",
+          "a": "What is breaks?"
+        },
+        {
+          "q": "Floods and landslides pose major hazards.",
+          "a": "What is hazards?"
+        },
+        {
+          "q": "Moisture transport starts over oceans.",
+          "a": "What is ocean?"
+        },
+        {
+          "q": "Onset dates vary year to year.",
+          "a": "What is onset?"
+        },
+        {
+          "q": "Forecast models couple ocean and land.",
+          "a": "What is coupled models?"
+        }
+      ]
+    },
+    {
+      "id": "t27-08",
+      "shortName": "Microbursts",
+      "fullName": "Microbursts & Low-Level Wind Shear",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Intense, localized downdrafts under storms.",
+          "a": "What is microburst?"
+        },
+        {
+          "q": "Outflow spreads radially at the surface.",
+          "a": "What is outflow?"
+        },
+        {
+          "q": "Aviation fears rapid headwind-to-tailwind shifts.",
+          "a": "What is wind shear?"
+        },
+        {
+          "q": "TDWR radar helps airports detect shear.",
+          "a": "What is TDWR?"
+        },
+        {
+          "q": "Dry microbursts evaporate rain before ground.",
+          "a": "What is virga?"
+        },
+        {
+          "q": "Wet microbursts carry heavy downpours.",
+          "a": "What is wet microburst?"
+        },
+        {
+          "q": "LLWAS sensors ring runways at hubs.",
+          "a": "What is LLWAS?"
+        },
+        {
+          "q": "Go-arounds abort risky approaches.",
+          "a": "What is go-around?"
+        },
+        {
+          "q": "Lifespans often last under 15 minutes.",
+          "a": "What is brief?"
+        },
+        {
+          "q": "Training simulates shear recoveries.",
+          "a": "What is simulators?"
+        }
+      ]
+    },
+    {
+      "id": "t27-09",
+      "shortName": "Ocean Conveyors",
+      "fullName": "Thermohaline Circulation & Oceanic Conveyor Belts",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Driven by temperature and salinity density.",
+          "a": "What is thermohaline?"
+        },
+        {
+          "q": "AMOC moves warm water north in Atlantic.",
+          "a": "What is AMOC?"
+        },
+        {
+          "q": "Deep water forms in high-latitude seas.",
+          "a": "What is deep water?"
+        },
+        {
+          "q": "Brine rejection raises salinity near ice.",
+          "a": "What is sea ice?"
+        },
+        {
+          "q": "Turnover timescales span centuries.",
+          "a": "What is centuries?"
+        },
+        {
+          "q": "Upwelling returns nutrients to surface.",
+          "a": "What is upwelling?"
+        },
+        {
+          "q": "Meltwater freshening can alter buoyancy.",
+          "a": "What is buoyancy?"
+        },
+        {
+          "q": "Moorings and floats monitor currents.",
+          "a": "What is Argo?"
+        },
+        {
+          "q": "Paleo cores track past shifts.",
+          "a": "What is cores?"
+        },
+        {
+          "q": "Climate models test tipping thresholds.",
+          "a": "What is tipping points?"
+        }
+      ]
+    },
+    {
+      "id": "t27-10",
+      "shortName": "Coriolis Vorticity",
+      "fullName": "Coriolis Vorticity in Extratropical Cyclones",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Planetary vorticity comes from Earth's spin.",
+          "a": "What is planetary?"
+        },
+        {
+          "q": "Relative vorticity measures local fluid spin.",
+          "a": "What is relative?"
+        },
+        {
+          "q": "Potential vorticity is conserved adiabatically.",
+          "a": "What is PV?"
+        },
+        {
+          "q": "Beta effect reflects latitude variation.",
+          "a": "What is beta plane?"
+        },
+        {
+          "q": "Cyclonic spin is counterclockwise in North.",
+          "a": "What is counterclockwise?"
+        },
+        {
+          "q": "Shear and baroclinicity amplify storms.",
+          "a": "What is baroclinic?"
+        },
+        {
+          "q": "Rossby number compares inertia to Coriolis.",
+          "a": "What is Rossby number?"
+        },
+        {
+          "q": "Tropopause folds inject high-PV air.",
+          "a": "What is tropopause?"
+        },
+        {
+          "q": "Equation balances spin and divergence.",
+          "a": "What is vorticity?"
+        },
+        {
+          "q": "Numerical models resolve grids finely.",
+          "a": "What is NWP?"
+        }
+      ]
+    },
+    {
+      "id": "t27-11",
+      "shortName": "Animal Rains",
+      "fullName": "Times It Literally Rained Frogs, Fish, or Spiders",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Waterspouts can loft light aquatic life.",
+          "a": "What is waterspout?"
+        },
+        {
+          "q": "Ballooning spiders ride electric fields.",
+          "a": "What is ballooning?"
+        },
+        {
+          "q": "Folklore exaggerates exact counts.",
+          "a": "What is folklore?"
+        },
+        {
+          "q": "Radar sometimes mistakes swarms for rain.",
+          "a": "What is radar?"
+        },
+        {
+          "q": "Coastal winds carry spray and debris.",
+          "a": "What is gusts?"
+        },
+        {
+          "q": "Landing zones stay localized.",
+          "a": "What is localized?"
+        },
+        {
+          "q": "Eyewitnesses report brief oddities.",
+          "a": "What is accounts?"
+        },
+        {
+          "q": "Biologists check species origins.",
+          "a": "What is ecology?"
+        },
+        {
+          "q": "Dry spells end with dramatic storms.",
+          "a": "What is storms?"
+        },
+        {
+          "q": "Skeptics demand corroboration.",
+          "a": "What is verification?"
+        }
+      ]
+    },
+    {
+      "id": "t27-12",
+      "shortName": "Staged Winds",
+      "fullName": "TV Meteorologists Fighting for Their Lives in Staged Wind",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Green screens layer radar behind hosts.",
+          "a": "What is chroma key?"
+        },
+        {
+          "q": "Field remotes face real gusts and rain.",
+          "a": "What is remotes?"
+        },
+        {
+          "q": "Wind meters read gusts in real time.",
+          "a": "What is anemometer?"
+        },
+        {
+          "q": "Safety rules keep crews off flooded roads.",
+          "a": "What is safety?"
+        },
+        {
+          "q": "Graphics clarify storm tracks for viewers.",
+          "a": "What is graphics?"
+        },
+        {
+          "q": "Ear-pieces relay producer updates.",
+          "a": "What is IFB?"
+        },
+        {
+          "q": "Memes contrast calm passersby behind hosts.",
+          "a": "What is contrast?"
+        },
+        {
+          "q": "Batteries power backup cameras.",
+          "a": "What is backups?"
+        },
+        {
+          "q": "Evacuation orders come from officials.",
+          "a": "What is authorities?"
+        },
+        {
+          "q": "Clear forecasts save lives.",
+          "a": "What is preparedness?"
+        }
+      ]
+    },
+    {
+      "id": "t27-13",
+      "shortName": "Sued Groundhogs",
+      "fullName": "Groundhogs That Get Sued for Inaccurate Forecasts",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Groundhog Day falls on February 2.",
+          "a": "What is February 2?"
+        },
+        {
+          "q": "Punxsutawney Phil anchors the famous ritual.",
+          "a": "Who is Phil?"
+        },
+        {
+          "q": "Shadows supposedly predict six more weeks.",
+          "a": "What is winter?"
+        },
+        {
+          "q": "Marmots hibernate through cold months.",
+          "a": "What is hibernation?"
+        },
+        {
+          "q": "Mock indictments are pure civic theater.",
+          "a": "What is satire?"
+        },
+        {
+          "q": "Spring arrives on its own schedule.",
+          "a": "What is climate?"
+        },
+        {
+          "q": "Tourism brings crowds to small towns.",
+          "a": "What is tourism?"
+        },
+        {
+          "q": "Inner Circle handlers wear top hats.",
+          "a": "What is handlers?"
+        },
+        {
+          "q": "Livestreams broadcast dawn ceremonies.",
+          "a": "What is broadcast?"
+        },
+        {
+          "q": "Humor keeps traditions alive.",
+          "a": "What is tradition?"
+        }
+      ]
+    },
+    {
+      "id": "t27-14",
+      "shortName": "Bowling Ball Hail",
+      "fullName": "Freak Hailstones the Size of Bowling Balls",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Strong updrafts suspend stones aloft longer.",
+          "a": "What is updraft?"
+        },
+        {
+          "q": "Supercells produce the largest hail.",
+          "a": "What is supercells?"
+        },
+        {
+          "q": "Layers build as hail cycles through clouds.",
+          "a": "What is accretion?"
+        },
+        {
+          "q": "Dents and broken windshields follow impacts.",
+          "a": "What is damage?"
+        },
+        {
+          "q": "Spotters measure diameters with rulers.",
+          "a": "What is measurement?"
+        },
+        {
+          "q": "Terminal velocity rises with stone mass.",
+          "a": "What is drag?"
+        },
+        {
+          "q": "Agricultural crops suffer heavy losses.",
+          "a": "What is agriculture?"
+        },
+        {
+          "q": "Radar dual-pol helps spot hail cores.",
+          "a": "What is radar?"
+        },
+        {
+          "q": "Covered garages protect parked cars.",
+          "a": "What is shelter?"
+        },
+        {
+          "q": "Records verify extreme stones carefully.",
+          "a": "What is verification?"
+        }
+      ]
+    },
+    {
+      "id": "t27-15",
+      "shortName": "Rainy Towns",
+      "fullName": "Towns with Year-Round Rain That Refuse to Complain",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Orographic lift fuels wet mountain towns.",
+          "a": "What is orographic?"
+        },
+        {
+          "q": "Average annual totals vary by station.",
+          "a": "What is precipitation?"
+        },
+        {
+          "q": "Gore-Tex and umbrellas are daily gear.",
+          "a": "What is rain gear?"
+        },
+        {
+          "q": "Moss and ferns thrive on damp roofs.",
+          "a": "What is flora?"
+        },
+        {
+          "q": "Drainage gutters need frequent clearing.",
+          "a": "What is gutters?"
+        },
+        {
+          "q": "Rain gauges log daily totals.",
+          "a": "What is rain gauge?"
+        },
+        {
+          "q": "Microclimates shift within a few miles.",
+          "a": "What is microclimate?"
+        },
+        {
+          "q": "Locals joke about liquid sunshine.",
+          "a": "What is humor?"
+        },
+        {
+          "q": "Hydroelectric dams benefit from runoff.",
+          "a": "What is hydro?"
+        },
+        {
+          "q": "Indoor cafes anchor social life.",
+          "a": "What is culture?"
+        }
+      ]
+    },
+    {
+      "id": "t27-16",
+      "shortName": "Ball Lightning",
+      "fullName": "Ball Lightning Scaring the Daylights Out of Victorian Homes",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Rare glowing spheres reported near storms.",
+          "a": "What is ball lightning?"
+        },
+        {
+          "q": "Physics mechanisms remain debated.",
+          "a": "What is hypothesis?"
+        },
+        {
+          "q": "Historical accounts span centuries.",
+          "a": "What is accounts?"
+        },
+        {
+          "q": "Lab plasmas mimic brief glowing traits.",
+          "a": "What is plasma?"
+        },
+        {
+          "q": "Duration usually lasts seconds.",
+          "a": "What is brief?"
+        },
+        {
+          "q": "Safety still means staying indoors.",
+          "a": "What is lightning safety?"
+        },
+        {
+          "q": "Spectroscopy rarely catches events.",
+          "a": "What is observation?"
+        },
+        {
+          "q": "Folklore blended science and fear.",
+          "a": "What is folklore?"
+        },
+        {
+          "q": "Surge protectors guard electronics.",
+          "a": "What is surge?"
+        },
+        {
+          "q": "Skeptics weigh afterimages and artifacts.",
+          "a": "What is skepticism?"
+        }
+      ]
+    },
+    {
+      "id": "t27-17",
+      "shortName": "Umbrella Chaos",
+      "fullName": "Weather Disasters Caused by Poorly Placed Umbrellas",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Gusts invert canopies instantly.",
+          "a": "What is inversion?"
+        },
+        {
+          "q": "Crowded sidewalks turn ribs into hazards.",
+          "a": "What is sidewalks?"
+        },
+        {
+          "q": "Wind tunnels shred fabric frames.",
+          "a": "What is drag?"
+        },
+        {
+          "q": "Vented canopies bleed pressure better.",
+          "a": "What is vents?"
+        },
+        {
+          "q": "Lost-and-found bins overflow after showers.",
+          "a": "What is lost and found?"
+        },
+        {
+          "q": "Raincoats beat umbrellas in gales.",
+          "a": "What is raincoats?"
+        },
+        {
+          "q": "Fiberglass shafts flex more than steel.",
+          "a": "What is fiberglass?"
+        },
+        {
+          "q": "Drainage grates swallow stray handles.",
+          "a": "What is grates?"
+        },
+        {
+          "q": "Quick-dry coats pack smaller.",
+          "a": "What is packing?"
+        },
+        {
+          "q": "Patience survives sudden squalls.",
+          "a": "What is squalls?"
+        }
+      ]
+    },
+    {
+      "id": "t27-18",
+      "shortName": "Year Without Summer",
+      "fullName": "The Year Without a Summer (1816) Misery Index",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "1815 eruption of Mount Tambora cooled climate.",
+          "a": "What is Tambora?"
+        },
+        {
+          "q": "Stratospheric sulfate aerosols reflected sun.",
+          "a": "What is aerosols?"
+        },
+        {
+          "q": "Crop failures drove food price spikes.",
+          "a": "What is famine?"
+        },
+        {
+          "q": "Frost hit summer months in New England.",
+          "a": "What is frost?"
+        },
+        {
+          "q": "Rainy weather inspired Frankenstein in Geneva.",
+          "a": "What is Frankenstein?"
+        },
+        {
+          "q": "Migration surged toward fertile valleys.",
+          "a": "What is migration?"
+        },
+        {
+          "q": "Ice cores record volcanic sulfur spikes.",
+          "a": "What is ice cores?"
+        },
+        {
+          "q": "Horses faced oats shortages.",
+          "a": "What is oats?"
+        },
+        {
+          "q": "Recovery took several years.",
+          "a": "What is recovery?"
+        },
+        {
+          "q": "Volcanic winter is a classic mechanism.",
+          "a": "What is volcanic winter?"
+        }
+      ]
+    },
+    {
+      "id": "t27-19",
+      "shortName": "Impossible Snow",
+      "fullName": "Snowstorms in Places That Physically Shouldn't Have Snow",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Cold air aloft can drop snow briefly.",
+          "a": "What is freezing level?"
+        },
+        {
+          "q": "Evaporative cooling chills falling drops.",
+          "a": "What is wet bulb?"
+        },
+        {
+          "q": "Desert dunes occasionally dust with white.",
+          "a": "What is deserts?"
+        },
+        {
+          "q": "Coastal cities see rare flurries.",
+          "a": "What is flurries?"
+        },
+        {
+          "q": "Soil warmth melts accumulations fast.",
+          "a": "What is melting?"
+        },
+        {
+          "q": "Traffic halts where plows don't exist.",
+          "a": "What is infrastructure?"
+        },
+        {
+          "q": "Photos go viral immediately.",
+          "a": "What is viral?"
+        },
+        {
+          "q": "Climate records note rare outliers.",
+          "a": "What is records?"
+        },
+        {
+          "q": "Pipes can freeze if unprepared.",
+          "a": "What is pipes?"
+        },
+        {
+          "q": "Sun returns to erase the scene.",
+          "a": "What is thaw?"
+        }
+      ]
+    },
+    {
+      "id": "t27-20",
+      "shortName": "Woolly Worms",
+      "fullName": "Bizarre Folk Forecasts Involving Woolly Worms",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Banded caterpillars of Pyrrharctia isabella.",
+          "a": "What is woolly bear?"
+        },
+        {
+          "q": "Stripe width lore claims winter severity.",
+          "a": "What is folklore?"
+        },
+        {
+          "q": "Biologists link bands to age and diet.",
+          "a": "What is biology?"
+        },
+        {
+          "q": "Autumn festivals celebrate races.",
+          "a": "What is festivals?"
+        },
+        {
+          "q": "Phenology tracks real seasonal shifts.",
+          "a": "What is phenology?"
+        },
+        {
+          "q": "Meteorology relies on physics models.",
+          "a": "What is NWP?"
+        },
+        {
+          "q": "Charming traditions rarely beat radar.",
+          "a": "What is accuracy?"
+        },
+        {
+          "q": "Kids collect them along trails.",
+          "a": "What is trails?"
+        },
+        {
+          "q": "Curl-up defense protects larvae.",
+          "a": "What is defense?"
+        },
+        {
+          "q": "Regional names vary across states.",
+          "a": "What is names?"
+        }
+      ]
+    }
+  ],
+  "number": 27,
+  "description": "Hurricanes, clouds, and jet streams paired with frog rains, giant hail, and groundhogs."
+}

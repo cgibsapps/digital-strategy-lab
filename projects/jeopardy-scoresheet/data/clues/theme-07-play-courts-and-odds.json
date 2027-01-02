@@ -1,0 +1,988 @@
+{
+  "themeId": "theme-07",
+  "themeName": "Play, Courts & Odds",
+  "categories": [
+    {
+      "id": "t07-01",
+      "shortName": "Grand Slams",
+      "fullName": "Tennis Grand Slam Tournaments",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Held in London each summer, this is the only Grand Slam tournament played on grass courts.",
+          "a": "What is Wimbledon?"
+        },
+        {
+          "q": "Played in Paris at Stade Roland Garros, this major is known for its slow red clay courts.",
+          "a": "What is the French Open?"
+        },
+        {
+          "q": "Hosted in Queens, New York, this hard court major features Arthur Ashe Stadium.",
+          "a": "What is the US Open?"
+        },
+        {
+          "q": "Played every January in Melbourne, this hard court tournament kicks off the Grand Slam calendar.",
+          "a": "What is the Australian Open?"
+        },
+        {
+          "q": "This Swiss star won 20 Grand Slam singles titles, including eight at Wimbledon.",
+          "a": "Who is Roger Federer?"
+        },
+        {
+          "q": "Known as the 'King of Clay,' this Spaniard won a record 14 French Open singles titles.",
+          "a": "Who is Rafael Nadal?"
+        },
+        {
+          "q": "This American won 23 Grand Slam singles titles in the Open Era.",
+          "a": "Who is Serena Williams?"
+        },
+        {
+          "q": "This Serbian star holds the all time men's record for most Grand Slam singles titles.",
+          "a": "Who is Novak Djokovic?"
+        },
+        {
+          "q": "In 1988, this German star won all four majors plus Olympic singles gold, the only Golden Slam.",
+          "a": "Who is Steffi Graf?"
+        },
+        {
+          "q": "Spectators at Wimbledon traditionally eat this fruit topped with cream.",
+          "a": "What are strawberries?"
+        }
+      ]
+    },
+    {
+      "id": "t07-02",
+      "shortName": "Summer Hosts",
+      "fullName": "Summer Olympic Host Cities",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This city hosted the 2012 Summer Olympics.",
+          "a": "What is London?"
+        },
+        {
+          "q": "This Brazilian city hosted the 2016 Summer Olympics.",
+          "a": "What is Rio de Janeiro?"
+        },
+        {
+          "q": "This city hosted the 2024 Summer Olympics.",
+          "a": "What is Paris?"
+        },
+        {
+          "q": "This Greek city hosted the first modern Olympics in 1896.",
+          "a": "What is Athens?"
+        },
+        {
+          "q": "This Japanese city hosted in 1964 and 2021.",
+          "a": "What is Tokyo?"
+        },
+        {
+          "q": "This California city hosted in 1932, 1984, and will again in 2028.",
+          "a": "What is Los Angeles?"
+        },
+        {
+          "q": "This Chinese capital hosted in 2008.",
+          "a": "What is Beijing?"
+        },
+        {
+          "q": "This Australian city hosted the 2000 Summer Olympics.",
+          "a": "What is Sydney?"
+        },
+        {
+          "q": "This South Korean capital hosted in 1988.",
+          "a": "What is Seoul?"
+        },
+        {
+          "q": "This Spanish city hosted the 1992 Summer Olympics.",
+          "a": "What is Barcelona?"
+        }
+      ]
+    },
+    {
+      "id": "t07-03",
+      "shortName": "Soccer Rules",
+      "fullName": "Rules of Association Football",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "A standard soccer match lasts this many regulation minutes.",
+          "a": "What is ninety?"
+        },
+        {
+          "q": "Each team fields this many players on the pitch, including the keeper.",
+          "a": "What is eleven?"
+        },
+        {
+          "q": "This card results in an automatic ejection.",
+          "a": "What is a red card?"
+        },
+        {
+          "q": "This rule stops attackers from camping behind the last defender.",
+          "a": "What is offside?"
+        },
+        {
+          "q": "Only this player may legally handle the ball inside the penalty box.",
+          "a": "What is the goalkeeper?"
+        },
+        {
+          "q": "A foul inside the penalty area awards this kick.",
+          "a": "What is a penalty kick?"
+        },
+        {
+          "q": "This governing body sets the Laws of the Game.",
+          "a": "What is IFAB?"
+        },
+        {
+          "q": "This card serves as a formal caution.",
+          "a": "What is a yellow card?"
+        },
+        {
+          "q": "A ball crossing the touchline restarts with this.",
+          "a": "What is a throw-in?"
+        },
+        {
+          "q": "This spot sits 12 yards from goal in men's play.",
+          "a": "What is the penalty spot?"
+        }
+      ]
+    },
+    {
+      "id": "t07-04",
+      "shortName": "Chess Masters",
+      "fullName": "Chess Openings & Grandmasters",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This Soviet-born world champion defeated Boris Spassky in 1972.",
+          "a": "Who is Bobby Fischer?"
+        },
+        {
+          "q": "This Norwegian grandmaster held the classical title from 2013 to 2023.",
+          "a": "Who is Magnus Carlsen?"
+        },
+        {
+          "q": "This opening advances 1.e4 e5 2.Nf3 Nc6 3.Bb5.",
+          "a": "What is the Ruy López?"
+        },
+        {
+          "q": "This aggressive response to 1.e4 is 1...c5.",
+          "a": "What is the Sicilian Defense?"
+        },
+        {
+          "q": "This Soviet grandmaster dominated for decades and wrote chess books.",
+          "a": "Who is Garry Kasparov?"
+        },
+        {
+          "q": "This opening starts 1.d4 d5 2.c4.",
+          "a": "What is the Queen's Gambit?"
+        },
+        {
+          "q": "This 19th-century player is considered the first unofficial world champion.",
+          "a": "Who is Paul Morphy?"
+        },
+        {
+          "q": "This title is the highest awarded by FIDE for over-the-board play.",
+          "a": "What is Grandmaster?"
+        },
+        {
+          "q": "This Cuban champion was known for endgame precision.",
+          "a": "Who is José Raúl Capablanca?"
+        },
+        {
+          "q": "This Indian grandmaster won five world championships.",
+          "a": "Who is Viswanathan Anand?"
+        }
+      ]
+    },
+    {
+      "id": "t07-05",
+      "shortName": "Golden Boots",
+      "fullName": "World Cup Golden Boot Winners",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This German striker scored 16 career World Cup goals.",
+          "a": "Who is Miroslav Klose?"
+        },
+        {
+          "q": "This French star won the 2022 Golden Boot with eight goals.",
+          "a": "Who is Kylian Mbappé?"
+        },
+        {
+          "q": "This Brazilian striker won the 2002 Golden Boot.",
+          "a": "Who is Ronaldo?"
+        },
+        {
+          "q": "This English striker won the 2018 Golden Boot.",
+          "a": "Who is Harry Kane?"
+        },
+        {
+          "q": "This French forward scored 13 goals in the 1958 tournament.",
+          "a": "Who is Just Fontaine?"
+        },
+        {
+          "q": "This German bomber scored 10 goals in 1970.",
+          "a": "Who is Gerd Müller?"
+        },
+        {
+          "q": "This Colombian midfielder won the 2014 Golden Boot.",
+          "a": "Who is James Rodríguez?"
+        },
+        {
+          "q": "This Portuguese legend scored nine goals in 1966.",
+          "a": "Who is Eusébio?"
+        },
+        {
+          "q": "This award goes to the tournament's top scorer.",
+          "a": "What is the Golden Boot?"
+        },
+        {
+          "q": "This Italian striker scored six goals in 1982.",
+          "a": "Who is Paolo Rossi?"
+        }
+      ]
+    },
+    {
+      "id": "t07-06",
+      "shortName": "Tour de France",
+      "fullName": "History of the Tour de France",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "The overall leader wears this color jersey.",
+          "a": "What is yellow?"
+        },
+        {
+          "q": "This final stage traditionally finishes in Paris.",
+          "a": "What is the Champs-Élysées?"
+        },
+        {
+          "q": "This jersey goes to the mountains classification leader.",
+          "a": "What is polka-dot?"
+        },
+        {
+          "q": "This Belgian cyclist won five Tours and was nicknamed 'The Cannibal.'",
+          "a": "Who is Eddy Merckx?"
+        },
+        {
+          "q": "This French newspaper launched the race in 1903.",
+          "a": "What is L'Auto?"
+        },
+        {
+          "q": "This type of stage tests solo speed against the clock.",
+          "a": "What is a time trial?"
+        },
+        {
+          "q": "This famous Pyrenean climb is a staple summit finish.",
+          "a": "What is Tourmalet?"
+        },
+        {
+          "q": "The sprinter's points leader wears this jersey.",
+          "a": "What is green?"
+        },
+        {
+          "q": "This famous Alpine climb has 21 hairpin bends.",
+          "a": "What is Alpe d'Huez?"
+        },
+        {
+          "q": "The race takes place primarily in this month.",
+          "a": "What is July?"
+        }
+      ]
+    },
+    {
+      "id": "t07-07",
+      "shortName": "Track Records",
+      "fullName": "Track & Field World Records",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This Jamaican sprinter holds the 100m and 200m men's records.",
+          "a": "Who is Usain Bolt?"
+        },
+        {
+          "q": "This American hurdler broke the 400m hurdles barrier in 2021.",
+          "a": "Who is Sydney McLaughlin-Levrone?"
+        },
+        {
+          "q": "This Swedish vaulter has repeatedly raised the pole vault mark.",
+          "a": "Who is Armand Duplantis?"
+        },
+        {
+          "q": "This American runner set the 1988 women's 100m record.",
+          "a": "Who is Florence Griffith-Joyner?"
+        },
+        {
+          "q": "This Kenyan runner broke two hours in an exhibition marathon.",
+          "a": "Who is Eliud Kipchoge?"
+        },
+        {
+          "q": "This distance is 42.195 kilometers.",
+          "a": "What is the marathon?"
+        },
+        {
+          "q": "This Moroccan runner set the men's 1500m record in 1998.",
+          "a": "Who is Hicham El Guerrouj?"
+        },
+        {
+          "q": "A standard outdoor running track measures this many meters.",
+          "a": "What is 400?"
+        },
+        {
+          "q": "This American shot putter threw over 23.5 meters.",
+          "a": "Who is Ryan Crouser?"
+        },
+        {
+          "q": "This American hurdler set a long standing men's 400 meter hurdles world record at the 1992 Barcelona Olympics.",
+          "a": "Who is Kevin Young?"
+        }
+      ]
+    },
+    {
+      "id": "t07-08",
+      "shortName": "F1 Circuits",
+      "fullName": "Formula 1 Championship Circuits",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This tight street circuit hosts F1's most glamorous race.",
+          "a": "What is Monaco?"
+        },
+        {
+          "q": "This Italian circuit is nicknamed the 'Temple of Speed.'",
+          "a": "What is Monza?"
+        },
+        {
+          "q": "This Belgian circuit features Eau Rouge and Raidillon.",
+          "a": "What is Spa-Francorchamps?"
+        },
+        {
+          "q": "This British circuit hosted the first F1 World Championship race.",
+          "a": "What is Silverstone?"
+        },
+        {
+          "q": "This Japanese circuit uses a figure-eight layout.",
+          "a": "What is Suzuka?"
+        },
+        {
+          "q": "This Brazilian circuit is also known as Interlagos.",
+          "a": "What is Autódromo José Carlos Pace?"
+        },
+        {
+          "q": "This Canadian circuit sits on Notre Dame Island in Montreal.",
+          "a": "What is Circuit Gilles Villeneuve?"
+        },
+        {
+          "q": "This Texas venue hosts the U.S. Grand Prix near Austin.",
+          "a": "What is Circuit of the Americas?"
+        },
+        {
+          "q": "This Austrian circuit sits in Spielberg.",
+          "a": "What is Red Bull Ring?"
+        },
+        {
+          "q": "This desert venue hosts the season opener in Sakhir.",
+          "a": "What is Bahrain?"
+        }
+      ]
+    },
+    {
+      "id": "t07-09",
+      "shortName": "Decathlon Scoring",
+      "fullName": "Decathlon Scoring & Disciplines",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "The decathlon comprises this many track and field events.",
+          "a": "What is ten?"
+        },
+        {
+          "q": "This event closes the two-day decathlon.",
+          "a": "What is the 1500 meters?"
+        },
+        {
+          "q": "This American won gold in 1976 before later competing as Caitlyn.",
+          "a": "Who is Jenner?"
+        },
+        {
+          "q": "This Czech record holder tallied 9,026 points in 2001.",
+          "a": "Who is Roman Šebrle?"
+        },
+        {
+          "q": "Points are calculated using tables created by this mathematician.",
+          "a": "What is Karl Ulhmann? (or Hungarian tables)"
+        },
+        {
+          "q": "This jumping event opens Day 1 alongside the 100m.",
+          "a": "What is the long jump?"
+        },
+        {
+          "q": "This throwing event uses a 2 kg disc.",
+          "a": "What is the discus?"
+        },
+        {
+          "q": "This women's multi-event has seven disciplines.",
+          "a": "What is the heptathlon?"
+        },
+        {
+          "q": "This Frenchman set the record in 2018 at 9,126 points.",
+          "a": "Who is Kevin Mayer?"
+        },
+        {
+          "q": "This hurdle race is part of Day 2.",
+          "a": "What is the 110m hurdles?"
+        }
+      ]
+    },
+    {
+      "id": "t07-10",
+      "shortName": "America's Cup",
+      "fullName": "America's Cup Yachting Regattas",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "The trophy was originally called the Hundred Guinea Cup from this island.",
+          "a": "What is Isle of Wight?"
+        },
+        {
+          "q": "This New York club held the cup for 132 years.",
+          "a": "What is New York Yacht Club?"
+        },
+        {
+          "q": "This Australian syndicate broke the streak in 1983.",
+          "a": "What is Australia II?"
+        },
+        {
+          "q": "Modern cups have used foiling monohulls and these.",
+          "a": "What are catamarans?"
+        },
+        {
+          "q": "The defending champion's club is called this.",
+          "a": "What is the Defender?"
+        },
+        {
+          "q": "The winner of the selection series is called this.",
+          "a": "What is the Challenger?"
+        },
+        {
+          "q": "This Swiss billionaire's team won in 2003 and 2007.",
+          "a": "Who is Ernesto Bertarelli?"
+        },
+        {
+          "q": "This rule originally required challengers to sail to the cup on their own bottoms.",
+          "a": "What is Deed of Gift?"
+        },
+        {
+          "q": "This San Francisco bay hosted the 2013 comeback.",
+          "a": "What is San Francisco Bay?"
+        },
+        {
+          "q": "This country's syndicate won back-to-back cups in 2021 and 2024.",
+          "a": "What is New Zealand?"
+        }
+      ]
+    },
+    {
+      "id": "t07-11",
+      "shortName": "Absurd Mascots",
+      "fullName": "The Most Absurd Sports Mascots",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This Philly baseball mascot is famous for dancing and pranks.",
+          "a": "What is the Phillie Phanatic?"
+        },
+        {
+          "q": "This NHL mascot has googly eyes and chaotic energy.",
+          "a": "What is Gritty?"
+        },
+        {
+          "q": "This NBA mascot is a furry purple gorilla.",
+          "a": "What is Burnie? (or Gorilla)"
+        },
+        {
+          "q": "This MLB mascot is a fuzzy blue monster in Pittsburgh.",
+          "a": "What is Pirate Parrot?"
+        },
+        {
+          "q": "This college mascot is a fighting pickle in spirit lore.",
+          "a": "What is Banana Slugs?"
+        },
+        {
+          "q": "This mascot represents the New York Mets.",
+          "a": "What is Mr. Met?"
+        },
+        {
+          "q": "This mascot represents the Chicago Bulls.",
+          "a": "What is Benny the Bull?"
+        },
+        {
+          "q": "This mascot is a giant coyote in Phoenix.",
+          "a": "What is Howler?"
+        },
+        {
+          "q": "This NHL team had a wildly expressive yeti or penguin.",
+          "a": "What is Iceburgh?"
+        },
+        {
+          "q": "This minor-league trope features food-themed mascots.",
+          "a": "What is food mascots?"
+        }
+      ]
+    },
+    {
+      "id": "t07-12",
+      "shortName": "Canceled Events",
+      "fullName": "Olympic Events That Got Canceled For Being Dumb",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This rope-pulling event was an Olympic medal sport until 1920.",
+          "a": "What is tug of war?"
+        },
+        {
+          "q": "Live shooting at these birds happened at the 1900 Olympics.",
+          "a": "What are pigeons?"
+        },
+        {
+          "q": "This swimming obstacle event occurred in 1900 Paris.",
+          "a": "What is obstacle swimming?"
+        },
+        {
+          "q": "Tandem cycling races once allowed these pace-setting vehicles.",
+          "a": "What are motorcycles?"
+        },
+        {
+          "q": "Solo synchronized swimming debuted in this decade.",
+          "a": "What is the 1980s?"
+        },
+        {
+          "q": "This French boules game appeared briefly in 1900.",
+          "a": "What is pétanque?"
+        },
+        {
+          "q": "This racket sport returned after a long absence in 1988.",
+          "a": "What is tennis?"
+        },
+        {
+          "q": "This water sport was a demonstration event in 1900.",
+          "a": "What is motorboating?"
+        },
+        {
+          "q": "This winter sport was a military patrol precursor to biathlon.",
+          "a": "What is military patrol?"
+        },
+        {
+          "q": "The IOC periodically reviews sports for this.",
+          "a": "What is program relevance?"
+        }
+      ]
+    },
+    {
+      "id": "t07-13",
+      "shortName": "Athlete Superstitions",
+      "fullName": "Professional Athletes' Bizarre Superstitions",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Michael Jordan wore these underneath his Bulls uniform.",
+          "a": "What are UNC shorts?"
+        },
+        {
+          "q": "Many hockey players refuse to touch this trophy before winning it.",
+          "a": "What is the Prince of Wales?"
+        },
+        {
+          "q": "Tennis players often bounce the ball this many times before serving.",
+          "a": "What is a ritual count?"
+        },
+        {
+          "q": "Baseball players famously avoid stepping on this foul line.",
+          "a": "What is the baseline?"
+        },
+        {
+          "q": "Golfer Tiger Woods famously wears this color on Sundays.",
+          "a": "What is red?"
+        },
+        {
+          "q": "Pitchers often avoid speaking to someone throwing this.",
+          "a": "What is a no-hitter?"
+        },
+        {
+          "q": "Many athletes keep the same pregame this meal.",
+          "a": "What is chicken?"
+        },
+        {
+          "q": "Goalies often tap their posts with this.",
+          "a": "What is their stick?"
+        },
+        {
+          "q": "Hockey players grow these during the postseason.",
+          "a": "What is playoff beards?"
+        },
+        {
+          "q": "Broadcasters avoid jinxing games with this phrase.",
+          "a": "What is shutout?"
+        }
+      ]
+    },
+    {
+      "id": "t07-14",
+      "shortName": "Funny Red Cards",
+      "fullName": "Red Cards Given for Hilarious Reasons",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "A player taking off their shirt to celebrate gets this card.",
+          "a": "What is a yellow card?"
+        },
+        {
+          "q": "Two yellow cards in one match equal this.",
+          "a": "What is a red card?"
+        },
+        {
+          "q": "Biting an opponent's shoulder earned this striker a famous ban.",
+          "a": "Who is Luis Suárez?"
+        },
+        {
+          "q": "Headbutting Marco Materazzi in 2006 earned him a red card.",
+          "a": "Who is Zinedine Zidane?"
+        },
+        {
+          "q": "Time-wasting on a throw-in can trigger this sanction.",
+          "a": "What is a caution?"
+        },
+        {
+          "q": "Simulation in the box is also called this.",
+          "a": "What is diving?"
+        },
+        {
+          "q": "Denying an obvious goal-scoring opportunity is called this.",
+          "a": "What is DOGSO?"
+        },
+        {
+          "q": "Abusive language toward a referee is this offense.",
+          "a": "What is dissent?"
+        },
+        {
+          "q": "Spitting at an opponent brings a severe suspension.",
+          "a": "What is violent conduct?"
+        },
+        {
+          "q": "A goalkeeper handling outside the box faces this.",
+          "a": "What is dismissal?"
+        }
+      ]
+    },
+    {
+      "id": "t07-15",
+      "shortName": "Chess Meltdowns",
+      "fullName": "Chess Grandmasters Losing Their Minds",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This 1972 match featured walkouts, lighting disputes, and forfeits.",
+          "a": "What is Spassky-Fischer?"
+        },
+        {
+          "q": "Touching a piece in chess obligates you to do this.",
+          "a": "What is move it?"
+        },
+        {
+          "q": "This 1997 match pitted Garry Kasparov against an IBM computer.",
+          "a": "What is Deep Blue?"
+        },
+        {
+          "q": "In 2022, Magnus Carlsen withdrew after accusing Hans Niemann of this.",
+          "a": "What is cheating?"
+        },
+        {
+          "q": "This clock rule penalizes running out of time.",
+          "a": "What is flag fall?"
+        },
+        {
+          "q": "Throwing a fit over board noise is common in high-stakes this.",
+          "a": "What is classical chess?"
+        },
+        {
+          "q": "Resigning a winning position is a classic blunder.",
+          "a": "What is a blunder?"
+        },
+        {
+          "q": "This 1978 match in Baguio featured yogurt and parapsychologists.",
+          "a": "What is Karpov-Korchnoi?"
+        },
+        {
+          "q": "A draw by repetition happens after this many identical positions.",
+          "a": "What is three?"
+        },
+        {
+          "q": "Anti-cheating scans now check players before rounds.",
+          "a": "What is security screening?"
+        }
+      ]
+    },
+    {
+      "id": "t07-16",
+      "shortName": "Marathon Cheaters",
+      "fullName": "Marathon Runners Taking Cheating Shortcuts",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "In the 1904 Olympic marathon, Fred Lorz briefly rode in one of these.",
+          "a": "What is a car?"
+        },
+        {
+          "q": "Rosie Ruiz famously appeared fresh at the 1980 Boston finish line.",
+          "a": "Who is Rosie Ruiz?"
+        },
+        {
+          "q": "Wearing motorized shoes violates race rules.",
+          "a": "What is doping? (or mechanical)"
+        },
+        {
+          "q": "Timing mats track runners at these points.",
+          "a": "What are checkpoints?"
+        },
+        {
+          "q": "Course cutting is often caught by these devices.",
+          "a": "What is GPS watches?"
+        },
+        {
+          "q": "Race directors disqualify runners for using this transport.",
+          "a": "What is vehicles?"
+        },
+        {
+          "q": "Bib swapping is another common marathon shortcut.",
+          "a": "What is bandit running?"
+        },
+        {
+          "q": "World Athletics ratifies records only on certified this.",
+          "a": "What is courses?"
+        },
+        {
+          "q": "A runner without an official entry is called this.",
+          "a": "What is a bandit?"
+        },
+        {
+          "q": "Photo verification checks split times along the route.",
+          "a": "What is splits?"
+        }
+      ]
+    },
+    {
+      "id": "t07-17",
+      "shortName": "Promo Disasters",
+      "fullName": "Minor League Baseball Promotional Disasters",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "This 1979 White Sox night ended in a forfeit riot.",
+          "a": "What is Disco Demolition?"
+        },
+        {
+          "q": "Ten-cent beer night in 1974 Cleveland ended in a forfeit.",
+          "a": "What is Ten Cent Beer Night?"
+        },
+        {
+          "q": "Nickel beer night in 1974 caused chaos in Cleveland.",
+          "a": "What is Cleveland?"
+        },
+        {
+          "q": "Giving away free frisbees near crowded stands is risky.",
+          "a": "What is giveaways?"
+        },
+        {
+          "q": "Minor league teams often rebrand for a night as this.",
+          "a": "What is alter egos?"
+        },
+        {
+          "q": "Ballpark fireworks sometimes set off outfield brush.",
+          "a": "What is pyrotechnics?"
+        },
+        {
+          "q": "Mascot races sometimes end in collisions.",
+          "a": "What is races?"
+        },
+        {
+          "q": "Rain delays test promo schedules.",
+          "a": "What is rainouts?"
+        },
+        {
+          "q": "Bat day promotions once required crowd controls.",
+          "a": "What is Bat Day?"
+        },
+        {
+          "q": "Umpires forfeit games when crowds invade the field.",
+          "a": "What is forfeit?"
+        }
+      ]
+    },
+    {
+      "id": "t07-18",
+      "shortName": "Golf Tantrums",
+      "fullName": "Golf Tantrums Caught on National TV",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Throwing this club into a water hazard is a classic melt.",
+          "a": "What is a putter?"
+        },
+        {
+          "q": "Snapping a driver over a knee risks injury and penalties.",
+          "a": "What is club breaking?"
+        },
+        {
+          "q": "Slow play draws warnings and penalty strokes.",
+          "a": "What is slow play?"
+        },
+        {
+          "q": "The PGA Tour fines players for conduct unbecoming.",
+          "a": "What is conduct fines?"
+        },
+        {
+          "q": "Gallery heckling sometimes triggers verbal clashes.",
+          "a": "What is heckling?"
+        },
+        {
+          "q": "Missing a short tap-in hurts most on Sunday.",
+          "a": "What is yips?"
+        },
+        {
+          "q": "A rules official can assess a two-stroke penalty.",
+          "a": "What is two strokes?"
+        },
+        {
+          "q": "Raking a bunker in anger damages course etiquette.",
+          "a": "What is etiquette?"
+        },
+        {
+          "q": "Players must sign accurate scorecards after rounds.",
+          "a": "What is disqualification?"
+        },
+        {
+          "q": "TV mics often pick up muttered curses.",
+          "a": "What is hot mics?"
+        }
+      ]
+    },
+    {
+      "id": "t07-19",
+      "shortName": "Animal Streakers",
+      "fullName": "Animal Streakers on the Playing Field",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "A black cat famously crossed the field during a 2019 NFL game.",
+          "a": "What is a black cat?"
+        },
+        {
+          "q": "Squirrels periodically halt MLB and soccer matches.",
+          "a": "What is squirrels?"
+        },
+        {
+          "q": "Seagulls occasionally dive-bomb pitch mounds.",
+          "a": "What is seagulls?"
+        },
+        {
+          "q": "Dogs running onto pitches trigger humorous delays.",
+          "a": "What is dogs?"
+        },
+        {
+          "q": "Ground crews use nets or treats to clear fields.",
+          "a": "What is grounds crew?"
+        },
+        {
+          "q": "A fan's dog or stray can pause play.",
+          "a": "What is stoppage?"
+        },
+        {
+          "q": "Referees add stoppage time for field invasions.",
+          "a": "What is added time?"
+        },
+        {
+          "q": "Stadium security patrols gates to stop pitch invaders.",
+          "a": "What is security?"
+        },
+        {
+          "q": "Mascots sometimes help herd stray animals off.",
+          "a": "What is mascots?"
+        },
+        {
+          "q": "Broadcasts usually cut away from streakers.",
+          "a": "What is cutaway?"
+        }
+      ]
+    },
+    {
+      "id": "t07-20",
+      "shortName": "Curling Scandals",
+      "fullName": "Curling Scandals & Banned Brooms",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Textured broom heads sparked rule changes in 2015 to 2016.",
+          "a": "What is directional fabric?"
+        },
+        {
+          "q": "Sweeping warms the ice slightly ahead of this stone.",
+          "a": "What is the granite stone?"
+        },
+        {
+          "q": "The house is the target rings at each end.",
+          "a": "What is the house?"
+        },
+        {
+          "q": "World Curling regulates broom pads to ensure fairness.",
+          "a": "What is World Curling?"
+        },
+        {
+          "q": "Burning a stone removes it from play for a rule breach.",
+          "a": "What is burning?"
+        },
+        {
+          "q": "The hog line violation removes a stone before release.",
+          "a": "What is hog line?"
+        },
+        {
+          "q": "Skip is the captain calling shots in curling.",
+          "a": "What is the skip?"
+        },
+        {
+          "q": "Peeking at broom fabric specs became a major story.",
+          "a": "What is equipment checks?"
+        },
+        {
+          "q": "Curling is nicknamed chess on this surface.",
+          "a": "What is ice?"
+        },
+        {
+          "q": "Mixed doubles is an Olympic curling discipline.",
+          "a": "What is mixed doubles?"
+        }
+      ]
+    }
+  ],
+  "number": 7,
+  "description": "Leagues, tournaments, and records mixed with mascots, superstitions, and rule oddities."
+}

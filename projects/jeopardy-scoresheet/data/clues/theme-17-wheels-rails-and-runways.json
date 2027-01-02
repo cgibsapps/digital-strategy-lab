@@ -1,0 +1,988 @@
+{
+  "themeId": "theme-17",
+  "themeName": "Wheels, Rails & Runways",
+  "categories": [
+    {
+      "id": "t17-01",
+      "shortName": "Muscle Cars",
+      "fullName": "Iconic American Muscle Cars",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This Ford pony car debuted in 1964.",
+          "a": "What is Mustang?"
+        },
+        {
+          "q": "This Chevrolet rival launched for 1967.",
+          "a": "What is Camaro?"
+        },
+        {
+          "q": "This Dodge model shares a name with a charger.",
+          "a": "What is Charger?"
+        },
+        {
+          "q": "This Pontiac model popularized the GTO badge.",
+          "a": "What is GTO?"
+        },
+        {
+          "q": "This Plymouth model shares a name with a roadrunner.",
+          "a": "What is Road Runner?"
+        },
+        {
+          "q": "Most classic muscle cars used this V-shaped engine.",
+          "a": "What is V8?"
+        },
+        {
+          "q": "Rear-wheel drive was standard on muscle cars.",
+          "a": "What is RWD?"
+        },
+        {
+          "q": "This Dodge coupe shares a name with a challenger.",
+          "a": "What is Challenger?"
+        },
+        {
+          "q": "Emissions rules curbed output in the 1970s.",
+          "a": "What is emissions?"
+        },
+        {
+          "q": "Four-speed manuals were a purist favorite.",
+          "a": "What is manual?"
+        }
+      ]
+    },
+    {
+      "id": "t17-02",
+      "shortName": "Commercial Jets",
+      "fullName": "Commercial Jet Airliners (Boeing & Airbus)",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This widebody Boeing is nicknamed the Jumbo Jet.",
+          "a": "What is 747?"
+        },
+        {
+          "q": "This twin-aisle Airbus is the world's largest passenger jet.",
+          "a": "What is A380?"
+        },
+        {
+          "q": "This narrowbody family competes with the 737.",
+          "a": "What is A320?"
+        },
+        {
+          "q": "This composite-heavy Boeing is the Dreamliner.",
+          "a": "What is 787?"
+        },
+        {
+          "q": "Turbofans replace earlier noisy turbojets.",
+          "a": "What is turbofan?"
+        },
+        {
+          "q": "ETOPS rules govern twin-engine overwater routes.",
+          "a": "What is ETOPS?"
+        },
+        {
+          "q": "Winglets reduce induced drag at wingtips.",
+          "a": "What is winglets?"
+        },
+        {
+          "q": "Fly-by-wire uses electronic flight controls.",
+          "a": "What is fly-by-wire?"
+        },
+        {
+          "q": "Fuselage pressurization keeps cabins comfortable.",
+          "a": "What is pressurization?"
+        },
+        {
+          "q": "Pressurized bulk holds carry containerized cargo.",
+          "a": "What is ULDs?"
+        }
+      ]
+    },
+    {
+      "id": "t17-03",
+      "shortName": "Historic Locomotives",
+      "fullName": "Famous Historic Locomotives",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "George Stephenson's 1829 locomotive won Rainhill.",
+          "a": "What is Rocket?"
+        },
+        {
+          "q": "This British express engine set speed records.",
+          "a": "What is Mallard?"
+        },
+        {
+          "q": "Union Pacific's Big Boy is a massive articulated steam type.",
+          "a": "What is Big Boy?"
+        },
+        {
+          "q": "Boilers heat water to drive pistons or turbines.",
+          "a": "What is steam?"
+        },
+        {
+          "q": "Diesel-electric units use generators and traction motors.",
+          "a": "What is diesel-electric?"
+        },
+        {
+          "q": "Cowcatchers clear debris ahead of wheels.",
+          "a": "What is pilot?"
+        },
+        {
+          "q": "Air brakes improved stopping distances.",
+          "a": "What is brakes?"
+        },
+        {
+          "q": "Turntables spin locomotives for return trips.",
+          "a": "What is turntable?"
+        },
+        {
+          "q": "Roundhouses store and service engines.",
+          "a": "What is roundhouse?"
+        },
+        {
+          "q": "Heritage railways preserve working steam.",
+          "a": "What is heritage?"
+        }
+      ]
+    },
+    {
+      "id": "t17-04",
+      "shortName": "Interstate System",
+      "fullName": "The Development of the Interstate Highway System",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "The 1956 Federal-Aid Highway Act funded the system.",
+          "a": "What is 1956?"
+        },
+        {
+          "q": "Even-numbered interstates generally run this direction.",
+          "a": "What is east-west?"
+        },
+        {
+          "q": "Odd-numbered interstates generally run this direction.",
+          "a": "What is north-south?"
+        },
+        {
+          "q": "Three-digit spurs and loops start with even or odd digits.",
+          "a": "What is auxiliary?"
+        },
+        {
+          "q": "Controlled access eliminates traffic lights.",
+          "a": "What is grade separation?"
+        },
+        {
+          "q": "I-95 runs along the U.S. East Coast.",
+          "a": "What is I-95?"
+        },
+        {
+          "q": "I-80 crosses from California to New Jersey.",
+          "a": "What is I-80?"
+        },
+        {
+          "q": "Shields use red, white, and blue colors.",
+          "a": "What is shields?"
+        },
+        {
+          "q": "Mileposts reset at state borders.",
+          "a": "What is mileposts?"
+        },
+        {
+          "q": "Defense mobility was a stated rationale.",
+          "a": "What is defense?"
+        }
+      ]
+    },
+    {
+      "id": "t17-05",
+      "shortName": "High-Speed Rail",
+      "fullName": "High-Speed Rail Networks (Shinkansen & TGV)",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Japan's high-speed network opened in 1964.",
+          "a": "What is Shinkansen?"
+        },
+        {
+          "q": "France's high-speed trains are called this.",
+          "a": "What is TGV?"
+        },
+        {
+          "q": "Cantilevered curves and banking ease passenger forces.",
+          "a": "What is tilting?"
+        },
+        {
+          "q": "Dedicated tracks avoid freight bottlenecks.",
+          "a": "What is grade separation?"
+        },
+        {
+          "q": "Pantographs draw power from overhead lines.",
+          "a": "What is catenary?"
+        },
+        {
+          "q": "Aerodynamic noses cut tunnel boom noise.",
+          "a": "What is aerodynamics?"
+        },
+        {
+          "q": "Magnetic levitation eliminates wheel-rail contact.",
+          "a": "What is maglev?"
+        },
+        {
+          "q": "Station-center routing competes with short flights.",
+          "a": "What is city-center?"
+        },
+        {
+          "q": "Signaling uses cab-based automated blocks.",
+          "a": "What is ATC?"
+        },
+        {
+          "q": "Ballastless slab track lowers maintenance.",
+          "a": "What is slab track?"
+        }
+      ]
+    },
+    {
+      "id": "t17-06",
+      "shortName": "F1 Engines",
+      "fullName": "Formula 1 Engine Configurations",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Modern F1 uses 1.6-liter V6 hybrid power units.",
+          "a": "What is V6 hybrid?"
+        },
+        {
+          "q": "MGU-K recovers kinetic energy under braking.",
+          "a": "What is ERS?"
+        },
+        {
+          "q": "Turbochargers compress intake air.",
+          "a": "What is turbo?"
+        },
+        {
+          "q": "Rev limits cap crankshaft speed.",
+          "a": "What is RPM?"
+        },
+        {
+          "q": "Fuel flow limits reward thermal efficiency.",
+          "a": "What is efficiency?"
+        },
+        {
+          "q": "Dry-sump lubrication prevents oil starvation.",
+          "a": "What is dry sump?"
+        },
+        {
+          "q": "Exhausts route gases through diffusers and wastegates.",
+          "a": "What is exhaust?"
+        },
+        {
+          "q": "Homologation freezes specs during seasons.",
+          "a": "What is freeze?"
+        },
+        {
+          "q": "Telemetry streams hundreds of sensors live.",
+          "a": "What is telemetry?"
+        },
+        {
+          "q": "Cooling ducts manage radiator drag.",
+          "a": "What is packaging?"
+        }
+      ]
+    },
+    {
+      "id": "t17-07",
+      "shortName": "Transcon Railroad",
+      "fullName": "Transcontinental Railroad Engineering",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Central Pacific and Union Pacific met in Utah.",
+          "a": "What is Promontory Summit?"
+        },
+        {
+          "q": "Black powder and nitroglycerin blasted Sierra granite.",
+          "a": "What is blasting?"
+        },
+        {
+          "q": "Trestles spanned deep ravines before fills.",
+          "a": "What is trestles?"
+        },
+        {
+          "q": "Snow sheds protected mountain passes.",
+          "a": "What is snow sheds?"
+        },
+        {
+          "q": "Surveyors used transit levels and chains.",
+          "a": "What is surveying?"
+        },
+        {
+          "q": "Grades forced helper locomotives on steep climbs.",
+          "a": "What is ruling grade?"
+        },
+        {
+          "q": "Telegraph lines ran alongside right-of-way.",
+          "a": "What is telegraph?"
+        },
+        {
+          "q": "Water towers supplied thirsty boilers.",
+          "a": "What is water stops?"
+        },
+        {
+          "q": "Gauge standardization eased interchange.",
+          "a": "What is standard gauge?"
+        },
+        {
+          "q": "Immigrant crews laid much of the track.",
+          "a": "What is labor?"
+        }
+      ]
+    },
+    {
+      "id": "t17-08",
+      "shortName": "Supersonic Flight",
+      "fullName": "Supersonic Commercial Flight (Concorde & Tu-144)",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Mach 1 equals the local speed of this.",
+          "a": "What is sound?"
+        },
+        {
+          "q": "Delta wings suit high-speed supersonic lift.",
+          "a": "What is delta wing?"
+        },
+        {
+          "q": "Droop noses improved pilot visibility on landing.",
+          "a": "What is droop nose?"
+        },
+        {
+          "q": "Sonic booms trail shockwaves along the ground.",
+          "a": "What is sonic boom?"
+        },
+        {
+          "q": "Thermal expansion elongated fuselages slightly.",
+          "a": "What is heating?"
+        },
+        {
+          "q": "Afterburners boosted thrust for transonic climb.",
+          "a": "What is reheat?"
+        },
+        {
+          "q": "Fuel burn per seat limited commercial routes.",
+          "a": "What is economics?"
+        },
+        {
+          "q": "Overland boom bans restricted flight paths.",
+          "a": "What is regulations?"
+        },
+        {
+          "q": "British Airways and Air France flew Concorde.",
+          "a": "What is Concorde?"
+        },
+        {
+          "q": "Supercruise sustains supersonic flight without afterburners.",
+          "a": "What is supercruise?"
+        }
+      ]
+    },
+    {
+      "id": "t17-09",
+      "shortName": "Rotary vs. Piston",
+      "fullName": "Rotary vs. Piston Internal Combustion Physics",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Wankel engines use a triangular spinning this.",
+          "a": "What is rotor?"
+        },
+        {
+          "q": "Reciprocating engines convert linear motion via this.",
+          "a": "What is crankshaft?"
+        },
+        {
+          "q": "Apex seals maintain chamber compression in rotaries.",
+          "a": "What is apex seals?"
+        },
+        {
+          "q": "Four-stroke cycles use intake, compression, power, exhaust.",
+          "a": "What is Otto cycle?"
+        },
+        {
+          "q": "Rotaries lack reciprocating valve trains.",
+          "a": "What is valvetrain?"
+        },
+        {
+          "q": "Surface-area-to-volume ratios affect cooling losses.",
+          "a": "What is quenching?"
+        },
+        {
+          "q": "Mazda's RX-7 and RX-8 popularized rotaries.",
+          "a": "What is Mazda?"
+        },
+        {
+          "q": "High-RPM balance is a rotary strength.",
+          "a": "What is smoothness?"
+        },
+        {
+          "q": "Oil metering lubricates combustion chambers.",
+          "a": "What is metering?"
+        },
+        {
+          "q": "Emissions standards challenged rotary longevity.",
+          "a": "What is emissions?"
+        }
+      ]
+    },
+    {
+      "id": "t17-10",
+      "shortName": "ATC Navigation",
+      "fullName": "Air Traffic Control Navigation Fixes & VOR",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "VOR beacons broadcast azimuth radials.",
+          "a": "What is VOR?"
+        },
+        {
+          "q": "DME measures slant-range distance.",
+          "a": "What is DME?"
+        },
+        {
+          "q": "ILS guides precision instrument approaches.",
+          "a": "What is ILS?"
+        },
+        {
+          "q": "RNAV uses GPS and inertial waypoints.",
+          "a": "What is RNAV?"
+        },
+        {
+          "q": "Transponders squawk assigned four-digit codes.",
+          "a": "What is squawk?"
+        },
+        {
+          "q": "Separation standards keep aircraft safely apart.",
+          "a": "What is separation?"
+        },
+        {
+          "q": "SIDs and STARs structure departures and arrivals.",
+          "a": "What is procedures?"
+        },
+        {
+          "q": "ADS-B broadcasts position automatically.",
+          "a": "What is ADS-B?"
+        },
+        {
+          "q": "Hold patterns absorb arrival congestion.",
+          "a": "What is holding?"
+        },
+        {
+          "q": "Readbacks confirm clearances aloud.",
+          "a": "What is readback?"
+        }
+      ]
+    },
+    {
+      "id": "t17-11",
+      "shortName": "Exploding Pintos",
+      "fullName": "Cars That Exploded If You Tapped the Bumper",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Rear-impact engineering drew intense scrutiny in the 1970s.",
+          "a": "What is recalls?"
+        },
+        {
+          "q": "Crash testing uses instrumented dummies.",
+          "a": "What is dummies?"
+        },
+        {
+          "q": "Internal memos can become trial exhibits.",
+          "a": "What is discovery?"
+        },
+        {
+          "q": "Fuel tank placement affects crush zones.",
+          "a": "What is crush zone?"
+        },
+        {
+          "q": "FMVSS sets federal auto safety standards.",
+          "a": "What is NHTSA?"
+        },
+        {
+          "q": "Public hearings pressure automakers to act.",
+          "a": "What is recalls?"
+        },
+        {
+          "q": "Warranty campaigns replace defective parts.",
+          "a": "What is service bulletin?"
+        },
+        {
+          "q": "Design reviews weigh cost vs. risk.",
+          "a": "What is trade-offs?"
+        },
+        {
+          "q": "Media investigations shape public memory.",
+          "a": "What is journalism?"
+        },
+        {
+          "q": "Modern standards require multi-angle tests.",
+          "a": "What is testing?"
+        }
+      ]
+    },
+    {
+      "id": "t17-12",
+      "shortName": "Raft Commuters",
+      "fullName": "People Who Tried to Commute via Inflatable Raft",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Tidal currents can reverse river commutes.",
+          "a": "What is currents?"
+        },
+        {
+          "q": "Life jackets are essential on open water.",
+          "a": "What is PFD?"
+        },
+        {
+          "q": "Shipping lanes demand strict lookout rules.",
+          "a": "What is right of way?"
+        },
+        {
+          "q": "Fog cuts visibility to near zero.",
+          "a": "What is fog?"
+        },
+        {
+          "q": "Dry bags keep laptops out of bilges.",
+          "a": "What is dry bag?"
+        },
+        {
+          "q": "Harbor patrols enforce marine safety.",
+          "a": "What is Coast Guard?"
+        },
+        {
+          "q": "Landings need authorized docks or ramps.",
+          "a": "What is landings?"
+        },
+        {
+          "q": "Wind gusts push inflatables sideways.",
+          "a": "What is leeway?"
+        },
+        {
+          "q": "Schedules slip when weather turns.",
+          "a": "What is delays?"
+        },
+        {
+          "q": "Novelty commutes rarely beat subways.",
+          "a": "What is reliability?"
+        }
+      ]
+    },
+    {
+      "id": "t17-13",
+      "shortName": "Tragic Car Designs",
+      "fullName": "The Pontiac Aztek and Other Tragic Designs",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Styling risks can alienate mainstream buyers.",
+          "a": "What is polarization?"
+        },
+        {
+          "q": "Concept cars often tone down for production.",
+          "a": "What is compromise?"
+        },
+        {
+          "q": "Cladding hides wheel-arch gaps.",
+          "a": "What is cladding?"
+        },
+        {
+          "q": "Visibility blind spots frustrate drivers.",
+          "a": "What is blind spots?"
+        },
+        {
+          "q": "Platform sharing cuts tooling costs.",
+          "a": "What is platforms?"
+        },
+        {
+          "q": "Cult followings sometimes form decades later.",
+          "a": "What is cult status?"
+        },
+        {
+          "q": "Badge engineering reuses existing bodies.",
+          "a": "What is rebadging?"
+        },
+        {
+          "q": "Ergonomics govern daily switch placement.",
+          "a": "What is ergonomics?"
+        },
+        {
+          "q": "Sales volumes decide model lifespans.",
+          "a": "What is volume?"
+        },
+        {
+          "q": "Mid-cycle refreshes try to fix critiques.",
+          "a": "What is facelift?"
+        }
+      ]
+    },
+    {
+      "id": "t17-14",
+      "shortName": "Dashcam Road Rage",
+      "fullName": "Wild Road Rage Stunts Caught on Dashboard Cameras",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Loop recording overwrites oldest clips automatically.",
+          "a": "What is loop recording?"
+        },
+        {
+          "q": "G-sensors lock footage on hard impacts.",
+          "a": "What is G-sensor?"
+        },
+        {
+          "q": "Wide-angle lenses distort closing distances.",
+          "a": "What is FOV?"
+        },
+        {
+          "q": "SD card endurance matters in heat.",
+          "a": "What is memory cards?"
+        },
+        {
+          "q": "Insurance adjusters review timestamps.",
+          "a": "What is claims?"
+        },
+        {
+          "q": "Tailgating shrinks reaction margins.",
+          "a": "What is following distance?"
+        },
+        {
+          "q": "Defensive driving avoids escalation.",
+          "a": "What is de-escalation?"
+        },
+        {
+          "q": "Local privacy laws govern cabin audio.",
+          "a": "What is consent?"
+        },
+        {
+          "q": "Dual cameras cover front and rear.",
+          "a": "What is dual-channel?"
+        },
+        {
+          "q": "Capacitors handle extreme temperatures better.",
+          "a": "What is capacitor?"
+        }
+      ]
+    },
+    {
+      "id": "t17-15",
+      "shortName": "Leaf Train Delays",
+      "fullName": "Train Delays Caused by Leaves on the Track",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Crushed leaves form a slick layer on rails.",
+          "a": "What is adhesion?"
+        },
+        {
+          "q": "Low traction lengthens braking distances.",
+          "a": "What is braking?"
+        },
+        {
+          "q": "Wheel slide protection modulates brake pressure.",
+          "a": "What is WSP?"
+        },
+        {
+          "q": "Jet-wash trains blast rails clean in autumn.",
+          "a": "What is railhead cleaning?"
+        },
+        {
+          "q": "Sandboxes drop grit ahead of drive wheels.",
+          "a": "What is sanding?"
+        },
+        {
+          "q": "Signals protect junctions when speeds drop.",
+          "a": "What is signaling?"
+        },
+        {
+          "q": "Autumn timetables pad travel buffers.",
+          "a": "What is buffers?"
+        },
+        {
+          "q": "Commuters joke about seasonal excuses.",
+          "a": "What is satire?"
+        },
+        {
+          "q": "Steel-on-steel already has modest friction.",
+          "a": "What is friction?"
+        },
+        {
+          "q": "Track inspection patrols monitor corridors.",
+          "a": "What is maintenance?"
+        }
+      ]
+    },
+    {
+      "id": "t17-16",
+      "shortName": "Absurd Airline Fees",
+      "fullName": "Airlines That Charged for Truly Insane Extras",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Unbundling separates base fares from add-ons.",
+          "a": "What is unbundling?"
+        },
+        {
+          "q": "Carry-on sizing bins enforce gate checks.",
+          "a": "What is bag sizers?"
+        },
+        {
+          "q": "Seat selection fees monetize window/aisle picks.",
+          "a": "What is ancillaries?"
+        },
+        {
+          "q": "Change fees vary by fare family.",
+          "a": "What is fare rules?"
+        },
+        {
+          "q": "Weight limits protect cargo loading math.",
+          "a": "What is weight & balance?"
+        },
+        {
+          "q": "Loyalty tiers waive select charges.",
+          "a": "What is status?"
+        },
+        {
+          "q": "DOT rules require upfront fee disclosure.",
+          "a": "What is transparency?"
+        },
+        {
+          "q": "Co-branded cards offer free checked bags.",
+          "a": "What is perks?"
+        },
+        {
+          "q": "Basic economy restricts overhead bins on some carriers.",
+          "a": "What is restrictions?"
+        },
+        {
+          "q": "Comparison sites normalize total prices.",
+          "a": "What is total fare?"
+        }
+      ]
+    },
+    {
+      "id": "t17-17",
+      "shortName": "Sunken Amphibians",
+      "fullName": "Amphibious Vehicles That Promptly Sank",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Freeboard measures hull height above water.",
+          "a": "What is freeboard?"
+        },
+        {
+          "q": "Bilge pumps clear seepage from hulls.",
+          "a": "What is bilge pump?"
+        },
+        {
+          "q": "Seals around axles take heavy abuse.",
+          "a": "What is seals?"
+        },
+        {
+          "q": "Buoyancy requires sealed displacement volume.",
+          "a": "What is displacement?"
+        },
+        {
+          "q": "Duck tours blend buses with boat hulls.",
+          "a": "What is DUKW?"
+        },
+        {
+          "q": "Corrosion accelerates in saltwater.",
+          "a": "What is galvanic?"
+        },
+        {
+          "q": "Trim affects stability during entry.",
+          "a": "What is trim?"
+        },
+        {
+          "q": "Life vests are required aboard.",
+          "a": "What is safety gear?"
+        },
+        {
+          "q": "Coast Guard rules inspect commercial craft.",
+          "a": "What is inspection?"
+        },
+        {
+          "q": "Water exits can trap occupants if inverted.",
+          "a": "What is egress?"
+        }
+      ]
+    },
+    {
+      "id": "t17-18",
+      "shortName": "Emergency Slide Escapes",
+      "fullName": "Flight Attendant Meltdowns via Emergency Slide",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Inflatable slides deploy in seconds when armed.",
+          "a": "What is evacuation slide?"
+        },
+        {
+          "q": "Cabin crew disarm doors before opening at gates.",
+          "a": "What is disarming?"
+        },
+        {
+          "q": "Replacing a deployed slide is very expensive.",
+          "a": "What is downtime?"
+        },
+        {
+          "q": "FAA mandates 90-second evacuation standards.",
+          "a": "What is 90 seconds?"
+        },
+        {
+          "q": "Slide rafts double as flotation in water.",
+          "a": "What is slide raft?"
+        },
+        {
+          "q": "Jump seats face backward for crash loads.",
+          "a": "What is jump seat?"
+        },
+        {
+          "q": "Interphones coordinate crew commands.",
+          "a": "What is PA/interphone?"
+        },
+        {
+          "q": "De-escalation training supports cabin crews.",
+          "a": "What is training?"
+        },
+        {
+          "q": "Security logs follow unplanned deployments.",
+          "a": "What is incident report?"
+        },
+        {
+          "q": "Ground crews inspect door frames afterward.",
+          "a": "What is maintenance?"
+        }
+      ]
+    },
+    {
+      "id": "t17-19",
+      "shortName": "Vacuum Concept Cars",
+      "fullName": "Concept Cars That Looked Like Vacuum Cleaners",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Drag coefficients measure aerodynamic slip.",
+          "a": "What is Cd?"
+        },
+        {
+          "q": "Clay models refine surfaces before tooling.",
+          "a": "What is clay modeling?"
+        },
+        {
+          "q": "Auto shows spotlight wild design studies.",
+          "a": "What is auto show?"
+        },
+        {
+          "q": "Wheel skirts smooth airflow over tires.",
+          "a": "What is fairings?"
+        },
+        {
+          "q": "Wind tunnels validate styling claims.",
+          "a": "What is wind tunnel?"
+        },
+        {
+          "q": "Headlight regulations constrain exotic shapes.",
+          "a": "What is lighting laws?"
+        },
+        {
+          "q": "Panoramic glass complicates rollover roofs.",
+          "a": "What is crash safety?"
+        },
+        {
+          "q": "Coachbuilders craft one-off bodies.",
+          "a": "What is coachbuilding?"
+        },
+        {
+          "q": "Interior screens replace physical dials.",
+          "a": "What is HMI?"
+        },
+        {
+          "q": "Most concepts never reach showrooms.",
+          "a": "What is prototypes?"
+        }
+      ]
+    },
+    {
+      "id": "t17-20",
+      "shortName": "Subway Token Heists",
+      "fullName": "The Great Subway Token Counterfeiting Rings",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Turnstiles use optical or mechanical sensors.",
+          "a": "What is turnstiles?"
+        },
+        {
+          "q": "Magnetic stripes and RFID replaced metal tokens.",
+          "a": "What is farecards?"
+        },
+        {
+          "q": "Slug rejectors test weight and alloys.",
+          "a": "What is slugs?"
+        },
+        {
+          "q": "Fare evasion audits track leakage.",
+          "a": "What is shrinkage?"
+        },
+        {
+          "q": "Transit police investigate organized rings.",
+          "a": "What is fraud?"
+        },
+        {
+          "q": "Smartcards add cryptographic checks.",
+          "a": "What is cryptography?"
+        },
+        {
+          "q": "Open-loop tap payments reduce cash handling.",
+          "a": "What is contactless?"
+        },
+        {
+          "q": "Commemorative tokens draw collectors.",
+          "a": "What is collectibles?"
+        },
+        {
+          "q": "Vaults secure collected fareboxes.",
+          "a": "What is farebox?"
+        },
+        {
+          "q": "Fare policy balances access and revenue.",
+          "a": "What is transit policy?"
+        }
+      ]
+    }
+  ],
+  "number": 17,
+  "description": "Muscle cars, jets, and rail lines paired with leaf delays, airline fees, and odd concepts."
+}

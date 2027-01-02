@@ -1,0 +1,988 @@
+{
+  "themeId": "theme-15",
+  "themeName": "Web, Apps & Algorithms",
+  "categories": [
+    {
+      "id": "t15-01",
+      "shortName": "Early Social Nets",
+      "fullName": "Early Social Media Platforms",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Tom was the first friend on this 2000s network.",
+          "a": "What is MySpace?"
+        },
+        {
+          "q": "This site started as a college directory in 2004.",
+          "a": "What is Facebook?"
+        },
+        {
+          "q": "This microblog launched with a 140-character limit.",
+          "a": "What is Twitter?"
+        },
+        {
+          "q": "This professional network launched in 2003.",
+          "a": "What is LinkedIn?"
+        },
+        {
+          "q": "This photo-sharing app was acquired by Facebook in 2012.",
+          "a": "What is Instagram?"
+        },
+        {
+          "q": "This early network predated MySpace in 2002.",
+          "a": "What is Friendster?"
+        },
+        {
+          "q": "This blogging platform gained huge fandom traction.",
+          "a": "What is Tumblr?"
+        },
+        {
+          "q": "This short-loop video app shut down in 2016 to 2017.",
+          "a": "What is Vine?"
+        },
+        {
+          "q": "This photo-messaging app popularized disappearing stories.",
+          "a": "What is Snapchat?"
+        },
+        {
+          "q": "This platform focuses on visual bookmarking boards.",
+          "a": "What is Pinterest?"
+        }
+      ]
+    },
+    {
+      "id": "t15-02",
+      "shortName": "Search Engines",
+      "fullName": "Search Engine History & Optimization",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This algorithm ranked pages by inbound links.",
+          "a": "What is PageRank?"
+        },
+        {
+          "q": "This file guides crawlers on what to index.",
+          "a": "What is robots.txt?"
+        },
+        {
+          "q": "Improving organic rankings is called this.",
+          "a": "What is SEO?"
+        },
+        {
+          "q": "This 1990s directory was famous for its exclamation mark.",
+          "a": "What is Yahoo!?"
+        },
+        {
+          "q": "This early search engine used a dog mascot.",
+          "a": "What is Ask Jeeves?"
+        },
+        {
+          "q": "Automated programs that fetch pages are called this.",
+          "a": "What is crawlers?"
+        },
+        {
+          "q": "This tag summarizes a page in search snippets.",
+          "a": "What is meta description?"
+        },
+        {
+          "q": "HTTPS is a ranking and security signal.",
+          "a": "What is HTTPS?"
+        },
+        {
+          "q": "Structured data helps engines parse entities.",
+          "a": "What is schema?"
+        },
+        {
+          "q": "Core Web Vitals measure loading and responsiveness.",
+          "a": "What is performance?"
+        }
+      ]
+    },
+    {
+      "id": "t15-03",
+      "shortName": "Mobile OS",
+      "fullName": "Smartphone Operating Systems",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Apple's mobile OS powers the iPhone.",
+          "a": "What is iOS?"
+        },
+        {
+          "q": "Google leads development on this open-source OS.",
+          "a": "What is Android?"
+        },
+        {
+          "q": "This former smartphone OS was known for physical keyboards.",
+          "a": "What is BlackBerry?"
+        },
+        {
+          "q": "This early OS powered Palm PDAs and Treos.",
+          "a": "What is Palm OS?"
+        },
+        {
+          "q": "This OS once dominated European feature phones.",
+          "a": "What is Symbian?"
+        },
+        {
+          "q": "Sandboxing isolates apps for security.",
+          "a": "What is sandboxing?"
+        },
+        {
+          "q": "App stores review and distribute packages.",
+          "a": "What is app stores?"
+        },
+        {
+          "q": "Push notifications wake devices briefly.",
+          "a": "What is notifications?"
+        },
+        {
+          "q": "Biometrics unlock phones via face or fingerprint.",
+          "a": "What is biometrics?"
+        },
+        {
+          "q": "OTA updates deliver patches over the air.",
+          "a": "What is OTA?"
+        }
+      ]
+    },
+    {
+      "id": "t15-04",
+      "shortName": "DNS & Protocols",
+      "fullName": "Domain Name Systems & Web Protocols",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "DNS translates human domains into these addresses.",
+          "a": "What is IP addresses?"
+        },
+        {
+          "q": "This protocol transfers web pages over the internet.",
+          "a": "What is HTTP?"
+        },
+        {
+          "q": "This record maps a domain to an IPv4 address.",
+          "a": "What is A record?"
+        },
+        {
+          "q": "This record routes incoming email servers.",
+          "a": "What is MX record?"
+        },
+        {
+          "q": "This transport protocol guarantees ordered delivery.",
+          "a": "What is TCP?"
+        },
+        {
+          "q": "This lightweight protocol favors speed over guarantees.",
+          "a": "What is UDP?"
+        },
+        {
+          "q": "This HTTP version runs over QUIC and UDP.",
+          "a": "What is HTTP/3?"
+        },
+        {
+          "q": "TTL sets how long resolvers cache records.",
+          "a": "What is TTL?"
+        },
+        {
+          "q": "CNAME points one domain alias to another.",
+          "a": "What is CNAME?"
+        },
+        {
+          "q": "Anycast routes queries to the nearest node.",
+          "a": "What is Anycast?"
+        }
+      ]
+    },
+    {
+      "id": "t15-05",
+      "shortName": "Browser Wars",
+      "fullName": "Web Browser Wars of the 1990s & 2000s",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This 1994 browser sparked the first browser war.",
+          "a": "What is Netscape Navigator?"
+        },
+        {
+          "q": "Microsoft bundled this browser with Windows.",
+          "a": "What is Internet Explorer?"
+        },
+        {
+          "q": "This open-source browser grew out of Mozilla.",
+          "a": "What is Firefox?"
+        },
+        {
+          "q": "Google launched this browser in 2008.",
+          "a": "What is Chrome?"
+        },
+        {
+          "q": "Apple's browser ships on macOS and iOS.",
+          "a": "What is Safari?"
+        },
+        {
+          "q": "Web standards bodies reduce vendor quirks.",
+          "a": "What is W3C?"
+        },
+        {
+          "q": "Blink and Gecko are examples of rendering this.",
+          "a": "What is engines?"
+        },
+        {
+          "q": "Tabbed browsing became standard in the 2000s.",
+          "a": "What is tabs?"
+        },
+        {
+          "q": "Extensions customize browser behavior.",
+          "a": "What is extensions?"
+        },
+        {
+          "q": "Sandboxed processes isolate crashing tabs.",
+          "a": "What is isolation?"
+        }
+      ]
+    },
+    {
+      "id": "t15-06",
+      "shortName": "Cloud Infrastructure",
+      "fullName": "Cloud Computing Infrastructure",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Renting virtual servers is called IaaS, or this.",
+          "a": "What is Infrastructure as a Service?"
+        },
+        {
+          "q": "CDNs cache static assets closer to users.",
+          "a": "What is CDN?"
+        },
+        {
+          "q": "Object storage holds blobs in named this.",
+          "a": "What is buckets?"
+        },
+        {
+          "q": "Auto-scaling adjusts capacity to match demand.",
+          "a": "What is scaling?"
+        },
+        {
+          "q": "IAM controls identities and permissions.",
+          "a": "What is IAM?"
+        },
+        {
+          "q": "Availability zones isolate power and network faults.",
+          "a": "What is AZs?"
+        },
+        {
+          "q": "Containers package apps with dependencies.",
+          "a": "What is containers?"
+        },
+        {
+          "q": "Serverless functions run on demand without servers.",
+          "a": "What is serverless?"
+        },
+        {
+          "q": "Zero-trust models verify every request.",
+          "a": "What is zero trust?"
+        },
+        {
+          "q": "FinOps tracks and optimizes cloud spend.",
+          "a": "What is FinOps?"
+        }
+      ]
+    },
+    {
+      "id": "t15-07",
+      "shortName": "Machine Learning",
+      "fullName": "Machine Learning & Neural Network Basics",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Training on labeled examples is called this learning.",
+          "a": "What is supervised?"
+        },
+        {
+          "q": "Splitting data prevents this memorization error.",
+          "a": "What is overfitting?"
+        },
+        {
+          "q": "This function introduces nonlinearity in networks.",
+          "a": "What is activation?"
+        },
+        {
+          "q": "Gradient descent minimizes this measure of error.",
+          "a": "What is loss?"
+        },
+        {
+          "q": "Transformers rely heavily on this mechanism.",
+          "a": "What is attention?"
+        },
+        {
+          "q": "Embeddings map tokens into dense vectors.",
+          "a": "What is vectors?"
+        },
+        {
+          "q": "Precision and recall summarize classification quality.",
+          "a": "What is metrics?"
+        },
+        {
+          "q": "Fine-tuning adapts pretrained weights to tasks.",
+          "a": "What is fine-tuning?"
+        },
+        {
+          "q": "Quantization shrinks model precision to save memory.",
+          "a": "What is quantization?"
+        },
+        {
+          "q": "Hallucinations occur when models invent plausible facts.",
+          "a": "What is hallucinations?"
+        }
+      ]
+    },
+    {
+      "id": "t15-08",
+      "shortName": "Web Encryption",
+      "fullName": "Encryption Protocols (SSL/TLS & RSA)",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "TLS negotiates keys using asymmetric and this crypto.",
+          "a": "What is symmetric?"
+        },
+        {
+          "q": "Certificate authorities sign public keys for trust.",
+          "a": "What is CAs?"
+        },
+        {
+          "q": "Forward secrecy protects past sessions if keys leak.",
+          "a": "What is PFS?"
+        },
+        {
+          "q": "SHA-256 is a cryptographic this function.",
+          "a": "What is hash?"
+        },
+        {
+          "q": "HSTS forces browsers to use HTTPS.",
+          "a": "What is HSTS?"
+        },
+        {
+          "q": "OCSP checks whether certificates were revoked.",
+          "a": "What is revocation?"
+        },
+        {
+          "q": "HMAC authenticates messages with a shared secret.",
+          "a": "What is HMAC?"
+        },
+        {
+          "q": "End-to-end encryption hides content from relays.",
+          "a": "What is E2EE?"
+        },
+        {
+          "q": "Salting prevents rainbow-table password cracks.",
+          "a": "What is salt?"
+        },
+        {
+          "q": "Zero-knowledge proofs verify facts without revealing secrets.",
+          "a": "What is ZKP?"
+        }
+      ]
+    },
+    {
+      "id": "t15-09",
+      "shortName": "BitTorrent & P2P",
+      "fullName": "P2P Networking & BitTorrent Protocols",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Peers who have the full file are called this.",
+          "a": "What is seeders?"
+        },
+        {
+          "q": "Peers downloading missing pieces are called this.",
+          "a": "What is leechers?"
+        },
+        {
+          "q": "Bram Cohen designed this protocol in 2001.",
+          "a": "Who is Bram Cohen?"
+        },
+        {
+          "q": "DHT finds peers without a central tracker.",
+          "a": "What is DHT?"
+        },
+        {
+          "q": "Magnet links identify content via info hashes.",
+          "a": "What is info hash?"
+        },
+        {
+          "q": "Piece verification uses SHA-1 or newer hashes.",
+          "a": "What is hashes?"
+        },
+        {
+          "q": "Choking algorithms prioritize reciprocation.",
+          "a": "What is tit-for-tat?"
+        },
+        {
+          "q": "NAT traversal helps peers connect behind routers.",
+          "a": "What is NAT?"
+        },
+        {
+          "q": "Swarms share bandwidth across many nodes.",
+          "a": "What is swarm?"
+        },
+        {
+          "q": "Content-addressed networks verify data by digest.",
+          "a": "What is content addressing?"
+        }
+      ]
+    },
+    {
+      "id": "t15-10",
+      "shortName": "ARPANET Roots",
+      "fullName": "The Architecture of the Early ARPANET",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Packet switching split messages into small units.",
+          "a": "What is packets?"
+        },
+        {
+          "q": "IMPs routed traffic between early nodes.",
+          "a": "What is IMPs?"
+        },
+        {
+          "q": "TCP/IP replaced NCP on ARPANET in 1983.",
+          "a": "What is 1983?"
+        },
+        {
+          "q": "RFCs document internet protocols openly.",
+          "a": "What is RFCs?"
+        },
+        {
+          "q": "UCLA and Stanford hosted early links.",
+          "a": "What is nodes?"
+        },
+        {
+          "q": "DARPA funded foundational networking work.",
+          "a": "What is ARPA? (or DARPA)"
+        },
+        {
+          "q": "Telnet and FTP were early application protocols.",
+          "a": "What is FTP?"
+        },
+        {
+          "q": "Host-to-host reliability drove transport design.",
+          "a": "What is reliability?"
+        },
+        {
+          "q": "Domain names later layered atop numeric addresses.",
+          "a": "What is DNS?"
+        },
+        {
+          "q": "Resilience against link loss motivated decentralization.",
+          "a": "What is decentralization?"
+        }
+      ]
+    },
+    {
+      "id": "t15-11",
+      "shortName": "Dead Apps",
+      "fullName": "Dead Apps Everyone Was Addicted to for Two Weeks",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Network effects make or break social apps.",
+          "a": "What is network effects?"
+        },
+        {
+          "q": "Retention drops sharply after initial novelty.",
+          "a": "What is churn?"
+        },
+        {
+          "q": "API changes often break third-party clients.",
+          "a": "What is APIs?"
+        },
+        {
+          "q": "Data exports let users keep archives.",
+          "a": "What is export?"
+        },
+        {
+          "q": "Acquisition shutdowns retire niche tools.",
+          "a": "What is sunsetting?"
+        },
+        {
+          "q": "Invite-only launches create artificial scarcity.",
+          "a": "What is scarcity?"
+        },
+        {
+          "q": "Push fatigue drives users to mute alerts.",
+          "a": "What is notifications?"
+        },
+        {
+          "q": "Moderation costs scale faster than ad revenue.",
+          "a": "What is moderation?"
+        },
+        {
+          "q": "Clone features copy viral mechanics fast.",
+          "a": "What is cloning?"
+        },
+        {
+          "q": "Memory lane posts reminisce about old feeds.",
+          "a": "What is nostalgia?"
+        }
+      ]
+    },
+    {
+      "id": "t15-12",
+      "shortName": "MySpace Top 8",
+      "fullName": "MySpace Top 8 Drama & Friendships Ended",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Custom CSS turned profiles into glitter shrines.",
+          "a": "What is CSS?"
+        },
+        {
+          "q": "Autoplay music greeted every visitor.",
+          "a": "What is autoplay?"
+        },
+        {
+          "q": "Ranking friends publicly sparked real-world debates.",
+          "a": "What is Top 8?"
+        },
+        {
+          "q": "HTML snippets came from third-party generators.",
+          "a": "What is HTML?"
+        },
+        {
+          "q": "Bands used profiles to stream demos.",
+          "a": "What is music?"
+        },
+        {
+          "q": "Layout tables framed photos and comments.",
+          "a": "What is layouts?"
+        },
+        {
+          "q": "Profile songs defined eras of teen angst.",
+          "a": "What is profile songs?"
+        },
+        {
+          "q": "Clean feeds later replaced chaotic pages.",
+          "a": "What is feeds?"
+        },
+        {
+          "q": "Link rot claimed many early embeds.",
+          "a": "What is link rot?"
+        },
+        {
+          "q": "Screenshots preserve old aesthetic eras.",
+          "a": "What is archives?"
+        }
+      ]
+    },
+    {
+      "id": "t15-13",
+      "shortName": "First YouTube",
+      "fullName": "The First Uploaded YouTube Videos",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "The first video was shot at the San Diego Zoo.",
+          "a": "What is Me at the zoo?"
+        },
+        {
+          "q": "Jawed Karim co-founded the platform.",
+          "a": "Who is Jawed Karim?"
+        },
+        {
+          "q": "Video codecs shrank upload sizes over time.",
+          "a": "What is compression?"
+        },
+        {
+          "q": "Thumbnails drive click-through rates.",
+          "a": "What is CTR?"
+        },
+        {
+          "q": "Content ID scans for copyrighted audio.",
+          "a": "What is Content ID?"
+        },
+        {
+          "q": "Chapters help viewers jump to segments.",
+          "a": "What is timestamps?"
+        },
+        {
+          "q": "Creator economy tools added memberships.",
+          "a": "What is monetization?"
+        },
+        {
+          "q": "Shorts entered vertical video competition.",
+          "a": "What is Shorts?"
+        },
+        {
+          "q": "Captioning improves search and accessibility.",
+          "a": "What is captions?"
+        },
+        {
+          "q": "Livestreams added real-time chat.",
+          "a": "What is live chat?"
+        }
+      ]
+    },
+    {
+      "id": "t15-14",
+      "shortName": "Impossible Captchas",
+      "fullName": "Captchas That Ask Impossible Questions",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "CAPTCHA stands for a Turing-style test.",
+          "a": "What is CAPTCHA?"
+        },
+        {
+          "q": "Traffic lights and crosswalks train vision models.",
+          "a": "What is labeling?"
+        },
+        {
+          "q": "Audio challenges assist visually impaired users.",
+          "a": "What is accessibility?"
+        },
+        {
+          "q": "Bot farms solve simple puzzles cheaply.",
+          "a": "What is automation?"
+        },
+        {
+          "q": "Behavioral signals now supplement image grids.",
+          "a": "What is risk scoring?"
+        },
+        {
+          "q": "Distorted text defeats basic OCR.",
+          "a": "What is OCR?"
+        },
+        {
+          "q": "False positives frustrate real shoppers.",
+          "a": "What is friction?"
+        },
+        {
+          "q": "Passkeys and tokens reduce login prompts.",
+          "a": "What is auth?"
+        },
+        {
+          "q": "Rate limiting slows credential stuffing.",
+          "a": "What is rate limits?"
+        },
+        {
+          "q": "Accessibility audits catch broken widgets.",
+          "a": "What is WCAG?"
+        }
+      ]
+    },
+    {
+      "id": "t15-15",
+      "shortName": "Unhinged Subreddits",
+      "fullName": "Subreddits That Completely Lost Their Minds",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Moderators enforce rules and auto-filters.",
+          "a": "What is automod?"
+        },
+        {
+          "q": "Flairs tag posts by topic or humor.",
+          "a": "What is flairs?"
+        },
+        {
+          "q": "AMAs host live Q&A threads.",
+          "a": "What is AMA?"
+        },
+        {
+          "q": "April Fools events spawn temporary meta-subs.",
+          "a": "What is events?"
+        },
+        {
+          "q": "Brigading can trigger sitewide sanctions.",
+          "a": "What is brigading?"
+        },
+        {
+          "q": "Karma tracks upvotes minus downvotes.",
+          "a": "What is karma?"
+        },
+        {
+          "q": "Inside jokes accumulate layers of lore.",
+          "a": "What is lore?"
+        },
+        {
+          "q": "Pinned megathreads corral breaking news.",
+          "a": "What is megathreads?"
+        },
+        {
+          "q": "Spoilers require explicit tags.",
+          "a": "What is spoiler tags?"
+        },
+        {
+          "q": "Searchable wikis document FAQs.",
+          "a": "What is wikis?"
+        }
+      ]
+    },
+    {
+      "id": "t15-16",
+      "shortName": "Viral Glitches",
+      "fullName": "Glitches That Caused Mass Digital Hysteria",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Race conditions cause timing-dependent bugs.",
+          "a": "What is race condition?"
+        },
+        {
+          "q": "Stale caches serve outdated pages.",
+          "a": "What is caching?"
+        },
+        {
+          "q": "Rollbacks revert bad deploys fast.",
+          "a": "What is rollback?"
+        },
+        {
+          "q": "Status pages report incidents transparently.",
+          "a": "What is status page?"
+        },
+        {
+          "q": "Feature flags disable broken modules.",
+          "a": "What is feature flags?"
+        },
+        {
+          "q": "Postmortems document root causes.",
+          "a": "What is postmortem?"
+        },
+        {
+          "q": "Canary releases limit blast radius.",
+          "a": "What is canary?"
+        },
+        {
+          "q": "DNS typos can take down entire regions.",
+          "a": "What is DNS?"
+        },
+        {
+          "q": "Time-zone bugs break scheduled jobs.",
+          "a": "What is DST?"
+        },
+        {
+          "q": "Load tests catch bottlenecks early.",
+          "a": "What is load testing?"
+        }
+      ]
+    },
+    {
+      "id": "t15-17",
+      "shortName": "Dumb Review Bombs",
+      "fullName": "Viral Review Bombs Over the Dumbest Reasons",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Coordinated spikes skew aggregate ratings.",
+          "a": "What is review bombing?"
+        },
+        {
+          "q": "Platforms sometimes filter off-topic waves.",
+          "a": "What is moderation?"
+        },
+        {
+          "q": "Verified purchase badges add credibility.",
+          "a": "What is verification?"
+        },
+        {
+          "q": "Sentiment analysis tracks tone shifts.",
+          "a": "What is sentiment?"
+        },
+        {
+          "q": "Support replies address legitimate defects.",
+          "a": "What is customer service?"
+        },
+        {
+          "q": "Patch updates can reverse negative arcs.",
+          "a": "What is recovery?"
+        },
+        {
+          "q": "Sample bias affects voluntary reviews.",
+          "a": "What is selection bias?"
+        },
+        {
+          "q": "Bot detection flags repetitive text.",
+          "a": "What is anomaly detection?"
+        },
+        {
+          "q": "Transparent timelines calm affected users.",
+          "a": "What is communication?"
+        },
+        {
+          "q": "Review guidelines define acceptable critiques.",
+          "a": "What is policy?"
+        }
+      ]
+    },
+    {
+      "id": "t15-18",
+      "shortName": "Dating App Evils",
+      "fullName": "Dating App Bios That Should Be Evidence",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Matching algorithms weigh proximity and preferences.",
+          "a": "What is ranking?"
+        },
+        {
+          "q": "Catfishing uses fabricated identities.",
+          "a": "What is catfishing?"
+        },
+        {
+          "q": "Photo verification checks likenesses.",
+          "a": "What is verification?"
+        },
+        {
+          "q": "Prompt limits shape concise bios.",
+          "a": "What is UX?"
+        },
+        {
+          "q": "Safety tips advise meeting in public.",
+          "a": "What is safety?"
+        },
+        {
+          "q": "Scammers move chats off-platform quickly.",
+          "a": "What is off-platform?"
+        },
+        {
+          "q": "Block and report tools curb harassment.",
+          "a": "What is trust & safety?"
+        },
+        {
+          "q": "Algorithmic fatigue drives breaks.",
+          "a": "What is burnout?"
+        },
+        {
+          "q": "Clear expectations reduce misunderstandings.",
+          "a": "What is boundaries?"
+        },
+        {
+          "q": "Consent applies in digital spaces too.",
+          "a": "What is consent?"
+        }
+      ]
+    },
+    {
+      "id": "t15-19",
+      "shortName": "Web 1.0 Survivors",
+      "fullName": "Web 1.0 Websites Kept Alive Out of Spite",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Static HTML files need minimal maintenance.",
+          "a": "What is static sites?"
+        },
+        {
+          "q": "Marquee and blink tags evoke early nostalgia.",
+          "a": "What is HTML tags?"
+        },
+        {
+          "q": "Guestbooks collected visitor signatures.",
+          "a": "What is guestbooks?"
+        },
+        {
+          "q": "Webrings linked related personal pages.",
+          "a": "What is webrings?"
+        },
+        {
+          "q": "Hit counters tracked raw page loads.",
+          "a": "What is counters?"
+        },
+        {
+          "q": "Table layouts predated CSS grid.",
+          "a": "What is tables?"
+        },
+        {
+          "q": "Internet Archive snapshots preserve history.",
+          "a": "What is Wayback Machine?"
+        },
+        {
+          "q": "Plain text loads fast on any connection.",
+          "a": "What is bandwidth?"
+        },
+        {
+          "q": "Indie hosting keeps hobby domains online.",
+          "a": "What is hosting?"
+        },
+        {
+          "q": "Minimalism resists modern bloat.",
+          "a": "What is simplicity?"
+        }
+      ]
+    },
+    {
+      "id": "t15-20",
+      "shortName": "Burn Rate Parties",
+      "fullName": "Silicon Valley Startups That Burned Millions on Parties",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Burn rate measures monthly net cash outflow.",
+          "a": "What is burn rate?"
+        },
+        {
+          "q": "Runway equals cash divided by burn.",
+          "a": "What is runway?"
+        },
+        {
+          "q": "Unit economics test whether growth pays.",
+          "a": "What is unit economics?"
+        },
+        {
+          "q": "Down rounds reprice equity after weak metrics.",
+          "a": "What is down round?"
+        },
+        {
+          "q": "Board oversight reviews marketing budgets.",
+          "a": "What is governance?"
+        },
+        {
+          "q": "CAC tracks customer acquisition cost.",
+          "a": "What is CAC?"
+        },
+        {
+          "q": "Pivot strategies rescue stalled products.",
+          "a": "What is pivot?"
+        },
+        {
+          "q": "Liquidation preferences shape exit payouts.",
+          "a": "What is preferences?"
+        },
+        {
+          "q": "Audits verify claimed revenue.",
+          "a": "What is audit?"
+        },
+        {
+          "q": "Discipline matters most when rates rise.",
+          "a": "What is capital efficiency?"
+        }
+      ]
+    }
+  ],
+  "number": 15,
+  "description": "Protocols, browsers, and cloud basics paired with dead apps and early internet chaos."
+}

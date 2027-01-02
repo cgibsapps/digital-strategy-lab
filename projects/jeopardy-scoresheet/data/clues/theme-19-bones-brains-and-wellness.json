@@ -1,0 +1,988 @@
+{
+  "themeId": "theme-19",
+  "themeName": "Bones, Brains & Wellness",
+  "categories": [
+    {
+      "id": "t19-01",
+      "shortName": "Skeletal System",
+      "fullName": "The Human Skeletal System",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This thigh bone is the longest in the body.",
+          "a": "What is femur?"
+        },
+        {
+          "q": "These bones protect the heart and lungs.",
+          "a": "What are ribs?"
+        },
+        {
+          "q": "This column supports the torso and houses the cord.",
+          "a": "What is spine? (or vertebral column)"
+        },
+        {
+          "q": "This cranium protects the brain.",
+          "a": "What is skull?"
+        },
+        {
+          "q": "This bone is commonly called the kneecap.",
+          "a": "What is patella?"
+        },
+        {
+          "q": "Adults typically have this many bones.",
+          "a": "What is 206?"
+        },
+        {
+          "q": "This connective tissue links bone to bone.",
+          "a": "What is ligaments?"
+        },
+        {
+          "q": "This tissue links muscle to bone.",
+          "a": "What is tendons?"
+        },
+        {
+          "q": "Red bone marrow produces blood cells.",
+          "a": "What is hematopoiesis?"
+        },
+        {
+          "q": "Calcium and phosphorus mineralize bone matrix.",
+          "a": "What is hydroxyapatite?"
+        }
+      ]
+    },
+    {
+      "id": "t19-02",
+      "shortName": "Digestive Organs",
+      "fullName": "Major Organs of the Digestive Tract",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This muscular sac churns food with acid and pepsin.",
+          "a": "What is stomach?"
+        },
+        {
+          "q": "Most nutrient absorption occurs in this long organ.",
+          "a": "What is small intestine?"
+        },
+        {
+          "q": "This organ produces bile stored in the gallbladder.",
+          "a": "What is liver?"
+        },
+        {
+          "q": "This organ secretes digestive enzymes and insulin.",
+          "a": "What is pancreas?"
+        },
+        {
+          "q": "This tube carries food from throat to stomach.",
+          "a": "What is esophagus?"
+        },
+        {
+          "q": "This organ reclaims water and compacts waste.",
+          "a": "What is large intestine?"
+        },
+        {
+          "q": "Peristalsis moves food via coordinated this.",
+          "a": "What is contractions?"
+        },
+        {
+          "q": "Salivary amylase begins starch breakdown here.",
+          "a": "What is mouth?"
+        },
+        {
+          "q": "Villi and microvilli expand absorptive area.",
+          "a": "What is surface area?"
+        },
+        {
+          "q": "The enteric nervous system helps regulate gut motility.",
+          "a": "What is gut-brain?"
+        }
+      ]
+    },
+    {
+      "id": "t19-03",
+      "shortName": "Blood Pathways",
+      "fullName": "Blood Types & Circulatory Pathways",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This side of the heart pumps blood to the lungs.",
+          "a": "What is right?"
+        },
+        {
+          "q": "This side pumps oxygenated blood to the body.",
+          "a": "What is left?"
+        },
+        {
+          "q": "These vessels carry blood away from the heart.",
+          "a": "What are arteries?"
+        },
+        {
+          "q": "These vessels return blood toward the heart.",
+          "a": "What are veins?"
+        },
+        {
+          "q": "Gas exchange happens across these microscopic vessels.",
+          "a": "What are capillaries?"
+        },
+        {
+          "q": "Hemoglobin binds oxygen in these cells.",
+          "a": "What are red blood cells?"
+        },
+        {
+          "q": "These fragments aid clotting after injury.",
+          "a": "What are platelets?"
+        },
+        {
+          "q": "ABO and this factor define major blood types.",
+          "a": "What is Rh?"
+        },
+        {
+          "q": "The aorta is the body's largest artery.",
+          "a": "What is aorta?"
+        },
+        {
+          "q": "Pulmonary circulation visits these organs.",
+          "a": "What are lungs?"
+        }
+      ]
+    },
+    {
+      "id": "t19-04",
+      "shortName": "Brain Anatomy",
+      "fullName": "Brain Anatomy: Lobes & Hemispheres",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This lobe handles executive function and motor control.",
+          "a": "What is frontal lobe?"
+        },
+        {
+          "q": "This lobe processes visual information.",
+          "a": "What is occipital lobe?"
+        },
+        {
+          "q": "This lobe handles hearing and language comprehension.",
+          "a": "What is temporal lobe?"
+        },
+        {
+          "q": "This lobe integrates touch and spatial awareness.",
+          "a": "What is parietal lobe?"
+        },
+        {
+          "q": "This bundle links the left and right hemispheres.",
+          "a": "What is corpus callosum?"
+        },
+        {
+          "q": "This structure coordinates balance and fine motor timing.",
+          "a": "What is cerebellum?"
+        },
+        {
+          "q": "This region is key for memory consolidation.",
+          "a": "What is hippocampus?"
+        },
+        {
+          "q": "This almond-shaped structure processes threat salience.",
+          "a": "What is amygdala?"
+        },
+        {
+          "q": "This stem connects the brain to the spinal cord.",
+          "a": "What is brainstem?"
+        },
+        {
+          "q": "Gyri and sulci fold the cortex to add area.",
+          "a": "What is cortex?"
+        }
+      ]
+    },
+    {
+      "id": "t19-05",
+      "shortName": "Vaccine History",
+      "fullName": "History of Vaccine Development",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Edward Jenner pioneered inoculation against this disease.",
+          "a": "What is smallpox?"
+        },
+        {
+          "q": "Attenuated vaccines use weakened versions of this.",
+          "a": "What is pathogens?"
+        },
+        {
+          "q": "mRNA vaccines deliver instructions for a target protein.",
+          "a": "What is mRNA?"
+        },
+        {
+          "q": "Adjuvants boost immune response durability.",
+          "a": "What is adjuvants?"
+        },
+        {
+          "q": "Cold chains keep temperature-sensitive doses viable.",
+          "a": "What is cold chain?"
+        },
+        {
+          "q": "Herd immunity lowers transmission across populations.",
+          "a": "What is herd immunity?"
+        },
+        {
+          "q": "Polio campaigns dramatically cut global cases.",
+          "a": "What is polio?"
+        },
+        {
+          "q": "Clinical trials test safety across phases.",
+          "a": "What is Phase III?"
+        },
+        {
+          "q": "Memory B and T cells support long-term defense.",
+          "a": "What is adaptive immunity?"
+        },
+        {
+          "q": "Surveillance tracks circulating viral variants.",
+          "a": "What is surveillance?"
+        }
+      ]
+    },
+    {
+      "id": "t19-06",
+      "shortName": "Endocrine Signaling",
+      "fullName": "The Endocrine System & Hormone Signaling",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This 'master' gland sits at the base of the brain.",
+          "a": "What is pituitary?"
+        },
+        {
+          "q": "This gland regulates basal metabolic rate with thyroxine.",
+          "a": "What is thyroid?"
+        },
+        {
+          "q": "The pancreas releases this hormone to lower blood glucose.",
+          "a": "What is insulin?"
+        },
+        {
+          "q": "Adrenal glands release adrenaline during stress.",
+          "a": "What is epinephrine?"
+        },
+        {
+          "q": "This pineal hormone helps time sleep cycles.",
+          "a": "What is melatonin?"
+        },
+        {
+          "q": "Negative feedback loops stabilize hormone levels.",
+          "a": "What is homeostasis?"
+        },
+        {
+          "q": "Cortisol follows a daily circadian rhythm.",
+          "a": "What is cortisol?"
+        },
+        {
+          "q": "Hypothalamus links nervous and endocrine systems.",
+          "a": "What is hypothalamus?"
+        },
+        {
+          "q": "Receptors on target cells receive chemical signals.",
+          "a": "What is receptors?"
+        },
+        {
+          "q": "Steroid hormones pass easily through membranes.",
+          "a": "What is lipid-soluble?"
+        }
+      ]
+    },
+    {
+      "id": "t19-07",
+      "shortName": "Neurotransmitters",
+      "fullName": "Neurotransmitter Functions (Dopamine & Serotonin)",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Dopamine plays major roles in reward and movement.",
+          "a": "What is dopamine?"
+        },
+        {
+          "q": "Serotonin regulates mood, GI motility, and sleep.",
+          "a": "What is serotonin?"
+        },
+        {
+          "q": "GABA is the brain's primary inhibitory transmitter.",
+          "a": "What is GABA?"
+        },
+        {
+          "q": "Glutamate is the main excitatory transmitter.",
+          "a": "What is glutamate?"
+        },
+        {
+          "q": "Acetylcholine drives neuromuscular junctions.",
+          "a": "What is acetylcholine?"
+        },
+        {
+          "q": "Norepinephrine supports arousal and vigilance.",
+          "a": "What is norepinephrine?"
+        },
+        {
+          "q": "Reuptake transporters clear transmitters from clefts.",
+          "a": "What is reuptake?"
+        },
+        {
+          "q": "Synaptic vesicles release signaling molecules.",
+          "a": "What is exocytosis?"
+        },
+        {
+          "q": "Ionotropic receptors open channels rapidly.",
+          "a": "What is ionotropic?"
+        },
+        {
+          "q": "Endorphins modulate pain perception.",
+          "a": "What is endorphins?"
+        }
+      ]
+    },
+    {
+      "id": "t19-08",
+      "shortName": "Autoimmunity",
+      "fullName": "Autoimmune Pathologies & Cellular Response",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Autoimmunity occurs when tolerance to self breaks down.",
+          "a": "What is tolerance?"
+        },
+        {
+          "q": "Autoantibodies target host tissues or proteins.",
+          "a": "What is autoantibodies?"
+        },
+        {
+          "q": "Type 1 diabetes targets insulin-producing islet cells.",
+          "a": "What is beta cells?"
+        },
+        {
+          "q": "Rheumatoid arthritis primarily inflames joints.",
+          "a": "What is synovium?"
+        },
+        {
+          "q": "HLA genes strongly influence autoimmune risk.",
+          "a": "What is MHC/HLA?"
+        },
+        {
+          "q": "Flares alternate with periods of this.",
+          "a": "What is remission?"
+        },
+        {
+          "q": "Immunosuppressants dampen overactive pathways.",
+          "a": "What is therapy?"
+        },
+        {
+          "q": "Regulatory T cells help restrain inflammation.",
+          "a": "What is Tregs?"
+        },
+        {
+          "q": "Molecular mimicry can confuse immune recognition.",
+          "a": "What is mimicry?"
+        },
+        {
+          "q": "Biologics target specific cytokines or receptors.",
+          "a": "What is biologics?"
+        }
+      ]
+    },
+    {
+      "id": "t19-09",
+      "shortName": "Cranial Nerves",
+      "fullName": "Cranial Nerve Identification & Innervation",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "CN I carries the sense of smell.",
+          "a": "What is olfactory?"
+        },
+        {
+          "q": "CN II carries visual signals from the retina.",
+          "a": "What is optic?"
+        },
+        {
+          "q": "CN X wanders widely to heart, lungs, and gut.",
+          "a": "What is vagus?"
+        },
+        {
+          "q": "CN VII controls most facial expression muscles.",
+          "a": "What is facial?"
+        },
+        {
+          "q": "CN V provides major sensory supply to the face.",
+          "a": "What is trigeminal?"
+        },
+        {
+          "q": "CN VIII handles hearing and balance.",
+          "a": "What is vestibulocochlear?"
+        },
+        {
+          "q": "Humans have this many pairs of cranial nerves.",
+          "a": "What is twelve?"
+        },
+        {
+          "q": "Parasympathetic fibers travel heavily in CN X.",
+          "a": "What is parasympathetic?"
+        },
+        {
+          "q": "Pupillary light reflexes involve CN II and CN III.",
+          "a": "What is oculomotor?"
+        },
+        {
+          "q": "CN XI innervates sternocleidomastoid and trapezius.",
+          "a": "What is accessory?"
+        }
+      ]
+    },
+    {
+      "id": "t19-10",
+      "shortName": "Hematopoiesis",
+      "fullName": "Hematopoiesis & Bone Marrow Cell Lines",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Multipotent cells in marrow give rise to blood lines.",
+          "a": "What is HSCs?"
+        },
+        {
+          "q": "Erythropoietin stimulates red cell production.",
+          "a": "What is EPO?"
+        },
+        {
+          "q": "Megakaryocytes fragment to form platelets.",
+          "a": "What is platelets?"
+        },
+        {
+          "q": "Lymphoid progenitors yield B and T cells.",
+          "a": "What is lymphocytes?"
+        },
+        {
+          "q": "Myeloid progenitors yield neutrophils and monocytes.",
+          "a": "What is granulocytes?"
+        },
+        {
+          "q": "Iron is essential for heme synthesis.",
+          "a": "What is iron?"
+        },
+        {
+          "q": "Vitamin B12 and folate support DNA synthesis.",
+          "a": "What is B12/folate?"
+        },
+        {
+          "q": "Reticulocytes are immature red blood cells.",
+          "a": "What is reticulocytes?"
+        },
+        {
+          "q": "Stem cell transplants restore marrow function.",
+          "a": "What is HSCT?"
+        },
+        {
+          "q": "Cytokines regulate lineage commitment.",
+          "a": "What is cytokines?"
+        }
+      ]
+    },
+    {
+      "id": "t19-11",
+      "shortName": "Cocaine Remedies",
+      "fullName": "Victorian Medical Cures Involving Straight Cocaine",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Patent medicines once sold unregulated tonics.",
+          "a": "What is patent medicine?"
+        },
+        {
+          "q": "Topical anesthesia transformed early eye surgery.",
+          "a": "What is local anesthetic?"
+        },
+        {
+          "q": "Food and drug laws later restricted narcotics.",
+          "a": "What is regulation?"
+        },
+        {
+          "q": "Labels once boasted miracle claims.",
+          "a": "What is marketing?"
+        },
+        {
+          "q": "Addiction risks were poorly understood early on.",
+          "a": "What is dependency?"
+        },
+        {
+          "q": "Pharmacopoeias standardized dosing later.",
+          "a": "What is standards?"
+        },
+        {
+          "q": "Prescriptions replaced over-the-counter sales.",
+          "a": "What is controls?"
+        },
+        {
+          "q": "Museums preserve vintage apothecary bottles.",
+          "a": "What is archives?"
+        },
+        {
+          "q": "Peer review replaced anecdote-driven cures.",
+          "a": "What is evidence?"
+        },
+        {
+          "q": "Modern analgesia uses safer alternatives.",
+          "a": "What is pharmacology?"
+        }
+      ]
+    },
+    {
+      "id": "t19-12",
+      "shortName": "Forgotten Organs",
+      "fullName": "Body Parts You Completely Forget You Have",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This small pouch attaches near the cecum.",
+          "a": "What is appendix?"
+        },
+        {
+          "q": "This gland sits behind the sternum and shrinks with age.",
+          "a": "What is thymus?"
+        },
+        {
+          "q": "This collar-shaped bone is the clavicle.",
+          "a": "What is clavicle?"
+        },
+        {
+          "q": "This flap covers the trachea during swallowing.",
+          "a": "What is epiglottis?"
+        },
+        {
+          "q": "This tailbone sits at the base of the spine.",
+          "a": "What is coccyx?"
+        },
+        {
+          "q": "Tonsils sit in the back of the throat.",
+          "a": "What is tonsils?"
+        },
+        {
+          "q": "This sac stores bile under the liver.",
+          "a": "What is gallbladder?"
+        },
+        {
+          "q": "Uvula hangs at the back of the soft palate.",
+          "a": "What is uvula?"
+        },
+        {
+          "q": "Vestigial traits echo evolutionary ancestry.",
+          "a": "What is vestigial?"
+        },
+        {
+          "q": "Imaging often spots incidental findings.",
+          "a": "What is scans?"
+        }
+      ]
+    },
+    {
+      "id": "t19-13",
+      "shortName": "Doctor Phobias",
+      "fullName": "Bizarre Phobias Doctors Have to Treat",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Trypanophobia is a fear of needles or injections.",
+          "a": "What is needles?"
+        },
+        {
+          "q": "White-coat hypertension spikes blood pressure in clinics.",
+          "a": "What is white coat?"
+        },
+        {
+          "q": "Cognitive behavioral therapy treats specific phobias.",
+          "a": "What is CBT?"
+        },
+        {
+          "q": "Gradual exposure helps reduce avoidance.",
+          "a": "What is exposure therapy?"
+        },
+        {
+          "q": "Claustrophobia complicates MRI scans.",
+          "a": "What is MRI?"
+        },
+        {
+          "q": "Grounding exercises calm panic responses.",
+          "a": "What is grounding?"
+        },
+        {
+          "q": "Clinicians explain procedures step by step.",
+          "a": "What is consent?"
+        },
+        {
+          "q": "Sedation helps in select dental cases.",
+          "a": "What is sedation?"
+        },
+        {
+          "q": "Avoidance reinforces fear cycles.",
+          "a": "What is reinforcement?"
+        },
+        {
+          "q": "Supportive care improves adherence.",
+          "a": "What is adherence?"
+        }
+      ]
+    },
+    {
+      "id": "t19-14",
+      "shortName": "Mind Parasites",
+      "fullName": "Parasites That Dictate Host Behavior",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Behavioral manipulation increases transmission odds.",
+          "a": "What is manipulation?"
+        },
+        {
+          "q": "Intermediate hosts bridge life cycles.",
+          "a": "What is vectors?"
+        },
+        {
+          "q": "Sanitation interrupts fecal-oral transmission.",
+          "a": "What is sanitation?"
+        },
+        {
+          "q": "Antiparasitics target specific pathways.",
+          "a": "What is treatment?"
+        },
+        {
+          "q": "Microscopy diagnoses many infections.",
+          "a": "What is microscopy?"
+        },
+        {
+          "q": "Clean water prevents many waterborne bugs.",
+          "a": "What is filtration?"
+        },
+        {
+          "q": "Coevolution shapes host defenses.",
+          "a": "What is coevolution?"
+        },
+        {
+          "q": "Vector control lowers regional burden.",
+          "a": "What is prevention?"
+        },
+        {
+          "q": "Zoonoses jump between animals and humans.",
+          "a": "What is zoonosis?"
+        },
+        {
+          "q": "Cooked meat reduces foodborne risk.",
+          "a": "What is cooking?"
+        }
+      ]
+    },
+    {
+      "id": "t19-15",
+      "shortName": "Useless Reflexes",
+      "fullName": "Strange Reflexes That Serve Zero Purpose",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Reflexes bypass conscious brain delay.",
+          "a": "What is spinal arc?"
+        },
+        {
+          "q": "Piloerection raises hairs on skin.",
+          "a": "What is goosebumps?"
+        },
+        {
+          "q": "Photic sneeze reflexes trigger in bright light.",
+          "a": "What is ACHOO?"
+        },
+        {
+          "q": "Babinski signs matter in infant exams.",
+          "a": "What is plantar reflex?"
+        },
+        {
+          "q": "Vestibulo-ocular reflexes stabilize gaze.",
+          "a": "What is VOR?"
+        },
+        {
+          "q": "Startle responses prepare quick defense.",
+          "a": "What is startle?"
+        },
+        {
+          "q": "Hiccups involve involuntary diaphragm spasms.",
+          "a": "What is hiccups?"
+        },
+        {
+          "q": "Neurologists test reflexes with hammers.",
+          "a": "What is tendon reflex?"
+        },
+        {
+          "q": "Habituation dulls repeated harmless cues.",
+          "a": "What is habituation?"
+        },
+        {
+          "q": "Aging can alter reflex briskness.",
+          "a": "What is aging?"
+        }
+      ]
+    },
+    {
+      "id": "t19-16",
+      "shortName": "Kitchen Surgeries",
+      "fullName": "Medical Surgeries Performed on Kitchen Tables",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Sterile technique drastically cut wound infections.",
+          "a": "What is antisepsis?"
+        },
+        {
+          "q": "Anesthesia enabled longer, safer procedures.",
+          "a": "What is anesthesia?"
+        },
+        {
+          "q": "Frontier medicine improvised under scarcity.",
+          "a": "What is austerity?"
+        },
+        {
+          "q": "Modern ORs use laminar airflow and HEPA.",
+          "a": "What is sterile field?"
+        },
+        {
+          "q": "Autoclaves sterilize instruments with steam.",
+          "a": "What is sterilization?"
+        },
+        {
+          "q": "Triage prioritizes urgent trauma cases.",
+          "a": "What is triage?"
+        },
+        {
+          "q": "Antibiotics treat postoperative infections.",
+          "a": "What is antibiotics?"
+        },
+        {
+          "q": "Informed consent guides elective care.",
+          "a": "What is consent?"
+        },
+        {
+          "q": "Imaging guides minimally invasive tools.",
+          "a": "What is laparoscopy?"
+        },
+        {
+          "q": "Recovery rooms monitor vitals closely.",
+          "a": "What is PACU?"
+        }
+      ]
+    },
+    {
+      "id": "t19-17",
+      "shortName": "Placebo Wonders",
+      "fullName": "The Placebo Effect Doing Impossible Things",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Randomized trials compare drugs against placebos.",
+          "a": "What is RCT?"
+        },
+        {
+          "q": "Double-blinding hides assignment from both sides.",
+          "a": "What is double-blind?"
+        },
+        {
+          "q": "Expectation and conditioning shape pain relief.",
+          "a": "What is expectation?"
+        },
+        {
+          "q": "Nocebo describes harmful expectations.",
+          "a": "What is nocebo?"
+        },
+        {
+          "q": "Open-label placebos are studied in trials.",
+          "a": "What is open-label?"
+        },
+        {
+          "q": "Regression to the mean can mimic response.",
+          "a": "What is regression?"
+        },
+        {
+          "q": "Endpoint objectivity reduces bias.",
+          "a": "What is endpoints?"
+        },
+        {
+          "q": "Ethics boards review trial designs.",
+          "a": "What is IRB?"
+        },
+        {
+          "q": "Endogenous opioids participate in analgesia.",
+          "a": "What is endorphins?"
+        },
+        {
+          "q": "Placebos do not cure bacterial infections.",
+          "a": "What is limitations?"
+        }
+      ]
+    },
+    {
+      "id": "t19-18",
+      "shortName": "Medieval Humors",
+      "fullName": "Medieval Humors: Bloodletting to Settle Moods",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Four humors were blood, phlegm, black bile, and this.",
+          "a": "What is yellow bile?"
+        },
+        {
+          "q": "Galen and Hippocrates shaped humoral theory.",
+          "a": "What is humoralism?"
+        },
+        {
+          "q": "Leeches were used in therapeutic phlebotomy.",
+          "a": "What is leeches?"
+        },
+        {
+          "q": "Purges and diets aimed to rebalance fluids.",
+          "a": "What is balance?"
+        },
+        {
+          "q": "Germ theory replaced humoralism in the 1800s.",
+          "a": "What is germ theory?"
+        },
+        {
+          "q": "Choleric temperaments linked to yellow bile.",
+          "a": "What is choleric?"
+        },
+        {
+          "q": "Melancholic linked to black bile.",
+          "a": "What is melancholic?"
+        },
+        {
+          "q": "Sanguine linked to blood.",
+          "a": "What is sanguine?"
+        },
+        {
+          "q": "Phlegmatic linked to phlegm.",
+          "a": "What is phlegmatic?"
+        },
+        {
+          "q": "Barber-surgeons once handled bloodletting.",
+          "a": "What is barbers?"
+        }
+      ]
+    },
+    {
+      "id": "t19-19",
+      "shortName": "Mirror Boxes",
+      "fullName": "Phantom Limb Oddities & Mirror Boxes",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "V.S. Ramachandran popularized mirror therapy.",
+          "a": "Who is V.S. Ramachandran?"
+        },
+        {
+          "q": "Phantom limb sensations persist after amputation.",
+          "a": "What is phantom limb?"
+        },
+        {
+          "q": "Visual feedback can ease perceived pain.",
+          "a": "What is neuroplasticity?"
+        },
+        {
+          "q": "Cortical maps reorganize after sensory loss.",
+          "a": "What is remapping?"
+        },
+        {
+          "q": "Controlled trials evaluate rehab protocols.",
+          "a": "What is rehabilitation?"
+        },
+        {
+          "q": "Proprioception blends vision and body cues.",
+          "a": "What is proprioception?"
+        },
+        {
+          "q": "Multimodal care addresses nerve pain.",
+          "a": "What is analgesia?"
+        },
+        {
+          "q": "Mirror symmetry tricks motor cortex.",
+          "a": "What is illusion?"
+        },
+        {
+          "q": "Patient comfort guides session length.",
+          "a": "What is pacing?"
+        },
+        {
+          "q": "Evidence varies across pain syndromes.",
+          "a": "What is outcomes?"
+        }
+      ]
+    },
+    {
+      "id": "t19-20",
+      "shortName": "Sci-Fi Syndromes",
+      "fullName": "Rare Neurological Syndromes Out of Sci-Fi",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Prosopagnosia impairs face recognition.",
+          "a": "What is face blindness?"
+        },
+        {
+          "q": "Synesthesia blends sensory modalities.",
+          "a": "What is synesthesia?"
+        },
+        {
+          "q": "Alien hand syndrome causes involuntary limb acts.",
+          "a": "What is alien hand?"
+        },
+        {
+          "q": "Capgras delusion involves misidentifying familiar people.",
+          "a": "What is Capgras?"
+        },
+        {
+          "q": "Hemispatial neglect ignores one side of space.",
+          "a": "What is neglect?"
+        },
+        {
+          "q": "Aphasia affects language production or comprehension.",
+          "a": "What is aphasia?"
+        },
+        {
+          "q": "fMRI and lesions map functional networks.",
+          "a": "What is neuroimaging?"
+        },
+        {
+          "q": "Speech and OT support daily adaptation.",
+          "a": "What is therapy?"
+        },
+        {
+          "q": "Differential diagnosis rules out mimics.",
+          "a": "What is diagnosis?"
+        },
+        {
+          "q": "Case reports illuminate rare mechanisms.",
+          "a": "What is neurology?"
+        }
+      ]
+    }
+  ],
+  "number": 19,
+  "description": "Anatomy, vaccines, and brain lobes paired with forgotten organs, reflexes, and humors."
+}

@@ -1,0 +1,988 @@
+{
+  "themeId": "theme-08",
+  "themeName": "Pages, Quotes & Grammar",
+  "categories": [
+    {
+      "id": "t08-01",
+      "shortName": "Quoted Shakespeare",
+      "fullName": "Famous Shakespeare Quotes",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "'To be, or not to be, that is the question' is spoken by this Danish prince.",
+          "a": "Who is Hamlet?"
+        },
+        {
+          "q": "'All the world's a stage, and all the men and women merely players' comes from this comedy.",
+          "a": "What is As You Like It?"
+        },
+        {
+          "q": "'Out, damned spot! Out, I say!' is cried by this Scottish noblewoman.",
+          "a": "Who is Lady Macbeth?"
+        },
+        {
+          "q": "'Friends, Romans, countrymen, lend me your ears' is delivered by Mark Antony in this tragedy.",
+          "a": "What is Julius Caesar?"
+        },
+        {
+          "q": "'A rose by any other name would smell as sweet' is spoken from a balcony in this play.",
+          "a": "What is Romeo and Juliet?"
+        },
+        {
+          "q": "'Now is the winter of our discontent' opens this history play about a scheming king.",
+          "a": "What is Richard III?"
+        },
+        {
+          "q": "'Beware the ides of March' is a warning delivered by a soothsayer to this Roman leader.",
+          "a": "Who is Julius Caesar?"
+        },
+        {
+          "q": "'We are such stuff as dreams are made on' is spoken by the sorcerer Prospero in this play.",
+          "a": "What is The Tempest?"
+        },
+        {
+          "q": "'Double, double toil and trouble; fire burn and cauldron bubble' is chanted by three witches in this tragedy.",
+          "a": "What is Macbeth?"
+        },
+        {
+          "q": "'If music be the food of love, play on' is the opening line of this comedy.",
+          "a": "What is Twelfth Night?"
+        }
+      ]
+    },
+    {
+      "id": "t08-02",
+      "shortName": "Pulitzer Fiction",
+      "fullName": "Pulitzer Prize for Fiction",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Harper Lee won the 1961 Pulitzer for this novel.",
+          "a": "What is To Kill a Mockingbird?"
+        },
+        {
+          "q": "Colson Whitehead won twice, including for this novel.",
+          "a": "What is The Underground Railroad?"
+        },
+        {
+          "q": "Ernest Hemingway won the 1953 Pulitzer for this novella.",
+          "a": "What is The Old Man and the Sea?"
+        },
+        {
+          "q": "Margaret Mitchell won in 1937 for this Civil War novel.",
+          "a": "What is Gone with the Wind?"
+        },
+        {
+          "q": "John Steinbeck won in 1940 for this Dust Bowl novel.",
+          "a": "What is The Grapes of Wrath?"
+        },
+        {
+          "q": "Toni Morrison won in 1988 for this ghost novel.",
+          "a": "What is Beloved?"
+        },
+        {
+          "q": "Cormac McCarthy won in 2007 for this post-apocalyptic novel.",
+          "a": "What is The Road?"
+        },
+        {
+          "q": "Jhumpa Lahiri won the 2000 Pulitzer for this debut.",
+          "a": "What is Interpreter of Maladies?"
+        },
+        {
+          "q": "Edith Wharton was the first woman to win for this novel.",
+          "a": "What is The Age of Innocence?"
+        },
+        {
+          "q": "The Pulitzer Prizes are administered by this university.",
+          "a": "What is Columbia University?"
+        }
+      ]
+    },
+    {
+      "id": "t08-03",
+      "shortName": "Parts of Speech",
+      "fullName": "Parts of Speech & Sentence Structure",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This part of speech names a person, place, thing, or idea.",
+          "a": "What is a noun?"
+        },
+        {
+          "q": "This part of speech expresses action or a state of being.",
+          "a": "What is a verb?"
+        },
+        {
+          "q": "This part of speech modifies a noun or pronoun.",
+          "a": "What is an adjective?"
+        },
+        {
+          "q": "This part of speech modifies a verb, adjective, or adverb.",
+          "a": "What is an adverb?"
+        },
+        {
+          "q": "This word replaces a noun phrase to avoid repetition.",
+          "a": "What is a pronoun?"
+        },
+        {
+          "q": "Words like 'and,' 'but,' and 'or' are coordinating these.",
+          "a": "What are conjunctions?"
+        },
+        {
+          "q": "Words like 'in,' 'on,' and 'under' show relationships.",
+          "a": "What are prepositions?"
+        },
+        {
+          "q": "Words like 'oh!' or 'ouch!' express sudden emotion.",
+          "a": "What are interjections?"
+        },
+        {
+          "q": "'A,' 'an,' and 'the' are special adjectives called these.",
+          "a": "What are articles?"
+        },
+        {
+          "q": "A complete sentence needs a subject and this.",
+          "a": "What is a predicate?"
+        }
+      ]
+    },
+    {
+      "id": "t08-04",
+      "shortName": "Romantic Poets",
+      "fullName": "The Romantic Poets",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "He wrote 'Ode on a Grecian Urn' and 'To Autumn.'",
+          "a": "Who is John Keats?"
+        },
+        {
+          "q": "He penned 'Lines Composed a Few Miles Above Tintern Abbey.'",
+          "a": "Who is William Wordsworth?"
+        },
+        {
+          "q": "He wrote 'The Rime of the Ancient Mariner.'",
+          "a": "Who is Samuel Taylor Coleridge?"
+        },
+        {
+          "q": "This poet wrote 'Ozymandias' and 'Ode to the West Wind.'",
+          "a": "Who is Percy Bysshe Shelley?"
+        },
+        {
+          "q": "Known for 'Don Juan,' he was 'mad, bad, and dangerous to know.'",
+          "a": "Who is Lord Byron?"
+        },
+        {
+          "q": "This visionary poet engraved 'Songs of Innocence and of Experience.'",
+          "a": "Who is William Blake?"
+        },
+        {
+          "q": "Wordsworth and Coleridge co-published this 1798 collection.",
+          "a": "What is Lyrical Ballads?"
+        },
+        {
+          "q": "This Romantic poet died fighting in the Greek War of Independence.",
+          "a": "Who is Lord Byron?"
+        },
+        {
+          "q": "Mary Shelley was married to this Romantic poet.",
+          "a": "Who is Percy Bysshe Shelley?"
+        },
+        {
+          "q": "Romanticism emphasized emotion and nature over this era's reason.",
+          "a": "What is the Enlightenment?"
+        }
+      ]
+    },
+    {
+      "id": "t08-05",
+      "shortName": "Victorian Novelists",
+      "fullName": "Victorian Novelists & Serializations",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "He serialized Great Expectations and Bleak House.",
+          "a": "Who is Charles Dickens?"
+        },
+        {
+          "q": "She wrote Middlemarch under a male pen name.",
+          "a": "Who is George Eliot?"
+        },
+        {
+          "q": "She authored Jane Eyre in 1847.",
+          "a": "Who is Charlotte Brontë?"
+        },
+        {
+          "q": "She wrote Wuthering Heights.",
+          "a": "Who is Emily Brontë?"
+        },
+        {
+          "q": "He wrote Tess of the d'Urbervilles and Jude the Obscure.",
+          "a": "Who is Thomas Hardy?"
+        },
+        {
+          "q": "He created Sherlock Holmes in Victorian London.",
+          "a": "Who is Arthur Conan Doyle?"
+        },
+        {
+          "q": "He wrote Vanity Fair in monthly installments.",
+          "a": "Who is William Makepeace Thackeray?"
+        },
+        {
+          "q": "He authored Treasure Island and Dr. Jekyll and Mr. Hyde.",
+          "a": "Who is Robert Louis Stevenson?"
+        },
+        {
+          "q": "She wrote North and South and Cranford.",
+          "a": "Who is Elizabeth Gaskell?"
+        },
+        {
+          "q": "Victorian novels often appeared in these periodic installments.",
+          "a": "What is serialization?"
+        }
+      ]
+    },
+    {
+      "id": "t08-06",
+      "shortName": "Nobel Laureates",
+      "fullName": "Nobel Laureates in Literature",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "This Colombian author won in 1982 for magical realism.",
+          "a": "Who is Gabriel García Márquez?"
+        },
+        {
+          "q": "This Toni won the 1993 Nobel Prize in Literature.",
+          "a": "Who is Toni Morrison?"
+        },
+        {
+          "q": "This playwright won in 1969 for Waiting for Godot.",
+          "a": "Who is Samuel Beckett?"
+        },
+        {
+          "q": "This Japanese-British novelist won in 2017.",
+          "a": "Who is Kazuo Ishiguro?"
+        },
+        {
+          "q": "This Chilean poet won in 1971.",
+          "a": "Who is Pablo Neruda?"
+        },
+        {
+          "q": "This French existentialist won in 1957.",
+          "a": "Who is Albert Camus?"
+        },
+        {
+          "q": "This American songwriter won in 2016.",
+          "a": "Who is Bob Dylan?"
+        },
+        {
+          "q": "This Indian polymath won in 1913.",
+          "a": "Who is Rabindranath Tagore?"
+        },
+        {
+          "q": "This South African novelist won the 1991 Nobel Prize in Literature for works confronting apartheid.",
+          "a": "Who is Nadine Gordimer?"
+        },
+        {
+          "q": "The prize is announced annually in this Swedish capital.",
+          "a": "What is Stockholm?"
+        }
+      ]
+    },
+    {
+      "id": "t08-07",
+      "shortName": "Russian Realism",
+      "fullName": "Russian Realism: Tolstoy & Dostoevsky",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "He wrote War and Peace and Anna Karenina.",
+          "a": "Who is Leo Tolstoy?"
+        },
+        {
+          "q": "He authored Crime and Punishment and The Brothers Karamazov.",
+          "a": "Who is Fyodor Dostoevsky?"
+        },
+        {
+          "q": "Anton Chekhov is famous for plays and these short forms.",
+          "a": "What are short stories?"
+        },
+        {
+          "q": "Ivan Turgenev wrote this novel introducing nihilism.",
+          "a": "What is Fathers and Sons?"
+        },
+        {
+          "q": "Nikolai Gogol's satirical story features a wandering body part.",
+          "a": "What is The Nose?"
+        },
+        {
+          "q": "Tolstoy's late philosophy championed nonviolent this.",
+          "a": "What is resistance?"
+        },
+        {
+          "q": "Raskolnikov is the protagonist of this Dostoevsky novel.",
+          "a": "What is Crime and Punishment?"
+        },
+        {
+          "q": "This 19th-century Russian poet is known as the founder of modern Russian lit.",
+          "a": "Who is Alexander Pushkin?"
+        },
+        {
+          "q": "The Karamazov brothers number this many legitimate siblings.",
+          "a": "What is three?"
+        },
+        {
+          "q": "Anna Karenina's tragic arc ends near these.",
+          "a": "What is trains?"
+        }
+      ]
+    },
+    {
+      "id": "t08-08",
+      "shortName": "Stream of Consciousness",
+      "fullName": "Modernist Stream of Consciousness",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "He set Ulysses on a single Dublin day, June 16, 1904.",
+          "a": "Who is James Joyce?"
+        },
+        {
+          "q": "She wrote Mrs Dalloway and To the Lighthouse.",
+          "a": "Who is Virginia Woolf?"
+        },
+        {
+          "q": "He used rotating narrators in As I Lay Dying.",
+          "a": "Who is William Faulkner?"
+        },
+        {
+          "q": "Joyce's Finnegans Wake is famous for this linguistic trait.",
+          "a": "What is portmanteaus?"
+        },
+        {
+          "q": "William James coined this phrase in psychology.",
+          "a": "What is stream of consciousness?"
+        },
+        {
+          "q": "Dorothy Richardson's Pilgrimage is an early example of this.",
+          "a": "What is modernism?"
+        },
+        {
+          "q": "Woolf's Mrs Dalloway unfolds over a single this.",
+          "a": "What is day?"
+        },
+        {
+          "q": "Faulkner's The Sound and the Fury opens with Benjy's perspective.",
+          "a": "What is The Sound and the Fury?"
+        },
+        {
+          "q": "Interior monologue often drops conventional this.",
+          "a": "What is punctuation?"
+        },
+        {
+          "q": "This era reshaped narrative time and perspective.",
+          "a": "What is modernism?"
+        }
+      ]
+    },
+    {
+      "id": "t08-09",
+      "shortName": "Greek Epic Poetics",
+      "fullName": "Ancient Greek Epic Poetics",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "This meter, dactylic this, drives the Iliad and Odyssey.",
+          "a": "What is hexameter?"
+        },
+        {
+          "q": "Opening in the middle of the action is called in this.",
+          "a": "What is medias res?"
+        },
+        {
+          "q": "Phrases like 'rosy-fingered Dawn' are examples of this.",
+          "a": "What is epithets?"
+        },
+        {
+          "q": "This scholar analyzed oral formulaic composition in Homer.",
+          "a": "Who is Milman Parry?"
+        },
+        {
+          "q": "The Iliad centers on the wrath of this hero.",
+          "a": "Who is Achilles?"
+        },
+        {
+          "q": "The Odyssey follows his ten-year voyage home.",
+          "a": "Who is Odysseus?"
+        },
+        {
+          "q": "This invocation asks a goddess for inspiration at the start.",
+          "a": "What is the Muse?"
+        },
+        {
+          "q": "This catalog lists Greek ships in Book 2 of the Iliad.",
+          "a": "What is Catalogue of Ships?"
+        },
+        {
+          "q": "This epic by Apollonius recounts Jason and the Argonauts.",
+          "a": "What is Argonautica?"
+        },
+        {
+          "q": "Hesiod's Theogony deals with the origins of these.",
+          "a": "What are the gods?"
+        }
+      ]
+    },
+    {
+      "id": "t08-10",
+      "shortName": "Latin Cases",
+      "fullName": "Latin Case Declensions & Grammatical Moods",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "This case marks the grammatical subject of a sentence.",
+          "a": "What is nominative?"
+        },
+        {
+          "q": "This case indicates possession, often translated with 'of.'",
+          "a": "What is genitive?"
+        },
+        {
+          "q": "This case marks the indirect object.",
+          "a": "What is dative?"
+        },
+        {
+          "q": "This case marks the direct object.",
+          "a": "What is accusative?"
+        },
+        {
+          "q": "This case is used for direct address.",
+          "a": "What is vocative?"
+        },
+        {
+          "q": "This case covers separation, instrument, and means.",
+          "a": "What is ablative?"
+        },
+        {
+          "q": "This mood expresses commands.",
+          "a": "What is imperative?"
+        },
+        {
+          "q": "This mood expresses wishes, doubts, or hypotheticals.",
+          "a": "What is subjunctive?"
+        },
+        {
+          "q": "Latin nouns are grouped into this many declensions.",
+          "a": "What is five?"
+        },
+        {
+          "q": "This phrase means 'by the very fact.'",
+          "a": "What is ipso facto?"
+        }
+      ]
+    },
+    {
+      "id": "t08-11",
+      "shortName": "Author Feuds",
+      "fullName": "Famous Authors Who Hated Each Other",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Ernest Hemingway traded sharp literary jabs with this Mississippi author of The Sound and the Fury.",
+          "a": "Who is William Faulkner?"
+        },
+        {
+          "q": "Truman Capote's 'Answered Prayers' alienated this social circle.",
+          "a": "What is New York society?"
+        },
+        {
+          "q": "Gore Vidal and William F. Buckley clashed on live TV in 1968.",
+          "a": "What is 1968?"
+        },
+        {
+          "q": "Vladimir Nabokov dismissed Freud and this Russian novelist.",
+          "a": "Who is Dostoevsky?"
+        },
+        {
+          "q": "J.D. Salinger guarded his privacy fiercely from critics.",
+          "a": "Who is J.D. Salinger?"
+        },
+        {
+          "q": "Ayn Rand and Whittaker Chambers were ideological opposites.",
+          "a": "Who is Ayn Rand?"
+        },
+        {
+          "q": "Literary feuds often play out in these publications.",
+          "a": "What is book reviews?"
+        },
+        {
+          "q": "Charles Dickens and William Thackeray had a famous club rift.",
+          "a": "What is Garrick Club?"
+        },
+        {
+          "q": "V.S. Naipaul had sharp rivalries with fellow writers.",
+          "a": "Who is V.S. Naipaul?"
+        },
+        {
+          "q": "Satire often turns real acquaintances into caricatures.",
+          "a": "What is roman à clef?"
+        }
+      ]
+    },
+    {
+      "id": "t08-12",
+      "shortName": "Punctuation Crimes",
+      "fullName": "Punctuation Marks Nobody Uses Correctly",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "This mark links two independent clauses without a conjunction.",
+          "a": "What is a semicolon?"
+        },
+        {
+          "q": "This mark shows possession or contractions.",
+          "a": "What is an apostrophe?"
+        },
+        {
+          "q": "This mark introduces a list or explanation.",
+          "a": "What is a colon?"
+        },
+        {
+          "q": "Three dots in a row signal omitted text.",
+          "a": "What is an ellipsis?"
+        },
+        {
+          "q": "This comma sits right before 'and' in a list.",
+          "a": "What is Oxford comma?"
+        },
+        {
+          "q": "Using 'it's' for possession is a classic error.",
+          "a": "What is it's?"
+        },
+        {
+          "q": "This dash sets off parenthetical thoughts with punch.",
+          "a": "What is an em dash?"
+        },
+        {
+          "q": "This mark ends a direct question.",
+          "a": "What is a question mark?"
+        },
+        {
+          "q": "Quotation marks in American English usually go inside these.",
+          "a": "What are periods?"
+        },
+        {
+          "q": "Joining two clauses with only a comma is this error.",
+          "a": "What is comma splice?"
+        }
+      ]
+    },
+    {
+      "id": "t08-13",
+      "shortName": "Spoiled Openers",
+      "fullName": "Opening Lines That Aged Like Milk",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "'Call me Ishmael' opens this whale novel.",
+          "a": "What is Moby-Dick?"
+        },
+        {
+          "q": "'It is a truth universally acknowledged...' opens this.",
+          "a": "What is Pride and Prejudice?"
+        },
+        {
+          "q": "'It was the best of times, it was the worst of times...' opens this.",
+          "a": "What is A Tale of Two Cities?"
+        },
+        {
+          "q": "'All happy families are alike...' opens this novel.",
+          "a": "What is Anna Karenina?"
+        },
+        {
+          "q": "'Happy families are all alike' is a famous opener.",
+          "a": "What is Anna Karenina?"
+        },
+        {
+          "q": "'In my younger and more vulnerable years...' opens this.",
+          "a": "What is The Great Gatsby?"
+        },
+        {
+          "q": "'It was a bright cold day in April...' opens this.",
+          "a": "What is 1984?"
+        },
+        {
+          "q": "'Lolita, light of my life...' opens this novel.",
+          "a": "What is Lolita?"
+        },
+        {
+          "q": "'Whether I shall turn out to be the hero...' opens this.",
+          "a": "What is David Copperfield?"
+        },
+        {
+          "q": "Spoilers in titles sometimes ruin suspense.",
+          "a": "What is foreshadowing?"
+        }
+      ]
+    },
+    {
+      "id": "t08-14",
+      "shortName": "Bible Typos",
+      "fullName": "Massive Typos in the English Bible",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "The 1631 'Wicked Bible' accidentally omitted this word from a commandment.",
+          "a": "What is not?"
+        },
+        {
+          "q": "The 'Vinegar Bible' got its nickname from a printing error in this book.",
+          "a": "What is Luke?"
+        },
+        {
+          "q": "Early movable type errors spawned nicknamed editions.",
+          "a": "What is printing errors?"
+        },
+        {
+          "q": "The 'Bug Bible' translated 'terror by night' as these pests.",
+          "a": "What are bugs?"
+        },
+        {
+          "q": "The 'Breeches Bible' appeared in Geneva in 1560.",
+          "a": "What is Geneva Bible?"
+        },
+        {
+          "q": "Proofreading errors in early Bibles led to reprints.",
+          "a": "What is errata?"
+        },
+        {
+          "q": "The King James Version debuted in this year.",
+          "a": "What is 1611?"
+        },
+        {
+          "q": "Typographical slips in scripture sometimes drew fines.",
+          "a": "What is fines?"
+        },
+        {
+          "q": "The 'Murderers' Bible' had a typo in this epistle.",
+          "a": "What is Jude?"
+        },
+        {
+          "q": "Modern editions rely on critical textual apparatuses.",
+          "a": "What is textual criticism?"
+        }
+      ]
+    },
+    {
+      "id": "t08-15",
+      "shortName": "Dickensian Burns",
+      "fullName": "Insults Written by Charles Dickens",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Dickens excelled at naming characters with these traits.",
+          "a": "What is aptronyms?"
+        },
+        {
+          "q": "Uriah Heep is famous for being 'ever so' this.",
+          "a": "What is humble?"
+        },
+        {
+          "q": "Mr. Bumble called this legal concept 'a ass.'",
+          "a": "What is the law?"
+        },
+        {
+          "q": "Scrooge's signature dismissal is this phrase.",
+          "a": "What is humbug?"
+        },
+        {
+          "q": "Dickens's serials often mocked Victorian these.",
+          "a": "What is institutions?"
+        },
+        {
+          "q": "Gradgrind in Hard Times worshipped only these.",
+          "a": "What are facts?"
+        },
+        {
+          "q": "Miss Havisham wore this decaying attire.",
+          "a": "What is wedding dress?"
+        },
+        {
+          "q": "Dickens's satire targeted debtors' these.",
+          "a": "What is prisons?"
+        },
+        {
+          "q": "Bleak House mocked the Court of this.",
+          "a": "What is Chancery?"
+        },
+        {
+          "q": "Dickens toured America giving these events.",
+          "a": "What is readings?"
+        }
+      ]
+    },
+    {
+      "id": "t08-16",
+      "shortName": "Bender Books",
+      "fullName": "Books Written Entirely on Massive Benders",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Hunter S. Thompson pioneered this subjective style.",
+          "a": "What is gonzo journalism?"
+        },
+        {
+          "q": "Jack Kerouac typed On the Road on a continuous this.",
+          "a": "What is scroll?"
+        },
+        {
+          "q": "Samuel Taylor Coleridge blamed a visitor for interrupting this poem.",
+          "a": "What is Kubla Khan?"
+        },
+        {
+          "q": "Stephen King has spoken openly about early struggles with this.",
+          "a": "What is addiction?"
+        },
+        {
+          "q": "Deadlines often push writers into all-nighters.",
+          "a": "What is cramming?"
+        },
+        {
+          "q": "Coffee shops and bars have long hosted writers.",
+          "a": "What is cafés?"
+        },
+        {
+          "q": "Ernest Hemingway favored this drink in Paris.",
+          "a": "What is absinthe? (or cocktails)"
+        },
+        {
+          "q": "Editing later trims the wildest tangents.",
+          "a": "What is revision?"
+        },
+        {
+          "q": "Drafts sometimes need heavy cutting before print.",
+          "a": "What is copyediting?"
+        },
+        {
+          "q": "Publishers still demand a clean final manuscript.",
+          "a": "What is proof?"
+        }
+      ]
+    },
+    {
+      "id": "t08-17",
+      "shortName": "Spiteful Deaths",
+      "fullName": "Characters Killed Off Out of Spite",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Arthur Conan Doyle briefly killed off this detective.",
+          "a": "Who is Sherlock Holmes?"
+        },
+        {
+          "q": "George R.R. Martin is notorious for surprising character exits.",
+          "a": "Who is George R.R. Martin?"
+        },
+        {
+          "q": "Contract disputes sometimes prompt sudden exits.",
+          "a": "What is rewrites?"
+        },
+        {
+          "q": "A writer killing a character to end sequels is a classic move.",
+          "a": "What is franchise fatigue?"
+        },
+        {
+          "q": "Professor Moriarty went over this waterfall with Holmes.",
+          "a": "What is Reichenbach Falls?"
+        },
+        {
+          "q": "Fans often demand recons after shocking deaths.",
+          "a": "What is retcons?"
+        },
+        {
+          "q": "Soap operas frequently kill off departing actors.",
+          "a": "What is cast exits?"
+        },
+        {
+          "q": "Journalists sometimes face backlash over spoilers.",
+          "a": "What is spoilers?"
+        },
+        {
+          "q": "Killing a narrator forces a structural twist.",
+          "a": "What is POV shift?"
+        },
+        {
+          "q": "Editors sometimes veto impulsive plot kills.",
+          "a": "What is editorial review?"
+        }
+      ]
+    },
+    {
+      "id": "t08-18",
+      "shortName": "Oxford Comma Wars",
+      "fullName": "The Oxford Comma Legal Battles",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "A 2018 Maine dairy case turned on a missing comma in this law.",
+          "a": "What is overtime law?"
+        },
+        {
+          "q": "The Oxford comma is also called this.",
+          "a": "What is serial comma?"
+        },
+        {
+          "q": "AP style generally omits the serial comma in news.",
+          "a": "What is AP style?"
+        },
+        {
+          "q": "Chicago Manual of Style generally recommends it.",
+          "a": "What is Chicago style?"
+        },
+        {
+          "q": "Ambiguity in contracts can cost millions.",
+          "a": "What is litigation?"
+        },
+        {
+          "q": "Oxford University Press uses this style.",
+          "a": "What is Oxford style?"
+        },
+        {
+          "q": "Lists of three or more items test the rule.",
+          "a": "What is lists?"
+        },
+        {
+          "q": "Clarity overrides habit in legal drafting.",
+          "a": "What is drafting?"
+        },
+        {
+          "q": "Grammarians debate it endlessly at dinner parties.",
+          "a": "What is syntax?"
+        },
+        {
+          "q": "A 'panda eats shoots and leaves' joke hinges on this.",
+          "a": "What is punctuation?"
+        }
+      ]
+    },
+    {
+      "id": "t08-19",
+      "shortName": "Rejected Bestsellers",
+      "fullName": "Rejected Manuscripts That Became Massive Bestsellers",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Frank Herbert's Dune faced multiple rejections before success.",
+          "a": "What is Dune?"
+        },
+        {
+          "q": "J.K. Rowling's Harry Potter was turned down by several houses.",
+          "a": "What is Harry Potter?"
+        },
+        {
+          "q": "Marcel Proust self-published Swann's Way after rejections.",
+          "a": "What is Swann's Way?"
+        },
+        {
+          "q": "James Joyce's Dubliners faced years of publisher delays.",
+          "a": "What is Dubliners?"
+        },
+        {
+          "q": "Stephen King's Carrie was initially tossed in the trash.",
+          "a": "What is Carrie?"
+        },
+        {
+          "q": "Kathryn Stockett's The Help had dozens of rejections.",
+          "a": "What is The Help?"
+        },
+        {
+          "q": "Literary agents filter submissions before editors see them.",
+          "a": "What is queries?"
+        },
+        {
+          "q": "Midlist patience sometimes pays off decades later.",
+          "a": "What is backlist?"
+        },
+        {
+          "q": "Word of mouth can rescue a stalled launch.",
+          "a": "What is buzz?"
+        },
+        {
+          "q": "Taste shifts across editorial regimes.",
+          "a": "What is curation?"
+        }
+      ]
+    },
+    {
+      "id": "t08-20",
+      "shortName": "Faked Byline",
+      "fullName": "Authors Who Faked Their Own Identities",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Romain Gary published under this famous pseudonym.",
+          "a": "Who is Émile Ajar?"
+        },
+        {
+          "q": "Stephen King wrote early thrillers as him.",
+          "a": "Who is Richard Bachman?"
+        },
+        {
+          "q": "Mary Ann Evans wrote as this Victorian man.",
+          "a": "Who is George Eliot?"
+        },
+        {
+          "q": "Amantine Lucile Dupin wrote as this.",
+          "a": "Who is George Sand?"
+        },
+        {
+          "q": "Fernand Pessoa invented dozens of these literary personas.",
+          "a": "What are heteronyms?"
+        },
+        {
+          "q": "Hoax memoirs can spark publishing scandals.",
+          "a": "What is hoaxes?"
+        },
+        {
+          "q": "Women historically used male names to get reviewed.",
+          "a": "What is anonymity?"
+        },
+        {
+          "q": "Pseudonyms protect privacy and separate genres.",
+          "a": "What is branding?"
+        },
+        {
+          "q": "Detectives sometimes unmask aliases via stylometry.",
+          "a": "What is stylometry?"
+        },
+        {
+          "q": "A nom de plume is a French term for this.",
+          "a": "What is pen name?"
+        }
+      ]
+    }
+  ],
+  "number": 8,
+  "description": "Authors, grammar, and classic lines paired with writer feuds, typos, and rejected hits."
+}

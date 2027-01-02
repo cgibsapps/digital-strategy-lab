@@ -2678,6 +2678,16 @@
         "plain": "A spoiler free full screen board link built for casting onto a living room TV while the host manages answers and buzzers privately on a laptop or tablet.",
         "why": "Lets everyone watch the big cobalt blue board without accidentally seeing answers on the host's screen."
     },
+        "Lazy Loading": {
+        "title": "Lazy Loading",
+        "plain": "Loading only the specific theme data files you select right when you deal a board instead of downloading all 5,940 questions at once.",
+        "why": "Keeps initial page loads fast on phones and living room laptops while still supporting a massive trivia bank."
+    },
+    "Session Storage": {
+        "title": "Session Storage",
+        "plain": "Temporary browser memory that tracks which trivia categories you have already played during your current browser tab session.",
+        "why": "Ensures Quick Rematch and back to back games never repeat the same categories until you close the tab or click Reset Session."
+    },
     "Buzzer Lock": {
         "title": "Buzzer Lock",
         "plain": "Holding player phone buzzers closed until the host finishes reading a clue aloud and presses Spacebar or taps Unlock Buzzers.",

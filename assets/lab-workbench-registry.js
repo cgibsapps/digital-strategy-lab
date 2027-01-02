@@ -2874,15 +2874,15 @@ window.LAB_WORKBENCH_REGISTRY = {
       "track": "social-connection",
       "badge": "Standalone Host Tool • The Third Place",
       "title": "Jeopardy! Party Host & Live Scoresheet",
-      "desc": "Full living room Jeopardy party game and reusable scoresheet for 2 to 8 players: pick 12 of 300 Easy, Medium, and Hard categories for AI generated clues with hover answers, live phone buzzers, spoiler free TV Stage View, sound effects, and PDF, email, Excel, CSV, and PNG exports.",
+      "desc": "Full living room Jeopardy party game and reusable scoresheet for 2 to 8 players: pick themes and difficulty from 30 preloaded themes (594 hidden categories and 5,940 ready questions) dealt at random with no session repeats, optional Custom AI topics, live phone buzzers, spoiler free TV Stage View, sound effects, and PDF, email, Excel, CSV, and PNG exports.",
       "cta": "Launch Game Host",
       "url": "/projects/jeopardy-scoresheet/",
       "audience": "life",
       "district": "third-place",
       "kindLabel": "Multiplayer Party Host",
-      "cardHook": "Pick 12 of 300 categories, share a QR code for phone buzzers, cast the TV Stage View, and export PDF or email scorecards afterward.",
+      "cardHook": "Pick from 30 preloaded themes (5,940 ready questions) with hidden random dealing, share a QR code for phone buzzers, cast the TV Stage View, and export PDF or email scorecards afterward.",
       "highlights": [
-        "300 Categories + AI Clues",
+        "30 Themes (5,940 Ready Clues)",
         "Live Phone Buzzers & TV Stage",
         "PDF, Email, Excel & PNG Exports"
       ],

@@ -1,0 +1,988 @@
+{
+  "themeId": "theme-29",
+  "themeName": "Space, Stars & Sci-Fi Realities",
+  "categories": [
+    {
+      "id": "t29-01",
+      "shortName": "Apollo Landings",
+      "fullName": "The Apollo Moon Landing Missions",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Apollo 11 landed on the Moon in July 1969.",
+          "a": "What is Apollo 11?"
+        },
+        {
+          "q": "First human to walk on the Moon.",
+          "a": "Who is Neil Armstrong?"
+        },
+        {
+          "q": "Lunar module name for Apollo 11.",
+          "a": "What is Eagle?"
+        },
+        {
+          "q": "Sea of Tranquility was the landing site.",
+          "a": "What is Tranquility Base?"
+        },
+        {
+          "q": "Heavy-lift rocket launching Apollo missions.",
+          "a": "What is Saturn V?"
+        },
+        {
+          "q": "Final crewed Moon mission was Apollo 17.",
+          "a": "What is Apollo 17?"
+        },
+        {
+          "q": "Apollo 13 suffered an oxygen tank rupture.",
+          "a": "What is Apollo 13?"
+        },
+        {
+          "q": "Rover debuted on Apollo 15.",
+          "a": "What is Lunar Roving Vehicle?"
+        },
+        {
+          "q": "Laser retroreflectors remain on the surface.",
+          "a": "What is retroreflectors?"
+        },
+        {
+          "q": "Apollo returned ~382 kg of lunar rock.",
+          "a": "What is moon rocks?"
+        }
+      ]
+    },
+    {
+      "id": "t29-02",
+      "shortName": "Space Telescopes",
+      "fullName": "The Hubble & James Webb Space Telescopes",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Launched in 1990 into low Earth orbit.",
+          "a": "What is Hubble?"
+        },
+        {
+          "q": "Infrared observatory launched in 2021.",
+          "a": "What is James Webb?"
+        },
+        {
+          "q": "JWST orbits near the Sun-Earth L2 point.",
+          "a": "What is L2?"
+        },
+        {
+          "q": "Gold-coated beryllium segments form JWST's mirror.",
+          "a": "What is beryllium?"
+        },
+        {
+          "q": "Sunshield keeps JWST instruments cold.",
+          "a": "What is sunshield?"
+        },
+        {
+          "q": "Space avoids atmospheric distortion.",
+          "a": "What is seeing?"
+        },
+        {
+          "q": "Deep fields reveal distant galaxies.",
+          "a": "What is deep field?"
+        },
+        {
+          "q": "Spectroscopy probes exoplanet atmospheres.",
+          "a": "What is spectroscopy?"
+        },
+        {
+          "q": "Servicing missions upgraded Hubble.",
+          "a": "What is servicing?"
+        },
+        {
+          "q": "Multi-wavelength fleets complement each other.",
+          "a": "What is multi-wavelength?"
+        }
+      ]
+    },
+    {
+      "id": "t29-03",
+      "shortName": "Jovian Moons",
+      "fullName": "Moons of Jupiter: The Galilean Satellites",
+      "style": "classic",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Io, Europa, Ganymede, and Callisto are these.",
+          "a": "What are Galilean moons?"
+        },
+        {
+          "q": "Largest moon in the solar system.",
+          "a": "What is Ganymede?"
+        },
+        {
+          "q": "Most volcanically active body in the system.",
+          "a": "What is Io?"
+        },
+        {
+          "q": "Icy crust hiding a subsurface ocean.",
+          "a": "What is Europa?"
+        },
+        {
+          "q": "Heavily cratered outer Galilean moon.",
+          "a": "What is Callisto?"
+        },
+        {
+          "q": "Galileo observed them in 1610.",
+          "a": "Who is Galileo?"
+        },
+        {
+          "q": "Tidal heating powers Io's volcanism.",
+          "a": "What is tidal heating?"
+        },
+        {
+          "q": "Laplace resonance links three moons.",
+          "a": "What is resonance?"
+        },
+        {
+          "q": "Europa Clipper targets habitability checks.",
+          "a": "What is Europa Clipper?"
+        },
+        {
+          "q": "Magnetospheres interact with moon plasmas.",
+          "a": "What is plasma?"
+        }
+      ]
+    },
+    {
+      "id": "t29-04",
+      "shortName": "Black Holes",
+      "fullName": "Black Holes & The Event Horizon",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Boundary beyond which escape speed exceeds c.",
+          "a": "What is event horizon?"
+        },
+        {
+          "q": "Schwarzschild radius scales with mass.",
+          "a": "What is Schwarzschild?"
+        },
+        {
+          "q": "Supermassive hole at Milky Way's center.",
+          "a": "What is Sagittarius A*?"
+        },
+        {
+          "q": "Hawking radiation predicts slow evaporation.",
+          "a": "What is Hawking radiation?"
+        },
+        {
+          "q": "Superheated gas swirling inward forms this.",
+          "a": "What is accretion disk?"
+        },
+        {
+          "q": "First direct black hole image came in 2019.",
+          "a": "What is M87*?"
+        },
+        {
+          "q": "Spaghettification describes tidal stretching.",
+          "a": "What is tidal forces?"
+        },
+        {
+          "q": "LIGO detects black hole mergers.",
+          "a": "What is gravitational waves?"
+        },
+        {
+          "q": "No-hair theorem limits observable traits.",
+          "a": "What is no-hair?"
+        },
+        {
+          "q": "Frame dragging twists nearby spacetime.",
+          "a": "What is Kerr?"
+        }
+      ]
+    },
+    {
+      "id": "t29-05",
+      "shortName": "Stellar Life Cycles",
+      "fullName": "The Life Cycle of Stars: Red Giants to Supernovae",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Stellar nurseries of gas and dust.",
+          "a": "What is nebulae?"
+        },
+        {
+          "q": "Core hydrogen fusion defines this main phase.",
+          "a": "What is main sequence?"
+        },
+        {
+          "q": "Sun-like stars shed shells as planetary nebulae.",
+          "a": "What is planetary nebula?"
+        },
+        {
+          "q": "Dense remnant left by Sun-like cores.",
+          "a": "What is white dwarf?"
+        },
+        {
+          "q": "Core-collapse explosions of massive stars.",
+          "a": "What is supernova?"
+        },
+        {
+          "q": "Chandrasekhar limit caps white dwarf mass.",
+          "a": "What is Chandrasekhar?"
+        },
+        {
+          "q": "H-R diagram plots luminosity vs. temperature.",
+          "a": "What is Hertzsprung-Russell?"
+        },
+        {
+          "q": "Metallicity reflects heavier element content.",
+          "a": "What is metallicity?"
+        },
+        {
+          "q": "Brown dwarfs lack sustained hydrogen fusion.",
+          "a": "What is brown dwarf?"
+        },
+        {
+          "q": "Globular clusters hold ancient stars.",
+          "a": "What is clusters?"
+        }
+      ]
+    },
+    {
+      "id": "t29-06",
+      "shortName": "Mars Rovers",
+      "fullName": "Mars Rovers: Spirit, Opportunity, Curiosity, Perseverance",
+      "style": "classic",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Twin 2004 rovers were Spirit and this.",
+          "a": "What is Opportunity?"
+        },
+        {
+          "q": "Nuclear-powered rover landed in Gale Crater.",
+          "a": "What is Curiosity?"
+        },
+        {
+          "q": "Carried Ingenuity helicopter to Jezero Crater.",
+          "a": "What is Perseverance?"
+        },
+        {
+          "q": "Sample tubes await future return plans.",
+          "a": "What is sample return?"
+        },
+        {
+          "q": "RTGs supply power independent of sunlight.",
+          "a": "What is RTG?"
+        },
+        {
+          "q": "Dust storms can cut solar rover power.",
+          "a": "What is dust storms?"
+        },
+        {
+          "q": "Spectrometers analyze rock chemistry.",
+          "a": "What is LIBS/APXS?"
+        },
+        {
+          "q": "Light-time delay spans many minutes.",
+          "a": "What is latency?"
+        },
+        {
+          "q": "Autonomous hazard avoidance plans drives.",
+          "a": "What is AutoNav?"
+        },
+        {
+          "q": "Ancient lakebeds target biosignatures.",
+          "a": "What is habitability?"
+        }
+      ]
+    },
+    {
+      "id": "t29-07",
+      "shortName": "Escape Velocity",
+      "fullName": "Orbital Mechanics & Escape Velocity",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Earth's surface escape velocity is ~11.2 km/s.",
+          "a": "What is 11.2 km/s?"
+        },
+        {
+          "q": "Neglects atmospheric drag in ideal formula.",
+          "a": "What is drag?"
+        },
+        {
+          "q": "Hohmann transfers minimize delta-v between orbits.",
+          "a": "What is Hohmann?"
+        },
+        {
+          "q": "Kepler's laws govern planetary ellipses.",
+          "a": "What is Kepler's laws?"
+        },
+        {
+          "q": "Apogee is farthest point from Earth.",
+          "a": "What is apogee?"
+        },
+        {
+          "q": "Perigee is closest point to Earth.",
+          "a": "What is perigee?"
+        },
+        {
+          "q": "Gravity assists steal momentum from planets.",
+          "a": "What is slingshot?"
+        },
+        {
+          "q": "Tsiolkovsky equation relates mass ratio to delta-v.",
+          "a": "What is rocket equation?"
+        },
+        {
+          "q": "Lagrange points balance two-body gravity.",
+          "a": "What is Lagrange?"
+        },
+        {
+          "q": "Inclination sets orbital plane tilt.",
+          "a": "What is inclination?"
+        }
+      ]
+    },
+    {
+      "id": "t29-08",
+      "shortName": "Oort & Kuiper",
+      "fullName": "The Oort Cloud & Kuiper Belt Objects",
+      "style": "classic",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Icy ring beyond Neptune's orbit.",
+          "a": "What is Kuiper belt?"
+        },
+        {
+          "q": "Pluto and Eris are notable KBOs.",
+          "a": "What is dwarf planets?"
+        },
+        {
+          "q": "Distant spherical reservoir of long-period comets.",
+          "a": "What is Oort cloud?"
+        },
+        {
+          "q": "New Horizons flew past Pluto in 2015.",
+          "a": "What is New Horizons?"
+        },
+        {
+          "q": "Orbital resonances lock some KBOs to Neptune.",
+          "a": "What is resonance?"
+        },
+        {
+          "q": "Short-period comets often originate in Kuiper.",
+          "a": "What is comets?"
+        },
+        {
+          "q": "Albedos measure surface reflectivity.",
+          "a": "What is albedo?"
+        },
+        {
+          "q": "Binary KBOs preserve early accretion clues.",
+          "a": "What is binaries?"
+        },
+        {
+          "q": "Wide surveys discover trans-Neptunian bodies.",
+          "a": "What is TNOs?"
+        },
+        {
+          "q": "Solar radiation pressure forms comet tails.",
+          "a": "What is tails?"
+        }
+      ]
+    },
+    {
+      "id": "t29-09",
+      "shortName": "Pulsars & Magnetars",
+      "fullName": "Pulsars, Magnetars & Neutron Star Physics",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Rapidly spinning magnetized neutron stars.",
+          "a": "What is pulsar?"
+        },
+        {
+          "q": "Extreme magnetic fields define these remnants.",
+          "a": "What is magnetar?"
+        },
+        {
+          "q": "Lighthouse beams sweep across Earth's line of sight.",
+          "a": "What is beams?"
+        },
+        {
+          "q": "Tolman-Oppenheimer-Volkoff caps neutron mass.",
+          "a": "What is TOV limit?"
+        },
+        {
+          "q": "Superfluid interiors may glitch in rotation.",
+          "a": "What is glitches?"
+        },
+        {
+          "q": "Jocelyn Bell Burnell detected early signals.",
+          "a": "Who is Jocelyn Bell Burnell?"
+        },
+        {
+          "q": "Millisecond pulsars spin up via accretion.",
+          "a": "What is recycling?"
+        },
+        {
+          "q": "X-ray bursts flare on magnetar crusts.",
+          "a": "What is starquakes?"
+        },
+        {
+          "q": "Density rivals atomic nuclei.",
+          "a": "What is degeneracy?"
+        },
+        {
+          "q": "Timing arrays probe low-freq gravity waves.",
+          "a": "What is PTA?"
+        }
+      ]
+    },
+    {
+      "id": "t29-10",
+      "shortName": "Cosmic Background",
+      "fullName": "Cosmic Microwave Background Radiation & The Big Bang",
+      "style": "classic",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Relic light from recombination ~380,000 years post-Bang.",
+          "a": "What is CMB?"
+        },
+        {
+          "q": "COBE, WMAP, and Planck mapped anisotropies.",
+          "a": "What is Planck?"
+        },
+        {
+          "q": "Temperature sits near 2.7 Kelvin.",
+          "a": "What is 2.7 K?"
+        },
+        {
+          "q": "Penzias and Wilson confirmed detection in 1965.",
+          "a": "What is 1965?"
+        },
+        {
+          "q": "Acoustic peaks constrain cosmic curvature.",
+          "a": "What is flatness?"
+        },
+        {
+          "q": "Redshift stretches early photons into microwaves.",
+          "a": "What is redshift?"
+        },
+        {
+          "q": "Inflation helps explain horizon smoothness.",
+          "a": "What is inflation?"
+        },
+        {
+          "q": "Polarization probes early gravitational modes.",
+          "a": "What is B-modes?"
+        },
+        {
+          "q": "Lambda-CDM is the standard cosmology model.",
+          "a": "What is ΛCDM?"
+        },
+        {
+          "q": "Last scattering surface marks decoupling.",
+          "a": "What is recombination?"
+        }
+      ]
+    },
+    {
+      "id": "t29-11",
+      "shortName": "Zero-G Crumbs",
+      "fullName": "Space Food Disasters: Bread Crumbs in Zero-G",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Floating crumbs threaten eyes and vents.",
+          "a": "What is vents?"
+        },
+        {
+          "q": "Tortillas replaced bread on shuttle flights.",
+          "a": "What is tortillas?"
+        },
+        {
+          "q": "Velcro secures pouches to trays.",
+          "a": "What is Velcro?"
+        },
+        {
+          "q": "Freeze-dried meals rehydrate with water.",
+          "a": "What is rehydration?"
+        },
+        {
+          "q": "Condiments come in squeeze packets.",
+          "a": "What is packets?"
+        },
+        {
+          "q": "Reduced taste perception affects menus.",
+          "a": "What is fluids?"
+        },
+        {
+          "q": "Hot sauces brighten bland rations.",
+          "a": "What is hot sauce?"
+        },
+        {
+          "q": "Nutritionists balance calories and bone health.",
+          "a": "What is nutrition?"
+        },
+        {
+          "q": "Trash compacts for reentry disposal.",
+          "a": "What is disposal?"
+        },
+        {
+          "q": "Crew favorites earn repeat flights.",
+          "a": "What is morale?"
+        }
+      ]
+    },
+    {
+      "id": "t29-12",
+      "shortName": "Voyager Golden Record",
+      "fullName": "The Golden Voyager Record Songs Aliens Might Hate",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Phonograph discs carried aboard Voyager 1 and 2.",
+          "a": "What is Golden Record?"
+        },
+        {
+          "q": "Carl Sagan chaired the selection committee.",
+          "a": "Who is Carl Sagan?"
+        },
+        {
+          "q": "Includes greetings in dozens of languages.",
+          "a": "What is greetings?"
+        },
+        {
+          "q": "Engraved cover shows pulsar map and playback.",
+          "a": "What is cover?"
+        },
+        {
+          "q": "Stylus and instructions ride with the disc.",
+          "a": "What is stylus?"
+        },
+        {
+          "q": "Music spans classical, jazz, and world tracks.",
+          "a": "What is music?"
+        },
+        {
+          "q": "Interstellar space is mostly vacuum.",
+          "a": "What is interstellar?"
+        },
+        {
+          "q": "Chance of interception is vanishingly small.",
+          "a": "What is odds?"
+        },
+        {
+          "q": "Audio encodes analog grooves.",
+          "a": "What is analog?"
+        },
+        {
+          "q": "Iconic cultural time capsule.",
+          "a": "What is capsule?"
+        }
+      ]
+    },
+    {
+      "id": "t29-13",
+      "shortName": "Forgotten Gravity",
+      "fullName": "Astronauts Forgetting Gravity Exists When They Return Home",
+      "style": "wildcard",
+      "difficulty": "easy",
+      "clues": [
+        {
+          "q": "Fluid shifts redistribute after landing.",
+          "a": "What is fluids?"
+        },
+        {
+          "q": "Orthostatic intolerance causes lightheadedness.",
+          "a": "What is blood pressure?"
+        },
+        {
+          "q": "Vestibular recalibration takes days or weeks.",
+          "a": "What is balance?"
+        },
+        {
+          "q": "Rehab teams rebuild leg strength.",
+          "a": "What is rehab?"
+        },
+        {
+          "q": "Dropping pens is a classic return joke.",
+          "a": "What is drops?"
+        },
+        {
+          "q": "Bone density loss motivates exercise.",
+          "a": "What is resistance?"
+        },
+        {
+          "q": "Medical checks monitor recovery.",
+          "a": "What is recovery?"
+        },
+        {
+          "q": "G-suits support early egress.",
+          "a": "What is egress?"
+        },
+        {
+          "q": "Sleep cycles adjust to Earth cues.",
+          "a": "What is circadian?"
+        },
+        {
+          "q": "Landing crews assist exiting capsules.",
+          "a": "What is support?"
+        }
+      ]
+    },
+    {
+      "id": "t29-14",
+      "shortName": "Space Pen Myth",
+      "fullName": "The Space Pen vs. Russian Pencil Myth",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Pressurized ink cartridges write in microgravity.",
+          "a": "What is Fisher Space Pen?"
+        },
+        {
+          "q": "Graphite dust and conductive splinters pose risks.",
+          "a": "What is hazards?"
+        },
+        {
+          "q": "Both NASA and Soviet programs used pens/pencils.",
+          "a": "What is nuance?"
+        },
+        {
+          "q": "Private R&D funded much of the pen.",
+          "a": "What is R&D?"
+        },
+        {
+          "q": "Grease pencils also appeared in logs.",
+          "a": "What is wax pencil?"
+        },
+        {
+          "q": "Zero-g pens work upside down on Earth.",
+          "a": "What is pressure?"
+        },
+        {
+          "q": "Checklists verify hardware safety.",
+          "a": "What is safety?"
+        },
+        {
+          "q": "Urban legends flatten complex history.",
+          "a": "What is myth?"
+        },
+        {
+          "q": "Paper stays anchored with clips.",
+          "a": "What is clips?"
+        },
+        {
+          "q": "Material science solves niche constraints.",
+          "a": "What is engineering?"
+        }
+      ]
+    },
+    {
+      "id": "t29-15",
+      "shortName": "Diamond Rain",
+      "fullName": "Planets Where It Rains Literal Diamonds or Molten Glass",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Extreme pressures can compress hydrocarbons.",
+          "a": "What is compression?"
+        },
+        {
+          "q": "Ice giants like Neptune test high-P models.",
+          "a": "What is Neptune?"
+        },
+        {
+          "q": "Exoplanet atmospheres show exotic clouds.",
+          "a": "What is exoplanets?"
+        },
+        {
+          "q": "Lab laser shocks simulate interiors.",
+          "a": "What is shockwaves?"
+        },
+        {
+          "q": "Spectroscopy infers composition remotely.",
+          "a": "What is spectroscopy?"
+        },
+        {
+          "q": "Silicate vapor condenses in hot worlds.",
+          "a": "What is silicates?"
+        },
+        {
+          "q": "Phase diagrams map carbon states.",
+          "a": "What is phase diagram?"
+        },
+        {
+          "q": "Gravity shapes atmospheric scale heights.",
+          "a": "What is gravity?"
+        },
+        {
+          "q": "Science fiction loves planetary weather.",
+          "a": "What is sci-fi?"
+        },
+        {
+          "q": "Direct sampling remains out of reach.",
+          "a": "What is limits?"
+        }
+      ]
+    },
+    {
+      "id": "t29-16",
+      "shortName": "Space Debris",
+      "fullName": "Space Debris That Almost Took Out the Space Station",
+      "style": "wildcard",
+      "difficulty": "medium",
+      "clues": [
+        {
+          "q": "Orbital speeds exceed 17,000 mph.",
+          "a": "What is velocity?"
+        },
+        {
+          "q": "Kessler syndrome describes cascade collisions.",
+          "a": "What is Kessler syndrome?"
+        },
+        {
+          "q": "Radar and optical networks track cataloged junk.",
+          "a": "What is SSA?"
+        },
+        {
+          "q": "Debris avoidance burns nudge stations.",
+          "a": "What is avoidance?"
+        },
+        {
+          "q": "Whipple shields protect critical modules.",
+          "a": "What is shielding?"
+        },
+        {
+          "q": "Crews shelter in docked spacecraft if needed.",
+          "a": "What is shelter?"
+        },
+        {
+          "q": "Deorbit rules target end-of-life satellites.",
+          "a": "What is deorbit?"
+        },
+        {
+          "q": "Paint flecks can pit windows.",
+          "a": "What is impacts?"
+        },
+        {
+          "q": "International guidelines urge cleanup.",
+          "a": "What is guidelines?"
+        },
+        {
+          "q": "Conjunction alerts trigger reviews.",
+          "a": "What is conjunction?"
+        }
+      ]
+    },
+    {
+      "id": "t29-17",
+      "shortName": "Erased Moon Tapes",
+      "fullName": "The Time NASA Accidentally Erased Original Moon Footage",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Magnetic tape shortages drove reuse in eras.",
+          "a": "What is reuse?"
+        },
+        {
+          "q": "Broadcast kinescopes preserved live feeds.",
+          "a": "What is kinescopes?"
+        },
+        {
+          "q": "Restorations blended archival sources.",
+          "a": "What is restoration?"
+        },
+        {
+          "q": "Telemetry remained intact in archives.",
+          "a": "What is telemetry?"
+        },
+        {
+          "q": "Retention policies later tightened.",
+          "a": "What is archives?"
+        },
+        {
+          "q": "High-definition transfers improved clarity.",
+          "a": "What is transfers?"
+        },
+        {
+          "q": "Audit reports documented the loss.",
+          "a": "What is audit?"
+        },
+        {
+          "q": "Conspiracy theories seized on the gap.",
+          "a": "What is myths?"
+        },
+        {
+          "q": "Metadata indexing prevents mislabeling.",
+          "a": "What is metadata?"
+        },
+        {
+          "q": "Digital preservation requires migration.",
+          "a": "What is migration?"
+        }
+      ]
+    },
+    {
+      "id": "t29-18",
+      "shortName": "Space Animals",
+      "fullName": "Animals Sent to Space Before Humans Dared Go",
+      "style": "wildcard",
+      "difficulty": "hard",
+      "clues": [
+        {
+          "q": "Fruit flies flew on V-2 rockets in 1947.",
+          "a": "What is fruit flies?"
+        },
+        {
+          "q": "Laika rode Sputnik 2 in 1957.",
+          "a": "Who is Laika?"
+        },
+        {
+          "q": "Ham the chimpanzee flew Mercury tests.",
+          "a": "Who is Ham?"
+        },
+        {
+          "q": "Belka and Strelka returned safely in 1960.",
+          "a": "What is Belka and Strelka?"
+        },
+        {
+          "q": "Telemetry tracked heart rate and breathing.",
+          "a": "What is telemetry?"
+        },
+        {
+          "q": "Radiation dosimeters rode capsules.",
+          "a": "What is dosimeters?"
+        },
+        {
+          "q": "Recovery buoys aided splashdowns.",
+          "a": "What is recovery?"
+        },
+        {
+          "q": "Ethics frameworks evolved afterward.",
+          "a": "What is ethics?"
+        },
+        {
+          "q": "ISS still hosts biology payloads.",
+          "a": "What is research?"
+        },
+        {
+          "q": "Precursor flights tested life support.",
+          "a": "What is ECLSS?"
+        }
+      ]
+    },
+    {
+      "id": "t29-19",
+      "shortName": "Thermodynamic Fails",
+      "fullName": "Sci-Fi Tropes That Defy Basic Laws of Thermodynamics",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Reactionless drives violate momentum conservation.",
+          "a": "What is momentum?"
+        },
+        {
+          "q": "Perpetual motion machines fail second law.",
+          "a": "What is entropy?"
+        },
+        {
+          "q": "Waste heat must go somewhere in radiators.",
+          "a": "What is radiators?"
+        },
+        {
+          "q": "Faster-than-light travel challenges causality.",
+          "a": "What is causality?"
+        },
+        {
+          "q": "Mass-energy equivalence sets strict budgets.",
+          "a": "What is E=mc²?"
+        },
+        {
+          "q": "Sound cannot cross hard vacuum.",
+          "a": "What is vacuum?"
+        },
+        {
+          "q": "Shielding against lasers faces thermal limits.",
+          "a": "What is heat?"
+        },
+        {
+          "q": "Hard sci-fi keeps propellant math visible.",
+          "a": "What is delta-v?"
+        },
+        {
+          "q": "Handwavium explains plot shortcuts.",
+          "a": "What is handwavium?"
+        },
+        {
+          "q": "Drama often beats physics in cinema.",
+          "a": "What is storytelling?"
+        }
+      ]
+    },
+    {
+      "id": "t29-20",
+      "shortName": "Microwave Aliens",
+      "fullName": "False Alarm Alien Signals Caused by Microwave Ovens",
+      "style": "wildcard",
+      "difficulty": "very hard",
+      "clues": [
+        {
+          "q": "Perytons at Parkes traced to local ovens.",
+          "a": "What is perytons?"
+        },
+        {
+          "q": "Opening doors early sweeps frequency chirps.",
+          "a": "What is chirps?"
+        },
+        {
+          "q": "RFI shielding isolates radio dishes.",
+          "a": "What is shielding?"
+        },
+        {
+          "q": "Cross-checking multiple sites rules out RFI.",
+          "a": "What is coincidence?"
+        },
+        {
+          "q": "Fast radio bursts are truly extragalactic.",
+          "a": "What is FRBs?"
+        },
+        {
+          "q": "Logging local equipment aids debugging.",
+          "a": "What is logs?"
+        },
+        {
+          "q": "Spectrometers flag repeating interference.",
+          "a": "What is RFI?"
+        },
+        {
+          "q": "Observatories enforce quiet zones.",
+          "a": "What is radio quiet?"
+        },
+        {
+          "q": "Science thrives on ruling out artifacts.",
+          "a": "What is calibration?"
+        },
+        {
+          "q": "Humbling postmortems build rigor.",
+          "a": "What is rigor?"
+        }
+      ]
+    }
+  ],
+  "number": 29,
+  "description": "Apollo missions, telescopes, and black holes paired with zero gravity crumbs and space lore."
+}
