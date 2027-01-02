@@ -50,7 +50,7 @@ export function renderExportModal(container, state, uiState) {
 
             <section class="export-group">
                 <h3>PDF &amp; Print</h3>
-                <p class="export-desc">Download an instant 2 page PDF file with standings, Final Jeopardy, Daily Doubles, and played clues, or launch the styled visual print layout.</p>
+                <p class="export-desc">Download an instant 2 page PDF scorecard with standings, Final Jeopardy, Daily Doubles, and played clues, or launch the visual print layout.</p>
                 <div class="export-btn-row">
                     <button type="button" class="btn-primary btn-sm" data-action="export-pdf-download">Download PDF (.pdf)</button>
                     <button type="button" class="btn-outline btn-sm" data-action="export-print-pdf">Print Visual Scorecard</button>
@@ -59,7 +59,7 @@ export function renderExportModal(container, state, uiState) {
 
             <section class="export-group">
                 <h3>Spreadsheets &amp; Data</h3>
-                <p class="export-desc">Multi tab Excel workbook with live SUM formulas, UTF-8 CSV for Google Sheets, Markdown notes, or a full JSON backup to resume later.</p>
+                <p class="export-desc">Multi tab Excel workbook with live SUM formulas, spreadsheet CSV for Google Sheets, Markdown notes, or a full JSON backup to resume later.</p>
                 <div class="export-btn-row">
                     <button type="button" class="btn-outline btn-sm" data-action="export-excel">Excel Workbook (.xls)</button>
                     <button type="button" class="btn-outline btn-sm" data-action="export-csv">Spreadsheet CSV (.csv)</button>

@@ -1,11 +1,11 @@
 /**
- * Multi Format Export & Share Engine (100% In Browser)
+ * Multi Format Export & Share Engine (100% In Browser, 2 to 8 Players)
  * Supports:
  *  1. Instant Binary PDF Download (.pdf) via built in PDF 1.4 writer
  *  2. Styled Print Report (Save as PDF via browser print layout)
  *  3. Email Recap: Mail App (mailto:), Gmail Web Compose, Plain Text Copy, Rich HTML Table Copy
  *  4. Excel Multi Tab Workbook (.xls SpreadsheetML with live SUM formulas)
- *  5. UTF-8 BOM CSV (.csv) for Excel / Google Sheets
+ *  5. Standard CSV (.csv) with BOM for Excel / Google Sheets
  *  6. Lossless JSON Game File (.json) export & import
  *  7. Markdown Recap (.md)
  *  8. Group Chat / Text Message Podium Recap (copy)
@@ -42,28 +42,22 @@ function accuracyPct(p) {
     return `${Math.round((p.correctCount / attempts) * 100)}%`;
 }
 
-/* ============================================================================
-   1. TEXT, EMAIL, GROUP CHAT & MARKDOWN BUILDERS
-   ============================================================================ */
-
 export function buildEmailSubject(state) {
     const analytics = computeGameAnalytics(state);
     const leaderText = analytics.leaders.length > 1
         ? `Tie: ${analytics.leaders.map(l => l.name).join(' & ')}`
-        : analytics.leaders[0].name;
-    return `Jeopardy Scoresheet Recap: ${state.episodeTitle} (Leader: ${leaderText} at ${formatCurrency(analytics.topScore)})`;
+        : (analytics.leaders[0]?.name || 'Player 1');
+    return `Jeopardy Party Recap: ${state.episodeTitle} (Leader: ${leaderText} at ${formatCurrency(analytics.topScore)})`;
 }
 
 export function buildEmailPlainBody(state) {
     const analytics = computeGameAnalytics(state);
     const lines = [];
-    lines.push(`JEOPARDY SCORESHEET RECAP`);
+    lines.push('JEOPARDY SCORESHEET & PARTY RECAP');
     lines.push(`Episode: ${state.episodeTitle}`);
     lines.push(`Date: ${state.episodeDate || new Date().toISOString().slice(0, 10)}`);
     lines.push(`Progress: ${analytics.cluesPlayed} of 60 clues played (${analytics.dailyDoublesUsed} Daily Doubles, ${analytics.tripleStumpers} Triple Stumpers)`);
-    if (state.episodeNotes) {
-        lines.push(`Notes: ${state.episodeNotes}`);
-    }
+    if (state.episodeNotes) lines.push(`Notes: ${state.episodeNotes}`);
     lines.push('');
     lines.push('FINAL STANDINGS');
     lines.push('------------------------------------------------------------');
@@ -77,13 +71,13 @@ export function buildEmailPlainBody(state) {
 
     lines.push('');
     lines.push(`FINAL JEOPARDY (${state.finalJeopardy.category || 'Final Category'})`);
-    if (state.finalJeopardy.clueNote) {
-        lines.push(`Clue note: ${state.finalJeopardy.clueNote}`);
-    }
+    if (state.finalJeopardy.clueText) lines.push(`Clue: ${state.finalJeopardy.clueText}`);
+    if (state.finalJeopardy.answer) lines.push(`Answer: ${state.finalJeopardy.answer}`);
     analytics.players.forEach(p => {
+        const ansNote = p.finalAnswer ? ` | Answer: "${p.finalAnswer}"` : '';
         const status = p.finalResult === 'ineligible'
             ? 'Not eligible'
-            : `${formatCurrency(p.finalWager)} (${p.finalResult})`;
+            : `${formatCurrency(p.finalWager)} (${p.finalResult})${ansNote}`;
         lines.push(`* ${p.name}: ${status}`);
     });
 
@@ -97,7 +91,7 @@ export function buildEmailPlainBody(state) {
     }
 
     lines.push('');
-    lines.push('Generated with Jeopardy Scoresheet & Live Host (cgibsonlab.com/projects/jeopardy-scoresheet/)');
+    lines.push('Generated with Jeopardy Party Host & Live Scoresheet (cgibsonlab.com/projects/jeopardy-scoresheet/)');
     return lines.join('\n');
 }
 
@@ -118,12 +112,12 @@ export function buildEmailRichHtml(state) {
     `).join('');
 
     return `
-        <div style="font-family:system-ui,Segoe UI,Arial,sans-serif;color:#151b2b;max-width:720px;">
+        <div style="font-family:system-ui,Segoe UI,Arial,sans-serif;color:#151b2b;max-width:740px;">
             <h2 style="margin:0 0 4px;color:#0b1630;">${esc(state.episodeTitle)}</h2>
             <p style="margin:0 0 14px;color:#475569;font-size:13px;">${esc(state.episodeDate)} | ${analytics.cluesPlayed} of 60 clues played | ${analytics.runawayStatus}</p>
             <table style="width:100%;border-collapse:collapse;font-size:13px;border:1px solid #cbd5e1;">
                 <thead>
-                    <tr style="background:#0b1630;color:#ffffff;">
+                    <tr style="background:#0f25b8;color:#ffffff;">
                         <th style="padding:8px 10px;text-align:left;">Rank</th>
                         <th style="padding:8px 10px;text-align:left;">Player</th>
                         <th style="padding:8px 10px;text-align:right;">Final</th>
@@ -142,14 +136,14 @@ export function buildEmailRichHtml(state) {
 
 export function buildGroupChatRecap(state) {
     const analytics = computeGameAnalytics(state);
-    const medals = { 1: '1st', 2: '2nd', 3: '3rd', 4: '4th', 5: '5th', 6: '6th' };
+    const medals = { 1: '1st', 2: '2nd', 3: '3rd', 4: '4th', 5: '5th', 6: '6th', 7: '7th', 8: '8th' };
     const lines = [
         `JEOPARDY NIGHT: ${state.episodeTitle}`,
         `${analytics.cluesPlayed}/60 clues | ${analytics.runawayStatus}`,
         ''
     ];
     analytics.standings.forEach(p => {
-        const place = p.tied ? `T-${medals[p.rank] || p.rank}` : (medals[p.rank] || `#${p.rank}`);
+        const place = p.tied ? `Tied ${medals[p.rank] || p.rank}` : (medals[p.rank] || `#${p.rank}`);
         lines.push(`${place} ${p.name}: ${formatCurrency(p.totalScore)} (${p.correctCount} right, ${p.incorrectCount} wrong)`);
     });
     if (analytics.biggestDD) {
@@ -171,9 +165,7 @@ export function buildMarkdownRecap(state) {
         `**Race Status:** ${analytics.runawayStatus}`,
         ''
     ];
-    if (state.episodeNotes) {
-        lines.push(`> ${state.episodeNotes}`, '');
-    }
+    if (state.episodeNotes) lines.push(`> ${state.episodeNotes}`, '');
 
     lines.push('## Standings & Final Jeopardy', '');
     lines.push('| Rank | Player | Round 1 | Round 2 | Manual | Pre Final | Final Wager | Final Result | Final Score | Lead Gap | Coryat | Accuracy |');
@@ -200,9 +192,8 @@ export function buildMarkdownRecap(state) {
 export function openMailtoEmail(state, recipients = '') {
     const subject = buildEmailSubject(state);
     let body = buildEmailPlainBody(state);
-    // Keep mailto URI safely below OS/browser limits (~1800 chars encoded)
     if (body.length > 1450) {
-        body = body.slice(0, 1400) + '\n\n[Truncated for mail app link limit. Use Copy Email Text for the full clue log.]';
+        body = body.slice(0, 1400) + '\n\n[Truncated for mail app link limit. Use Copy Plain Email for the full log.]';
     }
     const cleanTo = String(recipients || '').trim();
     const url = `mailto:${encodeURIComponent(cleanTo)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -213,7 +204,7 @@ export function openGmailCompose(state, recipients = '') {
     const subject = buildEmailSubject(state);
     let body = buildEmailPlainBody(state);
     if (body.length > 1700) {
-        body = body.slice(0, 1650) + '\n\n[Shortened for URL limit. Use Copy Email Text for full notes.]';
+        body = body.slice(0, 1650) + '\n\n[Shortened for URL limit. Use Copy Plain Email for full notes.]';
     }
     const cleanTo = String(recipients || '').trim();
     const url = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(cleanTo)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -240,7 +231,7 @@ export async function copyRichEmailTable(state) {
 }
 
 /* ============================================================================
-   2. INSTANT BINARY PDF GENERATOR (ZERO DEPENDENCIES, VALID PDF 1.4)
+   INSTANT BINARY PDF GENERATOR (NO EXTERNAL LIBRARIES, VALID PDF 1.4)
    ============================================================================ */
 
 function sanitizePdfText(str) {
@@ -293,33 +284,28 @@ export function buildBinaryPdfBytes(state) {
         cmds.push(`BT /${font} ${size} Tf ${x.toFixed(1)} ${y.toFixed(1)} Td (${sanitizePdfText(text)}) Tj ET`);
     };
 
-    // PAGE 1: Executive Scorecard, Standings, Final Jeopardy, Daily Doubles
-    // Navy header banner (Letter size: 612 x 792)
-    drawRect(0, 712, 612, 80, 0.043, 0.086, 0.188);
-    drawRect(0, 708, 612, 4, 0.788, 0.592, 0.102); // Gold bar
-    drawText(40, 756, 'JEOPARDY SCORESHEET OFFICIAL RECAP', { size: 9, bold: true, r: 0.94, g: 0.80, b: 0.36 });
+    // PAGE 1
+    drawRect(0, 712, 612, 80, 0.047, 0.114, 0.56);
+    drawRect(0, 708, 612, 4, 0.96, 0.78, 0.26);
+    drawText(40, 756, 'THE THIRD PLACE | JEOPARDY OFFICIAL RECAP', { size: 9, bold: true, r: 0.96, g: 0.80, b: 0.30 });
     drawText(40, 734, state.episodeTitle.slice(0, 62), { size: 17, bold: true, r: 1, g: 1, b: 1 });
-    drawText(40, 719, `Date: ${state.episodeDate}   |   Clues Played: ${analytics.cluesPlayed} / 60   |   Status: ${analytics.runawayStatus}`, { size: 9, r: 0.82, g: 0.88, b: 0.96 });
+    drawText(40, 719, `Date: ${state.episodeDate}   |   Clues Played: ${analytics.cluesPlayed} / 60   |   Status: ${analytics.runawayStatus}`, { size: 9, r: 0.86, g: 0.90, b: 0.98 });
 
     let y = 682;
 
-    // Leader callout box
-    drawRect(40, y - 34, 532, 44, 0.965, 0.957, 0.937);
-    drawLine(40, y - 34, 572, y - 34, 0.84, 0.78, 0.62, 0.8);
+    drawRect(40, y - 34, 532, 44, 0.96, 0.97, 0.99);
+    drawLine(40, y - 34, 572, y - 34, 0.78, 0.82, 0.92, 0.8);
     const leaderNames = analytics.leaders.map(l => l.name).join(' & ');
-    drawText(52, y - 6, analytics.leaders.length > 1 ? 'CURRENT CO-LEADERS' : 'GAME LEADER', { size: 8, bold: true, r: 0.55, g: 0.40, b: 0.06 });
-    drawText(52, y - 24, `${leaderNames} (${formatCurrency(analytics.topScore)})`, { size: 14, bold: true, r: 0.043, g: 0.086, b: 0.188 });
+    drawText(52, y - 6, analytics.leaders.length > 1 ? 'CURRENT CO LEADERS' : 'GAME LEADER', { size: 8, bold: true, r: 0.07, g: 0.16, b: 0.65 });
+    drawText(52, y - 24, `${leaderNames} (${formatCurrency(analytics.topScore)})`, { size: 14, bold: true, r: 0.04, g: 0.08, b: 0.22 });
     drawText(330, y - 10, `Daily Doubles: ${analytics.dailyDoublesUsed}   |   Triple Stumpers: ${analytics.tripleStumpers}`, { size: 9, r: 0.25, g: 0.31, b: 0.42 });
     drawText(330, y - 25, analytics.runawayDetail.slice(0, 48), { size: 8.5, r: 0.25, g: 0.31, b: 0.42 });
 
-    y -= 60;
-
-    // Standings Table
-    drawText(40, y, 'STANDINGS & SCORE BREAKDOWN', { size: 11, bold: true, r: 0.043, g: 0.086, b: 0.188 });
+    y -= 58;
+    drawText(40, y, 'STANDINGS & SCORE BREAKDOWN', { size: 11, bold: true, r: 0.05, g: 0.12, b: 0.45 });
     y -= 16;
 
-    // Table Header
-    drawRect(40, y - 6, 532, 20, 0.09, 0.15, 0.28);
+    drawRect(40, y - 6, 532, 20, 0.06, 0.14, 0.52);
     const cols = [
         { x: 46, label: 'Rank' },
         { x: 82, label: 'Player' },
@@ -331,12 +317,10 @@ export function buildBinaryPdfBytes(state) {
         { x: 504, label: 'Right/Wrong' }
     ];
     cols.forEach(c => drawText(c.x, y, c.label, { size: 8.5, bold: true, r: 1, g: 1, b: 1 }));
-    y -= 22;
+    y -= 21;
 
     analytics.standings.forEach((p, idx) => {
-        if (idx % 2 === 1) {
-            drawRect(40, y - 5, 532, 20, 0.96, 0.97, 0.99);
-        }
+        if (idx % 2 === 1) drawRect(40, y - 5, 532, 19, 0.96, 0.97, 0.99);
         const rankStr = p.tied ? `T${p.rank}` : `#${p.rank}`;
         drawText(46, y, rankStr, { size: 9, bold: true });
         drawText(82, y, p.name.slice(0, 20), { size: 9, bold: p.rank === 1 });
@@ -348,75 +332,74 @@ export function buildBinaryPdfBytes(state) {
             bold: true,
             r: p.totalScore < 0 ? 0.72 : 0.04,
             g: p.totalScore < 0 ? 0.11 : 0.09,
-            b: p.totalScore < 0 ? 0.11 : 0.19
+            b: p.totalScore < 0 ? 0.11 : 0.25
         });
         drawText(440, y, formatAccountingCurrency(p.coryatScore), { size: 9 });
         drawText(504, y, `${p.correctCount} / ${p.incorrectCount} (${accuracyPct(p)})`, { size: 8.5 });
         drawLine(40, y - 6, 572, y - 6);
-        y -= 21;
+        y -= 19;
     });
 
-    y -= 16;
-
-    // Final Jeopardy Section
-    drawText(40, y, `FINAL JEOPARDY: ${(state.finalJeopardy.category || 'Final Category').slice(0, 56)}`, { size: 11, bold: true, r: 0.043, g: 0.086, b: 0.188 });
     y -= 14;
-    if (state.finalJeopardy.clueNote) {
-        const noteLines = wrapPdfText(`Clue Note: ${state.finalJeopardy.clueNote}`, 92).slice(0, 2);
-        noteLines.forEach(ln => {
+    drawText(40, y, `FINAL JEOPARDY: ${(state.finalJeopardy.category || 'Final Category').slice(0, 56)}`, { size: 11, bold: true, r: 0.05, g: 0.12, b: 0.45 });
+    y -= 13;
+    const fjSummaryLine = state.finalJeopardy.clueText || state.finalJeopardy.clueNote || '';
+    if (fjSummaryLine) {
+        wrapPdfText(`Clue: ${fjSummaryLine}`, 92).slice(0, 2).forEach(ln => {
             drawText(40, y, ln, { size: 8.5, r: 0.30, g: 0.35, b: 0.45 });
-            y -= 12;
+            y -= 11;
         });
     }
     y -= 4;
-    drawRect(40, y - 5, 532, 18, 0.91, 0.93, 0.96);
+    drawRect(40, y - 5, 532, 17, 0.91, 0.93, 0.97);
     drawText(46, y, 'Player', { size: 8.5, bold: true });
-    drawText(180, y, 'Pre Final', { size: 8.5, bold: true });
-    drawText(265, y, 'Wager', { size: 8.5, bold: true });
-    drawText(350, y, 'Outcome', { size: 8.5, bold: true });
-    drawText(455, y, 'Final Total', { size: 8.5, bold: true });
-    y -= 19;
-
-    analytics.players.forEach(p => {
-        drawText(46, y, p.name.slice(0, 22), { size: 8.5 });
-        drawText(180, y, formatAccountingCurrency(p.preFinalScore), { size: 8.5 });
-        drawText(265, y, p.finalEligible ? formatCurrency(p.finalWager) : 'Ineligible', { size: 8.5 });
-        drawText(350, y, p.finalResult.toUpperCase(), { size: 8.5, bold: p.finalResult === 'correct' });
-        drawText(455, y, formatAccountingCurrency(p.totalScore), { size: 8.5, bold: true });
-        drawLine(40, y - 5, 572, y - 5);
-        y -= 17;
-    });
-
+    drawText(165, y, 'Pre Final', { size: 8.5, bold: true });
+    drawText(238, y, 'Wager', { size: 8.5, bold: true });
+    drawText(308, y, 'Outcome', { size: 8.5, bold: true });
+    drawText(382, y, 'Response', { size: 8.5, bold: true });
+    drawText(504, y, 'Final Total', { size: 8.5, bold: true });
     y -= 18;
 
-    // Daily Double Log
-    drawText(40, y, 'DAILY DOUBLE SUMMARY', { size: 11, bold: true, r: 0.043, g: 0.086, b: 0.188 });
-    y -= 16;
-    if (!analytics.dailyDoubleLog.length) {
-        drawText(40, y, 'No Daily Doubles recorded yet.', { size: 9, r: 0.35, g: 0.40, b: 0.48 });
+    analytics.players.forEach(p => {
+        drawText(46, y, p.name.slice(0, 19), { size: 8.5 });
+        drawText(165, y, formatAccountingCurrency(p.preFinalScore), { size: 8.5 });
+        drawText(238, y, p.finalEligible ? formatCurrency(p.finalWager) : 'Ineligible', { size: 8.5 });
+        drawText(308, y, p.finalResult.toUpperCase(), { size: 8, bold: p.finalResult === 'correct' });
+        drawText(382, y, (p.finalAnswer || '').slice(0, 20), { size: 8, r: 0.25, g: 0.30, b: 0.40 });
+        drawText(504, y, formatAccountingCurrency(p.totalScore), { size: 8.5, bold: true });
+        drawLine(40, y - 5, 572, y - 5);
         y -= 16;
-    } else {
-        analytics.dailyDoubleLog.slice(0, 6).forEach(dd => {
-            const outcome = dd.correct === true ? 'Correct' : (dd.correct === false ? 'Incorrect' : 'Pending');
-            const line = `Clue #${dd.clueNum} (R${dd.round}, ${dd.category.slice(0, 24)}): ${dd.playerName} wagered ${formatCurrency(dd.wager)} -> ${outcome} (${formatCurrency(dd.delta, { showPlus: true })})`;
-            drawText(44, y, line.slice(0, 96), { size: 8.5 });
-            y -= 14;
-        });
+    });
+
+    if (y > 96) {
+        y -= 12;
+        drawText(40, y, 'DAILY DOUBLE SUMMARY', { size: 10.5, bold: true, r: 0.05, g: 0.12, b: 0.45 });
+        y -= 14;
+        if (!analytics.dailyDoubleLog.length) {
+            drawText(40, y, 'No Daily Doubles recorded yet.', { size: 8.5, r: 0.35, g: 0.40, b: 0.48 });
+        } else {
+            analytics.dailyDoubleLog.slice(0, 4).forEach(dd => {
+                if (y < 58) return;
+                const outcome = dd.correct === true ? 'Correct' : (dd.correct === false ? 'Incorrect' : 'Pending');
+                const line = `Clue #${dd.clueNum} (R${dd.round}, ${dd.category.slice(0, 24)}): ${dd.playerName} wagered ${formatCurrency(dd.wager)} -> ${outcome} (${formatCurrency(dd.delta, { showPlus: true })})`;
+                drawText(44, y, line.slice(0, 96), { size: 8.5 });
+                y -= 13;
+            });
+        }
     }
 
-    // Footer Page 1
     drawLine(40, 44, 572, 44);
-    drawText(40, 30, 'Jeopardy Scoresheet & Live Host | The Third Place at cgibsonlab.com', { size: 8, r: 0.45, g: 0.50, b: 0.58 });
-    drawText(518, 30, 'Page 1 of 2', { size: 8, r: 0.45, g: 0.50, b: 0.58 });
+    drawText(40, 30, 'Jeopardy Party Host & Live Scoresheet | The Third Place at cgibsonlab.com', { size: 8, r: 0.45, g: 0.50, b: 0.58 });
+    drawText(518, 30, 'Page 1', { size: 8, r: 0.45, g: 0.50, b: 0.58 });
 
     // PAGE 2: Played Clue Log
     startNewPage();
-    drawRect(0, 742, 612, 50, 0.043, 0.086, 0.188);
+    drawRect(0, 742, 612, 50, 0.047, 0.114, 0.56);
     drawText(40, 764, `CLUE BY CLUE LOG: ${state.episodeTitle.slice(0, 52)}`, { size: 12, bold: true, r: 1, g: 1, b: 1 });
     drawText(40, 749, `Recorded Clues (${analytics.cluesPlayed} of 60)`, { size: 8.5, r: 0.85, g: 0.89, b: 0.96 });
 
     y = 718;
-    drawRect(40, y - 5, 532, 18, 0.91, 0.93, 0.96);
+    drawRect(40, y - 5, 532, 18, 0.91, 0.93, 0.97);
     drawText(44, y, '#', { size: 8, bold: true });
     drawText(66, y, 'Rd', { size: 8, bold: true });
     drawText(90, y, 'Category', { size: 8, bold: true });
@@ -431,12 +414,12 @@ export function buildBinaryPdfBytes(state) {
         for (const clue of playedClues) {
             if (y < 64) {
                 drawLine(40, 44, 572, 44);
-                drawText(40, 30, 'Jeopardy Scoresheet & Live Host | Continued', { size: 8, r: 0.45, g: 0.50, b: 0.58 });
+                drawText(40, 30, 'Jeopardy Party Host & Live Scoresheet | Continued', { size: 8, r: 0.45, g: 0.50, b: 0.58 });
                 startNewPage();
                 y = 750;
             }
             const cat = (state.categories[clue.round] && state.categories[clue.round][clue.catIndex]) || `Cat ${clue.catIndex + 1}`;
-            const impacts = getClueImpacts(clue, state.rules);
+            const impacts = getClueImpacts(clue, state.rules, state.players.length);
             let summary = '';
             if (clue.isDailyDouble && clue.ddPlayerIndex !== null) {
                 const pName = state.players[clue.ddPlayerIndex]?.name || `P${clue.ddPlayerIndex + 1}`;
@@ -446,13 +429,12 @@ export function buildBinaryPdfBytes(state) {
             } else {
                 const parts = [];
                 impacts.forEach((d, i) => {
-                    if (d !== 0) parts.push(`${state.players[i].name.split(' ')[0]} ${formatCurrency(d, { showPlus: true })}`);
+                    if (d !== 0 && state.players[i]) parts.push(`${state.players[i].name.split(' ')[0]} ${formatCurrency(d, { showPlus: true })}`);
                 });
-                summary = parts.join(', ') || 'Played (no score change)';
+                summary = parts.join(', ') || 'Played';
             }
-            if (clue.note) {
-                summary += ` | ${clue.note}`;
-            }
+            const extra = clue.answer || clue.note || '';
+            if (extra) summary += ` | ${extra}`;
 
             drawText(44, y, String(clue.num), { size: 8 });
             drawText(66, y, `R${clue.round}`, { size: 8 });
@@ -465,21 +447,20 @@ export function buildBinaryPdfBytes(state) {
     }
 
     drawLine(40, 44, 572, 44);
-    drawText(40, 30, 'Jeopardy Scoresheet & Live Host | The Third Place at cgibsonlab.com', { size: 8, r: 0.45, g: 0.50, b: 0.58 });
-    drawText(518, 30, `Page ${pages.length + 1} of ${pages.length + 1}`, { size: 8, r: 0.45, g: 0.50, b: 0.58 });
+    drawText(40, 30, 'Jeopardy Party Host & Live Scoresheet | The Third Place at cgibsonlab.com', { size: 8, r: 0.45, g: 0.50, b: 0.58 });
+    drawText(518, 30, `Page ${pages.length + 1}`, { size: 8, r: 0.45, g: 0.50, b: 0.58 });
     pages.push(cmds.join('\n'));
 
-    // Assemble PDF 1.4 objects
     const objects = [];
     const addObj = (content) => {
         objects.push(content);
         return objects.length;
     };
 
-    const catalogId = addObj(''); // 1
-    const pagesId = addObj(''); // 2
-    const fontRegularId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'); // 3
-    const fontBoldId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>'); // 4
+    const catalogId = addObj('');
+    const pagesId = addObj('');
+    const fontRegularId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');
+    const fontBoldId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>');
 
     const pageIds = [];
     for (const stream of pages) {
@@ -517,7 +498,7 @@ export function downloadBinaryPdf(state) {
 }
 
 /* ============================================================================
-   3. PRINT SCORECARD (SAVE AS VISUAL PDF)
+   PRINT SCORECARD (SAVE AS VISUAL PDF)
    ============================================================================ */
 
 export function buildPrintScorecardHtml(state) {
@@ -608,13 +589,15 @@ export function buildPrintScorecardHtml(state) {
 
             <section class="print-section">
                 <h2>Final Jeopardy: ${esc(state.finalJeopardy.category || 'Final Category')}</h2>
-                ${state.finalJeopardy.clueNote ? `<p class="print-note">${esc(state.finalJeopardy.clueNote)}</p>` : ''}
+                ${state.finalJeopardy.clueText ? `<p class="print-note"><strong>Clue:</strong> ${esc(state.finalJeopardy.clueText)}</p>` : ''}
+                ${state.finalJeopardy.answer ? `<p class="print-note"><strong>Answer:</strong> ${esc(state.finalJeopardy.answer)}</p>` : ''}
                 <table class="print-table">
                     <thead>
                         <tr>
                             <th>Player</th>
                             <th class="num">Pre Final</th>
                             <th class="num">Wager</th>
+                            <th>Response</th>
                             <th>Result</th>
                             <th class="num">Ending Score</th>
                         </tr>
@@ -625,6 +608,7 @@ export function buildPrintScorecardHtml(state) {
                                 <td>${esc(p.name)}</td>
                                 <td class="num">${esc(formatAccountingCurrency(p.preFinalScore))}</td>
                                 <td class="num">${p.finalEligible ? esc(formatCurrency(p.finalWager)) : 'Ineligible'}</td>
+                                <td>${esc(p.finalAnswer || '')}</td>
                                 <td>${esc(p.finalResult)}</td>
                                 <td class="num"><strong>${esc(formatAccountingCurrency(p.totalScore))}</strong></td>
                             </tr>
@@ -655,14 +639,12 @@ export function buildPrintScorecardHtml(state) {
 }
 
 /* ============================================================================
-   4. CSV, EXCEL WORKBOOK (.xls SpreadsheetML), MARKDOWN & JSON EXPORTS
+   CSV, EXCEL (.xls), MARKDOWN, JSON
    ============================================================================ */
 
 function csvEscape(val) {
     const str = String(val ?? '');
-    if (/[",\n\r]/.test(str)) {
-        return `"${str.replace(/"/g, '""')}"`;
-    }
+    if (/[",\n\r]/.test(str)) return `"${str.replace(/"/g, '""')}"`;
     return str;
 }
 
@@ -674,51 +656,34 @@ export function downloadCsv(state) {
     rows.push(['Episode', state.episodeTitle, 'Date', state.episodeDate, 'Clues Played', analytics.cluesPlayed]);
     rows.push([]);
     rows.push(['STANDINGS SUMMARY']);
-    rows.push(['Rank', 'Player', 'Round 1', 'Round 2', 'Manual Adj', 'Pre Final', 'Final Wager', 'Final Result', 'Final Delta', 'Final Score', 'Lead Gap', 'Coryat Score', 'Correct', 'Incorrect', 'Accuracy']);
+    rows.push(['Rank', 'Player', 'Round 1', 'Round 2', 'Manual Adj', 'Pre Final', 'Final Wager', 'Final Answer', 'Final Result', 'Final Delta', 'Final Score', 'Lead Gap', 'Coryat Score', 'Correct', 'Incorrect', 'Accuracy']);
     analytics.standings.forEach(p => {
         rows.push([
             p.tied ? `T${p.rank}` : p.rank,
-            p.name,
-            p.round1,
-            p.round2,
-            p.manual,
-            p.preFinalScore,
-            p.finalWager,
-            p.finalResult,
-            p.finalDelta,
-            p.totalScore,
-            p.leadGap,
-            p.coryatScore,
-            p.correctCount,
-            p.incorrectCount,
-            accuracyPct(p)
+            p.name, p.round1, p.round2, p.manual, p.preFinalScore,
+            p.finalWager, p.finalAnswer, p.finalResult, p.finalDelta, p.totalScore,
+            p.leadGap, p.coryatScore, p.correctCount, p.incorrectCount, accuracyPct(p)
         ]);
     });
 
     rows.push([]);
     rows.push(['CLUE BY CLUE TRACKER']);
     rows.push([
-        'Clue #', 'Round', 'Category', 'Value', 'Played', 'Daily Double', 'DD Player', 'DD Wager', 'DD Result', 'Triple Stumper', 'Notes',
+        'Clue #', 'Round', 'Category', 'Value', 'Clue', 'Answer', 'Played', 'Daily Double', 'DD Player', 'DD Wager', 'DD Result', 'Triple Stumper', 'Notes',
         ...pNames.map(n => `${n} Impact`)
     ]);
 
     state.clues.forEach(c => {
         const cat = (state.categories[c.round] && state.categories[c.round][c.catIndex]) || `Category ${c.catIndex + 1}`;
-        const impacts = getClueImpacts(c, state.rules);
-        const ddPlayer = c.isDailyDouble && c.ddPlayerIndex !== null ? pNames[c.ddPlayerIndex] : '';
+        const impacts = getClueImpacts(c, state.rules, state.players.length);
+        const ddPlayer = c.isDailyDouble && c.ddPlayerIndex !== null ? (pNames[c.ddPlayerIndex] || '') : '';
         const ddRes = c.isDailyDouble ? (c.ddCorrect === true ? 'Correct' : (c.ddCorrect === false ? 'Incorrect' : 'Pending')) : '';
         rows.push([
-            c.num,
-            c.round === 1 ? 'Jeopardy' : 'Double Jeopardy',
-            cat,
-            c.value,
-            c.played ? 'Yes' : 'No',
-            c.isDailyDouble ? 'Yes' : 'No',
-            ddPlayer,
-            c.isDailyDouble ? c.ddWager : '',
-            ddRes,
-            c.tripleStumper ? 'Yes' : 'No',
-            c.note || '',
+            c.num, c.round === 1 ? 'Jeopardy' : 'Double Jeopardy', cat, c.value,
+            c.question || '', c.answer || '',
+            c.played ? 'Yes' : 'No', c.isDailyDouble ? 'Yes' : 'No',
+            ddPlayer, c.isDailyDouble ? c.ddWager : '', ddRes,
+            c.tripleStumper ? 'Yes' : 'No', c.note || '',
             ...impacts
         ]);
     });
@@ -729,11 +694,7 @@ export function downloadCsv(state) {
 }
 
 function xmlEsc(v) {
-    return String(v ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 export function downloadExcelWorkbook(state) {
@@ -745,9 +706,8 @@ export function downloadExcelWorkbook(state) {
         return `<Cell ss:StyleID="${style}"${fAttr}><Data ss:Type="${type}">${xmlEsc(val)}</Data></Cell>`;
     };
 
-    // Sheet 1: Standings & Final (with live formulas referencing Clue Tracker!)
     const s1Rows = [];
-    s1Rows.push(`<Row>${cell('Jeopardy Scoresheet & Live Standings', 'String', 'sTitle')}</Row>`);
+    s1Rows.push(`<Row>${cell('Jeopardy Party Host & Live Standings', 'String', 'sTitle')}</Row>`);
     s1Rows.push(`<Row>${cell(state.episodeTitle, 'String', 'sSub')}${cell(state.episodeDate, 'String', 'sSub')}</Row>`);
     s1Rows.push('<Row></Row>');
     s1Rows.push('<Row>' + [
@@ -755,8 +715,9 @@ export function downloadExcelWorkbook(state) {
     ].map(h => cell(h, 'String', 'sHead')).join('') + '</Row>');
 
     analytics.players.forEach((p, idx) => {
-        const r = idx + 5; // Excel 1-indexed row for player
-        const clueCol = String.fromCharCode(74 + idx); // J..O in Clue Tracker (col 10..15)
+        const r = idx + 5;
+        // Player impact columns start at column J (index 10 -> char 74) in Clue Tracker
+        const clueCol = String.fromCharCode(74 + idx);
         s1Rows.push('<Row>' + [
             cell(p.rank, 'Number', 'sBody'),
             cell(p.name, 'String', 'sBold'),
@@ -774,17 +735,16 @@ export function downloadExcelWorkbook(state) {
         ].join('') + '</Row>');
     });
 
-    // Sheet 2: Clue Tracker (60 rows)
     const s2Rows = [];
     s2Rows.push('<Row>' + [
-        'Clue #', 'Round', 'Category', 'Value', 'Played', 'Daily Double', 'DD Player', 'DD Wager', 'Notes',
+        'Clue #', 'Round', 'Category', 'Value', 'Played', 'Daily Double', 'DD Player', 'DD Wager', 'Answer / Notes',
         ...pNames
     ].map(h => cell(h, 'String', 'sHead')).join('') + '</Row>');
 
     state.clues.forEach(c => {
         const cat = (state.categories[c.round] && state.categories[c.round][c.catIndex]) || `Category ${c.catIndex + 1}`;
-        const impacts = getClueImpacts(c, state.rules);
-        const ddPlayer = c.isDailyDouble && c.ddPlayerIndex !== null ? pNames[c.ddPlayerIndex] : '';
+        const impacts = getClueImpacts(c, state.rules, state.players.length);
+        const ddPlayer = c.isDailyDouble && c.ddPlayerIndex !== null ? (pNames[c.ddPlayerIndex] || '') : '';
         s2Rows.push('<Row>' + [
             cell(c.num, 'Number', 'sBody'),
             cell(c.round === 1 ? 'Jeopardy' : 'Double Jeopardy', 'String', 'sBody'),
@@ -794,7 +754,7 @@ export function downloadExcelWorkbook(state) {
             cell(c.isDailyDouble ? 'Yes' : 'No', 'String', 'sBody'),
             cell(ddPlayer, 'String', 'sBody'),
             cell(c.isDailyDouble ? c.ddWager : 0, 'Number', 'sCurrency'),
-            cell(c.note || '', 'String', 'sBody'),
+            cell(c.answer || c.note || '', 'String', 'sBody'),
             ...impacts.map(v => cell(v, 'Number', 'sCurrency'))
         ].join('') + '</Row>');
     });
@@ -806,9 +766,9 @@ export function downloadExcelWorkbook(state) {
  xmlns:x="urn:schemas-microsoft-com:office:excel"
  xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
  <Styles>
-  <Style ss:ID="sTitle"><Font ss:Bold="1" ss:Size="14" ss:Color="#0B1630"/></Style>
+  <Style ss:ID="sTitle"><Font ss:Bold="1" ss:Size="14" ss:Color="#0F25B8"/></Style>
   <Style ss:ID="sSub"><Font ss:Size="10" ss:Color="#475569"/></Style>
-  <Style ss:ID="sHead"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#0B1630" ss:Pattern="Solid"/></Style>
+  <Style ss:ID="sHead"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#0F25B8" ss:Pattern="Solid"/></Style>
   <Style ss:ID="sBody"><Font ss:Size="10"/></Style>
   <Style ss:ID="sBold"><Font ss:Bold="1" ss:Size="10"/></Style>
   <Style ss:ID="sCurrency"><NumberFormat ss:Format="$#,##0;($#,##0);&quot;$0&quot;"/></Style>
@@ -835,112 +795,99 @@ export function downloadJsonBackup(state) {
 }
 
 /* ============================================================================
-   5. HIGH DPI PODIUM CARD PNG GENERATOR (CANVAS)
+   PODIUM CARD PNG GENERATOR (CANVAS, DYNAMIC HEIGHT FOR 2 TO 8 PLAYERS)
    ============================================================================ */
 
 export function downloadScoreboardPng(state) {
     const analytics = computeGameAnalytics(state);
     const canvas = document.createElement('canvas');
     const width = 1200;
-    const height = 760;
+    const rowH = 74;
+    const height = Math.max(580, 260 + analytics.standings.length * rowH + 64);
     canvas.width = width;
     canvas.height = height;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // Background navy gradient
     const grad = ctx.createLinearGradient(0, 0, width, height);
-    grad.addColorStop(0, '#091229');
-    grad.addColorStop(1, '#14264e');
+    grad.addColorStop(0, '#060a1b');
+    grad.addColorStop(1, '#10205c');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, width, height);
 
-    // Top gold rule
-    ctx.fillStyle = '#d4a12a';
+    ctx.fillStyle = '#f5c842';
     ctx.fillRect(0, 0, width, 10);
 
-    // Header
-    ctx.fillStyle = '#e7c266';
+    ctx.fillStyle = '#f5c842';
     ctx.font = '700 18px system-ui, -apple-system, sans-serif';
-    ctx.fillText('THE THIRD PLACE  |  JEOPARDY SCORESHEET RECAP', 56, 64);
+    ctx.fillText('THE THIRD PLACE  |  JEOPARDY PARTY RECAP', 56, 62);
 
     ctx.fillStyle = '#ffffff';
-    ctx.font = '800 38px Georgia, serif';
-    ctx.fillText(state.episodeTitle.slice(0, 48), 56, 114);
+    ctx.font = '800 36px Georgia, serif';
+    ctx.fillText(state.episodeTitle.slice(0, 48), 56, 112);
 
     ctx.fillStyle = '#b9c8e6';
-    ctx.font = '500 20px system-ui, -apple-system, sans-serif';
-    ctx.fillText(`${state.episodeDate}  |  ${analytics.cluesPlayed} of 60 Clues Played  |  ${analytics.runawayStatus}`, 56, 150);
+    ctx.font = '500 19px system-ui, -apple-system, sans-serif';
+    ctx.fillText(`${state.episodeDate}  |  ${analytics.cluesPlayed} of 60 Clues Played  |  ${analytics.runawayStatus}`, 56, 148);
 
-    // Standings Bars
     const maxAbs = Math.max(1000, ...analytics.players.map(p => Math.abs(p.totalScore)));
-    const startY = 205;
-    const rowH = 76;
+    const startY = 198;
 
     analytics.standings.forEach((p, idx) => {
         const y = startY + idx * rowH;
 
-        // Card backdrop
-        ctx.fillStyle = p.rank === 1 ? 'rgba(212, 161, 42, 0.16)' : 'rgba(255, 255, 255, 0.06)';
-        ctx.fillRect(56, y, width - 112, 62);
+        ctx.fillStyle = p.rank === 1 ? 'rgba(245, 200, 66, 0.16)' : 'rgba(255, 255, 255, 0.06)';
+        ctx.fillRect(56, y, width - 112, 60);
         if (p.rank === 1) {
-            ctx.strokeStyle = '#d4a12a';
+            ctx.strokeStyle = '#f5c842';
             ctx.lineWidth = 2;
-            ctx.strokeRect(56, y, width - 112, 62);
+            ctx.strokeRect(56, y, width - 112, 60);
         }
 
-        // Rank badge
-        ctx.fillStyle = p.rank === 1 ? '#f5cb5c' : '#94a8cf';
+        ctx.fillStyle = p.rank === 1 ? '#f5c842' : '#94a8cf';
         ctx.font = '800 22px system-ui, sans-serif';
-        ctx.fillText(p.tied ? `T${p.rank}` : `#${p.rank}`, 78, y + 39);
+        ctx.fillText(p.tied ? `T${p.rank}` : `#${p.rank}`, 78, y + 38);
 
-        // Player name
         ctx.fillStyle = '#ffffff';
         ctx.font = '700 22px system-ui, sans-serif';
-        ctx.fillText(p.name.slice(0, 20), 144, y + 38);
+        ctx.fillText(p.name.slice(0, 20), 144, y + 37);
 
-        // Bar
         const barX = 420;
         const barMaxW = 430;
         ctx.fillStyle = 'rgba(255,255,255,0.10)';
-        ctx.fillRect(barX, y + 20, barMaxW, 22);
+        ctx.fillRect(barX, y + 19, barMaxW, 22);
 
         const barW = Math.max(10, Math.round((Math.abs(p.totalScore) / maxAbs) * barMaxW));
-        ctx.fillStyle = p.totalScore < 0 ? '#dc2626' : (p.rank === 1 ? '#e0aa2b' : '#4f86f7');
-        ctx.fillRect(barX, y + 20, barW, 22);
+        ctx.fillStyle = p.totalScore < 0 ? '#ef4444' : (p.rank === 1 ? '#f5c842' : '#2563eb');
+        ctx.fillRect(barX, y + 19, barW, 22);
 
-        // Score & accuracy
         ctx.fillStyle = p.totalScore < 0 ? '#fca5a5' : '#ffffff';
-        ctx.font = '800 26px ui-monospace, Menlo, monospace';
+        ctx.font = '800 25px ui-monospace, Menlo, monospace';
         ctx.textAlign = 'right';
-        ctx.fillText(formatCurrency(p.totalScore), width - 78, y + 33);
+        ctx.fillText(formatCurrency(p.totalScore), width - 78, y + 32);
 
         ctx.fillStyle = '#a5b7d9';
         ctx.font = '500 14px system-ui, sans-serif';
-        ctx.fillText(`${p.correctCount} right, ${p.incorrectCount} wrong | Coryat ${formatCurrency(p.coryatScore)}`, width - 78, y + 53);
+        ctx.fillText(`${p.correctCount} right, ${p.incorrectCount} wrong | Coryat ${formatCurrency(p.coryatScore)}`, width - 78, y + 51);
         ctx.textAlign = 'left';
     });
 
-    // Footer
     ctx.fillStyle = '#8fa4cc';
     ctx.font = '500 16px system-ui, sans-serif';
-    ctx.fillText('cgibsonlab.com/projects/jeopardy-scoresheet/', 56, height - 30);
+    ctx.fillText('cgibsonlab.com/projects/jeopardy-scoresheet/', 56, height - 28);
 
     canvas.toBlob((blob) => {
-        if (blob) {
-            triggerBlobDownload(blob, `${slugifyFilename(state.episodeTitle)}-scoreboard.png`);
-        }
+        if (blob) triggerBlobDownload(blob, `${slugifyFilename(state.episodeTitle)}-scoreboard.png`);
     }, 'image/png');
 }
 
 /* ============================================================================
-   6. URL HASH SNAPSHOT SHARE LINK (#game=...)
+   URL HASH SNAPSHOT SHARE LINK (#game=...)
    ============================================================================ */
 
 export function buildShareSnapshotUrl(state) {
-    // Compact snapshot keeps URL short while preserving full scores, settings, and played clues
     const compact = {
-        v: 2,
+        v: 3,
         t: state.episodeTitle,
         d: state.episodeDate,
         n: state.episodeNotes,
@@ -967,7 +914,7 @@ export function buildShareSnapshotUrl(state) {
     let bin = '';
     bytes.forEach(b => { bin += String.fromCharCode(b); });
     const encoded = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    const baseUrl = window.location.href.split('#')[0];
+    const baseUrl = window.location.href.split('#')[0].split('?')[0];
     return `${baseUrl}#game=${encoded}`;
 }
 
@@ -980,26 +927,27 @@ export function parseShareSnapshotHash(hash, freshStateFactory) {
         const bytes = new Uint8Array(bin.length);
         for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
         const compact = JSON.parse(new TextDecoder().decode(bytes));
-        if (!compact || !Array.isArray(compact.p) || compact.p.length !== 6) return null;
+        if (!compact || !Array.isArray(compact.p) || compact.p.length < 2 || compact.p.length > 8) return null;
 
-        const state = freshStateFactory('blankCustom');
+        const state = freshStateFactory('blankCustom', compact.p.length);
         state.episodeTitle = compact.t || state.episodeTitle;
         state.episodeDate = compact.d || state.episodeDate;
         state.episodeNotes = compact.n || '';
         state.players = compact.p.map((item, idx) => ({
             id: `p${idx + 1}`,
             name: String(item[0] || `Player ${idx + 1}`),
-            manualAdjustment: Number(item[1]) || 0
+            manualAdjustment: Number(item[1]) || 0,
+            joined: false,
+            avatarColor: state.players[idx]?.avatarColor || '#f5c842'
         }));
         if (Array.isArray(compact.c1) && compact.c1.length === 6) state.categories[1] = compact.c1;
         if (Array.isArray(compact.c2) && compact.c2.length === 6) state.categories[2] = compact.c2;
         if (compact.r) state.rules = { ...state.rules, ...compact.r };
-        // Sync clue values to rules
         state.clues.forEach(c => {
             const vals = c.round === 1 ? state.rules.r1Values : state.rules.r2Values;
             c.value = Number(vals[c.rowIndex]) || c.value;
         });
-        if (compact.fj) state.finalJeopardy = compact.fj;
+        if (compact.fj) state.finalJeopardy = { ...state.finalJeopardy, ...compact.fj };
         if (Array.isArray(compact.pc)) {
             compact.pc.forEach(row => {
                 const clue = state.clues.find(c => c.num === row[0]);
@@ -1009,7 +957,7 @@ export function parseShareSnapshotHash(hash, freshStateFactory) {
                 clue.ddPlayerIndex = row[2];
                 clue.ddWager = Number(row[3]) || 0;
                 clue.ddCorrect = row[4];
-                clue.responses = Array.isArray(row[5]) ? row[5] : [0, 0, 0, 0, 0, 0];
+                clue.responses = Array.isArray(row[5]) ? row[5] : Array.from({ length: state.players.length }, () => 0);
                 clue.tripleStumper = Boolean(row[6]);
                 clue.note = row[7] || '';
             });

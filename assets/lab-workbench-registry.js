@@ -2873,18 +2873,18 @@ window.LAB_WORKBENCH_REGISTRY = {
       "slug": "jeopardy-scoresheet",
       "track": "social-connection",
       "badge": "Standalone Host Tool • The Third Place",
-      "title": "Jeopardy Scoresheet & Live Host",
-      "desc": "Reusable 6 player trivia scoresheet and live 60 clue hosting board with Daily Double helpers, Final Jeopardy reveal mode, Coryat scoring, and instant PDF, email, Excel, CSV, PNG, Markdown, and snapshot link exports.",
-      "cta": "Launch Scoresheet",
+      "title": "Jeopardy! Party Host & Live Scoresheet",
+      "desc": "Full living room Jeopardy party game and reusable scoresheet for 2 to 8 players: pick 12 of 300 Easy, Medium, and Hard categories for AI generated clues with hover answers, live phone buzzers, spoiler free TV Stage View, sound effects, and PDF, email, Excel, CSV, and PNG exports.",
+      "cta": "Launch Game Host",
       "url": "/projects/jeopardy-scoresheet/",
       "audience": "life",
       "district": "third-place",
-      "kindLabel": "Living Room Game Host",
-      "cardHook": "Host 6 player trivia nights without wrestling Excel formulas, then email or download a PDF scorecard before anyone leaves.",
+      "kindLabel": "Multiplayer Party Host",
+      "cardHook": "Pick 12 of 300 categories, share a QR code for phone buzzers, cast the TV Stage View, and export PDF or email scorecards afterward.",
       "highlights": [
-        "60 Clue Live Board & Tracker",
-        "Daily Double & Final Reveal Mode",
-        "PDF, Email, Excel & Podium PNG Exports"
+        "300 Categories + AI Clues",
+        "Live Phone Buzzers & TV Stage",
+        "PDF, Email, Excel & PNG Exports"
       ],
       "problems": [
         "Keep score for 6 players during a Jeopardy episode or custom trivia night without broken spreadsheet formulas",
@@ -2901,6 +2901,7 @@ window.LAB_WORKBENCH_REGISTRY = {
         "hosting",
         "living room",
         "party game",
+        "buzzer",
         "pdf",
         "email"
       ],

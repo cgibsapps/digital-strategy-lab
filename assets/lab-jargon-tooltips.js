@@ -2672,6 +2672,21 @@
         "title": "Final Jeopardy",
         "plain": "The single closing clue where eligible players (score above $0 under official rules) lock in secret wagers before seeing the prompt.",
         "why": "Hide Wagers mode lets everyone enter bets privately before the host flips the reveal switch."
+    },
+    "Stage View": {
+        "title": "Stage View (TV / Projector Mode)",
+        "plain": "A spoiler free full screen board link built for casting onto a living room TV while the host manages answers and buzzers privately on a laptop or tablet.",
+        "why": "Lets everyone watch the big cobalt blue board without accidentally seeing answers on the host's screen."
+    },
+    "Buzzer Lock": {
+        "title": "Buzzer Lock",
+        "plain": "Holding player phone buzzers closed until the host finishes reading a clue aloud and presses Spacebar or taps Unlock Buzzers.",
+        "why": "Prevents guests from spamming the buzzer before the clue is read, just like the studio lockout lights on television."
+    },
+    "KV Namespace": {
+        "title": "KV Namespace (JEOPARDY_KV)",
+        "plain": "A fast cloud key value store where each active game room and millisecond phone buzz is saved with an automatic 24 hour expiration timer.",
+        "why": "Allows multiple friends to buzz in on the exact same millisecond without overwriting each other's scores or timestamps."
     }
 };
 

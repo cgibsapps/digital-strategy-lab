@@ -1,5 +1,6 @@
 /**
- * Standings Dashboard, Final Jeopardy Wagering Table & Live SVG Score Chart
+ * Standings Dashboard, Final Jeopardy Studio (with Live Phone Wagers & 30s Countdown)
+ * & Live SVG Score Bar Chart
  */
 
 import { escapeHtml } from './scoreboardStrip.js';
@@ -30,7 +31,7 @@ function renderSvgScoreChart(analytics) {
         const score = p.totalScore;
         let barX = zeroX;
         let barW = 4;
-        let fill = p.rank === 1 ? '#c9971a' : '#2563eb';
+        let fill = p.rank === 1 ? '#f5c842' : '#3b82f6';
 
         if (score > 0) {
             barX = zeroX;
@@ -38,9 +39,9 @@ function renderSvgScoreChart(analytics) {
         } else if (score < 0) {
             barW = Math.max(4, Math.abs(score) * negScale);
             barX = zeroX - barW;
-            fill = '#dc2626';
+            fill = '#ef4444';
         } else {
-            fill = '#94a3b8';
+            fill = '#475569';
         }
 
         const rankTag = p.tied ? `T${p.rank}` : `#${p.rank}`;
@@ -49,24 +50,24 @@ function renderSvgScoreChart(analytics) {
 
         return `
             <g>
-                <text x="8" y="${y + 22}" fill="#64748b" font-size="12" font-weight="700">${rankTag}</text>
-                <text x="38" y="${y + 22}" fill="#0f172a" font-size="13" font-weight="600">${escapeHtml(p.name.slice(0, 16))}</text>
-                <rect x="${labelW}" y="${barY}" width="${plotW}" height="${barH}" rx="4" fill="#f1f5f9"></rect>
+                <text x="8" y="${y + 22}" fill="#94a3b8" font-size="12" font-weight="700">${rankTag}</text>
+                <text x="38" y="${y + 22}" fill="#f8fafc" font-size="13" font-weight="600">${escapeHtml(p.name.slice(0, 16))}</text>
+                <rect x="${labelW}" y="${barY}" width="${plotW}" height="${barH}" rx="4" fill="#17203d"></rect>
                 <rect x="${barX.toFixed(1)}" y="${barY}" width="${barW.toFixed(1)}" height="${barH}" rx="4" fill="${fill}"></rect>
-                <text x="${Math.min(width - 6, Math.max(labelW + 6, labelX)).toFixed(1)}" y="${y + 22}" text-anchor="${anchor}" fill="${score < 0 ? '#b91c1c' : '#0f172a'}" font-size="12.5" font-weight="700" font-family="ui-monospace, Menlo, monospace">${escapeHtml(formatCurrency(score))}</text>
+                <text x="${Math.min(width - 6, Math.max(labelW + 6, labelX)).toFixed(1)}" y="${y + 22}" text-anchor="${anchor}" fill="${score < 0 ? '#fca5a5' : '#f8fafc'}" font-size="12.5" font-weight="700" font-family="ui-monospace, Menlo, monospace">${escapeHtml(formatCurrency(score))}</text>
             </g>
         `;
     }).join('');
 
     return `
-        <svg viewBox="0 0 ${width} ${height}" class="score-chart-svg" role="img" aria-label="Horizontal bar chart comparing current scores for all 6 players">
-            <line x1="${zeroX.toFixed(1)}" y1="8" x2="${zeroX.toFixed(1)}" y2="${height - 14}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"></line>
+        <svg viewBox="0 0 ${width} ${height}" class="score-chart-svg" role="img" aria-label="Horizontal bar chart comparing current scores for all players">
+            <line x1="${zeroX.toFixed(1)}" y1="8" x2="${zeroX.toFixed(1)}" y2="${height - 14}" stroke="#475569" stroke-width="1.2" stroke-dasharray="3 3"></line>
             ${rowsSvg}
         </svg>
     `;
 }
 
-export function renderStandingsView(container, state, analytics) {
+export function renderStandingsView(container, state, analytics, liveRoom = null) {
     if (!container) return;
 
     const leaderNames = analytics.leaders.map(l => l.name).join(' & ');
@@ -74,15 +75,50 @@ export function renderStandingsView(container, state, analytics) {
         ? `${analytics.biggestDD.playerName} (${formatCurrency(analytics.biggestDD.delta, { showPlus: true })})`
         : 'None recorded yet';
 
+    const isLive = Boolean(liveRoom?.code);
+    const fjSubs = liveRoom?.fjSubmissions || {};
+    const revealedSet = new Set(liveRoom?.finalRevealedPlayerIds || []);
+    const finalPhase = liveRoom?.finalPhase || 'idle';
+
+    const liveFjBar = isLive ? `
+        <div class="live-fj-controls">
+            <div class="live-fj-status">
+                <strong>Live Final Jeopardy! Phase:</strong>
+                <span class="phase-badge">${escapeHtml(finalPhase.toUpperCase())}</span>
+                <span class="muted-small">${Object.keys(fjSubs).length} of ${analytics.players.filter(p => p.finalEligible).length} phone submissions received</span>
+            </div>
+            <div class="live-fj-btns">
+                <button type="button" class="btn-outline btn-sm ${finalPhase === 'wager' ? 'is-active-toggle' : ''}" data-action="set-final-phase" data-phase="wager">1. Open Phone Wagers</button>
+                <button type="button" class="btn-primary btn-sm" data-action="start-final-countdown">2. Reveal Clue &amp; 30s Timer</button>
+                <button type="button" class="btn-outline btn-sm ${finalPhase === 'reveal' ? 'is-active-toggle' : ''}" data-action="set-final-phase" data-phase="reveal">3. Reveal Responses</button>
+                <button type="button" class="btn-outline btn-sm" data-action="reveal-final-answer">Show Final Answer on TV</button>
+                <button type="button" class="btn-outline btn-sm" data-action="stop-final-music">Stop Music</button>
+            </div>
+        </div>
+    ` : `
+        <div class="live-fj-controls">
+            <span class="muted-small">Play the 30 second studio countdown timer right here during living room Final Jeopardy!</span>
+            <div class="live-fj-btns">
+                <button type="button" class="btn-primary btn-sm" data-action="start-final-countdown">Start 30s Final Countdown</button>
+                <button type="button" class="btn-outline btn-sm" data-action="stop-final-music">Stop Timer</button>
+            </div>
+        </div>
+    `;
+
     const fjRows = analytics.players.map((p, idx) => {
         const wagerDisabled = !p.finalEligible ? 'disabled' : '';
         const hideWagers = state.hideFinalWagers;
         const wagerDisplay = hideWagers ? 'password' : 'number';
         const overMax = p.finalEligible && p.finalWager > p.finalMaxWager;
+        const phoneSub = fjSubs[p.id];
+        const isRevealedOnTv = revealedSet.has(p.id);
 
         return `
             <tr class="${!p.finalEligible ? 'is-ineligible-row' : ''}">
-                <td><strong>${escapeHtml(p.name)}</strong></td>
+                <td>
+                    <strong>${escapeHtml(p.name)}</strong>
+                    ${phoneSub ? `<span class="phone-sub-pill">Phone Sent</span>` : ''}
+                </td>
                 <td class="num mono">${formatAccountingCurrency(p.preFinalScore)}</td>
                 <td class="num mono">${p.finalEligible ? formatCurrency(p.finalMaxWager) : 'Ineligible'}</td>
                 <td class="num">
@@ -102,11 +138,24 @@ export function renderStandingsView(container, state, analytics) {
                     </div>
                 </td>
                 <td>
+                    <input
+                        type="${hideWagers ? 'password' : 'text'}"
+                        class="table-note-input fj-ans-input"
+                        value="${escapeHtml(p.finalAnswer || '')}"
+                        data-action="edit-fj-answer"
+                        data-player-idx="${idx}"
+                        placeholder="Written response..."
+                        aria-label="Final response for ${escapeHtml(p.name)}"
+                        ${wagerDisabled}
+                    >
+                </td>
+                <td>
                     ${p.finalEligible ? `
                         <div class="fj-result-pills">
                             <button type="button" class="fj-pill is-correct ${p.finalResult === 'correct' ? 'is-active' : ''}" data-action="set-fj-result" data-player-idx="${idx}" data-val="correct">Correct</button>
                             <button type="button" class="fj-pill is-wrong ${p.finalResult === 'incorrect' ? 'is-active' : ''}" data-action="set-fj-result" data-player-idx="${idx}" data-val="incorrect">Wrong</button>
                             <button type="button" class="fj-pill ${p.finalResult === 'pending' ? 'is-active' : ''}" data-action="set-fj-result" data-player-idx="${idx}" data-val="pending">Pending</button>
+                            ${isLive ? `<button type="button" class="fj-pill ${isRevealedOnTv ? 'is-active' : ''}" data-action="toggle-tv-fj-reveal" data-player-id="${escapeHtml(p.id)}" title="Reveal this player's wager and response on TV Stage">${isRevealedOnTv ? 'On TV' : 'Reveal TV'}</button>` : ''}
                         </div>
                     ` : `<span class="muted-small">Score at or below $0</span>`}
                 </td>
@@ -163,8 +212,8 @@ export function renderStandingsView(container, state, analytics) {
         <section class="panel-card">
             <div class="panel-head">
                 <div>
-                    <h2>Final Jeopardy Wager &amp; Reveal</h2>
-                    <p class="panel-sub">Lock in wagers secretly with Hide Wagers on, then flip it off to reveal scores one by one.</p>
+                    <h2>Final Jeopardy! Studio &amp; Reveal</h2>
+                    <p class="panel-sub">Lock in secret wagers on phones or right here with Hide Wagers on, then reveal answers one by one.</p>
                 </div>
                 <div class="panel-head-actions">
                     <button type="button" class="btn-outline btn-sm ${state.hideFinalWagers ? 'is-active-toggle' : ''}" data-action="toggle-hide-wagers" aria-pressed="${state.hideFinalWagers}">
@@ -173,14 +222,20 @@ export function renderStandingsView(container, state, analytics) {
                 </div>
             </div>
 
+            ${liveFjBar}
+
             <div class="fj-meta-grid">
                 <label class="field-group">
                     <span>Final Jeopardy Category</span>
                     <input type="text" class="field-input" value="${escapeHtml(state.finalJeopardy.category || '')}" data-action="edit-fj-category" placeholder="Enter Final Jeopardy category">
                 </label>
                 <label class="field-group">
-                    <span>Clue or Answer Note (Optional)</span>
-                    <input type="text" class="field-input" value="${escapeHtml(state.finalJeopardy.clueNote || '')}" data-action="edit-fj-note" placeholder="Optional note for the scorecard recap">
+                    <span>Final Clue Statement</span>
+                    <input type="text" class="field-input" value="${escapeHtml(state.finalJeopardy.clueText || '')}" data-action="edit-fj-clue" placeholder="Clue pushed to phones & TV stage">
+                </label>
+                <label class="field-group">
+                    <span>Official Answer (Host Only)</span>
+                    <input type="text" class="field-input" value="${escapeHtml(state.finalJeopardy.answer || '')}" data-action="edit-fj-official-answer" placeholder="What is ...?">
                 </label>
             </div>
 
@@ -192,6 +247,7 @@ export function renderStandingsView(container, state, analytics) {
                             <th class="num">Pre Final</th>
                             <th class="num">Max Wager</th>
                             <th class="num">Wager</th>
+                            <th>Written Response</th>
                             <th>Outcome</th>
                             <th class="num">Final Total</th>
                         </tr>
@@ -205,7 +261,7 @@ export function renderStandingsView(container, state, analytics) {
             <div class="panel-head">
                 <div>
                     <h2>Live Score Comparison</h2>
-                    <p class="panel-sub">Updates instantly across positive and negative totals.</p>
+                    <p class="panel-sub">Updates across positive and negative totals for all ${analytics.players.length} players.</p>
                 </div>
                 <div class="panel-head-actions">
                     <button type="button" class="btn-primary btn-sm" data-action="open-export-hub">Export Scores (PDF, Email &amp; More)</button>
@@ -220,7 +276,7 @@ export function renderStandingsView(container, state, analytics) {
             <div class="panel-head">
                 <div>
                     <h2>Full Player Breakdown</h2>
-                    <p class="panel-sub">Includes Lead Gap and Coryat Score (raw clue value earned without Daily Double or Final wagering swings).</p>
+                    <p class="panel-sub">Includes Lead Gap and Coryat Score (raw clue value earned without wagering swings).</p>
                 </div>
                 <div class="panel-head-actions">
                     <button type="button" class="btn-outline btn-sm" data-action="quick-export-pdf">Download PDF</button>

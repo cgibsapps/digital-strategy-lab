@@ -1,63 +1,63 @@
 {
   "slug": "jeopardy-scoresheet",
-  "title": "Jeopardy Scoresheet & Live Host",
+  "title": "Jeopardy! Party Host & Live Scoresheet",
   "kind": "standalone",
   "parentWorkbench": null,
   "parentTitle": "The Third Place",
   "track": "Track 07 • Social & Human Experiments",
-  "oneLiner": "Reusable 6 player Jeopardy hosting board and 60 clue tracker with Daily Double helpers, Final Jeopardy reveal mode, Coryat scoring, and instant PDF, email, Excel, CSV, PNG, and snapshot link exports.",
-  "problem": "Tracking six players on a living room trivia night in Excel breaks down whenever multiple people buzz on the same clue, a Daily Double ceiling needs quick math, or everyone asks for the final scorecard by email and text afterward.",
-  "analogy": "Think of it like a broadcast control desk shrunk down to a single browser tab: one click updates the board, the 60 row ledger, the Final Jeopardy wagering table, and every export file at the exact same moment.",
+  "oneLiner": "Full living room Jeopardy party game and reusable scoresheet for 2 to 8 players featuring 300 curated Easy/Medium/Hard categories, Workers AI board generation, millisecond phone buzzers via JEOPARDY_KV, spoiler free TV Stage View, synthesized sound effects, and 10 export formats.",
+  "problem": "Running trivia night for friends usually forces a choice between fragile Excel spreadsheets with no live buzzers or tedious manual prep typing 60 questions by hand.",
+  "analogy": "Think of it like a television quiz studio packed into three synced browser links: a host control desk with hover answers, glowing phone buzzers for every guest, and a spoiler free TV Stage screen.",
   "ingredients": {
-    "staticData": "Separate presets and rule defaults live in js/data/defaults.js (Show #5825 from January 1, 2010, Blank Custom Episode, and Sample Game Night).",
-    "liveFeeds": "None. Runs 100% offline inside your browser without external servers, logins, or API keys.",
-    "storagePrivacy": "Auto saves game progress in browser localStorage (key: cgibsonlab_jeopardy_scoresheet_v2) and optional recipient emails in cgibsonlab_jeopardy_email_prefs_v1. Nothing leaves your device unless you export or share a snapshot link."
+    "staticData": "300 curated Jeopardy categories (100 Easy, 100 Medium, 100 Hard) in js/data/categories300.js plus Show #5825 clues and an offline trivia bank in js/data/fallbackClues.js.",
+    "liveFeeds": "Cloudflare Pages Functions /api/jeopardy-room (JEOPARDY_KV 24 hour rooms & race free buzzers) and /api/jeopardy-generate (Workers AI Llama 3.3 70B clue writer), with automatic local offline fallback.",
+    "storagePrivacy": "Host boards auto save in browser localStorage (cgibsonlab_jeopardy_scoresheet_v3). Live room keys auto expire in 24 hours with no accounts or logins."
   },
   "howItWorksSteps": [
     {
-      "title": "Step 1: Load an episode board or resume automatically",
-      "detail": "On load, main.js checks for a shared #game= snapshot hash first, then checks localStorage, and otherwise opens a fresh Show #5825 Season 26 board."
+      "title": "Step 1: Pick 12 of 300 categories or open a TV episode scorecard",
+      "detail": "Choose Easy, Medium, and Hard categories in the Party Game Builder (or use Show #5825 in Scorecard Mode). Workers AI generates 60 scaled clues and Final Jeopardy, with instant local fallback if offline."
     },
     {
-      "title": "Step 2: Score clues from the Live Board or 60 Clue Tracker",
-      "detail": "Both views write to the same 60 clue array in state. Every change pushes a snapshot onto a 50 step Undo stack and recalculates all totals immediately."
+      "title": "Step 2: Share the QR Join Link and cast the TV Stage View",
+      "detail": "Friends scan the inline SVG QR code to add themselves on their phones (?room=CODE) while you optionally cast ?stage=CODE to a living room TV."
     },
     {
-      "title": "Step 3: Compute ranks, ties, Coryat, and Runaway Game math",
-      "detail": "scoringEngine.js computes Round 1, Round 2, Daily Double limits, Final Jeopardy eligibility, competition ties (1, 1, 3), Lead Gap, and safe cover wagers."
+      "title": "Step 3: Push clues, press Spacebar to unlock buzzers, and score live",
+      "detail": "Each phone buzz writes its own timestamped KV key so simultaneous buzzes sort to the exact millisecond without collisions. Hover any clue to peek the answer privately."
     },
     {
-      "title": "Step 4: Export to PDF, Email, Excel, CSV, PNG, or Snapshot Link",
-      "detail": "exportEngine.js builds a native two page PDF 1.4 binary file, styled print sheet, mailto and Gmail links, rich HTML email tables, formula backed Excel SpreadsheetML workbooks, Canvas PNG podium cards, and URL hash snapshots."
+      "title": "Step 4: Run Final Jeopardy on phones and export everything",
+      "detail": "Launch the 30 second countdown so players submit secret wagers and responses on their phones, reveal them dramatically, then export PDF, Email, Excel, CSV, PNG, or a Snapshot Link."
     }
   ],
-  "workedExample": "In the built in Sample Game Night preset, six friends play across Washington DC and lab universe categories, hit two Daily Doubles, and lock in Final Jeopardy wagers so you can test the Hide Wagers reveal and download a PDF or email recap in seconds.",
+  "workedExample": "Open Create Party Game, click Balanced Mix (4/4/4), and hit Generate Board & Create Game to build a full 60 clue game with 3 hidden Daily Doubles, hover to reveal answers, and a live QR room code in seconds.",
   "keyFormulas": [
     "Daily Double Official Max Wager = max(Player Pre Clue Score, Highest Clue Value in Active Round)",
-    "Runaway Lock Condition = First Place Pre Final Score > 2 * Second Place Pre Final Score",
-    "Coryat Score = Sum of face values for correct standard clues and correct Daily Doubles minus face values of incorrect standard clues"
+    "Buzzer Queue Order = Ascending sort of per player KV timestamp keys (deltaMs = playerTs - firstTs)",
+    "Runaway Lock Condition = First Place Pre Final Score > 2 * Second Place Pre Final Score"
   ],
   "elements": [
     {
       "selector": "#scoreboardStrip",
-      "name": "Sticky 6 Player Scoreboard",
+      "name": "Dark Studio Live Scoreboard (2 to 8 Players)",
       "kind": "Live Scorecards",
-      "whatItDoes": "Shows live totals, competition ranks, Lead Gap, accuracy, editable player names, and quick manual adjustments.",
-      "behindTheScenes": "Re renders from computeGameAnalytics(state) on every clue save, wager edit, or manual step."
+      "whatItDoes": "Tracks live currency scores, golden rank badges, phone connection dots, accuracy counts, and manual adjustments.",
+      "behindTheScenes": "Renders dynamically from computeGameAnalytics(state) and syncs live totals to phones and TV Stage."
     },
     {
       "selector": "#mainViewRoot",
-      "name": "Synchronized Board, Tracker & Standings Views",
+      "name": "Cobalt Blue Board, Hover Answer Grid & Final Jeopardy Studio",
       "kind": "Interactive Workspace",
-      "whatItDoes": "Switches cleanly between the 6x5 blue hosting board, the 60 clue spreadsheet tracker, and the Standings & Final Jeopardy dashboard.",
-      "behindTheScenes": "All three views read and mutate one canonical state object persisted to localStorage."
+      "whatItDoes": "Switches across the classic dollar board, full clue grid with hover answers, 60 clue spreadsheet tracker, and Final Jeopardy reveal studio.",
+      "behindTheScenes": "Single canonical state powers host scoring, phone buzzers, Stage View projections, and all 10 exporters."
     },
     {
-      "selector": "[data-action=\"open-export-hub\"]",
-      "name": "Export & Email Hub",
-      "kind": "Multi Format Exporter",
-      "whatItDoes": "Exports scoresheets to PDF, Print, Mail App, Gmail, Rich HTML Table, Excel (.xls), CSV, Markdown, JSON, Podium Card PNG, Group Text, and Shareable URL Hash.",
-      "behindTheScenes": "exportEngine.js generates binary PDF bytes, SpreadsheetML XML, and HTML5 Canvas PNG blobs entirely inside the browser."
+      "selector": "[data-action=\"open-game-builder\"]",
+      "name": "300 Category Party Game Builder",
+      "kind": "AI Board Generator",
+      "whatItDoes": "Filters 300 Easy, Medium, and Hard categories, generates 60 fresh clues and Final Jeopardy, and creates a live QR room.",
+      "behindTheScenes": "Calls /api/jeopardy-generate in parallel rounds with automatic fallback to js/data/fallbackClues.js."
     }
   ]
 }

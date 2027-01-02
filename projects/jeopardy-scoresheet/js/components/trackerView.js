@@ -1,5 +1,5 @@
 /**
- * Synchronized 60 Clue Spreadsheet Tracker View
+ * Synchronized 60 Clue Spreadsheet Tracker View (2 to 8 Players)
  */
 
 import { escapeHtml } from './scoreboardStrip.js';
@@ -34,10 +34,11 @@ export function renderTrackerView(container, state) {
     `).join('');
 
     const playerHeaders = state.players.map(p => `<th class="num">${escapeHtml(p.name)}</th>`).join('');
+    const colCount = 6 + state.players.length;
 
     const rows = filtered.map(c => {
         const cat = (state.categories[c.round] && state.categories[c.round][c.catIndex]) || `Cat ${c.catIndex + 1}`;
-        const impacts = getClueImpacts(c, state.rules);
+        const impacts = getClueImpacts(c, state.rules, state.players.length);
 
         const cells = state.players.map((_, pIdx) => {
             if (c.isDailyDouble) {
@@ -49,7 +50,7 @@ export function renderTrackerView(container, state) {
                 return `<td class="num"><span class="cell-muted">DD slot</span></td>`;
             }
 
-            const resp = c.responses[pIdx] || 0;
+            const resp = (c.responses && c.responses[pIdx]) || 0;
             const delta = impacts[pIdx];
             const cls = resp === 1 ? 'is-correct' : (resp === -1 ? 'is-wrong' : 'is-empty');
             const label = resp === 1
@@ -74,7 +75,10 @@ export function renderTrackerView(container, state) {
             <tr class="${c.played ? 'is-played-row' : ''}">
                 <td class="mono">${c.num}</td>
                 <td><span class="round-tag is-r${c.round}">${c.round === 1 ? 'R1' : 'R2'}</span></td>
-                <td>${escapeHtml(cat)}</td>
+                <td>
+                    <div>${escapeHtml(cat)}</div>
+                    ${c.answer ? `<div class="tracker-answer-peek" title="Hover to reveal answer"><span>Hover for answer</span><em>${escapeHtml(c.answer)}</em></div>` : ''}
+                </td>
                 <td class="num mono">${formatCurrency(c.value)}</td>
                 <td>
                     <button type="button" class="table-edit-btn" data-action="open-clue" data-clue-id="${c.id}">
@@ -117,7 +121,7 @@ export function renderTrackerView(container, state) {
                     </tr>
                 </thead>
                 <tbody>
-                    ${rows || '<tr><td colspan="12" class="empty-cell">No clues match this filter yet.</td></tr>'}
+                    ${rows || `<tr><td colspan="${colCount}" class="empty-cell">No clues match this filter yet.</td></tr>`}
                 </tbody>
             </table>
         </div>

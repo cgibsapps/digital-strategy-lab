@@ -3,78 +3,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jeopardy Scoresheet &amp; Live Host | The Third Place at cgibsonlab.com</title>
-    <meta name="description" content="Reusable 6 player Jeopardy scoresheet and live hosting board with Daily Double helpers, Final Jeopardy reveal mode, Coryat scoring, and instant PDF, email, Excel, CSV, and image exports.">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230b1630'/><text x='50' y='66' font-family='Georgia,serif' font-size='52' font-weight='700' fill='%23e0aa2b' text-anchor='middle'>$</text></svg>">
+    <title>Jeopardy! Party Host &amp; Live Scoresheet | The Third Place at cgibsonlab.com</title>
+    <meta name="description" content="Full multiplayer Jeopardy party host and reusable scoresheet for 2 to 8 players with 300 curated categories, AI clue generation, phone buzzers, spoiler free TV Stage View, and PDF, email, Excel, and image exports.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231127c9'/><text x='50' y='68' font-family='Georgia,serif' font-size='54' font-weight='800' fill='%23f6c945' text-anchor='middle'>J!</text></svg>">
     <link rel="stylesheet" href="/assets/lab-jargon-tooltips.css">
     <link rel="stylesheet" href="/projects/jeopardy-scoresheet/styles.css">
     <script src="/assets/lab-jargon-tooltips.js" defer></script>
 </head>
-<body>
-    <header class="lab-top-bar">
-        <div class="container top-bar-inner">
-            <div class="top-bar-left">
-                <a href="/?theme=third-place" class="back-link">Back to The Third Place</a>
-                <span class="top-sep" aria-hidden="true">/</span>
-                <a href="/projects/red-handed/" class="sibling-link">Also in Third Place: Red Handed</a>
-            </div>
-            <div class="top-bar-actions">
-                <button type="button" id="undoBtn" class="btn-outline btn-sm" data-action="undo" disabled>Undo</button>
-                <button type="button" class="btn-outline btn-sm" data-action="open-settings">Rules &amp; Values</button>
-                <button type="button" class="btn-outline btn-sm" data-action="open-new-game">New / Presets</button>
-                <button type="button" class="btn-primary btn-sm" data-action="open-export-hub">Export &amp; Email</button>
-            </div>
-        </div>
-    </header>
-
-    <main class="container app-main">
-        <div id="snapshotBanner" class="snapshot-banner" hidden>
-            <span>Viewing a shared game snapshot from a link. Changes stay temporary until you save it locally.</span>
-            <button type="button" class="btn-primary btn-sm" data-action="save-snapshot-local">Save to This Browser</button>
-        </div>
-
-        <section class="episode-header" aria-label="Episode details">
-            <div class="episode-title-block">
-                <label class="sr-only" for="episodeTitleInput">Episode title</label>
-                <input
-                    type="text"
-                    id="episodeTitleInput"
-                    class="episode-title-input"
-                    value="Show #5825: Friday, January 1, 2010"
-                    placeholder="Enter episode or game night title"
-                >
-                <div class="episode-meta-row">
-                    <label class="meta-field">
-                        <span>Date</span>
-                        <input type="date" id="episodeDateInput" class="meta-date-input">
-                    </label>
-                    <label class="meta-field is-grow">
-                        <span>Notes</span>
-                        <input type="text" id="episodeNotesInput" class="meta-notes-input" placeholder="Episode source, house rules, or living room notes">
-                    </label>
+<body class="lab-jargon-dark">
+    <div id="hostShell" class="host-shell">
+        <div class="lab-crumb-bar">
+            <div class="container crumb-inner">
+                <div class="crumb-left">
+                    <a href="/?theme=third-place" class="back-link">Back to The Third Place</a>
+                    <span class="top-sep" aria-hidden="true">/</span>
+                    <a href="/projects/red-handed/" class="sibling-link">Also in Third Place: Red Handed</a>
+                </div>
+                <div class="crumb-right">
+                    <button type="button" id="soundToggleBtn" class="crumb-pill-btn" data-action="toggle-sound" aria-pressed="true">Sound: On</button>
+                    <button type="button" id="roomHeaderBtn" class="crumb-pill-btn" data-action="open-room-lobby">Live Room / QR</button>
+                    <button type="button" class="crumb-pill-btn is-gold" data-action="open-game-builder">Create Party Game</button>
                 </div>
             </div>
-        </section>
+        </div>
 
-        <section id="scoreboardStrip" class="scoreboard-strip" aria-label="Live 6 player scoreboard"></section>
+        <header class="studio-header">
+            <div class="container studio-header-inner">
+                <div class="studio-brand-block">
+                    <div class="j-logo-badge" aria-hidden="true">J!</div>
+                    <div class="studio-title-inputs">
+                        <label class="sr-only" for="episodeTitleInput">Episode title</label>
+                        <input
+                            type="text"
+                            id="episodeTitleInput"
+                            class="episode-title-input"
+                            value="Show #5825: Friday, January 1, 2010"
+                            placeholder="Enter episode or game night title"
+                        >
+                        <label class="sr-only" for="episodeNotesInput">Episode notes</label>
+                        <input
+                            type="text"
+                            id="episodeNotesInput"
+                            class="episode-notes-input"
+                            placeholder="Season 26 editable board or custom party game notes"
+                        >
+                    </div>
+                </div>
 
-        <nav class="view-tabs" role="tablist" aria-label="Scoresheet views">
-            <button type="button" class="view-tab is-active" data-view-tab="board" role="tab" aria-selected="true">Live Board</button>
-            <button type="button" class="view-tab" data-view-tab="tracker" role="tab" aria-selected="false">60 Clue Tracker</button>
-            <button type="button" class="view-tab" data-view-tab="standings" role="tab" aria-selected="false">Standings &amp; Final Jeopardy</button>
-        </nav>
+                <div class="studio-actions">
+                    <button type="button" id="undoBtn" class="studio-btn" data-action="undo" disabled>Undo</button>
+                    <button type="button" class="studio-btn" data-action="open-settings">Settings</button>
+                    <button type="button" class="studio-btn" data-action="open-export-hub">Export &amp; Email</button>
+                    <button type="button" class="studio-btn is-danger" data-action="open-new-game">New / Reset</button>
+                </div>
+            </div>
+        </header>
 
-        <section id="mainViewRoot" class="main-view-root" aria-live="polite"></section>
+        <main class="container app-main">
+            <div id="snapshotBanner" class="snapshot-banner" hidden>
+                <span>Viewing a shared game snapshot from a link. Changes stay temporary until you save it locally.</span>
+                <button type="button" class="btn-primary btn-sm" data-action="save-snapshot-local">Save to This Browser</button>
+            </div>
 
-        <footer class="app-footer">
-            <p>
-                Built for living room game nights inside The Third Place at <a href="/">cgibsonlab.com</a>. Scores save automatically in your browser and never leave your device unless you export or share them.
-            </p>
-            <p class="footer-sub">
-                Works with Show #5825 (January 1, 2010) or any episode you want to host. Includes Coryat Score tracking, Runaway Game alerts, and instant PDF, email, Excel, CSV, Markdown, JSON, and image exports.
-            </p>
-        </footer>
-    </main>
+            <section id="scoreboardStrip" class="scoreboard-strip" aria-label="Live player scoreboard"></section>
+
+            <div class="view-nav-bar">
+                <nav class="view-tabs" role="tablist" aria-label="Scoresheet views">
+                    <button type="button" class="view-tab is-active" data-view-tab="board" role="tab" aria-selected="true">Live Board</button>
+                    <button type="button" class="view-tab" data-view-tab="tracker" role="tab" aria-selected="false">Clue Tracker (60)</button>
+                    <button type="button" class="view-tab" data-view-tab="standings" role="tab" aria-selected="false">Standings &amp; Final Jeopardy!</button>
+                </nav>
+                <div id="tabStatusReadout" class="tab-status-readout">Clues: <strong>0/60</strong></div>
+            </div>
+
+            <section id="mainViewRoot" class="main-view-root" aria-live="polite"></section>
+
+            <footer class="app-footer">
+                <p>
+                    Built for living room game nights inside The Third Place at <a href="/">cgibsonlab.com</a>. Host scores save locally in your browser; live buzzer rooms auto expire after 24 hours.
+                </p>
+                <p class="footer-sub">
+                    Play along with Show #5825 (January 1, 2010), pick 12 of 300 categories to generate a fresh 60 clue game with phone buzzers, cast the TV Stage View, and export recaps via PDF, email, Excel, CSV, or PNG.
+                </p>
+            </footer>
+        </main>
+    </div>
+
+    <div id="altModeRoot" class="alt-mode-root" hidden></div>
 
     <div id="modalBackdrop" class="modal-backdrop" hidden>
         <div id="modalDialog" class="modal-dialog" role="dialog" aria-modal="true" aria-label="Scoresheet dialog">

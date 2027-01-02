@@ -1,8 +1,8 @@
 /**
- * Sticky 6 Player Live Scoreboard Strip
+ * Modern Dark Studio Live Scoreboard Strip (2 to 8 Players)
  */
 
-import { formatCurrency } from '../engine/scoringEngine.js';
+import { formatCurrency, formatOrdinal } from '../engine/scoringEngine.js';
 
 export function escapeHtml(str) {
     return String(str ?? '')
@@ -13,23 +13,26 @@ export function escapeHtml(str) {
         .replace(/'/g, '&#39;');
 }
 
-export function renderScoreboardStrip(container, state, analytics) {
+export function renderScoreboardStrip(container, state, analytics, liveRoom = null) {
     if (!container) return;
 
+    const count = analytics.players.length;
     const cards = analytics.players.map((p, idx) => {
-        const rankLabel = p.tied ? `T${p.rank}` : `#${p.rank}`;
-        const isLeader = p.rank === 1 && (analytics.cluesPlayed > 0 || p.manual !== 0);
+        const rankLabel = formatOrdinal(p.rank);
+        const isLeader = p.rank === 1;
         const gapLabel = p.rank === 1
-            ? (analytics.leaders.length > 1 ? 'Tied Lead' : 'Leader')
+            ? (analytics.leaders.length > 1 ? 'Tied 1st' : 'Leader')
             : `${formatCurrency(p.leadGap)}`;
-        const scoreCls = p.totalScore < 0 ? 'is-neg' : (isLeader ? 'is-lead' : '');
-        const attempts = p.correctCount + p.incorrectCount;
-        const pct = attempts ? `${Math.round((p.correctCount / attempts) * 100)}%` : '0%';
+        const scoreCls = p.totalScore < 0 ? 'is-neg' : '';
+        const connectedBadge = liveRoom?.code
+            ? `<span class="pod-conn-dot ${p.joined ? 'is-live' : ''}" title="${p.joined ? 'Connected on phone' : 'Not joined on phone yet'}"></span>`
+            : '';
 
         return `
-            <article class="player-pod ${isLeader ? 'is-leader' : ''}" data-player-idx="${idx}">
+            <article class="player-pod ${isLeader && (analytics.cluesPlayed > 0 || p.manual !== 0) ? 'is-leader' : ''}" data-player-idx="${idx}">
                 <div class="pod-top">
                     <span class="pod-rank ${isLeader ? 'is-lead' : ''}">${rankLabel}</span>
+                    ${connectedBadge}
                     <input
                         type="text"
                         class="pod-name-input"
@@ -39,20 +42,19 @@ export function renderScoreboardStrip(container, state, analytics) {
                         aria-label="Player ${idx + 1} name"
                         maxlength="28"
                     >
+                    <button type="button" class="pod-adj-pill" data-action="prompt-adjust-player" data-player-idx="${idx}" title="Manual score adjustment">+/-</button>
                 </div>
                 <div class="pod-score ${scoreCls}">${formatCurrency(p.totalScore)}</div>
                 <div class="pod-meta">
                     <span class="pod-gap">${escapeHtml(gapLabel)}</span>
-                    <span class="pod-acc" title="Correct and incorrect count">${p.correctCount}R / ${p.incorrectCount}W (${pct})</span>
-                </div>
-                <div class="pod-controls">
-                    <button type="button" class="pod-step-btn" data-action="adjust-player" data-player-idx="${idx}" data-delta="-200" aria-label="Subtract 200 from ${escapeHtml(p.name)}">&minus;200</button>
-                    <button type="button" class="pod-step-btn is-custom" data-action="prompt-adjust-player" data-player-idx="${idx}" aria-label="Custom score adjustment for ${escapeHtml(p.name)}">Adj</button>
-                    <button type="button" class="pod-step-btn" data-action="adjust-player" data-player-idx="${idx}" data-delta="200" aria-label="Add 200 to ${escapeHtml(p.name)}">+200</button>
+                    <span class="pod-acc" title="Correct and incorrect responses">
+                        <span class="acc-ok">${p.correctCount}&#10003;</span>
+                        <span class="acc-no">${p.incorrectCount}&#10005;</span>
+                    </span>
                 </div>
             </article>
         `;
     }).join('');
 
-    container.innerHTML = `<div class="scoreboard-grid">${cards}</div>`;
+    container.innerHTML = `<div class="scoreboard-grid cols-${Math.min(8, Math.max(2, count))}">${cards}</div>`;
 }
